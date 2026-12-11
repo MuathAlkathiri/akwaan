@@ -21,6 +21,7 @@ import type { MatchActor } from "../types";
 export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
   "marhala",
   "moving-xo",
+  "qassa-athar",
   "top-5",
   "bomb",
   "combo",

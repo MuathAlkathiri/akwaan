@@ -1,0 +1,980 @@
+[
+  {
+    "id": "emperor-penguin",
+    "nameAr": "البطريق الإمبراطور",
+    "sourceUrl": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "checks": {
+      "weightKg": {
+        "stored": 35,
+        "status": "confirmed",
+        "computed": 35,
+        "quote": "Range mass 25 to 45 kg",
+        "note": "no Average mass; midpoint 35"
+      },
+      "lengthCm": {
+        "stored": 117,
+        "status": "rule-question",
+        "computed": 117,
+        "quote": "Range length 101 to 132 cm; prose: \"standing 101 to 132 cm tall\"",
+        "note": "Midpoint 116.5 -> 117, but ADW describes the figure as standing height, not body length (D-139: height-only animals are excluded)"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "polar",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (penguin 2)"
+      }
+    }
+  },
+  {
+    "id": "adelie-penguin",
+    "nameAr": "بطريق أديلي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "checks": {
+      "weightKg": {
+        "stored": 4.3,
+        "status": "confirmed",
+        "computed": 4.3,
+        "quote": "Range mass 3.62 to 4.99 kg",
+        "note": "midpoint 4.305 -> 4.3"
+      },
+      "lengthCm": {
+        "stored": 70,
+        "status": "rule-question",
+        "computed": 70,
+        "quote": "Average length 69.85 cm; prose: \"just above 60.96 cm tall\"",
+        "note": "Field is labelled Average length (69.85 -> 70) but prose describes height of 60.96 cm; the two disagree"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "polar",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (penguin 2)"
+      }
+    }
+  },
+  {
+    "id": "fennec-fox",
+    "nameAr": "الفنك",
+    "sourceUrl": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+    "checks": {
+      "weightKg": {
+        "stored": 1.5,
+        "status": "confirmed",
+        "computed": 1.5,
+        "quote": "Average mass 1.5 kg (Range mass 0.8 to 1.5 kg)",
+        "note": "Average equals top of range; midpoint would be 1.15"
+      },
+      "lengthCm": {
+        "stored": 30,
+        "status": "rule-question",
+        "computed": 30,
+        "quote": "Average length 30 cm; Range length 30 to 40 cm; prose \"30 to 40 cm body length\"",
+        "note": "Average equals bottom of range; midpoint 35 would be the alternative reading"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "omnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: omnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "sand-cat",
+    "nameAr": "قط الرمل",
+    "sourceUrl": "https://animaldiversity.org/accounts/Felis_margarita/",
+    "checks": {
+      "weightKg": {
+        "stored": 2.4,
+        "status": "confirmed",
+        "computed": 2.4,
+        "quote": "Range mass 1.4 to 3.4 kg",
+        "note": "midpoint 2.4"
+      },
+      "lengthCm": {
+        "stored": 51,
+        "status": "confirmed",
+        "computed": 51,
+        "quote": "Range length 450 to 570 mm",
+        "note": "midpoint 510 mm = 51"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "ruppells-fox",
+    "nameAr": "ثعلب الرمل",
+    "sourceUrl": "https://animaldiversity.org/accounts/Vulpes_rueppellii/",
+    "checks": {
+      "weightKg": {
+        "stored": 2.4,
+        "status": "confirmed",
+        "computed": 2.4,
+        "quote": "Range mass 1.2 to 3.6 kg",
+        "note": "midpoint 2.4"
+      },
+      "lengthCm": {
+        "stored": 46,
+        "status": "confirmed",
+        "computed": 46,
+        "quote": "Range length 40 to 52 cm",
+        "note": "midpoint 46; prose \"body length of 40 to 52 cm\""
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "omnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: omnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "desert-hedgehog",
+    "nameAr": "القنفذ الصحراوي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Paraechinus_aethiopicus/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.55,
+        "status": "confirmed",
+        "computed": 0.55,
+        "quote": "Range mass 400 to 700 g",
+        "note": "midpoint 550 g = 0.55 kg"
+      },
+      "lengthCm": {
+        "stored": 19,
+        "status": "confirmed",
+        "computed": 19,
+        "quote": "Range length 140 to 230 mm",
+        "note": "midpoint 185 mm = 18.5 cm; exact tie, 19 is half-up (18 under banker rounding)"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "desert-jerboa",
+    "nameAr": "الجربوع",
+    "sourceUrl": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.06,
+        "status": "mismatch",
+        "computed": 0.055,
+        "quote": "Average mass 55 g (Range mass 43 to 73 g)",
+        "note": "0.055 kg at two significant figures is 0.055; stored 0.06 rounds to one significant figure"
+      },
+      "lengthCm": {
+        "stored": 10,
+        "status": "confirmed",
+        "computed": 10,
+        "quote": "Average length 100 mm (Range length 95 to 110 mm)",
+        "note": "body only; tail 128 to 250 mm excluded"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: herbivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4); jerboa hops on two hind legs but has four limbs"
+      }
+    }
+  },
+  {
+    "id": "addax",
+    "nameAr": "الأداكس",
+    "sourceUrl": "https://animaldiversity.org/accounts/Addax_nasomaculatus/",
+    "checks": {
+      "weightKg": {
+        "stored": 93,
+        "status": "confirmed",
+        "computed": 93,
+        "quote": "Range mass 60 to 125 kg",
+        "note": "midpoint 92.5 exact tie, 93 is half-up"
+      },
+      "lengthCm": {
+        "stored": 160,
+        "status": "confirmed",
+        "computed": 160,
+        "quote": "Range length 150 to 170 cm",
+        "note": "prose: \"head-body length is 150-170 cm\""
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: herbivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "goitered-gazelle",
+    "nameAr": "غزال الريم",
+    "sourceUrl": "https://animaldiversity.org/accounts/Gazella_subgutturosa/",
+    "checks": {
+      "weightKg": {
+        "stored": 30,
+        "status": "confirmed",
+        "computed": 30,
+        "quote": "Range mass 17.5 to 43 kg",
+        "note": "midpoint 30.25 -> 30; prose: males 20 to 43 kg, females 18 to 33 kg"
+      },
+      "lengthCm": {
+        "stored": 110,
+        "status": "confirmed",
+        "computed": 110,
+        "quote": "Range length 940 to 1260 mm",
+        "note": "midpoint 1100 mm = 110"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: herbivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "asian-wild-ass",
+    "nameAr": "الحمار الوحشي الآسيوي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Equus_hemionus/",
+    "checks": {
+      "weightKg": {
+        "stored": 230,
+        "status": "confirmed",
+        "computed": 230,
+        "quote": "Range mass 200 to 260 kg",
+        "note": "midpoint 230"
+      },
+      "lengthCm": {
+        "stored": 221,
+        "status": "confirmed",
+        "computed": 221,
+        "quote": "Range length 1.98 to 2.44 m",
+        "note": "midpoint 2.21 m = 221"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: herbivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "fat-sand-rat",
+    "nameAr": "جرذ الرمل السمين",
+    "sourceUrl": "https://animaldiversity.org/accounts/Psammomys_obesus/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.17,
+        "status": "confirmed",
+        "computed": 0.17,
+        "quote": "Range mass 125 to 208 g",
+        "note": "midpoint 166.5 g = 0.1665 kg -> 0.17"
+      },
+      "lengthCm": {
+        "stored": 16,
+        "status": "confirmed",
+        "computed": 16,
+        "quote": "Range length 130 to 185 mm",
+        "note": "midpoint 157.5 mm = 15.75 cm -> 16; head+body, tail excluded"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: herbivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "american-alligator",
+    "nameAr": "التمساح الأمريكي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Alligator_mississippiensis/",
+    "checks": {
+      "weightKg": {
+        "stored": 150,
+        "status": "confirmed",
+        "computed": 150,
+        "quote": "Average mass 150 kg (Range mass 91 to 360 kg)"
+      },
+      "lengthCm": {
+        "stored": 350,
+        "status": "confirmed",
+        "computed": 350,
+        "quote": "Average length 350 cm (Range length 257 to 437 cm)"
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "freshwater",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "morelets-crocodile",
+    "nameAr": "تمساح موريليت",
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocodylus_moreletii/",
+    "checks": {
+      "weightKg": {
+        "stored": 51,
+        "status": "confirmed",
+        "computed": 51,
+        "quote": "Average mass 51 kg (Range mass 38.5 to 58.1 kg)"
+      },
+      "lengthCm": {
+        "stored": 300,
+        "status": "confirmed",
+        "computed": 300,
+        "quote": "Average length 3.0 m (Range length 2.2 to 4.7 m)"
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "freshwater",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "spectacled-caiman",
+    "nameAr": "الكايمان",
+    "sourceUrl": "https://animaldiversity.org/accounts/Caiman_crocodilus/",
+    "checks": {
+      "weightKg": {
+        "stored": 40,
+        "status": "confirmed",
+        "computed": 40,
+        "quote": "Average mass 40 kg (Range mass 7 to 58 kg)"
+      },
+      "lengthCm": {
+        "stored": 200,
+        "status": "confirmed",
+        "computed": 200,
+        "quote": "Average length 2 m (Range length 1.5 to 3 m)"
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "freshwater",
+        "status": "confirmed",
+        "quote": "Habitat Regions tropical, terrestrial, saltwater or marine, freshwater; Aquatic Biomes lakes and ponds, rivers and streams, coastal",
+        "note": "Several habitats listed; freshwater is a reasonable primary pick"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "gaboon-viper",
+    "nameAr": "أفعى الغابون",
+    "sourceUrl": "https://animaldiversity.org/accounts/Bitis_gabonica/",
+    "checks": {
+      "weightKg": {
+        "stored": 8.5,
+        "status": "confirmed",
+        "computed": 8.5,
+        "quote": "Range mass 7 to 10 kg",
+        "note": "no Average mass; midpoint 8.5; prose \"weigh up 10 kg\""
+      },
+      "lengthCm": {
+        "stored": 120,
+        "status": "confirmed",
+        "computed": 120,
+        "quote": "Average length 1.2 m (Range length 2.2 (high) m)"
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (snake 0)"
+      }
+    }
+  },
+  {
+    "id": "sidewinder",
+    "nameAr": "الأفعى المجلجلة الجانبية",
+    "sourceUrl": "https://animaldiversity.org/accounts/Crotalus_cerastes/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.25,
+        "status": "confirmed",
+        "computed": 0.25,
+        "quote": "Average mass 250 g (Range mass 93.8 to 304 g)",
+        "note": "0.25 kg"
+      },
+      "lengthCm": {
+        "stored": 50,
+        "status": "confirmed",
+        "computed": 50,
+        "quote": "Average length 50 cm (Range length 44.6 to 61.5 cm)",
+        "note": "prose: \"snout-vent length averaging 50 cm\", so this is not total length"
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (snake 0)"
+      }
+    }
+  },
+  {
+    "id": "brown-tree-snake",
+    "nameAr": "الثعبان الشجري البني",
+    "sourceUrl": "https://animaldiversity.org/accounts/Boiga_irregularis/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.52,
+        "status": "confirmed",
+        "computed": 0.52,
+        "quote": "Average mass 523 g (Range mass 60 to 2300 g)",
+        "note": "0.523 kg -> 0.52"
+      },
+      "lengthCm": {
+        "stored": 170,
+        "status": "confirmed",
+        "computed": 170,
+        "quote": "Average length 1.7 m (Range length 1.03 to 2.91 m)",
+        "note": "prose says \"2 to 2.5 m long\"; the field value was used"
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (snake 0)"
+      }
+    }
+  },
+  {
+    "id": "cane-toad",
+    "nameAr": "ضفدع القصب",
+    "sourceUrl": "https://animaldiversity.org/accounts/Rhinella_marina/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.11,
+        "status": "confirmed",
+        "computed": 0.11,
+        "quote": "Average mass 106.25 g AnAge (no Range mass row)",
+        "note": "0.10625 kg -> 0.11"
+      },
+      "lengthCm": {
+        "stored": 19,
+        "status": "rule-question",
+        "computed": 19,
+        "quote": "Range length 150 to 238 mm; prose: \"maximum length of 238 millimeters, although generally is approximately 150 to 175 millimeters\"",
+        "note": "No Average length row. Range midpoint 194 mm -> 19 (stored) overstates the typical adult; typical 150-175 would give about 16. Rule applied literally gives 19."
+      },
+      "class": {
+        "stored": "amphibian",
+        "status": "confirmed",
+        "quote": "Class Amphibia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "deathstalker-scorpion",
+    "nameAr": "العقرب الأصفر",
+    "sourceUrl": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.0018,
+        "status": "confirmed",
+        "computed": 0.0018,
+        "quote": "Range mass 1 to 2.5 g",
+        "note": "midpoint 1.75 g = 0.00175 kg; half-up to 2 s.f. = 0.0018 (floating point could give 0.0017)"
+      },
+      "lengthCm": {
+        "stored": 9.5,
+        "status": "confirmed",
+        "computed": 9.5,
+        "quote": "Range length 80 to 110 mm",
+        "note": "midpoint 95 mm = 9.5 cm"
+      },
+      "class": {
+        "stored": "arachnid",
+        "status": "confirmed",
+        "quote": "Class Arachnida (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 8,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (scorpion 8)"
+      }
+    }
+  },
+  {
+    "id": "desert-hairy-scorpion",
+    "nameAr": "العقرب الصحراوي الشعري",
+    "sourceUrl": "https://animaldiversity.org/accounts/Hadrurus_arizonensis/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.005,
+        "status": "confirmed",
+        "computed": 0.005,
+        "quote": "Average mass 5 g (Range mass 4 to 7 g)",
+        "note": "0.0050 kg"
+      },
+      "lengthCm": {
+        "stored": 15,
+        "status": "confirmed",
+        "computed": 15,
+        "quote": "Average length 15 cm (Range length 10 to 18 cm)"
+      },
+      "class": {
+        "stored": "arachnid",
+        "status": "unreachable",
+        "note": "ADW page for Hadrurus arizonensis has no Class row and no Arachnida text; \"arachnid\" is not tied to quoted source text"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 8,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (scorpion 8)"
+      }
+    }
+  },
+  {
+    "id": "platypus",
+    "nameAr": "البلاتيبوس",
+    "sourceUrl": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+    "checks": {
+      "weightKg": {
+        "stored": 1.5,
+        "status": "confirmed",
+        "computed": 1.5,
+        "quote": "Average mass 1.52 kg (Range mass 0.8 to 2.5 kg)",
+        "note": "1.52 -> 1.5"
+      },
+      "lengthCm": {
+        "stored": 47,
+        "status": "confirmed",
+        "computed": 47,
+        "quote": "Average length 465 mm (Range length 390 to 600 mm)",
+        "note": "46.5 cm exact tie, 47 half-up"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "freshwater",
+        "status": "rule-question",
+        "quote": "Habitat Regions temperate, tropical, terrestrial, freshwater; Terrestrial Biomes mountains; Aquatic Biomes lakes and ponds, rivers and streams",
+        "note": "Terrestrial biome listed is mountains, aquatic biomes are freshwater; freshwater is a reading, not the page's single named habitat"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "sunda-slow-loris",
+    "nameAr": "اللوريس البطيء",
+    "sourceUrl": "https://animaldiversity.org/accounts/Nycticebus_coucang/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.64,
+        "status": "confirmed",
+        "computed": 0.64,
+        "quote": "Range mass 599 to 685 g",
+        "note": "midpoint 642 g = 0.642 kg -> 0.64"
+      },
+      "lengthCm": {
+        "stored": 33,
+        "status": "confirmed",
+        "computed": 33,
+        "quote": "Range length 27 to 38 cm",
+        "note": "midpoint 32.5 exact tie, 33 half-up"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "omnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore, insectivore, herbivore, frugivore, nectarivore, omnivore"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  },
+  {
+    "id": "banded-sea-krait",
+    "nameAr": "الأفعى البحرية المخططة",
+    "sourceUrl": "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+    "checks": {
+      "weightKg": {
+        "stored": 1.2,
+        "status": "rule-question",
+        "computed": 1.2,
+        "quote": "Average mass 600 to 1800 g; prose: females 1800 g avg, 150 cm; males 600 g avg, 75 to 100 cm",
+        "note": "The Average mass field itself holds a range, and the two numbers are the male and female averages. Midpoint 1.2 kg is a rule choice; sexes differ threefold."
+      },
+      "lengthCm": {
+        "stored": 125,
+        "status": "confirmed",
+        "computed": 125,
+        "quote": "Average length 125 cm (Range length 75 to 360 cm)",
+        "note": "prose gives female 150 cm and male 75 to 100 cm, so the 125 cm average is itself loose"
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (snake 0)"
+      }
+    }
+  },
+  {
+    "id": "lion",
+    "nameAr": "الأسد",
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_leo/",
+    "checks": {
+      "weightKg": {
+        "stored": 199,
+        "status": "confirmed",
+        "computed": 199,
+        "quote": "Range mass 126 to 272 kg",
+        "note": "midpoint 199; prose: males typically 189 kg, females 126 kg"
+      },
+      "lengthCm": {
+        "stored": 285,
+        "status": "confirmed",
+        "computed": 285,
+        "quote": "Range length 2.4 to 3.3 m",
+        "note": "midpoint 2.85 m = 285; tail excluded (separate 0.6 to 1.0 m)"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia (ADW classification row)"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet row: carnivore (ADW)"
+      },
+      "habitat": {
+        "stored": "savanna",
+        "status": "confirmed",
+        "quote": "see ADW Habitat Regions / Terrestrial or Aquatic Biomes rows"
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "note": "Not stated on the ADW page; follows D-139 / anatomy (quadruped 4)"
+      }
+    }
+  }
+]

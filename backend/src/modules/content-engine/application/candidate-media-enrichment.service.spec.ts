@@ -190,6 +190,74 @@ describe('CandidateMediaEnrichmentService', () => {
     });
   });
 
+  /**
+   * Animals/wild round 2: «Giraffe standing, whole body in frame» found only
+   * scanned books on Commons. Its plain head is asked after it, then the
+   * catalog's search phrase; a plain name, as above, adds nothing.
+   */
+  it('also asks for the plain head of a descriptive subject, and the catalog phrase last', async () => {
+    const { service, discover } = build({});
+    await service.enrich(
+      input({
+        authoring: {
+          ...authoring,
+          mediaIntent: {
+            ...authoring.mediaIntent,
+            subject: 'Plains zebra stripes close-up, filling the frame',
+            subjectAr: 'خطوط الحمار الوحشي',
+            kind: 'other',
+            searchPhrases: ['Plains zebra close-up'],
+          },
+        },
+      }),
+    );
+    expect(discover).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: 'Plains zebra stripes close-up, filling the frame',
+        alternatives: [
+          'Plains zebra stripes close-up',
+          'خطوط الحمار الوحشي',
+          'Plains zebra close-up',
+        ],
+      }),
+    );
+  });
+
+  it('tells the vision check what the catalog asks of the picture', async () => {
+    const { service, check } = build({ looks: {} });
+    const looked = {
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'وش هذا الحيوان؟',
+        acceptedAnswers: ['الحمار الوحشي'],
+      },
+    };
+    await service.enrich(
+      input({
+        ...looked,
+        authoring: {
+          ...authoring,
+          mediaIntent: {
+            ...authoring.mediaIntent,
+            photographOnly: true,
+            partFillsFrame: true,
+          },
+        },
+      }),
+    );
+    expect(check.mock.calls[0][0]).toMatchObject({
+      subject: { photographOnly: true, partFillsFrame: true },
+    });
+    const plain = build({ looks: {} });
+    await plain.service.enrich(input(looked));
+    const subject = (
+      plain.check.mock.calls[0][0] as unknown as { subject?: object }
+    ).subject;
+    expect(subject ?? {}).not.toHaveProperty('photographOnly');
+    expect(subject ?? {}).not.toHaveProperty('partFillsFrame');
+  });
+
   it('attaches the first image found and keeps the rest as suggestions', async () => {
     const { service, ingestRemote } = build({});
     const outcome = await service.enrich(input());
@@ -755,6 +823,127 @@ describe('CandidateMediaEnrichmentService', () => {
         expect.not.objectContaining({ tier: 'fallback' }),
       );
       expect(check.mock.calls[0][0]).not.toHaveProperty('inGameSubject');
+    });
+  });
+
+  describe('a picture named after the subject that shows something else', () => {
+    const checked = () =>
+      input({
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'من هذا المدرب؟',
+          acceptedAnswers: ['أرسين فينغر'],
+        },
+      });
+
+    it('asks whether the picture shows the subject, outside a game Scope', async () => {
+      const { service, check } = build({ looks: {} });
+      await service.enrich(checked());
+      expect(check.mock.calls[0][0]).toMatchObject({
+        subject: { name: 'Arsène Wenger', nameAr: 'أرسين فينغر' },
+      });
+    });
+
+    it('skips it and attaches the next one that shows the subject', async () => {
+      const { service, ingestRemote } = build({
+        found: [media('a'), media('b')],
+        looks: { a: 'off-subject' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+        media('b').downloadUrl,
+      ]);
+      expect(outcome.resolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      // A picture of something else is not a choice worth showing.
+      expect(slot.suggestions ?? []).toEqual([]);
+    });
+
+    it('attaches nothing when every picture shows something else', async () => {
+      const { service, ingestRemote } = build({
+        found: [media('a'), media('b')],
+        looks: { a: 'off-subject', b: 'off-subject' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote).not.toHaveBeenCalled();
+      expect(outcome.unresolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH');
+    });
+
+    it("does not put the question to the owner's pinned picture", async () => {
+      const { service, check } = build({ looks: {} });
+      await service.enrich(
+        input({
+          authoring: {
+            ...authoring,
+            mediaIntent: {
+              ...authoring.mediaIntent,
+              pinned: {
+                url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg',
+                pageUrl: 'https://commons.wikimedia.org/wiki/File:pinned.jpg',
+                licence: 'CC BY-SA 4.0',
+              },
+            },
+          },
+          check: {
+            jobId: 'job-1',
+            candidateId: 'cand-1',
+            question: 'وش مكوّنات هذا الطبق؟',
+            acceptedAnswers: [],
+          },
+        }),
+      );
+      expect(check).toHaveBeenCalledTimes(1);
+      expect(check.mock.calls[0][0]).not.toHaveProperty('subject');
+    });
+  });
+
+  describe('a picture pinned to the record', () => {
+    const PIN = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg';
+    const pinnedInput = () =>
+      input({
+        authoring: {
+          ...authoring,
+          mediaIntent: {
+            ...authoring.mediaIntent,
+            pinned: {
+              url: PIN,
+              pageUrl: 'https://commons.wikimedia.org/wiki/File:pinned.jpg',
+              licence: 'CC BY-SA 4.0',
+              author: 'Someone',
+            },
+          },
+        },
+      });
+
+    it('fetches the pinned file and searches for nothing', async () => {
+      const { service, discover, ingestRemote } = build({});
+      const outcome = await service.enrich(pinnedInput());
+      expect(discover).not.toHaveBeenCalled();
+      expect(ingestRemote).toHaveBeenCalledTimes(1);
+      expect(ingestRemote.mock.calls[0][0]).toMatchObject({
+        url: PIN,
+        provenance: { provider: 'owner-pinned' },
+      });
+      expect(
+        (ingestRemote.mock.calls[0][0] as unknown as {
+          provenance: { licenceNote: string };
+        }).provenance.licenceNote,
+      ).toContain('CC BY-SA 4.0');
+      expect(outcome.resolved).toEqual(['item-image']);
+    });
+
+    it('waits with the reason when the pinned file cannot be fetched, without searching', async () => {
+      const { service, discover } = build({
+        ingest: () => failed('HTTP_STATUS_404'),
+      });
+      const outcome = await service.enrich(pinnedInput());
+      expect(discover).not.toHaveBeenCalled();
+      expect(outcome.unresolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_RETRIEVAL_FAILED:HTTP_STATUS_404');
     });
   });
 

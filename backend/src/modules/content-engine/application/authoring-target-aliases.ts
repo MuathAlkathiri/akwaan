@@ -26,6 +26,14 @@ export const CANONICAL_WORLD_ALIASES: Record<string, readonly string[]> = {
     'world-1787503939420',
     'عالم المعلومات',
   ],
+  // Music's runtime World carries its canonical slug (roadmap §25.6).
+  music: ['music', 'الأغاني', 'عالم الأغاني', 'عالم الاغاني', 'اغاني'],
+  // Food (owner, 2026-12-10). No runtime World exists yet; it is expected to be
+  // created with the canonical slug, so the key and the Arabic name suffice.
+  food: ['food', 'الأكل', 'الاكل', 'عالم الأكل', 'عالم الاكل'],
+  // Animals (owner, 2026-12-11). No runtime World exists yet; it is expected
+  // to be created with the canonical slug, like Food.
+  animals: ['animals', 'الحيوانات', 'عالم الحيوانات'],
 };
 
 export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
@@ -64,12 +72,46 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   'korean-cars': ['korean-cars', 'scope-1794604104363', 'سيارات كورية'],
   'sports-cars': ['sports-cars', 'scope-1788035732770', 'سيارات رياضية'],
   'chinese-cars': ['chinese-cars', 'scope-1794604119861', 'سيارات صينية'],
+  // Music — the four Scopes reconciled in Production 2026-09-03 (roadmap
+  // §25.1, §25.6) keep their canonical slugs. egyptian-music supersedes the
+  // retired pan-Arab arabic-music Scope.
+  'saudi-music': ['saudi-music', 'أغاني سعودية', 'اغاني سعودية'],
+  'gulf-music': ['gulf-music', 'أغاني خليجية', 'اغاني خليجية'],
+  'egyptian-music': ['egyptian-music', 'أغاني مصرية', 'اغاني مصرية'],
+  'international-music': [
+    'international-music',
+    'أغاني أجنبية',
+    'اغاني اجنبية',
+  ],
+  'levantine-music': ['levantine-music', 'أغاني شامية', 'اغاني شامية'],
+  'iraqi-music': ['iraqi-music', 'أغاني عراقية', 'اغاني عراقية'],
+  sheilat: ['sheilat', 'شيلات', 'الشيلات'],
+  'maghreb-music': ['maghreb-music', 'أغاني مغاربية', 'اغاني مغاربية'],
+  'zaman-al-tayyibin': ['zaman-al-tayyibin', 'زمن الطيبين', 'زمن الطيّبين'],
+  // Spacetoon — Arabic cartoon themes, Gate 1 (owner, 2026-12-11). No runtime
+  // Scope exists yet; it is expected to be created with the canonical slug.
+  spacetoon: ['spacetoon', 'سبيستون', 'سبيس تون'],
+  // Food — six Scopes for the beta (owner, 2026-12-10). PROVISIONAL keys and
+  // names until the Families role lands docs/content/scopes/food/ANGLES.md;
+  // food-world-registration.spec.ts fails if this block and the authoring
+  // manifest drift apart. No runtime Scope exists yet.
+  'saudi-gulf-dishes': ['saudi-gulf-dishes', 'أكلات سعودية وخليجية'],
+  'restaurants-fast-food': ['restaurants-fast-food', 'مطاعم ووجبات سريعة'],
+  'world-dishes': ['world-dishes', 'أكلات عالمية'],
+  'sweets-coffee': ['sweets-coffee', 'حلويات وقهوة'],
+  'arab-cuisine': ['arab-cuisine', 'مطبخ عربي'],
+  'snacks-baqala': ['snacks-baqala', 'سناكات البقالة'],
   'wordplay-letters': [
     'wordplay-letters',
     'تلاعب بالكلمات',
     'حروف وكلمات',
     'لعب بالحروف',
   ],
+  // Animals — wild, «حيوانات البر», the one Scope past Gate 1. It replaced
+  // savanna (owner, 2026-12-11); the runtime Scope is renamed after merge.
+  // animals-world-registration.spec.ts fails if this block and the authoring
+  // manifest drift apart.
+  wild: ['wild', 'حيوانات البر', 'البر'],
 };
 
 export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<

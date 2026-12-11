@@ -11,6 +11,7 @@ import {
   REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { SongLengthQuestionService } from './song-length-question.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
@@ -27,7 +28,10 @@ import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.se
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
-import { ODD_PIECE_SLUG } from '../../world-content/domain/world-content.constants';
+import {
+  ODD_PIECE_SLUG,
+  FIRST_NOTE_SLUG,
+} from '../../world-content/domain/world-content.constants';
 import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 import { MediaLibraryService } from './media-library.service';
@@ -52,6 +56,7 @@ import {
 } from './deterministic-screen.service';
 import { EngineBudgetService } from './engine-budget.service';
 import { FactVerificationService } from './fact-verification.service';
+import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
   APPROVED_PLAN_CHECKPOINT_STAGE,
   GenerationJobService,
@@ -78,6 +83,10 @@ import {
 } from '../domain/search-request-budget';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import {
+  splitPictureIdentityClaims,
+  withPictureSettledClaims,
+} from '../domain/picture-identity-claims';
 
 /** The candidate statuses the review queue lists, and so must be planned. */
 const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
@@ -122,7 +131,19 @@ export class ContentEngineOrchestratorService {
     private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
     @Optional()
     private readonly mediaLibrary?: MediaLibraryService,
+    @Optional()
+    private readonly songLengths?: SongLengthQuestionService,
+    @Optional()
+    private readonly dishes?: LaTahriqhaDishService,
   ) {}
+
+  /** The dish records a composed لا تحرقها item is checked against. */
+  private dishRecords(): LaTahriqhaDishService {
+    return (this.dishRecordsFallback ??=
+      this.dishes ?? new LaTahriqhaDishService(this.config));
+  }
+
+  private dishRecordsFallback?: LaTahriqhaDishService;
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
     const leased = await this.jobs.lease({ owner });
@@ -409,6 +430,16 @@ export class ContentEngineOrchestratorService {
               })
               .filter(Boolean);
             existingEntityIds = (session?.historicalRecords ?? [])
+              // A song turned down with no clip attached was rejected for
+              // its missing audio, not for itself: it may be asked again
+              // (owner, 2026-12-11; five of nineteen pins were lost so).
+              .filter(
+                (record) =>
+                  !(
+                    record.rejectedWithoutMedia &&
+                    job.mechanicKey === FIRST_NOTE_SLUG
+                  ),
+              )
               .map(
                 (record) =>
                   (record.draft as { metadata?: { entityId?: unknown } })
@@ -700,13 +731,25 @@ export class ContentEngineOrchestratorService {
         // An answer taken from a dataset record is checked against that record,
         // not searched for again: its two sources are the evidence. So is an
         // FC card question, against the stored card it shows.
+        // A لا تحرقها dish is checked card by card against the verified
+        // record it was drawn from (`la-tahriqha-dishes.ts`).
+        // "The animal pictured is X" is the picture's to settle, not the
+        // web's: for a match question on a retrieved picture such a claim is
+        // recorded as settled by the vision check and never searched for.
+        const claims = splitPictureIdentityClaims(row);
         const result =
           this.sourcedNumbers?.verify(row) ??
+          (await this.songLengths?.verify(row)) ??
           (await this.fcCards?.verify(row)) ??
-          (await this.facts.verify(row.factualClaims ?? [], {
-            jobId: job.jobId,
-            candidateId: row.candidateId ?? String(row._id),
-          }));
+          this.dishRecords().verify(row) ??
+          withPictureSettledClaims(
+            await this.facts.verify(claims.web, {
+              jobId: job.jobId,
+              candidateId: row.candidateId ?? String(row._id),
+            }),
+            claims.settled,
+            claims.web.length,
+          );
         await this.updateCandidate(job, String(row._id), {
           factVerification: result,
           ...(result.state === 'CONTRADICTED'

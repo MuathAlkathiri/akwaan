@@ -403,7 +403,7 @@ function StandingsStrip({
             data-testid={`marhala-standing-${team.id}`}
             data-standing-active={active ? "true" : "false"}
             className={cn(
-              "flex items-center justify-between gap-2.5 rounded-[14px] border-2 bg-white px-3.5 py-3",
+              "flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 rounded-[14px] border-2 bg-white px-3.5 py-3",
               NAVY_BORDER,
             )}
           >

@@ -164,6 +164,61 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(submit).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['paused', { pausedFamilyKeys: ['place-and-map', 'zombies-lab'] }],
+    ['full', { fullFamilyKeys: ['weapon-from-image'] }],
+  ])(
+    'says in Arabic before submit that every fitting family is %s, without pricing a fallback plan',
+    async (_kind, details) => {
+      jest.restoreAllMocks();
+      const { service } = build('read-your-opponent');
+      (service as any).historicalScreen = {
+        createSession: () => ({}),
+        loadHistoricalScope: jest
+          .fn()
+          .mockResolvedValue({ status: 'COMPLETE' }),
+      };
+      const fallback = jest.fn();
+      (service as any).planner = {
+        planWithResolvedContext: jest.fn(async () => {
+          throw new CreativePlannerError(
+            'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
+            'Every canonical family ... is paused (raw english)',
+            { ...details, mechanicKey: 'read-your-opponent', scopeKey: 's' },
+          );
+        }),
+        plan: fallback,
+      };
+      const submit = jest.fn();
+      (service as any).jobs = { submit };
+
+      const pre = await service.preflight(request('read-your-opponent'));
+      expect(pre).toMatchObject({
+        submissionReady: false,
+        blockedCode:
+          'pausedFamilyKeys' in details
+            ? 'ALL_FAMILIES_PAUSED'
+            : 'ALL_FAMILIES_FULL',
+      });
+      expect(pre.blockedReason).toMatch(/[؀-ۿ]/);
+      expect(pre.blockedReason).not.toContain('Every canonical family');
+      const keys = Object.values(details)[0] as string[];
+      for (const key of keys) expect(pre.blockedReason).toContain(key);
+      await expect(
+        service.submit(request('read-your-opponent')),
+      ).rejects.toMatchObject({
+        response: {
+          code:
+            'pausedFamilyKeys' in details
+              ? 'ALL_FAMILIES_PAUSED'
+              : 'ALL_FAMILIES_FULL',
+        },
+      });
+      expect(fallback).not.toHaveBeenCalled();
+      expect(submit).not.toHaveBeenCalled();
+    },
+  );
+
   it('refuses a batch while the Brave balance is known to be spent', async () => {
     jest.restoreAllMocks();
     braveGateFor('spent-key').markCreditsExhausted();
@@ -239,7 +294,8 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
   // mechanic needed an answer mode even though the model never authors one.
   // A mechanic with no authored answer mode at all takes its place. القطعة
   // الدخيلة held it until 2026-12-07, when the engine learned to author it;
-  // اكشفني has no authored answer mode yet.
+  // اكشفني has no authored answer mode yet. لا تحرقها held it from its
+  // registration until 2026-12-10, when the engine learned to compose it.
   it.each(['ekshifni'])(
     'keeps %s authoring-resolvable but blocks generation capability',
     async (mechanicKey) => {
@@ -272,6 +328,21 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     const { service } = build(TOP5_SLUG);
 
     const result = await service.preflight(request(TOP5_SLUG));
+
+    expect(result.resolvable).toBe(true);
+    expect(result.generatorSupported).toBe(true);
+    expect(result.diagnostic?.code).not.toBe('MECHANIC_NOT_GENERATABLE');
+  });
+
+  /**
+   * لا تحرقها became generatable on 2026-12-10 the way توب ٥ did: composed
+   * from a verified dish record, never written by a model. Whether a Scope
+   * can fill a batch is then its records' business, not the mechanic's.
+   */
+  it('authors لا تحرقها, because the engine composes it from dish records', async () => {
+    const { service } = build('la-tahriqha');
+
+    const result = await service.preflight(request('la-tahriqha'));
 
     expect(result.resolvable).toBe(true);
     expect(result.generatorSupported).toBe(true);

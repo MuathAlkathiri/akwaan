@@ -62,8 +62,10 @@ import {
   normalizeBatchIntentId,
   resolveMaxBatchSize,
   resolveOutputTokensPerCandidate,
+  resolveReasoningEffort,
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
+  generationMaxOutputTokens,
   validateTargetCount,
 } from '../domain/generation-specification';
 import {
@@ -140,6 +142,43 @@ export interface SubmitJobRequest extends PreflightRequest {
 }
 
 const BATCH_EXCEEDS_FAMILY_ROOM = 'BATCH_EXCEEDS_FAMILY_ROOM';
+const ALL_FAMILIES_PAUSED = 'ALL_FAMILIES_PAUSED';
+const ALL_FAMILIES_FULL = 'ALL_FAMILIES_FULL';
+
+/**
+ * Every family that fits the chosen mechanic is paused (a product decision) or
+ * full. Said before the owner submits, in plain Arabic, instead of letting a
+ * fallback plan be priced and the job stop later on a raw planner error.
+ */
+class AllFamiliesUnavailableError extends Error {
+  constructor(
+    readonly code: typeof ALL_FAMILIES_PAUSED | typeof ALL_FAMILIES_FULL,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'AllFamiliesUnavailableError';
+  }
+}
+
+function describeUnavailableFamilies(
+  details: Record<string, unknown> | undefined,
+  rich: 'pausedFamilies' | 'fullFamilies',
+  plain: 'pausedFamilyKeys' | 'fullFamilyKeys',
+): string {
+  const richList = details?.[rich];
+  if (Array.isArray(richList) && richList.length) {
+    return (
+      richList as Array<{ familyKey: string; name?: string; reason?: string }>
+    )
+      .map(
+        (f) =>
+          `${f.name ? `${f.name} (${f.familyKey})` : f.familyKey}${f.reason ? ` — ${f.reason}` : ''}`,
+      )
+      .join('؛ ');
+  }
+  const keys = details?.[plain];
+  return Array.isArray(keys) ? keys.join('، ') : '';
+}
 
 /** More questions were asked for than the Scope's families have answers left. */
 class BatchExceedsFamilyRoomError extends Error {
@@ -317,6 +356,33 @@ export class EngineJobAdminService {
           error.message,
           Number(error.details?.maxTargetCount ?? 0),
         );
+      }
+      // Every fitting family is paused or full: that is a product state, not a
+      // plan to price. The V1 fallback below would happily price it and the
+      // job would only stop later on a raw English planner error.
+      if (
+        !generationSpec.familyKeys?.length &&
+        error instanceof CreativePlannerError &&
+        error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
+      ) {
+        const paused = Array.isArray(error.details?.pausedFamilyKeys)
+          ? error.details.pausedFamilyKeys
+          : [];
+        const full = Array.isArray(error.details?.fullFamilyKeys)
+          ? error.details.fullFamilyKeys
+          : [];
+        if (full.length > 0 && paused.length === 0) {
+          throw new AllFamiliesUnavailableError(
+            ALL_FAMILIES_FULL,
+            `كل العوائل المناسبة لهذه الآلية في هذا السكوب ممتلئة، فما في مكان لأسئلة جديدة: ${describeUnavailableFamilies(error.details, 'fullFamilies', 'fullFamilyKeys')}. أضف قوالب أو عوائل قبل التوليد.`,
+          );
+        }
+        if (paused.length > 0) {
+          throw new AllFamiliesUnavailableError(
+            ALL_FAMILIES_PAUSED,
+            `كل العوائل المناسبة لهذه الآلية في هذا السكوب موقوفة بقرار منتج، فما يمكن توليد أسئلة لها الحين: ${describeUnavailableFamilies(error.details, 'pausedFamilies', 'pausedFamilyKeys')}. اختر آلية أو سكوب ثاني، أو افتح الإيقاف من قرار المنتج.`,
+          );
+        }
       }
       // A named family the Scope does not carry is a mistake worth naming.
       // Left to the fallback it becomes an empty plan or a 500, and the owner
@@ -573,7 +639,11 @@ export class EngineJobAdminService {
           callsExpected: 1,
           expected: {
             promptTokens: 1_000,
-            maxOutputTokens: countForEstimate * perCandidateTokens,
+            maxOutputTokens: generationMaxOutputTokens(
+              countForEstimate,
+              perCandidateTokens,
+              resolveReasoningEffort(this.config),
+            ),
           },
         });
         const judgeProbe = this.budget.estimate({
@@ -1679,6 +1749,28 @@ export class EngineJobAdminService {
           maxTargetCount: error.maxTargetCount,
         };
       }
+      if (error instanceof AllFamiliesUnavailableError) {
+        return {
+          resolvable: true,
+          submissionReady: false,
+          generationSpec,
+          contextHash,
+          ruleSetDigest,
+          pricingConfigured: true,
+          liveProviderEnabled,
+          engineEnabled,
+          providerConfigured: readiness.providerConfigured,
+          providerReady: readiness.providerReady,
+          onBoard: runtimeCheck.onBoard,
+          offBoardAuthoringAllowed: runtimeCheck.offBoardAuthoringAllowed,
+          boardSlotKeys: runtimeCheck.boardSlotKeys,
+          budget,
+          generatorSupported: true,
+          diagnostic: { code: error.code, message: error.message },
+          blockedCode: error.code,
+          blockedReason: error.message,
+        };
+      }
       if (error instanceof PricingUnavailableError) {
         // Not an error state for a preflight — it is the answer. No price, no
         // estimate, and the engine will refuse to reserve later for the same
@@ -1876,6 +1968,12 @@ export class EngineJobAdminService {
               code: BATCH_EXCEEDS_FAMILY_ROOM,
               message: error.message,
               maxTargetCount: error.maxTargetCount,
+            });
+          }
+          if (error instanceof AllFamiliesUnavailableError) {
+            throw new BadRequestException({
+              code: error.code,
+              message: error.message,
             });
           }
           throw error;

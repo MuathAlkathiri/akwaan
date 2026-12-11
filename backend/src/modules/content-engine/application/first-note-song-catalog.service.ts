@@ -1,0 +1,513 @@
+import { Logger } from '@nestjs/common';
+import {
+  FIRST_NOTE_FAME_TIERS,
+  FIRST_NOTE_TIER_LABELS,
+  FIRST_NOTE_TIER_MIN_YEAR,
+  firstNoteArtistsOf,
+  firstNoteTierOfVariant,
+  storeIdsOf,
+  type FirstNoteArtist,
+  type FirstNoteFameTier,
+} from '../domain/first-note-artists';
+import {
+  FIRST_NOTE_SONG_FAMES,
+  FIRST_NOTE_SONG_FAME_LABELS,
+  decadeLabelAr,
+  firstNoteSongFameOfVariant,
+  firstNoteSongsOf,
+  reservedSongOwner,
+  songTitleKey,
+  type FirstNotePinnedSong,
+  type FirstNoteSongFame,
+  type FirstNoteSongScope,
+} from '../domain/first-note-songs';
+import type {
+  ArtistSong,
+  ItunesSongPreviewDiscoveryProvider,
+} from '../infrastructure/itunes-song-preview.discovery';
+
+/** How a catalog song marks the item, so a later batch does not ask it again. */
+export const FIRST_NOTE_ENTITY_PREFIX = 'itunes:track:';
+
+export const firstNoteEntityId = (trackId: number): string =>
+  `${FIRST_NOTE_ENTITY_PREFIX}${trackId}`;
+
+export interface FirstNoteCatalogSong {
+  /** What the model names the song by: `S01`. */
+  id: string;
+  tier: FirstNoteFameTier;
+  artist: FirstNoteArtist;
+  track: ArtistSong;
+  /** A song a person pinned (song-level registry), with its fame. */
+  pinned?: FirstNotePinnedSong;
+}
+
+export interface FirstNoteSongCatalog {
+  songs: readonly FirstNoteCatalogSong[];
+}
+
+export interface FirstNoteSongCatalogOptions {
+  /** The pause between two store calls: the store refuses bursts (HTTP 429). */
+  spacingMs?: number;
+  cacheTtlMs?: number;
+  sleep?: (ms: number) => Promise<void>;
+  now?: () => number;
+  random?: () => number;
+}
+
+/** Songs offered per artist: the store ranks them, so the first are the known ones. */
+const SONGS_PER_ARTIST = 6;
+/** Pinned songs offered beyond what a fame's slots need, so the model can choose. */
+const PINNED_SPARE_PER_FAME = 4;
+/** Store calls one batch may make, cache misses only. */
+const MAX_LOOKUPS_PER_BATCH = 14;
+
+/**
+ * Builds the list a من أول نغمة batch picks its songs from: the store's own
+ * songs of the Scope's chosen artists, tier by tier, each with the exact
+ * preview its clip will be cut from.
+ */
+export class FirstNoteSongCatalogService {
+  private readonly logger = new Logger(FirstNoteSongCatalogService.name);
+  private readonly cache = new Map<
+    number,
+    { at: number; songs: ArtistSong[] }
+  >();
+  private readonly trackCache = new Map<
+    number,
+    { at: number; song: ArtistSong }
+  >();
+  private lastCallAt = 0;
+  private readonly spacingMs: number;
+  private readonly cacheTtlMs: number;
+  private readonly sleep: (ms: number) => Promise<void>;
+  private readonly now: () => number;
+  private readonly random: () => number;
+
+  constructor(
+    private readonly store: Pick<
+      ItunesSongPreviewDiscoveryProvider,
+      'listArtistSongs'
+    > &
+      Partial<
+        Pick<ItunesSongPreviewDiscoveryProvider, 'arabicNames' | 'lookupTracks'>
+      >,
+    options: FirstNoteSongCatalogOptions = {},
+  ) {
+    this.spacingMs = options.spacingMs ?? 3_200;
+    this.cacheTtlMs = options.cacheTtlMs ?? 6 * 60 * 60 * 1000;
+    this.sleep =
+      options.sleep ??
+      ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
+    this.now = options.now ?? (() => Date.now());
+    this.random = options.random ?? Math.random;
+  }
+
+  /** Whether the Scope has chosen artists, or pinned songs, at all. */
+  covers(scopeKey: string): boolean {
+    return (
+      firstNoteSongsOf(scopeKey) !== null ||
+      firstNoteArtistsOf(scopeKey) !== null
+    );
+  }
+
+  /**
+   * The catalog for one batch, or null when the Scope has no chosen artists
+   * or the store gave nothing. Best effort per artist: one that fails is
+   * skipped, and a refusal (429) stops further calls for this batch.
+   */
+  async build(input: {
+    scopeKey: string;
+    count: number;
+    variantKeys: readonly (string | undefined)[];
+    usedEntityIds?: readonly string[];
+  }): Promise<FirstNoteSongCatalog | null> {
+    const pinned = firstNoteSongsOf(input.scopeKey);
+    if (pinned) return this.buildFromPins(input, pinned);
+    const registry = firstNoteArtistsOf(input.scopeKey);
+    if (!registry) return null;
+    const used = new Set(input.usedEntityIds ?? []);
+    const needed = this.neededPerTier(input.count, input.variantKeys, registry);
+    const songs: FirstNoteCatalogSong[] = [];
+    const state = { lookups: 0, refused: false };
+    const tried = new Set<FirstNoteFameTier>();
+    let unmet = 0;
+    for (const tier of FIRST_NOTE_FAME_TIERS) {
+      const want = needed[tier] ?? 0;
+      if (!want || !registry[tier]?.length) continue;
+      tried.add(tier);
+      const added = await this.collectTier(
+        tier,
+        want,
+        registry,
+        input,
+        used,
+        songs,
+        state,
+      );
+      if (!added) unmet += want;
+    }
+    // A thin Scope: a tier whose artists gave nothing (no recent song, the
+    // store refused) hands its slots to the other recent tiers, once each,
+    // so the batch is not lost for one empty tier. Classic never takes them.
+    if (unmet) {
+      for (const tier of FIRST_NOTE_FAME_TIERS) {
+        if (tier === 'classic' || tried.has(tier) || !registry[tier]?.length)
+          continue;
+        tried.add(tier);
+        await this.collectTier(
+          tier,
+          unmet,
+          registry,
+          input,
+          used,
+          songs,
+          state,
+        );
+      }
+    }
+    return songs.length ? { songs } : null;
+  }
+
+  /**
+   * Adds up to `want + 2` artists' songs of one tier to the catalog; returns
+   * how many songs it added. Bounded by the tier's artists and the batch's
+   * store calls.
+   */
+  private async collectTier(
+    tier: FirstNoteFameTier,
+    want: number,
+    registry: NonNullable<ReturnType<typeof firstNoteArtistsOf>>,
+    input: { scopeKey: string },
+    used: ReadonlySet<string>,
+    songs: FirstNoteCatalogSong[],
+    state: { lookups: number; refused: boolean },
+  ): Promise<number> {
+    const artists = registry[tier] ?? [];
+    const floor = FIRST_NOTE_TIER_MIN_YEAR[tier];
+    const before = songs.length;
+    let artistsTaken = 0;
+    for (const artist of this.shuffle(artists)) {
+      if (artistsTaken >= want + 2) break;
+      let found = this.cached(artist.artistId);
+      if (!found) {
+        if (state.refused || state.lookups >= MAX_LOOKUPS_PER_BATCH) continue;
+        state.lookups += storeIdsOf(artist).length;
+        try {
+          found = await this.lookup(artist);
+        } catch (error) {
+          const message =
+            error instanceof Error ? error.message : String(error);
+          this.logger.warn(
+            `song catalog: ${artist.itunesName} unavailable (${message})`,
+          );
+          if (/\b429\b/.test(message)) state.refused = true;
+          continue;
+        }
+      }
+      const usable = found
+        .filter(
+          (track) =>
+            floor === null ||
+            (track.releaseYear !== undefined && track.releaseYear >= floor),
+        )
+        .filter((track) => !used.has(firstNoteEntityId(track.trackId)))
+        // A song another Scope pinned lives there only (زمن الطيبين).
+        .filter(
+          (track) =>
+            reservedSongOwner(
+              {
+                trackId: track.trackId,
+                artistId: track.artistId,
+                trackName: track.trackName,
+              },
+              input.scopeKey,
+            ) === null,
+        )
+        .slice(0, SONGS_PER_ARTIST);
+      if (!usable.length) continue;
+      artistsTaken += 1;
+      for (const track of usable) {
+        songs.push({
+          id: `S${String(songs.length + 1).padStart(2, '0')}`,
+          tier,
+          artist,
+          track,
+        });
+      }
+    }
+    return songs.length - before;
+  }
+
+  /**
+   * The catalog of a Scope that pins its songs: the pinned recordings only,
+   * fame by fame, read from the store by id in one call. A pin the store no
+   * longer carries is skipped and logged.
+   */
+  private async buildFromPins(
+    input: {
+      scopeKey: string;
+      count: number;
+      variantKeys: readonly (string | undefined)[];
+      usedEntityIds?: readonly string[];
+    },
+    scope: FirstNoteSongScope,
+  ): Promise<FirstNoteSongCatalog | null> {
+    const used = new Set(input.usedEntityIds ?? []);
+    const needed: Partial<Record<FirstNoteSongFame, number>> = {};
+    let untiered = 0;
+    for (let ordinal = 0; ordinal < input.count; ordinal += 1) {
+      const fame = firstNoteSongFameOfVariant(input.variantKeys[ordinal]);
+      if (fame) needed[fame] = (needed[fame] ?? 0) + 1;
+      else untiered += 1;
+    }
+    for (const fame of FIRST_NOTE_SONG_FAMES) {
+      needed[fame] = (needed[fame] ?? 0) + untiered;
+    }
+    const chosen: FirstNotePinnedSong[] = [];
+    for (const fame of FIRST_NOTE_SONG_FAMES) {
+      const want = needed[fame] ?? 0;
+      if (!want) continue;
+      chosen.push(
+        ...this.shuffle(
+          scope.songs.filter(
+            (song) =>
+              song.fame === fame && !used.has(firstNoteEntityId(song.trackId)),
+          ),
+        ).slice(0, want + PINNED_SPARE_PER_FAME),
+      );
+    }
+    if (!chosen.length) return null;
+    const tracks = await this.lookupPinned(chosen.map((song) => song.trackId));
+    const songs: FirstNoteCatalogSong[] = [];
+    for (const pin of chosen) {
+      const track = tracks.get(pin.trackId);
+      if (!track || !storeIdsOf(pin.artist).includes(track.artistId)) {
+        this.logger.warn(
+          `song catalog: pinned ${pin.key} (${pin.trackId}) not in the store under ${pin.artist.itunesName}`,
+        );
+        continue;
+      }
+      songs.push({
+        id: `S${String(songs.length + 1).padStart(2, '0')}`,
+        tier: 'classic',
+        artist: pin.artist,
+        track,
+        pinned: pin,
+      });
+    }
+    return songs.length ? { songs } : null;
+  }
+
+  private async lookupPinned(
+    trackIds: readonly number[],
+  ): Promise<Map<number, ArtistSong>> {
+    const found = new Map<number, ArtistSong>();
+    const missing: number[] = [];
+    for (const id of trackIds) {
+      const hit = this.trackCache.get(id);
+      if (hit && this.now() - hit.at <= this.cacheTtlMs)
+        found.set(id, hit.song);
+      else missing.push(id);
+    }
+    if (!missing.length) return found;
+    if (!this.store.lookupTracks) {
+      this.logger.warn('song catalog: the store cannot look tracks up by id');
+      return found;
+    }
+    const wait = this.lastCallAt + this.spacingMs - this.now();
+    if (this.lastCallAt && wait > 0) await this.sleep(wait);
+    this.lastCallAt = this.now();
+    try {
+      for (const song of await this.store.lookupTracks(missing)) {
+        this.trackCache.set(song.trackId, { at: this.now(), song });
+        found.set(song.trackId, song);
+      }
+    } catch (error) {
+      this.logger.warn(
+        `song catalog: track lookup failed (${error instanceof Error ? error.message : String(error)})`,
+      );
+    }
+    return found;
+  }
+
+  /**
+   * The Arabic title and album Apple Music shows for a chosen track. Best
+   * effort: empty when the page cannot be read.
+   */
+  async arabicNames(
+    trackId: number,
+  ): Promise<{ title?: string; album?: string }> {
+    if (!this.store.arabicNames) return {};
+    try {
+      return await this.store.arabicNames(trackId);
+    } catch (error) {
+      this.logger.warn(
+        `song catalog: Arabic names of ${trackId} unavailable (${error instanceof Error ? error.message : String(error)})`,
+      );
+      return {};
+    }
+  }
+
+  /**
+   * Slots per tier. A slot with no tier template (a plan from before the
+   * tiers, or none at all) is spread over every tier the Scope has.
+   */
+  private neededPerTier(
+    count: number,
+    variantKeys: readonly (string | undefined)[],
+    registry: NonNullable<ReturnType<typeof firstNoteArtistsOf>>,
+  ): Partial<Record<FirstNoteFameTier, number>> {
+    const needed: Partial<Record<FirstNoteFameTier, number>> = {};
+    let untiered = 0;
+    for (let ordinal = 0; ordinal < count; ordinal += 1) {
+      const tier = firstNoteTierOfVariant(variantKeys[ordinal]);
+      if (tier && registry[tier]?.length) {
+        needed[tier] = (needed[tier] ?? 0) + 1;
+      } else {
+        untiered += 1;
+      }
+    }
+    if (untiered) {
+      // A slot that names no tier is never spent on a classic: classics
+      // live in «زمن الطيبين», and a country Scope asks one only when the
+      // planner draws its rare classic template (owner, 2026-12-10).
+      const recent = FIRST_NOTE_FAME_TIERS.filter(
+        (tier) => tier !== 'classic' && registry[tier]?.length,
+      );
+      const tiers = recent.length
+        ? recent
+        : FIRST_NOTE_FAME_TIERS.filter((tier) => registry[tier]?.length);
+      const share = Math.ceil(untiered / Math.max(tiers.length, 1));
+      for (const tier of tiers) needed[tier] = (needed[tier] ?? 0) + share;
+    }
+    return needed;
+  }
+
+  private cached(artistId: number): ArtistSong[] | null {
+    const hit = this.cache.get(artistId);
+    if (!hit || this.now() - hit.at > this.cacheTtlMs) return null;
+    return hit.songs;
+  }
+
+  /**
+   * The artist's songs under its main store id, then under each other id of
+   * the same singer, one title once. A second id that fails is skipped: the
+   * main id's songs still serve.
+   */
+  private async lookup(artist: FirstNoteArtist): Promise<ArtistSong[]> {
+    const identities = [
+      { artistId: artist.artistId, name: artist.itunesName },
+      ...(artist.alsoCreditedAs ?? []).map((alias) => ({
+        artistId: alias.artistId,
+        name: alias.itunesName,
+      })),
+    ];
+    const songs: ArtistSong[] = [];
+    const titles = new Set<string>();
+    for (const [index, identity] of identities.entries()) {
+      const wait = this.lastCallAt + this.spacingMs - this.now();
+      if (this.lastCallAt && wait > 0) await this.sleep(wait);
+      this.lastCallAt = this.now();
+      let found: ArtistSong[];
+      try {
+        found = await this.store.listArtistSongs(identity, { limit: 25 });
+      } catch (error) {
+        if (index === 0) throw error;
+        this.logger.warn(
+          `song catalog: ${identity.name} (${identity.artistId}) unavailable (${error instanceof Error ? error.message : String(error)})`,
+        );
+        continue;
+      }
+      for (const song of found) {
+        const key = songTitleKey(song.trackName);
+        if (key && titles.has(key)) continue;
+        if (key) titles.add(key);
+        songs.push(song);
+      }
+    }
+    this.cache.set(artist.artistId, { at: this.now(), songs });
+    return songs;
+  }
+
+  private shuffle<T>(items: readonly T[]): T[] {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(this.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+}
+
+/** The catalog as the model reads it, grouped by tier. */
+export function formatFirstNoteSongCatalog(
+  catalog: FirstNoteSongCatalog | null | undefined,
+): string {
+  if (!catalog?.songs.length) return '';
+  if (catalog.songs.some((song) => song.pinned)) {
+    return formatPinnedSongCatalog(catalog);
+  }
+  const lines: string[] = [
+    '## SONG CATALOG (id | artist | store title | album | year)',
+    "Every song comes from this list: put its id in songId. Never a song that is not listed, and never one id twice. Pick from the tier the slot's Direction names. The store writes Arabic titles in Latin letters: write the title in Arabic as fans write it in songTitleAr. Within a tier, prefer the songs a follower of this Scope knows best; skip any you do not recognise.",
+  ];
+  const listed = new Set(catalog.songs.map((song) => song.tier));
+  if (
+    FIRST_NOTE_FAME_TIERS.some(
+      (tier) => tier !== 'classic' && !listed.has(tier),
+    )
+  ) {
+    lines.push(
+      "This Scope's list is thin: a slot whose tier has no list here takes a song from a tier that is listed, never a CLASSIC, the best known first.",
+    );
+  }
+  for (const tier of FIRST_NOTE_FAME_TIERS) {
+    const songs = catalog.songs.filter((song) => song.tier === tier);
+    if (!songs.length) continue;
+    lines.push(`### ${FIRST_NOTE_TIER_LABELS[tier]}`);
+    for (const song of songs) {
+      lines.push(
+        [
+          song.id,
+          `${song.artist.itunesName} (${song.artist.nameAr})`,
+          song.track.trackName,
+          song.track.collectionName ?? '',
+          song.track.releaseYear ?? '',
+        ].join(' | '),
+      );
+    }
+  }
+  return lines.join('\n');
+}
+
+/**
+ * A pinned catalog as the model reads it: the Arabic title is given, so the
+ * model writes no title of its own, and there is no store year or album to
+ * offer as a clue (both are a reissue's).
+ */
+function formatPinnedSongCatalog(catalog: FirstNoteSongCatalog): string {
+  const lines: string[] = [
+    '## SONG CATALOG (id | singer | title | country | era)',
+    "Every song comes from this list: put its id in songId. Never a song that is not listed, never one id twice, never two songs by one singer in the batch. Pick from the fame the slot's Direction names. The title is given: copy it into songTitleAr and add other names fans use to acceptedAnswers.",
+    'Clues here: artist (the engine writes the singer), era (only for a song whose era is listed; the engine writes the decade), other (the country and colour of the song, e.g. «طرب كويتي»). Never the year, never an album.',
+  ];
+  for (const fame of FIRST_NOTE_SONG_FAMES) {
+    const songs = catalog.songs.filter((song) => song.pinned?.fame === fame);
+    if (!songs.length) continue;
+    lines.push(`### ${FIRST_NOTE_SONG_FAME_LABELS[fame]}`);
+    for (const song of songs) {
+      const pin = song.pinned!;
+      lines.push(
+        [
+          song.id,
+          `${pin.artist.nameAr} (${pin.artist.itunesName})`,
+          [pin.titleAr, ...(pin.alternates ?? [])].join(' / '),
+          pin.countryAr,
+          decadeLabelAr(pin.originalYear?.year) ?? '',
+        ].join(' | '),
+      );
+    }
+  }
+  return lines.join('\n');
+}

@@ -184,3 +184,84 @@ describe('SourcedNumberQuestionService.verify', () => {
     expect(service().verify({ authoring: null, draft: null })).toBeNull();
   });
 });
+
+/**
+ * Food: FAOSTAT and The Economist records have no game; they are named by
+ * their year or release, and one source is enough (owner's rule for Food).
+ */
+describe('SourcedNumberQuestionService with Food records', () => {
+  const cases: Array<[string, string, RegExp, string]> = [
+    ['saudi-gulf-dishes', 'food-per-capita', /\(2024\)$/, 'كجم للفرد في السنة'],
+    ['arab-cuisine', 'food-per-capita', /\(2024\)$/, 'كجم للفرد في السنة'],
+    ['world-dishes', 'food-per-capita', /\(2024\)$/, 'كجم للفرد في السنة'],
+    ['restaurants-fast-food', 'big-mac-index', /\(يوليو 2026\)$/, 'ريال'],
+  ];
+
+  it.each(cases)(
+    '%s / %s builds an item from the record and verifies it from the same record',
+    (scopeKey, familyKey, period, unit) => {
+      const svc = service();
+      const { plans, unplanned } = svc.planBatch({
+        jobId: `food-${scopeKey}`,
+        mechanicKey: 'closest',
+        scopeKey,
+        slots: [{ familyKey }, { familyKey }, { familyKey }],
+      });
+      expect(unplanned).toEqual([]);
+      expect(plans.size).toBe(3);
+      for (const plan of plans.values()) {
+        const built = svc.build({
+          plan,
+          raw: { prompt: 'كم؟', correctValue: 999 },
+        });
+        const draft = built.draft as {
+          prompt: { ar: string };
+          answerPayload: { correctValue: number };
+          mechanicPayload: { closestSlider: { unit?: string } };
+        };
+        // The model's wording missed the rules: the template, with its period.
+        expect(draft.prompt.ar).toBe(plan.templatePrompt);
+        expect(draft.prompt.ar).toMatch(period);
+        expect(draft.answerPayload.correctValue).toBe(plan.record.value);
+        expect(draft.mechanicPayload.closestSlider.unit).toBe(unit);
+        expect(built.factualClaims[0]).not.toContain('undefined');
+        expect(JSON.stringify(built.authoring)).not.toContain('undefined');
+        const stamp = (
+          built.authoring as {
+            sourcedNumber: { game?: string; period?: string };
+          }
+        ).sourcedNumber;
+        expect(stamp.game).toBeUndefined();
+        expect(stamp.period).toBe(plan.period);
+        const verified = svc.verify(built)!;
+        expect(verified.state).toBe('SUPPORTED');
+        expect(
+          svc.verify({
+            ...built,
+            draft: { answerPayload: { correctValue: plan.record.value + 1 } },
+          })!.state,
+        ).toBe('CONTRADICTED');
+      }
+    },
+  );
+
+  it('refuses a Food slot once every askable record is in the library', () => {
+    const svc = service();
+    const all = svc.planBatch({
+      jobId: 'food-all',
+      mechanicKey: 'closest',
+      scopeKey: 'restaurants-fast-food',
+      slots: Array.from({ length: 28 }, () => ({ familyKey: 'big-mac-index' })),
+    });
+    expect(all.unplanned).toEqual([]);
+    expect(
+      svc.planBatch({
+        jobId: 'food-more',
+        mechanicKey: 'closest',
+        scopeKey: 'restaurants-fast-food',
+        slots: [{ familyKey: 'big-mac-index' }],
+        usedEntityIds: [...all.plans.values()].map((plan) => plan.entityId),
+      }).unplanned,
+    ).toEqual([0]);
+  });
+});

@@ -1,4 +1,4 @@
-import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, OnModuleInit, Optional } from '@nestjs/common';
 import {
   GameplayObserverRegistry,
   SessionSnapshotEnricher,
@@ -50,6 +50,7 @@ import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
 import { MatchReconciliationService } from './match-reconciliation.service';
 import { MatchContentPool } from './match-content-pool.service';
+import { MatchContentAvailability } from './match-content-availability.service';
 import { MatchWorldCatalog } from './match-world.catalog';
 
 /**
@@ -100,6 +101,8 @@ export class MatchSnapshotComposer
     private readonly sessions: LiveGameSessionRepository,
     @Inject(LIVE_SESSION_JOIN_ACCESS_REPOSITORY)
     private readonly joinAccess: LiveSessionJoinAccessRepository,
+    // Always provided by DI; absent only in unit tests that build this by hand.
+    @Optional() private readonly availability?: MatchContentAvailability,
   ) {}
 
   onModuleInit(): void {
@@ -120,6 +123,7 @@ export class MatchSnapshotComposer
       // renamed on the session, not on the Match's own copy: the session is
       // the live name every screen should show.
       new Map((snapshot.teams ?? []).map((team) => [team.id, team.name])),
+      snapshot.sessionId,
     );
   }
 
@@ -185,6 +189,7 @@ export class MatchSnapshotComposer
     match: Match,
     actor: LiveSessionActor,
     liveTeamNames: ReadonlyMap<string, string> = new Map(),
+    sessionId?: string,
   ): Promise<LiveSessionMatchProjection> {
     const presentation = MATCH_STAGE_PRESENTATION[match.stage];
     const isController = actor.kind === 'user';
@@ -208,7 +213,7 @@ export class MatchSnapshotComposer
             firstChooserTeamId: match.coinToss.winnerTeamId,
           }
         : { status: 'pending' },
-      unified: await this.unified(match, actor),
+      unified: await this.unified(match, actor, sessionId),
       ...(match.currentChallenge
         ? {
             currentChallenge: {
@@ -294,8 +299,15 @@ export class MatchSnapshotComposer
   private async unified(
     match: Match,
     actor: LiveSessionActor,
+    sessionId?: string,
   ): Promise<LiveSessionUnifiedMatchProjection> {
     const positions = match.unifiedBoard();
+    // «خلّصتوها ✓»: only asked while the board is the screen, which is the only
+    // place it is shown, so a challenge in progress never pays for it.
+    const spent =
+      this.availability && sessionId && match.stage === MatchStage.BOARD
+        ? await this.availability.spentPositionKeys(match, sessionId)
+        : new Set<string>();
     const preflight = await this.unifiedPreflight(match, actor);
     const occurrences: LiveSessionConfiguredOccurrence[] = [];
     // A repeated World is described once; its two occurrences still keep their own
@@ -336,7 +348,7 @@ export class MatchSnapshotComposer
       occurrences,
       board: {
         positions: positions.map((position) =>
-          this.unifiedPosition(match, position),
+          this.unifiedPosition(match, position, spent),
         ),
         totalPositionCount: MATCH_UNIFIED_BOARD_POSITION_COUNT,
         completedPositionCount:
@@ -488,6 +500,7 @@ export class MatchSnapshotComposer
   private unifiedPosition(
     match: Match,
     position: ReturnType<Match['unifiedBoard']>[number],
+    spent: ReadonlySet<string> = new Set(),
   ): LiveSessionUnifiedBoardPosition {
     const occurrence = match.occurrences.find(
       (candidate) => candidate.index === position.occurrenceIndex,
@@ -522,6 +535,7 @@ export class MatchSnapshotComposer
                 : ('launcher_not_implemented' as const),
           }
         : {}),
+      ...(spent.has(position.positionKey) ? { contentSpent: true } : {}),
       ...(position.runtimeId ? { runtimeId: position.runtimeId } : {}),
       ...(position.completedAt
         ? { completedAt: position.completedAt.toISOString() }

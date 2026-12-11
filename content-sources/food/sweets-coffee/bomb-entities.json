@@ -1,0 +1,186 @@
+{
+ "scope": "food/sweets-coffee",
+ "dataset": "bomb-entities",
+ "generated": "2026-12-10",
+ "note": "Entities a Saudi 18-35 would name on sight; NOT fact-checked data. nameAr/aliases are accepted spoken answers (Arabic and English forms). pictureAmbiguity flags entities whose picture looks like another dish. No pictures fetched; mascots/logo entities need the media step to crop text. Brands shown neutrally.",
+ "entities": [
+  {
+   "nameAr": "تيراميسو",
+   "aliases": [
+    "tiramisu"
+   ],
+   "nameEn": "Tiramisu",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "كنافة",
+   "aliases": [
+    "كنافه",
+    "knafeh",
+    "كنافة نابلسية"
+   ],
+   "nameEn": "Knafeh",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بسبوسة",
+   "aliases": [
+    "هريسة",
+    "basbousa"
+   ],
+   "nameEn": "Basbousa",
+   "variant": "sweet",
+   "pictureAmbiguity": "تشبه الهريسة"
+  },
+  {
+   "nameAr": "أم علي",
+   "aliases": [
+    "om ali",
+    "umm ali"
+   ],
+   "nameEn": "Om Ali",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "تشيز كيك",
+   "aliases": [
+    "cheesecake"
+   ],
+   "nameEn": "Cheesecake",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "تريس ليتشيز",
+   "aliases": [
+    "tres leches"
+   ],
+   "nameEn": "Tres leches",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بانا كوتا",
+   "aliases": [
+    "panna cotta"
+   ],
+   "nameEn": "Panna cotta",
+   "variant": "sweet",
+   "pictureAmbiguity": "تشبه المهلبية"
+  },
+  {
+   "nameAr": "بقلاوة",
+   "aliases": [
+    "baklava"
+   ],
+   "nameEn": "Baklava",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "براونيز",
+   "aliases": [
+    "brownie",
+    "براوني"
+   ],
+   "nameEn": "Brownies",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "كريم كراميل",
+   "aliases": [
+    "كريم كرميل",
+    "flan",
+    "creme caramel"
+   ],
+   "nameEn": "Creme caramel",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "V60",
+   "aliases": [
+    "في 60",
+    "ڤي 60",
+    "في ستين",
+    "hario v60"
+   ],
+   "nameEn": "Hario V60",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "كيمكس",
+   "aliases": [
+    "chemex"
+   ],
+   "nameEn": "Chemex",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "إيروبريس",
+   "aliases": [
+    "aeropress",
+    "ايروبرس"
+   ],
+   "nameEn": "AeroPress",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فرنش برس",
+   "aliases": [
+    "french press",
+    "بلنجر"
+   ],
+   "nameEn": "French press",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "موكا بوت",
+   "aliases": [
+    "moka pot",
+    "ركوة ايطالية"
+   ],
+   "nameEn": "Moka pot",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "دلة",
+   "aliases": [
+    "دلّة",
+    "dallah"
+   ],
+   "nameEn": "Dallah",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "نجر",
+   "aliases": [
+    "مهباش",
+    "مهباج"
+   ],
+   "nameEn": "Najr/mihbash",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فنجان",
+   "aliases": [
+    "فنجال",
+    "finjan"
+   ],
+   "nameEn": "Finjan",
+   "variant": "tool",
+   "pictureAmbiguity": null
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MatchStageRouter } from "@/features/live-game-session/match/match-stage-router";
+import { CaptainControlContext } from "@/features/live-game-session/match/components/captain-control";
 import type {
   LiveSessionMatchSnapshot,
   MatchSlotKey,
@@ -29,7 +30,16 @@ const mocks = vi.hoisted(() => ({
   launch: vi.fn(),
   cancel: vi.fn(),
   resync: vi.fn(),
+  setCaptain: vi.fn(),
 }));
+
+vi.mock(
+  "@/features/live-game-session/api/live-session-api",
+  async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    setTeamCaptain: mocks.setCaptain,
+  }),
+);
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
@@ -317,7 +327,7 @@ describe("challenge preflight", () => {
     expect(mocks.resync).toHaveBeenCalled();
   });
 
-  it("opens the join QR on demand and shows each team by its own name", async () => {
+  it("shows the players first and the join QR only on demand", async () => {
     renderRouter(match({ stage: "preflight", preflight: preflight() }));
     // The names the host gave the teams, never the defaults.
     expect(
@@ -329,22 +339,50 @@ describe("challenge preflight", () => {
     expect(screen.getByTestId("preflight-band")).not.toHaveTextContent(
       "الفريق الأول",
     );
-    const join = screen.getByRole("button", { name: "انضمام" });
-    expect(join).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(join);
-    expect(join).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByTestId("preflight-join-qr")).toHaveAttribute(
-      "data-join-code",
-      "ABC123",
-    );
+    // Players are what the card shows, even while some are missing.
+    const toggle = screen.getByTestId("preflight-join-toggle");
+    expect(toggle).toHaveAccessibleName("انضمام");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
     expect(screen.getByTestId("preflight-join-code")).toHaveTextContent(
       "ABC123",
     );
     expect(
-      screen.getByRole("button", { name: "نسخ الرابط" }),
-    ).toBeInTheDocument();
-    fireEvent.click(join);
+      screen.getByTestId("preflight-team-status-team-a").className,
+    ).not.toContain("md:invisible");
+    // A click shows the QR, and the button now leads back to the players.
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveAccessibleName("اللاعبين");
+    expect(toggle).toHaveTextContent("اللاعبين");
+    expect(screen.getByTestId("preflight-join-qr")).toHaveAttribute(
+      "data-join-code",
+      "ABC123",
+    );
+    // It opens inside the card, never over the page, and on a screen it
+    // covers the team list in place: the list keeps its space, so the slide's
+    // height does not change and FitStage keeps its zoom.
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(
+      screen.getByTestId("preflight-team-status-team-a").className,
+    ).toContain("md:invisible");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAccessibleName("انضمام");
     expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
+  });
+
+  it("keeps the QR on demand once everyone is ready", () => {
+    renderRouter(
+      match({
+        stage: "preflight",
+        preflight: preflight({ readyToLaunch: true }),
+      }),
+    );
+    const toggle = screen.getByTestId("preflight-join-toggle");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
+    fireEvent.click(toggle);
+    expect(screen.getByTestId("preflight-join-qr")).toBeInTheDocument();
   });
 
   it("opens a team side panel listing players, captain, readiness and host-start note", () => {
@@ -409,6 +447,16 @@ describe("challenge preflight", () => {
       </QueryClientProvider>,
     );
 
+    // Each team card says who decides for it, or that it rotates.
+    expect(
+      screen.getByTestId("preflight-team-captain-team-a"),
+    ).toHaveTextContent("أحمد");
+    expect(
+      screen.getByTestId("preflight-team-captain-team-b"),
+    ).toHaveTextContent("بالتناوب");
+    // Without the shell's permission, no one can change the captain.
+    expect(screen.queryByTestId("preflight-make-captain-p2")).toBeNull();
+
     const pillButton = screen.getByTestId("preflight-team-status-team-a");
     fireEvent.click(pillButton);
 
@@ -424,6 +472,87 @@ describe("challenge preflight", () => {
     fireEvent.click(screen.getByRole("button", { name: "إغلاق" }));
     expect(screen.queryByTestId("preflight-team-panel")).toBeNull();
   });
+  it("lets the host make a player captain from the team panel", async () => {
+    mocks.setCaptain.mockResolvedValue(undefined);
+    const snapshot = {
+      sessionId: "session-1",
+      mode: { key: "core-timed-turns", version: 1 },
+      status: "active",
+      revision: 4,
+      serverTimestamp: "2026-08-06T00:00:00.000Z",
+      round: { number: 1 },
+      teams: [
+        {
+          id: "team-a",
+          name: "الفريق الأول",
+          active: true,
+          captainParticipantId: "p1",
+        },
+        { id: "team-b", name: "الفريق الثاني", active: true },
+      ],
+      participants: [
+        {
+          id: "p1",
+          teamId: "team-a",
+          displayName: "أحمد",
+          role: "team-player",
+          ready: true,
+          connected: true,
+          presence: "connected",
+        },
+        {
+          id: "p2",
+          teamId: "team-a",
+          displayName: "منى",
+          role: "team-player",
+          ready: true,
+          connected: true,
+          presence: "connected",
+        },
+      ],
+      availableActions: [],
+      match: match({ stage: "preflight", preflight: preflight() }),
+    } as unknown as LiveSessionSnapshot;
+
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <LiveSessionContext.Provider
+          value={
+            { snapshot, resync: mocks.resync, sessionId: "session-1" } as never
+          }
+        >
+          <CaptainControlContext.Provider value>
+            <MatchStageRouter actor="controller" />
+          </CaptainControlContext.Provider>
+        </LiveSessionContext.Provider>
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(screen.getByTestId("preflight-team-status-team-a"));
+    // The current captain has no button; everyone else does.
+    expect(screen.queryByTestId("preflight-make-captain-p1")).toBeNull();
+    fireEvent.click(screen.getByTestId("preflight-make-captain-p2"));
+    await waitFor(() =>
+      expect(mocks.setCaptain).toHaveBeenCalledWith(
+        "session-1",
+        "team-a",
+        "p2",
+        4,
+      ),
+    );
+    expect(mocks.resync).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByTestId("preflight-captain-rotate"));
+    await waitFor(() =>
+      expect(mocks.setCaptain).toHaveBeenLastCalledWith(
+        "session-1",
+        "team-a",
+        null,
+        4,
+      ),
+    );
+  });
+
   it("keeps Start disabled until the server says ready", () => {
     renderRouter(match({ stage: "preflight", preflight: preflight() }));
 
@@ -600,24 +729,47 @@ describe("challenge preflight", () => {
         preflight: { ...readyPreflight(), challengeKey: "bomb" },
       }),
     );
-    const chips = screen.getAllByTestId("challenge-card-chip");
-    const bdi = chips.map((chip) => chip.querySelector("bdi")).find(Boolean);
-    expect(bdi).toHaveTextContent("−5");
+    const tiles = screen.getAllByTestId("challenge-card-tile");
+    const bdi = tiles.map((tile) => tile.querySelector("bdi")).find(Boolean);
+    expect(bdi).toHaveTextContent("5");
     expect(bdi).toHaveAttribute("dir", "ltr");
   });
 
   it("shows the challenge card instead of the tutorial", () => {
     renderRouter(match({ stage: "preflight", preflight: readyPreflight() }));
     expect(screen.getByTestId("challenge-card")).toHaveTextContent(
-      "قرّبوا من الجواب: رقم، لون، تقليد صوت، أو موضع بين طرفين.",
+      "خمّنوا أقرب شي للجواب: رقم، لون، تقليد صوت، أو مكان بين طرفين",
     );
-    expect(screen.getAllByTestId("challenge-card-chip")).toHaveLength(3);
+    expect(screen.getAllByTestId("challenge-card-tile")).toHaveLength(3);
     // The band names the challenge; the card below never repeats it.
     expect(screen.getByTestId("challenge-card")).not.toHaveTextContent(
       readyPreflight().challengeName,
     );
     expect(screen.queryByTestId("explainer-closed")).toBeNull();
     expect(screen.getByTestId("preflight-start")).toBeEnabled();
+  });
+
+  it("tells «اقرأ خصمك» in pictures with short captions, the full rules spoken", () => {
+    renderRouter(
+      match({
+        stage: "preflight",
+        preflight: { ...readyPreflight(), challengeKey: "read-your-opponent" },
+      }),
+    );
+    const card = screen.getByTestId("challenge-card");
+    expect(card).toHaveAttribute("data-motion", "on");
+    const tiles = screen.getAllByTestId("challenge-card-tile");
+    expect(tiles).toHaveLength(3);
+    expect(tiles[0]!.querySelector("svg")).not.toBeNull();
+    expect(tiles[0]).toHaveTextContent("هم يجاوبون، وأنتم تقرونهم");
+    expect(tiles[2]).toHaveTextContent("قريتوهم صح؟ نقطة لكم");
+    // No «انتبهوا» line on screen; a screen reader still hears every rule.
+    expect(screen.queryByTestId("challenge-card-heads")).toBeNull();
+    expect(screen.getByTestId("challenge-card-rules")).toHaveTextContent(
+      "شكّيتوا فيهم وطلعوا عارفين؟ هم بعد ياخذون نقطة.",
+    );
+    // Without a motion preference to read (as in tests) nothing is lifted.
+    expect(tiles.some((tile) => tile.dataset.active)).toBe(false);
   });
 
   it("shows the same card on a repeated encounter", () => {
@@ -638,7 +790,7 @@ describe("challenge preflight", () => {
     expect(screen.getByTestId("challenge-card")).toHaveTextContent(
       "كل فريق يرسل تقديره",
     );
-    expect(screen.queryAllByTestId("challenge-card-chip")).toHaveLength(0);
+    expect(screen.queryAllByTestId("challenge-card-tile")).toHaveLength(0);
   });
 
   describe("launch feedback", () => {

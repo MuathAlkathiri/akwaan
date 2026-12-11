@@ -112,6 +112,14 @@ export interface CandidateMediaSlot {
   } | null;
   failureReason?: string | null;
   failureDetail?: string | null;
+  /** A YouTube result the reviewer chose; the fetch tool has not sent it yet. */
+  pendingFetch?: {
+    provider: string;
+    downloadUrl: string;
+    title: string;
+    startSeconds?: number;
+    chosenAt: string;
+  } | null;
   visualCheck?: MediaVisualCheck | null;
   /** Other images discovery found for this slot; one can be chosen instead. */
   suggestions?: CandidateMediaSuggestion[] | null;
@@ -130,6 +138,8 @@ export interface CandidateMediaSuggestion {
   /** `audio`: a wiki clip offered to an audio slot (D-130); width/height are 0. */
   mediaType?: "audio";
   mimetype?: string;
+  /** A YouTube result's length. */
+  durationSeconds?: number;
 }
 
 /** What a model saw when it looked at the image for the answer written on it. */

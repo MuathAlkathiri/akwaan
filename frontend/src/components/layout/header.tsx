@@ -159,13 +159,13 @@ function MatchHeaderBar({
           : "border-b border-border/60",
       )}
     >
-      {/* Below sm the scoreboard cannot share a row with the logo and the
+      {/* Below 820px the scoreboard cannot share a row with the logo and the
           control (it overlapped them), so it takes its own row underneath. */}
-      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-sm:pb-2 sm:h-[4.5rem] sm:flex-nowrap sm:px-5 lg:px-8">
+      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-[819px]:py-2 min-[820px]:h-[4.5rem] min-[820px]:flex-nowrap sm:px-5 lg:px-8">
         {/* The two ends grow equally from nothing and the scoreboard keeps its
             own width, so the scoreboard stays in the true centre however wide
             the control end gets. */}
-        <div className="shrink-0 sm:flex sm:min-w-28 sm:flex-1 sm:basis-0">
+        <div className="shrink-0 min-[820px]:flex min-[820px]:min-w-28 min-[820px]:flex-1 min-[820px]:basis-0">
           <Link
             href="/"
             className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
@@ -183,7 +183,7 @@ function MatchHeaderBar({
         </div>
         {hud ? (
           <div
-            className="min-w-0 max-sm:order-last max-sm:basis-full sm:flex-initial"
+            className="min-w-0 max-[819px]:order-last max-[819px]:basis-full min-[820px]:flex-initial"
             data-testid="match-hud-safe-area"
           >
             {hud}
@@ -191,7 +191,7 @@ function MatchHeaderBar({
         ) : (
           <div className="flex-1" />
         )}
-        <div className="flex min-w-20 shrink-0 justify-end max-sm:ms-auto sm:min-w-28 sm:flex-1 sm:basis-0">
+        <div className="flex min-w-20 shrink-0 justify-end max-[819px]:ms-auto sm:min-w-28 min-[820px]:flex-1 min-[820px]:basis-0">
           {end}
         </div>
       </div>
@@ -269,7 +269,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
           </Link>
         </div>
 
-        <nav className="hidden items-center gap-6 lg:flex xl:gap-10">
+        <nav className="hidden items-center gap-6 lg:flex lg:gap-8 xl:gap-10">
           {navItems()}
         </nav>
 
@@ -279,7 +279,9 @@ function SiteHeader({ merged }: { merged: boolean }) {
           <TokenChip />
           <button
             type="button"
-            aria-label={mobileOpen ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل"}
+            aria-label={
+              mobileOpen ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل"
+            }
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((open) => !open)}
@@ -296,7 +298,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
               variant="ghost"
               size="sm"
               onClick={logout}
-              className="text-muted-foreground hover:text-primary"
+              className="min-h-11 text-muted-foreground hover:text-primary"
             >
               خروج
             </Button>

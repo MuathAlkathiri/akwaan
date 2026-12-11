@@ -1,0 +1,4587 @@
+{
+ "dataset": "numbers-per-capita",
+ "scope": "food/saudi-gulf-dishes",
+ "family": "مين أقرب (food-per-capita)",
+ "generated": "2026-12-10",
+ "note": "verified = FAOSTAT bulk and OWID agree to 0.015 kg (poultry, beef, sheep&goat, fish only). single = FAOSTAT only (rice, wheat, dates, eggs...). Only verified records are usable as answers. Iraq and China meat rows withheld: FAOSTAT and OWID disagree (population denominator).",
+ "counts": {
+  "verified": 48,
+  "single": 180,
+  "withheld": 0
+ },
+ "records": [
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Bahrain",
+   "subject_ar": "قمح — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 87,
+   "value_exact": 86.85,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Bahrain",
+   "subject_ar": "قمح — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 88,
+   "value_exact": 87.91,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Bahrain",
+   "subject_ar": "بطاطس — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 35,
+   "value_exact": 35.48,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Bahrain",
+   "subject_ar": "بطاطس — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 34,
+   "value_exact": 34.07,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Bahrain",
+   "subject_ar": "طماطم — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 40,
+   "value_exact": 39.89,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Bahrain",
+   "subject_ar": "طماطم — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 61,
+   "value_exact": 61.13,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Bahrain",
+   "subject_ar": "موز — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 0.51,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Bahrain",
+   "subject_ar": "موز — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 3,
+   "value_exact": 3.34,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Bahrain",
+   "subject_ar": "تمر — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 10,
+   "value_exact": 10.34,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Bahrain",
+   "subject_ar": "تمر — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 10,
+   "value_exact": 10.39,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Bahrain",
+   "subject_ar": "بن (قهوة) — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 7,
+   "value_exact": 6.89,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Bahrain",
+   "subject_ar": "بن (قهوة) — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 4,
+   "value_exact": 3.85,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Bahrain",
+   "subject_ar": "شاي — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 0.96,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Bahrain",
+   "subject_ar": "شاي — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 0.82,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Bahrain",
+   "subject_ar": "لحم بقر — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 15,
+   "value_exact": 14.77,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Bahrain",
+   "subject_ar": "لحم بقر — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 18,
+   "value_exact": 17.69,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Bahrain",
+   "subject_ar": "لحم غنم وماعز — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 23,
+   "value_exact": 22.88,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Bahrain",
+   "subject_ar": "لحم غنم وماعز — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 23,
+   "value_exact": 23.49,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Bahrain",
+   "subject_ar": "دجاج — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 39,
+   "value_exact": 38.96,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Bahrain",
+   "subject_ar": "دجاج — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 48,
+   "value_exact": 47.93,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Bahrain",
+   "subject_ar": "زبدة وسمن — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 8,
+   "value_exact": 8.48,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Bahrain",
+   "subject_ar": "زبدة وسمن — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 11,
+   "value_exact": 11.02,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Bahrain",
+   "subject_ar": "بيض — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 11,
+   "value_exact": 11.41,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Bahrain",
+   "subject_ar": "بيض — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 12,
+   "value_exact": 12.49,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Bahrain",
+   "subject_ar": "عسل — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 0,
+   "value_exact": 0.26,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Bahrain",
+   "subject_ar": "عسل — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 0,
+   "value_exact": 0.24,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Bahrain",
+   "subject_ar": "رز — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 64,
+   "value_exact": 63.91,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Bahrain",
+   "subject_ar": "رز — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 66,
+   "value_exact": 66.15,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Bahrain",
+   "subject_ar": "حليب (دون الزبدة) — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 188,
+   "value_exact": 188.42,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Bahrain",
+   "subject_ar": "حليب (دون الزبدة) — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 231,
+   "value_exact": 231.0,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Bahrain",
+   "subject_ar": "سكر ومحليات — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 51,
+   "value_exact": 50.76,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Bahrain",
+   "subject_ar": "سكر ومحليات — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 58,
+   "value_exact": 58.28,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Bahrain",
+   "subject_ar": "بقوليات — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 6,
+   "value_exact": 6.24,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Bahrain",
+   "subject_ar": "بقوليات — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 5,
+   "value_exact": 4.77,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Bahrain",
+   "subject_ar": "زيوت نباتية — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 21,
+   "value_exact": 20.78,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Bahrain",
+   "subject_ar": "زيوت نباتية — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 17,
+   "value_exact": 17.43,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Bahrain",
+   "subject_ar": "سمك ومأكولات بحرية — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 19,
+   "value_exact": 18.97,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Bahrain",
+   "subject_ar": "سمك ومأكولات بحرية — البحرين",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 19,
+   "value_exact": 18.53,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Kuwait",
+   "subject_ar": "قمح — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 119,
+   "value_exact": 119.41,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Kuwait",
+   "subject_ar": "قمح — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 123,
+   "value_exact": 122.61,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Kuwait",
+   "subject_ar": "بطاطس — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 43,
+   "value_exact": 42.94,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Kuwait",
+   "subject_ar": "بطاطس — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 42,
+   "value_exact": 41.84,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Kuwait",
+   "subject_ar": "طماطم — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 54,
+   "value_exact": 54.46,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Kuwait",
+   "subject_ar": "طماطم — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 56,
+   "value_exact": 55.62,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Kuwait",
+   "subject_ar": "موز — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.0,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Kuwait",
+   "subject_ar": "موز — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 10,
+   "value_exact": 9.74,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Kuwait",
+   "subject_ar": "تمر — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 23,
+   "value_exact": 23.0,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Kuwait",
+   "subject_ar": "تمر — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 22,
+   "value_exact": 21.91,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Kuwait",
+   "subject_ar": "بن (قهوة) — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 6,
+   "value_exact": 5.81,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Kuwait",
+   "subject_ar": "بن (قهوة) — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 6,
+   "value_exact": 6.45,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Kuwait",
+   "subject_ar": "شاي — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 0.91,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Kuwait",
+   "subject_ar": "شاي — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 0.79,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Kuwait",
+   "subject_ar": "لحم بقر — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.42,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Kuwait",
+   "subject_ar": "لحم بقر — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 10,
+   "value_exact": 10.11,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Kuwait",
+   "subject_ar": "لحم غنم وماعز — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 14,
+   "value_exact": 13.97,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Kuwait",
+   "subject_ar": "لحم غنم وماعز — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 15,
+   "value_exact": 14.73,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Kuwait",
+   "subject_ar": "دجاج — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 46,
+   "value_exact": 45.67,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Kuwait",
+   "subject_ar": "دجاج — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 46,
+   "value_exact": 46.26,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Kuwait",
+   "subject_ar": "زبدة وسمن — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 2,
+   "value_exact": 2.1,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Kuwait",
+   "subject_ar": "زبدة وسمن — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 2,
+   "value_exact": 2.32,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Kuwait",
+   "subject_ar": "بيض — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 14,
+   "value_exact": 13.91,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Kuwait",
+   "subject_ar": "بيض — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 13,
+   "value_exact": 13.44,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Kuwait",
+   "subject_ar": "عسل — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 0,
+   "value_exact": 0.31,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Kuwait",
+   "subject_ar": "عسل — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 0,
+   "value_exact": 0.42,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Kuwait",
+   "subject_ar": "رز — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 69,
+   "value_exact": 68.95,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Kuwait",
+   "subject_ar": "رز — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 69,
+   "value_exact": 69.06,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Kuwait",
+   "subject_ar": "حليب (دون الزبدة) — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 154,
+   "value_exact": 153.87,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Kuwait",
+   "subject_ar": "حليب (دون الزبدة) — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 172,
+   "value_exact": 172.25,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Kuwait",
+   "subject_ar": "سكر ومحليات — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 41,
+   "value_exact": 41.22,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Kuwait",
+   "subject_ar": "سكر ومحليات — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 44,
+   "value_exact": 43.97,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Kuwait",
+   "subject_ar": "بقوليات — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 4,
+   "value_exact": 4.24,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Kuwait",
+   "subject_ar": "بقوليات — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 5,
+   "value_exact": 4.87,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Kuwait",
+   "subject_ar": "زيوت نباتية — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 19,
+   "value_exact": 18.56,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Kuwait",
+   "subject_ar": "زيوت نباتية — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 15,
+   "value_exact": 15.38,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Kuwait",
+   "subject_ar": "سمك ومأكولات بحرية — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 13,
+   "value_exact": 12.92,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Kuwait",
+   "subject_ar": "سمك ومأكولات بحرية — الكويت",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 13,
+   "value_exact": 12.67,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Oman",
+   "subject_ar": "قمح — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 60,
+   "value_exact": 59.76,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Oman",
+   "subject_ar": "قمح — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 47,
+   "value_exact": 47.35,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Oman",
+   "subject_ar": "بطاطس — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 30,
+   "value_exact": 30.37,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Oman",
+   "subject_ar": "بطاطس — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 37,
+   "value_exact": 37.34,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Oman",
+   "subject_ar": "طماطم — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 49,
+   "value_exact": 49.25,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Oman",
+   "subject_ar": "طماطم — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 49,
+   "value_exact": 49.02,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Oman",
+   "subject_ar": "موز — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 3,
+   "value_exact": 2.92,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Oman",
+   "subject_ar": "موز — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 3,
+   "value_exact": 2.88,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Oman",
+   "subject_ar": "تمر — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 55,
+   "value_exact": 54.53,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Oman",
+   "subject_ar": "تمر — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 53,
+   "value_exact": 52.62,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Oman",
+   "subject_ar": "بن (قهوة) — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 4,
+   "value_exact": 4.14,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Oman",
+   "subject_ar": "بن (قهوة) — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 2,
+   "value_exact": 1.66,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Oman",
+   "subject_ar": "شاي — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 1.21,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Oman",
+   "subject_ar": "شاي — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 0,
+   "value_exact": 0.17,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Oman",
+   "subject_ar": "لحم بقر — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 8.76,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Oman",
+   "subject_ar": "لحم بقر — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 13,
+   "value_exact": 13.01,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Oman",
+   "subject_ar": "لحم غنم وماعز — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 12,
+   "value_exact": 12.22,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Oman",
+   "subject_ar": "لحم غنم وماعز — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 12,
+   "value_exact": 11.77,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Oman",
+   "subject_ar": "دجاج — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 19,
+   "value_exact": 19.25,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Oman",
+   "subject_ar": "دجاج — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 18,
+   "value_exact": 18.15,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Oman",
+   "subject_ar": "زبدة وسمن — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 1.23,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Oman",
+   "subject_ar": "زبدة وسمن — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 1.39,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Oman",
+   "subject_ar": "بيض — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 7,
+   "value_exact": 7.04,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Oman",
+   "subject_ar": "بيض — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 15,
+   "value_exact": 15.49,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Oman",
+   "subject_ar": "عسل — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 0,
+   "value_exact": 0.28,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Oman",
+   "subject_ar": "عسل — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 0,
+   "value_exact": 0.38,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Oman",
+   "subject_ar": "رز — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 65,
+   "value_exact": 65.45,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Oman",
+   "subject_ar": "رز — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 73,
+   "value_exact": 73.09,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Oman",
+   "subject_ar": "حليب (دون الزبدة) — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 266,
+   "value_exact": 266.32,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Oman",
+   "subject_ar": "حليب (دون الزبدة) — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 315,
+   "value_exact": 315.36,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Oman",
+   "subject_ar": "سكر ومحليات — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 27,
+   "value_exact": 27.48,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Oman",
+   "subject_ar": "سكر ومحليات — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 38,
+   "value_exact": 37.83,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Oman",
+   "subject_ar": "بقوليات — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 6,
+   "value_exact": 5.86,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Oman",
+   "subject_ar": "بقوليات — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 5,
+   "value_exact": 5.18,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Oman",
+   "subject_ar": "زيوت نباتية — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 14,
+   "value_exact": 13.56,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Oman",
+   "subject_ar": "زيوت نباتية — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 18,
+   "value_exact": 17.72,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Oman",
+   "subject_ar": "سمك ومأكولات بحرية — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 26,
+   "value_exact": 26.31,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Oman",
+   "subject_ar": "سمك ومأكولات بحرية — عُمان",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 25,
+   "value_exact": 25.15,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Qatar",
+   "subject_ar": "قمح — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 98,
+   "value_exact": 98.49,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Qatar",
+   "subject_ar": "قمح — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 90,
+   "value_exact": 89.53,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Qatar",
+   "subject_ar": "بطاطس — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 36,
+   "value_exact": 36.44,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Qatar",
+   "subject_ar": "بطاطس — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 36,
+   "value_exact": 35.83,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Qatar",
+   "subject_ar": "طماطم — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 41,
+   "value_exact": 41.47,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Qatar",
+   "subject_ar": "طماطم — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 50,
+   "value_exact": 49.83,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Qatar",
+   "subject_ar": "موز — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 3,
+   "value_exact": 2.67,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Qatar",
+   "subject_ar": "موز — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 3,
+   "value_exact": 2.67,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Qatar",
+   "subject_ar": "تمر — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 11,
+   "value_exact": 11.06,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Qatar",
+   "subject_ar": "تمر — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 11,
+   "value_exact": 11.1,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Qatar",
+   "subject_ar": "بن (قهوة) — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 10,
+   "value_exact": 9.77,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Qatar",
+   "subject_ar": "بن (قهوة) — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 7,
+   "value_exact": 7.45,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Qatar",
+   "subject_ar": "شاي — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 1.27,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Qatar",
+   "subject_ar": "شاي — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 0.83,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Qatar",
+   "subject_ar": "لحم بقر — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 13,
+   "value_exact": 13.25,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Qatar",
+   "subject_ar": "لحم بقر — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 14,
+   "value_exact": 14.17,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Qatar",
+   "subject_ar": "لحم غنم وماعز — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.27,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Qatar",
+   "subject_ar": "لحم غنم وماعز — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 10,
+   "value_exact": 10.47,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Qatar",
+   "subject_ar": "دجاج — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 48,
+   "value_exact": 48.28,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Qatar",
+   "subject_ar": "دجاج — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 54,
+   "value_exact": 54.36,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Qatar",
+   "subject_ar": "زبدة وسمن — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 2,
+   "value_exact": 2.23,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Qatar",
+   "subject_ar": "زبدة وسمن — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 2,
+   "value_exact": 2.15,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Qatar",
+   "subject_ar": "بيض — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 15,
+   "value_exact": 14.85,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Qatar",
+   "subject_ar": "بيض — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 13,
+   "value_exact": 13.04,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Qatar",
+   "subject_ar": "عسل — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 0.55,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Qatar",
+   "subject_ar": "عسل — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 0.51,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Qatar",
+   "subject_ar": "رز — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 94,
+   "value_exact": 94.48,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Qatar",
+   "subject_ar": "رز — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 97,
+   "value_exact": 96.92,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Qatar",
+   "subject_ar": "حليب (دون الزبدة) — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 107,
+   "value_exact": 106.86,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Qatar",
+   "subject_ar": "حليب (دون الزبدة) — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 135,
+   "value_exact": 135.32,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Qatar",
+   "subject_ar": "سكر ومحليات — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 40,
+   "value_exact": 39.95,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Qatar",
+   "subject_ar": "سكر ومحليات — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 35,
+   "value_exact": 34.57,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Qatar",
+   "subject_ar": "بقوليات — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.23,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Qatar",
+   "subject_ar": "بقوليات — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 10,
+   "value_exact": 9.54,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Qatar",
+   "subject_ar": "زيوت نباتية — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 17,
+   "value_exact": 16.87,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Qatar",
+   "subject_ar": "زيوت نباتية — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 14,
+   "value_exact": 14.33,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Qatar",
+   "subject_ar": "سمك ومأكولات بحرية — قطر",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 21,
+   "value_exact": 21.23,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Qatar",
+   "subject_ar": "سمك ومأكولات بحرية — قطر",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 21,
+   "value_exact": 20.75,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Saudi Arabia",
+   "subject_ar": "قمح — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 115,
+   "value_exact": 114.96,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — Saudi Arabia",
+   "subject_ar": "قمح — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 114,
+   "value_exact": 113.62,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Saudi Arabia",
+   "subject_ar": "بطاطس — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 34,
+   "value_exact": 33.55,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — Saudi Arabia",
+   "subject_ar": "بطاطس — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 34,
+   "value_exact": 33.7,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Saudi Arabia",
+   "subject_ar": "طماطم — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 51,
+   "value_exact": 50.84,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — Saudi Arabia",
+   "subject_ar": "طماطم — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 52,
+   "value_exact": 52.12,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Saudi Arabia",
+   "subject_ar": "موز — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 2,
+   "value_exact": 2.16,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — Saudi Arabia",
+   "subject_ar": "موز — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 3,
+   "value_exact": 2.87,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Saudi Arabia",
+   "subject_ar": "تمر — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 42,
+   "value_exact": 41.57,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — Saudi Arabia",
+   "subject_ar": "تمر — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 37,
+   "value_exact": 37.19,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Saudi Arabia",
+   "subject_ar": "بن (قهوة) — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 7,
+   "value_exact": 7.24,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — Saudi Arabia",
+   "subject_ar": "بن (قهوة) — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 9,
+   "value_exact": 8.79,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Saudi Arabia",
+   "subject_ar": "شاي — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 1.12,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — Saudi Arabia",
+   "subject_ar": "شاي — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 1.44,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Saudi Arabia",
+   "subject_ar": "لحم بقر — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 7,
+   "value_exact": 6.69,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — Saudi Arabia",
+   "subject_ar": "لحم بقر — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 8,
+   "value_exact": 8.37,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Saudi Arabia",
+   "subject_ar": "لحم غنم وماعز — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.0,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — Saudi Arabia",
+   "subject_ar": "لحم غنم وماعز — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 7,
+   "value_exact": 7.05,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Saudi Arabia",
+   "subject_ar": "دجاج — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 43,
+   "value_exact": 42.73,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — Saudi Arabia",
+   "subject_ar": "دجاج — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 52,
+   "value_exact": 51.92,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Saudi Arabia",
+   "subject_ar": "زبدة وسمن — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 2,
+   "value_exact": 1.73,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — Saudi Arabia",
+   "subject_ar": "زبدة وسمن — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 2,
+   "value_exact": 1.86,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Saudi Arabia",
+   "subject_ar": "بيض — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 10,
+   "value_exact": 10.38,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — Saudi Arabia",
+   "subject_ar": "بيض — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 13,
+   "value_exact": 13.29,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Saudi Arabia",
+   "subject_ar": "عسل — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 0.66,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — Saudi Arabia",
+   "subject_ar": "عسل — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 0.7,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Saudi Arabia",
+   "subject_ar": "رز — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 53,
+   "value_exact": 53.2,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — Saudi Arabia",
+   "subject_ar": "رز — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 57,
+   "value_exact": 56.68,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Saudi Arabia",
+   "subject_ar": "حليب (دون الزبدة) — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 96,
+   "value_exact": 96.07,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — Saudi Arabia",
+   "subject_ar": "حليب (دون الزبدة) — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 93,
+   "value_exact": 92.69,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Saudi Arabia",
+   "subject_ar": "سكر ومحليات — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 34,
+   "value_exact": 34.43,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — Saudi Arabia",
+   "subject_ar": "سكر ومحليات — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 35,
+   "value_exact": 35.46,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Saudi Arabia",
+   "subject_ar": "بقوليات — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 6,
+   "value_exact": 5.58,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — Saudi Arabia",
+   "subject_ar": "بقوليات — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 7,
+   "value_exact": 6.53,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Saudi Arabia",
+   "subject_ar": "زيوت نباتية — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 21,
+   "value_exact": 21.01,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — Saudi Arabia",
+   "subject_ar": "زيوت نباتية — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 21,
+   "value_exact": 20.68,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Saudi Arabia",
+   "subject_ar": "سمك ومأكولات بحرية — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 13,
+   "value_exact": 12.92,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — Saudi Arabia",
+   "subject_ar": "سمك ومأكولات بحرية — السعودية",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 13,
+   "value_exact": 12.65,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — United Arab Emirates",
+   "subject_ar": "قمح — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 109,
+   "value_exact": 108.6,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Wheat and products — United Arab Emirates",
+   "subject_ar": "قمح — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 103,
+   "value_exact": 103.25,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — United Arab Emirates",
+   "subject_ar": "بطاطس — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 34,
+   "value_exact": 33.66,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Potatoes and products — United Arab Emirates",
+   "subject_ar": "بطاطس — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 25,
+   "value_exact": 25.0,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — United Arab Emirates",
+   "subject_ar": "طماطم — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 8,
+   "value_exact": 7.91,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tomatoes and products — United Arab Emirates",
+   "subject_ar": "طماطم — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 10,
+   "value_exact": 9.59,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — United Arab Emirates",
+   "subject_ar": "موز — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 11,
+   "value_exact": 10.75,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bananas — United Arab Emirates",
+   "subject_ar": "موز — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 10,
+   "value_exact": 10.17,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — United Arab Emirates",
+   "subject_ar": "تمر — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.4,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Dates — United Arab Emirates",
+   "subject_ar": "تمر — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 7,
+   "value_exact": 7.05,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — United Arab Emirates",
+   "subject_ar": "بن (قهوة) — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 0.64,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Coffee and products — United Arab Emirates",
+   "subject_ar": "بن (قهوة) — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 1.06,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — United Arab Emirates",
+   "subject_ar": "شاي — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 0,
+   "value_exact": 0.47,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Tea (including mate) — United Arab Emirates",
+   "subject_ar": "شاي — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 0.65,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — United Arab Emirates",
+   "subject_ar": "لحم بقر — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.43,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Bovine meat — United Arab Emirates",
+   "subject_ar": "لحم بقر — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 13,
+   "value_exact": 12.59,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — United Arab Emirates",
+   "subject_ar": "لحم غنم وماعز — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 9,
+   "value_exact": 9.04,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Mutton and goat meat — United Arab Emirates",
+   "subject_ar": "لحم غنم وماعز — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 9,
+   "value_exact": 8.68,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — United Arab Emirates",
+   "subject_ar": "دجاج — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 46,
+   "value_exact": 46.49,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Poultry meat — United Arab Emirates",
+   "subject_ar": "دجاج — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 45,
+   "value_exact": 45.13,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — United Arab Emirates",
+   "subject_ar": "زبدة وسمن — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 2,
+   "value_exact": 1.58,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Butter, ghee — United Arab Emirates",
+   "subject_ar": "زبدة وسمن — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 2,
+   "value_exact": 1.7,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — United Arab Emirates",
+   "subject_ar": "بيض — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 7,
+   "value_exact": 7.3,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Eggs — United Arab Emirates",
+   "subject_ar": "بيض — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 8,
+   "value_exact": 7.98,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — United Arab Emirates",
+   "subject_ar": "عسل — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 1,
+   "value_exact": 0.65,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Honey — United Arab Emirates",
+   "subject_ar": "عسل — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 1,
+   "value_exact": 0.77,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — United Arab Emirates",
+   "subject_ar": "رز — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 43,
+   "value_exact": 42.69,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Rice and products — United Arab Emirates",
+   "subject_ar": "رز — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 42,
+   "value_exact": 41.56,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — United Arab Emirates",
+   "subject_ar": "حليب (دون الزبدة) — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 99,
+   "value_exact": 99.19,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Milk, excluding butter — United Arab Emirates",
+   "subject_ar": "حليب (دون الزبدة) — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 112,
+   "value_exact": 112.21,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — United Arab Emirates",
+   "subject_ar": "سكر ومحليات — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 33,
+   "value_exact": 33.17,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Sugar and sweeteners — United Arab Emirates",
+   "subject_ar": "سكر ومحليات — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 35,
+   "value_exact": 35.37,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — United Arab Emirates",
+   "subject_ar": "بقوليات — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 15,
+   "value_exact": 14.9,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Pulses — United Arab Emirates",
+   "subject_ar": "بقوليات — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 18,
+   "value_exact": 18.23,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — United Arab Emirates",
+   "subject_ar": "زيوت نباتية — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 28,
+   "value_exact": 28.4,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Vegetable oils — United Arab Emirates",
+   "subject_ar": "زيوت نباتية — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 27,
+   "value_exact": 27.35,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — United Arab Emirates",
+   "subject_ar": "سمك ومأكولات بحرية — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2023,
+   "value": 23,
+   "value_exact": 23.14,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/saudi-gulf-dishes",
+   "subject_en": "Aquatic animals (fish and seafood) — United Arab Emirates",
+   "subject_ar": "سمك ومأكولات بحرية — الإمارات",
+   "metric": "per_capita_kg",
+   "year": 2024,
+   "value": 22,
+   "value_exact": 22.33,
+   "unit": "kg per person per year",
+   "note": "FAO 'food available for consumption' (not eaten; waste not removed). FAO flag E = estimate. Say the year in the question.",
+   "sources": [
+    {
+     "name": "FAOSTAT Food Balance Sheets, element 645 (bulk file dated 2026-11-16)",
+     "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Our World in Data, per-capita-meat-type (FAO 2026)",
+     "url": "https://ourworldindata.org/grapher/per-capita-meat-type",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  }
+ ],
+ "withheld": []
+}

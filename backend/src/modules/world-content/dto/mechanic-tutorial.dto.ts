@@ -148,6 +148,14 @@ export class FirstNoteTutorialBidDto {
   seconds: number;
 }
 
+export class QassaAtharTutorialGuessDto {
+  @ApiProperty({ enum: ['team-a', 'team-b'] })
+  @IsIn(['team-a', 'team-b'])
+  team: 'team-a' | 'team-b';
+
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(80) animalId: string;
+}
+
 export class LaTahriqhaTutorialIngredientDto {
   @ApiProperty() @IsString() @MinLength(1) @MaxLength(80) id: string;
   @ApiProperty() @IsString() @MinLength(1) @MaxLength(120) label: string;
@@ -351,6 +359,7 @@ export class TutorialScenarioDto {
       'la-tahriqha',
       'odd-piece',
       'ekshifni',
+      'qassa-athar',
     ],
   })
   @IsOptional()
@@ -367,6 +376,7 @@ export class TutorialScenarioDto {
     'la-tahriqha',
     'odd-piece',
     'ekshifni',
+    'qassa-athar',
   ])
   kind?:
     | 'ryo'
@@ -380,7 +390,8 @@ export class TutorialScenarioDto {
     | 'first-note'
     | 'la-tahriqha'
     | 'odd-piece'
-    | 'ekshifni';
+    | 'ekshifni'
+    | 'qassa-athar';
 
   @ApiPropertyOptional({ enum: [1, 2] })
   @IsOptional()
@@ -388,11 +399,28 @@ export class TutorialScenarioDto {
   version?: 1 | 2;
 
   @ApiPropertyOptional()
-  @ValidateIf((value: TutorialScenarioDto) => value.kind !== 'combo')
+  @ValidateIf(
+    (value: TutorialScenarioDto) =>
+      value.kind !== 'combo' && value.kind !== 'qassa-athar',
+  )
   @IsString()
   @MinLength(1)
   @MaxLength(400)
   prompt?: string;
+
+  @ApiPropertyOptional()
+  @ValidateIf((value: TutorialScenarioDto) => value.kind === 'qassa-athar')
+  @IsString()
+  @MinLength(1)
+  @MaxLength(80)
+  hiddenAnimalId?: string;
+
+  @ApiPropertyOptional({ type: [QassaAtharTutorialGuessDto] })
+  @ValidateIf((value: TutorialScenarioDto) => value.kind === 'qassa-athar')
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => QassaAtharTutorialGuessDto)
+  guesses?: QassaAtharTutorialGuessDto[];
 
   @ApiPropertyOptional()
   @ValidateIf((value: TutorialScenarioDto) => value.kind === 'ekshifni')

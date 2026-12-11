@@ -21,6 +21,7 @@ const voiceMock = vi.hoisted(() => ({
   onAnswer: undefined as
     ((value: string, alternatives: string[]) => void) | undefined,
   onSkip: undefined as (() => void) | undefined,
+  onReading: undefined as ((reading: string) => void) | undefined,
   state: "idle" as string,
 }));
 
@@ -37,9 +38,11 @@ vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
   useBombVoiceInput: (input: {
     onAnswer: (value: string, alternatives: string[]) => void;
     onSkip: () => void;
+    onReading?: (reading: string) => void;
   }) => {
     voiceMock.onAnswer = input.onAnswer;
     voiceMock.onSkip = input.onSkip;
+    voiceMock.onReading = input.onReading;
     return {
       state: voiceMock.state as "idle",
       transcript: "",
@@ -247,7 +250,7 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو" },
+        payload: { answer: "طوكيو", clientJson: expect.any(String) },
       },
       expect.anything(),
     );
@@ -304,7 +307,7 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو" },
+        payload: { answer: "طوكيو", clientJson: expect.any(String) },
       },
       expect.anything(),
     );
@@ -409,10 +412,67 @@ describe("the answer lock opens on this command's own outcome", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو" },
+        payload: { answer: "طوكيو", clientJson: expect.any(String) },
       },
       expect.anything(),
     );
+  });
+
+  it("sends a spoken try that came in while the last one was judged, once it was wrong", async () => {
+    const cmd = vi.fn();
+    const { rerender } = renderPhone(runtimeOf(), cmd);
+    voiceMock.onAnswer?.("الهلال", []);
+    // The player is already saying the next name.
+    voiceMock.onAnswer?.("الاتحاد", []);
+    expect(cmd).toHaveBeenCalledTimes(1);
+    act(() =>
+      deliveryOf(cmd).onOutcome({ status: "accepted", runtimeRevision: 5 }),
+    );
+    rerender(phoneTree(afterWrongAnswer(), cmd));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(cmd).toHaveBeenCalledTimes(2);
+    expect(cmd).toHaveBeenLastCalledWith(
+      "gameplay-command",
+      expect.objectContaining({
+        payload: { answer: "الاتحاد", clientJson: expect.any(String) },
+      }),
+      expect.anything(),
+    );
+  });
+
+  it("drops a queued spoken try when the question moves on", async () => {
+    const cmd = vi.fn();
+    const { rerender } = renderPhone(runtimeOf(), cmd);
+    voiceMock.onAnswer?.("الهلال", []);
+    voiceMock.onAnswer?.("الاتحاد", []);
+    act(() =>
+      deliveryOf(cmd).onOutcome({ status: "accepted", runtimeRevision: 5 }),
+    );
+    rerender(
+      phoneTree(
+        runtimeOf(
+          { revision: 5, currentItem: { index: 2, totalItems: 10 } },
+          ACTOR_ACTIONS,
+          { itemIndex: 2 },
+        ),
+        cmd,
+      ),
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(cmd).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not queue a second tap of the same typed answer", async () => {
+    const cmd = vi.fn();
+    const { rerender } = renderPhone(runtimeOf(), cmd);
+    send("أوساكا");
+    fireEvent.click(screen.getByTestId("bomb-phone-submit"));
+    act(() =>
+      deliveryOf(cmd).onOutcome({ status: "accepted", runtimeRevision: 5 }),
+    );
+    rerender(phoneTree(afterWrongAnswer(), cmd));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(cmd).toHaveBeenCalledTimes(1);
   });
 
   it("waits for the state the server answered with before reading its verdict", () => {
@@ -871,6 +931,7 @@ describe("a spoken answer carries the engine's other guesses", () => {
           answer: "طوكيو",
           // The repeat of the answer itself is dropped: it is not a guess.
           alternativesJson: JSON.stringify(["دوكيو"]),
+          clientJson: expect.any(String),
         },
       },
       expect.anything(),
@@ -889,8 +950,62 @@ describe("a spoken answer carries the engine's other guesses", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو" },
+        payload: { answer: "طوكيو", clientJson: expect.any(String) },
       },
+      expect.anything(),
+    );
+  });
+});
+
+/**
+ * A reading still being spoken is offered to the server (2026-12-10).
+ *
+ * The phone never learns what is accepted, so it cannot decide a reading is
+ * the answer: it asks. Asking is not answering — it is a different message,
+ * carries no revision, and a miss shows the player nothing.
+ */
+describe("a reading still being spoken is offered to the server", () => {
+  const renderProbing = (runtime = runtimeOf()) => {
+    const cmd = vi.fn();
+    const bombProbe = vi.fn();
+    render(phoneTree(runtime, cmd, {}, { bombProbe }));
+    return { cmd, bombProbe };
+  };
+
+  it("asks about the picture on screen, without sending an answer", () => {
+    const { cmd, bombProbe } = renderProbing();
+
+    act(() => voiceMock.onReading?.("هذا جيرايا"));
+
+    expect(bombProbe).toHaveBeenCalledWith({
+      roundId: "round-1",
+      itemIndex: 1,
+      heard: "هذا جيرايا",
+      clientJson: expect.any(String),
+    });
+    expect(cmd).not.toHaveBeenCalled();
+    // Nothing is shown for a reading: no "غلط", no sending state.
+    expect(screen.queryByText(/غلط/)).toBeNull();
+  });
+
+  it("does not ask for a phone that may not answer", () => {
+    const { bombProbe } = renderProbing(runtimeOf({}, []));
+
+    act(() => voiceMock.onReading?.("جيرايا"));
+
+    expect(bombProbe).not.toHaveBeenCalled();
+  });
+
+  it("still sends the finished sentence as the attempt it is", () => {
+    const { cmd, bombProbe } = renderProbing();
+
+    act(() => voiceMock.onReading?.("جيرية"));
+    act(() => voiceMock.onAnswer?.("جيرية", []));
+
+    expect(bombProbe).toHaveBeenCalledTimes(1);
+    expect(cmd).toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({ commandType: "submit-answer" }),
       expect.anything(),
     );
   });

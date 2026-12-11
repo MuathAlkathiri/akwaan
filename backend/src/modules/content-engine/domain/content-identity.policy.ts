@@ -15,6 +15,7 @@ import {
   SemanticFact,
   SemanticTarget,
 } from './content-identity.types';
+import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 
 /**
  * Standard Arabic generic stems where the prompt text does not define the puzzle.
@@ -708,9 +709,11 @@ export function extractMechanicPayloadIdentity(
   if (mode === ChallengeAnswerMode.LA_TAHRIQHA) {
     const mech = input.mechanicPayload as
       | {
+          dishName?: unknown;
           ingredients?: Array<{ label?: unknown; correct?: boolean }>;
         }
       | undefined;
+    const dish = normalizeAnswer(extractText(mech?.dishName));
     const correct = (mech?.ingredients ?? [])
       .filter((i) => i.correct === true)
       .map((i) => normalizeAnswer(extractText(i.label)))
@@ -725,7 +728,7 @@ export function extractMechanicPayloadIdentity(
     return {
       answerMode: mode,
       structureKey: `la_tahriqha:c[${correct.join('~')}]|t[${traps.join('~')}]`,
-      ingredients: { correct, traps },
+      ingredients: { correct, traps, ...(dish ? { dish } : {}) },
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
     };
@@ -752,7 +755,11 @@ export function extractContentIdentity(
 
   const cognitiveTask = inferCognitiveTask(rawPrompt, mode, familyKey);
   const semanticTarget = extractSemanticTarget(input, normPrompt);
-  const mechanicPayload = extractMechanicPayloadIdentity(input);
+  const presentation = subjectPresentationOf(input.mechanicPayload);
+  const mechanicPayload = {
+    ...extractMechanicPayloadIdentity(input),
+    ...(presentation ? { subjectPresentation: presentation } : {}),
+  };
 
   const fingerprint = `${cognitiveTask.taskType}:${semanticTarget.normalizedValue}:${mechanicPayload.structureKey}`;
 
@@ -780,6 +787,12 @@ export function extractContentIdentity(
  * 2. Cognitive Task
  * 3. Mechanic Payload
  */
+/**
+ * لا تحرقها: how many of a dish's eight cards must differ for the same dish to
+ * be a new question (owner, Gate 1, 2026-12-10).
+ */
+export const LA_TAHRIQHA_MIN_CHANGED_CARDS = 3;
+
 /** How the composer marks an item's `metadata.entityId`. */
 export const COMPOSED_ENTITY_PREFIX = 'composed:';
 
@@ -889,6 +902,38 @@ export function compareContentIdentities(
     a.scopeKey && b.scopeKey && a.scopeKey !== b.scopeKey,
   );
 
+  // 0. A close-up and a full photo of one animal are two questions (owner,
+  // animals/wild, 2026-12-11): in القنبلة the picture is the question. Only
+  // items whose family declared a presentation in the catalog carry one, and
+  // only two of them from the same Scope with different presentations are
+  // decided here; the same presentation twice, or an item without one, goes
+  // on to every check below exactly as before. The other half of the ruling
+  // — never both in one bomb — is the bomb draw's (BombChallengeLauncher).
+  const presentationA = a.mechanicPayload.subjectPresentation;
+  const presentationB = b.mechanicPayload.subjectPresentation;
+  if (
+    presentationA &&
+    presentationB &&
+    presentationA !== presentationB &&
+    a.scopeKey &&
+    a.scopeKey === b.scopeKey
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_SUBJECT_PRESENTATION',
+      explanation: `The Scope declares "${presentationA}" and "${presentationB}" pictures of one subject to be different questions.`,
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask:
+          a.cognitiveTask.taskType === b.cognitiveTask.taskType
+            ? 'MATCH'
+            : 'MISMATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
   // Subjective prompts have no objective answer key. Compare their prompt
   // evidence without declaring unknown relationships distinct.
   if (
@@ -951,6 +996,55 @@ export function compareContentIdentities(
       },
       isCrossScope,
     };
+  }
+
+  // 1a. لا تحرقها (owner, Gate 1, 2026-12-10): a dish is its name and its
+  // eight cards. Two different dishes are two questions. The same dish comes
+  // back as a new question only when at least three of its eight cards
+  // differ; fewer, and the room is playing the same dish again.
+  if (
+    a.mechanicPayload.answerMode === ChallengeAnswerMode.LA_TAHRIQHA &&
+    b.mechanicPayload.answerMode === ChallengeAnswerMode.LA_TAHRIQHA &&
+    a.mechanicPayload.ingredients &&
+    b.mechanicPayload.ingredients
+  ) {
+    const left = a.mechanicPayload.ingredients;
+    const right = b.mechanicPayload.ingredients;
+    const dimensions: IdentityDimensionMatch = {
+      semanticTarget: 'UNKNOWN',
+      cognitiveTask: 'MATCH',
+      mechanicPayload: 'UNKNOWN',
+    };
+    if (left.dish && right.dish && left.dish !== right.dish) {
+      return {
+        result: 'DISTINCT',
+        reasonCode: 'DISTINCT_DISH_CARD_SET',
+        explanation: 'Two different dishes are two different questions.',
+        dimensions,
+        isCrossScope,
+      };
+    }
+    const cardsOf = (side: typeof left) =>
+      new Set([...side.correct, ...side.traps]);
+    const cardsA = cardsOf(left);
+    const cardsB = cardsOf(right);
+    const shared = [...cardsA].filter((card) => cardsB.has(card)).length;
+    const changed = Math.max(cardsA.size, cardsB.size) - shared;
+    return changed >= LA_TAHRIQHA_MIN_CHANGED_CARDS
+      ? {
+          result: 'DISTINCT',
+          reasonCode: 'DISTINCT_DISH_CARD_SET',
+          explanation: `The same dish with ${changed} of its cards changed is a new question (owner: three or more).`,
+          dimensions,
+          isCrossScope,
+        }
+      : {
+          result: 'DUPLICATE',
+          reasonCode: 'SAME_DISH_FEW_CARDS_CHANGED',
+          explanation: `The same dish with only ${changed} card(s) changed is the same question (owner: at least three must differ).`,
+          dimensions,
+          isCrossScope,
+        };
   }
 
   // 1b. A number taken from a dataset record is that record. Twenty price

@@ -5,11 +5,30 @@ import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import { EngineBudgetService } from './engine-budget.service';
 
-const DEFAULT_OPENROUTER_AUDIO_MODEL = 'google/gemini-2.5-flash';
-const DEFAULT_GEMINI_AUDIO_MODEL = 'gemini-2.5-flash';
+/**
+ * `google/gemini-2.5-flash` was the default until OpenRouter retired it: every
+ * listen answered HTTP 404 and a whole «من أول نغمة» batch came back without
+ * sound (staging job 6b1b048483296ae0aca79bc7, 2026-12-10). The voice judge
+ * moved to this model on 2026-12-06 for the same reason.
+ */
+const DEFAULT_OPENROUTER_AUDIO_MODEL = 'google/gemini-3.8-flash';
+/** Asked when the first model is gone (HTTP 404): an alias that follows the current Flash. */
+const FALLBACK_OPENROUTER_AUDIO_MODEL = '~google/gemini-flash-latest';
+const DEFAULT_GEMINI_AUDIO_MODEL = 'gemini-3.8-flash';
 const AUDIO_PROMPT_TOKENS = 1_200;
-const AUDIO_MAX_OUTPUT_TOKENS = 400;
+/**
+ * Gemini counts thinking against the output limit and returns empty text when
+ * thinking uses it all; 3.8 Flash thinks by default. The voice judge lost
+ * verdicts at 600 (2026-12-08) and settled on this.
+ */
+const AUDIO_MAX_OUTPUT_TOKENS = 2048;
 const AUDIO_CHECK_TIMEOUT_MS = 18_000;
+/** A few minutes of a song take longer to hear than a 30-second preview. */
+const audioCheckTimeoutFor = (audio: Buffer): number =>
+  Math.min(
+    90_000,
+    AUDIO_CHECK_TIMEOUT_MS + Math.floor(audio.length / (512 * 1024)) * 15_000,
+  );
 
 /** OpenRouter's `input_audio.format` for each format the check accepts. */
 const AUDIO_FORMATS = {
@@ -32,6 +51,247 @@ export interface MediaAudioCheckInput {
   clipKind: 'speech' | 'sound-effect';
   audioCue: string;
   sourceContext: string;
+}
+
+interface ListenInput {
+  jobId?: string;
+  reservationKey: string;
+  audioBytes: Buffer;
+  mimetype: 'audio/mpeg' | 'audio/wav' | 'audio/ogg';
+  clipTitle: string;
+}
+
+export interface SongPartLocateInput extends ListenInput {
+  songTitle: string;
+  artist: string;
+  /** The part players sing, as the question's author described it. */
+  partCue: string;
+  referenceTranscript?: string;
+  /** Length of the clip being heard, so a window past its end is refused. */
+  previewSeconds: number;
+}
+
+export interface SongPartLocateResult {
+  status: 'located' | 'rejected' | 'unchecked';
+  startSeconds?: number;
+  durationSeconds?: number;
+  heard?: string;
+  reason?: string;
+}
+
+export interface VocalStartInput extends ListenInput {
+  songTitle: string;
+  artist: string;
+  previewSeconds: number;
+}
+
+export interface VocalStartResult {
+  /** `silent`: no voice is sung anywhere in the clip. */
+  status: 'located' | 'silent' | 'unchecked';
+  /** Seconds from the clip's start to the first sung word. */
+  startSeconds?: number;
+  heard?: string;
+}
+
+/**
+ * Reads where the singing begins. Unreadable is "unchecked"; a clip the
+ * listener says holds no voice at all is "silent".
+ */
+export function interpretVocalStart(
+  raw: string,
+  previewSeconds: number,
+): VocalStartResult {
+  const parsed = parseJsonObject(raw);
+  if (!parsed || typeof parsed.vocals !== 'boolean') {
+    return { status: 'unchecked' };
+  }
+  const heard =
+    typeof parsed.heard === 'string' ? parsed.heard.trim().slice(0, 200) : '';
+  const notes = heard ? { heard } : {};
+  if (!parsed.vocals) return { status: 'silent', ...notes };
+  const start = Number(parsed.firstVocalSeconds);
+  if (!Number.isFinite(start) || start < 0 || start >= previewSeconds) {
+    return { status: 'unchecked', ...notes };
+  }
+  return { status: 'located', startSeconds: start, ...notes };
+}
+
+export interface TitleFreeWindowInput extends VocalStartInput {
+  /** Every name of the song; none may be sung inside the window. */
+  titles: readonly string[];
+  /** How long the window is: the auction ceiling. */
+  windowSeconds: number;
+}
+
+export type SecondsSpan = readonly [number, number];
+
+export interface SungSpansResult {
+  /** `silent`: no voice sung anywhere; `unchecked`: the reply was unreadable. */
+  status: 'heard' | 'silent' | 'unchecked';
+  sung?: SecondsSpan[];
+  titleSung?: SecondsSpan[];
+  heard?: string;
+}
+
+export interface TitleFreeWindowResult {
+  /**
+   * `located`: a window with the singer and no sung title. `title-in-clip`:
+   * singing was heard, but every window of that length sings the title.
+   */
+  status: 'located' | 'silent' | 'title-in-clip' | 'unchecked';
+  startSeconds?: number;
+  heard?: string;
+}
+
+function spansOf(raw: unknown, previewSeconds: number): SecondsSpan[] | null {
+  if (!Array.isArray(raw)) return null;
+  const spans: SecondsSpan[] = [];
+  for (const entry of raw) {
+    if (!Array.isArray(entry) || entry.length !== 2) return null;
+    const start = Number(entry[0]);
+    const end = Number(entry[1]);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+    const from = Math.max(0, Math.min(start, end));
+    const to = Math.min(previewSeconds, Math.max(start, end));
+    if (to > from) spans.push([from, to]);
+  }
+  return spans;
+}
+
+/**
+ * Reads where the singer sings and where the title is sung. Both lists are
+ * required: a reply that does not say where the title is cannot clear a
+ * window of it.
+ */
+export function interpretSungSpans(
+  raw: string,
+  previewSeconds: number,
+): SungSpansResult {
+  const parsed = parseJsonObject(raw);
+  if (!parsed || typeof parsed.vocals !== 'boolean') {
+    return { status: 'unchecked' };
+  }
+  const heard =
+    typeof parsed.heard === 'string' ? parsed.heard.trim().slice(0, 200) : '';
+  const notes = heard ? { heard } : {};
+  if (!parsed.vocals) return { status: 'silent', ...notes };
+  const sung = spansOf(parsed.sungSpans, previewSeconds);
+  const titleSung = spansOf(parsed.titleSpans, previewSeconds);
+  if (!sung?.length || !titleSung) return { status: 'unchecked', ...notes };
+  return { status: 'heard', sung, titleSung, ...notes };
+}
+
+/** Seconds of singing a window must hold to count as the singer's voice. */
+export const TITLE_FREE_MIN_SUNG_SECONDS = 2;
+/** Room kept between the window and a sung title, for a listener's rounding. */
+const TITLE_MARGIN_SECONDS = 0.5;
+
+/**
+ * The earliest window of `windowSeconds` that starts a second before a sung
+ * phrase, holds at least two seconds of singing and overlaps no sung title.
+ * Null when there is none: the song gets no clip (`SONG_TITLE_IN_CLIP`).
+ */
+export function chooseTitleFreeWindow(input: {
+  previewSeconds: number;
+  windowSeconds: number;
+  sung: readonly SecondsSpan[];
+  titleSung: readonly SecondsSpan[];
+}): number | null {
+  const length = Math.min(input.windowSeconds, input.previewSeconds);
+  const latest = Math.max(0, input.previewSeconds - length);
+  const overlap = (a: SecondsSpan, from: number, to: number) =>
+    Math.max(0, Math.min(a[1], to) - Math.max(a[0], from));
+  // A second before a sung phrase first, as the clip has always started;
+  // then every half second, so a title sung right after a phrase begins does
+  // not rule out the rest of that phrase.
+  const phraseStarts = [
+    ...new Set(
+      input.sung.map(([from]) =>
+        Math.max(0, Math.min(Math.floor(from - 1), Math.floor(latest))),
+      ),
+    ),
+  ].sort((a, b) => a - b);
+  const grid: number[] = [];
+  for (let at = 0; at <= latest; at += 0.5) grid.push(at);
+  for (const start of [...phraseStarts, ...grid]) {
+    const end = start + length;
+    const sung = input.sung.reduce(
+      (sum, span) => sum + overlap(span, start, end),
+      0,
+    );
+    if (sung < TITLE_FREE_MIN_SUNG_SECONDS) continue;
+    const clean = input.titleSung.every(
+      (span) =>
+        overlap(
+          [span[0] - TITLE_MARGIN_SECONDS, span[1] + TITLE_MARGIN_SECONDS],
+          start,
+          end,
+        ) === 0,
+    );
+    if (clean) return start;
+  }
+  return null;
+}
+
+/** A sung part shorter than this is not worth imitating; longer is a verse. */
+export const SONG_PART_MIN_SECONDS = 3;
+export const SONG_PART_MAX_SECONDS = 8;
+
+/**
+ * Reads the song verdict. Only a clip heard as the requested song AND
+ * holding the part, with a window inside the clip, is located; the window is
+ * held to 3–8 seconds. Anything unreadable is "unchecked", not "rejected".
+ */
+export function interpretSongPart(
+  raw: string,
+  previewSeconds: number,
+): SongPartLocateResult {
+  const parsed = parseJsonObject(raw);
+  if (
+    !parsed ||
+    typeof parsed.isRequestedSong !== 'boolean' ||
+    typeof parsed.containsPart !== 'boolean'
+  ) {
+    return { status: 'unchecked' };
+  }
+  const heard =
+    typeof parsed.heard === 'string' ? parsed.heard.trim().slice(0, 200) : '';
+  const reason =
+    typeof parsed.reason === 'string' ? parsed.reason.trim().slice(0, 240) : '';
+  const notes = { ...(heard ? { heard } : {}), ...(reason ? { reason } : {}) };
+  if (!parsed.isRequestedSong || !parsed.containsPart) {
+    return { status: 'rejected', ...notes };
+  }
+  const start = Number(parsed.startSeconds);
+  const end = Number(parsed.endSeconds);
+  if (
+    !Number.isFinite(start) ||
+    !Number.isFinite(end) ||
+    start < 0 ||
+    end <= start ||
+    start >= previewSeconds
+  ) {
+    return {
+      status: 'rejected',
+      ...notes,
+      reason: reason || 'no usable window',
+    };
+  }
+  let duration = Math.min(end, previewSeconds) - start;
+  duration = Math.min(SONG_PART_MAX_SECONDS, duration);
+  if (duration < SONG_PART_MIN_SECONDS) {
+    // Too short as heard: widen to the minimum when the clip has room.
+    if (start + SONG_PART_MIN_SECONDS > previewSeconds) {
+      return { status: 'rejected', ...notes, reason: 'part too short' };
+    }
+    duration = SONG_PART_MIN_SECONDS;
+  }
+  return {
+    status: 'located',
+    startSeconds: Math.round(start * 100) / 100,
+    durationSeconds: Math.round(duration * 100) / 100,
+    ...notes,
+  };
 }
 
 export interface MediaAudioCheckResult {
@@ -118,6 +378,108 @@ export class MediaAudioCheckService {
 
   async check(input: MediaAudioCheckInput): Promise<MediaAudioCheckResult> {
     if (!this.isAvailable()) return { status: 'unchecked' };
+    const text = await this.listen(
+      {
+        jobId: input.jobId,
+        reservationKey: input.reservationKey,
+        audioBytes: input.audioBytes,
+        mimetype: input.mimetype,
+        clipTitle: input.clipTitle,
+      },
+      this.buildPrompt(input),
+    );
+    if (!text) return { status: 'unchecked' };
+    return this.interpretVerdict(text);
+  }
+
+  /**
+   * Listens to a song preview (MP3, usually Apple's 30 seconds) and finds the
+   * window that holds the part a voice-mimic question asks players to sing.
+   * The anime audition above would refuse any song outright, so songs get
+   * their own question: is this the requested song by the requested artist,
+   * in its original studio version, and where in the clip is that part?
+   */
+  async locateSongPart(
+    input: SongPartLocateInput,
+  ): Promise<SongPartLocateResult> {
+    if (!this.isAvailable()) return { status: 'unchecked' };
+    const text = await this.listen(input, this.buildSongPrompt(input));
+    if (!text) return { status: 'unchecked' };
+    return interpretSongPart(text, input.previewSeconds);
+  }
+
+  /**
+   * من أول نغمة: where the voice comes in. A store preview often opens on a
+   * long instrumental intro, and fifteen seconds of it is music with no song
+   * to name (owner, 2026-12-08).
+   */
+  async locateVocalStart(input: VocalStartInput): Promise<VocalStartResult> {
+    if (!this.isAvailable()) return { status: 'unchecked' };
+    const text = await this.listen(input, this.buildVocalStartPrompt(input));
+    if (!text) return { status: 'unchecked' };
+    return interpretVocalStart(text, input.previewSeconds);
+  }
+
+  /**
+   * «زمن الطيبين»: a window with the singer's voice and no sung title. In
+   * طرب the title is the opening line and the refrain, so a clip from the
+   * first sung word would hand the answer to anyone who bids two seconds.
+   */
+  async locateTitleFreeWindow(
+    input: TitleFreeWindowInput,
+  ): Promise<TitleFreeWindowResult> {
+    if (!this.isAvailable()) return { status: 'unchecked' };
+    const text = await this.listen(input, this.buildTitleFreePrompt(input));
+    if (!text) return { status: 'unchecked' };
+    const heard = interpretSungSpans(text, input.previewSeconds);
+    const notes = heard.heard ? { heard: heard.heard } : {};
+    if (heard.status !== 'heard') return { status: heard.status, ...notes };
+    const start = chooseTitleFreeWindow({
+      previewSeconds: input.previewSeconds,
+      windowSeconds: input.windowSeconds,
+      sung: heard.sung!,
+      titleSung: heard.titleSung!,
+    });
+    return start === null
+      ? { status: 'title-in-clip', ...notes }
+      : { status: 'located', startSeconds: start, ...notes };
+  }
+
+  private buildTitleFreePrompt(input: TitleFreeWindowInput): string {
+    const seconds = Math.round(input.previewSeconds);
+    return [
+      "You are preparing a clip for an Arabic party game where players name a song from a few seconds of it, so the clip must not sing the song's title.",
+      `The attached clip is a ${seconds}-second store preview of "${input.songTitle}" by ${input.artist}.`,
+      `The song's title, in each form it goes by: ${input.titles.map((title) => `«${title}»`).join(' / ')}.`,
+      'LISTEN and answer:',
+      '1. sungSpans: every stretch where the lead singer is SINGING words (not instruments only, not a chorus alone), as [start, end] in seconds.',
+      '2. titleSpans: every stretch where the title, or a distinctive word of it, is sung by anyone (ignore small words such as يا، في، من، على). An empty list only if the title is never sung in this clip.',
+      `Seconds run from 0 to ${seconds}, to the nearest half second.`,
+      'Reply with JSON ONLY (no markdown, no extra text):',
+      '{"heard":"brief description of the clip","vocals":false,"sungSpans":[[0,0]],"titleSpans":[]}',
+    ].join('\n');
+  }
+
+  private buildVocalStartPrompt(input: VocalStartInput): string {
+    return [
+      'You are preparing a clip for an Arabic party game where players name a song from its first seconds.',
+      `The attached clip is a ${Math.round(input.previewSeconds)}-second store preview of "${input.songTitle}" by ${input.artist}.`,
+      'LISTEN and answer: is a human voice SINGING anywhere in this clip (not only instruments, not humming in the background)? If so, at what second does the first sung word begin?',
+      `firstVocalSeconds is measured from 0 to ${Math.round(input.previewSeconds)}, to the nearest half second.`,
+      'Reply with JSON ONLY (no markdown, no extra text):',
+      '{"heard":"brief description of the clip","vocals":false,"firstVocalSeconds":0}',
+    ].join('\n');
+  }
+
+  /**
+   * One audio question to Gemini, under the job's budget. Null when the
+   * budget refuses, the call fails, or nothing came back — the caller treats
+   * every one of those as "not heard".
+   */
+  private async listen(
+    input: ListenInput,
+    prompt: string,
+  ): Promise<string | null> {
     const openRouterKey = this.openRouterKey();
     const geminiKey = this.geminiKey();
     const model = this.resolveOpenRouterModel();
@@ -143,18 +505,34 @@ export class MediaAudioCheckService {
           },
         });
       } catch {
-        return { status: 'unchecked' };
+        return null;
       }
     }
 
-    const prompt = this.buildPrompt(input);
     let reply: {
       text: string;
       usage?: { promptTokens?: number; completionTokens?: number };
     } | null = null;
     try {
       if (openRouterKey) {
-        reply = await this.askOpenRouter(openRouterKey, model, prompt, input);
+        try {
+          reply = await this.askOpenRouter(openRouterKey, model, prompt, input);
+        } catch (error) {
+          // A retired model answers 404 for every clip. One more try on the
+          // alias keeps the batch's sound instead of losing all of it.
+          const gone =
+            error instanceof Error && /HTTP 404\b/.test(error.message);
+          if (!gone || model === FALLBACK_OPENROUTER_AUDIO_MODEL) throw error;
+          this.logger.warn(
+            `audio model ${model} is gone (HTTP 404); asking ${FALLBACK_OPENROUTER_AUDIO_MODEL}`,
+          );
+          reply = await this.askOpenRouter(
+            openRouterKey,
+            FALLBACK_OPENROUTER_AUDIO_MODEL,
+            prompt,
+            input,
+          );
+        }
       } else if (geminiKey) {
         const geminiModel = model.startsWith('google/')
           ? model.replace(/^google\//, '')
@@ -170,7 +548,7 @@ export class MediaAudioCheckService {
       this.logger.warn(
         `audio audition failed (${input.clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
       );
-      return { status: 'unchecked' };
+      return null;
     }
 
     if (reservationId && this.budget) {
@@ -185,8 +563,30 @@ export class MediaAudioCheckService {
         .catch(() => undefined);
     }
 
-    if (!reply?.text) return { status: 'unchecked' };
-    return this.interpretVerdict(reply.text);
+    return reply?.text || null;
+  }
+
+  private buildSongPrompt(input: SongPartLocateInput): string {
+    return [
+      'You are auditioning a song preview for an Arabic party game. Players hear a short iconic part of a famous song and sing it back; an AI scores how close they get.',
+      `The attached clip is a ${Math.round(input.previewSeconds)}-second preview downloaded from a music store.`,
+      '',
+      `Requested song: ${input.songTitle}`,
+      `Requested artist: ${input.artist}`,
+      `The part players must sing: ${input.partCue}`,
+      ...(input.referenceTranscript
+        ? [`Expected words of that part: ${input.referenceTranscript}`]
+        : []),
+      `Store listing: "${input.clipTitle}"`,
+      '',
+      'Answer three things by LISTENING, not from the listing:',
+      '1. isRequestedSong: the voice and melody are the requested song by the requested artist, in its original studio version (NEVER a cover, remix, live take, karaoke or a different song with a similar title).',
+      '2. containsPart: the requested part is clearly audible somewhere in this preview, sung, not only played by instruments.',
+      `3. startSeconds / endSeconds: where that part starts and ends inside this clip, in seconds from 0 to ${Math.round(input.previewSeconds)}. Make the window 3 to 8 seconds long and start it on the first sung word of the part.`,
+      '',
+      'Reply with JSON ONLY (no markdown, no extra text):',
+      '{"heard":"brief description of what is sung in the clip","isRequestedSong":false,"containsPart":false,"startSeconds":0,"endSeconds":0,"reason":"one short sentence"}',
+    ].join('\n');
   }
 
   private buildPrompt(input: MediaAudioCheckInput): string {
@@ -250,13 +650,16 @@ export class MediaAudioCheckService {
     apiKey: string,
     model: string,
     prompt: string,
-    input: MediaAudioCheckInput,
+    input: ListenInput,
   ): Promise<{
     text: string;
     usage?: { promptTokens?: number; completionTokens?: number };
   } | null> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), AUDIO_CHECK_TIMEOUT_MS);
+    const timer = setTimeout(
+      () => controller.abort(),
+      audioCheckTimeoutFor(input.audioBytes),
+    );
     try {
       const response = await this.httpFetch(
         'https://openrouter.ai/api/v1/chat/completions',
@@ -324,10 +727,13 @@ export class MediaAudioCheckService {
     apiKey: string,
     model: string,
     prompt: string,
-    input: MediaAudioCheckInput,
+    input: ListenInput,
   ): Promise<{ text: string } | null> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), AUDIO_CHECK_TIMEOUT_MS);
+    const timer = setTimeout(
+      () => controller.abort(),
+      audioCheckTimeoutFor(input.audioBytes),
+    );
     try {
       const response = await this.httpFetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,

@@ -19,6 +19,21 @@ import {
   SlotGenerationMode,
 } from './creative-plan.types';
 
+/** Name and stated pause reason of each family, for the owner-facing refusal. */
+function describeFamilies(
+  families: CanonicalFamily[],
+  keys: string[],
+): Array<{ familyKey: string; name?: string; reason?: string }> {
+  return keys.map((familyKey) => {
+    const fam = families.find((f) => f.familyKey === familyKey);
+    return {
+      familyKey,
+      ...(fam?.name ? { name: fam.name } : {}),
+      ...(fam?.pausedReason ? { reason: fam.pausedReason } : {}),
+    };
+  });
+}
+
 function effectiveEvidenceType(
   family: Partial<Pick<CanonicalFamily, 'evidenceType' | 'modality'>>,
   variant?: FamilyVariant,
@@ -472,6 +487,7 @@ export function allocateCreativeSlots(
       `Every family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is full (${fullFamilyKeys.join(', ')}). Add templates or families before generating more.`,
       {
         fullFamilyKeys,
+        fullFamilies: describeFamilies(allFamilies, fullFamilyKeys),
         mechanicKey: input.mechanicKey,
         scopeKey: input.scopeKey,
       },
@@ -488,6 +504,7 @@ export function allocateCreativeSlots(
           : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
       {
         pausedFamilyKeys,
+        pausedFamilies: describeFamilies(allFamilies, pausedFamilyKeys),
         unsupportedEvidenceFamilyKeys,
         totalCatalogFamilies: input.catalog.families.length,
         mechanicKey: input.mechanicKey,
@@ -956,14 +973,23 @@ function pickVariant(
       ),
   );
   if (variants.length === 0) return undefined;
-  const unusedHere = variants.filter(
+  // A template with a share takes its turn only when the draw lets it: the
+  // rotation would otherwise give it an equal turn whatever its share.
+  const rationed = variants.some((variant) => variant.share !== undefined);
+  const drawn = rationed
+    ? variants.filter(
+        (variant) => variant.share === undefined || rng() < variant.share,
+      )
+    : variants;
+  if (drawn.length === 0) return undefined;
+  const unusedHere = drawn.filter(
     (variant) => !usedInBatch.includes(variant.key),
   );
   const fresh = unusedHere.filter(
     (variant) => !usedRecently.includes(variant.key),
   );
   const pool =
-    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : variants;
+    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : drawn;
   return pool[Math.floor(rng() * pool.length) % pool.length];
 }
 

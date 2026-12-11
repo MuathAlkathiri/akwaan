@@ -80,6 +80,7 @@ import { FcCardQuestionService } from './application/fc-card-question.service';
 import { MinecraftCraftingComposer } from './application/minecraft-crafting-composer.service';
 import { MinecraftCraftingQuestionService } from './application/minecraft-crafting-question.service';
 import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
+import { LaTahriqhaDishService } from './application/la-tahriqha-dish.service';
 import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
 import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
@@ -94,6 +95,8 @@ import { CandidateMediaReviewService } from './application/candidate-media-revie
 import { MediaDiscoveryService } from './application/media-discovery.service';
 import { MediaLibraryService } from './application/media-library.service';
 import { ContentEngineMediaLibraryController } from './presentation/content-engine-media-library.controller';
+import { YoutubeProbeController } from './presentation/youtube-probe.controller';
+import { YoutubeProbeService } from './application/youtube-probe.service';
 import {
   EngineMediaLibraryDocument,
   EngineMediaLibrarySchema,
@@ -116,6 +119,11 @@ import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
 import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
 import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
+import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
+import { AudioTrimmerService } from './infrastructure/audio-trimmer.service';
+import { YoutubeSongSearchProvider } from './infrastructure/youtube-song-search.provider';
+import { FirstNoteSongCatalogService } from './application/first-note-song-catalog.service';
+import { SongLengthQuestionService } from './application/song-length-question.service';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
@@ -207,6 +215,7 @@ import {
     ContentEngineJobsController,
     ContentEngineInventoryController,
     ContentEngineMediaLibraryController,
+    YoutubeProbeController,
     ContentEngineAnswerAliasController,
   ],
   providers: [
@@ -314,6 +323,8 @@ import {
     MinecraftCraftingComposer,
     MinecraftCraftingQuestionService,
     SourcedNumberQuestionService,
+    LaTahriqhaDishService,
+    YoutubeProbeService,
     DifferenceSceneStore,
     DifferenceSceneService,
     CandidateMediaReviewService,
@@ -334,7 +345,8 @@ import {
       useFactory: (
         config: ConfigService,
       ): ImageSegmentationProvider | undefined => {
-        if (!resolveEngineMediaFlags(config).imageSegmentation) return undefined;
+        if (!resolveEngineMediaFlags(config).imageSegmentation)
+          return undefined;
         if (
           !config.get<string>('ENGINE_SEGMENTATION_API_URL')?.trim() ||
           !config.get<string>('ENGINE_SEGMENTATION_API_KEY')?.trim()
@@ -418,6 +430,69 @@ import {
             undefined,
         });
       },
+    },
+    {
+      // On by default (owner, 2026-12-08): used only by a Scope whose catalog
+      // declares `audioSource: "song-preview"` (the Music World). Set
+      // ENGINE_MEDIA_SONG_PREVIEW_ENABLED=false to leave song clips to a
+      // reviewer.
+      provide: ItunesSongPreviewDiscoveryProvider,
+      inject: [ConfigService],
+      useFactory: (
+        config: ConfigService,
+      ): ItunesSongPreviewDiscoveryProvider | null => {
+        const toggle = config
+          .get<string>('ENGINE_MEDIA_SONG_PREVIEW_ENABLED')
+          ?.trim()
+          .toLowerCase();
+        if (toggle && ['false', '0', 'no', 'off'].includes(toggle)) return null;
+        return new ItunesSongPreviewDiscoveryProvider({
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        });
+      },
+    },
+    {
+      provide: AudioTrimmerService,
+      useFactory: (): AudioTrimmerService => new AudioTrimmerService(),
+    },
+    {
+      // A song the store has no usable recording of is looked up on YouTube
+      // and its results offered to the reviewer. Search only: the clip is
+      // fetched by the owner's tool. ENGINE_MEDIA_YOUTUBE_ENABLED=false
+      // turns the search off.
+      provide: YoutubeSongSearchProvider,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): YoutubeSongSearchProvider | null => {
+        const toggle = config
+          .get<string>('ENGINE_MEDIA_YOUTUBE_ENABLED')
+          ?.trim()
+          .toLowerCase();
+        if (toggle && ['false', '0', 'no', 'off'].includes(toggle)) return null;
+        return new YoutubeSongSearchProvider();
+      },
+    },
+    {
+      // من أول نغمة songs come from the store's catalogue of each Scope's
+      // chosen artists. Off with the song-preview source.
+      provide: FirstNoteSongCatalogService,
+      inject: [ItunesSongPreviewDiscoveryProvider],
+      useFactory: (
+        store: ItunesSongPreviewDiscoveryProvider | null,
+      ): FirstNoteSongCatalogService | null =>
+        store ? new FirstNoteSongCatalogService(store) : null,
+    },
+    {
+      provide: SongLengthQuestionService,
+      inject: [FirstNoteSongCatalogService, ItunesSongPreviewDiscoveryProvider],
+      useFactory: (
+        catalogs: FirstNoteSongCatalogService | null,
+        store: ItunesSongPreviewDiscoveryProvider | null,
+      ): SongLengthQuestionService | null =>
+        catalogs
+          ? new SongLengthQuestionService(catalogs, store ?? undefined)
+          : null,
     },
     MediaDiscoveryService,
     MediaVisualCheckService,

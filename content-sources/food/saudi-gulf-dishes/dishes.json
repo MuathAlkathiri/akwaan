@@ -1,0 +1,1461 @@
+{
+  "version": 1,
+  "scopeKey": "saudi-gulf-dishes",
+  "about": "لا تحرقها dish records. Rule: correct card in every one of three independent sources; distractor in none; partial = neverCard. Written by the Data role.",
+  "dishes": [
+    {
+      "dishKey": "balaleet",
+      "dishName": {
+        "ar": "بلاليط",
+        "en": "Balaleet"
+      },
+      "angle": "home-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "gulfspoon.com",
+          "url": "https://gulfspoon.com/recipes/emirati-balaleet/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "ninefoods.com.pk",
+          "url": "https://ninefoods.com.pk/arabian-foods/emirati-foods/emirati-balaleet/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "eeina.com",
+          "url": "https://eeina.com/en/recipes/balaleet.html",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "forkue.com",
+          "url": "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "شعيرية",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "سكر",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "هيل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "زعفران",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بيض",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ماء ورد",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "دبس تمر",
+          "sisterDish": "لقيمات",
+          "whyWrong": "«دبس تمر» من لقيمات، وما يدخل في بلاليط",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في بلاليط",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "حليب",
+          "sisterDish": "شعيرية بالحليب",
+          "whyWrong": "«حليب» من شعيرية بالحليب، وما يدخل في بلاليط",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فستق",
+          "sisterDish": "كنافة",
+          "whyWrong": "«فستق» من كنافة، وما يدخل في بلاليط"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في بلاليط"
+        }
+      ],
+      "neverCard": [
+        "سمن",
+        "قرفة"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": "traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قرفة» ما تطلع بطاقة (بعض البيوت تحطها)",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Balaleet_2019.jpg/1280px-Balaleet_2019.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Balaleet_2019.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Droodkin"
+      }
+    },
+    {
+      "dishKey": "chicken-kabsa",
+      "dishName": {
+        "ar": "كبسة دجاج",
+        "en": "Chicken Kabsa"
+      },
+      "angle": "spice-pot",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "manusmenu.com",
+          "url": "https://www.manusmenu.com/chicken-kabsa",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "eatingheritage.com",
+          "url": "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "notsoordinaryrecipes.com",
+          "url": "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Kabsa",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "رز",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "هيل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "لومي",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "قرفة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ورق غار",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "نعناع",
+          "sisterDish": "برياني",
+          "whyWrong": "«نعناع» من برياني، وما يدخل في كبسة دجاج"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز بالشعيرية",
+          "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في كبسة دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بطاطس",
+          "sisterDish": "برياني",
+          "whyWrong": "«بطاطس» من برياني، وما يدخل في كبسة دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "حمص حب",
+          "sisterDish": "رز شامي",
+          "whyWrong": "«حمص حب» من رز شامي، وما يدخل في كبسة دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "neverCard": [
+        "جزر",
+        "زعفران",
+        "كزبرة",
+        "بصل",
+        "طماطم",
+        "لبن"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": "Wikipedia (en) lists onions only as an optional addition and tomato only as the daqqus side sauce, so both are neverCard although the three recipes use them. «دجاج» is never a card (dish name). «قرنفل» is absent from one recipe, «زعفران» is in Wikipedia's spice list: neither is usable. | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لبن» ما يطلع بطاقة (يتقدم معها)",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Kabsa.jpg/1280px-Kabsa.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kabsa.jpg",
+        "licence": "Public domain",
+        "author": "Basel15 at en.wikipedia"
+      }
+    },
+    {
+      "dishKey": "mandi-lahm",
+      "dishName": {
+        "ar": "مندي لحم",
+        "en": "Mandi (lamb)"
+      },
+      "dishNote": {
+        "ar": "الحضرمي"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "هيل"
+        },
+        {
+          "ar": "قرنفل"
+        },
+        {
+          "ar": "قرفة"
+        },
+        {
+          "ar": "ورق غار"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جزر",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«جزر» من رز بخاري، وما يدخل في مندي لحم"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز بالشعيرية",
+          "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في مندي لحم"
+        },
+        {
+          "ar": "حمص حب",
+          "sisterDish": "رز شامي",
+          "whyWrong": "«حمص حب» من رز شامي، وما يدخل في مندي لحم"
+        },
+        {
+          "ar": "نعناع",
+          "sisterDish": "برياني",
+          "whyWrong": "«نعناع» من برياني، وما يدخل في مندي لحم"
+        },
+        {
+          "ar": "بطاطس",
+          "sisterDish": "برياني",
+          "whyWrong": "«بطاطس» من برياني، وما يدخل في مندي لحم"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "بصل",
+        "لومي",
+        "زبيب",
+        "دقوس"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الوصف صار «الحضرمي»",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mandi_Lamb_Shank%2C_Lepak_%40_Sultan%2C_62_Bussorah_St%2C_Singapore_%2801%29.jpg/1280px-Mandi_Lamb_Shank%2C_Lepak_%40_Sultan%2C_62_Bussorah_St%2C_Singapore_%2801%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mandi_Lamb_Shank,_Lepak_@_Sultan,_62_Bussorah_St,_Singapore_(01).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Moheen Reeyad"
+      }
+    },
+    {
+      "dishKey": "jareesh",
+      "dishName": {
+        "ar": "جريش",
+        "en": "Jareesh"
+      },
+      "dishNote": {
+        "ar": "السعودية"
+      },
+      "canonical": [
+        {
+          "ar": "قمح"
+        },
+        {
+          "ar": "لبن"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "مرق"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "كوسا",
+          "sisterDish": "مرقوق",
+          "whyWrong": "«كوسا» من مرقوق، وما يدخل في جريش"
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "مرقوق",
+          "whyWrong": "«جزر» من مرقوق، وما يدخل في جريش"
+        },
+        {
+          "ar": "قرنفل",
+          "sisterDish": "كبسة",
+          "whyWrong": "«قرنفل» من كبسة، وما يدخل في جريش"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "شوربة الشعيرية",
+          "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في جريش"
+        },
+        {
+          "ar": "عدس",
+          "sisterDish": "حليم",
+          "whyWrong": "«عدس» من حليم، وما يدخل في جريش"
+        }
+      ],
+      "neverCard": [
+        "دجاج",
+        "كمون",
+        "هيل",
+        "طماطم",
+        "لحم",
+        "دقيق",
+        "خبز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «لحم» صار لا يطلع بطاقة (يُطبخ بلحم أو دجاج)، وبداله «مرق» | 2026-12-10 مراجعة العدل: «دقيق» و«خبز» من القمح نفسه، ما يصيرون فخ",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Jareesh Saudi dish"
+    },
+    {
+      "dishKey": "marqooq",
+      "dishName": {
+        "ar": "مرقوق",
+        "en": "Marqooq"
+      },
+      "dishNote": {
+        "ar": "نجد"
+      },
+      "canonical": [
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "كوسا"
+        },
+        {
+          "ar": "جزر"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "دقيق"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بامية",
+          "sisterDish": "مرق البامية",
+          "whyWrong": "«بامية» من مرق البامية، وما يدخل في مرقوق"
+        },
+        {
+          "ar": "لبن",
+          "sisterDish": "جريش",
+          "whyWrong": "«لبن» من جريش، وما يدخل في مرقوق"
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«زبيب» من رز بخاري، وما يدخل في مرقوق"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "شوربة الشعيرية",
+          "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في مرقوق"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "كبسة",
+          "whyWrong": "«رز» من كبسة، وما يدخل في مرقوق"
+        }
+      ],
+      "neverCard": [
+        "باذنجان",
+        "بطاطس",
+        "ثوم",
+        "كزبرة",
+        "قمح",
+        "خبز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» و«خبز» ما يصيرون فخ والدقيق صح",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Margoog Saudi stew dish"
+    },
+    {
+      "dishKey": "mataziz",
+      "dishName": {
+        "ar": "مطازيز",
+        "en": "Mataziz"
+      },
+      "dishNote": {
+        "ar": "القصيم"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "جزر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "لبن",
+          "sisterDish": "جريش",
+          "whyWrong": "«لبن» من جريش، وما يدخل في مطازيز"
+        },
+        {
+          "ar": "بامية",
+          "sisterDish": "مرق البامية",
+          "whyWrong": "«بامية» من مرق البامية، وما يدخل في مطازيز"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "شوربة الشعيرية",
+          "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في مطازيز"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "كبسة",
+          "whyWrong": "«رز» من كبسة، وما يدخل في مطازيز"
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«زبيب» من رز بخاري، وما يدخل في مطازيز"
+        }
+      ],
+      "neverCard": [
+        "كوسا",
+        "بطاطس",
+        "ثوم",
+        "قمح",
+        "خبز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» و«خبز» ما يصيرون فخ والدقيق صح",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/1%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:1%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "MrJoker07 cropped photo fom the original work by  Ali from Riyadh : )"
+      }
+    },
+    {
+      "dishKey": "harees",
+      "dishName": {
+        "ar": "هريس",
+        "en": "Harees"
+      },
+      "dishNote": {
+        "ar": "السعودية"
+      },
+      "canonical": [
+        {
+          "ar": "قمح"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "هيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "لبن",
+          "sisterDish": "جريش",
+          "whyWrong": "«لبن» من جريش، وما يدخل في هريس"
+        },
+        {
+          "ar": "كوسا",
+          "sisterDish": "مرقوق",
+          "whyWrong": "«كوسا» من مرقوق، وما يدخل في هريس"
+        },
+        {
+          "ar": "عدس",
+          "sisterDish": "حليم",
+          "whyWrong": "«عدس» من حليم، وما يدخل في هريس"
+        },
+        {
+          "ar": "ورق غار",
+          "sisterDish": "كبسة",
+          "whyWrong": "«ورق غار» من كبسة، وما يدخل في هريس"
+        }
+      ],
+      "neverCard": [
+        "دجاج",
+        "قرفة",
+        "بهارات",
+        "دقيق"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ البصل والهيل يختلفون من بيت لبيت | 2026-12-10 مراجعة العدل: «دقيق» ما يصير فخ والقمح صح",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Armenian_Harisa.JPG/1280px-Armenian_Harisa.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Armenian_Harisa.JPG",
+        "licence": "CC BY-SA 4.0",
+        "author": "Ketone16"
+      }
+    },
+    {
+      "dishKey": "luqaimat",
+      "dishName": {
+        "ar": "لقيمات",
+        "en": "Luqaimat"
+      },
+      "dishNote": {
+        "ar": "الخليجية"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "خميرة"
+        },
+        {
+          "ar": "زيت"
+        },
+        {
+          "ar": "دبس"
+        },
+        {
+          "ar": "هيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في لقيمات"
+        },
+        {
+          "ar": "فستق",
+          "sisterDish": "قطايف",
+          "whyWrong": "«فستق» من قطايف، وما يدخل في لقيمات"
+        },
+        {
+          "ar": "قشطة",
+          "sisterDish": "قطايف",
+          "whyWrong": "«قشطة» من قطايف، وما يدخل في لقيمات"
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "كنافة",
+          "whyWrong": "«جبن» من كنافة، وما يدخل في لقيمات"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في لقيمات"
+        }
+      ],
+      "neverCard": [
+        "عسل",
+        "سكر",
+        "قطر",
+        "زعفران",
+        "سمسم"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الدبس أو العسل أو القطر: كلها تقدّم معها | 2026-12-10: فخ «جلاش» انشال (واضح)، وبداله «سميد»",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Loukoumades.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Loukoumades.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Flickr.com user \"avlxyz\""
+      }
+    },
+    {
+      "dishKey": "mutabbaq",
+      "dishName": {
+        "ar": "مطبق",
+        "en": "Mutabbaq"
+      },
+      "dishNote": {
+        "ar": "السعودي المالح"
+      },
+      "canonical": [
+        {
+          "ar": "عجين"
+        },
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "كراث"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سبانخ",
+          "sisterDish": "فطيرة السبانخ",
+          "whyWrong": "«سبانخ» من فطيرة السبانخ، وما يدخل في مطبق"
+        },
+        {
+          "ar": "زعتر",
+          "sisterDish": "مناقيش",
+          "whyWrong": "«زعتر» من مناقيش، وما يدخل في مطبق"
+        },
+        {
+          "ar": "قطر",
+          "sisterDish": "مطبق حلو",
+          "whyWrong": "«قطر» من مطبق حلو، وما يدخل في مطبق"
+        },
+        {
+          "ar": "قشطة",
+          "sisterDish": "مطبق حلو",
+          "whyWrong": "«قشطة» من مطبق حلو، وما يدخل في مطبق"
+        }
+      ],
+      "neverCard": [
+        "جبن",
+        "فلفل",
+        "طماطم",
+        "موز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Murtabak.jpg/1280px-Murtabak.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Murtabak.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mojackjutaily"
+      }
+    },
+    {
+      "dishKey": "saleeg",
+      "dishName": {
+        "ar": "سليق",
+        "en": "Saleeg"
+      },
+      "dishNote": {
+        "ar": "الحجازي"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "مرق"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "مستكة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جزر",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«جزر» من رز بخاري، وما يدخل في سليق"
+        },
+        {
+          "ar": "سكر",
+          "sisterDish": "رز بالحليب",
+          "whyWrong": "«سكر» من رز بالحليب، وما يدخل في سليق"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز بالشعيرية",
+          "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في سليق"
+        },
+        {
+          "ar": "كركم",
+          "sisterDish": "برياني",
+          "whyWrong": "«كركم» من برياني، وما يدخل في سليق"
+        },
+        {
+          "ar": "زعفران",
+          "sisterDish": "برياني",
+          "whyWrong": "«زعفران» من برياني، وما يدخل في سليق"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "دقوس",
+        "بهارات",
+        "زبدة",
+        "دجاج",
+        "لحم",
+        "زبيب",
+        "لومي"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «دجاج» ما يطلع بطاقة (يتسوى بلحم كذلك) وبداله «مستكة»؛ «زبيب» و«لومي» ما يصيرون فخ (الزبيب يتزين به)",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Hijazi_Saleeg.jpg/1280px-The_Hijazi_Saleeg.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Hijazi_Saleeg.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sayom"
+      }
+    },
+    {
+      "dishKey": "masoub",
+      "dishName": {
+        "ar": "معصوب",
+        "en": "Masoub"
+      },
+      "dishNote": {
+        "ar": "جازان"
+      },
+      "canonical": [
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "موز"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "عسل"
+        },
+        {
+          "ar": "قشطة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "حلاوة طحينية",
+          "whyWrong": "«طحينة» من حلاوة طحينية، وما يدخل في معصوب"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في معصوب"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في معصوب"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "مهلبية",
+          "whyWrong": "«ماء ورد» من مهلبية، وما يدخل في معصوب"
+        }
+      ],
+      "neverCard": [
+        "حليب",
+        "قرفة",
+        "سكر",
+        "زبدة",
+        "لوز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لوز» ما يصير فخ (يتزين به أحيانًا)",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yemeni_Masoob.jpg/1280px-Yemeni_Masoob.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "SharabSalam"
+      }
+    },
+    {
+      "dishKey": "thareed",
+      "dishName": {
+        "ar": "ثريد",
+        "en": "Thareed"
+      },
+      "dishNote": {
+        "ar": "السعودية"
+      },
+      "canonical": [
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "مرق"
+        },
+        {
+          "ar": "كوسا"
+        },
+        {
+          "ar": "بصل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "حمص",
+          "sisterDish": "فتة",
+          "whyWrong": "«حمص» من فتة، وما يدخل في ثريد"
+        },
+        {
+          "ar": "لبن",
+          "sisterDish": "فتة",
+          "whyWrong": "«لبن» من فتة، وما يدخل في ثريد"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "شوربة الشعيرية",
+          "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في ثريد"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "كبسة",
+          "whyWrong": "«رز» من كبسة، وما يدخل في ثريد"
+        },
+        {
+          "ar": "عدس",
+          "sisterDish": "شوربة العدس",
+          "whyWrong": "«عدس» من شوربة العدس، وما يدخل في ثريد"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "جزر",
+        "بطاطس",
+        "ثوم",
+        "دقيق"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «دقيق» ما يصير فخ والخبز صح",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tharid..JPG/1280px-Tharid..JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Tharid..JPG",
+        "licence": "CC0",
+        "author": "Miansari66"
+      }
+    },
+    {
+      "dishKey": "samboosa",
+      "dishName": {
+        "ar": "سمبوسة",
+        "en": "Samboosa"
+      },
+      "dishNote": {
+        "ar": "حشوة اللحم"
+      },
+      "canonical": [
+        {
+          "ar": "عجين"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "كراث"
+        },
+        {
+          "ar": "فلفل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سبانخ",
+          "sisterDish": "فطيرة السبانخ",
+          "whyWrong": "«سبانخ» من فطيرة السبانخ، وما يدخل في سمبوسة"
+        },
+        {
+          "ar": "عدس",
+          "sisterDish": "سمبوسة حبشية",
+          "whyWrong": "«عدس» من سمبوسة حبشية، وما يدخل في سمبوسة"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "ورق عنب",
+          "whyWrong": "«رز» من ورق عنب، وما يدخل في سمبوسة"
+        },
+        {
+          "ar": "زعتر",
+          "sisterDish": "مناقيش",
+          "whyWrong": "«زعتر» من مناقيش، وما يدخل في سمبوسة"
+        }
+      ],
+      "neverCard": [
+        "جبن",
+        "بطاطس",
+        "ثوم",
+        "بهارات",
+        "ملفوف",
+        "بازلاء"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الطبق صار «سمبوسة (حشوة اللحم)»؛ «ملفوف» و«بازلاء» ما يصيرون فخ (سمبوسة الخضار)",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Vegetarian_Samosa.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Vegetarian_Samosa.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Ralbahitha"
+      }
+    },
+    {
+      "dishKey": "saudi-coffee",
+      "dishName": {
+        "ar": "قهوة سعودية",
+        "en": "Saudi coffee"
+      },
+      "canonical": [
+        {
+          "ar": "بن"
+        },
+        {
+          "ar": "هيل"
+        },
+        {
+          "ar": "زعفران"
+        },
+        {
+          "ar": "قرنفل"
+        },
+        {
+          "ar": "زنجبيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "نعناع",
+          "sisterDish": "شاي بالنعناع",
+          "whyWrong": "«نعناع» من شاي بالنعناع، وما يدخل في قهوة سعودية"
+        },
+        {
+          "ar": "يانسون",
+          "sisterDish": "مشروب اليانسون",
+          "whyWrong": "«يانسون» من مشروب اليانسون، وما يدخل في قهوة سعودية"
+        },
+        {
+          "ar": "حليب",
+          "sisterDish": "لاتيه",
+          "whyWrong": "«حليب» من لاتيه، وما يدخل في قهوة سعودية"
+        },
+        {
+          "ar": "كاكاو",
+          "sisterDish": "موكا",
+          "whyWrong": "«كاكاو» من موكا، وما يدخل في قهوة سعودية"
+        },
+        {
+          "ar": "كراميل",
+          "sisterDish": "كراميل ماكياتو",
+          "whyWrong": "«كراميل» من كراميل ماكياتو، وما يدخل في قهوة سعودية"
+        }
+      ],
+      "neverCard": [
+        "سكر",
+        "قرفة",
+        "ورد"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الزنجبيل والزعفران يختلفان من منطقة لمنطقة",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Arabic coffee dallah",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Canbel"
+      }
+    },
+    {
+      "dishKey": "kleija",
+      "dishName": {
+        "ar": "كليجا",
+        "en": "Kleija"
+      },
+      "dishNote": {
+        "ar": "القصيم"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "تمر"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "هيل"
+        },
+        {
+          "ar": "قرفة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سميد",
+          "sisterDish": "معمول",
+          "whyWrong": "«سميد» من معمول، وما يدخل في كليجا"
+        },
+        {
+          "ar": "فستق",
+          "sisterDish": "معمول",
+          "whyWrong": "«فستق» من معمول، وما يدخل في كليجا"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسكويت جوز الهند",
+          "whyWrong": "«جوز هند» من بسكويت جوز الهند، وما يدخل في كليجا"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "معمول",
+          "whyWrong": "«ماء ورد» من معمول، وما يدخل في كليجا"
+        }
+      ],
+      "neverCard": [
+        "سكر",
+        "سمسم",
+        "زعفران"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kleeja_1.JPG/1280px-Kleeja_1.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kleeja_1.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Abodi009"
+      }
+    },
+    {
+      "dishKey": "areeka",
+      "dishName": {
+        "ar": "عريكة",
+        "en": "Areeka"
+      },
+      "dishNote": {
+        "ar": "الجنوبية"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق بر"
+        },
+        {
+          "ar": "تمر"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "عسل"
+        },
+        {
+          "ar": "قشطة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "حلاوة طحينية",
+          "whyWrong": "«طحينة» من حلاوة طحينية، وما يدخل في عريكة"
+        },
+        {
+          "ar": "لوز",
+          "sisterDish": "حلويات الرز",
+          "whyWrong": "«لوز» من حلويات الرز، وما يدخل في عريكة"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في عريكة"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في عريكة"
+        },
+        {
+          "ar": "فستق",
+          "sisterDish": "كنافة",
+          "whyWrong": "«فستق» من كنافة، وما يدخل في عريكة"
+        }
+      ],
+      "neverCard": [
+        "حليب",
+        "موز",
+        "بيض"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «خبز» صار «دقيق بر» | ⚠️ القشطة: تجي مع عريكة المطاعم، ومو كل بيت يحطها",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Arika%2C_a_Saudi_dish.jpg/1280px-Arika%2C_a_Saudi_dish.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Arika,_a_Saudi_dish.jpg",
+        "licence": "CC0",
+        "author": "sayom"
+      }
+    },
+    {
+      "dishKey": "bukhari-rice",
+      "dishName": {
+        "ar": "رز بخاري",
+        "en": "Bukhari rice"
+      },
+      "canonical": [
+        {
+          "ar": "جزر"
+        },
+        {
+          "ar": "زبيب"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "قرفة"
+        },
+        {
+          "ar": "هيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "نعناع",
+          "sisterDish": "برياني",
+          "whyWrong": "«نعناع» من برياني، وما يدخل في رز بخاري"
+        },
+        {
+          "ar": "بطاطس",
+          "sisterDish": "برياني",
+          "whyWrong": "«بطاطس» من برياني، وما يدخل في رز بخاري"
+        },
+        {
+          "ar": "لبن",
+          "sisterDish": "برياني",
+          "whyWrong": "«لبن» من برياني، وما يدخل في رز بخاري"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز بالشعيرية",
+          "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في رز بخاري"
+        }
+      ],
+      "neverCard": [
+        "دجاج",
+        "لوز",
+        "طماطم",
+        "ثوم",
+        "لحم",
+        "لومي"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لحم» ما يطلع بطاقة (يتسوى بدجاج كذلك) وبداله «هيل»؛ «لومي» ما يصير فخ",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Afghan_Palo.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Afghan_Palo.jpg",
+        "licence": "CC BY-SA 1.0",
+        "author": "Jost Wagner"
+      }
+    },
+    {
+      "dishKey": "makbous-rubyan",
+      "dishName": {
+        "ar": "مكبوس ربيان",
+        "en": "Shrimp machboos"
+      },
+      "dishNote": {
+        "ar": "الخليجي"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "لومي"
+        },
+        {
+          "ar": "هيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جزر",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«جزر» من رز بخاري، وما يدخل في مكبوس ربيان"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز بالشعيرية",
+          "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في مكبوس ربيان"
+        },
+        {
+          "ar": "نعناع",
+          "sisterDish": "برياني",
+          "whyWrong": "«نعناع» من برياني، وما يدخل في مكبوس ربيان"
+        },
+        {
+          "ar": "حليب",
+          "sisterDish": "سليق",
+          "whyWrong": "«حليب» من سليق، وما يدخل في مكبوس ربيان"
+        }
+      ],
+      "neverCard": [
+        "ثوم",
+        "كزبرة",
+        "قرفة",
+        "زبيب",
+        "لبن"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «زبيب» (الحشو) و«لبن» ما يصيرون فخ",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "qursan",
+      "dishName": {
+        "ar": "قرصان",
+        "en": "Qursan"
+      },
+      "dishNote": {
+        "ar": "نجد"
+      },
+      "canonical": [
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "مرق"
+        },
+        {
+          "ar": "كوسا"
+        },
+        {
+          "ar": "جزر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "حمص",
+          "sisterDish": "فتة",
+          "whyWrong": "«حمص» من فتة، وما يدخل في قرصان"
+        },
+        {
+          "ar": "لبن",
+          "sisterDish": "فتة",
+          "whyWrong": "«لبن» من فتة، وما يدخل في قرصان"
+        },
+        {
+          "ar": "بامية",
+          "sisterDish": "مرق البامية",
+          "whyWrong": "«بامية» من مرق البامية، وما يدخل في قرصان"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "شوربة الشعيرية",
+          "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في قرصان"
+        }
+      ],
+      "neverCard": [
+        "بصل",
+        "طماطم",
+        "بطاطس",
+        "قمح"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» ما يصير فخ والخبز صح",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Qursan Saudi food dish"
+    }
+  ],
+  "bombOnly": [
+    {
+      "reason": "audit 2026-12-10: ghee/butter and chicken/other meat are alternatives in sources; only 3 unconditional cards (رز، حليب، مرق)",
+      "key": "saleeg"
+    }
+  ]
+}

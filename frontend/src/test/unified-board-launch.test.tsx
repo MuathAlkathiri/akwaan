@@ -348,6 +348,32 @@ describe("unified board", () => {
     expect(tile("0#slot_2").tagName).toBe("BUTTON");
   });
 
+  it("shows a position this account has finished as «خلّصتوها ✓», not as a fault", async () => {
+    const positions = OCCURRENCE_WORLDS.flatMap((worldId, occurrenceIndex) =>
+      SLOTS.map((slotKey, index) =>
+        position(occurrenceIndex, worldId, slotKey, index, {
+          ...(occurrenceIndex === 0 && slotKey === "slot_2"
+            ? { contentSpent: true as const }
+            : {}),
+        }),
+      ),
+    );
+    renderBoard(unifiedMatch({ positions }));
+
+    const spent = tile("0#slot_2");
+    // Not selectable: questions are never repeated to make it playable.
+    expect(spent.tagName).toBe("ARTICLE");
+    expect(spent.dataset.contentSpent).toBe("true");
+    expect(spent.textContent).toContain("خلّصتوها ✓");
+    expect(spent.getAttribute("aria-label")).toContain("خلّصتوها");
+    // An achievement, never the language of something broken.
+    expect(spent.getAttribute("aria-label")).not.toContain("مو مفعّل");
+    // The same mechanic in another occurrence is still there to pick.
+    expect(tile("1#slot_2").tagName).toBe("BUTTON");
+    await userEvent.click(spent);
+    expect(mocks.prepare).not.toHaveBeenCalled();
+  });
+
   it("tells a broken position apart from an unimplemented mechanic", () => {
     const positions = OCCURRENCE_WORLDS.flatMap((worldId, occurrenceIndex) =>
       SLOTS.map((slotKey, index) =>

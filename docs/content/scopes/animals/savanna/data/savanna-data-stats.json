@@ -1,0 +1,1051 @@
+{
+ "units": {
+  "speed": "km/h",
+  "height": "cm (shoulder)",
+  "gestation": "days",
+  "weight": "kg"
+ },
+ "animals": [
+  {
+   "id": "lion",
+   "nameEn": "Lion",
+   "scientificName": "Panthera leo",
+   "adwUrl": "https://animaldiversity.org/accounts/Panthera_leo/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no running speed; Smithsonian NZP lion page has none either."
+   },
+   "height": {
+    "value": 110,
+    "unitRead": "1 to 1.2 m (read as metres)",
+    "unitOut": null,
+    "sourceUrl": "https://nationalzoo.si.edu/animals/lion",
+    "fieldOrQuote": "NZP: lions stand 1 to 1.2 m tall at the shoulder.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "second source (Smithsonian NZP), ADW only gives non-specific 'height' 1.2 m male / 1.1 m female",
+     "midpoint of range 100-120 cm"
+    ],
+    "low": 100,
+    "high": 120,
+    "originalAsRead": "3.5-4 feet (1-1.2 m)",
+    "secondSource": true
+   },
+   "gestation": {
+    "value": 109,
+    "unitRead": "days (also '3.5 months' on same page)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_leo/",
+    "fieldOrQuote": "ADW average gestation period listed as 109 days (AnAge); text says 3.5 months.",
+    "confidence": "page-states-value",
+    "flags": [
+     "NZP independently says about 3.5 months"
+    ],
+    "originalAsRead": "3.5 months / 109 days"
+   },
+   "weight": {
+    "value": 199,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "cheetah",
+   "nameEn": "Cheetah",
+   "scientificName": "Acinonyx jubatus",
+   "adwUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+   "speed": {
+    "value": 96,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "fieldOrQuote": "ADW: reported maximum speeds ranging from 80 to 112 km/h.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "record/maximum speeds, a range of reports, not a typical value",
+     "Smithsonian NZP cheetah page says 60-70 mph (96-112 km/h), consistent with upper half"
+    ],
+    "low": 80,
+    "high": 112
+   },
+   "height": {
+    "value": 80.5,
+    "unitRead": "cm",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "fieldOrQuote": "ADW: height at the shoulder is 67 to 94 cm.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "midpoint of range; NZP says about 77 cm"
+    ],
+    "low": 67,
+    "high": 94
+   },
+   "gestation": {
+    "value": 92.5,
+    "unitRead": "days",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "fieldOrQuote": "ADW: gestation lasts between 90 and 95 days.",
+    "confidence": "midpoint-computed",
+    "flags": [],
+    "low": 90,
+    "high": 95
+   },
+   "weight": {
+    "value": 47,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "elephant",
+   "nameEn": "African bush elephant",
+   "scientificName": "Loxodonta africana",
+   "adwUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+   "speed": {
+    "value": 24,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "fieldOrQuote": "ADW: they can reach speeds of up to 24 km/hour when running.",
+    "confidence": "page-states-value",
+    "flags": [
+     "'up to' maximum"
+    ]
+   },
+   "height": {
+    "value": 300,
+    "unitRead": "m (male 3.2-4, female 2.2-2.6)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "fieldOrQuote": "ADW gives male 3.2 to 4 m and female 2.2 to 2.6 m at the shoulder.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "sexes differ greatly (male midpoint 360 cm, female 240 cm); value is mean of the two sex-range midpoints",
+     "a question should specify sex or use male only"
+    ],
+    "low": 220,
+    "high": 400
+   },
+   "gestation": {
+    "value": 670,
+    "unitRead": "days (also '22 months')",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "fieldOrQuote": "ADW average gestation period 670 days; text: about 22 months.",
+    "confidence": "page-states-value",
+    "flags": [],
+    "originalAsRead": "22 months / 670 days"
+   },
+   "weight": {
+    "value": 4025,
+    "unitRead": "kg (range 2000-6100)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "fieldOrQuote": "ADW: males 4500-6100 kg, females 2000-3500 kg; overall range 2000-6100 kg.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "sexes differ greatly",
+     "no 'Average mass' field; value = mean of male-range midpoint (5300) and female-range midpoint (2750); these are ranges not averages"
+    ],
+    "low": 2000,
+    "high": 6100
+   }
+  },
+  {
+   "id": "giraffe",
+   "nameEn": "Giraffe",
+   "scientificName": "Giraffa camelopardalis",
+   "adwUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+   "speed": {
+    "value": 46,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+    "fieldOrQuote": "ADW: speeds from 32 to 60 km/h (page typo 'reading').",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "range of reported speeds"
+    ],
+    "low": 32,
+    "high": 60
+   },
+   "height": {
+    "value": 330,
+    "unitRead": "m",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+    "fieldOrQuote": "ADW: bulls about 3.3 m at the shoulders.",
+    "confidence": "page-states-value",
+    "flags": [
+     "males (bulls) only",
+     "ADW calf figure 2 m not used"
+    ]
+   },
+   "gestation": {
+    "value": 457,
+    "unitRead": "days",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+    "fieldOrQuote": "ADW average gestation period about 457 days; range 400-468.",
+    "confidence": "page-states-value",
+    "flags": [],
+    "low": 400,
+    "high": 468
+   },
+   "weight": {
+    "value": 1555,
+    "unitRead": "kg (1180-1930)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+    "fieldOrQuote": "ADW range mass 1180 to 1930 kg; text: bulls up to 1930, cows up to 1180.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "endpoints are female MAXIMUM and male MAXIMUM ('up to'), not typical weights, so the midpoint probably overstates a typical animal",
+     "sexes differ; no 'Average mass' field"
+    ],
+    "low": 1180,
+    "high": 1930
+   }
+  },
+  {
+   "id": "zebra",
+   "nameEn": "Plains zebra",
+   "scientificName": "Equus quagga",
+   "adwUrl": "https://animaldiversity.org/accounts/Equus_quagga/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW says only 'averaged 53 inches in height' without saying shoulder; not used."
+   },
+   "gestation": {
+    "value": null,
+    "reason": "ADW page has no gestation period (average or range)."
+   },
+   "weight": {
+    "value": 280,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "hippo",
+   "nameEn": "Hippopotamus",
+   "scientificName": "Hippopotamus amphibius",
+   "adwUrl": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+   "speed": {
+    "value": 30,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+    "fieldOrQuote": "ADW: move at speeds up to 30 km per hour.",
+    "confidence": "page-states-value",
+    "flags": [
+     "'up to' maximum (likely a short-run speed)"
+    ]
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW gives only 'stand between 150 and 165 cm tall' without saying shoulder; not used.",
+    "candidateNotUsed": "150-165 cm"
+   },
+   "gestation": {
+    "value": null,
+    "reason": "Conflict inside the ADW page: 'Average gestation period' shown as 324 days (also in prose) and as 234 days (cited to AnAge). Not resolved; needs second source.",
+    "candidates": [
+     324,
+     234
+    ],
+    "sourceUrl": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/"
+   },
+   "weight": {
+    "value": 2900,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "rhino",
+   "nameEn": "White rhinoceros",
+   "scientificName": "Ceratotherium simum",
+   "adwUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+   "speed": {
+    "value": 40,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "fieldOrQuote": "ADW: can run 24 km/hr; up to 40 km/hr for short periods.",
+    "confidence": "page-states-value",
+    "flags": [
+     "maximum short-burst value chosen; ADW also says 24 km/hr"
+    ],
+    "low": 24,
+    "high": 40
+   },
+   "height": {
+    "value": 228,
+    "unitRead": "m (1.71-2.85)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "fieldOrQuote": "ADW: average shoulder height is 1.71 to 2.85 m.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "very wide range, sex/subspecies not given; treat as low reliability"
+    ],
+    "low": 171,
+    "high": 285
+   },
+   "gestation": {
+    "value": 540,
+    "unitRead": "days (range 530-550)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "fieldOrQuote": "ADW range gestation period 530 to 550 days.",
+    "confidence": "midpoint-computed",
+    "flags": [],
+    "low": 530,
+    "high": 550
+   },
+   "weight": {
+    "value": 2300,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "buffalo",
+   "nameEn": "African buffalo",
+   "scientificName": "Syncerus caffer",
+   "adwUrl": "https://animaldiversity.org/accounts/Syncerus_caffer/",
+   "speed": {
+    "value": null,
+    "reason": "ADW has only the relative statement 'outrun lions by about 10 km per hr'; no absolute speed."
+   },
+   "height": {
+    "value": 150,
+    "unitRead": "cm (140-160)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Syncerus_caffer/",
+    "fieldOrQuote": "ADW: S. c. caffer stands 140 to 160 cm at the shoulder.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "savanna subspecies caffer; forest subspecies nanus is 105 cm"
+    ],
+    "low": 140,
+    "high": 160
+   },
+   "gestation": {
+    "value": 340,
+    "unitRead": "days",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Syncerus_caffer/",
+    "fieldOrQuote": "ADW average gestation period 340 days; range 330-346.",
+    "confidence": "page-states-value",
+    "flags": [],
+    "low": 330,
+    "high": 346
+   },
+   "weight": {
+    "value": null,
+    "reason": "ADW 'Range mass' is open-ended ('<300 to >835 kg'); text: males over 835, females up to 500 (caffer). No midpoint can be computed without guessing.",
+    "lowAsRead": "<300",
+    "highAsRead": ">835",
+    "sourceUrl": "https://animaldiversity.org/accounts/Syncerus_caffer/"
+   }
+  },
+  {
+   "id": "hyena",
+   "nameEn": "Spotted hyena",
+   "scientificName": "Crocuta crocuta",
+   "adwUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "speed": {
+    "value": 60,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "fieldOrQuote": "ADW: chases prey at speeds up to 60 km/hr.",
+    "confidence": "page-states-value",
+    "flags": [
+     "'up to' maximum"
+    ]
+   },
+   "height": {
+    "value": 80,
+    "unitRead": "cm (75-85)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "fieldOrQuote": "ADW: height at the shoulder reported from about 75 to 85 cm.",
+    "confidence": "midpoint-computed",
+    "flags": [],
+    "low": 75,
+    "high": 85
+   },
+   "gestation": {
+    "value": 110,
+    "unitRead": "days (text also says 4 months)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "fieldOrQuote": "ADW average gestation period 110 days (AnAge); text: 4 months.",
+    "confidence": "page-states-value",
+    "flags": [],
+    "originalAsRead": "110 days / 4 months"
+   },
+   "weight": {
+    "value": 63,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "wilddog",
+   "nameEn": "African wild dog",
+   "scientificName": "Lycaon pictus",
+   "adwUrl": "https://animaldiversity.org/accounts/Lycaon_pictus/",
+   "speed": {
+    "value": 55,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Lycaon_pictus/",
+    "fieldOrQuote": "ADW: chase can reach speeds up to 55 km/hour.",
+    "confidence": "page-states-value",
+    "flags": [
+     "'up to' maximum"
+    ]
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW page has no shoulder height."
+   },
+   "gestation": {
+    "value": 72.4,
+    "unitRead": "days",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Lycaon_pictus/",
+    "fieldOrQuote": "ADW average gestation period 72.4 days; range 60-80.",
+    "confidence": "page-states-value",
+    "flags": [],
+    "low": 60,
+    "high": 80
+   },
+   "weight": {
+    "value": 27,
+    "unitRead": "kg (18-36)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Lycaon_pictus/",
+    "fieldOrQuote": "ADW range mass 18 to 36 kg; males and females about the same size.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "no 'Average mass' field"
+    ],
+    "low": 18,
+    "high": 36
+   }
+  },
+  {
+   "id": "wildebeest",
+   "nameEn": "Blue wildebeest",
+   "scientificName": "Connochaetes taurinus",
+   "adwUrl": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no running speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW page has no shoulder height."
+   },
+   "gestation": {
+    "value": 243.5,
+    "unitRead": "months",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+    "fieldOrQuote": "ADW text: gestation lasts an average of 8 months; range 7 to 9 months.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "converted at 30.44 days/month",
+     "months converted to days"
+    ],
+    "low": 213.1,
+    "high": 273.9,
+    "originalAsRead": "8 months"
+   },
+   "weight": {
+    "value": 194,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "thomsons",
+   "nameEn": "Thomson's gazelle",
+   "scientificName": "Eudorcas thomsonii",
+   "adwUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+   "speed": {
+    "value": 70,
+    "unitRead": "km/h",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+    "fieldOrQuote": "ADW: able to run at speeds up to 70 km/hour.",
+    "confidence": "page-states-value",
+    "flags": [
+     "'up to' maximum"
+    ]
+   },
+   "height": {
+    "value": 68.5,
+    "unitRead": "cm (55-82)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+    "fieldOrQuote": "ADW: height at the shoulder of 55 to 82 cm.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "males likely larger, sex not split"
+    ],
+    "low": 55,
+    "high": 82
+   },
+   "gestation": {
+    "value": 182.6,
+    "unitRead": "months",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+    "fieldOrQuote": "ADW: gestation is for 6 months.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "converted at 30.44 days/month"
+    ],
+    "originalAsRead": "6 months"
+   },
+   "weight": {
+    "value": 25,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "springbok",
+   "nameEn": "Springbok",
+   "scientificName": "Antidorcas marsupialis",
+   "adwUrl": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no running speed (mentions only 3.5 m pronking leaps)."
+   },
+   "height": {
+    "value": 80,
+    "unitRead": "cm",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+    "fieldOrQuote": "ADW: stands approximately 80 cm high at the shoulders.",
+    "confidence": "page-states-value",
+    "flags": []
+   },
+   "gestation": {
+    "value": 171.5,
+    "unitRead": "months (range 5.57-5.7)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+    "fieldOrQuote": "ADW range gestation period 5.57 to 5.7 months; narrative says 4-6 months.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "converted at 30.44 days/month",
+     "ADW narrative range (4-6 months) is wider"
+    ],
+    "low": 169.5,
+    "high": 173.5
+   },
+   "weight": {
+    "value": 40,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "warthog",
+   "nameEn": "Common warthog",
+   "scientificName": "Phacochoerus africanus",
+   "adwUrl": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no numeric speed ('fast runners')."
+   },
+   "height": {
+    "value": 74.3,
+    "unitRead": "mm (635-850)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+    "fieldOrQuote": "ADW: shoulder height ranges from 635 to 850 mm.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "unit read as mm, converted to cm"
+    ],
+    "low": 63.5,
+    "high": 85
+   },
+   "gestation": {
+    "value": 172,
+    "unitRead": "days",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+    "fieldOrQuote": "ADW average gestation period 172 days; range 170-175.",
+    "confidence": "page-states-value",
+    "flags": [],
+    "low": 170,
+    "high": 175
+   },
+   "weight": {
+    "value": 100,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "serval",
+   "nameEn": "Serval",
+   "scientificName": "Leptailurus serval",
+   "adwUrl": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW gives only about 60 cm 'from shoulder to tail' (a length), not shoulder height."
+   },
+   "gestation": {
+    "value": 70,
+    "unitRead": "days (range 65-75)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+    "fieldOrQuote": "ADW range gestation period 65 to 75 days (text: 10-11 weeks).",
+    "confidence": "midpoint-computed",
+    "flags": [],
+    "low": 65,
+    "high": 75
+   },
+   "weight": {
+    "value": 14,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "aardwolf",
+   "nameEn": "Aardwolf",
+   "scientificName": "Proteles cristata",
+   "adwUrl": "https://animaldiversity.org/accounts/Proteles_cristata/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW gives total length only, not shoulder height."
+   },
+   "gestation": {
+    "value": 90,
+    "unitRead": "days",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Proteles_cristata/",
+    "fieldOrQuote": "ADW average gestation period 90 days.",
+    "confidence": "page-states-value",
+    "flags": []
+   },
+   "weight": {
+    "value": 11,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "batearedfox",
+   "nameEn": "Bat-eared fox",
+   "scientificName": "Otocyon megalotis",
+   "adwUrl": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no numeric speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW page has no shoulder height."
+   },
+   "gestation": {
+    "value": 65,
+    "unitRead": "days (range 60-70)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+    "fieldOrQuote": "ADW range gestation period 60 to 70 days.",
+    "confidence": "midpoint-computed",
+    "flags": [],
+    "low": 60,
+    "high": 70
+   },
+   "weight": {
+    "value": 4.2,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "baboon",
+   "nameEn": "Olive baboon",
+   "scientificName": "Papio anubis",
+   "adwUrl": "https://animaldiversity.org/accounts/Papio_anubis/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW page has no shoulder height."
+   },
+   "gestation": {
+    "value": 180,
+    "unitRead": "days",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Papio_anubis/",
+    "fieldOrQuote": "ADW average gestation period 180 days.",
+    "confidence": "page-states-value",
+    "flags": []
+   },
+   "weight": {
+    "value": 19.5,
+    "unitRead": "kg (14-25)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Papio_anubis/",
+    "fieldOrQuote": "ADW text: males around 25 kg, females around 14 kg; range 14-25.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "sexes differ strongly (about 2x)",
+     "midpoint of male and female figures, both numeric"
+    ],
+    "low": 14,
+    "high": 25
+   }
+  },
+  {
+   "id": "meerkat",
+   "nameEn": "Meerkat",
+   "scientificName": "Suricata suricatta",
+   "adwUrl": "https://animaldiversity.org/accounts/Suricata_suricatta/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW page has no shoulder height."
+   },
+   "gestation": {
+    "value": 65,
+    "unitRead": "days (range 60-70)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Suricata_suricatta/",
+    "fieldOrQuote": "ADW range gestation period 60 to 70 days.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "Smithsonian NZP meerkat page says 11 weeks (about 77 days), differing from ADW"
+    ],
+    "low": 60,
+    "high": 70
+   },
+   "weight": {
+    "value": 0.725,
+    "unitRead": "g (725 g)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Suricata_suricatta/",
+    "fieldOrQuote": "ADW average mass 725 g; second ADW value 776 g from AnAge.",
+    "confidence": "page-states-value",
+    "flags": [
+     "unit read as grams, converted to kg",
+     "two average values on page (725 g, 776 g)",
+     "males 731 g, females 720 g in text"
+    ],
+    "low": 0.72,
+    "high": 0.776,
+    "originalAsRead": "725 g"
+   }
+  },
+  {
+   "id": "topi",
+   "nameEn": "Topi",
+   "scientificName": "Damaliscus lunatus",
+   "adwUrl": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no speed."
+   },
+   "height": {
+    "value": null,
+    "reason": "ADW gives general 'height' 104-126 cm (male), 105-118 cm (female) without saying shoulder; not used.",
+    "candidateNotUsed": "104-126 cm"
+   },
+   "gestation": {
+    "value": 243.5,
+    "unitRead": "months (range 7.83-8.03)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+    "fieldOrQuote": "ADW average gestation period 8 months.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "converted at 30.44 days/month"
+    ],
+    "low": 238.3,
+    "high": 244.4,
+    "originalAsRead": "8 months"
+   },
+   "weight": {
+    "value": 119,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "waterbuck",
+   "nameEn": "Waterbuck",
+   "scientificName": "Kobus ellipsiprymnus",
+   "adwUrl": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+   "speed": {
+    "value": null,
+    "reason": "ADW page has no speed."
+   },
+   "height": {
+    "value": 128,
+    "unitRead": "cm (120-136)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+    "fieldOrQuote": "ADW: shoulder height from 120 - 136 cm.",
+    "confidence": "midpoint-computed",
+    "flags": [],
+    "low": 120,
+    "high": 136
+   },
+   "gestation": {
+    "value": 283.7,
+    "unitRead": "months (range 9.07-9.57)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+    "fieldOrQuote": "ADW range gestation period 9.07 to 9.57 months.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "converted at 30.44 days/month"
+    ],
+    "low": 276.1,
+    "high": 291.3
+   },
+   "weight": {
+    "value": 230,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  },
+  {
+   "id": "hartebeest",
+   "nameEn": "Hartebeest",
+   "scientificName": "Alcelaphus buselaphus",
+   "adwUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+   "speed": {
+    "value": 75,
+    "unitRead": "kph (70-80)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+    "fieldOrQuote": "ADW: they may reach speeds of 70 to 80 kph.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "maximum reported range"
+    ],
+    "low": 70,
+    "high": 80
+   },
+   "height": {
+    "value": 130,
+    "unitRead": "m (1.1-1.5)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+    "fieldOrQuote": "ADW: shoulder height is 1.1 to 1.5 m.",
+    "confidence": "midpoint-computed",
+    "flags": [
+     "wide range (subspecies/sex not split)"
+    ],
+    "low": 110,
+    "high": 150
+   },
+   "gestation": {
+    "value": 228,
+    "unitRead": "days (214-242)",
+    "unitOut": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+    "fieldOrQuote": "ADW text: gestation is 214-242 days (7.13-8.07 months).",
+    "confidence": "midpoint-computed",
+    "flags": [],
+    "low": 214,
+    "high": 242
+   },
+   "weight": {
+    "value": 138,
+    "unitRead": "kg",
+    "unitOut": null,
+    "sourceUrl": null,
+    "fieldOrQuote": "Owner-fixed value supplied in the brief; not re-researched.",
+    "confidence": "owner-fixed",
+    "flags": [
+     "not verified in this run"
+    ]
+   }
+  }
+ ],
+ "coverage": {
+  "speed": "9/22",
+  "height": "12/22",
+  "gestation": "20/22",
+  "weight": "21/22"
+ },
+ "questionability": {
+  "shareWithValue": {
+   "speed": "9/22",
+   "height": "12/22",
+   "gestation": "20/22",
+   "weight": "21/22"
+  },
+  "note": "Editorial judgement (not from sources): combinations where a Gulf player's guess is plausibly known-but-uncertain. Values come from this file.",
+  "knownButUncertain": [
+   {
+    "animal": "cheetah",
+    "stat": "speed",
+    "why": "everyone knows it is the fastest; the number people guess spreads over roughly 80-130 km/h; ADW range 80-112"
+   },
+   {
+    "animal": "elephant",
+    "stat": "speed",
+    "why": "people guess 40+ km/h; ADW says up to 24 km/h, a surprise but guessable"
+   },
+   {
+    "animal": "hippo",
+    "stat": "speed",
+    "why": "heavy animal; guesses spread 15-50 km/h; ADW up to 30 km/h"
+   },
+   {
+    "animal": "hyena",
+    "stat": "speed",
+    "why": "dog-like runner; guesses 40-70 km/h; ADW up to 60 km/h"
+   },
+   {
+    "animal": "giraffe",
+    "stat": "gestation",
+    "why": "known to be long, exact figure unknown; ADW 457 days (about 15 months)"
+   },
+   {
+    "animal": "elephant",
+    "stat": "gestation",
+    "why": "popular 'almost two years' fact; ADW 670 days (22 months); risk: may be too well known"
+   }
+  ],
+  "avoid": "Stats with null/low-reliability values (see notes) and sex-split animals (elephant, giraffe, baboon) unless the question names the sex."
+ },
+ "notes": [
+  "Pages were read through WebFetch, which returns a model summary of the page (stored copies retrieved 2026-12-09 to 2026-12-11). Direct download of ADW from the shell was blocked (proxy 403), so no raw HTML was inspected. Spot-check answer-critical values before approval.",
+  "Primary source: Animal Diversity Web species accounts. Second sources used only for lion shoulder height (Smithsonian National Zoo lion page) and as cross-checks for cheetah and meerkat.",
+  "Month-to-day conversion uses 365.25/12 = 30.44 days per month. All 'midpoint-computed' values are midpoints of ranges or conversions, not stated averages.",
+  "Speeds are mostly 'up to' maxima, not typical speeds; ADW has no speed for 13 of 22 animals.",
+  "ADW has no 'Average mass' field for most species; the fixed weights from the brief are marked confidence 'owner-fixed' and were not verified here.",
+  "Hippo gestation conflicts inside ADW (324 vs 234 days); African buffalo weight is open-ended; both are null.",
+  "Zebra has neither speed, height nor gestation on its ADW page (only weight, which is owner-fixed).",
+  "Giraffe weight midpoint uses the female and male maxima as range ends, so it likely overstates a typical adult.",
+  "Elephant weight and height are sex-averaged midpoints of ranges; sexes differ about 2x."
+ ]
+}

@@ -315,6 +315,335 @@ describe('MediaVisualCheckService', () => {
     });
   });
 
+  describe('a picture that must show a named subject, outside a game', () => {
+    const mars = {
+      ...request,
+      question: 'وش اسم هالشوكولاتة؟',
+      acceptedAnswers: ['مارس', 'Mars'],
+      mustNotShow: [],
+      subject: { name: 'Mars', nameAr: 'مارس', description: 'صورة شوكولاتة مارس' },
+    };
+    /** A clean reply to the plain-subject schema. */
+    const plain = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'unstated',
+      shownFraming: 'whole',
+    };
+
+    it('asks whether the picture shows it, and names what it is', async () => {
+      const { service, provider } = build({
+        reply: { ...plain, reason: 'a chocolate bar' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({ status: 'clear' });
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.prompt).toContain('The picture is meant to show: Mars (مارس)');
+      expect(call.prompt).toContain('صورة شوكولاتة مارس');
+      expect(call.responseSchema.required).toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('inGame');
+    });
+
+    it('is off-subject when the picture shows something else of that name', async () => {
+      const { service } = build({
+        reply: { ...plain, depictsSubject: false, reason: 'the planet Mars' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({
+        status: 'off-subject',
+        evidence: 'does not show Mars — the planet Mars',
+      });
+    });
+
+    it('still reports a leak first', async () => {
+      const { service } = build({
+        reply: { readableText: 'MARS', leaks: true, depictsSubject: true, reason: 'wrapper' },
+      });
+      await expect(service.check(mars)).resolves.toMatchObject({ status: 'leaks' });
+    });
+
+    it('is unchecked, never clear, when the question was not answered', async () => {
+      const { service } = build({
+        reply: { readableText: '', leaks: false, reason: 'no text' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({ status: 'unchecked' });
+    });
+
+    it('does not ask when no subject is given', async () => {
+      const { service, provider } = build();
+      await service.check(request);
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.prompt).not.toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('overlaidText');
+    });
+
+    it('asks for stamped-on text and both framings', async () => {
+      const { service, provider } = build({ reply: plain });
+      await service.check(mars);
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.responseSchema.required).toEqual(
+        expect.arrayContaining([
+          'overlaidText',
+          'claimedFraming',
+          'shownFraming',
+        ]),
+      );
+      expect(call.prompt).toContain('dreamstime');
+      expect(call.prompt).toContain('photographer credit');
+    });
+
+    const hyena = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الضبع المرقط', 'الضبع', 'Hyena'],
+      mustNotShow: [],
+      subject: {
+        name: 'Spotted hyena',
+        nameAr: 'الضبع المرقط',
+        description: 'صورة لحيوان مرقط يتحرك في السافانا، جسمه كله واضح',
+      },
+    };
+
+    it('is off-subject when a watermark or credit strip is stamped on, even naming no answer', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          readableText: 'gettyimages Credit: Tosca Korver / 500px 2222496546',
+          overlaidText: true,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'agency strip',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('stamped on the photograph');
+      expect(verdict.evidence).toContain('gettyimages');
+    });
+
+    it('is off-subject when the description claims the whole body and the picture is a portrait', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'head and shoulders',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('whole Spotted hyena is in frame');
+    });
+
+    it('is off-subject when the description claims a close-up and the picture is the whole animal', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'part',
+          shownFraming: 'whole',
+          reason: 'whole giraffe',
+        },
+      });
+      await expect(service.check(hyena)).resolves.toMatchObject({
+        status: 'off-subject',
+      });
+    });
+
+    it('is clear when the framing matches, or the description states none', async () => {
+      for (const [claimedFraming, shownFraming] of [
+        ['whole', 'whole'],
+        ['part', 'part'],
+        ['unstated', 'part'],
+        ['unstated', 'whole'],
+      ]) {
+        const { service } = build({
+          reply: { ...plain, claimedFraming, shownFraming, reason: 'ok' },
+        });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'clear',
+        });
+      }
+    });
+
+    it('is unchecked, never clear, when the overlay or framing answers are missing or unknown', async () => {
+      for (const reply of [
+        { readableText: '', leaks: false, depictsSubject: true, reason: 'x' },
+        { ...plain, shownFraming: 'half' },
+        { ...plain, claimedFraming: undefined },
+      ]) {
+        const { service } = build({ reply });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
+    });
+  });
+
+  /**
+   * Animals/wild round 2: a giraffe that was very likely generated passed as
+   * clear, and a zebra head portrait passed as "neck stripes filling the
+   * frame". Both questions are asked only when the catalog opts in.
+   */
+  describe('a family that takes real photographs, and a part that must fill the frame', () => {
+    const plain = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'part',
+      shownFraming: 'detail',
+    };
+    const zebra = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الحمار الوحشي', 'Zebra'],
+      mustNotShow: [],
+      subject: {
+        name: 'Plains zebra stripes close-up',
+        nameAr: 'خطوط الحمار الوحشي',
+        description: 'خطوط رقبة الحمار الوحشي تملأ الإطار',
+        photographOnly: true,
+        partFillsFrame: true,
+      },
+    };
+    const call = (provider: { generateText: jest.Mock }) =>
+      (
+        provider.generateText.mock.calls[0] as unknown as [
+          {
+            prompt: string;
+            responseSchema: {
+              required: string[];
+              properties: Record<string, { enum?: string[] }>;
+            };
+          },
+        ]
+      )[0];
+
+    it('asks for the medium and the finer framing only when the catalog says so', async () => {
+      const asked = build({
+        reply: { ...plain, medium: 'photograph', reason: 'ok' },
+      });
+      await asked.service.check(zebra);
+      const strict = call(asked.provider);
+      expect(strict.responseSchema.required).toContain('medium');
+      expect(strict.responseSchema.properties.shownFraming.enum).toEqual([
+        'whole',
+        'head',
+        'detail',
+      ]);
+      expect(strict.prompt).toContain('"ai-generated"');
+
+      const before = build({
+        reply: { ...plain, shownFraming: 'part', reason: 'ok' },
+      });
+      await before.service.check({
+        ...zebra,
+        subject: { name: 'Mars', nameAr: 'مارس' },
+      });
+      const old = call(before.provider);
+      expect(old.responseSchema.required).not.toContain('medium');
+      expect(old.responseSchema.properties.shownFraming.enum).toEqual([
+        'whole',
+        'part',
+      ]);
+      expect(old.prompt).not.toContain('"ai-generated"');
+    });
+
+    it('is clear for a real photograph of one detail', async () => {
+      const { service } = build({
+        reply: { ...plain, medium: 'photograph', reason: 'stripes fill it' },
+      });
+      await expect(service.check(zebra)).resolves.toEqual({ status: 'clear' });
+    });
+
+    it.each(['ai-generated', 'illustration', 'render'])(
+      'is off-subject for a picture that is %s',
+      async (medium) => {
+        const { service } = build({
+          reply: { ...plain, medium, reason: 'hooves do not match' },
+        });
+        const verdict = await service.check(zebra);
+        expect(verdict.status).toBe('off-subject');
+        expect(verdict.evidence).toContain(`not a real photograph (${medium})`);
+      },
+    );
+
+    it('is off-subject for a head portrait where one part must fill the frame', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'head',
+          reason: 'zebra head with ears and muzzle',
+        },
+      });
+      const verdict = await service.check(zebra);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('whole head or face');
+    });
+
+    it('is off-subject for the whole animal there too', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'whole',
+          reason: 'x',
+        },
+      });
+      await expect(service.check(zebra)).resolves.toMatchObject({
+        status: 'off-subject',
+      });
+    });
+
+    it('lets a head portrait stand where the template does not ask for a detail', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'head',
+          reason: 'x',
+        },
+      });
+      await expect(
+        service.check({
+          ...zebra,
+          subject: { ...zebra.subject, partFillsFrame: false },
+        }),
+      ).resolves.toEqual({ status: 'unchecked' });
+      const face = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'part',
+          reason: 'x',
+        },
+      });
+      await expect(
+        face.service.check({
+          ...zebra,
+          subject: { ...zebra.subject, partFillsFrame: false },
+        }),
+      ).resolves.toEqual({ status: 'clear' });
+    });
+
+    it('is unchecked, never clear, when the medium is missing or unknown', async () => {
+      for (const medium of [undefined, 'photo']) {
+        const { service } = build({ reply: { ...plain, medium, reason: 'x' } });
+        await expect(service.check(zebra)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
+    });
+  });
+
   describe('an empty or cut-off answer is a look that did not happen', () => {
     it.each([
       ['an empty reply', ''],
@@ -514,6 +843,13 @@ describe('MediaVisualCheckService', () => {
       partFrameShare: 0.09,
       targetIsMainSubject: true,
       revealingText: false,
+      partBoxes: [
+        { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.9, y: 0.95, width: 0.3, height: 0.3 },
+        { x: 0.5, y: 0.5, width: 0, height: 0.1 },
+      ],
+      badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
       reason:
         'Rear view of a sixth-gen Camaro SS with taillights clearly visible; spectators in background.',
     };
@@ -532,6 +868,13 @@ describe('MediaVisualCheckService', () => {
           viewMatches: true,
           partVisible: true,
           partFrameShare: 0.09,
+          // Boxes are clipped to the frame; empty ones are dropped.
+          partBoxes: [
+            { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.9, y: 0.95, width: expect.closeTo(0.1), height: expect.closeTo(0.05) },
+          ],
+          badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
           targetIsMainSubject: true,
           revealingText: false,
         },
@@ -545,6 +888,9 @@ describe('MediaVisualCheckService', () => {
       expect(sent.prompt).toContain('exterior-rear');
       expect(sent.prompt).toContain('rear-taillights');
       expect(sent.prompt).toContain('targetIsMainSubject');
+      expect(sent.prompt).toContain('badgeBoxes');
+      expect(sent.prompt).toContain('between or above the taillights');
+      expect(sent.responseSchema.properties.badgeBoxes.maxItems).toBe(4);
       expect(sent.prompt).toContain('in the background are acceptable');
       expect(sent.responseSchema.required).toEqual([
         'showsTargetVehicle',
@@ -554,6 +900,8 @@ describe('MediaVisualCheckService', () => {
         'partFrameShare',
         'targetIsMainSubject',
         'revealingText',
+        'partBoxes',
+        'badgeBoxes',
         'reason',
       ]);
       expect(budget.reserve).toHaveBeenCalledWith(
@@ -673,6 +1021,81 @@ describe('MediaVisualCheckService', () => {
         await failed.service.checkOddPieceOriginal(oddPieceInput),
       ).toEqual({ status: 'unchecked' });
       expect(failed.budget.settle).toHaveBeenCalled();
+    });
+  });
+
+  describe('checkOddPieceEdit', () => {
+    const editInput = {
+      jobId: 'job-1',
+      reservationKey: 'cand-1:modified-image:check',
+      originalBytes: Buffer.from([0xff, 0xd8, 0xff, 0x01]),
+      editedBytes: Buffer.from([0xff, 0xd8, 0xff, 0x02]),
+      mimetype: 'image/jpeg',
+      targetVehicleLabel: '2016 Chevrolet Camaro SS',
+      intruderVehicleLabel: '2018 Ford Mustang GT',
+      intruderPartIdentity: 'front-grille',
+    };
+    const goodReply = {
+      originalDesign: 'seven vertical slots with honeycomb mesh',
+      editedDesign: 'wide trapezoid with horizontal bars',
+      originalBadges: 'bowtie in the middle of the grille',
+      editedBadges: 'bowtie in the middle of the grille',
+      partShapeChanged: true,
+      onlyLightingChanged: false,
+      addedLogoOrText: false,
+      damageOutsidePart: false,
+      visiblePatchOrSeam: false,
+      reason: 'The grille has a new hexagonal mesh.',
+    };
+
+    it('clears a clean edit and sends both images', async () => {
+      const { service, provider, budget } = build({ reply: goodReply });
+      expect(await service.checkOddPieceEdit(editInput)).toEqual({
+        status: 'clear',
+        issues: [],
+        reason: goodReply.reason,
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.images).toHaveLength(2);
+      expect(sent.prompt).toContain('originalBadges');
+      expect(sent.prompt).toContain('merged with another brand');
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining(['originalBadges', 'editedBadges']),
+      );
+      expect(budget.settle).toHaveBeenCalled();
+    });
+
+    it.each([
+      ['a logo was added', { addedLogoOrText: true }, 'added logo or text'],
+      ['only lighting changed', { onlyLightingChanged: true }, 'only the lighting changed'],
+      ['the shape did not change', { partShapeChanged: false }, 'part shape not changed'],
+      ['the area around was damaged', { damageOutsidePart: true }, 'damage around the part'],
+      ['a patch or seam shows', { visiblePatchOrSeam: true }, 'visible patch or seam on the part'],
+    ])('rejects when %s', async (_label, patch, issue) => {
+      const { service } = build({ reply: { ...goodReply, ...patch } });
+      const result = await service.checkOddPieceEdit(editInput);
+      expect(result.status).toBe('rejected');
+      expect(result.issues).toContain(issue);
+    });
+
+    it('never blocks: unchecked when off, malformed or failing', async () => {
+      const off = build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      });
+      expect((await off.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      expect(off.budget.reserve).not.toHaveBeenCalled();
+      const bad = build({ reply: { partShapeChanged: true } });
+      expect((await bad.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      const failed = build({ fail: new Error('network error') });
+      expect((await failed.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
     });
   });
 

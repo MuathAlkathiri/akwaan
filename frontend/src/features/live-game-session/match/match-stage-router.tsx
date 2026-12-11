@@ -37,6 +37,8 @@ import { FirstNoteGameplayPanel } from "../components/first-note-gameplay-panel"
 import { MOVING_XO_MODE_KEY } from "./moving-xo.presentation";
 import { MovingXoScreen } from "../components/moving-xo-screen";
 import { MovingXoPhonePanel } from "../components/moving-xo-phone-panel";
+import { QASSA_ATHAR_MODE_KEY } from "./qassa-athar.presentation";
+import { QassaAtharGameplayPanel } from "../components/qassa-athar-gameplay-panel";
 import { WaitingRoom } from "../components/waiting-room";
 import { useLiveSession } from "../hooks/live-session-context";
 import {
@@ -596,6 +598,10 @@ function renderMechanic(
       ) : (
         <MovingXoScreen runtime={runtime} />
       );
+    // One panel for every surface: the server never projects the hidden
+    // animal, and tells each phone whether the guess is its own to send.
+    case QASSA_ATHAR_MODE_KEY:
+      return <QassaAtharGameplayPanel runtime={runtime} />;
     default:
       // The server started a mechanic this client has no screen for. Saying so is
       // the only honest option: the runtime is real and running.

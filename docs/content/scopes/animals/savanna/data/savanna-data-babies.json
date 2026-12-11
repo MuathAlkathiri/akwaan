@@ -1,0 +1,476 @@
+{
+  "animals": [
+    {
+      "id": "lion",
+      "nameEn": "Lion",
+      "youngEn": {
+        "value": "cub",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/lion"
+      },
+      "youngAr": {
+        "value": "شبل",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%B4%D8%A8%D9%84/",
+        "register": "everyday",
+        "alternates": [
+          "جرو (generic, lexicons list it for lion too)"
+        ],
+        "note": "Dictionary: Lisan al-Arab, Mukhtar al-Sihah, Al-Misbah al-Munir, Kitab al-Ain, Lane all give the cub of the lion. Everyday register is my judgement (also the headline word in Saudi press, see cheetah)."
+      },
+      "recommendation": "USE",
+      "reason": "Clean pair: cub / شبل, both dictionary-attested and common. Same Arabic word is used for cheetah (and English 'cub' for cheetah/hyena), so never put lion and cheetah in the same question or as each other's distractor. Avoid جرو as a distractor (lexicons also list it for lion)."
+    },
+    {
+      "id": "cheetah",
+      "nameEn": "Cheetah",
+      "youngEn": {
+        "value": "cub",
+        "sourceUrl": "https://www.britannica.com/animal/cheetah-mammal",
+        "note": "Britannica: 'gives birth to two to eight cubs'. SDZ cheetah page also says cubs: https://animals.sandiegozoo.org/animals/cheetah"
+      },
+      "youngAr": {
+        "value": "شبل",
+        "sourceUrl": "https://www.alwatan.com.sa/article/1151400",
+        "register": "everyday",
+        "alternates": [],
+        "note": "Al-Watan (Saudi daily) headline: ولادة أربعة أشبال فهود ... and body 'أشبال الفهد الصياد'. Also Al-Khaleej: https://www.alkhaleej.ae/2026-03-12/ولادة-أربعة-أشبال-فهود-في-سان-دييغو-6355596/محطات/منوعات. Lexicons (Lisan etc.) define شبل for the lion only; for cheetah the dictionary basis is the generic ولد كل سبع جرو (Asas al-Balagha via https://arabiclexicon.hawramani.com/%D8%AC%D8%B1%D9%88/)."
+      },
+      "recommendation": "USE",
+      "reason": "Everyday and used by Saudi press for cheetah cubs. Caveat: strict dictionary entry for شبل is lion; cheetah use is established usage, not a lexicon entry. Same answer as lion (شبل) so keep them out of the same question."
+    },
+    {
+      "id": "african-bush-elephant",
+      "nameEn": "African bush elephant",
+      "youngEn": {
+        "value": "calf",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/elephant",
+        "note": "SDZ page is the generic elephant page; M-W 'calf' names the elephant explicitly: https://www.merriam-webster.com/dictionary/calf"
+      },
+      "youngAr": {
+        "value": "دغفل",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%AF%D8%BA%D9%81%D9%84/",
+        "register": "specialist",
+        "alternates": [],
+        "note": "Kitab al-Ain: الدغفل ولد الفيل; Lisan al-Arab, Taj al-Arus agree, but entries also list other senses (man's name, wolf cub, abundance) and mawdoo3 repeats it. No source shows everyday use."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "Only name is دغفل: classical/specialist, near-zero player confidence (owner rule). Everyday Arabic is just 'فيل صغير'. English 'calf' is shared with giraffe, hippo, rhino, buffalo, wildebeest so it is a weak discriminator anyway."
+    },
+    {
+      "id": "giraffe",
+      "nameEn": "Giraffe",
+      "youngEn": {
+        "value": "calf",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/giraffe"
+      },
+      "youngAr": {
+        "value": null,
+        "sourceUrl": null,
+        "register": "unknown",
+        "alternates": [],
+        "note": "mawdoo3 (https://mawdoo3.com/اسم_صغير_الزرافة) says خيلف or عجل but cites no Arabic dictionary; my attempt to find خيلف in hawramani failed (page error), so it is withheld. No lexicon entry found for a giraffe young."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "No dictionary-sourced Arabic name for a young giraffe (rule: no dictionary source = dropped). خيلف is unverified."
+    },
+    {
+      "id": "plains-zebra",
+      "nameEn": "Plains zebra",
+      "youngEn": {
+        "value": "foal",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/zebra",
+        "note": "Britannica plains-zebra caption also says foal: https://www.britannica.com/animal/plains-zebra ; M-W 'foal' = young of the horse family: https://www.merriam-webster.com/dictionary/foal"
+      },
+      "youngAr": {
+        "value": "جحش",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%AC%D8%AD%D8%B4/",
+        "register": "everyday",
+        "alternates": [
+          "مهر (young horse; Lisan says first foal of horses, donkeys 'and others')"
+        ],
+        "note": "Lisan al-Arab: الجحش ولد الحمار الوحشي والأهلي (young of wild and domestic ass); zebra's Arabic name is حمار وحشي. No source found that applies جحش or مهر to a ZEBRA by name, and no source showing Saudi usage for zebra foals. Hawramani found no mention of zebra in either entry."
+      },
+      "recommendation": "NEEDS_OWNER",
+      "reason": "English 'foal' is solid. Arabic جحش is dictionary-attested for the wild ass, and the zebra is called 'wild donkey' in Arabic, but I found no source for it specifically, and جحش also reads as donkey/insult. Owner decides whether to accept جحش (or مهر) or drop Arabic for zebra."
+    },
+    {
+      "id": "hippopotamus",
+      "nameEn": "Hippopotamus",
+      "youngEn": {
+        "value": "calf",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/hippo"
+      },
+      "youngAr": {
+        "value": "عجل",
+        "sourceUrl": "https://www.marefa.org/Hippopotamus",
+        "register": "everyday",
+        "alternates": [],
+        "note": "Marefa: 'والصغير عجلاً' but the page says this follows the English usage (calf). Not a hippo-specific dictionary entry; Lane's lexicon gives عجل for young of the cow (and a wild bovine) only."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "No dedicated Arabic name; عجل is just a translation of 'calf' shared with cows and others. Cannot be the single correct option."
+    },
+    {
+      "id": "white-rhinoceros",
+      "nameEn": "White rhinoceros",
+      "youngEn": {
+        "value": "calf",
+        "sourceUrl": "https://ielc.libguides.com/sdzg/factsheets/whiterhino/reproduction",
+        "note": "Fact sheet: 'A calf will remain with his mother for several years.'"
+      },
+      "youngAr": {
+        "value": "عجل",
+        "sourceUrl": "https://e3arabi.com/العلوم-الحياتية/ماذا-تعرف-عن-حيوان-وحيد-القرن-وصغاره/",
+        "register": "everyday",
+        "alternates": [],
+        "note": "e3arabi uses العجل for the young rhino (translation of calf). No lexicon entry for a rhino young."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "Same as hippo: no dedicated Arabic name, عجل is shared and unsourced for rhinos in a dictionary."
+    },
+    {
+      "id": "african-buffalo",
+      "nameEn": "African buffalo",
+      "youngEn": {
+        "value": "calf",
+        "sourceUrl": "https://denverzoo.org/wp-content/uploads/2018/09/Cape-Buffalo.pdf",
+        "note": "Denver Zoo: 'Females give birth to a single calf'. SDZ node/240 also uses 'calf'."
+      },
+      "youngAr": {
+        "value": "عجل",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%B9%D8%AC%D9%84/",
+        "register": "everyday",
+        "alternates": [
+          "جاموس صغير (descriptive)"
+        ],
+        "note": "Lane: العجل = the young of the بقرة, 'both domestic and wild, which latter is a bovine antelope'; Jawhari: ولد البقرة. Hawramani جاموس entry (Lane/Dozy/Qaboos) names no young of the buffalo."
+      },
+      "recommendation": "NEEDS_OWNER",
+      "reason": "عجل is genuinely everyday and dictionary-attested for cattle, but no source ties it to buffalo. It is the same as cow/rhino/hippo, so as a question it is easy and non-discriminating. Owner decides."
+    },
+    {
+      "id": "spotted-hyena",
+      "nameEn": "Spotted hyena",
+      "youngEn": {
+        "value": "cub",
+        "sourceUrl": "https://ielc.libguides.com/sdzg/factsheets/spottedhyena/reproduction-development",
+        "note": "Fact sheet says 'cubs' ('1-3 cubs per litter'); one caption says 'Pups with mom'."
+      },
+      "youngAr": {
+        "value": "فرعل",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D9%81%D8%B1%D8%B9%D9%84/",
+        "register": "specialist",
+        "alternates": [
+          "جرو (generic: ولد كل سبع، Asas al-Balagha via https://arabiclexicon.hawramani.com/%D8%AC%D8%B1%D9%88/)",
+          "صغير الضبع (descriptive; mawdoo3 https://mawdoo3.com/ابن_الضبع)"
+        ],
+        "note": "Jawhari/Lisan/Taj al-Arus: الفرعل ولد الضبع. Real dictionary word but no evidence of everyday use."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "Only dedicated name فرعل is specialist (owner rule). The everyday alternatives are generic."
+    },
+    {
+      "id": "african-wild-dog",
+      "nameEn": "African wild dog",
+      "youngEn": {
+        "value": "pup",
+        "sourceUrl": "https://www.pbs.org/wnet/nature/blog/african-wild-dog-fact-sheet",
+        "note": "PBS: 'When the pups reach about four weeks old...'. M-W 'pup': young dog or of various animals: https://www.merriam-webster.com/dictionary/pup"
+      },
+      "youngAr": {
+        "value": "جرو",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%AC%D8%B1%D9%88/",
+        "register": "everyday",
+        "alternates": [
+          "جراء (plural)"
+        ],
+        "note": "Lane/Taj al-Arus/Al-Muhkam: الجرو ولد الكلب (and the lion, and beasts of prey). Modern Arabic page on this very animal uses الجراء / جروًا: https://e3arabi.com/العلوم-الحياتية/حيوان-الكلب-البري-الأفريقي-وحياة-صغار/"
+      },
+      "recommendation": "USE",
+      "reason": "Best match: the animal is a dog, جرو is the everyday word for a dog's young and dictionary-attested. Caveat: lexicons also list جرو for lion/beasts of prey, so do not offer شبل and جرو together as options for lion/cheetah/hyena questions."
+    },
+    {
+      "id": "blue-wildebeest",
+      "nameEn": "Blue wildebeest",
+      "youngEn": {
+        "value": "calf",
+        "sourceUrl": "https://www.nationalgeographic.com/animals/mammals/facts/blue-wildebeest",
+        "note": "NatGeo: 'Up to 500,000 calves are born in February and March each year'"
+      },
+      "youngAr": {
+        "value": null,
+        "sourceUrl": null,
+        "register": "unknown",
+        "alternates": [],
+        "note": "No Arabic source found for a wildebeest young; no search hit and no dictionary entry."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "No Arabic name found. (Also the Arabic animal name itself is not standard: النو / الجنو.)"
+    },
+    {
+      "id": "thomsons-gazelle",
+      "nameEn": "Thomson's gazelle",
+      "youngEn": {
+        "value": "calf",
+        "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii",
+        "note": "ADW: 'Thomson's gazelle calves are precocial at birth'. CONFLICT: M-W defines 'fawn' as young deer only (https://www.merriam-webster.com/dictionary/fawn) and NatGeo gives no term (https://www.nationalgeographic.com/animals/mammals/facts/thomsons-gazelle). Wikipedia list of animal names gives antelope = calf."
+      },
+      "youngAr": {
+        "value": "خشف",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%AE%D8%B4%D9%81/",
+        "register": "classical",
+        "alternates": [
+          "عزة (female only)",
+          "رشأ",
+          "شادن",
+          "خشيش",
+          "طلا (any young of cloven-hoofed; Jawhari)"
+        ],
+        "note": "Kitab al-Ain: الخشف ولد الظبي; Al-Misbah al-Munir: ولد الغزال للذكر والأنثى; Lisan: 'هو خشف أول ما يولد'; Lane agrees. Mawdoo3 lists the same set citing almaany: https://mawdoo3.com/ما_اسم_صغير_الغزال. Register 'classical' is my judgement: well-attested, but I found no source on whether Saudis use it daily."
+      },
+      "recommendation": "NEEDS_OWNER",
+      "reason": "Arabic خشف is a real, strongly attested word, likely known to educated players but literary. English side is shaky (calf vs fawn, sources disagree). Owner decides if خشف is known enough. Note arageek wrongly says ريم; ignore it."
+    },
+    {
+      "id": "springbok",
+      "nameEn": "Springbok",
+      "youngEn": {
+        "value": "lamb",
+        "sourceUrl": "https://kids.britannica.com/kids/article/springbok/602261",
+        "note": "Britannica Kids: 'Lambs are born six months after adults mate.' M-W lamb sense 1b covers 'smaller antelopes': https://www.merriam-webster.com/dictionary/lamb . Britannica adult page and ADW give no term."
+      },
+      "youngAr": {
+        "value": null,
+        "sourceUrl": null,
+        "register": "unknown",
+        "alternates": [],
+        "note": "Arabic خشف is attested for ظبي/غزال, but I found no source applying it to the springbok, and the Arabic name itself is not standard."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "English 'lamb' is weakly sourced (kids page plus dictionary sense), and no Arabic name found. Players would doubt 'lamb' for an antelope."
+    },
+    {
+      "id": "warthog",
+      "nameEn": "Warthog",
+      "youngEn": {
+        "value": "piglet",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/warthog"
+      },
+      "youngAr": {
+        "value": "خنوص",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%AE%D9%86%D8%B5/",
+        "register": "specialist",
+        "alternates": [],
+        "note": "Lisan al-Arab, Mukhtar al-Sihah, Taj al-Arus, Al-Muhkam, Lane: الخنوص ولد الخنزير (Jawhari's wording differs: 'الخنزير'). Real dictionary word, no sign of everyday use."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "خنوص is dictionary-attested but specialist (owner rule). English 'piglet' is fine but the Arabic equivalent would be 'خنزير صغير'."
+    },
+    {
+      "id": "serval",
+      "nameEn": "Serval",
+      "youngEn": {
+        "value": "kitten",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/serval",
+        "note": "SDZ: 'The female serval raises her kittens alone'. M-W kitten: young cat: https://www.merriam-webster.com/dictionary/kitten"
+      },
+      "youngAr": {
+        "value": null,
+        "sourceUrl": null,
+        "register": "unknown",
+        "alternates": [],
+        "note": "No Arabic source found for a serval young."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "No sourced Arabic name. Also shaky as a distractor-free question: kitten is also correct for other small cats."
+    },
+    {
+      "id": "meerkat",
+      "nameEn": "Meerkat",
+      "youngEn": {
+        "value": "pup",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/meerkat",
+        "note": "SDZ: 'babies, called pups'. CONFLICT: Wikipedia list of animal names gives 'meerkitten' (https://en.wikipedia.org/wiki/List_of_animal_names, stored copy)."
+      },
+      "youngAr": {
+        "value": null,
+        "sourceUrl": null,
+        "register": "unknown",
+        "alternates": [],
+        "note": "No Arabic source found for a meerkat young."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "No Arabic name, and English sources disagree (pup vs meerkitten)."
+    },
+    {
+      "id": "olive-baboon",
+      "nameEn": "Olive baboon",
+      "youngEn": {
+        "value": "infant",
+        "sourceUrl": "https://primate.wisc.edu/primate-info-net/pin-factsheets/pin-factsheet-olive-baboon/",
+        "note": "'Infant olive baboons are born with bright pink skin and black coats.'"
+      },
+      "youngAr": {
+        "value": null,
+        "sourceUrl": null,
+        "register": "unknown",
+        "alternates": [],
+        "note": "No Arabic source found; 'infant' is not a special young-name."
+      },
+      "recommendation": "EXCLUDE",
+      "reason": "No special young-name in English (infant) or Arabic."
+    },
+    {
+      "id": "ostrich",
+      "nameEn": "Ostrich",
+      "youngEn": {
+        "value": "chick",
+        "sourceUrl": "https://animals.sandiegozoo.org/animals/ostrich",
+        "note": "M-W chick sense 1b: 'the young of any bird': https://www.merriam-webster.com/dictionary/chick"
+      },
+      "youngAr": {
+        "value": "رأل",
+        "sourceUrl": "https://arabiclexicon.hawramani.com/%D8%B1%D8%A3%D9%84/",
+        "register": "specialist",
+        "alternates": [
+          "فرخ (generic young of any bird; Lisan, Lane, Mughrib: https://arabiclexicon.hawramani.com/%D9%81%D8%B1%D8%AE/)",
+          "رال (spelling used by arageek: https://www.arageek.com/l/ما-هي-اسماء-صغار-الحيوانات)"
+        ],
+        "note": "Maqayis al-Lugha/Jawhari/Lisan/Taj al-Arus: الرأل ولد النعام (some limit it to first year). Real, but no sign of everyday use."
+      },
+      "recommendation": "NEEDS_OWNER",
+      "reason": "رأل is specialist (drop per rule). The everyday alternative فرخ is dictionary-attested but generic (any bird), as is English 'chick'. Owner decides whether a generic فرخ/chick item is wanted at all; my lean is exclude."
+    }
+  ],
+  "goodDistractorSets": [
+    {
+      "animalId": "lion",
+      "status": "USE",
+      "correct": {
+        "ar": "شبل",
+        "en": "cub"
+      },
+      "distractorsAr": [
+        "جحش",
+        "عجل",
+        "خشف"
+      ],
+      "distractorsEn": [
+        "foal",
+        "piglet",
+        "lamb"
+      ],
+      "note": "Each distractor is a verified young-name of another animal: جحش (donkey, Lisan), عجل (cow, Lane/Jawhari), خشف (gazelle, Ain/Misbah); foal and lamb from M-W, piglet from M-W. Avoid جرو (also valid for lion) and kitten/pup (fine for other cats)."
+    },
+    {
+      "animalId": "cheetah",
+      "status": "USE",
+      "correct": {
+        "ar": "شبل",
+        "en": "cub"
+      },
+      "distractorsAr": [
+        "مهر",
+        "عجل",
+        "فرخ"
+      ],
+      "distractorsEn": [
+        "foal",
+        "calf",
+        "chick"
+      ],
+      "note": "مهر (horse, Lisan), عجل (cow), فرخ (bird, Lisan). Do not use جرو or lion in the same question."
+    },
+    {
+      "animalId": "african-wild-dog",
+      "status": "USE",
+      "correct": {
+        "ar": "جرو",
+        "en": "pup"
+      },
+      "distractorsAr": [
+        "جحش",
+        "عجل",
+        "مهر"
+      ],
+      "distractorsEn": [
+        "foal",
+        "calf",
+        "chick"
+      ],
+      "note": "Do NOT include شبل (lexicons list جرو for lion/beasts of prey, so شبل vs جرو is confusing). Avoid English cub/kitten as distractors (cub is also used for wolves/dogs)."
+    },
+    {
+      "animalId": "thomsons-gazelle",
+      "status": "NEEDS_OWNER (only if owner accepts خشف)",
+      "correct": {
+        "ar": "خشف",
+        "en": "calf (disputed: fawn)"
+      },
+      "distractorsAr": [
+        "جرو",
+        "جحش",
+        "فرخ"
+      ],
+      "distractorsEn": [
+        "foal",
+        "chick",
+        "piglet"
+      ],
+      "note": "Skip English for this animal until calf/fawn is settled."
+    },
+    {
+      "animalId": "african-buffalo",
+      "status": "NEEDS_OWNER (only if owner accepts عجل)",
+      "correct": {
+        "ar": "عجل",
+        "en": "calf"
+      },
+      "distractorsAr": [
+        "جحش",
+        "جرو",
+        "فرخ"
+      ],
+      "distractorsEn": [
+        "foal",
+        "pup",
+        "chick"
+      ],
+      "note": "Do not use elephant/rhino/hippo/giraffe/wildebeest in the same question (all 'calf' in English)."
+    },
+    {
+      "animalId": "plains-zebra",
+      "status": "NEEDS_OWNER (only if owner accepts جحش)",
+      "correct": {
+        "ar": "جحش",
+        "en": "foal"
+      },
+      "distractorsAr": [
+        "جرو",
+        "عجل",
+        "فرخ"
+      ],
+      "distractorsEn": [
+        "calf",
+        "pup",
+        "chick"
+      ],
+      "note": "Do not use مهر as a distractor (lexicon allows it for other equines). English 'foal' is also right for horses, so ask specifically about the zebra."
+    }
+  ],
+  "summary": {
+    "use": 3,
+    "exclude": 11,
+    "needsOwner": 4
+  },
+  "notes": [
+    "Only 3 animals reach USE, so 3 of the 6 distractor sets belong to NEEDS_OWNER animals and are conditional.",
+    "Dictionary access: almaany.com (المعاني) could not be opened (WebFetch client_error, proxy 403 from Bash). Arabic dictionary evidence comes from arabiclexicon.hawramani.com, which shows Lisan al-Arab, Taj al-Arus, Mukhtar al-Sihah, Al-Misbah, Kitab al-Ain, Al-Muhkam, Asas al-Balagha and Lane side by side. WebFetch returns a model summary, so quoted lexicon lines are as summarised, not raw page text.",
+    "Register labels (everyday/classical/specialist) are my editorial judgement. I found no frequency or Saudi-dialect source. The only direct Saudi-usage evidence is Al-Watan using أشبال الفهد الصياد. Owner should sanity-check classical ones (خشف) with Saudi players.",
+    "Arabic dedicated names exist in lexicons for elephant (دغفل), hyena (فرعل), warthog (خنوص), ostrich (رأل), but all fail the 'no specialist-only name' rule. For giraffe, hippo, rhino, wildebeest, serval, meerkat, baboon, springbok no dictionary-sourced Arabic name was found.",
+    "Do not trust arageek.com list: it gives ريم for the gazelle young (ريم is an adult white antelope) and no sources. mawdoo3 giraffe page (خيلف) has no Arabic dictionary source.",
+    "English side: calf is shared by elephant, giraffe, hippo, rhino, buffalo, wildebeest (and Thomson's gazelle per ADW), cub by lion, cheetah and hyena. A 'which animal's young is X' question cannot work for these. English-source conflicts: Thomson's gazelle calf vs fawn; meerkat pup vs meerkitten (Wikipedia list); spotted hyena cub (pup in one caption).",
+    "Wikipedia 'List of animal names' was read as a cross-check only (stored copy dated 2026-11-09); it is not used as the primary source for any value.",
+    "Some fetches returned a stored copy; retrieval dates differ and are not re-verified live.",
+    "Ledger reminder: if the owner confirms any of these as a decision (e.g. 'lion and cheetah share شبل, never in the same question'), propose a ledger entry."
+  ]
+}

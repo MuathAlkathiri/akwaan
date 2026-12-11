@@ -12,6 +12,7 @@ import {
   HelpCircle,
   Shuffle,
   Trash2,
+  Trophy,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -45,7 +46,7 @@ import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { isSelectableScope } from "../utils/scopes";
 import type { PlayableWorld } from "../types";
 import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
-import { WorldDisc, WorldShadow } from "./world-disc";
+import { WorldDisc } from "./world-disc";
 import { useFitText } from "./scope-capsule";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useWorldRemaining } from "../api/world-remaining";
@@ -304,7 +305,8 @@ export function WorldsHome() {
                   </button>
                 )}
               </div>
-              <div className="h-6" />
+              {/* Room for the count stickers, which stand above the planets. */}
+              <div className="h-10" />
 
               {query.isLoading ? (
                 <CardSkeletons count={4} />
@@ -323,7 +325,10 @@ export function WorldsHome() {
                       white beside it, and the same happened again below. The basis is
                       small enough that six Worlds share one row on a desktop: at 17.5%
                       the sixth wrapped alone and left a row of white under the first. */}
-                  <ul className="flex list-none flex-wrap justify-center gap-x-5 gap-y-8 [&>li]:basis-[clamp(9rem,15%,12.5rem)]">
+                  {/* The column gap is the orbits' clearance: each ring reaches about
+                      13px past its card on both sides, so anything much under 40px
+                      lets two neighbours' rings touch and the row reads as a chain. */}
+                  <ul className="flex list-none flex-wrap justify-center gap-x-10 gap-y-12 [&>li]:basis-[clamp(9rem,15%,12.5rem)]">
                     {worlds.map((world) => {
                       const occurrence = draft.occurrences.find(
                         (item) => item.worldId === world.id,
@@ -524,7 +529,7 @@ function AkwaanHero() {
       </div>
 
       <Dialog open={joinOpen} onOpenChange={setJoinOpen}>
-        <DialogContent dir="rtl" className="sm:max-w-md">
+        <DialogContent dir="rtl" className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
           <DialogHeader className="text-right sm:text-right">
             <DialogTitle className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
               ادخل غرفة المباراة
@@ -773,6 +778,10 @@ function WorldSelectCard({
   onRemove?: () => void;
 }) {
   const signature = worldSignatureFromScopes(usePlayableScopes(world.id).data);
+  // «ختمته! (كأس) عالم جديد بانتظارك» (owner, 2026-12-11): every question in
+  // this World has been played on this account. Said as an achievement, with
+  // a nudge to another World — questions are never repeated to refill it.
+  const finished = remaining === 0;
   const nameRef = useRef<HTMLSpanElement>(null);
   useFitText(nameRef, world.name);
   return (
@@ -793,26 +802,48 @@ function WorldSelectCard({
           selected ? "-translate-y-1" : "hover:-translate-y-1",
         )}
       >
-        <span className="relative block">
+        {/* The bottom padding is the room the picture's own ground shadow
+            takes below the planet, so the name never sits on it. */}
+        <span className="relative block pb-3">
           <WorldDisc world={world} />
 
-          {/* The count rides the disc at a tilt, the way a price sticker sits on
-              a jar. Hidden rather than zeroed when unknown: a card that says
-              "0 سؤال" to a signed-out visitor is a lie about an empty World. */}
+          {/* The count sits on the card's top corner at a tilt, the way a price
+              sticker sits on a jar — off the planet, so it hides no landmark,
+              and in the same place on every card. Hidden rather than zeroed
+              when unknown: a card that says "0 سؤال" to a signed-out visitor
+              is a lie about an empty World. */}
           {remaining !== undefined && (
             <span
+              data-testid="world-remaining"
               style={{ transform: "rotate(12deg)" }}
               className={cn(
-                "absolute -right-4 top-10 z-10 inline-flex min-h-9 items-baseline gap-1.5",
+                "absolute -right-5 -top-7 z-10 inline-flex min-h-9 items-baseline gap-1.5",
                 "whitespace-nowrap rounded-xl bg-white px-3.5 pt-1 text-small font-bold",
                 "text-[hsl(var(--brand-navy))]",
                 STICKER.small,
               )}
             >
-              <span className="text-lead font-extrabold akwaan-numeral">
-                {remaining}
-              </span>
-              سؤال
+              {finished ? (
+                <span
+                  data-testid="world-finished"
+                  className="inline-flex items-center gap-1"
+                >
+                  ختمته!
+                  {/* An icon, not the emoji: the interface carries no pictographs. */}
+                  <Trophy
+                    className="size-4 text-[hsl(var(--brand-gold))]"
+                    strokeWidth={2.75}
+                    aria-label="كأس"
+                  />
+                </span>
+              ) : (
+                <>
+                  <span className="text-lead font-extrabold akwaan-numeral">
+                    {remaining}
+                  </span>
+                  سؤال
+                </>
+              )}
             </span>
           )}
 
@@ -823,8 +854,6 @@ function WorldSelectCard({
             </span>
           )}
         </span>
-
-        <WorldShadow />
       </button>
 
       {/* Every caption is the same two rows, so no card in the row is taller
@@ -853,7 +882,16 @@ function WorldSelectCard({
           data-testid="world-signature"
           className="flex min-h-[1.625rem] items-center justify-center"
         >
-          {signature && <ChallengePill>{signature}</ChallengePill>}
+          {finished ? (
+            <span
+              data-testid="world-finished-nudge"
+              className="text-small font-bold text-[hsl(var(--brand-navy))]"
+            >
+              عالم جديد بانتظارك
+            </span>
+          ) : (
+            signature && <ChallengePill>{signature}</ChallengePill>
+          )}
         </span>
       </div>
 
@@ -862,7 +900,8 @@ function WorldSelectCard({
           type="button"
           onClick={onRemove}
           aria-label={`إزالة ${world.name}`}
-          className="absolute -top-1 right-2 z-10 grid size-9 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))] transition-colors duration-200 hover:bg-[hsl(var(--brand-navy)/.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2"
+          /* On the planet's lower corner: the top one belongs to the count. */
+          className="absolute right-1 top-[9.75rem] z-10 grid size-9 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))] transition-colors duration-200 hover:bg-[hsl(var(--brand-navy)/.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2"
         >
           <Trash2 className="size-4" />
         </button>

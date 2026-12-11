@@ -1,0 +1,1046 @@
+{
+  "version": 1,
+  "scopeKey": "sweets-coffee",
+  "about": "لا تحرقها dish records. Rule: correct card in every one of three independent sources; distractor in none; partial = neverCard. Written by the Data role.",
+  "dishes": [
+    {
+      "dishKey": "tiramisu",
+      "dishName": {
+        "ar": "تيراميسو",
+        "en": "Tiramisu"
+      },
+      "angle": "famous-dessert",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "tasteofhome.com",
+          "url": "https://www.tasteofhome.com/recipes/tiramisu/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/recipe/tiramisu/2f1ihxllu",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "jamieoliver.com",
+          "url": "https://www.jamieoliver.com/recipes/chocolate/best-tiramisu/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Tiramisu",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "ماسكربوني",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بيض",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "سكر",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "قهوة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بسكويت ليدي فنقرز",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جبن كريمي",
+          "sisterDish": "تشيز كيك",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جيلاتين",
+          "sisterDish": "بانا كوتا",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بسكويت دايجستف",
+          "sisterDish": "تشيز كيك",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "كراميل",
+          "sisterDish": "كريم كراميل",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فانيلا",
+          "sisterDish": "كاستارد",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فراولة",
+          "sisterDish": "كيك",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "عسل",
+          "sisterDish": "البقلاوة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "حليب مكثف",
+          "sisterDish": "تريس ليتشيز",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "neverCard": [
+        "كاكاو"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Classic_Italian_Tiramisu-3_%2829989504485%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-3_(29989504485).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Sharon Chen from Austin, United States"
+      }
+    },
+    {
+      "dishKey": "knafeh",
+      "dishName": {
+        "ar": "كنافة",
+        "en": "Kunafa"
+      },
+      "dishNote": {
+        "ar": "الشامية والعربية"
+      },
+      "canonical": [
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "قطر"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "فستق"
+        },
+        {
+          "ar": "عجين"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في كنافة"
+        },
+        {
+          "ar": "جلاش",
+          "sisterDish": "بقلاوة",
+          "whyWrong": "«جلاش» من بقلاوة، وما يدخل في كنافة"
+        },
+        {
+          "ar": "لوز",
+          "sisterDish": "أم علي",
+          "whyWrong": "«لوز» من أم علي، وما يدخل في كنافة"
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "أم علي",
+          "whyWrong": "«زبيب» من أم علي، وما يدخل في كنافة"
+        },
+        {
+          "ar": "خميرة",
+          "sisterDish": "قطايف",
+          "whyWrong": "«خميرة» من قطايف، وما يدخل في كنافة"
+        }
+      ],
+      "neverCard": [
+        "قشطة",
+        "سميد",
+        "ماء ورد"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Kunafa%2C_Bangalore_%282025%29_06.jpg/1280px-Kunafa%2C_Bangalore_%282025%29_06.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_06.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Gpkp"
+      }
+    },
+    {
+      "dishKey": "basbousa",
+      "dishName": {
+        "ar": "بسبوسة",
+        "en": "Basbousa"
+      },
+      "canonical": [
+        {
+          "ar": "سميد"
+        },
+        {
+          "ar": "قطر"
+        },
+        {
+          "ar": "جوز هند"
+        },
+        {
+          "ar": "لوز"
+        },
+        {
+          "ar": "سمن"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جبن",
+          "sisterDish": "كنافة",
+          "whyWrong": "«جبن» من كنافة، وما يدخل في بسبوسة"
+        },
+        {
+          "ar": "جلاش",
+          "sisterDish": "بقلاوة",
+          "whyWrong": "«جلاش» من بقلاوة، وما يدخل في بسبوسة"
+        },
+        {
+          "ar": "خميرة",
+          "sisterDish": "قطايف",
+          "whyWrong": "«خميرة» من قطايف، وما يدخل في بسبوسة"
+        },
+        {
+          "ar": "نشا",
+          "sisterDish": "مهلبية",
+          "whyWrong": "«نشا» من مهلبية، وما يدخل في بسبوسة"
+        }
+      ],
+      "neverCard": [
+        "زبادي",
+        "حليب",
+        "بيض"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/1280px-Basboosa.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Basboosa.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "stu_spivack"
+      }
+    },
+    {
+      "dishKey": "umm-ali",
+      "dishName": {
+        "ar": "أم علي",
+        "en": "Umm Ali"
+      },
+      "dishNote": {
+        "ar": "مصر"
+      },
+      "canonical": [
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "مكسرات"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "زبيب"
+        },
+        {
+          "ar": "جوز هند"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "نشا",
+          "sisterDish": "مهلبية",
+          "whyWrong": "«نشا» من مهلبية، وما يدخل في أم علي"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في أم علي"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "رز بالحليب",
+          "whyWrong": "«رز» من رز بالحليب، وما يدخل في أم علي"
+        },
+        {
+          "ar": "كراميل",
+          "sisterDish": "كريم كراميل",
+          "whyWrong": "«كراميل» من كريم كراميل، وما يدخل في أم علي"
+        }
+      ],
+      "neverCard": [
+        "قشطة",
+        "قرفة",
+        "عجين",
+        "ماء ورد"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «ماء ورد» ما يصير فخ",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Umm_Ali.JPG/1280px-Umm_Ali.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG",
+        "licence": "CC0",
+        "author": "Miansari66"
+      }
+    },
+    {
+      "dishKey": "cheesecake",
+      "dishName": {
+        "ar": "تشيز كيك",
+        "en": "Cheesecake"
+      },
+      "canonical": [
+        {
+          "ar": "بسكويت"
+        },
+        {
+          "ar": "زبدة"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "جبن كريمة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "قهوة",
+          "sisterDish": "تيراميسو",
+          "whyWrong": "«قهوة» من تيراميسو، وما يدخل في تشيز كيك"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "مهلبية",
+          "whyWrong": "«ماء ورد» من مهلبية، وما يدخل في تشيز كيك"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في تشيز كيك"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في تشيز كيك"
+        },
+        {
+          "ar": "خميرة",
+          "sisterDish": "دونات",
+          "whyWrong": "«خميرة» من دونات، وما يدخل في تشيز كيك"
+        }
+      ],
+      "neverCard": [
+        "كريمة",
+        "فراولة",
+        "ليمون"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Souffl%C3%A9-style_cheesecake_001.jpg/1280px-Souffl%C3%A9-style_cheesecake_001.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Souffl%C3%A9-style_cheesecake_001.jpg",
+        "licence": "CC0",
+        "author": "Ocdp"
+      }
+    },
+    {
+      "dishKey": "brownie",
+      "dishName": {
+        "ar": "براوني",
+        "en": "Brownie"
+      },
+      "canonical": [
+        {
+          "ar": "شوكولاتة"
+        },
+        {
+          "ar": "زبدة"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "دقيق"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "خميرة",
+          "sisterDish": "دونات",
+          "whyWrong": "«خميرة» من دونات، وما يدخل في براوني"
+        },
+        {
+          "ar": "زبادي",
+          "sisterDish": "كيك",
+          "whyWrong": "«زبادي» من كيك، وما يدخل في براوني"
+        },
+        {
+          "ar": "شوفان",
+          "sisterDish": "كوكيز",
+          "whyWrong": "«شوفان» من كوكيز، وما يدخل في براوني"
+        },
+        {
+          "ar": "تمر",
+          "sisterDish": "كيك التمر",
+          "whyWrong": "«تمر» من كيك التمر، وما يدخل في براوني"
+        }
+      ],
+      "neverCard": [
+        "جوز",
+        "فانيلا",
+        "حليب"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «حليب» ما يصير فخ",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Brownie_IMG_001.jpg/1280px-Brownie_IMG_001.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Brownie_IMG_001.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Phadke09"
+      }
+    },
+    {
+      "dishKey": "pancake",
+      "dishName": {
+        "ar": "بان كيك",
+        "en": "Pancake"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "زبدة"
+        },
+        {
+          "ar": "بيكنج باودر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "خميرة",
+          "sisterDish": "قطايف",
+          "whyWrong": "«خميرة» من قطايف، وما يدخل في بان كيك"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في بان كيك"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "قطايف",
+          "whyWrong": "«ماء ورد» من قطايف، وما يدخل في بان كيك"
+        },
+        {
+          "ar": "شوفان",
+          "sisterDish": "كوكيز",
+          "whyWrong": "«شوفان» من كوكيز، وما يدخل في بان كيك"
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "كريب مالح",
+          "whyWrong": "«جبن» من كريب مالح، وما يدخل في بان كيك"
+        }
+      ],
+      "neverCard": [
+        "فانيلا",
+        "عسل",
+        "موز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Pancake_on_plate.jpg/1280px-Pancake_on_plate.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pancake_on_plate.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Shisma"
+      }
+    },
+    {
+      "dishKey": "waffle",
+      "dishName": {
+        "ar": "وافل",
+        "en": "Waffle"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "زبدة"
+        },
+        {
+          "ar": "بيكنج باودر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في وافل"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "قطايف",
+          "whyWrong": "«ماء ورد» من قطايف، وما يدخل في وافل"
+        },
+        {
+          "ar": "شوفان",
+          "sisterDish": "كوكيز",
+          "whyWrong": "«شوفان» من كوكيز، وما يدخل في وافل"
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "كريب مالح",
+          "whyWrong": "«جبن» من كريب مالح، وما يدخل في وافل"
+        }
+      ],
+      "neverCard": [
+        "فانيلا",
+        "عسل",
+        "خميرة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Waffle_with_strawberries_and_confectioner%27s_sugar.jpg/1280px-Waffle_with_strawberries_and_confectioner%27s_sugar.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Waffle_with_strawberries_and_confectioner%27s_sugar.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Ralph Daily"
+      }
+    },
+    {
+      "dishKey": "croissant",
+      "dishName": {
+        "ar": "كرواسون",
+        "en": "Croissant"
+      },
+      "dishNote": {
+        "ar": "فرنسا"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "زبدة"
+        },
+        {
+          "ar": "خميرة"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "حليب"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سمن",
+          "sisterDish": "فطير مشلتت",
+          "whyWrong": "«سمن» من فطير مشلتت، وما يدخل في كرواسون"
+        },
+        {
+          "ar": "زيت",
+          "sisterDish": "دونات",
+          "whyWrong": "«زيت» من دونات، وما يدخل في كرواسون"
+        },
+        {
+          "ar": "زعتر",
+          "sisterDish": "مناقيش",
+          "whyWrong": "«زعتر» من مناقيش، وما يدخل في كرواسون"
+        },
+        {
+          "ar": "بيكنج باودر",
+          "sisterDish": "كيك",
+          "whyWrong": "«بيكنج باودر» من كيك، وما يدخل في كرواسون"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في كرواسون"
+        }
+      ],
+      "neverCard": [
+        "بيض",
+        "شوكولاتة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Croissants_au_beurre_%2818953292873%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg",
+        "licence": "CC0",
+        "author": "Herry Wibisono (herryway)"
+      }
+    },
+    {
+      "dishKey": "donut",
+      "dishName": {
+        "ar": "دونات",
+        "en": "Donut"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "زيت"
+        },
+        {
+          "ar": "خميرة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "دبس",
+          "sisterDish": "لقيمات",
+          "whyWrong": "«دبس» من لقيمات، وما يدخل في دونات"
+        },
+        {
+          "ar": "هيل",
+          "sisterDish": "لقيمات",
+          "whyWrong": "«هيل» من لقيمات، وما يدخل في دونات"
+        },
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في دونات"
+        },
+        {
+          "ar": "زعفران",
+          "sisterDish": "لقيمات",
+          "whyWrong": "«زعفران» من لقيمات، وما يدخل في دونات"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "قطايف",
+          "whyWrong": "«ماء ورد» من قطايف، وما يدخل في دونات"
+        }
+      ],
+      "neverCard": [
+        "حليب",
+        "زبدة",
+        "شوكولاتة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Vanilla-iced_mini-donut_with_chocolate_sprinkles_1.jpg/1280px-Vanilla-iced_mini-donut_with_chocolate_sprinkles_1.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Vanilla-iced_mini-donut_with_chocolate_sprinkles_1.jpg",
+        "licence": "CC BY 2.0",
+        "author": "James St. John"
+      }
+    },
+    {
+      "dishKey": "mocha",
+      "dishName": {
+        "ar": "موكا",
+        "en": "Mocha"
+      },
+      "canonical": [
+        {
+          "ar": "إسبريسو"
+        },
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "شوكولاتة"
+        },
+        {
+          "ar": "كريمة مخفوقة"
+        },
+        {
+          "ar": "سكر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "كراميل",
+          "sisterDish": "كراميل ماكياتو",
+          "whyWrong": "«كراميل» من كراميل ماكياتو، وما يدخل في موكا"
+        },
+        {
+          "ar": "هيل",
+          "sisterDish": "قهوة عربية",
+          "whyWrong": "«هيل» من قهوة عربية، وما يدخل في موكا"
+        },
+        {
+          "ar": "بندق",
+          "sisterDish": "لاتيه بندق",
+          "whyWrong": "«بندق» من لاتيه بندق، وما يدخل في موكا"
+        },
+        {
+          "ar": "شاي",
+          "sisterDish": "شاي لاتيه",
+          "whyWrong": "«شاي» من شاي لاتيه، وما يدخل في موكا"
+        }
+      ],
+      "neverCard": [
+        "فانيلا",
+        "قرفة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ كريمة مخفوقة: اختيارية في بعض المقاهي",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Mocha_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg/1280px-Mocha_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mocha_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg",
+        "licence": "CC0",
+        "author": "Andy Li"
+      }
+    },
+    {
+      "dishKey": "muhallabia",
+      "dishName": {
+        "ar": "مهلبية",
+        "en": "Muhallabia"
+      },
+      "canonical": [
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "نشا"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "ماء ورد"
+        },
+        {
+          "ar": "فستق"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "رز",
+          "sisterDish": "رز بالحليب",
+          "whyWrong": "«رز» من رز بالحليب، وما يدخل في مهلبية"
+        },
+        {
+          "ar": "بيض",
+          "sisterDish": "كاسترد",
+          "whyWrong": "«بيض» من كاسترد، وما يدخل في مهلبية"
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "أم علي",
+          "whyWrong": "«زبيب» من أم علي، وما يدخل في مهلبية"
+        },
+        {
+          "ar": "كراميل",
+          "sisterDish": "كريم كراميل",
+          "whyWrong": "«كراميل» من كريم كراميل، وما يدخل في مهلبية"
+        },
+        {
+          "ar": "جيلاتين",
+          "sisterDish": "بانا كوتا",
+          "whyWrong": "«جيلاتين» من بانا كوتا، وما يدخل في مهلبية"
+        }
+      ],
+      "neverCard": [
+        "هيل",
+        "قشطة",
+        "لوز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Turkish_muhallebi.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Turkish_muhallebi.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "E4024"
+      }
+    },
+    {
+      "dishKey": "qatayef",
+      "dishName": {
+        "ar": "قطايف",
+        "en": "Qatayef"
+      },
+      "dishNote": {
+        "ar": "رمضان"
+      },
+      "canonical": [
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "خميرة"
+        },
+        {
+          "ar": "قطر"
+        },
+        {
+          "ar": "جوز"
+        },
+        {
+          "ar": "قشطة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جلاش",
+          "sisterDish": "بقلاوة",
+          "whyWrong": "«جلاش» من بقلاوة، وما يدخل في قطايف"
+        },
+        {
+          "ar": "دبس",
+          "sisterDish": "لقيمات",
+          "whyWrong": "«دبس» من لقيمات، وما يدخل في قطايف"
+        },
+        {
+          "ar": "نشا",
+          "sisterDish": "مهلبية",
+          "whyWrong": "«نشا» من مهلبية، وما يدخل في قطايف"
+        }
+      ],
+      "neverCard": [
+        "فستق",
+        "ماء ورد",
+        "سمن",
+        "زبيب"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الحشوة: جوز أو قشطة أو جبن حسب البيت | 2026-12-10 مراجعة العدل: «زبيب» ما يصير فخ (حشوة الجوز والزبيب)",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg/1280px-%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Fjmustak"
+      }
+    },
+    {
+      "dishKey": "baklava",
+      "dishName": {
+        "ar": "بقلاوة",
+        "en": "Baklava"
+      },
+      "canonical": [
+        {
+          "ar": "جلاش"
+        },
+        {
+          "ar": "سمن"
+        },
+        {
+          "ar": "قطر"
+        },
+        {
+          "ar": "فستق"
+        },
+        {
+          "ar": "سكر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في بقلاوة"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في بقلاوة"
+        },
+        {
+          "ar": "خميرة",
+          "sisterDish": "قطايف",
+          "whyWrong": "«خميرة» من قطايف، وما يدخل في بقلاوة"
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "كنافة",
+          "whyWrong": "«جبن» من كنافة، وما يدخل في بقلاوة"
+        },
+        {
+          "ar": "حليب",
+          "sisterDish": "أم علي",
+          "whyWrong": "«حليب» من أم علي، وما يدخل في بقلاوة"
+        }
+      ],
+      "neverCard": [
+        "جوز",
+        "عسل",
+        "قرفة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baklava%281%29.png",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Baklava(1).png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sakaman"
+      }
+    }
+  ],
+  "bombOnly": []
+}

@@ -1,0 +1,1027 @@
+[
+  {
+    "id": "fin-whale",
+    "nameAr": "الحوت الزعنفي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Balaenoptera_physalus/",
+    "checks": {
+      "weightKg": {
+        "stored": 70000,
+        "status": "confirmed",
+        "computed": 70000,
+        "quote": "Average mass 70,000 kg",
+        "note": "Prose says ~70,000 kg too"
+      },
+      "lengthCm": {
+        "stored": 2400,
+        "status": "confirmed",
+        "computed": 2400,
+        "quote": "Average length 24 m (Range length 19 to 27 m)",
+        "note": "Prose says 'grow to 20 meters' and 'northern ... up to 25 m'; field Average used per rule"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia mammals"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore; planktivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes pelagic, coastal; saltwater or marine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "bluefin-tuna",
+    "nameAr": "التونة الزرقاء",
+    "sourceUrl": "https://animaldiversity.org/accounts/Thunnus_thynnus/",
+    "checks": {
+      "weightKg": {
+        "stored": 250,
+        "status": "confirmed",
+        "computed": 250,
+        "quote": "Average mass 250 kg (Range mass 136 to 680 kg)"
+      },
+      "lengthCm": {
+        "stored": 200,
+        "status": "confirmed",
+        "computed": 200,
+        "quote": "Average length 2 m (Range length .5 to 4.5 m)",
+        "note": "Prose says 'usually between .5 and 2.0 meters'"
+      },
+      "class": {
+        "stored": "fish",
+        "status": "confirmed",
+        "quote": "Class Actinopterygii ray-finned fishes"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes pelagic, coastal; saltwater or marine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "leatherback-turtle",
+    "nameAr": "السلحفاة الجلدية",
+    "sourceUrl": "https://animaldiversity.org/accounts/Dermochelys_coriacea/",
+    "checks": {
+      "weightKg": {
+        "stored": 575,
+        "status": "confirmed",
+        "computed": 575,
+        "quote": "Range mass 250 to 900 kg",
+        "note": "No Average mass; midpoint 575"
+      },
+      "lengthCm": {
+        "stored": 153,
+        "status": "confirmed",
+        "computed": 153,
+        "quote": "Range length 145 to 160 cm",
+        "note": "Midpoint 152.5 rounded half-up to 153. ADW does not say carapace or total; prose 'may reach a length of ca. 2.13 m'. Possible carapace length, unspecified."
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia turtles, snakes, lizards, and relatives"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes pelagic, coastal; saltwater or marine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "sea-otter",
+    "nameAr": "قضاعة البحر",
+    "sourceUrl": "https://animaldiversity.org/accounts/Enhydra_lutris/",
+    "checks": {
+      "weightKg": {
+        "stored": 30,
+        "status": "confirmed",
+        "computed": 30,
+        "quote": "Range mass 14 to 45 kg",
+        "note": "No Average mass field; midpoint 29.5 rounded to whole number half-up = 30. Prose gives male/female/California averages (27-39 / 16-27 / 29 / 20 kg) but the structured field is the range."
+      },
+      "lengthCm": {
+        "stored": 125,
+        "status": "confirmed",
+        "computed": 125,
+        "quote": "Range length 1 to 1.5 m",
+        "note": "Midpoint 1.25 m"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia mammals"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore; molluscivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes coastal; saltwater or marine; intertidal or littoral",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 4,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "dugong",
+    "nameAr": "الأطوم",
+    "sourceUrl": "https://animaldiversity.org/accounts/Dugong_dugon/",
+    "checks": {
+      "weightKg": {
+        "stored": 315,
+        "status": "confirmed",
+        "computed": 315,
+        "quote": "Range mass 230 to 400 kg",
+        "note": "Midpoint 315"
+      },
+      "lengthCm": {
+        "stored": 320,
+        "status": "confirmed",
+        "computed": 320,
+        "quote": "Range length 2.4 to 4 m",
+        "note": "Midpoint 3.2 m"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia mammals"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet herbivore; folivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes coastal; saltwater or marine; estuarine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "beluga",
+    "nameAr": "الحوت الأبيض",
+    "sourceUrl": "https://animaldiversity.org/accounts/Delphinapterus_leucas/",
+    "checks": {
+      "weightKg": {
+        "stored": 1500,
+        "status": "confirmed",
+        "computed": 1500,
+        "quote": "Average mass 1,500 kg (Range mass 400 to 1,600 kg)"
+      },
+      "lengthCm": {
+        "stored": 500,
+        "status": "rule-question",
+        "computed": 500,
+        "quote": "Average length 4-6 m (Range length 3 to 7 m)",
+        "note": "ADW puts a range under the Average label; midpoint 500. Prose: 'a male beluga can grow up to about 5.5m long while a female is generally only 4.3m' (mean of those 4.9 m / 490). Owner choice needed."
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia mammals"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore"
+      },
+      "habitat": {
+        "stored": "polar",
+        "status": "confirmed",
+        "quote": "Habitat Regions polar; saltwater or marine; Aquatic Biomes pelagic, brackish water",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "narwhal",
+    "nameAr": "النرْوال",
+    "sourceUrl": "https://animaldiversity.org/accounts/Monodon_monoceros/",
+    "checks": {
+      "weightKg": {
+        "stored": 1250,
+        "status": "confirmed",
+        "computed": 1250,
+        "quote": "Range mass 900 to 1600 kg",
+        "note": "Midpoint 1250"
+      },
+      "lengthCm": {
+        "stored": 450,
+        "status": "confirmed",
+        "computed": 450,
+        "quote": "Range length 4 to 5 m",
+        "note": "Midpoint 4.5 m"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia mammals"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore; molluscivore"
+      },
+      "habitat": {
+        "stored": "polar",
+        "status": "confirmed",
+        "quote": "Habitat Regions polar; saltwater or marine; Aquatic Biomes pelagic",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "walrus",
+    "nameAr": "الفظ",
+    "sourceUrl": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+    "checks": {
+      "weightKg": {
+        "stored": 1000,
+        "status": "confirmed",
+        "computed": 1000,
+        "quote": "Average mass 1000 kg (Range mass 600 to 1500 kg)"
+      },
+      "lengthCm": {
+        "stored": 300,
+        "status": "confirmed",
+        "computed": 300,
+        "quote": "Average length 300 cm (Range length 270 to 320 cm)"
+      },
+      "class": {
+        "stored": "mammal",
+        "status": "confirmed",
+        "quote": "Class Mammalia mammals"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; molluscivore"
+      },
+      "habitat": {
+        "stored": "polar",
+        "status": "confirmed",
+        "quote": "Habitat Regions polar; terrestrial; saltwater or marine; Terrestrial Biomes icecap; Aquatic Biomes coastal",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "shortfin-mako",
+    "nameAr": "قرش الماكو",
+    "sourceUrl": "https://animaldiversity.org/accounts/Isurus_oxyrinchus/",
+    "checks": {
+      "weightKg": {
+        "stored": 105,
+        "status": "confirmed",
+        "computed": 105,
+        "quote": "Range mass 60 to 150 kg",
+        "note": "Midpoint 105. Prose says 'Adult weight ranages between 60 to 135 kg (females may reach 150 kg)' which would give 97.5 -> 98 if used; the structured field was used per rule."
+      },
+      "lengthCm": {
+        "stored": 350,
+        "status": "confirmed",
+        "computed": 350,
+        "quote": "Range length 3.2 to 3.8 m",
+        "note": "Midpoint 3.5 m"
+      },
+      "class": {
+        "stored": "fish",
+        "status": "confirmed",
+        "quote": "Class Chondrichthyes rays, sharks, and relatives"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes pelagic; saltwater or marine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "hawksbill-turtle",
+    "nameAr": "سلحفاة منقار الصقر",
+    "sourceUrl": "https://animaldiversity.org/accounts/Eretmochelys_imbricata/",
+    "checks": {
+      "weightKg": {
+        "stored": 80,
+        "status": "confirmed",
+        "computed": 80,
+        "quote": "Average mass 80 kg (Range mass 35.7 to 127 kg)"
+      },
+      "lengthCm": {
+        "stored": 87,
+        "status": "rule-question",
+        "computed": 87,
+        "quote": "Average length 87 cm (Range length 62.5 to 114 cm)",
+        "note": "Prose: 'Nesting females average a length of 87 centimeters in curved carapace length', so the figure is carapace length of nesting females, not body length. Field value matches 87; owner to decide if carapace length is acceptable."
+      },
+      "class": {
+        "stored": "reptile",
+        "status": "confirmed",
+        "quote": "Class Reptilia turtles, snakes, lizards, and relatives"
+      },
+      "diet": {
+        "stored": "omnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet omnivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes reef; saltwater or marine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 0,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "golden-eagle",
+    "nameAr": "النسر الذهبي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Aquila_chrysaetos/",
+    "checks": {
+      "weightKg": {
+        "stored": 4.6,
+        "status": "confirmed",
+        "computed": 4.6,
+        "quote": "Range mass 3000 to 6125 g",
+        "note": "No Average mass; midpoint 4562.5 g = 4.56 kg -> 4.6"
+      },
+      "lengthCm": {
+        "stored": 77,
+        "status": "confirmed",
+        "computed": 77,
+        "quote": "Range length 70 to 84 cm",
+        "note": "Midpoint 77"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; eats terrestrial vertebrates"
+      },
+      "habitat": {
+        "stored": "mountains",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes tundra, taiga, savanna or grassland, chaparral, forest, mountains (stored 'mountains' is one of six listed biomes)",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "indian-peafowl",
+    "nameAr": "الطاووس",
+    "sourceUrl": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+    "checks": {
+      "weightKg": {
+        "stored": 4,
+        "status": "confirmed",
+        "computed": 4,
+        "quote": "Average mass 4 kg (Range mass 2.7 to 6 kg)"
+      },
+      "lengthCm": {
+        "stored": 150,
+        "status": "rule-question",
+        "computed": 150,
+        "quote": "Average length 1.50 m (Range length 0.86 to 2.12 m)",
+        "note": "Field matches. Prose: 'If the length of the tail and wing span is included...' and 'males have a long train, about 1.2 m'; length varies hugely because it includes the train. Body length without train is not given. Owner to decide."
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "omnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet omnivore"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes savanna or grassland, forest, rainforest, mountains (stored 'forest' is listed)",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "scarlet-macaw",
+    "nameAr": "الماكاو القرمزي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Ara_macao/",
+    "checks": {
+      "weightKg": {
+        "stored": 1.2,
+        "status": "rule-question",
+        "computed": 1.2,
+        "quote": "Average mass 1200 g; Average mass 1040 g AnAge",
+        "note": "Two Average mass lines. First (1200 g -> 1.2 kg) used; the AnAge line would give 1.04 -> 1.0 kg. Owner to confirm which."
+      },
+      "lengthCm": {
+        "stored": 89,
+        "status": "confirmed",
+        "computed": 89,
+        "quote": "Average length 89 cm",
+        "note": "Prose: 'Body length is approximately 89 cm, with the tail comprising approximately 1/3 - 1/2 of this' (tail included in 89)"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet herbivore; frugivore; granivore"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "Habitat Regions tropical; Terrestrial Biomes rainforest",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "harpy-eagle",
+    "nameAr": "النسر الهاربي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+    "checks": {
+      "weightKg": {
+        "stored": 7,
+        "status": "confirmed",
+        "computed": 7,
+        "quote": "Range mass 5 to 9 kg",
+        "note": "Midpoint 7. Prose: females average 7-9 kg, males 5-8 kg."
+      },
+      "lengthCm": {
+        "stored": 99,
+        "status": "rule-question",
+        "computed": 99,
+        "quote": "Average length 89 to 109 cm",
+        "note": "Range under the Average label: midpoint 99. Prose says 'body length that can range from 89 to 102 cm' -> midpoint 95.5 -> 96. Sources inside the page disagree."
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; eats terrestrial vertebrates"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes rainforest",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "wandering-albatross",
+    "nameAr": "القطرس",
+    "sourceUrl": "https://animaldiversity.org/accounts/Diomedea_exulans/",
+    "checks": {
+      "weightKg": {
+        "stored": 8.1,
+        "status": "confirmed",
+        "computed": 8.1,
+        "quote": "Average mass 8130 g AnAge",
+        "note": "8.13 kg -> 8.1. Only average line is an AnAge citation."
+      },
+      "lengthCm": {
+        "stored": 123,
+        "status": "confirmed",
+        "computed": 123,
+        "quote": "Range length 1.1 to 1.35 m",
+        "note": "Midpoint 122.5 cm rounded half-up to 123"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore; molluscivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes pelagic, coastal; saltwater or marine (also polar, temperate regions, savanna biome on land)",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "atlantic-puffin",
+    "nameAr": "البفن",
+    "sourceUrl": "https://animaldiversity.org/accounts/Fratercula_arctica/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.5,
+        "status": "confirmed",
+        "computed": 0.5,
+        "quote": "Average mass 500 g (also Average mass 490.5 g AnAge)",
+        "note": "0.50 kg -> 0.5 (two sig figs). AnAge line would give 0.49; ADW own average used."
+      },
+      "lengthCm": {
+        "stored": 18,
+        "status": "rule-question",
+        "computed": 18,
+        "quote": "Average length 18 cm",
+        "note": "Field is labelled length, but prose says 'the Atlantic puffin is 18 cm tall with a wingspan of 50.8 cm'. Under D-139 a height-only source leaves the animal out. Owner to decide."
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes coastal; saltwater or marine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "southern-cassowary",
+    "nameAr": "الكاسواري",
+    "sourceUrl": "https://animaldiversity.org/accounts/Casuarius_casuarius/",
+    "checks": {
+      "weightKg": {
+        "stored": 44,
+        "status": "confirmed",
+        "computed": 44,
+        "quote": "Range mass 29 to 59 kg",
+        "note": "Midpoint 44"
+      },
+      "lengthCm": {
+        "stored": 136,
+        "status": "confirmed",
+        "computed": 136,
+        "quote": "Range length 102 to 170 cm",
+        "note": "Midpoint 136. Prose: females 127 to 170 cm."
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet herbivore; frugivore"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes savanna or grassland, forest, rainforest, scrub forest (stored 'forest' is listed)",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "greater-roadrunner",
+    "nameAr": "عدّاء الطريق",
+    "sourceUrl": "https://animaldiversity.org/accounts/Geococcyx_californianus/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.28,
+        "status": "confirmed",
+        "computed": 0.28,
+        "quote": "Range mass 227 to 341 g",
+        "note": "Midpoint 284 g = 0.284 kg -> 0.28"
+      },
+      "lengthCm": {
+        "stored": 56,
+        "status": "confirmed",
+        "computed": 56,
+        "quote": "Range length 50 to 62 cm",
+        "note": "Midpoint 56"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "omnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet omnivore"
+      },
+      "habitat": {
+        "stored": "desert",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes desert or dune, chaparral, scrub forest",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "snowy-owl",
+    "nameAr": "البومة الثلجية",
+    "sourceUrl": "https://animaldiversity.org/accounts/Nyctea_scandiaca/",
+    "checks": {
+      "weightKg": {
+        "stored": 1.5,
+        "status": "confirmed",
+        "computed": 1.5,
+        "quote": "Range mass 1450 to 1600 g",
+        "note": "Midpoint 1525 g = 1.525 kg -> 1.5"
+      },
+      "lengthCm": {
+        "stored": 68,
+        "status": "confirmed",
+        "computed": 68,
+        "quote": "Range length 63 to 73 cm",
+        "note": "Midpoint 68"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; eats terrestrial vertebrates"
+      },
+      "habitat": {
+        "stored": "polar",
+        "status": "confirmed",
+        "quote": "Habitat Regions temperate, polar; Terrestrial Biomes tundra, desert or dune, savanna or grassland",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "andean-condor",
+    "nameAr": "الكوندور",
+    "sourceUrl": "https://animaldiversity.org/accounts/Vultur_gryphus/",
+    "checks": {
+      "weightKg": {
+        "stored": 11,
+        "status": "confirmed",
+        "computed": 11,
+        "quote": "Average mass 10.8 kg (Range mass 7.7 to 15 kg)",
+        "note": "10.8 -> 11 (10 kg and over, whole number)"
+      },
+      "lengthCm": {
+        "stored": 113,
+        "status": "confirmed",
+        "computed": 113,
+        "quote": "Range length 97.5 to 128 cm",
+        "note": "Midpoint 112.75 -> 113"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; scavenger"
+      },
+      "habitat": {
+        "stored": "mountains",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes desert or dune, savanna or grassland, mountains (stored 'mountains' is listed)",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "common-kingfisher",
+    "nameAr": "الرفراف",
+    "sourceUrl": "https://animaldiversity.org/accounts/Alcedo_atthis/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.034,
+        "status": "confirmed",
+        "computed": 0.034,
+        "quote": "Average mass 34 g (Range mass 26 to 39 g)",
+        "note": "0.034 kg, two sig figs"
+      },
+      "lengthCm": {
+        "stored": 17,
+        "status": "confirmed",
+        "computed": 17,
+        "quote": "Average length 17 cm"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore"
+      },
+      "habitat": {
+        "stored": "freshwater",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes lakes and ponds, rivers and streams (freshwater), also coastal, brackish; stored 'freshwater' is the first listed",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "northern-gannet",
+    "nameAr": "الأطيش",
+    "sourceUrl": "https://animaldiversity.org/accounts/Morus_bassanus/",
+    "checks": {
+      "weightKg": {
+        "stored": 3,
+        "status": "confirmed",
+        "computed": 3,
+        "quote": "Range mass 2470 to 3610 g",
+        "note": "Midpoint 3040 g = 3.04 kg -> 3.0 (stored 3, same value)"
+      },
+      "lengthCm": {
+        "stored": 101,
+        "status": "confirmed",
+        "computed": 101,
+        "quote": "Range length 92.5 to 110 cm",
+        "note": "Midpoint 101.25 -> 101"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "carnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore; piscivore"
+      },
+      "habitat": {
+        "stored": "sea",
+        "status": "confirmed",
+        "quote": "Aquatic Biomes coastal; saltwater or marine",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "emu",
+    "nameAr": "الإيمو",
+    "sourceUrl": "https://animaldiversity.org/accounts/Dromaius_novaehollandiae/",
+    "checks": {
+      "weightKg": {
+        "stored": 38,
+        "status": "confirmed",
+        "computed": 38,
+        "quote": "Range mass 36 to 40 kg",
+        "note": "Midpoint 38"
+      },
+      "lengthCm": {
+        "stored": 175,
+        "status": "rule-question",
+        "computed": 175,
+        "quote": "Average length 175 cm (Range length 190 (high) cm)",
+        "note": "Field matches, but prose says 'Emus can reach a maximum height of 190 cm, with the average at 175 cm' -- so the figure is height, not body length. D-139: height-only source leaves the animal out. Owner to decide."
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "omnivore",
+        "status": "confirmed",
+        "quote": "Primary Diet carnivore, insectivore, herbivore, frugivore, granivore, omnivore (stored 'omnivore' is listed)"
+      },
+      "habitat": {
+        "stored": "savanna",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes desert or dune, savanna or grassland, forest (stored 'savanna' is listed)",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  },
+  {
+    "id": "african-grey-parrot",
+    "nameAr": "الببغاء الرمادي",
+    "sourceUrl": "https://animaldiversity.org/accounts/Psittacus_erithacus/",
+    "checks": {
+      "weightKg": {
+        "stored": 0.41,
+        "status": "confirmed",
+        "computed": 0.41,
+        "quote": "Average mass 407 g",
+        "note": "0.407 kg -> 0.41"
+      },
+      "lengthCm": {
+        "stored": 33,
+        "status": "confirmed",
+        "computed": 33,
+        "quote": "Average length 33 cm",
+        "note": "Prose: 'typically measure 33 cm from head to tail'"
+      },
+      "class": {
+        "stored": "bird",
+        "status": "confirmed",
+        "quote": "Class Aves birds"
+      },
+      "diet": {
+        "stored": "herbivore",
+        "status": "confirmed",
+        "quote": "Primary Diet herbivore; frugivore; granivore; omnivore (stored 'herbivore' is listed first)"
+      },
+      "habitat": {
+        "stored": "forest",
+        "status": "confirmed",
+        "quote": "Terrestrial Biomes savanna or grassland, forest, scrub forest (stored 'forest' is listed)",
+        "note": "Habitat label is a mapping to one main habitat; the page lists the biomes quoted."
+      },
+      "legs": {
+        "stored": 2,
+        "status": "confirmed",
+        "quote": "D-139: penguins and great apes 2, flippers 0, snakes 0, scorpions 8, sea otter 4",
+        "note": "ADW does not state a leg count; value checked against the D-139 leg rule and the animal's body plan (birds 2; cetaceans, fish, dugong, walrus, sea turtles flippers 0; sea otter 4)."
+      }
+    }
+  }
+]

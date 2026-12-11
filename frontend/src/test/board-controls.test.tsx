@@ -22,6 +22,15 @@ vi.mock("next/navigation", () => ({
   useParams: () => ({ sessionId: "session-1" }),
 }));
 
+// The Double is hidden in the product while its replacement is decided; these
+// tests keep its behaviour honest for the day the switch is turned back on.
+const doubleSwitch = vi.hoisted(() => ({ visible: true }));
+vi.mock("@/features/live-game-session/match/double-visibility", () => ({
+  get MATCH_DOUBLE_VISIBLE() {
+    return doubleSwitch.visible;
+  },
+}));
+
 vi.mock("sonner", () => ({
   toast: { success: vi.fn(), error: vi.fn() },
 }));
@@ -128,6 +137,17 @@ afterEach(() => {
 });
 
 describe("the controller's idle-board controls", () => {
+  it("shows no Double at all while the Double is switched off", () => {
+    doubleSwitch.visible = false;
+    try {
+      renderShell("controller");
+      expect(screen.queryByRole("button", { name: /استخدام الدبل/ })).toBeNull();
+      expect(screen.queryByText("2×")).toBeNull();
+    } finally {
+      doubleSwitch.visible = true;
+    }
+  });
+
   it("arms the Double for the current team, at the current revision", async () => {
     renderShell("controller");
     const double = screen.getByRole("button", { name: /استخدام الدبل/ });

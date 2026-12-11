@@ -1,0 +1,138 @@
+# World Experience Profile: food
+
+Approved at Gate 1 (owner, 2026-12-10). Text from the Families role
+(`docs/content/scopes/food/ANGLES.md` §1), with the owner's Gate 1 answers
+applied: dish questions belong to Food only; Saudi coffee lives in
+`saudi-gulf-dishes`; Yemeni dishes in `arab-cuisine`; calories excluded; no
+brand excluded for boycott campaigns, all shown neutrally; voice mimicry left
+out; in `snacks-baqala` a بقالة product stands for the dish in «لا تحرقها».
+Owner corrections the same day, after Gate 1: «لا تحرقها» ingredients are the
+commonly known ones, not sourced recipes, and his review of the dish list is
+the approval; colour recall joins مين أقرب in every Food Scope.
+
+## World Identity
+الأكل اللي يعرفه الكل: أكلات البيت، والمطاعم، والحلويات والقهوة، وأكلات العالم، وبقالة الطفولة.
+عالم بصري وخفيف وتعرفه من أول نظرة. معاذ سمّاه «أسهل عالم».
+
+## Player Experience
+لحظة «هذي أكلتنا!»، ونقاش على السفرة: «لا والله الكبسة ما فيها كذا».
+المعرفة تجي من الأكل نفسه، مو من كتب الطبخ.
+
+## Strong Content Territories
+- صورة الطبق أو المنتج اللي تعرفه من نظرة.
+- المكونات الأساسية لطبق معروف (للتوقيع وحده).
+- قصص الأسماء والأصول اللي ما عليها خلاف.
+- تاريخ المطاعم والمنتجات المحلية.
+- أرقام الاستهلاك المنشورة من مصدر رسمي.
+
+## Weak / Meta Territories
+- الوصفات بالجرامات والمقادير.
+- السعرات والقيم الغذائية.
+- أسعار المنيو اليوم.
+- عدد الفروع.
+- عروض المنيو المؤقتة.
+- أسماء مؤسسين ما يعرفهم أحد.
+
+## Natural Evidence Forms
+- صورة حقيقية للطبق أو للمنتج بدون غلافه.
+- صورة الشخصية التجارية (المسكوت) بدون كتابة.
+- أدوات القهوة والمطبخ.
+- نص لأسئلة الأسماء والأصول.
+- ما فيه صوت: تقليد الصوت مو في عالم الأكل (المالك، البوابة 1).
+
+## World vs Scope Responsibility
+العالم يحدد النبرة والسلامة وقاعدة المكونات. السكوب يحدد قائمة الأطباق والعلامات.
+
+## World-Specific Anti-Patterns
+- معلومة عامة بغلاف أكل («كم سعرة في…»).
+- سؤال مكونات خارج «لا تحرقها».
+- سؤال أصل لطبق عليه خلاف.
+- صورة فيها اسم المنتج مكتوب (D-013).
+
+# World: الأكل (Food)
+
+- `worldId`: `food`
+- Identity: dishes (home, regional, world), restaurant chains and their famous
+  meals, desserts and coffee, packaged snacks and drinks of the Gulf بقالة.
+- Tone: light, visual, instantly recognizable, nostalgic, argument-friendly.
+  Saudi/Gulf friends 18–35 on one TV with phones.
+- Media anchors: real dish photos, unwrapped products, brand mascots without
+  text, coffee tools; dish photo at reveal for «لا تحرقها».
+- Safety:
+  - no health, diet or calorie claims ("أصح"، "يسمّن"); calories are
+    excluded entirely (owner, Gate 1);
+  - no halal/haram judgement questions, and no pork or alcohol as a card,
+    a subject or an answer;
+  - nothing that mocks a country's or a region's food; regional dishes are
+    phrased «يرتبط تقليديًا بـ»;
+  - brands shown neutrally: no taste rankings, no "worst", no boycott or
+    political context, no food-safety incidents; no brand is excluded because
+    of a boycott campaign (owner, Gate 1);
+  - origin questions only for undisputed origins (no hummus, falafel,
+    shawarma, kunafa, baklava, tabbouleh, kabsa, mansaf, couscous origin
+    questions).
+- Time-sensitive: prices, menus, flavours, ownership and branch counts change.
+  Ask only items stable for years, or pin them to a dated source (D-005).
+- Signature mechanic: `la-tahriqha` (لا تحرقها) — exclusive to this World and
+  never on another World's board (§16.10). Three dishes; each eight ingredient
+  cards, five canonical correct and three plausible distractors; three to five
+  picks; one wrong card burns the dish. Dish name is shown from the first
+  second. The engine composes each dish from a Data record the owner approved
+  (`status: "approved"`) and never writes one from the model (D-006); the
+  dish picture shows at the reveal
+  only. The same dish returns only with three or more of its eight cards
+  changed (owner, Gate 1).
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers.
+
+## Question Palette
+- High-value: dish photo recognition; ingredient discrimination (Signature
+  only); name stories; regional association; chain history; product origin and
+  maker; per-capita consumption estimates; launch/opening timelines.
+- Usable: aliases across dialects; odd dish out by country; coffee-drink build.
+- Colour recall (مين أقرب `colour-hue`, `character-colour-recall`; owner,
+  2026-12-10, after Gate 1): a بقالة product's packaging, a chain's box or
+  logo, the colour of a dish or one part of it. The question names the thing
+  and the part; the engine fetches a real picture and measures the hue from it,
+  never from memory (D-134). A dish's colour is asked «في هذي الصورة». Brown,
+  beige, black, white and grey parts are refused by the mode, so a burger
+  patty, bread or coffee is never the part.
+- Left out (owner, Gate 1): voice mimicry anywhere in Food.
+- Rotate through: home dishes · street food · chains · desserts · coffee ·
+  world dishes · بقالة nostalgia.
+
+## قاعدة المكونات (للتوقيع)
+
+القاعدة في قلب العالم: إذا انكسرت، ينحرق الطبق والفريق يحس إنه انظلم.
+
+1. **المكوّنات المعروفة، مو الوصفة الدقيقة** (المالك، 2026-12-10). البطاقة الصحيحة مكوّن يعرف الناس الطبق فيه، مثل
+   «برقر: خس، خيار، طماطم». ما نجيب مقادير ولا وصفات بحقوق، والمصادر اختيارية.
+2. **مراجعة المالك هي الاعتماد.** Data يكتب قائمة الأطباق ويعرضها على المالك. الطبق يدخل الدفعات لما يكون
+   `status: "approved"`، وهو `pending` ما يُسحب أبدًا. الأطباق اللي تحققت قبل كذا بثلاثة مصادر تبقى معتمدة.
+3. **البطاقة الغلط غلط بوضوح:** الناس يعرفون إنها مو في الطبق، وما هي إضافة شائعة أو اختيارية («أحيانًا»، «بعضهم
+   يضيف»، «حسب الطلب»). إذا فيه شك، ما تطلع بطاقة.
+4. **المكوّن اللي «يضاف أحيانًا» ما يطلع بطاقة أبدًا**، لا صح ولا غلط. مثلًا:
+   - الزبيب والمكسرات في الكبسة.
+   - الخس في التبولة (ويكيبيديا: «Some variations add lettuce»).
+   - الجبن على الوبر (حسب الطلب).
+5. **أحسن مشتت** هو مكوّن يعرّف **طبقًا جارًا** ومو موجود في هذا الطبق. اللاعب يقع لأنه خلط بين الطبقين، مو لأننا لعبنا عليه. أمثلة:
+   - الطماطم في البيق ماك (موجودة في الوبر).
+   - الجيلاتين في التشيز كيك المخبوز (موجود في غير المخبوز).
+   - الخبز المحمص في التبولة (موجود في الفتوش).
+6. **النسخة تُثبَّت بالاسم.** الطبق اللي له أكثر من شكل ينكتب باسم النسخة في `dishName` («كبسة دجاج»، «سلطة يونانية»)، والوصف في `dishNote` («النسخة الأصلية»). المشتت يُحكم عليه ضد النسخة المسماة.
+7. **نظافة البطاقات:**
+   - كلمة إلى ثلاث كلمات.
+   - ما فيها اسم الطبق («صوص البيق ماك» على طبق البيق ماك تصير بطاقة مجانية).
+   - ما فيه بطاقتين هم نفس الشي (طحينة وسمسم).
+   - ما فيه «ماء» ولا «ملح».
+   - ما فيه «أو» إلا للضرورة.
+   - **لا لحم خنزير ولا كحول أبدًا**، والطبق اللي ما يقوم بدونهما ما يدخل (كاربونارا).
+8. **الصعوبة داخل الطبق:**
+   - من الخمس الصحيحة: 3 واضحة و2 على الحافة (صحيحة لكن تتردد فيها).
+   - من الثلاث الغلط: 2 على الأقل من طبق جار.
+9. **التحدي الواحد:** ثلاثة أطباق بصعوبات مختلفة. وما يجتمع طبقان مشتتات واحد منهما هي صحيحات الثاني (بيق ماك مع وبر).
+10. **المحرك ما يكتب الطبق من ذاكرة الموديل** (D-006). الطبق يُركَّب من سجل Data اللي اعتمده المالك.
+
+This World supplies presentation context only.

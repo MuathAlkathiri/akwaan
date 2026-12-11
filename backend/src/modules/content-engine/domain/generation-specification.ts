@@ -2,6 +2,25 @@ import { ConfigService } from '@nestjs/config';
 import { createHash } from 'crypto';
 import type { ResolvedAuthoringContext } from '../application/authoring-context.service';
 
+/**
+ * Thinking tokens come out of the same output budget as the answer, and a
+ * reasoning model spends roughly the same amount whether it writes three
+ * questions or ten. Without a fixed reserve a small batch has no room left
+ * for its JSON (finish_reason=length) after the model has thought.
+ */
+export const GENERATION_REASONING_RESERVE_TOKENS = 4_000;
+
+export function generationMaxOutputTokens(
+  targetCount: number,
+  outputTokensPerCandidate: number,
+  reasoningEffort: string | null | undefined,
+): number {
+  return (
+    targetCount * outputTokensPerCandidate +
+    (reasoningEffort ? GENERATION_REASONING_RESERVE_TOKENS : 0)
+  );
+}
+
 export const GENERATION_SPEC_VERSION = 'generation-spec-v1' as const;
 
 // 40 since 2026-11-28 (owner): one request should fill a review grid.
@@ -49,6 +68,14 @@ export const MECHANIC_ANSWER_MODES = {
   'top-5': 'top_5',
   // القطعة الدخيلة V2: single modified car photograph + hotspot polygon.
   'odd-piece': 'odd_piece',
+  // من أول نغمة: one song, typed and graded by text match, heard through an
+  // auction over how few seconds of it a team needs. The model names the song
+  // and its pre-auction clue; the engine fetches the clip.
+  'first-note': 'match',
+  // لا تحرقها: one dish, eight cards, five of them in it. Like توب ٥ every
+  // family of it is composed — here from an approved dish record — so the
+  // model writes nothing (`domain/la-tahriqha-dishes.ts`).
+  'la-tahriqha': 'la_tahriqha',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -71,7 +98,8 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   closest: 'closest-v6',
   match: 'combo-v4',
   top_5: 'top5-v1',
-  odd_piece: 'odd-piece-v6',
+  odd_piece: 'odd-piece-v8',
+  la_tahriqha: 'la-tahriqha-v1',
 };
 
 /**
@@ -82,6 +110,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
 const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
   {
     bomb: 'bomb-v5',
+    'first-note': 'first-note-v3',
     marhala: 'marhala-v6',
     'moving-xo': 'moving-xo-v3',
   };
@@ -592,7 +621,11 @@ export const buildGenerationSpecification = (input: {
     omitTemperature,
     reasoningEffort,
     outputTokensPerCandidate,
-    maxOutputTokens: targetCount * outputTokensPerCandidate,
+    maxOutputTokens: generationMaxOutputTokens(
+      targetCount,
+      outputTokensPerCandidate,
+      reasoningEffort,
+    ),
     ...(batchIntentId ? { batchIntentId } : {}),
     ...(familyKeys ? { familyKeys } : {}),
   });
@@ -709,7 +742,14 @@ export const isGenerationSpecificationComplete = (
   }
   if (
     typeof spec.maxOutputTokens !== 'number' ||
-    spec.maxOutputTokens !== spec.targetCount * spec.outputTokensPerCandidate
+    (spec.maxOutputTokens !==
+      generationMaxOutputTokens(
+        spec.targetCount,
+        spec.outputTokensPerCandidate,
+        spec.reasoningEffort,
+      ) &&
+      // Specs frozen before the thinking reserve existed.
+      spec.maxOutputTokens !== spec.targetCount * spec.outputTokensPerCandidate)
   ) {
     return false;
   }

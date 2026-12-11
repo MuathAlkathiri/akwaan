@@ -1,3 +1,5 @@
+import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
   BadRequestException,
   ConflictException,
@@ -210,6 +212,7 @@ const ODD_PIECE_MEDIA_FAILURE_LABELS: Record<string, string> = {
   ODD_PIECE_NO_MATCHING_PHOTO: 'ما لقينا صورة مطابقة للسيارة المطلوبة',
   MASK_AREA_TOO_SMALL: 'القطعة المطلوبة غير واضحة في الصورة',
   MASK_AREA_TOO_LARGE: 'منطقة التعديل أكبر من القطعة نفسها، فوقفنا قبل التعديل',
+  ODD_PIECE_EDIT_REJECTED: 'الصورة المعدّلة طلع فيها شعار أو تشويه أو ما تغيّر شكل القطعة، حتى بعد إعادة المحاولة',
   IMAGE_EDIT_HTTP_ERROR: 'فشل تعديل الصورة عند المزوّد',
   IMAGE_EDIT_FAILED: 'فشل تعديل الصورة عند المزوّد',
   ODD_PIECE_PHOTO_CHECK_UNAVAILABLE: 'فحص الصورة غير مفعّل',
@@ -4223,10 +4226,25 @@ export class ContentEngineReviewService {
         'combo',
         'moving-xo',
         'marhala',
+        'first-note',
+        // لا تحرقها: the batch card shows the dish whole — name, picture and
+        // the eight cards with the five marked — so it is judged there.
+        'la-tahriqha',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
-    if (job?.mechanicKey === 'bomb' || job?.mechanicKey === 'combo') {
+    if (
+      job?.mechanicKey === 'la-tahriqha' &&
+      validateLaTahriqhaPayload(
+        candidate.draft?.mechanicPayload as Partial<LaTahriqhaPayload> | undefined,
+      ).length
+    )
+      reasons.push('بطاقات الطبق غير مكتملة: ثمانية، خمس صحيحة وثلاث مشتتة.');
+    if (
+      job?.mechanicKey === 'bomb' ||
+      job?.mechanicKey === 'combo' ||
+      job?.mechanicKey === 'first-note'
+    ) {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;
       if (
@@ -4238,6 +4256,14 @@ export class ContentEngineReviewService {
         )
       )
         reasons.push('الإجابات المقبولة غير مكتملة.');
+    }
+    if (job?.mechanicKey === 'first-note') {
+      const clue = (
+        candidate.draft?.mechanicPayload as
+          { contextualClue?: { ar?: unknown } } | undefined
+      )?.contextualClue?.ar;
+      if (typeof clue !== 'string' || !clue.trim())
+        reasons.push('تلميح ما قبل المزاد ناقص.');
     }
     if (job?.mechanicKey === 'combo') {
       const stage = (

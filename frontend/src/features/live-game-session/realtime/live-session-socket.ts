@@ -477,6 +477,27 @@ export class LiveSessionSocket {
   }
 
   /**
+   * Asks whether a Bomb reading still being spoken holds the answer.
+   *
+   * Not a command. It carries no revision and is never retried or followed: a
+   * miss changes nothing on the server, and the next reading asks again. A hit
+   * arrives as the ordinary snapshot of the answer it became.
+   */
+  probeBombAnswer(payload: {
+    sessionId: string;
+    roundId: string;
+    itemIndex: number;
+    heard: string;
+    clientJson?: string;
+  }): void {
+    if (!this.socket?.connected) return;
+    this.socket.emit("live-session:bomb-probe", {
+      ...payload,
+      commandId: crypto.randomUUID(),
+    });
+  }
+
+  /**
    * Sends one command and follows it to an outcome.
    *
    * Three things can happen to a send, and each is answered differently:

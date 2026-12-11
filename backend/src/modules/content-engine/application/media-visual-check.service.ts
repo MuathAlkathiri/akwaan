@@ -7,6 +7,7 @@ import {
   MediaVisualCheck,
   OddPieceOriginalVisualCheckDetails,
 } from '../domain/candidate-media-plan';
+import { sanitizeNormalizedBoxes } from '../domain/odd-piece-edit-frame';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import type { PictureSubjectRealm } from '../domain/canonical-family.types';
 import {
@@ -69,6 +70,85 @@ const SUBJECT_VISION_SCHEMA = {
   },
 } as const;
 
+/**
+ * The leak look, plus: is this the kind of thing the question is about, is
+ * anything stamped on top of the photograph, and does the framing the author
+ * wrote down (D-116) hold?
+ */
+const PLAIN_SUBJECT_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'readableText',
+    'leaks',
+    'depictsSubject',
+    'overlaidText',
+    'claimedFraming',
+    'shownFraming',
+    'reason',
+  ],
+  properties: {
+    readableText: { type: 'string' },
+    leaks: { type: 'boolean' },
+    depictsSubject: { type: 'boolean' },
+    overlaidText: { type: 'boolean' },
+    claimedFraming: { type: 'string', enum: ['whole', 'part', 'unstated'] },
+    shownFraming: { type: 'string', enum: ['whole', 'part'] },
+    reason: { type: 'string' },
+  },
+} as const;
+
+const FRAMINGS = ['whole', 'part'] as const;
+const CLAIMED_FRAMINGS = ['whole', 'part', 'unstated'] as const;
+
+/**
+ * What kind of picture it is, asked only of a family that takes real
+ * photographs (`photographOnly`). Animals/wild round 2: a giraffe with
+ * mismatched hooves and painted lips, very likely generated, passed as
+ * `clear` because nobody asked.
+ */
+const PICTURE_MEDIA = [
+  'photograph',
+  'ai-generated',
+  'illustration',
+  'render',
+] as const;
+
+/**
+ * The framing asked of a template whose picture is one part filling the
+ * frame (`pictureFraming: "detail"`): "part" is split into a head or face
+ * and a detail, because a zebra head portrait is "part" of the zebra and was
+ * passed as "neck stripes filling the frame" (animals/wild round 2).
+ */
+const DETAIL_FRAMINGS = ['whole', 'head', 'detail'] as const;
+
+/** The plain-subject schema with the questions a Scope opted into. */
+function plainSubjectSchema(subject: {
+  photographOnly?: boolean;
+  partFillsFrame?: boolean;
+}): Record<string, unknown> {
+  if (!subject.photographOnly && !subject.partFillsFrame)
+    return PLAIN_SUBJECT_VISION_SCHEMA as unknown as Record<string, unknown>;
+  const base = PLAIN_SUBJECT_VISION_SCHEMA;
+  return {
+    ...base,
+    required: [
+      ...base.required.filter((field) => field !== 'reason'),
+      ...(subject.photographOnly ? ['medium'] : []),
+      'reason',
+    ],
+    properties: {
+      ...base.properties,
+      ...(subject.photographOnly
+        ? { medium: { type: 'string', enum: [...PICTURE_MEDIA] } }
+        : {}),
+      ...(subject.partFillsFrame
+        ? { shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] } }
+        : {}),
+    },
+  };
+}
+
 const COLOUR_VISION_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -113,6 +193,8 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     'partFrameShare',
     'targetIsMainSubject',
     'revealingText',
+    'partBoxes',
+    'badgeBoxes',
     'reason',
   ],
   properties: {
@@ -125,6 +207,65 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     partFrameShare: { type: 'number', minimum: 0, maximum: 1 },
     targetIsMainSubject: { type: 'boolean' },
     revealingText: { type: 'boolean' },
+    partBoxes: {
+      type: 'array',
+      maxItems: 6,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['x', 'y', 'width', 'height'],
+        properties: {
+          x: { type: 'number' },
+          y: { type: 'number' },
+          width: { type: 'number' },
+          height: { type: 'number' },
+        },
+      },
+    },
+    badgeBoxes: {
+      type: 'array',
+      maxItems: 4,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['x', 'y', 'width', 'height'],
+        properties: {
+          x: { type: 'number' },
+          y: { type: 'number' },
+          width: { type: 'number' },
+          height: { type: 'number' },
+        },
+      },
+    },
+    reason: { type: 'string' },
+  },
+} as const;
+
+const ODD_PIECE_EDIT_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'originalDesign',
+    'editedDesign',
+    'originalBadges',
+    'editedBadges',
+    'partShapeChanged',
+    'onlyLightingChanged',
+    'addedLogoOrText',
+    'damageOutsidePart',
+    'visiblePatchOrSeam',
+    'reason',
+  ],
+  properties: {
+    originalDesign: { type: 'string' },
+    editedDesign: { type: 'string' },
+    originalBadges: { type: 'string' },
+    editedBadges: { type: 'string' },
+    partShapeChanged: { type: 'boolean' },
+    onlyLightingChanged: { type: 'boolean' },
+    addedLogoOrText: { type: 'boolean' },
+    damageOutsidePart: { type: 'boolean' },
+    visiblePatchOrSeam: { type: 'boolean' },
     reason: { type: 'string' },
   },
 } as const;
@@ -248,6 +389,24 @@ export interface MediaVisualCheckInput {
     description?: string;
   };
   /**
+   * What the picture must show, outside a game Scope. Given, the model is
+   * also asked whether the picture shows this subject, and a picture that
+   * clearly shows something else is `off-subject`. A catalogue search by name
+   * attached the planet Mars to a question about the chocolate bar and a
+   * man's portrait to one about a crisps mascot (staging job
+   * 6b1b10d783296ae0aca7e2eb): nothing in either was written, so the leak
+   * check passed them. Ignored when `inGameSubject` is given.
+   */
+  subject?: {
+    name: string;
+    nameAr?: string;
+    description?: string;
+    /** Refuse anything but a real photograph (the family's `photographOnly`). */
+    photographOnly?: boolean;
+    /** Refuse a whole head or face where one part must fill the frame. */
+    partFillsFrame?: boolean;
+  };
+  /**
    * For `closest` `colour-hue` items: the visible part of the picture whose
    * chromatic hex colour must be measured from this exact image.
    */
@@ -266,6 +425,25 @@ export interface OddPieceOriginalVisualCheckInput {
   intruderPartIdentity: string;
   /** English description of the target part (e.g. segmentationPrompt). */
   partDescription: string;
+}
+
+export interface OddPieceEditVisualCheckInput {
+  jobId: string;
+  reservationKey: string;
+  /** Close-up of the part in the original photo. */
+  originalBytes: Buffer;
+  /** The same close-up after the edit. */
+  editedBytes: Buffer;
+  mimetype: string;
+  targetVehicleLabel: string;
+  intruderVehicleLabel: string;
+  intruderPartIdentity: string;
+}
+
+export interface OddPieceEditVisualCheck {
+  status: 'clear' | 'rejected' | 'unchecked';
+  issues: string[];
+  reason?: string;
 }
 
 export interface VehiclePhotoTagScope {
@@ -424,7 +602,9 @@ export class MediaVisualCheckService {
         : COLOUR_VISION_SCHEMA
       : input.inGameSubject
         ? SUBJECT_VISION_SCHEMA
-        : VISION_SCHEMA;
+        : input.subject
+          ? plainSubjectSchema(input.subject)
+          : VISION_SCHEMA;
     try {
       const response = await this.provider.generateText({
         model,
@@ -470,6 +650,10 @@ export class MediaVisualCheckService {
         depictsSubject?: unknown;
         inGame?: unknown;
         targetColourHex?: unknown;
+        overlaidText?: unknown;
+        claimedFraming?: unknown;
+        shownFraming?: unknown;
+        medium?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -503,6 +687,101 @@ export class MediaVisualCheckService {
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
         }
       }
+      if (
+        !input.inGameSubject &&
+        !input.colourTargetPart &&
+        input.subject
+      ) {
+        // Asked and not answered is a look that did not finish.
+        if (typeof verdict.depictsSubject !== 'boolean') {
+          return { status: 'unchecked' };
+        }
+        if (!verdict.depictsSubject) {
+          const evidence = evidenceOf([
+            `does not show ${input.subject.name}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        const claimed = (CLAIMED_FRAMINGS as readonly unknown[]).includes(
+          verdict.claimedFraming,
+        )
+          ? (verdict.claimedFraming as (typeof CLAIMED_FRAMINGS)[number])
+          : null;
+        const strictPart = input.subject.partFillsFrame === true;
+        // With a detail template the picture says which part it shows: a
+        // head or face, or one detail. Both are "part" to the rule below.
+        const shownDetail =
+          strictPart &&
+          (DETAIL_FRAMINGS as readonly unknown[]).includes(verdict.shownFraming)
+            ? (verdict.shownFraming as (typeof DETAIL_FRAMINGS)[number])
+            : null;
+        const shown = strictPart
+          ? shownDetail === null
+            ? null
+            : shownDetail === 'whole'
+              ? 'whole'
+              : 'part'
+          : (FRAMINGS as readonly unknown[]).includes(verdict.shownFraming)
+            ? (verdict.shownFraming as (typeof FRAMINGS)[number])
+            : null;
+        const medium = (PICTURE_MEDIA as readonly unknown[]).includes(
+          verdict.medium,
+        )
+          ? (verdict.medium as (typeof PICTURE_MEDIA)[number])
+          : null;
+        if (
+          typeof verdict.overlaidText !== 'boolean' ||
+          !claimed ||
+          !shown ||
+          (input.subject.photographOnly && !medium)
+        ) {
+          return { status: 'unchecked' };
+        }
+        // A watermark, an agency strip or a photographer's credit names no
+        // answer, so the leak rule passes it; it is still not a picture to
+        // put on a TV (animals/savanna round 1: dreamstime, Getty).
+        if (verdict.overlaidText) {
+          const evidence = evidenceOf([
+            'text stamped on the photograph (watermark, credit or caption)',
+            verdict.readableText,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The catalog asks for a real photograph; a generated picture, a
+        // drawing or a render is not one, however clean.
+        if (input.subject.photographOnly && medium !== 'photograph') {
+          const evidence = evidenceOf([
+            `not a real photograph (${medium})`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // One part must fill the frame: a whole head or face is a different,
+        // easier picture than the one the template asks for.
+        if (strictPart && shownDetail !== 'detail') {
+          const evidence = evidenceOf([
+            shownDetail === 'head'
+              ? `the template asks for one part of the ${input.subject.name} filling the frame; the picture shows its whole head or face`
+              : `the template asks for one part of the ${input.subject.name} filling the frame; the picture shows all of it`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The author's written claim of what the picture shows (D-116): a
+        // head portrait is not "the whole body in frame", and a whole animal
+        // is not "a close-up of its coat". Unstated framing claims nothing.
+        if (claimed !== 'unstated' && claimed !== shown) {
+          const evidence = evidenceOf([
+            claimed === 'whole'
+              ? `the description says the whole ${input.subject.name} is in frame; the picture shows only part of it`
+              : `the description says a close-up of part of ${input.subject.name}; the picture shows all of it`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+      }
       if (input.colourTargetPart) {
         const parsedColour =
           typeof verdict.targetColourHex === 'string'
@@ -524,6 +803,128 @@ export class MediaVisualCheckService {
       return { status: 'clear' };
     } catch {
       return { status: 'unchecked' };
+    }
+  }
+
+  /**
+   * Compares a close-up of the part before and after the edit. Rejects an
+   * edit that adds a logo or lettering (it would name the intruder), only
+   * switches lights on or off, does not change the part's shape, or smears
+   * the body around it. Never blocks when vision is unavailable.
+   */
+  async checkOddPieceEdit(
+    input: OddPieceEditVisualCheckInput,
+  ): Promise<OddPieceEditVisualCheck> {
+    const unchecked: OddPieceEditVisualCheck = { status: 'unchecked', issues: [] };
+    if (!this.provider || !this.isAvailable()) return unchecked;
+    const model =
+      this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
+      this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
+    if (!model || !input.originalBytes?.length || !input.editedBytes?.length) {
+      return unchecked;
+    }
+    const before = await this.encodeBytesForVision(
+      input.originalBytes,
+      input.mimetype,
+    );
+    const after = await this.encodeBytesForVision(
+      input.editedBytes,
+      input.mimetype,
+    );
+    const reservationId = `${input.jobId}:media-vision:${input.reservationKey}`;
+    try {
+      await this.budget.reserve({
+        reservationId,
+        jobId: input.jobId,
+        stage: 'media_vision',
+        provider: this.config.get<string>('ENGINE_PROVIDER_NAME') ?? 'fake',
+        model,
+        expected: {
+          promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS * 2,
+          maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        },
+      });
+    } catch {
+      return unchecked;
+    }
+
+    const part = input.intruderPartIdentity.replace(/-/g, ' ');
+    const prompt = [
+      `Image 1 is a close-up of the ${part} of a ${input.targetVehicleLabel}. Image 2 is the same close-up after an edit that was meant to give it the ${part} design of a ${input.intruderVehicleLabel}. Players will later try to spot the changed part by car knowledge alone.`,
+      'Compare the two images and return JSON:',
+      `- "originalDesign": describe the ${part} design in image 1 in a few words (outline, number and shape of slats/slots/bars, mesh pattern, light graphics, spoke count).`,
+      `- "editedDesign": describe the ${part} design in image 2 the same way, from what you see, not from what the edit was meant to do.`,
+      `- "partShapeChanged": true only if the two descriptions name clearly different designs that a car fan would notice at phone size (different outline, a different number or shape of slats, a different mesh, different light graphics, a different spoke pattern). The same design redrawn, sharpened or re-textured is NOT a change, and neither is a change to a different part (for example the lower intake under a grille).`,
+      '- "onlyLightingChanged": true if the main difference is that lamps are switched on, off, brighter or dimmer, while their shape is about the same.',
+      '- "originalBadges": list every emblem, logo, brand name or lettering visible anywhere in image 1, with its shape and place (for example "four interlocking rings above the plate"). "none" if there is none.',
+      '- "editedBadges": list every emblem, logo, brand name or lettering visible anywhere in image 2 the same way, from what you see.',
+      '- "addedLogoOrText": compare the two badge lists. True if image 2 has any badge or lettering that is not in image 1, or if a badge from image 1 changed shape, merged with another brand\'s emblem, became garbled or moved. Look closely at each emblem\'s exact shape: rings, a star, a propeller, a horse or a bowtie are different brands. Only the exact same badge in the same place is fine; a badge that disappeared is fine.',
+      `- "damageOutsidePart": true if the body, bumper, plate or other parts around the ${part} look smeared, blurred, warped, doubled or cut in image 2.`,
+      `- "visiblePatchOrSeam": true if image 2 shows a visible rectangle, block or square of different texture, a black or grey box, a hard seam, or a smeared or blurred strip on or around the ${part} (for example a leftover patch of the old design around the badge, or a smudged line along the hood edge). A clean, natural-looking part is false.`,
+      '- "reason": one short sentence naming the deciding observation.',
+    ].join('\n');
+
+    let raw: string;
+    try {
+      const response = await this.provider.generateText({
+        model,
+        prompt,
+        images: [before, after],
+        imageDetail: 'high',
+        responseSchema: ODD_PIECE_EDIT_VISION_SCHEMA as unknown as Record<
+          string,
+          unknown
+        >,
+        omitTemperature: true,
+        reasoningEffort: null,
+        maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        timeoutMs: 30_000,
+      });
+      raw = response.text;
+      await this.budget.settle({ reservationId, usage: response.usage });
+    } catch (error) {
+      const rejected =
+        (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+        true;
+      await this.budget
+        .settle({
+          reservationId,
+          ...(rejected ? { providerRejected: true } : { timedOut: true }),
+        })
+        .catch(() => undefined);
+      return unchecked;
+    }
+
+    try {
+      const verdict = JSON.parse(raw) as Record<string, unknown>;
+      const flags = [
+        'partShapeChanged',
+        'onlyLightingChanged',
+        'addedLogoOrText',
+        'damageOutsidePart',
+        'visiblePatchOrSeam',
+      ] as const;
+      if (flags.some((key) => typeof verdict[key] !== 'boolean')) {
+        return unchecked;
+      }
+      const issues: string[] = [];
+      if (verdict.addedLogoOrText) issues.push('added logo or text');
+      if (verdict.onlyLightingChanged) issues.push('only the lighting changed');
+      if (!verdict.partShapeChanged) issues.push('part shape not changed');
+      if (verdict.damageOutsidePart) issues.push('damage around the part');
+      if (verdict.visiblePatchOrSeam)
+        issues.push('visible patch or seam on the part');
+      const reason =
+        typeof verdict.reason === 'string'
+          ? verdict.reason.trim().slice(0, 300)
+          : undefined;
+      return {
+        status: issues.length === 0 ? 'clear' : 'rejected',
+        issues,
+        ...(reason ? { reason } : {}),
+      };
+    } catch {
+      return unchecked;
     }
   }
 
@@ -614,6 +1015,8 @@ export class MediaVisualCheckService {
         partFrameShare?: unknown;
         targetIsMainSubject?: unknown;
         revealingText?: unknown;
+        partBoxes?: unknown;
+        badgeBoxes?: unknown;
         reason?: unknown;
       };
       if (
@@ -642,6 +1045,8 @@ export class MediaVisualCheckService {
         partFrameShare: verdict.partFrameShare,
         targetIsMainSubject: verdict.targetIsMainSubject,
         revealingText: verdict.revealingText,
+        partBoxes: sanitizeNormalizedBoxes(verdict.partBoxes),
+        badgeBoxes: sanitizeNormalizedBoxes(verdict.badgeBoxes).slice(0, 4),
       };
       const reason =
         typeof verdict.reason === 'string'
@@ -961,6 +1366,8 @@ export class MediaVisualCheckService {
       `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
       FACTORY_TEXT_RULE,
+      `- "partBoxes": one tight box per visible instance of the target part (${partLabel}) — each headlight, each taillight, each wheel rim — as {x, y, width, height} fractions of the image width and height, x/y at the top-left corner. Box only the part itself, never the bumper, body panel or the whole car. Empty array if the part is not visible.`,
+      `- "badgeBoxes": up to 4 tight boxes, one around each of the target car's own badges, emblems or wordmarks that sit on, inside or close to the ${partLabel} (for example the logo in the middle of a grille, or the emblem and model lettering between or above the taillights), in the same fractions. Empty array if there is no badge on or near the part.`,
       '- "reason": one short sentence explaining the deciding observation.',
     ].join('\n');
   }
@@ -1000,6 +1407,23 @@ export class MediaVisualCheckService {
               `Set "inGame" to true if the picture is the game's own graphics, in any form: a gameplay screenshot; a menu, loadout or HUD screen; a perk, killstreak, equipment or item icon; a weapon or vehicle render cut out on a plain background; official key art. A clean render with no game UI around it is still the game's — do not mark it false only because it looks realistic or has no interface.`,
               `Set "inGame" to false only for a picture that is clearly NOT the game's graphics: a real-world photograph (a real place, real people, a real object in hands or on a table, a box, a shop listing, engraved maker's markings), a physical replica, toy, model or merchandise, real-life cosplay, fan art in a different style, or another game's graphics.`,
             ]
+        : []),
+      ...(!input.inGameSubject && !input.colourTargetPart && input.subject
+        ? [
+            `The picture is meant to show: ${input.subject.name}${input.subject.nameAr ? ` (${input.subject.nameAr})` : ''}.${input.subject.description ? ` As its author described it: ${input.subject.description}` : ''} The question above tells you what kind of thing that is.`,
+            'Set "depictsSubject" to false only if the picture clearly shows a different kind of thing: something else that merely shares the name (the planet Mars for the Mars chocolate bar, a city for a dish named after it), a real person\'s portrait when the subject is a product, a mascot, a dish or a logo, a building, map, chart, document or landscape when the subject is an object, or a plainly different dish, product, animal or object.',
+            'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
+            'Set "overlaidText" to true if anything was stamped on top of the photograph after it was taken, wherever it sits and however faint or translucent: a watermark or stock-agency name or logo (for example dreamstime, Getty Images, iStock, Shutterstock, Alamy), an agency or credit strip, a photographer credit or copyright line, an image ID number, a website address, or a caption bar. Look across the whole picture, the middle included, for faint repeated or diagonal marks. Writing that is part of the scene itself (a sign, a shirt, a product label, a badge) is false.',
+            `Set "claimedFraming" from the author's description only: "whole" if it says the whole ${input.subject.name} is inside the frame (the whole body, the whole object, a full photo), "part" if it says a close-up or one part of it, "unstated" if it says neither${input.subject.description ? '' : ' (no description was given, so "unstated")'}.`,
+            input.subject.partFillsFrame
+              ? `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "head" if the whole head or the whole face is visible (a head or head-and-shoulders portrait, a face with both eyes or the eye, ear and muzzle together); "detail" only if one part or patch fills most of the frame and the whole head or face is NOT visible (a patch of coat pattern, a horn on the snout, the tip of a trunk, a pouch).`
+              : `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "part" if it shows only a part of it (a head or head-and-shoulders portrait, a face, a patch of skin, a single feature).`,
+            ...(input.subject.photographOnly
+              ? [
+                  'Set "medium" to "photograph" only for a real camera photograph of a real scene. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: look for anatomy that does not add up (legs, hooves, paws, toes or eyes that differ from each other or do not match the animal), waxy or painted-looking fur, skin or lips, impossibly clean HDR colour, and a background that melts or repeats. Set "illustration" for a drawing, painting, engraving, cartoon or scanned book plate, and "render" for a 3D or CGI image or a toy or model. When unsure between a real photograph and a generated one, do not choose "photograph".',
+                ]
+              : []),
+          ]
         : []),
       ...(input.colourTargetPart
         ? [

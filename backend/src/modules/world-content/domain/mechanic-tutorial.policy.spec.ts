@@ -34,7 +34,197 @@ import {
   EkshifniTutorialScenarioInput,
   deriveEkshifniTutorialOutcome,
   validateEkshifniTutorialScenario,
+  QassaAtharTutorialScenarioInput,
+  deriveQassaAtharTutorial,
+  validateQassaAtharTutorialScenario,
 } from './mechanic-tutorial.policy';
+import {
+  computeQassaAtharFeedback,
+  summarizeQassaAtharClues,
+} from '../../live-game-sessions/domain/qassa-athar-clues';
+import { QASSA_ATHAR_DATASET } from '../../live-game-sessions/domain/qassa-athar-dataset';
+
+const qassaAtharScenario = (
+  animalIds: string[] = ['plains-zebra', 'jaguar', 'cheetah'],
+): QassaAtharTutorialScenarioInput => ({
+  kind: 'qassa-athar',
+  version: 1,
+  hiddenAnimalId: 'cheetah',
+  guesses: animalIds.map((animalId, index) => ({
+    team: index % 2 === 0 ? 'team-a' : 'team-b',
+    animalId,
+  })),
+});
+
+const qassaAtharCodes = (input: QassaAtharTutorialScenarioInput) =>
+  validateQassaAtharTutorialScenario(input).map((issue) => issue.code);
+
+describe('qassa-athar tutorial contract', () => {
+  it('validates a three-guess find and derives the table from the live list', () => {
+    const input = qassaAtharScenario();
+    expect(validateQassaAtharTutorialScenario(input)).toEqual([]);
+    expect(validateMechanicTutorialScenario('qassa-athar', input)).toEqual([]);
+
+    const derived = deriveQassaAtharTutorial(input);
+    expect(derived.hiddenAnimalNameAr).toBe('الفهد');
+    expect(derived.columns).toEqual(
+      QASSA_ATHAR_DATASET.columns.map(({ key, labelAr, kind }) => ({
+        key,
+        labelAr,
+        kind,
+      })),
+    );
+    expect(derived.rows.map((row) => row.guessNumber)).toEqual([1, 2, 3]);
+    expect(derived.rows.map((row) => row.team)).toEqual([
+      'team-a',
+      'team-b',
+      'team-a',
+    ]);
+    expect(derived.rows.map((row) => row.correct)).toEqual([
+      false,
+      false,
+      true,
+    ]);
+    expect(derived.rows[0]).toEqual({
+      kind: 'guess',
+      guessNumber: 1,
+      team: 'team-a',
+      animalId: 'plains-zebra',
+      nameAr: 'الحمار الوحشي',
+      correct: false,
+      cells: computeQassaAtharFeedback(
+        QASSA_ATHAR_DATASET,
+        'plains-zebra',
+        'cheetah',
+      ),
+    });
+    // A zebra outweighs a cheetah: the hidden animal is lighter.
+    expect(
+      derived.rows[0].cells.find((cell) => cell.column === 'weightKg')?.verdict,
+    ).toBe('lower');
+    expect(
+      derived.rows[2].cells.every((cell) => cell.verdict === 'match'),
+    ).toBe(true);
+    // The clues are what the room had before the winning guess.
+    expect(derived.clues).toEqual(
+      summarizeQassaAtharClues(QASSA_ATHAR_DATASET, derived.rows.slice(0, 2)),
+    );
+    expect(derived.clues).not.toEqual(
+      summarizeQassaAtharClues(QASSA_ATHAR_DATASET, derived.rows),
+    );
+    expect(derived.outcome).toEqual({
+      winnerTeam: 'team-a',
+      guessNumber: 3,
+      points: 3,
+      matchPointDelta: 3,
+      reason: 'qassa-athar.found',
+    });
+  });
+
+  it('pays two for a find on the fifth guess', () => {
+    const input = qassaAtharScenario([
+      'plains-zebra',
+      'jaguar',
+      'gray-wolf',
+      'spotted-hyena',
+      'cheetah',
+    ]);
+    expect(validateQassaAtharTutorialScenario(input)).toEqual([]);
+    expect(deriveQassaAtharTutorial(input).outcome).toEqual({
+      winnerTeam: 'team-a',
+      guessNumber: 5,
+      points: 2,
+      matchPointDelta: 2,
+      reason: 'qassa-athar.found',
+    });
+  });
+
+  it('refuses an unsupported version', () => {
+    const input = { ...qassaAtharScenario(), version: 2 as 1 };
+    expect(qassaAtharCodes(input)).toEqual(['TUTORIAL_VERSION_UNSUPPORTED']);
+  });
+
+  it('refuses a hidden animal or a guess that is not on the list', () => {
+    expect(
+      qassaAtharCodes({ ...qassaAtharScenario(), hiddenAnimalId: 'dragon' }),
+    ).toContain('TUTORIAL_QASSA_ATHAR_HIDDEN_ANIMAL_UNKNOWN');
+    expect(
+      qassaAtharCodes(
+        qassaAtharScenario(['plains-zebra', 'dragon', 'cheetah']),
+      ),
+    ).toEqual(['TUTORIAL_QASSA_ATHAR_GUESS_ANIMAL_UNKNOWN']);
+  });
+
+  it('needs three to eight guesses', () => {
+    expect(qassaAtharCodes(qassaAtharScenario(['jaguar', 'cheetah']))).toEqual([
+      'TUTORIAL_QASSA_ATHAR_GUESS_COUNT',
+    ]);
+    const nine = QASSA_ATHAR_DATASET.animals
+      .map((animal) => animal.id)
+      .filter((id) => id !== 'cheetah')
+      .slice(0, 8);
+    expect(qassaAtharCodes(qassaAtharScenario([...nine, 'cheetah']))).toEqual([
+      'TUTORIAL_QASSA_ATHAR_GUESS_COUNT',
+    ]);
+    expect(
+      qassaAtharCodes(qassaAtharScenario([...nine.slice(0, 7), 'cheetah'])),
+    ).toEqual([]);
+  });
+
+  it('needs the teams to alternate, team-a first', () => {
+    const input = qassaAtharScenario();
+    input.guesses = input.guesses.map((guess) => ({
+      ...guess,
+      team: guess.team === 'team-a' ? 'team-b' : 'team-a',
+    }));
+    expect(qassaAtharCodes(input)).toEqual(['TUTORIAL_QASSA_ATHAR_TEAM_ORDER']);
+    const twice = qassaAtharScenario();
+    twice.guesses[1].team = 'team-a';
+    expect(qassaAtharCodes(twice)).toEqual(['TUTORIAL_QASSA_ATHAR_TEAM_ORDER']);
+  });
+
+  it('refuses an animal guessed twice', () => {
+    expect(
+      qassaAtharCodes(
+        qassaAtharScenario([
+          'plains-zebra',
+          'jaguar',
+          'plains-zebra',
+          'cheetah',
+        ]),
+      ),
+    ).toEqual(['TUTORIAL_QASSA_ATHAR_GUESS_DUPLICATED']);
+  });
+
+  it('ends with the hidden animal found, and only then', () => {
+    expect(
+      qassaAtharCodes(
+        qassaAtharScenario(['plains-zebra', 'jaguar', 'gray-wolf']),
+      ),
+    ).toEqual(['TUTORIAL_QASSA_ATHAR_LAST_GUESS_NOT_HIDDEN']);
+    expect(
+      qassaAtharCodes(
+        qassaAtharScenario(['plains-zebra', 'cheetah', 'jaguar', 'gray-wolf']),
+      ),
+    ).toEqual([
+      'TUTORIAL_QASSA_ATHAR_LAST_GUESS_NOT_HIDDEN',
+      'TUTORIAL_QASSA_ATHAR_HIDDEN_GUESSED_EARLY',
+    ]);
+  });
+
+  it('refuses a qassa-athar scenario under another mechanic, and the reverse', () => {
+    expect(
+      validateMechanicTutorialScenario('marhala', qassaAtharScenario()).map(
+        (issue) => issue.code,
+      ),
+    ).toEqual(['TUTORIAL_MECHANIC_KIND_MISMATCH']);
+    expect(
+      validateMechanicTutorialScenario('qassa-athar', ekshifniScenario()).map(
+        (issue) => issue.code,
+      ),
+    ).toEqual(['TUTORIAL_MECHANIC_KIND_MISMATCH']);
+  });
+});
 
 const ekshifniScenario = (): EkshifniTutorialScenarioInput => ({
   kind: 'ekshifni',

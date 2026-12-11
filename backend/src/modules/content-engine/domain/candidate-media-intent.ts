@@ -61,6 +61,46 @@ export interface CandidateMediaIntent {
   assemblyInstruction?: string;
   /** Set for a Scope about a game: the picture is from inside the game. */
   pictureSubject?: MediaIntentPictureSubject;
+  /**
+   * The one picture the owner chose for this subject. When set, nothing is
+   * searched for: this file is fetched and attached.
+   */
+  pinned?: PinnedMedia;
+  /**
+   * Further phrases to search with, written by the engine from the catalog
+   * (the species' plain English name), never by the model. Tried after the
+   * authored subject.
+   */
+  searchPhrases?: string[];
+  /** The family takes real photographs only (`photographOnly`). */
+  photographOnly?: boolean;
+  /** The template's picture is one part filling the frame (`pictureFraming`). */
+  partFillsFrame?: boolean;
+}
+
+/** A picture chosen by the owner ahead of time, with where it came from. */
+export interface PinnedMedia {
+  /** The file to download (https). */
+  url: string;
+  /** The page that states its licence and author. */
+  pageUrl: string;
+  licence: string;
+  author?: string;
+}
+
+/** A stored pinned picture, read strictly; anything incomplete is absent. */
+export function pinnedMediaOf(value: unknown): PinnedMedia | undefined {
+  const record = value as Partial<PinnedMedia> | null | undefined;
+  if (!record || typeof record !== 'object') return undefined;
+  const text = (entry: unknown) =>
+    typeof entry === 'string' ? entry.trim() : '';
+  const url = text(record.url);
+  const pageUrl = text(record.pageUrl);
+  const licence = text(record.licence);
+  if (!/^https:\/\//i.test(url) || !/^https:\/\//i.test(pageUrl) || !licence)
+    return undefined;
+  const author = text(record.author);
+  return { url, pageUrl, licence, ...(author ? { author } : {}) };
 }
 
 /** The realm a stored intent declares, read strictly; anything else is absent. */
@@ -159,6 +199,82 @@ export interface CandidateAudioIntent {
    * engine looks for this clip's original file to offer the reviewer.
    */
   fandomWiki?: string;
+  /**
+   * The clip is part of a real song (the Scope's `audioSource` is
+   * `song-preview`): enrichment finds the song's store preview, hears where
+   * the part is, and cuts it. `subject` names the song and its artist.
+   */
+  songPreview?: boolean;
+  /**
+   * من أول نغمة: the clip is the preview's opening this many seconds long (the
+   * auction ceiling), taken as it is. No part is located: the auction decides
+   * how much of it a team hears.
+   */
+  openingClipSeconds?: number;
+  /**
+   * من أول نغمة: store results released before this year are not the song
+   * (or the song is too old to ask about). Absent means any year.
+   */
+  minReleaseYear?: number;
+  /**
+   * من أول نغمة: the exact store track the song was chosen from (the engine's
+   * song catalog). When present the clip is cut from this preview and nothing
+   * else: no search, no closest title, no fallback to another result.
+   */
+  songTrack?: CandidateSongTrack;
+  /**
+   * من أول نغمة, «زمن الطيبين»: the song's titles. The clip window must hold
+   * the singer's voice and none of these sung; a preview with no such window
+   * gets no clip (`SONG_TITLE_IN_CLIP`). In طرب the title is the opening line,
+   * so a clip from the first sung word would sing the answer.
+   */
+  avoidSungTitles?: string[];
+  /**
+   * من أول نغمة: a song the model named for a Scope whose store recordings
+   * are not trusted. The store is not searched at all: its top result for a
+   * classic is a reissue, a concert or another singer, and attaching it
+   * unheard is how wrong songs shipped. YouTube results go to the reviewer.
+   */
+  skipStore?: boolean;
+}
+
+/** One store track, as the من أول نغمة song catalog recorded it. */
+export interface CandidateSongTrack {
+  trackId: number;
+  trackName: string;
+  artistName: string;
+  collectionName?: string;
+  previewUrl: string;
+  trackViewUrl: string;
+  releaseYear?: number;
+}
+
+function songTrackOf(raw: unknown): CandidateSongTrack | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const track = raw as Record<string, unknown>;
+  const str = (key: string): string =>
+    typeof track[key] === 'string' ? (track[key] as string).trim() : '';
+  const trackId = track.trackId;
+  if (typeof trackId !== 'number' || !Number.isInteger(trackId)) return null;
+  const previewUrl = str('previewUrl');
+  if (
+    !str('trackName') ||
+    !str('artistName') ||
+    !/^https:\/\//.test(previewUrl)
+  )
+    return null;
+  return {
+    trackId,
+    trackName: str('trackName'),
+    artistName: str('artistName'),
+    ...(str('collectionName') ? { collectionName: str('collectionName') } : {}),
+    previewUrl,
+    trackViewUrl: str('trackViewUrl') || previewUrl,
+    ...(typeof track.releaseYear === 'number' &&
+    Number.isInteger(track.releaseYear)
+      ? { releaseYear: track.releaseYear }
+      : {}),
+  };
 }
 
 export function audioIntentOf(
@@ -175,6 +291,7 @@ export function audioIntentOf(
   const sourceContext =
     typeof intent.sourceContext === 'string' ? intent.sourceContext.trim() : '';
   if (!subject || !cue || !sourceContext) return null;
+  const songTrack = songTrackOf(intent.songTrack);
   return {
     slotKey,
     subject,
@@ -186,6 +303,29 @@ export function audioIntentOf(
     ...(typeof intent.fandomWiki === 'string' &&
     FANDOM_WIKI_SUBDOMAIN_PATTERN.test(intent.fandomWiki.trim().toLowerCase())
       ? { fandomWiki: intent.fandomWiki.trim().toLowerCase() }
+      : {}),
+    ...(intent.songPreview === true ? { songPreview: true } : {}),
+    ...(typeof intent.openingClipSeconds === 'number' &&
+    Number.isFinite(intent.openingClipSeconds) &&
+    intent.openingClipSeconds > 0
+      ? { openingClipSeconds: intent.openingClipSeconds }
+      : {}),
+    ...(typeof intent.minReleaseYear === 'number' &&
+    Number.isInteger(intent.minReleaseYear)
+      ? { minReleaseYear: intent.minReleaseYear }
+      : {}),
+    ...(songTrack ? { songTrack } : {}),
+    ...(intent.skipStore === true ? { skipStore: true } : {}),
+    ...(Array.isArray(intent.avoidSungTitles) &&
+    intent.avoidSungTitles.some(
+      (title) => typeof title === 'string' && title.trim(),
+    )
+      ? {
+          avoidSungTitles: intent.avoidSungTitles
+            .filter((title): title is string => typeof title === 'string')
+            .map((title) => title.trim())
+            .filter(Boolean),
+        }
       : {}),
   };
 }
@@ -235,5 +375,21 @@ export function mediaIntentOf(
     ...(pictureSubjectOf(intent.pictureSubject)
       ? { pictureSubject: pictureSubjectOf(intent.pictureSubject) }
       : {}),
+    ...(pinnedMediaOf(intent.pinned)
+      ? { pinned: pinnedMediaOf(intent.pinned) }
+      : {}),
+    ...(Array.isArray(intent.searchPhrases) &&
+    intent.searchPhrases.some(
+      (phrase) => typeof phrase === 'string' && phrase.trim(),
+    )
+      ? {
+          searchPhrases: intent.searchPhrases
+            .filter((phrase): phrase is string => typeof phrase === 'string')
+            .map((phrase) => phrase.trim())
+            .filter(Boolean),
+        }
+      : {}),
+    ...(intent.photographOnly === true ? { photographOnly: true } : {}),
+    ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
   };
 }

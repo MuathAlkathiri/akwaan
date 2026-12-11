@@ -1,0 +1,520 @@
+import 'reflect-metadata';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
+import {
+  CandidateMediaAttachDto,
+  CandidateMediaFetchFailureDto,
+} from '../presentation/content-engine-review.dto';
+import { CandidateMediaReviewService } from './candidate-media-review.service';
+
+const actor = { id: 'admin-1', email: 'admin@example.test' } as never;
+const WATCH = 'https://www.youtube.com/watch?v=officialoff';
+const OTHER = 'https://www.youtube.com/watch?v=fanfanfanfa';
+const URL_MP3 = `/uploads/world-content/content-items/engine-${'c'.repeat(64)}.mp3`;
+
+const chain = <T>(value: T) => {
+  const query = {
+    lean: () => query,
+    select: () => query,
+    limit: () => query,
+    exec: async () => value,
+  };
+  return query;
+};
+
+const suggestion = (downloadUrl: string, title: string) => ({
+  provider: 'youtube',
+  title,
+  downloadUrl,
+  pageUrl: downloadUrl,
+  width: 0,
+  height: 0,
+  licenceNote: 'YouTube video',
+  mediaType: 'audio',
+});
+
+const candidate = (slot: Record<string, unknown> = {}) => ({
+  candidateId: 'cand-1',
+  jobId: 'job-1',
+  reviewStatus: 'pending',
+  reviewRevision: 3,
+  publishedContentItemId: null,
+  draft: { prompt: { ar: 'وش الأغنية؟' } },
+  authoring: {
+    audioIntent: {
+      slotKey: 'song-audio',
+      subject: 'Al Qannas - Spacetoon',
+      subjectAr: 'شارة القناص - سبيستون',
+      cue: 'opening',
+      sourceContext: 'theme',
+      songPreview: true,
+      openingClipSeconds: 15,
+    },
+  },
+  mediaPlan: [
+    {
+      slotKey: 'song-audio',
+      purpose: 'gameplay',
+      required: true,
+      status: 'planned',
+      failureReason: 'AUDIO_PICK_REQUIRED',
+      suggestions: [
+        suggestion(WATCH, 'شارة القناص · Spacetoon'),
+        suggestion(OTHER, 'القناص · fan'),
+      ],
+      ...slot,
+    },
+  ],
+  mediaReviewRevision: 1,
+});
+
+const build = (current = candidate(), trimmerAvailable = true) => {
+  const candidates = {
+    findOne: jest.fn(() => chain(current)),
+    find: jest.fn(() => chain([current])),
+    updateOne: jest.fn(() => chain({ matchedCount: 1 })),
+  };
+  const jobs = {
+    findById: jest.fn(() =>
+      chain({ _id: 'job-1', mechanicKey: 'first-note', scopeKey: 'any' }),
+    ),
+  };
+  const audio = {
+    ingestBytes: jest.fn(async () => ({
+      status: 'resolved',
+      asset: { url: URL_MP3, mimetype: 'audio/mpeg', sha256: 'c'.repeat(64) },
+      provenance: { acquisition: 'upload', provider: 'admin-upload' },
+      rights: { status: 'UNKNOWN', source: 'unrecorded' },
+      storage: { objectKey: 'k', mirrored: true, reusedLocalFile: false },
+    })),
+  };
+  const trimmer = {
+    isAvailable: () => trimmerAvailable,
+    toMp3: jest.fn(),
+    durationSeconds: jest.fn(async () => 120),
+    cutMp3: jest.fn(async () => Buffer.from('cut-clip')),
+  };
+  const audioCheck = {
+    isAvailable: () => true,
+    locateVocalStart: jest.fn(async () => ({
+      status: 'located',
+      startSeconds: 31.2,
+    })),
+  };
+  const service = new CandidateMediaReviewService(
+    candidates as never,
+    jobs as never,
+    { ingestBytes: jest.fn(), ingestRemote: jest.fn() } as never,
+    {
+      detail: jest.fn(async () => ({ id: 'presented' })),
+      modalityLookup: jest.fn(() => () => undefined),
+    } as never,
+    undefined,
+    audio as never,
+    undefined,
+    trimmer as never,
+    audioCheck as never,
+  );
+  return { service, candidates, audio, trimmer, audioCheck };
+};
+
+const writeOf = (candidates: { updateOne: jest.Mock }) =>
+  candidates.updateOne.mock.calls[0] as unknown as [
+    Record<string, unknown>,
+    { $set: Record<string, any>; $push: Record<string, any> },
+  ];
+
+const mp3 = {
+  originalname: 'officialoff.mp3',
+  mimetype: 'audio/mpeg',
+  size: 9,
+  buffer: Buffer.from('ID3-bytes'),
+};
+
+describe('CandidateMediaReviewService — YouTube clips', () => {
+  it('records the choice and attaches nothing', async () => {
+    const { service, candidates, audio } = build();
+    await service.attachSuggestion(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, downloadUrl: WATCH, startSeconds: 42 },
+      actor,
+    );
+    expect(audio.ingestBytes).not.toHaveBeenCalled();
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.status).toBe('planned');
+    expect(slot.asset).toBeUndefined();
+    expect(slot.failureReason).toBe('AWAITING_LOCAL_FETCH');
+    expect(slot.pendingFetch).toMatchObject({
+      provider: 'youtube',
+      downloadUrl: WATCH,
+      startSeconds: 42,
+      chosenBy: 'admin-1',
+    });
+    expect(slot.suggestions).toHaveLength(2);
+    expect(update.$set.mediaReviewRevision).toBe(2);
+    expect(update.$set['draft.media']).toBeUndefined();
+    expect(update.$push.mediaEvents.action).toBe('media_fetch_requested');
+  });
+
+  it('lists what waits on the fetch tool', async () => {
+    const { service } = build(
+      candidate({
+        failureReason: 'AWAITING_LOCAL_FETCH',
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 'شارة القناص · Spacetoon',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
+    await expect(service.pendingFetches()).resolves.toEqual([
+      {
+        candidateId: 'cand-1',
+        jobId: 'job-1',
+        slotKey: 'song-audio',
+        provider: 'youtube',
+        downloadUrl: WATCH,
+        videoId: 'officialoff',
+        title: 'شارة القناص · Spacetoon',
+        song: 'شارة القناص - سبيستون',
+        startSeconds: null,
+        chosenAt: '2026-12-11T10:00:00.000Z',
+        expectedMediaReviewRevision: 1,
+      },
+    ]);
+  });
+
+  it('cuts the clip out of the fetched recording and names YouTube as its source', async () => {
+    const { service, candidates, audio, trimmer, audioCheck } = build(
+      candidate({
+        failureReason: 'AWAITING_LOCAL_FETCH',
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
+    await service.attachUpload(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+      mp3,
+      actor,
+    );
+    // Used as it came: the whole recording is never re-encoded.
+    expect(trimmer.toMp3).not.toHaveBeenCalled();
+    expect(trimmer.durationSeconds).toHaveBeenCalledWith(mp3.buffer);
+    expect(audioCheck.locateVocalStart).toHaveBeenCalledWith(
+      expect.objectContaining({
+        jobId: 'job-1',
+        songTitle: 'شارة القناص',
+        artist: 'سبيستون',
+        previewSeconds: 120,
+      }),
+    );
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 30,
+      durationSeconds: 15,
+    });
+    expect(audio.ingestBytes).toHaveBeenCalledWith(Buffer.from('cut-clip'));
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.status).toBe('resolved');
+    expect(slot.pendingFetch).toBeUndefined();
+    expect(slot.failureReason).toBeNull();
+    expect(slot.provenance).toMatchObject({
+      acquisition: 'retrieve',
+      provider: 'youtube',
+      sourceUrl: WATCH,
+      derivedFromUrl: WATCH,
+      actorId: 'admin-1',
+    });
+    // The other results stay, so the reviewer can choose again.
+    expect(slot.suggestions).toHaveLength(2);
+    expect(update.$set['draft.media']).toEqual({
+      type: 'audio',
+      assets: [{ url: URL_MP3 }],
+    });
+  });
+
+  it('starts where the reviewer said, without listening', async () => {
+    const { service, candidates, trimmer, audioCheck } = build(
+      candidate({
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          startSeconds: 42,
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
+    await service.attachUpload(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+      mp3,
+      actor,
+    );
+    expect(audioCheck.locateVocalStart).not.toHaveBeenCalled();
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 42,
+      durationSeconds: 15,
+    });
+    // Listening on YouTube and naming the start was the decision.
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.review).toMatchObject({
+      status: 'approved',
+      actorId: 'admin-1',
+      assetUrl: URL_MP3,
+    });
+    expect(update.$set.mediaReviewRevision).toBe(3);
+  });
+
+  it('leaves a clip whose start the server found for the reviewer to hear', async () => {
+    const { service, candidates } = build(
+      candidate({
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
+    await service.attachUpload(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+      mp3,
+      actor,
+    );
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].review).toBeNull();
+    expect(update.$set.mediaReviewRevision).toBe(2);
+  });
+
+  it('stops waiting and says why when no clip can be cut', async () => {
+    const { service, candidates, audio, audioCheck } = build(
+      candidate({
+        failureReason: 'AWAITING_LOCAL_FETCH',
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
+    audioCheck.locateVocalStart.mockResolvedValueOnce({
+      status: 'silent',
+    } as never);
+    await expect(
+      service.attachUpload(
+        'cand-1',
+        'song-audio',
+        { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+        mp3,
+        actor,
+      ),
+    ).rejects.toMatchObject({ response: { code: 'SONG_NO_VOCALS' } });
+    expect(audio.ingestBytes).not.toHaveBeenCalled();
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.pendingFetch).toBeNull();
+    expect(slot.failureReason).toBe('SONG_NO_VOCALS');
+    expect(slot.suggestions).toHaveLength(2);
+    expect(update.$push.mediaEvents.action).toBe('media_fetch_failed');
+  });
+
+  it('refuses a recording nobody proposed for the slot', async () => {
+    const { service, audio } = build();
+    await expect(
+      service.attachUpload(
+        'cand-1',
+        'song-audio',
+        {
+          expectedMediaReviewRevision: 1,
+          derivedFromUrl: 'https://www.youtube.com/watch?v=notproposed',
+        },
+        mp3,
+        actor,
+      ),
+    ).rejects.toMatchObject({
+      response: { code: 'MEDIA_DERIVED_SOURCE_UNKNOWN' },
+    });
+    expect(audio.ingestBytes).not.toHaveBeenCalled();
+  });
+
+  it('says so when the server cannot cut audio', async () => {
+    const { service } = build(candidate(), false);
+    await expect(
+      service.attachUpload(
+        'cand-1',
+        'song-audio',
+        { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+        mp3,
+        actor,
+      ),
+    ).rejects.toMatchObject({
+      response: { code: 'AUDIO_TRIMMER_UNAVAILABLE' },
+    });
+  });
+
+  const waiting = (startSeconds?: number) =>
+    candidate({
+      failureReason: 'AWAITING_LOCAL_FETCH',
+      pendingFetch: {
+        provider: 'youtube',
+        downloadUrl: WATCH,
+        title: 't',
+        ...(startSeconds === undefined ? {} : { startSeconds }),
+        chosenBy: 'admin-1',
+        chosenAt: '2026-12-11T10:00:00.000Z',
+      },
+    });
+
+  const sendWindow = (
+    service: CandidateMediaReviewService,
+    sectionStartSeconds: number,
+  ) =>
+    service.attachUpload(
+      'cand-1',
+      'song-audio',
+      {
+        expectedMediaReviewRevision: 1,
+        derivedFromUrl: WATCH,
+        sectionStartSeconds,
+      },
+      mp3,
+      actor,
+    );
+
+  it('cuts a window of a late start at its place inside the window', async () => {
+    const { service, candidates, trimmer } = build(waiting(2010));
+    trimmer.durationSeconds.mockResolvedValueOnce(75);
+    await sendWindow(service, 1995);
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 15,
+      durationSeconds: 15,
+    });
+    // What the reviewer reads is the second on YouTube.
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.provenance.licenceNote).toContain('from 2010s, 15s');
+    expect(slot.review).toMatchObject({
+      status: 'approved',
+      explanation: 'Chosen on YouTube with a start of 2010s',
+    });
+  });
+
+  it('says the start is past the end when the window stops short of it', async () => {
+    const { service, candidates, audio, trimmer } = build(waiting(609));
+    trimmer.durationSeconds.mockResolvedValueOnce(12);
+    await expect(sendWindow(service, 594)).rejects.toMatchObject({
+      response: { code: 'START_BEYOND_RECORDING' },
+    });
+    expect(audio.ingestBytes).not.toHaveBeenCalled();
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.pendingFetch).toBeNull();
+    expect(slot.failureReason).toBe('START_BEYOND_RECORDING');
+  });
+
+  it('refuses a window that begins after the chosen start', async () => {
+    for (const current of [waiting(100), waiting()]) {
+      const { service, audio } = build(current);
+      await expect(sendWindow(service, 594)).rejects.toMatchObject({
+        response: { code: 'MEDIA_SECTION_MISMATCH' },
+      });
+      expect(audio.ingestBytes).not.toHaveBeenCalled();
+    }
+  });
+
+  const report = (
+    service: CandidateMediaReviewService,
+    extra: Record<string, unknown> = {},
+  ) =>
+    service.reportFetchFailure(
+      'cand-1',
+      'song-audio',
+      {
+        expectedMediaReviewRevision: 1,
+        downloadUrl: WATCH,
+        reason: 'LOCAL_FETCH_FAILED',
+        detail: 'yt-dlp: Video unavailable',
+        ...extra,
+      },
+      actor,
+    );
+
+  it('stops waiting when the fetch tool says it could not bring the clip', async () => {
+    const { service, candidates } = build(waiting(609));
+    await report(service);
+    const [filter, update] = writeOf(candidates);
+    expect(filter.mediaReviewRevision).toBe(1);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.pendingFetch).toBeNull();
+    expect(slot.failureReason).toBe('LOCAL_FETCH_FAILED');
+    expect(slot.failureDetail).toBe('yt-dlp: Video unavailable');
+    expect(slot.suggestions).toHaveLength(2);
+    expect(update.$set.mediaReviewRevision).toBe(2);
+    expect(update.$push.mediaEvents.action).toBe('media_fetch_failed');
+  });
+
+  it('ignores a report about a choice that is no longer waiting', async () => {
+    for (const [current, extra] of [
+      [candidate(), {}],
+      [waiting(609), { downloadUrl: OTHER }],
+    ] as const) {
+      const { service, candidates } = build(current);
+      await expect(report(service, extra)).rejects.toMatchObject({
+        response: { code: 'MEDIA_FETCH_NOT_PENDING' },
+      });
+      expect(candidates.updateOne).not.toHaveBeenCalled();
+    }
+  });
+
+  it('ignores a report made before the reviewer chose again', async () => {
+    const { service, candidates } = build(waiting(609));
+    await expect(
+      report(service, { expectedMediaReviewRevision: 0 }),
+    ).rejects.toMatchObject({
+      response: { code: 'MEDIA_REVISION_CONFLICT' },
+    });
+    expect(candidates.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('validates the fields the fetch tool sends', async () => {
+    const errorsOf = async (dto: object) =>
+      (await validate(dto)).map((error) => error.property);
+    const attach = (sectionStartSeconds: unknown) =>
+      plainToInstance(CandidateMediaAttachDto, {
+        expectedMediaReviewRevision: '1',
+        sectionStartSeconds,
+      });
+    expect(await errorsOf(attach('1995'))).toEqual([]);
+    expect(attach('1995').sectionStartSeconds).toBe(1995);
+    for (const bad of ['-1', '1.5', '3601', 'x']) {
+      expect(await errorsOf(attach(bad))).toEqual(['sectionStartSeconds']);
+    }
+    const failure = plainToInstance(CandidateMediaFetchFailureDto, {
+      expectedMediaReviewRevision: 1,
+      downloadUrl: WATCH,
+      reason: 'SOMETHING_ELSE',
+      detail: 'x'.repeat(301),
+    });
+    expect((await errorsOf(failure)).sort()).toEqual(['detail', 'reason']);
+  });
+});

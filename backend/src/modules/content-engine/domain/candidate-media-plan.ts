@@ -138,6 +138,8 @@ export interface CandidateMediaSuggestion {
   mediaType?: 'audio';
   /** The audio file's own type, as its host reported it. */
   mimetype?: string;
+  /** How long the recording is, when its host says (a YouTube video). */
+  durationSeconds?: number;
 }
 
 /**
@@ -156,6 +158,10 @@ export interface OddPieceOriginalVisualCheckDetails {
   partFrameShare: number;
   targetIsMainSubject: boolean;
   revealingText: boolean;
+  /** Tight boxes around each instance of the part, normalized [0, 1]. */
+  partBoxes?: Array<{ x: number; y: number; width: number; height: number }>;
+  /** The target's own badge on the part; kept pixel-for-pixel after the edit. */
+  badgeBoxes?: Array<{ x: number; y: number; width: number; height: number }>;
 }
 
 export interface MediaVisualCheck {
@@ -187,6 +193,70 @@ export interface CandidateMediaSlot {
   failureReason?: string | null;
   /** Sanitized diagnostic detail for a failed slot (max ~300 chars, no secrets or data URIs). */
   failureDetail?: string | null;
+  /**
+   * The suggestion a reviewer chose whose file this host cannot fetch itself
+   * (YouTube). A tool on the owner's machine reads it, fetches the sound and
+   * sends it up; attaching any asset clears it.
+   */
+  pendingFetch?: CandidateMediaPendingFetch | null;
+}
+
+export interface CandidateMediaPendingFetch {
+  provider: string;
+  /** One of the slot's own suggestions, by its `downloadUrl`. */
+  downloadUrl: string;
+  title: string;
+  /** Where the reviewer said the clip starts; absent, the server listens for it. */
+  startSeconds?: number;
+  chosenBy: string;
+  chosenAt: string;
+}
+
+/** Why a slot is waiting on the owner's fetch tool. */
+export const MEDIA_AWAITING_LOCAL_FETCH = 'AWAITING_LOCAL_FETCH';
+
+/** What the fetch tool may report when it cannot bring a chosen clip. */
+export const MEDIA_FETCH_FAILURE_REASONS = [
+  'LOCAL_FETCH_FAILED',
+  'START_BEYOND_RECORDING',
+] as const;
+export type MediaFetchFailureReason =
+  (typeof MEDIA_FETCH_FAILURE_REASONS)[number];
+
+/**
+ * Records the reviewer's choice of a suggestion that must be fetched
+ * elsewhere. Nothing is attached: the slot stays unfilled and says so.
+ */
+export function requestMediaSlotFetch(
+  state: MediaState,
+  input: {
+    slotKey: string;
+    expectedMediaReviewRevision: number;
+    pendingFetch: CandidateMediaPendingFetch;
+  },
+): { mediaPlan: CandidateMediaSlot[]; mediaReviewRevision: number } {
+  const revision = revisionOf(state);
+  if (input.expectedMediaReviewRevision !== revision) {
+    throw new CandidateMediaTransitionError(
+      'MEDIA_REVISION_CONFLICT',
+      'Candidate media changed; reload before choosing a clip',
+    );
+  }
+  const plan = Array.isArray(state.mediaPlan) ? [...state.mediaPlan] : [];
+  const index = plan.findIndex((slot) => slot.slotKey === input.slotKey);
+  if (index === -1) {
+    throw new CandidateMediaTransitionError(
+      'MEDIA_SLOT_UNKNOWN',
+      'That slot is not on this candidate',
+    );
+  }
+  plan[index] = {
+    ...plan[index],
+    pendingFetch: input.pendingFetch,
+    failureReason: MEDIA_AWAITING_LOCAL_FETCH,
+    failureDetail: null,
+  };
+  return { mediaPlan: plan, mediaReviewRevision: revision + 1 };
 }
 
 export type MediaFindingCode =
@@ -705,6 +775,8 @@ export function acknowledgeMediaRights(
 export interface CandidateMediaEvent {
   action:
     | 'media_attached'
+    | 'media_fetch_requested'
+    | 'media_fetch_failed'
     | 'media_reviewed'
     | 'media_rights_acknowledged'
     | 'media_reviews_invalidated';

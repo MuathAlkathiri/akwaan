@@ -255,3 +255,46 @@ describe('القطعة الدخيلة — who may act', () => {
     });
   });
 });
+
+describe('القطعة الدخيلة — paired parts', () => {
+  const paired = (): GameplayModeState => {
+    const withSecond = (id: string): OddPieceHotspotPuzzle => ({
+      ...puzzle(id),
+      hotspot: {
+        ...puzzle(id).hotspot,
+        secondaryPolygon: [
+          { x: 0.75, y: 0.4 },
+          { x: 0.9, y: 0.4 },
+          { x: 0.9, y: 0.6 },
+          { x: 0.75, y: 0.6 },
+        ],
+      },
+    });
+    return open({
+      puzzlesJson: JSON.stringify([
+        withSecond('p1'),
+        withSecond('p2'),
+        withSecond('p3'),
+      ]),
+    });
+  };
+
+  it('counts a tap on the other changed lamp or wheel as correct', () => {
+    const claimed = send(paired(), 'claim-odd-piece-hotspot', 'a1').runtimeState;
+    const tapped = send(claimed, 'submit-odd-piece-hotspot', 'a1', {
+      x: 0.82,
+      y: 0.5,
+    }).runtimeState;
+    expect(tapped.phase).toBe('revealed');
+    expect(JSON.parse(tapped.resultsJson as string)[0].winnerTeamId).toBe(A);
+  });
+
+  it('still counts a tap outside both areas as wrong', () => {
+    const claimed = send(paired(), 'claim-odd-piece-hotspot', 'a1').runtimeState;
+    const missed = send(claimed, 'submit-odd-piece-hotspot', 'a1', {
+      x: 0.68,
+      y: 0.5,
+    }).runtimeState;
+    expect(missed.answerOwnerTeamId).toBe(B);
+  });
+});

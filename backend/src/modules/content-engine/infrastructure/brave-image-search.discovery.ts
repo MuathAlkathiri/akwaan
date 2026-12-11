@@ -40,6 +40,53 @@ const MIME_BY_EXTENSION: Record<string, string> = {
 const CLOUD_BLOCKED_IMAGE_HOST = /(?:^|\.)wikia\.nocookie\.net$/i;
 
 /**
+ * Stock-photo agencies. What they serve to a search is a sales preview with
+ * the agency's watermark or credit strip burned in, and the licence is for
+ * sale, not given. Round 1 of animals/savanna (2026-12-11) attached a
+ * dreamstime giraffe with the watermark across its middle and a Getty hyena
+ * with "gettyimages · Credit: …" over the picture; the vision check passed
+ * both. A result is dropped when either its image or its page is on one of
+ * these hosts (Getty serves from `media.gettyimages.com` for pages on
+ * `gettyimages.fr` and the like). `ftcdn.net` is Adobe Stock's image CDN.
+ */
+const STOCK_PHOTO_HOST =
+  /(?:^|\.)(?:dreamstime|gettyimages|istockphoto|shutterstock|alamy|depositphotos|123rf|bigstockphoto|canstockphoto|ftcdn)\.[a-z]{2,}(?:\.[a-z]{2})?$|(?:^|\.)(?:create\.vista\.com|stock\.adobe\.com)$/i;
+
+/**
+ * Pinterest, and its image CDN. Not an agency, but it re-posts agency photos
+ * and generated pictures with the marks cropped off and no source: in
+ * animals/wild round 2 four of five pictures came from `i.pinimg.com`, one of
+ * them very likely AI-generated. Ineligible for the same reason as stock.
+ */
+const REPOST_HOST =
+  /(?:^|\.)pinimg\.com$|(?:^|\.)pinterest\.[a-z]{2,}(?:\.[a-z]{2})?$/i;
+
+/**
+ * An agency's name in the file's own path: a Shutterstock photo re-hosted by
+ * another site keeps its name (`a-z-animals.com/…/shutterstock_144868894-
+ * 1024x535.jpg`, animals/wild round 2, which the vision check passed).
+ */
+const STOCK_NAME_IN_PATH =
+  /(?:^|[^a-z])(?:shutterstock|istockphoto|istock|gettyimages|getty-images|dreamstime|depositphotos|adobestock|adobe-stock|alamy|123rf|bigstockphoto|bigstock|canstockphoto)(?:[^a-z]|$)/i;
+
+/**
+ * True for an address on a stock-photo agency's host or on Pinterest, or a
+ * file whose path carries an agency's name (see above).
+ */
+export function isStockPhotoHost(address: string): boolean {
+  try {
+    const url = new URL(address);
+    return (
+      STOCK_PHOTO_HOST.test(url.hostname) ||
+      REPOST_HOST.test(url.hostname) ||
+      STOCK_NAME_IN_PATH.test(decodeURIComponent(url.pathname))
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
  * General web image search, through the Brave Search API.
  *
  * It finds nearly anything — which is the point and the problem. A result is
@@ -112,6 +159,7 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
         continue;
       }
       if (CLOUD_BLOCKED_IMAGE_HOST.test(parsedImageUrl.hostname)) continue;
+      if (isStockPhotoHost(imageUrl) || isStockPhotoHost(pageUrl)) continue;
       const extension = /\.([a-z0-9]+)(?:[?#]|$)/i
         .exec(parsedImageUrl.pathname)?.[1]
         ?.toLowerCase();

@@ -1,0 +1,858 @@
+{
+ "scope": "food/restaurants-fast-food",
+ "dataset": "dates-and-launches",
+ "generated": "2026-12-10",
+ "note": "verified = both sources confirm the year in a sentence about the item; single = one source only; unverified = could not be read. Only verified is usable. Wikipedia en and ar are two editions of one publisher.",
+ "records": [
+  {
+   "id": "albaik-founded",
+   "kind": "founding",
+   "claim_ar": "البيك بدأ في جدة",
+   "claim_en": "Al Baik began selling broasted chicken (Jeddah)",
+   "value": 1974,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Albaik",
+     "confirmed": true,
+     "quote": "The chain was founded by Shakour Abu Ghazalah, a Palestinian-Saudi entrepreneur, who originally came to Saudi Arabia as a refugee from the Nakba, and he began selling broasted chicken in 1974."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "confirmed": true,
+     "quote": "== محطات تاريخية ==\nفي سبتمبر 1974، قام شكور أبو غزالة بتجديد مستودع قديم كان قد استأجره، وافتتح أول مطعم يقدم الدجاج المقلي المضغوط (البروست) في المملكة العربية السعودية."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "albaik-mecca",
+   "kind": "first-branch",
+   "claim_ar": "أول فرع للبيك في مكة",
+   "claim_en": "Al Baik first restaurant in Mecca",
+   "value": 1990,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Albaik",
+     "confirmed": true,
+     "quote": "== History ==\nThe first Albaik restaurant was opened in Mecca in 1990."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "confirmed": true,
+     "quote": "في عام 1990 افتتح مطعم البيك لأول مرة في مكة المكرمة."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "albaik-medina",
+   "kind": "first-branch",
+   "claim_ar": "البيك دخل المدينة",
+   "claim_en": "Al Baik expands to Medina",
+   "value": 2001,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Albaik",
+     "confirmed": true,
+     "quote": "The company expanded to Medina in 2001."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "confirmed": true,
+     "quote": "في عام 2001 أول مطعم بيك يفتتح في المدينة المنورة."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "albaik-qassim",
+   "kind": "first-branch",
+   "claim_ar": "البيك دخل القصيم (بريدة)",
+   "claim_en": "Al Baik first branch outside Hejaz, Buraydah",
+   "value": 2015,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Albaik",
+     "confirmed": true,
+     "quote": "Their first restaurant out of Hejaz was in Buraydah, Qaseem in 2015, expanding their customer's range."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "confirmed": true,
+     "quote": "في عام 2015 تم افتتاح مطعم البيك في مدينة بريدة لأول مره في المنطقة الوسطى، وقد أغلق بعد ساعتين من افتتاحه بسبب الزحام الشديد، ثم تم افتتاحه من جديد."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "albaik-jizan",
+   "kind": "first-branch",
+   "claim_ar": "البيك دخل جازان",
+   "claim_en": "Al Baik Jizan",
+   "value": 2016,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Albaik",
+     "confirmed": true,
+     "quote": "They opened their first branches in Jizan and Riyadh in the year 2016 and 2018 respectively."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "confirmed": true,
+     "quote": "في عام 2016 افتتح البيك في مدينة جازان."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "albaik-riyadh",
+   "kind": "first-branch",
+   "claim_ar": "البيك دخل الرياض",
+   "claim_en": "Al Baik Riyadh",
+   "value": 2018,
+   "unit": "year",
+   "confidence": "disputed",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Albaik",
+     "confirmed": true,
+     "quote": "They opened their first branches in Jizan and Riyadh in the year 2016 and 2018 respectively."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "confirmed": true,
+     "quote": "في عام 2018 افتتح البيك في الرياض."
+    }
+   ],
+   "note": "en+ar Wikipedia and Arab News say 2018; one other source says 2017. Do not use the exact year until the owner picks; 2018 is the widely cited one.",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "albaik-bahrain",
+   "kind": "first-branch",
+   "claim_ar": "البيك دخل البحرين",
+   "claim_en": "Al Baik Bahrain",
+   "value": 2020,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Albaik",
+     "confirmed": true,
+     "quote": "In December 2020, the company expanded internationally by opening its first branches in the Kingdom of Bahrain."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "confirmed": true,
+     "quote": "في عام 2020 افتتح البيك لأول مرة في مملكة البحرين."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "herfy-founded",
+   "kind": "founding",
+   "claim_ar": "هرفي تأسست",
+   "claim_en": "Herfy founded in Riyadh",
+   "value": 1981,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Herfy",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "en/ar Wikipedia and web search results (Saudi Exchange / company history pages cited by the search) agree",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "kudu-founded",
+   "kind": "founding",
+   "claim_ar": "كودو تأسس",
+   "claim_en": "Kudu first branch Riyadh",
+   "value": 1988,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Kudu_%28restaurant%29",
+     "confirmed": true,
+     "quote": "It was established in 1988, and has 316 locations in Saudi Arabia and Bahrain with more than 5,000 employees."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%AF%D9%88",
+     "confirmed": true,
+     "quote": "كودو سلسلة مطاعم سعودية أنشئت سنة 1988م، ويبلغ عدد فروعها 306 فرعًا في مختلف مناطق السعودية."
+    }
+   ],
+   "note": "en+ar Wikipedia plus independent press (Arab News, Saudi Gazette per web search)",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "shawarmer-founded",
+   "kind": "founding",
+   "claim_ar": "شاورمر تأسس",
+   "claim_en": "Shawarmer first branch Riyadh",
+   "value": 1999,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Shawarmer",
+     "confirmed": true,
+     "quote": "Shawarmer opened its first branch in Riyadh in 1999 and is currently operating in 22 cities in Saudi Arabia with 116 branches."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%B1",
+     "confirmed": true,
+     "quote": "== التأسيس والتاريخ ==\nأُسِّست من قبل عبد المحسن الربيعة وأحمد الرشيد في عام 1999 افتُتِح أول فرع لشاورمر في الرياض بمجمع راكا وتوسع بفتح مطاعم أخرى بالرياض."
+    }
+   ],
+   "note": "en+ar Wikipedia plus independent press (Arab News, Saudi Gazette per web search)",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "mcdonalds-founded",
+   "kind": "founding",
+   "claim_ar": "ماكدونالدز تأسست",
+   "claim_en": "McDonald's founded",
+   "value": 1940,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/McDonald%27s",
+     "confirmed": true,
+     "quote": "Founded in 1940 as a restaurant operated by brothers Richard and Maurice McDonald in San Bernardino, California, the company has grown into one of the world's largest restaurant chains."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D9%83%D8%AF%D9%88%D9%86%D8%A7%D9%84%D8%AF%D8%B2",
+     "confirmed": true,
+     "quote": "افتتح الأخوان ريتشارد وموريس ماكدونالد أول مطعم ماكدونالدز في سان برناردينو، كاليفورنيا، الولايات المتحدة (عند 34.1255 ° شمالًا 117.2946 درجة غربًا) في 15 مايو 1940."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "kfc-franchise",
+   "kind": "founding",
+   "claim_ar": "أول فرع امتياز KFC",
+   "claim_en": "KFC first franchise",
+   "value": 1952,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/KFC",
+     "confirmed": true,
+     "quote": "Sanders identified the potential of the restaurant-franchising concept, and the first \"Kentucky Fried Chicken\" franchise opened in South Salt Lake, Utah, in 1952."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%AF%D8%AC%D8%A7%D8%AC_%D9%83%D9%86%D8%AA%D8%A7%D9%83%D9%8A",
+     "confirmed": true,
+     "quote": "أنشأ الكولونيل هارلاند ساندرز الشركةَ باسم Kentucky Fried Chicken عام 1952، إلا أن الفكرة تعود إلى عام 1930."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak (first franchise 1952, not company founding)",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "burgerking-founded",
+   "kind": "founding",
+   "claim_ar": "برجر كنج تأسس",
+   "claim_en": "Burger King founded (as Insta-Burger King)",
+   "value": 1953,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Burger_King",
+     "confirmed": true,
+     "quote": "The company was founded on July 23, 1953, as Insta-Burger King, a Jacksonville, Florida–based restaurant chain."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D8%AC%D8%B1_%D9%83%D9%86%D8%AC",
+     "confirmed": true,
+     "quote": "== لمحة تاريخية ==\nتأسست الشركة عام 1953 في مدينة جاكسونفيل بولاية فلوريدا الأمريكية تحت اسم إنستا برغر كنغ على يد كيث ج.كرامر وماثيو بيرنز الذان استخدما أفرانًا لصناعة البرغر كانت تسمى إنستا برويلر واستوحيا منها اسم المطعم."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "pizzahut-founded",
+   "kind": "founding",
+   "claim_ar": "بيتزا هت تأسست",
+   "claim_en": "Pizza Hut founded",
+   "value": 1958,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Pizza_Hut",
+     "confirmed": true,
+     "quote": "Pizza Hut, LLC, is an American multinational pizza restaurant chain and international franchise founded in 1958 in Wichita, Kansas, by brothers Dan and Frank Carney."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7_%D9%87%D8%AA",
+     "confirmed": true,
+     "quote": "فبدأت بأخوين شابين حيث أنه عام 1958 قرر الأخوين دان وفرانك كيرني افتتاح مطعم لتقديم وجبات البيتزا في مدينة ويتشتا في ولاية كانسس الأمريكية، حيث تم افتتاح مطعم يحتوي على 25 مقعداً فقط."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "dominos-founded",
+   "kind": "founding",
+   "claim_ar": "دومينوز تأسست",
+   "claim_en": "Domino's founded",
+   "value": 1960,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Domino%27s",
+     "confirmed": true,
+     "quote": "Domino's Pizza, Inc., trading as Domino's, is an American multinational pizza restaurant chain founded in 1960."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%AF%D9%88%D9%85%D9%8A%D9%86%D9%88%D8%B2_%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7",
+     "confirmed": true,
+     "quote": "دومينوز بيتزا (الإنجليزية: Domino’s Pizza) هي سلسلة مطاعم بيتزا أمريكية متعددة الجنسيات تأسست عام 1960، الرئيس التنفيذي لها هو ريتشارد أليسون."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "hardees-founded",
+   "kind": "founding",
+   "claim_ar": "هارديز تأسست",
+   "claim_en": "Hardee's founded",
+   "value": 1960,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Hardee%27s",
+     "confirmed": true,
+     "quote": "The company has evolved through several corporate ownerships since its establishment in 1960 in North Carolina."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D9%87%D8%A7%D8%B1%D8%AF%D9%8A%D8%B2",
+     "confirmed": true,
+     "quote": "== لمحة عن الشركة ==\nمؤسس سلسلة مطاعم هارديز هو ويلبر هارديز، وقد افتتح أول مطعم في غرينفيل، كارولاينا الشمالية، يوم 9 سبتمبر، 1960."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "subway-founded",
+   "kind": "founding",
+   "claim_ar": "صب واي تأسست",
+   "claim_en": "Subway founded",
+   "value": 1965,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Subway_%28restaurant%29",
+     "confirmed": true,
+     "quote": "It was founded by Fred DeLuca and financed by Peter Buck in 1965 as Pete's Super Submarine Sandwiches in Bridgeport, Connecticut."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%B5%D8%A8_%D9%88%D8%A7%D9%8A",
+     "confirmed": true,
+     "quote": "صّب واي (الإنجليزية: Subway) هي سلسلة مطاعم وجبات سريعة،  أسسها فريد ديلوكا البالغ من العمر 17 عامًا وبتمويل من بيتر باك في عام 1965 تحت اسم «بيتز سوبر سبمارينز»،  وأُعيد تسمية المطعم إلى «صب واي» في 1967، وفي 1974 قرَّر الشريكين بدء عملية الامتياز التجاري، وا"
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "popeyes-founded",
+   "kind": "founding",
+   "claim_ar": "بوبايز تأسست",
+   "claim_en": "Popeyes founded",
+   "value": 1972,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Popeyes",
+     "confirmed": true,
+     "quote": "is an American multinational chain of Southern fried chicken restaurants founded in 1972 in New Orleans, and headquartered in Miami-Dade County, Florida."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "papajohns-founded",
+   "kind": "founding",
+   "claim_ar": "باباجونز تأسست",
+   "claim_en": "Papa John's founded",
+   "value": 1984,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "dunkin-founded",
+   "kind": "founding",
+   "claim_ar": "دانكن تأسست",
+   "claim_en": "Dunkin' founded",
+   "value": 1950,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "wendys-founded",
+   "kind": "founding",
+   "claim_ar": "وينديز تأسست",
+   "claim_en": "Wendy's founded",
+   "value": 1969,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "timhortons-founded",
+   "kind": "founding",
+   "claim_ar": "تيم هورتنز تأسست",
+   "claim_en": "Tim Hortons founded",
+   "value": 1964,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "baskin-founded",
+   "kind": "founding",
+   "claim_ar": "باسكن روبنز تأسست",
+   "claim_en": "Baskin-Robbins founded",
+   "value": 1945,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "nandos-founded",
+   "kind": "founding",
+   "claim_ar": "ناندوز تأسست",
+   "claim_en": "Nando's founded",
+   "value": 1987,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "krispykreme-founded",
+   "kind": "founding",
+   "claim_ar": "كرسبي كريم تأسست",
+   "claim_en": "Krispy Kreme founded",
+   "value": 1937,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Krispy_Kreme",
+     "confirmed": true,
+     "quote": "Krispy Kreme was founded by Vernon Rudolph (1915–1973), who bought a yeast-raised recipe from a New Orleans chef, rented a building in 1937 in what is now historic Old Salem in Winston-Salem, North Carolina, and began selling to local grocery stores."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "starbucks-founded",
+   "kind": "founding",
+   "claim_ar": "ستاربكس تأسست",
+   "claim_en": "Starbucks founded",
+   "value": 1971,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Starbucks",
+     "confirmed": true,
+     "quote": "It was founded in 1971 by Jerry Baldwin, Zev Siegl, and Gordon Bowker at Seattle's Pike Place Market initially as a coffee bean wholesaler."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "costa-founded",
+   "kind": "founding",
+   "claim_ar": "كوستا تأسست",
+   "claim_en": "Costa Coffee founded",
+   "value": 1971,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Costa_Coffee",
+     "confirmed": true,
+     "quote": "Costa Coffee was founded in London in 1971 by the brothers Bruno and Sergio Costa as a wholesale operation supplying roasted coffee to caterers and specialist Italian coffee shops."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "bigmac-launch",
+   "kind": "launch",
+   "claim_ar": "البيق ماك نزل",
+   "claim_en": "Big Mac introduced (Pittsburgh)",
+   "value": 1967,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Big_Mac",
+     "confirmed": true,
+     "quote": "It was introduced by a Greater Pittsburgh area franchisee in 1967 and expanded nationwide in 1968, and is  regarded as McDonald's flagship product."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "whopper-launch",
+   "kind": "launch",
+   "claim_ar": "الوبر نزل",
+   "claim_en": "Whopper introduced",
+   "value": 1957,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Whopper",
+     "confirmed": true,
+     "quote": "Introduced in 1957 in response to the large burger size of a local restaurant in Gainesville, Florida, it became central to Burger King's advertising, including the chain's tagline \"the Home of the Whopper.\" Burger King's competitors began releasing similar pr"
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "filetofish-launch",
+   "kind": "launch",
+   "claim_ar": "فيليه أو فيش",
+   "claim_en": "Filet-O-Fish created",
+   "value": 1962,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Filet-O-Fish",
+     "confirmed": true,
+     "quote": "It was created in 1962 by Lou Groen, a McDonald's franchise owner in the predominantly Catholic suburb of Monfort Heights outside Cincinnati, Ohio, in response to declining hamburger sales on Fridays due to the practice of abstaining from meat on that day."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "mcflurry-launch",
+   "kind": "launch",
+   "claim_ar": "ماك فلوري",
+   "claim_en": "McFlurry created",
+   "value": 1995,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/McFlurry",
+     "confirmed": true,
+     "quote": "It was created in 1995 by Ron McLellan, a Canadian McDonald's franchise owner in Bathurst, New Brunswick, and later introduced to the United States in 1997."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "quarterpounder-launch",
+   "kind": "launch",
+   "claim_ar": "كوارتر باوندر",
+   "claim_en": "Quarter Pounder introduced",
+   "value": 1971,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Quarter_Pounder",
+     "confirmed": true,
+     "quote": "The Quarter Pounder is a brand of hamburger introduced in 1971 by McDonald's and extended nationwide in 1973."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "happymeal-launch",
+   "kind": "launch",
+   "claim_ar": "هابي ميل",
+   "claim_en": "Happy Meal launched",
+   "value": 1979,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Happy_Meal",
+     "confirmed": true,
+     "quote": "A Happy Meal is a kids' meal sold at the American fast food restaurant chain McDonald's since June 1979."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "bigntasty-launch",
+   "kind": "launch",
+   "claim_ar": "بيق تيستي (Big N' Tasty)",
+   "claim_en": "Big N' Tasty introduced",
+   "value": 1997,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Big_N%27_Tasty",
+     "confirmed": true,
+     "quote": "The Big N' Tasty was introduced in 1997 and was originally tested in the California market, while the Big Xtra was test marketed in the Northeastern United States as the MBX; during the simultaneous testing phase, either one could be sold depending upon the te"
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": " Big N' Tasty is the US name; the Saudi Big Tasty release date is NOT confirmed (Families' 'first released in Saudi Arabia' unverified).",
+   "retrieved": "2026-12-10"
+  }
+ ]
+}

@@ -18,6 +18,7 @@ import { FIRST_NOTE_GAMEPLAY_PLUGIN } from './first-note-gameplay.plugin';
 import { EKSHIFNI_GAMEPLAY_PLUGIN } from './ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_GAMEPLAY_PLUGIN } from './la-tahriqha-gameplay.plugin';
 import { MOVING_XO_GAMEPLAY_PLUGIN } from './moving-xo-gameplay.plugin';
+import { QASSA_ATHAR_GAMEPLAY_PLUGIN } from './qassa-athar-gameplay.plugin';
 
 @Injectable()
 export class GameplayModeRegistry {
@@ -117,6 +118,13 @@ export class GameplayModeRegistry {
         MOVING_XO_GAMEPLAY_PLUGIN.version,
       ),
       MOVING_XO_GAMEPLAY_PLUGIN,
+    ],
+    [
+      this.registryKey(
+        QASSA_ATHAR_GAMEPLAY_PLUGIN.key,
+        QASSA_ATHAR_GAMEPLAY_PLUGIN.version,
+      ),
+      QASSA_ATHAR_GAMEPLAY_PLUGIN,
     ],
   ]);
 

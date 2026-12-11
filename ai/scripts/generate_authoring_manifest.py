@@ -8,13 +8,24 @@ import sys
 # (roadmap §23.11, 2026-10-09): the legacy nine-Scope Puzzles taxonomy is gone.
 
 CANONICAL_WORLDS = {
+    # Animals: six Scopes approved by name (owner, 2026-12-11,
+    # docs/content/scopes/animals/WORLD_PLAN.md). The owner replaced savanna
+    # with the wider «حيوانات البر» (wild) the same day; it is the only one
+    # registered. The others join when their Gate 1 passes.
+    "animals": ["wild"],
     "anime": ["attack-on-titan", "bleach", "naruto", "one-piece", "demon-slayer", "dragon-ball", "jujutsu-kaisen"],
     "cars": ["american-cars", "chinese-cars", "german-cars", "japanese-cars", "korean-cars", "sports-cars"],
     "celebrities": ["arab-acting-stars", "non-arab-acting-stars", "arab-music-stars", "non-arab-music-stars", "arab-sports-stars", "non-arab-sports-stars", "arab-content-creators", "non-arab-content-creators", "arab-media-stars", "non-arab-media-stars"],
+    # Food: six Scopes for the beta (owner, 2026-12-10). PROVISIONAL keys until
+    # the Families role lands docs/content/scopes/food/ANGLES.md; a rename also
+    # moves the folders under skills/worlds/food/scopes/ and the alias blocks in
+    # authoring-target-aliases.ts and promote_approved_content.py (checklist in
+    # docs/content/scopes/food/ENGINE_WIRING.md).
+    "food": ["saudi-gulf-dishes", "restaurants-fast-food", "world-dishes", "sweets-coffee", "arab-cuisine", "snacks-baqala"],
     "football": ["champions-league", "premier-league", "saudi-league", "world-cup", "football-legends", "la-liga", "serie-a", "uefa-super-cup", "saudi-national-team"],
     "general-knowledge": ["history", "human-body-nature", "inventions-discoveries", "science"],
     "movies": ["disney-pixar", "harry-potter", "marvel", "movies-mix"],
-    "music": ["arabic-music", "gulf-music", "international-music", "saudi-music"],
+    "music": ["egyptian-music", "gulf-music", "international-music", "iraqi-music", "levantine-music", "maghreb-music", "saudi-music", "sheilat", "spacetoon", "zaman-al-tayyibin"],
     # Puzzles: the six forward Scopes (roadmap §23.11, slugs approved 2026-10-09).
     # The earlier nine-Scope set is SUPERSEDED and removed; there is no second
     # Puzzles taxonomy.
@@ -46,6 +57,9 @@ manifest = {
         "first-note": {"category": "SIGNATURE", "boundWorld": "music", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/first-note/SKILL.md", "aliases": ["first_note"]},
         "ekshifni": {"category": "SIGNATURE", "boundWorld": "celebrities", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/ekshifni/SKILL.md"},
         "laqatha": {"category": "SIGNATURE", "boundWorld": "movies", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/laqatha/SKILL.md"},
+        # Food Signature (roadmap §16.10). The Content Engine composes it from
+        # verified dish records (content-sources/food/<scope>/dishes.json).
+        "la-tahriqha": {"category": "SIGNATURE", "boundWorld": "food", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/la-tahriqha/SKILL.md"},
         
         "one-clue": {"category": "SHARED", "status": "LEGACY", "profile": "ai/.opencode/skills/challenge-types/one-clue/SKILL.md"},
         "guess-your-teammate": {"category": "SHARED", "status": "LEGACY", "profile": "ai/.opencode/skills/challenge-types/guess-your-teammate/SKILL.md"},

@@ -1,0 +1,122 @@
+{
+ "scope": "arab-cuisine",
+ "family": "dish-alias",
+ "retrieved": "2026-12-10",
+ "records": [
+  {
+   "subject_ar": "كبسة",
+   "subject_en": "Kabsa",
+   "claimAr": "كبسة تسمى أيضا مكبوس / مجبوس",
+   "claimEn": "Kabsa also called Machboos/Makboos",
+   "value": "مكبوس / مجبوس",
+   "unit": "text",
+   "year": null,
+   "sources": [
+    {
+     "name": "en.wikipedia: Kabsa",
+     "url": "https://en.wikipedia.org/wiki/Kabsa",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "ar.wikipedia: كبسة",
+     "url": "https://ar.wikipedia.org/wiki/كبسة",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": "en and ar Wikipedia are one publisher; no independent second source found"
+  },
+  {
+   "subject_ar": "ثريد",
+   "subject_en": "Tharid",
+   "claimAr": "ثريد تسمى أيضا تشريب (وفتّة في مصر)",
+   "claimEn": "Tharid also called tashrib",
+   "value": "تشريب (وفتّة في مصر)",
+   "unit": "text",
+   "year": null,
+   "sources": [
+    {
+     "name": "en.wikipedia: Tharid",
+     "url": "https://en.wikipedia.org/wiki/Tharid",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "ar.wikipedia: ثريد",
+     "url": "https://ar.wikipedia.org/wiki/ثريد",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": "en and ar Wikipedia are one publisher; no independent second source found"
+  },
+  {
+   "subject_ar": "سمبوسة",
+   "subject_en": "Sambusa",
+   "claimAr": "سمبوسة تسمى أيضا سمبوسك / سنبوسة",
+   "claimEn": "Sambusa also called samosa",
+   "value": "سمبوسك / سنبوسة",
+   "unit": "text",
+   "year": null,
+   "sources": [
+    {
+     "name": "en.wikipedia: Samosa",
+     "url": "https://en.wikipedia.org/wiki/Samosa",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "ar.wikipedia: سمبوسك",
+     "url": "https://ar.wikipedia.org/wiki/سمبوسك",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": "en and ar Wikipedia are one publisher; no independent second source found"
+  },
+  {
+   "subject_ar": "ورق عنب",
+   "subject_en": "Dolma",
+   "claimAr": "ورق عنب تسمى أيضا دولمة / يبرق",
+   "claimEn": "Dolma also called dolma / yabraq",
+   "value": "دولمة / يبرق",
+   "unit": "text",
+   "year": null,
+   "sources": [
+    {
+     "name": "en.wikipedia: Dolma",
+     "url": "https://en.wikipedia.org/wiki/Dolma",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "ar.wikipedia: ورق_العنب",
+     "url": "https://ar.wikipedia.org/wiki/ورق_العنب",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": "en and ar Wikipedia are one publisher; no independent second source found"
+  },
+  {
+   "subject_ar": "كبة",
+   "subject_en": "Kibbeh",
+   "claimAr": "كبة تسمى أيضا كبيبة",
+   "claimEn": "Kibbeh also called kibbeh/kubba",
+   "value": "كبيبة",
+   "unit": "text",
+   "year": null,
+   "sources": [
+    {
+     "name": "en.wikipedia: Kibbeh",
+     "url": "https://en.wikipedia.org/wiki/Kibbeh",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "ar.wikipedia: كبة",
+     "url": "https://ar.wikipedia.org/wiki/كبة",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": "en and ar Wikipedia are one publisher; no independent second source found"
+  }
+ ]
+}

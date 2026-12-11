@@ -16,6 +16,7 @@ export const SUPPORTED_TUTORIAL_KINDS = [
   "first-note",
   "ekshifni",
   "la-tahriqha",
+  "qassa-athar",
 ] as const;
 
 export const SUPPORTED_TUTORIAL_MECHANIC_KEYS = SUPPORTED_TUTORIAL_KINDS.filter(

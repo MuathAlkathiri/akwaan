@@ -112,6 +112,28 @@ describe('Odd Piece V2 content policy', () => {
     expect(validateOddPieceHotspotPayload(value)).not.toEqual([]);
   });
 
+  it('accepts a second answer area for a paired part and rejects a broken one', () => {
+    const square = [
+      { x: 0.7, y: 0.4 },
+      { x: 0.9, y: 0.4 },
+      { x: 0.9, y: 0.6 },
+      { x: 0.7, y: 0.6 },
+    ];
+    const good = payload();
+    expect(
+      validateOddPieceHotspotPayload({
+        ...good,
+        hotspot: { ...good.hotspot, secondaryPolygon: square },
+      }),
+    ).toEqual([]);
+    expect(
+      validateOddPieceHotspotPayload({
+        ...good,
+        hotspot: { ...good.hotspot, secondaryPolygon: square.slice(0, 2) },
+      }).map((problem) => problem.code),
+    ).toContain('ODD_PIECE_HOTSPOT_INVALID');
+  });
+
   it('routes malformed V2 through the hotspot contract instead of the V1 validator', () => {
     const value = payload();
     value.hotspot.polygon = [{ x: 0, y: 0 }] as never;

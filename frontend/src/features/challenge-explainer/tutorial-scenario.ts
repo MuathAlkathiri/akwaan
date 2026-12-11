@@ -429,6 +429,63 @@ export interface EkshifniTutorialScenario {
   };
 }
 
+export type QassaAtharTutorialTeam = "team-a" | "team-b";
+export type QassaAtharTutorialVerdict =
+  "match" | "mismatch" | "higher" | "lower";
+
+/**
+ * «خمّن المخفي» as a tutorial: one round, a hidden animal and the guesses that
+ * find it.
+ *
+ * The editor authors only the hidden animal and the guesses in order. The
+ * columns, the judged rows, the clue summary and the outcome are derived by the
+ * server from the real animal list and the real feedback rules, so the demo
+ * cannot teach a verdict the game would not give.
+ */
+export interface QassaAtharTutorialScenario {
+  kind: "qassa-athar";
+  version: 1;
+  hiddenAnimalId: string;
+  /** 3 to 8, alternating from team-a; the last one is the hidden animal. */
+  guesses: Array<{ team: QassaAtharTutorialTeam; animalId: string }>;
+  caption?: string;
+  columns: Array<{
+    key: string;
+    labelAr: string;
+    kind: "categorical" | "ordinal" | "numeric";
+  }>;
+  hiddenAnimalNameAr: string;
+  rows: Array<{
+    kind: "guess";
+    guessNumber: number;
+    team: QassaAtharTutorialTeam;
+    animalId: string;
+    nameAr: string;
+    correct: boolean;
+    cells: Array<{
+      column: string;
+      value: string | number;
+      labelAr: string;
+      verdict: QassaAtharTutorialVerdict;
+    }>;
+  }>;
+  clues: Array<{
+    column: string;
+    kind: "confirmed" | "excluded" | "above" | "below";
+    value: string | number;
+    labelAr: string;
+    animalId?: string;
+    animalNameAr?: string;
+  }>;
+  outcome: {
+    winnerTeam: QassaAtharTutorialTeam;
+    guessNumber: number;
+    points: number;
+    matchPointDelta: number;
+    reason: "qassa-athar.found";
+  };
+}
+
 export type TutorialScenario =
   | RyoTutorialScenario
   | ClosestTutorialScenario
@@ -441,7 +498,8 @@ export type TutorialScenario =
   | FirstNoteTutorialScenario
   | LaTahriqhaTutorialScenario
   | OddPieceTutorialScenario
-  | EkshifniTutorialScenario;
+  | EkshifniTutorialScenario
+  | QassaAtharTutorialScenario;
 
 export interface PublishedTutorial {
   mechanicKey: string;
@@ -465,7 +523,8 @@ export function tutorialScenarioKind(
   | "first-note"
   | "la-tahriqha"
   | "odd-piece"
-  | "ekshifni" {
+  | "ekshifni"
+  | "qassa-athar" {
   if (scenario.kind === "closest") return "closest";
   if (scenario.kind === "bomb") return "bomb";
   if (scenario.kind === "one-clue") return "one-clue";
@@ -477,6 +536,7 @@ export function tutorialScenarioKind(
   if (scenario.kind === "la-tahriqha") return "la-tahriqha";
   if (scenario.kind === "odd-piece") return "odd-piece";
   if (scenario.kind === "ekshifni") return "ekshifni";
+  if (scenario.kind === "qassa-athar") return "qassa-athar";
   return "ryo";
 }
 

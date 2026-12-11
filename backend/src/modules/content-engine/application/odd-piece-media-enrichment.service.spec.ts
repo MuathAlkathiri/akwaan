@@ -26,7 +26,10 @@ import {
   MediaLibraryService,
 } from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
-import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
+import {
+  cropDonorPart,
+  OddPieceMediaEnrichmentService,
+} from './odd-piece-media-enrichment.service';
 
 const makeSolidPng = (
   width: number,
@@ -132,7 +135,8 @@ describe('OddPieceMediaEnrichmentService', () => {
       editing?: ImageEditingProvider;
       segmentation?: ImageSegmentationProvider;
       visualCheck?:
-        | Pick<MediaVisualCheckService, 'isAvailable' | 'checkOddPieceOriginal'>
+        | (Pick<MediaVisualCheckService, 'isAvailable' | 'checkOddPieceOriginal'> &
+            Partial<Pick<MediaVisualCheckService, 'checkOddPieceEdit'>>)
         | null;
       downloader?: ImageDownloadService;
       budget?:
@@ -302,6 +306,40 @@ describe('OddPieceMediaEnrichmentService', () => {
     };
   };
 
+  it('records the second lamp of a pair as a second answer area', async () => {
+    const data = new Uint8Array(100 * 80 * 4);
+    for (let y = 0; y < 80; y++) {
+      for (let x = 0; x < 100; x++) {
+        const inside =
+          (x >= 10 && x < 30 && y >= 30 && y < 50) ||
+          (x >= 65 && x < 82 && y >= 32 && y < 48);
+        const i = (y * 100 + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = inside ? 255 : 0;
+        data[i + 3] = 255;
+      }
+    }
+    const { service } = buildHarness(
+      {},
+      { maskPng: encodePng({ width: 100, height: 80, data } as RgbaImage) },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-pair',
+      jobId: 'job-pair',
+      scopeKey: 'german-cars',
+      intent: { ...INTENT, intruderPartIdentity: 'headlights-pair' },
+    });
+
+    const hotspot = outcome.draftSetPatch['draft.mechanicPayload.hotspot'] as {
+      polygon: { x: number; y: number }[];
+      secondaryPolygon?: { x: number; y: number }[];
+    };
+    expect(hotspot.secondaryPolygon).toBeDefined();
+    const xs = (p: { x: number }[]) => p.map((point) => point.x);
+    expect(Math.max(...xs(hotspot.polygon))).toBeLessThan(0.35);
+    expect(Math.min(...xs(hotspot.secondaryPolygon!))).toBeGreaterThan(0.6);
+  });
+
   it('runs full cloud pipeline (discover -> segment -> polygon -> edit -> pixel-lock -> QA) and produces a canonical V2 payload with 0 issues', async () => {
     const { service, editing } = buildHarness();
 
@@ -345,6 +383,288 @@ describe('OddPieceMediaEnrichmentService', () => {
     };
 
     expect(validateOddPieceHotspotPayload(payload)).toEqual([]);
+  });
+
+  describe('post-edit check', () => {
+    const rejected = {
+      status: 'rejected' as const,
+      issues: ['added logo or text'],
+      reason: 'A Ford oval sits on the new grille.',
+    };
+    const clear = { status: 'clear' as const, issues: [] };
+
+    it('redoes a rejected edit once with the feedback and keeps the clean redo', async () => {
+      const checkOddPieceEdit = jest
+        .fn()
+        .mockResolvedValueOnce(rejected)
+        .mockResolvedValueOnce(clear);
+      const { service, editing } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-redo',
+        jobId: 'job-redo',
+        intent: INTENT,
+      });
+
+      expect(editing.editImage).toHaveBeenCalledTimes(2);
+      const [, redoCall] = (editing.editImage as jest.Mock).mock.calls;
+      expect(redoCall[0].instruction).toContain(
+        'A previous attempt was rejected: added logo or text',
+      );
+      expect(checkOddPieceEdit).toHaveBeenCalledTimes(2);
+      expect(checkOddPieceEdit.mock.calls[0][0].reservationKey).toBe(
+        'cand-redo:modified-image:check',
+      );
+      expect(checkOddPieceEdit.mock.calls[1][0].reservationKey).toBe(
+        'cand-redo:modified-image:check:redo',
+      );
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+      ).toBe('resolved');
+    });
+
+    it('fails the slot when the redo is rejected too', async () => {
+      const checkOddPieceEdit = jest.fn(async () => ({
+        ...rejected,
+        issues: ['added logo or text', 'damage around the part'],
+      }));
+      const { service, editing } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-rej',
+        jobId: 'job-rej',
+        intent: INTENT,
+      });
+
+      expect(editing.editImage).toHaveBeenCalledTimes(2);
+      const slot = outcome.mediaPlan.find((s) => s.slotKey === 'modified-image');
+      expect(slot?.status).toBe('failed');
+      expect(slot?.failureReason).toBe('ODD_PIECE_EDIT_REJECTED');
+      expect(slot?.failureDetail).toContain('added logo or text');
+      expect(slot?.failureDetail).toContain('Ford oval');
+    });
+
+    const withBoxes = (
+      extra: Partial<NonNullable<MediaVisualCheck['oddPieceCheck']>>,
+    ): MediaVisualCheck => ({
+      ...PASSING_CHECK,
+      oddPieceCheck: { ...PASSING_CHECK.oddPieceCheck!, ...extra },
+    });
+    // Red on the left 60 columns (original x < 50), untouched on the right.
+    const halfEditedPng = (() => {
+      const w = 120;
+      const h = 96;
+      const data = new Uint8Array(w * h * 4);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const red = x < 60;
+          data[i] = red ? 220 : 40;
+          data[i + 1] = red ? 40 : 60;
+          data[i + 2] = red ? 30 : 80;
+          data[i + 3] = 255;
+        }
+      }
+      return encodePng({ width: w, height: h, data } as RgbaImage);
+    })();
+    const twoInstances = [
+      { x: 0.3, y: 0.25, width: 0.12, height: 0.3 },
+      { x: 0.53, y: 0.25, width: 0.07, height: 0.3 },
+    ];
+
+    it('measures every instance and redoes when one was left unchanged', async () => {
+      const editImage = jest
+        .fn()
+        .mockResolvedValueOnce({
+          imageBytes: halfEditedPng,
+          mimetype: 'image/png',
+          provider: 'openrouter',
+          model: 'gemini-2.5-flash-image',
+        })
+        .mockResolvedValueOnce({
+          imageBytes: editedPng,
+          mimetype: 'image/png',
+          provider: 'openrouter',
+          model: 'gemini-2.5-flash-image',
+        });
+      const checkOddPieceEdit = jest.fn(async () => clear);
+      const { service } = buildHarness(
+        {},
+        {
+          editing: {
+            providerName: 'openrouter',
+            modelName: 'gemini-2.5-flash-image',
+            editImage,
+          },
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () =>
+              withBoxes({ partBoxes: twoInstances }),
+            ),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-inst',
+        jobId: 'job-inst',
+        intent: INTENT,
+      });
+
+      expect(editImage).toHaveBeenCalledTimes(2);
+      expect(editImage.mock.calls[1][0].instruction).toMatch(
+        /front grille was not changed \(only \d+% of it differs\)/,
+      );
+      // The pixel check settled the first edit; only the redo went to vision.
+      expect(checkOddPieceEdit).toHaveBeenCalledTimes(1);
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+      ).toBe('resolved');
+    });
+
+    it("keeps the car's own badge pixels whatever the edit drew there", async () => {
+      const { service, ingestion } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () =>
+              withBoxes({
+                badgeBoxes: [{ x: 0.42, y: 0.35, width: 0.06, height: 0.08 }],
+              }),
+            ),
+            checkOddPieceEdit: jest.fn(async () => clear),
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-badge',
+        jobId: 'job-badge',
+        intent: INTENT,
+      });
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+      ).toBe('resolved');
+
+      const ingested = (ingestion.ingestBytes as jest.Mock).mock.calls[1][0] as {
+        bytes: Buffer;
+      };
+      const { data, info } = await sharp(ingested.bytes)
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      const px = (x: number, y: number) => {
+        const i = (y * info.width + x) * info.channels;
+        return [data[i], data[i + 1], data[i + 2]];
+      };
+      const [r] = px(45, 31); // badge centre: original blue-grey
+      expect(r).toBeLessThan(80);
+      const [r2] = px(33, 45); // rest of the grille: edited red
+      expect(r2).toBeGreaterThan(150);
+    });
+
+    it('keeps a grille whose only fault is the donor logo as an easy question', async () => {
+      const checkOddPieceEdit = jest.fn(async () => rejected);
+      const { service, editing } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-logo',
+        jobId: 'job-logo',
+        intent: INTENT,
+      });
+
+      expect(editing.editImage).toHaveBeenCalledTimes(2);
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+      ).toBe('resolved');
+      expect(outcome.draftSetPatch['draft.mechanicPayload.difficulty']).toBe(
+        'easy',
+      );
+      expect(outcome.warnings).toContain('ODD_PIECE_DONOR_LOGO_VISIBLE');
+    });
+
+    it('never keeps a logo-only fault on parts other than the grille', async () => {
+      const checkOddPieceEdit = jest.fn(async () => rejected);
+      const { service } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-logo-lamp',
+        jobId: 'job-logo-lamp',
+        intent: {
+          ...INTENT,
+          intruderPartIdentity: 'headlights-pair',
+          segmentationPrompt: 'headlights',
+        },
+      });
+
+      const slot = outcome.mediaPlan.find((s) => s.slotKey === 'modified-image');
+      expect(slot?.failureReason).toBe('ODD_PIECE_EDIT_REJECTED');
+    });
+
+    it('keeps the first edit when the check could not run', async () => {
+      const checkOddPieceEdit = jest.fn(async () => ({
+        status: 'unchecked' as const,
+        issues: [],
+      }));
+      const { service, editing } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-unc',
+        jobId: 'job-unc',
+        intent: INTENT,
+      });
+
+      expect(editing.editImage).toHaveBeenCalledTimes(1);
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+      ).toBe('resolved');
+    });
   });
 
   it('fails closed without calling providers when media enrichment flag is off', async () => {
@@ -1223,8 +1543,8 @@ describe('OddPieceMediaEnrichmentService', () => {
       ).mock.calls[1][0] as { bytes: Buffer };
       expect(ingestedFallback.bytes.length).toBeLessThanOrEqual(betweenCap);
 
-      // Case 2: Cap sits below Q85 -> fails IMAGE_TOO_LARGE with byte size in failureDetail
-      const tooSmallCap = Math.floor(q85Ref.length / 2);
+      // Case 2: Cap sits below even the quality-75 fallback -> fails IMAGE_TOO_LARGE
+      const tooSmallCap = 1_000;
       const tooBigHarness = buildHarness(
         {},
         {
@@ -1387,12 +1707,23 @@ describe('OddPieceMediaEnrichmentService', () => {
         jobId: 'job-fail-1',
         intent: { ...INTENT, intruderSearchQuery: undefined },
       });
+      // A timeout is retried once under its own reservation; both charged.
       expect(segFailHarness.budget!.settle).toHaveBeenCalledWith({
         reservationId: 'job-fail-1:cand-seg-timeout:odd-piece:segmentation',
         timedOut: true,
       });
+      expect(segFailHarness.budget!.settle).toHaveBeenCalledWith({
+        reservationId:
+          'job-fail-1:cand-seg-timeout:odd-piece:segmentation:retry',
+        timedOut: true,
+      });
+      expect(segFailHarness.segmentation.segmentPart).toHaveBeenCalledTimes(2);
       expect(segFailHarness.editing.editImage).not.toHaveBeenCalled();
-      expect(segFailOut.estimatedCostMicros).toBe(20_000);
+      expect(segFailOut.estimatedCostMicros).toBe(40_000);
+      expect(
+        segFailOut.mediaPlan.find((s) => s.slotKey === 'modified-image')
+          ?.failureReason,
+      ).toBe('SEGMENTATION_TIMEOUT');
 
       // 2. Standard fal edit failure -> segmentation reported, edit charged (timedOut: true)
       const editFailHarness = buildHarness(
@@ -1452,6 +1783,157 @@ describe('OddPieceMediaEnrichmentService', () => {
     });
   });
 
+  it('retries a provider 5xx on the edit once and succeeds on the second try', async () => {
+    let calls = 0;
+    const harness = buildHarness();
+    const realEdit = harness.editing.editImage as jest.Mock;
+    const succeed = realEdit.getMockImplementation()!;
+    realEdit.mockImplementation(async (arg: unknown) => {
+      calls += 1;
+      if (calls === 1) {
+        throw new MediaProviderError(
+          'IMAGE_EDIT_HTTP_ERROR',
+          'Image editing provider responded 503: busy',
+        );
+      }
+      return succeed(arg);
+    });
+
+    const out = await harness.service.enrichCandidate({
+      candidateId: 'cand-edit-retry',
+      jobId: 'job-retry',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+
+    expect(realEdit).toHaveBeenCalledTimes(2);
+    expect(harness.budget!.settle).toHaveBeenCalledWith({
+      reservationId: 'job-retry:cand-edit-retry:odd-piece:edit:retry',
+      imageCount: 1,
+    });
+    expect(
+      out.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+    ).toBe('resolved');
+  });
+
+  it('clips a whole-front mask to the part box and edits a supported-shape crop', async () => {
+    // The edit sees a zoomed, supported-ratio window around the part box.
+    const widePng = makeSolidPng(100, 60, [40, 60, 80, 255]);
+    const wholeFrontMask = makeRectMaskPng(100, 60, 5, 5, 95, 55);
+    const editCalls: Array<{ originalImageBytes: Buffer; maskPngBytes: Buffer }> = [];
+    const harness = buildHarness(
+      {},
+      {
+        downloader: {
+          fetchImage: jest.fn(async (url: string) => ({
+            bytes: widePng,
+            image: {
+              mimetype: 'image/png' as const,
+              extension: '.png' as const,
+              width: 100,
+              height: 60,
+            },
+            requestedUrl: url,
+            finalUrl: url,
+            redirects: [],
+            contentType: 'image/png',
+          })),
+        } as unknown as ImageDownloadService,
+        segmentation: {
+          providerName: 'fal',
+          modelName: 'grounded-sam-2',
+          segmentPart: jest.fn(async () => ({
+            maskPngBytes: wholeFrontMask,
+            width: 100,
+            height: 60,
+            confidence: 0.9,
+            provider: 'fal',
+            model: 'grounded-sam-2',
+          })),
+        },
+        editing: {
+          providerName: 'openrouter',
+          modelName: 'gemini-2.5-flash-image',
+          editImage: jest.fn(async (arg) => {
+            editCalls.push(arg);
+            // The model returns a larger frame of the same 16:9 shape.
+            return {
+              imageBytes: makeSolidPng(160, 90, [220, 40, 30, 255]),
+              mimetype: 'image/png',
+              provider: 'openrouter',
+              model: 'gemini-2.5-flash-image',
+            };
+          }),
+        },
+        visualCheck: {
+          isAvailable: jest.fn(() => true),
+          checkOddPieceOriginal: jest.fn(async () => ({
+            ...PASSING_CHECK,
+            oddPieceCheck: {
+              ...PASSING_CHECK.oddPieceCheck!,
+              partFrameShare: 0.05,
+              partBoxes: [{ x: 0.6, y: 0.3, width: 0.2, height: 0.2 }],
+            },
+          })),
+        },
+      },
+    );
+
+    const out = await harness.service.enrichCandidate({
+      candidateId: 'cand-crop',
+      jobId: 'job-crop',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+
+    const slot = out.mediaPlan.find((s) => s.slotKey === 'modified-image');
+    expect(slot?.failureDetail ?? null).toBeNull();
+    expect(slot?.status).toBe('resolved');
+    expect(slot?.asset?.width).toBe(100);
+    expect(slot?.asset?.height).toBe(60);
+
+    const sent = await sharp(editCalls[0].originalImageBytes).metadata();
+    expect(sent.width!).toBeLessThan(100);
+    expect(sent.height!).toBeLessThan(60);
+    const ratio = sent.width! / sent.height!;
+    expect([4 / 3, 3 / 2, 16 / 9].some((r) => Math.abs(ratio - r) < 0.03)).toBe(true);
+    const sentMask = await sharp(editCalls[0].maskPngBytes).metadata();
+    expect(sentMask.width).toBe(sent.width);
+    expect(sentMask.height).toBe(sent.height);
+
+    // Only the box area (plus margin) changed; the rest of the front did not.
+    const ingested = (harness.ingestion.ingestBytes as jest.Mock).mock
+      .calls[1][0] as { bytes: Buffer };
+    const { data, info } = await sharp(ingested.bytes)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const red = (x: number, y: number) => data[(y * info.width + x) * info.channels];
+    expect(red(70, 24)).toBeGreaterThan(150); // inside the box
+    expect(red(20, 30)).toBeLessThan(80); // inside the old mask, outside the box
+  });
+
+  it('does not retry a 4xx edit rejection', async () => {
+    const harness = buildHarness(
+      {},
+      {
+        editing: {
+          providerName: 'openrouter',
+          modelName: 'gemini-2.5-flash-image',
+          editImage: jest.fn(async () => {
+            throw new MediaProviderError(
+              'IMAGE_EDIT_HTTP_ERROR',
+              'Image editing provider responded 422: bad input',
+            );
+          }),
+        },
+      },
+    );
+    await harness.service.enrichCandidate({
+      candidateId: 'cand-edit-422',
+      jobId: 'job-422',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+    expect(harness.editing.editImage).toHaveBeenCalledTimes(1);
+  });
+
   describe('vehicle-photo library first', () => {
     const makeLibraryEntry = (
       id: string,
@@ -1491,7 +1973,9 @@ describe('OddPieceMediaEnrichmentService', () => {
     it('uses a matching library photo before Commons, reads bytes from storage directly, and records library provenance', async () => {
       const libEntry = makeLibraryEntry('lib1');
       const library = {
-        findVehiclePhotos: jest.fn(async () => [libEntry]),
+        findVehiclePhotos: jest.fn(async (q: { targetVehicleIdentity: string }) =>
+          q.targetVehicleIdentity === INTENT.targetVehicleIdentity ? [libEntry] : [],
+        ),
       };
       const readStoredBytes = jest.fn(async () => ({
         bytes: originalPng,
@@ -1601,7 +2085,9 @@ describe('OddPieceMediaEnrichmentService', () => {
       const libA = makeLibraryEntry('liba');
       const libB = makeLibraryEntry('libb');
       const library = {
-        findVehiclePhotos: jest.fn(async () => [libA, libB]),
+        findVehiclePhotos: jest.fn(async (q: { targetVehicleIdentity: string }) =>
+          q.targetVehicleIdentity === INTENT.targetVehicleIdentity ? [libA, libB] : [],
+        ),
       };
       const checkOddPieceOriginal = jest
         .fn()
@@ -1676,6 +2162,178 @@ describe('OddPieceMediaEnrichmentService', () => {
         status: 'failed',
         failureReason: 'ODD_PIECE_NO_MATCHING_PHOTO',
       });
+    });
+  });
+
+  describe('donor part reference', () => {
+    const makeStripedPng = (width: number, height: number): Buffer => {
+      const data = new Uint8Array(width * height * 4);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const v = x % 4 < 2 ? 20 : 235;
+          const idx = (y * width + x) * 4;
+          data[idx] = v;
+          data[idx + 1] = v;
+          data[idx + 2] = v;
+          data[idx + 3] = 255;
+        }
+      }
+      return encodePng({ width, height, data } as RgbaImage);
+    };
+    const donorPng = makeStripedPng(200, 160);
+    const PART_BOX = { x: 0.25, y: 0.25, width: 0.5, height: 0.5 };
+    const BADGE_BOX = { x: 0.45, y: 0.45, width: 0.1, height: 0.1 };
+    const donorEntry = (): MediaLibraryEntryView => ({
+      id: 'donor1',
+      name: 'vehicle-photo:donor1000000000000',
+      nameAr: null,
+      aliases: [],
+      kind: 'vehicle-photo',
+      asset: {
+        url: '/uploads/world-content/content-items/engine-donor1.png',
+        mimetype: 'image/png',
+        width: 200,
+        height: 160,
+        sha256: 'd'.repeat(64),
+      },
+      vehicle: {
+        make: 'Mercedes-AMG',
+        model: 'C63',
+        generation: 'W205',
+        yearFrom: 2019,
+        yearTo: 2021,
+        identityKey: INTENT.intruderVehicleIdentity,
+        view: 'exterior-front',
+        visibleParts: ['front-grille'],
+        tagStatus: 'tagged',
+        tagReason: 'Front of a C63.',
+        taggedBy: 'vision',
+        taggedAt: '2026-12-08T00:00:00.000Z',
+      },
+      createdByEmail: 'owner@akwaan.test',
+      createdAt: '2026-12-08T00:00:00.000Z',
+    });
+    const donorHarness = (donorCheck: MediaVisualCheck) => {
+      const library = {
+        findVehiclePhotos: jest.fn(async (q: { targetVehicleIdentity: string }) =>
+          q.targetVehicleIdentity === INTENT.intruderVehicleIdentity
+            ? [donorEntry()]
+            : [],
+        ),
+      };
+      const readStoredBytes = jest.fn(async (url: string) => ({
+        bytes: url.includes('donor1') ? donorPng : makeSolidPng(100, 80, [40, 60, 80, 255]),
+        mimetype: 'image/png',
+      }));
+      const checkOddPieceOriginal = jest.fn(
+        async (q: { reservationKey: string }) =>
+          q.reservationKey.includes(':donor-part:') ? donorCheck : PASSING_CHECK,
+      );
+      return {
+        checkOddPieceOriginal,
+        ...buildHarness(
+          {},
+          {
+            library,
+            readStoredBytes,
+            visualCheck: { isAvailable: jest.fn(() => true), checkOddPieceOriginal },
+          },
+        ),
+      };
+    };
+
+    it('sends a crop of the donor part from the library as the edit reference', async () => {
+      const { service, editing, discovery, checkOddPieceOriginal } = donorHarness({
+        ...PASSING_CHECK,
+        oddPieceCheck: {
+          ...PASSING_CHECK.oddPieceCheck!,
+          partBoxes: [PART_BOX],
+          badgeBoxes: [BADGE_BOX],
+        },
+      });
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-donor-1',
+        jobId: 'job-donor-1',
+        scopeKey: 'german-cars',
+        intent: INTENT,
+      });
+
+      expect(outcome.changed).toBe(true);
+      expect(checkOddPieceOriginal).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationKey: 'cand-donor-1:donor-part:lib:donor1',
+          targetVehicleIdentity: INTENT.intruderVehicleIdentity,
+        }),
+      );
+      const [editCall] = (editing.editImage as jest.Mock).mock.calls[0] as [
+        { referenceImageBytes: Buffer; referenceMimetype: string },
+      ];
+      expect(editCall.referenceMimetype).toBe('image/png');
+      const meta = await sharp(editCall.referenceImageBytes).metadata();
+      // 50% of the donor photo plus an 8% margin on each side.
+      expect(meta.width).toBe(116);
+      expect(meta.height).toBe(94);
+      // The library crop replaces the web reference search.
+      expect(discovery.discoverImages).not.toHaveBeenCalledWith(
+        expect.objectContaining({ query: INTENT.intruderSearchQuery }),
+      );
+    });
+
+    it('falls back to the web reference when no donor photo shows the part', async () => {
+      const { service, editing, discovery } = donorHarness({
+        ...PASSING_CHECK,
+        oddPieceCheck: { ...PASSING_CHECK.oddPieceCheck!, partBoxes: [] },
+      });
+
+      await service.enrichCandidate({
+        candidateId: 'cand-donor-2',
+        jobId: 'job-donor-2',
+        scopeKey: 'german-cars',
+        intent: INTENT,
+      });
+
+      expect(discovery.discoverImages).toHaveBeenCalledWith(
+        expect.objectContaining({ query: INTENT.intruderSearchQuery }),
+      );
+      const [editCall] = (editing.editImage as jest.Mock).mock.calls[0] as [
+        { referenceImageBytes: Buffer },
+      ];
+      const meta = await sharp(editCall.referenceImageBytes).metadata();
+      expect(meta.width).toBe(100);
+    });
+
+    it('blurs the donor badge inside the crop', async () => {
+      const stdDevAtBadge = async (crop: Buffer) => {
+        // The badge sits at the centre of the crop.
+        const { data } = await sharp(crop)
+          .extract({ left: 52, top: 41, width: 12, height: 10 })
+          .greyscale()
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        const values = [...data];
+        const mean = values.reduce((a, b) => a + b, 0) / values.length;
+        return Math.sqrt(
+          values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length,
+        );
+      };
+      const plain = await cropDonorPart(donorPng, [PART_BOX], []);
+      const blurred = await cropDonorPart(donorPng, [PART_BOX], [BADGE_BOX]);
+      expect(await stdDevAtBadge(plain!)).toBeGreaterThan(80);
+      expect(await stdDevAtBadge(blurred!)).toBeLessThan(20);
+    });
+
+    it('keeps only the largest instance of the part', async () => {
+      const crop = await cropDonorPart(
+        donorPng,
+        [
+          { x: 0.05, y: 0.3, width: 0.3, height: 0.3 },
+          { x: 0.6, y: 0.3, width: 0.35, height: 0.3 },
+        ],
+        [],
+      );
+      const meta = await sharp(crop!).metadata();
+      expect(meta.width).toBeLessThan(90);
     });
   });
 });

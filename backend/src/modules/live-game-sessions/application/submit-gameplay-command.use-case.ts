@@ -55,6 +55,7 @@ import { EKSHIFNI_MODE_KEY } from '../domain/ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_MODE_KEY } from '../domain/la-tahriqha-gameplay.plugin';
 import { FIRST_NOTE_MODE_KEY } from '../domain/first-note-gameplay.plugin';
 import { MOVING_XO_MODE_KEY } from '../domain/moving-xo-board';
+import { QASSA_ATHAR_MODE_KEY } from '../domain/qassa-athar-gameplay.plugin';
 
 /**
  * The authority behind `expire-team`, against the server clock and the
@@ -132,6 +133,47 @@ export function resolveGameplayCommandRepresentative(
   return findEligibleTeamParticipant(state.participants, requirement)?.id;
 }
 
+/**
+ * One line per judged Bomb answer. Carries the player's own words and the
+ * phone's measurements — never an accepted answer.
+ */
+export function bombAnswerLogEntry(
+  payload: GameplayCommandPayload,
+  eventType: string | undefined,
+  itemIndex: number,
+): Record<string, unknown> {
+  let alternatives = 0;
+  try {
+    const parsed: unknown = JSON.parse(
+      String(payload.alternativesJson ?? '[]'),
+    );
+    alternatives = Array.isArray(parsed) ? parsed.length : 0;
+  } catch {
+    alternatives = 0;
+  }
+  let client: unknown;
+  try {
+    client =
+      typeof payload.clientJson === 'string'
+        ? JSON.parse(payload.clientJson)
+        : undefined;
+  } catch {
+    client = undefined;
+  }
+  return {
+    itemIndex,
+    verdict:
+      eventType === 'bomb-answer-correct'
+        ? 'correct'
+        : eventType === 'bomb-answer-incorrect'
+          ? 'wrong'
+          : (eventType ?? 'unknown'),
+    heard: String(payload.answer ?? '').slice(0, 120),
+    alternatives,
+    ...(client && typeof client === 'object' ? { client } : {}),
+  };
+}
+
 @Injectable()
 export class SubmitGameplayCommand {
   private readonly logger = new Logger(SubmitGameplayCommand.name);
@@ -163,6 +205,9 @@ export class SubmitGameplayCommand {
      */
     provenance?: { serverOwned: true },
   ) {
+    // What a Bomb answer was heard as and how it was judged, with whatever the
+    // phone measured about it — for reading a playtest back per device.
+    let bombJudged: Record<string, unknown> | undefined;
     const result = await this.unitOfWork.execute(async (context) => {
       const session = await context.findSession(command.sessionId);
       if (!session) throw new LiveSessionNotFoundError(command.sessionId);
@@ -279,6 +324,16 @@ export class SubmitGameplayCommand {
           roundState: round.modeState,
         },
       );
+      if (
+        runtimeState.modeKey === BOMB_MODE_KEY &&
+        command.commandType === 'submit-answer'
+      ) {
+        bombJudged = bombAnswerLogEntry(
+          payload,
+          handled.eventType,
+          Number(round.modeState.itemIndex),
+        );
+      }
       if (
         runtime.modeKey === TOP5_MODE_KEY &&
         handled.roundState.phase === 'completed' &&
@@ -484,6 +539,11 @@ export class SubmitGameplayCommand {
         command,
         now,
       );
+      const qassaAtharTerminal = this.completeQassaAtharIfTerminal(
+        runtime,
+        command,
+        now,
+      );
       if (sessionChanged || activatedSession) {
         await context.saveSession(session, previousSessionRevision);
       }
@@ -502,7 +562,8 @@ export class SubmitGameplayCommand {
           firstNoteTerminal ||
           ekshifniTerminal ||
           laTahriqhaTerminal ||
-          movingXoTerminal,
+          movingXoTerminal ||
+          qassaAtharTerminal,
       };
     });
 
@@ -539,6 +600,14 @@ export class SubmitGameplayCommand {
     // No deadline wiring here. `notifyRuntimeMutated` above already converged
     // this session's timer against what was just committed — including clearing
     // it when the command was the one that resolved the deadline.
+    if (bombJudged) {
+      this.logger.log({
+        event: 'bomb_answer_judged',
+        sessionId: command.sessionId,
+        actorId: command.actor.actorId,
+        ...bombJudged,
+      });
+    }
     this.logger.log({
       event: 'gameplay_command_accepted',
       sessionId: command.sessionId,
@@ -1009,6 +1078,40 @@ export class SubmitGameplayCommand {
    * Match reads that verdict once through the canonical convergence path, and
    * the internal dish points never touch a Match score on their own.
    */
+  /**
+   * Three rounds are done, so «خمّن المخفي» is done.
+   *
+   * The round carries the challenge's own verdict; the Match reads it once
+   * through the canonical convergence path, and the internal 3/2/1 points
+   * never touch a Match score on their own.
+   */
+  private completeQassaAtharIfTerminal(
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): boolean {
+    if (runtime.modeKey !== QASSA_ATHAR_MODE_KEY) return false;
+    const state = runtime.serialize();
+    if (state.runtimeState.phase !== 'completed') return false;
+    const round = state.activeRound;
+    if (round) {
+      runtime.completeRound({
+        roundId: round.id,
+        commandId: `${command.commandId}:round-complete`,
+        actorId: command.actor.actorId,
+        reason: 'qassa-athar-three-rounds-completed',
+        result: { resultJson: state.runtimeState.resultJson },
+        now,
+      });
+    }
+    runtime.complete(
+      `${command.commandId}:runtime-complete`,
+      command.actor.actorId,
+      now,
+    );
+    return true;
+  }
+
   private completeLaTahriqhaIfTerminal(
     runtime: import('../domain/gameplay-runtime').GameplayRuntime,
     command: GameplayRuntimeCommand,

@@ -13,6 +13,10 @@ import {
   isTournamentFactFamily,
 } from './football/tournament-facts';
 import { Top5FactFamily, isTop5FactFamily } from './football/top5-facts';
+import {
+  LaTahriqhaDishFamily,
+  isLaTahriqhaDishFamily,
+} from './la-tahriqha-dishes';
 
 /**
  * Pictures the engine draws itself (roadmap: "مركّب الصور").
@@ -49,7 +53,8 @@ export type ComposedFamily =
   | CupFactFamily
   | AwardFactFamily
   | TournamentFactFamily
-  | Top5FactFamily;
+  | Top5FactFamily
+  | LaTahriqhaDishFamily;
 
 /**
  * Composed *and* draws a picture.
@@ -115,6 +120,8 @@ export const isComposedFamily = (
   isAwardFactFamily(familyKey) ||
   isTournamentFactFamily(familyKey) ||
   isTop5FactFamily(familyKey) ||
+  // لا تحرقها: one dish from a verified record; draws nothing either.
+  isLaTahriqhaDishFamily(familyKey) ||
   isComposedBombFamily(familyKey);
 
 export const COMPOSED_VISUAL_WIDTH = 1200;

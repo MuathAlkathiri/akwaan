@@ -18,6 +18,7 @@ import {
   BOMB_MIN_ITEMS,
 } from '../../world-content/domain/bomb-content.policy';
 import { ChallengeAnswerMode } from '../../world-content/domain/world-content.constants';
+import { answerSubjectKeys } from '../../world-content/domain/subject-presentation';
 import { MatchDomainError } from '../domain/match.errors';
 import {
   ChallengeLauncherRegistry,
@@ -55,6 +56,16 @@ export class BombChallengeLauncher
     },
     isPlayableItem: (item: MatchSelectableContentItem) =>
       item.answerMode === ChallengeAnswerMode.MATCH,
+    // A close-up and a full photo of one animal are two questions, but never
+    // both in one bomb (owner, animals/wild, 2026-12-11). Only items whose
+    // Scope declared a presentation are guarded; every other bomb draws as
+    // before.
+    subjectGuard: {
+      keysOf: (item: MatchSelectableContentItem) =>
+        answerSubjectKeys(item.answerPayload),
+      guards: (item: MatchSelectableContentItem) =>
+        Boolean(item.subjectPresentation),
+    },
   };
 
   constructor(

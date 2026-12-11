@@ -11,6 +11,7 @@ import {
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { ChallengePreflight } from "./challenge-preflight";
+import { MATCH_DOUBLE_VISIBLE } from "../double-visibility";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
 import type { MatchActor, UnifiedPreflight } from "../types";
@@ -265,7 +266,7 @@ function ParticipantPreflight({
         <p className="text-h3 font-black text-foreground">{challengeName}</p>
       </div>
 
-      {doubleControl && (
+      {MATCH_DOUBLE_VISIBLE && doubleControl && (
         <button
           type="button"
           disabled={changingDouble}

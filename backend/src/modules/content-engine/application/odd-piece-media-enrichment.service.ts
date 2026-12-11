@@ -49,12 +49,29 @@ import {
 } from '../domain/odd-piece-mask-geometry';
 import { oddPieceMaxMaskAreaRatio } from '../domain/odd-piece-mask-cap';
 import {
+  clipMaskToBoxes,
+  describeInstancePosition,
+  measureInstanceChanges,
+  restoreBadgesSoftly,
+  normalizedBoxToRect,
+  GRILLE_MIN_SHAPE_CHANGE_SHARE,
+  GRILLE_SHAPE_BLUR_SHARE,
+  SHAPE_CHANGED_PIXEL_DELTA,
+  unchangedInstances,
+  type InstanceChange,
+  cropBinaryMask,
+  isRetryableProviderFailure,
+  maskBounds,
+  planOddPieceEditCrop,
+} from '../domain/odd-piece-edit-frame';
+import {
   buildOddPieceHotspotImage,
   buildOddPieceV2SlotDraftPatch,
 } from '../domain/odd-piece-v2-draft.builder';
 import {
   compositeMaskedEditRgba,
   decodeMaskPng,
+  encodePng,
   resizeBinaryMaskNearest,
   RgbaImage,
 } from '../domain/pixel-lock-compositor';
@@ -95,9 +112,79 @@ const isSettled = (slot: CandidateMediaSlot | undefined): boolean =>
 
 const MAX_ODD_PIECE_DISCOVERY_CANDIDATES = 16;
 const MAX_ODD_PIECE_VISION_CHECKS = 10;
+/** Library photos of the donor car checked for a usable part crop. */
+const DONOR_PHOTOS_TRIED = 2;
+/** Context kept around the donor part, as a share of its own size. */
+const DONOR_CROP_MARGIN_SHARE = 0.08;
+
+/**
+ * Cuts the largest instance of the donor part (with a little context) out of
+ * the donor photo and blurs the donor's own badges inside it.
+ */
+export async function cropDonorPart(
+  bytes: Buffer,
+  partBoxes: readonly { x: number; y: number; width: number; height: number }[],
+  badgeBoxes: readonly { x: number; y: number; width: number; height: number }[],
+): Promise<Buffer | null> {
+  const meta = await sharp(bytes).metadata();
+  const W = meta.width ?? 0;
+  const H = meta.height ?? 0;
+  if (!W || !H || partBoxes.length === 0) return null;
+  // One instance is enough to show the design, and a tight crop keeps the
+  // rest of the donor car (and its badges) out of the edit model's view.
+  const largest = [...partBoxes].sort(
+    (a, b) => b.width * b.height - a.width * a.height,
+  )[0];
+  const x0 = largest.x;
+  const y0 = largest.y;
+  const x1 = largest.x + largest.width;
+  const y1 = largest.y + largest.height;
+  const mx = (x1 - x0) * DONOR_CROP_MARGIN_SHARE;
+  const my = (y1 - y0) * DONOR_CROP_MARGIN_SHARE;
+  const left = Math.max(0, Math.floor((x0 - mx) * W));
+  const top = Math.max(0, Math.floor((y0 - my) * H));
+  const width = Math.min(W, Math.ceil((x1 + mx) * W)) - left;
+  const height = Math.min(H, Math.ceil((y1 + my) * H)) - top;
+  if (width < 32 || height < 32) return null;
+  const rect = { left, top, width, height };
+  const blurs: sharp.OverlayOptions[] = [];
+  for (const b of badgeBoxes) {
+    const bl = Math.max(left, Math.floor((b.x - b.width * 0.15) * W));
+    const bt = Math.max(top, Math.floor((b.y - b.height * 0.15) * H));
+    const br = Math.min(left + width, Math.ceil((b.x + b.width * 1.15) * W));
+    const bb = Math.min(top + height, Math.ceil((b.y + b.height * 1.15) * H));
+    if (br - bl < 4 || bb - bt < 4) continue;
+    const patch = await sharp(bytes)
+      .extract({ left: bl, top: bt, width: br - bl, height: bb - bt })
+      .blur(Math.max(3, Math.min(br - bl, bb - bt) / 3))
+      .toBuffer();
+    blurs.push({ input: patch, left: bl - left, top: bt - top });
+  }
+  const cropped = await sharp(bytes).extract(rect).png().toBuffer();
+  const out = blurs.length
+    ? await sharp(cropped).composite(blurs).png().toBuffer()
+    : cropped;
+  // Large enough to read the design, small enough to stay cheap.
+  return sharp(out)
+    .resize({ width: 768, height: 768, fit: 'inside', withoutEnlargement: true })
+    .png()
+    .toBuffer();
+}
 // nano-banana returns standard ratios (3:2, 4:3, 16:9); only the masked part is
 // pasted back, so a few percent of stretch is invisible.
 const MAX_EDITED_ASPECT_RATIO_DELTA = 0.06;
+
+function encodeBinaryMaskPng(mask: BinaryMask2D): Buffer {
+  const data = new Uint8Array(mask.width * mask.height * 4);
+  for (let i = 0; i < mask.data.length; i += 1) {
+    const v = mask.data[i] > 0 ? 255 : 0;
+    data[i * 4] = v;
+    data[i * 4 + 1] = v;
+    data[i * 4 + 2] = v;
+    data[i * 4 + 3] = 255;
+  }
+  return encodePng({ width: mask.width, height: mask.height, data });
+}
 
 async function decodeBinaryMask(
   maskBytes: Buffer,
@@ -181,6 +268,77 @@ export class OddPieceMediaEnrichmentService {
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates?: Model<EngineCandidateDocument>,
   ) {}
+
+  /**
+   * A close-up of the real donor part, cut from the owner's photo library:
+   * the edit model then copies a design it can see instead of redrawing one
+   * from the donor's name (which mostly gave back the host's own part).
+   * The donor's badge is blurred out so it cannot be copied across.
+   */
+  private async findDonorPartReference(input: {
+    jobId: string;
+    candidateId: string;
+    intent: OddPieceMediaIntent;
+  }): Promise<{ bytes: Buffer; libraryEntryId: string } | null> {
+    const { intent } = input;
+    if (
+      !this.library ||
+      !this.visualCheck ||
+      !intent.intruderVehicleIdentity ||
+      !intent.viewType
+    ) {
+      return null;
+    }
+    const matches = await this.library
+      .findVehiclePhotos({
+        targetVehicleIdentity: intent.intruderVehicleIdentity,
+        targetVehicleLabel: intent.intruderVehicleLabel,
+        viewType: intent.viewType,
+        intruderPartIdentity: intent.intruderPartIdentity,
+      })
+      .catch(() => []);
+    for (const entry of matches.slice(0, DONOR_PHOTOS_TRIED)) {
+      const stored = await this.ingestion
+        .readStoredBytes?.(entry.asset.url)
+        .catch(() => null);
+      if (!stored?.bytes?.length) continue;
+      const verdict = await this.visualCheck.checkOddPieceOriginal({
+        jobId: input.jobId,
+        reservationKey: `${input.candidateId}:donor-part:lib:${entry.id}`,
+        imageBytes: stored.bytes,
+        imageMimetype: stored.mimetype || entry.asset.mimetype,
+        targetVehicleIdentity: intent.intruderVehicleIdentity,
+        targetVehicleLabel: intent.intruderVehicleLabel,
+        viewType: intent.viewType,
+        intruderPartIdentity: intent.intruderPartIdentity,
+        partDescription:
+          intent.segmentationPrompt?.trim() ||
+          intent.intruderPartIdentity.replace(/-/g, ' '),
+      });
+      const check = verdict.oddPieceCheck;
+      // The donor photo only has to show the right car's part; a badge or
+      // banner that would spoil a question does not matter here.
+      if (
+        !check?.showsTargetVehicle ||
+        check.generationMatches === false ||
+        !check.partVisible ||
+        !check.partBoxes?.length
+      ) {
+        continue;
+      }
+      try {
+        const crop = await cropDonorPart(
+          stored.bytes,
+          check.partBoxes,
+          check.badgeBoxes ?? [],
+        );
+        if (crop) return { bytes: crop, libraryEntryId: entry.id };
+      } catch {
+        // try the next photo
+      }
+    }
+    return null;
+  }
 
   private async usedLibraryUrlsFor(
     assetUrls: readonly string[],
@@ -925,10 +1083,21 @@ export class OddPieceMediaEnrichmentService {
       }
     };
 
-    // Optional: fetch intruder reference image bytes (best-effort, SSRF-guarded).
+    // Reference for the donor part: first a crop from the owner's library,
+    // then (best-effort, SSRF-guarded) a web photo of the donor car.
     let referenceImageBytes: Buffer | undefined;
     let referenceMimetype: string | undefined;
-    if (this.discovery && input.intent.intruderSearchQuery?.trim()) {
+    const donorPart = await this.findDonorPartReference(input).catch(() => null);
+    this.logger.log({
+      event: 'odd_piece_donor_part',
+      candidateId: input.candidateId,
+      found: Boolean(donorPart),
+      libraryEntryId: donorPart?.libraryEntryId,
+    });
+    if (donorPart) {
+      referenceImageBytes = donorPart.bytes;
+      referenceMimetype = 'image/png';
+    } else if (this.discovery && input.intent.intruderSearchQuery?.trim()) {
       try {
         const refs = await this.discovery.discoverImages({
           query: input.intent.intruderSearchQuery,
@@ -949,67 +1118,102 @@ export class OddPieceMediaEnrichmentService {
       }
     }
 
-    // 2a. Part Segmentation
-    const segReservationId = `${input.jobId}:${input.candidateId}:odd-piece:segmentation`;
-    if (
-      !(await reservePaidCall({
-        reservationId: segReservationId,
-        stage: 'media_segmentation',
-        provider: this.segmentation.providerName,
-        model: this.segmentation.modelName,
-      }))
-    ) {
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
+    const bail = () => ({
+      changed,
+      mediaPlan: currentPlan,
+      draftSetPatch,
+      estimatedCostMicros,
+      warnings,
+    });
 
-    let segResult: Awaited<
-      ReturnType<ImageSegmentationProvider['segmentPart']>
-    >;
-    try {
-      segResult = await this.segmentation.segmentPart({
-        imageBytes: originalBytes,
-        imageMimetype: originalMimetype,
-        partPrompt: input.intent.segmentationPrompt,
-      });
-    } catch (err) {
-      const rejected =
-        (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
-        true;
-      if (!rejected) {
-        estimatedCostMicros += segCostMicros;
+    /**
+     * One paid provider call with its own budget reservation; a timeout,
+     * dropped connection, rate limit or 5xx gets one more attempt under a
+     * separate reservation.
+     */
+    const budget = this.budget!;
+    const segmentation = this.segmentation!;
+    const editing = this.editing!;
+    let editReservationId = '';
+    const runPaidCall = async <T>(params: {
+      reservationId: string;
+      stage: 'media_segmentation' | 'media_edit';
+      provider: string;
+      model: string;
+      costMicros: number;
+      fallbackCode: string;
+      call: () => Promise<T>;
+    }): Promise<T | null> => {
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const reservationId =
+          attempt === 0 ? params.reservationId : `${params.reservationId}:retry`;
+        if (
+          !(await reservePaidCall({
+            reservationId,
+            stage: params.stage,
+            provider: params.provider,
+            model: params.model,
+          }))
+        ) {
+          return null;
+        }
+        try {
+          const result = await params.call();
+          estimatedCostMicros += params.costMicros;
+          if (params.stage === 'media_edit') editReservationId = reservationId;
+          await budget
+            .settle({ reservationId, imageCount: 1 })
+            .catch(() => undefined);
+          return result;
+        } catch (err) {
+          const rejected =
+            (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+            true;
+          if (!rejected) {
+            estimatedCostMicros += params.costMicros;
+          }
+          await budget
+            .settle({
+              reservationId,
+              ...(rejected ? { providerRejected: true } : { timedOut: true }),
+            })
+            .catch(() => undefined);
+          const code =
+            err instanceof MediaProviderError ? err.code : params.fallbackCode;
+          const message = err instanceof Error ? err.message : String(err);
+          if (attempt === 0 && isRetryableProviderFailure(code, message)) {
+            this.logger.warn({
+              event: 'engine_odd_piece_provider_retry',
+              jobId: input.jobId,
+              candidateId: input.candidateId,
+              stage: params.stage,
+              code,
+            });
+            continue;
+          }
+          failSlot(modifiedReq, code, message);
+          return null;
+        }
       }
-      await this.budget
-        .settle({
-          reservationId: segReservationId,
-          ...(rejected ? { providerRejected: true } : { timedOut: true }),
-        })
-        .catch(() => undefined);
-      failSlot(
-        modifiedReq,
-        err instanceof MediaProviderError ? err.code : 'SEGMENTATION_FAILED',
-        err instanceof Error ? err.message : String(err),
-      );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-    estimatedCostMicros += segCostMicros;
-    await this.budget
-      .settle({
-        reservationId: segReservationId,
-        imageCount: 1,
-      })
-      .catch(() => undefined);
+      return null;
+    };
+
+    // 2a. Part Segmentation
+    const segResult = await runPaidCall({
+      reservationId: `${input.jobId}:${input.candidateId}:odd-piece:segmentation`,
+      stage: 'media_segmentation',
+      provider: this.segmentation.providerName,
+      model: this.segmentation.modelName,
+      costMicros: segCostMicros,
+      fallbackCode: 'SEGMENTATION_FAILED',
+      call: () =>
+        segmentation.segmentPart({
+          imageBytes: originalBytes,
+          imageMimetype: originalMimetype,
+          partPrompt: input.intent.segmentationPrompt,
+        }),
+    });
+    if (!segResult) return bail();
 
     // 2b. Decode Mask + Resize to original size + Extract Normalized Hotspot Polygon BEFORE paying for edit
     let binaryMask: BinaryMask2D;
@@ -1036,6 +1240,12 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
+    const clip = clipMaskToBoxes(
+      binaryMask,
+      originalSlot?.visualCheck?.oddPieceCheck?.partBoxes ?? [],
+    );
+    binaryMask = clip.mask;
+
     const maxAreaRatio = oddPieceMaxMaskAreaRatio({
       partIdentity: input.intent.intruderPartIdentity,
       partFrameShare: originalSlot?.visualCheck?.oddPieceCheck?.partFrameShare,
@@ -1060,250 +1270,392 @@ export class OddPieceMediaEnrichmentService {
       part: input.intent.intruderPartIdentity,
       areaRatio: Number(polygonResult.areaRatio.toFixed(4)),
       maxAreaRatio: Number(maxAreaRatio.toFixed(4)),
+      maskSource: clip.source,
     });
 
-    // 2c. Cloud Localized Image Edit
-    const editReservationId = `${input.jobId}:${input.candidateId}:odd-piece:edit`;
-    if (
-      !(await reservePaidCall({
-        reservationId: editReservationId,
-        stage: 'media_edit',
-        provider: this.editing.providerName,
-        model: this.editing.modelName,
-      }))
-    ) {
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-
-    let editResult: Awaited<ReturnType<ImageEditingProvider['editImage']>>;
-    try {
-      editResult = await this.editing.editImage({
-        originalImageBytes: originalBytes,
-        originalMimetype,
-        maskPngBytes: segResult.maskPngBytes,
-        referenceImageBytes,
-        referenceMimetype,
-        instruction: input.intent.editInstruction,
-        editedRegion: input.intent.intruderPartIdentity,
-      });
-    } catch (err) {
-      const rejected =
-        (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
-        true;
-      if (!rejected) {
-        estimatedCostMicros += editCostMicros;
+    // 2c. Cloud Localized Image Edit. The edit model only returns fixed
+    // frame shapes, so it sees a crop of the photo with a supported shape
+    // that holds the whole mask; the edited crop is pasted back below.
+    const editCrop = planOddPieceEditCrop({
+      width: originalWidth,
+      height: originalHeight,
+      maskBounds: maskBounds(binaryMask),
+    });
+    let editInputBytes = originalBytes;
+    let editInputMimetype = originalMimetype;
+    let editMaskBytes = encodeBinaryMaskPng(binaryMask);
+    if (editCrop) {
+      try {
+        editInputBytes = await sharp(originalBytes)
+          .extract(editCrop)
+          .png()
+          .toBuffer();
+        editInputMimetype = 'image/png';
+        editMaskBytes = encodeBinaryMaskPng(cropBinaryMask(binaryMask, editCrop));
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED', 'Edit crop failed');
+        return bail();
       }
-      await this.budget
-        .settle({
-          reservationId: editReservationId,
-          ...(rejected ? { providerRejected: true } : { timedOut: true }),
-        })
-        .catch(() => undefined);
-      failSlot(
-        modifiedReq,
-        err instanceof MediaProviderError ? err.code : 'IMAGE_EDIT_FAILED',
-        err instanceof Error ? err.message : String(err),
-      );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-    estimatedCostMicros += editCostMicros;
-    await this.budget
-      .settle({
-        reservationId: editReservationId,
-        imageCount: 1,
-      })
-      .catch(() => undefined);
-
-    // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (always via sharp RGBA)
-    let origRgba: RgbaImage;
-    let editedWidth: number;
-    let editedHeight: number;
-    try {
-      const origDecoded = await sharp(originalBytes)
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      origRgba = {
-        width: origDecoded.info.width,
-        height: origDecoded.info.height,
-        data: new Uint8Array(
-          origDecoded.data.buffer,
-          origDecoded.data.byteOffset,
-          origDecoded.data.byteLength,
-        ),
-      };
-
-      const editedMeta = await sharp(editResult.imageBytes).metadata();
-      if (
-        !editedMeta.width ||
-        !editedMeta.height ||
-        editedMeta.width <= 0 ||
-        editedMeta.height <= 0
-      ) {
-        throw new Error('Edited image dimensions missing');
-      }
-      editedWidth = editedMeta.width;
-      editedHeight = editedMeta.height;
-    } catch {
-      failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
     }
 
-    const origAspect = origRgba.width / origRgba.height;
-    const editedAspect = editedWidth / editedHeight;
-    const aspectDelta = Math.abs(editedAspect - origAspect) / origAspect;
-    if (aspectDelta > MAX_EDITED_ASPECT_RATIO_DELTA) {
-      failSlot(
-        modifiedReq,
-        'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH',
-        `Edited image ${editedWidth}x${editedHeight} aspect ratio differs from original ${origRgba.width}x${origRgba.height} by ${(aspectDelta * 100).toFixed(1)}% (max 6%)`,
-      );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-
-    let editedRgba: RgbaImage;
-    try {
-      let editedPipeline = sharp(editResult.imageBytes);
-      if (editedWidth !== origRgba.width || editedHeight !== origRgba.height) {
-        editedPipeline = editedPipeline.resize(
-          origRgba.width,
-          origRgba.height,
-          { fit: 'fill' },
+    const polygon = polygonResult;
+    const isGrille = input.intent.intruderPartIdentity === 'front-grille';
+    /** Grille boxes whose overall shape, fine detail blurred away, kept. */
+    const grilleShapeUnchanged = async (
+      original: RgbaImage,
+      edited: RgbaImage,
+      boxes: readonly { x: number; y: number; width: number; height: number }[],
+    ): Promise<InstanceChange[]> => {
+      const out: InstanceChange[] = [];
+      for (const box of boxes) {
+        const rect = normalizedBoxToRect(box, original.width, original.height);
+        if (!rect) continue;
+        const sigma = Math.max(
+          0.3,
+          GRILLE_SHAPE_BLUR_SHARE * Math.min(rect.width, rect.height),
         );
+        const blurred = (img: RgbaImage) =>
+          sharp(Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), {
+            raw: { width: img.width, height: img.height, channels: 4 },
+          })
+            .extract(rect)
+            .removeAlpha()
+            .blur(sigma)
+            .raw()
+            .toBuffer();
+        try {
+          const [a, b] = await Promise.all([blurred(original), blurred(edited)]);
+          let changed = 0;
+          const pixels = a.length / 3;
+          for (let i = 0; i < a.length; i += 3) {
+            const d =
+              (Math.abs(a[i] - b[i]) +
+                Math.abs(a[i + 1] - b[i + 1]) +
+                Math.abs(a[i + 2] - b[i + 2])) /
+              3;
+            if (d > SHAPE_CHANGED_PIXEL_DELTA) changed += 1;
+          }
+          const changedShare = pixels ? changed / pixels : 0;
+          if (changedShare < GRILLE_MIN_SHAPE_CHANGE_SHARE) {
+            out.push({ box, pixels, changedShare });
+          }
+        } catch {
+          // A measuring failure never blocks; the vision check still runs.
+        }
       }
-      const editedDecoded = await editedPipeline
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      editedRgba = {
-        width: editedDecoded.info.width,
-        height: editedDecoded.info.height,
-        data: new Uint8Array(
-          editedDecoded.data.buffer,
-          editedDecoded.data.byteOffset,
-          editedDecoded.data.byteLength,
-        ),
-      };
-    } catch {
-      failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-
-    const alignedMask =
-      binaryMask.width === origRgba.width &&
-      binaryMask.height === origRgba.height
-        ? binaryMask
-        : resizeBinaryMaskNearest(binaryMask, origRgba.width, origRgba.height);
-
-    const composited = compositeMaskedEditRgba(
-      origRgba,
-      editedRgba,
-      alignedMask,
-      { featherRadiusPx: 3 },
-    );
-
-    const qa = validateOddPiecePostEdit({
-      original: origRgba,
-      edited: composited,
-      mask: alignedMask,
-      polygon: polygonResult.polygon,
-      tolerance: polygonResult.defaultTolerance,
-      featherRadiusPx: 3,
-    });
-    if (!qa.passed) {
-      failSlot(
-        modifiedReq,
-        qa.issues[0]?.code ?? 'POST_EDIT_QA_FAILED',
-        qa.issues[0]?.message,
-      );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-
-    const rawBuffer = Buffer.from(
-      composited.data.buffer,
-      composited.data.byteOffset,
-      composited.data.byteLength,
-    );
-    const rawInput = {
-      raw: {
-        width: composited.width,
-        height: composited.height,
-        channels: 4 as const,
-      },
+      return out;
     };
-    let finalModifiedBytes: Buffer;
-    try {
-      finalModifiedBytes = await sharp(rawBuffer, rawInput)
-        .flatten()
-        .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: '4:4:4' })
-        .toBuffer();
-      if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+    const partBoxes = originalSlot?.visualCheck?.oddPieceCheck?.partBoxes ?? [];
+    const badgeBoxes =
+      originalSlot?.visualCheck?.oddPieceCheck?.badgeBoxes ?? [];
+    const produceModified = async (
+      attempt: number,
+      feedback?: string,
+    ): Promise<{
+      bytes: Buffer;
+      editResult: Awaited<ReturnType<ImageEditingProvider['editImage']>>;
+      unchanged: InstanceChange[];
+    } | null> => {
+      const editResult = await runPaidCall({
+        reservationId: `${input.jobId}:${input.candidateId}:odd-piece:edit${attempt === 0 ? '' : ':redo'}`,
+        stage: 'media_edit',
+        provider: editing.providerName,
+        model: editing.modelName,
+        costMicros: editCostMicros,
+        fallbackCode: 'IMAGE_EDIT_FAILED',
+        call: () =>
+          editing.editImage({
+            originalImageBytes: editInputBytes,
+            originalMimetype: editInputMimetype,
+            maskPngBytes: editMaskBytes,
+            referenceImageBytes,
+            referenceMimetype,
+            instruction: feedback
+              ? `${input.intent.editInstruction}\nA previous attempt was rejected: ${feedback}. Fix exactly that.`
+              : input.intent.editInstruction,
+            editedRegion: input.intent.intruderPartIdentity,
+          }),
+      });
+      if (!editResult) return null;
+
+      // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (always via sharp RGBA)
+      let origRgba: RgbaImage;
+      let editedWidth: number;
+      let editedHeight: number;
+      try {
+        const origDecoded = await sharp(originalBytes)
+          .ensureAlpha()
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        origRgba = {
+          width: origDecoded.info.width,
+          height: origDecoded.info.height,
+          data: new Uint8Array(
+            origDecoded.data.buffer,
+            origDecoded.data.byteOffset,
+            origDecoded.data.byteLength,
+          ),
+        };
+
+        const editedMeta = await sharp(editResult.imageBytes).metadata();
+        if (
+          !editedMeta.width ||
+          !editedMeta.height ||
+          editedMeta.width <= 0 ||
+          editedMeta.height <= 0
+        ) {
+          throw new Error('Edited image dimensions missing');
+        }
+        editedWidth = editedMeta.width;
+        editedHeight = editedMeta.height;
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
+        return null;
+      }
+
+      // The frame the edit model was given: the crop, or the whole photo.
+      const frame = editCrop ?? {
+        left: 0,
+        top: 0,
+        width: origRgba.width,
+        height: origRgba.height,
+      };
+      const frameAspect = frame.width / frame.height;
+      const editedAspect = editedWidth / editedHeight;
+      const aspectDelta = Math.abs(editedAspect - frameAspect) / frameAspect;
+      if (aspectDelta > MAX_EDITED_ASPECT_RATIO_DELTA) {
+        failSlot(
+          modifiedReq,
+          'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH',
+          `Edited image ${editedWidth}x${editedHeight} aspect ratio differs from ${editCrop ? 'edit crop' : 'original'} ${frame.width}x${frame.height} by ${(aspectDelta * 100).toFixed(1)}% (max 6%)`,
+        );
+        return null;
+      }
+
+      let editedRgba: RgbaImage;
+      try {
+        let editedPipeline = sharp(editResult.imageBytes);
+        if (editedWidth !== frame.width || editedHeight !== frame.height) {
+          editedPipeline = editedPipeline.resize(frame.width, frame.height, {
+            fit: 'fill',
+          });
+        }
+        const editedFrame = await editedPipeline
+          .ensureAlpha()
+          .raw()
+          .toBuffer();
+        const fullBytes = editCrop
+          ? await sharp(originalBytes)
+              .ensureAlpha()
+              .composite([
+                {
+                  input: editedFrame,
+                  raw: { width: frame.width, height: frame.height, channels: 4 },
+                  left: frame.left,
+                  top: frame.top,
+                },
+              ])
+              .raw()
+              .toBuffer({ resolveWithObject: true })
+          : { data: editedFrame, info: { width: frame.width, height: frame.height } };
+        editedRgba = {
+          width: fullBytes.info.width,
+          height: fullBytes.info.height,
+          data: new Uint8Array(
+            fullBytes.data.buffer,
+            fullBytes.data.byteOffset,
+            fullBytes.data.byteLength,
+          ),
+        };
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
+        return null;
+      }
+
+      const alignedMask =
+        binaryMask.width === origRgba.width &&
+        binaryMask.height === origRgba.height
+          ? binaryMask
+          : resizeBinaryMaskNearest(binaryMask, origRgba.width, origRgba.height);
+
+      // The car's own badge comes back over the edit with soft edges: no
+      // donor logo where the badge sits, and no hard patch around it.
+      const compositeMask = alignedMask;
+      const composited = restoreBadgesSoftly(
+        origRgba,
+        compositeMaskedEditRgba(origRgba, editedRgba, compositeMask, {
+          featherRadiusPx: 3,
+        }),
+        badgeBoxes,
+      );
+
+      const qa = validateOddPiecePostEdit({
+        original: origRgba,
+        edited: composited,
+        mask: compositeMask,
+        polygon: polygon.polygon,
+        tolerance: polygon.defaultTolerance,
+        featherRadiusPx: 3,
+      });
+      if (!qa.passed) {
+        failSlot(
+          modifiedReq,
+          qa.issues[0]?.code ?? 'POST_EDIT_QA_FAILED',
+          qa.issues[0]?.message,
+        );
+        return null;
+      }
+
+      const rawBuffer = Buffer.from(
+        composited.data.buffer,
+        composited.data.byteOffset,
+        composited.data.byteLength,
+      );
+      const rawInput = {
+        raw: {
+          width: composited.width,
+          height: composited.height,
+          channels: 4 as const,
+        },
+      };
+      let finalModifiedBytes: Buffer;
+      try {
         finalModifiedBytes = await sharp(rawBuffer, rawInput)
           .flatten()
-          .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
+          .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: '4:4:4' })
           .toBuffer();
+        if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+          finalModifiedBytes = await sharp(rawBuffer, rawInput)
+            .flatten()
+            .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
+            .toBuffer();
+        }
+        if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+          finalModifiedBytes = await sharp(rawBuffer, rawInput)
+            .flatten()
+            .jpeg({ quality: 75, mozjpeg: true })
+            .toBuffer();
+        }
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_ENCODE_FAILED');
+        return null;
       }
-    } catch {
-      failSlot(modifiedReq, 'PIXEL_LOCK_ENCODE_FAILED');
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
 
-    if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
-      failSlot(
-        modifiedReq,
-        'IMAGE_TOO_LARGE',
-        `Modified JPEG is ${finalModifiedBytes.length} bytes after quality 85 fallback (max ${this.maxModifiedImageBytes})`,
+      if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+        failSlot(
+          modifiedReq,
+          'IMAGE_TOO_LARGE',
+          `Modified JPEG is ${finalModifiedBytes.length} bytes after quality 85 fallback (max ${this.maxModifiedImageBytes})`,
+        );
+        return null;
+      }
+
+      const unchanged = unchangedInstances(
+        measureInstanceChanges({
+          original: origRgba,
+          edited: composited,
+          mask: compositeMask,
+          boxes: partBoxes,
+        }),
       );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
+      if (unchanged.length === 0 && isGrille) {
+        unchanged.push(
+          ...(await grilleShapeUnchanged(origRgba, composited, partBoxes)),
+        );
+      }
+      return { bytes: finalModifiedBytes, editResult, unchanged };
+    };
+
+    // Close-up of the part, for the before/after check.
+    const partBounds = maskBounds(binaryMask);
+    const zoom = partBounds
+      ? (() => {
+          const padX = Math.max(partBounds.width, 64);
+          const padY = Math.max(partBounds.height, 64);
+          const left = Math.max(0, partBounds.left - padX);
+          const top = Math.max(0, partBounds.top - padY);
+          return {
+            left,
+            top,
+            width: Math.min(originalWidth, partBounds.left + partBounds.width + padX) - left,
+            height: Math.min(originalHeight, partBounds.top + partBounds.height + padY) - top,
+          };
+        })()
+      : null;
+    const closeUp = async (bytes: Buffer) =>
+      (zoom ? sharp(bytes).extract(zoom) : sharp(bytes))
+        .resize({ width: 1024, height: 1024, fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 90 })
+        .toBuffer();
+    const originalCloseUp = await closeUp(originalBytes).catch(() => null);
+
+    const partName = input.intent.intruderPartIdentity.replace(/-/g, ' ');
+    let donorLogoFallback = false;
+    let produced = await produceModified(0);
+    if (!produced) return bail();
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const suffix = attempt === 0 ? '' : ':redo';
+      let issues: string[] = [];
+      let reason: string | undefined;
+      let checkedBy: 'pixels' | 'vision' | 'none' = 'none';
+      if (produced.unchanged.length > 0) {
+        // Measured, not guessed: an instance of the part barely changed.
+        checkedBy = 'pixels';
+        issues = produced.unchanged.map(
+          (c) =>
+            `the ${describeInstancePosition(c.box)} ${partName} was not changed (only ${Math.round(c.changedShare * 100)}% of it differs) — redraw it clearly in the new design`,
+        );
+      } else if (originalCloseUp && this.visualCheck?.checkOddPieceEdit) {
+        const editedCloseUp = await closeUp(produced.bytes).catch(() => null);
+        if (editedCloseUp) {
+          const verdict = await this.visualCheck.checkOddPieceEdit({
+            jobId: input.jobId,
+            reservationKey: `${input.candidateId}:modified-image:check${suffix}`,
+            originalBytes: originalCloseUp,
+            editedBytes: editedCloseUp,
+            mimetype: 'image/jpeg',
+            targetVehicleLabel: input.intent.targetVehicleLabel,
+            intruderVehicleLabel: input.intent.intruderVehicleLabel,
+            intruderPartIdentity: input.intent.intruderPartIdentity,
+          });
+          checkedBy = 'vision';
+          if (verdict.status === 'rejected') {
+            issues = verdict.issues;
+            reason = verdict.reason;
+          }
+        }
+      }
+      this.logger.log({
+        event: 'odd_piece_edit_check',
+        candidateId: input.candidateId,
+        attempt,
+        checkedBy,
+        issues,
+      });
+      if (issues.length === 0) break;
+      if (attempt === 1) {
+        // A grille that came out right except for the donor's logo is kept
+        // as an easy question rather than lost; any other fault fails.
+        if (
+          isGrille &&
+          issues.length === 1 &&
+          issues[0] === 'added logo or text'
+        ) {
+          donorLogoFallback = true;
+          break;
+        }
+        failSlot(
+          modifiedReq,
+          'ODD_PIECE_EDIT_REJECTED',
+          [issues.join(', '), reason].filter(Boolean).join(' — '),
+        );
+        return bail();
+      }
+      const redo = await produceModified(1, issues.join('; '));
+      if (!redo) return bail();
+      produced = redo;
     }
+    const { bytes: finalModifiedBytes, editResult } = produced;
 
     // 2e. Ingest Modified Image & Emit Canonical V2 Draft Patch
     const ingestedModified = await this.ingestion.ingestBytes({
@@ -1358,9 +1710,20 @@ export class OddPieceMediaEnrichmentService {
       draftSetPatch,
       buildOddPieceV2SlotDraftPatch('modified-image', modifiedV2Image, {
         polygon: polygonResult.polygon,
+        ...(polygonResult.secondaryPolygon
+          ? { secondaryPolygon: polygonResult.secondaryPolygon }
+          : {}),
         tolerance: polygonResult.defaultTolerance,
       }),
     );
+    if (donorLogoFallback) {
+      draftSetPatch['draft.mechanicPayload.difficulty'] = 'easy';
+      warnings.push('ODD_PIECE_DONOR_LOGO_VISIBLE');
+      this.logger.log({
+        event: 'odd_piece_donor_logo_fallback',
+        candidateId: input.candidateId,
+      });
+    }
     changed = true;
 
     return {

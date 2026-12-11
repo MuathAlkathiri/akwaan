@@ -30,8 +30,10 @@ class TestAuthoringContext(unittest.TestCase):
         worlds = self.manifest["worlds"]
         scopes = self.manifest["scopes"]
         
-        self.assertEqual(len(worlds), 13, "Should have exactly 13 worlds")
-        self.assertEqual(len(scopes), 75, "Should have exactly 75 scopes")
+        # 15 Worlds and 88 Scopes with Animals and wild (which replaced
+        # savanna), and Music's spacetoon (owner, 2026-12-11).
+        self.assertEqual(len(worlds), 15, "Should have exactly 15 worlds")
+        self.assertEqual(len(scopes), 88, "Should have exactly 88 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -39,7 +41,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 75, "Sum of per-world scopes must equal 75")
+        self.assertEqual(total_scopes, 88, "Sum of per-world scopes must equal 88")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))
@@ -48,7 +50,7 @@ class TestAuthoringContext(unittest.TestCase):
     def test_mechanics_inventory(self):
         mechs = self.manifest["mechanics"]
         
-        expected_authorable = ["bomb", "marhala", "combo", "read-your-opponent", "closest", "top-5", "moving-xo", "odd-piece", "first-note", "laqatha"]
+        expected_authorable = ["bomb", "marhala", "combo", "read-your-opponent", "closest", "top-5", "moving-xo", "odd-piece", "first-note", "laqatha", "la-tahriqha"]
         expected_retained_inactive = ["distributed-information"]
         expected_legacy = ["one-clue", "guess-your-teammate", "twenty-inquiries", "same-wavelength", "split", "split-clue", "who-among-us"]
         
@@ -96,11 +98,26 @@ class TestAuthoringContext(unittest.TestCase):
         # odd-piece + cars + german-cars -> PASS
         self.assertEqual(run_resolver("odd-piece", "cars", "german-cars").returncode, 0)
         
-        # first-note + music + arabic-music -> PASS
-        self.assertEqual(run_resolver("first-note", "music", "arabic-music").returncode, 0)
+        # first-note + music + egyptian-music + expansion scopes -> PASS
+        for music_scope in ("egyptian-music", "levantine-music", "iraqi-music", "sheilat", "maghreb-music", "zaman-al-tayyibin"):
+            self.assertEqual(run_resolver("first-note", "music", music_scope).returncode, 0)
         
         # laqatha + movies + marvel -> PASS
         self.assertEqual(run_resolver("laqatha", "movies", "marvel").returncode, 0)
+
+        # la-tahriqha + food + every Food Scope -> PASS; la-tahriqha + cars -> FAIL
+        for food_scope in self.manifest["worlds"]["food"]["scopes"]:
+            self.assertEqual(run_resolver("la-tahriqha", "food", food_scope).returncode, 0)
+        self.assertNotEqual(run_resolver("la-tahriqha", "cars", "german-cars").returncode, 0)
+
+        # Animals / wild (owner, 2026-12-11; it replaced savanna): the Shared
+        # Core resolves. Its Signature «خمّن المخفي» plays from code and draws
+        # no family, so it is not an authoring mechanic and the resolver
+        # refuses it. The retired savanna key resolves nowhere.
+        for mechanic in ("bomb", "read-your-opponent", "closest"):
+            self.assertEqual(run_resolver(mechanic, "animals", "wild").returncode, 0)
+        self.assertNotEqual(run_resolver("qassa-athar", "animals", "wild").returncode, 0)
+        self.assertNotEqual(run_resolver("bomb", "animals", "savanna").returncode, 0)
 
     def test_moving_xo_and_rakkibha_discovery_are_independent(self):
         mechs = self.manifest["mechanics"]

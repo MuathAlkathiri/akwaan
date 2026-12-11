@@ -4,7 +4,7 @@ import { shouldRenderTutorialEditor } from "@/features/world-management/componen
 
 describe("world-specific tutorial editor registry", () => {
   it("exposes every supported release mechanic through the Admin gate", () => {
-    expect(SUPPORTED_TUTORIAL_MECHANIC_KEYS).toHaveLength(10);
+    expect(SUPPORTED_TUTORIAL_MECHANIC_KEYS).toHaveLength(11);
     for (const key of SUPPORTED_TUTORIAL_MECHANIC_KEYS) {
       expect(shouldRenderTutorialEditor(key)).toBe(true);
     }

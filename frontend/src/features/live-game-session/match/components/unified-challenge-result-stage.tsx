@@ -33,6 +33,7 @@ import { FirstNoteResultRecap } from "./first-note-result-recap";
 import { BombResultRecap } from "./bomb-result-recap";
 import { RakkibhaResultRecap } from "./rakkibha-result-recap";
 import { MovingXoResultRecap } from "./moving-xo-result-recap";
+import { QassaAtharResultRecap } from "./qassa-athar-result-recap";
 import type { MatchActor, MatchChallengeResult } from "../types";
 
 /**
@@ -56,6 +57,7 @@ const BANNER_RECAP_KEYS = new Set([
   "la-tahriqha",
   "first-note",
   "moving-xo",
+  "qassa-athar",
 ]);
 
 /** Mechanics whose recap lays out its own cards without an outer surface wrapper. */
@@ -283,6 +285,8 @@ function ChallengeResultBody({
       return <RakkibhaResultRecap result={result} snapshot={snapshot} />;
     case "moving-xo":
       return <MovingXoResultRecap result={result} snapshot={snapshot} />;
+    case "qassa-athar":
+      return <QassaAtharResultRecap result={result} snapshot={snapshot} />;
     case "top-5":
       return (
         <Top5ResultReveal

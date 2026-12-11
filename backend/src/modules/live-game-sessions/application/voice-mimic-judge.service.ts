@@ -25,6 +25,39 @@ export interface VoiceMimicJudgeResult {
   source: 'ai' | 'dsp-fallback';
 }
 
+export interface VoiceMimicHeadToHeadInput {
+  referenceAudioUrl?: string | null;
+  referenceAudioBuffer?: Buffer;
+  referenceMimeType?: string;
+  first: { buffer: Buffer; mimeType: string };
+  second: { buffer: Buffer; mimeType: string };
+  clipKind: 'speech' | 'sound-effect';
+  promptAr?: string;
+}
+
+/** Which take the model heard as closer to the original, when it is sure. */
+export type VoiceMimicHeadToHeadWinner = 'first' | 'second';
+
+/**
+ * Line the second take's score up with the head-to-head verdict. Only the
+ * second score moves: the first team already saw its own number on its
+ * phone. A verdict the scores already agree with changes nothing.
+ */
+export function settleHeadToHead(input: {
+  firstScore: number;
+  secondScore: number;
+  winner: VoiceMimicHeadToHeadWinner | null;
+}): number {
+  const { firstScore, secondScore, winner } = input;
+  if (winner === 'second' && secondScore <= firstScore) {
+    return Math.min(100, firstScore + 1);
+  }
+  if (winner === 'first' && secondScore >= firstScore) {
+    return Math.max(0, firstScore - 1);
+  }
+  return secondScore;
+}
+
 /**
  * No audio model could judge the take. The caller must not record a score:
  * a number invented without listening is exactly the bug this replaces (every
@@ -52,7 +85,22 @@ const DEFAULT_OPENROUTER_MODELS = [
   'google/gemini-3.8-flash',
   '~google/gemini-flash-latest',
 ];
-const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
+/**
+ * Direct Gemini API, tried before OpenRouter: it is billed on its own Google
+ * account, so content generation spending the OpenRouter balance can never
+ * silence the game's judge (2026-12-07: every take failed with HTTP 402 once
+ * the shared balance fell under OpenRouter's audio minimum). Same model the
+ * scoring was calibrated on, then the rolling alias as a fallback.
+ */
+const DEFAULT_GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'];
+/**
+ * Gemini counts thinking against the output limit and returns empty text when
+ * thinking uses it all; 3.8 Flash thinks at "medium" by default. Room for the
+ * thinking the calibration ran with, plus the short JSON verdict. The same
+ * cap applies through OpenRouter: at 600 the 2026-12-08 playtest lost takes
+ * to "unparseable JSON" — a verdict cut off mid-object after the thinking.
+ */
+const GEMINI_MAX_OUTPUT_TOKENS = 2048;
 
 /** A take with less real voice than this is not an attempt. */
 export const VOICE_MIMIC_MIN_VOICED_MS = 500;
@@ -328,6 +376,27 @@ export function buildComparePrompt(input: {
   ].join('\n');
 }
 
+export function buildHeadToHeadPrompt(input: {
+  clipKind: 'speech' | 'sound-effect';
+  promptAr?: string;
+  hasReferenceAudio: boolean;
+}): string {
+  return [
+    'You are the judge of a voice-imitation party game. Two players imitated the same clip.',
+    input.hasReferenceAudio
+      ? 'You receive the ORIGINAL reference clip, then TAKE 1, then TAKE 2.'
+      : 'You receive TAKE 1, then TAKE 2; judge them against the challenge description.',
+    ...(input.promptAr
+      ? [`Challenge description (Arabic): "${input.promptAr}"`]
+      : []),
+    input.clipKind === 'speech'
+      ? 'The clip is SPEECH: the closer take says the same words in the closer voice, emotion and timing.'
+      : 'The clip is a SOUND EFFECT: the closer take reproduces the sound more faithfully.',
+    'Listen to both takes fully before deciding. Ignore microphone quality, loudness and which take came first.',
+    'Return ONLY JSON: {"closer": 1 or 2}',
+  ].join('\n');
+}
+
 /* ------------------------------------------------------------------------ */
 /* Scoring: one formula, in code                                             */
 /* ------------------------------------------------------------------------ */
@@ -503,13 +572,98 @@ export class VoiceMimicJudgeService {
     throw new VoiceMimicJudgeUnavailableError();
   }
 
+  /**
+   * Listen to both teams' takes side by side and say which is closer to the
+   * original. Scoring each take on its own put close takes on model noise:
+   * one would land 49, the other 53, whichever was nearer. The model hears
+   * the pair twice, in both orders, and a verdict counts only when both
+   * orders agree, which cancels its lean towards the first or last clip.
+   * Returns null when the model is unsure or unreachable: the independent
+   * scores then stand.
+   */
+  async compareTakes(
+    input: VoiceMimicHeadToHeadInput,
+  ): Promise<VoiceMimicHeadToHeadWinner | null> {
+    if (!input.first.buffer.length || !input.second.buffer.length) return null;
+    const referenceAudio = await this.resolveReferenceAudio({
+      referenceAudioUrl: input.referenceAudioUrl,
+      referenceAudioBuffer: input.referenceAudioBuffer,
+      referenceMimeType: input.referenceMimeType,
+      attemptBuffer: input.second.buffer,
+      attemptMimeType: input.second.mimeType,
+      clipKind: input.clipKind,
+    });
+    const prompt = buildHeadToHeadPrompt({
+      clipKind: input.clipKind,
+      promptAr: input.promptAr,
+      hasReferenceAudio: Boolean(referenceAudio),
+    });
+    const clipsInOrder = (one: AudioPart, two: AudioPart) => [
+      ...(referenceAudio
+        ? [{ label: 'ORIGINAL reference clip:', audio: referenceAudio }]
+        : []),
+      { label: 'TAKE 1:', audio: one },
+      { label: 'TAKE 2:', audio: two },
+    ];
+    const closerOf = (reply: Record<string, unknown> | null) => {
+      const closer = Number(reply?.closer);
+      return closer === 1 || closer === 2 ? closer : null;
+    };
+
+    for (const provider of this.providers()) {
+      const [asSaid, swapped] = await Promise.all([
+        provider.ask(prompt, clipsInOrder(input.first, input.second)),
+        provider.ask(prompt, clipsInOrder(input.second, input.first)),
+      ]);
+      const forward = closerOf(asSaid);
+      const backward = closerOf(swapped);
+      if (forward === null || backward === null) continue;
+      const winner: VoiceMimicHeadToHeadWinner | null =
+        forward === 1 && backward === 2
+          ? 'first'
+          : forward === 2 && backward === 1
+            ? 'second'
+            : null;
+      this.logger.log(
+        `voice-mimic head-to-head by ${provider.name}: ${winner ?? 'unsure'} (orders ${forward}/${backward})`,
+      );
+      return winner;
+    }
+    this.logger.warn('voice-mimic head-to-head unavailable: scores stand');
+    return null;
+  }
+
   private providers(): JudgeProvider[] {
     const providers: JudgeProvider[] = [];
-    const openRouterKey = this.config.get<string>('OPENROUTER_API_KEY')?.trim();
+    // The game's own OpenRouter key, so its balance is not the content
+    // engine's: on 2026-12-07 generation spent the shared balance under
+    // OpenRouter's audio minimum and every take failed. Falls back to the
+    // shared key while the game's own is not set.
+    const openRouterKey =
+      this.config.get<string>('VOICE_MIMIC_OPENROUTER_API_KEY')?.trim() ||
+      this.config.get<string>('OPENROUTER_API_KEY')?.trim();
     const geminiKey = this.config.get<string>('GEMINI_API_KEY')?.trim();
     const configured = this.config
       .get<string>('VOICE_MIMIC_JUDGE_MODEL')
       ?.trim();
+    const configuredGemini = this.config
+      .get<string>('VOICE_MIMIC_GEMINI_MODEL')
+      ?.trim();
+    if (geminiKey) {
+      const models = configuredGemini
+        ? [
+            configuredGemini,
+            ...DEFAULT_GEMINI_MODELS.filter((m) => m !== configuredGemini),
+          ]
+        : DEFAULT_GEMINI_MODELS;
+      for (const model of models) {
+        providers.push({
+          name: `gemini:${model}`,
+          ask: (prompt, clips) =>
+            this.askGemini(geminiKey, model, prompt, clips),
+        });
+      }
+    }
     if (openRouterKey) {
       const models = configured
         ? [
@@ -524,15 +678,6 @@ export class VoiceMimicJudgeService {
             this.askOpenRouter(openRouterKey, model, prompt, clips),
         });
       }
-    }
-    if (geminiKey) {
-      const model = configured?.startsWith('google/')
-        ? configured.replace(/^google\//, '')
-        : DEFAULT_GEMINI_MODEL;
-      providers.push({
-        name: `gemini:${model}`,
-        ask: (prompt, clips) => this.askGemini(geminiKey, model, prompt, clips),
-      });
     }
     return providers;
   }
@@ -567,7 +712,7 @@ export class VoiceMimicJudgeService {
       {
         model,
         temperature: 0,
-        max_tokens: 600,
+        max_tokens: GEMINI_MAX_OUTPUT_TOKENS,
         response_format: { type: 'json_object' },
         messages: [{ role: 'user', content }],
       },
@@ -612,7 +757,7 @@ export class VoiceMimicJudgeService {
         contents: [{ role: 'user', parts }],
         generationConfig: {
           temperature: 0,
-          maxOutputTokens: 600,
+          maxOutputTokens: GEMINI_MAX_OUTPUT_TOKENS,
           responseMimeType: 'application/json',
         },
       },

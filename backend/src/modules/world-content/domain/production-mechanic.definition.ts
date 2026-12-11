@@ -16,6 +16,7 @@ import {
   LA_TAHRIQHA_SLUG,
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
   MOVING_XO_SLUG,
+  QASSA_ATHAR_SLUG,
 } from './world-content.constants';
 import { ChallengePresentation } from './world-content.types';
 
@@ -323,6 +324,27 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
         // One clock for every difficulty. The risk a team elects is the movement
         // range, never the time, so the timer must not become a second lever.
         timerSeconds: 30,
+        soundPack: null,
+        revealStyle: null,
+      },
+    },
+  }),
+  definition({
+    // «خمّن المخفي» — the Animals special challenge. Continuous: three rounds of
+    // up to eight guesses, played from a reviewed animal list in code. It
+    // consumes no content items, so MATCH here is only the nearest existing
+    // answer contract (the guess names one animal), as it is for "المرحلة".
+    slug: QASSA_ATHAR_SLUG,
+    family: ChallengeFamily.SIGNATURE,
+    itemStructure: ChallengeItemStructure.CONTINUOUS,
+    answerMode: ChallengeAnswerMode.MATCH,
+    seed: {
+      name: 'خمّن المخفي',
+      description:
+        'حيوان مخفي وجدول أدلة مشترك: كل تخمين يكشف دليل للفريقين، واللي يعرفه بدري ياخذ نقاط أكثر.',
+      defaultPresentation: {
+        inputType: 'phone-choice',
+        timerSeconds: 60,
         soundPack: null,
         revealStyle: null,
       },

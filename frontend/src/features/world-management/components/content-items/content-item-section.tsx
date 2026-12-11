@@ -2,14 +2,17 @@
 
 import { useMemo, useState } from "react";
 import { ArrowDownUp, Plus } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/shared";
 import { WorkspaceSection } from "../shared/workspace-section";
 
 import {
   useContentItems,
   useScopes,
+  useSetContentItemsFallback,
 } from "../../hooks/use-world-content";
 import {
   EntityFormDialog,
@@ -46,10 +49,50 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
     Record<string, string | number>
   >({});
   const [sortedBy, setSortedBy] = useState<string | null>(null);
+  /**
+   * «احتياطي» (owner, 2026-12-11): reserve questions are drawn only after an
+   * account's fresh ones run out. The tier and date filters exist so a whole
+   * trial batch can be found and marked at once.
+   */
+  const [tierFilter, setTierFilter] = useState<"all" | "fresh" | "fallback">(
+    "all",
+  );
+  const [createdBefore, setCreatedBefore] = useState("");
+  const [selecting, setSelecting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(
+    new Set(),
+  );
+  const setFallback = useSetContentItemsFallback();
+  const applyFallback = (ids: string[], isFallback: boolean) => {
+    if (!ids.length) return;
+    setFallback.mutate(
+      { itemIds: ids, isFallback },
+      {
+        onSuccess: ({ updated }) => {
+          toast.success(
+            isFallback
+              ? `صار ${updated} سؤال احتياطي.`
+              : `رجع ${updated} سؤال أساسي.`,
+          );
+          setSelectedIds(new Set());
+        },
+        onError: () => toast.error("ما قدرنا نحفظ التغيير. جرّب مرة ثانية."),
+      },
+    );
+  };
 
   // Only the mechanics actually represented in this list get controls.
   const dimensions = useMemo(() => difficultyDimensionsOf(items), [items]);
   const visible = useMemo(() => {
+    const cutoff = createdBefore ? Date.parse(createdBefore) : undefined;
+    const tiered = items.filter(
+      (item) =>
+        (tierFilter === "all" ||
+          (tierFilter === "fallback") === Boolean(item.isFallback)) &&
+        (cutoff === undefined ||
+          (item.createdAt !== undefined &&
+            Date.parse(item.createdAt) < cutoff)),
+    );
     const filtered = dimensions.reduce(
       (rows, dimension) =>
         filterByDifficulty(
@@ -57,7 +100,7 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
           rows,
           difficultyFilters[dimension.key] ?? "all",
         ),
-      items,
+      tiered,
     );
     const sortDimension = dimensions.find(
       (dimension) => dimension.key === sortedBy,
@@ -65,7 +108,11 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
     return sortDimension
       ? sortByDifficulty(sortDimension, filtered)
       : [...filtered];
-  }, [items, dimensions, difficultyFilters, sortedBy]);
+  }, [items, dimensions, difficultyFilters, sortedBy, tierFilter, createdBefore]);
+  const fallbackCount = useMemo(
+    () => items.filter((item) => item.isFallback).length,
+    [items],
+  );
   // Counted across the Scope selection but *not* the difficulty filters: narrowing
   // to صعب would otherwise zero the others and hide the shortage this is for.
   const coverage = useMemo(
@@ -116,6 +163,88 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
           ))}
         </div>
       )}
+
+      <div className="space-y-2" data-testid="fallback-controls">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-small text-muted-foreground">النوع</span>
+          {(
+            [
+              ["all", `الكل (${items.length})`],
+              ["fresh", `أساسي (${items.length - fallbackCount})`],
+              ["fallback", `احتياطي (${fallbackCount})`],
+            ] as const
+          ).map(([value, label]) => (
+            <Button
+              key={value}
+              size="sm"
+              variant={tierFilter === value ? "default" : "outline"}
+              onClick={() => setTierFilter(value)}
+            >
+              {label}
+            </Button>
+          ))}
+          <label className="flex items-center gap-2 text-small text-muted-foreground">
+            أُضيف قبل
+            <Input
+              type="date"
+              className="h-8 w-auto"
+              value={createdBefore}
+              onChange={(event) => setCreatedBefore(event.target.value)}
+              aria-label="أُضيف قبل تاريخ"
+            />
+          </label>
+          <Button
+            size="sm"
+            variant={selecting ? "default" : "outline"}
+            aria-pressed={selecting}
+            onClick={() => {
+              setSelecting((current) => !current);
+              setSelectedIds(new Set());
+            }}
+          >
+            تحديد
+          </Button>
+        </div>
+        <p className="text-small text-muted-foreground">
+          الاحتياطي ما يطلع للاعبين إلا إذا خلصت أسئلتهم الأساسية، وما يتكرر.
+        </p>
+        {selecting && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                setSelectedIds(new Set(visible.map((item) => item.id)))
+              }
+            >
+              حدّد الظاهر ({visible.length})
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={!selectedIds.size}
+              onClick={() => setSelectedIds(new Set())}
+            >
+              إلغاء التحديد
+            </Button>
+            <Button
+              size="sm"
+              disabled={!selectedIds.size || setFallback.isPending}
+              onClick={() => applyFallback([...selectedIds], true)}
+            >
+              اجعل المحدد احتياطي ({selectedIds.size})
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={!selectedIds.size || setFallback.isPending}
+              onClick={() => applyFallback([...selectedIds], false)}
+            >
+              أرجع المحدد أساسي
+            </Button>
+          </div>
+        )}
+      </div>
 
       {coverage.map(({ dimension, entries }) => {
         const active = difficultyFilters[dimension.key] ?? "all";
@@ -220,6 +349,22 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
               item={item}
               onEdit={() => setEditing(item)}
               onDelete={() => setPendingDelete(item)}
+              onToggleFallback={() =>
+                applyFallback([item.id], !item.isFallback)
+              }
+              fallbackPending={setFallback.isPending}
+              {...(selecting
+                ? {
+                    selected: selectedIds.has(item.id),
+                    onSelectedChange: (checked: boolean) =>
+                      setSelectedIds((current) => {
+                        const next = new Set(current);
+                        if (checked) next.add(item.id);
+                        else next.delete(item.id);
+                        return next;
+                      }),
+                  }
+                : {})}
             />
           ))}
         </div>

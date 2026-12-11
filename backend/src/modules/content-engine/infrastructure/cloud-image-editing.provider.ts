@@ -9,6 +9,9 @@ import {
   sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
 import { FalQueueError, runFalQueueRequest } from './fal-queue.client';
+import { nearestFalAspectRatio } from '../domain/odd-piece-edit-frame';
+
+export { nearestFalAspectRatio };
 
 const DEFAULT_EDIT_PROVIDER = 'openrouter';
 const DEFAULT_EDIT_TIMEOUT_MS = 240_000;
@@ -108,41 +111,6 @@ function sniffImageMimetype(bytes: Buffer, fallback = 'image/png'): string {
 const isFalMaskInpaintModel = (model: string): boolean =>
   /\/fill|inpaint/i.test(model);
 
-/** Ratios fal nano-banana/edit accepts besides 'auto'. */
-const FAL_EDIT_ASPECT_RATIOS = [
-  '21:9',
-  '16:9',
-  '3:2',
-  '4:3',
-  '5:4',
-  '1:1',
-  '4:5',
-  '3:4',
-  '2:3',
-  '9:16',
-] as const;
-
-/**
- * The supported ratio closest to the photo's own shape. With 'auto' the
- * model sometimes returns 4:3 for a 1.85 photo, and the pixel lock then
- * refuses the result for changing the frame.
- */
-export function nearestFalAspectRatio(width: number, height: number): string {
-  if (!(width > 0) || !(height > 0)) return 'auto';
-  const target = Math.log(width / height);
-  let best = 'auto';
-  let bestDistance = Number.POSITIVE_INFINITY;
-  for (const ratio of FAL_EDIT_ASPECT_RATIOS) {
-    const [w, h] = ratio.split(':').map(Number);
-    const distance = Math.abs(Math.log(w / h) - target);
-    if (distance < bestDistance) {
-      best = ratio;
-      bestDistance = distance;
-    }
-  }
-  return best;
-}
-
 async function readFalAspectRatio(bytes: Buffer): Promise<string> {
   try {
     const meta = await sharp(bytes).metadata();
@@ -163,12 +131,18 @@ function buildFalInstructionEditPrompt(params: {
 }): string {
   const region = params.editedRegion.trim() || 'target part';
   const donorGuidance = params.hasReferenceImage
-    ? ' Image 2 shows the donor part to copy the design from.'
+    ? " Image 2 is a close-up of the real donor part, cut from a photo of the donor car (its badge is blurred out). Copy that part's exact outline, inner design and light graphics onto the car in image 1, refitted to image 1's angle, size, perspective and lighting. Do not copy image 2's background, blur or colour of the surrounding body."
     : '';
-  return (
-    `Change only the ${region} of the car in image 1. Keep the car, angle, framing, lighting, background, and every other part identical.${donorGuidance} Do not add any text, logos, or badges.\n` +
-    params.instruction
-  );
+  return [
+    `Change only the ${region} of the car in image 1: give it the shape and design of the donor part described below. Keep the car, angle, framing, lighting, background, and every other part identical.${donorGuidance}`,
+    'Rules:',
+    `- The new ${region} must differ in its physical shape and structure, not only in colour or brightness.`,
+    "- If the original part carries the car's own badge or emblem, keep that exact badge in the same place. Never add the donor car's logo, emblem, brand name, model name or any other text.",
+    '- Keep every light in the same on/off state and brightness as in image 1: an unlit lamp stays unlit, a lit lamp stays lit.',
+    '- Replace every visible instance of the part (both lamps of a pair, every visible wheel) with the same new design.',
+    `- Match image 1's sharpness, grain, reflections and colour. Leave the bumper, body panels, number plate and everything outside the ${region} unchanged.`,
+    params.instruction,
+  ].join('\n');
 }
 
 export class CloudImageEditingProvider implements ImageEditingProvider {

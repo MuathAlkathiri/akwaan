@@ -24,12 +24,13 @@ const wideScreen = () =>
  */
 function layOut(region: number, natural: number) {
   let writes = 0;
+  let height = natural;
   const zoomOf = (element: HTMLElement) => Number(element.style.zoom || 1);
   const restore = [
     ["clientHeight", (el: HTMLElement) => region / zoomOf(el)],
     [
       "scrollHeight",
-      (el: HTMLElement) => Math.max(region / zoomOf(el), natural),
+      (el: HTMLElement) => Math.max(region / zoomOf(el), height),
     ],
     ["clientWidth", () => 1000],
     ["scrollWidth", () => 1000],
@@ -63,6 +64,10 @@ function layOut(region: number, natural: number) {
   });
   return {
     writes: () => writes,
+    /** The stage's content grows or shrinks, as an opening panel would. */
+    setNatural: (next: number) => {
+      height = next;
+    },
     restore: () => {
       restore.forEach((undo) => undo());
       if (style)
@@ -187,6 +192,45 @@ describe("FitStage", () => {
         await new Promise((resolve) => requestAnimationFrame(resolve));
       });
       expect(layout.writes()).toBe(before);
+    } finally {
+      layout.restore();
+    }
+  });
+
+  it("refits when its content grows with no change to the tree", async () => {
+    wideScreen();
+    const observers: ResizeObserverCallback[] = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          observers.push(callback);
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    const layout = layOut(600, 500);
+    try {
+      render(
+        <FitStage>
+          <p>stage</p>
+        </FitStage>,
+      );
+      const stage = screen.getByTestId("fit-stage");
+      const before = Number(stage.dataset.fitZoom);
+      // A panel finishes opening by transition: taller, same tree.
+      layout.setNatural(800);
+      // Only the content's observer fires: the region itself did not change.
+      const content = observers[1];
+      expect(content).toBeDefined();
+      await act(async () => {
+        content!([], {} as ResizeObserver);
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      });
+      expect(Number(stage.dataset.fitZoom)).toBeLessThan(before);
+      expect(stage.scrollHeight).toBeLessThanOrEqual(stage.clientHeight + 1);
     } finally {
       layout.restore();
     }

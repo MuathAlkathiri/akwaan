@@ -6,6 +6,9 @@
  * Canonical Family Library V1).
  */
 
+import type { FamilyAnswerEntry } from './catalog-answers';
+import type { FamilyBankEntry } from './family-bank';
+
 export const MECHANIC_FIT_RATINGS = [
   'EXCELLENT',
   'GOOD',
@@ -35,6 +38,38 @@ export interface CanonicalFamily {
   imageAcquisition?: FamilyImageAcquisition;
   /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
   imagePartCount?: number;
+  /**
+   * How this picture family shows its subject (`close-up`, `full-photo`), for
+   * a Scope whose owner ruled that two presentations of one subject are two
+   * questions (animals/wild, owner 2026-12-11).
+   *
+   * The engine stamps it on every match-mode item it writes for the family
+   * (`mechanicPayload.subjectPresentation`). Two items of the same Scope that
+   * carry different presentations are not a repeat of each other, and a bomb
+   * never plays two items with the same answer when either carries one.
+   * Absent everywhere else, so no other Scope changes.
+   */
+  subjectPresentation?: string;
+  /**
+   * A picture family's answers with every accepted name, as the catalog
+   * lists them (`catalog-answers.ts`). Given, the engine writes the
+   * catalog's names over the model's and sets the difficulty from the
+   * catalog's very-easy list. Absent everywhere else.
+   */
+  answers?: FamilyAnswerEntry[];
+  /**
+   * The family's fixed items (`family-bank.ts`). Given, the engine draws one
+   * entry per slot and writes the question, options or number it fixes.
+   * Absent everywhere else.
+   */
+  bank?: FamilyBankEntry[];
+  /**
+   * The family's pictures must be real photographs: the vision check asks
+   * whether a found picture is one, and refuses an AI-generated picture, an
+   * illustration or a render (animals/wild round 2: a generated giraffe
+   * passed). Absent, nobody is asked, as before.
+   */
+  photographOnly?: boolean;
   /** Default Closest interaction; a template can override it. */
   closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */
@@ -114,6 +149,22 @@ export interface FamilyVariant {
   imagePartCount?: number;
   /** Closest presentation requested by this template; independent of evidence. */
   closestSliderMode?: ClosestSliderMode;
+  /**
+   * The most of its family's slots this template may take, as a fraction
+   * (0 < share < 1). Absent means an equal turn in the rotation. A template
+   * with a share is drawn for a slot only with that probability, so 0.01
+   * keeps it to about one slot in a hundred (owner 2026-12-10: classics in a
+   * country Music Scope).
+   */
+  share?: number;
+  /**
+   * `detail`: this template's picture is one part of the subject filling the
+   * frame (a coat pattern, a horn), so a picture showing the whole head or
+   * face is refused even when it is "part" of the subject (animals/wild
+   * round 2: a zebra head portrait passed as "neck stripes"). Absent, the
+   * framing is checked only against what the alt text claims, as before.
+   */
+  pictureFraming?: 'detail';
   /** A blocked template need not pause the other templates of its family. */
   status?: FamilyGenerationStatus;
   pausedReason?: string;
@@ -160,6 +211,17 @@ export function isFamilyPausedFor(
 }
 
 export type PictureSubjectRealm = 'in-game' | 'in-anime';
+
+/**
+ * Where the engine fetches this Scope's audio clips. `song-preview`: the clip
+ * is part of a real song, found as the song's official store preview, heard to
+ * find the part the question names, and cut to it (the Music World). Absent,
+ * clips come from the Scope's Fandom wiki or a reviewer, as before.
+ */
+export type CatalogAudioSource = 'song-preview';
+export const CATALOG_AUDIO_SOURCES: readonly CatalogAudioSource[] = [
+  'song-preview',
+];
 
 /**
  * What a picture the engine finds for this Scope must show. A Scope about a
@@ -210,6 +272,8 @@ export interface CanonicalFamilyCatalog {
   families: CanonicalFamily[];
   /** Read from the block's `pictureSubject`; outside the families digest. */
   pictureSubject?: CatalogPictureSubject;
+  /** Read from the block's `audioSource`; outside the families digest. */
+  audioSource?: CatalogAudioSource;
   /** SHA-256 digest over the canonical normalized representation of families. */
   digest: string;
   /** Canonical repo-relative sources that contributed structured family blocks. */

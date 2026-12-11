@@ -1,0 +1,2901 @@
+{
+ "lion": {
+  "scientificName": "Panthera leo",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 14,
+    "fieldRead": "Average lifespan (Status: wild) = 14 years [first-listed wild average, no citation]",
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_leo/",
+    "admLastUpdated": "2004-08-28",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "Average lifespan wild 15.0 (Max Planck)",
+     "Average lifespan wild 29.0 (Max Planck)",
+     "Average lifespan wild 15.0 (Max Planck)",
+     "Range lifespan wild 18 (high)"
+    ]
+   },
+   "lengthCm": {
+    "value": 285,
+    "fieldRead": "Range length = 2.4 to 3.3 m",
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_leo/",
+    "admLastUpdated": "2004-08-28",
+    "computed": "midpoint of 240-330 cm = 285.0 -> 285"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Panthera_leo/"
+  ],
+  "flags": [
+   "multiple wild Average lifespan entries (14 / 15.0 / 29.0 / 15.0); used the first-listed uncited one; 29.0 is an outlier"
+  ]
+ },
+ "plains-zebra": {
+  "scientificName": "Equus burchellii (plains / Burchell's zebra; the ADW page for Equus quagga is the extinct quagga, not used)",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 20,
+    "fieldRead": "Average lifespan (Status: wild) = 20 years [first-listed wild average]",
+    "sourceUrl": "https://animaldiversity.org/accounts/Equus_burchellii/",
+    "admLastUpdated": "2009-08-02",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "Average lifespan wild 9 years"
+    ]
+   },
+   "lengthCm": {
+    "value": 232,
+    "fieldRead": "Range length = 217 to 246 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Equus_burchellii/",
+    "admLastUpdated": "2009-08-02",
+    "computed": "midpoint of 217-246 cm = 231.5 -> 232"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Equus_burchellii/"
+  ],
+  "flags": [
+   "two wild Average lifespan entries conflict (20 vs 9); used first-listed"
+  ]
+ },
+ "hippopotamus": {
+  "scientificName": "Hippopotamus amphibius",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 55,
+    "fieldRead": "Average lifespan (Status: wild) = 55 years [first-listed wild average]",
+    "sourceUrl": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+    "admLastUpdated": "2013-01-02",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "wild 45.0 (Max Planck)",
+     "wild 50.0 (Max Planck)",
+     "wild 54.5 (Max Planck)"
+    ]
+   },
+   "lengthCm": {
+    "value": 398,
+    "fieldRead": "Range length = 290 to 505 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+    "admLastUpdated": "2013-01-02",
+    "computed": "midpoint of 290-505 cm = 397.5 -> 398"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Hippopotamus_amphibius/"
+  ],
+  "flags": []
+ },
+ "blue-wildebeest": {
+  "scientificName": "Connochaetes taurinus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 20,
+    "fieldRead": "Average lifespan (Status: wild) = 20 years",
+    "sourceUrl": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+    "admLastUpdated": "2011-08-20",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "second wild Average lifespan entry also 20 years"
+    ]
+   },
+   "lengthCm": {
+    "value": 123,
+    "fieldRead": "Average length = 123 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+    "admLastUpdated": "2011-08-20"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Connochaetes_taurinus/"
+  ],
+  "flags": []
+ },
+ "warthog": {
+  "scientificName": "Phacochoerus africanus (common warthog)",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 17,
+    "fieldRead": "Range lifespan (Status: wild) = 15 to 18 years (no wild Average lifespan listed)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+    "admLastUpdated": "2005-06-18",
+    "status": "wild",
+    "computed": "midpoint of 15-18 = 16.5 -> 17"
+   },
+   "lengthCm": {
+    "value": 120,
+    "fieldRead": "Range length = 900 to 1500 mm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+    "admLastUpdated": "2005-06-18",
+    "computed": "midpoint of 90-150 cm = 120.0 -> 120"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Phacochoerus_africanus/"
+  ],
+  "flags": []
+ },
+ "thomsons-gazelle": {
+  "scientificName": "Eudorcas thomsonii",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 23,
+    "fieldRead": "Average lifespan (Status: wild) = 23 years [first-listed wild average]",
+    "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+    "admLastUpdated": "2009-07-12",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "Average lifespan wild 10 years",
+     "Average lifespan wild 23.0 (Max Planck)"
+    ]
+   },
+   "lengthCm": {
+    "value": 100,
+    "fieldRead": "Thomson's gazelles have a head and body length of 80 to 120 cm, a tail length of 15 to 27 cm, and height at the shoulder of 55 to 82 cm.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Eudorcas_thomsonii/"
+  ],
+  "flags": [
+   "wild Average lifespan entries conflict (23 / 10 / 23.0); used first-listed (agrees with the Max Planck entry); the 10-year entry is a possible real-world wild figure, so treat as disputed"
+  ]
+ },
+ "serval": {
+  "scientificName": "Leptailurus serval",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 11,
+    "fieldRead": "Average lifespan (Status: wild) = 10.5 years",
+    "sourceUrl": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+    "admLastUpdated": "2011-03-20",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 60,
+    "fieldRead": "Average length = 60 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+    "admLastUpdated": "2011-03-20"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Leptailurus_serval/"
+  ],
+  "flags": [
+   "10.5 rounded half-up to 11 (integer rule for >=10)"
+  ]
+ },
+ "aardvark": {
+  "scientificName": "Orycteropus afer",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 18,
+    "fieldRead": "Average lifespan (Status: wild) = 18 years [first-listed wild average]",
+    "sourceUrl": "https://animaldiversity.org/accounts/Orycteropus_afer/",
+    "admLastUpdated": "2011-02-13",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "Average lifespan wild 23.0 (Max Planck)"
+    ]
+   },
+   "lengthCm": {
+    "value": 129,
+    "fieldRead": "Range length = 100 to 158 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Orycteropus_afer/",
+    "admLastUpdated": "2011-02-13",
+    "computed": "midpoint of 100-158 cm = 129.0 -> 129"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Orycteropus_afer/"
+  ],
+  "flags": [
+   "two wild Average lifespan entries (18 / 23.0); used first-listed uncited",
+   "LOOKALIKE: aardvark 61 kg vs spotted-hyena 63 kg (3.2% apart), same class/diet/habitat/legs; they differ only on lifespan (18 vs 25); length is 129 vs 130 cm"
+  ]
+ },
+ "springbok": {
+  "scientificName": "Antidorcas marsupialis",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 20,
+    "fieldRead": "Average lifespan (Status: wild) = 20.0 years",
+    "sourceUrl": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+    "admLastUpdated": "1999-06-07",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": null,
+    "reason": "ADW has no length field; only shoulder height in prose (about 80 cm)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+    "admLastUpdated": "1999-06-07",
+    "fieldRead": "Physical Description"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Antidorcas_marsupialis/"
+  ],
+  "flags": []
+ },
+ "topi": {
+  "scientificName": "Damaliscus lunatus (topi / tsessebe)",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "wild value is a maximum only: Range lifespan (Status: wild) = 15 (high) years (AnAge); no Average lifespan listed",
+    "alternatives": [],
+    "sourceUrl": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+    "admLastUpdated": "1999-06-07",
+    "fieldRead": "Lifespan/Longevity section"
+   },
+   "lengthCm": {
+    "value": null,
+    "reason": "ADW has no length field; only height in prose (104-126 cm males)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+    "admLastUpdated": "1999-06-07",
+    "fieldRead": "Physical Description"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Damaliscus_lunatus/"
+  ],
+  "flags": []
+ },
+ "waterbuck": {
+  "scientificName": "Kobus ellipsiprymnus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 19,
+    "fieldRead": "Average lifespan (Sex: female, Status: wild) = 18.5 years (Max Planck); the only wild entry, female-specific",
+    "sourceUrl": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+    "admLastUpdated": "1999-06-07",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 206,
+    "fieldRead": "Their head and body length ranges from 177 - 235 cm and shoulder height from 120 - 136 cm.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/"
+  ],
+  "flags": [
+   "only wild lifespan entry is female-only; 18.5 rounded half-up to 19; other entries are captivity (18.0, 18.7); consider withholding"
+  ]
+ },
+ "aardwolf": {
+  "scientificName": "Proteles cristata",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "captivity-only: only Range lifespan (Status: captivity) = 20 (high) years",
+    "alternatives": [],
+    "sourceUrl": "https://animaldiversity.org/accounts/Proteles_cristata/",
+    "admLastUpdated": "2011-02-13",
+    "fieldRead": "Lifespan/Longevity section"
+   },
+   "lengthCm": {
+    "value": 95,
+    "fieldRead": "Range length = 850 to 1050 mm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Proteles_cristata/",
+    "admLastUpdated": "2011-02-13",
+    "computed": "midpoint of 85-105 cm = 95.0 -> 95"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Proteles_cristata/"
+  ],
+  "flags": []
+ },
+ "bat-eared-fox": {
+  "scientificName": "Otocyon megalotis",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "captivity-only: Range lifespan captivity 14 (high); Average lifespan captivity 13.8 and 6.0",
+    "alternatives": [],
+    "sourceUrl": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+    "admLastUpdated": "2002-02-04",
+    "fieldRead": "Lifespan/Longevity section"
+   },
+   "lengthCm": {
+    "value": 56,
+    "fieldRead": "Range length = 460 to 660 mm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+    "admLastUpdated": "2002-02-04",
+    "computed": "midpoint of 46-66 cm = 56.0 -> 56"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Otocyon_megalotis/"
+  ],
+  "flags": []
+ },
+ "hartebeest": {
+  "scientificName": "Alcelaphus buselaphus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 20,
+    "fieldRead": "Average lifespan (Status: wild) = 20.0 years (Max Planck)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+    "admLastUpdated": "2002-07-31",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 198,
+    "fieldRead": "The hartebeest is a large ungulate ranging from 1.5 m to 2.45 m in length. Its tail is 300 to 700 mm and shoulder height is 1.1 to 1.5 m.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/"
+  ],
+  "flags": []
+ },
+ "african-bush-elephant": {
+  "scientificName": "Loxodonta africana",
+  "provenance": {
+   "class": {
+    "value": "mammal",
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "admLastUpdated": "2017-05-21",
+    "fieldRead": "Taxonomy: Class = Mammalia (mammals)"
+   },
+   "diet": {
+    "value": "herbivore",
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "admLastUpdated": "2017-05-21",
+    "fieldRead": "Food Habits: Primary Diet: herbivore; folivore; frugivore; lignivore",
+    "rule": "ADW trophic mapping"
+   },
+   "habitat": {
+    "value": "savanna",
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "admLastUpdated": "2017-05-21",
+    "fieldRead": "Habitat: Terrestrial Biomes = desert or dune; savanna or grassland; rainforest; scrub forest",
+    "provenance": "owner-assigned (ADW lists several biomes: desert or dune; savanna or grassland; rainforest; scrub forest)",
+    "ownerException": "2026-12-11"
+   },
+   "weightKg": {
+    "value": 4050,
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "admLastUpdated": "2017-05-21",
+    "fieldRead": "Range mass = 2000 to 6100 kg",
+    "computed": "midpoint of 2000-6100 kg = 4050.0 -> 4050",
+    "rule": "UNIFORM RULE; no Average mass field present; half-up rounding"
+   },
+   "legs": {
+    "value": 4,
+    "provenance": "anatomical (4 legs), not stated by source"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 65,
+    "fieldRead": "Average lifespan (Status: wild) = \"60-70 years\" (text range; midpoint 65)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "admLastUpdated": "2017-05-21",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "wild 60.0 (Max Planck)",
+     "wild 70.0 (Max Planck)"
+    ]
+   },
+   "lengthCm": {
+    "value": null,
+    "reason": "ADW \"Range length 2.2 to 4 m\" equals the shoulder-height ranges in the prose (females 2.2-2.6 m, males 3.2-4 m), so it is a height not a body length; no other length field",
+    "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "admLastUpdated": "2017-05-21",
+    "fieldRead": "Physical Description"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Loxodonta_africana/"
+  ],
+  "flags": [
+   "wild Average lifespan is written as a text range 60-70; midpoint used"
+  ]
+ },
+ "cheetah": {
+  "scientificName": "Acinonyx jubatus",
+  "provenance": {
+   "class": {
+    "value": "mammal",
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "admLastUpdated": "2013-01-02",
+    "fieldRead": "Taxonomy: Class = Mammalia (mammals)"
+   },
+   "diet": {
+    "value": "carnivore",
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "admLastUpdated": "2013-01-02",
+    "fieldRead": "Food Habits: Primary Diet: carnivore (eats terrestrial vertebrates)",
+    "rule": "ADW trophic mapping"
+   },
+   "habitat": {
+    "value": "savanna",
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "admLastUpdated": "2013-01-02",
+    "fieldRead": "Habitat: Terrestrial Biomes = desert or dune; savanna or grassland",
+    "provenance": "owner-assigned (ADW lists several biomes: desert or dune; savanna or grassland)",
+    "ownerException": "2026-12-11"
+   },
+   "weightKg": {
+    "value": 47,
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "admLastUpdated": "2013-01-02",
+    "fieldRead": "Range mass = 21 to 72 kg",
+    "computed": "midpoint of 21-72 kg = 46.5 -> 47",
+    "rule": "UNIFORM RULE; no Average mass field present; half-up rounding"
+   },
+   "legs": {
+    "value": 4,
+    "provenance": "anatomical (4 legs), not stated by source"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "wild values are maxima only (Range lifespan wild 8 (high); Typical lifespan wild 6 (high)); Average lifespan is captivity-only (19.0, 17.0)",
+    "alternatives": [],
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "admLastUpdated": "2013-01-02",
+    "fieldRead": "Lifespan/Longevity section"
+   },
+   "lengthCm": {
+    "value": 131,
+    "fieldRead": "Range length = 112 to 150 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+    "admLastUpdated": "2013-01-02",
+    "computed": "midpoint of 112-150 cm = 131.0 -> 131"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Acinonyx_jubatus/"
+  ],
+  "flags": []
+ },
+ "spotted-hyena": {
+  "scientificName": "Crocuta crocuta",
+  "provenance": {
+   "class": {
+    "value": "mammal",
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "admLastUpdated": "2004-08-28",
+    "fieldRead": "Taxonomy: Class = Mammalia (mammals)"
+   },
+   "diet": {
+    "value": "carnivore",
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "admLastUpdated": "2004-08-28",
+    "fieldRead": "Food Habits: Primary Diet: carnivore (eats terrestrial vertebrates); scavenger",
+    "rule": "ADW trophic mapping"
+   },
+   "habitat": {
+    "value": "savanna",
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "admLastUpdated": "2004-08-28",
+    "fieldRead": "Habitat: Terrestrial Biomes = desert or dune; savanna or grassland; forest; scrub forest; mountains (+ riparian)",
+    "provenance": "owner-assigned (ADW lists several biomes: desert or dune; savanna or grassland; forest; scrub forest; mountains (+ riparian))",
+    "ownerException": "2026-12-11"
+   },
+   "weightKg": {
+    "value": 63,
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "admLastUpdated": "2004-08-28",
+    "fieldRead": "Range mass = 45 to 80 kg",
+    "computed": "midpoint of 45-80 kg = 62.5 -> 63",
+    "rule": "UNIFORM RULE; no Average mass field present; half-up rounding"
+   },
+   "legs": {
+    "value": 4,
+    "provenance": "anatomical (4 legs), not stated by source"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 25,
+    "fieldRead": "Average lifespan (Status: wild) = 25.0 years (Max Planck); only wild Average entry",
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "admLastUpdated": "2004-08-28",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "Range lifespan wild 20 (high)"
+    ]
+   },
+   "lengthCm": {
+    "value": 130,
+    "fieldRead": "Average length = 130 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "admLastUpdated": "2004-08-28"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Crocuta_crocuta/"
+  ],
+  "flags": [
+   "single wild Average entry (Max Planck) 25.0 vs wild Range maximum 20 (high): the average exceeds the listed wild maximum, internally inconsistent in ADW",
+   "diet: ADW lists carnivore + scavenger; mapped to carnivore per rule",
+   "LOOKALIKE: aardvark 61 kg vs spotted-hyena 63 kg (3.2% apart), same class/diet/habitat/legs; they differ only on lifespan (18 vs 25); length is 129 vs 130 cm"
+  ]
+ },
+ "white-rhinoceros": {
+  "scientificName": "Ceratotherium simum",
+  "provenance": {
+   "class": {
+    "value": "mammal",
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "admLastUpdated": "2017-02-05",
+    "fieldRead": "Taxonomy: Class = Mammalia (mammals)"
+   },
+   "diet": {
+    "value": "herbivore",
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "admLastUpdated": "2017-02-05",
+    "fieldRead": "Food Habits: Primary Diet: herbivore; folivore",
+    "rule": "ADW trophic mapping"
+   },
+   "habitat": {
+    "value": "savanna",
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "admLastUpdated": "2017-02-05",
+    "fieldRead": "Habitat: Terrestrial Biomes = savanna or grassland; forest; scrub forest",
+    "provenance": "owner-assigned (ADW lists several biomes: savanna or grassland; forest; scrub forest)",
+    "ownerException": "2026-12-11"
+   },
+   "weightKg": {
+    "value": 2300,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "admLastUpdated": "2017-02-05",
+    "fieldRead": "Range mass = 1000 to 3600 kg",
+    "computed": "midpoint of 1000-3600 kg = 2300.0 -> 2300",
+    "rule": "UNIFORM RULE; no Average mass field present; half-up rounding"
+   },
+   "legs": {
+    "value": 4,
+    "provenance": "anatomical (4 legs), not stated by source"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 48,
+    "fieldRead": "Average lifespan (Status: wild) = \"46 to 50 years\" (text range; midpoint 48)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "admLastUpdated": "2017-02-05",
+    "status": "wild",
+    "alternativesNotUsed": [
+     "Typical lifespan wild 39 to 43"
+    ]
+   },
+   "lengthCm": {
+    "value": 356,
+    "fieldRead": "Range length = 3.35 to 3.77 m",
+    "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+    "admLastUpdated": "2017-02-05",
+    "computed": "midpoint of 335-377 cm = 356.0 -> 356"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Ceratotherium_simum/"
+  ],
+  "flags": [
+   "wild Average lifespan is written as a text range 46 to 50; midpoint used"
+  ]
+ },
+ "jaguar": {
+  "scientificName": "Panthera onca",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_onca/",
+    "adwLastUpdated": "2009-01-18",
+    "fieldRead": null,
+    "rawText": "Average lifespan captivity 20 years; Range lifespan captivity 28 (high); Typical lifespan wild 11 to 12 years",
+    "reason": "no-wild-average-or-range",
+    "unusedCandidate": {
+     "value": 12,
+     "basis": "Typical lifespan (wild) 11 to 12, midpoint 11.5 -> 12",
+     "note": "not a rule-conforming field; NOT written to values"
+    }
+   },
+   "lengthCm": {
+    "value": 175,
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_onca/",
+    "adwLastUpdated": "2009-01-18",
+    "fieldRead": "Average length",
+    "rawText": "Average length 1.75 m (Range length 1.5 to 1.85 m)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Panthera_onca/"
+  ],
+  "flags": [
+   "lifespanYears-null:no-wild-average-or-range"
+  ]
+ },
+ "giant-panda": {
+  "scientificName": "Ailuropoda melanoleuca",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+    "adwLastUpdated": "2002-02-04",
+    "fieldRead": null,
+    "rawText": "Range lifespan captivity 34 (high); Typical lifespan wild 10 to 15; Typical lifespan captivity 30 (high)",
+    "reason": "no-wild-average-or-range",
+    "unusedCandidate": {
+     "value": 13,
+     "basis": "Typical lifespan (wild) 10 to 15, midpoint 12.5 -> 13",
+     "note": "not a rule-conforming field; NOT written to values"
+    }
+   },
+   "lengthCm": {
+    "value": 165,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+    "adwLastUpdated": "2002-02-04",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 1.5 to 1.8 m"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/"
+  ],
+  "flags": [
+   "lifespanYears-null:no-wild-average-or-range"
+  ]
+ },
+ "red-panda": {
+  "scientificName": "Ailurus fulgens",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ailurus_fulgens/",
+    "adwLastUpdated": "2008-10-31",
+    "fieldRead": null,
+    "rawText": "Range lifespan wild 14 (high) years (high bound only); Typical lifespan wild 8 to 10; Average lifespan captivity 13.4",
+    "reason": "no-wild-midpoint",
+    "unusedCandidate": {
+     "value": 9.0,
+     "basis": "Typical lifespan (wild) 8 to 10, midpoint 9.0",
+     "note": "not a rule-conforming field; NOT written to values"
+    }
+   },
+   "lengthCm": {
+    "value": 59,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ailurus_fulgens/",
+    "adwLastUpdated": "2008-10-31",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 560 to 625 mm (midpoint 592.5 mm = 59.25 cm)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Ailurus_fulgens/"
+  ],
+  "flags": [
+   "lifespanYears-null:no-wild-midpoint"
+  ]
+ },
+ "okapi": {
+  "scientificName": "Okapia johnstoni",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Okapia_johnstoni/",
+    "adwLastUpdated": "2020-09-13",
+    "fieldRead": null,
+    "rawText": "Range lifespan captivity 29 (high); Typical lifespan captivity 15 to 30",
+    "reason": "captivity-only"
+   },
+   "lengthCm": {
+    "value": 215,
+    "sourceUrl": "https://animaldiversity.org/accounts/Okapia_johnstoni/",
+    "adwLastUpdated": "2020-09-13",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 180 to 250 cm"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Okapia_johnstoni/"
+  ],
+  "flags": [
+   "lifespanYears-null:captivity-only"
+  ]
+ },
+ "south-american-tapir": {
+  "scientificName": "Tapirus terrestris",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 33,
+    "sourceUrl": "https://animaldiversity.org/accounts/Tapirus_terrestris/",
+    "adwLastUpdated": "2014-02-04",
+    "fieldRead": "Average lifespan (wild)",
+    "rawText": "Average lifespan wild 30.0 years and Average lifespan wild 35.0 years (two wild entries, Max Planck records 800/801, midpoint 32.5 -> 33)",
+    "flag": "two-conflicting-wild-averages-midpoint-used"
+   },
+   "lengthCm": {
+    "value": 212,
+    "sourceUrl": "https://animaldiversity.org/accounts/Tapirus_terrestris/",
+    "adwLastUpdated": "2014-02-04",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 204 to 220 cm"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Tapirus_terrestris/"
+  ],
+  "flags": [
+   "lifespan:two-conflicting-wild-averages-midpoint-used"
+  ]
+ },
+ "three-toed-sloth": {
+  "scientificName": "Bradypus tridactylus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Bradypus_tridactylus/",
+    "adwLastUpdated": "1999-06-07",
+    "fieldRead": null,
+    "rawText": "Page has no Life Span/Longevity section",
+    "reason": "no-lifespan-field-on-page"
+   },
+   "lengthCm": {
+    "value": 61,
+    "fieldRead": "Bradypus tridactylus grows to a length of between 1.5 and 2.5 ft.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Bradypus_tridactylus/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Bradypus_tridactylus/"
+  ],
+  "flags": [
+   "lifespanYears-null:no-lifespan-field-on-page",
+   "lengthCm-null:no-labeled-length-field"
+  ]
+ },
+ "sumatran-rhinoceros": {
+  "scientificName": "Dicerorhinus sumatrensis",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 35,
+    "sourceUrl": "https://animaldiversity.org/accounts/Dicerorhinus_sumatrensis/",
+    "adwLastUpdated": "2023-02-18",
+    "fieldRead": "Average lifespan (wild)",
+    "rawText": "Average lifespan wild 35 years (Typical lifespan wild 30 to 45)"
+   },
+   "lengthCm": {
+    "value": 300,
+    "sourceUrl": "https://animaldiversity.org/accounts/Dicerorhinus_sumatrensis/",
+    "adwLastUpdated": "2023-02-18",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 2 to 4 m (very wide ADW range)",
+    "flag": "very-wide-range"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Dicerorhinus_sumatrensis/"
+  ],
+  "flags": [
+   "length:very-wide-range"
+  ]
+ },
+ "eurasian-lynx": {
+  "scientificName": "Lynx lynx",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 5.0,
+    "sourceUrl": "https://animaldiversity.org/accounts/Lynx_lynx/",
+    "adwLastUpdated": "2010-02-21",
+    "fieldRead": "Average lifespan (wild)",
+    "rawText": "Average lifespan wild 5 years (Range lifespan wild 2 to 17)"
+   },
+   "lengthCm": {
+    "value": 100,
+    "sourceUrl": "https://animaldiversity.org/accounts/Lynx_lynx/",
+    "adwLastUpdated": "2010-02-21",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 70 to 130 cm"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Lynx_lynx/"
+  ],
+  "flags": []
+ },
+ "kinkajou": {
+  "scientificName": "Potos flavus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 29,
+    "sourceUrl": "https://animaldiversity.org/accounts/Potos_flavus/",
+    "adwLastUpdated": "2007-04-29",
+    "fieldRead": "Average lifespan (wild)",
+    "rawText": "Average lifespan wild 29.0 years"
+   },
+   "lengthCm": {
+    "value": 108,
+    "sourceUrl": "https://animaldiversity.org/accounts/Potos_flavus/",
+    "adwLastUpdated": "2007-04-29",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 820 to 1,330 mm (midpoint 1075 mm = 107.5 cm -> 108)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Potos_flavus/"
+  ],
+  "flags": []
+ },
+ "sun-bear": {
+  "scientificName": "Helarctos malayanus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Helarctos_malayanus/",
+    "adwLastUpdated": "2007-09-28",
+    "fieldRead": null,
+    "rawText": "Range lifespan captivity 24.75 (high); Average lifespan captivity 35.9",
+    "reason": "captivity-only"
+   },
+   "lengthCm": {
+    "value": 135,
+    "sourceUrl": "https://animaldiversity.org/accounts/Helarctos_malayanus/",
+    "adwLastUpdated": "2007-09-28",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 1.2 to 1.5 m"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Helarctos_malayanus/"
+  ],
+  "flags": [
+   "lifespanYears-null:captivity-only"
+  ]
+ },
+ "clouded-leopard": {
+  "scientificName": "Neofelis nebulosa",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 11,
+    "sourceUrl": "https://animaldiversity.org/accounts/Neofelis_nebulosa/",
+    "adwLastUpdated": "2009-04-26",
+    "fieldRead": "Average lifespan (wild)",
+    "rawText": "Average lifespan wild 11 years"
+   },
+   "lengthCm": {
+    "value": 175,
+    "sourceUrl": "https://animaldiversity.org/accounts/Neofelis_nebulosa/",
+    "adwLastUpdated": "2009-04-26",
+    "fieldRead": "Average length (midpoint of listed span)",
+    "rawText": "Average length 154-195 cm (midpoint 174.5 -> 175); Range length 123 to 200 cm (midpoint 161.5 -> 162)",
+    "flag": "average-length-is-a-span; range-midpoint-alternative-162"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Neofelis_nebulosa/"
+  ],
+  "flags": [
+   "length:average-length-is-a-span; range-midpoint-alternative-162"
+  ]
+ },
+ "asiatic-black-bear": {
+  "scientificName": "Ursus thibetanus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ursus_thibetanus/",
+    "adwLastUpdated": "2004-10-22",
+    "fieldRead": null,
+    "rawText": "Range lifespan wild 25 (high) (high bound only); Range lifespan captivity 33 (high); Average lifespan captivity 33.0",
+    "reason": "no-wild-midpoint"
+   },
+   "lengthCm": {
+    "value": 150,
+    "sourceUrl": "https://animaldiversity.org/accounts/Ursus_thibetanus/",
+    "adwLastUpdated": "2004-10-22",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 120 to 180 cm"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Ursus_thibetanus/"
+  ],
+  "flags": [
+   "lifespanYears-null:no-wild-midpoint"
+  ]
+ },
+ "green-iguana": {
+  "scientificName": "Iguana iguana",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 8.0,
+    "sourceUrl": "https://animaldiversity.org/accounts/Iguana_iguana/",
+    "adwLastUpdated": "2005-07-22",
+    "fieldRead": "Average lifespan (wild)",
+    "rawText": "Average lifespan wild 8 years"
+   },
+   "lengthCm": {
+    "value": 175,
+    "sourceUrl": "https://animaldiversity.org/accounts/Iguana_iguana/",
+    "adwLastUpdated": "2005-07-22",
+    "fieldRead": "Average length",
+    "rawText": "Average length 1.75 m (Range length 2 (high) m)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Iguana_iguana/"
+  ],
+  "flags": []
+ },
+ "red-eyed-tree-frog": {
+  "scientificName": "Agalychnis callidryas",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 5.0,
+    "sourceUrl": "https://animaldiversity.org/accounts/Agalychnis_callidryas/",
+    "adwLastUpdated": "2022-09-11",
+    "fieldRead": "Average lifespan (wild)",
+    "rawText": "Average lifespan wild 5 years"
+   },
+   "lengthCm": {
+    "value": 5.5,
+    "sourceUrl": "https://animaldiversity.org/accounts/Agalychnis_callidryas/",
+    "adwLastUpdated": "2022-09-11",
+    "fieldRead": "Range length (midpoint)",
+    "rawText": "Range length 4 to 7 cm"
+   },
+   "weightKg": {
+    "value": 0.011,
+    "fieldRead": "Range mass 6 to 15 g; midpoint 10.5 g, two significant figures",
+    "correctedOn": "2026-12-11",
+    "note": "rounding corrected by the audit (D-139: two significant figures under 1 kg)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Agalychnis_callidryas/"
+  ],
+  "flags": []
+ },
+ "blue-whale": {
+  "scientificName": "Balaenoptera musculus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 85,
+    "field": "Average lifespan",
+    "raw": "80-90 years",
+    "status": "wild",
+    "admLastUpdated": "2002-08-25",
+    "rule": "midpoint of range written in the Average lifespan field",
+    "note": "ADW also lists Typical lifespan wild 80 to 90 years",
+    "sourceUrl": "https://animaldiversity.org/accounts/Balaenoptera_musculus/"
+   },
+   "lengthCm": {
+    "value": 2600,
+    "field": "Average length",
+    "raw": "25-27 m",
+    "status": "wild",
+    "admLastUpdated": "2002-08-25",
+    "rule": "midpoint 26 m x 100",
+    "note": "Range length field shows only 33.5 (high) m",
+    "sourceUrl": "https://animaldiversity.org/accounts/Balaenoptera_musculus/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "fin-whale": {
+  "scientificName": "Balaenoptera physalus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 75,
+    "field": "Average lifespan",
+    "raw": "75 years",
+    "status": "wild",
+    "admLastUpdated": "2010-02-21",
+    "rule": "first listed wild Average lifespan (listed twice)",
+    "note": "Page also lists Average lifespan wild 114.0 and 116.0 years (Max Planck citation) and Range lifespan wild 95 (high); not used",
+    "sourceUrl": "https://animaldiversity.org/accounts/Balaenoptera_physalus/"
+   },
+   "lengthCm": {
+    "value": 2400,
+    "field": "Average length",
+    "raw": "24 m",
+    "status": "wild",
+    "admLastUpdated": "2010-02-21",
+    "rule": "24 m x 100",
+    "note": "Range length 19 to 27 m",
+    "sourceUrl": "https://animaldiversity.org/accounts/Balaenoptera_physalus/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: ADW lists extra wild Average lifespan values 114.0 and 116.0 (Max Planck) that look like maximum-longevity records; 75 chosen as first listed primary entry"
+  ]
+ },
+ "sperm-whale": {
+  "scientificName": "Physeter macrocephalus (ADW page title: Physeter catodon)",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 77,
+    "field": "Average lifespan",
+    "raw": "77.0 years",
+    "status": "wild",
+    "admLastUpdated": "2003-05-22",
+    "note": "cited to Max Planck Institute for Demographic Research",
+    "sourceUrl": "https://animaldiversity.org/accounts/Physeter_catodon/"
+   },
+   "lengthCm": {
+    "value": null,
+    "field": "Range length / Average length",
+    "raw": "absent",
+    "status": "wild",
+    "admLastUpdated": "2003-05-22",
+    "reason": "no-length-field",
+    "note": "Body text only: \"Males may reach 19 m while females are only 12 meters.\" (sex-split maxima, not stored)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Physeter_catodon/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "length: ADW has no Average/Range length field; body text gives male 19 m, female 12 m"
+  ]
+ },
+ "bluefin-tuna": {
+  "scientificName": "Thunnus thynnus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 15,
+    "field": "Average lifespan",
+    "raw": "15 years",
+    "status": "wild",
+    "admLastUpdated": "2006-02-18",
+    "note": "Also Range lifespan wild 30 (high) and Typical lifespan wild 10 to 25 years",
+    "sourceUrl": "https://animaldiversity.org/accounts/Thunnus_thynnus/"
+   },
+   "lengthCm": {
+    "value": 200,
+    "field": "Average length",
+    "raw": "2 m",
+    "status": "wild",
+    "admLastUpdated": "2006-02-18",
+    "rule": "2 m x 100",
+    "note": "Range length .5 to 4.5 m",
+    "sourceUrl": "https://animaldiversity.org/accounts/Thunnus_thynnus/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "great-barracuda": {
+  "scientificName": "Sphyraena barracuda",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "field": "Average lifespan",
+    "raw": "14 years",
+    "status": "captivity",
+    "admLastUpdated": "2000-11-21",
+    "reason": "captivity-only",
+    "note": "AnAge citation; no wild figure",
+    "sourceUrl": "https://animaldiversity.org/accounts/Sphyraena_barracuda/"
+   },
+   "lengthCm": {
+    "value": null,
+    "field": "Range length / Average length",
+    "raw": "absent",
+    "status": "wild",
+    "admLastUpdated": "2000-11-21",
+    "reason": "no-length-field",
+    "note": "Body text only: \"They can reach up to 2 meters in length\" (a maximum, not an average)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Sphyraena_barracuda/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: captivity-only",
+   "length: only a body-text maximum of 2 m"
+  ]
+ },
+ "common-dolphin": {
+  "scientificName": "Delphinus delphis",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 20,
+    "field": "Average lifespan",
+    "raw": "20.0 years",
+    "status": "wild",
+    "admLastUpdated": "2000-10-04",
+    "note": "cited to Max Planck; page body text says \"estimated life span of 35 to 40 years\" which conflicts",
+    "sourceUrl": "https://animaldiversity.org/accounts/Delphinus_delphis/"
+   },
+   "lengthCm": {
+    "value": 198,
+    "fieldRead": "Overall length can vary from 5 feet to a maximum of 8 feet.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Delphinus_delphis/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: field says 20.0 wild but body text says 35 to 40 years; owner may want to review",
+   "length: body text range 5-8 ft only"
+  ]
+ },
+ "leatherback-turtle": {
+  "scientificName": "Dermochelys coriacea",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "field": "Average lifespan",
+    "raw": "30 years",
+    "status": "captivity",
+    "admLastUpdated": "2007-11-27",
+    "reason": "captivity-only",
+    "note": "AnAge citation; page also says \"We have no information on the lifespan of Dermochelys coriacea\"",
+    "sourceUrl": "https://animaldiversity.org/accounts/Dermochelys_coriacea/"
+   },
+   "lengthCm": {
+    "value": 153,
+    "field": "Range length",
+    "raw": "145 to 160 cm",
+    "status": "wild",
+    "admLastUpdated": "2007-11-27",
+    "rule": "midpoint 152.5 rounded half up",
+    "note": "ADW does not say carapace or total length; body text says \"may reach a length of ca. 2.13 m\"",
+    "sourceUrl": "https://animaldiversity.org/accounts/Dermochelys_coriacea/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: captivity-only",
+   "length: 145-160 cm probably carapace length, not total length; ADW does not specify"
+  ]
+ },
+ "sea-otter": {
+  "scientificName": "Enhydra lutris",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "field": "Typical lifespan",
+    "raw": "23 (high) years",
+    "status": "wild",
+    "admLastUpdated": "2012-10-04",
+    "reason": "no-wild-average-or-range",
+    "note": "Only Typical lifespan wild 23 (high) (a maximum) and Average lifespan captivity male 19.0; neither is an allowed source",
+    "sourceUrl": "https://animaldiversity.org/accounts/Enhydra_lutris/"
+   },
+   "lengthCm": {
+    "value": 125,
+    "field": "Range length",
+    "raw": "1 to 1.5 m",
+    "status": "wild",
+    "admLastUpdated": "2012-10-04",
+    "rule": "midpoint 1.25 m x 100",
+    "sourceUrl": "https://animaldiversity.org/accounts/Enhydra_lutris/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: no wild Average or Range field"
+  ]
+ },
+ "dugong": {
+  "scientificName": "Dugong dugon",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 70,
+    "field": "Average lifespan",
+    "raw": "70 years",
+    "status": "wild",
+    "admLastUpdated": "2011-03-20",
+    "rule": "first listed wild Average lifespan",
+    "note": "Also wild 70.0 and 55.0 (x2, Max Planck) and captivity 10.0; 55.0 not used",
+    "sourceUrl": "https://animaldiversity.org/accounts/Dugong_dugon/"
+   },
+   "lengthCm": {
+    "value": 320,
+    "field": "Range length",
+    "raw": "2.4 to 4 m",
+    "status": "wild",
+    "admLastUpdated": "2011-03-20",
+    "rule": "midpoint 3.2 m x 100",
+    "sourceUrl": "https://animaldiversity.org/accounts/Dugong_dugon/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: ADW lists wild averages 70, 70.0 and 55.0; first listed (70) used"
+  ]
+ },
+ "manta-ray": {
+  "scientificName": "Mobula birostris (ADW page: Manta birostris)",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "field": "Average lifespan",
+    "raw": "20 years",
+    "status": "captivity",
+    "admLastUpdated": "2000-06-02",
+    "reason": "captivity-only",
+    "note": "AnAge citation; body text \"average life span of Manta birostris is 18-20 years\" has no wild/captivity label",
+    "sourceUrl": "https://animaldiversity.org/accounts/Manta_birostris/"
+   },
+   "lengthCm": {
+    "value": null,
+    "field": "wingspan (body text)",
+    "raw": "5.2 - 6.1 m males, 5.5 - 6.8 m females",
+    "status": "wild",
+    "admLastUpdated": "2000-06-02",
+    "reason": "wingspan-only",
+    "note": "No length field; ADW gives wingspan only",
+    "sourceUrl": "https://animaldiversity.org/accounts/Manta_birostris/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: captivity-only field",
+   "length: wingspan only, not comparable"
+  ]
+ },
+ "beluga": {
+  "scientificName": "Delphinapterus leucas",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "field": "Average lifespan",
+    "raw": "17.3 / 30.0 / 40.0 years (three wild entries, all Max Planck)",
+    "status": "wild",
+    "admLastUpdated": "2022-03-11",
+    "reason": "ambiguous-multiple-wild-averages",
+    "note": "Also Range lifespan wild 40 to 60+ years; captivity avg 3 years. No uncited primary average; three conflicting values, withheld",
+    "sourceUrl": "https://animaldiversity.org/accounts/Delphinapterus_leucas/"
+   },
+   "lengthCm": {
+    "value": 500,
+    "field": "Average length",
+    "raw": "4-6 m",
+    "status": "wild",
+    "admLastUpdated": "2022-03-11",
+    "rule": "midpoint 5 m x 100",
+    "note": "Range length 3 to 7 m",
+    "sourceUrl": "https://animaldiversity.org/accounts/Delphinapterus_leucas/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: three conflicting wild averages (17.3, 30.0, 40.0) plus Range lifespan 40 to 60+; owner decision needed"
+  ]
+ },
+ "narwhal": {
+  "scientificName": "Monodon monoceros",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 50,
+    "field": "Average lifespan",
+    "raw": "50 years",
+    "status": "wild",
+    "admLastUpdated": "2020-09-13",
+    "rule": "first listed wild Average lifespan",
+    "note": "Also wild 40.0 (Max Planck) not used; Range lifespan captivity 1 to 4 months",
+    "sourceUrl": "https://animaldiversity.org/accounts/Monodon_monoceros/"
+   },
+   "lengthCm": {
+    "value": 450,
+    "field": "Range length",
+    "raw": "4 to 5 m",
+    "status": "wild",
+    "admLastUpdated": "2020-09-13",
+    "rule": "midpoint 4.5 m x 100",
+    "sourceUrl": "https://animaldiversity.org/accounts/Monodon_monoceros/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: second wild average 40.0 differs; first listed (50) used"
+  ]
+ },
+ "walrus": {
+  "scientificName": "Odobenus rosmarus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 35,
+    "field": "Range lifespan",
+    "raw": "30 to 40 years",
+    "status": "wild",
+    "admLastUpdated": "2013-01-02",
+    "rule": "midpoint of Range lifespan wild (no Average lifespan on page)",
+    "note": "Typical lifespan wild 30 to 40 years; Range lifespan captivity 30 (high)",
+    "sourceUrl": "https://animaldiversity.org/accounts/Odobenus_rosmarus/"
+   },
+   "lengthCm": {
+    "value": 300,
+    "field": "Average length",
+    "raw": "300 cm",
+    "status": "wild",
+    "admLastUpdated": "2013-01-02",
+    "sourceUrl": "https://animaldiversity.org/accounts/Odobenus_rosmarus/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "shortfin-mako": {
+  "scientificName": "Isurus oxyrinchus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "field": "Typical lifespan",
+    "raw": "32 to 29 years",
+    "status": "wild",
+    "admLastUpdated": "2013-04-13",
+    "reason": "no-wild-average-or-range",
+    "note": "Only Typical lifespan wild \"32 to 29 years\" (malformed, reversed range) and captivity averages 5 days / 25 years",
+    "sourceUrl": "https://animaldiversity.org/accounts/Isurus_oxyrinchus/"
+   },
+   "lengthCm": {
+    "value": 350,
+    "field": "Range length",
+    "raw": "3.2 to 3.8 m",
+    "status": "wild",
+    "admLastUpdated": "2013-04-13",
+    "rule": "midpoint 3.5 m x 100",
+    "note": "Body text agrees: \"typically range in length from 3.2 m to 3.8 m\"",
+    "sourceUrl": "https://animaldiversity.org/accounts/Isurus_oxyrinchus/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: no wild Average or Range field; Typical lifespan wild is malformed (32 to 29)"
+  ]
+ },
+ "hawksbill-turtle": {
+  "scientificName": "Eretmochelys imbricata",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "field": "Range lifespan",
+    "raw": "20+ (high) years",
+    "status": "captivity",
+    "admLastUpdated": "2004-11-05",
+    "reason": "captivity-only",
+    "note": "Body text \"about 30 to 50 years\" has no wild label",
+    "sourceUrl": "https://animaldiversity.org/accounts/Eretmochelys_imbricata/"
+   },
+   "lengthCm": {
+    "value": 87,
+    "field": "Average length",
+    "raw": "87 cm",
+    "status": "wild",
+    "admLastUpdated": "2004-11-05",
+    "note": "Range length 62.5 to 114 cm",
+    "sourceUrl": "https://animaldiversity.org/accounts/Eretmochelys_imbricata/"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan: captivity-only field"
+  ]
+ },
+ "golden-eagle": {
+  "scientificName": "Aquila chrysaetos",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 28,
+    "source": "https://animaldiversity.org/accounts/Aquila_chrysaetos/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Average lifespan",
+    "raw": "340 months",
+    "status": "wild",
+    "note": "ADW gives the unit as months; converted /12 = 28.33 y"
+   },
+   "lengthCm": {
+    "value": 77,
+    "source": "https://animaldiversity.org/accounts/Aquila_chrysaetos/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Range length",
+    "raw": "70 to 84 cm",
+    "note": "midpoint"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan converted from ADW months /12"
+  ]
+ },
+ "indian-peafowl": {
+  "scientificName": "Pavo cristatus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 18,
+    "source": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+    "adwLastUpdated": "2011-02-13",
+    "field": "Average lifespan",
+    "raw": "18 years",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 150,
+    "source": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+    "adwLastUpdated": "2011-02-13",
+    "field": "Average length",
+    "raw": "1.50 m",
+    "note": "ADW range 0.86 to 2.12 m; average used per rule (likely includes train)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "length 150 cm is the ADW average (range 86-212); likely includes train"
+  ]
+ },
+ "scarlet-macaw": {
+  "scientificName": "Ara macao",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "no-wild-average-or-range-midpoint",
+    "source": "https://animaldiversity.org/accounts/Ara_macao/",
+    "adwLastUpdated": "2001-02-13",
+    "field": null,
+    "note": "ADW wild Range lifespan is only \"33 (high) years\" (no midpoint possible); only Average lifespan is captivity (64.0 y), not mixed"
+   },
+   "lengthCm": {
+    "value": 89,
+    "source": "https://animaldiversity.org/accounts/Ara_macao/",
+    "adwLastUpdated": "2001-02-13",
+    "field": "Average length",
+    "raw": "89 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "harpy-eagle": {
+  "scientificName": "Harpia harpyja",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 30,
+    "source": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+    "adwLastUpdated": "2011-02-13",
+    "field": "Average lifespan",
+    "raw": "25 to 35 years",
+    "status": "wild",
+    "note": "ADW labels a range under Average lifespan; midpoint taken"
+   },
+   "lengthCm": {
+    "value": 99,
+    "source": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+    "adwLastUpdated": "2011-02-13",
+    "field": "Average length",
+    "raw": "89 to 109 cm",
+    "note": "ADW labels a range under Average length; midpoint taken. ADW prose says 89 to 102 cm (conflict, would give 95.5)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan and length: ADW puts a range under the Average label; midpoints used",
+   "ADW prose length 89-102 cm conflicts with labelled 89-109 cm"
+  ]
+ },
+ "wandering-albatross": {
+  "scientificName": "Diomedea exulans",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 35,
+    "source": "https://animaldiversity.org/accounts/Diomedea_exulans/",
+    "adwLastUpdated": "2007-01-06",
+    "field": "Average lifespan",
+    "raw": "415 months",
+    "status": "wild",
+    "note": "ADW unit months; /12 = 34.58 y"
+   },
+   "lengthCm": {
+    "value": 123,
+    "source": "https://animaldiversity.org/accounts/Diomedea_exulans/",
+    "adwLastUpdated": "2007-01-06",
+    "field": "Range length",
+    "raw": "1.1 to 1.35 m",
+    "note": "midpoint 122.5 cm, rounded half-up to 123"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "length midpoint 122.5 rounded half-up to 123",
+   "lifespan converted from ADW months /12"
+  ]
+ },
+ "atlantic-puffin": {
+  "scientificName": "Fratercula arctica",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 20,
+    "source": "https://animaldiversity.org/accounts/Fratercula_arctica/",
+    "adwLastUpdated": "2022-03-11",
+    "field": "Average lifespan",
+    "raw": "20 years",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 18,
+    "source": "https://animaldiversity.org/accounts/Fratercula_arctica/",
+    "adwLastUpdated": "2022-03-11",
+    "field": "Average length",
+    "raw": "18 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "southern-cassowary": {
+  "scientificName": "Casuarius casuarius",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "captivity-only",
+    "source": "https://animaldiversity.org/accounts/Casuarius_casuarius/",
+    "adwLastUpdated": "2007-04-29",
+    "field": null,
+    "note": "ADW only lists Range lifespan captivity 20 to 40 years"
+   },
+   "lengthCm": {
+    "value": 136,
+    "source": "https://animaldiversity.org/accounts/Casuarius_casuarius/",
+    "adwLastUpdated": "2007-04-29",
+    "field": "Range length",
+    "raw": "102 to 170 cm",
+    "note": "midpoint"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "greater-roadrunner": {
+  "scientificName": "Geococcyx californianus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 3.8,
+    "source": "https://animaldiversity.org/accounts/Geococcyx_californianus/",
+    "adwLastUpdated": "2005-01-15",
+    "field": "Average lifespan",
+    "raw": "45 months",
+    "status": "wild",
+    "note": "ADW unit months; /12 = 3.75 y rounded half-up to 3.8"
+   },
+   "lengthCm": {
+    "value": 56,
+    "source": "https://animaldiversity.org/accounts/Geococcyx_californianus/",
+    "adwLastUpdated": "2005-01-15",
+    "field": "Range length",
+    "raw": "50 to 62 cm",
+    "note": "midpoint"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan converted from ADW months /12"
+  ]
+ },
+ "secretarybird": {
+  "scientificName": "Sagittarius serpentarius",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "captivity-only",
+    "source": "https://animaldiversity.org/accounts/Sagittarius_serpentarius/",
+    "adwLastUpdated": "2007-01-06",
+    "field": null,
+    "note": "ADW only lists Average lifespan captivity 18.6 years"
+   },
+   "lengthCm": {
+    "value": null,
+    "reason": "wingspan-only",
+    "source": "https://animaldiversity.org/accounts/Sagittarius_serpentarius/",
+    "adwLastUpdated": "2007-01-06",
+    "field": null,
+    "note": "ADW lists only Range mass and Range wingspan (1.2 to 1.35 m); no length or height"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "snowy-owl": {
+  "scientificName": "Nyctea scandiaca",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 17,
+    "source": "https://animaldiversity.org/accounts/Nyctea_scandiaca/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Average lifespan",
+    "raw": "201 months",
+    "status": "wild",
+    "note": "ADW unit months; /12 = 16.75 y"
+   },
+   "lengthCm": {
+    "value": 68,
+    "source": "https://animaldiversity.org/accounts/Nyctea_scandiaca/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Range length",
+    "raw": "63 to 73 cm",
+    "note": "midpoint"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan converted from ADW months /12"
+  ]
+ },
+ "andean-condor": {
+  "scientificName": "Vultur gryphus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "no-wild-average-or-range",
+    "source": "https://animaldiversity.org/accounts/Vultur_gryphus/",
+    "adwLastUpdated": "2014-01-27",
+    "field": null,
+    "note": "ADW has Range lifespan captivity 80 (high) and only Typical lifespan wild 50 (high) (not an Average/Range field, upper bound only)"
+   },
+   "lengthCm": {
+    "value": 113,
+    "source": "https://animaldiversity.org/accounts/Vultur_gryphus/",
+    "adwLastUpdated": "2014-01-27",
+    "field": "Range length",
+    "raw": "97.5 to 128 cm",
+    "note": "midpoint 112.75"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "Typical lifespan wild 50 (high) exists but is not an allowed field"
+  ]
+ },
+ "common-kingfisher": {
+  "scientificName": "Alcedo atthis",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 7.0,
+    "source": "https://animaldiversity.org/accounts/Alcedo_atthis/",
+    "adwLastUpdated": "2006-05-19",
+    "field": "Average lifespan",
+    "raw": "7 years",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 17,
+    "source": "https://animaldiversity.org/accounts/Alcedo_atthis/",
+    "adwLastUpdated": "2006-05-19",
+    "field": "Average length",
+    "raw": "17 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "baseline weightKg 0.03 conflicts with the 2-sig-fig rule (ADW avg 34 g -> 0.034)"
+  ]
+ },
+ "northern-gannet": {
+  "scientificName": "Morus bassanus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "no-wild-average-or-range-midpoint",
+    "source": "https://animaldiversity.org/accounts/Morus_bassanus/",
+    "adwLastUpdated": "2009-03-08",
+    "field": null,
+    "note": "ADW wild Range lifespan is only \"21 (high) years\"; no Average lifespan"
+   },
+   "lengthCm": {
+    "value": 101,
+    "source": "https://animaldiversity.org/accounts/Morus_bassanus/",
+    "adwLastUpdated": "2009-03-08",
+    "field": "Range length",
+    "raw": "92.5 to 110 cm",
+    "note": "midpoint 101.25"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "emu": {
+  "scientificName": "Dromaius novaehollandiae",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 7.0,
+    "source": "https://animaldiversity.org/accounts/Dromaius_novaehollandiae/",
+    "adwLastUpdated": "2012-10-04",
+    "field": "Average lifespan",
+    "raw": "7 years",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 175,
+    "source": "https://animaldiversity.org/accounts/Dromaius_novaehollandiae/",
+    "adwLastUpdated": "2012-10-04",
+    "field": "Average length",
+    "raw": "175 cm",
+    "note": "ADW Range length is \"190 (high) cm\"; Average length used per rule"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "ADW Range length 190 (high); Average length 175 used"
+  ]
+ },
+ "african-grey-parrot": {
+  "scientificName": "Psittacus erithacus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 23,
+    "source": "https://animaldiversity.org/accounts/Psittacus_erithacus/",
+    "adwLastUpdated": "2008-12-14",
+    "field": "Average lifespan",
+    "raw": "22.7 years",
+    "status": "wild"
+   },
+   "lengthCm": {
+    "value": 33,
+    "source": "https://animaldiversity.org/accounts/Psittacus_erithacus/",
+    "adwLastUpdated": "2008-12-14",
+    "field": "Average length",
+    "raw": "33 cm",
+    "note": "ADW wingspan lines conflict (labelled 18-20 cm vs prose 46-52 cm); not used"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "ADW wingspan lines internally inconsistent (not used)"
+  ]
+ },
+ "ostrich": {
+  "scientificName": "Struthio camelus",
+  "provenance": {
+   "class": {
+    "field": "taxonomy Class",
+    "raw": "Aves birds",
+    "source": "https://animaldiversity.org/accounts/Struthio_camelus/",
+    "adwLastUpdated": "2002-02-04"
+   },
+   "diet": {
+    "field": "Primary Diet",
+    "raw": "herbivore (granivore)",
+    "source": "https://animaldiversity.org/accounts/Struthio_camelus/",
+    "adwLastUpdated": "2002-02-04"
+   },
+   "habitat": {
+    "field": "owner-assigned (ADW: Terrestrial Biomes \"savanna or grassland\" and \"scrub forest\"; Habitat text \"drier and sandy regions of central and southern Africa\")",
+    "raw": "owner-assigned savanna",
+    "source": "https://animaldiversity.org/accounts/Struthio_camelus/",
+    "adwLastUpdated": "2002-02-04"
+   },
+   "weightKg": {
+    "field": "Range mass",
+    "raw": "90 to 130 kg",
+    "note": "midpoint 110; no Average mass listed",
+    "source": "https://animaldiversity.org/accounts/Struthio_camelus/",
+    "adwLastUpdated": "2002-02-04"
+   },
+   "legs": {
+    "field": "owner-assigned",
+    "raw": "2",
+    "note": "owner-approved; ADW has no leg count",
+    "source": "https://animaldiversity.org/accounts/Struthio_camelus/",
+    "adwLastUpdated": "2002-02-04"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "captivity-only",
+    "source": "https://animaldiversity.org/accounts/Struthio_camelus/",
+    "adwLastUpdated": "2002-02-04",
+    "field": null,
+    "note": "ADW only lists Average lifespan captivity 50.0 years"
+   },
+   "lengthCm": {
+    "value": null,
+    "reason": "no-length-field",
+    "source": "https://animaldiversity.org/accounts/Struthio_camelus/",
+    "adwLastUpdated": "2002-02-04",
+    "field": null,
+    "note": "ADW has no Average/Range length; prose only says \"stands 2 m tall\" (height, not length)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Struthio_camelus/"
+  ],
+  "flags": [
+   "habitat owner-assigned savanna"
+  ]
+ },
+ "emperor-penguin": {
+  "scientificName": "Aptenodytes forsteri",
+  "provenance": {
+   "class": {
+    "field": "taxonomy Class",
+    "raw": "Aves birds",
+    "source": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "adwLastUpdated": "2020-09-13"
+   },
+   "diet": {
+    "field": "Primary Diet",
+    "raw": "carnivore (piscivore, eats non-insect arthropods, molluscivore)",
+    "source": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "adwLastUpdated": "2020-09-13"
+   },
+   "habitat": {
+    "field": "Habitat text + Habitat Regions",
+    "raw": "\"marine birds that lives exclusively in the Antarctic\"; regions: polar, saltwater or marine; terrestrial biome icecap; aquatic biome coastal",
+    "note": "Habitat section names the Antarctic as the only habitat -> polar; alternative candidate sea (owner may review)",
+    "source": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "adwLastUpdated": "2020-09-13"
+   },
+   "weightKg": {
+    "field": "Range mass",
+    "raw": "25 to 45 kg",
+    "note": "midpoint 35; no Average mass listed",
+    "source": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "adwLastUpdated": "2020-09-13"
+   },
+   "legs": {
+    "field": "owner decision",
+    "raw": "2",
+    "source": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "adwLastUpdated": "2020-09-13"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "value": null,
+    "reason": "no-wild-average-or-range",
+    "source": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "adwLastUpdated": "2020-09-13",
+    "field": null,
+    "note": "ADW Range lifespan is captivity \"50 (high) years\"; wild is only Typical lifespan 15 to 20 years (not an Average/Range field)"
+   },
+   "lengthCm": {
+    "value": 117,
+    "source": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+    "adwLastUpdated": "2020-09-13",
+    "field": "Range length",
+    "raw": "101 to 132 cm",
+    "note": "midpoint 116.5 rounded half-up to 117; ADW prose says \"standing 101 to 132 cm tall\" so this may be standing height rather than body length"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Aptenodytes_forsteri/"
+  ],
+  "flags": [
+   "habitat polar vs sea: owner may review",
+   "lengthCm may be standing height (ADW prose \"standing ... tall\")"
+  ]
+ },
+ "adelie-penguin": {
+  "scientificName": "Pygoscelis adeliae",
+  "provenance": {
+   "class": {
+    "field": "taxonomy Class",
+    "raw": "Aves birds",
+    "source": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "adwLastUpdated": "2008-01-20"
+   },
+   "diet": {
+    "field": "Primary Diet",
+    "raw": "carnivore (piscivore, eats non-insect arthropods, molluscivore)",
+    "source": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "adwLastUpdated": "2008-01-20"
+   },
+   "habitat": {
+    "field": "Habitat text + Habitat Regions",
+    "raw": "\"Living in the Antarctic region...\"; regions: polar, terrestrial, saltwater or marine; terrestrial biome icecap; aquatic biome coastal",
+    "note": "Habitat section names the Antarctic region; sole terrestrial biome icecap -> polar; alternative candidate sea (owner may review)",
+    "source": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "adwLastUpdated": "2008-01-20"
+   },
+   "weightKg": {
+    "field": "Range mass",
+    "raw": "3.62 to 4.99 kg",
+    "note": "midpoint 4.305 -> 4.3; no Average mass listed",
+    "source": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "adwLastUpdated": "2008-01-20"
+   },
+   "legs": {
+    "field": "owner decision",
+    "raw": "2",
+    "source": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "adwLastUpdated": "2008-01-20"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "value": 11,
+    "source": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "adwLastUpdated": "2008-01-20",
+    "field": "Range lifespan",
+    "raw": "5 to 16 years",
+    "status": "wild",
+    "note": "midpoint 10.5 rounded half-up to 11 (integer since >=10); no Average lifespan listed"
+   },
+   "lengthCm": {
+    "value": 70,
+    "source": "https://animaldiversity.org/accounts/Pygoscelis_adeliae/",
+    "adwLastUpdated": "2008-01-20",
+    "field": "Average length",
+    "raw": "69.85 cm",
+    "note": "ADW prose says \"just above 60.96 cm tall\"; labelled Average length used per rule"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Pygoscelis_adeliae/"
+  ],
+  "flags": [
+   "habitat polar vs sea: owner may review",
+   "lifespan midpoint 10.5 rounded half-up to 11"
+  ]
+ },
+ "dromedary-camel": {
+  "scientificName": "Camelus dromedarius",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+    "adwLastUpdated": "1999-06-07",
+    "field": "Average lifespan",
+    "rawValue": "40.0 years (status: wild)",
+    "rule": "average wild"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+    "adwLastUpdated": "1999-06-07",
+    "field": null,
+    "rawValue": null,
+    "nullReason": "no-length-field: ADW gives only male shoulder height 1.8-2.0 m in prose (height, not length); no Average/Range length"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "arabian-oryx": {
+  "scientificName": "Oryx leucoryx",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+    "adwLastUpdated": "2001-07-24",
+    "field": "Average lifespan",
+    "rawValue": "20.8 years (status: captivity only)",
+    "nullReason": "captivity-only"
+   },
+   "lengthCm": {
+    "value": 194,
+    "fieldRead": "Head and body length of O. leucoryx varies from 1,530 to 2,350 mm. Tail length is 450-900 mm, and shoulder height is 900-1,400 mm.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "candidate-not-used: lengthCm 194 from prose head-and-body 1530-2350 mm; owner may accept prose figures"
+  ]
+ },
+ "fennec-fox": {
+  "scientificName": "Vulpes zerda",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+    "adwLastUpdated": "2004-11-05",
+    "field": "Range lifespan / Typical lifespan",
+    "rawValue": "wild: '10 (high) years'; captivity: '12 (high) years'; no Average lifespan",
+    "nullReason": "no-wild-average-or-midpoint: ADW wild range gives only an upper bound (10 high), no low value to take a midpoint"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+    "adwLastUpdated": "2004-11-05",
+    "field": "Average length",
+    "rawValue": "30 cm (Range length 30 to 40 cm)",
+    "rule": "average length listed"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "ADW 'Average length' 30 cm equals the bottom of its own Range length (30-40 cm); midpoint would be 35. Rule applied: Average first."
+  ]
+ },
+ "sand-cat": {
+  "scientificName": "Felis margarita",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Felis_margarita/",
+    "adwLastUpdated": "2004-10-14",
+    "field": "Average lifespan",
+    "rawValue": "13 years and 13.9 years (both status: captivity)",
+    "nullReason": "captivity-only"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Felis_margarita/",
+    "adwLastUpdated": "2004-10-14",
+    "field": "Range length",
+    "rawValue": "450 to 570 mm (17.72 to 22.44 in)",
+    "rule": "midpoint 510 mm = 51.0 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "ruppells-fox": {
+  "scientificName": "Vulpes rueppellii",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Vulpes_rueppellii/",
+    "adwLastUpdated": "2005-05-28",
+    "field": "Average lifespan",
+    "rawValue": "6 years (status: wild)",
+    "rule": "average wild"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Vulpes_rueppellii/",
+    "adwLastUpdated": "2005-05-28",
+    "field": "Range length",
+    "rawValue": "40 to 52 cm",
+    "rule": "midpoint 46 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "desert-hedgehog": {
+  "scientificName": "Paraechinus aethiopicus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Paraechinus_aethiopicus/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Average lifespan",
+    "rawValue": "4.5 years (status: captivity only)",
+    "nullReason": "captivity-only"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Paraechinus_aethiopicus/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Range length",
+    "rawValue": "140 to 230 mm (5.51 to 9.06 in)",
+    "rule": "midpoint 185 mm = 18.5 cm, rounded half-up to 19"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "length tie: 18.5 cm rounds to 19 (half-up); 18 under banker's rounding",
+   "candidate-not-used: wild lifespan '3-4 years' appears only in ADW prose, not in a labeled wild field"
+  ]
+ },
+ "long-eared-hedgehog": {
+  "scientificName": "Hemiechinus auritus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Hemiechinus_auritus/",
+    "adwLastUpdated": "1999-06-07",
+    "field": "Average lifespan",
+    "rawValue": "6.8 years (status: captivity only)",
+    "nullReason": "captivity-only"
+   },
+   "lengthCm": {
+    "value": 19.5,
+    "fieldRead": "Length of the head and body of Hemiechinus auritus is approximately 120-270mm, and the tail is 10-50mm long.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Hemiechinus_auritus/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "candidate-not-used: lengthCm 20 from prose head-and-body 120-270 mm; owner may accept prose figures"
+  ]
+ },
+ "desert-jerboa": {
+  "scientificName": "Jaculus jaculus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+    "adwLastUpdated": "2004-10-22",
+    "field": "Range lifespan (status: wild)",
+    "rawValue": "3 to 4 years (wild); captivity 5 to 6.4; Typical lifespan wild 2 to 3 (not used)",
+    "rule": "midpoint 3.5"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+    "adwLastUpdated": "2004-10-22",
+    "field": "Average length",
+    "rawValue": "100 mm (3.94 in); Range length 95 to 110 mm",
+    "rule": "average length listed: 100 mm = 10 cm (>=10 so integer); body only, tail 128-250 mm excluded"
+   },
+   "weightKg": {
+    "value": 0.055,
+    "fieldRead": "Average mass 55 g",
+    "correctedOn": "2026-12-11",
+    "note": "rounding corrected by the audit (D-139: two significant figures under 1 kg)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "addax": {
+  "scientificName": "Addax nasomaculatus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Addax_nasomaculatus/",
+    "adwLastUpdated": "2000-02-17",
+    "field": "Average lifespan / Range lifespan",
+    "rawValue": "captivity: Average 19.0 and 25.3 years, Range 25 (high); no wild field",
+    "nullReason": "captivity-only"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Addax_nasomaculatus/",
+    "adwLastUpdated": "2000-02-17",
+    "field": "Range length",
+    "rawValue": "150 to 170 cm",
+    "rule": "midpoint 160 cm (head-body)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "goitered-gazelle": {
+  "scientificName": "Gazella subgutturosa",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Gazella_subgutturosa/",
+    "adwLastUpdated": "2011-06-19",
+    "field": "Average lifespan",
+    "rawValue": "6 years (status: wild); Range wild 12 (high), captivity 20 (high)",
+    "rule": "average wild"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Gazella_subgutturosa/",
+    "adwLastUpdated": "2011-06-19",
+    "field": "Range length",
+    "rawValue": "940 to 1260 mm (37.01 to 49.61 in)",
+    "rule": "midpoint 1100 mm = 110 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "asian-wild-ass": {
+  "scientificName": "Equus hemionus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Equus_hemionus/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Range lifespan / Typical lifespan / Average lifespan",
+    "rawValue": "wild: Range '14 (high) years', Typical '4 to 8 years'; captivity: Range 26 (high), Average 38.8; no wild Average",
+    "nullReason": "no-wild-average-or-midpoint: ADW 'Range lifespan' wild gives only an upper bound (14 high); the wild 4-8 range is a 'Typical lifespan' field, not an Average/Range lifespan field"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Equus_hemionus/",
+    "adwLastUpdated": "2002-02-04",
+    "field": "Range length",
+    "rawValue": "1.98 to 2.44 m (6.50 to 8.01 ft)",
+    "rule": "midpoint 2.21 m = 221 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "candidate-not-used: wild 'Typical lifespan' 4 to 8 years (midpoint 6.0) if owner accepts the Typical field"
+  ]
+ },
+ "fat-sand-rat": {
+  "scientificName": "Psammomys obesus",
+  "provenance": null,
+  "newProvenance": {
+   "lifespanYears": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Psammomys_obesus/",
+    "adwLastUpdated": "2004-08-28",
+    "field": "Average lifespan",
+    "rawValue": "14 months (status: wild); captivity 3-4 years and 3.2 years",
+    "rule": "14 months / 12 = 1.17 years -> 1.2"
+   },
+   "lengthCm": {
+    "sourceUrl": "https://animaldiversity.org/accounts/Psammomys_obesus/",
+    "adwLastUpdated": "2004-08-28",
+    "field": "Range length",
+    "rawValue": "130 to 185 mm (5.12 to 7.28 in); head+body, tail 110-150 mm excluded",
+    "rule": "midpoint 157.5 mm = 15.75 cm -> 16"
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "american-alligator": {
+  "scientificName": "Alligator mississippiensis",
+  "provenance": {
+   "note": "original five columns verified in round 1 from ADW; unchanged",
+   "sourceUrls": [
+    "https://animaldiversity.org/accounts/Alligator_mississippiensis/"
+   ]
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Alligator_mississippiensis/",
+    "lastUpdated": "2019-04-18",
+    "value": null,
+    "reason": "no-wild-average-or-range-midpoint",
+    "adwRowsSeen": [
+     "Range lifespan | wild | 56 (high) years (maximum only)",
+     "Typical lifespan | wild | 20 to 30 years (not a rule field)",
+     "Average lifespan | captivity | 50 years (and 34.8, 56.0, 47.8 captivity rows)"
+    ],
+    "candidateIfTypicalLifespanAllowed": {
+     "value": 25,
+     "basis": "midpoint of Typical lifespan (wild) 20 to 30"
+    }
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Alligator_mississippiensis/",
+    "lastUpdated": "2019-04-18",
+    "value": 350,
+    "field": "Average length",
+    "raw": "350 cm"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan null: ADW has no Average lifespan (wild) and its Range lifespan (wild) is a maximum only (56 high)",
+   "not venomous: crocodilian kept per owner"
+  ]
+ },
+ "morelets-crocodile": {
+  "scientificName": "Crocodylus moreletii",
+  "provenance": {
+   "note": "original five columns verified in round 1 from ADW; unchanged",
+   "sourceUrls": [
+    "https://animaldiversity.org/accounts/Crocodylus_moreletii/"
+   ]
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Crocodylus_moreletii/",
+    "lastUpdated": "2005-01-15",
+    "value": 60,
+    "field": "Average lifespan (Status: wild)",
+    "raw": "60 years",
+    "otherRowsSeen": [
+     "Typical lifespan wild 50 to 65",
+     "Average lifespan captivity 65",
+     "Range lifespan captivity 80 (high)"
+    ]
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Crocodylus_moreletii/",
+    "lastUpdated": "2005-01-15",
+    "value": 300,
+    "field": "Average length",
+    "raw": "3.0 m"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "not venomous: crocodilian kept per owner"
+  ]
+ },
+ "spectacled-caiman": {
+  "scientificName": "Caiman crocodilus",
+  "provenance": {
+   "note": "original five columns verified in round 1 from ADW; unchanged",
+   "sourceUrls": [
+    "https://animaldiversity.org/accounts/Caiman_crocodilus/"
+   ]
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Caiman_crocodilus/",
+    "lastUpdated": "2010-02-21",
+    "value": null,
+    "reason": "no-wild-average-or-range-midpoint",
+    "adwRowsSeen": [
+     "Range lifespan | wild | 60 (high) years (maximum only)",
+     "Typical lifespan | wild | 30 to 40 years (not a rule field)",
+     "Range lifespan | captivity | 24 (high)",
+     "Average lifespan | captivity | 20 years"
+    ],
+    "candidateIfTypicalLifespanAllowed": {
+     "value": 35,
+     "basis": "midpoint of Typical lifespan (wild) 30 to 40"
+    }
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Caiman_crocodilus/",
+    "lastUpdated": "2010-02-21",
+    "value": 200,
+    "field": "Average length",
+    "raw": "2 m"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lifespan null: ADW wild Range lifespan is a maximum only (60 high)",
+   "not venomous: crocodilian kept per owner"
+  ]
+ },
+ "gaboon-viper": {
+  "scientificName": "Bitis gabonica",
+  "provenance": {
+   "note": "original five columns verified in round 1 from ADW; unchanged",
+   "sourceUrls": [
+    "https://animaldiversity.org/accounts/Bitis_gabonica/"
+   ]
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Bitis_gabonica/",
+    "lastUpdated": "2006-06-09",
+    "value": null,
+    "reason": "captivity-only",
+    "adwRowsSeen": [
+     "Average lifespan | captivity | 18 years",
+     "prose: 'There is no information on the longevity of gaboon vipers.'"
+    ]
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Bitis_gabonica/",
+    "lastUpdated": "2006-06-09",
+    "value": 120,
+    "field": "Average length",
+    "raw": "1.2 m",
+    "otherRowsSeen": [
+     "Range length 2.2 (high) m (maximum only)"
+    ]
+   }
+  },
+  "sourceUrls": null,
+  "flags": []
+ },
+ "sidewinder": {
+  "scientificName": "Crotalus cerastes",
+  "provenance": {
+   "note": "original five columns verified in round 1 from ADW; unchanged",
+   "sourceUrls": [
+    "https://animaldiversity.org/accounts/Crotalus_cerastes/"
+   ]
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Crotalus_cerastes/",
+    "lastUpdated": "2021-05-15",
+    "value": null,
+    "reason": "no-wild-average-or-range-midpoint",
+    "adwRowsSeen": [
+     "Typical lifespan | wild | 5 to 13 years (not a rule field)",
+     "Average lifespan | captivity | 20 years",
+     "Average lifespan | captivity | 27.3 years (AnAge)"
+    ],
+    "candidateIfTypicalLifespanAllowed": {
+     "value": 9.0,
+     "basis": "midpoint of Typical lifespan (wild) 5 to 13"
+    }
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Crotalus_cerastes/",
+    "lastUpdated": "2021-05-15",
+    "value": 50,
+    "field": "Average length",
+    "raw": "50 cm",
+    "note": "ADW prose describes this as snout-vent length (range 44.6 to 61.5 cm), so total length is larger"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "lengthCm is snout-vent length per ADW prose, not total length"
+  ]
+ },
+ "brown-tree-snake": {
+  "scientificName": "Boiga irregularis",
+  "provenance": {
+   "note": "original five columns verified in round 1 from ADW; unchanged",
+   "sourceUrls": [
+    "https://animaldiversity.org/accounts/Boiga_irregularis/"
+   ]
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Boiga_irregularis/",
+    "lastUpdated": "2017-01-07",
+    "value": 13,
+    "field": "Range lifespan (Status: wild)",
+    "raw": "10 to 15 years",
+    "basis": "midpoint 12.5, rounded half-up to 13 (>=10 so integer)",
+    "otherRowsSeen": [
+     "Range lifespan captivity 9.25 (high)",
+     "no Average lifespan row"
+    ]
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Boiga_irregularis/",
+    "lastUpdated": "2017-01-07",
+    "value": 170,
+    "field": "Average length",
+    "raw": "1.7 m",
+    "note": "ADW prose says '2 to 2.5 m long' and 'up to 3 m'; the Average length field (1.7 m) was used per rule"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "ADW Average length field (1.7 m) is below the prose figure (2 to 2.5 m); rule value used",
+   "lifespan 13 comes from midpoint 12.5 rounded half-up (banker's rounding would give 12)"
+  ]
+ },
+ "cane-toad": {
+  "scientificName": "Rhinella marina",
+  "provenance": {
+   "note": "original five columns verified in round 1 from ADW; unchanged",
+   "sourceUrls": [
+    "https://animaldiversity.org/accounts/Rhinella_marina/"
+   ]
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Rhinella_marina/",
+    "lastUpdated": "2001-07-24",
+    "value": null,
+    "reason": "no-wild-average-or-range-midpoint",
+    "adwRowsSeen": [
+     "Range lifespan | wild | 10 (high) years (maximum only)",
+     "Average lifespan | female | captivity | 8.0 years",
+     "prose: 'reaching ages up to ten years'"
+    ]
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Rhinella_marina/",
+    "lastUpdated": "2001-07-24",
+    "value": 19,
+    "field": "Range length",
+    "raw": "150 to 238 mm",
+    "basis": "no Average length row; midpoint 194 mm = 19.4 cm, rounded to integer 19",
+    "note": "ADW prose: 'generally approximately 150 to 175 mm', 238 mm is the maximum, so the range midpoint overstates the usual adult"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "poisonous (skin toxins), not venomous: kept per owner",
+   "lengthCm midpoint uses a range whose top is the maximum (238 mm); typical adult is 150 to 175 mm"
+  ]
+ },
+ "deathstalker-scorpion": {
+  "scientificName": "Leiurus quinquestriatus",
+  "provenance": {
+   "class": {
+    "source": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/",
+    "lastUpdated": "2012-08-07",
+    "support": "ADW classification: Class Arachnida"
+   },
+   "diet": {
+    "source": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/",
+    "lastUpdated": "2012-08-07",
+    "support": "Primary Diet: carnivore (sub-term insectivore)"
+   },
+   "habitat": {
+    "source": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/",
+    "lastUpdated": "2012-08-07",
+    "support": "Terrestrial Biomes: desert or dune; prose: 'Deathstalkers are found in arid and hyper-arid regions of North Africa and the Middle East.'"
+   },
+   "weightKg": {
+    "source": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/",
+    "lastUpdated": "2012-08-07",
+    "support": "Range mass 1 to 2.5 g (no Average mass row); midpoint 1.75 g = 0.00175 kg; 2 significant figures half-up = 0.0018",
+    "field": "Range mass",
+    "rawG": [
+     1,
+     2.5
+    ]
+   },
+   "legs": {
+    "status": "anatomical-not-stated-by-source",
+    "basis": "scorpion = 8 legs"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/",
+    "lastUpdated": "2012-08-07",
+    "value": null,
+    "reason": "no-wild-figure",
+    "note": "ADW lifespan section has no labelled rows; prose: 'The lifespan of deathstalkers is not readily available.' and generic 'lifespan of scorpions ... 4 to 25 years' (genus-wide, not used)"
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/",
+    "lastUpdated": "2012-08-07",
+    "value": 9.5,
+    "field": "Range length",
+    "raw": "80 to 110 mm",
+    "basis": "no Average length row; midpoint 95 mm = 9.5 cm (1 decimal, under 10 cm)"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "Gulf-familiar animal (Leiurus quinquestriatus, also called the Palestine yellow scorpion)",
+   "ADW prose gives mass as '1.0 to 2.5 g' and table as '1 to 2.5 g': same midpoint",
+   "0.00175 kg rounds half-up to 0.0018 (floating-point or banker's rounding could give 0.0017)",
+   "nameAr from model knowledge, not sourced"
+  ]
+ },
+ "desert-hairy-scorpion": {
+  "scientificName": "Hadrurus arizonensis",
+  "provenance": {
+   "class": {
+    "status": "anatomical-not-stated-by-source",
+    "basis": "ADW page for this species shows only the species rank in its classification table (no Class row); the page calls it a 'scorpion', which is class Arachnida",
+    "source": "https://animaldiversity.org/accounts/Hadrurus_arizonensis/"
+   },
+   "diet": {
+    "source": "https://animaldiversity.org/accounts/Hadrurus_arizonensis/",
+    "lastUpdated": "2013-09-09",
+    "support": "Primary Diet: carnivore (insectivore; eats non-insect arthropods)"
+   },
+   "habitat": {
+    "source": "https://animaldiversity.org/accounts/Hadrurus_arizonensis/",
+    "lastUpdated": "2013-09-09",
+    "support": "Terrestrial Biomes: desert or dune; prose: 'generally found within the Sonoran and Mojave deserts'"
+   },
+   "weightKg": {
+    "source": "https://animaldiversity.org/accounts/Hadrurus_arizonensis/",
+    "lastUpdated": "2013-09-09",
+    "support": "Average mass 5 g = 0.005 kg (Range mass 4 to 7 g); written 0.0050 kg at 2 significant figures",
+    "field": "Average mass",
+    "rawG": 5
+   },
+   "legs": {
+    "status": "anatomical-not-stated-by-source",
+    "basis": "scorpion = 8 legs"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Hadrurus_arizonensis/",
+    "lastUpdated": "2013-09-09",
+    "value": null,
+    "reason": "no-wild-average-or-range-midpoint",
+    "note": "ADW has only Typical lifespan wild 7 to 10 (not a rule field), Range lifespan captivity 25 (high), Typical lifespan captivity 15 to 20",
+    "candidateIfTypicalLifespanAllowed": {
+     "value": 8.5,
+     "basis": "midpoint of Typical lifespan (wild) 7 to 10"
+    }
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Hadrurus_arizonensis/",
+    "lastUpdated": "2013-09-09",
+    "value": 15,
+    "field": "Average length",
+    "raw": "15 cm",
+    "otherRowsSeen": [
+     "Range length 10 to 18 cm"
+    ]
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "class read from taxonomy knowledge, not from the ADW page (page lacks a Class row)",
+   "low name recognition for Gulf players (North American desert scorpion)",
+   "venom is mild to humans; kept because it is a venomous scorpion",
+   "nameAr from model knowledge, not sourced"
+  ]
+ },
+ "platypus": {
+  "scientificName": "Ornithorhynchus anatinus",
+  "provenance": {
+   "class": {
+    "source": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+    "lastUpdated": "2008-05-25",
+    "support": "ADW classification: Class Mammalia"
+   },
+   "diet": {
+    "source": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+    "lastUpdated": "2008-05-25",
+    "support": "Primary Diet: carnivore (eats non-insect arthropods, molluscivore)"
+   },
+   "habitat": {
+    "source": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+    "lastUpdated": "2008-05-25",
+    "support": "Habitat Regions: freshwater; Aquatic Biomes: lakes and ponds, rivers and streams; prose: 'Duck-billed platypuses inhabit rivers, lagoons, and streams'",
+    "habitatNote": "page's Terrestrial Biomes row also says 'mountains' (burrows in banks); freshwater taken as the primary habitat"
+   },
+   "weightKg": {
+    "source": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+    "lastUpdated": "2008-05-25",
+    "support": "Average mass 1.52 kg (Range mass 0.8 to 2.5 kg); 1 to 10 kg rule gives 1.5",
+    "field": "Average mass",
+    "rawKg": 1.52
+   },
+   "legs": {
+    "status": "anatomical-not-stated-by-source",
+    "basis": "quadruped mammal = 4 legs"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+    "lastUpdated": "2008-05-25",
+    "value": null,
+    "reason": "conflicting",
+    "note": "ADW rows contradict: Average lifespan wild 17.0 years but Range lifespan wild 12 (high) years and prose 'They can live up to 12 years in the wild'; withheld",
+    "candidateIfAllowed": {
+     "value": 17,
+     "basis": "Average lifespan (wild) 17.0 as printed, disputed by the page's own 12-year maximum"
+    }
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+    "lastUpdated": "2008-05-25",
+    "value": 47,
+    "field": "Average length",
+    "raw": "465 mm",
+    "basis": "46.5 cm, rounded half-up to 47"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "venomous (males carry a venom spur) but the ADW page text read was about general biology; venom claim is common knowledge, not read from the page extract",
+   "ADW habitat 'mountains' biome row and 'freshwater' rows coexist; freshwater chosen from the prose and aquatic biomes",
+   "lifespan withheld: ADW wild average 17.0 contradicts its own 12-year wild maximum",
+   "nameAr from model knowledge, not sourced"
+  ]
+ },
+ "sunda-slow-loris": {
+  "scientificName": "Nycticebus coucang",
+  "provenance": {
+   "class": {
+    "source": "https://animaldiversity.org/accounts/Nycticebus_coucang/",
+    "lastUpdated": "2013-06-09",
+    "support": "ADW classification: Class Mammalia"
+   },
+   "diet": {
+    "source": "https://animaldiversity.org/accounts/Nycticebus_coucang/",
+    "lastUpdated": "2013-06-09",
+    "support": "Primary Diet lists carnivore (insectivore), herbivore (frugivore, nectarivore) and omnivore: omnivore"
+   },
+   "habitat": {
+    "source": "https://animaldiversity.org/accounts/Nycticebus_coucang/",
+    "lastUpdated": "2013-06-09",
+    "support": "Terrestrial Biomes: forest, rainforest, scrub forest; prose: 'Sunda slow lorises mainly inhabit primary and secondary tropical lowland forests.'"
+   },
+   "weightKg": {
+    "source": "https://animaldiversity.org/accounts/Nycticebus_coucang/",
+    "lastUpdated": "2013-06-09",
+    "support": "Range mass 599 to 685 g (no Average mass row); midpoint 642 g = 0.642 kg, under 1 kg at 2 significant figures = 0.64",
+    "field": "Range mass",
+    "rawG": [
+     599,
+     685
+    ]
+   },
+   "legs": {
+    "status": "anatomical-not-stated-by-source",
+    "basis": "primate with four limbs = 4 legs (like other quadruped mammals in the set)"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Nycticebus_coucang/",
+    "lastUpdated": "2013-06-09",
+    "value": 20,
+    "field": "Average lifespan (Status: wild)",
+    "raw": "20 years",
+    "otherRowsSeen": [
+     "Range lifespan wild 22 (high)",
+     "Average lifespan captivity 24 / 26.5 / 20.0"
+    ]
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Nycticebus_coucang/",
+    "lastUpdated": "2013-06-09",
+    "value": 33,
+    "field": "Range length",
+    "raw": "27 to 38 cm",
+    "basis": "no Average length row; midpoint 32.5 cm, rounded half-up to 33"
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "only venomous primate; ADW describes an elbow-gland toxin that is 'poisonous' and spread on fur, which becomes venom in the bite once mixed with saliva (page wording is 'toxin/poisonous', not 'venomous')",
+   "not Gulf-familiar; high novelty",
+   "nameAr from model knowledge, not sourced"
+  ]
+ },
+ "banded-sea-krait": {
+  "scientificName": "Laticauda colubrina",
+  "provenance": {
+   "class": {
+    "source": "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+    "lastUpdated": "2011-02-13",
+    "support": "ADW classification: Class Reptilia"
+   },
+   "diet": {
+    "source": "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+    "lastUpdated": "2011-02-13",
+    "support": "Primary Diet: carnivore (piscivore)"
+   },
+   "habitat": {
+    "source": "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+    "lastUpdated": "2011-02-13",
+    "support": "Habitat Regions: saltwater or marine; Aquatic Biomes: reef, coastal; prose: 'Their primary habitat is shallow coral reef waters where their primary food source (eel) resides.'"
+   },
+   "weightKg": {
+    "source": "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+    "lastUpdated": "2011-02-13",
+    "support": "The 'Average mass' row itself holds a range '600 to 1800 g' (no Range mass row); midpoint 1200 g = 1.2 kg",
+    "field": "Average mass",
+    "rawG": [
+     600,
+     1800
+    ]
+   },
+   "legs": {
+    "status": "anatomical-not-stated-by-source",
+    "basis": "snake = 0 legs"
+   }
+  },
+  "newProvenance": {
+   "lifespanYears": {
+    "source": "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+    "lastUpdated": "2011-02-13",
+    "value": null,
+    "reason": "no-wild-figure",
+    "note": "ADW Lifespan/Longevity section holds prose only, no labelled rows or Status fields"
+   },
+   "lengthCm": {
+    "source": "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+    "lastUpdated": "2011-02-13",
+    "value": 125,
+    "field": "Average length",
+    "raw": "125 cm",
+    "otherRowsSeen": [
+     "Range length 75 to 360 cm"
+    ]
+   }
+  },
+  "sourceUrls": null,
+  "flags": [
+   "weight: ADW 'Average mass' field is a range (600 to 1800 g); midpoint used; owner confirm (round 1 listed this as an owner question)",
+   "page date read now is 2011-02-13; round 1 recorded 2011-02-11",
+   "Gulf/Red Sea relevance: sea snakes, but this species is Indo-Pacific, not Arabian Gulf",
+   "nameAr from model knowledge, not sourced"
+  ]
+ },
+ "tiger": {
+  "scientificName": "Panthera tigris",
+  "provenance": null,
+  "newProvenance": {
+   "lengthCm": {
+    "value": 284,
+    "fieldRead": "Male Siberian tigers can grow to 3.7 meters and weigh over 423 kg; females are up to 2.4 meters in length and 168 kg. [Range mass 91 to 423 kg; Range length 1.98 to 3.7 m]",
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_tigris/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   },
+   "weightKg": {
+    "value": 257,
+    "fieldRead": "[Range mass 91 to 423 kg]",
+    "computed": "no ADW average; midpoint of range 91-423 = 257",
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_tigris/"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Panthera_tigris/"
+  ],
+  "flags": [
+   "habitat forest is a proposal; weight and length are midpoints across subspecies - owner decides"
+  ]
+ },
+ "giraffe": {
+  "scientificName": "Giraffa camelopardalis",
+  "provenance": null,
+  "newProvenance": {
+   "weightKg": {
+    "value": 1555,
+    "fieldRead": "Range mass 1180 to 1930 kg",
+    "computed": "midpoint = 1555",
+    "sourceUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Giraffa_camelopardalis/"
+  ],
+  "flags": [
+   "habitat: ADW lists savanna and scrub forest; savanna chosen - owner confirms"
+  ]
+ }
+}

@@ -180,6 +180,10 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'expire-moving-xo-placement',
   'open-moving-xo-question',
   'exhaust-moving-xo-content',
+  // خمّن المخفي: the guess, the turn clock, and the host moving past a round.
+  'submit-qassa-athar-guess',
+  'expire-qassa-athar-turn',
+  'advance-qassa-athar',
   // Neutral reference mode.
   'advance-phase',
   // Bomb.

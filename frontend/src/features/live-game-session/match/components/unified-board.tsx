@@ -217,7 +217,8 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                       isController &&
                       selectionOpen &&
                       position.status === "available" &&
-                      position.launchability === "launchable"
+                      position.launchability === "launchable" &&
+                      !position.contentSpent
                     }
                     blockedReason={(position) =>
                       isController &&
