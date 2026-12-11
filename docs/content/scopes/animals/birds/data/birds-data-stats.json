@@ -1,20 +1,467 @@
 {
  "asOf": "2026-12-12",
- "what": "Number facts for «مين أقرب» (animals/birds). Every reading is the page's own wording, extracted by script from the downloaded page text (a missing quote stops the script). Rule: usable only when a source states the figure and no reputable source differs by more than ~10%. Ranges alone and computed midpoints are not usable. Weights are not used.",
- "sourcesNotReached": [
-  "allaboutbirds.org (Cornell) 403",
-  "britannica.com 403",
-  "nationalzoo.si.edu pages other than ostrich (404)",
-  "hub.jhu.edu 403",
-  "smithsonianmag.com 403",
-  "amnh.org 403",
-  "extension.missouri.edu 403",
-  "penguins.neaq.org (did not resolve)",
-  "ocean.si.edu 403",
-  "audubon.org barn-owl page 403",
-  "Wikipedia API rate-limited (429) on several pages; retried until read. No workaround attempted for refusals."
+ "version": 2,
+ "what": "v2: the 7 Families number questions checked under the numbers rule, plus extras. Quotes are verbatim and each was found in the downloaded page text by script before writing.",
+ "rule": "A number is usable only when a page states that figure and no reputable page differs by more than ~10 percent (a range that contains the figure counts as compatible). No computed midpoints. No animal weights.",
+ "questions": [
+  {
+   "ask": 1,
+   "key": "chicken-incubation",
+   "question": "كم يوم تحضن الدجاجة بيضها لين يفقس تقريبًا؟",
+   "unit": "يوم",
+   "status": "verified",
+   "value": 21,
+   "readings": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chicken",
+     "wording": "Fertile chicken eggs hatch at the end of the incubation period, about 21 days",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en)"
+    },
+    {
+     "url": "https://extension.msstate.edu/agriculture/livestock/poultry/incubation-duration-periods",
+     "wording": "In general, the incubation periods are 21 days for chickens",
+     "read": "2026-12-12",
+     "tier": "Mississippi State University Extension"
+    }
+   ],
+   "spreadPct": 0,
+   "note": "Two independent pages state 21; no page differs. Hen, not rooster (the picture answer is the rooster; the question asks about the hen)."
+  },
+  {
+   "ask": 2,
+   "key": "ostrich-incubation",
+   "question": "بيضة النعامة كم يوم تنحضن لين تفقس تقريبًا؟",
+   "unit": "يوم",
+   "status": "disputed",
+   "value": null,
+   "readings": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "Incubation period: 42 to 46 days",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "After about 45 days of incubation, the chicks hatch from the eggs.",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+     "wording": "The incubation period is 35 to 45 days, which is rather short compared to other ratites.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Struthio_camelus/",
+     "wording": "Eggs take approximately 40 days to hatch.",
+     "read": "2026-12-12",
+     "tier": "Animal Diversity Web"
+    }
+   ],
+   "spreadPct": 12.5,
+   "note": "One page states 45 (NZP), 40 (ADW) is 11 percent below it, Wikipedia 35 to 45, SDZWA 42 to 46. No single figure survives the 10 percent rule: 45 versus 40 is 12.5 percent of 40. Withheld."
+  },
+  {
+   "ask": 3,
+   "key": "emperor-penguin-incubation",
+   "question": "ذكر البطريق الإمبراطور يحضن البيضة على رجوله، كم يوم تقريبًا؟",
+   "unit": "يوم",
+   "status": "verified",
+   "value": 65,
+   "readings": [
+    {
+     "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+     "wording": "They do this for roughly 65 days, or until females have returned.",
+     "read": "2026-12-12",
+     "tier": "Animal Diversity Web"
+    },
+    {
+     "url": "https://nzbirdsonline.org.nz/species/emperor-penguin",
+     "wording": "Incubation length (mean) 65 days",
+     "read": "2026-12-12",
+     "tier": "New Zealand Birds Online (Te Papa/Birds NZ)"
+    },
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/540367-longest-egg-incubation-for-a-penguin",
+     "wording": "incubates its single egg for between 62–67 days, with an average incubation period of 64 days",
+     "read": "2026-12-12",
+     "tier": "Guinness World Records"
+    }
+   ],
+   "otherReadings": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+     "wording": "There he balances it on the tops of his feet, engulfing it with loose skin and feathers for around 65–75 days until hatching",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.wwf.org.uk/node/37706",
+     "wording": "He’ll do this for between 65-75 days until the female returns from feeding",
+     "read": "2026-12-12",
+     "tier": "WWF-UK"
+    }
+   ],
+   "spreadPct": 1.5,
+   "note": "Three pages state 64 to 65 (62 to 67 range). Wikipedia, WWF-UK and EarthSky say 65 to 75, whose lower end equals 65; the upper end 75 is 15 percent above. I read a range that starts at 65 as consistent with 65, as in v1. Judgement for the coordinator: if a range reaching 75 counts as a source that differs, this becomes disputed. Question must say «تقريبًا»."
+  },
+  {
+   "ask": 4,
+   "key": "ostrich-top-speed",
+   "question": "النعامة لا ركضت بأقصى سرعتها، كم توصل تقريبًا؟",
+   "unit": "كم/س",
+   "status": "verified",
+   "value": 70,
+   "readings": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "Ostriches can sprint in short bursts up to 43 miles per hour (70 kilometers per hour)",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "The fastest bird on land, ostriches can sprint up to 43 miles (70 kilometers) per hour.",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+     "wording": "short bursts up to about 70 km/h (43 mph)",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Struthio_camelus/",
+     "wording": "They can achieve speeds of up to 40 miles per hour",
+     "read": "2026-12-12",
+     "tier": "Animal Diversity Web"
+    }
+   ],
+   "spreadPct": 8.7,
+   "note": "Three pages state 70; ADW 40 mph (64 km/h) is 8.7 percent below. Same as v1."
+  },
+  {
+   "ask": 5,
+   "key": "peregrine-dive-speed",
+   "question": "الشاهين لا انقضّ على صيده من فوق، كم توصل سرعته تقريبًا؟",
+   "unit": "كم/س",
+   "status": "disputed",
+   "value": null,
+   "readings": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+     "wording": "Some sources state that the peregrine falcon can reach over 320 km/h (200 mph) during its stoop",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+     "wording": "in 2005 Ken Franklin recorded a falcon stooping at a top speed of 389 km/h (242 mph)",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+     "wording": "the highest reliably measured being 184 km/h (114 mph)",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.audubon.org/field-guide/bird/peregrine-falcon",
+     "wording": "the Peregrine Falcon may possibly reach 200 mph",
+     "read": "2026-12-12",
+     "tier": "Audubon Field Guide"
+    }
+   ],
+   "spreadPct": 111,
+   "note": "184, over 320, 322, 389: 111 percent spread, and the same Wikipedia page gives the 184 and 389 readings. Withheld, as ANGLES expected."
+  },
+  {
+   "ask": 6,
+   "key": "emperor-penguin-deepest-recorded-dive",
+   "question": "أعمق غوصة سجّلها العلماء لبطريق إمبراطور، كم متر تقريبًا؟",
+   "unit": "متر",
+   "status": "verified",
+   "value": 564,
+   "readings": [
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/deepest-dive-by-a-bird",
+     "wording": "The greatest depth accurately measured for any bird is 564 metres (1,850 feet) by an emperor penguin",
+     "read": "2026-12-12",
+     "tier": "Guinness World Records"
+    },
+    {
+     "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/how-deep-can-they-dive/",
+     "wording": "The deepest dive we have on record was an incredible 565 m deep!",
+     "read": "2026-12-12",
+     "tier": "Australian Antarctic Division (government)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+     "wording": "In 1994, a penguin from Auster rookery reached a depth of 564 m (1,850 ft)",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "otherReadings": [
+    {
+     "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+     "wording": "They can dive to depths of up to 500 m.",
+     "read": "2026-12-12",
+     "tier": "Animal Diversity Web"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+     "wording": "diving to a depth of 535 m (1,755 ft)",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "spreadPct": 1.2,
+   "note": "VERIFIED ONLY IF the question asks for the deepest RECORDED dive (564 or 565 m; three pages). Pages that give a general capability say 500 (ADW, 11.4 percent below 564, 12.8 percent of 500) or 535 (Wikipedia, 5 percent below); these are the \"disputed\" v1 readings. v1 asked \"how deep can it dive\" which is disputed; the record wording resolves it. Judgement for the coordinator: whether the record wording is accepted."
+  },
+  {
+   "ask": 7,
+   "key": "ostrich-height-record",
+   "question": "أطول ذكر نعامة، كم متر يوصل طوله تقريبًا؟",
+   "unit": "متر",
+   "status": "verified",
+   "value": 2.7,
+   "readings": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "male, 6.9 to 9 feet (21. to 2.7 meters)",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (the page prints \"21.\" for 2.1, a typo)"
+    },
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "a fully-grown ostrich can measure up to 9 feet tall",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://kids.nationalgeographic.com/animals/birds/ostrich/",
+     "wording": "An ostrich stands up to 9 feet (2.7 meters) tall",
+     "read": "2026-12-12",
+     "tier": "National Geographic Kids"
+    },
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/70905-largest-bird-living",
+     "wording": "Males of this flightless ratite have been recorded standing up to 9 ft (2.74 m) tall",
+     "read": "2026-12-12",
+     "tier": "Guinness World Records"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+     "wording": "(6 ft 11 in to 9 ft 0 in) tall and weigh 100 to 130 kg",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "spreadPct": 1.5,
+   "note": "\"Up to\" figure: 9 ft = 2.7 m (2.74 m at Guinness; Wikipedia range top about 2.75 m). Five pages. The question MUST ask for the tallest male («أطول ذكر») or «حتى», never \"the ostrich\" (average male is 2.1 to 2.75 m, a 2.1 reading would look like a mismatch)."
+  }
  ],
- "animals": [
+ "extras": [
+  {
+   "key": "bald-eagle-incubation",
+   "question": "العقاب الأصلع كم يوم يحضنون بيضهم لين يفقس تقريبًا؟",
+   "unit": "يوم",
+   "status": "verified",
+   "value": 35,
+   "readings": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/bald-eagle",
+     "wording": "Incubation: 35 days",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/birds/facts/bald-eagle",
+     "wording": "Both parents take turns incubating them, which takes about 35 days.",
+     "read": "2026-12-12",
+     "tier": "National Geographic"
+    },
+    {
+     "url": "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus",
+     "wording": "with the eggs hatching after about 35 days",
+     "read": "2026-12-12",
+     "tier": "US Fish & Wildlife Service"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+     "wording": "eggs are generally incubated for about 35 days",
+     "read": "2026-12-12",
+     "tier": "Animal Diversity Web"
+    },
+    {
+     "url": "https://nationalzoo.si.edu/animals/bald-eagle",
+     "wording": "incubated by the parents in turns for 34 to 36 days",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://www.audubon.org/field-guide/bird/bald-eagle",
+     "wording": "Incubation is by both parents, 34-36 days.",
+     "read": "2026-12-12",
+     "tier": "Audubon Field Guide"
+    }
+   ],
+   "spreadPct": 2.9,
+   "note": "Six pages, the best-supported number in the whole file. NEW: the bald eagle is now a picture answer, so this fits the list; v1 had the golden eagle (42 days), which is out."
+  },
+  {
+   "key": "owl-head-rotation",
+   "question": "أقصى لفة لراس البومة من الأمام لجهة وحدة، كم درجة تقريبًا؟",
+   "unit": "درجة",
+   "status": "verified",
+   "value": 270,
+   "readings": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/owl",
+     "wording": "most owls turn their head no more than 270 degrees in either direction",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Owl",
+     "wording": "Owls can rotate their heads and necks as much as 270°.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/article/how-owls-twist-heads-almost-360-degrees",
+     "wording": "owls can rotate their necks a maximum of 270 degrees",
+     "read": "2026-12-12",
+     "tier": "National Geographic"
+    },
+    {
+     "url": "https://www.sciencedaily.com/releases/2013/01/130131144102.htm",
+     "wording": "by as much as 270 degrees in either direction",
+     "read": "2026-12-12",
+     "tier": "Johns Hopkins Medicine release on ScienceDaily"
+    }
+   ],
+   "spreadPct": 0,
+   "note": "Four pages. A good estimate question (the table says 180 or 360) but it is the answer of the myth entry owl-head-three-quarters; ANGLES forbids two questions about the same bird in one challenge, so use one or the other per game."
+  },
+  {
+   "key": "barn-owl-incubation",
+   "question": "البومة كم يوم تحضن بيضها تقريبًا؟",
+   "unit": "يوم",
+   "status": "verified",
+   "value": 30,
+   "readings": [
+    {
+     "url": "https://www.nationalgeographic.com/animals/birds/facts/barn-owl",
+     "wording": "incubating them for about 30 days.",
+     "read": "2026-12-12",
+     "tier": "National Geographic"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_barn_owl",
+     "wording": "The incubation period is about thirty days",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "spreadPct": 0,
+   "note": "Two pages say about 30 for the barn owl; ADW 29 to 34 contains it. Only the barn owl; other owls differ."
+  },
+  {
+   "key": "ostrich-eye-diameter",
+   "question": "قطر عين النعامة، كم سم تقريبًا؟",
+   "unit": "سم",
+   "status": "verified",
+   "value": 5,
+   "readings": [
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "They have big eyes—about 2 inches (5 centimeters) wide",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+     "wording": "their eyes are the largest of any land vertebrate, 50 mm (2.0 in) in diameter",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "An ostrich’s eye is almost 2 inches (5 centimeters) across",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/516760-largest-eyes-for-a-land-animal",
+     "wording": "can be up to 50 mm",
+     "read": "2026-12-12",
+     "tier": "Guinness World Records"
+    }
+   ],
+   "spreadPct": 0,
+   "note": "Four pages; small number (weak estimate question, v1 verdict kept). Also overlaps the eye-vs-brain myth."
+  },
+  {
+   "key": "ostrich-egg-weight",
+   "question": "بيضة النعامة كم كجم تقريبًا؟",
+   "unit": "كجم",
+   "status": "verified",
+   "value": 1.5,
+   "readings": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "weighing about 3 pounds (1,500 grams)",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "An average ostrich egg weighs around 3 pounds",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+     "wording": "weigh 1.4 kg (3.1 lb), over 20 times the weight of a chicken's egg",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "spreadPct": 10.3,
+   "note": "This is the weight of an egg, not an animal weight; the numbers rule bans animal weights only. 1.5 kg versus 1.36 kg (3 lb) is 10.3 percent: on the limit. Safer to ask in pounds (\"3 رطل\") or to accept 1.4 to 1.5. The reference (chicken egg) is known to every Saudi, so it is a good question."
+  },
+  {
+   "key": "owl-neck-vertebrae",
+   "question": "عدد فقرات رقبة البومة؟",
+   "unit": "فقرة",
+   "status": "verified",
+   "value": 14,
+   "readings": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Owl",
+     "wording": "Owls have 14 neck vertebrae—humans have only seven—and their vertebral circulatory systems are adapted to allow them to rotate their heads without cutting off blood to the brain.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.sciencedaily.com/releases/2013/01/130131144102.htm",
+     "wording": "Twelve of the 14 cervical vertebrae in the owl's neck were found to have this adaptation.",
+     "read": "2026-12-12",
+     "tier": "Johns Hopkins Medicine release on ScienceDaily"
+    }
+   ],
+   "spreadPct": 0,
+   "note": "Two pages. A small integer: weak estimate question."
+  }
+ ],
+ "v1Animals": [
   {
    "id": "ostrich",
    "nameAr": "النعامة",
@@ -716,5 +1163,18 @@
     }
    }
   }
+ ],
+ "sourcesNotReached": [
+  "allaboutbirds.org (Cornell) 403",
+  "britannica.com 403",
+  "nationalzoo.si.edu pages other than ostrich (404)",
+  "hub.jhu.edu 403",
+  "smithsonianmag.com 403",
+  "amnh.org 403",
+  "extension.missouri.edu 403",
+  "penguins.neaq.org (did not resolve)",
+  "ocean.si.edu 403",
+  "audubon.org barn-owl page 403",
+  "Wikipedia API rate-limited (429) on several pages; retried until read. No workaround attempted for refusals."
  ]
 }

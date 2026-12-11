@@ -8,8 +8,8 @@ import type { QassaAtharTutorialScenario } from "./tutorial-scenario";
  *
  * - each animal's values from
  *   `backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`
- *   (الأسد 199 كجم · الحمار الوحشي 280 كجم · المها العربي 155 كجم ·
- *   الجمل 495 كجم; all four are mammals with 4 legs),
+ *   (الأسد 199 كجم · الحمار الوحشي 280 كجم · المها 155 كجم ·
+ *   الجمل 500 كجم; all four are mammals with 4 legs),
  * - column labels and vocabulary labels from `qassa-athar-dataset.ts`,
  * - cell labels by `formatQassaAtharNumber` (kg under a tonne → «N كجم»,
  *   `count` → the bare number), verdicts by `computeQassaAtharFeedback`
@@ -118,7 +118,7 @@ export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
         guessNumber: 3,
         team: "team-a",
         animalId: "arabian-oryx",
-        nameAr: "المها العربي",
+        nameAr: "المها",
         correct: false,
         cells: [
           {
@@ -176,8 +176,8 @@ export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
           },
           {
             column: "weightKg",
-            value: 495,
-            labelAr: "495 كجم",
+            value: 500,
+            labelAr: "500 كجم",
             verdict: "match",
           },
           { column: "legs", value: 4, labelAr: "4", verdict: "match" },

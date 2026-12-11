@@ -18,7 +18,8 @@ import {
 } from './authoring-target-aliases';
 
 /**
- * The Animals World and its one registered Scope, «حيوانات البر» (`wild`).
+ * The Animals World and its first Scope, «حيوانات البر» (`wild`). marine,
+ * birds and desert have their own spec (`animals-scopes-registration.spec.ts`).
  *
  * The owner replaced the savanna with it on 2026-12-11: well-known animals
  * with one common Arabic name. This pins what `wild` can do today: the World
@@ -87,11 +88,12 @@ describeIf('Animals World registration', () => {
   const data = <T>(file: string): T =>
     JSON.parse(readFileSync(resolve(DATA, file), 'utf8')) as T;
 
-  it('registers Animals with wild as its only Scope, and savanna nowhere', () => {
+  it('registers Animals with wild, marine, birds and desert, and savanna nowhere', () => {
     expect(manifest.worlds.animals?.profile).toBe(
       'ai/.opencode/skills/worlds/animals/WORLD.md',
     );
-    expect(animalScopes).toEqual(['wild']);
+    // marine, birds and desert passed Gate 1 on 2026-12-12 (owner).
+    expect(animalScopes).toEqual(['birds', 'desert', 'marine', 'wild']);
     expect(manifest.scopes['animals/savanna']).toBeUndefined();
     expect(CANONICAL_SCOPE_ALIASES.savanna).toBeUndefined();
   });

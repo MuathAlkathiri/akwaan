@@ -30,10 +30,11 @@ class TestAuthoringContext(unittest.TestCase):
         worlds = self.manifest["worlds"]
         scopes = self.manifest["scopes"]
         
-        # 15 Worlds and 88 Scopes with Animals and wild (which replaced
+        # 15 Worlds and 91 Scopes: Animals' wild, marine, birds and desert
+        # (owner, 2026-12-11 and 2026-12-12). Before that, 88 with wild (which replaced
         # savanna), and Music's spacetoon (owner, 2026-12-11).
         self.assertEqual(len(worlds), 15, "Should have exactly 15 worlds")
-        self.assertEqual(len(scopes), 88, "Should have exactly 88 scopes")
+        self.assertEqual(len(scopes), 91, "Should have exactly 91 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -41,7 +42,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 88, "Sum of per-world scopes must equal 88")
+        self.assertEqual(total_scopes, 91, "Sum of per-world scopes must equal 91")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))
@@ -114,9 +115,11 @@ class TestAuthoringContext(unittest.TestCase):
         # Core resolves. Its Signature «خمّن المخفي» plays from code and draws
         # no family, so it is not an authoring mechanic and the resolver
         # refuses it. The retired savanna key resolves nowhere.
-        for mechanic in ("bomb", "read-your-opponent", "closest"):
-            self.assertEqual(run_resolver(mechanic, "animals", "wild").returncode, 0)
-        self.assertNotEqual(run_resolver("qassa-athar", "animals", "wild").returncode, 0)
+        # marine, birds and desert «البادية» (owner, 2026-12-12) resolve the same.
+        for scope in ("wild", "marine", "birds", "desert"):
+            for mechanic in ("bomb", "read-your-opponent", "closest"):
+                self.assertEqual(run_resolver(mechanic, "animals", scope).returncode, 0)
+            self.assertNotEqual(run_resolver("qassa-athar", "animals", scope).returncode, 0)
         self.assertNotEqual(run_resolver("bomb", "animals", "savanna").returncode, 0)
 
     def test_moving_xo_and_rakkibha_discovery_are_independent(self):

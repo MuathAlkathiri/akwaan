@@ -1,5 +1,6 @@
 {
  "asOf": "2026-12-12",
+ "version": 2,
  "columns": [
   "class",
   "diet",
@@ -8,6 +9,7 @@
   "legs"
  ],
  "weightUnit": "kg",
+ "note": "Final 11 animals for the Scope shown as «البادية» (scopeId stays `desert`). weightKg is a higher/lower CLUE, not a scored answer; every value is one stated figure, a range midpoint (marked) or a single-source maximum (marked). Species per coordinator: Arabian fat-tailed scorpion, desert horned viper, Cape hare, Arabian horse, dromedary. Ibex and jerboa out.",
  "animals": [
   {
    "id": "dromedary-camel",
@@ -17,18 +19,20 @@
     "class": "mammal",
     "diet": "herbivore",
     "habitat": "desert",
-    "weightKg": 495,
+    "weightKg": 500,
     "legs": 4
    },
    "aliasesAr": [
-    "الإبل",
     "البعير",
-    "الجمل العربي"
-   ]
+    "الناقة",
+    "الإبل"
+   ],
+   "weightSource": "midpoint of SDZWA camel page 'weights 880 to 1,320 pounds (400 to 600 kilograms)'; ADW range 300-690 kg (midpoint 495) agrees. The page states a range, not one figure: midpoint is mine.",
+   "flag": "aliases are the owner-accepted جمل/بعير/ناقة/إبل (الجمل العربي from the old row dropped: not on the accepted list)"
   },
   {
    "id": "arabian-oryx",
-   "nameAr": "المها العربي",
+   "nameAr": "المها",
    "scopeId": "desert",
    "values": {
     "class": "mammal",
@@ -37,11 +41,28 @@
     "weightKg": 155,
     "legs": 4
    },
-   "aliasesAr": []
+   "aliasesAr": [],
+   "weightSource": "midpoint of ADW 100-210 kg; Wikipedia 'typically weighs between 220 to 460 lb (100 to 209 kg)'. Range, midpoint is mine (carried from the old row).",
+   "flag": "SOURCES DIFFER: Saudi-Archaeology page 'male 90 kg, female 80 kg' and Abu Dhabi EAD 'up to 80 kg' are about half of the ADW/Wikipedia figures; SDZWA genus page is garbled. Kept at 155 (ADW + Wikipedia agree); the clue is a higher/lower hint only."
+  },
+  {
+   "id": "egyptian-spiny-tailed-lizard",
+   "nameAr": "الضب",
+   "scopeId": "desert",
+   "values": {
+    "class": "reptile",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 1.6,
+    "legs": 4
+   },
+   "aliasesAr": [],
+   "weightSource": "WebMD 'weigh up to about 3 1/2 pounds' = 1.59 kg. SINGLE SOURCE, and a maximum ('up to').",
+   "flag": "same WebMD page gives length '3 to 4 feet', above Wikipedia/Reptile Database (76 cm max), so the page is shaky. Search summaries (pages not read: bot walls) give up to 2.5 kg (German field study) and UAE mean about 1.56 kg (males) / 0.81 kg (females) for Uromastyx spp. Diet herbivore: Virginia Zoo 'They are herbivore eating greens and vegetables'; Reptiles Magazine 'eat plants and will take insects when available'."
   },
   {
    "id": "desert-hedgehog",
-   "nameAr": "القنفذ الصحراوي",
+   "nameAr": "القنفذ",
    "scopeId": "desert",
    "values": {
     "class": "mammal",
@@ -50,37 +71,57 @@
     "weightKg": 0.55,
     "legs": 4
    },
-   "aliasesAr": [
-    "القنفذ"
-   ]
+   "aliasesAr": [],
+   "weightSource": "midpoint of ADW Paraechinus aethiopicus 400-700 g (carried from the old row).",
+   "flag": "Wikipedia Desert hedgehog gives 280-510 g (page fetched but weight not re-read this round); old row kept. Diet carnivore is the old row's value (SDZWA lists insects, scorpions, eggs; ADW adds frogs, snakes). Old row name was «القنفذ الصحراوي» with alias «القنفذ»; the long-eared hedgehog row (omnivore, 0.34) is still in the file and must go with the other old desert rows."
   },
   {
-   "id": "desert-jerboa",
-   "nameAr": "الجربوع",
+   "id": "arabian-fat-tailed-scorpion",
+   "nameAr": "العقرب",
+   "scopeId": "desert",
+   "values": {
+    "class": "arachnid",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 0.005,
+    "legs": 8
+   },
+   "aliasesAr": [],
+   "weightSource": "dimensions.com 'weight of .02-.17 oz (.5-5 g)': a RANGE; 0.005 kg is its stated upper end. SINGLE SOURCE; no page gives a typical figure.",
+   "flag": "EXACT COLLISION: venomous/desert-hairy-scorpion in the game file already has arachnid/carnivore/desert/0.005/8. Either the venomous row is replaced (venomous Scope) or this weight must change; I will not invent a different figure. Lower end would be 0.0005 (implausible for a 9 cm animal)."
+  },
+  {
+   "id": "horned-viper",
+   "nameAr": "الأفعى",
+   "scopeId": "desert",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 0.68,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "الحية",
+    "الثعبان"
+   ],
+   "weightSource": "critter.science 'Weight: Up to 1.5 +/- lbs' = 0.68 kg for Cerastes cerastes. SINGLE SOURCE, hobby site, a maximum ('up to').",
+   "flag": "WEAK: no reputable page states a weight for Cerastes (ADW, Wikipedia: length only, 30-60 cm typical, 85 max). Accept as a higher/lower clue or leave out at the coordinator's call."
+  },
+  {
+   "id": "cape-hare",
+   "nameAr": "الأرنب",
    "scopeId": "desert",
    "values": {
     "class": "mammal",
     "diet": "herbivore",
     "habitat": "desert",
-    "weightKg": 0.055,
+    "weightKg": 2.0,
     "legs": 4
    },
-   "aliasesAr": [
-    "اليربوع"
-   ]
-  },
-  {
-   "id": "nubian-ibex",
-   "nameAr": "الوعل",
-   "scopeId": "desert",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "desert",
-    "weightKg": 47.5,
-    "legs": 4
-   },
-   "aliasesAr": []
+   "aliasesAr": [],
+   "weightSource": "Store norske leksikon 'Vekta er vanligvis mellom 1,7 og 2,5 kg' and Kruger Park page 'mass varies from between 1.5 - 2.5 kg': two ranges whose midpoints (2.1, 2.0) agree; 2.0 chosen. Range midpoint is mine.",
+   "flag": "ADW Lepus capensis says 'Range mass 4 to 5 kg' (outlier, cites Grzimek); a Qatar page 0.8-1.2 kg; Chapman & Flux mean about 2 kg with Arabian forms about 1 kg (iNaturalist post, 403, search summary only). Arabian Cape hare is likely nearer 1-1.5 kg."
   },
   {
    "id": "domestic-horse",
@@ -90,10 +131,12 @@
     "class": "mammal",
     "diet": "herbivore",
     "habitat": "desert",
-    "weightKg": 500,
+    "weightKg": 405,
     "legs": 4
    },
-   "aliasesAr": []
+   "aliasesAr": [],
+   "weightSource": "midpoint of Wikipedia Arabian horse 'Weight 800 to 1,000 lb (360 to 450 kg)'. Range midpoint is mine.",
+   "flag": "Wikipedia Horse says 'weighing on average 500 kilograms' (the old row's value) but that equals the camel, so the Arabian-horse range is used since the picture is an Arabian. Habitat desert is the coordinator's ruling."
   },
   {
    "id": "domestic-goat",
@@ -106,7 +149,8 @@
     "weightKg": 45,
     "legs": 4
    },
-   "aliasesAr": []
+   "aliasesAr": [],
+   "weightSource": "ADW Capra hircus 'Average mass 45 kg' (stated average; range 9-113)."
   },
   {
    "id": "domestic-sheep",
@@ -119,90 +163,41 @@
     "weightKg": 110,
     "legs": 4
    },
-   "aliasesAr": []
-  }
- ],
- "heldBack": [
+   "aliasesAr": [
+    "الغنم"
+   ],
+   "weightSource": "midpoint of ADW Ovis aries 'Range mass 20 to 200 kg'. WEAK: breed-dependent; Wikipedia ewes 20-41 kg (Soay) to 77-113 kg (Suffolk).",
+   "flag": "Weakest value in the list. Alias الغنم is owner-accepted (خروف/غنم); in dialect «غنم» also covers goats (ANGLES 2.2)."
+  },
   {
-   "id": "egyptian-spiny-tailed-lizard",
-   "nameAr": "الضب",
+   "id": "desert-locust",
+   "nameAr": "الجراد",
    "scopeId": "desert",
    "values": {
-    "class": "reptile",
+    "class": "insect",
     "diet": "herbivore",
     "habitat": "desert",
-    "weightKg": null,
-    "legs": 4
+    "weightKg": 0.002,
+    "legs": 6
    },
-   "weightStatus": "unverified",
-   "why": "No weight stated by a reliable species page. WebMD (Egyptian uromastyx page): 'weigh up to about 3 1/2 pounds' (about 1.6 kg) but the same page gives length '3 to 4 feet', above every other source (Wikipedia and Reptile Database: total length up to 76 cm), and another WebMD page was reported as giving 99 to 254 pounds. Reptiles Magazine: 'weigh several pounds'. Unblocks with one reliable weight, e.g. a Saudi field study (Reptile Database lists a weight study of U. a. microlepis in Saudi Arabia, not read).",
-   "dietBasis": "Virginia Zoo and Reptiles Magazine say mostly plants, insects when available (owner may read it as omnivore)."
-  },
-  {
-   "id": "arabian-fat-tailed-scorpion",
-   "nameAr": "العقرب",
-   "scopeId": "desert",
-   "values": {
-    "class": "arachnid",
-    "diet": "carnivore",
-    "habitat": "desert",
-    "weightKg": null,
-    "legs": 8
-   },
-   "weightStatus": "unverified",
-   "why": "Species choice and weight both open. Androctonus crassicauda (Arabian fat-tailed scorpion): one page only (dimensions.com): 0.5-5 g; no second page. The deathstalker (Leiurus quinquestriatus, العقرب الأصفر) has ADW mass 1 to 2.5 g but is already in the file as venomous/deathstalker-scorpion with exactly desert, 0.0018, 8, so it cannot be a second entry. Unblocks with a species decision plus one sourced weight."
-  },
-  {
-   "id": "horned-viper",
-   "nameAr": "الأفعى",
-   "scopeId": "desert",
-   "values": {
-    "class": "reptile",
-    "diet": "carnivore",
-    "habitat": "desert",
-    "weightKg": null,
-    "legs": 0
-   },
-   "weightStatus": "unverified",
-   "why": "No reliable page states a weight for Cerastes cerastes or Cerastes gasperettii (ADW: length 30 to 85 cm). Unblocks with one sourced weight. Name issue: أفعى/ثعبان/حية."
-  },
-  {
-   "id": "cape-hare",
-   "nameAr": "الأرنب",
-   "scopeId": "desert",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "desert",
-    "weightKg": null,
-    "legs": 4
-   },
-   "weightStatus": "disputed",
-   "why": "ADW Cape hare 'Range mass 4 to 5 kg'; a species account via search summary (page not read) 1.7-2.5 kg; a Qatar page 0.8-1.2 kg. Wikipedia Cape hare has no weight. Name issue: الأرنب is the domestic rabbit to most players."
+   "aliasesAr": [],
+   "weightSource": "FAO Locust Watch FAQ 'A Desert Locust adult can consume roughly its own weight in fresh food per day, that is about two grams every day.' Single page (FAO), a food-based estimate of body weight.",
+   "flag": "Class insect: ADW lists Schistocerca gregaria under 'Hexapoda, Class Insecta'. Legs 6 follows from hexapod/insect; no page quote was matched for '6 legs' this round. New class value `insect` must be added to the column vocabulary."
   }
  ],
- "reusedFromGameList": [
-  "dromedary-camel",
-  "arabian-oryx",
-  "desert-hedgehog",
-  "desert-jerboa"
+ "removeFromGameFile": [
+  "fennec-fox/old desert rows: الفنك، قط الرمل، ثعلب الرمل، الأداكس، غزال الريم، الحمار الوحشي الآسيوي، جرذ الرمل السمين، القنفذ طويل الأذن، الجربوع، المها العربي (old nameAr), القنفذ الصحراوي (old nameAr), الجمل (old row) — the 12 old scopeId desert rows are replaced wholesale by the 11 above (coordinator: as wild did)"
  ],
- "sourcesPerEntry": {
-  "dromedary-camel": "reused as is (weight 495 = midpoint of ADW range 300 to 690 kg). Other pages: Wikipedia males 400-690, females 300-540; SDZWA 400-600 kg.",
-  "arabian-oryx": "reused as is (155 = midpoint of ADW 100 to 210 kg; Wikipedia 100 to 209 kg).",
-  "desert-hedgehog": "reused as is (0.55 = midpoint of ADW Paraechinus aethiopicus 400 to 700 g). Wikipedia Desert hedgehog says 280 to 510 g: the sources do not agree; the file's value was not changed. This is the desert hedgehog; the file also has long-eared-hedgehog (0.34 kg), so «القنفذ» has two candidates.",
-  "desert-jerboa": "reused as is (0.055 = ADW Jaculus jaculus 'Average mass 55 g').",
-  "nubian-ibex": "Capra nubiana. Weight 47.5 = midpoint of ADW 'Range mass 25 to 70 kg' (adw-Capra_nubiana read 2026-12-11). Wikipedia: males average 52-74.7, females 25.3-32.7 kg. Habitat: ADW lists biomes 'desert or dune' and 'mountains'; set desert, owner may prefer mountains. Diet herbivore: ADW 'herbs, shrubs, tree foliage'. Legs 4.",
-  "domestic-horse": "Equus caballus (Arabian horse for the picture). Weight 500 = Wikipedia Horse 'a horse, weighing on average 500 kilograms'; ADW range 227 to 900 kg; Wikipedia light riding horses 380-550. Habitat: horse is not a desert animal (ADW biomes: tundra, savanna, forest); desert is the Scope's word, not the animal's.",
-  "domestic-goat": "Capra hircus. Weight 45 = ADW 'Average mass 45 kg' (range 9 to 113); Wikipedia breed ranges 20-27 kg (small does) to over 140 (large bucks). Habitat desert: ADW lists desert among many biomes.",
-  "domestic-sheep": "Ovis aries. Weight 110 = midpoint of ADW 'Range mass 20 to 200 kg' (breed-dependent; Wikipedia ewes 20-113 kg). Weak value: the range is very wide. Habitat desert: ADW lists desert among many biomes."
+ "newColumnValues": [
+  "class: insect"
+ ],
+ "closestWeights": {
+  "hoofedFive": "goat 45, sheep 110, oryx 155, horse 405, camel 500 kg",
+  "closestPairByRatio": "horse 405 vs camel 500 (x1.23, 95 kg apart)",
+  "closestPairByKg": "sheep 110 vs oryx 155 (45 kg apart, x1.41)",
+  "note": "the five are separable on weight alone but horse/camel is a near call; the horse's 405 is the Arabian-horse range midpoint, the camel's 500 a range midpoint."
  },
- "aliasesToFlagForOwner": {
-  "dromedary-camel": "الإبل، البعير، الجمل العربي are already in the file; owner accepted only ذيب and الحصني so far. «البعير» is a dialect name; «الإبل» is a plural/collective.",
-  "desert-jerboa": "اليربوع (already in the file, standard Arabic spelling of the same animal).",
-  "arabian-oryx": "No alias in the file. Saudi dialect name «الوضيحي» is used for the Arabian oryx (owner's/researcher's knowledge, not read from a source this round).",
-  "domestic-horse": "الفرس، الجواد: not added.",
-  "domestic-goat": "عنز، تيس، الجدي: not added.",
-  "domestic-sheep": "نعجة، غنم، كبش، حولي: not added."
- }
+ "collisions": [
+  "arabian-fat-tailed-scorpion has the same five column values as venomous/desert-hairy-scorpion (arachnid, carnivore, desert, 0.005, 8): see its flag"
+ ]
 }

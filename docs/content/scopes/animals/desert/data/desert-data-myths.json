@@ -1,9 +1,341 @@
 {
  "asOf": "2026-12-12",
- "what": "myth-or-fact pool for animals/desert, version 1. Each item has two or more pages read raw 2026-12-11 to 2026-12-12 (curl); every wording below was matched by script against the downloaded page text (a missing quote stops the script). Species are those fixed in DATA.md section 3.",
- "poolSize": 16,
- "distinctAnimals": 10,
- "items": [
+ "version": 2,
+ "what": "myth-or-fact pool for animals/desert, version 2. 'bank' = the 7 entries of ANGLES v1 section 4.1 (fixed prompt, correct answer, three wrong options) plus two doubtful ones from ANGLES 6.1; each wrong option is checked and annotated. 'carriedFromV1' = v1 statements (no options) about animals still in the list. Every wording in 'bank' was matched by script against the page text downloaded 2026-12-12 (quote not found = script stops). Status: verified = correct answer on 2+ independent pages AND no wrong option contested; disputed = a wrong option is contestable or sources differ; unverified = a needed half has fewer than two reputable pages or a wrong option has no source.",
+ "bank": [
+  {
+   "id": "bank-scorpion-uv-glow",
+   "angleKey": "scorpion-uv-glow",
+   "animal": "العقرب",
+   "species": "Arabian fat-tailed scorpion (Androctonus crassicauda); statement is true of scorpions in general",
+   "promptAr": "لو سلّطت ضوء بنفسجي (UV) على العقرب بالليل، وش يصير له؟",
+   "correct": "يلمع وينوّر",
+   "wrongOptions": {
+    "يختفي وما يبان": "wrong: all three pages say it glows / is highly visible under UV",
+    "يغمق ويصير أسود": "wrong: pages say it fluoresces, none says it darkens",
+    "يبقى مثل ما هو": "wrong: NatGeo 'Scorpions normally blend into their habitat, but shining a UV light on them results in a stunning sight'"
+   },
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "Scorpions can easily be seen at night with an ultraviolet light due to a fluorescent material found in their hard outer covering",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scorpion",
+     "source": "Wikipedia",
+     "wording": "The exoskeleton contains fluorescent chemicals and glows under ultraviolet light.",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/scorpions",
+     "source": "National Geographic",
+     "wording": "Scorpions normally blend into their habitat, but shining a UV light on them results in a stunning sight.",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "verified",
+   "note": "Three pages. Wording tip: say the colour is not needed; no page was read for the colour (blue-green), so do not put a colour in an option."
+  },
+  {
+   "id": "bank-scorpion-live-birth-back",
+   "angleKey": "scorpion-live-birth-back",
+   "animal": "العقرب",
+   "species": "scorpions; Androctonus crassicauda belongs to family Buthidae",
+   "promptAr": "صغار العقرب، كيف ينولدون ووين يكونون أول أيامهم؟",
+   "correct": "ينولدون أحياء، ويركبون على ظهر أمهم",
+   "wrongOptions": {
+    "يطلعون من بيض، ويركبون على ظهر أمهم": "CONTESTED: Wikipedia says apoikogenic species (mainly Buthidae, the family of A. crassicauda) are ovoviviparous, 'where young hatch from eggs inside the mother before being born'. 'Come out of eggs' is therefore not clean-wrong for the pictured species.",
+    "ينولدون أحياء، وأمهم تتركهم": "wrong: SDZWA 'The newborns immediately climb onto their mother's back'; Wikipedia 'climb onto the mother's back where they remain until they have gone through at least one molt'",
+    "يطلعون من بيض، وأمهم تتركهم": "wrong on both halves; same egg caveat as the first egg option"
+   },
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "female scorpions give birth to live young 2 to 18 months after mating",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "The newborns immediately climb onto their mother's back",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scorpion",
+     "source": "Wikipedia",
+     "wording": "All known species give live birth and the female cares for the young as their exoskeletons harden, transporting them on her back.",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scorpion",
+     "source": "Wikipedia",
+     "wording": "scorpions seem to be universally viviparous, with live births; though apoikogenic species are ovoviviparous where young hatch from eggs inside the mother before being born",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "disputed",
+   "note": "The CORRECT answer is stated by two pages. What is disputed is the two 'from eggs' distractors: the Wikipedia page itself says buthid scorpions (the pictured family) hatch from eggs inside the mother. Suggested fix for Families: replace both egg options by 'تبيض بيض وتحضنه' (lays eggs), which Wikipedia's 'universally viviparous' excludes cleanly; re-read once reworded."
+  },
+  {
+   "id": "bank-horse-sleep",
+   "angleKey": "horse-sleep-standing",
+   "animal": "الحصان",
+   "species": "domestic horse (Equus caballus)",
+   "promptAr": "الحصان، كيف ينام؟",
+   "correct": "يغفى واقف، وينسدح للنوم العميق  [SEE WORDING FIX]",
+   "wrongOptions": {
+    "ينام واقف دايم، وما ينسدح أبدًا": "wrong: Live Science 'an adequately rested horse requires at least 25 minutes of REM sleep per day, which can only happen while lying down'; PetMD 'REM sleep occurs while the horse is lying on his side'",
+    "ينسدح دايم، وما يقدر ينام واقف": "wrong: PetMD 'Horses sleep both while standing and while lying down'; Wikipedia Horse likewise",
+    "ما ينام أبدًا، بس يرتاح واقف": "wrong: PetMD describes four sleep stages in horses incl. REM"
+   },
+   "sources": [
+    {
+     "url": "https://www.petmd.com/horse/do-horses-sleep-standing",
+     "source": "PetMD",
+     "wording": "Horses sleep both while standing and while lying down.",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://www.petmd.com/horse/do-horses-sleep-standing",
+     "source": "PetMD",
+     "wording": "REM sleep occurs while the horse is lying on his side (in lateral recumbency).",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://www.livescience.com/animals/land-mammals/why-do-horses-sleep-standing-up",
+     "source": "Live Science",
+     "wording": "an adequately rested horse requires at least 25 minutes of REM sleep per day, which can only happen while lying down, Matlock said",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Horse",
+     "source": "Wikipedia",
+     "wording": "horses are able to sleep both standing up and lying down",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "verified",
+   "note": "WORDING FIX: Live Science says standing horses CAN reach 'slow-wave, or deep, dreamless sleep'. So the correct option's phrase 'ينسدح للنوم العميق' (lies down for DEEP sleep) is contradicted by that page. Use 'ينام واقف وينام منسدح' or 'لازم ينسدح كل يوم لفترة ينام فيها نوم الأحلام (REM)'. The fact itself (both postures; REM only lying) is two-page verified."
+  },
+  {
+   "id": "bank-oryx-horns",
+   "angleKey": "oryx-horns-both-sexes",
+   "animal": "المها",
+   "species": "Arabian oryx (Oryx leucoryx)",
+   "promptAr": "المها العربي، مين له قرون؟ وتطيح وإلا لا؟",
+   "correct": "الذكر والأنثى، وما تطيح",
+   "wrongOptions": {
+    "الذكر بس، وما تطيح": "wrong: 4 pages say both sexes (SDZWA kids, Wikipedia, ADW, SDZWA oryx page)",
+    "الذكر والأنثى، وتطيح كل سنة": "UNSOURCED half: no page read for the Arabian oryx says 'shed' or 'not shed' in so many words. Wikipedia Arabian oryx 'horns are made from hollow bone that cannot be regrown'; Wikipedia Horn (anatomy) 'A horn is a permanent pointed projection ... Horns are distinct from antlers, which are not permanent' (bovids; only the pronghorn sheds its sheath).",
+    "الذكر بس، وتطيح كل سنة": "wrong on the sex half; shedding half same as above"
+   },
+   "sources": [
+    {
+     "url": "https://kids.sandiegozoo.org/animals/arabian-oryx",
+     "source": "San Diego Zoo Wildlife Alliance (kids)",
+     "wording": "Both male and female Arabian oryx have long, straight or slightly curved horns on their heads.",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Arabian_oryx",
+     "source": "Wikipedia",
+     "wording": "Both sexes have long, straight or slightly curved, ringed horns",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+     "source": "Animal Diversity Web",
+     "wording": "Both sexes have horns ranging from 600-1,500 mm in length.",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Arabian_oryx",
+     "source": "Wikipedia",
+     "wording": "its horns are made from hollow bone that cannot be regrown",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Horn_(anatomy)",
+     "source": "Wikipedia",
+     "wording": "A horn is a permanent pointed projection on the head of various animals",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://www.animalsaroundtheglobe.com/8-striking-facts-about-the-oryx-the-deserts-living-spear-4-384852/",
+     "source": "animalsaroundtheglobe.com (low-grade)",
+     "wording": "Both males and females possess permanent horns",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "unverified",
+   "note": "'Both sexes' is verified (4 pages). 'Not shed' rests on two Wikipedia articles plus one low-grade site; no non-Wikipedia reputable page says it for the oryx (Britannica 403, Smithsonian 404, EAD page has no horn-shedding line). Also note EAD (Abu Dhabi) says male horns are thicker and shorter than female horns; ADW says female horns usually longer and thinner: do not ask which sex has longer horns."
+  },
+  {
+   "id": "bank-snake-tongue-smell",
+   "angleKey": "snake-tongue-smell",
+   "animal": "الأفعى",
+   "species": "snakes in general (statement not species-specific; Cerastes cerastes is a snake)",
+   "promptAr": "الحية ليش تطلّع لسانها كل شوي؟",
+   "correct": "تشم فيه",
+   "wrongOptions": {
+    "تلدغ فيه": "wrong: Live Science 'It is a common myth even today that snakes can sting you with their tongues.'",
+    "تحس فيه بحرارة الفريسة": "wrong: Wikipedia Snake attributes heat sensing to pits on the head ('infrared-sensitive receptors, known as pits'); the tongue is for chemical collection. Note Cerastes (Old World vipers) has no heat pits at all.",
+    "تشرب فيه الماي": "NO SOURCE READ: no page read says snakes do not drink with the tongue. Live Science lists what snakes do NOT use the tongue for (tasting, cleaning, capturing, sound) but not drinking. Replace by 'تنظف فيه خشمها' (Live Science names nose-cleaning as a rejected hypothesis)."
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Snake",
+     "source": "Wikipedia",
+     "wording": "Snakes rely heavily on their sense of smell to track prey. They collect particles from the air, ground, or water using their forked tongue, which are then transferred to the vomeronasal organ",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://www.livescience.com/47146-explainer-why-do-snakes-flick-their-tongues.html",
+     "source": "Live Science (K. Schwenk, Univ. of Connecticut)",
+     "wording": "smelling” is the closest description of what snakes do with their tongues",
+     "read": "2026-12-12",
+     "note": "same article republished by The Conversation: counted as one source"
+    },
+    {
+     "url": "https://animals.sandiegozoo.org/animals/snake",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "or \"tasting\" the air with their tongue to see what's nearby",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://www.livescience.com/47146-explainer-why-do-snakes-flick-their-tongues.html",
+     "source": "Live Science",
+     "wording": "It is a common myth even today that snakes can sting you with their tongues.",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "unverified",
+   "note": "Correct answer: verified (Wikipedia + Live Science/Schwenk + UConn-author; SDZWA says 'tasting' the air, smell/taste nuance). 'Sting' and 'heat' distractors are sourced. Overall UNVERIFIED only because the 'drink' option has no source: swap it as suggested and the entry becomes verified. Do not use both 'تشم' and a 'taste' option."
+  },
+  {
+   "id": "bank-camel-three-eyelids",
+   "angleKey": "camel-three-eyelids",
+   "animal": "الجمل",
+   "species": "dromedary (Camelus dromedarius)",
+   "promptAr": "كم جفن في كل عين من عيون الجمل؟",
+   "correct": "3",
+   "wrongOptions": {
+    "2": "wrong only if the third (transparent) eyelid is counted; every page says it exists. Weakness: cats, dogs, horses also have one, so 'camel = 3' is not camel-special and a table that reasons 'mammals have 2' will pick 2.",
+    "1": "wrong: the camel has upper and lower lids plus the membrane",
+    "4": "wrong: no page gives four; 'double-layered eyelashes' (Wikipedia) is lashes, not lids"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Camel",
+     "source": "Wikipedia",
+     "wording": "they can dislodge it using their translucent third eyelid (also known as the nictitating membrane)",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://animals.sandiegozoo.org/animals/camel",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "A thin nictitating membrane on each eye, like a clear inner eyelid, protects the eyes from sandstorms",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+     "source": "Natural History Museum, London",
+     "wording": "these animals have a third eyelid that can sweep it out like a windscreen wiper",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://earthsky.org/earth/camels-lifeform-of-the-week/",
+     "source": "EarthSky",
+     "wording": "But it turns out that camels also have three eyelids. The third eyelid is a transparent membrane",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "verified",
+   "note": "Fact verified by four pages (only EarthSky says 'three eyelids' literally; the other three say 'third eyelid'). Fairness caveat for Families: counting convention, see the '2' option."
+  },
+  {
+   "id": "bank-sheep-lower-incisors",
+   "angleKey": "sheep-lower-incisors-only",
+   "animal": "الخروف",
+   "species": "domestic sheep (Ovis aries)",
+   "promptAr": "الخروف، وين أسنانه القدّامية؟",
+   "correct": "تحت بس",
+   "wrongOptions": {
+    "فوق وتحت": "wrong: NMSU 'Ruminants lack upper incisors'",
+    "فوق بس": "wrong: lower incisors exist (NMSU 'The lower row of eight incisors')",
+    "ما عنده أسنان قدّام": "wrong: same"
+   },
+   "sources": [
+    {
+     "url": "https://pubs.nmsu.edu/_b/B412/index.html",
+     "source": "New Mexico State University Extension (B412)",
+     "wording": "Ruminants lack upper incisors—a unique feature of their dental anatomy—and instead have a dental pad.",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://pubs.nmsu.edu/_b/B412/index.html",
+     "source": "New Mexico State University Extension (B412)",
+     "wording": "The lower row of eight incisors is designed to clip grasses and forbs",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sheep",
+     "source": "Wikipedia",
+     "wording": "the front teeth in the lower jaw bite against a hard, toothless dental pad in the upper jaw",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dental_pad",
+     "source": "Wikipedia",
+     "wording": "results from a lack of upper incisors",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://a-z-animals.com/animals/sheep/sheep-teeth/",
+     "source": "A-Z Animals",
+     "wording": "Sheep have 32 teeth and no upper incisors.",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "verified",
+   "note": "Same is true of goats and cattle, so ask about sheep only (the page counts the 4th lower pair as incisor-like canines; irrelevant here). Not known to the whole table: fits."
+  },
+  {
+   "id": "extra-scorpion-fire",
+   "angleKey": "(ANGLES 6.1 doubtful) scorpion-fire-myth",
+   "animal": "العقرب",
+   "species": "scorpions",
+   "promptAr": "لو العقرب لدغ نفسه، وش يصير له؟",
+   "correct": "ما يصير له شي (مناعة من سمّه)",
+   "wrongOptions": {},
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "Some people believe that scorpions commit suicide by stinging themselves when threatened by fire. This is not true, as they are immune to their own venom.",
+     "read": "2026-12-12"
+    }
+   ],
+   "status": "unverified",
+   "note": "One page read. Museums Victoria (searched) refused curl (403): not worked around. Search summaries from other sites exist but were not read."
+  },
+  {
+   "id": "extra-camel-stomach",
+   "angleKey": "(ANGLES 6.1 doubtful) camel-stomach-chambers",
+   "animal": "الجمل",
+   "species": "dromedary",
+   "promptAr": "كم جزء في معدة الجمل؟",
+   "correct": "3",
+   "wrongOptions": {},
+   "sources": [],
+   "status": "unverified",
+   "note": "No page fetched (colostate page did not load). Search summary: three compartments (C1-C3) is the standard description but 'some authors have described four'. Treat as DISPUTED-LIKELY; do not use."
+  }
+ ],
+ "carriedFromV1": [
   {
    "id": "mf-camel-hump-water",
    "animal": "الجمل",
@@ -23,10 +355,23 @@
      "source": "Wikipedia (API extract)",
      "wording": "The hump is 20 cm (7.9 in) tall or more, and is made of fat bound together by fibrous tissue.",
      "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+     "source": "Natural History Museum, London",
+     "wording": "But they don't store water in them. Instead, their humps are made of fat.",
+     "read": "2026-12-12"
+    },
+    {
+     "url": "https://earthsky.org/earth/camels-lifeform-of-the-week/",
+     "source": "EarthSky",
+     "wording": "It’s a myth that camels store water in their humps.",
+     "read": "2026-12-12"
     }
    ],
-   "note": "Live Science states the belief itself. A third page (Cleveland Zoo) was fetched but not used.",
-   "status": "verified"
+   "note": "Known to the whole Saudi table (D: owner rejected); kept only as a reserve. Four pages.",
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-camel-calf-hump",
@@ -50,7 +395,8 @@
     }
    ],
    "note": "SDZWA page is the genus page (dromedary and Bactrian); the sentence is about camel calves in general.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-dromedary-one-hump",
@@ -74,37 +420,8 @@
     }
    ],
    "note": "Easy item; probably most Saudis know it. Kept as a reserve for a warm-up round.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-scorpion-uv",
-   "animal": "العقرب",
-   "species": "scorpions (order Scorpiones; no single species fixed, see DATA.md)",
-   "statementAr": "العقارب تتوهّج تحت الأشعة فوق البنفسجية.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
-    {
-     "url": "https://animals.sandiegozoo.org/animals/scorpion",
-     "source": "San Diego Zoo Wildlife Alliance",
-     "wording": "Scorpions can easily be seen at night with an ultraviolet light due to a fluorescent material found in their hard outer covering",
-     "read": "2026-12-11 to 2026-12-12"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Scorpion",
-     "source": "Wikipedia (API extract)",
-     "wording": "The exoskeleton contains fluorescent chemicals and glows under ultraviolet light.",
-     "read": "2026-12-11 to 2026-12-12"
-    },
-    {
-     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/scorpions",
-     "source": "National Geographic",
-     "wording": "Scorpions normally blend into their habitat, but shining a UV light on them results in a stunning sight.",
-     "read": "2026-12-11 to 2026-12-12"
-    }
-   ],
-   "note": "Three pages.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-scorpion-insect",
@@ -128,7 +445,8 @@
     }
    ],
    "note": "SDZWA states the correction itself.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-scorpion-mother-back",
@@ -151,8 +469,9 @@
      "read": "2026-12-11 to 2026-12-12"
     }
    ],
-   "note": "SDZWA sentence sits inside a paragraph on Egyptian mythology; the claim is stated as fact.",
-   "status": "verified"
+   "note": "SDZWA sentence sits inside a paragraph on Egyptian mythology; the claim is stated as fact. Now merged into bank-scorpion-live-birth-back.",
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-hare-born-furred",
@@ -182,7 +501,8 @@
     }
    ],
    "note": "Applies to hares, not to the domestic rabbit. The hare-versus-rabbit naming problem is in DATA.md section 6.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-rabbit-born-blind",
@@ -206,7 +526,8 @@
     }
    ],
    "note": "Pair with the hare item: using both in one challenge would give one away. Reserve.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-oryx-extinct-wild",
@@ -236,31 +557,8 @@
     }
    ],
    "note": "Do not use any reintroduction year: Wikipedia says 1980, the IUCN factsheet (via search summary, page not read) says 1982.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-jerboa-no-drink",
-   "animal": "الجربوع",
-   "species": "lesser Egyptian jerboa (Jaculus jaculus)",
-   "statementAr": "الجربوع يعيش في الصحراء بدون ما يشرب ماء، ويكتفي برطوبة أكله.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
-    {
-     "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
-     "source": "Animal Diversity Web",
-     "wording": "Although lesser Egyptian jerboas lives in the desert, they do not drink, depending on the greens and insects that they eat to provide enough water and moisture.",
-     "read": "2026-12-11 to 2026-12-12"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Lesser_Egyptian_jerboa",
-     "source": "Wikipedia (page HTML)",
-     "wording": "it does not need to drink in order to survive the arid desert conditions, relying on its food to provide it with all its water needs",
-     "read": "2026-12-11 to 2026-12-12"
-    }
-   ],
-   "note": "Species-specific (Jaculus jaculus).",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-viper-eggs",
@@ -284,7 +582,8 @@
     }
    ],
    "note": "Only valid if the species is fixed as Cerastes cerastes. Not true of all vipers.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-viper-sidewind",
@@ -308,7 +607,8 @@
     }
    ],
    "note": "Only valid if species fixed as Cerastes cerastes.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-hedgehog-eats-scorpion",
@@ -332,31 +632,8 @@
     }
    ],
    "note": "Two pages.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-horse-sleep",
-   "animal": "الحصان",
-   "species": "domestic horse (Equus caballus)",
-   "statementAr": "الحصان ينام واقفًا فقط ولا يرقد أبدًا.",
-   "truth": "false",
-   "mythDocumentedBySource": false,
-   "sources": [
-    {
-     "url": "https://www.petmd.com/horse/do-horses-sleep-standing",
-     "source": "PetMD",
-     "wording": "Horses sleep both while standing and while lying down.",
-     "read": "2026-12-11 to 2026-12-12"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Horse",
-     "source": "Wikipedia (API extract)",
-     "wording": "horses are able to sleep both standing up and lying down",
-     "read": "2026-12-11 to 2026-12-12"
-    }
-   ],
-   "note": "False because of the word 'only'; the true half is that horses can doze standing.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-goat-pupil",
@@ -380,7 +657,8 @@
     }
    ],
    "note": "Two pages.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   },
   {
    "id": "mf-dhab-herbivore",
@@ -404,30 +682,34 @@
     }
    ],
    "note": "Worded 'mainly' because both pages allow insects. This also supports diet = herbivore in the game list, but a plant-mostly diet with insects could be read as omnivore: owner's call.",
-   "status": "verified"
+   "status": "verified",
+   "carriedFromV1": true
   }
  ],
- "withheld": [
+ "droppedFromV1": [
+  "mf-jerboa-no-drink (jerboa is out of the Scope)"
+ ],
+ "v1StatementsNotInAnglesBankThatMakeGoodQuestions": [
   {
-   "id": "mf-hedgehog-snake-immune",
-   "animal": "القنفذ",
-   "statementAr": "القنفذ محصّن ضد سمّ الأفاعي.",
-   "reason": "Contested and one page only. Wikipedia (Hedgehog): 'hedgehogs have some natural immunity against some snake venom through the protein erinacin in their muscles, though in such small amounts that a viper bite may still be fatal.' SDZWA only says some hedgehogs eat venomous snakes; it does not say immune. Neither true nor false as worded.",
-   "status": "withheld"
+   "id": "mf-hare-born-furred",
+   "why": "Leveret is born furred with eyes open (3 pages); most Saudis picture a hare like the helpless pet rabbit. Needs options of the same shape written and checked; pet-rabbit sibling item must not share a challenge."
   },
   {
-   "id": "mf-camel-drinks-100l",
-   "animal": "الجمل",
-   "statementAr": "الجمل يقدر يشرب أكثر من 100 لتر ماء دفعة وحدة.",
-   "reason": "Pages differ: Wikipedia 'up to 114 L', SDZWA 145 liters (32 gallons), Ripley's 32 gallons; the Library of Congress page (403 to curl, not read) is reported by a search summary as 20 gallons (about 76 L). Threshold claim cannot be called settled.",
-   "status": "withheld"
+   "id": "mf-camel-calf-hump",
+   "why": "Calf is born without a hump (Live Science, SDZWA: 'The calf has no humps but small peaks of hide'). Surprising, 2 pages. Options (e.g. hump present / small hump / hump as big as the mother's) not yet checked."
   },
   {
-   "id": "mf-camel-three-eyelids",
-   "animal": "الجمل",
-   "statementAr": "للجمل ثلاثة جفون.",
-   "reason": "Not searched to two pages; Wikipedia gives only 'thick, double-layered eyelashes'. Not recorded as a fact.",
-   "status": "unverified"
+   "id": "mf-hedgehog-eats-scorpion",
+   "why": "Desert hedgehog bites the stinger off a scorpion (SDZWA) and ADW lists scorpions as prey. Not common knowledge; 2 pages."
+  },
+  {
+   "id": "mf-viper-eggs",
+   "why": "Horned viper lays 8-23 eggs, 50-80 days (Wikipedia; ADW). Many assume vipers bear live young (true of many vipers, false for Cerastes cerastes). Only valid with species named."
+  },
+  {
+   "id": "mf-goat-pupil",
+   "why": "Horizontal slit pupil (Wikipedia Goat, Mental Floss; Wikipedia Sheep says the same for sheep, so the question must name goat and not offer 'sheep-like')."
   }
- ]
+ ],
+ "scriptCheckFailures": []
 }

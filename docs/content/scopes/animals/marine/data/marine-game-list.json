@@ -1,5 +1,6 @@
 {
- "asOf": "2026-12-11",
+ "asOf": "2026-12-12",
+ "version": 2,
  "columns": [
   "class",
   "diet",
@@ -9,61 +10,79 @@
  ],
  "weightUnit": "kg",
  "scopeId": "marine",
- "about": "Game-list rows for animals/marine in the shape of qassa-athar-animals.json (id, nameAr, scopeId, values, aliasesAr). Extra fields species, classProposed, weightStatus, sources, flags are research notes, not part of the played shape. values.class is null where the column vocabulary has no fitting class (classProposed says what is missing). values.weightKg is null where no primary page states a typical adult weight; those rows cannot be played until a weight is accepted.",
- "vocabularyMisfit": {
-  "class": "Vocabulary is mammal, bird, reptile, amphibian, fish, insect, arachnid. No class for octopus and squid (molluscs), jellyfish (cnidarian), starfish (echinoderm). Four of twelve rows have class null.",
-  "habitat": "Every marine animal is `sea` (one choice of seven), so the habitat column gives no information in this Scope; the old file used `polar` for beluga/narwhal/walrus.",
-  "legs": "Vocabulary counts legs. Whales, dolphins, shark, fish, seahorse, jellyfish, starfish: 0. Flippers (turtle, seal): 0 by the old file's precedent (turtles 0, walrus 0) but the sea otter is 4. Octopus 8 arms and squid 8 arms (+2 tentacles) do not map to legs.",
-  "weightKg": "Five rows (jellyfish, starfish, seahorse, squid, hamour) have no stated typical adult weight in any page read."
+ "about": "Final marine game list: nine picture animals plus الهامور (10). Same shape as qassa-athar-animals.json (id, nameAr, scopeId, values, aliasesAr); species, weightKind, weightSources, weightNote and flags are research notes, not part of the played shape. Species and class values follow the coordinator rulings of 2026-12-12 (humpback for «الحوت»; class `invertebrate` «لافقاريات» for octopus, jellyfish, starfish; legs 8 octopus, 5 starfish, 0 jellyfish/fish/seal/whale/dolphin, 4 turtle). aliasesAr are only the spellings Families listed as accepted in ANGLES §3.3; the names waiting for the owner (جرجور، حمسة، فرس البحر، عجل البحر) are NOT included.",
+ "weightKinds": {
+  "average": "a page states an average mass",
+  "max-stated": "a page states only a maximum; used as the clue number, flagged weak",
+  "range-bound": "pages state a range for a typical adult; one stated bound used",
+  "class-level-max": "class-wide maximum only",
+  "weak-source": "only a non-reputable page",
+  "blocked": "no usable figure; weightKg is null"
+ },
+ "weightSummary": {
+  "reputableAverage": [
+   "humpback-whale",
+   "bottlenose-dolphin",
+   "harbor-seal"
+  ],
+  "weak": [
+   "great-white-shark",
+   "common-octopus",
+   "green-sea-turtle",
+   "moon-jellyfish",
+   "starfish",
+   "orange-spotted-grouper"
+  ],
+  "blocked": [
+   "seahorse"
+  ]
  },
  "checks": {
-  "identicalWithinMarine": [
-   [
-    "lined-seahorse",
-    "orange-spotted-grouper"
-   ]
-  ],
-  "identicalToOtherScope": [],
-  "identicalToOldMarineEntry": [],
-  "sameWeightAsAnyOtherAnimal": [],
-  "note": "lined-seahorse and orange-spotted-grouper are identical on all five columns ONLY because both weights are null (fish, carnivore, sea, null, 0). They differ once a weight is accepted. Jellyfish and starfish differ by proposed class only.",
-  "nullWeightRows": [
-   "moon-jellyfish",
-   "common-starfish",
-   "lined-seahorse",
-   "european-squid",
-   "orange-spotted-grouper"
-  ]
+  "identicalOnFiveColumns": [],
+  "note": "No two rows are identical on all five columns (seahorse differs from the others by null weight; if its weight is ever filled it will not equal 15 or any other row's weight). No weight equals another row's weight."
  },
  "animals": [
   {
-   "id": "blue-whale",
+   "id": "humpback-whale",
    "nameAr": "الحوت",
    "scopeId": "marine",
    "values": {
     "class": "mammal",
     "diet": "carnivore",
     "habitat": "sea",
-    "weightKg": 100000,
+    "weightKg": 30000,
     "legs": 0
    },
    "aliasesAr": [
-    "الحوت الأزرق"
+    "الحوت الأحدب"
    ],
-   "species": "Balaenoptera musculus (blue whale)",
-   "classProposed": null,
-   "weightStatus": "ok",
-   "sources": {
-    "class": "ADW/NOAA: marine mammal (cetacean)",
-    "diet": "Wikipedia: \"diet consists almost exclusively of krill\" (ADW primary diet: carnivore)",
-    "habitat": "ADW: saltwater or marine, pelagic",
-    "weightKg": "Wikipedia (en) Blue whale: \"In the Northern Hemisphere, males weigh an average 100 t\" (stated average). Alternative: ADW \"Average mass 190000 kg\" (the page text calls 190,000 kg \"the heaviest\"); old marine entry used 190000.",
-    "legs": "flippers, no legs: 0 (precedent: old file gives whales 0)"
-   },
-   "flags": [
-    "The common name «الحوت» covers all whales; a Saudi may picture a humpback or an orca. Blue whale chosen for best sources (four pages).",
-    "Weight: two readings differ by almost 2x (100 t vs 190 t); needs the coordinator to pick."
-   ]
+   "species": "Megaptera novaeangliae (humpback whale)",
+   "weightKind": "average",
+   "weightSources": [
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+     "wording": "Average mass 3e+07 g",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "NOAA Fisheries (upper figure, not used)",
+     "url": "https://www.fisheries.noaa.gov/species/humpback-whale",
+     "wording": "Weight Up to about 40 tons",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "National Geographic (upper figure, not used)",
+     "url": "https://www.nationalgeographic.com/animals/mammals/facts/humpback-whale",
+     "wording": "Weight : 40 tons",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "ADW states an \"Average mass\" of 30,000 kg (3e+07 g, tagged AnAge). NOAA and NG give only the upper figure, about 40 tons. Chosen: the ADW average (single page, allowed for a clue weight).",
+   "dietNote": "ADW primary diet carnivore (piscivore, planktivore); National Geographic fact box says Omnivore. Chosen carnivore (krill and small fish)."
   },
   {
    "id": "bottlenose-dolphin",
@@ -77,21 +96,21 @@
     "legs": 0
    },
    "aliasesAr": [
-    "الدولفين"
+    "دولفين",
+    "الدلفين قاروري الأنف"
    ],
    "species": "Tursiops truncatus (common bottlenose dolphin)",
-   "classProposed": null,
-   "weightStatus": "ok",
-   "sources": {
-    "class": "NOAA Sanctuaries: dolphins are mammals",
-    "diet": "ADW: feeds on squid and pelagic fish (carnivore)",
-    "habitat": "ADW: saltwater or marine, pelagic",
-    "weightKg": "ADW \"Average mass 400 kg\" (range 260 to 500). Wikipedia 150-650 kg, NOAA 300-1,400 lb: 400 sits inside all",
-    "legs": "flippers: 0 (precedent)"
-   },
-   "flags": [
-    "Alias «الدولفين» is a spelling variant, flag only if the owner counts spelling variants as aliases."
-   ]
+   "weightKind": "average",
+   "weightSources": [
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+     "wording": "Average mass 400 kg",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "ADW average mass 400 kg (range 260-500 kg on the same page)."
   },
   {
    "id": "great-white-shark",
@@ -101,55 +120,83 @@
     "class": "fish",
     "diet": "carnivore",
     "habitat": "sea",
-    "weightKg": 1450,
+    "weightKg": 2041,
     "legs": 0
    },
    "aliasesAr": [
-    "القرش الأبيض"
+    "القرش الأبيض",
+    "القرش الأبيض الكبير"
    ],
    "species": "Carcharodon carcharias (great white shark)",
-   "classProposed": null,
-   "weightStatus": "ok",
-   "sources": {
-    "class": "fish (shark)",
-    "diet": "NG: targets marine mammals, turtles, sea birds",
-    "habitat": "ADW: saltwater or marine",
-    "weightKg": "Wikipedia: \"Females weigh 1,000-1,900 kg while males weigh 680-1,000 kg\": midpoint of the female range 1,450. NG/NOAA: up to 4,500 lb (2,041 kg); ADW: up to 3,000 kg. No source states a single typical adult.",
-    "legs": "0"
-   },
-   "flags": [
-    "«القرش» covers every shark; a Saudi may picture a whale shark or hammerhead. Great white chosen for sources and photo recognition.",
-    "Weight is a judgement: sex difference is almost 2x."
-   ]
+   "weightKind": "max-stated",
+   "weightSources": [
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/white-shark",
+     "wording": "Weight Up to 4,500 pounds",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+     "wording": "Weight : Up to 4,500 pounds",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Great_white_shark",
+     "wording": "Females weigh 1,000–1,900 kg",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "WEAK: no reputable page states a typical weight. 2,041 kg = NOAA/NG \"up to 4,500 pounds\" (a maximum). ADW says up to 3,000 kg; Wikipedia says females 1,000-1,900 kg and males 680-1,000 kg (a range, so no point figure from it). A typical adult is far below 2,041 kg: coordinator may prefer to drop the shark weight clue or accept the maximum.",
+   "weakWeight": true
   },
   {
    "id": "common-octopus",
    "nameAr": "الأخطبوط",
    "scopeId": "marine",
    "values": {
-    "class": null,
+    "class": "invertebrate",
     "diet": "carnivore",
     "habitat": "sea",
-    "weightKg": 6.5,
+    "weightKg": 9,
     "legs": 8
    },
    "aliasesAr": [
-    "الأخطبوط الشائع"
+    "اخطبوط"
    ],
    "species": "Octopus vulgaris (common octopus)",
-   "classProposed": "mollusc",
-   "weightStatus": "ok",
-   "sources": {
-    "class": "mollusc (cephalopod): NOT in the class vocabulary",
-    "diet": "NG species page lists Diet: Carnivore",
-    "habitat": "ADW: reef; seas",
-    "weightKg": "National Geographic: \"6.6 to 22 pounds\": midpoint 14.3 lb = 6.5 kg. Wikipedia: \"may weigh up to 9 kg\"; NG text: \"up to 22 pounds, although averages are much smaller\".",
-    "legs": "8 arms (NG, ADW). Not legs: see flags"
-   },
-   "flags": [
-    "Class missing from the vocabulary (mollusc).",
-    "Legs: 8 arms counted as legs, or 0; the owner must choose."
-   ]
+   "weightKind": "max-stated",
+   "weightSources": [
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Common_octopus",
+     "wording": "may weigh up to 9 kg",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "National Geographic (range)",
+     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus",
+     "wording": "Weight : 6.6 to 22 pounds",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "SeaLifeBase (max published)",
+     "url": "https://www.sealifebase.se/summary/Octopus-vulgaris.html",
+     "wording": "max. published weight: 10.0 kg",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "WEAK: Wikipedia \"may weigh up to 9 kg\"; SeaLifeBase max 10.0 kg; NG range 6.6-22 lb (3-10 kg). No page states one typical weight. 9 is the stated maximum; the three pages agree within 11% on the top.",
+   "weakWeight": true,
+   "legsNote": "8 arms counted as legs by the coordinator ruling"
   },
   {
    "id": "green-sea-turtle",
@@ -159,27 +206,34 @@
     "class": "reptile",
     "diet": "herbivore",
     "habitat": "sea",
-    "weightKg": 147,
-    "legs": 0
+    "weightKg": 150,
+    "legs": 4
    },
    "aliasesAr": [
-    "السلحفاة الخضراء",
-    "سلحفاة البحر"
+    "السلحفاة البحرية",
+    "السلحفاة الخضراء"
    ],
    "species": "Chelonia mydas (green sea turtle)",
-   "classProposed": null,
-   "weightStatus": "ok",
-   "sources": {
-    "class": "reptile",
-    "diet": "NOAA: \"unique among sea turtles in that they are herbivores\"; ADW says omnivore as juveniles",
-    "habitat": "NOAA/ADW: marine, coastal seagrass",
-    "weightKg": "NOAA: \"A typical adult is 3 to 4 feet long and weighs 300 to 350 pounds\": midpoint 325 lb = 147 kg. Others: ADW 150-200 kg, Wikipedia mature average 68-190 kg, NG up to 700 lb.",
-    "legs": "flippers: 0 (precedent: old file gives sea turtles 0)"
-   },
-   "flags": [
-    "«السلحفاة» alone is also a land tortoise: the answer will need «السلحفاة البحرية» or the photo must make the sea obvious. Flag for owner.",
-    "Hawksbill is the other Gulf sea turtle; green chosen for sources."
-   ]
+   "weightKind": "range-bound",
+   "weightSources": [
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+     "wording": "Range mass 150 to 200 kg",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+     "wording": "weighs 300 to 350 pounds",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "WEAK: both pages give a range for a typical adult (ADW 150-200 kg; NOAA 300-350 lb = 136-159 kg). 150 is the stated lower bound of ADW and lies inside the NOAA range; not a computed midpoint. NG says up to 700 lb; Wikipedia says average 68-190 kg.",
+   "weakWeight": true,
+   "dietNote": "NOAA (two statements) and NG: herbivore; ADW primary diet: omnivore. Chosen herbivore."
   },
   {
    "id": "harbor-seal",
@@ -193,87 +247,83 @@
     "legs": 0
    },
    "aliasesAr": [
-    "فقمة المرفأ",
-    "الفقمة الشائعة"
+    "فقمة الميناء"
    ],
    "species": "Phoca vitulina (harbor seal)",
-   "classProposed": null,
-   "weightStatus": "ok",
-   "sources": {
-    "class": "mammal",
-    "diet": "ADW: carnivores (fish)",
-    "habitat": "ADW: saltwater or marine, coasts",
-    "weightKg": "ADW \"Average mass 115000 g\" (and 80-170 kg). NOAA 180-285 lb adult (82-129 kg), Wikipedia 55-168 kg",
-    "legs": "flippers: 0 (precedent: old file gives walrus 0). Alternative 4 (as the sea otter is 4)"
-   },
-   "flags": [
-    "Confusable with the sea lion («أسد البحر»), a different animal Saudis may also call «فقمة».",
-    "Legs: 0 versus 4 is a rule choice (the old file is inconsistent: walrus 0, sea otter 4)."
-   ]
+   "weightKind": "average",
+   "weightSources": [
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+     "wording": "Average mass 115000 g",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "ADW average mass 115 kg (same page: adult males 80-170 kg, females 60-145 kg)."
   },
   {
    "id": "moon-jellyfish",
    "nameAr": "قنديل البحر",
    "scopeId": "marine",
    "values": {
-    "class": null,
+    "class": "invertebrate",
     "diet": "carnivore",
     "habitat": "sea",
-    "weightKg": null,
+    "weightKg": 0.03,
     "legs": 0
    },
    "aliasesAr": [
-    "قنديل بحر",
-    "الهلام"
+    "قنديل",
+    "قناديل البحر"
    ],
    "species": "Aurelia aurita (moon jelly)",
-   "classProposed": "cnidarian",
-   "weightStatus": "missing",
-   "sources": {
-    "class": "cnidarian: NOT in the class vocabulary",
-    "diet": "ADW primary diet: carnivore",
-    "habitat": "ADW: saltwater or marine, 200-1000 m range as listed",
-    "weightKg": "MISSING: no primary page read states a weight. A secondary aggregator (dimensions.com, not fetched) is reported to give 10-30 g; unverified, not used.",
-    "legs": "0"
-   },
-   "flags": [
-    "Class missing from the vocabulary.",
-    "Weight missing: blocked for the guess list."
-   ]
+   "weightKind": "weak-source",
+   "weightSources": [
+    {
+     "src": "Dimensions.com (not a reputable zoological source)",
+     "url": "https://dimensions.com/element/moon-jellyfish-aurelia-aurita",
+     "wording": "weight between .01-.07 lb (.01-.03 kg)",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "BLOCKED for a reputable page: ADW (Aurelia aurita), SeaLifeBase and Wikipedia state no weight. The only page found with a figure is a dimensions reference site: .01-.03 kg (its own lb and kg figures do not agree). 0.03 is that page's upper bound, provisional. Coordinator: accept provisionally or blank the weight clue.",
+   "weakWeight": true,
+   "blockedForReputablePage": true
   },
   {
-   "id": "common-starfish",
+   "id": "starfish",
    "nameAr": "نجم البحر",
    "scopeId": "marine",
    "values": {
-    "class": null,
+    "class": "invertebrate",
     "diet": "carnivore",
     "habitat": "sea",
-    "weightKg": null,
-    "legs": 0
+    "weightKg": 5,
+    "legs": 5
    },
    "aliasesAr": [
-    "نجمة البحر",
-    "نجم البحر الشائع"
+    "نجمة البحر"
    ],
-   "species": "Asterias rubens (common starfish)",
-   "classProposed": "echinoderm",
-   "weightStatus": "missing",
-   "sources": {
-    "class": "echinoderm: NOT in the class vocabulary",
-    "diet": "Wikipedia: \"mostly predators on benthic invertebrates\"",
-    "habitat": "marine",
-    "weightKg": "MISSING: ADW, Wikipedia, SeaLifeBase give no weight (SeaLifeBase max width 52 cm)",
-    "legs": "0 (five arms and tube feet; alternative 5)"
-   },
-   "flags": [
-    "Class missing from the vocabulary.",
-    "Weight missing.",
-    "Arabic: WP uses «نجم البحر الشائع»; «نجمة البحر» is a feminine variant (not verified as common)."
-   ]
+   "species": "Asteroidea (five-armed sea star; Asterias rubens for the values)",
+   "weightKind": "class-level-max",
+   "weightSources": [
+    {
+     "src": "National Geographic (Asteroidea, class level)",
+     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/starfish",
+     "wording": "Weight : Up to 11 pounds",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "weightNote": "WEAK: only a class-level maximum (up to 11 lb = 5 kg, covers the largest species). ADW Asterias rubens, SeaLifeBase and Wikipedia give no weight. A common five-armed sea star weighs far less. Coordinator: accept 5 or blank.",
+   "weakWeight": true,
+   "dietNote": "National Geographic fact box (Asteroidea): Carnivore.",
+   "legsNote": "5 arms counted as legs by the coordinator ruling"
   },
   {
-   "id": "lined-seahorse",
+   "id": "seahorse",
    "nameAr": "حصان البحر",
    "scopeId": "marine",
    "values": {
@@ -283,53 +333,22 @@
     "weightKg": null,
     "legs": 0
    },
-   "aliasesAr": [
-    "فرس البحر"
+   "aliasesAr": [],
+   "species": "Hippocampus (genus; no species fixed)",
+   "weightKind": "blocked",
+   "weightSources": [
+    {
+     "src": "PBS Nature (not used: implausible)",
+     "url": "https://www.pbs.org/wnet/nature/blog/seahorse-fact-sheet",
+     "wording": "A seahorse typically weighs between 7 ounces to 1 pound",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
    ],
-   "species": "Hippocampus erectus (lined seahorse)",
-   "classProposed": null,
-   "weightStatus": "missing",
-   "sources": {
-    "class": "fish (ADW/Wikipedia)",
-    "diet": "Wikipedia: \"feed mainly on minute crustaceans\"",
-    "habitat": "marine",
-    "weightKg": "MISSING: FishBase gives max length 17.8 cm SL and no weight; a length-weight formula would give a computed ~15 g, not a stated figure",
-    "legs": "0"
-   },
-   "flags": [
-    "TWO common Arabic names: «حصان البحر» (owner list) and «فرس البحر» (Arabic Wikipedia title). Do not accept the second without the owner.",
-    "Weight missing."
-   ]
-  },
-  {
-   "id": "european-squid",
-   "nameAr": "الحبار",
-   "scopeId": "marine",
-   "values": {
-    "class": null,
-    "diet": "carnivore",
-    "habitat": "sea",
-    "weightKg": null,
-    "legs": 8
-   },
-   "aliasesAr": [
-    "الحبار الشائع"
-   ],
-   "species": "Loligo vulgaris (European squid)",
-   "classProposed": "mollusc",
-   "weightStatus": "missing",
-   "sources": {
-    "class": "mollusc (cephalopod): NOT in the class vocabulary",
-    "diet": "carnivore (squid prey on fish and crustaceans)",
-    "habitat": "Wikipedia: sea level to 500 m",
-    "weightKg": "MISSING: SeaLifeBase gives only max published weight 1.5 kg (a maximum, not typical)",
-    "legs": "8 arms plus 2 tentacles (Wikipedia). Counted 8; alternative 10 or 0"
-   },
-   "flags": [
-    "Class missing; legs ambiguous.",
-    "Arabic names: «الحبار» (MSA), Arabic Wikipedia «سبيدج», Gulf speech uses other names I could not verify (see DATA.md).",
-    "ADW has no usable account for this species."
-   ]
+   "weightNote": "BLOCKED: the only reputable page that states a typical weight is PBS (\"typically 7 ounces to 1 pound\" = 0.2-0.45 kg), which is implausible for most seahorses (a web-search snippet of an aquarium page gave 14-22 g for the spotted seahorse, page not reopened, 404 on direct request). FishBase (Hippocampus erectus), ADW (H. erectus, H. kuda), NG and Wikipedia state no weight. Left null. If the coordinator accepts PBS, the lower bound is 0.2 kg. The row stays distinct from the hamour row either way.",
+   "blockedWeight": true,
+   "ifPbsAccepted": 0.2,
+   "dietNote": "ADW (Hippocampus kuda) primary diet carnivore."
   },
   {
    "id": "orange-spotted-grouper",
@@ -339,53 +358,32 @@
     "class": "fish",
     "diet": "carnivore",
     "habitat": "sea",
-    "weightKg": null,
+    "weightKg": 15,
     "legs": 0
    },
    "aliasesAr": [],
-   "species": "Epinephelus coioides (orange-spotted grouper)",
-   "classProposed": null,
-   "weightStatus": "missing",
-   "sources": {
-    "class": "fish",
-    "diet": "Wikipedia: \"predatory species which preys on fishes, shrimp, crabs\"",
-    "habitat": "Wikipedia: marine and brackish; reefs, estuaries, mangroves",
-    "weightKg": "MISSING: FishBase: max published 15.0 kg only. Abu Dhabi broodfish 3.5-14 kg (a sample, not a typical adult)",
-    "legs": "0"
-   },
-   "flags": [
-    "Wikipedia (Hamour): \"11 different species ... are commonly referred to as hamour\" (E. coioides and E. chlorostigma named). The photo species is not unique: the owner must choose which.",
-    "Weight missing."
-   ]
-  },
-  {
-   "id": "swordfish",
-   "nameAr": "أبو سيف",
-   "scopeId": "marine",
-   "values": {
-    "class": "fish",
-    "diet": "carnivore",
-    "habitat": "sea",
-    "weightKg": 57,
-    "legs": 0
-   },
-   "aliasesAr": [
-    "سمكة أبو سيف",
-    "سمك أبو سيف"
+   "species": "Epinephelus coioides (orange-spotted grouper, «هامور»; the Gulf name covers several Epinephelus species)",
+   "weightKind": "max-stated",
+   "weightSources": [
+    {
+     "src": "FishBase",
+     "url": "https://www.fishbase.se/summary/Epinephelus-coioides.html",
+     "wording": "max. published weight: 15.0 kg",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Orange-spotted_grouper",
+     "wording": "the maximum weight is 15 kilograms",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
    ],
-   "species": "Xiphias gladius (swordfish)",
-   "classProposed": null,
-   "weightStatus": "ok",
-   "sources": {
-    "class": "fish",
-    "diet": "Wikipedia: \"predatory fish\"; NOAA: slashes squid and smaller fish",
-    "habitat": "NOAA: oceanic, highly migratory",
-    "weightKg": "NOAA (North Pacific swordfish) \"Average 50 to 200 pounds\": midpoint 125 lb = 56.7 kg. FishBase max 650 kg, NOAA up to 1,200 lb (544 kg)",
-    "legs": "0"
-   },
-   "flags": [
-    "Arabic Wikipedia title «أبو سيف (سمكة)». Confusable with marlin and sailfish (also billfish); aliases «سمكة أبو سيف» and «سمك أبو سيف» are my guess at common wording, not checked."
-   ]
+   "weightNote": "WEAK: 15 kg is the maximum published weight (FishBase, Wikipedia, same origin), not typical. A typical market hamour is smaller. No page states a typical weight (a retail listing sells «big» hamour as 8 kg and above, not a reputable page).",
+   "weakWeight": true,
+   "dietNote": "FishBase: feeds on small fishes, shrimps and crabs."
   }
- ]
+ ],
+ "unmatchedQuotes": []
 }

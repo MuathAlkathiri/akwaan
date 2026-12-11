@@ -1,6 +1,18 @@
 {
  "asOf": "2026-12-12",
- "what": "Number facts for «مين أقرب» (animal-stat-estimate), animals/desert. Weights are not included by rule. Every wording was matched by script against the raw page text fetched with curl on 2026-12-11 to 2026-12-12 (a missing quote stops the script). Status: verified = two or more independent pages state the same figure (day to month conversion noted); disputed = pages differ by more than ~10% or contradict inside the page, value withheld; unverified = one page, a range only, or no page states a figure. No computed midpoints are used as values.",
+ "version": 2,
+ "what": "Number facts for «مين أقرب» (animal-stat-estimate), animals/desert, version 2. Weights are not included by rule. Ibex and jerboa dropped (out of the Scope). New quotes were matched by script against the pages downloaded 2026-12-12; items marked carriedFromV1 were matched in v1. Status: verified = two or more independent pages state the same figure within ~10% (day-to-month conversion = days/30.44 to nearest half month, noted); disputed = pages differ by more than ~10% (value withheld); unverified = one page, a range only, or no figure. No computed midpoint is used as a value.",
+ "usableForQuestions": [
+  "st-horse-gestation (11 months)",
+  "st-sheep-gestation (5 months; goat is the swap)",
+  "st-hare-gestation (42 days)",
+  "st-camel-top-speed (65 km/h, short burst)"
+ ],
+ "droppedFromV1": [
+  "st-ibex-gestation",
+  "st-ibex-lifespan-wild",
+  "st-jerboa-gestation"
+ ],
  "notReached": [
   "britannica.com (403)",
   "loc.gov Library of Congress camel-hump page (403)",
@@ -11,9 +23,16 @@
   "nationalzoo.si.edu pages tried (404)",
   "SDZWA pages for horse, goat, sheep, hare, ibex, spiny-tailed lizard (404)",
   "PDF extension sheets (no PDF reader on this machine)",
-  "No workaround attempted for any of these."
+  "No workaround attempted for any of these.",
+  "britannica.com/animal/Arabian-oryx and /horned-viper (403)",
+  "museumsvictoria.com.au scorpion page (403)",
+  "iNaturalist hares post (403)",
+  "theanimalfacts.com dhub (403)",
+  "springer / doi.org dhub weight papers (bot challenge)",
+  "zobodat Bonner Zoologische Beitraege PDF (bot challenge)",
+  "nationalzoo.si.edu Arabian oryx (404)",
+  "fao.org/locusts/faqs/en (404)"
  ],
- "usableCount": 6,
  "items": [
   {
    "id": "st-horse-gestation",
@@ -52,46 +71,8 @@
     }
    ],
    "spreadPct": 1.5,
-   "note": "Days 335 and 340 (1.5% apart); Wikipedia also states 11 months outright. Day-to-month conversion (days/30.44, nearest half month) applied to ADW only."
-  },
-  {
-   "id": "st-goat-gestation",
-   "animal": "الماعز",
-   "species": "domestic goat (Capra hircus)",
-   "need": "gestation",
-   "unit": "months",
-   "value": 5,
-   "status": "verified",
-   "readings": [
-    {
-     "url": "https://animaldiversity.org/accounts/Capra_hircus/",
-     "source": "Animal Diversity Web",
-     "wording": "Average gestation period 5 months",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 5,
-     "unit": "months"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Goat",
-     "source": "Wikipedia (page HTML)",
-     "wording": "Gestation length is approximately 150 days.",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 150,
-     "unit": "days",
-     "note": "4.9 months"
-    },
-    {
-     "url": "https://www.aces.edu/blog/topics/sheep-goats/reproductive-management-dairy-goats-and-sheep/",
-     "source": "Alabama Cooperative Extension System",
-     "wording": "The gestation period is 5 months, and twins are common",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 5,
-     "unit": "months",
-     "note": "page covers goats and sheep together"
-    }
-   ],
-   "spreadPct": 0,
-   "note": "Three pages; two state 5 months, one 150 days (4.9)."
+   "note": "Days 335 and 340 (1.5% apart); Wikipedia also states 11 months outright. Day-to-month conversion (days/30.44, nearest half month) applied to ADW only.",
+   "carriedFromV1": true
   },
   {
    "id": "st-sheep-gestation",
@@ -130,37 +111,50 @@
     }
    ],
    "spreadPct": 0.7,
-   "note": "Same value as goat (5 months) and Nubian ibex: three animals share one answer, so a question mixing them has no unique closest."
+   "note": "Same value as goat (5 months) and Nubian ibex: three animals share one answer, so a question mixing them has no unique closest.",
+   "keepOneOf": "sheep/goat gestation both = 5 months: sheep kept, goat held as a swap only (never in the same challenge)",
+   "carriedFromV1": true
   },
   {
-   "id": "st-ibex-gestation",
-   "animal": "الوعل",
-   "species": "Nubian ibex (Capra nubiana)",
+   "id": "st-goat-gestation",
+   "animal": "الماعز",
+   "species": "domestic goat (Capra hircus)",
    "need": "gestation",
    "unit": "months",
    "value": 5,
    "status": "verified",
    "readings": [
     {
-     "url": "https://animaldiversity.org/accounts/Capra_nubiana/",
+     "url": "https://animaldiversity.org/accounts/Capra_hircus/",
      "source": "Animal Diversity Web",
-     "wording": "Range gestation period 5 to 5.5 months",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 5,
-     "unit": "months",
-     "note": "lower end of ADW range"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Nubian_ibex",
-     "source": "Wikipedia (page HTML)",
-     "wording": "Gestation lasts 5 months.",
+     "wording": "Average gestation period 5 months",
      "read": "2026-12-11 to 2026-12-12",
      "value": 5,
      "unit": "months"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Goat",
+     "source": "Wikipedia (page HTML)",
+     "wording": "Gestation length is approximately 150 days.",
+     "read": "2026-12-11 to 2026-12-12",
+     "value": 150,
+     "unit": "days",
+     "note": "4.9 months"
+    },
+    {
+     "url": "https://www.aces.edu/blog/topics/sheep-goats/reproductive-management-dairy-goats-and-sheep/",
+     "source": "Alabama Cooperative Extension System",
+     "wording": "The gestation period is 5 months, and twins are common",
+     "read": "2026-12-11 to 2026-12-12",
+     "value": 5,
+     "unit": "months",
+     "note": "page covers goats and sheep together"
     }
    ],
    "spreadPct": 0,
-   "note": "ADW gives a range 5 to 5.5; Wikipedia states 5. Two pages only."
+   "note": "Three pages; two state 5 months, one 150 days (4.9). RESERVE: identical answer to sheep; keep at most one of goat/sheep in the pool.",
+   "reserveOnly": true,
+   "carriedFromV1": true
   },
   {
    "id": "st-hare-gestation",
@@ -196,39 +190,67 @@
      "value": 40,
      "unit": "days",
      "note": "ADW Cape hare; range 38 to 41"
+    },
+    {
+     "url": "https://www.krugerpark.co.za/africa_cape_hare.html",
+     "source": "Kruger Park (krugerpark.co.za)",
+     "wording": "after a gestation period of 42 days",
+     "read": "2026-12-12",
+     "value": 42,
+     "unit": "days"
+    },
+    {
+     "url": "https://saudipedia.com/en/cape-hare",
+     "source": "Saudipedia",
+     "wording": "Their pregnancy lasts forty days",
+     "read": "2026-12-12",
+     "value": 40,
+     "unit": "days",
+     "note": "5% below 42; within 10%"
     }
    ],
-   "spreadPct": 5.0,
-   "note": "Valid for hares only; the domestic rabbit is 30-31 days (National Geographic). Usable only if the animal is fixed as a hare, not a rabbit."
+   "spreadPct": 5,
+   "note": "Valid for hares only; the domestic rabbit is 30-31 days (National Geographic). Usable only if the animal is fixed as a hare, not a rabbit.",
+   "carriedFromV1": true,
+   "questionShape": "days, not months (42 days = about 1.4 months; a month question would fall foul of the half-month rule)"
   },
   {
-   "id": "st-scorpion-legs",
-   "animal": "العقرب",
-   "species": "scorpions",
-   "need": "legs",
-   "unit": "count",
-   "value": 8,
+   "id": "st-camel-top-speed",
+   "animal": "الجمل",
+   "species": "dromedary",
+   "need": "top speed, short burst",
+   "unit": "km/h",
+   "value": 65,
    "status": "verified",
    "readings": [
     {
-     "url": "https://animals.sandiegozoo.org/animals/scorpion",
-     "source": "San Diego Zoo Wildlife Alliance",
-     "wording": "Scorpions are not insects but arachnids, like spiders, and have eight legs",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 8,
-     "unit": "legs"
+     "url": "https://ielc.libguides.com/sdzg/factsheets/extantcamels/behavior",
+     "source": "San Diego Zoo Wildlife Alliance library fact sheet",
+     "wording": "Up to 65 km/hr (40 mi/hr) in short bursts",
+     "read": "2026-12-12",
+     "value": 65,
+     "unit": "km/h"
     },
     {
-     "url": "https://en.wikipedia.org/wiki/Scorpion",
-     "source": "Wikipedia (API extract)",
-     "wording": "Scorpions (order Scorpiones) are predatory arachnids with eight legs",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 8,
-     "unit": "legs"
+     "url": "https://sydneyzoo.com/animals/dromedary-camel",
+     "source": "Sydney Zoo",
+     "wording": "TOP SPEED 65km/h",
+     "read": "2026-12-12",
+     "value": 65,
+     "unit": "km/h"
+    },
+    {
+     "url": "https://www.desertusa.com/animals/camel.html",
+     "source": "DesertUSA",
+     "wording": "a camel can reach a speed up to 40 mph in short bursts, 25 mph for longer periods of time",
+     "read": "2026-12-12",
+     "value": 64.4,
+     "unit": "km/h",
+     "note": "40 mph x 1.609"
     }
    ],
-   "spreadPct": 0,
-   "note": "Counts as a number fact but is also a game-list column value, and a well-known one; weak for مين أقرب."
+   "spreadPct": 1,
+   "note": "Question MUST say 'في اندفاعة قصيرة' (short burst). The sustained speed is 40 km/h (same SDZWA sheet, DesertUSA 25 mph). Wikipedia Dromedary gives only Leese's observed gaits (fast run 14-19 km/h) and does not state a top speed, so it does not contradict. Britannica 65 km/h is by search summary only (page 403). Sources are zoo/fact sheets, not measured race data."
   },
   {
    "id": "st-camel-gestation",
@@ -241,9 +263,9 @@
    "readings": [
     {
      "url": "https://en.wikipedia.org/wiki/Dromedary",
-     "source": "Wikipedia (API extract)",
-     "wording": "females bear a single calf after a gestation of 15 months",
-     "read": "2026-12-11 to 2026-12-12",
+     "source": "Wikipedia",
+     "wording": "a gestation period of 15 months",
+     "read": "2026-12-12",
      "value": 15,
      "unit": "months"
     },
@@ -251,23 +273,160 @@
      "url": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
      "source": "Animal Diversity Web",
      "wording": "The gestation period typically lasts for a period of 15 months",
-     "read": "2026-12-11 to 2026-12-12",
+     "read": "2026-12-12",
      "value": 15,
      "unit": "months",
-     "note": "same ADW page also lists 'Range gestation period 370 to 440 days' = 12.2 to 14.5 months"
+     "note": "its own table says 370 to 440 days (12.2-14.5 months)"
     },
     {
      "url": "https://animals.sandiegozoo.org/animals/camel",
      "source": "San Diego Zoo Wildlife Alliance",
      "wording": "After a gestation of 12 to 14 months",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 13,
-     "unit": "months",
-     "note": "SDZWA states 12 to 14; the value 13 is the middle of that range and is not stated by the page"
+     "read": "2026-12-12",
+     "value": "12-14",
+     "unit": "months"
+    },
+    {
+     "url": "https://www.pbs.org/wnet/nature/blog/camel-fact-sheet",
+     "source": "PBS Nature",
+     "wording": "After a gestation period of 12 to 14 months",
+     "read": "2026-12-12",
+     "value": "12-14",
+     "unit": "months"
+    },
+    {
+     "url": "https://ultimateungulate.com/Artiodactyla/Camelus_dromedarius.html",
+     "source": "Ultimate Ungulate",
+     "wording": "Gestation Period : 12-13 months",
+     "read": "2026-12-12",
+     "value": "12-13",
+     "unit": "months"
     }
    ],
-   "spreadPct": 25,
-   "note": "Wikipedia and ADW text say 15; ADW's own table and SDZWA say 12-14 (up to 25% apart). Withheld; not decided."
+   "note": "15 vs 12-14 vs 12-13 months: 15 is 7-25% above the others. Withheld, no value chosen."
+  },
+  {
+   "id": "st-oryx-gestation",
+   "animal": "المها",
+   "species": "Arabian oryx",
+   "need": "gestation",
+   "unit": "months",
+   "value": null,
+   "status": "disputed",
+   "readings": [
+    {
+     "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+     "source": "Animal Diversity Web",
+     "wording": "Gestation period in this species is about 240 days.",
+     "read": "2026-12-12",
+     "value": 240,
+     "unit": "days",
+     "note": "7.9 months; table says 8 months"
+    },
+    {
+     "url": "https://animalinfo.org/species/artiperi/oryxleuc.htm",
+     "source": "Animal Info (animalinfo.org)",
+     "wording": "Gestation Period: 9 months.",
+     "read": "2026-12-12",
+     "value": 9,
+     "unit": "months"
+    },
+    {
+     "url": "https://animals.sandiegozoo.org/animals/oryx",
+     "source": "San Diego Zoo Wildlife Alliance (genus Oryx)",
+     "wording": "Gestation: 8 to 10 months, depending on species",
+     "read": "2026-12-12",
+     "value": "8-10",
+     "unit": "months",
+     "note": "genus page, not the Arabian oryx alone"
+    }
+   ],
+   "note": "8 (ADW) vs 9 (Animal Info) differ by 12.5%: over the ~10% line. Withheld. A Saudi captive study (260 days, ~8.5 months) was seen only in a search summary; its page was not read."
+  },
+  {
+   "id": "st-hare-speed",
+   "animal": "الأرنب",
+   "species": "hares / Cape hare",
+   "need": "top speed",
+   "unit": "km/h",
+   "value": null,
+   "status": "disputed",
+   "readings": [
+    {
+     "url": "https://animaldiversity.org/accounts/Lepus_capensis/",
+     "source": "Animal Diversity Web (Cape hare)",
+     "wording": "They can run at speeds up to 48 miles per hour",
+     "read": "2026-12-12",
+     "value": 77,
+     "unit": "km/h",
+     "note": "48 mph x 1.609"
+    },
+    {
+     "url": "https://saudipedia.com/en/cape-hare",
+     "source": "Saudipedia",
+     "wording": "their speed reaching up to seventy km/h",
+     "read": "2026-12-12",
+     "value": 70,
+     "unit": "km/h"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hare",
+     "source": "Wikipedia (genus Hare, not Cape hare)",
+     "wording": "Hares are swift animals and can run up to 80 km/h (50 mph) over short distances.",
+     "read": "2026-12-12",
+     "value": 80,
+     "unit": "km/h"
+    }
+   ],
+   "note": "70 / 77 / 80: 14% from lowest to highest, and the Wikipedia figure is for hares in general. Over the line: withheld."
+  },
+  {
+   "id": "st-locust-swarm-day",
+   "animal": "الجراد",
+   "species": "desert locust (Schistocerca gregaria)",
+   "need": "swarm distance per day",
+   "unit": "km",
+   "value": null,
+   "status": "disputed",
+   "readings": [
+    {
+     "url": "https://www.fao.org/locust-watch/resources/frequently-asked-questions-%28faqs%29-about-locusts/en",
+     "source": "FAO Locust Watch FAQ",
+     "wording": "Swarms can travel about 5-130 km or more in a day.",
+     "read": "2026-12-12",
+     "value": "5-130+",
+     "unit": "km"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Desert_locust",
+     "source": "Wikipedia",
+     "wording": "up to 150 km (93 mi) in one day",
+     "read": "2026-12-12",
+     "value": 150,
+     "unit": "km"
+    }
+   ],
+   "note": "A range ('5-130 or more') and an 'up to' figure: no single value. FAO FAQ '130-150 km' seen only in a search summary (page 404 on curl)."
+  },
+  {
+   "id": "st-camel-hump-fat",
+   "animal": "الجمل",
+   "species": "dromedary",
+   "need": "fat stored in the hump",
+   "unit": "kg",
+   "value": null,
+   "status": "unverified",
+   "readings": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dromedary",
+     "source": "Wikipedia",
+     "wording": "The hump stores up to 80 lb (36 kg) of fat",
+     "read": "2026-12-12",
+     "value": 36,
+     "unit": "kg"
+    }
+   ],
+   "note": "One page, 'up to'. No second page states a figure (SDZWA, PBS, NHM, ADW, DesertUSA, Sydney Zoo all say fat, no mass). Also a weight: coordinator's call, but unusable until a second page exists."
   },
   {
    "id": "st-camel-drink-once",
@@ -302,10 +461,19 @@
      "value": 121,
      "unit": "L",
      "note": "32 US gallons = 121 L (conversion mine; the page states gallons only)"
+    },
+    {
+     "url": "https://sydneyzoo.com/animals/dromedary-camel",
+     "source": "Sydney Zoo",
+     "wording": "can drink up to 100 litres of water in one go",
+     "read": "2026-12-12",
+     "value": 100,
+     "unit": "L"
     }
    ],
    "spreadPct": 27,
-   "note": "114 vs 145 L = 27%. The Library of Congress page (403 to curl, not read) reportedly gives 20 gallons (about 76 L). Withheld."
+   "note": "114 vs 145 L = 27%. The Library of Congress page (403 to curl, not read) reportedly gives 20 gallons (about 76 L). Withheld. Sydney Zoo (read 2026-12-12): 'can drink up to 100 litres of water in one go': a fourth figure.",
+   "carriedFromV1": true
   },
   {
    "id": "st-camel-days-no-water",
@@ -336,7 +504,8 @@
     }
    ],
    "spreadPct": null,
-   "note": "No page states a single figure and the pages condition on temperature. Not usable."
+   "note": "No page states a single figure and the pages condition on temperature. Not usable.",
+   "carriedFromV1": true
   },
   {
    "id": "st-camel-lifespan",
@@ -366,7 +535,8 @@
     }
    ],
    "spreadPct": 125,
-   "note": "Disputed (40-50 vs 17.8). Withheld."
+   "note": "Disputed (40-50 vs 17.8). Withheld.",
+   "carriedFromV1": true
   },
   {
    "id": "st-horse-lifespan",
@@ -397,92 +567,8 @@
     }
    ],
    "spreadPct": 0,
-   "note": "Two pages agree on the range 25-30 but no page states one figure; a midpoint (27.5) is a computed value and is not used."
-  },
-  {
-   "id": "st-hare-speed",
-   "animal": "الأرنب",
-   "species": "hares",
-   "need": "top speed",
-   "unit": "km/h",
-   "value": null,
-   "status": "unverified",
-   "readings": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Hare",
-     "source": "Wikipedia (page HTML)",
-     "wording": "Hares are swift animals and can run up to 80 km/h (50 mph) over short distances.",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 80,
-     "unit": "km/h"
-    }
-   ],
-   "spreadPct": null,
-   "note": "One page. A search summary (not read) gives 72 km/h for the brown hare, 55 km/h for the European hare over distance (Wikipedia, same page). Not usable."
-  },
-  {
-   "id": "st-jerboa-gestation",
-   "animal": "الجربوع",
-   "species": "Jaculus jaculus",
-   "need": "gestation",
-   "unit": "days",
-   "value": null,
-   "status": "disputed",
-   "readings": [
-    {
-     "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
-     "source": "Animal Diversity Web",
-     "wording": "Average gestation period 25 days",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 25,
-     "unit": "days",
-     "note": "ADW lists both 25 days and 45 days (AnAge)"
-    }
-   ],
-   "spreadPct": 80,
-   "note": "ADW contradicts itself (25 vs 45 days). Withheld."
-  },
-  {
-   "id": "st-oryx-gestation",
-   "animal": "المها",
-   "species": "Arabian oryx",
-   "need": "gestation",
-   "unit": "months",
-   "value": null,
-   "status": "unverified",
-   "readings": [
-    {
-     "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
-     "source": "Animal Diversity Web",
-     "wording": "Average gestation period 8 months",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 8,
-     "unit": "months"
-    }
-   ],
-   "spreadPct": null,
-   "note": "One page. SDZWA's oryx page gives 8 to 10 months for the whole genus, which is not species-specific."
-  },
-  {
-   "id": "st-ibex-lifespan-wild",
-   "animal": "الوعل",
-   "species": "Nubian ibex",
-   "need": "lifespan in the wild",
-   "unit": "years",
-   "value": null,
-   "status": "unverified",
-   "readings": [
-    {
-     "url": "https://en.wikipedia.org/wiki/Nubian_ibex",
-     "source": "Wikipedia (page HTML)",
-     "wording": "Nubian ibex can live up to 12 years in the wild and 18 years in captivity.",
-     "read": "2026-12-11 to 2026-12-12",
-     "value": 12,
-     "unit": "years"
-    }
-   ],
-   "spreadPct": null,
-   "note": "One page (ADW: captivity average 18.9). Not usable."
+   "note": "Two pages agree on the range 25-30 but no page states one figure; a midpoint (27.5) is a computed value and is not used.",
+   "carriedFromV1": true
   },
   {
    "id": "st-hedgehog-gestation",
@@ -513,7 +599,38 @@
     }
    ],
    "spreadPct": null,
-   "note": "Two pages agree, but only on a range. No single figure stated."
+   "note": "Two pages agree, but only on a range. No single figure stated.",
+   "carriedFromV1": true
+  },
+  {
+   "id": "st-scorpion-legs",
+   "animal": "العقرب",
+   "species": "scorpions",
+   "need": "legs",
+   "unit": "count",
+   "value": 8,
+   "status": "verified",
+   "readings": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "Scorpions are not insects but arachnids, like spiders, and have eight legs",
+     "read": "2026-12-11 to 2026-12-12",
+     "value": 8,
+     "unit": "legs"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scorpion",
+     "source": "Wikipedia (API extract)",
+     "wording": "Scorpions (order Scorpiones) are predatory arachnids with eight legs",
+     "read": "2026-12-11 to 2026-12-12",
+     "value": 8,
+     "unit": "legs"
+    }
+   ],
+   "spreadPct": 0,
+   "note": "Counts as a number fact but is also a game-list column value, and a well-known one; weak for مين أقرب.",
+   "carriedFromV1": true
   }
  ]
 }

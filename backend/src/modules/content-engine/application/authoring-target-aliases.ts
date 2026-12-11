@@ -112,6 +112,11 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   // animals-world-registration.spec.ts fails if this block and the authoring
   // manifest drift apart.
   wild: ['wild', 'حيوانات البر', 'البر'],
+  // marine «البحر», birds «الطيور» and desert, shown as «البادية», passed
+  // Gate 1 (owner, 2026-12-12).
+  marine: ['marine', 'البحر'],
+  birds: ['birds', 'الطيور'],
+  desert: ['desert', 'البادية', 'الصحراء'],
 };
 
 export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<

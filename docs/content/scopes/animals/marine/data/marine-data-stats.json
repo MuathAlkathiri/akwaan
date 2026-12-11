@@ -1,1075 +1,488 @@
 {
- "asOf": "2026-12-11",
- "what": "Number facts for «مين أقرب» (animals/marine). Each reading is the page's own wording, matched against the raw text fetched with curl (no browser). verified = at least two pages state the same figure and no reputable page read differs by more than ~10%; disputed = they differ by more, or one page contradicts itself; unverified = one page or no shared figure. Computed midpoints are never a value. Weights are not used for مين أقرب.",
+ "asOf": "2026-12-12",
+ "version": 2,
+ "what": "Number facts for «مين أقرب» (animals/marine), v2: the twelve questions in ANGLES §5.1. Each reading is the page's own wording, matched against the page text fetched with curl or the Wikipedia API. verified = two or more pages state the same figure and no page opened differs by more than ~10%; disputed = pages differ by more; unverified = one page, range only, or a judgement the coordinator must make. Computed midpoints are never a value. Weights are not used for مين أقرب.",
  "notReached": [
-  "britannica.com (403 in an earlier probe, not retried)",
-  "ocean.si.edu / Smithsonian (403)",
-  "montereybayaquarium.org (405)",
-  "fishbase.mnhn.fr (403; fishbase.se mirror was readable)",
-  "seaworld.org (500 error)",
-  "SDZWA slugs for shark, octopus, sea-turtle, seal, seahorse, jellyfish, swordfish (404)",
-  "nationalgeographic.com swordfish, harbor-seal, moon-jelly (404)",
-  "NOAA swordfish Atlantic page (404; North Pacific page read)",
-  "ADW has no usable account for swordfish, European squid, orange-spotted grouper (stub pages only)"
+  "smithsonianmag.com and ocean.si.edu (403)",
+  "britannica.com (403)",
+  "news.stanford.edu (403)",
+  "npr.org (403)",
+  "myfwc.com (403)",
+  "pnas.org (403)",
+  "Sea Turtle Conservancy / Olive Ridley Project / Marine Life (403 or 404)"
  ],
  "items": [
   {
-   "id": "bw-lifespan",
-   "animal": "الحوت",
-   "species": "Balaenoptera musculus (blue whale)",
-   "metric": "lifespan in the wild",
-   "status": "verified",
-   "form": "range",
-   "value": null,
-   "unit": "years",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
-     "wording": "whales suggest a lifespan of 80 to 90 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/blue-whale",
-     "wording": "Blue whales’ average lifespan is estimated at around 80 to 90 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/mammals/facts/blue-whale",
-     "wording": "Average lifespan is estimated at around 80 to 90 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Blue_whale",
-     "wording": "Blue whales live around 80–90 years or more",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Four pages give the same RANGE 80 to 90. No page gives one number; 85 would be a computed midpoint, so it is not offered. Usable only if the question accepts a range or asks \"more than 50 years?\"."
-  },
-  {
-   "id": "bw-length",
-   "animal": "الحوت",
-   "species": "Balaenoptera musculus (blue whale)",
-   "metric": "maximum length",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "m",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Blue_whale",
-     "wording": "Reaching a maximum confirmed length of 29.9–30.5 m (98–100 ft)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 30.5,
-     "unit": "m"
-    },
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/mammals/facts/blue-whale",
-     "wording": "up to 100 feet long and upwards of 200 tons",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 30.5,
-     "unit": "m",
-     "note": "100 ft"
-    },
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/blue-whale",
-     "wording": "Up to 110 feet",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 33.5,
-     "unit": "m",
-     "note": "NOAA: Antarctic blue whales; the page says North Atlantic/Pacific reach about 90 ft"
-    },
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
-     "wording": "33.5 m in length and the heaviest was 190,000 kg",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 33.5,
-     "unit": "m"
-    }
-   ],
-   "note": "Two pages say about 100 ft (30.5 m), two say 33.5 m (110 ft): 9.8% apart, on the ~10% line. Left to the coordinator; not handed on as usable."
-  },
-  {
-   "id": "bw-heart",
-   "animal": "الحوت",
-   "species": "Balaenoptera musculus (blue whale)",
-   "metric": "heart weight",
-   "status": "unverified",
-   "form": "point",
-   "value": 180,
-   "unit": "kg",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Blue_whale",
-     "wording": "The weight of the heart of a stranded North Atlantic blue whale was 180 kg (400 lb), the largest known in any animal.",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 180,
-     "unit": "kg"
-    }
-   ],
-   "note": "One page. NG says only \"its heart as much as an automobile\". A single stranded animal, not a species figure."
-  },
-  {
-   "id": "bw-gestation",
-   "animal": "الحوت",
-   "species": "Balaenoptera musculus (blue whale)",
-   "metric": "gestation",
-   "status": "unverified",
-   "form": "range",
-   "value": null,
-   "unit": "months",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
-     "wording": "The gestation period is eleven or twelve months long",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "unit": "months"
-    },
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/blue-whale",
-     "wording": "the gestation period is approximately 10 to 12 months",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/mammals/facts/blue-whale",
-     "wording": "After about a year inside its mother's womb",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Ranges and \"about a year\"; no shared single figure."
-  },
-  {
-   "id": "dol-gestation",
+   "id": "bottlenose-dolphin-gestation",
+   "qid": 1,
    "animal": "الدلفين",
-   "species": "Tursiops truncatus (common bottlenose dolphin)",
+   "species": "Tursiops truncatus",
    "metric": "gestation",
-   "status": "verified",
-   "form": "point",
-   "value": 12,
    "unit": "months",
+   "status": "verified",
+   "value": 12,
    "usableForClosest": true,
    "readings": [
     {
      "src": "Animal Diversity Web",
      "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
      "wording": "Average gestation period 12 months",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 12,
-     "unit": "months"
+     "read": "2026-12-12",
+     "quoteMatched": true
     },
     {
      "src": "NOAA Fisheries",
      "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
      "wording": "Females are pregnant for about 12 months",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 12,
-     "unit": "months"
+     "read": "2026-12-12",
+     "quoteMatched": true
     },
     {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Common_bottlenose_dolphin",
-     "wording": "with a 12 month gestation period",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 12,
-     "unit": "months"
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Bottlenose_dolphin",
+     "wording": "The gestation period averages 12 months.",
+     "read": "2026-12-12",
+     "quoteMatched": true
     }
    ],
-   "note": "Three pages state 12 months. SDZWA says \"usually 10 to 12 months for most species\" (dolphins in general, not this species; not counted)."
+   "note": "Three pages, same figure. SDZWA says 10-12 for dolphins in general (not used; not this species). Reused from v1 and re-checked 2026-12-12."
   },
   {
-   "id": "dol-lifespan",
-   "animal": "الدلفين",
-   "species": "Tursiops truncatus (common bottlenose dolphin)",
-   "metric": "lifespan",
-   "status": "disputed",
-   "form": "point",
+   "id": "humpback-whale-gestation",
+   "qid": 2,
+   "animal": "الحوت (الأحدب)",
+   "species": "Megaptera novaeangliae",
+   "metric": "gestation",
+   "unit": "months",
+   "status": "verified",
+   "value": 11,
+   "usableForClosest": true,
+   "alternateWithinTolerance": 11.5,
+   "readings": [
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/humpback-whale",
+     "wording": "Calves are born after an 11-month gestation",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+     "wording": "The gestation period lasts 11 to 11.5 months",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Humpback_whale",
+     "wording": "Gestation in the species lasts 11.5 months",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "note": "Point figures 11 (NOAA) and 11.5 (Wikipedia), ADW range 11-11.5: all within 5%. Recommended correctValue 11 (the only exact point figure from an agency; ADW range includes it). The closest-game tolerance step is 0.5 so 11.5 would also be defensible: coordinator choice. National Geographic page has no gestation figure."
+  },
+  {
+   "id": "sperm-whale-gestation",
+   "qid": 3,
+   "animal": "حوت العنبر",
+   "species": "Physeter macrocephalus",
+   "metric": "gestation",
+   "unit": "months",
+   "status": "unverified",
    "value": null,
-   "unit": "years",
+   "form": "range",
+   "usableForClosest": false,
+   "readings": [
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/sperm-whale",
+     "wording": "After a 14 to 16-month gestation period",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Sperm_whale",
+     "wording": "Gestation requires 14 to 16 months",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "note": "Both pages give the RANGE 14-16 months; a point value (15) would be a computed midpoint, so not usable. ADW and NG pages have no figure."
+  },
+  {
+   "id": "green-turtle-incubation-days",
+   "qid": 4,
+   "animal": "السلحفاة الخضراء",
+   "species": "Chelonia mydas",
+   "metric": "egg incubation",
+   "unit": "days",
+   "status": "verified",
+   "value": 60,
+   "usableForClosest": true,
+   "readings": [
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+     "wording": "After about two months incubating in the warm sand, the eggs hatch",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/animals/reptiles/facts/green-sea-turtle",
+     "wording": "leaving the eggs to hatch after about two months",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+     "wording": "Incubation takes around sixty days.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Animal Diversity Web (range, context)",
+     "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+     "wording": "incubate in white, soft shells for 30-90 days",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "note": "Three pages say about two months / around sixty days. CAVEAT for coordinator: incubation is temperature-dependent and ADW gives a 30-90 day range (contains 60, but it is not a point figure); Wikipedia says warmer nests hatch faster. \"Two months\" is stated in words by NOAA and NG, \"sixty days\" only by Wikipedia (a hatchery in Sabah). Judged verified as an \"about 60 days\" question; coordinator may demote to unverified if a range page counts as a differing source."
+  },
+  {
+   "id": "green-turtle-clutch-size",
+   "qid": 5,
+   "animal": "السلحفاة الخضراء",
+   "species": "Chelonia mydas",
+   "metric": "eggs per nest",
+   "unit": "eggs",
+   "status": "disputed",
+   "value": null,
+   "usableForClosest": false,
+   "readings": [
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+     "wording": "Green turtles lay about 110 eggs per nest",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "National Geographic (range)",
+     "url": "https://www.nationalgeographic.com/animals/reptiles/facts/green-sea-turtle",
+     "wording": "fill it with a clutch of 100 to 200 eggs",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+     "wording": "Clutch size ranges between 85 and 200, depending on the age of the female.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "extraSearchSummaryNotQuoted": "A web-search summary (pages not opened here; FWC page returned 403, Queensland page 404) reported regional means from about 92 (Hawaii) to about 128 (Florida) and 182 (Seychelles) eggs. Treat as unconfirmed leads.",
+   "note": "Only NOAA states a point figure (110); the other pages give wide ranges (100-200, 85-200). I could not open a second page stating about 110, and the unopened regional means (92 to 128) would differ from 110 by more than 10% in places. Not usable until a second page with the same point figure is found."
+  },
+  {
+   "id": "blue-whale-length",
+   "qid": 6,
+   "animal": "الحوت الأزرق",
+   "species": "Balaenoptera musculus",
+   "metric": "maximum length",
+   "unit": "m",
+   "status": "unverified",
+   "value": null,
+   "usableForClosest": false,
+   "readings": [
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/animals/mammals/facts/blue-whale",
+     "wording": "at up to 100 feet long",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+     "wording": "Up to 110 feet",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
+     "wording": "The longest confirmed specimen was 33.5 m in length",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Blue_whale",
+     "wording": "maximum confirmed length of 29.9",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "note": "Two clusters: about 30 m (NG 100 ft, Wikipedia 29.9-30.5 m) and 33.5 m (NOAA 110 ft, ADW 33.5 m). The gap is about 10% from either side, exactly on the limit: a judgement for the coordinator. Recorded unverified with both readings (same as v1)."
+  },
+  {
+   "id": "blue-whale-calf-length",
+   "qid": 7,
+   "animal": "الحوت الأزرق",
+   "species": "Balaenoptera musculus",
+   "metric": "length at birth",
+   "unit": "m",
+   "status": "unverified",
+   "value": null,
    "usableForClosest": false,
    "readings": [
     {
      "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
-     "wording": "Status: wild 25.0 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 25,
-     "unit": "years",
-     "note": "ADW lists several wild averages, 25 to 35"
+     "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
+     "wording": "At birth the young are 7-8 m long.",
+     "read": "2026-12-12",
+     "quoteMatched": true
     },
     {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
-     "wording": "Bottlenose dolphins can live at least 40 years, with some females outliving males at 60 years or more",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 40,
-     "unit": "years"
-    },
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/mammals/facts/bottlenose-dolphin",
-     "wording": "45 to 50 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "unit": "years"
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Blue_whale",
+     "wording": "calves being 6–7 m (20–23 ft) long",
+     "read": "2026-12-12",
+     "quoteMatched": true
     }
    ],
-   "note": "ADW wild average 25 against NOAA at least 40 and NG 45 to 50: more than 15% apart. Withheld."
+   "note": "Two pages, two different RANGES (7-8 m vs 6-7 m); no point figure; no other page opened with one. Not usable."
   },
   {
-   "id": "dol-speed",
-   "animal": "الدلفين",
-   "species": "Tursiops truncatus (common bottlenose dolphin)",
-   "metric": "top speed",
-   "status": "unverified",
-   "form": "point",
-   "value": 29,
-   "unit": "km/h",
+   "id": "blue-whale-diving-heart-rate",
+   "qid": 8,
+   "animal": "الحوت الأزرق",
+   "species": "Balaenoptera musculus",
+   "metric": "lowest heart rate while diving",
+   "unit": "beats per minute",
+   "status": "verified",
+   "value": 2,
+   "usableForClosest": true,
+   "readings": [
+    {
+     "src": "PNAS abstract (Goldbogen et al. 2019) via Stanford PURL",
+     "url": "https://purl.stanford.edu/zp260dk8787",
+     "wording": "as low as 2 bpm",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Scripps Institution of Oceanography",
+     "url": "https://scripps.ucsd.edu/node/4601",
+     "wording": "with a low of two beats per minute",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Blue_whale",
+     "wording": "A blue whale's heart rate can drop to 2 beats per minute (bpm) at deep depths",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "note": "Three pages state 2 bpm as the LOW, but all trace to one 2019 study of one tagged whale (typical dive rate 4-8 bpm per the same abstract, surface 25-37). The question must say «ينزل لين كم أقل شيء» or similar, not «معدل». Tie risk (answers near 0) flagged by Families. Marked verified because the figure is stated identically everywhere and no page differs, but the single-study origin is the caveat."
+  },
+  {
+   "id": "sperm-whale-breath-hold",
+   "qid": 9,
+   "animal": "حوت العنبر",
+   "species": "Physeter macrocephalus",
+   "metric": "dive / breath-hold duration",
+   "unit": "minutes",
+   "status": "disputed",
+   "value": null,
    "usableForClosest": false,
    "readings": [
     {
      "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/mammals/facts/bottlenose-dolphin",
-     "wording": "speeds of over 18 miles an hour",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 29,
-     "unit": "km/h",
-     "note": "18 mph = 29 km/h"
+     "url": "https://www.nationalgeographic.com/animals/mammals/facts/sperm-whale",
+     "wording": "must hold their breath for up to 90 minutes",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/sperm-whale",
+     "wording": "routinely reach depths of 2,000 feet and can last for 45 minutes",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Sperm_whale",
+     "wording": "for up to 120 minutes. More typical dives are around 400 metres (1,312 ft) and 35 minutes in duration",
+     "read": "2026-12-12",
+     "quoteMatched": true
     }
    ],
-   "note": "One page; no other page read gives a bottlenose speed."
+   "note": "Three pages, three figures (90 max, 45 routine, 120 max / 35 typical): differ far more than 10%. Not usable."
   },
   {
-   "id": "gws-teeth",
-   "animal": "القرش",
-   "species": "Carcharodon carcharias (great white shark)",
-   "metric": "number of teeth",
+   "id": "leatherback-dive-depth",
+   "qid": 10,
+   "animal": "السلحفاة الجلدية",
+   "species": "Dermochelys coriacea",
+   "metric": "deepest recorded dive",
+   "unit": "m",
    "status": "verified",
-   "form": "point",
-   "value": 300,
-   "unit": "teeth",
+   "value": 1280,
    "usableForClosest": true,
    "readings": [
     {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
-     "wording": "While the animals possess around 300 teeth in total",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 300
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
+     "wording": "Individuals have been recorded diving to depths as great as 1,280 m",
+     "read": "2026-12-12",
+     "quoteMatched": true
     },
     {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Great_white_shark",
-     "wording": "A total of around 300 teeth are arranged in rows",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 300
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/animals/reptiles/facts/leatherback-sea-turtle",
+     "wording": "Leatherbacks can dive to depths of 4,200 feet",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
+     "wording": "the deepest recorded dive reaching nearly 4,000 feet",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Dermochelys_coriacea/",
+     "wording": "Range depth 1230 (high) m",
+     "read": "2026-12-12",
+     "quoteMatched": true
     }
    ],
-   "note": "Two pages, both \"around 300\". The question must say \"around/about\"; an exact count is not stated anywhere."
+   "note": "1,280 m (Wikipedia) = 4,200 ft (NG, a 4,200 ft = 1,280 m conversion). NOAA \"nearly 4,000 ft\" = about 1,220 m and ADW 1,230 m: 4-5% below. All within 10%. Recommended correctValue 1280 (\"deepest recorded dive\"; the question must say «أعمق غوصة مسجّلة»). Different animal from the picture-answer turtle (a words-only subject)."
   },
   {
-   "id": "gws-length",
-   "animal": "القرش",
-   "species": "Carcharodon carcharias (great white shark)",
+   "id": "dwarf-seahorse-speed",
+   "qid": 11,
+   "animal": "حصان البحر القزم",
+   "species": "Hippocampus zosterae",
+   "metric": "top speed",
+   "unit": "m per hour",
+   "status": "unverified",
+   "value": null,
+   "usableForClosest": false,
+   "readings": [
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Dwarf_seahorse",
+     "wording": "top speed of about 5 feet (1.5 m) per hour",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "New England Aquarium",
+     "url": "https://www.neaq.org/animal/dwarf-seahorse/",
+     "wording": "the dwarf seahorse is the slowest moving fish, with a top speed of about five feet per hour",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Guinness World Records (the record page itself)",
+     "url": "https://guinnessworldrecords.com/world-records/70705-slowest-fish",
+     "wording": "probably never attain speeds of more than 0.016 km/h (0.001 mph)",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "note": "Wikipedia and the aquarium both cite Guinness for 5 ft (1.5 m) per hour, but the Guinness page itself says 0.016 km/h (16 m per hour) AND 0.001 mph (1.6 m per hour): internally inconsistent by a factor of 10, and says \"probably never attain more than\", not a measurement. Two readings, ten-fold apart: unverified."
+  },
+  {
+   "id": "great-white-length",
+   "qid": 12,
+   "animal": "القرش الأبيض الكبير",
+   "species": "Carcharodon carcharias",
    "metric": "maximum length",
-   "status": "verified",
-   "form": "point",
-   "value": 6.4,
    "unit": "m",
+   "status": "verified",
+   "value": 6.4,
    "usableForClosest": true,
    "readings": [
     {
      "src": "National Geographic",
      "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
      "wording": "Up to 21 feet long",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 6.4,
-     "unit": "m",
-     "note": "21 ft = 6.4 m"
+     "read": "2026-12-12",
+     "quoteMatched": true
     },
     {
      "src": "NOAA Fisheries",
      "url": "https://www.fisheries.noaa.gov/species/white-shark",
      "wording": "up to 21 feet (adult)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 6.4,
-     "unit": "m"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Great_white_shark",
-     "wording": "the longest reliably measured shark to be 6.02 m (19.8 ft)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 6.02,
-     "unit": "m",
-     "note": "measured record; 6% below 21 ft"
+     "read": "2026-12-12",
+     "quoteMatched": true
     },
     {
      "src": "Animal Diversity Web",
      "url": "https://animaldiversity.org/accounts/Carcharodon_carcharias/",
-     "wording": "Range length 4 to 7 m",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 7,
-     "unit": "m",
-     "note": "upper end 7 m is 9% above 6.4"
+     "wording": "These massive predators reach lengths of 6 m long",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Great_white_shark",
+     "wording": "the longest reliably measured",
+     "read": "2026-12-12",
+     "quoteMatched": true
     }
    ],
-   "note": "NG and NOAA both say 21 ft and may share an upstream source; Wikipedia 19.8 ft and ADW up to 7 m are within 10%. Pin the question to \"up to 21 feet (6.4 m)\" and keep \"longest reliably measured 6.02 m\" off the table."
+   "note": "21 ft = 6.4 m (NG, NOAA). ADW 6 m (6% below), Wikipedia \"longest reliably measured\" is 19.8 ft = 6.02 m (6% below; Wikipedia adds the maximum is debated and old claims over 11 m are discredited). Within 10% so verified, but NG and NOAA may share an origin and the wording must be «أطول قرش أبيض مسجّل تقريبًا»; recommended correctValue 6.4 (or 6, coordinator choice)."
   },
   {
-   "id": "gws-lifespan",
-   "animal": "القرش",
-   "species": "Carcharodon carcharias (great white shark)",
-   "metric": "lifespan",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "years",
-   "usableForClosest": false,
+   "id": "great-white-teeth",
+   "qid": null,
+   "animal": "القرش الأبيض الكبير",
+   "species": "Carcharodon carcharias",
+   "metric": "number of teeth",
+   "unit": "teeth",
+   "status": "verified",
+   "value": 300,
+   "usableForClosest": true,
    "readings": [
     {
      "src": "National Geographic",
      "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
-     "wording": "70+ years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 70,
-     "unit": "years"
+     "wording": "possess around 300 teeth in total",
+     "read": "2026-12-12",
+     "quoteMatched": true
     },
     {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/white-shark",
-     "wording": "Estimates for their maximum lifespan exceed 70 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 70,
-     "unit": "years"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
+     "src": "Wikipedia (en, API plaintext extract)",
      "url": "https://en.wikipedia.org/wiki/Great_white_shark",
-     "wording": "White sharks are estimated to live longer than 70 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 70,
-     "unit": "years"
-    },
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Carcharodon_carcharias/",
-     "wording": "Status: wild 30 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 30,
-     "unit": "years"
-    }
-   ],
-   "note": "Three pages say more than 70 (a lower bound, not a figure); ADW says 30 (older estimate). Withheld; the coordinator may rule ADW stale."
-  },
-  {
-   "id": "gws-speed",
-   "animal": "القرش",
-   "species": "Carcharodon carcharias (great white shark)",
-   "metric": "top speed",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "km/h",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
-     "wording": "speeds approaching 35 miles an hour (50 kilometers an hour)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 50,
-     "unit": "km/h"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Great_white_shark",
-     "wording": "can sprint up to 24.12 km/h (14.99 mph)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 24.12,
-     "unit": "km/h"
-    }
-   ],
-   "note": "Two pages, 100% apart. Withheld."
-  },
-  {
-   "id": "oct-hearts",
-   "animal": "الأخطبوط",
-   "species": "Octopus vulgaris (common octopus)",
-   "metric": "number of hearts",
-   "status": "verified",
-   "form": "point",
-   "value": 3,
-   "unit": "hearts",
-   "usableForClosest": true,
-   "readings": [
-    {
-     "src": "Live Science",
-     "url": "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
-     "wording": "an octopus has three hearts",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 3
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Common_octopus",
-     "wording": "The octopus has three hearts",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 3
-    }
-   ],
-   "note": "Exact small count, widely stated. Weak as an estimate question (everyone knows or guesses 1 to 3); better as a myth item."
-  },
-  {
-   "id": "oct-arms",
-   "animal": "الأخطبوط",
-   "species": "Octopus vulgaris (common octopus)",
-   "metric": "number of arms",
-   "status": "verified",
-   "form": "point",
-   "value": 8,
-   "unit": "arms",
-   "usableForClosest": true,
-   "readings": [
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus",
-     "wording": "eight distinctive arms",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 8
-    },
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Octopus_vulgaris/",
-     "wording": "members of this species have 8 arms",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 8
-    }
-   ],
-   "note": "Exact small count; no estimate value."
-  },
-  {
-   "id": "oct-lifespan",
-   "animal": "الأخطبوط",
-   "species": "Octopus vulgaris (common octopus)",
-   "metric": "lifespan",
-   "status": "verified",
-   "form": "range",
-   "value": null,
-   "unit": "years",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus",
-     "wording": "1 to 2 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Common_octopus",
-     "wording": "It lives for 1–2 years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Octopus_vulgaris/",
-     "wording": "These animals have a life span of 12 to 24 months",
-     "read": "2026-12-11/12",
+     "wording": "A total of around 300 teeth are arranged in rows like a conveyor belt",
+     "read": "2026-12-12",
      "quoteMatched": true
     }
    ],
-   "note": "Three pages, the same range 1 to 2 years. No single figure."
-  },
-  {
-   "id": "squid-hearts",
-   "animal": "الحبار",
-   "species": "squid (Loligo / Squid in general)",
-   "metric": "number of hearts",
-   "status": "verified",
-   "form": "point",
-   "value": 3,
-   "unit": "hearts",
-   "usableForClosest": true,
-   "readings": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Squid",
-     "wording": "The squid mantle cavity is a seawater-filled sac containing three hearts",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Live Science",
-     "url": "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
-     "wording": "The same holds true for their closest relatives, squid and cuttlefish.",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Species-level figure not read for Loligo vulgaris; the pages speak of squid in general."
-  },
-  {
-   "id": "gt-lifespan",
-   "animal": "السلحفاة",
-   "species": "Chelonia mydas (green sea turtle)",
-   "metric": "lifespan",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "years",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/green-turtle",
-     "wording": "could live for at least 70 years or more",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 70,
-     "unit": "years"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Green_sea_turtle",
-     "wording": "may live to 90 years in the wild",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 90,
-     "unit": "years"
-    },
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
-     "wording": "Range lifespan Status: wild 75 (high) years",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 75,
-     "unit": "years"
-    }
-   ],
-   "note": "Lower bound 70, 75, 90 across three pages: 29% apart. Withheld."
-  },
-  {
-   "id": "gt-incubation",
-   "animal": "السلحفاة",
-   "species": "Chelonia mydas (green sea turtle)",
-   "metric": "egg incubation",
-   "status": "unverified",
-   "form": "range",
-   "value": null,
-   "unit": "days",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
-     "wording": "Range gestation period 45 to 75 days",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "unit": "days"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Green_sea_turtle",
-     "wording": "At around 50 to 70 days, the eggs hatch",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Ranges only, no stated single figure; the half-month rule would give 2 months (60.9 d) but no page says 2 months, so it is not used."
-  },
-  {
-   "id": "seal-gestation",
-   "animal": "الفقمة",
-   "species": "Phoca vitulina (harbor seal)",
-   "metric": "gestation",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "months",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
-     "wording": "Average gestation period 10.5 months",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 10.5,
-     "unit": "months"
-    },
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
-     "wording": "Average gestation period 253 days",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 8.3,
-     "unit": "months",
-     "note": "253 d = 8.3 months; same ADW page contradicts itself"
-    },
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/harbor-seal",
-     "wording": "Females are pregnant for about 10 months",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 10,
-     "unit": "months",
-     "note": "NOAA: includes about 2 months before implantation"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Harbor_seal",
-     "wording": "Females bear a single pup after a nine-month gestation",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 9,
-     "unit": "months"
-    }
-   ],
-   "note": "8.3 to 10.5 months across and inside the pages (delayed implantation). Withheld."
-  },
-  {
-   "id": "sw-speed",
-   "animal": "أبو سيف",
-   "species": "Xiphias gladius (swordfish)",
-   "metric": "top speed",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "km/h",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Oceana",
-     "url": "https://oceana.org/marine-life/swordfish/",
-     "wording": "swimming up to 80 kilometers per hour (50 miles per hour)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 80,
-     "unit": "km/h"
-    },
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/north-pacific-swordfish",
-     "wording": "reach speeds of up to 50 miles per hour",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 80,
-     "unit": "km/h",
-     "note": "50 mph = 80 km/h"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Swordfish",
-     "wording": "the basis for the frequently-quoted speed of 100 km/h (60 mph) is unreliable",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "unit": "km/h",
-     "note": "Wikipedia says the famous figure is unreliable and cites 36 km/h for a related billfish"
-    }
-   ],
-   "note": "Oceana and NOAA say 50 mph; Wikipedia calls the famous 100 km/h unreliable and gives ~36 km/h as likelier. A real dispute; withheld."
-  },
-  {
-   "id": "sw-depth",
-   "animal": "أبو سيف",
-   "species": "Xiphias gladius (swordfish)",
-   "metric": "greatest recorded depth",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "m",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Swordfish",
-     "wording": "exceptionally up to depths of 2,878 m (9,442 ft)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 2878,
-     "unit": "m"
-    },
-    {
-     "src": "Oceana",
-     "url": "https://oceana.org/marine-life/swordfish/",
-     "wording": "can dive up to 2,878 meters",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 2878,
-     "unit": "m"
-    },
-    {
-     "src": "Australian Museum",
-     "url": "https://australian.museum/learn/animals/fishes/swordfish-xiphias-gladius/",
-     "wording": "down to a maximum depth of 650 m",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 650,
-     "unit": "m"
-    }
-   ],
-   "note": "Wikipedia and Oceana 2,878 m (probably one upstream record); the Australian Museum says 650 m maximum. Withheld."
-  },
-  {
-   "id": "sw-length",
-   "animal": "أبو سيف",
-   "species": "Xiphias gladius (swordfish)",
-   "metric": "maximum length",
-   "status": "unverified",
-   "form": "point",
-   "value": 4.55,
-   "unit": "m",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Swordfish",
-     "wording": "the maximum reported is 4.55 m (14 ft 11 in) in length",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 4.55,
-     "unit": "m"
-    },
-    {
-     "src": "FishBase",
-     "url": "https://www.fishbase.se/summary/Xiphias-gladius.html",
-     "wording": "Max length : 455 cm FL",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 4.55,
-     "unit": "m",
-     "note": "FishBase; Wikipedia cites the same underlying catalogue (Nakamura 1985)"
-    },
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/north-pacific-swordfish",
-     "wording": "They can grow up to 14 feet long",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 4.27,
-     "unit": "m",
-     "note": "NOAA 14 ft = 4.27 m; 6.6% below"
-    }
-   ],
-   "note": "Wikipedia and FishBase share one upstream source; NOAA 14 ft is within 7%. No two independent pages state the same figure, so not verified."
-  },
-  {
-   "id": "sw-weight",
-   "animal": "أبو سيف",
-   "species": "Xiphias gladius (swordfish)",
-   "metric": "maximum weight",
-   "status": "disputed",
-   "form": "point",
-   "value": null,
-   "unit": "kg",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Swordfish",
-     "wording": "650 kg (1,430 lb) in weight",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 650,
-     "unit": "kg"
-    },
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/north-pacific-swordfish",
-     "wording": "weigh as much as 1,200 pounds",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 544,
-     "unit": "kg",
-     "note": "1,200 lb = 544 kg"
-    },
-    {
-     "src": "FishBase",
-     "url": "https://www.fishbase.se/summary/Xiphias-gladius.html",
-     "wording": "max. published weight: 650.0 kg",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 650,
-     "unit": "kg"
-    }
-   ],
-   "note": "Weights are not used for مين أقرب by the brief; recorded to show the 19% spread. Wikipedia itself gives 650 and 682 kg on one page."
-  },
-  {
-   "id": "ham-length",
-   "animal": "الهامور",
-   "species": "Epinephelus coioides (orange-spotted grouper, one of ~11 species called hamour)",
-   "metric": "maximum length",
-   "status": "unverified",
-   "form": "point",
-   "value": 120,
-   "unit": "cm",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "FishBase",
-     "url": "https://www.fishbase.se/summary/6465",
-     "wording": "Max length : 120 cm TL",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 120,
-     "unit": "cm"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Orange-spotted_grouper",
-     "wording": "The maximum published total length is 120 centimetres (47 in)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 120,
-     "unit": "cm",
-     "note": "Wikipedia repeats FishBase"
-    }
-   ],
-   "note": "One upstream source (FishBase). Applies only to E. coioides; other hamour species differ."
-  },
-  {
-   "id": "ham-weight",
-   "animal": "الهامور",
-   "species": "Epinephelus coioides (orange-spotted grouper, one of ~11 species called hamour)",
-   "metric": "maximum published weight",
-   "status": "unverified",
-   "form": "point",
-   "value": 15,
-   "unit": "kg",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "FishBase",
-     "url": "https://www.fishbase.se/summary/6465",
-     "wording": "max. published weight: 15.0 kg",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 15,
-     "unit": "kg"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Orange-spotted_grouper",
-     "wording": "the maximum weight is 15 kilograms (33 lb)",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 15,
-     "unit": "kg"
-    }
-   ],
-   "note": "One upstream source. Not used for estimates (weights barred)."
-  },
-  {
-   "id": "sh-pregnancy",
-   "animal": "حصان البحر",
-   "species": "Hippocampus erectus (lined seahorse)",
-   "metric": "male pregnancy duration",
-   "status": "unverified",
-   "form": "range",
-   "value": null,
-   "unit": "days",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/fish/facts/seahorse",
-     "wording": "usually two to four weeks",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Lined_seahorse",
-     "wording": "The gestation period lasts for 20–21 days",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Seahorse",
-     "wording": "The male carries the eggs for 9 to 45 days",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Three different ranges across species. Not usable."
-  },
-  {
-   "id": "jelly-water",
-   "animal": "قنديل البحر",
-   "species": "Aurelia aurita / jellyfish in general",
-   "metric": "share of body that is water",
-   "status": "unverified",
-   "form": "point",
-   "value": 95,
-   "unit": "%",
-   "usableForClosest": false,
-   "readings": [
-    {
-     "src": "Natural History Museum (London)",
-     "url": "https://nhm.ac.uk/discover/what-is-a-jellyfish.html",
-     "wording": "95% water",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 95,
-     "unit": "%",
-     "note": "NHM: whole animal"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Jellyfish",
-     "wording": "The mesoglea is 95% or more composed of water",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 95,
-     "unit": "%",
-     "note": "Wikipedia: the mesoglea (jelly layer), not the whole animal"
-    }
-   ],
-   "note": "Two pages say 95%, but one is about the mesoglea only. Not verified as a whole-animal figure."
-  },
-  {
-   "id": "star-species",
-   "animal": "نجم البحر",
-   "species": "starfish (class Asteroidea)",
-   "metric": "number of species",
-   "status": "verified",
-   "form": "point",
-   "value": 2000,
-   "unit": "species",
-   "usableForClosest": true,
-   "readings": [
-    {
-     "src": "NOAA National Ocean Service",
-     "url": "https://oceanservice.noaa.gov/facts/starfish.html",
-     "wording": "There are approximately 2,000 species of sea star",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 2000,
-     "unit": "species"
-    },
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/starfish",
-     "wording": "There are some 2,000 species of sea star",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 2000,
-     "unit": "species"
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Starfish",
-     "wording": "About 1,900 species of starfish",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 1900,
-     "unit": "species",
-     "note": "5% below, inside the ~10% band"
-    }
-   ],
-   "note": "Two pages state about 2,000; Wikipedia 1,900 is within 5%. A \"number of species\" figure is a weak question for مين أقرب."
-  },
-  {
-   "id": "star-arms",
-   "animal": "نجم البحر",
-   "species": "Asterias rubens (common starfish)",
-   "metric": "number of arms",
-   "status": "verified",
-   "form": "point",
-   "value": 5,
-   "unit": "arms",
-   "usableForClosest": true,
-   "readings": [
-    {
-     "src": "Animal Diversity Web",
-     "url": "https://animaldiversity.org/accounts/Asterias_rubens/",
-     "wording": "a central disk with five arms radiating from it",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 5
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Common_starfish",
-     "wording": "it has five arms",
-     "read": "2026-12-11/12",
-     "quoteMatched": true,
-     "value": 5
-    }
-   ],
-   "note": "Exact small count; the myth \"all starfish have five arms\" is false (NOAA/NG: species with 10, 20 and 40 arms)."
+   "note": "Carried from v1 (Families did not ask for it in v2) and re-matched 2026-12-12 on both pages. Not a Families candidate; offered as spare. «حوالي» only: no exact count.",
+   "v1Carryover": true
   }
  ],
- "counts": {
-  "verified": 10,
-  "disputed": 9,
-  "unverified": 9
- },
- "usablePointFigures": [
-  "dol-gestation",
-  "gws-teeth",
-  "gws-length",
-  "oct-hearts",
-  "oct-arms",
-  "squid-hearts",
-  "star-species",
-  "star-arms"
- ]
+ "unmatchedQuotes": [],
+ "summary": {
+  "verified": 7,
+  "disputed": 2,
+  "unverified": 4
+ }
 }

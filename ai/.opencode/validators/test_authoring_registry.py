@@ -31,13 +31,14 @@ class CanonicalAuthoringRegistryTests(unittest.TestCase):
         # expansion Scopes; 14 Worlds and 85 Scopes with Food and its six
         # (owner, 2026-12-10); 86 with Music's زمن الطيبين; 15 Worlds and 87
         # Scopes with Animals and savanna (owner, 2026-12-11), which became wild
-        # the same day; 88 with Music's spacetoon. Matches
+        # the same day; 88 with Music's spacetoon; 91 with Animals' marine,
+        # birds and desert (owner, 2026-12-12). Matches
         # test_authoring_context.
         self.assertEqual(len(self.manifest["worlds"]), 15)
-        self.assertEqual(len(self.manifest["scopes"]), 88)
+        self.assertEqual(len(self.manifest["scopes"]), 91)
         self.assertEqual(
             sum(len(world["scopes"]) for world in self.manifest["worlds"].values()),
-            88,
+            91,
         )
         for combo, scope in self.manifest["scopes"].items():
             world, slug = combo.split("/", 1)

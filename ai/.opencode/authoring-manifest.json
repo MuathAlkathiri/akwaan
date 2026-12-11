@@ -128,6 +128,9 @@
     "animals": {
       "profile": "ai/.opencode/skills/worlds/animals/WORLD.md",
       "scopes": [
+        "birds",
+        "desert",
+        "marine",
         "wild"
       ]
     },
@@ -295,6 +298,24 @@
       "scopePath": "ai/.opencode/skills/worlds/animals/scopes/wild/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/wild/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/wild/EXEMPLARS.md"
+    },
+    "animals/marine": {
+      "world": "animals",
+      "scopePath": "ai/.opencode/skills/worlds/animals/scopes/marine/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/marine/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/marine/EXEMPLARS.md"
+    },
+    "animals/birds": {
+      "world": "animals",
+      "scopePath": "ai/.opencode/skills/worlds/animals/scopes/birds/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/birds/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/birds/EXEMPLARS.md"
+    },
+    "animals/desert": {
+      "world": "animals",
+      "scopePath": "ai/.opencode/skills/worlds/animals/scopes/desert/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/desert/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/desert/EXEMPLARS.md"
     },
     "anime/attack-on-titan": {
       "world": "anime",

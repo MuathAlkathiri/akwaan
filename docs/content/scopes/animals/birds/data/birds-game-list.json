@@ -1,5 +1,6 @@
 {
  "asOf": "2026-12-12",
+ "version": 2,
  "columns": [
   "class",
   "diet",
@@ -7,59 +8,667 @@
   "weightKg",
   "legs"
  ],
- "weightUnit": "kg (numbers under 0.1 appear in kg, e.g. 0.0018)",
+ "weightUnit": "kg",
+ "what": "Final 15 picture-answer birds for the birds Scope of the Animals World. Replaces the 18 obscure `birds` entries of qassa-athar-animals.json wholesale. Only `animals` is the file shape; every other key is a researcher note.",
  "heldBack": [],
- "namesToReview": [
-  "الصقر (شاهين/حر/صقر)",
-  "النسر (نسر/عقاب)",
-  "البومة (بوم/بومة)",
-  "الحمامة (حمام/حمامة)",
-  "الفلامنجو (فلامنغو/النحام)",
-  "الغراب (غراب/غداف)",
-  "الببغاء (ببغاء/ببغا/درّة)",
-  "الديك (ديك/ديج)",
-  "البطة (بط/بطة)"
- ],
- "existingIdsReused": [
-  "golden-eagle",
-  "indian-peafowl",
-  "ostrich",
-  "emperor-penguin",
-  "scarlet-macaw"
- ],
- "sourcesPerEntry": {
-  "peregrine-falcon": "weight 0.9: ADW \"Average mass 907 g\"; BTO \"Weight 889.3g\". diet carnivore: ADW (birds 77-99% of prey). habitat mountains: ADW biomes list tundra...mountains (fits none cleanly); Wikipedia: cliffs for nesting.",
-  "golden-eagle": "REUSED existing id golden-eagle (nameAr was «النسر الذهبي», now the short owner name; old name kept as alias). weight 4.6 (existing value); BTO golden eagle \"Weight 4.5kg\" agrees (2%). Arabic: see flags (نسر vs عقاب).",
-  "barn-owl": "weight 0.34: BTO \"Weight 337.3g\". DISAGREES with ADW \"Range mass 430 to 620 g\" (midpoint 525) and National Geographic \"Weight : About a pound\"; range reflects subspecies/region. diet carnivore: ADW + NatGeo. habitat savanna: ADW biomes desert/savanna/forest/scrub forest/wetland (fits none cleanly), open country hunter.",
-  "indian-peafowl": "REUSED existing entry unchanged. ADW \"Average mass 4 kg\"; ADW diet omnivorous.",
-  "ostrich": "REUSED existing entry unchanged. weight 110 = midpoint of ADW \"Range mass 90 to 130 kg\" (computed). DIET FLAG: ADW says herbivore; National Geographic (\"Diet : Omnivore\") and Smithsonian National Zoo (\"Ostriches are omnivores, although most of their diet is plant-based\") say omnivore.",
-  "emperor-penguin": "REUSED existing id emperor-penguin (nameAr was «البطريق الإمبراطور», now short owner name, old name kept as alias). weight 35 = midpoint of ADW \"25 to 45 kg\" (computed; Wikipedia 22-45). Species fixed: emperor (the penguin most Saudis picture, black/white with yellow neck).",
-  "scarlet-macaw": "REUSED existing id scarlet-macaw (nameAr was «الماكاو القرمزي», now «الببغاء»; old name and «الماكاو» kept as aliases). weight 1.2: ADW \"Average mass 1200 g\" (Wikipedia \"about 1 kilogram\"). diet herbivore: ADW (fruit, nuts, seeds).",
-  "rock-dove": "weight 0.36: ADW \"Average mass 358.7 g\" (Wikipedia 238-380 g). diet herbivore: ADW \"They eat mainly seeds\", Wikipedia \"naturally granivorous\". habitat mountains: ADW \"Wild rock doves nest in crevices along rocky seaside cliffs\"; Wikipedia \"Cliffs and rock ledges are used for roosting and breeding in the wild\" (fits none cleanly; the pigeon a Saudi pictures is urban).",
-  "eurasian-hoopoe": "weight 0.067: BTO \"Weight 67.3g\"; Wikipedia \"weighs 46-89 g\" (midpoint 67.5). diet carnivore: RSPB \"Mainly eats large insects and their larvae. Also eats spiders ... lizards\". habitat savanna: Wikipedia \"heathland, wooded steppes, savannas and grasslands, as well as forest glades\".",
-  "greater-flamingo": "weight 3.1 = midpoint of SDZWA \"greater flamingo, 4.6 to 9 pounds (2.1 to 4.1 kilograms)\" (computed). DISAGREE: ADW 1.9-3 kg (midpoint 2.45), National Geographic \"8.75 pounds\" (3.97 kg), Audubon 2.2-4 kg. diet omnivore: National Geographic \"Diet : Omnivore\"; ADW says carnivore (molluscivore). habitat sea: ADW \"saltwater or marine\", Audubon \"Coasts and Shorelines, Saltwater Wetlands\". Aliases are spelling variants only; «النحام» is a different Arabic name and is NOT added (flag).",
-  "chicken": "weight 2.58: ADW \"Average mass 2580.2 g\" for the red junglefowl (Gallus gallus), the wild ancestor; domestic roosters vary by breed (Wikipedia: \"vary widely between breeds\"). diet omnivore: Wikipedia \"Chickens are omnivores\". habitat forest: ADW \"Terrestrial Biomes forest\" (red junglefowl); a domestic rooster lives on farms, the vocabulary has no farm value (flag).",
-  "mallard": "weight 1.08: ADW \"Average mass 1082 g\" (BTO 1210 g; Wikipedia 0.7-1.6 kg). diet omnivore: Wikipedia, National Geographic, Audubon. habitat freshwater: ADW aquatic biomes lakes and ponds, rivers and streams, coastal (also coastal).",
-  "common-raven": "weight 1.2: BTO \"Weight 1.2kg\" (Wikipedia 1.47 kg average; ADW 689-1625 g). diet omnivore: Audubon \"Omnivorous\", Wikipedia \"omnivorous diet\" (ADW says carnivore/scavenger). habitat mountains is a weak fit: ADW \"open landscapes, such as treeless tundra, seacoasts, open riverbanks, rocky cliffs\"; the raven lives in almost every habitat (flag). Species fixed: common raven (best sourced); the Arabian raven is the brown-necked raven (flag).",
-  "white-stork": "weight 3.3: BTO \"Weight 3.3kg\"; Wikipedia \"2.3-4.5 kg\"; Hellabrunn zoo \"2 - 4 kg\"; Animal Corner 2.5-4.4. OUTLIER: ADW says \"Average mass 8000 g\" (range 5-10 kg), ignored because four pages agree on ~3. diet carnivore: Wikipedia \"A carnivore, the white stork eats a wide range of animal prey\". habitat savanna: ADW biomes \"savanna or grassland\", wetlands."
+ "allSameOn": {
+  "class": "bird",
+  "legs": 2,
+  "note": "all birds are class bird with 2 legs, so diet, habitat and weight alone separate them"
  },
- "checks": {
-  "identicalOnAllFiveColumns": [
-   {
-    "a": "white-stork",
-    "b": "secretarybird (existing birds entry)",
-    "values": "bird, carnivore, savanna, 3.3, 2",
-    "note": "Stork weight 3.3 (BTO) equals the existing secretarybird 3.3. One of them must change; not decided here."
-   }
+ "distinctOnFiveColumns": true,
+ "sameDietAndHabitat(separatedByWeightOnly)": {
+  "carnivore/savanna": [
+   "البومة 0.45",
+   "الهدهد 0.067"
   ],
-  "weightOnlySeparated(new vs any)": [
-   "golden-eagle 4.6 vs peregrine-falcon 0.9 vs existing andean-condor 11 (carnivore, mountains)",
-   "barn-owl 0.34 vs eurasian-hoopoe 0.067 vs white-stork 3.3 vs existing secretarybird 3.3 (carnivore, savanna)",
-   "indian-peafowl 4 vs chicken 2.58 (omnivore, forest)",
-   "scarlet-macaw 1.2 vs existing african-grey-parrot 0.41 vs existing southern-cassowary 44 (herbivore, forest)",
-   "emperor-penguin 35 vs existing snowy-owl 1.5 vs existing adelie-penguin 4.3 (carnivore, polar)"
+  "omnivore/forest": [
+   "الطاووس 4",
+   "الديك 2.58",
+   "نقّار الخشب 0.079"
   ],
-  "otherScopes": "No entry of another Scope (wild, jungle, marine, desert, venomous) has class bird, so no new entry can equal one of them on all five columns."
+  "omnivore/sea": [
+   "الفلامنجو 4",
+   "النورس 0.97"
+  ]
+ },
+ "proposedFix": "No pair is identical on the five columns, so the list is playable as it stands. Three groups share diet and habitat and are separated by weight only (see the key above); the tightest weight ratio inside a group is peacock 4 kg against rooster 2.58 kg (1.55). If the owner wants more separation, the honest fix is a new habitat value (a farm/city value would separate rooster and pigeon from the forest and mountain birds), never an altered weight.",
+ "aliasRule": "Only owner-approved alternative names are listed: «دجاجة» for الديك. The full species name «البطريق الإمبراطور» is listed as a name form. Nothing else. Pending owner decisions: ماكاو (الببغاء), عقاب (النسر), شاهين (الصقر), نحّام (الفلامنجو), خضاري (البطة), درّة (الببغاء).",
+ "namesToReview": [
+  "الصقر: only «صقر» accepted; the photo is a peregrine, which Saudis may call شاهين (not accepted by owner)",
+  "النسر: «نسر» only; bald eagle; «عقاب» not accepted",
+  "الببغاء: «ببغاء» only; «ماكاو»/«درّة» not accepted",
+  "الفلامنجو: «نحّام» not accepted"
+ ],
+ "entries": {
+  "peregrine-falcon": {
+   "species": "Falco peregrinus (peregrine falcon), perched",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+      "wording": "Average mass 907 g",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     },
+     {
+      "url": "https://www.bto.org/understanding-birds/birdfacts/peregrine",
+      "wording": "Weight 889.3g",
+      "read": "2026-12-12",
+      "tier": "British Trust for Ornithology bird facts"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+      "wording": "Primary Diet carnivore",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+      "wording": "nests in a scrape, normally on cliff edges",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "habitat: the species lives on every continent; the vocabulary has no value that fits. \"mountains\" taken from cliff nesting (Wikipedia). Weak but unique for this bird among carnivores that are not eagle or owl."
+   ]
+  },
+  "bald-eagle": {
+   "species": "Haliaeetus leucocephalus (bald eagle)",
+   "weightKind": "single figure on one page (ADW, first of two)",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+      "wording": "Average mass 4.3 kg",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Bald_eagle",
+      "wording": "The bald eagle is an opportunistic carnivore",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     },
+     {
+      "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+      "wording": "Primary Diet carnivore",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Bald_eagle",
+      "wording": "It is found near large bodies of open water with an abundant food supply and old-growth trees for nesting.",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "habitat judgement: ADW lists forest, mountains, lakes, rivers and coastal; Wikipedia says near large open water (seacoast, rivers, lakes). \"freshwater\" chosen; \"sea\" would also be defensible. Not decided by a page.",
+    "weight: ADW shows two figures, 4.3 kg and a 3175 g AnAge figure on the same page; Wikipedia gives a normal range 3 to 6.3 kg; NatGeo 6 to 14 lb. 4.3 sits inside all ranges."
+   ]
+  },
+  "barn-owl": {
+   "species": "Tyto alba (barn owl)",
+   "weightKind": "single figure on one page (NatGeo, \"about a pound\")",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://www.nationalgeographic.com/animals/birds/facts/barn-owl",
+      "wording": "Weight : About a pound",
+      "read": "2026-12-12",
+      "tier": "National Geographic"
+     }
+    ],
+    "weightAlt": [
+     {
+      "url": "https://www.bto.org/understanding-birds/birdfacts/barn-owl",
+      "wording": "Weight 337.3g",
+      "read": "2026-12-12",
+      "tier": "British Trust for Ornithology bird facts"
+     },
+     {
+      "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+      "wording": "Range mass 430 to 620 g",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://www.nationalgeographic.com/animals/birds/facts/barn-owl",
+      "wording": "Diet : Carnivore",
+      "read": "2026-12-12",
+      "tier": "National Geographic"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+      "wording": "Terrestrial Biomes desert or dune desert or dune savanna or grassland savanna or grassland",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ]
+   },
+   "flags": [
+    "weight DISAGREES across pages: NatGeo \"about a pound\" (0.45), BTO 337 g (0.34, ringed UK birds), ADW 430 to 620 g. I used NatGeo (0.45) because it sits at the low end of ADW and inside Wikipedia range; v1 had 0.34. Coordinator may swap.",
+    "habitat: ADW lists desert, savanna, forest, scrub forest, wetlands; \"savanna\" taken as open-country hunter. Not unique in nature."
+   ]
+  },
+  "indian-peafowl": {
+   "species": "Pavo cristatus (Indian peafowl), male",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+      "wording": "Average mass 4 kg",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Peafowl",
+      "wording": "Peafowl are omnivores",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+      "wording": "The peafowl lives mainly on the ground in open forests",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "weight: ADW average 4 kg is both sexes; SDZWA gives males 3.8 to 6 kg, females 2.8 to 4 kg. 4 sits at the female top end / male bottom end."
+   ]
+  },
+  "ostrich": {
+   "species": "Struthio camelus (common ostrich)",
+   "weightKind": "computed midpoint (no single figure on any page)",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Struthio_camelus/",
+      "wording": "Range mass 90 to 130 kg",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     },
+     {
+      "url": "https://nationalzoo.si.edu/animals/ostrich",
+      "wording": "Adult ostriches weigh between 200 and 300 pounds (90-136 kilograms)",
+      "read": "2026-12-12",
+      "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://animals.sandiegozoo.org/animals/ostrich",
+      "wording": "Ostriches are omnivores",
+      "read": "2026-12-12",
+      "tier": "zoo / wildlife-alliance species page"
+     },
+     {
+      "url": "https://nationalzoo.si.edu/animals/ostrich",
+      "wording": "Ostriches are omnivores, although most of their diet is plant-based.",
+      "read": "2026-12-12",
+      "tier": "zoo / wildlife-alliance species page"
+     },
+     {
+      "url": "https://www.nationalgeographic.com/animals/birds/facts/ostrich",
+      "wording": "Diet : Omnivore",
+      "read": "2026-12-12",
+      "tier": "National Geographic"
+     }
+    ],
+    "dietAlt": [
+     {
+      "url": "https://animaldiversity.org/accounts/Struthio_camelus/",
+      "wording": "Primary Diet herbivore",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://animals.sandiegozoo.org/animals/ostrich",
+      "wording": "ostriches are found in savanna and desert regions",
+      "read": "2026-12-12",
+      "tier": "zoo / wildlife-alliance species page"
+     }
+    ]
+   },
+   "flags": [
+    "diet DISAGREES: SDZWA, NZP and NatGeo say omnivore; ADW says herbivore (granivore). Used omnivore (3 of 4). The old game-list value was herbivore.",
+    "weight: no page states one figure for the species; 110 is the midpoint of the ADW range 90 to 130 (computed). Weakest of the 15 against the \"single stated figure\" rule."
+   ]
+  },
+  "emperor-penguin": {
+   "species": "Aptenodytes forsteri (emperor penguin)",
+   "weightKind": "computed midpoint (no single figure on any page)",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+      "wording": "Range mass 25 to 45 kg",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+      "wording": "weighing from 22 to 45 kg",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+      "wording": "Its diet consists primarily of fish, but also includes crustaceans",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://www.nationalgeographic.com/animals/birds/facts/emperor-penguin",
+      "wording": "These flightless animals live on the Antarctic ice and in the frigid surrounding waters",
+      "read": "2026-12-12",
+      "tier": "National Geographic"
+     }
+    ]
+   },
+   "flags": [
+    "weight: no page states one figure; 35 is the midpoint of ADW 25 to 45 (computed). NatGeo says \"up to 88 pounds\" (40 kg).",
+    "alias «البطريق الإمبراطور» is the full species name, not a second name; owner approval not requested for any other alias."
+   ]
+  },
+  "scarlet-macaw": {
+   "species": "Ara macao (scarlet macaw)",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Ara_macao/",
+      "wording": "Average mass 1200 g",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://animaldiversity.org/accounts/Ara_macao/",
+      "wording": "Primary Diet herbivore",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Scarlet_macaw",
+      "wording": "Wild scarlet macaws feed on fruits, nuts, seeds, flowers and nectar",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://animaldiversity.org/accounts/Ara_macao/",
+      "wording": "Terrestrial Biomes rainforest",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ]
+   },
+   "flags": [
+    "weight: Wikipedia says \"about 1 kilogram\" (17 percent below ADW). A clue only."
+   ]
+  },
+  "rock-dove": {
+   "species": "Columba livia (rock dove / city pigeon)",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Columba_livia/",
+      "wording": "Average mass 358.7 g",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://animaldiversity.org/accounts/Columba_livia/",
+      "wording": "They eat mainly seeds.",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Rock_dove",
+      "wording": "Wild rock doves reside in rock formations and cliff faces",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "habitat: the wild bird nests on cliffs, but the pigeon a Saudi pictures is a city bird; the vocabulary has no city value (7 values). \"mountains\" taken from the wild nesting. Owner decision whether to add a value; until then it is a weak hint."
+   ]
+  },
+  "eurasian-hoopoe": {
+   "species": "Upupa epops (Eurasian hoopoe)",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://www.bto.org/understanding-birds/birdfacts/hoopoe",
+      "wording": "Weight 67.3g",
+      "read": "2026-12-12",
+      "tier": "British Trust for Ornithology bird facts"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://www.rspb.org.uk/birds-and-wildlife/hoopoe",
+      "wording": "Mainly eats large insects and their larvae.",
+      "read": "2026-12-12",
+      "tier": "RSPB"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Hoopoe",
+      "wording": "inhabits a wide range of habitats such as heathland, wooded steppes, savannas and grasslands",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "diet: an insect eater mapped to \"carnivore\"; Wikipedia adds seeds and berries \"sometimes\" (could be omnivore)."
+   ]
+  },
+  "greater-flamingo": {
+   "species": "Phoenicopterus roseus (greater flamingo)",
+   "weightKind": "single figure on one page (NatGeo, top of range)",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://www.nationalgeographic.com/animals/birds/facts/greater-flamingo",
+      "wording": "Weight : 8.75 pounds",
+      "read": "2026-12-12",
+      "tier": "National Geographic"
+     }
+    ],
+    "weightAlt": [
+     {
+      "url": "https://animals.sandiegozoo.org/animals/flamingo",
+      "wording": "Heaviest - greater flamingo, 4.6 to 9 pounds (2.1 to 4.1 kilograms)",
+      "read": "2026-12-12",
+      "tier": "zoo / wildlife-alliance species page"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Greater_flamingo",
+      "wording": "averaging 110–150 cm (43–59 in) tall and weighing 2–4 kg (4.4–8.8 lb)",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://www.nationalgeographic.com/animals/birds/facts/greater-flamingo",
+      "wording": "Diet : Omnivore",
+      "read": "2026-12-12",
+      "tier": "National Geographic"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Flamingo",
+      "wording": "diet of animal and plant plankton",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "dietAlt": [
+     {
+      "url": "https://animaldiversity.org/accounts/Phoenicopterus_roseus/",
+      "wording": "Primary Diet carnivore",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Greater_flamingo",
+      "wording": "found in Northern (coastal) and Sub-Saharan Africa",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "weight: only NatGeo gives one figure (8.75 lb = 3.97 kg, rounded to 4); the other pages give ranges 2 to 4 kg. 4 is the top of every range. v1 used 3.1 (computed).",
+    "diet DISAGREES: NatGeo and Wikipedia omnivore, ADW carnivore. Used omnivore.",
+    "habitat: coastal lagoons and saline lakes; \"sea\" is the nearest value.",
+    "spelling aliases (فلامينغو، فلامنغو) were in v1; they are spellings of the loan word, and are left to the matcher instead of the list. «النحّام» NOT added (owner rule)."
+   ]
+  },
+  "chicken": {
+   "species": "Gallus gallus domesticus (domestic rooster)",
+   "weightKind": "single figure on one page (red junglefowl, not the domestic bird)",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+      "wording": "Average mass 2580.2 g",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Chicken",
+      "wording": "Chickens are omnivores",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+      "wording": "Terrestrial Biomes forest",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ]
+   },
+   "flags": [
+    "weight and habitat are for the WILD ancestor (red junglefowl, ADW). The domestic rooster varies by breed; no page I read gives one typical domestic rooster weight. The vocabulary has no farm value.",
+    "alias «دجاجة» is owner-approved (ديك/دجاجة)."
+   ]
+  },
+  "mallard": {
+   "species": "Anas platyrhynchos (mallard), drake",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+      "wording": "Average mass 1082 g",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "weightAlt": [
+     {
+      "url": "https://www.bto.org/understanding-birds/birdfacts/mallard",
+      "wording": "Weight 1210g",
+      "read": "2026-12-12",
+      "tier": "British Trust for Ornithology bird facts"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Mallard",
+      "wording": "The mallard is omnivorous and very flexible in its choice of food",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Mallard",
+      "wording": "It is found in both fresh- and salt-water wetlands",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "weight: ADW 1082 g (both sexes); BTO 1210 g (11 percent higher)."
+   ]
+  },
+  "common-raven": {
+   "species": "Corvus corax (common raven)",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://www.bto.org/understanding-birds/birdfacts/raven",
+      "wording": "Weight 1.2kg",
+      "read": "2026-12-12",
+      "tier": "British Trust for Ornithology bird facts"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Common_raven",
+      "wording": "Part of their success as a species is due to their omnivorous diet",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "dietAlt": [
+     {
+      "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+      "wording": "Primary Diet carnivore carnivore scavenger",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Common_raven",
+      "wording": "It favours mountainous or coastal terrain",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "diet: ADW says carnivore/scavenger, Wikipedia omnivorous. Used omnivore.",
+    "habitat: the raven lives almost everywhere; Wikipedia says it favours mountainous or coastal terrain. A Saudi pictures the brown-necked raven (desert), but the photo may be any all-black Corvus (coordinator ruling)."
+   ]
+  },
+  "great-spotted-woodpecker": {
+   "species": "Dendrocopos major (great spotted woodpecker)",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://www.bto.org/understanding-birds/birdfacts/great-spotted-woodpecker",
+      "wording": "Weight 78.7g",
+      "read": "2026-12-12",
+      "tier": "British Trust for Ornithology bird facts"
+     }
+    ],
+    "weightAlt": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+      "wording": "weighs 70–98 g",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+      "wording": "The great spotted woodpecker is omnivorous",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+      "wording": "It is found in a wide variety of woodlands",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "species choice: the great spotted woodpecker has agreeing weights (BTO 78.7 g, Wikipedia 70 to 98 g) and is the species ANGLES uses. The pileated woodpecker (the cartoon Woody) has disagreeing weights (ADW 364 g, Wikipedia mean 277 g), so it is the worse-sourced picture. Saudi arrivals know the cartoon, not either species."
+   ]
+  },
+  "herring-gull": {
+   "species": "Larus argentatus (European herring gull)",
+   "weightKind": "single figure on one page",
+   "sources": {
+    "weight": [
+     {
+      "url": "https://www.bto.org/understanding-birds/birdfacts/herring-gull",
+      "wording": "Weight 970.6g",
+      "read": "2026-12-12",
+      "tier": "British Trust for Ornithology bird facts"
+     }
+    ],
+    "weightAlt": [
+     {
+      "url": "https://animaldiversity.org/accounts/Larus_argentatus/",
+      "wording": "Range mass 800 to 1250 g",
+      "read": "2026-12-12",
+      "tier": "Animal Diversity Web"
+     }
+    ],
+    "diet": [
+     {
+      "url": "https://en.wikipedia.org/wiki/European_herring_gull",
+      "wording": "They have a varied diet, including fish, crustaceans, as well as some plants, and are also scavengers",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ],
+    "habitat": [
+     {
+      "url": "https://en.wikipedia.org/wiki/European_herring_gull",
+      "wording": "It breeds throughout the northern and western coasts of Europe",
+      "read": "2026-12-12",
+      "tier": "Wikipedia (en) via API extract"
+     }
+    ]
+   },
+   "flags": [
+    "species choice: the herring gull is the large white-and-grey gull with a yellow bill and red spot, best sourced (ADW, BTO, Wikipedia). The gulls actually on the Red Sea and Gulf corniches are other species (e.g. sooty gull, Caspian gull); the photo role should pick the look, not the species."
+   ]
+  }
  },
  "animals": [
   {
@@ -76,19 +685,17 @@
    "aliasesAr": []
   },
   {
-   "id": "golden-eagle",
+   "id": "bald-eagle",
    "nameAr": "النسر",
    "scopeId": "birds",
    "values": {
     "class": "bird",
     "diet": "carnivore",
-    "habitat": "mountains",
-    "weightKg": 4.6,
+    "habitat": "freshwater",
+    "weightKg": 4.3,
     "legs": 2
    },
-   "aliasesAr": [
-    "النسر الذهبي"
-   ]
+   "aliasesAr": []
   },
   {
    "id": "barn-owl",
@@ -98,7 +705,7 @@
     "class": "bird",
     "diet": "carnivore",
     "habitat": "savanna",
-    "weightKg": 0.34,
+    "weightKg": 0.45,
     "legs": 2
    },
    "aliasesAr": []
@@ -122,7 +729,7 @@
    "scopeId": "birds",
    "values": {
     "class": "bird",
-    "diet": "herbivore",
+    "diet": "omnivore",
     "habitat": "savanna",
     "weightKg": 110,
     "legs": 2
@@ -141,8 +748,7 @@
     "legs": 2
    },
    "aliasesAr": [
-    "البطريق الإمبراطور",
-    "بطريق الإمبراطور"
+    "البطريق الإمبراطور"
    ]
   },
   {
@@ -156,10 +762,7 @@
     "weightKg": 1.2,
     "legs": 2
    },
-   "aliasesAr": [
-    "الماكاو",
-    "الماكاو القرمزي"
-   ]
+   "aliasesAr": []
   },
   {
    "id": "rock-dove",
@@ -195,13 +798,10 @@
     "class": "bird",
     "diet": "omnivore",
     "habitat": "sea",
-    "weightKg": 3.1,
+    "weightKg": 4,
     "legs": 2
    },
-   "aliasesAr": [
-    "فلامينغو",
-    "فلامنغو"
-   ]
+   "aliasesAr": []
   },
   {
    "id": "chicken",
@@ -214,7 +814,9 @@
     "weightKg": 2.58,
     "legs": 2
    },
-   "aliasesAr": []
+   "aliasesAr": [
+    "دجاجة"
+   ]
   },
   {
    "id": "mallard",
@@ -243,14 +845,27 @@
    "aliasesAr": []
   },
   {
-   "id": "white-stork",
-   "nameAr": "اللقلق",
+   "id": "great-spotted-woodpecker",
+   "nameAr": "نقّار الخشب",
    "scopeId": "birds",
    "values": {
     "class": "bird",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 3.3,
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 0.079,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "herring-gull",
+   "nameAr": "النورس",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "sea",
+    "weightKg": 0.97,
     "legs": 2
    },
    "aliasesAr": []

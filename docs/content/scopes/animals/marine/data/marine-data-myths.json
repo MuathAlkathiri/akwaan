@@ -1,491 +1,1009 @@
 {
- "asOf": "2026-12-11",
- "what": "myth-or-fact pool for animals/marine, version 1. Two pages per item, quoted from the raw text fetched with curl (quoteMatched true = the quote was found verbatim in the page text). \"truth\" is the correct answer to the statement as written. The three wrong options are NOT written here (Families/Engine own that).",
- "poolSize": 17,
- "distinctAnimals": 10,
+ "asOf": "2026-12-12",
+ "version": 2,
+ "what": "myth-or-fact fixed-bank confirmations for animals/marine, v2. Every entry is one of ANGLES §4.1 (entries 15 coral and 16 clownfish dropped: animals left the list). Quotes are the page's own words, matched (whitespace and quote-mark insensitive) against the page text fetched with curl or the Wikipedia API (quoteMatched). confirmation = at least two independent pages for the correct answer; wrongOptionChecks = why each wrong option is wrong (or that it is not). Options are Families' own text from ANGLES, unchanged. No expected split is estimated here (Families estimated).",
+ "statusLegend": {
+  "verified": "correct answer on 2+ independent pages AND each wrong option is contradicted by a page or by the confirmed fact",
+  "disputed": "correct answer holds but at least one wrong option is not clearly wrong; not usable as written",
+  "unverified": "one page only or not confirmed"
+ },
  "items": [
   {
-   "id": "mf-whale-fish",
-   "animal": "الحوت",
-   "statementAr": "الحوت نوع من الأسماك.",
-   "truth": "false",
-   "mythDocumentedBySource": null,
-   "sources": [
+   "key": "sperm-whale-ambergris",
+   "subject": "حوت العنبر",
+   "statusFinal": "verified",
+   "prompt": "العنبر الأصلي اللي في العطور، وش أصله؟",
+   "correct": "من أمعاء الحوت",
+   "wrong": [
+    "من غدة عند الغزال",
+    "من صخور قاع البحر",
+    "من طحالب البحر"
+   ],
+   "confirmation": [
     {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/article/whales-dont-spray-water-from-their-blowholes-and-other-myths-debunked",
-     "wording": "That’s because whales are mammals",
-     "read": "2026-12-11/12",
+     "src": "Natural History Museum (London)",
+     "url": "https://www.nhm.ac.uk/discover/what-is-ambergris.html",
+     "wording": "these parts move into the whale’s intestines and bind together",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
-    {
-     "src": "NOAA Office of National Marine Sanctuaries",
-     "url": "https://sanctuaries.noaa.gov/education/teachers/dolphins/background.html",
-     "wording": "Marine mammals in the cetacean family include whales, dolphins, and porpoises",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Whale is the general name; the statement is about all whales. Very likely too easy for Saudi players (expected split above 80% correct), so a weak table-splitter; keep as a warm-up or drop.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-dolphin-fish",
-   "animal": "الدلفين",
-   "statementAr": "الدلفين نوع من الأسماك.",
-   "truth": "false",
-   "mythDocumentedBySource": null,
-   "sources": [
-    {
-     "src": "NOAA Office of National Marine Sanctuaries",
-     "url": "https://sanctuaries.noaa.gov/education/teachers/dolphins/background.html",
-     "wording": "dolphins are mammals, not fish",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "San Diego Zoo Wildlife Alliance",
-     "url": "https://animals.sandiegozoo.org/animals/dolphin",
-     "wording": "They are the most agile and speedy of all marine mammals.",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Same ease problem as the whale item.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-whale-spout",
-   "animal": "الحوت",
-   "statementAr": "الماء الذي يخرج من رأس الحوت هو ماء بحر يخرجه من فتحة رأسه.",
-   "truth": "false",
-   "mythDocumentedBySource": true,
-   "sources": [
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/article/whales-dont-spray-water-from-their-blowholes-and-other-myths-debunked",
-     "wording": "what we’re actually seeing is the whale’s breath",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Gizmodo",
-     "url": "https://gizmodo.com/whales-don-t-spray-water-out-of-their-blowholes-1445483468",
-     "wording": "This results in a spout, but it isn’t water",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Mostly exhaled breath condensing; NG adds some mucus and seawater droplets sitting on the blowhole. Word the item as \"mostly breath\", never \"no water at all\". The NG page title itself states the myth.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-dolphin-sleep",
-   "animal": "الدلفين",
-   "statementAr": "الدلفين ينام بنصف دماغه فقط ويبقى النصف الآخر مستيقظًا.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
     {
      "src": "Scientific American",
-     "url": "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open",
-     "wording": "sleep with one half their brain while remaining vigilant with the other",
-     "read": "2026-12-11/12",
+     "url": "https://www.scientificamerican.com/article/strange-but-true-whale-waste-is-valuable/",
+     "wording": "Ambergris originates in the intestines of male sperm whales after they dine on squid",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
-     "src": "UT Marine Science Institute",
-     "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/",
-     "wording": "they sleep with half of their brain still awake",
-     "read": "2026-12-11/12",
+     "src": "JSTOR Daily",
+     "url": "https://daily.jstor.org/what-is-ambergris-and-where-does-it-come-from",
+     "wording": "It is, in fact, a product of sperm whales.",
+     "read": "2026-12-12",
      "quoteMatched": true
     }
    ],
-   "note": "Also shown in all cetaceans studied (PMC review). Surprise fact, not a myth.",
-   "status": "verified"
+   "wrongOptionChecks": [
+    {
+     "option": "من غدة عند الغزال",
+     "verdict": "wrong",
+     "basis": "Pages place the origin in the sperm whale (intestines); none mentions a gland of a gazelle. Musk (a separate perfume material) is the deer-gland product, not ambergris.",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    },
+    {
+     "option": "من صخور قاع البحر",
+     "verdict": "wrong",
+     "basis": "Origin is the sperm whale's intestines (mass that later floats or washes ashore), not rock.",
+     "quotesUsed": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "option": "من طحالب البحر",
+     "verdict": "wrong",
+     "basis": "Origin is the sperm whale, not algae.",
+     "quotesUsed": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "notes": "NHM adds that how the mass leaves the whale is debated (faeces vs mouth); the option says \"from the whale's intestines\" and stays true under every theory. Question text must keep «الأصلي» (perfumers also use «عنبر» for other things; Families flagged this). Options contain no whale name except the correct one: Families to check that the word «الحوت» in the correct option does not give it away."
   },
   {
-   "id": "mf-octopus-hearts",
-   "animal": "الأخطبوط",
-   "statementAr": "للأخطبوط ثلاثة قلوب.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
+   "key": "blue-whale-eats-krill",
+   "subject": "الحوت الأزرق",
+   "statusFinal": "verified",
+   "prompt": "وش أغلب أكل الحوت الأزرق؟",
+   "correct": "حيوانات صغيرة مثل الروبيان",
+   "wrong": [
+    "أسماك كبيرة مثل التونة",
+    "فقمات وبطاريق",
+    "حبار عملاق"
+   ],
+   "confirmation": [
+    {
+     "src": "NOAA Fisheries",
+     "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+     "wording": "They feed almost exclusively on krill",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/animals/mammals/facts/blue-whale",
+     "wording": "diet composed nearly exclusively of tiny shrimplike animals called krill",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Natural History Museum (London)",
+     "url": "https://www.nhm.ac.uk/discover/quick-questions/what-do-blue-whales-eat.html",
+     "wording": "Krill make up the vast majority of a blue whale's diet.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Animal Diversity Web",
+     "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
+     "wording": "The diet of blue whales is principally krill.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "أسماك كبيرة مثل التونة",
+     "verdict": "wrong",
+     "basis": "\"almost/nearly exclusively on krill\" (NOAA, NG). ADW says other planktonic species and SMALL fish are eaten, not large fish.",
+     "quotesUsed": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "option": "فقمات وبطاريق",
+     "verdict": "wrong",
+     "basis": "Diet is krill; baleen filter-feeder (NOAA).",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    },
+    {
+     "option": "حبار عملاق",
+     "verdict": "wrong",
+     "basis": "Diet is krill; giant squid is sperm-whale prey, not blue-whale prey.",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": "Krill are \"shrimp-like\" crustaceans (NG), so «مثل الروبيان» is a fair description. ADW's «small fish also eaten» is the only mention of fish: none of the wrong options says \"small\"."
+  },
+  {
+   "key": "dolphin-half-brain-sleep",
+   "subject": "الدلفين",
+   "statusFinal": "verified",
+   "prompt": "الدلفين كيف ينام؟",
+   "correct": "بنص مخه، والنص الثاني صاحي",
+   "wrong": [
+    "ما ينام أبدًا",
+    "بمخه كله وهو طافي على السطح",
+    "بمخه كله في قاع البحر"
+   ],
+   "confirmation": [
+    {
+     "src": "Animal Diversity Web (bottlenose dolphin)",
+     "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+     "wording": "they rest one side of their brains while decreasing their activity level",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "PMC review (Unihemispheric sleep and asymmetrical sleep, Neurosci Biobehav Rev / PMC4948738)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948738/",
+     "wording": "In dolphins, eared seals, and manatees, unihemispheric sleep allows them to have the benefits of sleep, breathing, thermoregulation, and vigilance",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Scientific American",
+     "url": "https://www.scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open/",
+     "wording": "to sleep with half their brain awake",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "ما ينام أبدًا",
+     "verdict": "wrong",
+     "basis": "Dolphins do sleep (PMC: \"benefits of sleep\"; ADW: they rest).",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    },
+    {
+     "option": "بمخه كله وهو طافي على السطح",
+     "verdict": "wrong",
+     "basis": "PMC4948738: \"For cetaceans, unihemispheric sleep is the only way to [sleep]\"; PMC8742503: USWS \"seen in all members of the order Cetacea examined to date\".",
+     "quotesUsed": [
+      1
+     ]
+    },
+    {
+     "option": "بمخه كله في قاع البحر",
+     "verdict": "wrong",
+     "basis": "Same: cetaceans sleep one hemisphere at a time; also they must surface to breathe (ADW).",
+     "quotesUsed": [
+      1
+     ]
+    }
+   ],
+   "extraQuotes": [
+    {
+     "src": "PMC review (PMC4948738)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948738/",
+     "wording": "unihemispheric sleep is the only way to",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "PMC review (PMC8742503)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8742503/",
+     "wording": "seen in all members of the order Cetacea examined to date",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "Species fixed: bottlenose dolphin. «ما ينام أبدًا» is the common myth. Do not put «طافي» options with «بنص مخه» ever swapped: the two «بمخه كله» options are both wrong per the cetacean-only-USWS statement."
+  },
+  {
+   "key": "shark-teeth-replaced",
+   "subject": "القرش",
+   "statusFinal": "verified",
+   "prompt": "القرش لا طاح سنّه، وش يصير؟",
+   "correct": "يطلع بداله سن جديد، طول عمره",
+   "wrong": [
+    "يبقى مكانه فاضي",
+    "يطلع بداله مرة وحدة بس، مثلنا",
+    "يطلع بداله لين يكبر، وبعدها لا"
+   ],
+   "confirmation": [
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+     "wording": "great whites keep growing new chompers as long as they live",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Natural History Museum (London)",
+     "url": "https://www.nhm.ac.uk/discover/what-can-shark-teeth-tell-us.html",
+     "wording": "when one tooth falls out, there’s another ready to replace it, like a conveyor belt",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Scientific American",
+     "url": "https://www.scientificamerican.com/article/sharks-never-run-out-of-teeth/",
+     "wording": "As the teeth in use are worn down and lost, replacements emerge.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "يبقى مكانه فاضي",
+     "verdict": "wrong",
+     "basis": "Replacement tooth is ready behind (NHM conveyor belt).",
+     "quotesUsed": [
+      1,
+      2
+     ]
+    },
+    {
+     "option": "يطلع بداله مرة وحدة بس، مثلنا",
+     "verdict": "wrong",
+     "basis": "NG: \"Unlike humans, which only ever grow two sets of teeth, great whites keep growing new chompers as long as they live\".",
+     "quotesUsed": [
+      0
+     ]
+    },
+    {
+     "option": "يطلع بداله لين يكبر، وبعدها لا",
+     "verdict": "wrong",
+     "basis": "NG: new teeth \"as long as they live\".",
+     "quotesUsed": [
+      0
+     ]
+    }
+   ],
+   "extraQuotes": [
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+     "wording": "Unlike humans, which only ever grow two sets of teeth",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "NG text is about great whites; NHM and SciAm are about sharks in general. Fits any shark."
+  },
+  {
+   "key": "shark-cartilage-skeleton",
+   "subject": "القرش",
+   "statusFinal": "verified",
+   "prompt": "هيكل القرش من إيش؟",
+   "correct": "غضروف",
+   "wrong": [
+    "عظم",
+    "عاج",
+    "كيراتين"
+   ],
+   "confirmation": [
+    {
+     "src": "Hawaii DLNR (Shark education)",
+     "url": "https://dlnr.hawaii.gov/sharks/anatomy/skeleton-and-buoyancy/",
+     "wording": "it is made of cartilage rather than bone",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "UC Museum of Paleontology",
+     "url": "https://ucmp.berkeley.edu/vertebrates/basalfish/chondromm.html",
+     "wording": "have a cartilaginous skeleton",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "عظم",
+     "verdict": "wrong",
+     "basis": "UCMP: the skeleton is cartilage; the calcified parts are \"not true bone\" (the page text: hardened with calcium salts, but this calcified cartilage is not true bone). DLNR: \"cartilage rather than bone\".",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    },
+    {
+     "option": "عاج",
+     "verdict": "wrong",
+     "basis": "Skeleton is cartilage, not dentine/ivory; no page describes ivory.",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    },
+    {
+     "option": "كيراتين",
+     "verdict": "wrong",
+     "basis": "Skeleton is cartilage; keratin is not mentioned for the skeleton.",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    }
+   ],
+   "extraQuotes": [
+    {
+     "src": "UC Museum of Paleontology",
+     "url": "https://ucmp.berkeley.edu/vertebrates/basalfish/chondromm.html",
+     "wording": "this calcified cartilage is not true bone",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "Answers the ANGLES concern: UCMP states in terms that the calcified cartilage is NOT true bone, so «عظم» has no defence. Overlaps in options with the wild rhino-horn question (كيراتين/عظم/عاج/غضروف): keep them out of one match, as Families said."
+  },
+  {
+   "key": "octopus-three-hearts",
+   "subject": "الأخطبوط",
+   "statusFinal": "verified",
+   "prompt": "كم قلب عند الأخطبوط؟",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "8"
+   ],
+   "confirmation": [
     {
      "src": "Live Science",
      "url": "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
      "wording": "an octopus has three hearts",
-     "read": "2026-12-11/12",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Common_octopus",
-     "wording": "The octopus has three hearts",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Surprise fact, probably well known; expect a high correct share.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-octopus-blue",
-   "animal": "الأخطبوط",
-   "statementAr": "دم الأخطبوط أزرق اللون.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
-    {
-     "src": "Live Science",
-     "url": "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
-     "wording": "how their blood is blue",
-     "read": "2026-12-11/12",
+     "src": "PBS Nature",
+     "url": "https://www.pbs.org/wnet/nature/group/other-species/octopus/",
+     "wording": "Octopuses have three hearts",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
-     "src": "Scientific American",
-     "url": "https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/",
-     "wording": "the copper in hemocyanin makes their blood run blue",
-     "read": "2026-12-11/12",
+     "src": "BBC Science Focus",
+     "url": "https://www.sciencefocus.com/nature/why-does-an-octopus-have-more-than-one-heart",
+     "wording": "Octopuses have three hearts",
+     "read": "2026-12-12",
      "quoteMatched": true
     }
    ],
-   "note": "Copper-based hemocyanin. Surprise fact.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-squid-hearts",
-   "animal": "الحبار",
-   "statementAr": "للحبار ثلاثة قلوب مثل الأخطبوط.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
+   "wrongOptionChecks": [
     {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Squid",
-     "wording": "containing three hearts",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
+     "option": "1",
+     "verdict": "wrong",
+     "basis": "Three hearts (all three pages).",
+     "quotesUsed": [
+      0,
+      1,
+      2
+     ]
     },
     {
-     "src": "Live Science",
-     "url": "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
-     "wording": "The same holds true for their closest relatives, squid and cuttlefish.",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
+     "option": "2",
+     "verdict": "wrong",
+     "basis": "Two of the three hearts pump blood through the gills, one around the body; total three.",
+     "quotesUsed": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "option": "8",
+     "verdict": "wrong",
+     "basis": "Eight is the number of arms (NG), not hearts.",
+     "quotesUsed": [
+      0,
+      1,
+      2
+     ]
     }
    ],
-   "note": "Page says \"squid\"; no species-specific page read. Works only if the picture answer is a squid.",
-   "status": "verified"
+   "notes": "Not in the same challenge as octopus-blue-blood (Families rule). The stated count applies to octopus (and also squid and cuttlefish per Live Science)."
   },
   {
-   "id": "mf-starfish-fish",
-   "animal": "نجم البحر",
-   "statementAr": "نجم البحر نوع من الأسماك.",
-   "truth": "false",
-   "mythDocumentedBySource": true,
-   "sources": [
+   "key": "octopus-blue-blood",
+   "subject": "الأخطبوط",
+   "statusFinal": "verified",
+   "prompt": "وش لون دم الأخطبوط؟",
+   "correct": "أزرق",
+   "wrong": [
+    "أحمر",
+    "أخضر",
+    "أسود"
+   ],
+   "confirmation": [
     {
-     "src": "NOAA National Ocean Service",
-     "url": "https://oceanservice.noaa.gov/facts/starfish.html",
-     "wording": "Sea stars, commonly called, \"starfish,\" are not fish",
-     "read": "2026-12-11/12",
+     "src": "PBS Nature",
+     "url": "https://www.pbs.org/wnet/nature/group/other-species/octopus/",
+     "wording": "blue blood that uses the copper-based oxygen carrier hemocyanin",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
      "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/starfish",
-     "wording": "the starfish is not a fish. It’s an echinoderm",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "The name itself invites the wrong answer; a good splitter.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-starfish-arms",
-   "animal": "نجم البحر",
-   "statementAr": "كل أنواع نجم البحر لها خمس أذرع بالضبط.",
-   "truth": "false",
-   "mythDocumentedBySource": true,
-   "sources": [
-    {
-     "src": "NOAA National Ocean Service",
-     "url": "https://oceanservice.noaa.gov/facts/starfish.html",
-     "wording": "species with 10, 20, or even 40 arms exist",
-     "read": "2026-12-11/12",
+     "url": "https://www.nationalgeographic.com/animals/article/150312-blood-antarctica-octopus-animals-science-colors",
+     "wording": "Several species of octopus have blue, rather than red, fluid running through their veins",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/starfish",
-     "wording": "species with 10, 20, and even 40 arms exist",
-     "read": "2026-12-11/12",
+     "src": "BBC Science Focus",
+     "url": "https://www.sciencefocus.com/nature/why-does-an-octopus-have-more-than-one-heart",
+     "wording": "(this means their blood is blue!)",
+     "read": "2026-12-12",
      "quoteMatched": true
     }
    ],
-   "note": "The common starfish pictured (Asterias rubens) does have five arms (ADW and Wikipedia); the myth is about all species. NOAA and NG may share a source.",
-   "status": "verified"
+   "wrongOptionChecks": [
+    {
+     "option": "أحمر",
+     "verdict": "wrong",
+     "basis": "NG: blue \"rather than red\"; red is hemoglobin (iron) blood.",
+     "quotesUsed": [
+      1
+     ]
+    },
+    {
+     "option": "أخضر",
+     "verdict": "wrong",
+     "basis": "Hemocyanin (copper) gives blue; no page gives green for octopus.",
+     "quotesUsed": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "option": "أسود",
+     "verdict": "wrong",
+     "basis": "Octopus ink is dark; the blood is blue (PBS: \"most can eject dark ink\" separate from \"blue blood\").",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": "ANGLES warned about «شفاف»: not offered, so no conflict. Deoxygenated hemocyanin is nearly colourless; the pages still say \"blue\"."
   },
   {
-   "id": "mf-jelly-brain",
-   "animal": "قنديل البحر",
-   "statementAr": "قنديل البحر ليس له دماغ.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
+   "key": "turtle-shell-is-bone",
+   "subject": "السلحفاة",
+   "statusFinal": "verified",
+   "prompt": "صدفة السلحفاة، وش هي؟",
+   "correct": "عظم ملزّق بضلوعها وعمودها الفقري",
+   "wrong": [
+    "بيت تقدر تطلع منه وترجع له",
+    "جلد قاسي ما فيه عظم",
+    "صدفة مثل صدف المحار"
+   ],
+   "confirmation": [
     {
-     "src": "Natural History Museum (London)",
-     "url": "https://nhm.ac.uk/discover/what-is-a-jellyfish.html",
-     "wording": "Jellyfish don’t have bones, brains, hearts, teeth or blood.",
-     "read": "2026-12-11/12",
+     "src": "National Geographic (Ed Yong, Phenomena)",
+     "url": "https://www.nationalgeographic.com/science/article/how-the-turtle-got-its-shell-through-skeletal-shifts-and-muscular-origami",
+     "wording": "broadened and flattened ribs, fused to parts of the turtle’s backbone",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Turtle_shell",
+     "wording": "It is constructed of modified bony elements such as the ribs, parts of the pelvis, and other bones found in most reptiles.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "بيت تقدر تطلع منه وترجع له",
+     "verdict": "wrong",
+     "basis": "NG: \"unlike in cartoons, you couldn’t pull a turtle out of its shell\".",
+     "quotesUsed": [
+      0
+     ]
+    },
+    {
+     "option": "جلد قاسي ما فيه عظم",
+     "verdict": "wrong",
+     "basis": "Wikipedia: shell is \"bony elements\"; the page also says its bone is skeletal and dermal bone.",
+     "quotesUsed": [
+      1
+     ]
+    },
+    {
+     "option": "صدفة مثل صدف المحار",
+     "verdict": "wrong",
+     "basis": "The shell is part of the vertebrate skeleton (ribs, backbone), not a mollusc shell.",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    }
+   ],
+   "extraQuotes": [
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/science/article/how-the-turtle-got-its-shell-through-skeletal-shifts-and-muscular-origami",
+     "wording": "you couldn’t pull a turtle out of its shell",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "Applies to hard-shelled turtles including the green sea turtle. Leatherback and softshell turtles have reduced bony shells: keep the question to «السلحفاة» generally or the green turtle."
+  },
+  {
+   "key": "sea-turtle-salt-tears",
+   "subject": "السلحفاة البحرية",
+   "statusFinal": "verified",
+   "prompt": "السلحفاة البحرية وهي تبيض، تنزل من عيونها دموع. ليش؟",
+   "correct": "تطلّع الملح الزايد من جسمها",
+   "wrong": [
+    "تبكي من ألم البيض",
+    "تبكي لأنها بتترك بيضها",
+    "تبرّد عيونها من حر الشمس"
+   ],
+   "confirmation": [
+    {
+     "src": "BBC Science Focus",
+     "url": "https://www.sciencefocus.com/nature/why-do-sea-turtles-cry-when-they-lay-eggs/",
+     "wording": "sea turtles have a gland in each eye that actively pumps salt ions into their tears",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Live Science (extract from The Blue Machine, leatherback)",
+     "url": "https://www.livescience.com/planet-earth/this-is-the-cost-of-living-in-seawater-the-ingenious-and-to-us-heartbreaking-way-turtles-survive-the-salty-oceans",
+     "wording": "salt glands, organs that remove salt and push it out of her tear ducts",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "تبكي من ألم البيض",
+     "verdict": "wrong",
+     "basis": "Tears are salt removal and run continuously: \"we associate crying with egg laying because that’s the only time they come ashore, but they cry in the sea as well\".",
+     "quotesUsed": [
+      0
+     ]
+    },
+    {
+     "option": "تبكي لأنها بتترك بيضها",
+     "verdict": "wrong",
+     "basis": "Same page: they cry in the sea too; the cause is salt glands.",
+     "quotesUsed": [
+      0
+     ]
+    },
+    {
+     "option": "تبرّد عيونها من حر الشمس",
+     "verdict": "wrong",
+     "basis": "CAUTION: no page names cooling as false; it is excluded only because the stated function is salt removal. The same Science Focus page names a second function (flushing sand from the eyes), not cooling.",
+     "quotesUsed": [
+      0
+     ]
+    }
+   ],
+   "extraQuotes": [
+    {
+     "src": "BBC Science Focus",
+     "url": "https://www.sciencefocus.com/nature/why-do-sea-turtles-cry-when-they-lay-eggs/",
+     "wording": "but they cry in the sea as well",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "BBC Science Focus",
+     "url": "https://www.sciencefocus.com/nature/why-do-sea-turtles-cry-when-they-lay-eggs/",
+     "wording": "The tears also help flush sand from their eyes.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "Second page is about the leatherback, which has the same salt-gland mechanism; no second page about green turtles in this session (Sea Turtle Conservancy, Olive Ridley Project and Marine Life pages returned 403/404 to a plain request and were not worked around). Option 4 has the weakest refutation: flagged for Families/Review."
+  },
+  {
+   "key": "sea-turtle-sand-temperature",
+   "subject": "السلحفاة البحرية",
+   "statusFinal": "verified",
+   "prompt": "صغير السلحفاة البحرية، وش يحدد إذا يطلع ذكر أو أنثى؟",
+   "correct": "حرارة الرمل اللي فيه البيض",
+   "wrong": [
+    "الأب والأم، مثل الإنسان",
+    "ملوحة ماي البحر",
+    "ضوء القمر ليلة الفقس"
+   ],
+   "confirmation": [
+    {
+     "src": "NOAA National Ocean Service",
+     "url": "https://oceanservice.noaa.gov/facts/temperature-dependent.html",
+     "wording": "The temperature of the developing eggs is what decides whether the offspring will be male or female.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "NOAA Fisheries (green turtle)",
+     "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+     "wording": "alter the ratio of male and female hatchlings produced",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+     "wording": "The hatching time and sex of the turtles are determined by the incubation temperature of the nest.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "الأب والأم، مثل الإنسان",
+     "verdict": "wrong",
+     "basis": "NOAA OS: \"In most species, sex is determined during fertilization. However, the sex of most turtles ... is determined after fertilization.\"",
+     "quotesUsed": [
+      0
+     ]
+    },
+    {
+     "option": "ملوحة ماي البحر",
+     "verdict": "wrong",
+     "basis": "NOAA OS: temperature of the developing eggs decides sex.",
+     "quotesUsed": [
+      0,
+      2
+     ]
+    },
+    {
+     "option": "ضوء القمر ليلة الفقس",
+     "verdict": "wrong",
+     "basis": "Sex is set during incubation by temperature (NOAA OS), not at hatching.",
+     "quotesUsed": [
+      0,
+      2
+     ]
+    }
+   ],
+   "extraQuotes": [
+    {
+     "src": "NOAA National Ocean Service",
+     "url": "https://oceanservice.noaa.gov/facts/temperature-dependent.html",
+     "wording": "However, the sex of most turtles, alligators, and crocodiles is determined after fertilization",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "NOAA OS gives thresholds (below 27.7 C mostly male, above 31 C female) and says warmer sand gives a higher female ratio. ADW (Chelonia) gives 28.5 / 30.3 C: thresholds differ by species and population, so keep the question qualitative as written."
+  },
+  {
+   "key": "seahorse-male-pregnancy",
+   "subject": "حصان البحر",
+   "statusFinal": "verified",
+   "prompt": "في حصان البحر، مين اللي يحمل ويولد الصغار؟",
+   "correct": "الذكر",
+   "wrong": [
+    "الأنثى",
+    "الاثنين بالتناوب",
+    "ما أحد، البيض يفقس في الماي"
+   ],
+   "confirmation": [
+    {
+     "src": "National Geographic",
+     "url": "https://www.nationalgeographic.com/pages/article/seahorse-fathers-take-reins-in-childbirth",
+     "wording": "Male seahorses undergo pregnancy and give birth to their sons and daughters",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "PBS Nature",
+     "url": "https://www.pbs.org/wnet/nature/blog/seahorse-fact-sheet",
+     "wording": "Only male seahorses have a brood pouch.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "BBC Discover Wildlife",
+     "url": "https://www.discoverwildlife.com/fish/male-seahorses-get-pregnant",
+     "wording": "eggs are transferred into the male’s brood pouch to develop",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "wrongOptionChecks": [
+    {
+     "option": "الأنثى",
+     "verdict": "wrong",
+     "basis": "Only the male has the brood pouch (PBS); the female transfers her eggs to him.",
+     "quotesUsed": [
+      1
+     ]
+    },
+    {
+     "option": "الاثنين بالتناوب",
+     "verdict": "wrong",
+     "basis": "Only males have the pouch (PBS); NG: male pregnancy is unique to this group.",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    },
+    {
+     "option": "ما أحد، البيض يفقس في الماي",
+     "verdict": "wrong",
+     "basis": "Eggs develop in the male's pouch (Discover Wildlife) and he gives birth (NG).",
+     "quotesUsed": [
+      0,
+      2
+     ]
+    }
+   ],
+   "extraQuotes": [
+    {
+     "src": "PBS Nature",
+     "url": "https://www.pbs.org/wnet/nature/blog/seahorse-fact-sheet",
+     "wording": "When mating, the female transfers her eggs to the male, which he fertilizes in his pouch.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "Applies to all seahorses (genus Hippocampus). Expected to be a high-knowledge question (ANGLES put it at the top edge of the split)."
+  },
+  {
+   "key": "jellyfish-no-brain",
+   "subject": "قنديل البحر",
+   "statusFinal": "verified",
+   "prompt": "قنديل البحر، وش اللي يحرّكه ويخليه يحس؟",
+   "correct": "شبكة أعصاب، وما عنده مخ",
+   "wrong": [
+    "مخ صغير في نص جسمه",
+    "مخ في كل لامسة",
+    "ما عنده أعصاب ولا مخ"
+   ],
+   "confirmation": [
+    {
+     "src": "Ocean Conservancy",
+     "url": "https://oceanconservancy.org/?p=69868",
+     "wording": "The short answer is no, jellyfish do not have brains.",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
      "src": "Ocean Conservancy",
      "url": "https://oceanconservancy.org/?p=69868",
-     "wording": "Sea jellies may not have brains, bones, lungs or a heart",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "True; both pages list the same absences. A \"which is NOT missing\" shape also works.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-jelly-pee",
-   "animal": "قنديل البحر",
-   "statementAr": "التبوّل على لسعة قنديل البحر يخفف الألم.",
-   "truth": "false",
-   "mythDocumentedBySource": true,
-   "sources": [
-    {
-     "src": "Cleveland Clinic",
-     "url": "https://health.clevelandclinic.org/pee-jellyfish-sting",
-     "wording": "peeing on a jellyfish sting is not something you should ever do",
-     "read": "2026-12-11/12",
+     "wording": "Instead of a brain, a sea jelly has a set of nerves commonly referred to as a nerve net or nerve ring",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
-     "src": "Live Science",
-     "url": "https://www.livescience.com/health/should-you-really-pee-on-a-jellyfish-sting",
-     "wording": "peeing on a jellyfish sting doesn't offer any real benefit",
-     "read": "2026-12-11/12",
+     "src": "PBS Nature",
+     "url": "https://www.pbs.org/wnet/nature/blog/no-brain-for-jellyfish-no-problem",
+     "wording": "Jellyfish have no such central place; in fact, they have two nervous systems. A large nerve net controls swimming",
+     "read": "2026-12-12",
      "quoteMatched": true
     }
    ],
-   "note": "Treatment advice (vinegar versus seawater) is contested and is deliberately NOT part of the item; keep the item on urine only. Cleveland Clinic calls it \"a myth\".",
-   "status": "verified"
+   "wrongOptionChecks": [
+    {
+     "option": "مخ صغير في نص جسمه",
+     "verdict": "wrong",
+     "basis": "No brain; PBS: no central place at all.",
+     "quotesUsed": [
+      0,
+      2
+     ]
+    },
+    {
+     "option": "مخ في كل لامسة",
+     "verdict": "wrong",
+     "basis": "No brain anywhere; control is a body-wide nerve net (PBS).",
+     "quotesUsed": [
+      0,
+      2
+     ]
+    },
+    {
+     "option": "ما عنده أعصاب ولا مخ",
+     "verdict": "wrong",
+     "basis": "They have a nerve net (both pages).",
+     "quotesUsed": [
+      1,
+      2
+     ]
+    }
+   ],
+   "notes": "Ocean Conservancy and PBS are two independent pages. Caveat from search summaries (not verified on a page here): some jellyfish groups have nerve rings rather than a net; the correct option says «شبكة أعصاب» and the Ocean Conservancy page itself says \"nerve net or nerve ring\". Families may wish to phrase the correct option «أعصاب منتشرة بجسمه»."
   },
   {
-   "id": "mf-seahorse-male",
-   "animal": "حصان البحر",
-   "statementAr": "ذكر حصان البحر هو الذي يحمل البيض ويلد الصغار.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
+   "key": "starfish-eats-with-stomach-out",
+   "subject": "نجم البحر",
+   "statusFinal": "disputed",
+   "prompt": "نجم البحر، كيف ياكل المحار؟",
+   "correct": "يطلّع معدته برا جسمه ويهضمه",
+   "wrong": [
+    "يكسر الصدفة بأذرعه ويبلعه",
+    "يبلعه كامل ويطلّع الصدفة بعدين",
+    "يمصّه بفمه من فتحة الصدفة"
+   ],
+   "confirmation": [
     {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/fish/facts/seahorse",
-     "wording": "males experience pregnancy",
-     "read": "2026-12-11/12",
+     "src": "UT Marine Science Institute",
+     "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/liquid-lunch/",
+     "wording": "It can extrude its own stomach, and squeeze it into the shell.",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Seahorse",
-     "wording": "The male carries the eggs for 9 to 45 days",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Strong surprise fact. NG: the male \"incubates, nourishes, and carries the young to term\".",
-   "status": "verified"
-  },
-  {
-   "id": "mf-turtle-sex",
-   "animal": "السلحفاة",
-   "statementAr": "حرارة العش هي التي تحدد إن كانت صغار السلحفاة البحرية ذكورًا أم إناثًا.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Green_sea_turtle",
-     "wording": "The temperature of the nest determines the sex of the turtles",
-     "read": "2026-12-11/12",
+     "src": "Washington State University (Ask Dr. Universe)",
+     "url": "https://askdruniverse.wsu.edu/2022/12/01/how-do-starfish-eat/",
+     "wording": "the stomach wraps around the food and digests the food outside of its body",
+     "read": "2026-12-12",
      "quoteMatched": true
     },
     {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/green-turtle",
-     "wording": "temperature-dependent sex determination",
-     "read": "2026-12-11/12",
+     "src": "UC Museum of Paleontology",
+     "url": "https://ucmp.berkeley.edu/echinodermata/asteroidea.html",
+     "wording": "Many, but not all, starfish are able to turn a portion of their stomachs out through the mouth",
+     "read": "2026-12-12",
      "quoteMatched": true
     }
    ],
-   "note": "NOAA states it for all sea turtles; the Wikipedia page for the green turtle states it directly.",
-   "status": "verified"
+   "wrongOptionChecks": [
+    {
+     "option": "يكسر الصدفة بأذرعه ويبلعه",
+     "verdict": "wrong",
+     "basis": "UTMSI: it grips the shell with tube feet and \"pulls the shell open\" (does not break it), then everts the stomach.",
+     "quotesUsed": [
+      0
+     ]
+    },
+    {
+     "option": "يبلعه كامل ويطلّع الصدفة بعدين",
+     "verdict": "NOT WRONG for some species",
+     "basis": "Wikipedia (Starfish): \"Primitive starfish, such as Astropecten and Luidia, swallow their prey whole ... spitting out hard material like shells.\" Smithsonian Q?rius: \"Some sea stars keep their stomachs in their bodies and swallow whole prey. After digestion, shells and other waste are expelled out their mouths.\"",
+     "quotesUsed": [
+      3,
+      4
+     ]
+    },
+    {
+     "option": "يمصّه بفمه من فتحة الصدفة",
+     "verdict": "wrong",
+     "basis": "Digestion is by the everted stomach, not sucking (UTMSI, WSU).",
+     "quotesUsed": [
+      0,
+      1
+     ]
+    }
+   ],
+   "counterQuotes": [
+    {
+     "src": "Wikipedia (en, API plaintext extract)",
+     "url": "https://en.wikipedia.org/wiki/Starfish",
+     "wording": "Primitive starfish, such as Astropecten and Luidia, swallow their prey whole, and start to digest it in their cardial stomachs, spitting out hard material like shells.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Smithsonian Q?rius (ocean sea-star text)",
+     "url": "https://qrius.si.edu/taxonomy/term/11897?page=1",
+     "wording": "Some sea stars keep their stomachs in their bodies and swallow whole prey.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    }
+   ],
+   "notes": "DISPUTED, not because the correct answer is in doubt (clam- and mussel-eating species evert their stomach) but because wrong option 3 is TRUE of some sea stars (Astropecten, Luidia swallow bivalves whole and spit out shells). The stem says «نجم البحر» without a species. Needs Families: replace option 3 with something false of every sea star, or fix the species in the stem (e.g. a sea star that pries open mussels) and say so in the question. Not usable as written."
   },
   {
-   "id": "mf-grouper-sex",
-   "animal": "الهامور",
-   "statementAr": "الهامور يبدأ حياته أنثى ثم يتحول إلى ذكر عند الكبر.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
+   "key": "hamour-starts-female",
+   "subject": "الهامور",
+   "statusFinal": "disputed",
+   "prompt": "ذكر الهامور الكبير، وش كان وهو صغير؟",
+   "correct": "بدأ حياته أنثى",
+   "wrong": [
+    "بدأ حياته ذكر",
+    "كان الجنسين بنفس الوقت",
+    "يتبدّل جنسه كل سنة"
+   ],
+   "confirmation": [
     {
-     "src": "Wikipedia (en, API extract)",
+     "src": "FishBase (Epinephelus coioides; summary of FAO catalogue, Heemstra & Randall 1993)",
+     "url": "https://www.fishbase.se/summary/Epinephelus-coioides.html",
+     "wording": "Females mature at 25 to 30 cm (2 to 3 years old), and sexual transition occurs at 55 to 75 cm",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (Grouper)",
+     "url": "https://en.wikipedia.org/wiki/Grouper",
+     "wording": "Groupers are mostly monandric, protogynous hermaphrodites, i.e., they mature only as females and can change sex after sexual maturity.",
+     "read": "2026-12-12",
+     "quoteMatched": true
+    },
+    {
+     "src": "Wikipedia (Orange-spotted grouper)",
      "url": "https://en.wikipedia.org/wiki/Orange-spotted_grouper",
-     "wording": "functional females to males when they reach lengths of around 67 centimetres",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "PLoS ONE 2011 (Kline et al.)",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3102057",
-     "wording": "change sex from female to male",
-     "read": "2026-12-11/12",
+     "wording": "They are diandric protogynous hermaphrodites, some males develop from juveniles to males while others develop from functional females to males",
+     "read": "2026-12-12",
      "quoteMatched": true
     }
    ],
-   "note": "Epinephelus coioides in Wikipedia (diandric: some males develop directly from juveniles); the PLoS paper is about another Epinephelus species and states the family pattern. The statement says \"starts female, later turns male\", which holds for the pattern but not for every fish: word the item as \"can\".",
-   "status": "verified"
-  },
-  {
-   "id": "mf-shark-cancer",
-   "animal": "القرش",
-   "statementAr": "القرش لا يصاب بالسرطان أبدًا.",
-   "truth": "false",
-   "mythDocumentedBySource": true,
-   "sources": [
+   "wrongOptionChecks": [
     {
-     "src": "Mental Floss",
-     "url": "https://www.mentalfloss.com/science/biology/do-sharks-really-not-get-cancer",
-     "wording": "researchers have found some 40 instances of cancerous tumors in at least 24 shark species",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
+     "option": "بدأ حياته ذكر",
+     "verdict": "NOT CLEARLY WRONG",
+     "basis": "Wikipedia: orange-spotted grouper is DIANDRIC: \"some males develop from juveniles to males while others develop from functional females to males when they reach lengths of around 67 centimetres\". So some large males were born male.",
+     "quotesUsed": [
+      2
+     ]
     },
     {
-     "src": "Scientific American blog",
-     "url": "https://www.scientificamerican.com/blog/science-sushi/mythbusting-101-sharks-will-cure-cancer/",
-     "wording": "This simply untrue statement",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Rare, not absent. Scientific American blog calls the belief a myth.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-gws-teeth",
-   "animal": "القرش",
-   "statementAr": "أسنان القرش الأبيض تتجدد باستمرار لأن له مئات الأسنان في صفوف.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
-     "wording": "conveyor-belt-like apparatus the sharks have evolved to replace teeth",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
+     "option": "كان الجنسين بنفس الوقت",
+     "verdict": "wrong",
+     "basis": "Protogynous (female first, then male), not simultaneous (Wikipedia Grouper).",
+     "quotesUsed": [
+      1,
+      2
+     ]
     },
     {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Great_white_shark",
-     "wording": "A total of around 300 teeth are arranged in rows like a conveyor belt",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
+     "option": "يتبدّل جنسه كل سنة",
+     "verdict": "wrong",
+     "basis": "One transition at 55-75 cm (FishBase), not yearly.",
+     "quotesUsed": [
+      0
+     ]
     }
    ],
-   "note": "True; the same page figure (around 300) is on the stats list.",
-   "status": "verified"
-  },
-  {
-   "id": "mf-bw-largest",
-   "animal": "الحوت",
-   "statementAr": "الحوت الأزرق هو أكبر حيوان عاش على الأرض في تاريخها.",
-   "truth": "true",
-   "mythDocumentedBySource": false,
-   "sources": [
-    {
-     "src": "National Geographic",
-     "url": "https://www.nationalgeographic.com/animals/mammals/facts/blue-whale",
-     "wording": "Blue whales are the largest animals ever known to have lived on Earth",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    },
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Blue_whale",
-     "wording": "it is the largest animal known to have ever existed",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ],
-   "note": "Wikipedia notes a 2024 dispute over a fossil whale (Perucetus) estimate; the claim is \"known\". Likely well known: high correct share.",
-   "status": "verified"
+   "notes": "DISPUTED: the wrong option «بدأ حياته ذكر» is true for a share of males of E. coioides, the species the game list uses. Also «هامور» in the Gulf covers several Epinephelus species (Wikipedia: Hamour = 11 species), so no single page covers the common name. Correct answer holds for the typical large male (secondary male), but the stem says «ذكر الهامور الكبير». Not usable as written; Families would have to change the stem (e.g. «أغلب الهامور...») or the option. The two Wikipedia pages are one source family; FishBase and TheFishSite (not quoted here) both derive from the FAO catalogue, so independence is weak."
   }
  ],
- "withheld": [
+ "unmatchedQuotes": [],
+ "summary": {
+  "verified": 12,
+  "disputed": 2,
+  "total": 14
+ },
+ "dropped": [
   {
-   "id": "w-sword-spear",
-   "animal": "أبو سيف",
-   "statementAr": "سمكة أبو سيف تطعن فريستها بسيفها.",
-   "status": "withheld",
-   "why": "Contested: NOAA says \"slashing their bills back and forth, stunning or injuring the prey\"; a 2020 report shows stabbing of a shark, probably not hunting. Behaviour contested and the swordfish-specific evidence is thin. Not handed on.",
-   "sources": [
-    {
-     "src": "NOAA Fisheries",
-     "url": "https://www.fisheries.noaa.gov/species/north-pacific-swordfish",
-     "wording": "Swordfish capture their prey by slashing their bills back and forth",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ]
+   "key": "coral-is-an-animal",
+   "reason": "coral left the list (Gate 1)"
   },
   {
-   "id": "w-starfish-brain",
-   "animal": "نجم البحر",
-   "statementAr": "نجم البحر ليس له دماغ.",
-   "status": "withheld",
-   "why": "Wikipedia: \"Traditionally, starfish were thought to lack a centralized brain\" and recent genetic evidence suggests the body is \"all-brain\". One reading page only (NOAA says only \"instead of blood\"). Withheld.",
-   "sources": [
-    {
-     "src": "Wikipedia (en, API extract)",
-     "url": "https://en.wikipedia.org/wiki/Starfish",
-     "wording": "Traditionally, starfish were thought to lack a centralized brain",
-     "read": "2026-12-11/12",
-     "quoteMatched": true
-    }
-   ]
-  },
-  {
-   "id": "w-jelly-vinegar",
-   "animal": "قنديل البحر",
-   "statementAr": "الخل أفضل علاج للسعة قنديل البحر.",
-   "status": "withheld",
-   "why": "Contested (2023 McMaster review: insufficient evidence; vinegar worsens some species). Not read from a primary page in this round.",
-   "sources": []
-  },
-  {
-   "id": "w-octopus-brains",
-   "animal": "الأخطبوط",
-   "statementAr": "للأخطبوط تسعة أدمغة.",
-   "status": "withheld",
-   "why": "Popular claim; only one read page (Wikipedia: about 500 million neurons). Not verified against a second page; withheld.",
-   "sources": []
-  },
-  {
-   "id": "w-turtle-fastest",
-   "animal": "السلحفاة",
-   "statementAr": "السلحفاة الخضراء تسبح بسرعة 40 ميلًا في الساعة.",
-   "status": "withheld",
-   "why": "Wikipedia alone says \"up to 40 miles per hour\" while its own page gives 2.5 to 3 km/h cruising; implausible, single source. Withheld.",
-   "sources": []
+   "key": "clownfish-male-turns-female",
+   "reason": "clownfish left the list (Gate 1)"
   }
  ]
 }

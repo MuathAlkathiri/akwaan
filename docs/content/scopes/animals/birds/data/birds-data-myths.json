@@ -1,9 +1,640 @@
 {
  "asOf": "2026-12-12",
- "what": "myth-or-fact pool for animals/birds, version 1. Every item has two or more pages read raw on 2026-12-11/12; the wording is the page's own (extracted by script from the downloaded page text; a missing quote stops the script).",
- "poolSize": 17,
- "distinctAnimals": 11,
- "items": [
+ "version": 2,
+ "what": "v2: the 10 Families myth-bank entries checked (correct answer on 2+ independent pages with the page words, each wrong option checked), plus one extra candidate and the v1 true/false statements kept for reference.",
+ "rule": "status: verified = correct answer on two independent pages and no wrong option is arguably true after the stated conditions; unverified = the pages disagree or give only ranges; disputed = pages contradict each other. \"wrong by exclusion\" means no page contradicts the option, but no page names it either.",
+ "bank": [
+  {
+   "key": "owl-head-three-quarters",
+   "status": "verified",
+   "prompt": "البومة لا لفّت راسها، لين وين توصل؟",
+   "correct": "ثلاث أرباع لفة",
+   "wrong": [
+    "لفة كاملة",
+    "نص لفة",
+    "ربع لفة"
+   ],
+   "correctSources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/owl",
+     "wording": "And even though it seems that owls can twist their head completely around, most owls turn their head no more than 270 degrees in either direction.",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Owl",
+     "wording": "Owls can rotate their heads and necks as much as 270°.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/article/how-owls-twist-heads-almost-360-degrees",
+     "wording": "owls can rotate their necks a maximum of 270 degrees without breaking blood vessels or tearing tendons.",
+     "read": "2026-12-12",
+     "tier": "National Geographic"
+    },
+    {
+     "url": "https://www.sciencedaily.com/releases/2013/01/130131144102.htm",
+     "wording": "by as much as 270 degrees in either direction",
+     "read": "2026-12-12",
+     "tier": "Johns Hopkins Medicine release on ScienceDaily"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "لفة كاملة",
+     "verdict": "wrong",
+     "finding": "SDZWA and National Geographic name the 360 idea as a false impression and give 270 as the limit."
+    },
+    {
+     "option": "نص لفة",
+     "verdict": "wrong (by the 270 figure)",
+     "finding": "180 is below the stated maximum 270; no page gives 180 as the limit."
+    },
+    {
+     "option": "ربع لفة",
+     "verdict": "wrong (by the 270 figure)",
+     "finding": "90 is far below the stated maximum 270."
+    }
+   ],
+   "conditions": "The prompt must say the question is the furthest an owl can turn from facing forward, in one direction, otherwise \"نص لفة\" (the 180 each way, 270 being 3/4) is arguable. Suggested wording: «أقصى ما تلف البومة راسها من الأمام لجهة وحدة، لين وين توصل؟»."
+  },
+  {
+   "key": "ostrich-head-in-nest",
+   "status": "verified",
+   "prompt": "النعامة ليش تدخّل راسها في حفرة عشها؟",
+   "correct": "تقلّب بيضها",
+   "wrong": [
+    "تتخبّى من الخطر",
+    "تبرّد راسها من الحر",
+    "تدوّر على ماي"
+   ],
+   "correctSources": [
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "ostriches stick their heads low to the ground when turning over their eggs",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+     "wording": "ostriches keep their eggs in holes in the sand instead of nests and must rotate them using their beaks during incubation",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "تتخبّى من الخطر",
+     "verdict": "wrong, with a wording risk",
+     "finding": "Four pages say ostriches do not bury their heads to avoid danger (SDZWA, NZP, NatGeo, Wikipedia) and that the egg-turning is the origin of the myth. BUT SDZWA and National Geographic also say a threatened ostrich lies flat with its head and neck on the ground so that from far away it looks as if its head is buried, which is hiding behaviour. The option is wrong only for the head in the NEST HOLE; it is not wrong for the ostrich in general.",
+     "sources": [
+      {
+       "url": "https://animals.sandiegozoo.org/animals/ostrich",
+       "wording": "Contrary to the popular myth, ostriches do not bury their heads in the sand!",
+       "read": "2026-12-12",
+       "tier": "zoo / wildlife-alliance species page"
+      },
+      {
+       "url": "https://animals.sandiegozoo.org/animals/ostrich",
+       "wording": "it flops to the ground and remains still, with its head and neck flat on the ground in front of it",
+       "read": "2026-12-12",
+       "tier": "zoo / wildlife-alliance species page"
+      },
+      {
+       "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+       "wording": "Contrary to a popular assumption, ostriches do not bury their heads in sand to avoid danger",
+       "read": "2026-12-12",
+       "tier": "Wikipedia (en) via API extract"
+      }
+     ]
+    },
+    {
+     "option": "تبرّد راسها من الحر",
+     "verdict": "wrong by exclusion only",
+     "finding": "No page gives cooling as the reason for the nest-hole behaviour. Wikipedia mentions brain cooling by blood flow, which is unrelated to the nest. A page naming the correct reason is the only support."
+    },
+    {
+     "option": "تدوّر على ماي",
+     "verdict": "wrong by exclusion only",
+     "finding": "No page mentions it."
+    }
+   ],
+   "conditions": "Suggested fix so no option is arguably true: replace «تتخبّى من الخطر» with «تدفن راسها عشان ما يشوفها العدو». Without the fix, the wrong options \"cool\" and \"water\" are wrong only because no page supports them."
+  },
+  {
+   "key": "ostrich-eye-vs-brain",
+   "status": "verified",
+   "prompt": "عين النعامة قد إيش مقارنة بمخها؟",
+   "correct": "أكبر من مخها",
+   "wrong": [
+    "نفس حجم مخها",
+    "نص حجم مخها",
+    "ربع حجم مخها"
+   ],
+   "correctSources": [
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "Their eyes are bigger than their brains!",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://www.guinnessworldrecords.com/world-records/516760-largest-eyes-for-a-land-animal",
+     "wording": "which is larger than its brain (no bigger than a walnut)",
+     "read": "2026-12-12",
+     "tier": "Guinness World Records"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "نفس حجم مخها",
+     "verdict": "wrong",
+     "finding": "Both pages say the eye is larger than the brain."
+    },
+    {
+     "option": "نص حجم مخها",
+     "verdict": "wrong",
+     "finding": "Same."
+    },
+    {
+     "option": "ربع حجم مخها",
+     "verdict": "wrong",
+     "finding": "Same."
+    }
+   ],
+   "conditions": "Neither page gives a ratio; the claim is only \"bigger than\". Do not add a number."
+  },
+  {
+   "key": "penguins-southern-half",
+   "status": "verified",
+   "prompt": "البطاريق وين تعيش في الطبيعة؟",
+   "correct": "في نص الكرة الجنوبي",
+   "wrong": [
+    "في القطب الجنوبي بس",
+    "في القطبين الشمالي والجنوبي",
+    "في القطب الشمالي بس"
+   ],
+   "correctSources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Penguin",
+     "wording": "Penguins are a group of flightless semi-aquatic sea birds which live almost exclusively in the Southern Hemisphere",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.discoverwildlife.com/animal-facts/birds/why-are-there-no-penguins-in-the-arctic",
+     "wording": "penguins live only in the Southern Hemisphere",
+     "read": "2026-12-12",
+     "tier": "BBC Wildlife Magazine (Discover Wildlife)"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/birds/facts/penguins",
+     "wording": "Penguins are flightless seabirds that live almost exclusively below the equator",
+     "read": "2026-12-12",
+     "tier": "National Geographic"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "في القطب الجنوبي بس",
+     "verdict": "wrong",
+     "finding": "BBC Wildlife: from Antarctica to remote islands and the southern coasts of Africa, Australia, New Zealand and South America; Wikipedia: the Galapagos penguin lives at the equator. National Geographic adds that penguins do not live at the geographic South Pole itself.",
+     "sources": [
+      {
+       "url": "https://www.discoverwildlife.com/animal-facts/birds/why-are-there-no-penguins-in-the-arctic",
+       "wording": "everywhere from Antarctica to various remote islands and the southern coasts of Africa, Australia, New Zealand and South America",
+       "read": "2026-12-12",
+       "tier": "BBC Wildlife Magazine"
+      },
+      {
+       "url": "https://en.wikipedia.org/wiki/Penguin",
+       "wording": "Only one species, the Galapagos penguin, lives at, and slightly north of, the equator",
+       "read": "2026-12-12",
+       "tier": "Wikipedia (en) via API extract"
+      }
+     ]
+    },
+    {
+     "option": "في القطبين الشمالي والجنوبي",
+     "verdict": "wrong",
+     "finding": "National Geographic: no penguins in the Arctic.",
+     "sources": [
+      {
+       "url": "https://www.nationalgeographic.com/animals/article/arctic-antarctica-wildlife-myths-explained",
+       "wording": "There are no penguins in the Arctic or the South Pole.",
+       "read": "2026-12-12",
+       "tier": "National Geographic"
+      }
+     ]
+    },
+    {
+     "option": "في القطب الشمالي بس",
+     "verdict": "wrong",
+     "finding": "Same page."
+    }
+   ],
+   "conditions": "«في نص الكرة الجنوبي» is \"almost exclusively\": the Galapagos penguin reaches slightly north of the equator (Wikipedia). Keep the word «تقريبًا» or accept it."
+  },
+  {
+   "key": "flamingo-pink-from-food",
+   "status": "verified",
+   "prompt": "الفلامنجو ليش لونه وردي؟",
+   "correct": "من أكله",
+   "wrong": [
+    "يولد وردي كذا",
+    "من الشمس والحر",
+    "من الطين اللي يعيش فيه"
+   ],
+   "correctSources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/flamingo",
+     "wording": "The flamingo’s pink or reddish color comes from the rich sources of carotenoid pigments (like the pigments of carrots) in the algae and small crustaceans the birds eat.",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Flamingo",
+     "wording": "The pink or reddish colour of flamingos comes from carotenoids in their diet of animal and plant plankton.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Greater_flamingo",
+     "wording": "The coloration comes from the carotenoid pigments in the organisms that live in their feeding grounds.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "يولد وردي كذا",
+     "verdict": "wrong",
+     "finding": "Chicks hatch grey.",
+     "sources": [
+      {
+       "url": "https://animals.sandiegozoo.org/animals/flamingo",
+       "wording": "At hatching, a flamingo chick has gray down feathers and is the size of a tennis ball.",
+       "read": "2026-12-12",
+       "tier": "zoo / wildlife-alliance species page"
+      },
+      {
+       "url": "https://www.nationalgeographic.com/animals/birds/facts/greater-flamingo",
+       "wording": "Young flamingos are born gray and white and do not turn pink for two years.",
+       "read": "2026-12-12",
+       "tier": "National Geographic"
+      }
+     ]
+    },
+    {
+     "option": "من الشمس والحر",
+     "verdict": "wrong by exclusion",
+     "finding": "All three pages give the diet as the source; none mentions sun or heat."
+    },
+    {
+     "option": "من الطين اللي يعيش فيه",
+     "verdict": "wrong by exclusion",
+     "finding": "Wikipedia names \"aqueous bacteria and beta-carotene obtained from their food supply\", not mud.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Flamingo",
+       "wording": "Young flamingos hatch with greyish-red plumage, but adults range from light pink to bright red due to aqueous bacteria and beta-carotene obtained from their food supply.",
+       "read": "2026-12-12",
+       "tier": "Wikipedia (en) via API extract"
+      }
+     ]
+    }
+   ],
+   "conditions": "Widely known; the table split may exceed 80 percent (Families already flagged this)."
+  },
+  {
+   "key": "flamingo-ankle-not-knee",
+   "status": "verified",
+   "prompt": "الفلامنجو، المفصل اللي في نص رجله وينثني لورا، وش هو؟",
+   "correct": "الكاحل",
+   "wrong": [
+    "الركبة",
+    "الورك",
+    "مفصل الأصابع"
+   ],
+   "correctSources": [
+    {
+     "url": "https://www.sciencenews.org/article/how-flamingo-balances-one-leg",
+     "wording": "What bends in the middle of the long flamingo leg is not a knee but an ankle",
+     "read": "2026-12-12",
+     "tier": "Science News (Society for Science)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Flamingo",
+     "wording": "This appearance is due to the middle joint on their legs being their ankle, not their knee.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.scientificamerican.com/blog/running-ponies/flamingo-hows-wheres-and-whys-pink-errectile-tissue-one-leg/",
+     "wording": "This is actually its ankle and heel; the flamingo's knee is located much further up the limb, hidden underneath its feathers",
+     "read": "2026-12-12",
+     "tier": "Scientific American blog"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "الركبة",
+     "verdict": "wrong",
+     "finding": "Science News: \"not a knee\"; SciAm: the knee is much further up, hidden under feathers."
+    },
+    {
+     "option": "الورك",
+     "verdict": "wrong",
+     "finding": "Science News: the hip and the knee lie well up inside the body.",
+     "sources": [
+      {
+       "url": "https://www.sciencenews.org/article/how-flamingo-balances-one-leg",
+       "wording": "In flamingo anatomy, the hip and the knee lie well up inside the body",
+       "read": "2026-12-12",
+       "tier": "Science News"
+      }
+     ]
+    },
+    {
+     "option": "مفصل الأصابع",
+     "verdict": "wrong",
+     "finding": "SciAm: the whole area from the ankle to the toes is a giant foot; the bend is at the ankle, not at the toes.",
+     "sources": [
+      {
+       "url": "https://www.scientificamerican.com/blog/running-ponies/flamingo-hows-wheres-and-whys-pink-errectile-tissue-one-leg/",
+       "wording": "The whole area from the ankle to the toes is actually a giant foot",
+       "read": "2026-12-12",
+       "tier": "Scientific American blog"
+      }
+     ]
+    }
+   ],
+   "conditions": "Wikipedia says \"ankle\"; Science News and SciAm also say ankle. Scientific American page is a 2010s blog post (not a journal article)."
+  },
+  {
+   "key": "pigeon-crop-milk",
+   "status": "verified",
+   "prompt": "الحمام وش يأكّل فراخه أول أيامهم؟",
+   "correct": "حليب من حوصلته",
+   "wrong": [
+    "حبوب مكسّرة",
+    "دود وحشرات",
+    "ماي بس"
+   ],
+   "correctSources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rock_dove",
+     "wording": "For the first few days, the chicks are tended and fed (through regurgitation) exclusively on crop milk",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.audubon.org/field-guide/bird/rock-pigeon",
+     "wording": "Both parents feed young \"pigeon milk.\"",
+     "read": "2026-12-12",
+     "tier": "Audubon Field Guide"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Crop_milk",
+     "wording": "Pigeon milk is a semi-solid substance somewhat like pale yellow cottage cheese",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "حبوب مكسّرة",
+     "verdict": "wrong",
+     "finding": "\"exclusively on crop milk\" for the first days."
+    },
+    {
+     "option": "دود وحشرات",
+     "verdict": "wrong",
+     "finding": "Same sentence."
+    },
+    {
+     "option": "ماي بس",
+     "verdict": "wrong",
+     "finding": "Same sentence."
+    }
+   ],
+   "conditions": "The question says «أول أيامهم»; crop milk is not the whole diet later. The Audubon page names the milk but does not say \"first days\", the Wikipedia Rock dove page does."
+  },
+  {
+   "key": "parrot-two-toes-back",
+   "status": "verified",
+   "prompt": "رجل الببغاء، كيف أصابعها؟",
+   "correct": "2 لقدّام و2 لورا",
+   "wrong": [
+    "3 لقدّام وواحد لورا",
+    "4 كلها لقدّام",
+    "3 لقدّام و2 لورا"
+   ],
+   "correctSources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Parrot",
+     "wording": "Parrots have strong zygodactyl feet (two toes facing forward and two back)",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://seaworld.org/animals/facts/birds/parrots/",
+     "wording": "All have zygodactylous feet--two toes point forward and two point backwards.",
+     "read": "2026-12-12",
+     "tier": "SeaWorld animal facts page"
+    },
+    {
+     "url": "https://www.pbs.org/wnet/nature/group/birds/parrot/page/3",
+     "wording": "zygodactyl feet with two toes facing forward and two backward",
+     "read": "2026-12-12",
+     "tier": "PBS Nature"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "3 لقدّام وواحد لورا",
+     "verdict": "wrong",
+     "finding": "This is the anisodactyl arrangement of most birds, not parrots.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Zygodactyly",
+       "wording": "Anisodactyly is the most common arrangement of digits in birds, with three toes forward and one back.",
+       "read": "2026-12-12",
+       "tier": "Wikipedia (en) via API extract"
+      }
+     ]
+    },
+    {
+     "option": "4 كلها لقدّام",
+     "verdict": "wrong",
+     "finding": "Parrot sources say two forward and two back; no page gives four forward for parrots."
+    },
+    {
+     "option": "3 لقدّام و2 لورا",
+     "verdict": "wrong",
+     "finding": "Parrots have four toes per foot (two plus two); five toes is not a bird foot arrangement on any of the pages."
+    }
+   ],
+   "conditions": "Wikipedia and PBS wording are close to each other (PBS Nature text may derive from Wikipedia); SeaWorld is the independent one."
+  },
+  {
+   "key": "peahen-no-train",
+   "status": "verified",
+   "prompt": "أنثى الطاووس، وش شكل ذيلها؟",
+   "correct": "قصير وبني بدون عيون",
+   "wrong": [
+    "ملوّن بس أقصر من الذكر",
+    "طويل وملوّن مثل الذكر",
+    "طويل بس لونه أبيض"
+   ],
+   "correctSources": [
+    {
+     "url": "https://nationalzoo.si.edu/animals/common-peafowl",
+     "wording": "Females, also called peahens, are smaller and more drably colored, with a shorter train that lacks ocelli.",
+     "read": "2026-12-12",
+     "tier": "zoo / wildlife-alliance species page (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+     "wording": "The peahen is predominantly brown in colour, with a white face and iridescent green lower neck, and lacks the elaborate train.",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+     "wording": "Females are brown, grey, and cream-colored.",
+     "read": "2026-12-12",
+     "tier": "Animal Diversity Web (Univ. of Michigan)"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "ملوّن بس أقصر من الذكر",
+     "verdict": "wrong, with a wording risk",
+     "finding": "\"shorter\" is true (NZP \"a shorter train\") but \"colourful\" is false: NZP \"drably colored\", Wikipedia \"predominantly brown\". An objector can say the option is half right."
+    },
+    {
+     "option": "طويل وملوّن مثل الذكر",
+     "verdict": "wrong",
+     "finding": "Wikipedia: lacks the elaborate train; NZP: shorter train without ocelli."
+    },
+    {
+     "option": "طويل بس لونه أبيض",
+     "verdict": "wrong",
+     "finding": "Pages describe brown/grey/cream and a shorter train; none a long white one."
+    }
+   ],
+   "conditions": "Suggested fix for option 2: «ملوّن مثل الذكر بس أقصر». The correct option says \"قصير\"; NZP says \"shorter train\", Wikipedia says \"lacks the elaborate train\": these two pages are not worded the same, so keep «قصير بدون عيون»."
+  },
+  {
+   "key": "rooster-crows-any-time",
+   "status": "verified",
+   "prompt": "الديك متى يصيح؟",
+   "correct": "في أي وقت من اليوم",
+   "wrong": [
+    "عند الفجر بس",
+    "بالليل بس",
+    "لا شاف ديك ثاني بس"
+   ],
+   "correctSources": [
+    {
+     "url": "https://www.scientificamerican.com/blog/anthropology-in-practice/what-time-does-the-cock-crow/",
+     "wording": "While it's true that roosters can indeed crow at any time",
+     "read": "2026-12-12",
+     "tier": "Scientific American blog"
+    },
+    {
+     "url": "https://www.nbcnews.com/news/all/no-cause-alarm-crowing-roosters-do-know-what-time-it-flna6c10401612",
+     "wording": "stimuli throughout the day — such as car headlights — will set off a rooster's crow at any time",
+     "read": "2026-12-12",
+     "tier": "LiveScience article carried by NBC News (2013)"
+    },
+    {
+     "url": "https://a-z-animals.com/articles/the-science-behind-why-roosters-crow/",
+     "wording": "roosters crow throughout the day",
+     "read": "2026-12-12",
+     "tier": "a-z-animals.com (lower tier, popular)"
+    }
+   ],
+   "wrongChecks": [
+    {
+     "option": "عند الفجر بس",
+     "verdict": "wrong",
+     "finding": "Same pages: crowing is internally timed to dawn but happens at any time.",
+     "sources": [
+      {
+       "url": "https://www.nbcnews.com/news/all/no-cause-alarm-crowing-roosters-do-know-what-time-it-flna6c10401612",
+       "wording": "found that roosters put under constant light conditions will still crow at the crack of dawn",
+       "read": "2026-12-12",
+       "tier": "LiveScience via NBC News"
+      }
+     ]
+    },
+    {
+     "option": "بالليل بس",
+     "verdict": "wrong",
+     "finding": "Same pages (\"any time\", \"throughout the day\")."
+    },
+    {
+     "option": "لا شاف ديك ثاني بس",
+     "verdict": "wrong",
+     "finding": "Crowing also follows an internal clock and non-social stimuli such as headlights."
+    }
+   ],
+   "conditions": "One page (SciAm) and one (LiveScience/NBC) are independent journalism; the third is a popular site, so treat as two plus one."
+  }
+ ],
+ "extra": [
+  {
+   "key": "bald-eagle-lifespan-not-70",
+   "status": "unverified",
+   "prompt": "كم يعيش العقاب الأصلع في البرية تقريبًا؟",
+   "candidateCorrect": "حوالي 20 سنة",
+   "candidateWrong": [
+    "70 سنة",
+    "50 سنة",
+    "10 سنوات"
+   ],
+   "why": "The \"eagle lives 70 years after breaking its beak\" story is debunked on two independent pages; the TRUE lifespan figure is where the pages differ.",
+   "debunk": [
+    {
+     "url": "https://www.snopes.com/critters/wild/eaglerebirth.asp",
+     "wording": "Claim: Eagles extend their lifespans by removing their beaks, talons, and feathers in order to grow new ones.",
+     "read": "2026-12-12",
+     "tier": "Snopes (states the claim; the verdict text is on the same page)"
+    },
+    {
+     "url": "https://leadstories.com/hoax-alert/2021/07/fact-check-eagles-do-not-live-to-70-break-own-beaks-pluck-selves-naked.html",
+     "wording": "The Fish & Wildlife Service says 38 years is the longest documented life span of a bald eagle",
+     "read": "2026-12-12",
+     "tier": "Lead Stories fact-check"
+    }
+   ],
+   "lifespanReadings": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bald_eagle",
+     "wording": "The average lifespan of bald eagles in the wild is around 20 years, with the oldest confirmed one having been 38 years of age",
+     "read": "2026-12-12",
+     "tier": "Wikipedia (en) via API extract"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/birds/facts/bald-eagle",
+     "wording": "Average Life Span In The Wild : 20 to 30 years",
+     "read": "2026-12-12",
+     "tier": "National Geographic"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+     "wording": "Typical lifespan Status: wild 15 to 20 years",
+     "read": "2026-12-12",
+     "tier": "Animal Diversity Web"
+    }
+   ],
+   "reason": "unverified: the pages give \"around 20\", \"20 to 30\" and \"15 to 20\". 70 and 50 are wrong (longest documented 38), 10 is not stated by any page but is below every reading. A single correct option cannot be fixed without choosing between \"20\" and \"20 to 30\"; I did not choose. Options as numbers would be a number question, which the numbers rule would reject (no single figure)."
+  }
+ ],
+ "v1Statements": [
   {
    "id": "mf-ostrich-sand",
    "animal": "النعامة",
@@ -33,7 +664,9 @@
     }
    ],
    "note": "Three independent pages name the myth themselves.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-owl-360",
@@ -64,7 +697,9 @@
     }
    ],
    "note": "Pages say ~270 degrees in either direction; \"360\" is the myth.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-owl-eyes-fixed",
@@ -89,7 +724,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-owl-neck-14",
@@ -114,7 +751,9 @@
     }
    ],
    "note": "Wording says \"14 neck vertebrae—humans have only seven\" (Wikipedia). The human 7 is not in the ScienceDaily page; the statement keeps \"تقريبًا\" off the 14 itself.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-penguin-knees",
@@ -139,7 +778,9 @@
     }
    ],
    "note": "TIER WEAK: both pages are secondary (a scientist Q&A and a pop-science site). Reached but not read: New England Aquarium penguin blog (host did not resolve for curl), Smithsonian Ocean Portal (403), Britannica (403). Reviewer decides whether two secondary pages are enough.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-flamingo-diet-colour",
@@ -164,7 +805,9 @@
     }
    ],
    "note": "ADW wording is weaker (\"help them maintain the pink tones\"); SDZWA states the cause outright.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-flamingo-chick-grey",
@@ -189,7 +832,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-falcon-parrot",
@@ -214,7 +859,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-peafowl-sexes",
@@ -239,7 +886,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-pigeon-milk",
@@ -264,7 +913,9 @@
     }
    ],
    "note": "Species name flagged (حمامة vs حمام); the fact holds for rock doves and feral pigeons.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-hoopoe-smell",
@@ -289,7 +940,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-stork-song",
@@ -314,7 +967,9 @@
     }
    ],
    "note": "The true half: its main sound is bill-clattering.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": false,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-touched-chicks",
@@ -345,7 +1000,9 @@
     }
    ],
    "note": "No single animal: use only where a challenge allows a general birds statement.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": false,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-ostrich-eye",
@@ -370,7 +1027,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-ostrich-egg",
@@ -395,7 +1054,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-emperor-male-incubates",
@@ -420,7 +1081,9 @@
     }
    ],
    "note": null,
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   },
   {
    "id": "mf-mallard-quack",
@@ -451,10 +1114,12 @@
     }
    ],
    "note": "Wikipedia: males make a quieter, deeper quack-like sound, so \"الذكر ما يكوّك\" would be wrong; the statement is about the loud familiar quack.",
-   "status": "verified"
+   "status": "verified",
+   "stillInList": true,
+   "note2": "v1 true/false statement kept for reference; the final family is MC (bank above)."
   }
  ],
- "withheld": [
+ "v1Withheld": [
   {
    "id": "mf-raven-speech",
    "animal": "الغراب",
