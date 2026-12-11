@@ -1,6 +1,7 @@
 import {
   discoveryPhrases,
   markPhrasesWithoutText,
+  plainSubjectPhrases,
   titleNamesSubject,
 } from './media-discovery';
 
@@ -65,5 +66,38 @@ describe('searching for a mark without its owner name on it', () => {
 
   it('drops a blank subject rather than searching for a suffix', () => {
     expect(markPhrasesWithoutText('   ')).toEqual([]);
+  });
+});
+
+/**
+ * Animals/wild round 2: Commons and Wikidata found nothing because the
+ * subject was a framed description («Giraffe standing, whole body in frame»)
+ * that only matched the OCR text of scanned books. The plain head of the
+ * description is searched as well.
+ */
+describe('plainSubjectPhrases', () => {
+  it.each([
+    [
+      'Grey wolf howling in snow, whole body in frame',
+      ['Grey wolf howling in snow', 'Grey wolf howling'],
+    ],
+    ['Giraffe standing, whole body in frame', ['Giraffe standing']],
+    ['Giant panda eye patch close-up', []],
+    [
+      'Red kangaroo jumping on grass - full body',
+      ['Red kangaroo jumping on grass', 'Red kangaroo jumping'],
+    ],
+    [
+      'Plains zebra stripes filling the frame; daylight',
+      ['Plains zebra stripes'],
+    ],
+    ['Lion full body in frame', ['Lion']],
+  ])('reads «%s» as %j', (subject, phrases) => {
+    expect(plainSubjectPhrases(subject)).toEqual(phrases);
+  });
+
+  it('adds nothing for a plain name, so other Worlds search as before', () => {
+    for (const subject of ['Hippopotamus', 'Leicester City crest', 'Kratos'])
+      expect(plainSubjectPhrases(subject)).toEqual([]);
   });
 });

@@ -1,0 +1,108 @@
+import {
+  isPictureIdentityClaim,
+  SETTLED_BY_PICTURE_CHECK,
+  splitPictureIdentityClaims,
+  withPictureSettledClaims,
+} from './picture-identity-claims';
+
+const pictureRow = (claims: string[], over: Record<string, unknown> = {}) => ({
+  draft: { answerPayload: { mode: 'match', acceptedAnswers: ['كنغر'] } },
+  authoring: {
+    assignedSlot: { evidenceType: 'image', imageAcquisition: 'retrieve' },
+  },
+  factualClaims: claims,
+  ...over,
+});
+
+describe('picture identity claims', () => {
+  it.each([
+    'The animal pictured is a kangaroo, shown whole in frame.',
+    'The animal pictured is a grey wolf, shown whole in frame.',
+    'The picture shows an African lion.',
+    'The animal in the photo is a giraffe.',
+  ])('reads «%s» as a claim about the picture', (claim) => {
+    expect(isPictureIdentityClaim(claim)).toBe(true);
+  });
+
+  it.each([
+    'The rhinoceros horn is made of keratin, not bone, and sits on the snout.',
+    'Each plains zebra has a unique stripe pattern on its body and neck.',
+    'Red kangaroo gestation lasts about 33 days.',
+  ])('reads «%s» as a fact to check', (claim) => {
+    expect(isPictureIdentityClaim(claim)).toBe(false);
+  });
+
+  it('keeps a retrieved picture’s identity claim from the web check (round 2 kangaroo)', () => {
+    const row = pictureRow([
+      'The animal pictured is a kangaroo, shown whole in frame.',
+      'Kangaroo joeys are born about the size of a cherry.',
+    ]);
+    expect(splitPictureIdentityClaims(row)).toEqual({
+      web: ['Kangaroo joeys are born about the size of a cherry.'],
+      settled: ['The animal pictured is a kangaroo, shown whole in frame.'],
+    });
+  });
+
+  it.each([
+    [
+      'a multiple-choice item',
+      { draft: { answerPayload: { mode: 'multiple_choice' } } },
+    ],
+    [
+      'an uploaded picture',
+      {
+        authoring: {
+          assignedSlot: { evidenceType: 'image', imageAcquisition: 'upload' },
+        },
+      },
+    ],
+    ['a text item', { authoring: { assignedSlot: { evidenceType: 'none' } } }],
+    ['an item with no slot', { authoring: {} }],
+  ])('sends every claim of %s to the web, as before', (_label, over) => {
+    const claims = ['The animal pictured is a kangaroo.'];
+    expect(splitPictureIdentityClaims(pictureRow(claims, over))).toEqual({
+      web: claims,
+      settled: [],
+    });
+  });
+
+  it('records the settled claims and never contradicts with them', () => {
+    const settled = ['The animal pictured is a kangaroo.'];
+    expect(
+      withPictureSettledClaims(
+        { state: 'UNRESOLVED', claims: [], automaticAdvance: false },
+        settled,
+        0,
+      ),
+    ).toEqual({
+      state: 'UNRESOLVED',
+      automaticAdvance: false,
+      claims: [
+        {
+          claim: settled[0],
+          state: 'UNRESOLVED',
+          evidence: [],
+          attempts: 0,
+          reason: SETTLED_BY_PICTURE_CHECK,
+        },
+      ],
+    });
+    const web = {
+      state: 'SUPPORTED' as const,
+      automaticAdvance: true,
+      claims: [
+        {
+          claim: 'fact',
+          state: 'SUPPORTED' as const,
+          evidence: [],
+          attempts: 1,
+          reason: 'OK',
+        },
+      ],
+    };
+    const merged = withPictureSettledClaims(web, settled, 1);
+    expect(merged.state).toBe('SUPPORTED');
+    expect(merged.claims).toHaveLength(2);
+    expect(withPictureSettledClaims(web, [], 1)).toBe(web);
+  });
+});

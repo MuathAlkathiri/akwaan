@@ -52,10 +52,35 @@ const CLOUD_BLOCKED_IMAGE_HOST = /(?:^|\.)wikia\.nocookie\.net$/i;
 const STOCK_PHOTO_HOST =
   /(?:^|\.)(?:dreamstime|gettyimages|istockphoto|shutterstock|alamy|depositphotos|123rf|bigstockphoto|canstockphoto|ftcdn)\.[a-z]{2,}(?:\.[a-z]{2})?$|(?:^|\.)(?:create\.vista\.com|stock\.adobe\.com)$/i;
 
-/** True for an address on a stock-photo agency's host (see above). */
+/**
+ * Pinterest, and its image CDN. Not an agency, but it re-posts agency photos
+ * and generated pictures with the marks cropped off and no source: in
+ * animals/wild round 2 four of five pictures came from `i.pinimg.com`, one of
+ * them very likely AI-generated. Ineligible for the same reason as stock.
+ */
+const REPOST_HOST =
+  /(?:^|\.)pinimg\.com$|(?:^|\.)pinterest\.[a-z]{2,}(?:\.[a-z]{2})?$/i;
+
+/**
+ * An agency's name in the file's own path: a Shutterstock photo re-hosted by
+ * another site keeps its name (`a-z-animals.com/…/shutterstock_144868894-
+ * 1024x535.jpg`, animals/wild round 2, which the vision check passed).
+ */
+const STOCK_NAME_IN_PATH =
+  /(?:^|[^a-z])(?:shutterstock|istockphoto|istock|gettyimages|getty-images|dreamstime|depositphotos|adobestock|adobe-stock|alamy|123rf|bigstockphoto|bigstock|canstockphoto)(?:[^a-z]|$)/i;
+
+/**
+ * True for an address on a stock-photo agency's host or on Pinterest, or a
+ * file whose path carries an agency's name (see above).
+ */
 export function isStockPhotoHost(address: string): boolean {
   try {
-    return STOCK_PHOTO_HOST.test(new URL(address).hostname);
+    const url = new URL(address);
+    return (
+      STOCK_PHOTO_HOST.test(url.hostname) ||
+      REPOST_HOST.test(url.hostname) ||
+      STOCK_NAME_IN_PATH.test(decodeURIComponent(url.pathname))
+    );
   } catch {
     return false;
   }

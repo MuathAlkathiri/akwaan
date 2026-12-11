@@ -190,6 +190,74 @@ describe('CandidateMediaEnrichmentService', () => {
     });
   });
 
+  /**
+   * Animals/wild round 2: «Giraffe standing, whole body in frame» found only
+   * scanned books on Commons. Its plain head is asked after it, then the
+   * catalog's search phrase; a plain name, as above, adds nothing.
+   */
+  it('also asks for the plain head of a descriptive subject, and the catalog phrase last', async () => {
+    const { service, discover } = build({});
+    await service.enrich(
+      input({
+        authoring: {
+          ...authoring,
+          mediaIntent: {
+            ...authoring.mediaIntent,
+            subject: 'Plains zebra stripes close-up, filling the frame',
+            subjectAr: 'خطوط الحمار الوحشي',
+            kind: 'other',
+            searchPhrases: ['Plains zebra close-up'],
+          },
+        },
+      }),
+    );
+    expect(discover).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: 'Plains zebra stripes close-up, filling the frame',
+        alternatives: [
+          'Plains zebra stripes close-up',
+          'خطوط الحمار الوحشي',
+          'Plains zebra close-up',
+        ],
+      }),
+    );
+  });
+
+  it('tells the vision check what the catalog asks of the picture', async () => {
+    const { service, check } = build({ looks: {} });
+    const looked = {
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'وش هذا الحيوان؟',
+        acceptedAnswers: ['الحمار الوحشي'],
+      },
+    };
+    await service.enrich(
+      input({
+        ...looked,
+        authoring: {
+          ...authoring,
+          mediaIntent: {
+            ...authoring.mediaIntent,
+            photographOnly: true,
+            partFillsFrame: true,
+          },
+        },
+      }),
+    );
+    expect(check.mock.calls[0][0]).toMatchObject({
+      subject: { photographOnly: true, partFillsFrame: true },
+    });
+    const plain = build({ looks: {} });
+    await plain.service.enrich(input(looked));
+    const subject = (
+      plain.check.mock.calls[0][0] as unknown as { subject?: object }
+    ).subject;
+    expect(subject ?? {}).not.toHaveProperty('photographOnly');
+    expect(subject ?? {}).not.toHaveProperty('partFillsFrame');
+  });
+
   it('attaches the first image found and keeps the rest as suggestions', async () => {
     const { service, ingestRemote } = build({});
     const outcome = await service.enrich(input());

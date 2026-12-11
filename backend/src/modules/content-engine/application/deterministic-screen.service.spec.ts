@@ -3551,3 +3551,97 @@ describe('Closest colour-hue and voice-mimic screening', () => {
     });
   });
 });
+
+/**
+ * Animals/wild round 2: «الذكر» sat beside «الذكر صاحب اللبدة» and was
+ * ruled out with it. A warning in every World; blocking for an item whose
+ * options the engine wrote from a catalog bank.
+ */
+describe('options nested in one another', () => {
+  let service: DeterministicScreenService;
+  beforeEach(() => {
+    service = new DeterministicScreenService(config);
+    service.beginBatch();
+  });
+  const lion = draft({
+    prompt: { ar: 'مين اللي يصيد أكثر في قطيع الأسود؟' },
+    answerPayload: {
+      mode: 'multiple_choice',
+      options: [
+        { id: 'a', label: { ar: 'اللبوات' } },
+        { id: 'b', label: { ar: 'الذكر' } },
+        { id: 'c', label: { ar: 'الذكر صاحب اللبدة' } },
+        { id: 'd', label: { ar: 'الأشبال' } },
+      ],
+      correctOptionId: 'a',
+    },
+  });
+  const nested = (authoring?: Record<string, unknown>) =>
+    service
+      .screen(lion, authoring)
+      .findings.filter((f) => f.code === 'ANSWER_OPTIONS_NESTED');
+
+  it('warns where the model wrote the options', () => {
+    const [finding] = nested();
+    expect(finding.severity).toBe('warning');
+    expect(finding.message).toContain(
+      '«الذكر» is contained in «الذكر صاحب اللبدة»',
+    );
+  });
+
+  it('blocks where the engine wrote them from a bank', () => {
+    expect(nested({ familyBankEntry: 'lion-hunt' })[0].severity).toBe(
+      'blocking',
+    );
+  });
+
+  it('says nothing of options that only share a word', () => {
+    expect(
+      service
+        .screen(draft())
+        .findings.some((f) => f.code === 'ANSWER_OPTIONS_NESTED'),
+    ).toBe(false);
+  });
+});
+
+/**
+ * A picture family that lists its answers: the generator stamps what it
+ * found, and an answer the catalog does not list stops at the screen.
+ */
+describe('an answer the catalog does not list', () => {
+  let service: DeterministicScreenService;
+  beforeEach(() => {
+    service = new DeterministicScreenService(config);
+    service.beginBatch();
+  });
+  const wolf = draft({
+    prompt: { ar: 'وش هذا الحيوان؟' },
+    answerPayload: { mode: 'match', acceptedAnswers: ['الذئب', 'ذيب'] },
+  });
+
+  it.each([
+    [{ status: 'unknown' }, 'CATALOG_ANSWER_NOT_LISTED'],
+    [
+      { status: 'ambiguous', candidates: ['الدب', 'الباندا'] },
+      'CATALOG_ANSWER_AMBIGUOUS',
+    ],
+  ])('blocks %j', (catalogAnswer, code) => {
+    const found = service
+      .screen(wolf, { catalogAnswer })
+      .findings.filter((f) => f.severity === 'blocking')
+      .map((f) => f.code);
+    expect(found).toContain(code);
+  });
+
+  it('passes a matched answer, and an item with no stamp, as before', () => {
+    for (const authoring of [
+      { catalogAnswer: { status: 'matched', answer: 'الذئب' } },
+      {},
+      undefined,
+    ]) {
+      const found = service.screen(wolf, authoring).findings.map((f) => f.code);
+      expect(found).not.toContain('CATALOG_ANSWER_NOT_LISTED');
+      expect(found).not.toContain('CATALOG_ANSWER_AMBIGUOUS');
+    }
+  });
+});

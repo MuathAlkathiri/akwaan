@@ -659,3 +659,155 @@ describe('legacy job provenance guard and exact-job execution', () => {
     expect(judge).not.toHaveBeenCalled();
   });
 });
+
+/**
+ * Animals/wild round 2: «the animal pictured is a kangaroo» was searched on
+ * the web before the picture existed, came back CONTRADICTED, and blocked a
+ * good question that never reached its picture. A retrieved picture's
+ * identity is the vision check's to settle, so that claim stays off the web.
+ */
+describe('the fact stage and a retrieved picture', () => {
+  const completeSpec = () => ({
+    specVersion: 'generation-spec-v1',
+    worldKey: 'w',
+    scopeKey: 's',
+    mechanicKey: 'read-your-opponent',
+    answerMode: 'multiple_choice',
+    targetCount: 3,
+    difficulty: 'mixed',
+    ryoDifficultyTargets: { easy: 25, medium: 50, relativelyDifficult: 25 },
+    batchGuidance: null,
+    promptVersion: 'mc-v4',
+    provider: 'pinned-provider',
+    generationModel: 'pinned-gen-model',
+    qualityModel: 'pinned-quality-model',
+    temperature: 0.8,
+    omitTemperature: false,
+    reasoningEffort: null,
+    outputTokensPerCandidate: 800,
+    maxOutputTokens: 2400,
+    contextHash: 'c'.repeat(64),
+    ruleSetDigest: 'd'.repeat(64),
+  });
+  const runWith = async (row: Record<string, unknown>) => {
+    let generated = false;
+    const find = jest.fn(() => ({
+      sort: () => ({
+        lean: () => ({
+          exec: async () => (generated ? [row] : []),
+        }),
+      }),
+    }));
+    const updateOne = jest.fn(() => ({
+      exec: async () => ({ matchedCount: 1 }),
+    }));
+    const verify = jest.fn(async (claims: string[]) => ({
+      state: 'SUPPORTED',
+      automaticAdvance: true,
+      claims: claims.map((claim) => ({
+        claim,
+        state: 'SUPPORTED',
+        evidence: [],
+        attempts: 1,
+        reason: 'ok',
+      })),
+    }));
+    const service = new ContentEngineOrchestratorService(
+      { find, updateOne } as never,
+      {
+        checkpoint: jest.fn(async () => undefined),
+        awaitReview: jest.fn(async () => undefined),
+        releaseForRetry: jest.fn(async () => undefined),
+        isCancellationRequested: async () => false,
+        holdsLease: async () => true,
+      } as never,
+      {
+        hasLedgerEntry: async () => false,
+        reservationIds: async () => [],
+      } as never,
+      { resolve: () => context([]) } as never,
+      {
+        generate: jest.fn(async () => {
+          generated = true;
+          return [];
+        }),
+      } as never,
+      {
+        ...completeInventory,
+        beginBatch: jest.fn(),
+        screen: jest.fn(() => ({ passed: true, findings: [] })),
+      } as never,
+      { verify } as never,
+      { evaluate: jest.fn(() => ({ preDraft: { blockers: [] } })) } as never,
+      {
+        judge: jest.fn(async () => ({
+          scores: {},
+          reasons: {},
+          difficulty: 'medium',
+          recommendation: 'PASS',
+          rejectionFeedback: [],
+        })),
+      } as never,
+    );
+    await service.run({ ...job, generationSpec: completeSpec() } as never);
+    const stored = (
+      updateOne.mock.calls as unknown as [
+        unknown,
+        { $set: Record<string, unknown> },
+      ][]
+    )
+      .map(([, update]) => update.$set)
+      .find((set) => set.factVerification) as
+      | {
+          factVerification: {
+            state: string;
+            claims: { claim: string; reason: string }[];
+          };
+          status?: string;
+        }
+      | undefined;
+    return { verify, stored };
+  };
+
+  const kangaroo = (over: Record<string, unknown> = {}) => ({
+    _id: 'cand-doc-kangaroo',
+    jobId: 'job-1',
+    candidateId: 'cand-kangaroo',
+    status: 'screened_pass',
+    draft: {
+      prompt: { ar: 'وش هذا الحيوان؟' },
+      answerPayload: { mode: 'match', acceptedAnswers: ['الكنغر'] },
+    },
+    authoring: {
+      assignedSlot: { evidenceType: 'image', imageAcquisition: 'retrieve' },
+    },
+    factualClaims: [
+      'The animal pictured is a kangaroo, shown whole in frame.',
+      'Red kangaroos can hop at over 60 km/h.',
+    ],
+    compatibilityEvaluation: { preDraft: { blockers: [] } },
+    qualityEvaluation: null,
+    ...over,
+  });
+
+  it('sends the web only the fact about the animal and records the other as settled', async () => {
+    const { verify, stored } = await runWith(kangaroo());
+    expect(verify).toHaveBeenCalledTimes(1);
+    expect(verify.mock.calls[0][0]).toEqual([
+      'Red kangaroos can hop at over 60 km/h.',
+    ]);
+    expect(stored?.factVerification.state).toBe('SUPPORTED');
+    expect(stored?.factVerification.claims.map((c) => c.reason)).toEqual([
+      'ok',
+      'SETTLED_BY_PICTURE_CHECK',
+    ]);
+    expect(stored?.status).toBeUndefined();
+  });
+
+  it('sends every claim of a text question, as before', async () => {
+    const { verify } = await runWith(
+      kangaroo({ authoring: { assignedSlot: { evidenceType: 'none' } } }),
+    );
+    expect(verify.mock.calls[0][0]).toHaveLength(2);
+  });
+});
