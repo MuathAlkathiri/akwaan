@@ -10,6 +10,17 @@ const timeoutFor = (input: Buffer): number =>
   TRIM_TIMEOUT_MS + Math.ceil(input.length / (1024 * 1024)) * 30_000;
 const MAX_OUTPUT_BYTES = 4 * 1024 * 1024;
 
+/** A clip whose loudest sample is below this holds no sound anyone can hear. */
+const SILENT_MAX_VOLUME_DB = -50;
+
+/** The cut worked, but there is nothing to hear in it. */
+export class SilentClipError extends Error {
+  constructor(maxVolumeDb: number) {
+    super(`the clip is silent (max ${maxVolumeDb} dB)`);
+    this.name = 'SilentClipError';
+  }
+}
+
 export interface TrimWindow {
   /** Seconds from the start of the input. */
   startSeconds: number;
@@ -60,7 +71,10 @@ export class AudioTrimmerService {
     return this.run(input, null);
   }
 
-  /** One window of the input as MP3, with short fades so it never clicks. */
+  /**
+   * One window of the input as MP3, with short fades so it never clicks.
+   * Rejects with `SilentClipError` rather than hand back a silent clip.
+   */
   cutMp3(input: Buffer, window: TrimWindow): Promise<Buffer> {
     if (
       !Number.isFinite(window.startSeconds) ||
@@ -70,18 +84,42 @@ export class AudioTrimmerService {
     ) {
       return Promise.reject(new Error('invalid trim window'));
     }
-    return this.run(input, window);
+    return this.run(input, window).then(async (clip) => {
+      const maxVolumeDb = await this.maxVolumeDb(clip);
+      if (maxVolumeDb <= SILENT_MAX_VOLUME_DB) {
+        throw new SilentClipError(maxVolumeDb);
+      }
+      return clip;
+    });
   }
 
   /**
    * How long the input plays, by decoding it (fast: nothing is encoded). A
    * recording fetched from elsewhere has no known bitrate to read it off.
    */
-  durationSeconds(input: Buffer): Promise<number> {
-    return new Promise<number>((resolve, reject) => {
+  async durationSeconds(input: Buffer): Promise<number> {
+    const stderr = await this.decode(input);
+    const last = [...stderr.matchAll(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/g)].at(
+      -1,
+    );
+    if (!last) throw new Error('ffmpeg could not read the audio');
+    return Number(last[1]) * 3600 + Number(last[2]) * 60 + Number(last[3]);
+  }
+
+  /** The loudest sample of a clip, in dB (0 is full scale). */
+  private async maxVolumeDb(clip: Buffer): Promise<number> {
+    const stderr = await this.decode(clip, ['-af', 'volumedetect']);
+    const found = /max_volume: (-?\d+(?:\.\d+)?) dB/.exec(stderr);
+    if (!found) throw new Error('ffmpeg could not measure the clip');
+    return Number(found[1]);
+  }
+
+  /** Decodes the input to nowhere and returns the end of ffmpeg's report. */
+  private decode(input: Buffer, filter: string[] = []): Promise<string> {
+    return new Promise<string>((resolve, reject) => {
       const child = spawn(
         this.binary,
-        ['-hide_banner', '-i', 'pipe:0', '-vn', '-f', 'null', '-'],
+        ['-hide_banner', '-i', 'pipe:0', '-vn', ...filter, '-f', 'null', '-'],
         { stdio: ['pipe', 'ignore', 'pipe'] },
       );
       let stderr = '';
@@ -98,15 +136,11 @@ export class AudioTrimmerService {
       });
       child.on('close', (code) => {
         clearTimeout(timer);
-        const times = [...stderr.matchAll(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/g)];
-        const last = times.at(-1);
-        if (code !== 0 || !last) {
+        if (code !== 0) {
           reject(new Error(`ffmpeg could not read the audio (exit ${code})`));
           return;
         }
-        resolve(
-          Number(last[1]) * 3600 + Number(last[2]) * 60 + Number(last[3]),
-        );
+        resolve(stderr);
       });
       child.stdin.on('error', () => undefined);
       child.stdin.end(input);
@@ -119,13 +153,13 @@ export class AudioTrimmerService {
       const start = window.startSeconds.toFixed(2);
       const duration = window.durationSeconds.toFixed(2);
       const fadeOutAt = Math.max(0, window.durationSeconds - 0.15).toFixed(2);
+      // The window is cut inside the filter and its clock restarted, so the
+      // fades are timed on the clip. `-ss` after `-i` left them on the
+      // source's clock: every later start came out silent.
       args.push(
-        '-ss',
-        start,
-        '-t',
-        duration,
         '-af',
-        `afade=t=in:d=0.08,afade=t=out:st=${fadeOutAt}:d=0.15`,
+        `atrim=start=${start}:duration=${duration},asetpts=PTS-STARTPTS,` +
+          `afade=t=in:d=0.08,afade=t=out:st=${fadeOutAt}:d=0.15`,
       );
     }
     args.push(

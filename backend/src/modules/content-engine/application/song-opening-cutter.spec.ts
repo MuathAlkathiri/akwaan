@@ -1,3 +1,4 @@
+import { SilentClipError } from '../infrastructure/audio-trimmer.service';
 import { cutSongOpening } from './song-opening-cutter';
 
 // 120 s of 160 kbps MP3.
@@ -81,6 +82,22 @@ describe('cutSongOpening', () => {
       failureReason: 'SONG_TITLE_IN_CLIP',
     });
     expect(t.cutMp3).not.toHaveBeenCalled();
+  });
+
+  it('gives no clip when the cut is silent', async () => {
+    const t = {
+      cutMp3: jest.fn(async () => {
+        throw new SilentClipError(-91);
+      }),
+    };
+    const cut = await cutSongOpening(
+      { trimmer: t as never },
+      { ...base, startSeconds: 67 },
+    );
+    expect(cut).toEqual({
+      status: 'failed',
+      failureReason: 'SONG_CLIP_SILENT',
+    });
   });
 
   it('keeps the opening as it is with no listener', async () => {

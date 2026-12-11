@@ -1,12 +1,18 @@
 import { createHash } from 'crypto';
-import type { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
+import {
+  SilentClipError,
+  type AudioTrimmerService,
+} from '../infrastructure/audio-trimmer.service';
 import type { MediaAudioCheckService } from './media-audio-check.service';
 
 /** The bitrate `AudioTrimmerService` writes; seconds are read off the size. */
 export const TRIMMED_MP3_BITS_PER_SECOND = 160_000;
 
 export type SongOpeningFailure =
-  'VOCALS_NOT_LOCATED' | 'SONG_NO_VOCALS' | 'SONG_TITLE_IN_CLIP';
+  | 'VOCALS_NOT_LOCATED'
+  | 'SONG_NO_VOCALS'
+  | 'SONG_TITLE_IN_CLIP'
+  | 'SONG_CLIP_SILENT';
 
 export interface SongOpeningCutInput {
   /** The source recording as MP3. */
@@ -120,9 +126,17 @@ export async function cutSongOpening(
     );
   }
   const seconds = Math.min(input.seconds, sourceSeconds - startSeconds);
-  const clip = await trimmer.cutMp3(input.source, {
-    startSeconds,
-    durationSeconds: seconds,
-  });
+  let clip: Buffer;
+  try {
+    clip = await trimmer.cutMp3(input.source, {
+      startSeconds,
+      durationSeconds: seconds,
+    });
+  } catch (error) {
+    if (error instanceof SilentClipError) {
+      return { status: 'failed', failureReason: 'SONG_CLIP_SILENT' };
+    }
+    throw error;
+  }
   return { status: 'cut', clip, startSeconds, seconds };
 }

@@ -59,7 +59,11 @@ const ODD_PIECE_FAILURE_LABELS: Record<string, string> = {
 };
 
 /** Why the fetch tool gave a chosen clip back: said above the results to choose from. */
-const FETCH_TOOL_FAILURES = new Set(["LOCAL_FETCH_FAILED", "START_BEYOND_RECORDING"]);
+const FETCH_TOOL_FAILURES = new Set([
+  "LOCAL_FETCH_FAILED",
+  "START_BEYOND_RECORDING",
+  "SONG_CLIP_SILENT",
+]);
 
 const oddPieceFailureLabel = (code?: string | null): string =>
   ODD_PIECE_FAILURE_LABELS[code?.trim() ?? ""] ?? "تجهيز الصورة فشل";
