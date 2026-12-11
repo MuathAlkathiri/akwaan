@@ -112,6 +112,12 @@ export interface HistoricalContentRecord {
   identity?: ContentIdentity;
   /** R4-A: content version of the record, bound into overlap fingerprints. */
   contentHash?: string;
+  /**
+   * A rejected candidate that never had its gameplay media attached. It was
+   * turned down for a missing picture or clip, not for its subject, so a
+   * fixed list (pinned songs) may offer that subject again.
+   */
+  rejectedWithoutMedia?: boolean;
 }
 
 /**
@@ -1051,6 +1057,12 @@ export class DeterministicScreenService {
             scopeKey,
             worldKey,
             draft: candDraft,
+            ...(cand.reviewStatus === 'rejected' &&
+            Array.isArray(cand.mediaPlan) &&
+            cand.mediaPlan.length > 0 &&
+            !cand.mediaPlan.some((slot) => Boolean(slot?.asset))
+              ? { rejectedWithoutMedia: true }
+              : {}),
             identity: extractContentIdentity({
               scopeKey,
               worldKey,

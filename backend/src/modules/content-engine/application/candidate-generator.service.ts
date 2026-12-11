@@ -81,6 +81,12 @@ import {
   buildOddPieceFactualClaims,
   selectOddPiecePrompt,
 } from '../domain/odd-piece-prompt';
+import {
+  openSongEntityId,
+  openSongGuidance,
+  pinsCoverBatch,
+  usedSongLabels,
+} from '../domain/first-note-open-songs';
 import { EngineBudgetService } from './engine-budget.service';
 import {
   FirstNoteSongCatalogService,
@@ -95,6 +101,8 @@ import {
 import {
   FIRST_NOTE_SONG_FAME_LABELS,
   decadeLabelAr,
+  firstNoteSongsOf,
+  type FirstNoteSongScope,
 } from '../domain/first-note-songs';
 import { GenerationJobService } from './generation-job.service';
 /**
@@ -1103,6 +1111,26 @@ export const FIRST_NOTE_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
+/**
+ * The same item for a song the model names in a Scope of classics: the year
+ * is the original release, with no recent-songs floor.
+ */
+export const FIRST_NOTE_OPEN_CANDIDATE_SCHEMA: Record<string, unknown> =
+  (() => {
+    const schema = JSON.parse(JSON.stringify(FIRST_NOTE_CANDIDATE_SCHEMA)) as {
+      properties: {
+        candidates: {
+          items: { properties: Record<string, { description?: string }> };
+        };
+      };
+    };
+    const fields = schema.properties.candidates.items.properties;
+    fields.releaseYear.description =
+      "The year the song was FIRST released by the singer who made it famous, never a reissue's year.";
+    fields.songTitle.description =
+      'The song title in Latin script (transliterated: "Al Amaken").';
+    return schema;
+  })();
 export const FIRST_NOTE_TASK_GUIDANCE = [
   '## FIRST NOTE TASK',
   `من أول نغمة is an auction. Both teams see one clue, then bid on how few seconds of the song they need to name it (${FIRST_NOTE_MAX_BID_SECONDS} at most). The winner hears exactly that many seconds and types the title.`,
@@ -1702,6 +1730,11 @@ export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
   /** من أول نغمة only: the songs this batch picks from. */
   songCatalog?: FirstNoteSongCatalog | null;
+  /**
+   * من أول نغمة only: the pinned songs of the Scope cannot fill the batch,
+   * so the model names the songs itself; see `first-note-open-songs.ts`.
+   */
+  openSongs?: OpenSongsBatch | null;
   /** Odd piece only: cars the owner's photo library can supply. */
   vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
@@ -1846,14 +1879,30 @@ export function composeGenerationPrompt(
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
           : context.mechanicKey === FIRST_NOTE_SLUG
-            ? options?.songCatalog?.songs.length
-              ? [
-                  options.songCatalog.songs.some((song) => song.pinned)
-                    ? FIRST_NOTE_PINNED_TASK_GUIDANCE
-                    : FIRST_NOTE_CATALOG_TASK_GUIDANCE,
-                  formatFirstNoteSongCatalog(options.songCatalog),
-                ].join('\n\n')
-              : FIRST_NOTE_TASK_GUIDANCE
+            ? options?.openSongs
+              ? openSongGuidance({
+                  maxBidSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+                  maxOriginalYear: options.openSongs.scope.maxOriginalYear,
+                  singers: [
+                    ...new Set(
+                      options.openSongs.scope.songs.map(
+                        (song) => song.artist.nameAr,
+                      ),
+                    ),
+                  ],
+                  used: usedSongLabels(
+                    options.openSongs.scope,
+                    options.openSongs.usedEntityIds,
+                  ),
+                })
+              : options?.songCatalog?.songs.length
+                ? [
+                    options.songCatalog.songs.some((song) => song.pinned)
+                      ? FIRST_NOTE_PINNED_TASK_GUIDANCE
+                      : FIRST_NOTE_CATALOG_TASK_GUIDANCE,
+                    formatFirstNoteSongCatalog(options.songCatalog),
+                  ].join('\n\n')
+                : FIRST_NOTE_TASK_GUIDANCE
             : COMBO_TASK_GUIDANCE
         : answerMode === 'odd_piece'
           ? [
@@ -1960,6 +2009,8 @@ export interface CandidateAuthoring {
    * this song's fame tier. `null` means none (the classic tier).
    */
   releaseYearFloor?: number | null;
+  /** من أول نغمة: the model named this song itself (the pins ran out). */
+  openSong?: boolean;
   /** من أول نغمة: the fame tier of the catalog song chosen. */
   fameTier?: string;
   /** من أول نغمة, pinned song: its registry key (`first-note-songs.ts`). */
@@ -2068,6 +2119,12 @@ export const imageIntentFields = (
   const mediaIntent = imageIntentFrom(value);
   return mediaIntent ? { mediaIntent } : {};
 };
+/** A من أول نغمة batch whose songs the model names; see `parseFirstNoteOpen`. */
+export interface OpenSongsBatch {
+  scopeKey: string;
+  scope: FirstNoteSongScope;
+  usedEntityIds: readonly string[];
+}
 interface ParsedCandidate {
   draft: Record<string, unknown>;
   factualClaims: string[];
@@ -2400,6 +2457,7 @@ export class CandidateGeneratorService {
     // artists whose catalogue cannot be read fails here, before any spend,
     // rather than letting the model name songs from memory.
     let songCatalog: FirstNoteSongCatalog | null = null;
+    let openSongs: OpenSongsBatch | null = null;
     if (
       input.context.mechanicKey === FIRST_NOTE_SLUG &&
       this.songCatalogs?.covers(input.context.scopeKey)
@@ -2412,7 +2470,29 @@ export class CandidateGeneratorService {
           .map((slot) => slot?.variantKey),
         usedEntityIds: input.existingEntityIds,
       });
-      if (!songCatalog) {
+      // A pinned Scope whose unused pins cannot fill this batch: the model
+      // names the songs and the reviewer picks each recording on YouTube.
+      // Before 2026-12-11 such a batch came back short and failed whole
+      // (CANDIDATE_COUNT_INVALID, three songs for five slots).
+      const pinned = firstNoteSongsOf(input.context.scopeKey);
+      if (
+        pinned &&
+        (!songCatalog ||
+          !pinsCoverBatch(pinned, {
+            count,
+            variantKeys: plannedSlots
+              .slice(0, count)
+              .map((slot) => slot?.variantKey),
+            usedEntityIds: input.existingEntityIds,
+          }))
+      ) {
+        songCatalog = null;
+        openSongs = {
+          scopeKey: input.context.scopeKey,
+          scope: pinned,
+          usedEntityIds: input.existingEntityIds ?? [],
+        };
+      } else if (!songCatalog) {
         throw new CandidateParseError(
           'FIRST_NOTE_CATALOG_UNAVAILABLE',
           'the store returned no usable song for any chosen artist of this Scope',
@@ -2472,6 +2552,7 @@ export class CandidateGeneratorService {
       answerLibrary: input.answerLibrary,
       vehiclePhotoLibrary: input.vehiclePhotoLibrary,
       songCatalog,
+      openSongs,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
@@ -2532,7 +2613,9 @@ export class CandidateGeneratorService {
             : input.context.mechanicKey === FIRST_NOTE_SLUG
               ? songCatalog
                 ? FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA
-                : FIRST_NOTE_CANDIDATE_SCHEMA
+                : openSongs
+                  ? FIRST_NOTE_OPEN_CANDIDATE_SCHEMA
+                  : FIRST_NOTE_CANDIDATE_SCHEMA
               : COMBO_CANDIDATE_SCHEMA
           : answerMode === 'odd_piece'
             ? ODD_PIECE_CANDIDATE_SCHEMA
@@ -2637,6 +2720,7 @@ export class CandidateGeneratorService {
           requireSlotIdentity: hasCreativeSlots,
           mechanicKey: input.context.mechanicKey,
           songCatalog,
+          openSongs,
           // The slots the engine draws. Their model output is discarded a few
           // lines below, so holding it to the mechanic's contract can only
           // throw away the rest of a paid batch.
@@ -3292,6 +3376,89 @@ export class CandidateGeneratorService {
           ? { timeAnchor: text(value.timeAnchor) }
           : {}),
         mediaIntent,
+      },
+    };
+  }
+  /**
+   * من أول نغمة, a song the model named for a pinned Scope whose pins ran
+   * out. The item is read as any model-authored song, then tied to the
+   * Scope: an identity that survives spelling, no store search, a clip that
+   * never sings the title. A song already asked, named twice, sung by a
+   * singer already in the batch or newer than the Scope's era holds back
+   * that item only.
+   */
+  private parseFirstNoteOpen(
+    item: unknown,
+    open: OpenSongsBatch,
+    picked: Set<string>,
+  ): ParsedCandidate {
+    const parsed = this.parseFirstNote(item);
+    const value = item as {
+      songTitle?: unknown;
+      songTitleAr?: unknown;
+      artist?: unknown;
+      artistAr?: unknown;
+    };
+    const answers = (
+      (parsed.draft.answerPayload as { acceptedAnswers?: string[] })
+        ?.acceptedAnswers ?? []
+    ).filter(Boolean);
+    const titles = [
+      text(value.songTitleAr),
+      text(value.songTitle),
+      ...answers,
+    ].filter((title): title is string => Boolean(title));
+    const artists = [text(value.artistAr), text(value.artist)].filter(
+      (artist): artist is string => Boolean(artist),
+    );
+    const entityId = openSongEntityId(open.scopeKey, open.scope, { titles });
+    const singer = `artist:${normalizeAnswer(artists[0] ?? '')}`;
+    const authoring = (parsed.authoring ?? {}) as CandidateAuthoring & {
+      releaseYear?: number;
+    };
+    const year = authoring.releaseYear;
+    const ceiling = open.scope.maxOriginalYear;
+    const miss = open.usedEntityIds.includes(entityId)
+      ? `${titles[0]} (already asked)`
+      : picked.has(entityId)
+        ? `${titles[0]} (twice)`
+        : picked.has(singer)
+          ? `${titles[0]} (singer twice)`
+          : ceiling && typeof year === 'number' && year > ceiling
+            ? `${titles[0]} (${year}, after ${ceiling})`
+            : '';
+    if (!miss) {
+      picked.add(entityId);
+      picked.add(singer);
+    }
+    const { minReleaseYear: _floor, ...audioIntent } = (authoring.audioIntent ??
+      {}) as CandidateAudioIntent;
+    void _floor;
+    return {
+      ...parsed,
+      draft: {
+        ...parsed.draft,
+        metadata: { entityId },
+      },
+      authoring: {
+        ...authoring,
+        // The era is the Scope's ceiling, checked above: the recent-songs
+        // floor of the other Music Scopes does not apply.
+        releaseYearFloor: null,
+        ...(typeof year === 'number' ? { originalYear: year } : {}),
+        openSong: true,
+        ...(miss ? { songCatalogMiss: miss } : {}),
+        ...(authoring.audioIntent
+          ? {
+              audioIntent: {
+                ...audioIntent,
+                cue: "the singer's voice, with no word of the title sung",
+                sourceContext: `original recording by ${artists[0] ?? 'the singer'}`,
+                skipStore: true,
+                avoidSungTitles: [...new Set(titles)],
+              },
+            }
+          : {}),
       },
     };
   }
@@ -4191,6 +4358,8 @@ export class CandidateGeneratorService {
       rawOrdinals?: ReadonlySet<number>;
       /** من أول نغمة: the catalog the batch's songs were picked from. */
       songCatalog?: FirstNoteSongCatalog | null;
+      /** من أول نغمة: the model named the songs itself. */
+      openSongs?: OpenSongsBatch | null;
       providerDiagnostics?: Record<string, unknown>;
       providerUsage?: {
         promptTokens?: number;
@@ -4439,7 +4608,13 @@ export class CandidateGeneratorService {
                       options.songCatalog,
                       pickedSongIds,
                     )
-                  : this.parseFirstNote(item)
+                  : options?.openSongs
+                    ? this.parseFirstNoteOpen(
+                        item,
+                        options.openSongs,
+                        pickedSongIds,
+                      )
+                    : this.parseFirstNote(item)
             : (item: unknown) => this.parseCombo(item);
       return orderedCandidates.map((item, ordinal) =>
         composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
