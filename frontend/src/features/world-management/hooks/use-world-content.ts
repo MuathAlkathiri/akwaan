@@ -216,6 +216,15 @@ export function useCreateContentItem() {
   });
 }
 
+export function useSetContentItemsFallback() {
+  const invalidate = useInvalidateWorldContent();
+  return useMutation({
+    mutationFn: (data: { itemIds: string[]; isFallback: boolean }) =>
+      api.setContentItemsFallback(data),
+    onSuccess: invalidate,
+  });
+}
+
 export function useUpdateContentItem() {
   const invalidate = useInvalidateWorldContent();
   return useMutation({

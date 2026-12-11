@@ -1271,6 +1271,134 @@ const ODD_PIECE: ChallengeMotion = {
   },
 };
 
+/* ── خمّن المخفي ─────────────────────────────────────────────────────────── */
+
+/** The «the hidden one is bigger» cell: a miss that also points the way. */
+function Up({ x, y, r, a: name }: { x: number; y: number; r: number; a?: string }) {
+  return (
+    <g data-a={name}>
+      <circle cx={x} cy={y} r={r} strokeWidth={2.5} className={cn(FILL.coral, NAVY)} />
+      <path
+        d={`M${x} ${y + r * 0.5} V${y - r * 0.45} M${x - r * 0.4} ${y - r * 0.05} L${x} ${y - r * 0.5} L${x + r * 0.4} ${y - r * 0.05}`}
+        fill="none"
+        strokeWidth={r / 4.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={NAVY}
+      />
+    </g>
+  );
+}
+
+const QA_ANIMALS = ["الأسد", "الجمل", "الصقر"];
+/** Eight guesses, right to left: the first three pay 3, the next three 2, the last two 1. */
+const QA_PIPS: Tone[] = ["mint", "mint", "mint", "gold", "gold", "gold", "lavender", "lavender"];
+const QA_STEP = 20;
+const qaPip = (i: number) => 170 - i * QA_STEP;
+
+const QASSA_ATHAR: ChallengeMotion = {
+  stages: {
+    play: (
+      <Stage>
+        {/* The hidden animal. */}
+        <g data-a="qa-card">
+          <rect x={134} y={18} width={54} height={84} rx={12} strokeWidth={2.5} className={cn(FILL.lavender, NAVY)} />
+          <Word x={161} y={74} size={40} tone="purple">
+            ؟
+          </Word>
+        </g>
+        {/* One guess, and what the table says about it. */}
+        <g data-a="qa-guess">
+          <rect x={14} y={16} width={104} height={26} rx={13} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
+          <Word x={66} y={34} size={13}>
+            الأسد
+          </Word>
+        </g>
+        <Tick x={100} y={76} r={15} a="qa-c0" />
+        <Cross x={66} y={76} r={15} a="qa-c1" />
+        <Up x={32} y={76} r={15} a="qa-c2" />
+      </Stage>
+    ),
+    answer: (
+      <Stage>
+        <Phone x={56} y={4} w={88} h={112} />
+        {QA_ANIMALS.map((label, i) => (
+          <Btn
+            key={label}
+            x={66}
+            y={22 + i * 30}
+            w={68}
+            h={24}
+            label={label}
+            rest="white"
+            on="gold"
+            size={12}
+            a={i === 1 ? "qa-pick" : undefined}
+            onA={i === 1 ? "qa-pick-on" : undefined}
+            pressed={i === 1}
+          />
+        ))}
+        <Finger a="qa-finger" />
+      </Stage>
+    ),
+    win: (
+      <Stage>
+        <Num x={100} y={62} size={44} a="qa-p3">+3</Num>
+        <Num x={100} y={62} size={44} tone="gold" a="qa-p2" hidden>+2</Num>
+        <Num x={100} y={62} size={44} tone="lavender" a="qa-p1" hidden>+1</Num>
+        {QA_PIPS.map((tone, i) => (
+          <circle key={i} cx={qaPip(i)} cy={94} r={7} strokeWidth={2.2} className={cn(FILL[tone], NAVY)} />
+        ))}
+        <circle data-a="qa-mark" cx={qaPip(0)} cy={94} r={11} fill="none" strokeWidth={3} className={NAVY} />
+      </Stage>
+    ),
+  },
+  timeline: (tl, show) => {
+    const cells = [0, 1, 2].map((i) => a(`qa-c${i}`));
+    // 1 · a hidden animal; a guess comes back as clues
+    tl.call(show(0)).set([a("qa-guess"), ...cells], { opacity: 0 });
+    shake(tl, a("qa-card"), "+=.2");
+    pop(tl, a("qa-guess"), "+=.2");
+    cells.forEach((cell) => pop(tl, cell, "+=.15"));
+    hold(tl, 0.9);
+
+    // 2 · pick an animal on the phone
+    tl.call(show(1))
+      .set(a("qa-pick-on"), { opacity: 0 })
+      .set(a("qa-finger"), { x: 164, y: 116, opacity: 0 });
+    tap(tl, a("qa-pick"), a("qa-pick-on"), 112, 66, a("qa-finger"));
+    tl.to(a("qa-finger"), { opacity: 0, duration: 0.3 }, "+=.5");
+    hold(tl, 0.3);
+
+    // 3 · the earlier you find it, the more it pays
+    const walk = (to: number) =>
+      tl.to(a("qa-mark"), { x: -to * QA_STEP, duration: 0.18 * to, ease: "none" }, "+=.25");
+    const swap = (from: string, to: string) => {
+      tl.to(a(from), { opacity: 0, duration: 0.15 });
+      pop(tl, a(to), "<");
+    };
+    tl.call(show(2))
+      .set(a("qa-mark"), { x: 0 })
+      .set([a("qa-p2"), a("qa-p1")], { opacity: 0 });
+    pop(tl, a("qa-p3"), "+=.1");
+    walk(2);
+    tl.to(a("qa-mark"), { x: -3 * QA_STEP, duration: 0.2, ease: "none" }, "+=.3");
+    swap("qa-p3", "qa-p2");
+    tl.to(a("qa-mark"), { x: -5 * QA_STEP, duration: 0.36, ease: "none" }, "+=.25").to(
+      a("qa-mark"),
+      { x: -6 * QA_STEP, duration: 0.2, ease: "none" },
+      "+=.3",
+    );
+    swap("qa-p2", "qa-p1");
+    tl.to(a("qa-mark"), { x: -7 * QA_STEP, duration: 0.2, ease: "none" }, "+=.25");
+    hold(tl, 0.9);
+    // Back to the frame a still card shows.
+    tl.set(a("qa-p1"), { opacity: 0 })
+      .set(a("qa-p3"), { opacity: 1, scale: 1 })
+      .set(a("qa-mark"), { x: 0 });
+  },
+};
+
 export const SCENES: Record<string, ChallengeMotion> = {
   bomb: BOMB,
   closest: CLOSEST,
@@ -1282,4 +1410,5 @@ export const SCENES: Record<string, ChallengeMotion> = {
   "la-tahriqha": LA_TAHRIQHA,
   marhala: MARHALA,
   "odd-piece": ODD_PIECE,
+  "qassa-athar": QASSA_ATHAR,
 };

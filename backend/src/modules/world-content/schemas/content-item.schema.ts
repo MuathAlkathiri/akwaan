@@ -131,6 +131,17 @@ export class ContentItem extends Document {
   /** True for Relational content, which survives repeated sessions (6.4). */
   @Prop({ type: Boolean, default: false }) isReusableAcrossSessions: boolean;
 
+  /**
+   * «احتياطي»: an older or trial question kept as a reserve (owner, 2026-12-11).
+   *
+   * A Match draws it only when this account's unseen non-reserve questions for
+   * the position cannot fill the challenge. It is still never repeated — the
+   * exposure ledger applies to it exactly as to any other item. Absent on items
+   * stored before the field existed, which therefore count as non-reserve; no
+   * backfill is needed. Set from the Admin, one item or many at once.
+   */
+  @Prop({ type: Boolean, default: false }) isFallback: boolean;
+
   @Prop({
     type: String,
     enum: ContentItemStatus,

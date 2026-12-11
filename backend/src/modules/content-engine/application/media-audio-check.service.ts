@@ -23,6 +23,12 @@ const AUDIO_PROMPT_TOKENS = 1_200;
  */
 const AUDIO_MAX_OUTPUT_TOKENS = 2048;
 const AUDIO_CHECK_TIMEOUT_MS = 18_000;
+/** A few minutes of a song take longer to hear than a 30-second preview. */
+const audioCheckTimeoutFor = (audio: Buffer): number =>
+  Math.min(
+    90_000,
+    AUDIO_CHECK_TIMEOUT_MS + Math.floor(audio.length / (512 * 1024)) * 15_000,
+  );
 
 /** OpenRouter's `input_audio.format` for each format the check accepts. */
 const AUDIO_FORMATS = {
@@ -265,7 +271,11 @@ export function interpretSongPart(
     end <= start ||
     start >= previewSeconds
   ) {
-    return { status: 'rejected', ...notes, reason: reason || 'no usable window' };
+    return {
+      status: 'rejected',
+      ...notes,
+      reason: reason || 'no usable window',
+    };
   }
   let duration = Math.min(end, previewSeconds) - start;
   duration = Math.min(SONG_PART_MAX_SECONDS, duration);
@@ -389,7 +399,9 @@ export class MediaAudioCheckService {
    * their own question: is this the requested song by the requested artist,
    * in its original studio version, and where in the clip is that part?
    */
-  async locateSongPart(input: SongPartLocateInput): Promise<SongPartLocateResult> {
+  async locateSongPart(
+    input: SongPartLocateInput,
+  ): Promise<SongPartLocateResult> {
     if (!this.isAvailable()) return { status: 'unchecked' };
     const text = await this.listen(input, this.buildSongPrompt(input));
     if (!text) return { status: 'unchecked' };
@@ -436,7 +448,7 @@ export class MediaAudioCheckService {
   private buildTitleFreePrompt(input: TitleFreeWindowInput): string {
     const seconds = Math.round(input.previewSeconds);
     return [
-      'You are preparing a clip for an Arabic party game where players name a song from a few seconds of it, so the clip must not sing the song\'s title.',
+      "You are preparing a clip for an Arabic party game where players name a song from a few seconds of it, so the clip must not sing the song's title.",
       `The attached clip is a ${seconds}-second store preview of "${input.songTitle}" by ${input.artist}.`,
       `The song's title, in each form it goes by: ${input.titles.map((title) => `«${title}»`).join(' / ')}.`,
       'LISTEN and answer:',
@@ -644,7 +656,10 @@ export class MediaAudioCheckService {
     usage?: { promptTokens?: number; completionTokens?: number };
   } | null> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), AUDIO_CHECK_TIMEOUT_MS);
+    const timer = setTimeout(
+      () => controller.abort(),
+      audioCheckTimeoutFor(input.audioBytes),
+    );
     try {
       const response = await this.httpFetch(
         'https://openrouter.ai/api/v1/chat/completions',
@@ -715,7 +730,10 @@ export class MediaAudioCheckService {
     input: ListenInput,
   ): Promise<{ text: string } | null> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), AUDIO_CHECK_TIMEOUT_MS);
+    const timer = setTimeout(
+      () => controller.abort(),
+      audioCheckTimeoutFor(input.audioBytes),
+    );
     try {
       const response = await this.httpFetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,

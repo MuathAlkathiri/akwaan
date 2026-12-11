@@ -1,5 +1,9 @@
 import apiClient from "@/lib/api/client";
-import type { TutorialScenario } from "@/features/challenge-explainer";
+import type {
+  QassaAtharTutorialDraft,
+  QassaAtharTutorialScenario,
+  TutorialScenario,
+} from "@/features/challenge-explainer";
 import { notifyPublishedTutorialInvalidation } from "@/features/challenge-explainer/tutorial-cache-events";
 
 /**
@@ -11,11 +15,16 @@ import { notifyPublishedTutorialInvalidation } from "@/features/challenge-explai
  * one endpoint with a flag.
  */
 
-/** What an editor authors. The outcome is derived server-side and never sent. */
+/**
+ * What an editor authors. The outcome is derived server-side and never sent.
+ * «خمّن المخفي» sends less still: its table and clues are derived too.
+ */
 export type TutorialScenarioDraft = TutorialScenario extends infer Scenario
-  ? Scenario extends { outcome: unknown }
-    ? Omit<Scenario, "outcome">
-    : never
+  ? Scenario extends QassaAtharTutorialScenario
+    ? QassaAtharTutorialDraft
+    : Scenario extends { outcome: unknown }
+      ? Omit<Scenario, "outcome">
+      : never
   : never;
 
 export interface AdminTutorialState {

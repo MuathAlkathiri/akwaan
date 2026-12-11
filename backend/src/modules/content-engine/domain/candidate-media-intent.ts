@@ -66,6 +66,16 @@ export interface CandidateMediaIntent {
    * searched for: this file is fetched and attached.
    */
   pinned?: PinnedMedia;
+  /**
+   * Further phrases to search with, written by the engine from the catalog
+   * (the species' plain English name), never by the model. Tried after the
+   * authored subject.
+   */
+  searchPhrases?: string[];
+  /** The family takes real photographs only (`photographOnly`). */
+  photographOnly?: boolean;
+  /** The template's picture is one part filling the frame (`pictureFraming`). */
+  partFillsFrame?: boolean;
 }
 
 /** A picture chosen by the owner ahead of time, with where it came from. */
@@ -219,6 +229,13 @@ export interface CandidateAudioIntent {
    * so a clip from the first sung word would sing the answer.
    */
   avoidSungTitles?: string[];
+  /**
+   * من أول نغمة: a song the model named for a Scope whose store recordings
+   * are not trusted. The store is not searched at all: its top result for a
+   * classic is a reissue, a concert or another singer, and attaching it
+   * unheard is how wrong songs shipped. YouTube results go to the reviewer.
+   */
+  skipStore?: boolean;
 }
 
 /** One store track, as the من أول نغمة song catalog recorded it. */
@@ -298,6 +315,7 @@ export function audioIntentOf(
       ? { minReleaseYear: intent.minReleaseYear }
       : {}),
     ...(songTrack ? { songTrack } : {}),
+    ...(intent.skipStore === true ? { skipStore: true } : {}),
     ...(Array.isArray(intent.avoidSungTitles) &&
     intent.avoidSungTitles.some(
       (title) => typeof title === 'string' && title.trim(),
@@ -360,5 +378,18 @@ export function mediaIntentOf(
     ...(pinnedMediaOf(intent.pinned)
       ? { pinned: pinnedMediaOf(intent.pinned) }
       : {}),
+    ...(Array.isArray(intent.searchPhrases) &&
+    intent.searchPhrases.some(
+      (phrase) => typeof phrase === 'string' && phrase.trim(),
+    )
+      ? {
+          searchPhrases: intent.searchPhrases
+            .filter((phrase): phrase is string => typeof phrase === 'string')
+            .map((phrase) => phrase.trim())
+            .filter(Boolean),
+        }
+      : {}),
+    ...(intent.photographOnly === true ? { photographOnly: true } : {}),
+    ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
   };
 }

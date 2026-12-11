@@ -8,6 +8,7 @@ import {
 } from './content-exposure.service';
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 import {
   MatchChallengeLaunchRequirements,
   MatchSelectableContentItem,
@@ -222,6 +223,7 @@ export class MatchContentSelector {
       selectedScopeIds: input.selectedScopeIds,
       scopeTurn: input.scopeTurn,
       maxMatchingItems: cap,
+      subjectGuard: input.requirements.subjectGuard,
     });
   }
 
@@ -240,6 +242,7 @@ export class MatchContentSelector {
       selectedScopeIds: string[];
       scopeTurn?: ScopeTurn;
       maxMatchingItems?: MatchChallengeLaunchRequirements['maxMatchingItems'];
+      subjectGuard?: MatchChallengeLaunchRequirements['subjectGuard'];
     },
   ): string[] {
     const random = seededRandom(`${matchId}:${positionKey}`);
@@ -265,31 +268,92 @@ export class MatchContentSelector {
     const cap = rotation?.maxMatchingItems;
     const maxMatching = cap ? Math.max(0, cap.max) : Infinity;
     let matchedCount = 0;
-    while (selected.length < required) {
-      let tookOne = false;
-      for (const scopeId of scopes) {
-        if (selected.length === required) break;
-        const bucket = byScope.get(scopeId);
-        if (!bucket?.length) continue;
-        let item: MatchSelectableContentItem | undefined;
-        while (bucket.length > 0) {
-          const candidate = bucket.shift()!;
-          if (cap && cap.predicate(candidate) && matchedCount >= maxMatching) {
-            continue;
+    // Subject keys of everything drawn, and of the guarded items drawn: a
+    // guarded candidate may share no key with anything drawn, and nothing may
+    // share a key with a guarded item already drawn. Kept across both tiers,
+    // so an animal drawn fresh also blocks its «احتياطي» twin.
+    const guard = rotation?.subjectGuard;
+    const drawnKeys = new Set<string>();
+    const guardedKeys = new Set<string>();
+    const clashes = (candidate: MatchSelectableContentItem): boolean => {
+      if (!guard) return false;
+      const keys = guard.keysOf(candidate);
+      const against = guard.guards(candidate) ? drawnKeys : guardedKeys;
+      return keys.some((key) => against.has(key));
+    };
+    const roundRobin = (
+      buckets: Map<string, MatchSelectableContentItem[]>,
+    ): void => {
+      while (selected.length < required) {
+        let tookOne = false;
+        for (const scopeId of scopes) {
+          if (selected.length === required) break;
+          const bucket = buckets.get(scopeId);
+          if (!bucket?.length) continue;
+          let item: MatchSelectableContentItem | undefined;
+          while (bucket.length > 0) {
+            const candidate = bucket.shift()!;
+            if (
+              cap &&
+              cap.predicate(candidate) &&
+              matchedCount >= maxMatching
+            ) {
+              continue;
+            }
+            if (clashes(candidate)) continue;
+            item = candidate;
+            break;
           }
-          item = candidate;
-          break;
+          if (!item) continue;
+          if (cap && cap.predicate(item)) {
+            matchedCount += 1;
+          }
+          if (guard) {
+            const keys = guard.keysOf(item);
+            for (const key of keys) drawnKeys.add(key);
+            if (guard.guards(item))
+              for (const key of keys) guardedKeys.add(key);
+          }
+          selected.push(item.id);
+          tookOne = true;
         }
-        if (!item) continue;
-        if (cap && cap.predicate(item)) {
-          matchedCount += 1;
-        }
-        selected.push(item.id);
-        tookOne = true;
+        // Guarded rather than assumed: the caller already proved the pool is
+        // big enough, and an empty pass would otherwise spin forever.
+        if (!tookOne) break;
       }
-      // Guarded rather than assumed: the caller already proved the pool is big
-      // enough, and an empty pass would otherwise spin forever.
-      if (!tookOne) break;
+    };
+
+    /**
+     * «احتياطي» last (owner, 2026-12-11). Reserve items are drawn only once the
+     * non-reserve ones cannot fill the challenge, and inside each tier the draw
+     * stays random and spread across Scopes as before.
+     *
+     * A one-question-per-turn mechanic keeps its Scope first instead: the turn's
+     * own Scope gives a reserve item before another Scope gives a fresh one,
+     * because both teams meeting the same Scope is the rule that mechanic is
+     * built on. The reserve item still comes after that Scope's fresh ones.
+     */
+    if (rotation?.scopeTurn) {
+      for (const scopeId of scopes) {
+        const bucket = byScope.get(scopeId) ?? [];
+        byScope.set(scopeId, [
+          ...bucket.filter((item) => !item.isFallback),
+          ...bucket.filter((item) => item.isFallback),
+        ]);
+      }
+      roundRobin(byScope);
+    } else {
+      const tier = (fallback: boolean) =>
+        new Map(
+          [...byScope].map(([scopeId, bucket]) => [
+            scopeId,
+            bucket.filter((item) => Boolean(item.isFallback) === fallback),
+          ]),
+        );
+      const fresh = tier(false);
+      const reserve = tier(true);
+      roundRobin(fresh);
+      roundRobin(reserve);
     }
     if (selected.length !== required) {
       throw new MatchDomainError(
@@ -309,6 +373,7 @@ export class MatchContentSelector {
       answerPayload?: { mode?: string };
       media?: unknown;
       mechanicPayload?: Record<string, unknown>;
+      isFallback?: boolean;
     },
     scopeSlug?: string,
   ): MatchSelectableContentItem {
@@ -355,6 +420,10 @@ export class MatchContentSelector {
       ...(typeof closestSlider?.mode === 'string'
         ? { closestSliderMode: closestSlider.mode }
         : {}),
+      ...(subjectPresentationOf(payload)
+        ? { subjectPresentation: subjectPresentationOf(payload) }
+        : {}),
+      ...(document.isFallback === true ? { isFallback: true } : {}),
     };
   }
 }

@@ -59,7 +59,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك مؤقتًا في 2026-12-11: صور المنتجات اللي يلقاها المحرك ما تطلع بمستوى يرضي (اسم على الغلاف، أو منتج بلا غلافه ما ينعرف). ترجع لما تتوفر طريقة احترافية لإخفاء اسم البراند من صورة الغلاف.",
       "variants": [
         {
           "key": "unwrapped",

@@ -8,6 +8,11 @@ import sys
 # (roadmap §23.11, 2026-10-09): the legacy nine-Scope Puzzles taxonomy is gone.
 
 CANONICAL_WORLDS = {
+    # Animals: six Scopes approved by name (owner, 2026-12-11,
+    # docs/content/scopes/animals/WORLD_PLAN.md). The owner replaced savanna
+    # with the wider «حيوانات البر» (wild) the same day; it is the only one
+    # registered. The others join when their Gate 1 passes.
+    "animals": ["wild"],
     "anime": ["attack-on-titan", "bleach", "naruto", "one-piece", "demon-slayer", "dragon-ball", "jujutsu-kaisen"],
     "cars": ["american-cars", "chinese-cars", "german-cars", "japanese-cars", "korean-cars", "sports-cars"],
     "celebrities": ["arab-acting-stars", "non-arab-acting-stars", "arab-music-stars", "non-arab-music-stars", "arab-sports-stars", "non-arab-sports-stars", "arab-content-creators", "non-arab-content-creators", "arab-media-stars", "non-arab-media-stars"],
@@ -20,7 +25,7 @@ CANONICAL_WORLDS = {
     "football": ["champions-league", "premier-league", "saudi-league", "world-cup", "football-legends", "la-liga", "serie-a", "uefa-super-cup", "saudi-national-team"],
     "general-knowledge": ["history", "human-body-nature", "inventions-discoveries", "science"],
     "movies": ["disney-pixar", "harry-potter", "marvel", "movies-mix"],
-    "music": ["egyptian-music", "gulf-music", "international-music", "iraqi-music", "levantine-music", "maghreb-music", "saudi-music", "sheilat", "zaman-al-tayyibin"],
+    "music": ["egyptian-music", "gulf-music", "international-music", "iraqi-music", "levantine-music", "maghreb-music", "saudi-music", "sheilat", "spacetoon", "zaman-al-tayyibin"],
     # Puzzles: the six forward Scopes (roadmap §23.11, slugs approved 2026-10-09).
     # The earlier nine-Scope set is SUPERSEDED and removed; there is no second
     # Puzzles taxonomy.

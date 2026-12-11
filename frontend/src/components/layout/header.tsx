@@ -159,9 +159,9 @@ function MatchHeaderBar({
           : "border-b border-border/60",
       )}
     >
-      {/* Below sm the scoreboard cannot share a row with the logo and the
+      {/* Below 820px the scoreboard cannot share a row with the logo and the
           control (it overlapped them), so it takes its own row underneath. */}
-      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-sm:pb-2 sm:h-[4.5rem] sm:flex-nowrap sm:px-5 lg:px-8">
+      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-[819px]:py-2 min-[820px]:h-[4.5rem] min-[820px]:flex-nowrap sm:px-5 lg:px-8">
         <Link
           href="/"
           className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
@@ -177,13 +177,13 @@ function MatchHeaderBar({
           />
         </Link>
         {hud ? (
-          <div className="min-w-0 flex-1 max-sm:order-last max-sm:basis-full" data-testid="match-hud-safe-area">
+          <div className="min-w-0 flex-1 max-[819px]:order-last max-[819px]:basis-full" data-testid="match-hud-safe-area">
             {hud}
           </div>
         ) : (
           <div className="flex-1" />
         )}
-        <div className="flex w-20 shrink-0 justify-end max-sm:ms-auto sm:w-28">{end}</div>
+        <div className="flex w-20 shrink-0 justify-end max-[819px]:ms-auto sm:w-28">{end}</div>
       </div>
     </header>
   );
@@ -220,7 +220,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
           }}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "relative whitespace-nowrap px-1 py-2.5 text-body text-[hsl(var(--brand-navy)/.72)] transition-colors duration-200 hover:text-[hsl(var(--brand-navy))] max-md:flex max-md:min-h-11 max-md:items-center after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
+            "relative whitespace-nowrap px-1 py-2.5 text-body text-[hsl(var(--brand-navy)/.72)] transition-colors duration-200 hover:text-[hsl(var(--brand-navy))] max-lg:flex max-lg:min-h-11 max-lg:items-center after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
             isActive &&
               "font-bold text-[hsl(var(--brand-navy))] after:absolute after:-bottom-0.5 after:left-1/2 after:h-px after:w-12 after:-translate-x-1/2 after:scale-x-100 after:bg-[hsl(var(--brand-navy)/.7)] before:absolute before:bottom-[-3px] before:left-1/2 before:z-10 before:size-1.5 before:-translate-x-1/2 before:scale-100 before:rounded-full before:bg-[hsl(var(--brand-gold))] before:opacity-100",
           )}
@@ -259,7 +259,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
           </Link>
         </div>
 
-        <nav className="hidden items-center gap-6 md:flex lg:gap-10">
+        <nav className="hidden items-center gap-6 lg:flex lg:gap-8 xl:gap-10">
           {navItems()}
         </nav>
 
@@ -275,7 +275,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((open) => !open)}
-            className="grid size-11 place-items-center rounded-full text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] md:hidden"
+            className="grid size-11 place-items-center rounded-full text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] lg:hidden"
           >
             {mobileOpen ? (
               <X className="size-5" aria-hidden />
@@ -288,7 +288,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
               variant="ghost"
               size="sm"
               onClick={logout}
-              className="text-muted-foreground hover:text-primary"
+              className="min-h-11 text-muted-foreground hover:text-primary"
             >
               خروج
             </Button>
@@ -305,7 +305,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
         {mobileOpen && (
           <nav
             id="mobile-navigation"
-            className="absolute inset-x-3 top-[calc(100%_-_2px)] grid gap-1 rounded-2xl border border-[hsl(var(--brand-navy)/.08)] bg-white p-3 text-right shadow-[0_18px_42px_-24px_rgba(24,16,54,.32)] md:hidden"
+            className="absolute inset-x-3 top-[calc(100%_-_2px)] grid gap-1 rounded-2xl border border-[hsl(var(--brand-navy)/.08)] bg-white p-3 text-right shadow-[0_18px_42px_-24px_rgba(24,16,54,.32)] lg:hidden"
           >
             {navItems(true)}
             {isAuthenticated && !isAdmin ? (

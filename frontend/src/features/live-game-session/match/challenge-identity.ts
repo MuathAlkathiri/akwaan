@@ -2,6 +2,7 @@ import {
   Bomb,
   CarFront,
   ChefHat,
+  PawPrint,
   Eye,
   Flame,
   Gamepad2,
@@ -42,6 +43,7 @@ export const CHALLENGE_ICONS: Readonly<Record<string, LucideIcon>> = {
   "odd-piece": CarFront,
   ekshifni: ScanFace,
   "la-tahriqha": ChefHat,
+  "qassa-athar": PawPrint,
 };
 
 /** The icon for anything not in the registry. Never shared with a known type. */

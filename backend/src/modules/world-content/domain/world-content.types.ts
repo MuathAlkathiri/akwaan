@@ -9,6 +9,11 @@ import {
   WorldChallengeSlotKey,
   WorldContentStatus,
 } from './world-content.constants';
+import type {
+  QassaAtharCell,
+  QassaAtharClue,
+  QassaAtharColumnKind,
+} from '../../live-game-sessions/domain/qassa-athar-clues';
 
 /**
  * Plain domain views. Policies operate on these rather than on Mongoose
@@ -533,6 +538,10 @@ export interface ContentItemView {
     | EkshifniPayload
     | LaTahriqhaPayload;
   isReusableAcrossSessions: boolean;
+  /** «احتياطي»: drawn only after the non-reserve unseen pool runs short. */
+  isFallback?: boolean;
+  /** When the item was stored, so the Admin can find older trial batches. */
+  createdAt?: string;
   status: ContentItemStatus;
   metadata?: {
     source?: string;
@@ -926,6 +935,44 @@ export interface StoredOddPieceV2TutorialScenario {
 
 export type StoredOddPieceTutorialScenario = StoredOddPieceV2TutorialScenario;
 
+/**
+ * «خمّن المخفي»: the editor picks the hidden animal and the guesses; every other
+ * field is derived on the server from the live animal list, in the exact
+ * shapes the game's own table projects (`rowsJson`, `cluesJson`,
+ * `columnsJson`), so the explainer and the match draw from one screen.
+ */
+export interface StoredQassaAtharTutorialScenario {
+  kind: 'qassa-athar';
+  version: 1;
+  hiddenAnimalId: string;
+  guesses: Array<{ team: 'team-a' | 'team-b'; animalId: string }>;
+  caption?: string;
+  columns: Array<{
+    key: string;
+    labelAr: string;
+    kind: QassaAtharColumnKind;
+  }>;
+  hiddenAnimalNameAr: string;
+  rows: Array<{
+    kind: 'guess';
+    guessNumber: number;
+    team: 'team-a' | 'team-b';
+    animalId: string;
+    nameAr: string;
+    correct: boolean;
+    cells: QassaAtharCell[];
+  }>;
+  /** Everything the table had established before the winning guess. */
+  clues: QassaAtharClue[];
+  outcome: {
+    winnerTeam: 'team-a' | 'team-b';
+    guessNumber: number;
+    points: number;
+    matchPointDelta: number;
+    reason: 'qassa-athar.found';
+  };
+}
+
 export type StoredTutorialScenario =
   | StoredRyoTutorialScenario
   | StoredClosestTutorialScenario
@@ -938,7 +985,8 @@ export type StoredTutorialScenario =
   | StoredLaqathaTutorialScenario
   | StoredFirstNoteTutorialScenario
   | StoredLaTahriqhaTutorialScenario
-  | StoredOddPieceTutorialScenario;
+  | StoredOddPieceTutorialScenario
+  | StoredQassaAtharTutorialScenario;
 
 /** Uniform issue shape for every validation and readiness surface. */
 export interface WorldContentIssue {

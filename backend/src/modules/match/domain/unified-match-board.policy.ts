@@ -139,15 +139,25 @@ export class UnifiedMatchBoardPolicy {
    * launched, so it must not hold the Match open; it simply does not count. A
    * retired position that started (in progress or completed) is judged like any
    * other, and nothing is recorded or scored for one that did not.
+   *
+   * The second exception is the same idea: an open position whose every
+   * question this account has already been shown («خلّصتوها ✓», owner
+   * 2026-12-11). It can never be played without a repeat, so it does not hold
+   * the Match open either. The caller works that out from the content; the
+   * board itself knows nothing about questions.
    */
-  isComplete(positions: readonly UnifiedMatchBoardPosition[]): boolean {
+  isComplete(
+    positions: readonly UnifiedMatchBoardPosition[],
+    spentPositionKeys: ReadonlySet<string> = new Set(),
+  ): boolean {
     return (
       positions.length === MATCH_UNIFIED_BOARD_POSITION_COUNT &&
       positions.every(
         (position) =>
           position.status === MatchSlotStatus.COMPLETED ||
           (position.status === MatchSlotStatus.AVAILABLE &&
-            isRetiredMechanic(position.challengeTypeSlug)),
+            (isRetiredMechanic(position.challengeTypeSlug) ||
+              spentPositionKeys.has(position.positionKey))),
       )
     );
   }

@@ -94,6 +94,11 @@ export const CHALLENGE_CARD_CAPTIONS: Record<
     answer: "أول من يضغط يلمسها",
     win: "لقيتوها؟ النقطة لكم",
   },
+  "qassa-athar": {
+    play: "حيوان مخفي، وكل تخمين دليل",
+    answer: "اختاروا حيوان من جوالكم",
+    win: "عرفتوه بدري؟ نقاط أكثر",
+  },
 };
 
 export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
@@ -144,6 +149,11 @@ export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
     play: "أدلة عن فيلم تطلع على الشاشة",
     answer: "اللي يضغط «جاوب» أول يجاوب",
     win: "صح؟ النقطة لكم. غلط؟ الفرصة تروح لهم",
+  },
+  "qassa-athar": {
+    play: "فيه حيوان مخفي، وكل تخمين يكشف دليل للفريقين",
+    answer: "صاحب القرار يختار حيوان من جواله، والدور بالتناوب",
+    win: "اللي يعرفه بدري ياخذ نقاط أكثر، وثلاث جولات تحدد الفايز",
   },
   "first-note": {
     play: "كم ثانية تكفيكم من الأغنية عشان تعرفونها؟",

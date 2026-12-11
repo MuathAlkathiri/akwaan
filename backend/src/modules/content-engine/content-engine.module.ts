@@ -96,6 +96,8 @@ import { CandidateMediaReviewService } from './application/candidate-media-revie
 import { MediaDiscoveryService } from './application/media-discovery.service';
 import { MediaLibraryService } from './application/media-library.service';
 import { ContentEngineMediaLibraryController } from './presentation/content-engine-media-library.controller';
+import { YoutubeProbeController } from './presentation/youtube-probe.controller';
+import { YoutubeProbeService } from './application/youtube-probe.service';
 import {
   EngineMediaLibraryDocument,
   EngineMediaLibrarySchema,
@@ -120,6 +122,7 @@ import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discov
 import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
 import { AudioTrimmerService } from './infrastructure/audio-trimmer.service';
+import { YoutubeSongSearchProvider } from './infrastructure/youtube-song-search.provider';
 import { FirstNoteSongCatalogService } from './application/first-note-song-catalog.service';
 import { SongLengthQuestionService } from './application/song-length-question.service';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
@@ -213,6 +216,7 @@ import {
     ContentEngineJobsController,
     ContentEngineInventoryController,
     ContentEngineMediaLibraryController,
+    YoutubeProbeController,
     ContentEngineAnswerAliasController,
   ],
   providers: [
@@ -322,6 +326,7 @@ import {
     SourcedNumberQuestionService,
     LaTahriqhaDishService,
     BombPictureService,
+    YoutubeProbeService,
     DifferenceSceneStore,
     DifferenceSceneService,
     CandidateMediaReviewService,
@@ -342,7 +347,8 @@ import {
       useFactory: (
         config: ConfigService,
       ): ImageSegmentationProvider | undefined => {
-        if (!resolveEngineMediaFlags(config).imageSegmentation) return undefined;
+        if (!resolveEngineMediaFlags(config).imageSegmentation)
+          return undefined;
         if (
           !config.get<string>('ENGINE_SEGMENTATION_API_URL')?.trim() ||
           !config.get<string>('ENGINE_SEGMENTATION_API_KEY')?.trim()
@@ -452,6 +458,22 @@ import {
     {
       provide: AudioTrimmerService,
       useFactory: (): AudioTrimmerService => new AudioTrimmerService(),
+    },
+    {
+      // A song the store has no usable recording of is looked up on YouTube
+      // and its results offered to the reviewer. Search only: the clip is
+      // fetched by the owner's tool. ENGINE_MEDIA_YOUTUBE_ENABLED=false
+      // turns the search off.
+      provide: YoutubeSongSearchProvider,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): YoutubeSongSearchProvider | null => {
+        const toggle = config
+          .get<string>('ENGINE_MEDIA_YOUTUBE_ENABLED')
+          ?.trim()
+          .toLowerCase();
+        if (toggle && ['false', '0', 'no', 'off'].includes(toggle)) return null;
+        return new YoutubeSongSearchProvider();
+      },
     },
     {
       // من أول نغمة songs come from the store's catalogue of each Scope's

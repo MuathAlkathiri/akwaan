@@ -40,7 +40,18 @@ import {
   validateHotspotTolerance,
   validateNormalizedPolygon,
 } from './odd-piece-hotspot.geometry';
-import { OddPieceHotspotImage } from './world-content.types';
+import {
+  OddPieceHotspotImage,
+  StoredQassaAtharTutorialScenario,
+} from './world-content.types';
+import {
+  QASSA_ATHAR_MAX_GUESSES,
+  computeQassaAtharFeedback,
+  findQassaAtharAnimal,
+  qassaAtharPointsForGuess,
+  summarizeQassaAtharClues,
+} from '../../live-game-sessions/domain/qassa-athar-clues';
+import { QASSA_ATHAR_DATASET } from '../../live-game-sessions/domain/qassa-athar-dataset';
 
 /**
  * The educational scenario a mechanic demonstrates, and the rules that decide
@@ -320,6 +331,23 @@ export interface OddPieceV2TutorialScenarioInput {
 
 export type OddPieceTutorialScenarioInput = OddPieceV2TutorialScenarioInput;
 
+export interface QassaAtharTutorialGuessInput {
+  team: 'team-a' | 'team-b';
+  animalId: string;
+}
+
+/**
+ * «خمّن المخفي»: only the hidden animal and the guesses are authored. Rows,
+ * clues, columns and the score are derived from the live animal list.
+ */
+export interface QassaAtharTutorialScenarioInput {
+  kind: 'qassa-athar';
+  version: 1;
+  hiddenAnimalId: string;
+  guesses: QassaAtharTutorialGuessInput[];
+  caption?: string;
+}
+
 /** Legacy callers still use the old name for an untagged RYO draft. */
 export type TutorialScenarioInput =
   | RyoTutorialScenarioInput
@@ -333,7 +361,8 @@ export type TutorialScenarioInput =
   | LaqathaTutorialScenarioInput
   | FirstNoteTutorialScenarioInput
   | LaTahriqhaTutorialScenarioInput
-  | OddPieceTutorialScenarioInput;
+  | OddPieceTutorialScenarioInput
+  | QassaAtharTutorialScenarioInput;
 
 /** The derived half — computed here, never accepted from a client. */
 export interface TutorialOutcome {
@@ -1824,6 +1853,133 @@ export function validateTop5TutorialScenario(
   return issues;
 }
 
+/** Fewer guesses leave the table with nothing to read before the find. */
+export const QASSA_ATHAR_TUTORIAL_MIN_GUESSES = 3;
+
+export type QassaAtharTutorialDerived = Pick<
+  StoredQassaAtharTutorialScenario,
+  'columns' | 'hiddenAnimalNameAr' | 'rows' | 'clues' | 'outcome'
+>;
+
+/**
+ * Everything a «خمّن المخفي» explainer shows besides the authored choices.
+ *
+ * The rows come from the same `computeQassaAtharFeedback` the match scores
+ * with, and the clues from the same summary, over the rows before the winning
+ * guess — what the room had to go on when it found the animal. Assumes a
+ * scenario `validateQassaAtharTutorialScenario` has passed.
+ */
+export function deriveQassaAtharTutorial(
+  input: QassaAtharTutorialScenarioInput,
+): QassaAtharTutorialDerived {
+  const dataset = QASSA_ATHAR_DATASET;
+  const hiddenId = input.hiddenAnimalId.trim();
+  const hidden = findQassaAtharAnimal(dataset, hiddenId);
+  if (!hidden) throw new Error('خمّن المخفي tutorial names an unknown animal');
+  const rows = input.guesses.map((guess, index) => {
+    const animalId = guess.animalId.trim();
+    const animal = findQassaAtharAnimal(dataset, animalId);
+    if (!animal) throw new Error('خمّن المخفي tutorial names an unknown animal');
+    return {
+      kind: 'guess' as const,
+      guessNumber: index + 1,
+      team: guess.team,
+      animalId,
+      nameAr: animal.nameAr,
+      correct: animalId === hiddenId,
+      cells: computeQassaAtharFeedback(dataset, animalId, hiddenId),
+    };
+  });
+  const winning = rows[rows.length - 1];
+  if (!winning?.correct) {
+    throw new Error('خمّن المخفي tutorial path must end with the animal found');
+  }
+  const points = qassaAtharPointsForGuess(winning.guessNumber);
+  return {
+    columns: dataset.columns.map((column) => ({
+      key: column.key,
+      labelAr: column.labelAr,
+      kind: column.kind,
+    })),
+    hiddenAnimalNameAr: hidden.nameAr,
+    rows,
+    clues: summarizeQassaAtharClues(dataset, rows.slice(0, -1)),
+    outcome: {
+      winnerTeam: winning.team,
+      guessNumber: winning.guessNumber,
+      points,
+      matchPointDelta: points,
+      reason: 'qassa-athar.found',
+    },
+  };
+}
+
+export function validateQassaAtharTutorialScenario(
+  input: QassaAtharTutorialScenarioInput,
+): WorldContentIssue[] {
+  const issues: WorldContentIssue[] = [];
+  const add = (code: string, message: string) => issues.push({ code, message });
+  const dataset = QASSA_ATHAR_DATASET;
+  const known = (id: unknown) =>
+    typeof id === 'string' &&
+    findQassaAtharAnimal(dataset, id.trim()) !== undefined;
+  if (input.version !== 1)
+    add('TUTORIAL_VERSION_UNSUPPORTED', 'نسخة شرح خمّن المخفي غير مدعومة.');
+  const hiddenId =
+    typeof input.hiddenAnimalId === 'string' ? input.hiddenAnimalId.trim() : '';
+  if (!known(hiddenId))
+    add(
+      'TUTORIAL_QASSA_ATHAR_HIDDEN_ANIMAL_UNKNOWN',
+      'الحيوان المخفي غير موجود في قائمة الحيوانات.',
+    );
+  const guesses = Array.isArray(input.guesses) ? input.guesses : [];
+  if (
+    guesses.length < QASSA_ATHAR_TUTORIAL_MIN_GUESSES ||
+    guesses.length > QASSA_ATHAR_MAX_GUESSES
+  )
+    add(
+      'TUTORIAL_QASSA_ATHAR_GUESS_COUNT',
+      `شرح خمّن المخفي يحتاج من ${QASSA_ATHAR_TUTORIAL_MIN_GUESSES} إلى ${QASSA_ATHAR_MAX_GUESSES} تخمينات.`,
+    );
+  guesses.forEach((guess, index) => {
+    if (!known(guess?.animalId))
+      add(
+        'TUTORIAL_QASSA_ATHAR_GUESS_ANIMAL_UNKNOWN',
+        `التخمين ${index + 1} ليس حيوانًا من القائمة.`,
+      );
+  });
+  if (
+    guesses.some(
+      (guess, index) => guess?.team !== (index % 2 === 0 ? 'team-a' : 'team-b'),
+    )
+  )
+    add(
+      'TUTORIAL_QASSA_ATHAR_TEAM_ORDER',
+      'التخمينات تتناوب بين الفريقين، ويبدأ الفريق الأول.',
+    );
+  const ids = guesses.map((guess) =>
+    typeof guess?.animalId === 'string' ? guess.animalId.trim() : '',
+  );
+  if (new Set(ids).size !== ids.length)
+    add(
+      'TUTORIAL_QASSA_ATHAR_GUESS_DUPLICATED',
+      'لا يُخمَّن الحيوان نفسه مرتين.',
+    );
+  if (ids.length && hiddenId) {
+    if (ids[ids.length - 1] !== hiddenId)
+      add(
+        'TUTORIAL_QASSA_ATHAR_LAST_GUESS_NOT_HIDDEN',
+        'التخمين الأخير يجب أن يكون الحيوان المخفي حتى ينتهي المثال بإيجاده.',
+      );
+    if (ids.slice(0, -1).includes(hiddenId))
+      add(
+        'TUTORIAL_QASSA_ATHAR_HIDDEN_GUESSED_EARLY',
+        'الحيوان المخفي لا يُخمَّن إلا في التخمين الأخير.',
+      );
+  }
+  return issues;
+}
+
 export function tutorialKind(
   input: TutorialScenarioInput,
 ):
@@ -1838,7 +1994,8 @@ export function tutorialKind(
   | 'first-note'
   | 'la-tahriqha'
   | 'odd-piece'
-  | 'ekshifni' {
+  | 'ekshifni'
+  | 'qassa-athar' {
   if (input.kind === 'closest') return 'closest';
   if (input.kind === 'bomb') return 'bomb';
   if (input.kind === 'one-clue') return 'one-clue';
@@ -1850,6 +2007,7 @@ export function tutorialKind(
   if (input.kind === 'la-tahriqha') return 'la-tahriqha';
   if (input.kind === 'odd-piece') return 'odd-piece';
   if (input.kind === 'ekshifni') return 'ekshifni';
+  if (input.kind === 'qassa-athar') return 'qassa-athar';
   return 'ryo';
 }
 
@@ -1914,6 +2072,11 @@ export function validateMechanicTutorialScenario(
   if (kind === 'ekshifni') {
     return validateEkshifniTutorialScenario(
       input as EkshifniTutorialScenarioInput,
+    );
+  }
+  if (kind === 'qassa-athar') {
+    return validateQassaAtharTutorialScenario(
+      input as QassaAtharTutorialScenarioInput,
     );
   }
   return validateTutorialScenario(input as RyoTutorialScenarioInput);

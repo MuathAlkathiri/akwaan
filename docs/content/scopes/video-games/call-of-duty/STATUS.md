@@ -61,3 +61,7 @@
 - **الكود:** #239 و#240 و#244 و#251 (موجودة في staging) تنتقل إلى الإنتاج مع إصدار staging القادم.
 - **الإعدادات في الإنتاج:** `ENGINE_EVIDENCE_RETRIEVAL_ENABLED=true` و`ENGINE_EVIDENCE_RETRIEVAL_PROVIDER=brave`، مع مفتاح Brave.
 - **دفعات الإنتاج (Claude API):** القنبلة دفعتان × 20. مين أقرب لا شيء قبل تسجيل الـdataset. المرحلة لا شيء.
+
+## 2026-12-11 — فتح المرحلة لثلاث عوائل صور (قرار معاذ)
+
+`place-and-map` و`weapon-from-image` و`visual-recognition` صارت متاحة للمرحلة (أُزيل `marhala` من `pausedFor`، وأُضيفت `mechanicAngles` للمرحلة والقنبلة). الثلاث أنتجت دفعات معتمدة في القنبلة بنفس مسار الصور. ⚠️ يخالف مبدأ D-114 (عائلة واحدة وتحدٍّ واحد) عن قصد، وخطر التكرار مع أسئلة القنبلة قائم (الـdedup لا يقارن بتاريخ السكوب). لم تُفتح: killstreak-recognition وwarzone-buy-station وzombies-lab (قص الأيقونات لم يُبنَ)، وrecognize-sound (بلا مصدر صوت). لم تُجرَّب دفعة مرحلة بعد؛ تُجرَّب على staging بتقدير تكلفة قبلها.

@@ -22,6 +22,7 @@ import { FIRST_NOTE_MODE_KEY } from '../modules/live-game-sessions/domain/first-
 import { EKSHIFNI_MODE_KEY } from '../modules/live-game-sessions/domain/ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_MODE_KEY } from '../modules/live-game-sessions/domain/la-tahriqha-gameplay.plugin';
 import { MOVING_XO_MODE_KEY } from '../modules/live-game-sessions/domain/moving-xo-board';
+import { QASSA_ATHAR_MODE_KEY } from '../modules/live-game-sessions/domain/qassa-athar-gameplay.plugin';
 
 /**
  * Deciding which ChallengeType is a canonical mechanic wearing the wrong slug.
@@ -110,6 +111,7 @@ describe('canonical mechanic slug migration', () => {
       EKSHIFNI_MODE_KEY,
       LA_TAHRIQHA_MODE_KEY,
       MOVING_XO_MODE_KEY,
+      QASSA_ATHAR_MODE_KEY,
     ];
     for (const entry of CANONICAL_MECHANICS) {
       expect(launcherKeys).toContain(entry.slug);

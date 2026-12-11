@@ -323,10 +323,19 @@ describe('MediaVisualCheckService', () => {
       mustNotShow: [],
       subject: { name: 'Mars', nameAr: 'مارس', description: 'صورة شوكولاتة مارس' },
     };
+    /** A clean reply to the plain-subject schema. */
+    const plain = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'unstated',
+      shownFraming: 'whole',
+    };
 
     it('asks whether the picture shows it, and names what it is', async () => {
       const { service, provider } = build({
-        reply: { readableText: '', leaks: false, depictsSubject: true, reason: 'a chocolate bar' },
+        reply: { ...plain, reason: 'a chocolate bar' },
       });
       await expect(service.check(mars)).resolves.toEqual({ status: 'clear' });
       const [call] = provider.generateText.mock.calls[0] as unknown as [
@@ -340,7 +349,7 @@ describe('MediaVisualCheckService', () => {
 
     it('is off-subject when the picture shows something else of that name', async () => {
       const { service } = build({
-        reply: { readableText: '', leaks: false, depictsSubject: false, reason: 'the planet Mars' },
+        reply: { ...plain, depictsSubject: false, reason: 'the planet Mars' },
       });
       await expect(service.check(mars)).resolves.toEqual({
         status: 'off-subject',
@@ -370,6 +379,268 @@ describe('MediaVisualCheckService', () => {
       ];
       expect(call.prompt).not.toContain('depictsSubject');
       expect(call.responseSchema.required).not.toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('overlaidText');
+    });
+
+    it('asks for stamped-on text and both framings', async () => {
+      const { service, provider } = build({ reply: plain });
+      await service.check(mars);
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.responseSchema.required).toEqual(
+        expect.arrayContaining([
+          'overlaidText',
+          'claimedFraming',
+          'shownFraming',
+        ]),
+      );
+      expect(call.prompt).toContain('dreamstime');
+      expect(call.prompt).toContain('photographer credit');
+    });
+
+    const hyena = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الضبع المرقط', 'الضبع', 'Hyena'],
+      mustNotShow: [],
+      subject: {
+        name: 'Spotted hyena',
+        nameAr: 'الضبع المرقط',
+        description: 'صورة لحيوان مرقط يتحرك في السافانا، جسمه كله واضح',
+      },
+    };
+
+    it('is off-subject when a watermark or credit strip is stamped on, even naming no answer', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          readableText: 'gettyimages Credit: Tosca Korver / 500px 2222496546',
+          overlaidText: true,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'agency strip',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('stamped on the photograph');
+      expect(verdict.evidence).toContain('gettyimages');
+    });
+
+    it('is off-subject when the description claims the whole body and the picture is a portrait', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'head and shoulders',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('whole Spotted hyena is in frame');
+    });
+
+    it('is off-subject when the description claims a close-up and the picture is the whole animal', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'part',
+          shownFraming: 'whole',
+          reason: 'whole giraffe',
+        },
+      });
+      await expect(service.check(hyena)).resolves.toMatchObject({
+        status: 'off-subject',
+      });
+    });
+
+    it('is clear when the framing matches, or the description states none', async () => {
+      for (const [claimedFraming, shownFraming] of [
+        ['whole', 'whole'],
+        ['part', 'part'],
+        ['unstated', 'part'],
+        ['unstated', 'whole'],
+      ]) {
+        const { service } = build({
+          reply: { ...plain, claimedFraming, shownFraming, reason: 'ok' },
+        });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'clear',
+        });
+      }
+    });
+
+    it('is unchecked, never clear, when the overlay or framing answers are missing or unknown', async () => {
+      for (const reply of [
+        { readableText: '', leaks: false, depictsSubject: true, reason: 'x' },
+        { ...plain, shownFraming: 'half' },
+        { ...plain, claimedFraming: undefined },
+      ]) {
+        const { service } = build({ reply });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
+    });
+  });
+
+  /**
+   * Animals/wild round 2: a giraffe that was very likely generated passed as
+   * clear, and a zebra head portrait passed as "neck stripes filling the
+   * frame". Both questions are asked only when the catalog opts in.
+   */
+  describe('a family that takes real photographs, and a part that must fill the frame', () => {
+    const plain = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'part',
+      shownFraming: 'detail',
+    };
+    const zebra = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الحمار الوحشي', 'Zebra'],
+      mustNotShow: [],
+      subject: {
+        name: 'Plains zebra stripes close-up',
+        nameAr: 'خطوط الحمار الوحشي',
+        description: 'خطوط رقبة الحمار الوحشي تملأ الإطار',
+        photographOnly: true,
+        partFillsFrame: true,
+      },
+    };
+    const call = (provider: { generateText: jest.Mock }) =>
+      (
+        provider.generateText.mock.calls[0] as unknown as [
+          {
+            prompt: string;
+            responseSchema: {
+              required: string[];
+              properties: Record<string, { enum?: string[] }>;
+            };
+          },
+        ]
+      )[0];
+
+    it('asks for the medium and the finer framing only when the catalog says so', async () => {
+      const asked = build({
+        reply: { ...plain, medium: 'photograph', reason: 'ok' },
+      });
+      await asked.service.check(zebra);
+      const strict = call(asked.provider);
+      expect(strict.responseSchema.required).toContain('medium');
+      expect(strict.responseSchema.properties.shownFraming.enum).toEqual([
+        'whole',
+        'head',
+        'detail',
+      ]);
+      expect(strict.prompt).toContain('"ai-generated"');
+
+      const before = build({
+        reply: { ...plain, shownFraming: 'part', reason: 'ok' },
+      });
+      await before.service.check({
+        ...zebra,
+        subject: { name: 'Mars', nameAr: 'مارس' },
+      });
+      const old = call(before.provider);
+      expect(old.responseSchema.required).not.toContain('medium');
+      expect(old.responseSchema.properties.shownFraming.enum).toEqual([
+        'whole',
+        'part',
+      ]);
+      expect(old.prompt).not.toContain('"ai-generated"');
+    });
+
+    it('is clear for a real photograph of one detail', async () => {
+      const { service } = build({
+        reply: { ...plain, medium: 'photograph', reason: 'stripes fill it' },
+      });
+      await expect(service.check(zebra)).resolves.toEqual({ status: 'clear' });
+    });
+
+    it.each(['ai-generated', 'illustration', 'render'])(
+      'is off-subject for a picture that is %s',
+      async (medium) => {
+        const { service } = build({
+          reply: { ...plain, medium, reason: 'hooves do not match' },
+        });
+        const verdict = await service.check(zebra);
+        expect(verdict.status).toBe('off-subject');
+        expect(verdict.evidence).toContain(`not a real photograph (${medium})`);
+      },
+    );
+
+    it('is off-subject for a head portrait where one part must fill the frame', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'head',
+          reason: 'zebra head with ears and muzzle',
+        },
+      });
+      const verdict = await service.check(zebra);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('whole head or face');
+    });
+
+    it('is off-subject for the whole animal there too', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'whole',
+          reason: 'x',
+        },
+      });
+      await expect(service.check(zebra)).resolves.toMatchObject({
+        status: 'off-subject',
+      });
+    });
+
+    it('lets a head portrait stand where the template does not ask for a detail', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'head',
+          reason: 'x',
+        },
+      });
+      await expect(
+        service.check({
+          ...zebra,
+          subject: { ...zebra.subject, partFillsFrame: false },
+        }),
+      ).resolves.toEqual({ status: 'unchecked' });
+      const face = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'part',
+          reason: 'x',
+        },
+      });
+      await expect(
+        face.service.check({
+          ...zebra,
+          subject: { ...zebra.subject, partFillsFrame: false },
+        }),
+      ).resolves.toEqual({ status: 'clear' });
+    });
+
+    it('is unchecked, never clear, when the medium is missing or unknown', async () => {
+      for (const medium of [undefined, 'photo']) {
+        const { service } = build({ reply: { ...plain, medium, reason: 'x' } });
+        await expect(service.check(zebra)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
     });
   });
 

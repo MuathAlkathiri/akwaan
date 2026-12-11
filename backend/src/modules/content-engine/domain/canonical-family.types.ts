@@ -6,6 +6,9 @@
  * Canonical Family Library V1).
  */
 
+import type { FamilyAnswerEntry } from './catalog-answers';
+import type { FamilyBankEntry } from './family-bank';
+
 export const MECHANIC_FIT_RATINGS = [
   'EXCELLENT',
   'GOOD',
@@ -35,6 +38,38 @@ export interface CanonicalFamily {
   imageAcquisition?: FamilyImageAcquisition;
   /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
   imagePartCount?: number;
+  /**
+   * How this picture family shows its subject (`close-up`, `full-photo`), for
+   * a Scope whose owner ruled that two presentations of one subject are two
+   * questions (animals/wild, owner 2026-12-11).
+   *
+   * The engine stamps it on every match-mode item it writes for the family
+   * (`mechanicPayload.subjectPresentation`). Two items of the same Scope that
+   * carry different presentations are not a repeat of each other, and a bomb
+   * never plays two items with the same answer when either carries one.
+   * Absent everywhere else, so no other Scope changes.
+   */
+  subjectPresentation?: string;
+  /**
+   * A picture family's answers with every accepted name, as the catalog
+   * lists them (`catalog-answers.ts`). Given, the engine writes the
+   * catalog's names over the model's and sets the difficulty from the
+   * catalog's very-easy list. Absent everywhere else.
+   */
+  answers?: FamilyAnswerEntry[];
+  /**
+   * The family's fixed items (`family-bank.ts`). Given, the engine draws one
+   * entry per slot and writes the question, options or number it fixes.
+   * Absent everywhere else.
+   */
+  bank?: FamilyBankEntry[];
+  /**
+   * The family's pictures must be real photographs: the vision check asks
+   * whether a found picture is one, and refuses an AI-generated picture, an
+   * illustration or a render (animals/wild round 2: a generated giraffe
+   * passed). Absent, nobody is asked, as before.
+   */
+  photographOnly?: boolean;
   /** Default Closest interaction; a template can override it. */
   closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */
@@ -122,6 +157,14 @@ export interface FamilyVariant {
    * country Music Scope).
    */
   share?: number;
+  /**
+   * `detail`: this template's picture is one part of the subject filling the
+   * frame (a coat pattern, a horn), so a picture showing the whole head or
+   * face is refused even when it is "part" of the subject (animals/wild
+   * round 2: a zebra head portrait passed as "neck stripes"). Absent, the
+   * framing is checked only against what the alt text claims, as before.
+   */
+  pictureFraming?: 'detail';
   /** A blocked template need not pause the other templates of its family. */
   status?: FamilyGenerationStatus;
   pausedReason?: string;

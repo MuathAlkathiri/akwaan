@@ -91,6 +91,12 @@ vi.mock(
     MovingXoPhonePanel: () => <div data-testid="renderer-moving-xo-phone" />,
   }),
 );
+vi.mock(
+  "@/features/live-game-session/components/qassa-athar-gameplay-panel",
+  () => ({
+    QassaAtharGameplayPanel: () => <div data-testid="renderer-qassa-athar" />,
+  }),
+);
 vi.mock("@/features/live-game-session/components/moving-xo-screen", () => ({
   MovingXoScreen: () => <div data-testid="renderer-moving-xo-screen" />,
 }));
@@ -305,6 +311,23 @@ describe("a running challenge is routed by its runtime mode key", () => {
         runtimeModeKey: "moving-xo",
       });
       expect(screen.getByTestId("renderer-moving-xo-screen")).toBeTruthy();
+      view.unmount();
+    }
+  });
+
+  it("gives every actor the same خمّن المخفي panel, because the server splits the view", () => {
+    const state = match({ stage: "challenge", currentChallenge: running });
+    for (const actor of [
+      "participant",
+      "controller",
+      "shared-screen",
+    ] as const) {
+      const view = renderRouter(state, {
+        actor,
+        runtimeModeKey: "qassa-athar",
+      });
+      expect(screen.getByTestId("renderer-qassa-athar")).toBeTruthy();
+      expect(screen.queryByTestId("runtime-renderer-missing")).toBeNull();
       view.unmount();
     }
   });

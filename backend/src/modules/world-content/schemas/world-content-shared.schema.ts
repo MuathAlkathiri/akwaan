@@ -87,14 +87,28 @@ const ComboTutorialStageDefinition = new MongooseSchema(
   { _id: false },
 );
 
-const LaqathaTutorialClueDefinition = new MongooseSchema(
+const QassaAtharTutorialGuessDefinition = new MongooseSchema(
   {
-    order: { type: Number, enum: [1, 2, 3, 4, 5], required: true },
-    value: { type: Number, enum: [5, 4, 3, 2, 1], required: true },
-    text: { type: String, required: true, trim: true },
+    team: { type: String, enum: ['team-a', 'team-b'], required: true },
+    animalId: { type: String, required: true, trim: true },
   },
   { _id: false },
 );
+
+/**
+ * The Laqatha / One Clue clue ladder: order 1–5, value 5–1, non-empty text.
+ * Checked by hand because the same `clues` path also holds «خمّن المخفي»'s
+ * derived clue summary, which is a different shape.
+ */
+function isLaqathaTutorialClue(value: unknown): boolean {
+  const clue = value as { order?: unknown; value?: unknown; text?: unknown };
+  return (
+    [1, 2, 3, 4, 5].includes(clue?.order as number) &&
+    [5, 4, 3, 2, 1].includes(clue?.value as number) &&
+    typeof clue?.text === 'string' &&
+    clue.text.trim().length > 0
+  );
+}
 
 const FirstNoteTutorialBidDefinition = new MongooseSchema(
   {
@@ -296,6 +310,7 @@ const TutorialOutcomeDefinition = new MongooseSchema(
     imagePoints: { type: MongooseSchema.Types.Mixed, default: undefined },
     dishCount: { type: Number, default: undefined },
     dishResults: { type: MongooseSchema.Types.Mixed, default: undefined },
+    guessNumber: { type: Number },
   },
   { _id: false },
 );
@@ -317,11 +332,19 @@ export const TutorialScenarioDefinition = new MongooseSchema(
         'odd-piece',
         'ekshifni',
         'la-tahriqha',
+        'qassa-athar',
       ],
       default: undefined,
     },
     version: { type: Number, enum: [1, 2], default: undefined },
-    prompt: { type: String, required: true, trim: true },
+    // «خمّن المخفي» teaches with animals and verdict cells, not a question.
+    prompt: {
+      type: String,
+      required(this: { kind?: string }) {
+        return this.kind !== 'qassa-athar';
+      },
+      trim: true,
+    },
     options: { type: [TutorialOptionDefinition], default: [] },
     correctOptionId: { type: String, trim: true },
     answeringSelectionOptionId: { type: String, trim: true },
@@ -351,7 +374,20 @@ export const TutorialScenarioDefinition = new MongooseSchema(
     entries: { type: [Top5TutorialEntryDefinition], default: undefined },
     decisions: { type: [Top5TutorialDecisionDefinition], default: undefined },
     stages: { type: [ComboTutorialStageDefinition], default: undefined },
-    clues: { type: [LaqathaTutorialClueDefinition], default: undefined },
+    // Laqatha and One Clue store their authored clue ladder here; «خمّن المخفي»
+    // stores its derived clue summary, a different shape. The domain
+    // validators own both, so the path holds either.
+    clues: {
+      type: [MongooseSchema.Types.Mixed],
+      default: undefined,
+      validate: {
+        validator(this: { kind?: string }, clues: unknown[] | undefined) {
+          if (this.kind === 'qassa-athar' || !clues) return true;
+          return clues.every(isLaqathaTutorialClue);
+        },
+        message: 'Tutorial clues must be ordered 1–5 with values 5–1 and text',
+      },
+    },
     acceptedAnswers: { type: [String], default: undefined },
     firstSubmittedAnswer: { type: String, trim: true, default: undefined },
     secondSubmittedAnswer: { type: String, trim: true, default: undefined },
@@ -418,6 +454,11 @@ export const TutorialScenarioDefinition = new MongooseSchema(
     dishWindowSeconds: { type: Number, default: undefined },
     dishes: { type: MongooseSchema.Types.Mixed, default: undefined },
     captainRotation: { type: MongooseSchema.Types.Mixed, default: undefined },
+    hiddenAnimalId: { type: String, trim: true, default: undefined },
+    guesses: { type: [QassaAtharTutorialGuessDefinition], default: undefined },
+    columns: { type: [MongooseSchema.Types.Mixed], default: undefined },
+    hiddenAnimalNameAr: { type: String, trim: true, default: undefined },
+    rows: { type: [MongooseSchema.Types.Mixed], default: undefined },
     ...MarhalaTutorialScenarioFields,
     startingTeam: {
       type: String,

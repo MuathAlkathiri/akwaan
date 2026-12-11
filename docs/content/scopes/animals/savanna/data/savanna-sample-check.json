@@ -1,0 +1,493 @@
+{
+ "checkedOn": "2026-12-11",
+ "method": "Raw page text fetched with curl (plain HTTP, no browser) and searched with a script; pages kept only in a scratch folder. Britannica, Britannica Kids and Smithsonian Magazine returned HTTP 403 (bot block) and Taronga an empty redirect; no workaround was attempted.",
+ "tally": {
+  "speed": {
+   "confirmed": 9
+  },
+  "gestation": {
+   "confirmed": 17,
+   "differs": 2
+  },
+  "weight": {
+   "differs": 1,
+   "confirmed": 1
+  },
+  "myth": {
+   "confirmed": 11,
+   "unreachable": 6
+  }
+ },
+ "items": [
+  {
+   "kind": "speed",
+   "animal": "cheetah",
+   "inside18": 1,
+   "stored": "96 (midpoint of 80-112)",
+   "result": "confirmed",
+   "pageWording": "reported maximum speeds ranging from 80 to 112 kilometers per hour",
+   "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+   "note": "page states a range of reports; 96 is derived; cannot be kept for more than a few hundred metres"
+  },
+  {
+   "kind": "speed",
+   "animal": "elephant",
+   "inside18": 1,
+   "stored": "24",
+   "result": "confirmed",
+   "pageWording": "regular pace is 6 km/hour but, they can reach speeds of up to 24 km/hour when running",
+   "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+   "note": ""
+  },
+  {
+   "kind": "speed",
+   "animal": "giraffe",
+   "inside18": 1,
+   "stored": "46 (midpoint of 32-60)",
+   "result": "confirmed",
+   "pageWording": "reading [sic] speeds from 32 to 60 km/h",
+   "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+   "note": "page states a range; 46 is derived"
+  },
+  {
+   "kind": "speed",
+   "animal": "hippo",
+   "inside18": 1,
+   "stored": "30",
+   "result": "confirmed",
+   "pageWording": "speeds up to 30 km per hour and can maintain these speeds for several hundred meters",
+   "url": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+   "note": "on land"
+  },
+  {
+   "kind": "speed",
+   "animal": "white rhino",
+   "inside18": 1,
+   "stored": "40",
+   "result": "confirmed",
+   "pageWording": "can run at speeds of 24 km/hr, and can reach up to 40 km/hr for short periods of time",
+   "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+   "note": "page gives two figures (24 run, 40 short burst)"
+  },
+  {
+   "kind": "speed",
+   "animal": "spotted hyena",
+   "inside18": 1,
+   "stored": "60",
+   "result": "confirmed",
+   "pageWording": "often chases its prey long distances at speeds up to 60 km/hr",
+   "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "note": ""
+  },
+  {
+   "kind": "speed",
+   "animal": "african wild dog",
+   "inside18": 0,
+   "stored": "55",
+   "result": "confirmed",
+   "pageWording": "chase can last for several kilometers and reach speeds up to 55 km/hour",
+   "url": "https://animaldiversity.org/accounts/Lycaon_pictus/",
+   "note": ""
+  },
+  {
+   "kind": "speed",
+   "animal": "thomson's gazelle",
+   "inside18": 1,
+   "stored": "70",
+   "result": "confirmed",
+   "pageWording": "exceptionally fast runners, able to run at speeds up to 70 km/hour",
+   "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+   "note": ""
+  },
+  {
+   "kind": "speed",
+   "animal": "hartebeest",
+   "inside18": 1,
+   "stored": "75 (midpoint of 70-80)",
+   "result": "confirmed",
+   "pageWording": "they may reach speeds of 70 to 80 kph",
+   "url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+   "note": "page states a range; 75 is derived"
+  },
+  {
+   "kind": "gestation",
+   "animal": "lion",
+   "inside18": 1,
+   "stored": "109 d",
+   "result": "confirmed",
+   "pageWording": "3.5 month gestation period; table: Average gestation period 3.5 months / 109 days",
+   "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "cheetah",
+   "inside18": 1,
+   "stored": "92.5 d (midpoint 90-95)",
+   "result": "confirmed",
+   "pageWording": "Gestation lasts between 90 and 95 days",
+   "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "elephant",
+   "inside18": 1,
+   "stored": "670 d",
+   "result": "confirmed",
+   "pageWording": "gestation period is about 22 months; table: Average 22 months / 670 days (AnAge)",
+   "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "giraffe",
+   "inside18": 1,
+   "stored": "457 d",
+   "result": "confirmed",
+   "pageWording": "The gestation period is about 457 days; table: Range 400 to 468 days, Average 457 days",
+   "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "white rhino",
+   "inside18": 1,
+   "stored": "540 d (midpoint 530-550)",
+   "result": "confirmed",
+   "pageWording": "long gestational period of 530 to 550 days",
+   "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "spotted hyena",
+   "inside18": 1,
+   "stored": "110 d",
+   "result": "confirmed",
+   "pageWording": "gestation period is 4 months; table: Average 110 days",
+   "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "african wild dog",
+   "inside18": 0,
+   "stored": "72.4 d",
+   "result": "confirmed",
+   "pageWording": "Gestation is approximately ten weeks; table: Range 60-80, Average 72.4 days",
+   "url": "https://animaldiversity.org/accounts/Lycaon_pictus/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "thomson's gazelle",
+   "inside18": 1,
+   "stored": "about 182.6 d (6 months converted)",
+   "result": "confirmed",
+   "pageWording": "Gestation is for 6 months; table: Average 6 months",
+   "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "hartebeest",
+   "inside18": 1,
+   "stored": "228 d (midpoint 214-242)",
+   "result": "confirmed",
+   "pageWording": "Gestation is 214-242 days; table: 7.13 to 8.07 months",
+   "url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "african buffalo",
+   "inside18": 0,
+   "stored": "340 d",
+   "result": "confirmed",
+   "pageWording": "table: Range 330 to 346 days, Average 340 days",
+   "url": "https://animaldiversity.org/accounts/Syncerus_caffer/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "topi",
+   "inside18": 1,
+   "stored": "243.5 d (8 months converted)",
+   "result": "confirmed",
+   "pageWording": "Gestation usually lasts around eight months; table: 7.83-8.03 months, Average 8 months",
+   "url": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "serval",
+   "inside18": 1,
+   "stored": "70 d (midpoint 65-75)",
+   "result": "confirmed",
+   "pageWording": "prose: gestation period of 10 to 11 weeks; table: Range 65 to 75 days",
+   "url": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "blue wildebeest",
+   "inside18": 1,
+   "stored": "243.5 d (8 months converted)",
+   "result": "confirmed",
+   "pageWording": "gestation, which lasts an average of 8 months; table: 7 to 9 months",
+   "url": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "warthog",
+   "inside18": 1,
+   "stored": "172 d",
+   "result": "confirmed",
+   "pageWording": "prose 170 to 175 days; table Average 172 days",
+   "url": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "aardwolf",
+   "inside18": 1,
+   "stored": "90 d",
+   "result": "confirmed",
+   "pageWording": "table: gestation period 90 days",
+   "url": "https://animaldiversity.org/accounts/Proteles_cristata/",
+   "note": ""
+  },
+  {
+   "kind": "gestation",
+   "animal": "bat-eared fox",
+   "inside18": 1,
+   "stored": "65 d (midpoint 60-70)",
+   "result": "confirmed",
+   "pageWording": "table: gestation period 60 to 70 days",
+   "url": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+   "note": "unit converted/derived value, page states the quoted wording"
+  },
+  {
+   "kind": "gestation",
+   "animal": "springbok",
+   "inside18": 1,
+   "stored": "171.5 d (midpoint 5.57-5.7 months)",
+   "result": "differs",
+   "pageWording": "table: Range gestation period 5.57 to 5.7 months; prose: Gestation is approximately 4-6 months",
+   "url": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+   "note": "two readings on the same page; WITHHELD"
+  },
+  {
+   "kind": "gestation",
+   "animal": "waterbuck",
+   "inside18": 1,
+   "stored": "283.7 d (midpoint 9.07-9.57 months)",
+   "result": "differs",
+   "pageWording": "table: 9.07 to 9.57 months; prose: gestation period is about eight to eight and a half months",
+   "url": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+   "note": "prose and table do not overlap; WITHHELD (not in v1 notes)"
+  },
+  {
+   "kind": "gestation",
+   "animal": "hippo",
+   "inside18": 1,
+   "stored": "null (already withheld)",
+   "result": "confirmed",
+   "pageWording": "prose: nearly a year, 324 days; table: Average gestation period 324 days and 234 days (AnAge)",
+   "url": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+   "note": "v1 conflict reproduced on the raw page; stays withheld"
+  },
+  {
+   "kind": "weight",
+   "animal": "elephant",
+   "inside18": 1,
+   "stored": "stats file 4025 vs reviewed JSON 4050",
+   "result": "differs",
+   "pageWording": "ADW: females 2,000 to 3,500 kg, males 4,500 to 6,100 kg; Range mass 2000 to 6100 kg",
+   "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+   "note": "ADW gives no single figure; neither 4025 nor 4050 is on the page. Weights follow qassa-athar-animals.json (4050); difference reported not decided"
+  },
+  {
+   "kind": "weight",
+   "animal": "lion",
+   "inside18": 1,
+   "stored": "199 (JSON and stats)",
+   "result": "confirmed",
+   "pageWording": "Range mass 126 to 272 kg (midpoint 199)",
+   "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+   "note": "matches JSON note; the rule (midpoint vs typical adult) is the owner decision named in the JSON"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-ostrich-head-sand",
+   "inside18": 0,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "ostriches do not stick their heads in the sand; they bury eggs in a hole and turn them with the beak",
+   "url": "https://www.mcgill.ca/oss/article/did-you-know/ostriches-their-heads-sand",
+   "note": "ostrich is outside the 18 | source: McGill OSS"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-cheetah-roar",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "Cheetahs don't roar... They purr, bark, stutter, growl, hiss and chirp",
+   "url": "https://nationalzoo.si.edu/node/10504",
+   "note": "Panthera page opened too: roaring cats are genus Panthera (lion, tiger, leopard, jaguar) with a partly ossified hyoid; its cheetah purring line was not located in the text read | source: Smithsonian NZP (node/10504)"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-hippo-blood-sweat",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "secrete a reddish oily fluid sometimes called \"blood sweat\"... But the fluid is not sweat",
+   "url": "https://www.scientificamerican.com/article/do-hippopotamuses-actuall/",
+   "note": " | source: Scientific American"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-hyena-scavenger",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "reputation for being mostly scavengers, however, this is not accurate. A study in the Kalahari found that 70 % of the diet was composed of direct kills",
+   "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "note": "the second source (Britannica) was unreachable | source: ADW Crocuta crocuta"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-hyena-female-dominant",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "All females are dominant to all males",
+   "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "note": "Britannica second source unreachable | source: ADW Crocuta crocuta"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-rhino-horn-bone",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "Save the Rhino: composed primarily of keratin; Witmer: composed entirely of tiny keratin tubes embedded in a keratinous matrix, without any bony core",
+   "url": "https://people.ohio.edu/witmerl/2006_rhino_horn.htm",
+   "note": "two sources opened and agree | source: Save the Rhino + Ohio Univ. (Witmer)"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-warthog-kneel",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "kneeling on their calloused, hairy, padded knees to eat short grass",
+   "url": "https://awf.org/node/5184",
+   "note": "second source (San Diego Zoo) not opened | source: African Wildlife Foundation"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-hippo-cant-swim",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "They can't swim, breathe underwater, or even float",
+   "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+   "note": "Snopes second source not opened | source: National Geographic"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-giraffe-tongue-dark",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "45 to 50 centimeters long... blue-black-purple; \"Our best theory: sunburn\"",
+   "url": "https://giraffeconservation.org/facts-about-giraffe/how-long-is-a-giraffes-tongue-what-color-is-it/",
+   "note": "sunburn is called a theory by the source, as the v1 explanation already says | source: Giraffe Conservation Foundation"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-wildebeest-calf",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "A calf can stand on its own six minutes after birth",
+   "url": "https://www.pbs.org/wnet/nature/animal-guide-blue-wildebeest/3255",
+   "note": "only the standing part confirmed; the \"runs with the herd in about 10 minutes\" part rests on Britannica, which was unreachable | source: PBS Nature"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-lion-cub-spots",
+   "inside18": 1,
+   "stored": "",
+   "result": "confirmed",
+   "pageWording": "Cubs have brown spots on a grayish coat until the age of three months; spots may remain on stomach",
+   "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+   "note": "wording differs from the v1 text (dark spots, fade as they mature) but does not contradict it; Britannica primary was unreachable | source: ADW Panthera leo (second source)"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-white-rhino-colour",
+   "inside18": 1,
+   "stored": "",
+   "result": "unreachable",
+   "pageWording": "page returns an empty 301 loop to curl",
+   "url": "https://www.taronga.org.au/animals/white-rhinoceros",
+   "note": "single source, unverified | source: Taronga"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-lioness-hunt",
+   "inside18": 1,
+   "stored": "",
+   "result": "unreachable",
+   "pageWording": "HTTP 403 (bot block)",
+   "url": "https://www.britannica.com/animal/lion",
+   "note": "single source, unverified | source: Britannica Lion"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-zebra-stripes-unique",
+   "inside18": 1,
+   "stored": "",
+   "result": "unreachable",
+   "pageWording": "HTTP 403 (bot block)",
+   "url": "https://britannica.com/EBchecked/topic/656157/zebra",
+   "note": "single source, unverified | source: Britannica Zebra"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-hyena-cats",
+   "inside18": 1,
+   "stored": "",
+   "result": "unreachable",
+   "pageWording": "HTTP 403 (bot block)",
+   "url": "https://www.britannica.com/animal/hyena",
+   "note": "single source, unverified | source: Britannica Hyena"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-elephant-jump",
+   "inside18": 1,
+   "stored": "",
+   "result": "unreachable",
+   "pageWording": "HTTP 403 (bot block)",
+   "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-can-elephants-jump-180957921/",
+   "note": "single source, unverified | source: Smithsonian Magazine"
+  },
+  {
+   "kind": "myth",
+   "animal": "mf-meerkat-sentry",
+   "inside18": 0,
+   "stored": "",
+   "result": "unreachable",
+   "pageWording": "HTTP 403 (bot block)",
+   "url": "https://kids.britannica.com/students/article/meerkat/576755",
+   "note": "single source, unverified; meerkat is outside the 18 | source: Britannica Kids"
+  }
+ ]
+}

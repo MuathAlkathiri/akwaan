@@ -67,6 +67,12 @@ import { dishCardProblems } from '../domain/la-tahriqha-dishes';
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
 import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
+  CATALOG_ANSWER_AMBIGUOUS,
+  CATALOG_ANSWER_NOT_LISTED,
+  type CatalogAnswerStamp,
+} from '../domain/catalog-answers';
+import { nestedOptionPair } from '../domain/family-bank';
+import {
   candidateIdentityMetadata,
   CandidateIdentityConflictError,
 } from '../domain/candidate-identity-metadata';
@@ -112,6 +118,12 @@ export interface HistoricalContentRecord {
   identity?: ContentIdentity;
   /** R4-A: content version of the record, bound into overlap fingerprints. */
   contentHash?: string;
+  /**
+   * A rejected candidate that never had its gameplay media attached. It was
+   * turned down for a missing picture or clip, not for its subject, so a
+   * fixed list (pinned songs) may offer that subject again.
+   */
+  rejectedWithoutMedia?: boolean;
 }
 
 /**
@@ -1051,6 +1063,12 @@ export class DeterministicScreenService {
             scopeKey,
             worldKey,
             draft: candDraft,
+            ...(cand.reviewStatus === 'rejected' &&
+            Array.isArray(cand.mediaPlan) &&
+            cand.mediaPlan.length > 0 &&
+            !cand.mediaPlan.some((slot) => Boolean(slot?.asset))
+              ? { rejectedWithoutMedia: true }
+              : {}),
             identity: extractContentIdentity({
               scopeKey,
               worldKey,
@@ -1316,6 +1334,7 @@ export class DeterministicScreenService {
                   this.getActiveSession(screenOptions).answerLibrary,
                 )),
       );
+      findings.push(...this.screenCatalogAnswer(authoring));
       findings.push(...this.screenFamilyCompliance(draft, authoring));
       findings.push(...this.deferredNotes());
       return {
@@ -1455,6 +1474,23 @@ export class DeterministicScreenService {
         ),
       );
     }
+    // One option inside another («الذكر» in «الذكر صاحب اللبدة»): a player
+    // who reasons drops both and is left with the answer. A warning
+    // everywhere — «ناروتو» and «ناروتو شيبودن» are two real answers — and
+    // blocking for an item drawn from a catalog bank, whose options the
+    // engine wrote and must stand apart (animals/wild round 2).
+    const written = labels.filter(Boolean);
+    const nested = nestedOptionPair(written);
+    if (nested) {
+      const [inner, outer] = nested.map((index) => written[index]);
+      const message = `«${inner}» is contained in «${outer}»; a player can rule both out together without knowing the answer`;
+      findings.push(
+        typeof (authoring as { familyBankEntry?: unknown } | null)
+          ?.familyBankEntry === 'string'
+          ? blocking('ANSWER_OPTIONS_NESTED', message)
+          : warning('ANSWER_OPTIONS_NESTED', message),
+      );
+    }
 
     // --- answer leakage --------------------------------------------------
     const correct = options.find(
@@ -1585,6 +1621,33 @@ export class DeterministicScreenService {
       passed: !findings.some((finding) => finding.severity === 'blocking'),
       findings,
     };
+  }
+
+  /**
+   * A picture family that lists its answers (catalog-answers.ts) takes only
+   * those: the generator looked the model's answer up and stamped what it
+   * found. An answer the catalog does not list, or one that names two of its
+   * entries, is not written over with the catalog's names, so it stops here.
+   */
+  private screenCatalogAnswer(
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const stamp = (authoring as { catalogAnswer?: CatalogAnswerStamp } | null)
+      ?.catalogAnswer;
+    if (!stamp || stamp.status === 'matched') return [];
+    return stamp.status === 'ambiguous'
+      ? [
+          blocking(
+            CATALOG_ANSWER_AMBIGUOUS,
+            `the accepted answers name more than one of the catalog's answers (${(stamp.candidates ?? []).join('، ')})`,
+          ),
+        ]
+      : [
+          blocking(
+            CATALOG_ANSWER_NOT_LISTED,
+            "the answer is not one of the catalog's answers for this family",
+          ),
+        ];
   }
 
   private screenFamilyCompliance(

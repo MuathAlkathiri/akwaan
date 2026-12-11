@@ -22,6 +22,7 @@ const KEYS = [
   "la-tahriqha",
   "marhala",
   "odd-piece",
+  "qassa-athar",
 ];
 
 describe("challenge card copy", () => {

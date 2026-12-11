@@ -172,23 +172,51 @@ export function ChallengePreflight({
           who starts on the other. */}
       <header
         data-testid="preflight-band"
-        className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[120px] md:h-[100px] md:min-h-0"
+        className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[120px] md:h-[118px] md:min-h-0"
       >
         {bannerUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={bannerUrl}
-            alt=""
-            className="absolute inset-0 size-full object-cover"
-          />
+          // The World's planet, laid into the band's left end so
+          // its surface reads as a backdrop, fading into the navy before the
+          // title. The picture is a transparent square with the planet filling
+          // about four fifths of it, so cropping it to the band with `cover`
+          // showed a blurry slice and the transparent margin at the edge.
+          // Every size is a share of the band's width, so the planet keeps the
+          // same place on a phone and on a television.
+          <span
+            aria-hidden
+            data-testid="preflight-band-world"
+            className="pointer-events-none absolute inset-y-0 left-0 w-[41%] overflow-hidden max-sm:w-[30%]"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to right, #000 0%, #000 42%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to right, #000 0%, #000 42%, transparent 100%)",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={bannerUrl}
+              alt=""
+              // Side ≈ 52% of the band (1.27 × the layer, which is 41%), so
+              // the 768px picture is drawn near its own resolution on a laptop
+              // and stays sharp; the layer's fade ends at the planet's edge,
+              // and there is no blur. Pulled left by 16% of its own side so
+              // the planet's surface, not the picture's transparent margin and
+              // rim glow, starts at the band's edge; centred vertically on the
+              // planet's middle band.
+              //
+              // On a phone the band is narrow and tall, so a side taken from
+              // its width would show the whole planet as a small ball. There
+              // the side comes from the band's height instead, and the layer
+              // is kept to the band's far end, so the title and pills stay on
+              // plain navy.
+              className="absolute left-0 top-1/2 aspect-square w-[127%] max-w-none -translate-x-[16%] -translate-y-1/2 opacity-60 max-sm:h-[190%] max-sm:w-auto"
+            />
+          </span>
         )}
-        <span
-          aria-hidden
-          // The name reads on the right over solid navy; the World's picture
-          // opens out toward the left.
-          className="absolute inset-0 bg-[linear-gradient(270deg,hsl(var(--brand-navy))_0%,hsl(var(--brand-navy))_28%,hsl(var(--brand-navy)/0.7)_45%,hsl(var(--brand-navy)/0.12)_75%,transparent_100%)]"
-        />
-        <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:py-0 md:min-h-0 md:gap-2">
+        {/* The title's top is a hamza («اقرأ»), which rises above the line box;
+            the band leaves room for it and seats the title a little low. */}
+        <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:pb-0 sm:pt-2 md:min-h-0 md:gap-2">
           <h1 className="font-display text-display font-black leading-tight">
             {preflight.challengeName}
           </h1>
@@ -218,7 +246,7 @@ export function ChallengePreflight({
 
       {/* How to play beside the teams and the join QR; on a phone the teams
           come first, since the host holds the phone up for the others. */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_300px] md:gap-5">
+      <div className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <ChallengeCard
           challengeKey={preflight.challengeKey}
           {...(preflight.description
@@ -231,7 +259,7 @@ export function ChallengePreflight({
           data-testid="preflight-bottom-bar"
           className={cn(
             STICKER.base,
-            "flex flex-col gap-3 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy max-md:order-first",
+            "flex flex-col gap-3 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy max-lg:order-first",
           )}
         >
           {/* On a screen the QR opens over the team list, in the same space,

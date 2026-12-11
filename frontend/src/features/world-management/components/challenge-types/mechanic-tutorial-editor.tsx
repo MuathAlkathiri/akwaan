@@ -26,6 +26,8 @@ import {
   SAMPLE_ONE_CLUE_TUTORIAL_SCENARIO,
   SAMPLE_EKSHIFNI_TUTORIAL_SCENARIO,
   SAMPLE_LA_TAHRIQHA_TUTORIAL_SCENARIO,
+  SAMPLE_QASSA_ATHAR_TUTORIAL_DRAFT,
+  type QassaAtharTutorialDraft,
 } from "@/features/challenge-explainer";
 import {
   fetchAdminTutorial as fetchAdminTutorialRequest,
@@ -293,6 +295,20 @@ export function MechanicTutorialEditor({
       onLifecycleChange={() => setScopeRevision((value) => value + 1)}
     >
       <EkshifniTutorialEditor
+        key={`${mechanicKey}:${scopeWorldId ?? "generic"}:${scopeRevision}`}
+        mechanicKey={mechanicKey}
+        worldId={scopeWorldId}
+      />
+    </TutorialEditorScope>
+  ) : mechanicKey === "qassa-athar" ? (
+    <TutorialEditorScope
+      mechanicKey={mechanicKey}
+      worldId={scopeWorldId}
+      worldOptions={worldOptions}
+      onWorldChange={setSelectedWorldId}
+      onLifecycleChange={() => setScopeRevision((value) => value + 1)}
+    >
+      <QassaAtharTutorialEditor
         key={`${mechanicKey}:${scopeWorldId ?? "generic"}:${scopeRevision}`}
         mechanicKey={mechanicKey}
         worldId={scopeWorldId}
@@ -1618,6 +1634,278 @@ function MarhalaTutorialEditor({
         <div data-testid="tutorial-preview">
           <MechanicTutorialRenderer scenario={preview} compact mode="preview" />
         </div>
+      )}
+    </section>
+  );
+}
+
+/** Guesses alternate from the first team, so a guess's team is its place. */
+const qassaAtharTeamAt = (index: number) =>
+  index % 2 === 0 ? ("team-a" as const) : ("team-b" as const);
+
+const QASSA_ATHAR_MIN_GUESSES = 3;
+const QASSA_ATHAR_MAX_GUESSES = 8;
+
+/**
+ * «خمّن المخفي»: the hidden animal and the guesses that find it, in order.
+ *
+ * Only ids are authored. The table, the clues and the points are worked out by
+ * the server from the real animal list, so the preview is the saved draft as
+ * the server derived it. There is no endpoint that lists the animals, so ids
+ * are typed as they appear in the server's animal list.
+ */
+function QassaAtharTutorialEditor({
+  mechanicKey,
+  worldId,
+}: {
+  mechanicKey: string;
+  worldId?: string;
+}) {
+  const [state, setState] = useState<AdminTutorialState | null>(null);
+  const [draft, setDraft] = useState<QassaAtharTutorialDraft>(
+    SAMPLE_QASSA_ATHAR_TUTORIAL_DRAFT,
+  );
+  const [validation, setValidation] = useState<TutorialValidation | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetchAdminTutorial(mechanicKey, worldId)
+      .then((next) => {
+        if (!active) return;
+        setState(next);
+        const source = next.draft ?? next.published;
+        if (source?.kind === "qassa-athar") {
+          setDraft({
+            kind: "qassa-athar",
+            version: 1,
+            hiddenAnimalId: source.hiddenAnimalId,
+            guesses: source.guesses,
+            ...(source.caption !== undefined
+              ? { caption: source.caption }
+              : {}),
+          });
+        }
+      })
+      .finally(() => active && setBusy(false));
+    return () => {
+      active = false;
+    };
+  }, [mechanicKey, worldId]);
+
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true);
+    try {
+      await action();
+    } catch (error) {
+      const issues = extractIssues(error);
+      setValidation({
+        valid: false,
+        issues,
+        competitiveOverlap: extractOverlap(issues),
+        outcome: null,
+      });
+      toast.error(issues[0]?.message ?? "تعذّرت العملية. حاول مرة ثانية.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  /** What is sent: trimmed ids, and each guess's team taken from its place. */
+  const authored = (): QassaAtharTutorialDraft => ({
+    kind: "qassa-athar",
+    version: 1,
+    hiddenAnimalId: draft.hiddenAnimalId.trim(),
+    guesses: draft.guesses.map((guess, index) => ({
+      team: qassaAtharTeamAt(index),
+      animalId: guess.animalId.trim(),
+    })),
+    ...(draft.caption?.trim() ? { caption: draft.caption.trim() } : {}),
+  });
+  const setGuesses = (guesses: QassaAtharTutorialDraft["guesses"]) =>
+    setDraft((current) => ({
+      ...current,
+      guesses: guesses.map((guess, index) => ({
+        ...guess,
+        team: qassaAtharTeamAt(index),
+      })),
+    }));
+  const lastGuess = draft.guesses.at(-1)?.animalId.trim();
+  const endsOnHidden =
+    Boolean(lastGuess) && lastGuess === draft.hiddenAnimalId.trim();
+  // The derived table only exists once the server has saved the draft.
+  const preview =
+    state?.draft?.kind === "qassa-athar"
+      ? state.draft
+      : state?.published?.kind === "qassa-athar"
+        ? state.published
+        : null;
+
+  return (
+    <section
+      data-testid="mechanic-tutorial-editor"
+      className="space-y-3 rounded-[var(--radius)] border-2 border-border p-3"
+    >
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <span>
+          <h3 className="text-small font-black">شرح خمّن المخفي</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
+            جولة وحدة: حيوان مخفي وتخمينات بالترتيب، تبدأ بالفريق الأول وتتناوب.
+            آخر تخمين هو الحيوان المخفي. الجدول والأدلة والنقاط يحسبها الخادم.
+          </p>
+        </span>
+        <PublishState state={state} />
+      </header>
+      <div className="space-y-1">
+        <FieldLabel htmlFor="tutorial-qassa-athar-hidden">
+          معرّف الحيوان المخفي
+        </FieldLabel>
+        <Input
+          id="tutorial-qassa-athar-hidden"
+          data-testid="tutorial-qassa-athar-hidden"
+          dir="ltr"
+          value={draft.hiddenAnimalId}
+          onChange={(event) =>
+            setDraft((current) => ({
+              ...current,
+              hiddenAnimalId: event.target.value,
+            }))
+          }
+          placeholder="dromedary-camel"
+        />
+      </div>
+      <ol
+        className="list-none space-y-2"
+        data-testid="tutorial-qassa-athar-guesses"
+      >
+        {draft.guesses.map((guess, index) => (
+          <li key={index} className="flex items-end gap-2">
+            <div className="min-w-0 flex-1 space-y-1">
+              <FieldLabel htmlFor={`tutorial-qassa-athar-guess-${index}`}>
+                التخمين {index + 1} ·{" "}
+                {qassaAtharTeamAt(index) === "team-a"
+                  ? "الفريق الأول"
+                  : "الفريق الثاني"}
+              </FieldLabel>
+              <Input
+                id={`tutorial-qassa-athar-guess-${index}`}
+                data-testid={`tutorial-qassa-athar-guess-${index}`}
+                dir="ltr"
+                value={guess.animalId}
+                onChange={(event) =>
+                  setGuesses(
+                    draft.guesses.map((entry, at) =>
+                      at === index
+                        ? { ...entry, animalId: event.target.value }
+                        : entry,
+                    ),
+                  )
+                }
+              />
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              data-testid={`tutorial-qassa-athar-remove-${index}`}
+              disabled={draft.guesses.length <= QASSA_ATHAR_MIN_GUESSES}
+              onClick={() =>
+                setGuesses(draft.guesses.filter((_, at) => at !== index))
+              }
+            >
+              حذف
+            </Button>
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          data-testid="tutorial-qassa-athar-add"
+          disabled={draft.guesses.length >= QASSA_ATHAR_MAX_GUESSES}
+          onClick={() =>
+            setGuesses([
+              ...draft.guesses,
+              { team: qassaAtharTeamAt(draft.guesses.length), animalId: "" },
+            ])
+          }
+        >
+          أضف تخمين
+        </Button>
+        {!endsOnHidden && (
+          <p
+            data-testid="tutorial-qassa-athar-last-hint"
+            className="flex items-center gap-1.5 text-caption font-bold text-muted-foreground"
+          >
+            <AlertTriangle className="size-4 shrink-0" aria-hidden />
+            آخر تخمين لازم يكون الحيوان المخفي نفسه.
+          </p>
+        )}
+      </div>
+      <Input
+        data-testid="tutorial-qassa-athar-caption"
+        value={draft.caption ?? ""}
+        onChange={(event) =>
+          setDraft((current) => ({ ...current, caption: event.target.value }))
+        }
+        placeholder="ملاحظة اختيارية"
+      />
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          data-testid="tutorial-save"
+          disabled={busy}
+          onClick={() =>
+            run(async () => {
+              setState(
+                await saveTutorialDraft(mechanicKey, authored(), worldId),
+              );
+              setValidation(null);
+            })
+          }
+        >
+          حفظ المسودة
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          data-testid="tutorial-validate"
+          disabled={busy}
+          onClick={() =>
+            run(async () =>
+              setValidation(
+                await validateTutorialDraft(mechanicKey, authored(), worldId),
+              ),
+            )
+          }
+        >
+          <Eye className="size-4" /> فحص
+        </Button>
+        <Button
+          type="button"
+          data-testid="tutorial-publish"
+          disabled={busy || !state?.draft}
+          onClick={() =>
+            run(async () => {
+              setState(await publishTutorial(mechanicKey, worldId));
+              setValidation(null);
+            })
+          }
+        >
+          <Send className="size-4" /> نشر
+        </Button>
+      </div>
+      {validation && <ValidationReport validation={validation} />}
+      {preview ? (
+        <div data-testid="tutorial-preview">
+          <MechanicTutorialRenderer scenario={preview} compact mode="preview" />
+        </div>
+      ) : (
+        <p className="text-caption font-bold text-muted-foreground">
+          احفظ المسودة عشان تشوف المعاينة: الجدول يُحسب من قائمة الحيوانات في
+          الخادم.
+        </p>
       )}
     </section>
   );

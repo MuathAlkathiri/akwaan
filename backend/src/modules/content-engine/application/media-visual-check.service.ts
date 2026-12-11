@@ -70,18 +70,84 @@ const SUBJECT_VISION_SCHEMA = {
   },
 } as const;
 
-/** The leak look, plus: is this the kind of thing the question is about? */
+/**
+ * The leak look, plus: is this the kind of thing the question is about, is
+ * anything stamped on top of the photograph, and does the framing the author
+ * wrote down (D-116) hold?
+ */
 const PLAIN_SUBJECT_VISION_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['readableText', 'leaks', 'depictsSubject', 'reason'],
+  required: [
+    'readableText',
+    'leaks',
+    'depictsSubject',
+    'overlaidText',
+    'claimedFraming',
+    'shownFraming',
+    'reason',
+  ],
   properties: {
     readableText: { type: 'string' },
     leaks: { type: 'boolean' },
     depictsSubject: { type: 'boolean' },
+    overlaidText: { type: 'boolean' },
+    claimedFraming: { type: 'string', enum: ['whole', 'part', 'unstated'] },
+    shownFraming: { type: 'string', enum: ['whole', 'part'] },
     reason: { type: 'string' },
   },
 } as const;
+
+const FRAMINGS = ['whole', 'part'] as const;
+const CLAIMED_FRAMINGS = ['whole', 'part', 'unstated'] as const;
+
+/**
+ * What kind of picture it is, asked only of a family that takes real
+ * photographs (`photographOnly`). Animals/wild round 2: a giraffe with
+ * mismatched hooves and painted lips, very likely generated, passed as
+ * `clear` because nobody asked.
+ */
+const PICTURE_MEDIA = [
+  'photograph',
+  'ai-generated',
+  'illustration',
+  'render',
+] as const;
+
+/**
+ * The framing asked of a template whose picture is one part filling the
+ * frame (`pictureFraming: "detail"`): "part" is split into a head or face
+ * and a detail, because a zebra head portrait is "part" of the zebra and was
+ * passed as "neck stripes filling the frame" (animals/wild round 2).
+ */
+const DETAIL_FRAMINGS = ['whole', 'head', 'detail'] as const;
+
+/** The plain-subject schema with the questions a Scope opted into. */
+function plainSubjectSchema(subject: {
+  photographOnly?: boolean;
+  partFillsFrame?: boolean;
+}): Record<string, unknown> {
+  if (!subject.photographOnly && !subject.partFillsFrame)
+    return PLAIN_SUBJECT_VISION_SCHEMA as unknown as Record<string, unknown>;
+  const base = PLAIN_SUBJECT_VISION_SCHEMA;
+  return {
+    ...base,
+    required: [
+      ...base.required.filter((field) => field !== 'reason'),
+      ...(subject.photographOnly ? ['medium'] : []),
+      'reason',
+    ],
+    properties: {
+      ...base.properties,
+      ...(subject.photographOnly
+        ? { medium: { type: 'string', enum: [...PICTURE_MEDIA] } }
+        : {}),
+      ...(subject.partFillsFrame
+        ? { shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] } }
+        : {}),
+    },
+  };
+}
 
 const COLOUR_VISION_SCHEMA = {
   type: 'object',
@@ -329,7 +395,15 @@ export interface MediaVisualCheckInput {
    * 6b1b10d783296ae0aca7e2eb): nothing in either was written, so the leak
    * check passed them. Ignored when `inGameSubject` is given.
    */
-  subject?: { name: string; nameAr?: string; description?: string };
+  subject?: {
+    name: string;
+    nameAr?: string;
+    description?: string;
+    /** Refuse anything but a real photograph (the family's `photographOnly`). */
+    photographOnly?: boolean;
+    /** Refuse a whole head or face where one part must fill the frame. */
+    partFillsFrame?: boolean;
+  };
   /**
    * For `closest` `colour-hue` items: the visible part of the picture whose
    * chromatic hex colour must be measured from this exact image.
@@ -527,7 +601,7 @@ export class MediaVisualCheckService {
       : input.inGameSubject
         ? SUBJECT_VISION_SCHEMA
         : input.subject
-          ? PLAIN_SUBJECT_VISION_SCHEMA
+          ? plainSubjectSchema(input.subject)
           : VISION_SCHEMA;
     try {
       const response = await this.provider.generateText({
@@ -574,6 +648,10 @@ export class MediaVisualCheckService {
         depictsSubject?: unknown;
         inGame?: unknown;
         targetColourHex?: unknown;
+        overlaidText?: unknown;
+        claimedFraming?: unknown;
+        shownFraming?: unknown;
+        medium?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -619,6 +697,84 @@ export class MediaVisualCheckService {
         if (!verdict.depictsSubject) {
           const evidence = evidenceOf([
             `does not show ${input.subject.name}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        const claimed = (CLAIMED_FRAMINGS as readonly unknown[]).includes(
+          verdict.claimedFraming,
+        )
+          ? (verdict.claimedFraming as (typeof CLAIMED_FRAMINGS)[number])
+          : null;
+        const strictPart = input.subject.partFillsFrame === true;
+        // With a detail template the picture says which part it shows: a
+        // head or face, or one detail. Both are "part" to the rule below.
+        const shownDetail =
+          strictPart &&
+          (DETAIL_FRAMINGS as readonly unknown[]).includes(verdict.shownFraming)
+            ? (verdict.shownFraming as (typeof DETAIL_FRAMINGS)[number])
+            : null;
+        const shown = strictPart
+          ? shownDetail === null
+            ? null
+            : shownDetail === 'whole'
+              ? 'whole'
+              : 'part'
+          : (FRAMINGS as readonly unknown[]).includes(verdict.shownFraming)
+            ? (verdict.shownFraming as (typeof FRAMINGS)[number])
+            : null;
+        const medium = (PICTURE_MEDIA as readonly unknown[]).includes(
+          verdict.medium,
+        )
+          ? (verdict.medium as (typeof PICTURE_MEDIA)[number])
+          : null;
+        if (
+          typeof verdict.overlaidText !== 'boolean' ||
+          !claimed ||
+          !shown ||
+          (input.subject.photographOnly && !medium)
+        ) {
+          return { status: 'unchecked' };
+        }
+        // A watermark, an agency strip or a photographer's credit names no
+        // answer, so the leak rule passes it; it is still not a picture to
+        // put on a TV (animals/savanna round 1: dreamstime, Getty).
+        if (verdict.overlaidText) {
+          const evidence = evidenceOf([
+            'text stamped on the photograph (watermark, credit or caption)',
+            verdict.readableText,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The catalog asks for a real photograph; a generated picture, a
+        // drawing or a render is not one, however clean.
+        if (input.subject.photographOnly && medium !== 'photograph') {
+          const evidence = evidenceOf([
+            `not a real photograph (${medium})`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // One part must fill the frame: a whole head or face is a different,
+        // easier picture than the one the template asks for.
+        if (strictPart && shownDetail !== 'detail') {
+          const evidence = evidenceOf([
+            shownDetail === 'head'
+              ? `the template asks for one part of the ${input.subject.name} filling the frame; the picture shows its whole head or face`
+              : `the template asks for one part of the ${input.subject.name} filling the frame; the picture shows all of it`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The author's written claim of what the picture shows (D-116): a
+        // head portrait is not "the whole body in frame", and a whole animal
+        // is not "a close-up of its coat". Unstated framing claims nothing.
+        if (claimed !== 'unstated' && claimed !== shown) {
+          const evidence = evidenceOf([
+            claimed === 'whole'
+              ? `the description says the whole ${input.subject.name} is in frame; the picture shows only part of it`
+              : `the description says a close-up of part of ${input.subject.name}; the picture shows all of it`,
             verdict.reason,
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
@@ -1251,6 +1407,16 @@ export class MediaVisualCheckService {
             `The picture is meant to show: ${input.subject.name}${input.subject.nameAr ? ` (${input.subject.nameAr})` : ''}.${input.subject.description ? ` As its author described it: ${input.subject.description}` : ''} The question above tells you what kind of thing that is.`,
             'Set "depictsSubject" to false only if the picture clearly shows a different kind of thing: something else that merely shares the name (the planet Mars for the Mars chocolate bar, a city for a dish named after it), a real person\'s portrait when the subject is a product, a mascot, a dish or a logo, a building, map, chart, document or landscape when the subject is an object, or a plainly different dish, product, animal or object.',
             'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
+            'Set "overlaidText" to true if anything was stamped on top of the photograph after it was taken, wherever it sits and however faint or translucent: a watermark or stock-agency name or logo (for example dreamstime, Getty Images, iStock, Shutterstock, Alamy), an agency or credit strip, a photographer credit or copyright line, an image ID number, a website address, or a caption bar. Look across the whole picture, the middle included, for faint repeated or diagonal marks. Writing that is part of the scene itself (a sign, a shirt, a product label, a badge) is false.',
+            `Set "claimedFraming" from the author's description only: "whole" if it says the whole ${input.subject.name} is inside the frame (the whole body, the whole object, a full photo), "part" if it says a close-up or one part of it, "unstated" if it says neither${input.subject.description ? '' : ' (no description was given, so "unstated")'}.`,
+            input.subject.partFillsFrame
+              ? `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "head" if the whole head or the whole face is visible (a head or head-and-shoulders portrait, a face with both eyes or the eye, ear and muzzle together); "detail" only if one part or patch fills most of the frame and the whole head or face is NOT visible (a patch of coat pattern, a horn on the snout, the tip of a trunk, a pouch).`
+              : `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "part" if it shows only a part of it (a head or head-and-shoulders portrait, a face, a patch of skin, a single feature).`,
+            ...(input.subject.photographOnly
+              ? [
+                  'Set "medium" to "photograph" only for a real camera photograph of a real scene. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: look for anatomy that does not add up (legs, hooves, paws, toes or eyes that differ from each other or do not match the animal), waxy or painted-looking fur, skin or lips, impossibly clean HDR colour, and a background that melts or repeats. Set "illustration" for a drawing, painting, engraving, cartoon or scanned book plate, and "render" for a 3D or CGI image or a toy or model. When unsure between a real photograph and a generated one, do not choose "photograph".',
+                ]
+              : []),
           ]
         : []),
       ...(input.colourTargetPart

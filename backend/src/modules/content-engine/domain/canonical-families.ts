@@ -22,6 +22,8 @@ import {
   FAMILY_IMAGE_ACQUISITIONS,
   FamilyImageAcquisition,
 } from './canonical-family.types';
+import { FamilyAnswerEntry, parseFamilyAnswers } from './catalog-answers';
+import { FamilyBankEntry, parseFamilyBank } from './family-bank';
 
 export * from './canonical-family.types';
 
@@ -79,6 +81,15 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'la tahriqha': 'la-tahriqha',
   'la-tahriqha': 'la-tahriqha',
   'لا تحرقها': 'la-tahriqha',
+  // Animals Signature (D-136). Shown as «خمّن المخفي» since 2026-12-11; the
+  // key and the earlier name «قصّ الأثر» did not change. It draws no family,
+  // but a Scope table may still carry its column.
+  'qassa athar': 'qassa-athar',
+  'qassa-athar': 'qassa-athar',
+  'خمّن المخفي': 'qassa-athar',
+  'خمن المخفي': 'qassa-athar',
+  'قصّ الأثر': 'qassa-athar',
+  'قص الأثر': 'qassa-athar',
   // Still in the runtime, no longer a forward Signature (§16.5)
   'one clue': 'one-clue',
   'one-clue': 'one-clue',
@@ -279,6 +290,25 @@ export function parseFamilyBlock(
         );
       }
 
+      // A presentation is a claim that the family's items are a different
+      // question from another family's items with the same answer, so it is
+      // read only where that is decided: a picture asked for its name.
+      if (
+        item.subjectPresentation !== undefined &&
+        (typeof item.subjectPresentation !== 'string' ||
+          !SLUG_PATTERN.test(item.subjectPresentation) ||
+          item.evidenceType !== 'image' ||
+          !Array.isArray(item.answerModes) ||
+          item.answerModes.length !== 1 ||
+          item.answerModes[0] !== 'match')
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_SUBJECT_PRESENTATION',
+          source,
+          `subjectPresentation on family "${familyKey}" must be a kebab-case key, on an image family whose only answer mode is match`,
+        );
+      }
+
       const scalability = (
         typeof item.scalability === 'string' ? item.scalability : ''
       ).trim();
@@ -430,6 +460,10 @@ export function parseFamilyBlock(
                 (typeof (entry as FamilyVariant).share === 'number' &&
                   (entry as FamilyVariant).share! > 0 &&
                   (entry as FamilyVariant).share! < 1)) &&
+              ((entry as FamilyVariant).pictureFraming === undefined ||
+                ((entry as FamilyVariant).pictureFraming === 'detail' &&
+                  ((entry as FamilyVariant).evidenceType ??
+                    item.evidenceType) === 'image')) &&
               ((entry as FamilyVariant).status === undefined ||
                 FAMILY_GENERATION_STATUSES.includes(
                   (entry as FamilyVariant).status as FamilyGenerationStatus,
@@ -469,6 +503,9 @@ export function parseFamilyBlock(
             ? { closestSliderMode: entry.closestSliderMode }
             : {}),
           ...(entry.share !== undefined ? { share: entry.share } : {}),
+          ...(entry.pictureFraming
+            ? { pictureFraming: entry.pictureFraming }
+            : {}),
           ...(entry.status ? { status: entry.status } : {}),
           ...(entry.pausedReason?.trim()
             ? { pausedReason: entry.pausedReason.trim() }
@@ -497,6 +534,50 @@ export function parseFamilyBlock(
         capacity = item.capacity;
       }
 
+      const variantKeys = (variants ?? []).map((variant) => variant.key);
+      // A picture family's answers and accepted names (catalog-answers.ts):
+      // read only on an image family answered by name.
+      let answers: FamilyAnswerEntry[] | undefined;
+      if (item.answers !== undefined) {
+        const parsed =
+          item.evidenceType === 'image' &&
+          answerModes?.length === 1 &&
+          answerModes[0] === 'match'
+            ? parseFamilyAnswers(item.answers, { variantKeys })
+            : { error: 'answers belong on an image family answered by match' };
+        if ('error' in parsed) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_ANSWERS',
+            source,
+            `answers on family "${familyKey}": ${parsed.error}`,
+          );
+        }
+        answers = parsed.entries;
+      }
+      // The family's fixed items (family-bank.ts).
+      let bank: FamilyBankEntry[] | undefined;
+      if (item.bank !== undefined) {
+        const parsed = parseFamilyBank(item.bank, { answerModes, variantKeys });
+        if ('error' in parsed) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_BANK',
+            source,
+            `bank on family "${familyKey}": ${parsed.error}`,
+          );
+        }
+        bank = parsed.entries;
+      }
+      if (
+        item.photographOnly !== undefined &&
+        (item.photographOnly !== true || item.evidenceType !== 'image')
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_PHOTOGRAPH_ONLY',
+          source,
+          `photographOnly on family "${familyKey}" must be true, on an image family`,
+        );
+      }
+
       families.push({
         familyKey,
         name,
@@ -516,6 +597,9 @@ export function parseFamilyBlock(
         ...(item.imagePartCount
           ? { imagePartCount: item.imagePartCount as number }
           : {}),
+        ...(item.subjectPresentation
+          ? { subjectPresentation: item.subjectPresentation as string }
+          : {}),
         ...(item.closestSliderMode
           ? {
               closestSliderMode: item.closestSliderMode as ClosestSliderMode,
@@ -530,6 +614,9 @@ export function parseFamilyBlock(
         ...(pausedFor?.length ? { pausedFor } : {}),
         ...(variants?.length ? { variants } : {}),
         ...(capacity !== undefined ? { capacity } : {}),
+        ...(answers ? { answers } : {}),
+        ...(bank ? { bank } : {}),
+        ...(item.photographOnly === true ? { photographOnly: true } : {}),
         source,
       });
     }
@@ -555,6 +642,10 @@ export function computeFamilyCatalogDigest(
     ...(f.evidenceType ? { evidenceType: f.evidenceType } : {}),
     ...(f.imageAcquisition ? { imageAcquisition: f.imageAcquisition } : {}),
     ...(f.imagePartCount ? { imagePartCount: f.imagePartCount } : {}),
+    // Added only when set, so every catalog without it keeps its digest.
+    ...(f.subjectPresentation
+      ? { subjectPresentation: f.subjectPresentation }
+      : {}),
     ...(f.closestSliderMode ? { closestSliderMode: f.closestSliderMode } : {}),
     scalability: f.scalability ?? null,
     mechanicFit: f.mechanicFit ?? null,
@@ -569,6 +660,11 @@ export function computeFamilyCatalogDigest(
     // same way: only when set.
     ...(f.variants?.length ? { variants: f.variants } : {}),
     ...(f.capacity !== undefined ? { capacity: f.capacity } : {}),
+    // What the engine writes over the model's, and what a picture must be:
+    // added only when set, so every other catalog keeps its digest.
+    ...(f.answers?.length ? { answers: f.answers } : {}),
+    ...(f.bank?.length ? { bank: f.bank } : {}),
+    ...(f.photographOnly ? { photographOnly: true } : {}),
   }));
 
   return createHash('sha256')

@@ -125,6 +125,12 @@
     }
   },
   "worlds": {
+    "animals": {
+      "profile": "ai/.opencode/skills/worlds/animals/WORLD.md",
+      "scopes": [
+        "wild"
+      ]
+    },
     "anime": {
       "profile": "ai/.opencode/skills/worlds/anime/WORLD.md",
       "scopes": [
@@ -217,6 +223,7 @@
         "maghreb-music",
         "saudi-music",
         "sheilat",
+        "spacetoon",
         "zaman-al-tayyibin"
       ]
     },
@@ -283,6 +290,12 @@
     }
   },
   "scopes": {
+    "animals/wild": {
+      "world": "animals",
+      "scopePath": "ai/.opencode/skills/worlds/animals/scopes/wild/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/wild/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/wild/EXEMPLARS.md"
+    },
     "anime/attack-on-titan": {
       "world": "anime",
       "scopePath": "ai/.opencode/skills/worlds/anime/scopes/attack-on-titan/SCOPE.md",
@@ -606,6 +619,12 @@
       "scopePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/sheilat/EXEMPLARS.md"
+    },
+    "music/spacetoon": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/EXEMPLARS.md"
     },
     "music/zaman-al-tayyibin": {
       "world": "music",

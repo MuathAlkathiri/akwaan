@@ -17,6 +17,12 @@ const mocks = vi.hoisted(() => ({
   isAuthenticated: true,
   push: vi.fn(),
   createConfiguredMatch: vi.fn(),
+  /** Questions left per World for this account; unknown unless a test says. */
+  remaining: undefined as Map<string, number> | undefined,
+}));
+
+vi.mock("@/features/worlds/api/world-remaining", () => ({
+  useWorldRemaining: () => ({ data: mocks.remaining }),
 }));
 
 vi.mock("@/features/match-setup/api/create-configured-match", async (load) => ({
@@ -142,6 +148,7 @@ beforeEach(() => {
     snapshot: { sessionId: "session-9", status: "waiting" },
   });
   mocks.isAuthenticated = true;
+  mocks.remaining = undefined;
   mocks.worlds = {
     data: [
       football,
@@ -230,6 +237,34 @@ describe("home is a dashboard of Worlds", () => {
       expect(caption.children[1]).toHaveClass("min-h-[1.625rem]");
       expect(within(caption).queryAllByRole("listitem")).toHaveLength(0);
     }
+  });
+
+  it("celebrates a World whose questions are all played and nudges to another", () => {
+    mocks.remaining = new Map([
+      [football.id, 0],
+      ["id-anime", 12],
+    ]);
+    renderHome();
+
+    const finished = screen.getByRole("button", { name: "كرة القدم" })
+      .parentElement!;
+    // «ختمته! (كأس) عالم جديد بانتظارك»: an achievement, not an empty count.
+    const badge = within(finished).getByTestId("world-finished");
+    expect(badge).toHaveTextContent("ختمته!");
+    expect(within(badge).getByLabelText("كأس")).toBeTruthy();
+    expect(
+      within(finished).getByTestId("world-finished-nudge"),
+    ).toHaveTextContent("عالم جديد بانتظارك");
+    expect(within(finished).queryByText("0")).toBeNull();
+
+    const open = screen.getByRole("button", { name: "أنمي" }).parentElement!;
+    expect(within(open).getByTestId("world-remaining")).toHaveTextContent(
+      "12سؤال",
+    );
+    expect(within(open).queryByTestId("world-finished")).toBeNull();
+    expect(within(open).getByTestId("world-signature")).toHaveTextContent(
+      "الكومبو",
+    );
   });
 
   it("shows no chip, but keeps the row, for a World whose Scopes carry no signature", () => {

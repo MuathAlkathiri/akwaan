@@ -1,0 +1,397 @@
+import { createHash } from 'crypto';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+
+/**
+ * A family's fixed items, carried by the Scope's catalog (`"bank"` on the
+ * family). The engine draws one entry per slot before the model is asked and
+ * writes what the entry fixes over whatever the model wrote: the question
+ * when the entry has one, the options of a multiple-choice question, the
+ * number and slider of a «مين أقرب» question. The model words what is left.
+ *
+ * Why (animals/wild, rounds 1 and 2): the catalog stated the option rule —
+ * no wrong option inside another, none the same thing as another, the
+ * source's qualifier kept — and the model broke it in one question of three,
+ * then two of three («الأسد الزعيم» beside «الذكر صاحب اللبدة», «الفواكه
+ * وحدها» beside «النبات وأوراقه»). A rule a model is asked to follow is a
+ * hope; options the engine writes are a fact. The same holds for a number's
+ * wording («كم يوم تحمل أنثى الكنغر تقريبًا؟») and for which measures a batch
+ * draws.
+ *
+ * Opt-in: a family without a bank is generated exactly as before.
+ */
+export interface FamilyBankSlider {
+  min: number;
+  max: number;
+  step: number;
+  unit: string;
+}
+
+export interface FamilyBankEntry {
+  /** Stable kebab-case key, unique in the family. */
+  key: string;
+  /** The template (variant key) this entry is drawn for; absent: any. */
+  variant?: string;
+  /** What the item is about, in a sentence the model writes from. */
+  brief: string;
+  /** The question, word for word, when its wording is not the model's. */
+  prompt?: string;
+  /** Multiple choice: the options, the correct one first. */
+  options?: string[];
+  /** «مين أقرب»: the answer on the slider. */
+  correctValue?: number;
+  slider?: FamilyBankSlider;
+}
+
+const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MAX_OPTIONS = 4;
+const MAX_UNIT_LENGTH = 40;
+
+const text = (value: unknown): string | undefined =>
+  typeof value === 'string' && value.trim() ? value.trim() : undefined;
+
+const finite = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value);
+
+/** Comparable words of an option: normalized, «ال» off every word. */
+function optionWords(label: string): string[] {
+  return normalizeAnswer(label)
+    .split(' ')
+    .map((word) => word.replace(/^ال(?=[؀-ۿ]{2})/u, ''))
+    .filter(Boolean);
+}
+
+/**
+ * The first pair `[inner, outer]` of option indexes where every word of one
+ * option is in the longer other («الذكر» inside «الذكر صاحب اللبدة»). `null`
+ * when every option stands apart. Two options that read the same are the
+ * duplicate check's to report; two that mean the same thing in different
+ * words are not caught here — that is what a fixed option set is for.
+ */
+export function nestedOptionPair(
+  labels: readonly string[],
+): [number, number] | null {
+  const words = labels.map(optionWords);
+  for (let i = 0; i < words.length; i += 1) {
+    for (let j = 0; j < words.length; j += 1) {
+      if (i === j || words[i].length === 0) continue;
+      const outer = new Set(words[j]);
+      if (
+        words[i].length < words[j].length &&
+        words[i].every((word) => outer.has(word))
+      )
+        return [i, j];
+    }
+  }
+  return null;
+}
+
+/** On the slider's grid, from its minimum. */
+function onStep(value: number, slider: FamilyBankSlider): boolean {
+  const steps = (value - slider.min) / slider.step;
+  return Math.abs(steps - Math.round(steps)) <= 1e-8;
+}
+
+/**
+ * The family's bank as the catalog wrote it, checked; or the reason it
+ * cannot be used. A bank that breaks its own rules is a catalog error, so the
+ * family does not resolve rather than generate around it.
+ */
+export function parseFamilyBank(
+  raw: unknown,
+  family: { answerModes?: readonly string[]; variantKeys: readonly string[] },
+): { entries: FamilyBankEntry[] } | { error: string } {
+  if (!Array.isArray(raw) || raw.length === 0)
+    return { error: 'bank must be a non-empty array' };
+  const multipleChoice = family.answerModes?.includes('multiple_choice');
+  const closest = family.answerModes?.includes('closest');
+  const entries: FamilyBankEntry[] = [];
+  const keys = new Set<string>();
+  for (const [index, item] of raw.entries()) {
+    const at = `bank[${index}]`;
+    if (!item || typeof item !== 'object')
+      return { error: `${at} must be an object` };
+    const value = item as Record<string, unknown>;
+    const key = text(value.key);
+    if (!key || !KEY.test(key) || keys.has(key))
+      return { error: `${at} needs a unique kebab-case key` };
+    keys.add(key);
+    const brief = text(value.brief);
+    if (!brief) return { error: `${at} (${key}) needs a brief` };
+    const variant = text(value.variant);
+    if (
+      value.variant !== undefined &&
+      (!variant || !family.variantKeys.includes(variant))
+    )
+      return {
+        error: `${at} (${key}) names a variant the family does not have`,
+      };
+    if (value.prompt !== undefined && !text(value.prompt))
+      return { error: `${at} (${key}) has an empty prompt` };
+    const entry: FamilyBankEntry = {
+      key,
+      ...(variant ? { variant } : {}),
+      brief,
+      ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
+    };
+
+    if (value.options !== undefined) {
+      if (!multipleChoice)
+        return {
+          error: `${at} (${key}) has options on a family that is not multiple choice`,
+        };
+      const options = Array.isArray(value.options)
+        ? value.options.map(text)
+        : [];
+      if (
+        options.length < 2 ||
+        options.length > MAX_OPTIONS ||
+        options.some((option) => !option)
+      )
+        return {
+          error: `${at} (${key}) needs 2 to ${MAX_OPTIONS} non-empty options`,
+        };
+      const labels = options as string[];
+      if (new Set(labels.map(normalizeAnswer)).size !== labels.length)
+        return { error: `${at} (${key}) has two options that read the same` };
+      const nested = nestedOptionPair(labels);
+      if (nested)
+        return {
+          error: `${at} (${key}): «${labels[nested[0]]}» is contained in «${labels[nested[1]]}»`,
+        };
+      entry.options = labels;
+    }
+
+    if (value.correctValue !== undefined || value.slider !== undefined) {
+      if (!closest)
+        return {
+          error: `${at} (${key}) has a number on a family that is not closest`,
+        };
+      const slider = value.slider as Partial<FamilyBankSlider> | undefined;
+      const unit = text(slider?.unit);
+      if (
+        !finite(value.correctValue) ||
+        !slider ||
+        !finite(slider.min) ||
+        !finite(slider.max) ||
+        !finite(slider.step) ||
+        slider.step <= 0 ||
+        slider.min >= slider.max ||
+        !unit ||
+        unit.length > MAX_UNIT_LENGTH
+      )
+        return {
+          error: `${at} (${key}) needs a correctValue and a slider {min, max, step, unit}`,
+        };
+      const checked: FamilyBankSlider = {
+        min: slider.min,
+        max: slider.max,
+        step: slider.step,
+        unit,
+      };
+      if (
+        value.correctValue < checked.min ||
+        value.correctValue > checked.max ||
+        !onStep(value.correctValue, checked)
+      )
+        return {
+          error: `${at} (${key}): ${value.correctValue} is not on its slider`,
+        };
+      entry.correctValue = value.correctValue;
+      entry.slider = checked;
+    }
+    entries.push(entry);
+  }
+  return { entries };
+}
+
+export interface FamilyBankPlan {
+  familyKey: string;
+  entry: FamilyBankEntry;
+}
+
+const pick = <T>(items: readonly T[], seed: string): T =>
+  items[
+    parseInt(createHash('sha256').update(seed).digest('hex').slice(0, 8), 16) %
+      items.length
+  ];
+
+/**
+ * One entry per slot of a family with a bank, seeded by job and slot, never
+ * the same entry twice in a batch and, while another is left, none the
+ * library already holds. A slot whose family has a bank and no entry left
+ * for its template is reported; the caller refuses the batch before anything
+ * is spent.
+ */
+export function planFamilyBank(input: {
+  families: ReadonlyArray<{ familyKey: string; bank?: FamilyBankEntry[] }>;
+  slots: ReadonlyArray<
+    { familyKey?: string | null; variantKey?: string } | undefined
+  >;
+  seed: string;
+  /** `familyKey:entryKey` of entries already in the library. */
+  used?: ReadonlySet<string>;
+}): { plans: Map<number, FamilyBankPlan>; unplanned: number[] } {
+  const plans = new Map<number, FamilyBankPlan>();
+  const unplanned: number[] = [];
+  const taken = new Set<string>();
+  input.slots.forEach((slot, ordinal) => {
+    const family = input.families.find(
+      (candidate) => candidate.familyKey === slot?.familyKey,
+    );
+    if (!family?.bank?.length) return;
+    const fits = family.bank.filter(
+      (entry) =>
+        !taken.has(entry.key) &&
+        (!entry.variant ||
+          !slot?.variantKey ||
+          entry.variant === slot.variantKey),
+    );
+    const fresh = fits.filter(
+      (entry) =>
+        !input.used?.has(familyBankEntityId(family.familyKey, entry.key)),
+    );
+    const pool = fresh.length ? fresh : fits;
+    if (!pool.length) {
+      unplanned.push(ordinal);
+      return;
+    }
+    const entry = pick(pool, `${input.seed}:${ordinal}`);
+    taken.add(entry.key);
+    plans.set(ordinal, { familyKey: family.familyKey, entry });
+  });
+  return { plans, unplanned };
+}
+
+export function familyBankEntityId(
+  familyKey: string,
+  entryKey: string,
+): string {
+  return `family-bank:${familyKey}:${entryKey}`;
+}
+
+/** What the model is told about its slot. */
+export function familyBankBrief(entry: FamilyBankEntry): string {
+  return [
+    `This slot is the catalog bank entry «${entry.key}»: ${entry.brief}. Write about this entry only.`,
+    entry.prompt
+      ? `The question is fixed; write it exactly: «${entry.prompt}».`
+      : '',
+    entry.options
+      ? `The options are fixed and the engine writes them: ${entry.options
+          .map((option, i) => `«${option}»${i === 0 ? ' (correct)' : ''}`)
+          .join('، ')}. Return them as given, the first one correct.`
+      : '',
+    entry.slider && entry.correctValue !== undefined
+      ? `The answer is ${entry.correctValue} ${entry.slider.unit}; the engine writes it and the slider (${entry.slider.min} to ${entry.slider.max}, step ${entry.slider.step}).`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+type OptionLike = { id?: unknown; label?: { ar?: unknown } | unknown };
+
+const optionsOf = (draft: Record<string, unknown>): OptionLike[] => {
+  const options = (draft.answerPayload as { options?: unknown } | undefined)
+    ?.options;
+  return Array.isArray(options) ? (options as OptionLike[]) : [];
+};
+
+const labelOf = (option: OptionLike): string => {
+  const label = option.label as { ar?: unknown } | string | undefined;
+  return typeof label === 'string'
+    ? label
+    : typeof label?.ar === 'string'
+      ? label.ar
+      : '';
+};
+
+/**
+ * The model's reasons for each wrong option, moved to the ids the engine's
+ * options carry. A reason is kept only for an option the engine kept, by its
+ * wording; the rest are dropped rather than pinned to the wrong option.
+ */
+export function remapDistractorRationale(
+  rationale: unknown,
+  before: Record<string, unknown>,
+  after: Record<string, unknown>,
+): unknown {
+  if (!Array.isArray(rationale)) return rationale;
+  const oldLabel = new Map(
+    optionsOf(before).map((option) => [
+      String(option.id ?? '').trim(),
+      normalizeAnswer(labelOf(option)),
+    ]),
+  );
+  const newId = new Map(
+    optionsOf(after).map((option) => [
+      normalizeAnswer(labelOf(option)),
+      String(option.id ?? '').trim(),
+    ]),
+  );
+  const correct = (after.answerPayload as { correctOptionId?: unknown })
+    ?.correctOptionId;
+  const seen = new Set<string>();
+  const kept: unknown[] = [];
+  for (const entry of rationale as Array<{ optionId?: unknown }>) {
+    const label = oldLabel.get(String(entry?.optionId ?? '').trim());
+    const id = label ? newId.get(label) : undefined;
+    if (!id || id === correct || seen.has(id)) continue;
+    seen.add(id);
+    kept.push({ ...entry, optionId: id });
+  }
+  return kept;
+}
+
+/**
+ * The draft with what the entry fixes written over the model's: the prompt,
+ * the options (in an order seeded by the slot, so the right one is not
+ * always first) and the correct option, or the number and the slider.
+ */
+export function applyFamilyBankEntry(
+  draft: Record<string, unknown>,
+  entry: FamilyBankEntry,
+  seed: string,
+): Record<string, unknown> {
+  let next: Record<string, unknown> = { ...draft };
+  if (entry.prompt) next.prompt = { ar: entry.prompt };
+  if (entry.options) {
+    const order = entry.options
+      .map((label, index) => ({
+        label,
+        index,
+        rank: createHash('sha256').update(`${seed}:${index}`).digest('hex'),
+      }))
+      .sort((a, b) => a.rank.localeCompare(b.rank));
+    const ids = ['a', 'b', 'c', 'd'];
+    next.answerPayload = {
+      mode: 'multiple_choice',
+      options: order.map(({ label }, position) => ({
+        id: ids[position],
+        label: { ar: label },
+      })),
+      correctOptionId: ids[order.findIndex(({ index }) => index === 0)],
+    };
+  }
+  if (entry.slider && entry.correctValue !== undefined) {
+    const payload =
+      next.mechanicPayload && typeof next.mechanicPayload === 'object'
+        ? (next.mechanicPayload as Record<string, unknown>)
+        : {};
+    next = {
+      ...next,
+      answerPayload: { mode: 'closest', correctValue: entry.correctValue },
+      mechanicPayload: {
+        ...payload,
+        closestSlider: {
+          mode: 'numeric-range',
+          min: entry.slider.min,
+          max: entry.slider.max,
+          step: entry.slider.step,
+          unit: entry.slider.unit,
+        },
+      },
+    };
+  }
+  return next;
+}

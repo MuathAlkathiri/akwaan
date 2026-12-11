@@ -92,6 +92,15 @@ export function LaqathaGameplayPanel({
 
   const teamName = (teamId?: string | null) =>
     snapshot?.teams.find((team) => team.id === teamId)?.name ?? "الفريق";
+  // The team this phone waits for once its own attempt is spent: whichever
+  // team it is not. Never a fixed «الفريق الثاني» — that is the second team's
+  // own name, so a failing second team was told to wait for itself.
+  const opponentName =
+    (view.actorTeamId &&
+      snapshot?.teams.find(
+        (team) => team.id !== view.actorTeamId && team.active !== false,
+      )?.name) ||
+    "الخصم";
   const phone = actor === "participant";
   const live = connection === "connected";
   // Any authoritative move releases the guard: the phase changing, a new movie,
@@ -249,7 +258,7 @@ export function LaqathaGameplayPanel({
                 data-testid="laqatha-claim-blocked"
               >
                 {view.attemptUsed
-                  ? "انتهت محاولة فريقكم لهذا الفيلم. ننتظر الفريق الثاني."
+                  ? `انتهت محاولة فريقكم لهذا الفيلم. ننتظر ${opponentName}.`
                   : view.claimOwnerTeamId
                     ? `${teamName(view.claimOwnerTeamId)} حجز الإجابة. لو غلط، الفرصة ترجع لكم.`
                     : "تابعوا الأدلة على الشاشة."}

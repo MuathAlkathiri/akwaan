@@ -1,0 +1,617 @@
+{
+ "asOf": "2026-12-11",
+ "familyKey": "animal-lookalike",
+ "method": "ADW pages (animaldiversity.org/accounts/<species>/) fetched with curl, plain HTTP, as raw text; every quoted string was checked by script to be a verbatim substring of the fetched page text. Wikipedia lines are second tier and marked.",
+ "twinRule": "Never in one question or batch: التوبي with الهارتبيست; غزال طومسون with السبرينغبوك.",
+ "strengthKey": {
+  "strong": "a photo-visible feature stated on at least one page and contradicted by the other page",
+  "medium": "a photo-visible feature stated on one page; the other page does not mention it (rests partly on absence)",
+  "weak": "rests on absence or on a feature not visible in one photo; do not use as a sourced rule-out"
+ },
+ "animals": [
+  {
+   "id": "serval",
+   "answerAr": "السرفال",
+   "answerId": "serval",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+   "famousLookalike": "الفهد",
+   "answerFeatures": [
+    "Their legs and ears are long and considered the largest in the cat family relative to their size.",
+    "African servals have a coat with copper hue.",
+    "They have black spots and stripes, which vary among each individual in size and placement."
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "الفهد",
+     "optionId": "cheetah",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (ears and face)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+      "text": "Their legs and ears are long and considered the largest in the cat family relative to their size."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+      "text": "with a small, rounded head and short ears"
+     },
+     "nameInWorldList": true,
+     "note": "Cheetah page also: \"Their faces are distinctly marked with a black lachrymal stripe from the anterior corner of the eye alongside the length of the muzzle.\" The serval page does not mention such a stripe; the photo must show the face for that to work."
+    },
+    {
+     "optionAr": "الوشق الأوراسي",
+     "optionId": "eurasian-lynx",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (ear tips and cheek ruff)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+      "text": "The back of the ears are black with a white line between them."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Lynx_lynx/",
+      "text": "Characteristic features of Eurasian lynx are black tufts at the tips of the ears and a prominently flared facial ruff."
+     },
+     "nameInWorldList": true,
+     "note": "The serval page does not say the serval has no ear tufts or ruff, so the rule-out rests on absence. Wikipedia (serval): \"a small head, large ears, a golden-yellow to buff coat spotted and striped with black, and a short, black-tipped tail\"."
+    },
+    {
+     "optionAr": "الجاغوار",
+     "optionId": "jaguar",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (build and spot shape)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+      "text": "African servals are slender, agile, and approximately 60 cm in length from shoulder to tail."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Panthera_onca/",
+      "text": "with black, rosette-shaped spots on the neck, body, and limbs"
+     },
+     "nameInWorldList": true,
+     "note": "Jaguar page also: \"Jaguars are powerfully built, with large, square jaws and prominent cheeks.\" Serval page names \"spots and stripes\", not rosettes."
+    },
+    {
+     "optionAr": "قط الرمل",
+     "optionId": "sand-cat",
+     "ruleOutStrength": "weak",
+     "featureVisibleInPhoto": "partly",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+      "text": "They have black spots and stripes, which vary among each individual in size and placement."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Felis_margarita/",
+      "text": "They have dark brown to black stripes covering the tail and limbs"
+     },
+     "nameInWorldList": true,
+     "note": "Sand cat page also says \"Their most distinctive characteristic is their large ear pinnae\", so ears do not separate them. Body spots on the serval vs stripes only on tail/limbs of the sand cat is an inference from the two pages; neither says \"no spots\". Not recommended as an option."
+    }
+   ],
+   "verdict": "usable",
+   "usableOptionCount": 3,
+   "recommendedOptions": [
+    "الفهد",
+    "الوشق الأوراسي",
+    "الجاغوار"
+   ],
+   "note": "Cheetah is the sourced strong rule-out; lynx and jaguar are medium (one rests on absence of a feature)."
+  },
+  {
+   "id": "aardwolf",
+   "answerAr": "ذئب الأرض",
+   "answerId": "aardwolf",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Proteles_cristata/",
+   "famousLookalike": "الضبع المخطط (striped hyena). NOT in the world list (qassa-athar-animals.json has no striped hyena).",
+   "answerFeatures": [
+    "Aardwolves have dark stripes on buff-yellow or dark brown fur, as well as a thick mane running from the back of the head to the tail.",
+    "All aardwolves have large, pointed ears"
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "الضبع المرقط",
+     "optionId": "spotted-hyena",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (stripes vs spots; ear shape)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Proteles_cristata/",
+      "text": "Aardwolves have dark stripes on buff-yellow or dark brown fur"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+      "text": "has a sandy, yellowish or gray coat with black or dark brown spots on the over most of the body"
+     },
+     "nameInWorldList": true,
+     "note": "Ears: spotted hyena page \"a massive neck and large head topped by rounded ears\"; aardwolf page \"large, pointed ears\"."
+    },
+    {
+     "optionAr": "ثعلب الخفاش",
+     "optionId": "bat-eared-fox",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (black mask and black lower legs)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Proteles_cristata/",
+      "text": "Aardwolves have dark stripes on buff-yellow or dark brown fur"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+      "text": "the outsides of the ears, raccoon-like \"face-mask,\" lower legs, feet, and tail tip are black"
+     },
+     "nameInWorldList": true,
+     "note": "The bat-eared fox page does not say it has no body stripes; rule-out rests on the black mask/legs plus absence of stripes."
+    },
+    {
+     "optionAr": "الفنك",
+     "optionId": "fennec-fox",
+     "ruleOutStrength": "weak",
+     "featureVisibleInPhoto": "partly",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Proteles_cristata/",
+      "text": "Aardwolves have dark stripes on buff-yellow or dark brown fur"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+      "text": "Fur in adults is thick and silky, buff-colored on the dorsal surface and white along the animal’s legs, face, ear-linings and underside."
+     },
+     "nameInWorldList": true,
+     "note": "Fennec page does not mention stripes; rests on absence. Fennec is a desert animal and is small; not a strong distractor for a savanna photo."
+    },
+    {
+     "optionAr": "الضبع المخطط (not in world list)",
+     "optionId": "striped-hyena-NOT-IN-LIST",
+     "ruleOutStrength": "weak",
+     "featureVisibleInPhoto": "barely",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Proteles_cristata/",
+      "text": "Aardwolves bear a striking resemblance to striped hyenas ( Hyaena hyaena )"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Hyaena_hyaena/",
+      "text": "They are gray to straw-colored with a black muzzle and black stripes on their head, torso, and legs."
+     },
+     "nameInWorldList": false,
+     "note": "ADW (aardwolf page): \"aardwolves tend to have more regular stripes and are only a quarter the body mass of striped hyenas.\" Only \"more regular stripes\" is visible in a photograph; body mass is not. No sourced feature that rules it out in a single photo."
+    }
+   ],
+   "verdict": "usable-with-caveat",
+   "usableOptionCount": 2,
+   "recommendedOptions": [
+    "الضبع المرقط",
+    "ثعلب الخفاش"
+   ],
+   "note": "Two sourced rule-outs (spotted hyena strong, bat-eared fox medium). The true lookalike (striped hyena) is not in the world list and has no photo-visible sourced rule-out, so it cannot be a fair option. A fourth name (fennec) rests on absence only."
+  },
+  {
+   "id": "bat-eared-fox",
+   "answerAr": "ثعلب الخفاش",
+   "answerId": "bat-eared-fox",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+   "famousLookalike": "الفنك",
+   "answerFeatures": [
+    "the outsides of the ears, raccoon-like \"face-mask,\" lower legs, feet, and tail tip are black"
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "الفنك",
+     "optionId": "fennec-fox",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (black mask and legs vs white legs and face)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+      "text": "the outsides of the ears, raccoon-like \"face-mask,\" lower legs, feet, and tail tip are black"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+      "text": "buff-colored on the dorsal surface and white along the animal’s legs, face, ear-linings and underside."
+     },
+     "nameInWorldList": true,
+     "note": "Fennec page also: \"The ears of fennecs are perhaps their most distinctive feature.\" and tail tip black; so big ears do not separate them."
+    },
+    {
+     "optionAr": "ثعلب الرمل",
+     "optionId": "ruppells-fox",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (tail tip colour, face mask)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+      "text": "the outsides of the ears, raccoon-like \"face-mask,\" lower legs, feet, and tail tip are black"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Vulpes_rueppellii/",
+      "text": "Vulpes rueppelli is slender and has a long, bushy tail with a white tip."
+     },
+     "nameInWorldList": true,
+     "note": "Rüppell page: \"The predominate color is “buff”, which is a sand-like color\" and \"Gray markings on the face are quite diagnostic of this fox.\""
+    },
+    {
+     "optionAr": "ذئب الأرض",
+     "optionId": "aardwolf",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (stripes)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+      "text": "The body is generally yellow-brown"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Proteles_cristata/",
+      "text": "Aardwolves have dark stripes on buff-yellow or dark brown fur"
+     },
+     "nameInWorldList": true,
+     "note": "Bat-eared fox page does not mention stripes; rests partly on absence."
+    }
+   ],
+   "verdict": "usable",
+   "usableOptionCount": 3,
+   "recommendedOptions": [
+    "الفنك",
+    "ثعلب الرمل",
+    "ذئب الأرض"
+   ],
+   "note": "Two strong sourced rule-outs. \"ثعلب الخفاش\" and \"ذئب الأرض\" are both in namesToReview in the JSON; both exist in the file."
+  },
+  {
+   "id": "thomsons-gazelle",
+   "answerAr": "غزال طومسون",
+   "answerId": "thomsons-gazelle",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+   "famousLookalike": "غزال الريم",
+   "answerFeatures": [
+    "They have white bellies and reddish-brown backs, divided by a bold, black stripe laterally.",
+    "Males and some females have horns that curve backwards and are curved forwards distally in males."
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "المها العربي",
+     "optionId": "arabian-oryx",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (horn shape, side band)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+      "text": "divided by a bold, black stripe laterally"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+      "text": "They are fairly straight and are directed backwards from the eyes."
+     },
+     "nameInWorldList": true,
+     "note": "Oryx page: \"A mane extends from the head to the shoulders and the tail is tufted.\""
+    },
+    {
+     "optionAr": "الأداكس",
+     "optionId": "addax",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (spiral horns, white and black head markings)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+      "text": "Males and some females have horns that curve backwards and are curved forwards distally in males."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Addax_nasomaculatus/",
+      "text": "They have approximately 1.5 to 3 spiral twists."
+     },
+     "nameInWorldList": true,
+     "note": "Addax page: \"there is a black tuft of hair on the forehead\"."
+    },
+    {
+     "optionAr": "غزال الريم",
+     "optionId": "goitered-gazelle",
+     "ruleOutStrength": "weak",
+     "featureVisibleInPhoto": "not established",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+      "text": "divided by a bold, black stripe laterally"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Gazella_subgutturosa/",
+      "text": "Adult males have long, black horns that are 203 to 340 mm long, which are close together at their base and curve away from each toward the distal ends."
+     },
+     "nameInWorldList": true,
+     "note": "The goitered gazelle page describes no flank stripe and no stripe-free coat; the rule-out rests on the stripe being absent from its page. Wikipedia (Goitered gazelle) returned no description text. Not sourced as a rule-out. Sourcing the Thomson stripe is solid, the goitered side is not."
+    }
+   ],
+   "verdict": "usable",
+   "usableOptionCount": 2,
+   "recommendedOptions": [
+    "المها العربي",
+    "الأداكس"
+   ],
+   "note": "Do not pair with springbok (Wikipedia: springbok has \"a reddish-brown stripe that runs from the upper foreleg to the buttocks across the flanks like the Thomson's gazelle\"). The famous Gulf lookalike غزال الريم has no sourced rule-out."
+  },
+  {
+   "id": "springbok",
+   "answerAr": "السبرينغبوك",
+   "answerId": "springbok",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+   "famousLookalike": "غزال الريم",
+   "answerFeatures": [
+    "It has a white face with dark stripes from the mouth to the eyes, a reddish-brown coat that turns to a darker shade and then to white on the lower third of its body, and a white backside.",
+    "Both sexes also have black, curved, lyre-shaped horns."
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "المها العربي",
+     "optionId": "arabian-oryx",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (horn shape)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+      "text": "Both sexes also have black, curved, lyre-shaped horns."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+      "text": "They are fairly straight and are directed backwards from the eyes."
+     },
+     "nameInWorldList": true
+    },
+    {
+     "optionAr": "الأداكس",
+     "optionId": "addax",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (spiral horns)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+      "text": "Both sexes also have black, curved, lyre-shaped horns."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Addax_nasomaculatus/",
+      "text": "They have approximately 1.5 to 3 spiral twists."
+     },
+     "nameInWorldList": true
+    },
+    {
+     "optionAr": "الهارتبيست",
+     "optionId": "hartebeest",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (steep sloping back, long narrow face)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+      "text": "It has a white face with dark stripes from the mouth to the eyes"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+      "text": "It is characterized by a steeply sloping back, long legs, large glands below the eyes, a tufted tail, and a long, narrow rostrum."
+     },
+     "nameInWorldList": true,
+     "note": "Hartebeest is a Gate-1 \"reserve\" animal for this family; using it as a distractor does not break the twin rule (twin pair is hartebeest/topi)."
+    },
+    {
+     "optionAr": "غزال الريم",
+     "optionId": "goitered-gazelle",
+     "ruleOutStrength": "weak",
+     "featureVisibleInPhoto": "not established",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/",
+      "text": "Both sexes also have black, curved, lyre-shaped horns."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Gazella_subgutturosa/",
+      "text": "Adult males have long, black horns that are 203 to 340 mm long, which are close together at their base and curve away from each toward the distal ends."
+     },
+     "nameInWorldList": true,
+     "note": "Goitered gazelle page says \"Facial pelage is often white\", so a white face does not rule it out. No sourced rule-out."
+    }
+   ],
+   "verdict": "usable",
+   "usableOptionCount": 3,
+   "recommendedOptions": [
+    "المها العربي",
+    "الأداكس",
+    "الهارتبيست"
+   ],
+   "note": "Do not pair with غزال طومسون in the same question or batch (twins)."
+  },
+  {
+   "id": "waterbuck",
+   "answerAr": "ظبي الماء",
+   "answerId": "waterbuck",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+   "famousLookalike": "المها العربي (large pale-coated horned antelope; judgement, no source ranks lookalikes)",
+   "answerFeatures": [
+    "Waterbuck have long bodies and necks and short legs.",
+    "Only male waterbuck have horns, which are curved forward",
+    "The lower part of the legs is black with white rings above the hooves",
+    "Wikipedia (Waterbuck, read 2026-12-11, second tier): \"The specific name ellipsiprymnus refers to the white, elliptical ring on the rump\" (the ADW page does not mention the rump ring)"
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "النو الأزرق",
+     "optionId": "blue-wildebeest",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (shoulder stripes, beard)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+      "text": "Only male waterbuck have horns, which are curved forward"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+      "text": "Blue wildebeest are uniquely marked by dark vertical stripes on the shoulders and back."
+     },
+     "nameInWorldList": true,
+     "note": "Wildebeest page also: \"In general, wildebeest have a mane and a beard\". Waterbuck page also gives a mane on the neck, so mane alone does not separate."
+    },
+    {
+     "optionAr": "المها العربي",
+     "optionId": "arabian-oryx",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (horn shape, horns on a female)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+      "text": "Only male waterbuck have horns, which are curved forward"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+      "text": "Both sexes have horns ranging from 600-1,500 mm in length. They are fairly straight and are directed backwards from the eyes."
+     },
+     "nameInWorldList": true,
+     "note": "Works for a male photo (curved-forward horns) and for a female photo (hornless vs oryx horned)."
+    },
+    {
+     "optionAr": "الهارتبيست",
+     "optionId": "hartebeest",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (sloping back, narrow face)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+      "text": "Waterbuck have long bodies and necks and short legs."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+      "text": "It is characterized by a steeply sloping back, long legs, large glands below the eyes, a tufted tail, and a long, narrow rostrum."
+     },
+     "nameInWorldList": true,
+     "note": "Hartebeest page: \"All subspecies have 2 horns, in both sexes\"."
+    }
+   ],
+   "verdict": "usable",
+   "usableOptionCount": 3,
+   "recommendedOptions": [
+    "النو الأزرق",
+    "المها العربي",
+    "الهارتبيست"
+   ],
+   "note": "A photo showing the white rump ring is the clearest sourced feature, but that feature is sourced only to Wikipedia; ADW gives black lower legs with white rings above the hooves."
+  },
+  {
+   "id": "hartebeest",
+   "answerAr": "الهارتبيست",
+   "answerId": "hartebeest",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+   "famousLookalike": "النو الأزرق (judgement)",
+   "answerFeatures": [
+    "It is characterized by a steeply sloping back, long legs, large glands below the eyes, a tufted tail, and a long, narrow rostrum.",
+    "All subspecies have 2 horns, in both sexes, that rise from a single pedicel"
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "النو الأزرق",
+     "optionId": "blue-wildebeest",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (stripes, broad vs narrow muzzle)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+      "text": "a long, narrow rostrum"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+      "text": "Wildebeest are African bovids with broad shoulders, cow like horns, and a broad muzzle."
+     },
+     "nameInWorldList": true,
+     "note": "Plus: \"Blue wildebeest are uniquely marked by dark vertical stripes on the shoulders and back.\""
+    },
+    {
+     "optionAr": "ظبي الماء",
+     "optionId": "waterbuck",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (black lower legs, mane, horn shape)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+      "text": "All subspecies have 2 horns, in both sexes, that rise from a single pedicel"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+      "text": "The lower part of the legs is black with white rings above the hooves"
+     },
+     "nameInWorldList": true,
+     "note": "Waterbuck page: \"they have a mane on their necks\"."
+    },
+    {
+     "optionAr": "المها العربي",
+     "optionId": "arabian-oryx",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (long straight horns, pale head markings)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+      "text": "a steeply sloping back"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+      "text": "They are fairly straight and are directed backwards from the eyes."
+     },
+     "nameInWorldList": true,
+     "note": "ADW hartebeest page says horn shape varies by subspecies (\"distinguished from each other by coat color ... and by horn shape\"), so horn shape alone is not a clean rule-out; the sloping back is the clean feature."
+    }
+   ],
+   "verdict": "usable",
+   "usableOptionCount": 3,
+   "recommendedOptions": [
+    "النو الأزرق",
+    "ظبي الماء",
+    "المها العربي"
+   ],
+   "note": "Never with التوبي in the same question (twins). The sourced features (sloping back, long narrow face) are subtle for a casual viewer: that is a judgement for Review, not Data."
+  },
+  {
+   "id": "topi",
+   "answerAr": "التوبي",
+   "answerId": "topi",
+   "answerInWorldList": true,
+   "adwUrl": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+   "famousLookalike": "النو الأزرق (judgement)",
+   "answerFeatures": [
+    "Topis have a long and narrow muzzle. Their horns oare S-shaped and are ringed",
+    "The markings of the topis are either white or dark in color."
+   ],
+   "wrongOptions": [
+    {
+     "optionAr": "النو الأزرق",
+     "optionId": "blue-wildebeest",
+     "ruleOutStrength": "strong",
+     "featureVisibleInPhoto": "yes (stripes, broad muzzle, horn shape)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+      "text": "Topis have a long and narrow muzzle."
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+      "text": "Wildebeest are African bovids with broad shoulders, cow like horns, and a broad muzzle. The horns are unridged, have a parenthetical shape"
+     },
+     "nameInWorldList": true
+    },
+    {
+     "optionAr": "ظبي الماء",
+     "optionId": "waterbuck",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (black lower legs, horns only on males)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+      "text": "Their horns oare S-shaped and are ringed"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
+      "text": "Only male waterbuck have horns, which are curved forward"
+     },
+     "nameInWorldList": true
+    },
+    {
+     "optionAr": "المها العربي",
+     "optionId": "arabian-oryx",
+     "ruleOutStrength": "medium",
+     "featureVisibleInPhoto": "yes (long straight horns)",
+     "answerPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+      "text": "Their horns oare S-shaped and are ringed"
+     },
+     "optionPageQuote": {
+      "url": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
+      "text": "They are fairly straight and are directed backwards from the eyes."
+     },
+     "nameInWorldList": true
+    }
+   ],
+   "verdict": "usable-with-caveat",
+   "usableOptionCount": 3,
+   "recommendedOptions": [
+    "النو الأزرق",
+    "ظبي الماء",
+    "المها العربي"
+   ],
+   "note": "The ADW topi page is short (the quoted sentences are most of its Physical Description, one with the typo \"oare\"; its colour wording \"tan in color with purple spots underneath\" is odd). The visible features are horn shape and muzzle only. Never with الهارتبيست in the same question."
+  }
+ ],
+ "worldListNameCheck": "all nameAr strings used (except الضبع المخطط) were matched against qassa-athar-animals.json nameAr at build time; see nameInWorldList per option"
+}

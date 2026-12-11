@@ -20,6 +20,7 @@ export const SCOPED_TUTORIAL_MECHANIC_KEYS = [
   'odd-piece',
   'ekshifni',
   'la-tahriqha',
+  'qassa-athar',
 ] as const;
 
 export type ScopedTutorialMechanicKey =
@@ -210,6 +211,19 @@ export const SCOPED_TUTORIAL_FIELD_CLASSIFICATION: Record<
       'captainRotation',
     ],
     derivedOrValidated: ['outcome', 'dishResults', 'finalTotals'],
+  },
+  'qassa-athar': {
+    // The animals are the example; who guesses when is the mechanic, and the
+    // shared validator already pins it (team-a first, alternating, found last).
+    exampleEditable: ['hiddenAnimalId', 'guesses', 'caption'],
+    flowLocked: ['version'],
+    derivedOrValidated: [
+      'outcome',
+      'columns',
+      'hiddenAnimalNameAr',
+      'rows',
+      'clues',
+    ],
   },
 };
 
@@ -516,6 +530,19 @@ export function validateScopedTutorialFlow(
         value.regions.map((region) => region.number),
         base?.regions.map((region) => region.number) ?? [1, 2, 3, 4, 5, 6],
       );
+    }
+  }
+
+  if (mechanicKey === 'qassa-athar') {
+    if (kind !== 'qassa-athar') {
+      issues.push(
+        issue(
+          'SCOPED_TUTORIAL_KIND_MISMATCH',
+          'Qassa Athar scenario required.',
+        ),
+      );
+    } else {
+      locked(issues, 'version', input.version, 1);
     }
   }
 
