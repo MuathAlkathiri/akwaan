@@ -223,6 +223,7 @@
         "maghreb-music",
         "saudi-music",
         "sheilat",
+        "spacetoon",
         "zaman-al-tayyibin"
       ]
     },
@@ -618,6 +619,12 @@
       "scopePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/sheilat/EXEMPLARS.md"
+    },
+    "music/spacetoon": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/EXEMPLARS.md"
     },
     "music/zaman-al-tayyibin": {
       "world": "music",

@@ -88,6 +88,9 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   sheilat: ['sheilat', 'شيلات', 'الشيلات'],
   'maghreb-music': ['maghreb-music', 'أغاني مغاربية', 'اغاني مغاربية'],
   'zaman-al-tayyibin': ['zaman-al-tayyibin', 'زمن الطيبين', 'زمن الطيّبين'],
+  // Spacetoon — Arabic cartoon themes, Gate 1 (owner, 2026-12-11). No runtime
+  // Scope exists yet; it is expected to be created with the canonical slug.
+  spacetoon: ['spacetoon', 'سبيستون', 'سبيس تون'],
   // Food — six Scopes for the beta (owner, 2026-12-10). PROVISIONAL keys and
   // names until the Families role lands docs/content/scopes/food/ANGLES.md;
   // food-world-registration.spec.ts fails if this block and the authoring
