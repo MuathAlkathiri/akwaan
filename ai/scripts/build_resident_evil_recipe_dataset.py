@@ -114,6 +114,14 @@ RECIPES: list[tuple[str, list[str], str, str | None, str]] = [
 ]
 
 
+# Recipes a challenge leaves out, by mechanic key. المرحلة answers from four
+# options drawn from this dataset; the Detonator is its only non-ammo result,
+# so its options give it away (owner, 2026-12-11).
+NOT_FOR: dict[str, list[str]] = {
+    "detonator-1": ["marhala"],
+}
+
+
 def fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(request, timeout=60) as response:
@@ -189,6 +197,7 @@ def main() -> None:
                 "inputs": inputs,
                 "result": result,
                 **({"only": only} if only else {}),
+                **({"notFor": NOT_FOR[recipe_id]} if recipe_id in NOT_FOR else {}),
                 "source": source,
             }
             for recipe_id, inputs, result, only, source in RECIPES

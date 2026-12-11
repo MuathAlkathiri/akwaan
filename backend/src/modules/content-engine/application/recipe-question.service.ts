@@ -42,6 +42,20 @@ interface PlannedBase {
 
 const MARHALA = 'marhala';
 
+/** The dataset as one challenge sees it: without the recipes it leaves out. */
+function forChallenge(
+  dataset: CombineDataset,
+  mechanicKey: string | undefined,
+): CombineDataset {
+  if (!mechanicKey) return dataset;
+  return {
+    ...dataset,
+    recipes: dataset.recipes.filter(
+      (recipe) => !recipe.notFor?.includes(mechanicKey),
+    ),
+  };
+}
+
 /** A recipe slot's plan; its kind is its dataset's layout. */
 export type PlannedRecipe =
   | (PlannedBase & { kind: 'combine-row'; plan: CombineItemPlan })
@@ -217,9 +231,13 @@ export class RecipeQuestionService {
         return;
       }
       const loaded = this.load(path);
-      const planned = loaded
+      // A recipe its dataset leaves out of this challenge is never drawn.
+      const dataset = loaded
+        ? forChallenge(loaded.dataset, input.mechanicKey)
+        : null;
+      const planned = dataset
         ? planCombineItem({
-            dataset: loaded.dataset,
+            dataset,
             hidden,
             seed: `${input.jobId}:${ordinal}`,
             takenResults: seen.results,
@@ -231,8 +249,7 @@ export class RecipeQuestionService {
       // cannot give three wrong ones for is refused like an empty slot.
       const plan =
         planned &&
-        (!marhala ||
-          combineOptions(planned, loaded!.dataset, 'eligibility') !== null)
+        (!marhala || combineOptions(planned, dataset!, 'eligibility') !== null)
           ? planned
           : null;
       if (!plan) {
@@ -291,7 +308,13 @@ export class RecipeQuestionService {
       });
     const { plan } = planned;
     const raw = (input.raw ?? {}) as Record<string, unknown>;
-    const dataset = this.load(planned.dataset)?.dataset;
+    // المرحلة's options come from the recipes المرحلة may ask, so a recipe
+    // left out of it never turns up as a give-away wrong option either.
+    const loadedDataset = this.load(planned.dataset)?.dataset;
+    const dataset =
+      loadedDataset && planned.marhalaBand
+        ? forChallenge(loadedDataset, MARHALA)
+        : loadedDataset;
     const items = Object.values(dataset?.items ?? {});
     const acceptedAnswers = settleCombineAcceptedAnswers(
       plan,

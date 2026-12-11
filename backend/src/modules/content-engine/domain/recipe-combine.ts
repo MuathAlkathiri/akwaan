@@ -41,6 +41,8 @@ export interface CombineRecipe {
   only?: string;
   /** Inputs the result's own picture shows (a Mixed Herb shows its herbs). */
   resultShows?: string[];
+  /** Challenges (mechanic keys) this recipe is never asked in. */
+  notFor?: string[];
   /** The page that settles this recipe. */
   source: string;
 }

@@ -27,6 +27,12 @@ class RecipeTables(unittest.TestCase):
             self.assertIn(len(inputs), (2, 3), recipe_id)
             self.assertTrue(source.startswith("https://"), recipe_id)
 
+    def test_left_out_recipes_name_real_recipes(self) -> None:
+        ids = {recipe[0] for recipe in builder.RECIPES}
+        for recipe_id, mechanics in builder.NOT_FOR.items():
+            self.assertIn(recipe_id, ids)
+            self.assertTrue(mechanics)
+
     def test_icon_keeps_the_tile_shape(self) -> None:
         from PIL import Image
 

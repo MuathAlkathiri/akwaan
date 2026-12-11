@@ -124,4 +124,65 @@ describe('RecipeQuestionService (Resident Evil 2 · 2019)', () => {
       expect(used.size).toBe(hidden === 'input' ? 6 : 10);
     }
   });
+
+  it('leaves a recipe out of the challenge its dataset excludes it from', () => {
+    // Owner, 2026-12-11: the Detonator is the only non-ammo result, so its
+    // four المرحلة options give it away. It stays for the other challenges.
+    const { service } = setup();
+    const ids = (mechanicKey?: string) => {
+      const used: string[] = [];
+      const recipes = new Set<string>();
+      for (const hidden of ['input', 'result'] as const)
+        for (let i = 0; i < 20; i += 1) {
+          const { plans } = service.planBatch({
+            jobId: `not-for-${hidden}-${i}`,
+            mechanicKey,
+            slots: [slot(hidden)],
+            usedEntityIds: used,
+          });
+          const planned = plans.get(0);
+          if (!planned) break;
+          used.push(planned.plan.entityId);
+          if (planned.kind === 'combine-row')
+            recipes.add(planned.plan.recipe.id);
+        }
+      return recipes;
+    };
+    expect(ids('marhala').has('detonator-1')).toBe(false);
+    expect(ids('marhala').size).toBe(9);
+    expect(ids('bomb').has('detonator-1')).toBe(true);
+    expect(ids().has('detonator-1')).toBe(true);
+  });
+
+  it('never offers a left-out recipe’s items as المرحلة options', async () => {
+    const { service } = setup();
+    const used: string[] = [];
+    for (const hidden of ['input', 'result'] as const)
+      for (let i = 0; i < 20; i += 1) {
+        const jobId = `options-${hidden}-${i}`;
+        const { plans } = service.planBatch({
+          jobId,
+          mechanicKey: 'marhala',
+          slots: [{ ...slot(hidden), difficulty: 'medium' }],
+          usedEntityIds: used,
+        });
+        const planned = plans.get(0);
+        if (!planned) break;
+        used.push(planned.plan.entityId);
+        const built = await service.build({
+          planned,
+          raw: {},
+          seed: `${jobId}:0`,
+          target: { mechanicKey: 'marhala', scopeKey: 'resident-evil' },
+        });
+        const labels = (
+          built.draft.answerPayload as { options: { label: { ar: string } }[] }
+        ).options.map((option) => option.label.ar);
+        expect(labels).toHaveLength(4);
+        for (const gone of ['Detonator', 'Battery', 'Electronic Gadget'])
+          expect(labels).not.toContain(gone);
+      }
+    // Missing ingredient: Shotgun Shells ×2, Acid Rounds ×2; result: nine.
+    expect(used).toHaveLength(13);
+  });
 });

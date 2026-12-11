@@ -210,6 +210,9 @@
         "electronic-gadget"
       ],
       "result": "detonator",
+      "notFor": [
+        "marhala"
+      ],
       "source": "https://www.evilresource.com/resident-evil-2-remake/items/detonator"
     }
   ]
