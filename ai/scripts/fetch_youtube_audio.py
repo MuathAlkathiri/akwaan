@@ -11,6 +11,13 @@ yt-dlp and uploads it to the candidate's slot. The server cuts the clip.
     python3 ai/scripts/fetch_youtube_audio.py --api https://<host> --keychain-service <name>
     python3 ai/scripts/fetch_youtube_audio.py --install-service    # watch in the background
     python3 ai/scripts/fetch_youtube_audio.py --uninstall-service
+    # production, beside staging's service (its own label, log and token):
+    python3 ai/scripts/fetch_youtube_audio.py --api https://akwaan-api.onrender.com \
+        --keychain-service akwaan-prod-admin-token --install-service
+
+Each API gets its own background service: staging keeps the original label
+and log, any other API's label and log carry its host, so installing or
+removing one never touches another.
 
 The admin token is read from the environment (AKWAAN_ADMIN_TOKEN) or the
 macOS Keychain (account `akwaan`) and is never printed. yt-dlp lives in its
@@ -235,8 +242,27 @@ def report_failure(api: str, token: str, item: dict, error: Exception) -> None:
 
 SERVICE_LABEL = "com.akwaan.youtube-fetch"
 SERVICE_HOME = Path.home() / "Library" / "Application Support" / "akwaan"
-SERVICE_PLIST = Path.home() / "Library" / "LaunchAgents" / f"{SERVICE_LABEL}.plist"
-SERVICE_LOG = Path.home() / "Library" / "Logs" / "akwaan-youtube-fetch.log"
+LAUNCH_AGENTS = Path.home() / "Library" / "LaunchAgents"
+LOGS = Path.home() / "Library" / "Logs"
+
+
+def service_paths(api: str) -> dict:
+    """The background service's label, plist, log and script copy for one API.
+
+    Staging (the default API) keeps the names it was first installed under, so
+    an existing service is not orphaned. Any other API is told apart by its
+    host, so a production service runs beside staging's instead of replacing it.
+    """
+    host = re.sub(r"^https?://", "", api.rstrip("/")).split("/")[0]
+    suffix = "" if api.rstrip("/") == DEFAULT_API else "." + re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-")
+    label = SERVICE_LABEL + suffix
+    tail = suffix.replace(".", "-")
+    return {
+        "label": label,
+        "plist": LAUNCH_AGENTS / f"{label}.plist",
+        "log": LOGS / f"akwaan-youtube-fetch{tail}.log",
+        "script": SERVICE_HOME / f"fetch_youtube_audio{tail.replace('-', '_')}.py",
+    }
 #: A yt-dlp upgrade is checked this often while watching, not on every pass.
 UPGRADE_EVERY_SECONDS = 6 * 3600
 
@@ -301,42 +327,45 @@ def run_pass(api: str, token: str, ytdlp_of, skipped: set, quiet: bool) -> tuple
 
 def install_service(api: str, keychain_service: str, interval: int) -> None:
     """Keep a copy watching in the background (a macOS LaunchAgent)."""
+    paths = service_paths(api)
     SERVICE_HOME.mkdir(parents=True, exist_ok=True)
-    script = SERVICE_HOME / "fetch_youtube_audio.py"
+    script = paths["script"]
     shutil.copyfile(Path(__file__).resolve(), script)
     python = newest_python()
     arguments = [python, str(script), "--watch", str(interval), "--api", api, "--keychain-service", keychain_service]
     items = "".join(f"    <string>{value}</string>\n" for value in arguments)
-    SERVICE_PLIST.parent.mkdir(parents=True, exist_ok=True)
-    SERVICE_LOG.parent.mkdir(parents=True, exist_ok=True)
-    SERVICE_PLIST.write_text(
+    paths["plist"].parent.mkdir(parents=True, exist_ok=True)
+    paths["log"].parent.mkdir(parents=True, exist_ok=True)
+    paths["plist"].write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
         '<plist version="1.0">\n<dict>\n'
-        f"  <key>Label</key><string>{SERVICE_LABEL}</string>\n"
+        f"  <key>Label</key><string>{paths['label']}</string>\n"
         f"  <key>ProgramArguments</key>\n  <array>\n{items}  </array>\n"
         "  <key>RunAtLoad</key><true/>\n  <key>KeepAlive</key><true/>\n"
         "  <key>ThrottleInterval</key><integer>30</integer>\n"
         "  <key>EnvironmentVariables</key>\n  <dict>\n"
         "    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>\n"
         "  </dict>\n"
-        f"  <key>StandardOutPath</key><string>{SERVICE_LOG}</string>\n"
-        f"  <key>StandardErrorPath</key><string>{SERVICE_LOG}</string>\n"
+        f"  <key>StandardOutPath</key><string>{paths['log']}</string>\n"
+        f"  <key>StandardErrorPath</key><string>{paths['log']}</string>\n"
         "</dict>\n</plist>\n"
     )
     domain = f"gui/{os.getuid()}"
-    subprocess.run(["launchctl", "bootout", f"{domain}/{SERVICE_LABEL}"], capture_output=True)
-    started = subprocess.run(["launchctl", "bootstrap", domain, str(SERVICE_PLIST)], capture_output=True, text=True)
+    subprocess.run(["launchctl", "bootout", f"{domain}/{paths['label']}"], capture_output=True)
+    started = subprocess.run(["launchctl", "bootstrap", domain, str(paths["plist"])], capture_output=True, text=True)
     if started.returncode != 0:
         raise SystemExit(f"launchctl could not start the service: {started.stderr.strip()}")
-    print(f"Watching {api} every {interval}s. Log: {SERVICE_LOG}")
+    print(f"Watching {api} every {interval}s as {paths['label']}. Log: {paths['log']}")
 
 
-def uninstall_service() -> None:
-    subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{SERVICE_LABEL}"], capture_output=True)
-    SERVICE_PLIST.unlink(missing_ok=True)
-    (SERVICE_HOME / "fetch_youtube_audio.py").unlink(missing_ok=True)
-    print("The background fetch service is removed.")
+def uninstall_service(api: str) -> None:
+    """Remove the service for this API only; another API's service keeps running."""
+    paths = service_paths(api)
+    subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{paths['label']}"], capture_output=True)
+    paths["plist"].unlink(missing_ok=True)
+    paths["script"].unlink(missing_ok=True)
+    print(f"The background fetch service for {api} is removed.")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -350,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     api = args.api.rstrip("/")
     if args.uninstall_service:
-        uninstall_service()
+        uninstall_service(api)
         return 0
     token = read_token(args.keychain_service)
     if args.install_service:
