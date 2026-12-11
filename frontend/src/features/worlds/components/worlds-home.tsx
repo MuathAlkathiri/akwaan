@@ -1161,7 +1161,7 @@ function WorldScopeOverlay({
       aria-modal="true"
       aria-labelledby="scope-focus-title"
       data-testid="scope-focus-mode"
-      className="fixed inset-0 z-[100] flex flex-col"
+      className="fixed inset-0 z-[100] flex flex-col short:grid short:grid-cols-[minmax(0,1fr)_17rem] short:grid-rows-[auto_minmax(0,1fr)]"
       onKeyDown={(event) => {
         if (event.key === "Escape") onBack();
       }}
@@ -1182,7 +1182,7 @@ function WorldScopeOverlay({
 
       <header
         className={cn(
-          "relative mx-auto flex w-full max-w-[1440px] flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-8",
+          "relative mx-auto flex w-full max-w-[1440px] flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-8 short:col-start-1 short:row-start-1 short:gap-2 short:pt-3",
           closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
         )}
       >
@@ -1198,7 +1198,7 @@ function WorldScopeOverlay({
               {state.world.name}
             </span>
           </h1>
-          <p className="text-body text-white/80">
+          <p className="text-body text-white/80 short:hidden">
             حدد النطاقات اللي تبغون تدخل في المباراة.
           </p>
           {signature && (
@@ -1220,7 +1220,7 @@ function WorldScopeOverlay({
         </button>
       </header>
 
-      <div className="relative min-h-0 flex-1 px-3 py-2">
+      <div className="relative min-h-0 flex-1 px-3 py-2 short:col-start-1 short:row-start-2">
         {query.isLoading ? (
           <p className="grid h-full place-items-center text-body font-bold text-white">
             نجهز النطاقات...
@@ -1257,11 +1257,12 @@ function WorldScopeOverlay({
 
       <div
         className={cn(
-          "relative mx-auto w-full max-w-5xl px-4 pb-5",
+          "relative mx-auto w-full max-w-5xl px-4 pb-5 short:col-start-2 short:row-span-2 short:row-start-1 short:flex short:max-h-full short:items-center short:overflow-y-auto short:px-3 short:py-3",
           closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
         )}
       >
         <ScopeTray
+          className="short:flex-col short:items-stretch"
           scopes={scopes}
           selectedScopeIds={selectedScopeIds}
           onToggle={toggle}
