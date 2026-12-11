@@ -164,6 +164,61 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(submit).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['paused', { pausedFamilyKeys: ['place-and-map', 'zombies-lab'] }],
+    ['full', { fullFamilyKeys: ['weapon-from-image'] }],
+  ])(
+    'says in Arabic before submit that every fitting family is %s, without pricing a fallback plan',
+    async (_kind, details) => {
+      jest.restoreAllMocks();
+      const { service } = build('read-your-opponent');
+      (service as any).historicalScreen = {
+        createSession: () => ({}),
+        loadHistoricalScope: jest
+          .fn()
+          .mockResolvedValue({ status: 'COMPLETE' }),
+      };
+      const fallback = jest.fn();
+      (service as any).planner = {
+        planWithResolvedContext: jest.fn(async () => {
+          throw new CreativePlannerError(
+            'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
+            'Every canonical family ... is paused (raw english)',
+            { ...details, mechanicKey: 'read-your-opponent', scopeKey: 's' },
+          );
+        }),
+        plan: fallback,
+      };
+      const submit = jest.fn();
+      (service as any).jobs = { submit };
+
+      const pre = await service.preflight(request('read-your-opponent'));
+      expect(pre).toMatchObject({
+        submissionReady: false,
+        blockedCode:
+          'pausedFamilyKeys' in details
+            ? 'ALL_FAMILIES_PAUSED'
+            : 'ALL_FAMILIES_FULL',
+      });
+      expect(pre.blockedReason).toMatch(/[؀-ۿ]/);
+      expect(pre.blockedReason).not.toContain('Every canonical family');
+      const keys = Object.values(details)[0] as string[];
+      for (const key of keys) expect(pre.blockedReason).toContain(key);
+      await expect(
+        service.submit(request('read-your-opponent')),
+      ).rejects.toMatchObject({
+        response: {
+          code:
+            'pausedFamilyKeys' in details
+              ? 'ALL_FAMILIES_PAUSED'
+              : 'ALL_FAMILIES_FULL',
+        },
+      });
+      expect(fallback).not.toHaveBeenCalled();
+      expect(submit).not.toHaveBeenCalled();
+    },
+  );
+
   it('refuses a batch while the Brave balance is known to be spent', async () => {
     jest.restoreAllMocks();
     braveGateFor('spent-key').markCreditsExhausted();
