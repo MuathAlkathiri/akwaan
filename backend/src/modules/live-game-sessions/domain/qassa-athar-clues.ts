@@ -39,7 +39,9 @@ export interface QassaAtharVocabularyEntry {
  * vocabulary, a numeric value by the number itself.
  */
 export type QassaAtharColumnKind = 'categorical' | 'ordinal' | 'numeric';
-export type QassaAtharUnit = 'kg' | 'count';
+export type QassaAtharUnit = 'kg' | 'cm' | 'count';
+
+const QASSA_ATHAR_UNITS: readonly QassaAtharUnit[] = ['kg', 'cm', 'count'];
 
 export interface QassaAtharColumnDef {
   key: string;
@@ -48,7 +50,10 @@ export interface QassaAtharColumnDef {
   kind: QassaAtharColumnKind;
   /** Categorical and ordinal columns. An ordinal list is smallest first. */
   vocabulary?: QassaAtharVocabularyEntry[];
-  /** How a numeric value is written. `kg` scales to grams and tonnes. */
+  /**
+   * How a numeric value is written. `kg` scales to grams and tonnes, `cm` to
+   * metres.
+   */
   unit?: QassaAtharUnit;
 }
 
@@ -60,6 +65,8 @@ export interface QassaAtharColumnDef {
 export interface QassaAtharAnimal {
   id: string;
   nameAr: string;
+  /** Other names a player may type for it. The table writes `nameAr`. */
+  aliasesAr?: string[];
   scopeId: string;
   values: Record<string, string | number>;
 }
@@ -144,6 +151,12 @@ export function formatQassaAtharNumber(
   value: number,
   unit?: QassaAtharUnit,
 ): string {
+  if (unit === 'cm') {
+    // Metres keep the centimetre: «2.85 م» and «2.9 م» are different animals.
+    return value < 100
+      ? `${plain(value)} سم`
+      : `${String(Math.round(value) / 100)} م`;
+  }
   if (unit !== 'kg') return plain(value);
   if (value < 1) return `${plain(value * 1000)} جرام`;
   if (value >= 1000) return `${plain(value / 1000)} طن`;
@@ -402,8 +415,7 @@ function columnProblems(
     } else if (column.kind === 'numeric') {
       if (
         column.unit !== undefined &&
-        column.unit !== 'kg' &&
-        column.unit !== 'count'
+        !QASSA_ATHAR_UNITS.includes(column.unit)
       ) {
         problems.push({
           path: `${path}.unit`,
@@ -523,6 +535,27 @@ export function validateQassaAtharDataset(
     }
     ids.add(id);
     names.add(name);
+    // A second name that is also another animal's would send the wrong guess.
+    const aliases: unknown[] = Array.isArray(animal.aliasesAr)
+      ? animal.aliasesAr
+      : animal.aliasesAr === undefined
+        ? []
+        : [null];
+    for (const raw of aliases) {
+      const alias = typeof raw === 'string' ? raw.trim() : '';
+      if (!alias) {
+        problems.push({
+          path: `${path}.aliasesAr`,
+          message: `«${name}» has an empty alternative name`,
+        });
+      } else if (names.has(alias)) {
+        problems.push({
+          path: `${path}.aliasesAr`,
+          message: `The name «${alias}» is listed twice`,
+        });
+      }
+      names.add(alias);
+    }
     const scopeId =
       typeof animal.scopeId === 'string' ? animal.scopeId.trim() : '';
     if (!scopeId || (scopes && !scopes.has(scopeId))) {
@@ -555,6 +588,25 @@ export function validateQassaAtharDataset(
 
   const nameOf = (id: string) =>
     animals.find((animal) => animal.id === id)?.nameAr ?? id;
+  // The table rounds what it writes. Two weights that print the same but are
+  // not the same would show «5.4 طن ↑» against an answer of «5.4 طن».
+  for (const column of dataset.columns) {
+    if (column.kind !== 'numeric') continue;
+    const printed = new Map<string, QassaAtharAnimal>();
+    for (const animal of animals) {
+      const value = Number(animal.values[column.key]);
+      const label = formatQassaAtharNumber(value, column.unit);
+      const other = printed.get(label);
+      if (other && Number(other.values[column.key]) !== value) {
+        problems.push({
+          path: `animals.${column.key}`,
+          message: `«${other.nameAr}» و«${animal.nameAr}» differ in ${column.key} but both print «${label}»`,
+        });
+      } else if (!other) {
+        printed.set(label, animal);
+      }
+    }
+  }
   for (const group of qassaAtharLookalikes(dataset)) {
     problems.push({
       path: 'animals',
