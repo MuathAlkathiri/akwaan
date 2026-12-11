@@ -599,6 +599,8 @@ CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "music": ("music", "الأغاني", "عالم الأغاني", "عالم الاغاني", "اغاني"),
     # Food (owner, 2026-12-10) — no runtime World yet; expected on the canonical slug.
     "food": ("food", "الأكل", "الاكل", "عالم الأكل", "عالم الاكل"),
+    # Animals (owner, 2026-12-11) — no runtime World yet; expected on the canonical slug.
+    "animals": ("animals", "الحيوانات", "عالم الحيوانات"),
 }
 
 CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
@@ -640,6 +642,8 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "sweets-coffee": ("sweets-coffee", "حلويات وقهوة"),
     "arab-cuisine": ("arab-cuisine", "مطبخ عربي"),
     "snacks-baqala": ("snacks-baqala", "سناكات البقالة"),
+    # Animals — savanna (owner, 2026-12-11); mirrored in authoring-target-aliases.ts.
+    "savanna": ("savanna", "السافانا"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

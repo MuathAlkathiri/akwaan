@@ -8,6 +8,10 @@ import sys
 # (roadmap §23.11, 2026-10-09): the legacy nine-Scope Puzzles taxonomy is gone.
 
 CANONICAL_WORLDS = {
+    # Animals: six Scopes approved by name (owner, 2026-12-11,
+    # docs/content/scopes/animals/WORLD_PLAN.md); only savanna has passed its
+    # Gate 1, so it is the only one registered. The others join when theirs do.
+    "animals": ["savanna"],
     "anime": ["attack-on-titan", "bleach", "naruto", "one-piece", "demon-slayer", "dragon-ball", "jujutsu-kaisen"],
     "cars": ["american-cars", "chinese-cars", "german-cars", "japanese-cars", "korean-cars", "sports-cars"],
     "celebrities": ["arab-acting-stars", "non-arab-acting-stars", "arab-music-stars", "non-arab-music-stars", "arab-sports-stars", "non-arab-sports-stars", "arab-content-creators", "non-arab-content-creators", "arab-media-stars", "non-arab-media-stars"],

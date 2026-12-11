@@ -31,6 +31,9 @@ export const CANONICAL_WORLD_ALIASES: Record<string, readonly string[]> = {
   // Food (owner, 2026-12-10). No runtime World exists yet; it is expected to be
   // created with the canonical slug, so the key and the Arabic name suffice.
   food: ['food', 'الأكل', 'الاكل', 'عالم الأكل', 'عالم الاكل'],
+  // Animals (owner, 2026-12-11). No runtime World exists yet; it is expected
+  // to be created with the canonical slug, like Food.
+  animals: ['animals', 'الحيوانات', 'عالم الحيوانات'],
 };
 
 export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
@@ -101,6 +104,10 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
     'حروف وكلمات',
     'لعب بالحروف',
   ],
+  // Animals — savanna, the one Scope past Gate 1 (owner, 2026-12-11).
+  // animals-world-registration.spec.ts fails if this block and the authoring
+  // manifest drift apart. No runtime Scope exists yet.
+  savanna: ['savanna', 'السافانا'],
 };
 
 export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<

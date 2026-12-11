@@ -1,0 +1,357 @@
+{
+ "asOf": "2026-12-11",
+ "what": "myth-or-fact usable pool, version 3. Supersedes the \"usable\" part of savanna-data-myths.json; that file is unchanged.",
+ "poolSize": 18,
+ "distinctAnimals": 10,
+ "items": [
+  {
+   "id": "mf-giraffe-mute",
+   "animal": "الزرافة",
+   "statementAr": "الزرافة حيوان أخرس لا يصدر أي صوت.",
+   "truth": "false",
+   "mythCorrected": "Giraffes are silent / mute",
+   "mythDocumentedBySource": "yes (PMC conclusion addresses the assumption of giraffe silence only indirectly: the page says giraffes do produce vocalizations)",
+   "status": "ready (re-opened on raw page)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4565008/",
+    "wording": "we detected harmonic, sustained and frequency-modulated “humming” vocalizations during night recordings ... These results show that giraffes do produce vocalizations",
+    "read": "2026-12-11",
+    "tier": "peer-reviewed paper, BMC Research Notes 2015; raw page, HTTP 200"
+   },
+   "secondSource": null,
+   "differs": "none. Same paper as v1. The page also lists \"known burst, snorts and grunts\", and \"None of the recorded vocalizations were within the infrasonic range\". The Smithsonian Magazine second source from v1 is HTTP 403 to curl, not re-read."
+  },
+  {
+   "id": "mf-elephant-mouse",
+   "animal": "الفيل الأفريقي",
+   "statementAr": "الفيل يخاف من الفأر.",
+   "truth": "false",
+   "mythCorrected": "Elephants are afraid of mice",
+   "mythDocumentedBySource": "yes (both pages name it as a belief)",
+   "status": "ready (re-opened on raw pages, two sources agree)",
+   "source": {
+    "url": "https://www.livescience.com/33261-elephants-afraid-of-mice-.html",
+    "wording": "However, there's no evidence to back up either of those claims. ... It's more likely that elephants, which have relatively poor eyesight, simply become startled when mice dart past.",
+    "read": "2026-12-11",
+    "tier": "secondary (science news), raw page, HTTP 200"
+   },
+   "secondSource": {
+    "url": "https://www.snopes.com/fact-check/of-mice-and-then/",
+    "wording": "Claim: Elephants are afraid of mice. Status: False.",
+    "read": "2026-12-11",
+    "tier": "secondary (fact-check), raw page, HTTP 200"
+   },
+   "differs": "none. Both sources are secondary; the v1 note that a university or zoo page would be stronger still holds. Band: may be too well known (cartoon myth); players-poll needed."
+  },
+  {
+   "id": "mf-zebra-skin-white",
+   "animal": "الحمار الوحشي",
+   "statementAr": "جلد الحمار الوحشي تحت فروه أبيض اللون.",
+   "truth": "false",
+   "mythCorrected": "Zebras are white animals with black stripes (skin underneath is white)",
+   "mythDocumentedBySource": "partly (Live Science frames the black/white question; the \"white skin\" wording is Data inference)",
+   "status": "ready (re-opened on raw page; the second v1 source Britannica is 403)",
+   "source": {
+    "url": "https://www.livescience.com/zebras-black-and-white",
+    "wording": "Although zebras have black skin, different developmental processes determine their fur color, just like a light-skinned person can have dark hair, Caro said.",
+    "read": "2026-12-11",
+    "tier": "secondary (science news), raw page, HTTP 200"
+   },
+   "secondSource": null,
+   "differs": "none. Do not widen to \"white with black stripes or black with white stripes\" (mechanism not fully known per v1)."
+  },
+  {
+   "id": "mf-giraffe-7-vertebrae",
+   "animal": "الزرافة",
+   "statementAr": "عدد فقرات رقبة الزرافة هو نفسه عند الإنسان: سبع فقرات.",
+   "truth": "true",
+   "mythCorrected": "Assumed belief: a long neck needs more bones than a human neck. Not documented as a named myth on the pages read.",
+   "mythDocumentedBySource": "no",
+   "status": "ready (re-opened on raw pages, two sources agree)",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4547811/",
+    "wording": "It has been proposed that the giraffe possesses 8 cervical vertebrae due to the morphologic similarities between the giraffe T1 and a typical ruminant C7. Evidence on the phylogenetic constraint to the number of cervical vertebrae in mammals, however, suggests that the giraffe has 7 cervical vertebrae",
+    "read": "2026-12-11",
+    "tier": "peer-reviewed paper PLoS ONE 2015; raw page, HTTP 200"
+   },
+   "secondSource": {
+    "url": "https://www.snopes.com/fact-check/giraffes-neck-bones-humans/",
+    "wording": "Both giraffes and humans have seven neck bones known as the cervical vertebrae. (Rating: True)",
+    "read": "2026-12-11",
+    "tier": "secondary (fact-check), raw page, HTTP 200"
+   },
+   "differs": "The PLoS page says an 8-vertebrae count has been proposed in the past; it itself settles on 7. The PLoS page does not mention humans; the human count is on Snopes."
+  },
+  {
+   "id": "mf-white-rhino-colour",
+   "animal": "وحيد القرن الأبيض",
+   "statementAr": "لون وحيد القرن الأبيض أفتح بكثير من لون وحيد القرن الأسود.",
+   "truth": "false",
+   "mythCorrected": "White rhinos are white / lighter than black rhinos",
+   "mythDocumentedBySource": "yes (page says \"despite their names\")",
+   "status": "ready (second source found; Taronga page still unreachable)",
+   "source": {
+    "url": "https://www.savetherhino.org/rhino-info/species/white-rhino/",
+    "wording": "Skin colour: the colour of their skin is grey. There is no difference in the skin colour of white and black rhinos, despite their names",
+    "read": "2026-12-11",
+    "tier": "conservation NGO, raw page, HTTP 200"
+   },
+   "secondSource": null,
+   "differs": "The v1 explanation \"named for the wide lip (Afrikaans wyd)\" is not on this page; the page says only \"their broad upper lip is adjusted to this type of food (hence the synonym square-lipped)\". Keep the name-origin out of the explanation or call it a common explanation."
+  },
+  {
+   "id": "mf-lioness-hunt",
+   "animal": "الأسد",
+   "statementAr": "في السافانا المفتوحة، اللبوات هن من يقمن بمعظم الصيد في القطيع.",
+   "truth": "true",
+   "mythCorrected": "Assumed belief: the male lion (\"king\") does the hunting. Not documented as a named myth on the page read.",
+   "mythDocumentedBySource": "no",
+   "status": "ready (second source found; Britannica still 403)",
+   "source": {
+    "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+    "wording": "Showy males have more difficulty hunting than females because of their conspicuousness, therefore females in a pride do the majority of hunting.",
+    "read": "2026-12-11",
+    "tier": "university database, raw page, HTTP 200"
+   },
+   "secondSource": null,
+   "differs": "ADW has no \"open savanna\" qualifier and no mention that males hunt more in scrub (that was Britannica in v1). Phrase without a habitat qualifier or keep the qualifier and accept it rests on Britannica alone."
+  },
+  {
+   "id": "mf-zebra-stripes-unique",
+   "animal": "الحمار الوحشي",
+   "statementAr": "لكل حمار وحشي نمط خطوط فريد يميّزه عن غيره.",
+   "truth": "true",
+   "mythCorrected": "none identified (surprise fact, not a corrected myth)",
+   "mythDocumentedBySource": "no",
+   "status": "ready (second source found; Britannica still 403)",
+   "source": {
+    "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+    "wording": "Each individual's stripe pattern is unique and acts as an identifying characteristic similar to fingerprints in human beings.",
+    "read": "2026-12-11",
+    "tier": "university database, raw page, HTTP 200"
+   },
+   "secondSource": null,
+   "differs": "ADW page is Burchell's zebra (Equus burchellii), the species the catalogue lists as plains zebra. Likely high confidence (v1 guessed 75-80% true); not polled."
+  },
+  {
+   "id": "mf-hyena-cats",
+   "animal": "الضبع المرقط",
+   "statementAr": "الضبع أقرب في القرابة إلى القطط منه إلى الكلاب.",
+   "truth": "true",
+   "mythCorrected": "Hyenas are dog relatives (they look and behave dog-like)",
+   "mythDocumentedBySource": "partly (Wikipedia Hyena says they are \"behaviourally and morphologically similar to canids ... due to convergent evolution\")",
+   "status": "ready (second source found; Britannica still 403)",
+   "source": {
+    "url": "https://animaldiversity.org/accounts/Hyaenidae/",
+    "wording": "Hyaenidae are most closely related to the viverrids, herpestids, and cats.",
+    "read": "2026-12-11",
+    "tier": "university database, raw page, HTTP 200"
+   },
+   "secondSource": {
+    "url": "https://en.wikipedia.org/wiki/Hyena",
+    "wording": "Suborder: Feliformia ... Although phylogenetically closer to felines and viverrids, hyenas are behaviourally and morphologically similar to canids in several elements due to convergent evolution",
+    "read": "2026-12-11",
+    "tier": "Wikipedia (second tier; uncontested)"
+   },
+   "differs": "ADW says \"most closely related to the viverrids, herpestids, and cats\": cats are not the single closest group. The statement says \"closer to cats than to dogs\", which both pages support. Do not say \"closest to cats\". The 30-million-year figure from v1 is not on ADW or Wikipedia extract read."
+  },
+  {
+   "id": "mf-elephant-jump",
+   "animal": "الفيل الأفريقي",
+   "statementAr": "الفيل لا يستطيع القفز.",
+   "truth": "true",
+   "mythCorrected": "none identified (surprise fact, not a corrected myth)",
+   "mythDocumentedBySource": "no",
+   "status": "ready for the statement; the v1 explanation must change",
+   "source": {
+    "url": "https://www.livescience.com/54606-why-elephants-cannot-jump.html",
+    "wording": "But, perhaps unsurprisingly, they can't jump. It's hard to say why that is, largely because scientists haven't specifically studied why elephants can't jump. But it's likely because of the animals' enormous heft, and because they have relatively weak leg muscles and fairly inflexible ankles",
+    "read": "2026-12-11",
+    "tier": "secondary (science news, 2016-04-30), raw page, HTTP 200"
+   },
+   "secondSource": null,
+   "differs": "YES. v1 explanation (\"heavy body and vertical leg structure\") is not what this page says. The page says the reason is unstudied (\"it's likely ... heft ... weak leg muscles ... inflexible ankles\"), and that elephants never go airborne when running. Use only the \"cannot jump\" statement, not a cause."
+  },
+  {
+   "id": "mf-cheetah-roar",
+   "animal": "الفهد",
+   "truth": "false",
+   "mythCorrected": "Cheetahs roar like other big cats",
+   "mythDocumentedBySource": "yes",
+   "status": "ready (confirmed 2026-12-11 sample check)",
+   "source": {
+    "url": "https://nationalzoo.si.edu/node/10504",
+    "wording": "Cheetahs don't roar... They purr, bark, stutter, growl, hiss and chirp",
+    "read": "2026-12-11",
+    "tier": "Smithsonian National Zoo"
+   },
+   "secondSource": null,
+   "differs": "none",
+   "statementAr": "الفهد (الشيتا) يستطيع الزئير مثل الأسد."
+  },
+  {
+   "id": "mf-hippo-blood-sweat",
+   "animal": "فرس النهر",
+   "truth": "false",
+   "mythCorrected": "Hippos sweat blood / the red fluid is blood",
+   "mythDocumentedBySource": "yes",
+   "status": "ready",
+   "source": {
+    "url": "https://www.scientificamerican.com/article/do-hippopotamuses-actuall/",
+    "wording": "secrete a reddish oily fluid sometimes called \"blood sweat\"... But the fluid is not sweat",
+    "read": "2026-12-11",
+    "tier": "Scientific American"
+   },
+   "secondSource": null,
+   "differs": "none",
+   "statementAr": "السائل الأحمر الذي يفرزه فرس النهر هو دم."
+  },
+  {
+   "id": "mf-hyena-scavenger",
+   "animal": "الضبع المرقط",
+   "truth": "false",
+   "mythCorrected": "Hyenas mostly scavenge",
+   "mythDocumentedBySource": "yes",
+   "status": "ready",
+   "source": {
+    "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "wording": "reputation for being mostly scavengers, however, this is not accurate. A study in the Kalahari found that 70 % of the diet was composed of direct kills",
+    "read": "2026-12-11",
+    "tier": "ADW"
+   },
+   "secondSource": {
+    "url": "https://animaldiversity.org/accounts/Hyaenidae/",
+    "wording": "Although hyaenas are commonly thought of as scavengers, they are also skilled hunters that are able to take down quite large prey",
+    "read": "2026-12-11",
+    "tier": "ADW family page (read 2026-12-11)"
+   },
+   "differs": "Hyaenidae page is a family statement; use the Crocuta page for the spotted hyena claim.",
+   "statementAr": "الضبع المرقط يعيش أساسًا على جيف الحيوانات التي تقتلها حيوانات أخرى."
+  },
+  {
+   "id": "mf-rhino-horn-bone",
+   "animal": "وحيد القرن الأبيض",
+   "truth": "false",
+   "mythCorrected": "Rhino horn is bone / ivory-like",
+   "mythDocumentedBySource": "yes (Save the Rhino calls \"compressed hair\" a mistake)",
+   "status": "ready",
+   "source": {
+    "url": "https://people.ohio.edu/witmerl/2006_rhino_horn.htm",
+    "wording": "composed entirely of tiny keratin tubes embedded in a keratinous matrix, without any bony core",
+    "read": "2026-12-11",
+    "tier": "university"
+   },
+   "secondSource": {
+    "url": "https://www.savetherhino.org/our-work/protecting-rhinos/what-is-rhino-horn-made-of",
+    "wording": "composed primarily of keratin",
+    "read": "2026-12-11",
+    "tier": "NGO"
+   },
+   "differs": "none",
+   "statementAr": "قرن وحيد القرن مصنوع من العظم."
+  },
+  {
+   "id": "mf-warthog-kneel",
+   "animal": "الخنزير الوحشي",
+   "truth": "true",
+   "mythCorrected": "none identified (surprise fact)",
+   "mythDocumentedBySource": "no",
+   "status": "ready",
+   "source": {
+    "url": "https://awf.org/node/5184",
+    "wording": "kneeling on their calloused, hairy, padded knees to eat short grass",
+    "read": "2026-12-11",
+    "tier": "AWF"
+   },
+   "secondSource": null,
+   "differs": "second source (San Diego Zoo) not re-opened",
+   "statementAr": "الورثوغ (الخنزير البري الأفريقي) يركع على ركبتيه الأماميتين ليأكل."
+  },
+  {
+   "id": "mf-hippo-cant-swim",
+   "animal": "فرس النهر",
+   "truth": "true",
+   "mythCorrected": "Hippos are good swimmers",
+   "mythDocumentedBySource": "partly",
+   "status": "ready (word-risk: players may call walking in water swimming)",
+   "source": {
+    "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+    "wording": "They can't swim, breathe underwater, or even float",
+    "read": "2026-12-11",
+    "tier": "National Geographic"
+   },
+   "secondSource": null,
+   "differs": "Snopes second source not re-opened",
+   "statementAr": "فرس النهر لا يستطيع السباحة ولا الطفو على الماء."
+  },
+  {
+   "id": "mf-hyena-female-dominant",
+   "animal": "الضبع المرقط",
+   "truth": "true",
+   "mythCorrected": "Assumed belief: males lead the clan. Not documented as a named myth.",
+   "mythDocumentedBySource": "no",
+   "status": "ready",
+   "source": {
+    "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+    "wording": "All females are dominant to all males",
+    "read": "2026-12-11",
+    "tier": "ADW"
+   },
+   "secondSource": null,
+   "differs": "Britannica second source 403",
+   "statementAr": "في عشيرة الضباع المرقطة، الإناث هي المسيطرة على الذكور."
+  },
+  {
+   "id": "mf-wildebeest-calf",
+   "animal": "النو الأزرق",
+   "truth": "true",
+   "mythCorrected": "none identified (surprise fact)",
+   "mythDocumentedBySource": "no",
+   "status": "ready for \"stands about 6 minutes after birth\" only",
+   "source": {
+    "url": "https://www.pbs.org/wnet/nature/animal-guide-blue-wildebeest/3255",
+    "wording": "A calf can stand on its own six minutes after birth",
+    "read": "2026-12-11",
+    "tier": "PBS Nature"
+   },
+   "secondSource": null,
+   "differs": "the \"runs with the herd in about 10 minutes\" part rests on Britannica (403) and is not confirmed",
+   "statementAr": "عجل النو يقف ويركض مع القطيع بعد دقائق قليلة من ولادته."
+  },
+  {
+   "id": "mf-lion-cub-spots",
+   "animal": "الأسد",
+   "truth": "true",
+   "mythCorrected": "none identified (surprise fact)",
+   "mythDocumentedBySource": "no",
+   "status": "ready, wording must change",
+   "source": {
+    "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+    "wording": "Cubs have brown spots on a grayish coat until the age of three months; spots may remain on stomach",
+    "read": "2026-12-11",
+    "tier": "ADW"
+   },
+   "secondSource": null,
+   "differs": "v1 said \"dark spots ... fade as they mature\"; ADW says \"brown spots ... until the age of three months\". Use ADW wording.",
+   "statementAr": "يولد صغار الأسد وعلى فرائها بقع داكنة."
+  }
+ ],
+ "withheld": [
+  {
+   "id": "mf-hippo-kills-more-than-lions",
+   "reason": "DISPUTED: no authoritative lion comparison; hippo figures are unofficial estimates. Stays withheld."
+  },
+  {
+   "id": "mf-giraffe-tongue-dark",
+   "reason": "confirmed on Giraffe Conservation Foundation page but banded \"too-obvious\" in v1; excluded from pool"
+  },
+  {
+   "id": "mf-ostrich-head-sand",
+   "reason": "ostrich outside the 18; banded too-obvious"
+  },
+  {
+   "id": "mf-meerkat-sentry",
+   "reason": "meerkat outside the 18; single source Britannica Kids 403; ADW meerkat page raw text read 2026-12-11 has no sentinel-behaviour sentence matching \"sentinel|sentry|lookout\", so no second source"
+  }
+ ]
+}
