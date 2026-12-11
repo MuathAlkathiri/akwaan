@@ -1,7 +1,12 @@
 import { firstNoteSongsOf } from './first-note-songs';
 import {
+  OPEN_SONG_SPARES,
+  clueDatesTheSong,
+  openSongClue,
   openSongEntityId,
   openSongGuidance,
+  openSongPin,
+  openSongSlotFames,
   pinsCoverBatch,
   usedSongLabels,
 } from './first-note-open-songs';
@@ -91,5 +96,114 @@ describe('من أول نغمة open songs', () => {
     expect(text).toContain('1999 or earlier');
     expect(text).toContain('- مقادير — طلال مداح');
     expect(text).not.toContain('RECENT SONGS ONLY');
+  });
+
+  it('puts what was already asked before everything it could steer', () => {
+    const text = openSongGuidance({
+      maxBidSeconds: 15,
+      maxOriginalYear: 1999,
+      singers: ['محمد عبدالوهاب'],
+      used: ['يا مسافر وحدك — محمد عبدالوهاب'],
+      spares: OPEN_SONG_SPARES,
+    });
+    const used = text.indexOf('ALREADY ASKED');
+    expect(used).toBeGreaterThan(-1);
+    expect(used).toBeLessThan(text.indexOf('Singers this Scope'));
+    expect(used).toBeLessThan(text.indexOf('CLASSICS ONLY'));
+    expect(text).toContain('ALREADY ASKED (1)');
+    expect(text).toContain('its slot is lost');
+  });
+
+  it('asks for spares of both fames, with no era clue', () => {
+    const text = openSongGuidance({
+      maxBidSeconds: 15,
+      singers: [],
+      used: [],
+      spares: 3,
+    });
+    expect(text).toContain('also return 3 spare songs in spares');
+    expect(text).toContain('One song per singer in the batch, spares included');
+    expect(text).toContain('give an other clue');
+    expect(text).not.toMatch(/era \(the decade/);
+    expect(
+      openSongGuidance({ maxBidSeconds: 15, singers: [], used: [] }),
+    ).not.toContain('SPARES');
+  });
+
+  it("reads each slot's fame from its template", () => {
+    expect(
+      openSongSlotFames(['icon-artist', 'known-artist', 'icon-era', undefined]),
+    ).toEqual(['icon', 'known', 'icon', null]);
+  });
+
+  it('finds the pin behind a pinned id, and none behind an open one', () => {
+    expect(openSongPin(scope, pinId(0))).toBe(scope.songs[0]);
+    expect(
+      openSongPin(scope, 'first-note:song:zaman-al-tayyibin:اغنيه'),
+    ).toBeUndefined();
+  });
+
+  it('tells a clue that dates the song from one that does not', () => {
+    for (const clue of [
+      'الستينات',
+      'طرب مصري من الستينيات',
+      'أغنية 1966',
+      'من ١٩٧٦',
+      'من زمن عبدالحليم',
+      'أغنية عقد السبعين',
+    ])
+      expect(clueDatesTheSong(clue)).toBe(true);
+    for (const clue of ['طرب مصري', 'طرب كويتي', 'أغنية فيلم مصري'])
+      expect(clueDatesTheSong(clue)).toBe(false);
+  });
+
+  describe('the clue of a model-named song', () => {
+    const sourced = scope.songs.find((song) => song.originalYear)!;
+    const unsourced = scope.songs.find((song) => !song.originalYear)!;
+
+    it("never shows the model's era for a song it named", () => {
+      // «أهواك», 2026-12-11: «الستينات» from the model, a 1957 song.
+      expect(
+        openSongClue({
+          asked: 'era',
+          modelClue: 'الستينات',
+          artistAr: 'عبدالحليم حافظ',
+        }),
+      ).toEqual({ kind: 'artist', clue: 'عبدالحليم حافظ' });
+    });
+
+    it('shows an era from a pin with a sourced year', () => {
+      expect(
+        openSongClue({
+          pin: sourced,
+          asked: 'era',
+          modelClue: 'التسعينات',
+          artistAr: 'x',
+        }),
+      ).toEqual({
+        kind: 'era',
+        clue: expect.stringMatching(/^ال.+ات$/),
+        originalYear: sourced.originalYear,
+      });
+    });
+
+    it("falls back to the pin's singer for a pin with no source", () => {
+      expect(
+        openSongClue({ pin: unsourced, asked: 'era', artistAr: 'x' }),
+      ).toEqual({ kind: 'artist', clue: unsourced.artist.nameAr });
+    });
+
+    it('keeps a colour clue only when it dates nothing', () => {
+      expect(
+        openSongClue({ asked: 'other', modelClue: 'طرب مصري', artistAr: 'x' }),
+      ).toEqual({ kind: 'other', clue: 'طرب مصري' });
+      expect(
+        openSongClue({
+          asked: 'other',
+          modelClue: 'طرب مصري من الستينات',
+          artistAr: 'نجاة',
+        }),
+      ).toEqual({ kind: 'artist', clue: 'نجاة' });
+    });
   });
 });
