@@ -5,7 +5,6 @@ import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
 import { isFcCardFamily } from './fc-card-angles';
 import { isComposedFamily, isComposedVisualFamily } from './composed-visuals';
-import { isCraftingGridSlot } from './minecraft-crafting';
 
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
@@ -192,11 +191,12 @@ describe('approved Video Games family catalogs', () => {
         // FC card families are drawn by the engine's composer (D-112), so
         // they wait for no upload and no rights path (rights are the
         // owner's, never a blocker).
-        // So is the Minecraft crafting grid (D-127): a real recipe with one
-        // slot emptied, drawn from the game's own data.
+        // So is any family that declares a recipe (recipe compositor): the
+        // Minecraft crafting grid (D-127), a real recipe with one slot
+        // emptied, drawn from the game's own data.
         const engineDrawn =
           (scope === 'fifa' && isFcCardFamily(family.familyKey)) ||
-          isCraftingGridSlot(scope, family.familyKey);
+          Boolean(family.recipeImage);
         const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
         if (CLOSEST_MODES_OPENED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('active');
