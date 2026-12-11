@@ -8,8 +8,11 @@ import {
   QASSA_ATHAR_DATASET,
 } from './qassa-athar-dataset';
 
-/** The six Scopes of the Animals World (proposed D-137). */
-const SCOPES = ['savanna', 'jungle', 'marine', 'birds', 'desert', 'venomous'];
+/**
+ * The six Scopes of the Animals World (proposed D-137). «حيوانات البر» (`wild`)
+ * replaced the savanna (owner, 2026-12-11).
+ */
+const SCOPES = ['wild', 'jungle', 'marine', 'birds', 'desert', 'venomous'];
 
 describe('the خمّن المخفي dataset', () => {
   it('declares five columns, weight as a number', () => {

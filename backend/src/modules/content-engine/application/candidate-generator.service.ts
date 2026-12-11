@@ -46,6 +46,7 @@ import {
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
+import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
 import { FIRST_NOTE_AUDIO_SLOT } from '../domain/media-requirements';
 import {
   BOMB_IMAGE_KINDS,
@@ -3057,6 +3058,18 @@ export class CandidateGeneratorService {
           };
         }
       }
+      // A close-up and a full photo of one animal are two questions where
+      // the Scope's catalog says so (owner, animals/wild, 2026-12-11). The
+      // presentation is the family's, written by the engine: what the model
+      // put in its own payload under that name is never kept.
+      draft = withSubjectPresentation(
+        draft,
+        assignedSlot
+          ? input.context.canonicalFamilies?.families?.find(
+              (family) => family.familyKey === assignedSlot.familyKey,
+            )?.subjectPresentation
+          : undefined,
+      );
       const mergedAuthoring = {
         ...(authoring ?? {}),
         ...(assignedSlot

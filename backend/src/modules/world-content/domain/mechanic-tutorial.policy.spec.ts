@@ -125,7 +125,7 @@ describe('qassa-athar tutorial contract', () => {
     const input = qassaAtharScenario([
       'plains-zebra',
       'jaguar',
-      'serval',
+      'gray-wolf',
       'spotted-hyena',
       'cheetah',
     ]);
@@ -198,11 +198,13 @@ describe('qassa-athar tutorial contract', () => {
 
   it('ends with the hidden animal found, and only then', () => {
     expect(
-      qassaAtharCodes(qassaAtharScenario(['plains-zebra', 'jaguar', 'serval'])),
+      qassaAtharCodes(
+        qassaAtharScenario(['plains-zebra', 'jaguar', 'gray-wolf']),
+      ),
     ).toEqual(['TUTORIAL_QASSA_ATHAR_LAST_GUESS_NOT_HIDDEN']);
     expect(
       qassaAtharCodes(
-        qassaAtharScenario(['plains-zebra', 'cheetah', 'jaguar', 'serval']),
+        qassaAtharScenario(['plains-zebra', 'cheetah', 'jaguar', 'gray-wolf']),
       ),
     ).toEqual([
       'TUTORIAL_QASSA_ATHAR_LAST_GUESS_NOT_HIDDEN',

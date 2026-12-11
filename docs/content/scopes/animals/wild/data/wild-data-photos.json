@@ -1,0 +1,929 @@
+{
+ "asOf": "2026-12-11",
+ "method": "Wikimedia Commons API only, no image opened. (1) categorymembers of \"Category:Quality images of <species>\" (Commons-reviewed photos); for the gazelles with no such category, the direct species category. (2) categoryinfo of the species category. (3) CirrusSearch deepcategory counts, which include non-photo files (books, art) and are INFLATED, shown only for scale. Title keywords prove little because most titles are place and number only; \"clear\" and \"daylight\" are NOT established by any figure here.",
+ "animals": {
+  "lion": {
+   "qualityImagesFiles": 179,
+   "directSpeciesCategoryFiles": 160,
+   "deepSearchHitsInflated": 73744,
+   "closeUpTitleHits": 10,
+   "bodyTitleHits": 2,
+   "closeUpExamples": [
+    "Left Head Lioness Serengeti Nov26 A7CR 16363.jpg",
+    "Lion (Panthera leo) cub head Chobe.jpg",
+    "Lion (Panthera leo) male head Serengeti.jpg",
+    "Lion (Panthera leo) old male head Chobe.jpg"
+   ],
+   "bodyExamples": [
+    "A lion resting at Dulahazra Safari Park, Bangladesh.jpg",
+    "Lioness Collar Sitting Luangwa Jul23 A7C 06324.jpg"
+   ],
+   "qiCategory": "Quality images of Panthera leo",
+   "listedFromCategory": "Quality images of Panthera leo"
+  },
+  "tiger": {
+   "qualityImagesFiles": 78,
+   "directSpeciesCategoryFiles": 58,
+   "deepSearchHitsInflated": 20670,
+   "closeUpTitleHits": 2,
+   "bodyTitleHits": 3,
+   "closeUpExamples": [
+    "Close-up view of the head of a white tiger, yawning with the tongue out.jpg",
+    "The Powerful Yawn of a Bengal Tiger at Ranthambore national park.jpg"
+   ],
+   "bodyExamples": [
+    "Amur Tiger Panthera tigris altaica Cub Walking 1500px.jpg",
+    "Standing white tiger.jpg",
+    "Tiger Resting Mudumalai Mar21 DSC01313.jpg"
+   ],
+   "qiCategory": "Quality images of Panthera tigris",
+   "listedFromCategory": "Quality images of Panthera tigris"
+  },
+  "wolf": {
+   "qualityImagesFiles": 50,
+   "directSpeciesCategoryFiles": 32,
+   "deepSearchHitsInflated": 40467,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 1,
+   "closeUpExamples": [],
+   "bodyExamples": [
+    "Juraparc 06-07-2013 - Wolf resting in the sun.jpg"
+   ],
+   "qiCategory": "Quality images of wolves",
+   "listedFromCategory": "Quality images of wolves"
+  },
+  "bear": {
+   "qualityImagesFiles": 46,
+   "directSpeciesCategoryFiles": 77,
+   "deepSearchHitsInflated": 8219,
+   "closeUpTitleHits": 2,
+   "bodyTitleHits": 2,
+   "closeUpExamples": [
+    "Closeup kodiak bear hamburg.JPG",
+    "Male kodiak bear face.JPG"
+   ],
+   "bodyExamples": [
+    "Brown bear (Ursus arctos arctos) running.jpg",
+    "Juraparc 06-07-2013 - Bear resting.jpg"
+   ],
+   "qiCategory": "Quality images of Ursus arctos",
+   "listedFromCategory": "Quality images of Ursus arctos"
+  },
+  "fox": {
+   "qualityImagesFiles": 66,
+   "directSpeciesCategoryFiles": 3,
+   "deepSearchHitsInflated": 11235,
+   "closeUpTitleHits": 1,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [
+    "Red Fox Portrait.png"
+   ],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Vulpes vulpes",
+   "listedFromCategory": "Quality images of Vulpes vulpes"
+  },
+  "hyena": {
+   "qualityImagesFiles": 30,
+   "directSpeciesCategoryFiles": 0,
+   "deepSearchHitsInflated": 2135,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 5,
+   "closeUpExamples": [],
+   "bodyExamples": [
+    "Sitting Spotted Hyena Luangwa Jul23 A7C 06239.jpg",
+    "Sitting Spotted Hyena Luangwa Jul23 A7C 06244.jpg",
+    "Walking Spotted Hyena Luangwa Jul23 A7C 05770.jpg",
+    "Walking Spotted Hyena Luangwa Jul23 A7C 05771.jpg"
+   ],
+   "qiCategory": "Quality images of Crocuta crocuta",
+   "listedFromCategory": "Quality images of Crocuta crocuta"
+  },
+  "elephant": {
+   "qualityImagesFiles": 217,
+   "directSpeciesCategoryFiles": 0,
+   "deepSearchHitsInflated": 8151,
+   "closeUpTitleHits": 6,
+   "bodyTitleHits": 4,
+   "closeUpExamples": [
+    "101 African bush elephant face close-up in Etosha National Park Photo by Giles Laurent.jpg",
+    "Elephant Bull Trunk 2019-07-27.jpg",
+    "ElephantsTrunkWrestling.jpg",
+    "Female Bush Elephant Head Kafue Jul23 A7R 05227.jpg"
+   ],
+   "bodyExamples": [
+    "Elephant running.jpg",
+    "Female Calf Bush Elephant Walking Luangwa Jul23 A7C 05735.jpg",
+    "Left Walking Juvenile African Bush Elephant Serengeti Nov26 A7CR 17038.jpg",
+    "Right Walking Elephant Serengeti Nov26 A7CR 16823.jpg"
+   ],
+   "qiCategory": "Quality images of Loxodonta africana",
+   "listedFromCategory": "Quality images of Loxodonta africana"
+  },
+  "giraffe": {
+   "qualityImagesFiles": 18,
+   "directSpeciesCategoryFiles": 119,
+   "deepSearchHitsInflated": 1420,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Giraffa camelopardalis",
+   "listedFromCategory": "Quality images of Giraffa camelopardalis"
+  },
+  "zebra": {
+   "qualityImagesFiles": 105,
+   "directSpeciesCategoryFiles": 0,
+   "deepSearchHitsInflated": 4407,
+   "closeUpTitleHits": 11,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [
+    "011 Plains zebra eye close-up in Etosha National Park Photo by Giles Laurent.jpg",
+    "098 Plains zebra eyes close-up in Etosha National Park Photo by Giles Laurent.jpg",
+    "099 Plains zebra head close-up in Etosha National Park Photo by Giles Laurent.jpg",
+    "100 Plains zebra hair patterns close-up in Etosha National Park Photo by Giles Laurent.jpg"
+   ],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Equus quagga",
+   "listedFromCategory": "Quality images of Equus quagga"
+  },
+  "rhino": {
+   "qualityImagesFiles": 53,
+   "directSpeciesCategoryFiles": 114,
+   "deepSearchHitsInflated": 2689,
+   "closeUpTitleHits": 3,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [
+    "Waterberg Nashorn2.jpg",
+    "White rhinoceros head - Sofia zoo - 2.jpg",
+    "White rhinoceros head - Sofia zoo.jpg"
+   ],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Ceratotherium simum",
+   "listedFromCategory": "Quality images of Ceratotherium simum"
+  },
+  "gorilla": {
+   "qualityImagesFiles": 40,
+   "directSpeciesCategoryFiles": 0,
+   "deepSearchHitsInflated": 1568,
+   "closeUpTitleHits": 1,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [
+    "Western lowland gorilla (Gorilla gorilla gorilla) closeup eating.jpg"
+   ],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Gorilla gorilla",
+   "listedFromCategory": "Quality images of Gorilla gorilla"
+  },
+  "chimp": {
+   "qualityImagesFiles": 13,
+   "directSpeciesCategoryFiles": 132,
+   "deepSearchHitsInflated": 1848,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 1,
+   "closeUpExamples": [],
+   "bodyExamples": [
+    "016 Alpha male chimpanzee walking at Kibale forest National Park Photo by Giles Laurent.jpg"
+   ],
+   "qiCategory": "Quality images of Pan troglodytes",
+   "listedFromCategory": "Quality images of Pan troglodytes"
+  },
+  "kangaroo": {
+   "qualityImagesFiles": 3,
+   "directSpeciesCategoryFiles": 29,
+   "deepSearchHitsInflated": 663,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Osphranter rufus",
+   "listedFromCategory": "Quality images of Osphranter rufus"
+  },
+  "panda": {
+   "qualityImagesFiles": 11,
+   "directSpeciesCategoryFiles": 35,
+   "deepSearchHitsInflated": 5598,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Ailuropoda melanoleuca",
+   "listedFromCategory": "Quality images of Ailuropoda melanoleuca"
+  },
+  "croc": {
+   "qualityImagesFiles": 35,
+   "directSpeciesCategoryFiles": 166,
+   "deepSearchHitsInflated": 3143,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Crocodylus niloticus",
+   "listedFromCategory": "Quality images of Crocodylus niloticus"
+  },
+  "gazelle_dorcas": {
+   "qualityImagesFiles": 0,
+   "directSpeciesCategoryFiles": 95,
+   "deepSearchHitsInflated": 217,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [],
+   "bodyExamples": [],
+   "qiCategory": null,
+   "listedFromCategory": "Gazella dorcas"
+  },
+  "gazelle_mountain": {
+   "qualityImagesFiles": 0,
+   "directSpeciesCategoryFiles": 28,
+   "deepSearchHitsInflated": 56,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 1,
+   "closeUpExamples": [],
+   "bodyExamples": [
+    "PikiWiki Israel 14396 Deer resting.JPG"
+   ],
+   "qiCategory": null,
+   "listedFromCategory": "Gazella gazella"
+  },
+  "gazelle_thomson": {
+   "qualityImagesFiles": 18,
+   "directSpeciesCategoryFiles": 0,
+   "deepSearchHitsInflated": 424,
+   "closeUpTitleHits": 0,
+   "bodyTitleHits": 0,
+   "closeUpExamples": [],
+   "bodyExamples": [],
+   "qiCategory": "Quality images of Eudorcas thomsonii",
+   "listedFromCategory": "Quality images of Eudorcas thomsonii"
+  }
+ },
+ "noisyKeywordSearch": {
+  "lion": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 1198,
+    "sample": [
+     "File:Masyarakat adat Bonokeling memasuki makam kramat untuk prosesi acara adat Perlon Unggahan.jpg",
+     "File:Siraman Sedudo 3.jpg",
+     "File:Lioness Scratching Tree Cubs Walking Luangwa Jul23 A7C 06336.jpg",
+     "File:Lion's Head.jpg",
+     "File:Atalanta and Hippomenes, from 'Game of Mythology' (Jeu de la Mythologie) MET DP831090.jpg",
+     "File:Barongsai terpanjang di Tari liong.jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 5291,
+    "sample": [
+     "File:Left Head Lioness Serengeti Nov26 A7CR 16363.jpg",
+     "File:Panthera leo yawn (Kgalagadi, 2012).jpg",
+     "File:Portrait Lioness Eyes Shut Serengeti Nov26 A7CR 16366.jpg",
+     "File:Portrait Lioness Flies Serengeti Nov26 A7CR 16359.jpg",
+     "File:Portrait Lioness Flies Serengeti Nov26 A7CR 16353.jpg",
+     "File:Lion (cc).jpg"
+    ]
+   },
+   "part": {
+    "term": "(mane)",
+    "hits": 154,
+    "sample": [
+     "File:Mane (10512921613).jpg",
+     "File:Golden Mane crown.jpg",
+     "File:The Mane Attraction (19277849326).jpg",
+     "File:The mane event, Northern Cape (6252700239).jpg",
+     "File:Golden mane behind the bush (Unsplash).jpg",
+     "File:African lion - Big mane - Masai Mara National Park.jpg"
+    ]
+   }
+  },
+  "tiger": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 624,
+    "sample": [
+     "File:Standing white tiger.jpg",
+     "File:Maya Tigress Walk.jpg",
+     "File:John Collier - Priestess of Bacchus.jpg",
+     "File:Bengal tiger walking on the grass.jpg",
+     "File:7R45781 Tiger running in River.jpg",
+     "File:Tigress walking 1884~1886.gif"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 1724,
+    "sample": [
+     "File:Macan Berjalan.jpg",
+     "File:Closeup Tiger Face Rathambore (2414511083).jpg",
+     "File:Tiger Face (10971343685).jpg",
+     "File:MAA DURGA FACE.png",
+     "File:Keibu Keioiba (Tiger head cartoon face).jpg",
+     "File:Edwin Landseer - Isaac van Amburgh and his Animals (detail) - WGA12438.jpg"
+    ]
+   },
+   "part": {
+    "term": "(stripes)",
+    "hits": 654,
+    "sample": [
+     "File:Tiger stripes dyer.jpg",
+     "File:2 x Saab JAS-39 Gripen and 2 x Aero L-159 of the Czech Air Force, based at AFB Čáslav, inflight.jpg",
+     "File:Bamboo-Lined Forest Trail in Tadoba Andhari National Park.jpg",
+     "File:STRIPES ALL OVER.jpg",
+     "File:Tiger Stripes (29808869755).jpg",
+     "File:Can the Tiger Change His Stripes? - Well, He Might - DPLA - 8649138640ca77ef2dbdc61d28a4c6d4.jpg"
+    ]
+   }
+  },
+  "wolf": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 2175,
+    "sample": [
+     "File:White Wolf Standing 6 (49261954443).jpg",
+     "File:Ford B0317 NLGRF photo contact sheet (1976-06-20)(Gerald Ford Library).jpg",
+     "File:Dog walking 2.png",
+     "File:Shih tzu walking in the snow.jpg",
+     "File:English Setter running through grass.jpg",
+     "File:Around The Corner - panoramio.jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 3378,
+    "sample": [
+     "File:Shiba Inu cream portrait.jpg",
+     "File:Borzoi portrait Flickr2.jpg",
+     "File:Loup gris (Canis lupus ).jpg",
+     "File:MC Timberwolf.jpg",
+     "File:West Highland White Terrier face portrait May 2023.jpg",
+     "File:Shar Pie.jpg"
+    ]
+   },
+   "part": {
+    "term": "(face)",
+    "hits": 1466,
+    "sample": [
+     "File:Shiba Inu cream portrait.jpg",
+     "File:Kaleb's Gesicht.jpg",
+     "File:Mexican Wolf 2 yfb-edit 1.jpg",
+     "File:Berger Des Pyrenees A Face Rase.jpg",
+     "File:Akita Inu Face Daiju.jpg",
+     "File:\"Pretty Face bulldog continental 2021.jpg\".jpg"
+    ]
+   }
+  },
+  "bear": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 364,
+    "sample": [
+     "File:Running bear.jpg",
+     "File:Running bear 2.jpg",
+     "File:Brown bear cubs running through the brush.jpg",
+     "File:Grizzly bear cub walking brown bear.jpg",
+     "File:Brown bear (Ursus arctos arctos) running.jpg",
+     "File:Cub standing (32882777783).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 379,
+    "sample": [
+     "File:Portrait of a Bear, Lake Clark National Park.jpg",
+     "File:Bear head side kodiak.JPG",
+     "File:Closeup kodiak bear male.JPG",
+     "File:Face male kodiak bear.JPG",
+     "File:Ursus arctos closeup, looking up and toward the right.jpg",
+     "File:Brownbear closeup Tongass JSK 007 (52503088979).jpg"
+    ]
+   },
+   "part": {
+    "term": "(claws OR paw)",
+    "hits": 50,
+    "sample": [
+     "File:Grizzly, or brown, bears are found throughout Denali. (36106ed0-1dd8-b71c-07ed-73544ea246c7).jpg",
+     "File:Canada, collana in artigli di grizzli, xviii secolo.jpg",
+     "File:Wiesbaden-Fasanerie vordere Bärentatze.jpg",
+     "File:Bearclaw2.jpg",
+     "File:Bearclaw.jpg",
+     "File:Griffes de grizzli.jpg"
+    ]
+   }
+  },
+  "fox": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 261,
+    "sample": [
+     "File:LRK-Desert-Fox-Walking (15627344153).jpg",
+     "File:Péripolos.JPG",
+     "File:Vulpes vulpes cascadensis (cropped).jpg",
+     "File:Collared (7030763293).jpg",
+     "File:My Public Lands Roadtrip- Wildlife in Wyoming (19725812789).jpg",
+     "File:My Public Lands Roadtrip- Wildlife in Wyoming (19289859004).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 1676,
+    "sample": [
+     "File:Wiesbaden Fasanerie Fuchs2.JPG",
+     "File:Head of a suburban fox (geograph 4602920).jpg",
+     "File:Red fox face mammal vulpes vulpes.jpg",
+     "File:Iberian red fox side view.jpg",
+     "File:\"I spy something beginning with C\" (8925806721).jpg",
+     "File:Portrait of a red fox in Rautas fjällurskog.jpg"
+    ]
+   },
+   "part": {
+    "term": "(ears OR tail)",
+    "hits": 150,
+    "sample": [
+     "File:Red fox with minor tail mange.jpg",
+     "File:Perky Ears (685846740).jpg",
+     "File:Ears Back (5335698644).jpg",
+     "File:Fuchs-2018.jpg",
+     "File:\"A word in your ear\" - geograph.org.uk - 2843443.jpg",
+     "File:Frozen Red Fox.jpg"
+    ]
+   }
+  },
+  "hyena": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 43,
+    "sample": [
+     "File:Walking Spotted Hyena Luangwa Jul23 A7C 05770.jpg",
+     "File:Walking Spotted Hyena Luangwa Jul23 A7C 05771.jpg",
+     "File:Walking Spotted Hyena Rear Luangwa Jul23 A7C 06250.jpg",
+     "File:Hyena Running (18633267260).jpg",
+     "File:Hyena Running (24746649586).jpg",
+     "File:Walking (2247148724).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 125,
+    "sample": [
+     "File:Portrait of spotted hyena.jpg",
+     "File:Intimate portrait of spirit animal (52031298790).jpg",
+     "File:کفتار.jpg",
+     "File:Hyena.jpg",
+     "File:Spotted hyena walking in grass - DPLA - 7a44d489b366ab50963e211dc861cd25.jpg",
+     "File:Stamp of Rwanda - 1972 - Colnect 989256 - Spotted Hyena Crocuta crocuta.jpeg"
+    ]
+   },
+   "part": {
+    "term": "(ears)",
+    "hits": 22,
+    "sample": [
+     "File:Hyena2 (PSF).png",
+     "File:Hyena With Ears Back (49899039956).jpg",
+     "File:SPOTTED HYENA (10136175163).jpg",
+     "File:SPOTTED HYENA (9672307375).jpg",
+     "File:SPOTTED HYENA (10136069535).jpg",
+     "File:SPOTTED HYENA (10053466084).jpg"
+    ]
+   }
+  },
+  "elephant": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 269,
+    "sample": [
+     "File:Lonely Kariba Elephant - Zimbabwe 1993 - Keep the Car Running (4441502014).jpg",
+     "File:Elephant running.jpg",
+     "File:Elephant Walking Out.jpg",
+     "File:African Bull elephant walking towards camera in August 2013.jpg",
+     "File:Right Walking Elephant Serengeti Nov26 A7CR 16823.jpg",
+     "File:Elephant Walking in High Grass.jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 398,
+    "sample": [
+     "File:101 African bush elephant face close-up in Etosha National Park Photo by Giles Laurent.jpg",
+     "File:Closeup on face of African elephant at Oakland Zoo (11549184055).jpg",
+     "File:Head of Jumbo.png",
+     "File:A guide to the third and fourth Egyptian rooms - predynastic antiquites, mummied birds and animals, portrait statues, figures of gods, tools, implements and weapons, scarabs, amulets, jewellery, and (14564612278).jpg",
+     "File:African elephant, portrait from the side (14005496953).jpg",
+     "File:African elephant, portrait from the side (14005501293).jpg"
+    ]
+   },
+   "part": {
+    "term": "(tusk OR trunk)",
+    "hits": 335,
+    "sample": [
+     "File:Elephant Tusks.jpg",
+     "File:Serengeti 22 (14700355762).jpg",
+     "File:Elephant - South Africa- Safari.jpg",
+     "File:Loxodonta Africana tusk.jpg",
+     "File:Elefante africano de sabana (Loxodonta africana), parque nacional Kruger, Sudáfrica, 2018-07-25, DD 19.jpg",
+     "File:Africa Speaks! (1930) - Ivory.jpg"
+    ]
+   }
+  },
+  "giraffe": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 29,
+    "sample": [
+     "File:Giraffe walking on the grass.jpg",
+     "File:Running (172909591).jpeg",
+     "File:Giraffe standing in grass - DPLA - c15db26d625323f71f0e39a086fa5cf3.jpg",
+     "File:Group of giraffes walking near trees - DPLA - bc1d272369f609e5c581e207a5c4391e.jpg",
+     "File:Two giraffes standing near water - DPLA - 4bf86a8c2644cf17ce6db602114a53fc.jpg",
+     "File:Tyrannosaurus-rex-walking.webp"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 123,
+    "sample": [
+     "File:A Potrait Shot of Two Rothschild's Giraffes.jpg",
+     "File:Giraffe Portrait, Woburn Safari Park.jpg",
+     "File:Rothschild's Giraffe (Giraffa camelopardalis rothschildi) male (18127839701).jpg",
+     "File:Giraffe portrait.JPG",
+     "File:Giraffa camelopardalis head (Profil).jpg",
+     "File:Giraffe-Drinking-Nairobi.JPG"
+    ]
+   },
+   "part": {
+    "term": "(neck OR ossicones)",
+    "hits": 45,
+    "sample": [
+     "File:Rothschild's Giraffe (Giraffa camelopardalis rothschildi) male (18127839701).jpg",
+     "File:Two Giraffes at Odds With Each Other.jpg",
+     "File:Group of giraffes walking near trees - DPLA - bc1d272369f609e5c581e207a5c4391e.jpg",
+     "File:Two giraffes standing near water - DPLA - 4bf86a8c2644cf17ce6db602114a53fc.jpg",
+     "File:Giraffe standing in grass - DPLA - c15db26d625323f71f0e39a086fa5cf3.jpg",
+     "File:Birds and nature (1901) (14569095497).jpg"
+    ]
+   }
+  },
+  "zebra": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 181,
+    "sample": [
+     "File:Running zebra.jpg",
+     "File:Zebra running Ngorongoro.jpg",
+     "File:Attack of a lioness on a giraffe 10.jpg",
+     "File:Xlions attack 5000.jpg",
+     "File:Xlions attack 200.jpg",
+     "File:Xlions attack 4000.jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 220,
+    "sample": [
+     "File:Equus quagga burchellii (melanistic).jpg",
+     "File:011 Plains zebra eye close-up in Etosha National Park Photo by Giles Laurent.jpg",
+     "File:Zebra Closeup (22211089308).jpg",
+     "File:Zebra Head Right Luangwa Zambia Jul23 A7C 05917.jpg",
+     "File:Zebra portrait.jpg",
+     "File:Portrait of a zebra (43858345424).jpg"
+    ]
+   },
+   "part": {
+    "term": "(stripes)",
+    "hits": 119,
+    "sample": [
+     "File:Portrait of two zebras drinking 3 (6073140985).jpg",
+     "File:Stripes in Serenity.jpg",
+     "File:Stripes 5.jpg",
+     "File:Zebra stripes (4371979363).jpg",
+     "File:Smart zebra stripes (5090106065).jpg",
+     "File:Black stripes, no white (5404994481).jpg"
+    ]
+   }
+  },
+  "rhino": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 48,
+    "sample": [
+     "File:109 Male White rhinoceros walking in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
+     "File:108 Male White rhinoceros walking in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
+     "File:Great and small game of Africa - an account of the distribution… (1899) (14755265212).jpg",
+     "File:Ceratotherium simum-foot-Lisbon 19.JPG",
+     "File:Southern White Rhinoceros walking in Hamilton Zoo.jpg",
+     "File:White Rhinos (Ceratotherium simum) female and calf running away ... (32105125690).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 160,
+    "sample": [
+     "File:Face Ceratotherium simum mexico zoo.jpg",
+     "File:White Rhino closeup of horn (4391756270).jpg",
+     "File:Ceratotherium simum (portrait).jpg",
+     "File:Ceratotherium simum-portrait-Lisbon 02.JPG",
+     "File:Side shot of white rhino.jpeg",
+     "File:Zoo Beauval 12 06 2010 14 Ceratotherium simum simum.jpg"
+    ]
+   },
+   "part": {
+    "term": "(horn OR horns)",
+    "hits": 47,
+    "sample": [
+     "File:Badak Putih (Ceratotherium simum).jpg",
+     "File:Ceratotherium simum-horns-Lisbon 07.JPG",
+     "File:Horns of Africa.jpg",
+     "File:Records of big game with their distribution, characteristics, dimensions, weights, and horn and tusk measurements (1914) (14565710239).jpg",
+     "File:\"Horns are totally overrated!\" (6336856919).jpg",
+     "File:Two horn rhino.jpg"
+    ]
+   }
+  },
+  "gorilla": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 17,
+    "sample": [
+     "File:Western lowland gorilla standing in forest - DPLA - 5e2aa5c5fb289e09e0ced15babc32c2a.jpg",
+     "File:4.2.ZooKR WesternLowland Gorilla Kidogo on a tightrope by Photographer Magnus Neuhaus.jpg",
+     "File:Gorrilla (16735357464).jpg",
+     "File:Gorrilla (17150404717).jpg",
+     "File:Western Lowland Gorilla.jpg",
+     "File:Gorilla gorilla01.jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 185,
+    "sample": [
+     "File:Baby Gorilla Face Closeup (17387001974).jpg",
+     "File:Gorilla gorilla at the Bronx Zoo 022.jpg",
+     "File:Gorilla gorilla at the Bronx Zoo 017.jpg",
+     "File:Gorilla gorilla at the Bronx Zoo 026.jpg",
+     "File:Gorilla gorilla at the Bronx Zoo 021.jpg",
+     "File:Gorilla gorilla at the Bronx Zoo 019.jpg"
+    ]
+   },
+   "part": {
+    "term": "(hands OR hand)",
+    "hits": 32,
+    "sample": [
+     "File:A hand-book to the primates (Plate XL) (5589462024).jpg",
+     "File:The hands, feet, nose and ear of a gorilla. Lithograph by G Wellcome V0021479.jpg",
+     "File:Gorilla-hand.jpg",
+     "File:Gorilla in Prague ZOO called Bikira (19975744438).jpg",
+     "File:ゴリラの手形 (14994852803).jpg",
+     "File:Em - Gorilla gorilla - 3.jpg"
+    ]
+   }
+  },
+  "chimp": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 20,
+    "sample": [
+     "File:016 Alpha male chimpanzee walking at Kibale forest National Park Photo by Giles Laurent.jpg",
+     "File:Guide leaflet (1901) (14581882127).jpg",
+     "File:Cambridge Natural History Mammalia Fig 283.png",
+     "File:Salient features of the Homo naledi foot.jpg",
+     "File:Schimpanse balancierend Pan troglodytes Tierpark Hellabrunn-1.jpg",
+     "File:Young Chimp on Two Legs (19721262411).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 92,
+    "sample": [
+     "File:Races and skulls.png",
+     "File:Michael Jackson with Donna Ashlock 1986 by UPI (cropped)2.jpg",
+     "File:Michael Jackson with Donna Ashlock 1986 by UPI.jpg",
+     "File:Michael Jackson with Donna Ashlock 1986 by UPI (cropped).jpg",
+     "File:Salient features of the Homo naledi foot.jpg",
+     "File:Chimpanzee with offspring - DPLA - 05570d0d96626f00def4128a5eb46413.jpg"
+    ]
+   },
+   "part": {
+    "term": "(face)",
+    "hits": 34,
+    "sample": [
+     "File:Egg on your face (8616088692).jpg",
+     "File:Creation by Evolution (1928) p302 face Köhler's Sultan.jpg",
+     "File:Creation by Evolution (1928) p300 face chimpanzee piling boxes.jpg",
+     "File:Chimps Washing Faces (16835847854).jpg",
+     "File:Chimpanzee female Twycross.jpg",
+     "File:Betagter Schimpanse Leintalzoo Schwaigern 2013.JPG"
+    ]
+   }
+  },
+  "kangaroo": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 7,
+    "sample": [
+     "File:Walking with the roos Detroit Zoo June 2007.jpg",
+     "File:Red kangaroo standing in grass close up - DPLA - f60fe2817f703fb036a2f33ab1026cfd.jpg",
+     "File:Coiled Kangaroo (21820155768).jpg",
+     "File:CSIRO ScienceImage 1878 Female Red Kangaroo Cleaning Her Pouch.jpg",
+     "File:Кенгури.jpg",
+     "File:An Australian marsupial, the red kangaroo, Macropus rufus (Desmarest) (Animal Biology, Fig. 282) (1933).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 34,
+    "sample": [
+     "File:Red kangaroo standing in grass close up - DPLA - f60fe2817f703fb036a2f33ab1026cfd.jpg",
+     "File:Red kangaroo lying on ground - DPLA - 5f2964cbdc244413cfe6c4fd93757dbb.jpg",
+     "File:Roo Closeup (6485944441).jpg",
+     "File:Grey Kangaroo head Australian Zoo-01and (3381351263).jpg",
+     "File:Australia Zoo Grey Kangaroo head macro-1and (3385953138).jpg",
+     "File:Grey Kangaroo head Australian Zoo-02and (3381356877).jpg"
+    ]
+   },
+   "part": {
+    "term": "(pouch OR joey)",
+    "hits": 69,
+    "sample": [
+     "File:Kangaroo joey.jpg",
+     "File:Mother with Joey.jpg",
+     "File:Zoo keeper showing me the inside of a kangaroo's pouch - 4.jpg",
+     "File:Zoo keeper showing me the inside of a kangaroo's pouch - 2.jpg",
+     "File:Zoo keeper showing me the inside of a kangaroo's pouch - 5.jpg",
+     "File:Zoo keeper showing me the inside of a kangaroo's pouch - 1.jpg"
+    ]
+   }
+  },
+  "panda": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 43,
+    "sample": [
+     "File:Panda Walking 5.jpg",
+     "File:Panda Walking 6.jpg",
+     "File:Panda Walking 3.jpg",
+     "File:Panda Walking 1.jpg",
+     "File:Panda Walking 4.jpg",
+     "File:Panda Walking and Smiling.jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 327,
+    "sample": [
+     "File:Stamp of Indonesia - 1996 - Colnect 684513 - Rhinoceros.jpeg",
+     "File:Stamp of Indonesia - 1996 - Colnect 253511 - Javan Rhinoceros Rhinoceros sondaicus.jpeg",
+     "File:Stamp of Indonesia - 1989 - Colnect 256568 - Bornean Orangutan Pongo pygmaeus.jpeg",
+     "File:Stamp of Indonesia - 1989 - Colnect 256567 - Bornean Orangutan Pongo pygmaeus.jpeg",
+     "File:Stamp of Indonesia - 2000 - Colnect 947704 - Komodo Dragon Varanus komodoensis.jpeg",
+     "File:Stamp of Indonesia - 1989 - Colnect 256570 - Bornean Orangutan Pongo pygmaeus.jpeg"
+    ]
+   },
+   "part": {
+    "term": "(eating OR bamboo)",
+    "hits": 211,
+    "sample": [
+     "File:Giant panda eating bamboo Taipei Zoo.jpg",
+     "File:Pandas eating Bamboo - panoramio.jpg",
+     "File:Panda eating Bamboo leaves.jpg",
+     "File:Pandas eating bamboo Washington Zoo.JPG",
+     "File:Panda eating bamboo in Panda Base.jpg",
+     "File:First eating the bamboo shoots-- (7987448506).jpg"
+    ]
+   }
+  },
+  "croc": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 21,
+    "sample": [
+     "File:Child Horus Standing on Crocodiles by Boston Public Library.jpg",
+     "File:Child Horus Standing on Crocodiles by Boston Public Library (cropped).jpg",
+     "File:Child Horus Standing on Crocodiles by Boston Public Library (cropped) - 2.jpg",
+     "File:Crocodylus niloticus individual walking next to the Sante River from within the Voyager Ziwani Safari Camp, on the edge of the Tsavo West National Park, near Ziwani, Kenya.jpg",
+     "File:Crocodylus niloticus individual walking next to the Sante River from within the Voyager Ziwani Safari Camp, on the edge of the Tsavo West National Park, near Ziwani, Kenya 2.jpg",
+     "File:Crocodylus niloticus individual walking next to the Sante River from within the Voyager Ziwani Safari Camp, on the edge of the Tsavo West National Park, near Ziwani, Kenya 3.jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 208,
+    "sample": [
+     "File:Plaque with head and shoulders of a priestly figure, opposite side head of priestly figure and most of a figure of crocodile-headed god MET DP236169.jpg",
+     "File:Plaque with head and shoulders of a priestly figure, opposite side head of priestly figure and most of a figure of crocodile-headed god MET DP236169 (cropped).jpg",
+     "File:Croc face.JPG",
+     "File:Denario Aegypto capta.jpg",
+     "File:Augustus, denarius, 28 BC, RIC I 275a.jpg",
+     "File:Octavianus Aegypto Capta 2020154.jpg"
+    ]
+   },
+   "part": {
+    "term": "(teeth OR jaws OR mouth)",
+    "hits": 43,
+    "sample": [
+     "File:Crocodylus niloticus im Kölner Zoo -20140321-RM-103546.jpg",
+     "File:Open mouth Crocodile.jpg",
+     "File:Krokodil-im-Zoo.jpg",
+     "File:Nile crocodile with jaws open.jpg",
+     "File:Zebra Escapes the Jaws of 2 Crocodiles HD 3.png",
+     "File:Zebra Escapes the Jaws of 2 Crocodiles HD 4.png"
+    ]
+   }
+  },
+  "gazelle_dorcas": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 2,
+    "sample": [
+     "File:Sacred geography, and antiquities (1872) (14748991756).jpg",
+     "File:The book of antelopes (1894) (14782390355).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 15,
+    "sample": [
+     "File:The book of antelopes (1894) (14759390526).jpg",
+     "File:Great and small game of Africa - an account of the distribution… (1899) (14568941119).jpg",
+     "File:DorcasGazelleNHMLondon.jpg",
+     "File:Dorcas gazelle fayoum zoo by Hatem Moushir.JPG",
+     "File:IN Alain Zoo (26418091192).jpg",
+     "File:Gacela dorcas1.jpg"
+    ]
+   },
+   "part": {
+    "term": "(horns)",
+    "hits": 5,
+    "sample": [
+     "File:The contemporary land mammals of Egypt (including Sinai) (1980) Fig. 157.png",
+     "File:Antilope dorcas - schedel - 1700-1880 - Print - Iconographia Zoologica - Special Collections University of Amsterdam - UBA01 IZ21400235.tif",
+     "File:The book of antelopes (1894) (14782390355).jpg",
+     "File:The book of antelopes (1894) (14759390526).jpg",
+     "File:Great and small game of Africa - an account of the distribution… (1899) (14568941119).jpg"
+    ]
+   }
+  },
+  "gazelle_mountain": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 0,
+    "sample": []
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 8,
+    "sample": [
+     "File:Stamp of Abu Dhabi - 1971 - Colnect 288507 - Mountain Gazelle Gazella gazella.jpeg",
+     "File:Stamp of Abu Dhabi - 1966 - Colnect 197400 - 1 - Mountain Gazelle Gazella gazella - Surcharged.jpeg",
+     "File:Stamp of Abu Dhabi - 1966 - Colnect 197399 - 1 - Mountain Gazelle Gazella gazella - Surcharged.jpeg",
+     "File:Stamp of Abu Dhabi - 1966 - Colnect 197401 - 1 - Mountain Gazelle Gazella gazella - Surcharged.jpeg",
+     "File:Stamp of Abu Dhabi - 1972 - Colnect 393003 - 1 - Mountain Gazelle Gazella gazella - Overprinted.jpeg",
+     "File:Stamp of Abu Dhabi - 1964 - Colnect 197387 - Mountain Gazelle Gazella gazella.jpeg"
+    ]
+   },
+   "part": {
+    "term": "(horns)",
+    "hits": 2,
+    "sample": [
+     "File:ذكر غزال الجبل الفلسطيني ربيع 2022.jpg",
+     "File:ذكر غزال الجبل الفلسطيني ربيع 2022 (cropped).jpg"
+    ]
+   }
+  },
+  "gazelle_thomson": {
+   "body": {
+    "term": "(standing OR walking OR running)",
+    "hits": 14,
+    "sample": [
+     "File:Thomson's gazelle walking near flamingos - DPLA - 6669efcca4050a2d03241471717f57f1.jpg",
+     "File:Thomson's gazelle standing near water - DPLA - b91cb74dfd64fec8630c0b8bdb6c0e4d.jpg",
+     "File:Gazella thomsonii in flight.jpg",
+     "File:Serengeti Thomson-Gazelle3.jpg",
+     "File:1973-12-26 Ngorongoro - Thomson gazelle.jpg",
+     "File:MK-8250 (22414746937).jpg"
+    ]
+   },
+   "close": {
+    "term": "(portrait OR head OR face OR closeup)",
+    "hits": 40,
+    "sample": [
+     "File:Thomson's gazelle with offspring in grass - DPLA - 65906081624bae6d7b4c2772e9d11e59.jpg",
+     "File:Thomson's gazelle walking near flamingos - DPLA - 6669efcca4050a2d03241471717f57f1.jpg",
+     "File:Thomson's gazelle standing near water - DPLA - b91cb74dfd64fec8630c0b8bdb6c0e4d.jpg",
+     "File:Gazella thomsonii Thomsons Gazelle in Tanzania 2846 Nevit head.jpg",
+     "File:Great and small game of Africa - an account of the distribution… (1899) (14755279152).jpg",
+     "File:Serengeti Thomson-Gazelle3.jpg"
+    ]
+   },
+   "part": {
+    "term": "(horns)",
+    "hits": 11,
+    "sample": [
+     "File:Thomsons-gazelle horns.jpg",
+     "File:Gazelle With Uneven Horns.jpg",
+     "File:Serengeti Thomson-Gazelle3.jpg",
+     "File:1884 Gazella thomsonii.jpg",
+     "File:On safari - big game hunting in British East Africa, with studies in bird-life (1908) (14728005776).jpg",
+     "File:Thomson's gazelle (Eudorcas thomsoni) - Flickr - Lip Kee.jpg"
+    ]
+   }
+  }
+ }
+}

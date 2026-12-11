@@ -323,10 +323,19 @@ describe('MediaVisualCheckService', () => {
       mustNotShow: [],
       subject: { name: 'Mars', nameAr: 'مارس', description: 'صورة شوكولاتة مارس' },
     };
+    /** A clean reply to the plain-subject schema. */
+    const plain = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'unstated',
+      shownFraming: 'whole',
+    };
 
     it('asks whether the picture shows it, and names what it is', async () => {
       const { service, provider } = build({
-        reply: { readableText: '', leaks: false, depictsSubject: true, reason: 'a chocolate bar' },
+        reply: { ...plain, reason: 'a chocolate bar' },
       });
       await expect(service.check(mars)).resolves.toEqual({ status: 'clear' });
       const [call] = provider.generateText.mock.calls[0] as unknown as [
@@ -340,7 +349,7 @@ describe('MediaVisualCheckService', () => {
 
     it('is off-subject when the picture shows something else of that name', async () => {
       const { service } = build({
-        reply: { readableText: '', leaks: false, depictsSubject: false, reason: 'the planet Mars' },
+        reply: { ...plain, depictsSubject: false, reason: 'the planet Mars' },
       });
       await expect(service.check(mars)).resolves.toEqual({
         status: 'off-subject',
@@ -370,6 +379,110 @@ describe('MediaVisualCheckService', () => {
       ];
       expect(call.prompt).not.toContain('depictsSubject');
       expect(call.responseSchema.required).not.toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('overlaidText');
+    });
+
+    it('asks for stamped-on text and both framings', async () => {
+      const { service, provider } = build({ reply: plain });
+      await service.check(mars);
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.responseSchema.required).toEqual(
+        expect.arrayContaining([
+          'overlaidText',
+          'claimedFraming',
+          'shownFraming',
+        ]),
+      );
+      expect(call.prompt).toContain('dreamstime');
+      expect(call.prompt).toContain('photographer credit');
+    });
+
+    const hyena = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الضبع المرقط', 'الضبع', 'Hyena'],
+      mustNotShow: [],
+      subject: {
+        name: 'Spotted hyena',
+        nameAr: 'الضبع المرقط',
+        description: 'صورة لحيوان مرقط يتحرك في السافانا، جسمه كله واضح',
+      },
+    };
+
+    it('is off-subject when a watermark or credit strip is stamped on, even naming no answer', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          readableText: 'gettyimages Credit: Tosca Korver / 500px 2222496546',
+          overlaidText: true,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'agency strip',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('stamped on the photograph');
+      expect(verdict.evidence).toContain('gettyimages');
+    });
+
+    it('is off-subject when the description claims the whole body and the picture is a portrait', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'head and shoulders',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('whole Spotted hyena is in frame');
+    });
+
+    it('is off-subject when the description claims a close-up and the picture is the whole animal', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'part',
+          shownFraming: 'whole',
+          reason: 'whole giraffe',
+        },
+      });
+      await expect(service.check(hyena)).resolves.toMatchObject({
+        status: 'off-subject',
+      });
+    });
+
+    it('is clear when the framing matches, or the description states none', async () => {
+      for (const [claimedFraming, shownFraming] of [
+        ['whole', 'whole'],
+        ['part', 'part'],
+        ['unstated', 'part'],
+        ['unstated', 'whole'],
+      ]) {
+        const { service } = build({
+          reply: { ...plain, claimedFraming, shownFraming, reason: 'ok' },
+        });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'clear',
+        });
+      }
+    });
+
+    it('is unchecked, never clear, when the overlay or framing answers are missing or unknown', async () => {
+      for (const reply of [
+        { readableText: '', leaks: false, depictsSubject: true, reason: 'x' },
+        { ...plain, shownFraming: 'half' },
+        { ...plain, claimedFraming: undefined },
+      ]) {
+        const { service } = build({ reply });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
     });
   });
 

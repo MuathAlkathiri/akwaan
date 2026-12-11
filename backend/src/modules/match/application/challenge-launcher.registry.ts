@@ -40,6 +40,12 @@ export interface MatchSelectableContentItem {
   /** `mechanicPayload.closestSlider.mode`, when authored for «مين أقرب». */
   closestSliderMode?: string;
   /**
+   * `mechanicPayload.subjectPresentation`, written by the Content Engine for
+   * a family whose Scope declared one (animals/wild: `close-up`,
+   * `full-photo`). Absent on every other item.
+   */
+  subjectPresentation?: string;
+  /**
    * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
    * fill the challenge. Absent means non-reserve.
    */
@@ -104,6 +110,21 @@ export interface MatchChallengeLaunchRequirements {
   maxMatchingItems?: {
     predicate(item: MatchSelectableContentItem): boolean;
     max: number;
+  };
+
+  /**
+   * Items that must not meet in one draw: two that share a subject key when
+   * either of them is guarded. Only a guarded item ever makes the draw skip
+   * one, so a pool with none draws exactly as without this. Like the cap
+   * above, a pool that cannot fill the challenge under it fails cleanly with
+   * an insufficient-content error.
+   *
+   * القنبلة: a close-up and a full photo of one animal are two questions, but
+   * never both in one bomb (owner, animals/wild, 2026-12-11).
+   */
+  subjectGuard?: {
+    keysOf(item: MatchSelectableContentItem): string[];
+    guards(item: MatchSelectableContentItem): boolean;
   };
 
   /**

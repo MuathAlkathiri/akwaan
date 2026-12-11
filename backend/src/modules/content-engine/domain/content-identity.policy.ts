@@ -15,6 +15,7 @@ import {
   SemanticFact,
   SemanticTarget,
 } from './content-identity.types';
+import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 
 /**
  * Standard Arabic generic stems where the prompt text does not define the puzzle.
@@ -754,7 +755,11 @@ export function extractContentIdentity(
 
   const cognitiveTask = inferCognitiveTask(rawPrompt, mode, familyKey);
   const semanticTarget = extractSemanticTarget(input, normPrompt);
-  const mechanicPayload = extractMechanicPayloadIdentity(input);
+  const presentation = subjectPresentationOf(input.mechanicPayload);
+  const mechanicPayload = {
+    ...extractMechanicPayloadIdentity(input),
+    ...(presentation ? { subjectPresentation: presentation } : {}),
+  };
 
   const fingerprint = `${cognitiveTask.taskType}:${semanticTarget.normalizedValue}:${mechanicPayload.structureKey}`;
 
@@ -896,6 +901,38 @@ export function compareContentIdentities(
   const isCrossScope = Boolean(
     a.scopeKey && b.scopeKey && a.scopeKey !== b.scopeKey,
   );
+
+  // 0. A close-up and a full photo of one animal are two questions (owner,
+  // animals/wild, 2026-12-11): in القنبلة the picture is the question. Only
+  // items whose family declared a presentation in the catalog carry one, and
+  // only two of them from the same Scope with different presentations are
+  // decided here; the same presentation twice, or an item without one, goes
+  // on to every check below exactly as before. The other half of the ruling
+  // — never both in one bomb — is the bomb draw's (BombChallengeLauncher).
+  const presentationA = a.mechanicPayload.subjectPresentation;
+  const presentationB = b.mechanicPayload.subjectPresentation;
+  if (
+    presentationA &&
+    presentationB &&
+    presentationA !== presentationB &&
+    a.scopeKey &&
+    a.scopeKey === b.scopeKey
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_SUBJECT_PRESENTATION',
+      explanation: `The Scope declares "${presentationA}" and "${presentationB}" pictures of one subject to be different questions.`,
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask:
+          a.cognitiveTask.taskType === b.cognitiveTask.taskType
+            ? 'MATCH'
+            : 'MISMATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
 
   // Subjective prompts have no objective answer key. Compare their prompt
   // evidence without declaring unknown relationships distinct.

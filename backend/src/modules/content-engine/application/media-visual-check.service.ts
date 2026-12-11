@@ -70,18 +70,36 @@ const SUBJECT_VISION_SCHEMA = {
   },
 } as const;
 
-/** The leak look, plus: is this the kind of thing the question is about? */
+/**
+ * The leak look, plus: is this the kind of thing the question is about, is
+ * anything stamped on top of the photograph, and does the framing the author
+ * wrote down (D-116) hold?
+ */
 const PLAIN_SUBJECT_VISION_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['readableText', 'leaks', 'depictsSubject', 'reason'],
+  required: [
+    'readableText',
+    'leaks',
+    'depictsSubject',
+    'overlaidText',
+    'claimedFraming',
+    'shownFraming',
+    'reason',
+  ],
   properties: {
     readableText: { type: 'string' },
     leaks: { type: 'boolean' },
     depictsSubject: { type: 'boolean' },
+    overlaidText: { type: 'boolean' },
+    claimedFraming: { type: 'string', enum: ['whole', 'part', 'unstated'] },
+    shownFraming: { type: 'string', enum: ['whole', 'part'] },
     reason: { type: 'string' },
   },
 } as const;
+
+const FRAMINGS = ['whole', 'part'] as const;
+const CLAIMED_FRAMINGS = ['whole', 'part', 'unstated'] as const;
 
 const COLOUR_VISION_SCHEMA = {
   type: 'object',
@@ -574,6 +592,9 @@ export class MediaVisualCheckService {
         depictsSubject?: unknown;
         inGame?: unknown;
         targetColourHex?: unknown;
+        overlaidText?: unknown;
+        claimedFraming?: unknown;
+        shownFraming?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -619,6 +640,42 @@ export class MediaVisualCheckService {
         if (!verdict.depictsSubject) {
           const evidence = evidenceOf([
             `does not show ${input.subject.name}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        const claimed = (CLAIMED_FRAMINGS as readonly unknown[]).includes(
+          verdict.claimedFraming,
+        )
+          ? (verdict.claimedFraming as (typeof CLAIMED_FRAMINGS)[number])
+          : null;
+        const shown = (FRAMINGS as readonly unknown[]).includes(
+          verdict.shownFraming,
+        )
+          ? (verdict.shownFraming as (typeof FRAMINGS)[number])
+          : null;
+        if (typeof verdict.overlaidText !== 'boolean' || !claimed || !shown) {
+          return { status: 'unchecked' };
+        }
+        // A watermark, an agency strip or a photographer's credit names no
+        // answer, so the leak rule passes it; it is still not a picture to
+        // put on a TV (animals/savanna round 1: dreamstime, Getty).
+        if (verdict.overlaidText) {
+          const evidence = evidenceOf([
+            'text stamped on the photograph (watermark, credit or caption)',
+            verdict.readableText,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The author's written claim of what the picture shows (D-116): a
+        // head portrait is not "the whole body in frame", and a whole animal
+        // is not "a close-up of its coat". Unstated framing claims nothing.
+        if (claimed !== 'unstated' && claimed !== shown) {
+          const evidence = evidenceOf([
+            claimed === 'whole'
+              ? `the description says the whole ${input.subject.name} is in frame; the picture shows only part of it`
+              : `the description says a close-up of part of ${input.subject.name}; the picture shows all of it`,
             verdict.reason,
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
@@ -1251,6 +1308,9 @@ export class MediaVisualCheckService {
             `The picture is meant to show: ${input.subject.name}${input.subject.nameAr ? ` (${input.subject.nameAr})` : ''}.${input.subject.description ? ` As its author described it: ${input.subject.description}` : ''} The question above tells you what kind of thing that is.`,
             'Set "depictsSubject" to false only if the picture clearly shows a different kind of thing: something else that merely shares the name (the planet Mars for the Mars chocolate bar, a city for a dish named after it), a real person\'s portrait when the subject is a product, a mascot, a dish or a logo, a building, map, chart, document or landscape when the subject is an object, or a plainly different dish, product, animal or object.',
             'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
+            'Set "overlaidText" to true if anything was stamped on top of the photograph after it was taken, wherever it sits and however faint or translucent: a watermark or stock-agency name or logo (for example dreamstime, Getty Images, iStock, Shutterstock, Alamy), an agency or credit strip, a photographer credit or copyright line, an image ID number, a website address, or a caption bar. Look across the whole picture, the middle included, for faint repeated or diagonal marks. Writing that is part of the scene itself (a sign, a shirt, a product label, a badge) is false.',
+            `Set "claimedFraming" from the author's description only: "whole" if it says the whole ${input.subject.name} is inside the frame (the whole body, the whole object, a full photo), "part" if it says a close-up or one part of it, "unstated" if it says neither${input.subject.description ? '' : ' (no description was given, so "unstated")'}.`,
+            `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "part" if it shows only a part of it (a head or head-and-shoulders portrait, a face, a patch of skin, a single feature).`,
           ]
         : []),
       ...(input.colourTargetPart
