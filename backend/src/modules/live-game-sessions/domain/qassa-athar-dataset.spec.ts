@@ -1,29 +1,59 @@
-import { validateQassaAtharDataset } from './qassa-athar-clues';
+import {
+  QASSA_ATHAR_ROUND_COUNT,
+  formatQassaAtharNumber,
+  qassaAtharNearLookalikes,
+  validateQassaAtharDataset,
+} from './qassa-athar-clues';
 import { QASSA_ATHAR_DATASET } from './qassa-athar-dataset';
 
+/** The six Scopes of the Animals World (proposed D-137). */
+const SCOPES = ['savanna', 'jungle', 'marine', 'birds', 'desert', 'venomous'];
+
 describe('the قصّ الأثر dataset', () => {
-  it('declares the approved starting columns, weight as a number', () => {
+  it('declares six columns, weight and length as numbers', () => {
     expect(
-      QASSA_ATHAR_DATASET.columns.map((column) => [column.key, column.kind]),
+      QASSA_ATHAR_DATASET.columns.map((column) => [
+        column.key,
+        column.kind,
+        column.unit,
+      ]),
     ).toEqual([
-      ['class', 'categorical'],
-      ['diet', 'categorical'],
-      ['habitat', 'categorical'],
-      ['weightKg', 'numeric'],
-      ['legs', 'numeric'],
+      ['class', 'categorical', undefined],
+      ['diet', 'categorical', undefined],
+      ['habitat', 'categorical', undefined],
+      ['weightKg', 'numeric', 'kg'],
+      ['legs', 'numeric', 'count'],
+      ['lengthCm', 'numeric', 'cm'],
     ]);
   });
 
-  it('has no column problem of its own', () => {
-    // An empty list is refused for being empty and for nothing else.
-    const problems = validateQassaAtharDataset(QASSA_ATHAR_DATASET);
-    expect(problems.filter((p) => p.path.startsWith('columns'))).toEqual([]);
+  it('passes every check the game makes, against the six Scopes', () => {
+    // No twins, one known Scope each, every value of its column's type, no
+    // name or alternative name shared, no two numbers that print alike.
+    expect(
+      validateQassaAtharDataset(QASSA_ATHAR_DATASET, { scopeIds: SCOPES }),
+    ).toEqual([]);
   });
 
-  it('is playable whenever it holds animals at all', () => {
-    // Holds whichever way the list stands: empty while it waits for sourced
-    // weights and Scopes, and valid — no twins, one Scope each — once filled.
-    if (QASSA_ATHAR_DATASET.animals.length === 0) return;
-    expect(validateQassaAtharDataset(QASSA_ATHAR_DATASET)).toEqual([]);
+  it('holds 72 animals, and enough in every Scope to play it alone', () => {
+    expect(QASSA_ATHAR_DATASET.animals).toHaveLength(72);
+    for (const scope of SCOPES) {
+      const pool = QASSA_ATHAR_DATASET.animals.filter(
+        (animal) => animal.scopeId === scope,
+      );
+      expect(pool.length).toBeGreaterThanOrEqual(QASSA_ATHAR_ROUND_COUNT * 3);
+    }
+  });
+
+  it('has no pair the table can barely tell apart', () => {
+    expect(qassaAtharNearLookalikes(QASSA_ATHAR_DATASET)).toEqual([]);
+  });
+
+  it('writes the smallest and the largest animal readably', () => {
+    const weights = QASSA_ATHAR_DATASET.animals.map(
+      (animal) => animal.values.weightKg as number,
+    );
+    expect(formatQassaAtharNumber(Math.min(...weights), 'kg')).toBe('1.8 جرام');
+    expect(formatQassaAtharNumber(Math.max(...weights), 'kg')).toBe('190 طن');
   });
 });

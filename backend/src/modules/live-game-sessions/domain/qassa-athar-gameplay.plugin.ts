@@ -690,12 +690,14 @@ export function createQassaAtharPlugin(
           kind: column.kind,
         })),
       ),
-      // Names only. No attribute travels with the list, so it cannot be used
-      // to work the table backwards.
+      // Names only, with the other names a player may type. No attribute
+      // travels with the list, so it cannot be used to work the table
+      // backwards.
       animalsJson: JSON.stringify(
         dataset.animals.map((animal) => ({
           id: animal.id,
           nameAr: animal.nameAr,
+          ...(animal.aliasesAr?.length ? { aliasesAr: animal.aliasesAr } : {}),
         })),
       ),
       totalsJson: runtime.totalsJson,

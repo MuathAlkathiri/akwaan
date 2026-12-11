@@ -69,6 +69,7 @@ const DATASET: QassaAtharDataset = {
   ).map(([id, nameAr, cls, diet, habitat, weightKg, legs]) => ({
     id,
     nameAr,
+    ...(id === 'zebra' ? { aliasesAr: ['الزيبرا'] } : {}),
     scopeId: 'fixture',
     values: { class: cls, diet, habitat, weightKg, legs },
   })),
@@ -682,8 +683,18 @@ describe('قصّ الأثر — the hidden animal never leaks', () => {
     );
     expect(animals).toHaveLength(DATASET.animals.length);
     for (const animal of animals) {
-      expect(Object.keys(animal).sort()).toEqual(['id', 'nameAr']);
+      expect(Object.keys(animal).sort()).toEqual(
+        animal.id === 'zebra'
+          ? ['aliasesAr', 'id', 'nameAr']
+          : ['id', 'nameAr'],
+      );
     }
+    // The other names a player may type travel with the list; nothing else.
+    expect(animals.find((animal) => animal.id === 'zebra')).toEqual({
+      id: 'zebra',
+      nameAr: 'الحمار الوحشي',
+      aliasesAr: ['الزيبرا'],
+    });
   });
 
   it('sends the table’s columns as key, header and kind, and no vocabulary', () => {
