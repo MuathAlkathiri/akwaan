@@ -575,6 +575,86 @@ describe('unified preconfigured Match', () => {
       });
     });
 
+    describe('a position this account has already played to the end («خلّصتوها ✓»)', () => {
+      // Owner, 2026-12-11: no question is ever repeated, so a position with
+      // nothing unseen left can never be played and must not hold the Match.
+      const SPENT = key(1, WorldChallengeSlotKey.SLOT_2);
+
+      it('ends the Match once only spent positions are left', () => {
+        const match = unifiedMatch();
+        const order: Array<[number, WorldChallengeSlotKey]> = [];
+        for (const occurrenceIndex of [2, 0, 1]) {
+          for (const slotKey of MATCH_SLOT_ORDER) {
+            if (key(occurrenceIndex, slotKey) === SPENT) continue;
+            order.push([occurrenceIndex, slotKey]);
+          }
+        }
+        const [lastOccurrence, lastSlot] = order.pop()!;
+        for (const [occurrenceIndex, slotKey] of order) {
+          play(match, occurrenceIndex, slotKey);
+        }
+        // The last playable one, acknowledged with the spent position known.
+        const runtimeId = `runtime-${key(lastOccurrence, lastSlot)}`;
+        match.launchChallenge({
+          commandId: `launch-${runtimeId}`,
+          now: NOW,
+          occurrenceIndex: lastOccurrence,
+          slotKey: lastSlot,
+          challengeKey: 'read-your-opponent',
+          runtimeId,
+          contentItemIds: [`${runtimeId}-a`],
+          launchability: MatchSlotLaunchability.LAUNCHABLE,
+        });
+        match.completeChallenge({
+          commandId: `complete-${runtimeId}`,
+          now: NOW,
+          runtimeId,
+          events: events(runtimeId, TEAM_A.id, 1),
+        });
+        match.continueFromChallengeResult({
+          commandId: `continue-${runtimeId}`,
+          now: NOW,
+          spentPositionKeys: new Set([SPENT]),
+        });
+
+        expect(match.stage).toBe(MatchStage.MATCH_COMPLETE);
+        expect(match.status).toBe(MatchStatus.COMPLETED);
+        expect(match.challengeResults).toHaveLength(11);
+      });
+
+      it('returns to the board while a playable position is still open', () => {
+        const playable = key(0, WorldChallengeSlotKey.SLOT_1);
+        const board = unifiedMatch()
+          .unifiedBoard()
+          .map((position) => ({
+            ...position,
+            status:
+              position.positionKey === SPENT ||
+              position.positionKey === playable
+                ? MatchSlotStatus.AVAILABLE
+                : MatchSlotStatus.COMPLETED,
+          }));
+        expect(
+          unifiedMatchBoardPolicy.isComplete(board, new Set([SPENT])),
+        ).toBe(false);
+      });
+
+      it('does not treat an in-progress position as spent', () => {
+        const board = unifiedMatch()
+          .unifiedBoard()
+          .map((position) => ({
+            ...position,
+            status:
+              position.positionKey === SPENT
+                ? MatchSlotStatus.IN_PROGRESS
+                : MatchSlotStatus.COMPLETED,
+          }));
+        expect(
+          unifiedMatchBoardPolicy.isComplete(board, new Set([SPENT])),
+        ).toBe(false);
+      });
+    });
+
     it('keeps the two occurrences of one World scored separately', () => {
       const match = unifiedMatch();
       play(match, 0, WorldChallengeSlotKey.SLOT_1, { delta: 2 });

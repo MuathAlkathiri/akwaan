@@ -112,6 +112,15 @@ export class ContentItemService {
     return this.summarize(created);
   }
 
+  /** The Admin's «احتياطي» switch, for one item or a selection. */
+  async setFallback(
+    ids: string[],
+    isFallback: boolean,
+  ): Promise<{ updated: number }> {
+    const unique = [...new Set(ids)];
+    return { updated: await this.contentItems.setFallback(unique, isFallback) };
+  }
+
   async update(
     id: string,
     dto: UpdateContentItemDto,

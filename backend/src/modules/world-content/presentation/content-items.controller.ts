@@ -21,6 +21,7 @@ import { WorldContentAssetMutator } from '../application/world-content-asset.mut
 import {
   CreateContentItemDto,
   QueryContentItemsDto,
+  SetContentItemsFallbackDto,
   UpdateContentItemDto,
 } from '../dto/content-item.dto';
 import {
@@ -73,6 +74,14 @@ export class ContentItemsController {
   @Post()
   create(@Body() dto: CreateContentItemDto) {
     return envelope(this.contentItems.create(dto));
+  }
+
+  /** «احتياطي»: reserve questions, drawn only once the others run out. */
+  @Post('fallback')
+  setFallback(@Body() dto: SetContentItemsFallbackDto) {
+    return envelope(
+      this.contentItems.setFallback(dto.itemIds, dto.isFallback),
+    );
   }
 
   @Get(':contentItemId')
