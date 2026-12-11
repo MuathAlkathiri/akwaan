@@ -143,7 +143,10 @@ export function InlineMechanicTutorial({
       <GameScene
         example={{
           kind: "moving-xo",
-          ...(matches && tutorial?.scenario.prompt
+          ...(matches &&
+          tutorial &&
+          "prompt" in tutorial.scenario &&
+          tutorial.scenario.prompt
             ? { prompt: tutorial.scenario.prompt }
             : {}),
         }}

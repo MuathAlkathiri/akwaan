@@ -12,6 +12,7 @@ import {
   SAMPLE_LA_TAHRIQHA_TUTORIAL_SCENARIO,
   SAMPLE_MARHALA_TUTORIAL_SCENARIO,
   SAMPLE_ODD_PIECE_V2_TUTORIAL_SCENARIO,
+  SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
   SAMPLE_TOP5_TUTORIAL_SCENARIO,
   usePublishedTutorial,
   type BombTutorialScenario,
@@ -51,6 +52,7 @@ const PREVIEW_ROUTES = [
   { slug: "ekshifni", label: "اكشفني" },
   { slug: "la-tahriqha", label: "لا تحرقها" },
   { slug: "first-note", label: "من أول نغمة" },
+  { slug: "qassa-athar", label: "قصّ الأثر" },
 ] as const;
 
 // Dev-preview-only fallback scenarios for mechanics whose legacy demo files
@@ -315,6 +317,7 @@ function buildSampleTutorial(
     ekshifni: PREVIEW_EKSHIFNI_SCENARIO,
     "la-tahriqha": SAMPLE_LA_TAHRIQHA_TUTORIAL_SCENARIO,
     "first-note": PREVIEW_FIRST_NOTE_SCENARIO,
+    "qassa-athar": SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
   };
 
   if (mechanicKey === "moving-xo") {

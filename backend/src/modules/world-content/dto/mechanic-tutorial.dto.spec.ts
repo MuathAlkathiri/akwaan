@@ -110,4 +110,40 @@ describe('TutorialScenarioDto publication compatibility', () => {
     });
     expect(validateSync(dto5, { whitelist: true, forbidNonWhitelisted: true }).length).toBeGreaterThan(0);
   });
+
+  it('accepts a qassa-athar scenario without a prompt, and checks each guess', () => {
+    const scenario = {
+      kind: 'qassa-athar',
+      version: 1,
+      hiddenAnimalId: 'cheetah',
+      guesses: [
+        { team: 'team-a', animalId: 'plains-zebra' },
+        { team: 'team-b', animalId: 'jaguar' },
+        { team: 'team-a', animalId: 'cheetah' },
+      ],
+      caption: 'كل تخمين يكشف شيئًا',
+    };
+    const dto = plainToInstance(TutorialScenarioDto, scenario);
+    expect(
+      validateSync(dto, { whitelist: true, forbidNonWhitelisted: true }),
+    ).toEqual([]);
+
+    const badTeam = plainToInstance(TutorialScenarioDto, {
+      ...scenario,
+      guesses: [{ team: 'team-c', animalId: 'cheetah' }],
+    });
+    expect(
+      validateSync(badTeam, { whitelist: true, forbidNonWhitelisted: true })
+        .length,
+    ).toBeGreaterThan(0);
+
+    const noHidden = plainToInstance(TutorialScenarioDto, {
+      ...scenario,
+      hiddenAnimalId: undefined,
+    });
+    expect(
+      validateSync(noHidden, { whitelist: true, forbidNonWhitelisted: true })
+        .length,
+    ).toBeGreaterThan(0);
+  });
 });
