@@ -691,7 +691,12 @@ export const attachCandidateMedia = (
 export const chooseCandidateMediaSuggestion = (
   candidateId: string,
   slotKey: string,
-  data: { expectedMediaReviewRevision: number; downloadUrl: string },
+  data: {
+    expectedMediaReviewRevision: number;
+    downloadUrl: string;
+    /** YouTube only: where the clip starts, when the reviewer says. */
+    startSeconds?: number;
+  },
 ) =>
   unwrap<ReviewCandidate>(
     apiClient.post(mediaPath(candidateId, slotKey, "suggestion"), data),

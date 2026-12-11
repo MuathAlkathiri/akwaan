@@ -22,6 +22,10 @@ import type {
   ReviewCandidate,
 } from "./types";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
+import {
+  YOUTUBE_PROVIDER,
+  YoutubeAudioSuggestion,
+} from "@/features/content-engine-review/youtube-audio-suggestion";
 
 /**
  * §30.22 Phase 3B-1 — media review for one candidate.
@@ -62,6 +66,8 @@ const RIGHTS_LABELS: Record<string, string> = {
 };
 
 const FAILURE_REASON_LABELS: Record<string, string> = {
+  AWAITING_LOCAL_FETCH:
+    "اخترت مقطع من اليوتيوب. يوصل هنا بعد ما تشغّل أمر الجلب على جهازك.",
   AUDIO_PICK_REQUIRED:
     "لقينا أصوات مقترحة. اسمعها تحت واختر اللي يطابق السؤال.",
   AUDIO_NOT_FOUND:
@@ -98,6 +104,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   "fandom-wiki": "ويكي فاندوم",
   myinstants: "MyInstants",
   "itunes-preview": "معاينة iTunes",
+  youtube: "يوتيوب",
 };
 
 const CONFLICT_NOTICE =
@@ -387,6 +394,7 @@ function MediaSlotCard({
             downloadUrl: string;
             title: string;
             provider?: string;
+            startSeconds?: number;
           }
         | { kind: "approve" }
         | { kind: "reject"; reasonCode: string; explanation: string }
@@ -401,13 +409,20 @@ function MediaSlotCard({
             action.file,
           );
         case "audioSuggestion":
-          if (action.provider === "myinstants") {
+          // YouTube: the choice is recorded and the fetch tool brings it.
+          if (
+            action.provider === "myinstants" ||
+            action.provider === YOUTUBE_PROVIDER
+          ) {
             return api.chooseCandidateMediaSuggestion(
               candidate.candidateId,
               slotKey,
               {
                 expectedMediaReviewRevision: revision,
                 downloadUrl: action.downloadUrl,
+                ...(action.startSeconds !== undefined
+                  ? { startSeconds: action.startSeconds }
+                  : {}),
               },
             );
           }
@@ -669,7 +684,27 @@ function MediaSlotCard({
             اسمع المقطع واختر اللي يطابق السؤال، وبعدها راجعه واعتمده.
           </p>
           <ul className="space-y-2">
-            {audioSuggestions.map((suggestion) => (
+            {audioSuggestions.map((suggestion) =>
+              suggestion.provider === YOUTUBE_PROVIDER ? (
+                <YoutubeAudioSuggestion
+                  key={suggestion.downloadUrl}
+                  suggestion={suggestion}
+                  disabled={busy}
+                  waiting={
+                    !assetUrl &&
+                    slot?.pendingFetch?.downloadUrl === suggestion.downloadUrl
+                  }
+                  onChoose={(startSeconds) =>
+                    mutation.mutate({
+                      kind: "audioSuggestion",
+                      downloadUrl: suggestion.downloadUrl,
+                      title: suggestion.title,
+                      provider: suggestion.provider,
+                      startSeconds,
+                    })
+                  }
+                />
+              ) : (
               <li
                 key={suggestion.downloadUrl}
                 className="space-y-1 rounded-md border bg-background p-2"
@@ -711,7 +746,8 @@ function MediaSlotCard({
                   </a>
                 </div>
               </li>
-            ))}
+              ),
+            )}
           </ul>
         </section>
       )}

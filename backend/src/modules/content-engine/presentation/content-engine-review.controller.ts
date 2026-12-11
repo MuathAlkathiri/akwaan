@@ -178,6 +178,15 @@ export class ContentEngineReviewController {
     );
   }
 
+  /**
+   * Clips a reviewer chose that this host cannot fetch (YouTube). Read by
+   * the owner's fetch tool, which sends each recording to the route above.
+   */
+  @Get('pending-media-fetches')
+  async pendingMediaFetches() {
+    return envelope(await this.media.pendingFetches());
+  }
+
   @Post('candidates/:candidateId/media/:slotKey/suggestion')
   async attachSuggestedMedia(
     @Param('candidateId') candidateId: string,
