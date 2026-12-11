@@ -46,10 +46,14 @@ describe('picture identity claims', () => {
   it.each([
     'والصورة تُظهر ذئبًا واحدًا كاملًا',
     'الحيوان في الصورة هو الزرافة',
+    'الحيوان الظاهر في الصورة ذئب',
     'هالصورة لذئب رمادي',
     'الذئب كامل في الإطار',
-    'اللقطة لعين تمساح النيل',
+    'هذه اللقطة لعين تمساح النيل',
     'الحيوان المصوَّر ذئب',
+    // Finding 3: the same without diacritics.
+    'الحيوان المصور ذئب',
+    'والصورة تظهر ذئبا واحدا كاملا',
   ])(
     'reads the Arabic «%s» as a claim about the picture (round 3)',
     (claim) => {
@@ -62,6 +66,16 @@ describe('picture identity claims', () => {
     'يعيش الذئب بصورة جماعية في قطيع',
     'تتغير صورة القطيع مع المواسم',
     'قرن وحيد القرن الأبيض مكوّن من الكيراتين',
+    // Finding 2: «في إطار» is "within", not a picture frame.
+    'جاء الهدف في إطار بطولة كأس العالم 2014',
+    'وقّع العقد داخل إطار القانون',
+    'أقيمت المباراة في الإطار الزمني المحدد',
+    // «الصورة» as a title, not the picture shown.
+    'أغنية الصورة من ألحان كمال الطويل',
+    'غنّى عبد الحليم حافظ الصورة عام 1966',
+    // Finding 3: «المصور» is also "the photographer".
+    'المصور الذي التقط الصورة الشهيرة هو ستيف ماكوري',
+    'فاز المصور بجائزة بوليتزر',
   ])('reads the Arabic «%s» as a fact to check', (claim) => {
     expect(isPictureIdentityClaim(claim)).toBe(false);
   });
@@ -70,15 +84,57 @@ describe('picture identity claims', () => {
     const row = pictureRow([
       'الذئب الرمادي حيوان معروف يعوي، والصورة تُظهر ذئبًا واحدًا كاملًا.',
     ]);
-    expect(splitPictureIdentityClaims(row)).toEqual({
+    expect(splitPictureIdentityClaims(row, { worldKey: 'animals' })).toEqual({
       web: ['الذئب الرمادي حيوان معروف يعوي'],
       settled: ['والصورة تُظهر ذئبًا واحدًا كاملًا.'],
     });
   });
 
+  // Finding 1: outside animals a mixed claim is settled whole, as on staging.
+  it.each([['cars'], ['movies'], [undefined]])(
+    'settles a mixed claim whole in World %s (no clause splitting)',
+    (worldKey) => {
+      const claim = 'The pictured car, the Chiron, makes 1,500 hp';
+      expect(
+        splitPictureIdentityClaims(pictureRow([claim]), { worldKey }),
+      ).toEqual({ web: [], settled: [claim] });
+    },
+  );
+
+  it('never cuts a number with separators when it splits (animals)', () => {
+    const claim = 'The pictured car, the Chiron, makes 1,500 hp';
+    expect(
+      splitPictureIdentityClaims(pictureRow([claim]), { worldKey: 'animals' }),
+    ).toEqual({
+      web: ['the Chiron, makes 1,500 hp'],
+      settled: ['The pictured car'],
+    });
+  });
+
+  it('never cuts a decimal or an abbreviation when it splits (animals)', () => {
+    const claim =
+      'The pictured animal is an African elephant. It weighs about 3.5 t, e.g. a bull at the U.S. National Zoo.';
+    expect(
+      splitPictureIdentityClaims(pictureRow([claim]), { worldKey: 'animals' }),
+    ).toEqual({
+      web: ['It weighs about 3.5 t, e.g. a bull at the U.S. National Zoo.'],
+      settled: ['The pictured animal is an African elephant'],
+    });
+  });
+
+  it('does not take «في إطار» ("within") as the picture: the claim goes to the web', () => {
+    const claim = 'جاء الهدف في إطار بطولة…';
+    expect(isPictureIdentityClaim(claim)).toBe(false);
+    expect(
+      splitPictureIdentityClaims(pictureRow([claim]), { worldKey: 'sports' }),
+    ).toEqual({ web: [claim], settled: [] });
+  });
+
   it('keeps a claim whole when every clause is about the picture', () => {
     const claim = 'The animal pictured is a kangaroo, shown whole in frame.';
-    expect(splitPictureIdentityClaims(pictureRow([claim]))).toEqual({
+    expect(
+      splitPictureIdentityClaims(pictureRow([claim]), { worldKey: 'animals' }),
+    ).toEqual({
       web: [],
       settled: [claim],
     });

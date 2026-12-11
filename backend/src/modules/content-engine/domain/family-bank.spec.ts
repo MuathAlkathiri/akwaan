@@ -229,6 +229,36 @@ describe('the bank entry owns the concept and the claims (round 3)', () => {
     ).toEqual({ status: 'matched' });
   });
 
+  it('passes a draft with no concept when the entry fixes the question text', () => {
+    for (const concept of [undefined, '', '   '])
+      expect(
+        familyBankSubjectCheck(gorilla, {
+          concept,
+          prompt: { ar: gorilla.prompt },
+        }),
+      ).toEqual({ status: 'matched' });
+    // The fixed text is enough even when the model wrote no question either.
+    expect(familyBankSubjectCheck(gorilla, {})).toEqual({ status: 'matched' });
+  });
+
+  it('still refuses a draft with no concept whose own question is off-subject', () => {
+    const hyena: FamilyBankEntry = {
+      key: 'hyena-hunts-its-food',
+      brief: 'الضبع المرقط صيّاد',
+      subject: ['ضبع', 'hyena'],
+    };
+    expect(
+      familyBankSubjectCheck(hyena, {
+        prompt: { ar: 'وش أغلب أكل الغوريلا؟' },
+      }),
+    ).toEqual({ status: 'off-subject', modelPrompt: 'وش أغلب أكل الغوريلا؟' });
+    expect(
+      familyBankSubjectCheck(hyena, {
+        prompt: { ar: 'أغلب أكل الضبع المرقط من وين؟' },
+      }),
+    ).toEqual({ status: 'matched' });
+  });
+
   it('checks nothing for an entry that names no subject', () => {
     const { subject: _s, ...bare } = gorilla;
     void _s;
@@ -480,6 +510,31 @@ describe('the entry’s own reasons for its wrong options', () => {
     const { reasons: _r, ...bare } = entry;
     void _r;
     expect(familyBankRationale(bare, applied)).toBeUndefined();
+  });
+
+  it('never pins a reason to an empty id: an option it cannot find is skipped', () => {
+    const applied = applyFamilyBankEntry({}, entry, 'seed-r');
+    const payload = applied.answerPayload as {
+      options: { id: string; label: { ar: string } }[];
+    };
+    // «عاج» is not on the draft any more (the draft was changed after).
+    const changed = {
+      ...applied,
+      answerPayload: {
+        ...payload,
+        options: payload.options.map((option) =>
+          option.label.ar === 'عاج'
+            ? { ...option, label: { ar: 'ناب' } }
+            : option,
+        ),
+      },
+    };
+    const rationale = familyBankRationale(entry, changed)!;
+    expect(rationale.every((r) => r.optionId !== '')).toBe(true);
+    expect(rationale.map((r) => r.why)).toEqual([
+      'the myth',
+      'the nose is cartilage',
+    ]);
   });
 });
 

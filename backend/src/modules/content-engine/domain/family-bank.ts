@@ -408,6 +408,7 @@ export interface FamilyBankSubjectStamp {
 /**
  * Whether the model wrote about the entry's subject: its own concept, and
  * its own question where the entry fixes none, must each name the subject.
+ * A missing concept is not a wrong one: the fixed text alone is enough.
  * `undefined` for an entry that names no subject (nothing to compare).
  */
 export function familyBankSubjectCheck(
@@ -432,7 +433,10 @@ export function familyBankSubjectCheck(
           : '';
     return raw.trim();
   })();
-  const conceptOk = Boolean(concept) && mentions(concept);
+  // A draft with no concept of its own says nothing off-subject: the item's
+  // text is then what decides, and an entry that fixes its question text
+  // fixes the subject with it (the concept is the entry's brief either way).
+  const conceptOk = concept ? mentions(concept) : true;
   const promptOk =
     entry.prompt !== undefined || (Boolean(promptText) && mentions(promptText));
   if (conceptOk && promptOk) return { status: 'matched' };
@@ -514,10 +518,13 @@ export function familyBankRationale(
       String(option.id ?? '').trim(),
     ]),
   );
-  return entry.reasons.map((why, index) => ({
-    optionId: idOf.get(entry.options![index + 1]) ?? '',
-    why,
-  }));
+  // A reason whose option is not on the draft is dropped, never pinned to
+  // an empty id: the screen reads the gap as incomplete coverage (a
+  // warning), where an empty id would be an unknown option (blocking).
+  return entry.reasons.flatMap((why, index) => {
+    const optionId = idOf.get(entry.options![index + 1]);
+    return optionId ? [{ optionId, why }] : [];
+  });
 }
 
 /**
