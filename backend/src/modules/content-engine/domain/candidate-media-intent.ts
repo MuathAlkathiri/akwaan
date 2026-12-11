@@ -66,6 +66,16 @@ export interface CandidateMediaIntent {
    * searched for: this file is fetched and attached.
    */
   pinned?: PinnedMedia;
+  /**
+   * Further phrases to search with, written by the engine from the catalog
+   * (the species' plain English name), never by the model. Tried after the
+   * authored subject.
+   */
+  searchPhrases?: string[];
+  /** The family takes real photographs only (`photographOnly`). */
+  photographOnly?: boolean;
+  /** The template's picture is one part filling the frame (`pictureFraming`). */
+  partFillsFrame?: boolean;
 }
 
 /** A picture chosen by the owner ahead of time, with where it came from. */
@@ -368,5 +378,18 @@ export function mediaIntentOf(
     ...(pinnedMediaOf(intent.pinned)
       ? { pinned: pinnedMediaOf(intent.pinned) }
       : {}),
+    ...(Array.isArray(intent.searchPhrases) &&
+    intent.searchPhrases.some(
+      (phrase) => typeof phrase === 'string' && phrase.trim(),
+    )
+      ? {
+          searchPhrases: intent.searchPhrases
+            .filter((phrase): phrase is string => typeof phrase === 'string')
+            .map((phrase) => phrase.trim())
+            .filter(Boolean),
+        }
+      : {}),
+    ...(intent.photographOnly === true ? { photographOnly: true } : {}),
+    ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
   };
 }

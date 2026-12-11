@@ -1160,3 +1160,158 @@ describe('subjectPresentation on a family', () => {
     );
   });
 });
+
+/**
+ * Animals/wild round 2: the catalog carries what the engine writes over the
+ * model's — a picture family's names (`answers`), a family's fixed items
+ * (`bank`) — and what a picture must be (`photographOnly`, a variant's
+ * `pictureFraming`). Absent, nothing about a family or its digest changes.
+ */
+describe('answers, bank, photographOnly and pictureFraming on a family', () => {
+  const context = { worldKey: 'animals', scopeKey: 'wild' };
+  const PICTURE = {
+    familyKey: 'animal-close-up',
+    name: 'لقطة مقرّبة',
+    description: 'جزء مكبّر من حيوان',
+    evidenceType: 'image',
+    imageAcquisition: 'retrieve',
+    mechanicFit: { bomb: 'EXCELLENT' },
+    answerModes: ['match'],
+    variants: [
+      { key: 'pattern', name: 'نقش', brief: 'نقش الجلد' },
+      { key: 'face-detail', name: 'وجه', brief: 'جزء من الوجه' },
+    ],
+  };
+  const MYTH = {
+    familyKey: 'myth-or-fact',
+    name: 'خرافة وإلا حقيقة',
+    description: 'تصحيح خرافة',
+    mechanicFit: { 'read-your-opponent': 'EXCELLENT' },
+    answerModes: ['multiple_choice'],
+  };
+  const ZEBRA = {
+    answer: 'الحمار الوحشي',
+    accepted: ['زيبرا', 'Zebra'],
+    search: 'Plains zebra',
+    veryEasy: ['pattern'],
+  };
+  const LION = {
+    key: 'lion-hunt',
+    brief: 'Lionesses hunt',
+    options: ['اللبوات', 'الذكر صاحب اللبدة'],
+  };
+  const parse = (family: Record<string, unknown>) =>
+    parseFamilyBlock(
+      block({ version: 1, scope: 'animals.wild', families: [family] }),
+      'wild/KNOWLEDGE.md',
+      context,
+    );
+  const digest = (family: Record<string, unknown>) =>
+    resolveCanonicalFamilies(
+      [
+        {
+          slot: 'knowledge',
+          source: 'wild/KNOWLEDGE.md',
+          text: block({
+            version: 1,
+            scope: 'animals.wild',
+            families: [family],
+          }),
+        },
+      ],
+      context,
+    ).digest;
+
+  it('reads them where they belong', () => {
+    const [picture] = parse({
+      ...PICTURE,
+      photographOnly: true,
+      answers: [ZEBRA],
+      variants: [
+        { ...PICTURE.variants[0], pictureFraming: 'detail' },
+        PICTURE.variants[1],
+      ],
+    });
+    expect(picture.photographOnly).toBe(true);
+    expect(picture.answers).toEqual([ZEBRA]);
+    expect(picture.variants?.[0].pictureFraming).toBe('detail');
+    expect(picture.variants?.[1]).not.toHaveProperty('pictureFraming');
+    expect(parse({ ...MYTH, bank: [LION] })[0].bank).toEqual([LION]);
+  });
+
+  it('adds none of them to a family that declares none', () => {
+    const [picture] = parse(PICTURE);
+    for (const field of ['answers', 'bank', 'photographOnly'])
+      expect(picture).not.toHaveProperty(field);
+  });
+
+  it.each([
+    [
+      'answers on a multiple-choice family',
+      MYTH,
+      { answers: [ZEBRA] },
+      'INVALID_FAMILY_ANSWERS',
+    ],
+    [
+      'answers naming an unknown template',
+      PICTURE,
+      { answers: [{ ...ZEBRA, veryEasy: ['x'] }] },
+      'INVALID_FAMILY_ANSWERS',
+    ],
+    [
+      'options in a picture family’s bank',
+      PICTURE,
+      { bank: [LION] },
+      'INVALID_FAMILY_BANK',
+    ],
+    [
+      'nested options in a bank',
+      MYTH,
+      { bank: [{ ...LION, options: ['الذكر', 'الذكر صاحب اللبدة'] }] },
+      'INVALID_FAMILY_BANK',
+    ],
+    [
+      'photographOnly false',
+      PICTURE,
+      { photographOnly: false },
+      'INVALID_FAMILY_PHOTOGRAPH_ONLY',
+    ],
+    [
+      'photographOnly on a text family',
+      MYTH,
+      { photographOnly: true },
+      'INVALID_FAMILY_PHOTOGRAPH_ONLY',
+    ],
+    [
+      'pictureFraming on a text family',
+      MYTH,
+      {
+        variants: [
+          { key: 'fix', name: 'x', brief: 'y', pictureFraming: 'detail' },
+        ],
+      },
+      'INVALID_FAMILY_VARIANTS',
+    ],
+    [
+      'an unknown pictureFraming',
+      PICTURE,
+      {
+        variants: [
+          { key: 'pattern', name: 'x', brief: 'y', pictureFraming: 'tight' },
+        ],
+      },
+      'INVALID_FAMILY_VARIANTS',
+    ],
+  ])('refuses %s', (_label, family, over, code) => {
+    expect(() => parse({ ...family, ...over })).toThrow(new RegExp(code));
+  });
+
+  it('changes the catalog digest only where they are declared', () => {
+    expect(digest(PICTURE)).toBe(digest({ ...PICTURE }));
+    expect(digest({ ...PICTURE, photographOnly: true })).not.toBe(
+      digest(PICTURE),
+    );
+    expect(digest({ ...PICTURE, answers: [ZEBRA] })).not.toBe(digest(PICTURE));
+    expect(digest({ ...MYTH, bank: [LION] })).not.toBe(digest(MYTH));
+  });
+});

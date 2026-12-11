@@ -173,6 +173,45 @@ describe('BraveImageSearchDiscoveryProvider', () => {
     expect(isStockPhotoHost('not a url')).toBe(false);
   });
 
+  /**
+   * Animals/wild round 2: two rehosted Pinterest pictures and a stock
+   * watermark served from an ordinary host passed as free pictures.
+   */
+  it('names Pinterest and a stock agency in the file name as stock too', () => {
+    expect(
+      isStockPhotoHost('https://i.pinimg.com/originals/ab/cd/ef/giraffe.jpg'),
+    ).toBe(true);
+    expect(isStockPhotoHost('https://www.pinterest.com/pin/123456/')).toBe(
+      true,
+    );
+    expect(isStockPhotoHost('https://pinterest.co.uk/pin/123456/')).toBe(true);
+    expect(
+      isStockPhotoHost(
+        'https://cdn.someblog.example/wp-content/uploads/shutterstock_144868894.jpg',
+      ),
+    ).toBe(true);
+    expect(
+      isStockPhotoHost('https://img.example/photos/iStock-1234567-zebra.jpg'),
+    ).toBe(true);
+    expect(
+      isStockPhotoHost('https://img.example/a/Dreamstime%20lion%20123.jpg'),
+    ).toBe(true);
+  });
+
+  it('leaves a word that only contains an agency name alone', () => {
+    expect(
+      isStockPhotoHost('https://img.example/photos/cobalamy-giraffe.jpg'),
+    ).toBe(false);
+    expect(
+      isStockPhotoHost('https://pinterestingfacts.example/zebra.jpg'),
+    ).toBe(false);
+    expect(
+      isStockPhotoHost(
+        'https://upload.wikimedia.org/wikipedia/commons/a/ab/Giraffe.jpg',
+      ),
+    ).toBe(false);
+  });
+
   it('reports a refused key as a provider failure', async () => {
     const { provider } = build({}, 401);
     await expect(provider.search('x', { limit: 6 })).rejects.toMatchObject({

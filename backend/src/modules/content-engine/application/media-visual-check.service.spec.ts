@@ -486,6 +486,164 @@ describe('MediaVisualCheckService', () => {
     });
   });
 
+  /**
+   * Animals/wild round 2: a giraffe that was very likely generated passed as
+   * clear, and a zebra head portrait passed as "neck stripes filling the
+   * frame". Both questions are asked only when the catalog opts in.
+   */
+  describe('a family that takes real photographs, and a part that must fill the frame', () => {
+    const plain = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'part',
+      shownFraming: 'detail',
+    };
+    const zebra = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الحمار الوحشي', 'Zebra'],
+      mustNotShow: [],
+      subject: {
+        name: 'Plains zebra stripes close-up',
+        nameAr: 'خطوط الحمار الوحشي',
+        description: 'خطوط رقبة الحمار الوحشي تملأ الإطار',
+        photographOnly: true,
+        partFillsFrame: true,
+      },
+    };
+    const call = (provider: { generateText: jest.Mock }) =>
+      (
+        provider.generateText.mock.calls[0] as unknown as [
+          {
+            prompt: string;
+            responseSchema: {
+              required: string[];
+              properties: Record<string, { enum?: string[] }>;
+            };
+          },
+        ]
+      )[0];
+
+    it('asks for the medium and the finer framing only when the catalog says so', async () => {
+      const asked = build({
+        reply: { ...plain, medium: 'photograph', reason: 'ok' },
+      });
+      await asked.service.check(zebra);
+      const strict = call(asked.provider);
+      expect(strict.responseSchema.required).toContain('medium');
+      expect(strict.responseSchema.properties.shownFraming.enum).toEqual([
+        'whole',
+        'head',
+        'detail',
+      ]);
+      expect(strict.prompt).toContain('"ai-generated"');
+
+      const before = build({
+        reply: { ...plain, shownFraming: 'part', reason: 'ok' },
+      });
+      await before.service.check({
+        ...zebra,
+        subject: { name: 'Mars', nameAr: 'مارس' },
+      });
+      const old = call(before.provider);
+      expect(old.responseSchema.required).not.toContain('medium');
+      expect(old.responseSchema.properties.shownFraming.enum).toEqual([
+        'whole',
+        'part',
+      ]);
+      expect(old.prompt).not.toContain('"ai-generated"');
+    });
+
+    it('is clear for a real photograph of one detail', async () => {
+      const { service } = build({
+        reply: { ...plain, medium: 'photograph', reason: 'stripes fill it' },
+      });
+      await expect(service.check(zebra)).resolves.toEqual({ status: 'clear' });
+    });
+
+    it.each(['ai-generated', 'illustration', 'render'])(
+      'is off-subject for a picture that is %s',
+      async (medium) => {
+        const { service } = build({
+          reply: { ...plain, medium, reason: 'hooves do not match' },
+        });
+        const verdict = await service.check(zebra);
+        expect(verdict.status).toBe('off-subject');
+        expect(verdict.evidence).toContain(`not a real photograph (${medium})`);
+      },
+    );
+
+    it('is off-subject for a head portrait where one part must fill the frame', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'head',
+          reason: 'zebra head with ears and muzzle',
+        },
+      });
+      const verdict = await service.check(zebra);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('whole head or face');
+    });
+
+    it('is off-subject for the whole animal there too', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'whole',
+          reason: 'x',
+        },
+      });
+      await expect(service.check(zebra)).resolves.toMatchObject({
+        status: 'off-subject',
+      });
+    });
+
+    it('lets a head portrait stand where the template does not ask for a detail', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'head',
+          reason: 'x',
+        },
+      });
+      await expect(
+        service.check({
+          ...zebra,
+          subject: { ...zebra.subject, partFillsFrame: false },
+        }),
+      ).resolves.toEqual({ status: 'unchecked' });
+      const face = build({
+        reply: {
+          ...plain,
+          medium: 'photograph',
+          shownFraming: 'part',
+          reason: 'x',
+        },
+      });
+      await expect(
+        face.service.check({
+          ...zebra,
+          subject: { ...zebra.subject, partFillsFrame: false },
+        }),
+      ).resolves.toEqual({ status: 'clear' });
+    });
+
+    it('is unchecked, never clear, when the medium is missing or unknown', async () => {
+      for (const medium of [undefined, 'photo']) {
+        const { service } = build({ reply: { ...plain, medium, reason: 'x' } });
+        await expect(service.check(zebra)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
+    });
+  });
+
   describe('an empty or cut-off answer is a look that did not happen', () => {
     it.each([
       ['an empty reply', ''],

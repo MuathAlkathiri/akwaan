@@ -15,6 +15,7 @@ import {
   markPhrasesWithoutText,
   DiscoveredMedia,
   licenceNoteOf,
+  plainSubjectPhrases,
   subjectTokens,
   titleNamesSubject,
 } from '../domain/media-discovery';
@@ -357,6 +358,8 @@ export class CandidateMediaEnrichmentService {
                     name: intent.subject,
                     ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
                     ...(intent.altText ? { description: intent.altText } : {}),
+                    ...(intent.photographOnly ? { photographOnly: true } : {}),
+                    ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
                   },
                 }),
           ...(colourTargetPart ? { colourTargetPart } : {}),
@@ -520,7 +523,14 @@ export class CandidateMediaEnrichmentService {
         try {
           const result = await this.discovery.discover({
             subject: intent.subject,
-            alternatives: intent.subjectAr ? [intent.subjectAr] : [],
+            // A descriptive subject finds nothing in the catalogues, which
+            // match every word; its plain name and the catalog's search name
+            // are asked after it (animals/wild round 2).
+            alternatives: [
+              ...plainSubjectPhrases(intent.subject),
+              ...(intent.subjectAr ? [intent.subjectAr] : []),
+              ...(intent.searchPhrases ?? []),
+            ],
             // A crest with the club's name written on it is refused by the leak
             // screen, so searching the plain club name first spends the whole
             // limit on pictures that cannot be used. Leading with phrasings

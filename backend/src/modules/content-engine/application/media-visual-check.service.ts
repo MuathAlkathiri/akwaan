@@ -101,6 +101,54 @@ const PLAIN_SUBJECT_VISION_SCHEMA = {
 const FRAMINGS = ['whole', 'part'] as const;
 const CLAIMED_FRAMINGS = ['whole', 'part', 'unstated'] as const;
 
+/**
+ * What kind of picture it is, asked only of a family that takes real
+ * photographs (`photographOnly`). Animals/wild round 2: a giraffe with
+ * mismatched hooves and painted lips, very likely generated, passed as
+ * `clear` because nobody asked.
+ */
+const PICTURE_MEDIA = [
+  'photograph',
+  'ai-generated',
+  'illustration',
+  'render',
+] as const;
+
+/**
+ * The framing asked of a template whose picture is one part filling the
+ * frame (`pictureFraming: "detail"`): "part" is split into a head or face
+ * and a detail, because a zebra head portrait is "part" of the zebra and was
+ * passed as "neck stripes filling the frame" (animals/wild round 2).
+ */
+const DETAIL_FRAMINGS = ['whole', 'head', 'detail'] as const;
+
+/** The plain-subject schema with the questions a Scope opted into. */
+function plainSubjectSchema(subject: {
+  photographOnly?: boolean;
+  partFillsFrame?: boolean;
+}): Record<string, unknown> {
+  if (!subject.photographOnly && !subject.partFillsFrame)
+    return PLAIN_SUBJECT_VISION_SCHEMA as unknown as Record<string, unknown>;
+  const base = PLAIN_SUBJECT_VISION_SCHEMA;
+  return {
+    ...base,
+    required: [
+      ...base.required.filter((field) => field !== 'reason'),
+      ...(subject.photographOnly ? ['medium'] : []),
+      'reason',
+    ],
+    properties: {
+      ...base.properties,
+      ...(subject.photographOnly
+        ? { medium: { type: 'string', enum: [...PICTURE_MEDIA] } }
+        : {}),
+      ...(subject.partFillsFrame
+        ? { shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] } }
+        : {}),
+    },
+  };
+}
+
 const COLOUR_VISION_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -347,7 +395,15 @@ export interface MediaVisualCheckInput {
    * 6b1b10d783296ae0aca7e2eb): nothing in either was written, so the leak
    * check passed them. Ignored when `inGameSubject` is given.
    */
-  subject?: { name: string; nameAr?: string; description?: string };
+  subject?: {
+    name: string;
+    nameAr?: string;
+    description?: string;
+    /** Refuse anything but a real photograph (the family's `photographOnly`). */
+    photographOnly?: boolean;
+    /** Refuse a whole head or face where one part must fill the frame. */
+    partFillsFrame?: boolean;
+  };
   /**
    * For `closest` `colour-hue` items: the visible part of the picture whose
    * chromatic hex colour must be measured from this exact image.
@@ -545,7 +601,7 @@ export class MediaVisualCheckService {
       : input.inGameSubject
         ? SUBJECT_VISION_SCHEMA
         : input.subject
-          ? PLAIN_SUBJECT_VISION_SCHEMA
+          ? plainSubjectSchema(input.subject)
           : VISION_SCHEMA;
     try {
       const response = await this.provider.generateText({
@@ -595,6 +651,7 @@ export class MediaVisualCheckService {
         overlaidText?: unknown;
         claimedFraming?: unknown;
         shownFraming?: unknown;
+        medium?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -649,12 +706,34 @@ export class MediaVisualCheckService {
         )
           ? (verdict.claimedFraming as (typeof CLAIMED_FRAMINGS)[number])
           : null;
-        const shown = (FRAMINGS as readonly unknown[]).includes(
-          verdict.shownFraming,
+        const strictPart = input.subject.partFillsFrame === true;
+        // With a detail template the picture says which part it shows: a
+        // head or face, or one detail. Both are "part" to the rule below.
+        const shownDetail =
+          strictPart &&
+          (DETAIL_FRAMINGS as readonly unknown[]).includes(verdict.shownFraming)
+            ? (verdict.shownFraming as (typeof DETAIL_FRAMINGS)[number])
+            : null;
+        const shown = strictPart
+          ? shownDetail === null
+            ? null
+            : shownDetail === 'whole'
+              ? 'whole'
+              : 'part'
+          : (FRAMINGS as readonly unknown[]).includes(verdict.shownFraming)
+            ? (verdict.shownFraming as (typeof FRAMINGS)[number])
+            : null;
+        const medium = (PICTURE_MEDIA as readonly unknown[]).includes(
+          verdict.medium,
         )
-          ? (verdict.shownFraming as (typeof FRAMINGS)[number])
+          ? (verdict.medium as (typeof PICTURE_MEDIA)[number])
           : null;
-        if (typeof verdict.overlaidText !== 'boolean' || !claimed || !shown) {
+        if (
+          typeof verdict.overlaidText !== 'boolean' ||
+          !claimed ||
+          !shown ||
+          (input.subject.photographOnly && !medium)
+        ) {
           return { status: 'unchecked' };
         }
         // A watermark, an agency strip or a photographer's credit names no
@@ -664,6 +743,26 @@ export class MediaVisualCheckService {
           const evidence = evidenceOf([
             'text stamped on the photograph (watermark, credit or caption)',
             verdict.readableText,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The catalog asks for a real photograph; a generated picture, a
+        // drawing or a render is not one, however clean.
+        if (input.subject.photographOnly && medium !== 'photograph') {
+          const evidence = evidenceOf([
+            `not a real photograph (${medium})`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // One part must fill the frame: a whole head or face is a different,
+        // easier picture than the one the template asks for.
+        if (strictPart && shownDetail !== 'detail') {
+          const evidence = evidenceOf([
+            shownDetail === 'head'
+              ? `the template asks for one part of the ${input.subject.name} filling the frame; the picture shows its whole head or face`
+              : `the template asks for one part of the ${input.subject.name} filling the frame; the picture shows all of it`,
             verdict.reason,
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
@@ -1310,7 +1409,14 @@ export class MediaVisualCheckService {
             'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
             'Set "overlaidText" to true if anything was stamped on top of the photograph after it was taken, wherever it sits and however faint or translucent: a watermark or stock-agency name or logo (for example dreamstime, Getty Images, iStock, Shutterstock, Alamy), an agency or credit strip, a photographer credit or copyright line, an image ID number, a website address, or a caption bar. Look across the whole picture, the middle included, for faint repeated or diagonal marks. Writing that is part of the scene itself (a sign, a shirt, a product label, a badge) is false.',
             `Set "claimedFraming" from the author's description only: "whole" if it says the whole ${input.subject.name} is inside the frame (the whole body, the whole object, a full photo), "part" if it says a close-up or one part of it, "unstated" if it says neither${input.subject.description ? '' : ' (no description was given, so "unstated")'}.`,
-            `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "part" if it shows only a part of it (a head or head-and-shoulders portrait, a face, a patch of skin, a single feature).`,
+            input.subject.partFillsFrame
+              ? `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "head" if the whole head or the whole face is visible (a head or head-and-shoulders portrait, a face with both eyes or the eye, ear and muzzle together); "detail" only if one part or patch fills most of the frame and the whole head or face is NOT visible (a patch of coat pattern, a horn on the snout, the tip of a trunk, a pouch).`
+              : `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "part" if it shows only a part of it (a head or head-and-shoulders portrait, a face, a patch of skin, a single feature).`,
+            ...(input.subject.photographOnly
+              ? [
+                  'Set "medium" to "photograph" only for a real camera photograph of a real scene. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: look for anatomy that does not add up (legs, hooves, paws, toes or eyes that differ from each other or do not match the animal), waxy or painted-looking fur, skin or lips, impossibly clean HDR colour, and a background that melts or repeats. Set "illustration" for a drawing, painting, engraving, cartoon or scanned book plate, and "render" for a 3D or CGI image or a toy or model. When unsure between a real photograph and a generated one, do not choose "photograph".',
+                ]
+              : []),
           ]
         : []),
       ...(input.colourTargetPart
