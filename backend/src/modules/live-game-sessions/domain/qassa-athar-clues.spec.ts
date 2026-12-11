@@ -136,7 +136,7 @@ function answered(guess: string, hidden: string): QassaAtharAnsweredGuess {
   };
 }
 
-describe('قصّ الأثر feedback row', () => {
+describe('خمّن المخفي feedback row', () => {
   it('answers every column, in table order, with the guess’s own values', () => {
     const cells = computeQassaAtharFeedback(dataset, 'a-lion', 'a-camel');
     expect(cells.map((cell) => cell.column)).toEqual(
@@ -225,7 +225,7 @@ describe('قصّ الأثر feedback row', () => {
   });
 });
 
-describe('قصّ الأثر numbers as the table writes them', () => {
+describe('خمّن المخفي numbers as the table writes them', () => {
   it.each([
     [0.5, '500 جرام'],
     [0.0001, '0.1 جرام'],
@@ -257,7 +257,7 @@ describe('قصّ الأثر numbers as the table writes them', () => {
   });
 });
 
-describe('قصّ الأثر clue summary', () => {
+describe('خمّن المخفي clue summary', () => {
   it('is empty before any guess', () => {
     expect(summarizeQassaAtharClues(dataset, [])).toEqual([]);
   });
@@ -358,7 +358,7 @@ describe('قصّ الأثر clue summary', () => {
   });
 });
 
-describe('قصّ الأثر points ladder', () => {
+describe('خمّن المخفي points ladder', () => {
   it.each([
     [1, 3],
     [2, 3],
@@ -377,7 +377,7 @@ describe('قصّ الأثر points ladder', () => {
   });
 });
 
-describe('قصّ الأثر list validation', () => {
+describe('خمّن المخفي list validation', () => {
   const paths = (
     candidate: QassaAtharDataset,
     options?: { scopeIds?: string[] },

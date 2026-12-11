@@ -17,7 +17,7 @@ import { notifyPublishedTutorialInvalidation } from "@/features/challenge-explai
 
 /**
  * What an editor authors. The outcome is derived server-side and never sent.
- * «قصّ الأثر» sends less still: its table and clues are derived too.
+ * «خمّن المخفي» sends less still: its table and clues are derived too.
  */
 export type TutorialScenarioDraft = TutorialScenario extends infer Scenario
   ? Scenario extends QassaAtharTutorialScenario

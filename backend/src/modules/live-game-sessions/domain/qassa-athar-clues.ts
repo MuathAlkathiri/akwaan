@@ -1,7 +1,7 @@
 import { LiveSessionDomainError } from './live-session.errors';
 
 /**
- * «قصّ الأثر» — what a guess tells the room, and what it is worth.
+ * «خمّن المخفي» — what a guess tells the room, and what it is worth.
  *
  * The challenge is a hidden animal and a table of guesses. Every guess becomes
  * one row, one cell per column, and each cell says whether the guessed animal

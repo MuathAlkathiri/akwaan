@@ -30,7 +30,7 @@ import {
 } from './challenge-launcher.registry';
 
 /**
- * «قصّ الأثر» on a Match board.
+ * «خمّن المخفي» on a Match board.
  *
  * It asks for **no content**: the animals are a reviewed list in code, so
  * nothing is drawn, reserved or spent from the account's content. The
@@ -92,13 +92,13 @@ export class QassaAtharChallengeLauncher
     if (context.contentItemIds.length) {
       throw new MatchDomainError(
         'QASSA_ATHAR_TAKES_NO_LAUNCH_CONTENT',
-        'قصّ الأثر plays from its own animal list and accepts no content items',
+        'خمّن المخفي plays from its own animal list and accepts no content items',
       );
     }
     if (!context.startingTeamId) {
       throw new MatchDomainError(
         'QASSA_ATHAR_STARTING_TEAM_REQUIRED',
-        'قصّ الأثر needs the team that picked the tile',
+        'خمّن المخفي needs the team that picked the tile',
       );
     }
     // No approved animal list, no game: refused before the Match commits to
@@ -106,7 +106,7 @@ export class QassaAtharChallengeLauncher
     if (validateQassaAtharDataset(QASSA_ATHAR_DATASET).length) {
       throw new MatchDomainError(
         'QASSA_ATHAR_DATASET_NOT_READY',
-        'The قصّ الأثر animal list is not ready to play',
+        'The خمّن المخفي animal list is not ready to play',
       );
     }
     // One hidden animal per round, each from a chosen Scope and none twice.
@@ -117,7 +117,7 @@ export class QassaAtharChallengeLauncher
     if (pool.length < QASSA_ATHAR_ROUND_COUNT) {
       throw new MatchDomainError(
         'QASSA_ATHAR_SCOPE_POOL_TOO_SMALL',
-        'The chosen Scopes hold too few animals for قصّ الأثر',
+        'The chosen Scopes hold too few animals for خمّن المخفي',
       );
     }
   }
@@ -137,7 +137,7 @@ export class QassaAtharChallengeLauncher
     if (!runtime) {
       throw new MatchDomainError(
         'QASSA_ATHAR_RUNTIME_NOT_CREATED',
-        'The قصّ الأثر runtime was not created',
+        'The خمّن المخفي runtime was not created',
       );
     }
     return { runtimeId: runtime.id };

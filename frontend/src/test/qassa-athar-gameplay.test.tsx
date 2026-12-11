@@ -14,7 +14,7 @@ import {
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 /**
- * «قصّ الأثر» on the surfaces it has: the shared screen, the phone of the
+ * «خمّن المخفي» on the surfaces it has: the shared screen, the phone of the
  * player the decision sits with, a teammate's phone and the waiting team's.
  *
  * The client is handed rows that are already judged and is never handed the
@@ -217,7 +217,7 @@ const renderScreen = (
   return { cmd };
 };
 
-describe("the قصّ الأثر table on the shared screen", () => {
+describe("the خمّن المخفي table on the shared screen", () => {
   it("draws each guess with the verdict it was sent, in words as well as colour", () => {
     renderScreen();
     expect(screen.getByTestId("qassa-athar-row-1")).toHaveTextContent("الأسد");

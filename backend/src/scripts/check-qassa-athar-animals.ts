@@ -9,7 +9,7 @@ import {
 } from '../modules/live-game-sessions/domain/qassa-athar-dataset';
 
 /**
- * Checks the «قصّ الأثر» animal file the way the game does, and prints what is
+ * Checks the «خمّن المخفي» animal file the way the game does, and prints what is
  * wrong in words. Reads one file and writes nothing.
  *
  *   npm run check:qassa-athar --workspace backend

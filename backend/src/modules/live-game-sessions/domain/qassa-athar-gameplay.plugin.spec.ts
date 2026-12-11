@@ -203,7 +203,7 @@ function miss(state: GameplayModeState, count: number): GameplayModeState {
   return next;
 }
 
-describe('قصّ الأثر — opening', () => {
+describe('خمّن المخفي — opening', () => {
   it('opens round 1 for the team that picked the tile, with no clock yet', () => {
     const state = start({ starter: B });
     expect(field(state, 'phase')).toBe('awaiting_guess');
@@ -253,7 +253,7 @@ describe('قصّ الأثر — opening', () => {
   });
 });
 
-describe('قصّ الأثر — a guess', () => {
+describe('خمّن المخفي — a guess', () => {
   it('adds a judged row, passes the turn and restarts the clock', () => {
     const result = run(
       QASSA_ATHAR_COMMANDS.guess,
@@ -312,7 +312,7 @@ describe('قصّ الأثر — a guess', () => {
   });
 });
 
-describe('قصّ الأثر — points by guess number', () => {
+describe('خمّن المخفي — points by guess number', () => {
   it.each([
     [1, 3],
     [3, 3],
@@ -346,7 +346,7 @@ describe('قصّ الأثر — points by guess number', () => {
   });
 });
 
-describe('قصّ الأثر — eight guesses', () => {
+describe('خمّن المخفي — eight guesses', () => {
   it('ends the round with no winner and no points after the eighth miss', () => {
     const seven = miss(start(), 7);
     expect(field(seven, 'guessNumber')).toBe(8);
@@ -404,7 +404,7 @@ describe('قصّ الأثر — eight guesses', () => {
   });
 });
 
-describe('قصّ الأثر — the turn clock', () => {
+describe('خمّن المخفي — the turn clock', () => {
   it('spends the guess slot, keeps an empty row and passes the turn', () => {
     const state = expire(activate(start()));
     expect(json(state, 'rowsJson')).toEqual([
@@ -455,7 +455,7 @@ describe('قصّ الأثر — the turn clock', () => {
   });
 });
 
-describe('قصّ الأثر — who opens the next round', () => {
+describe('خمّن المخفي — who opens the next round', () => {
   it('is the team with fewer points', () => {
     expect(qassaAtharNextStarter([A, B], { [A]: 3, [B]: 0 }, A)).toBe(B);
     expect(qassaAtharNextStarter([A, B], { [A]: 1, [B]: 2 }, B)).toBe(A);
@@ -496,7 +496,7 @@ describe('قصّ الأثر — who opens the next round', () => {
   });
 });
 
-describe('قصّ الأثر — the end of the challenge', () => {
+describe('خمّن المخفي — the end of the challenge', () => {
   /** Play one round to a win by `winner` on the first slot they hold. */
   function winRound(state: GameplayModeState, winner: string) {
     const round = field<number>(state, 'roundIndex');
@@ -555,7 +555,7 @@ describe('قصّ الأثر — the end of the challenge', () => {
   });
 });
 
-describe('قصّ الأثر — the captain rule', () => {
+describe('خمّن المخفي — the captain rule', () => {
   const asPlayer = (participantId: string) => ({
     submitterParticipantId: participantId,
   });
@@ -635,7 +635,7 @@ describe('قصّ الأثر — the captain rule', () => {
   });
 });
 
-describe('قصّ الأثر — the hidden animal never leaks', () => {
+describe('خمّن المخفي — the hidden animal never leaks', () => {
   const actors = [
     { participantId: 'a1', teamId: A },
     { participantId: 'b1', teamId: B },
@@ -774,7 +774,7 @@ describe('قصّ الأثر — the hidden animal never leaks', () => {
   });
 });
 
-describe('قصّ الأثر — commands', () => {
+describe('خمّن المخفي — commands', () => {
   it('answers to exactly its three commands', () => {
     expect(PLUGIN.command(QASSA_ATHAR_COMMANDS.guess)).toMatchObject({
       authorization: 'active-team-player',

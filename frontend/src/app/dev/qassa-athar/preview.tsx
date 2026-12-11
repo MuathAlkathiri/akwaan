@@ -13,7 +13,7 @@ import type {
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 /**
- * A layout bench for «قصّ الأثر», not a game.
+ * A layout bench for «خمّن المخفي», not a game.
  *
  * It feeds the real panel a hand-written state so the table can be looked at
  * with any number of rows, on the television and on a phone, without a server.

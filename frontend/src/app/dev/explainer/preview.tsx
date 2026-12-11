@@ -52,7 +52,7 @@ const PREVIEW_ROUTES = [
   { slug: "ekshifni", label: "اكشفني" },
   { slug: "la-tahriqha", label: "لا تحرقها" },
   { slug: "first-note", label: "من أول نغمة" },
-  { slug: "qassa-athar", label: "قصّ الأثر" },
+  { slug: "qassa-athar", label: "خمّن المخفي" },
 ] as const;
 
 // Dev-preview-only fallback scenarios for mechanics whose legacy demo files

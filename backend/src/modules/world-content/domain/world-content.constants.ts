@@ -191,7 +191,7 @@ export const BOMB_SLUG = 'bomb';
 export const MOVING_XO_SLUG = 'moving-xo';
 
 /**
- * Animals special challenge «قصّ الأثر»: a hidden animal found through a
+ * Animals special challenge «خمّن المخفي»: a hidden animal found through a
  * shared table of clues. It plays from a reviewed list in code and consumes no
  * content items.
  */

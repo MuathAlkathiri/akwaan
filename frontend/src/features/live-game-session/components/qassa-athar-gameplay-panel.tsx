@@ -34,7 +34,7 @@ import {
 } from "../match/qassa-athar.presentation";
 
 /**
- * «قصّ الأثر» — a hidden animal and the table of guesses that closes in on it.
+ * «خمّن المخفي» — a hidden animal and the table of guesses that closes in on it.
  *
  * One component for the three surfaces, because the server already decided
  * what each may know and none of them is told the animal. The shared screen is

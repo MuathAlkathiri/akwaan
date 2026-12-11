@@ -1,7 +1,7 @@
 import type { QassaAtharTutorialScenario } from "./tutorial-scenario";
 
 /**
- * The «قصّ الأثر» tutorial in its stored shape, for the dev preview and tests.
+ * The «خمّن المخفي» tutorial in its stored shape, for the dev preview and tests.
  *
  * This file mirrors what the server derives; it is not a second source of the
  * rules. Every value was worked by hand from the backend's own files:

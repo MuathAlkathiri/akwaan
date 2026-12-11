@@ -330,7 +330,7 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
     },
   }),
   definition({
-    // «قصّ الأثر» — the Animals special challenge. Continuous: three rounds of
+    // «خمّن المخفي» — the Animals special challenge. Continuous: three rounds of
     // up to eight guesses, played from a reviewed animal list in code. It
     // consumes no content items, so MATCH here is only the nearest existing
     // answer contract (the guess names one animal), as it is for "المرحلة".
@@ -339,7 +339,7 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
     itemStructure: ChallengeItemStructure.CONTINUOUS,
     answerMode: ChallengeAnswerMode.MATCH,
     seed: {
-      name: 'قصّ الأثر',
+      name: 'خمّن المخفي',
       description:
         'حيوان مخفي وجدول أدلة مشترك: كل تخمين يكشف دليل للفريقين، واللي يعرفه بدري ياخذ نقاط أكثر.',
       defaultPresentation: {

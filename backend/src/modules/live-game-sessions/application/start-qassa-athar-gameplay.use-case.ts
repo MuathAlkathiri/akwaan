@@ -69,7 +69,7 @@ export function drawQassaAtharSecrets(
 }
 
 /**
- * Starts «قصّ الأثر».
+ * Starts «خمّن المخفي».
  *
  * The challenge uses no content items: its animals come from the reviewed list
  * in code. This draws the three hidden animals, builds each team's turn
@@ -108,7 +108,7 @@ export class StartQassaAtharGameplay {
     if (validateQassaAtharDataset(QASSA_ATHAR_DATASET).length) {
       throw new LiveSessionDomainError(
         'QASSA_ATHAR_DATASET_NOT_READY',
-        'The قصّ الأثر animal list is not ready to play',
+        'The خمّن المخفي animal list is not ready to play',
       );
     }
     // Three rounds need three different animals from the chosen Scopes.
@@ -125,14 +125,14 @@ export class StartQassaAtharGameplay {
     if (!session || session.controllerActorId !== input.actorId) {
       throw new LiveSessionDomainError(
         'QASSA_ATHAR_LAUNCH_FORBIDDEN',
-        'Only the session controller can launch قصّ الأثر',
+        'Only the session controller can launch خمّن المخفي',
       );
     }
     const sessionState = session.serialize();
     if (sessionState.status !== 'active') {
       throw new LiveSessionDomainError(
         'SESSION_NOT_ACTIVE',
-        'Start the live session before launching قصّ الأثر',
+        'Start the live session before launching خمّن المخفي',
       );
     }
 
@@ -148,7 +148,7 @@ export class StartQassaAtharGameplay {
     if (!configuration || !mechanic || mechanic.slug !== QASSA_ATHAR_MODE_KEY) {
       throw new LiveSessionDomainError(
         'QASSA_ATHAR_SLOT_INVALID',
-        'The selected board slot must use the قصّ الأثر mechanic',
+        'The selected board slot must use the خمّن المخفي mechanic',
       );
     }
 
@@ -156,14 +156,14 @@ export class StartQassaAtharGameplay {
     if (teams.length !== 2) {
       throw new LiveSessionDomainError(
         'QASSA_ATHAR_REQUIRES_TWO_TEAMS',
-        'قصّ الأثر is played between exactly two teams',
+        'خمّن المخفي is played between exactly two teams',
       );
     }
     const startingTeamId = input.startingTeamId ?? sessionState.activeTeamId;
     if (!startingTeamId || !teams.includes(startingTeamId)) {
       throw new LiveSessionDomainError(
         'QASSA_ATHAR_STARTING_TEAM_INVALID',
-        'قصّ الأثر needs the team that picked the tile to start',
+        'خمّن المخفي needs the team that picked the tile to start',
       );
     }
 

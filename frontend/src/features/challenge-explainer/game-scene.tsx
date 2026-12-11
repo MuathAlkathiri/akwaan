@@ -336,7 +336,7 @@ function Surface({
   const teamName = (id: string) =>
     snapshot.teams.find((t) => t.id === id)?.name ?? "الفريق";
   function content() {
-    // «قصّ الأثر» ends the demo on its round's reveal — the table with the
+    // «خمّن المخفي» ends the demo on its round's reveal — the table with the
     // winning row and the animal it found — on every device.
     if (example.kind === "qassa-athar") {
       return <QassaAtharGameplayPanel runtime={runtime} />;

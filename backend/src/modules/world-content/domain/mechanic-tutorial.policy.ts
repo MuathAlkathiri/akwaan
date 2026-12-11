@@ -337,7 +337,7 @@ export interface QassaAtharTutorialGuessInput {
 }
 
 /**
- * «قصّ الأثر»: only the hidden animal and the guesses are authored. Rows,
+ * «خمّن المخفي»: only the hidden animal and the guesses are authored. Rows,
  * clues, columns and the score are derived from the live animal list.
  */
 export interface QassaAtharTutorialScenarioInput {
@@ -1862,7 +1862,7 @@ export type QassaAtharTutorialDerived = Pick<
 >;
 
 /**
- * Everything a «قصّ الأثر» explainer shows besides the authored choices.
+ * Everything a «خمّن المخفي» explainer shows besides the authored choices.
  *
  * The rows come from the same `computeQassaAtharFeedback` the match scores
  * with, and the clues from the same summary, over the rows before the winning
@@ -1875,11 +1875,11 @@ export function deriveQassaAtharTutorial(
   const dataset = QASSA_ATHAR_DATASET;
   const hiddenId = input.hiddenAnimalId.trim();
   const hidden = findQassaAtharAnimal(dataset, hiddenId);
-  if (!hidden) throw new Error('قصّ الأثر tutorial names an unknown animal');
+  if (!hidden) throw new Error('خمّن المخفي tutorial names an unknown animal');
   const rows = input.guesses.map((guess, index) => {
     const animalId = guess.animalId.trim();
     const animal = findQassaAtharAnimal(dataset, animalId);
-    if (!animal) throw new Error('قصّ الأثر tutorial names an unknown animal');
+    if (!animal) throw new Error('خمّن المخفي tutorial names an unknown animal');
     return {
       kind: 'guess' as const,
       guessNumber: index + 1,
@@ -1892,7 +1892,7 @@ export function deriveQassaAtharTutorial(
   });
   const winning = rows[rows.length - 1];
   if (!winning?.correct) {
-    throw new Error('قصّ الأثر tutorial path must end with the animal found');
+    throw new Error('خمّن المخفي tutorial path must end with the animal found');
   }
   const points = qassaAtharPointsForGuess(winning.guessNumber);
   return {
@@ -1924,7 +1924,7 @@ export function validateQassaAtharTutorialScenario(
     typeof id === 'string' &&
     findQassaAtharAnimal(dataset, id.trim()) !== undefined;
   if (input.version !== 1)
-    add('TUTORIAL_VERSION_UNSUPPORTED', 'نسخة شرح قصّ الأثر غير مدعومة.');
+    add('TUTORIAL_VERSION_UNSUPPORTED', 'نسخة شرح خمّن المخفي غير مدعومة.');
   const hiddenId =
     typeof input.hiddenAnimalId === 'string' ? input.hiddenAnimalId.trim() : '';
   if (!known(hiddenId))
@@ -1939,7 +1939,7 @@ export function validateQassaAtharTutorialScenario(
   )
     add(
       'TUTORIAL_QASSA_ATHAR_GUESS_COUNT',
-      `شرح قصّ الأثر يحتاج من ${QASSA_ATHAR_TUTORIAL_MIN_GUESSES} إلى ${QASSA_ATHAR_MAX_GUESSES} تخمينات.`,
+      `شرح خمّن المخفي يحتاج من ${QASSA_ATHAR_TUTORIAL_MIN_GUESSES} إلى ${QASSA_ATHAR_MAX_GUESSES} تخمينات.`,
     );
   guesses.forEach((guess, index) => {
     if (!known(guess?.animalId))

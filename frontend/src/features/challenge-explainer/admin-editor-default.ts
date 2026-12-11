@@ -39,7 +39,7 @@ export const SAMPLE_ONE_CLUE_TUTORIAL_SCENARIO: OneClueTutorialScenario = {
 };
 
 /**
- * What the «قصّ الأثر» editor authors: the hidden animal and the guesses, in
+ * What the «خمّن المخفي» editor authors: the hidden animal and the guesses, in
  * order. Everything else in the stored scenario is derived by the server.
  */
 export type QassaAtharTutorialDraft = Pick<

@@ -1079,7 +1079,7 @@ export class SubmitGameplayCommand {
    * the internal dish points never touch a Match score on their own.
    */
   /**
-   * Three rounds are done, so «قصّ الأثر» is done.
+   * Three rounds are done, so «خمّن المخفي» is done.
    *
    * The round carries the challenge's own verdict; the Match reads it once
    * through the canonical convergence path, and the internal 3/2/1 points

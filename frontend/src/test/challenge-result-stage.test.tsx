@@ -557,7 +557,7 @@ describe("Moving XO result recap", () => {
   });
 });
 
-describe("قصّ الأثر result recap", () => {
+describe("خمّن المخفي result recap", () => {
   const rounds = [
     {
       roundIndex: 0,
@@ -584,7 +584,7 @@ describe("قصّ الأثر result recap", () => {
       match({
         challengeResult: top5Result({
           challengeKey: "qassa-athar",
-          challengeName: "قصّ الأثر",
+          challengeName: "خمّن المخفي",
           winnerTeamId: TEAM_A,
           tie: false,
           matchPoints: [

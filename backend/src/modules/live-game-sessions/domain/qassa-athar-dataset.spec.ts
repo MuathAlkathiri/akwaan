@@ -11,7 +11,7 @@ import {
 /** The six Scopes of the Animals World (proposed D-137). */
 const SCOPES = ['savanna', 'jungle', 'marine', 'birds', 'desert', 'venomous'];
 
-describe('the قصّ الأثر dataset', () => {
+describe('the خمّن المخفي dataset', () => {
   it('declares five columns, weight as a number', () => {
     expect(
       QASSA_ATHAR_DATASET.columns.map((column) => [

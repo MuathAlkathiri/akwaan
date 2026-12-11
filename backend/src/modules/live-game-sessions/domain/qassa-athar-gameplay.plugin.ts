@@ -30,7 +30,7 @@ import {
 } from './team-action-assignment';
 
 /**
- * «قصّ الأثر» — the round state machine.
+ * «خمّن المخفي» — the round state machine.
  *
  * Three rounds, one hidden animal each. The two teams take turns guessing; each
  * guess becomes a public row of five clues (see `qassa-athar-clues`), so a
@@ -219,7 +219,7 @@ export function createQassaAtharPlugin(
       fail('INVALID_QASSA_ATHAR_RUNTIME_STATE', message);
     const teamIds = teamIdsOf(runtime);
     if (teamIds.length !== 2 || new Set(teamIds).size !== 2) {
-      invalid('قصّ الأثر needs exactly two teams');
+      invalid('خمّن المخفي needs exactly two teams');
     }
     if (!PHASES.includes(runtime.phase)) {
       invalid(`Unknown phase ${String(runtime.phase)}`);
