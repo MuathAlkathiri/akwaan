@@ -297,7 +297,7 @@ export function WorldOrbit({
     [artworkUrl],
   );
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[25rem] md:w-[min(100cqw_-_2rem,100cqh,30rem)] md:max-w-none">
+    <div className="relative mx-auto aspect-square w-full max-w-[25rem] fit:w-[min(100cqw_-_2rem,100cqh,30rem)] fit:max-w-none">
       {/* The path the four challenges stand on, drawn once and still, so the
           eye has something to read the arrangement against while the galaxy
           turns behind it. */}

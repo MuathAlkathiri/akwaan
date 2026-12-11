@@ -144,7 +144,7 @@ export function MatchShell({
       dir="rtl"
       className={cn(
         "relative flex min-h-[100dvh] flex-col",
-        fixedScreen && "md:h-[100dvh] md:overflow-hidden",
+        fixedScreen && "fit:h-[100dvh] fit:overflow-hidden",
       )}
       data-testid="match-shell"
     >
@@ -208,13 +208,13 @@ export function MatchShell({
         <div
           className={cn(
             "mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pb-10 pt-3 sm:px-5",
-            fixedScreen && "md:min-h-0 md:pb-4",
+            fixedScreen && "fit:min-h-0 fit:pb-4",
           )}
         >
           <TurnSlotContext.Provider value={turnSlot}>
             {/* A little room inside the fitted region, so the stickers'
               offset shadows on its edges are not clipped by it. */}
-            <FitStage className="flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5">
+            <FitStage className="flex min-h-0 flex-1 flex-col fit:-mx-2.5 fit:px-2.5 fit:pb-2.5">
               {children}
             </FitStage>
           </TurnSlotContext.Provider>

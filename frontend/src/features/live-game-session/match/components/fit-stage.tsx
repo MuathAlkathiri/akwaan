@@ -34,7 +34,8 @@ const SEARCH_STEPS = 8;
  * longer fits. Refitting on every tick reset the zoom, overflowed the region
  * for a moment and made macOS flash its scrollbar once a second.
  *
- * Phones never come here: below `md` the stage keeps its natural flow.
+ * Phones never come here: below `md`, or on a screen shorter than 600px (a
+ * phone held sideways), the stage keeps its natural flow.
  */
 export function FitStage({
   children,
@@ -57,7 +58,7 @@ export function FitStage({
     ) {
       return;
     }
-    const wide = window.matchMedia("(min-width: 768px)");
+    const wide = window.matchMedia("(min-width: 768px) and (min-height: 600px)");
     let frame = 0;
     // Whether the next fit has to search again, or may keep the zoom it has
     // while the stage still fits.
@@ -168,7 +169,7 @@ export function FitStage({
     <div
       ref={ref}
       data-testid="fit-stage"
-      className={cn("md:overflow-y-auto", className)}
+      className={cn("fit:overflow-y-auto", className)}
     >
       {children}
     </div>

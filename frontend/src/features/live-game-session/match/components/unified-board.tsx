@@ -143,7 +143,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
 
   return (
     <div
-      className="flex flex-1 flex-col gap-4 md:min-h-0 md:gap-3"
+      className="flex flex-1 flex-col gap-4 fit:min-h-0 md:gap-3"
       data-testid="unified-board"
     >
       {turnSticker &&
@@ -167,7 +167,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
       {board.positions.length === 0 ? (
         <EmptyBoard onResync={() => resync?.()} />
       ) : (
-        <div className="grid gap-10 md:min-h-0 md:flex-1 md:grid-cols-3 md:grid-rows-[minmax(0,1fr)] md:gap-6 xl:gap-10">
+        <div className="grid gap-10 fit:min-h-0 fit:flex-1 md:grid-cols-3 fit:grid-rows-[minmax(0,1fr)] md:gap-6 xl:gap-10">
           {unified.occurrences.map((occurrence) => {
             // Sorted by slot, not left in whatever order the array arrived in: the
             // three columns showed their four challenges in different orders with no
@@ -188,7 +188,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                 key={occurrence.occurrenceIndex}
                 aria-label={`${occurrenceLabel(occurrence.occurrenceIndex)} · ${occurrence.worldName ?? ""}`}
                 data-testid={`unified-occurrence-${occurrence.occurrenceIndex}`}
-                className="flex flex-col md:min-h-0"
+                className="flex flex-col fit:min-h-0"
               >
                 {/* The artwork is the World's name on this screen: printing it
                     underneath as well put a caption under every orbit and made
@@ -204,7 +204,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                 {/* The orbit takes whatever height the screen has left and
                     stays square inside it, so three Worlds, their names and
                     the tally always fit one screen. */}
-                <div className="md:grid md:min-h-0 md:flex-1 md:place-items-center md:[container-type:size]">
+                <div className="fit:grid fit:min-h-0 fit:flex-1 fit:place-items-center fit:[container-type:size]">
                   <WorldOrbit
                     seed={occurrence.occurrenceIndex}
                     worldName={occurrence.worldName ?? "عالم"}

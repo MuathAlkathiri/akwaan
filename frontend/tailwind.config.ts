@@ -21,6 +21,14 @@ const config = {
       },
     },
     extend: {
+      // The match screens are one fixed-height stage fitted to the room's
+      // display. On a short screen (a phone held sideways) there is no room to
+      // fit them, so they scroll like any page instead.
+      screens: {
+        // A phone held sideways: wide enough for columns, too short for rows.
+        short: { raw: "(max-height: 520px)" },
+        fit: { raw: "(min-width: 768px) and (min-height: 600px)" },
+      },
       fontFamily: {
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
