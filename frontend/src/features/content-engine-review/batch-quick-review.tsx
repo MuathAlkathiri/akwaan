@@ -7,6 +7,7 @@ import { hueColour } from "@/features/live-game-session/closest-colour";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
+import { FAILURE_REASON_LABELS } from "./candidate-media-panel";
 import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
@@ -56,6 +57,9 @@ const ODD_PIECE_FAILURE_LABELS: Record<string, string> = {
   IMAGE_EDIT_TIMEOUT: "انتهت مهلة تعديل الصورة عند المزوّد",
   MEDIA_DISCOVERY_NO_CANDIDATES: "ما لقينا صورة مطابقة للسيارة المطلوبة",
 };
+
+/** Why the fetch tool gave a chosen clip back: said above the results to choose from. */
+const FETCH_TOOL_FAILURES = new Set(["LOCAL_FETCH_FAILED", "START_BEYOND_RECORDING"]);
 
 const oddPieceFailureLabel = (code?: string | null): string =>
   ODD_PIECE_FAILURE_LABELS[code?.trim() ?? ""] ?? "تجهيز الصورة فشل";
@@ -482,6 +486,11 @@ export function BatchQuickReview({
                 <div className="space-y-2" data-testid="batch-card-audio-suggestions">
                   {suggestions.length > 0 ? (
                     <>
+                      {FETCH_TOOL_FAILURES.has(slot.failureReason ?? "") && (
+                        <p className="text-small text-destructive" data-testid="batch-card-fetch-failed">
+                          {FAILURE_REASON_LABELS[slot.failureReason ?? ""]}
+                        </p>
+                      )}
                       <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
                       <ul className="space-y-2">
                         {suggestions.slice(0, 6).map((suggestion) =>

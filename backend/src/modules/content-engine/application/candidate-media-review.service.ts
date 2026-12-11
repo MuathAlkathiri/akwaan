@@ -48,6 +48,7 @@ import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import {
   CandidateMediaAttachDto,
+  CandidateMediaFetchFailureDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
   CandidateMediaSuggestionDto,
@@ -182,6 +183,7 @@ export class CandidateMediaReviewService {
             slotKey,
             derivedFrom!,
             file.buffer,
+            dto.sectionStartSeconds ?? 0,
             actor,
           )
         : null;
@@ -541,6 +543,7 @@ export class CandidateMediaReviewService {
     slotKey: string,
     sourceUrl: string,
     bytes: Buffer,
+    sectionStartSeconds: number,
     actor: AuthenticatedUser,
   ): Promise<{
     clip: Buffer;
@@ -569,35 +572,63 @@ export class CandidateMediaReviewService {
       ''
     ).split(/\s+[-–—]\s+/);
     // The start the reviewer gave with this very recording, if any.
-    const startSeconds =
+    const chosenStart =
       slot?.pendingFetch?.downloadUrl === sourceUrl
         ? slot.pendingFetch.startSeconds
         : undefined;
-    let cut: Awaited<ReturnType<typeof cutSongOpening>>;
+    // A window of the recording only makes sense around a start inside it.
+    if (
+      sectionStartSeconds > 0 &&
+      (chosenStart === undefined || chosenStart < sectionStartSeconds)
+    ) {
+      throw new BadRequestException({
+        code: 'MEDIA_SECTION_MISMATCH',
+        message: 'The file sent does not hold the chosen start',
+      });
+    }
+    const startSeconds =
+      chosenStart === undefined ? undefined : chosenStart - sectionStartSeconds;
+    let cut: Awaited<ReturnType<typeof cutSongOpening>> | null = null;
     try {
       // The recording is used as it came: re-encoding minutes of sound to
       // cut fifteen seconds timed out on this host (staging, 2026-12-11).
       const sourceSeconds = await this.trimmer.durationSeconds(bytes);
-      cut = await cutSongOpening(
-        { trimmer: this.trimmer, audioCheck: this.audioCheck },
-        {
-          source: bytes,
-          sourceSeconds,
-          seconds: intent?.openingClipSeconds ?? FETCHED_CLIP_SECONDS,
-          clipTitle: chosen?.title ?? songTitle,
-          songTitle,
-          artist: artist.join(' - '),
-          avoidSungTitles: intent?.avoidSungTitles,
-          startSeconds,
-          jobId: String(candidate.jobId),
-          reservationScope: `${candidate.candidateId}:${slotKey}`,
-          sourceKey: sourceUrl,
-        },
-      );
+      // A window that ends before the chosen start: the video is shorter.
+      // Cutting would quietly hand back an earlier part instead.
+      if (!(sectionStartSeconds > 0 && startSeconds! >= sourceSeconds)) {
+        cut = await cutSongOpening(
+          { trimmer: this.trimmer, audioCheck: this.audioCheck },
+          {
+            source: bytes,
+            sourceSeconds,
+            seconds: intent?.openingClipSeconds ?? FETCHED_CLIP_SECONDS,
+            clipTitle: chosen?.title ?? songTitle,
+            songTitle,
+            artist: artist.join(' - '),
+            avoidSungTitles: intent?.avoidSungTitles,
+            startSeconds,
+            jobId: String(candidate.jobId),
+            reservationScope: `${candidate.candidateId}:${slotKey}`,
+            sourceKey: sourceUrl,
+          },
+        );
+      }
     } catch (error) {
       throw new UnprocessableEntityException({
         code: 'AUDIO_CUT_FAILED',
         message: error instanceof Error ? error.message : String(error),
+      });
+    }
+    if (!cut) {
+      await this.recordFetchFailure(
+        candidate,
+        slotKey,
+        'START_BEYOND_RECORDING',
+        actor,
+      );
+      throw new UnprocessableEntityException({
+        code: 'START_BEYOND_RECORDING',
+        message: 'The start second is past the end of this recording',
       });
     }
     if (cut.status !== 'cut') {
@@ -618,10 +649,41 @@ export class CandidateMediaReviewService {
     return {
       clip: cut.clip,
       title: chosen?.title ?? songTitle,
-      startSeconds: cut.startSeconds,
+      startSeconds: cut.startSeconds + sectionStartSeconds,
       seconds: Math.round(cut.seconds),
-      reviewerChoseStart: startSeconds !== undefined,
+      reviewerChoseStart: chosenStart !== undefined,
     };
+  }
+
+  /**
+   * The fetch tool could not bring the chosen clip. Only the choice it tried
+   * is cancelled: a newer one has moved the revision on.
+   */
+  async reportFetchFailure(
+    candidateId: string,
+    slotKey: string,
+    dto: CandidateMediaFetchFailureDto,
+    actor: AuthenticatedUser,
+  ) {
+    const { candidate } = await this.target(candidateId, slotKey);
+    this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
+    const slot = this.state(candidate).mediaPlan.find(
+      (entry) => entry.slotKey === slotKey,
+    );
+    if (slot?.pendingFetch?.downloadUrl !== dto.downloadUrl) {
+      throw new ConflictException({
+        code: 'MEDIA_FETCH_NOT_PENDING',
+        message: 'This slot is not waiting for that recording',
+      });
+    }
+    await this.recordFetchFailure(
+      candidate,
+      slotKey,
+      dto.reason,
+      actor,
+      dto.detail,
+    );
+    return this.review.detail(candidateId);
   }
 
   private async recordFetchFailure(
@@ -629,6 +691,7 @@ export class CandidateMediaReviewService {
     slotKey: string,
     failureReason: string,
     actor: AuthenticatedUser,
+    failureDetail: string | null = null,
   ): Promise<void> {
     const state = this.state(candidate);
     const mediaReviewRevision = state.mediaReviewRevision + 1;
@@ -636,14 +699,14 @@ export class CandidateMediaReviewService {
       set: {
         mediaPlan: state.mediaPlan.map((entry) =>
           entry.slotKey === slotKey
-            ? { ...entry, pendingFetch: null, failureReason }
+            ? { ...entry, pendingFetch: null, failureReason, failureDetail }
             : entry,
         ),
         mediaReviewRevision,
       },
       event: this.event('media_fetch_failed', [slotKey], actor, candidate, {
         mediaReviewRevision,
-        details: { failureReason },
+        details: { failureReason, failureDetail },
       }),
     });
   }

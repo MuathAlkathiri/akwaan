@@ -43,6 +43,12 @@ DEFAULT_SECONDS = 150
 #: A clip plus room around the reviewer's start.
 AFTER_START_SECONDS = 60
 MAX_END_SECONDS = 600
+#: A later start than the whole opening can reach is fetched as a window that
+#: begins this long before it: one clip, so a start near the video's end still
+#: leaves room to cut a whole one.
+LATE_LEAD_SECONDS = 15
+#: Refusals of an upload that sending the same file again cannot change.
+FINAL_UPLOAD_STATUSES = (413, 422)
 #: The upload route takes 5 MB.
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
@@ -51,21 +57,34 @@ def is_video_id(value: object) -> bool:
     return isinstance(value, str) and bool(VIDEO_ID.match(value))
 
 
-def plan_section(start_seconds: int | None) -> tuple[int, int]:
-    """(end second, kbps) of the part to fetch, always from the start.
+def plan_section(start_seconds: int | None) -> tuple[int, int, int]:
+    """(first second, end second, kbps) of the part to fetch.
 
-    The server reads the reviewer's start against the file it receives, so
-    the file begins at zero. A late start means a longer file at a lower
-    bitrate, to stay inside the upload limit.
+    An early start fetches from zero, at a lower bitrate the longer it runs,
+    to stay inside the upload limit. A late one (طرب songs sing after many
+    minutes) fetches only a window around it, and the upload says where the
+    window begins.
     """
+    if start_seconds is not None and start_seconds + AFTER_START_SECONDS > MAX_END_SECONDS:
+        return start_seconds - LATE_LEAD_SECONDS, start_seconds + AFTER_START_SECONDS, 96
     end = DEFAULT_SECONDS
     if start_seconds is not None:
         end = max(DEFAULT_SECONDS, start_seconds + AFTER_START_SECONDS)
-    if end > MAX_END_SECONDS:
-        raise ValueError(
-            f"start {start_seconds}s is beyond the first {MAX_END_SECONDS - AFTER_START_SECONDS}s"
-        )
-    return end, (96 if end <= 380 else 64)
+    return 0, end, (96 if end <= 380 else 64)
+
+
+class FetchFailure(RuntimeError):
+    """The clip cannot be brought; `reason` is what the slot is told."""
+
+    def __init__(self, message: str, reason: str = "LOCAL_FETCH_FAILED"):
+        super().__init__(message)
+        self.reason = reason
+
+
+class ApiError(RuntimeError):
+    def __init__(self, status: int, message: str):
+        super().__init__(message)
+        self.status = status
 
 
 def multipart(fields: dict[str, str], filename: str, data: bytes) -> tuple[bytes, str]:
@@ -114,7 +133,7 @@ def call(api: str, token: str, method: str, path: str, body: bytes | None = None
             return json.loads(response.read().decode() or "{}")
     except urllib.error.HTTPError as error:
         detail = error.read().decode(errors="replace")[:400]
-        raise RuntimeError(f"{method} {path} -> {error.code}: {detail}") from None
+        raise ApiError(error.code, f"{method} {path} -> {error.code}: {detail}") from None
 
 
 def newest_python() -> str:
@@ -144,8 +163,9 @@ def ensure_ytdlp() -> str:
     return str(binary)
 
 
-def fetch_audio(ytdlp: str, video_id: str, start_seconds: int | None, folder: Path) -> Path:
-    end, kbps = plan_section(start_seconds)
+def fetch_audio(ytdlp: str, video_id: str, start_seconds: int | None, folder: Path) -> tuple[Path, int]:
+    """(the file, the second of the video it begins at)."""
+    first, end, kbps = plan_section(start_seconds)
     target = folder / f"{video_id}.mp3"
     result = subprocess.run(
         [
@@ -157,7 +177,11 @@ def fetch_audio(ytdlp: str, video_id: str, start_seconds: int | None, folder: Pa
             "-f",
             "bestaudio/best",
             "--download-sections",
-            f"*0-{end}",
+            f"*{first}-{end}",
+            # The video's length, to tell a start past its end from other failures.
+            "--print",
+            "video:%(duration)s",
+            "--no-simulate",
             "-x",
             "--audio-format",
             "mp3",
@@ -171,12 +195,42 @@ def fetch_audio(ytdlp: str, video_id: str, start_seconds: int | None, folder: Pa
         text=True,
         timeout=600,
     )
+    length = (result.stdout or "").strip().split(".")[0]
+    if first and length.isdigit() and start_seconds >= int(length):
+        raise FetchFailure(
+            f"start {start_seconds}s is past the end of the video ({length}s)", "START_BEYOND_RECORDING"
+        )
     if result.returncode != 0 or not target.exists():
         last = (result.stderr.strip().splitlines() or ["no output"])[-1]
         raise RuntimeError(f"yt-dlp: {last[:300]}")
     if target.stat().st_size > MAX_UPLOAD_BYTES:
         raise RuntimeError(f"file is {target.stat().st_size} bytes, over the 5 MB upload limit")
-    return target
+    return target, first
+
+
+def report_failure(api: str, token: str, item: dict, error: Exception) -> None:
+    """Take the slot out of waiting, so Admin says why and offers a new choice."""
+    body = json.dumps(
+        {
+            "expectedMediaReviewRevision": item.get("expectedMediaReviewRevision"),
+            "downloadUrl": item.get("downloadUrl"),
+            "reason": getattr(error, "reason", "LOCAL_FETCH_FAILED"),
+            "detail": str(error)[:300],
+        }
+    ).encode()
+    try:
+        call(
+            api,
+            token,
+            "POST",
+            f"/admin/content-engine/candidates/{item['candidateId']}/media/{item['slotKey']}/fetch-failure",
+            body,
+            "application/json",
+        )
+    except Exception as unreported:
+        # 409: the slot already stopped waiting, or another clip was chosen.
+        if getattr(unreported, "status", None) != 409:
+            print(f"  could not tell the server: {str(unreported)[:200]}", flush=True)
 
 
 SERVICE_LABEL = "com.akwaan.youtube-fetch"
@@ -206,18 +260,23 @@ def run_pass(api: str, token: str, ytdlp_of, skipped: set, quiet: bool) -> tuple
         for item in waiting:
             label = item.get("song") or item.get("title") or item.get("candidateId")
             video_id = item.get("videoId")
+            uploading = False
             try:
                 if not is_video_id(video_id):
                     raise RuntimeError("not a YouTube video id")
-                audio = fetch_audio(ytdlp_of(), video_id, item.get("startSeconds"), Path(temp))
+                audio, section_start = fetch_audio(ytdlp_of(), video_id, item.get("startSeconds"), Path(temp))
+                fields = {
+                    "expectedMediaReviewRevision": str(item["expectedMediaReviewRevision"]),
+                    "derivedFromUrl": item["downloadUrl"],
+                }
+                if section_start:
+                    fields["sectionStartSeconds"] = str(section_start)
                 body, content_type = multipart(
-                    {
-                        "expectedMediaReviewRevision": str(item["expectedMediaReviewRevision"]),
-                        "derivedFromUrl": item["downloadUrl"],
-                    },
+                    fields,
                     audio.name,
                     audio.read_bytes(),
                 )
+                uploading = True
                 call(
                     api,
                     token,
@@ -234,6 +293,9 @@ def run_pass(api: str, token: str, ytdlp_of, skipped: set, quiet: bool) -> tuple
                 # Not sent again as it is: the same recording fails the same way.
                 skipped.add(attempt_key(item))
                 print(f"  FAILED  {label}: {error}", flush=True)
+                # An upload lost to a deploy or the network is not the clip's fault.
+                if not uploading or getattr(error, "status", None) in FINAL_UPLOAD_STATUSES:
+                    report_failure(api, token, item, error)
     return done, failed
 
 

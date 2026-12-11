@@ -215,6 +215,14 @@ export interface CandidateMediaPendingFetch {
 /** Why a slot is waiting on the owner's fetch tool. */
 export const MEDIA_AWAITING_LOCAL_FETCH = 'AWAITING_LOCAL_FETCH';
 
+/** What the fetch tool may report when it cannot bring a chosen clip. */
+export const MEDIA_FETCH_FAILURE_REASONS = [
+  'LOCAL_FETCH_FAILED',
+  'START_BEYOND_RECORDING',
+] as const;
+export type MediaFetchFailureReason =
+  (typeof MEDIA_FETCH_FAILURE_REASONS)[number];
+
 /**
  * Records the reviewer's choice of a suggestion that must be fetched
  * elsewhere. Nothing is attached: the slot stays unfilled and says so.
@@ -246,6 +254,7 @@ export function requestMediaSlotFetch(
     ...plan[index],
     pendingFetch: input.pendingFetch,
     failureReason: MEDIA_AWAITING_LOCAL_FETCH,
+    failureDetail: null,
   };
   return { mediaPlan: plan, mediaReviewRevision: revision + 1 };
 }
