@@ -156,11 +156,11 @@
     ]
    },
    "lengthCm": {
-    "value": null,
-    "reason": "ADW has no Average length or Range length field; only prose \"head and body length of 80 to 120 cm\" (prose, not a field)",
+    "value": 100,
+    "fieldRead": "Thomson's gazelles have a head and body length of 80 to 120 cm, a tail length of 15 to 27 cm, and height at the shoulder of 55 to 82 cm.",
     "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
-    "admLastUpdated": "2009-07-12",
-    "fieldRead": "Physical Description"
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
    }
   },
   "sourceUrls": [
@@ -286,11 +286,11 @@
     "status": "wild"
    },
    "lengthCm": {
-    "value": null,
-    "reason": "ADW has no length field",
+    "value": 206,
+    "fieldRead": "Their head and body length ranges from 177 - 235 cm and shoulder height from 120 - 136 cm.",
     "sourceUrl": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/",
-    "admLastUpdated": "1999-06-07",
-    "fieldRead": "Physical Description"
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
    }
   },
   "sourceUrls": [
@@ -362,11 +362,11 @@
     "status": "wild"
    },
    "lengthCm": {
-    "value": null,
-    "reason": "ADW has no length field; length and shoulder height appear only in prose",
+    "value": 198,
+    "fieldRead": "The hartebeest is a large ungulate ranging from 1.5 m to 2.45 m in length. Its tail is 300 to 700 mm and shoulder height is 1.1 to 1.5 m.",
     "sourceUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
-    "admLastUpdated": "2002-07-31",
-    "fieldRead": "Physical Description"
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
    }
   },
   "sourceUrls": [
@@ -787,17 +787,11 @@
     "reason": "no-lifespan-field-on-page"
    },
    "lengthCm": {
-    "value": null,
+    "value": 61,
+    "fieldRead": "Bradypus tridactylus grows to a length of between 1.5 and 2.5 ft.",
     "sourceUrl": "https://animaldiversity.org/accounts/Bradypus_tridactylus/",
-    "adwLastUpdated": "1999-06-07",
-    "fieldRead": null,
-    "rawText": "Only prose: grows to a length of between 1.5 and 2.5 ft",
-    "reason": "no-labeled-length-field",
-    "unusedCandidate": {
-     "value": 61,
-     "basis": "prose 1.5-2.5 ft, midpoint 2.0 ft = 61 cm (not a labeled ADW field)",
-     "note": "not a rule-conforming field; NOT written to values"
-    }
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
    }
   },
   "sourceUrls": [
@@ -1005,6 +999,12 @@
     "adwLastUpdated": "2022-09-11",
     "fieldRead": "Range length (midpoint)",
     "rawText": "Range length 4 to 7 cm"
+   },
+   "weightKg": {
+    "value": 0.011,
+    "fieldRead": "Range mass 6 to 15 g; midpoint 10.5 g, two significant figures",
+    "correctedOn": "2026-12-11",
+    "note": "rounding corrected by the audit (D-139: two significant figures under 1 kg)"
    }
   },
   "sourceUrls": [
@@ -1171,14 +1171,11 @@
     "sourceUrl": "https://animaldiversity.org/accounts/Delphinus_delphis/"
    },
    "lengthCm": {
-    "value": null,
-    "field": "Range length / Average length",
-    "raw": "absent",
-    "status": "wild",
-    "admLastUpdated": "2000-10-04",
-    "reason": "no-length-field",
-    "note": "Body text only: \"Overall length can vary from 5 feet to a maximum of 8 feet.\" (= 152 to 244 cm; not stored)",
-    "sourceUrl": "https://animaldiversity.org/accounts/Delphinus_delphis/"
+    "value": 198,
+    "fieldRead": "Overall length can vary from 5 feet to a maximum of 8 feet.",
+    "sourceUrl": "https://animaldiversity.org/accounts/Delphinus_delphis/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
    }
   },
   "sourceUrls": null,
@@ -2055,11 +2052,11 @@
     "nullReason": "captivity-only"
    },
    "lengthCm": {
+    "value": 194,
+    "fieldRead": "Head and body length of O. leucoryx varies from 1,530 to 2,350 mm. Tail length is 450-900 mm, and shoulder height is 900-1,400 mm.",
     "sourceUrl": "https://animaldiversity.org/accounts/Oryx_leucoryx/",
-    "adwLastUpdated": "2001-07-24",
-    "field": null,
-    "rawValue": null,
-    "nullReason": "no-length-field: ADW has no 'Average length'/'Range length' field; only prose 'head and body length 1,530 to 2,350 mm' (candidate midpoint 194 cm, NOT used because it is not a labeled field)"
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
    }
   },
   "sourceUrls": null,
@@ -2172,11 +2169,11 @@
     "nullReason": "captivity-only"
    },
    "lengthCm": {
+    "value": 19.5,
+    "fieldRead": "Length of the head and body of Hemiechinus auritus is approximately 120-270mm, and the tail is 10-50mm long.",
     "sourceUrl": "https://animaldiversity.org/accounts/Hemiechinus_auritus/",
-    "adwLastUpdated": "1999-06-07",
-    "field": null,
-    "rawValue": null,
-    "nullReason": "no-length-field: ADW has no 'Average length'/'Range length' field; only prose 'head and body approximately 120-270 mm, tail 10-50 mm' (candidate midpoint 195 mm = 20 cm, NOT used because not a labeled field)"
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
    }
   },
   "sourceUrls": null,
@@ -2201,6 +2198,12 @@
     "field": "Average length",
     "rawValue": "100 mm (3.94 in); Range length 95 to 110 mm",
     "rule": "average length listed: 100 mm = 10 cm (>=10 so integer); body only, tail 128-250 mm excluded"
+   },
+   "weightKg": {
+    "value": 0.055,
+    "fieldRead": "Average mass 55 g",
+    "correctedOn": "2026-12-11",
+    "note": "rounding corrected by the audit (D-139: two significant figures under 1 kg)"
    }
   },
   "sourceUrls": null,
@@ -2848,6 +2851,31 @@
    "page date read now is 2011-02-13; round 1 recorded 2011-02-11",
    "Gulf/Red Sea relevance: sea snakes, but this species is Indo-Pacific, not Arabian Gulf",
    "nameAr from model knowledge, not sourced"
+  ]
+ },
+ "tiger": {
+  "scientificName": "Panthera tigris",
+  "provenance": null,
+  "newProvenance": {
+   "lengthCm": {
+    "value": 284,
+    "fieldRead": "Male Siberian tigers can grow to 3.7 meters and weigh over 423 kg; females are up to 2.4 meters in length and 168 kg. [Range mass 91 to 423 kg; Range length 1.98 to 3.7 m]",
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_tigris/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML, re-read by the audit (audit/missing-length-candidates.json)"
+   },
+   "weightKg": {
+    "value": 257,
+    "fieldRead": "[Range mass 91 to 423 kg]",
+    "computed": "no ADW average; midpoint of range 91-423 = 257",
+    "sourceUrl": "https://animaldiversity.org/accounts/Panthera_tigris/"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Panthera_tigris/"
+  ],
+  "flags": [
+   "habitat forest is a proposal; weight and length are midpoints across subspecies - owner decides"
   ]
  }
 }
