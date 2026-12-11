@@ -78,6 +78,13 @@ export interface QassaAtharRoundResultView {
   answerCells?: QassaAtharCellView[];
 }
 
+/** An animal as the search list knows it: its name and other names for it. */
+export interface QassaAtharAnimalView {
+  id: string;
+  nameAr: string;
+  aliasesAr?: string[];
+}
+
 export interface QassaAtharView {
   phase:
     | "preparing"
@@ -102,7 +109,7 @@ export interface QassaAtharView {
   rows: QassaAtharRowView[];
   clues: QassaAtharClueView[];
   /** The whole searchable list. Names only — no attributes travel with it. */
-  animals: Array<{ id: string; nameAr: string }>;
+  animals: QassaAtharAnimalView[];
   /** Public on purpose: a team needs to know who to argue with. */
   assignedParticipantId?: string;
   ownAssignmentSequence?: number;
@@ -158,7 +165,7 @@ export function readQassaAtharView(
     columns: json<QassaAtharColumnView[]>(state.columnsJson, []),
     rows: json<QassaAtharRowView[]>(state.rowsJson, []),
     clues: json<QassaAtharClueView[]>(state.cluesJson, []),
-    animals: json<Array<{ id: string; nameAr: string }>>(state.animalsJson, []),
+    animals: json<QassaAtharAnimalView[]>(state.animalsJson, []),
     ...(typeof state.assignedParticipantId === "string" &&
     state.assignedParticipantId
       ? { assignedParticipantId: state.assignedParticipantId }
@@ -253,34 +260,42 @@ export function normalizeArabicSearch(value: string): string {
 const withoutArticle = (value: string) => value.replace(/^ال/, "");
 
 /**
- * The animals a search matches, names that *start* with it first.
+ * The animals a search matches, names that *start* with it first. A search
+ * also finds an animal by another name it goes by («الزيبرا»).
  *
  * «حص» finds «الحصان» whether or not the player typed the «ال». An empty
  * search returns the whole list in its authored order.
  */
-export function searchQassaAtharAnimals<T extends { nameAr: string }>(
-  animals: readonly T[],
-  query: string,
-): T[] {
+export function searchQassaAtharAnimals<
+  T extends { nameAr: string; aliasesAr?: readonly string[] },
+>(animals: readonly T[], query: string): T[] {
   const needle = normalizeArabicSearch(query);
   if (!needle) return [...animals];
   const bare = withoutArticle(needle);
-  const starts: T[] = [];
-  const contains: T[] = [];
-  for (const animal of animals) {
-    const name = normalizeArabicSearch(animal.nameAr);
+  const rank = (text: string): 0 | 1 | 2 => {
+    const name = normalizeArabicSearch(text);
     const nameBare = withoutArticle(name);
     if (
       name.startsWith(needle) ||
       nameBare.startsWith(needle) ||
       (bare && nameBare.startsWith(bare))
     ) {
-      starts.push(animal);
-    } else if (name.includes(needle) || (bare && nameBare.includes(bare))) {
-      contains.push(animal);
+      return 2;
     }
+    return name.includes(needle) || (bare && nameBare.includes(bare)) ? 1 : 0;
+  };
+  // Its own name first, then another name for it, then a match inside either.
+  const starts: T[] = [];
+  const aliasStarts: T[] = [];
+  const contains: T[] = [];
+  for (const animal of animals) {
+    const own = rank(animal.nameAr);
+    const other = Math.max(0, ...(animal.aliasesAr ?? []).map(rank));
+    if (own === 2) starts.push(animal);
+    else if (other === 2) aliasStarts.push(animal);
+    else if (own === 1 || other === 1) contains.push(animal);
   }
-  return [...starts, ...contains];
+  return [...starts, ...aliasStarts, ...contains];
 }
 
 /**

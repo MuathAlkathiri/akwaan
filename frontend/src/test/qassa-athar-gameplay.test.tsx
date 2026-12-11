@@ -589,6 +589,24 @@ describe("the helpers", () => {
     ]);
   });
 
+  it("finds an animal by another name it goes by, after names that start with it", () => {
+    const animals = [
+      { id: "zebra", nameAr: "الحمار الوحشي", aliasesAr: ["الزيبرا"] },
+      { id: "zarzur", nameAr: "الزرزور" },
+      { id: "walrus", nameAr: "الفظ" },
+    ];
+    expect(searchQassaAtharAnimals(animals, "زيبرا").map((a) => a.id)).toEqual([
+      "zebra",
+    ]);
+    expect(searchQassaAtharAnimals(animals, "الز").map((a) => a.id)).toEqual([
+      "zarzur",
+      "zebra",
+    ]);
+    expect(searchQassaAtharAnimals(animals, "وحش").map((a) => a.id)).toEqual([
+      "zebra",
+    ]);
+  });
+
   it("tightens the table as rows fill, so eight fit without scrolling", () => {
     expect(qassaAtharTableDensity(4)).toBe("roomy");
     expect(qassaAtharTableDensity(6)).toBe("snug");

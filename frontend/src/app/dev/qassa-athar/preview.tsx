@@ -45,9 +45,9 @@ const row = (
   animalId: `a-${guessNumber}`,
   nameAr,
   correct,
-  cells: (["class", "diet", "habitat", "weightKg", "legs"] as const).map(
-    (column, index) => cell(column, values[index][0], values[index][1]),
-  ),
+  cells: (
+    ["class", "diet", "habitat", "weightKg", "legs", "lengthCm"] as const
+  ).map((column, index) => cell(column, values[index][0], values[index][1])),
 });
 
 const ROWS: QassaAtharRowView[] = [
@@ -57,6 +57,7 @@ const ROWS: QassaAtharRowView[] = [
     ["سافانا", "mismatch"],
     ["190 كجم", "higher"],
     ["4", "match"],
+    ["2.85 م", "higher"],
   ]),
   row(2, "النسر", [
     ["طيور", "mismatch"],
@@ -64,6 +65,7 @@ const ROWS: QassaAtharRowView[] = [
     ["جبال", "mismatch"],
     ["5 كجم", "higher"],
     ["2", "higher"],
+    ["90 سم", "higher"],
   ]),
   row(3, "الحصان", [
     ["ثدييات", "match"],
@@ -71,6 +73,7 @@ const ROWS: QassaAtharRowView[] = [
     ["سهول", "mismatch"],
     ["500 كجم", "higher"],
     ["4", "match"],
+    ["2.4 م", "higher"],
   ]),
   { kind: "timeout", guessNumber: 4, teamId: B },
   row(5, "الفيل", [
@@ -79,6 +82,7 @@ const ROWS: QassaAtharRowView[] = [
     ["سافانا", "mismatch"],
     ["5.4 طن", "lower"],
     ["4", "match"],
+    ["6 م", "lower"],
   ]),
   row(6, "وحيد القرن", [
     ["ثدييات", "match"],
@@ -86,6 +90,7 @@ const ROWS: QassaAtharRowView[] = [
     ["سافانا", "mismatch"],
     ["2.3 طن", "lower"],
     ["4", "match"],
+    ["3.8 م", "lower"],
   ]),
   row(7, "الأخطبوط", [
     ["رخويات", "mismatch"],
@@ -93,6 +98,7 @@ const ROWS: QassaAtharRowView[] = [
     ["بحر", "mismatch"],
     ["5 كجم", "higher"],
     ["8", "lower"],
+    ["60 سم", "higher"],
   ]),
   row(
     8,
@@ -103,6 +109,7 @@ const ROWS: QassaAtharRowView[] = [
       ["صحراء", "match"],
       ["600 كجم", "match"],
       ["4", "match"],
+      ["3 م", "match"],
     ],
     true,
   ),
@@ -115,6 +122,7 @@ const COLUMNS = [
   { key: "habitat", labelAr: "البيئة", kind: "categorical" },
   { key: "weightKg", labelAr: "الوزن", kind: "numeric" },
   { key: "legs", labelAr: "الأرجل", kind: "numeric" },
+  { key: "lengthCm", labelAr: "الطول", kind: "numeric" },
 ];
 
 const ANIMALS = [
@@ -162,6 +170,7 @@ function stateFor(surface: string, rowCount: number, phase: string) {
             cell("habitat", "صحراء", "match"),
             cell("weightKg", "600 كجم", "match"),
             cell("legs", "4", "match"),
+            cell("lengthCm", "3 م", "match"),
           ],
         }
       : {}),
