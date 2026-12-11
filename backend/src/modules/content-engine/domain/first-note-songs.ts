@@ -34,6 +34,9 @@ export const FIRST_NOTE_SONG_FAME_OF_VARIANT: Readonly<
   'icon-artist': 'icon',
   'icon-era': 'icon',
   'known-artist': 'known',
+  // «سبيستون»: the genre clue where no voice is verified (owner, 2026-12-11).
+  'icon-genre': 'icon',
+  'known-genre': 'known',
 };
 
 export interface FirstNoteOriginalYear {
