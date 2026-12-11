@@ -65,9 +65,13 @@ const RIGHTS_LABELS: Record<string, string> = {
   BLOCKED: "حقوق محظورة",
 };
 
-const FAILURE_REASON_LABELS: Record<string, string> = {
+export const FAILURE_REASON_LABELS: Record<string, string> = {
   AWAITING_LOCAL_FETCH:
     "اخترت مقطع من اليوتيوب. يوصل هنا بعد ما تشغّل أمر الجلب على جهازك.",
+  LOCAL_FETCH_FAILED:
+    "جهازك ما قدر يجيب المقطع من اليوتيوب. اختر نتيجة ثانية أو جرّب مرة ثانية، أو ارفع المقطع من عندك.",
+  START_BEYOND_RECORDING:
+    "ثانية البداية بعد نهاية الفيديو. اختر الصوت من جديد واكتب ثانية أقل.",
   AUDIO_PICK_REQUIRED:
     "لقينا أصوات مقترحة. اسمعها تحت واختر اللي يطابق السؤال.",
   AUDIO_NOT_FOUND:

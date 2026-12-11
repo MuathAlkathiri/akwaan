@@ -17,6 +17,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 
+import {
+  MEDIA_FETCH_FAILURE_REASONS,
+  type MediaFetchFailureReason,
+} from '../domain/candidate-media-plan';
+
 const trimString = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
 
@@ -242,6 +247,39 @@ export class CandidateMediaAttachDto {
   @IsString()
   @MaxLength(2000)
   derivedFromUrl?: string;
+
+  /**
+   * For a fetched recording that is only a window of its source: the second of
+   * the source the file begins at. The reviewer's start is read against it.
+   */
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @Max(3600)
+  sectionStartSeconds?: number;
+}
+
+/**
+ * The fetch tool saying it could not bring a chosen clip. `downloadUrl` names
+ * the choice it tried, so a report cannot cancel a newer one.
+ */
+export class CandidateMediaFetchFailureDto {
+  @IsInt() @Min(0) expectedMediaReviewRevision!: number;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(2000)
+  downloadUrl!: string;
+
+  @IsIn(MEDIA_FETCH_FAILURE_REASONS)
+  reason!: MediaFetchFailureReason;
+
+  @IsOptional()
+  @Transform(trimString)
+  @IsString()
+  @MaxLength(300)
+  detail?: string;
 }
 
 /**

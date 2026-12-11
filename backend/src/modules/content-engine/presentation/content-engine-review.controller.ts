@@ -31,6 +31,7 @@ import {
   CandidateAssessmentDto,
   CandidateEditDto,
   CandidateMediaAttachDto,
+  CandidateMediaFetchFailureDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
   CandidateMediaSuggestionDto,
@@ -185,6 +186,19 @@ export class ContentEngineReviewController {
   @Get('pending-media-fetches')
   async pendingMediaFetches() {
     return envelope(await this.media.pendingFetches());
+  }
+
+  /** The fetch tool could not bring a chosen clip: the slot stops waiting. */
+  @Post('candidates/:candidateId/media/:slotKey/fetch-failure')
+  async reportMediaFetchFailure(
+    @Param('candidateId') candidateId: string,
+    @Param('slotKey') slotKey: string,
+    @Body() dto: CandidateMediaFetchFailureDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(
+      await this.media.reportFetchFailure(candidateId, slotKey, dto, user),
+    );
   }
 
   @Post('candidates/:candidateId/media/:slotKey/suggestion')

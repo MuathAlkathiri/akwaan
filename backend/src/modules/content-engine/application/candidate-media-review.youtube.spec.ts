@@ -1,3 +1,10 @@
+import 'reflect-metadata';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
+import {
+  CandidateMediaAttachDto,
+  CandidateMediaFetchFailureDto,
+} from '../presentation/content-engine-review.dto';
 import { CandidateMediaReviewService } from './candidate-media-review.service';
 
 const actor = { id: 'admin-1', email: 'admin@example.test' } as never;
@@ -363,5 +370,151 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
     ).rejects.toMatchObject({
       response: { code: 'AUDIO_TRIMMER_UNAVAILABLE' },
     });
+  });
+
+  const waiting = (startSeconds?: number) =>
+    candidate({
+      failureReason: 'AWAITING_LOCAL_FETCH',
+      pendingFetch: {
+        provider: 'youtube',
+        downloadUrl: WATCH,
+        title: 't',
+        ...(startSeconds === undefined ? {} : { startSeconds }),
+        chosenBy: 'admin-1',
+        chosenAt: '2026-12-11T10:00:00.000Z',
+      },
+    });
+
+  const sendWindow = (
+    service: CandidateMediaReviewService,
+    sectionStartSeconds: number,
+  ) =>
+    service.attachUpload(
+      'cand-1',
+      'song-audio',
+      {
+        expectedMediaReviewRevision: 1,
+        derivedFromUrl: WATCH,
+        sectionStartSeconds,
+      },
+      mp3,
+      actor,
+    );
+
+  it('cuts a window of a late start at its place inside the window', async () => {
+    const { service, candidates, trimmer } = build(waiting(2010));
+    trimmer.durationSeconds.mockResolvedValueOnce(75);
+    await sendWindow(service, 1995);
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 15,
+      durationSeconds: 15,
+    });
+    // What the reviewer reads is the second on YouTube.
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.provenance.licenceNote).toContain('from 2010s, 15s');
+    expect(slot.review).toMatchObject({
+      status: 'approved',
+      explanation: 'Chosen on YouTube with a start of 2010s',
+    });
+  });
+
+  it('says the start is past the end when the window stops short of it', async () => {
+    const { service, candidates, audio, trimmer } = build(waiting(609));
+    trimmer.durationSeconds.mockResolvedValueOnce(12);
+    await expect(sendWindow(service, 594)).rejects.toMatchObject({
+      response: { code: 'START_BEYOND_RECORDING' },
+    });
+    expect(audio.ingestBytes).not.toHaveBeenCalled();
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.pendingFetch).toBeNull();
+    expect(slot.failureReason).toBe('START_BEYOND_RECORDING');
+  });
+
+  it('refuses a window that begins after the chosen start', async () => {
+    for (const current of [waiting(100), waiting()]) {
+      const { service, audio } = build(current);
+      await expect(sendWindow(service, 594)).rejects.toMatchObject({
+        response: { code: 'MEDIA_SECTION_MISMATCH' },
+      });
+      expect(audio.ingestBytes).not.toHaveBeenCalled();
+    }
+  });
+
+  const report = (
+    service: CandidateMediaReviewService,
+    extra: Record<string, unknown> = {},
+  ) =>
+    service.reportFetchFailure(
+      'cand-1',
+      'song-audio',
+      {
+        expectedMediaReviewRevision: 1,
+        downloadUrl: WATCH,
+        reason: 'LOCAL_FETCH_FAILED',
+        detail: 'yt-dlp: Video unavailable',
+        ...extra,
+      },
+      actor,
+    );
+
+  it('stops waiting when the fetch tool says it could not bring the clip', async () => {
+    const { service, candidates } = build(waiting(609));
+    await report(service);
+    const [filter, update] = writeOf(candidates);
+    expect(filter.mediaReviewRevision).toBe(1);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.pendingFetch).toBeNull();
+    expect(slot.failureReason).toBe('LOCAL_FETCH_FAILED');
+    expect(slot.failureDetail).toBe('yt-dlp: Video unavailable');
+    expect(slot.suggestions).toHaveLength(2);
+    expect(update.$set.mediaReviewRevision).toBe(2);
+    expect(update.$push.mediaEvents.action).toBe('media_fetch_failed');
+  });
+
+  it('ignores a report about a choice that is no longer waiting', async () => {
+    for (const [current, extra] of [
+      [candidate(), {}],
+      [waiting(609), { downloadUrl: OTHER }],
+    ] as const) {
+      const { service, candidates } = build(current);
+      await expect(report(service, extra)).rejects.toMatchObject({
+        response: { code: 'MEDIA_FETCH_NOT_PENDING' },
+      });
+      expect(candidates.updateOne).not.toHaveBeenCalled();
+    }
+  });
+
+  it('ignores a report made before the reviewer chose again', async () => {
+    const { service, candidates } = build(waiting(609));
+    await expect(
+      report(service, { expectedMediaReviewRevision: 0 }),
+    ).rejects.toMatchObject({
+      response: { code: 'MEDIA_REVISION_CONFLICT' },
+    });
+    expect(candidates.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('validates the fields the fetch tool sends', async () => {
+    const errorsOf = async (dto: object) =>
+      (await validate(dto)).map((error) => error.property);
+    const attach = (sectionStartSeconds: unknown) =>
+      plainToInstance(CandidateMediaAttachDto, {
+        expectedMediaReviewRevision: '1',
+        sectionStartSeconds,
+      });
+    expect(await errorsOf(attach('1995'))).toEqual([]);
+    expect(attach('1995').sectionStartSeconds).toBe(1995);
+    for (const bad of ['-1', '1.5', '3601', 'x']) {
+      expect(await errorsOf(attach(bad))).toEqual(['sectionStartSeconds']);
+    }
+    const failure = plainToInstance(CandidateMediaFetchFailureDto, {
+      expectedMediaReviewRevision: 1,
+      downloadUrl: WATCH,
+      reason: 'SOMETHING_ELSE',
+      detail: 'x'.repeat(301),
+    });
+    expect((await errorsOf(failure)).sort()).toEqual(['detail', 'reason']);
   });
 });
