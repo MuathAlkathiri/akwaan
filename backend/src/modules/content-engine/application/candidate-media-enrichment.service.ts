@@ -51,6 +51,17 @@ import {
   ItunesSongPreviewDiscoveryProvider,
 } from '../infrastructure/itunes-song-preview.discovery';
 import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
+import {
+  rankYoutubeVideos,
+  YOUTUBE_AUDIO_PROVIDER,
+  YOUTUBE_LICENCE_NOTE,
+  YoutubeSongSearchProvider,
+  youtubeWatchUrl,
+} from '../infrastructure/youtube-song-search.provider';
+import {
+  cutSongOpening,
+  TRIMMED_MP3_BITS_PER_SECOND,
+} from './song-opening-cutter';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
@@ -65,8 +76,8 @@ const AUDIO_AUDITION_MAX_BYTES = 2 * 1024 * 1024;
 const AUDIO_AUDITION_MIN_BYTES = 4_000;
 /** Store previews heard per song slot: each is one Gemini call. */
 const SONG_PREVIEW_MAX_CHECKS = 3;
-/** The trimmer writes 160 kbps CBR MP3, so bytes give the length. */
-const TRIMMED_MP3_BITS_PER_SECOND = 160_000;
+/** YouTube results offered when the store has no usable recording. */
+const YOUTUBE_SUGGESTION_LIMIT = 5;
 /** A song title folded for loose comparison across store and authored forms. */
 function songTitleKey(title: string | undefined): string {
   return (title ?? '')
@@ -80,7 +91,6 @@ function songTitleKey(title: string | undefined): string {
     .replace(/[^\p{L}\p{N}]+/gu, '')
     .replace(/^ال/, '');
 }
-
 
 /** One clip a source found, with how the server downloads it to listen. */
 interface AudioClipCandidate {
@@ -179,6 +189,7 @@ export class CandidateMediaEnrichmentService {
     @Optional()
     private readonly songPreviews?: ItunesSongPreviewDiscoveryProvider,
     @Optional() private readonly trimmer?: AudioTrimmerService,
+    @Optional() private readonly youtube?: YoutubeSongSearchProvider,
   ) {}
 
   /** False when no discovery provider is switched on. */
@@ -230,6 +241,8 @@ export class CandidateMediaEnrichmentService {
           requirement.acquisition.includes('retrieve') &&
           mediaIntentOf(input.authoring, requirement.slotKey) !== null);
       if (!slot || !wanted || slot.asset?.url) continue;
+      // The reviewer chose a clip and the fetch tool has not sent it yet.
+      if (slot.pendingFetch) continue;
       if (requirement.mediaType === 'audio') {
         const offered = await this.offerAudio(
           input,
@@ -730,7 +743,21 @@ export class CandidateMediaEnrichmentService {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
     if (intent.songPreview) {
-      return this.offerSongPart(input, requirement, plan, revision, intent);
+      const offered = await this.offerSongPart(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+      );
+      if (offered.attached) return offered;
+      // The store has no usable recording of this song (a cartoon theme, an
+      // old tape, a sheila): YouTube results go to the reviewer, who listens
+      // and picks. Nothing is attached without that choice.
+      const suggestions = await this.youtubeSuggestions(intent);
+      return suggestions.length
+        ? { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' }
+        : offered;
     }
     const fandom = intent.fandomWiki ? this.fandom : undefined;
     if (!fandom && !this.myInstants) return null;
@@ -934,7 +961,10 @@ export class CandidateMediaEnrichmentService {
       assetUrl: string;
     };
   }> {
-    const none = (failureReason: string) => ({ suggestions: [], failureReason });
+    const none = (failureReason: string) => ({
+      suggestions: [],
+      failureReason,
+    });
     // من أول نغمة keeps the preview's opening as it is: nothing to locate, so
     // no listening model is needed (or paid for).
     const opening = intent.openingClipSeconds;
@@ -1007,8 +1037,7 @@ export class CandidateMediaEnrichmentService {
         );
         continue;
       }
-      const previewSeconds =
-        (preview.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
+      const previewSeconds = (preview.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
       const located = await audioCheck.locateSongPart({
         jobId: input.check?.jobId,
         reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:song:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,
@@ -1018,8 +1047,7 @@ export class CandidateMediaEnrichmentService {
         songTitle: intent.subjectAr
           ? `${intent.subject} (${intent.subjectAr})`
           : intent.subject,
-        artist:
-          input.check?.voiceMimic?.characterOrSource || song.artistName,
+        artist: input.check?.voiceMimic?.characterOrSource || song.artistName,
         partCue: intent.cue,
         referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
         previewSeconds,
@@ -1143,71 +1171,26 @@ export class CandidateMediaEnrichmentService {
         const preview = await this.trimmer!.toMp3(
           await this.songPreviews!.fetchPreviewBytes(song.previewUrl),
         );
-        const previewSeconds =
-          (preview.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
-        // A preview that opens on a long instrumental intro would give the
-        // auction fifteen seconds of music with no song in it. Start a
-        // second before the voice comes in, keeping the full window inside
-        // the preview. With no listener configured, the opening as it is.
-        // A song whose title must not be sung (زمن الطيبين) needs a listener:
-        // without one there is no clip, never an unchecked opening.
-        if (intent.avoidSungTitles?.length) {
-          if (!this.audioCheck?.isAvailable()) {
-            failure = 'VOCALS_NOT_LOCATED';
-            continue;
-          }
-          const window = await this.audioCheck.locateTitleFreeWindow({
-            jobId: input.check?.jobId,
-            reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:title-free:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,
-            audioBytes: preview,
-            mimetype: 'audio/mpeg',
+        const cut = await cutSongOpening(
+          { trimmer: this.trimmer!, audioCheck: this.audioCheck },
+          {
+            source: preview,
+            seconds,
             clipTitle,
             songTitle: song.trackName,
             artist: song.artistName,
-            previewSeconds,
-            titles: intent.avoidSungTitles,
-            windowSeconds: seconds,
-          });
-          if (window.status !== 'located') {
-            failure =
-              window.status === 'silent'
-                ? 'SONG_NO_VOCALS'
-                : window.status === 'title-in-clip'
-                  ? 'SONG_TITLE_IN_CLIP'
-                  : 'VOCALS_NOT_LOCATED';
-            continue;
-          }
-          startSeconds = window.startSeconds ?? 0;
-        } else if (this.audioCheck?.isAvailable()) {
-          const vocals = await this.audioCheck.locateVocalStart({
+            avoidSungTitles: intent.avoidSungTitles,
             jobId: input.check?.jobId,
-            reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:vocals:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,
-            audioBytes: preview,
-            mimetype: 'audio/mpeg',
-            clipTitle,
-            songTitle: song.trackName,
-            artist: song.artistName,
-            previewSeconds,
-          });
-          if (vocals.status !== 'located') {
-            failure =
-              vocals.status === 'silent'
-                ? 'SONG_NO_VOCALS'
-                : 'VOCALS_NOT_LOCATED';
-            continue;
-          }
-          startSeconds = Math.max(
-            0,
-            Math.min(
-              Math.floor((vocals.startSeconds ?? 0) - 1),
-              Math.floor(previewSeconds - seconds),
-            ),
-          );
+            reservationScope: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}`,
+            sourceKey: song.previewUrl,
+          },
+        );
+        if (cut.status !== 'cut') {
+          failure = cut.failureReason;
+          continue;
         }
-        clip = await this.trimmer!.cutMp3(preview, {
-          startSeconds,
-          durationSeconds: Math.min(seconds, previewSeconds - startSeconds),
-        });
+        clip = cut.clip;
+        startSeconds = cut.startSeconds;
       } catch (error) {
         this.logger.warn(
           `song opening unusable (${clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
@@ -1243,6 +1226,49 @@ export class CandidateMediaEnrichmentService {
       };
     }
     return { suggestions: [], failureReason: failure };
+  }
+
+  /**
+   * The song as YouTube lists it, official channels first. Metadata only:
+   * this host cannot fetch the sound, so the choice waits for the fetch tool.
+   */
+  private async youtubeSuggestions(
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+  ): Promise<CandidateMediaSuggestion[]> {
+    if (!this.youtube) return [];
+    // «الأماكن - محمد عبده»: the Arabic title and singer find the original.
+    const subject = intent.subjectAr || intent.subject;
+    const [, ...artist] = subject.split(/\s+[-–—]\s+/);
+    const artists = [
+      ...artist,
+      ...intent.subject.split(/\s+[-–—]\s+/).slice(1),
+      ...(intent.songTrack ? [intent.songTrack.artistName] : []),
+    ];
+    let videos: Awaited<ReturnType<YoutubeSongSearchProvider['search']>>;
+    try {
+      videos = await this.youtube.search(
+        subject.replace(/\s+[-–—]\s+/g, ' '),
+        YOUTUBE_SUGGESTION_LIMIT + 3,
+      );
+    } catch (error) {
+      this.logger.warn(
+        `youtube search failed (${subject}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return [];
+    }
+    return rankYoutubeVideos(videos, artists)
+      .slice(0, YOUTUBE_SUGGESTION_LIMIT)
+      .map((video) => ({
+        provider: YOUTUBE_AUDIO_PROVIDER,
+        title: [video.title, video.channel].filter(Boolean).join(' · '),
+        downloadUrl: youtubeWatchUrl(video.id),
+        pageUrl: youtubeWatchUrl(video.id),
+        width: 0,
+        height: 0,
+        licenceNote: YOUTUBE_LICENCE_NOTE,
+        mediaType: 'audio' as const,
+        ...(video.seconds ? { durationSeconds: video.seconds } : {}),
+      }));
   }
 
   private async fandomSearch(

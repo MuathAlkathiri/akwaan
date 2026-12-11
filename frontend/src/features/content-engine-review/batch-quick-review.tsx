@@ -10,6 +10,10 @@ import { audioClipToWav } from "./audio-clip-to-wav";
 import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
+import {
+  YOUTUBE_PROVIDER,
+  YoutubeAudioSuggestion,
+} from "@/features/content-engine-review/youtube-audio-suggestion";
 
 /**
  * The whole batch on one screen (owner, 2026-11-28): picture, question and
@@ -300,15 +304,18 @@ export function BatchQuickReview({
     downloadUrl: string,
     title: string,
     provider?: string,
+    startSeconds?: number,
   ) => {
     const slot = gameplaySlot(candidate);
     if (!slot) return;
     setChoosing(candidate.candidateId);
     try {
-      if (provider === "myinstants") {
+      // YouTube: the choice is recorded and the fetch tool brings the clip.
+      if (provider === "myinstants" || provider === YOUTUBE_PROVIDER) {
         await api.chooseCandidateMediaSuggestion(candidate.candidateId, slot.slotKey, {
           expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
           downloadUrl,
+          ...(startSeconds !== undefined ? { startSeconds } : {}),
         });
       } else {
         const wav = await audioClipToWav(downloadUrl, title);
@@ -462,7 +469,24 @@ export function BatchQuickReview({
                     <>
                       <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
                       <ul className="space-y-2">
-                        {suggestions.slice(0, 6).map((suggestion) => (
+                        {suggestions.slice(0, 6).map((suggestion) =>
+                          suggestion.provider === YOUTUBE_PROVIDER ? (
+                            <YoutubeAudioSuggestion
+                              key={suggestion.downloadUrl}
+                              suggestion={suggestion}
+                              disabled={busy || choosing === candidate.candidateId}
+                              waiting={slot.pendingFetch?.downloadUrl === suggestion.downloadUrl}
+                              onChoose={(startSeconds) =>
+                                void chooseAudio(
+                                  candidate,
+                                  suggestion.downloadUrl,
+                                  suggestion.title,
+                                  suggestion.provider,
+                                  startSeconds,
+                                )
+                              }
+                            />
+                          ) : (
                           <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
                             <p className="truncate text-caption" title={suggestion.title}>
                               {suggestion.title}
@@ -489,7 +513,8 @@ export function BatchQuickReview({
                               {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
                             </Button>
                           </li>
-                        ))}
+                          ),
+                        )}
                       </ul>
                     </>
                   ) : (

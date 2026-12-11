@@ -256,4 +256,14 @@ export class CandidateMediaSuggestionDto {
   @IsNotEmpty()
   @MaxLength(2000)
   downloadUrl!: string;
+
+  /**
+   * For a clip fetched elsewhere (YouTube): the second the clip starts at,
+   * when the reviewer wants a part other than the one the server would find.
+   */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(3600)
+  startSeconds?: number;
 }
