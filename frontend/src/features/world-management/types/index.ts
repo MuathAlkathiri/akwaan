@@ -341,6 +341,8 @@ export interface OddPieceHotspotPayload {
   intruderPartLabel: string;
   hotspot: {
     polygon: OddPieceHotspotPoint[];
+    /** The second changed area (the other lamp of a pair), when there is one. */
+    secondaryPolygon?: OddPieceHotspotPoint[];
     tolerance: number;
   };
 }

@@ -1,0 +1,482 @@
+[
+  {
+    "scope": "marine",
+    "animal": "blue whale",
+    "scientific_name_checked": "Balaenoptera musculus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Blue whale",
+      "totalhits": 1013537,
+      "first5_titles": [
+        "File:Blow of a blue whale in the Arctic sea.jpg",
+        "File:202501 Blue whale.svg",
+        "File:Faroe stamp 402 blue whale (Balaenoptera musculus) crop.jpg",
+        "File:The Chilean Blue Whale Balaenoptera musculus chilensis Khalaf 2020 A New Subspecies from Chile.pdf",
+        "File:Bluewhale877.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Blue whale close-up",
+      "totalhits": 11667,
+      "first5_titles": [
+        "File:Catoosa Blue Whale 2.jpg",
+        "File:Iziko Blue Whale close up.JPG",
+        "File:Iziko Blue Whale Close up.JPG",
+        "File:Catoosa Blue Whale 2008 No. 1.jpg",
+        "File:George Probst with great white shark photos.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Blue whale",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Balaenoptera musculus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 2,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "bottlenose dolphin",
+    "scientific_name_checked": "Tursiops truncatus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Bottlenose dolphin",
+      "totalhits": 2145,
+      "first5_titles": [
+        "File:010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg",
+        "File:Tursiops truncatus 01.jpg",
+        "File:NMMP dolphin with locator.jpeg",
+        "File:Bottlenose dolphin with young.JPG",
+        "File:Common bottlenose dolphins (Tursiops truncatus) Sagres.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Bottlenose dolphin close-up",
+      "totalhits": 143,
+      "first5_titles": [
+        "File:Variation in foraging activity influences area-restricted search behaviour by bottlenose dolphins.pdf",
+        "File:Field energetics and lung function in wild bottlenose dolphins, Tursiops truncatus, in Sarasota Bay Florida.pdf",
+        "File:First indications that northern bottlenose whales are sensitive to behavioural disturbance from anthropogenic noise.pdf",
+        "File:Observations on a rare British dolphin (IA b22396706).pdf",
+        "File:The Dolphin Didactic Database System (DODDS). (IA dolphindidacticd00dodd).pdf"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Bottlenose dolphin",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Tursiops truncatus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 5,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "great white shark",
+    "scientific_name_checked": "Carcharodon carcharias",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Great white shark",
+      "totalhits": 14459,
+      "first5_titles": [
+        "File:White shark.jpg",
+        "File:202410 Great white shark.svg",
+        "File:Great White Shark (14730796397).jpg",
+        "File:Carcharodon carcharias skeleton (flipped).jpg",
+        "File:Carcharodon carcharias (Linnaeus, 1758) (AM MA120955-1).jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Great white shark close-up",
+      "totalhits": 10036,
+      "first5_titles": [
+        "File:Great white shark close up.JPG",
+        "File:Guadalupe Island Great White Shark Up Close.jpg",
+        "File:George Probst with great white shark photos.jpg",
+        "File:George Probst.jpg",
+        "File:Shark Sense (1959) (IA SharkSense1959).pdf"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Great white shark",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Carcharodon carcharias",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 4,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "octopus",
+    "scientific_name_checked": "Octopus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Octopus",
+      "totalhits": 10457,
+      "first5_titles": [
+        "File:Octopus vulgaris Merculiano.jpg",
+        "File:Octopus as food at Noryangjin Fisheries Wholesale Market in Seoul South Korea.jpg",
+        "File:Octopus vulgaris 03.jpg",
+        "File:Pulpo común (Octopus vulgaris), Parque natural de la Arrábida, Portugal, 2020-07-31, DD 111.jpg",
+        "File:CU octopus suckers 0459.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Octopus close-up",
+      "totalhits": 2009,
+      "first5_titles": [
+        "File:Octopus vulgaris close up.jpg",
+        "File:Octopus macro.jpg",
+        "File:Octopus in aquarium.jpg",
+        "File:Octopus vinaigrette 02.jpg",
+        "File:Octopus aquarius Milano.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Octopus",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Octopus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 7,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "sea turtle",
+    "scientific_name_checked": "Chelonioidea",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Sea turtle",
+      "totalhits": 74677,
+      "first5_titles": [
+        "File:Hawaii turtle 2.JPG",
+        "File:Total internal reflection of Chelonia mydas.jpg",
+        "File:Chelonia mydas albino p1440273.jpg",
+        "File:Green Sea Turtle grazing seagrass.jpg",
+        "File:Green sea turtle (Chelonia mydas) Moorea.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Sea turtle close-up",
+      "totalhits": 14231,
+      "first5_titles": [
+        "File:Swimming with the sea turtle up close in Moalboal Cebu.webm",
+        "File:Close-up of sea turtle.jpg",
+        "File:White Sea Turtle Up Close - Turtle Center - Mazunte - Oaxaca - Mexico (6523057729).jpg",
+        "File:Close up shot of egg uncovered in a sea turtle nest.jpg",
+        "File:Green Sea Turtle, Maui.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Sea turtle",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Chelonioidea",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 7,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "seal",
+    "scientific_name_checked": "Phocidae",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Seal",
+      "totalhits": 697558,
+      "first5_titles": [
+        "File:Great Seal of the United States (reverse).svg",
+        "File:Seal of Náchod town from 1570 (big).jpg",
+        "File:Official Seal in Capitol La Union.jpg",
+        "File:High Street, Seal - geograph.org.uk - 1362378.jpg",
+        "File:Seal 2012 (cropped).jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Seal close-up",
+      "totalhits": 133369,
+      "first5_titles": [
+        "File:Hawaiian monk seal close-up (Neomonachus schauinslandi).jpg",
+        "File:Close up of seal resting, Silverknowes.jpg",
+        "File:LANCUM-61E562 seal matrix (close up).jpg",
+        "File:Close-up portrait of a harbor seal, Children's Pool Beach, San Diego, California.jpg",
+        "File:British Museum stamp-seal (Registration number 1870,1210.3) Close-up.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Seal",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Phocidae",
+      "files": 4
+    },
+    "photo_like_of_10_sampled": 3,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "jellyfish",
+    "scientific_name_checked": "Scyphozoa",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Jellyfish",
+      "totalhits": 45972,
+      "first5_titles": [
+        "File:Lion's mane jellyfish in Gullmarn fjord at Sämstad 8.jpg",
+        "File:Jellyfish from Corpus Christi.jpg",
+        "File:Moon jellyfish at Gota Sagher.JPG",
+        "File:Twemoji15 1fabc.svg",
+        "File:Jellyfish at rathmullan beach.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Jellyfish close-up",
+      "totalhits": 596,
+      "first5_titles": [
+        "File:Jellyfish Up-close.jpg",
+        "File:Close-up of a dead jellyfish on a Hilton Head beach.jpg",
+        "File:Jellyfish close-up, from aquarium of the pavilion Principality of Monaco, Expo Milano 2015. 2015-07-28.JPG",
+        "File:Jellyfish - geograph.org.uk - 185481.jpg",
+        "File:A close-up shot of a Chrysaora agulhensis swimming in the deep blue ocean.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Jellyfish",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Scyphozoa",
+      "files": 9
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "starfish",
+    "scientific_name_checked": "Asteroidea",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Starfish",
+      "totalhits": 9372,
+      "first5_titles": [
+        "File:Asterias rubens, dissection.svg",
+        "File:Crown of Thorns Starfish at Malapascuas Island v. II.jpg",
+        "File:Asterias rubens.jpg",
+        "File:Common starfish - torbay.jpg",
+        "File:Reef starfish (Stichaster australis) doing push-ups.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Starfish close-up",
+      "totalhits": 1847,
+      "first5_titles": [
+        "File:A close-up of a starfish ⭐.jpg",
+        "File:Yellow starfish close-up (OOI 390).jpg",
+        "File:Starfish on coral close-up 2 (5630617620).jpg",
+        "File:Horned Starfish Macro.JPG",
+        "File:PMNM Close-Up of Crown-of-Thorns Starfish (49531355597).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Starfish",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Asteroidea",
+      "files": 75
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "seahorse",
+    "scientific_name_checked": "Hippocampus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Seahorse",
+      "totalhits": 5823,
+      "first5_titles": [
+        "File:Hippocampus hippocampus (on Ascophyllum nodosum).jpg",
+        "File:Seahorse Skeleton Macro 8.JPG",
+        "File:Sabella pavonina - Hippocampus hippocampus - Porto Cesareo, Italy (DSC2314M).jpg",
+        "File:Gnome Seahorse 3.12.2.png",
+        "File:FMIB 32893 Hippocampus Mannulus -1; Hippocampus Comes.jpeg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Seahorse close-up",
+      "totalhits": 306,
+      "first5_titles": [
+        "File:Seahorse Skeleton Macro 8 - edit.jpg",
+        "File:Seahorse ultra close-up (4965752664).jpg",
+        "File:Seahorse Skeleton Macro 8.JPG",
+        "File:Seahorse Skeleton Macro.jpg",
+        "File:Seahorse Closeup (552053407).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Seahorse",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Hippocampus",
+      "files": 5
+    },
+    "photo_like_of_10_sampled": 4,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "cuttlefish",
+    "scientific_name_checked": "Sepia",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Cuttlefish",
+      "totalhits": 3439,
+      "first5_titles": [
+        "File:Georgia Aquarium - Cuttlefish Jan 2006.jpg",
+        "File:Ascarosepion latimanus (Reef cuttlefish) dark coloration.jpg",
+        "File:Sepia officinalis (aquarium).jpg",
+        "File:Cuttlefish eggs Radès Beach.jpg",
+        "File:Dried cuttlefish.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Cuttlefish close-up",
+      "totalhits": 657,
+      "first5_titles": [
+        "File:Cuttlefish (207800093).jpeg",
+        "File:W eye.jpg",
+        "File:Cautions to young persons concerning health in a public lecture delivered at the close of the medical course in the chapel at Cambridge Nov. 20. 1804 (IA cautionstoyoungp00wate).pdf",
+        "File:Cautions to young persons concerning health in a public lecture delivered at the close of the medical course in the chapel at Cambridge November 20 (IA 60631080R.nlm.nih.gov).pdf",
+        "File:Cuttlefishhead.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Cuttlefish",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Sepia",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 5,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "grouper",
+    "scientific_name_checked": "Epinephelinae",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Grouper",
+      "totalhits": 3255802,
+      "first5_titles": [
+        "File:Epinephelus quinquefasciatus2.jpg",
+        "File:Epinephelus bleekeri 1.jpg",
+        "File:Liz Harris Grouper.png",
+        "File:Georgia Aquarium - Giant Grouper.jpg",
+        "File:Epinephelus.ogv"
+      ]
+    },
+    "search_close_up": {
+      "query": "Grouper close-up",
+      "totalhits": 325945,
+      "first5_titles": [
+        "File:2014 Close Up Students Met with Senator Stabenow in her Washington, D.C. office. (12802065684).jpg",
+        "File:Close Up logo 2015.jpg",
+        "File:Close Up live 2012.jpg",
+        "File:Dusky Grouper close up.jpg",
+        "File:Close-up of Asian vulva with labia minora spread.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Grouper",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Epinephelinae",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 4,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "marine",
+    "animal": "swordfish",
+    "scientific_name_checked": "Xiphias gladius",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Swordfish",
+      "totalhits": 4091,
+      "first5_titles": [
+        "File:Xiphias gladius 23056964.jpg",
+        "File:Xiphias gladius1.jpg",
+        "File:Espadon (Xiphias gladius) (Ifremer 00764-87622).jpg",
+        "File:Otolith removal of swordfish (Xiphias gladius) (Ifremer 00759-87123).webm",
+        "File:Xiphias gladius stuffed.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Swordfish close-up",
+      "totalhits": 682,
+      "first5_titles": [
+        "File:Tuaran Sabah Swordfish-Roundabout-01.jpg",
+        "File:A Fairey Swordfish in Flight TR1138.jpg",
+        "File:On the viscera of the common swordfish, (Xiphias gladius, Lin.) (IA b21957149).pdf",
+        "File:Labuan Malaysia Roundabout-at-Labuan-Airport-01.jpg",
+        "File:Labuan Malaysia Roundabout-at-Labuan-Airport-02.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Swordfish",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Xiphias gladius",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 4,
+    "judgement": "thin",
+    "request_failures": []
+  }
+]

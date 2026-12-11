@@ -99,9 +99,12 @@ publisher material, supported by reliable gameplay evidence when needed.
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
-        "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "mechanicAngles": {
+        "marhala": "لقطة من خريطة معروفة؛ اللاعب يكتب اسم الخريطة أو المنطقة، والصعوبة بشهرة الخريطة",
+        "bomb": "لقطة خريطة واضحة؛ الجواب اسم الخريطة بنظرة"
+      }
     },
     {
       "familyKey": "recognize-sound",
@@ -144,9 +147,12 @@ publisher material, supported by reliable gameplay evidence when needed.
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
-        "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "mechanicAngles": {
+        "marhala": "أيقونة أو عنصر معروف (بلا Perks)؛ اللاعب يكتب اسمه، والصعوبة بشهرته",
+        "bomb": "أيقونة أو عنصر واضح؛ الجواب اسمه بنظرة"
+      }
     },
     {
       "familyKey": "gameplay-numbers",
@@ -214,9 +220,12 @@ publisher material, supported by reliable gameplay evidence when needed.
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
-        "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "mechanicAngles": {
+        "marhala": "صورة سلاح من الجزء المسمّى؛ اللاعب يكتب اسم السلاح، والصعوبة بشهرته",
+        "bomb": "صورة سلاح واضحة؛ الجواب اسم السلاح بنظرة"
+      }
     },
     {
       "familyKey": "killstreak-recognition",

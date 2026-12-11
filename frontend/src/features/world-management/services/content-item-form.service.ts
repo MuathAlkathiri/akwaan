@@ -78,6 +78,11 @@ export interface OddPieceV2FormState {
   intruderPartIdentity: string;
   intruderPartLabel: string;
   polygon: NormalizedHotspotPoint[];
+  /**
+   * The second changed area, carried through untouched: the form has no editor
+   * for it, and dropping it on save made a tap on the second lamp score wrong.
+   */
+  secondaryPolygon?: NormalizedHotspotPoint[];
   tolerance: string;
 }
 
@@ -180,6 +185,9 @@ export function toOddPieceFormState(
       intruderPartIdentity: payload.intruderPartIdentity ?? "",
       intruderPartLabel: payload.intruderPartLabel ?? "",
       polygon: payload.hotspot?.polygon ?? [],
+      ...(payload.hotspot?.secondaryPolygon?.length
+        ? { secondaryPolygon: payload.hotspot.secondaryPolygon }
+        : {}),
       tolerance:
         payload.hotspot?.tolerance === undefined
           ? "0.02"
@@ -1246,6 +1254,9 @@ function buildOddPieceV2Payload(
     intruderPartLabel: v2.intruderPartLabel.trim(),
     hotspot: {
       polygon: v2.polygon,
+      ...(v2.secondaryPolygon?.length
+        ? { secondaryPolygon: v2.secondaryPolygon }
+        : {}),
       tolerance: Number(v2.tolerance),
     },
   };

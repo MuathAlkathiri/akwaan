@@ -3645,3 +3645,45 @@ describe('an answer the catalog does not list', () => {
     }
   });
 });
+
+/**
+ * Animals/wild round 3: a gorilla question was saved with the model's hyena
+ * concept. The generator stamps a bank draft about another subject, and the
+ * screen refuses it, in every answer mode.
+ */
+describe('a bank item whose draft was about another subject', () => {
+  let service: DeterministicScreenService;
+  beforeEach(() => {
+    service = new DeterministicScreenService(config);
+    service.beginBatch();
+  });
+  const offSubject = {
+    familyBankEntry: 'gorilla-plant-diet',
+    familyBankSubject: {
+      status: 'off-subject',
+      modelConcept: 'Spotted hyenas are mainly active hunters.',
+    },
+  };
+  const codes = (authoring?: Record<string, unknown>) =>
+    service
+      .screen(draft(), authoring)
+      .findings.filter((f) => f.severity === 'blocking')
+      .map((f) => f.code);
+
+  it('blocks it, naming what the model wrote', () => {
+    const finding = service
+      .screen(draft(), offSubject)
+      .findings.find((f) => f.code === 'FAMILY_BANK_OFF_SUBJECT');
+    expect(finding?.severity).toBe('blocking');
+    expect(finding?.message).toContain('Spotted hyenas');
+  });
+
+  it('passes a matched draft and an item with no stamp, as before', () => {
+    for (const authoring of [
+      { familyBankEntry: 'x', familyBankSubject: { status: 'matched' } },
+      {},
+      undefined,
+    ])
+      expect(codes(authoring)).not.toContain('FAMILY_BANK_OFF_SUBJECT');
+  });
+});

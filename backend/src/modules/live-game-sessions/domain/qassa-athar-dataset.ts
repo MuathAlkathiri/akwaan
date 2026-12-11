@@ -43,7 +43,11 @@ const toAnimal = (entry: {
  * `backend/src` because the server image carries nothing from `docs/`. The
  * source of every value is in `docs/content/scopes/animals/qassa-athar/`, and
  * for the eighteen «حيوانات البر» (`wild`) animals in
- * `docs/content/scopes/animals/wild/data/wild-game-list.json`.
+ * `docs/content/scopes/animals/wild/data/wild-game-list.json`. The `marine`
+ * «البحر», `birds` «الطيور» and `desert` «البادية» rows were replaced wholesale
+ * by the lists in `docs/content/scopes/animals/<scope>/data/<scope>-game-list.json`
+ * (owner, 2026-12-12); the desert scorpion and the seahorse stay out of the
+ * list (no weight that sets them apart) but remain picture answers.
  * Only `animals` is played; `heldBack`, `missingLength` and `namesToReview`
  * are the researcher's notes. Check an edit with `npm run check:qassa-athar`.
  *
@@ -57,7 +61,7 @@ const toAnimal = (entry: {
  * `aliasesAr` holds other names a player may type for it.
  */
 export const QASSA_ATHAR_DATASET: QassaAtharDataset = {
-  version: 3,
+  version: 4,
   columns: [
     {
       key: 'class',
@@ -71,6 +75,8 @@ export const QASSA_ATHAR_DATASET: QassaAtharDataset = {
         { id: 'fish', labelAr: 'أسماك' },
         { id: 'insect', labelAr: 'حشرات' },
         { id: 'arachnid', labelAr: 'عنكبوتيات' },
+        // Octopus, jellyfish and starfish of «البحر» (owner, 2026-12-12).
+        { id: 'invertebrate', labelAr: 'لافقاريات' },
       ],
     },
     {

@@ -28,6 +28,11 @@ export type MaskPolygonExtractionResult =
   | {
       ok: true;
       polygon: OddPieceNormalizedPoint[];
+      /**
+       * The second instance of a paired part (the other lamp or wheel), when
+       * the mask holds one big enough to tap. Both count as the answer.
+       */
+      secondaryPolygon?: OddPieceNormalizedPoint[];
       areaRatio: number;
       defaultTolerance: number;
     }
@@ -681,12 +686,63 @@ export function extractNormalizedPolygonFromMask(
     };
   }
 
+  const secondaryPolygon = extractSecondaryPolygon(
+    mask,
+    largest,
+    maxPoints,
+    epsilon,
+  );
+
   return {
     ok: true,
     polygon,
+    ...(secondaryPolygon ? { secondaryPolygon } : {}),
     areaRatio,
     defaultTolerance: chooseDefaultTolerance(areaRatio),
   };
+}
+
+/** A second instance smaller than this share of the first is noise, not a part. */
+const SECONDARY_MIN_SHARE_OF_LARGEST = 0.25;
+
+function extractSecondaryPolygon(
+  mask: BinaryMask2D,
+  largest: LargestComponentResult,
+  maxPoints: number,
+  epsilon: number,
+): OddPieceNormalizedPoint[] | undefined {
+  const rest = new Uint8Array(mask.data.length);
+  for (let i = 0; i < rest.length; i += 1) {
+    rest[i] = mask.data[i] && !largest.componentMask[i] ? 1 : 0;
+  }
+  const second = findLargestConnectedComponent({
+    width: mask.width,
+    height: mask.height,
+    data: rest,
+  });
+  if (!second || second.count < largest.count * SECONDARY_MIN_SHARE_OF_LARGEST) {
+    return undefined;
+  }
+  const polygon = buildNormalizedPolygonFromContour(
+    traceOuterBoundaryCorners(
+      second.componentMask,
+      mask.width,
+      mask.height,
+      second.startX,
+      second.startY,
+    ),
+    mask.width,
+    mask.height,
+    maxPoints,
+    epsilon,
+    {
+      minX: second.minX,
+      minY: second.minY,
+      maxX: second.maxX,
+      maxY: second.maxY,
+    },
+  );
+  return validateNormalizedPolygon(polygon).length === 0 ? polygon : undefined;
 }
 
 /**

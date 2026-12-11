@@ -1,0 +1,423 @@
+{
+  "scope": "food/snacks-baqala",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-11",
+  "note": "Products the Bomb asks by picture in this Scope. Each picture was chosen by the owner; the engine draws the product and attaches this file, and searches for nothing. A product not listed here is not asked.",
+  "subjects": [
+    {
+      "key": "snickers",
+      "nameAr": "سنيكرز",
+      "nameEn": "Snickers",
+      "aliases": [
+        "سنكرز",
+        "سنيكرس"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Snickers-broken.JPG/1280px-Snickers-broken.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Snickers-broken.JPG",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "kitkat",
+      "nameAr": "كيت كات",
+      "nameEn": "Kit Kat",
+      "aliases": [
+        "كتكات",
+        "كت كات",
+        "KitKat"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Kit-Kat-Split_%28crop%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kit-Kat-Split_(crop).jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "twix",
+      "nameAr": "تويكس",
+      "nameEn": "Twix",
+      "aliases": [],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Twix-broken.jpg/1280px-Twix-broken.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Twix-broken.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "bounty",
+      "nameAr": "باونتي",
+      "nameEn": "Bounty",
+      "aliases": [
+        "بونتي"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Bounty-Split.jpg/1280px-Bounty-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Bounty-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "mars",
+      "nameAr": "مارس",
+      "nameEn": "Mars",
+      "aliases": [],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mars_Ice_Cream_%28split%29.jpg/1280px-Mars_Ice_Cream_%28split%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mars_Ice_Cream_(split).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "The wub"
+      }
+    },
+    {
+      "key": "toblerone",
+      "nameAr": "توبليرون",
+      "nameEn": "Toblerone",
+      "aliases": [
+        "توبلرون",
+        "تبلرون"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Toblerone-Split.jpg/1280px-Toblerone-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Toblerone-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "ferrero",
+      "nameAr": "فيريرو روشيه",
+      "nameEn": "Ferrero Rocher",
+      "aliases": [
+        "فيريرو",
+        "روشيه",
+        "فريرو روشيه",
+        "Ferrero"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg/1280px-2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly,_Fairfax_County,_Virginia.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Famartin"
+      }
+    },
+    {
+      "key": "oreo",
+      "nameAr": "أوريو",
+      "nameEn": "Oreo",
+      "aliases": [
+        "اوريو"
+      ],
+      "prompt": "وش اسم هالبسكويت؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Oreo-Two-Cookies.jpg/1280px-Oreo-Two-Cookies.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Oreo-Two-Cookies.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "mms",
+      "nameAr": "إم آند إمز",
+      "nameEn": "M&M's",
+      "aliases": [
+        "ام اند امز",
+        "إم آند إم",
+        "ام اند ام",
+        "M&M",
+        "MMs"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plain-M%26Ms-Pile.jpg/1280px-Plain-M%26Ms-Pile.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Plain-M%26Ms-Pile.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "maltesers",
+      "nameAr": "مالتيزرز",
+      "nameEn": "Maltesers",
+      "aliases": [
+        "مالتيزر",
+        "مولتيزرز"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Maltesers-Pile-and-Split.jpg/1280px-Maltesers-Pile-and-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Maltesers-Pile-and-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "kinder-bueno",
+      "nameAr": "كيندر بوينو",
+      "nameEn": "Kinder Bueno",
+      "aliases": [
+        "كندر بوينو",
+        "بوينو",
+        "Bueno"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Kinder-Bueno-Split.jpg/1280px-Kinder-Bueno-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinder-Bueno-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "kinder-surprise",
+      "nameAr": "كيندر سربرايز",
+      "nameEn": "Kinder Surprise",
+      "aliases": [
+        "كندر سربرايز",
+        "بيضة كندر",
+        "بيض كندر",
+        "كيندر جوي",
+        "Kinder Egg"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Kinder_egg_open.jpg/1280px-Kinder_egg_open.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinder_egg_open.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Tiia Monto"
+      }
+    },
+    {
+      "key": "flake",
+      "nameAr": "فليك",
+      "nameEn": "Flake",
+      "aliases": [
+        "فلايك"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Cadbury-Flake-Split.jpg/1280px-Cadbury-Flake-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cadbury-Flake-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "crunchie",
+      "nameAr": "كرنشي",
+      "nameEn": "Crunchie",
+      "aliases": [
+        "كرانشي"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cadbury-Crunchie-Split.jpg/1280px-Cadbury-Crunchie-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cadbury-Crunchie-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "lion",
+      "nameAr": "ليون",
+      "nameEn": "Lion",
+      "aliases": [
+        "لايون"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Lion-Bar-Split.png",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Lion-Bar-Split.png",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "milka",
+      "nameAr": "ميلكا",
+      "nameEn": "Milka",
+      "aliases": [],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Milka_Alpine_Milk_Chocolate_bar_100g.jpg/1280px-Milka_Alpine_Milk_Chocolate_bar_100g.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Milka_Alpine_Milk_Chocolate_bar_100g.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Ubcule"
+      }
+    },
+    {
+      "key": "pringles",
+      "nameAr": "برينقلز",
+      "nameEn": "Pringles",
+      "aliases": [
+        "برنجلز",
+        "برينجلز",
+        "برنقلز"
+      ],
+      "prompt": "وش اسم هالشيبس؟",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Pringles_chips.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pringles_chips.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Glane23"
+      }
+    },
+    {
+      "key": "doritos",
+      "nameAr": "دوريتوس",
+      "nameEn": "Doritos",
+      "aliases": [
+        "دوريتوز"
+      ],
+      "prompt": "وش اسم هالشيبس؟",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Doritos.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Doritos.jpg",
+        "licence": "Public domain",
+        "author": "Scott Ehardt"
+      }
+    },
+    {
+      "key": "cheetos",
+      "nameAr": "شيتوس",
+      "nameEn": "Cheetos",
+      "aliases": [
+        "تشيتوس",
+        "تشيتوز",
+        "شيتوز"
+      ],
+      "prompt": "وش اسم هالشيبس؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Cheetos_Crunchy_Cheddar_Jalapeno%2C_Canada%2C_2026-04-02_03.jpg/1280px-Cheetos_Crunchy_Cheddar_Jalapeno%2C_Canada%2C_2026-04-02_03.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cheetos_Crunchy_Cheddar_Jalapeno,_Canada,_2026-04-02_03.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Chris Woodrich"
+      }
+    },
+    {
+      "key": "bugles",
+      "nameAr": "بوقلز",
+      "nameEn": "Bugles",
+      "aliases": [
+        "بيوقلز",
+        "بوجلز",
+        "بقلز"
+      ],
+      "prompt": "وش اسم هالشيبس؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bugles_brand_snack_food.jpg/1280px-Bugles_brand_snack_food.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Bugles_brand_snack_food.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Geoff"
+      }
+    },
+    {
+      "key": "skittles",
+      "nameAr": "سكيتلز",
+      "nameEn": "Skittles",
+      "aliases": [
+        "سكتلز"
+      ],
+      "prompt": "وش اسم هالحلاو؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/%28Skittles%29_a_handful.JPG/1280px-%28Skittles%29_a_handful.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:(Skittles)_a_handful.JPG",
+        "licence": "CC BY-SA 4.0",
+        "author": "David Adam Kess"
+      }
+    },
+    {
+      "key": "haribo",
+      "nameAr": "هاريبو",
+      "nameEn": "Haribo",
+      "aliases": [
+        "هريبو"
+      ],
+      "prompt": "وش اسم هالحلاو؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Team_Haribo_%284229473781%29.jpg/1280px-Team_Haribo_%284229473781%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Team_Haribo_(4229473781).jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "neomodernist"
+      }
+    },
+    {
+      "key": "pocky",
+      "nameAr": "بوكي",
+      "nameEn": "Pocky",
+      "aliases": [
+        "بوكي ستيك"
+      ],
+      "prompt": "وش اسم هالبسكويت؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Pocky-Sticks.jpg/1280px-Pocky-Sticks.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pocky-Sticks.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "key": "kinder-chocolate",
+      "nameAr": "كيندر شوكولاتة",
+      "nameEn": "Kinder Chocolate",
+      "aliases": [
+        "كندر شوكولاتة",
+        "كندر",
+        "كيندر",
+        "Kinder"
+      ],
+      "prompt": "وش اسم هالشوكولاتة؟",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Kinder_Riegel_split_%288344753889%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinder_Riegel_split_(8344753889).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Bodo"
+      }
+    },
+    {
+      "key": "digestive",
+      "nameAr": "دايجستف",
+      "nameEn": "Digestive",
+      "aliases": [
+        "دايجستيف",
+        "دايجستف بالشوكولاتة",
+        "Digestives"
+      ],
+      "prompt": "وش اسم هالبسكويت؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/McVitie%27s_chocolate_digestive_biscuit_-_01.jpg/1280px-McVitie%27s_chocolate_digestive_biscuit_-_01.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:McVitie%27s_chocolate_digestive_biscuit_-_01.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Quercus acuta"
+      }
+    },
+    {
+      "key": "loacker",
+      "nameAr": "لواكر",
+      "nameEn": "Loacker",
+      "aliases": [
+        "لوكر",
+        "لواكر كوادراتيني",
+        "Quadratini"
+      ],
+      "prompt": "وش اسم هالبسكويت؟",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Loacker_Quadratini%2C_napolitaner.jpg/1280px-Loacker_Quadratini%2C_napolitaner.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Loacker_Quadratini,_napolitaner.jpg",
+        "licence": "CC0",
+        "author": "Samuel Wiki"
+      }
+    }
+  ]
+}

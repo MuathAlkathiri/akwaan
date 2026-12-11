@@ -54,6 +54,31 @@ describe('the خمّن المخفي dataset', () => {
     }
   });
 
+  it('names the sea invertebrates and the locust in the class column', () => {
+    const vocabulary = QASSA_ATHAR_DATASET.columns.find(
+      (column) => column.key === 'class',
+    )?.vocabulary;
+    expect(vocabulary).toEqual(
+      expect.arrayContaining([
+        { id: 'invertebrate', labelAr: 'لافقاريات' },
+        { id: 'insect', labelAr: 'حشرات' },
+      ]),
+    );
+    const classOf = (id: string) =>
+      QASSA_ATHAR_DATASET.animals.find((animal) => animal.id === id)?.values
+        .class;
+    expect(classOf('common-octopus')).toBe('invertebrate');
+    expect(classOf('desert-locust')).toBe('insect');
+  });
+
+  it('leaves out the picture answers no weight sets apart (2026-12-12)', () => {
+    // The desert scorpion would read like the venomous one in every column;
+    // the seahorse has no usable weight. Both stay picture answers only.
+    const ids = QASSA_ATHAR_DATASET.animals.map((animal) => animal.id);
+    expect(ids).not.toContain('arabian-fat-tailed-scorpion');
+    expect(ids).not.toContain('seahorse');
+  });
+
   it('has no pair the table can barely tell apart', () => {
     expect(qassaAtharNearLookalikes(QASSA_ATHAR_DATASET)).toEqual([]);
   });

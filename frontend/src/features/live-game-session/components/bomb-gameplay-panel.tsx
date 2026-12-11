@@ -737,7 +737,9 @@ export function BombGameplayPanel({
             data-urgency={clockUrgency}
             aria-label={`باقي ${clockSeconds} ثانية على القنبلة`}
             className={cn(
-              "relative block size-24 shrink-0 transition-transform duration-base ease-akwaan",
+              // A short phone (667pt and below) gives the clock less room so
+              // the answer box and its buttons stay above the fold.
+              "relative block size-24 shrink-0 transition-transform duration-base ease-akwaan [@media(max-height:700px)]:size-[72px]",
               clockUrgency === "critical" && "scale-110",
             )}
           >
@@ -757,7 +759,10 @@ export function BombGameplayPanel({
         }
         className="flex min-h-0 flex-1 flex-col"
       >
-        <div dir="rtl" className="flex min-h-0 flex-1 flex-col gap-3">
+        <div
+          dir="rtl"
+          className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:700px)]:gap-2"
+        >
           <p className="-mt-2 text-small text-brand-slate">
             ساعتك تمشي
             {opponentTeamId && (
@@ -773,7 +778,9 @@ export function BombGameplayPanel({
               src={getMediaUrl(rawMediaUrl)}
               alt={altText}
               data-testid="bomb-phone-image"
-              className="h-[170px] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
+              // Capped by the screen as well as by 170px: on a 375×667 phone a
+              // fixed 170px picture pushed «إرسال» and «تخطي» below the fold.
+              className="h-[min(170px,20dvh)] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
             />
           )}
           <p
@@ -793,7 +800,7 @@ export function BombGameplayPanel({
           ) : (
             <form
               onSubmit={submit}
-              className="flex min-h-0 flex-1 flex-col gap-3"
+              className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:700px)]:gap-2"
               data-testid="bomb-phone-controls"
             >
               {/* Under the picture and small: listening never takes its place. */}
@@ -950,7 +957,7 @@ export function BombGameplayPanel({
 
         <main
           className={cn(
-            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] order-first lg:order-2",
+            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-4 py-[22px] order-first sm:px-7 lg:order-2",
             withPicture ? "gap-5" : "lg:flex-row",
             scopeHostClass(phase === "presenting" ? scopeName : undefined),
           )}
@@ -965,7 +972,9 @@ export function BombGameplayPanel({
             className={cn(
               "flex min-w-0 flex-1 flex-col items-center gap-[18px] text-center",
               withPicture &&
-                "order-1 w-full flex-none flex-row justify-center gap-6 text-start",
+                // A phone has no width for the clock beside the question:
+                // it squeezed the question to a word a line. Stacked there.
+                "order-1 w-full flex-none flex-col justify-center gap-3 sm:flex-row sm:gap-6 sm:text-start",
             )}
           >
             <div className="relative inline-flex shrink-0 items-center gap-2">
@@ -976,7 +985,9 @@ export function BombGameplayPanel({
                 aria-live="off"
                 className={cn(
                   "relative block shrink-0",
-                  withPicture ? "size-[150px]" : "size-[180px] lg:size-[220px]",
+                  withPicture
+                    ? "size-[120px] sm:size-[150px]"
+                    : "size-[180px] lg:size-[220px]",
                 )}
               >
                 <BombGraphic
@@ -1002,7 +1013,7 @@ export function BombGameplayPanel({
             <div
               className={cn(
                 "flex flex-col items-center gap-[18px]",
-                withPicture && "min-w-0 items-start gap-2",
+                withPicture && "min-w-0 items-center gap-2 sm:items-start",
               )}
             >
               {phase === "presenting" ? (

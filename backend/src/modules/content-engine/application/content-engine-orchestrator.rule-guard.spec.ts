@@ -689,7 +689,10 @@ describe('the fact stage and a retrieved picture', () => {
     contextHash: 'c'.repeat(64),
     ruleSetDigest: 'd'.repeat(64),
   });
-  const runWith = async (row: Record<string, unknown>) => {
+  const runWith = async (
+    row: Record<string, unknown>,
+    jobOver: Record<string, unknown> = {},
+  ) => {
     let generated = false;
     const find = jest.fn(() => ({
       sort: () => ({
@@ -749,7 +752,11 @@ describe('the fact stage and a retrieved picture', () => {
         })),
       } as never,
     );
-    await service.run({ ...job, generationSpec: completeSpec() } as never);
+    await service.run({
+      ...job,
+      ...jobOver,
+      generationSpec: { ...completeSpec(), ...jobOver },
+    } as never);
     const stored = (
       updateOne.mock.calls as unknown as [
         unknown,
@@ -802,6 +809,27 @@ describe('the fact stage and a retrieved picture', () => {
       'SETTLED_BY_PICTURE_CHECK',
     ]);
     expect(stored?.status).toBeUndefined();
+  });
+
+  // A mixed claim is cut into clauses only for the animals World; elsewhere
+  // it is settled whole, as before the cut existed.
+  const chiron = 'The pictured car, the Chiron, makes 1,500 hp';
+  it('settles a mixed claim whole outside animals (World of the job)', async () => {
+    const { verify, stored } = await runWith(
+      kangaroo({ factualClaims: [chiron] }),
+    );
+    expect(verify).toHaveBeenCalledTimes(1);
+    expect(verify.mock.calls[0][0]).toEqual([]);
+    expect(stored?.factVerification.claims.map((c) => c.claim)).toEqual([
+      chiron,
+    ]);
+  });
+
+  it('cuts a mixed claim for animals without breaking its number', async () => {
+    const { verify } = await runWith(kangaroo({ factualClaims: [chiron] }), {
+      worldKey: 'animals',
+    });
+    expect(verify.mock.calls[0][0]).toEqual(['the Chiron, makes 1,500 hp']);
   });
 
   it('sends every claim of a text question, as before', async () => {

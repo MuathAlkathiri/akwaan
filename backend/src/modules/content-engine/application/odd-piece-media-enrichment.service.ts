@@ -50,9 +50,9 @@ import {
 import { oddPieceMaxMaskAreaRatio } from '../domain/odd-piece-mask-cap';
 import {
   clipMaskToBoxes,
-  carveBoxesFromMask,
   describeInstancePosition,
   measureInstanceChanges,
+  restoreBadgesSoftly,
   normalizedBoxToRect,
   GRILLE_MIN_SHAPE_CHANGE_SHARE,
   GRILLE_SHAPE_BLUR_SHARE,
@@ -1478,14 +1478,15 @@ export class OddPieceMediaEnrichmentService {
           ? binaryMask
           : resizeBinaryMaskNearest(binaryMask, origRgba.width, origRgba.height);
 
-      // The car's own badge keeps its original pixels, whatever the model
-      // drew over it: no donor logo where the badge sits.
-      const compositeMask = carveBoxesFromMask(alignedMask, badgeBoxes);
-      const composited = compositeMaskedEditRgba(
+      // The car's own badge comes back over the edit with soft edges: no
+      // donor logo where the badge sits, and no hard patch around it.
+      const compositeMask = alignedMask;
+      const composited = restoreBadgesSoftly(
         origRgba,
-        editedRgba,
-        compositeMask,
-        { featherRadiusPx: 3 },
+        compositeMaskedEditRgba(origRgba, editedRgba, compositeMask, {
+          featherRadiusPx: 3,
+        }),
+        badgeBoxes,
       );
 
       const qa = validateOddPiecePostEdit({
@@ -1709,6 +1710,9 @@ export class OddPieceMediaEnrichmentService {
       draftSetPatch,
       buildOddPieceV2SlotDraftPatch('modified-image', modifiedV2Image, {
         polygon: polygonResult.polygon,
+        ...(polygonResult.secondaryPolygon
+          ? { secondaryPolygon: polygonResult.secondaryPolygon }
+          : {}),
         tolerance: polygonResult.defaultTolerance,
       }),
     );

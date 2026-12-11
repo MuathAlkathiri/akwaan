@@ -1893,6 +1893,20 @@ export function BatchSubmissionPanel({
             </div>
           </div>
 
+          {(() => {
+            const jobScope = job.scopeKey ?? job.generationSpec?.scopeKey;
+            if (!jobScope || !scopeKey || jobScope === scopeKey) return null;
+            return (
+              <div
+                className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-900"
+                data-testid="active-job-other-scope-notice"
+              >
+                هذه الدفعة القديمة تخص سكوب آخر ({jobScope})، وليست السكوب المختار في النموذج
+                ({scopeKey}). الدفعة المفتوحة جاءت من الرابط وما لها علاقة بما تختاره الحين.
+              </div>
+            );
+          })()}
+
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 pt-1">
             <div className="rounded-xl border border-border/60 bg-white p-3">
               <span className="text-slate-500 block mb-1">الهدف القانوني: </span>

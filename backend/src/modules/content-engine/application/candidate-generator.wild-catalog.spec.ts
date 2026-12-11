@@ -33,6 +33,7 @@ const wildCatalog = (): CanonicalFamilyCatalog =>
   );
 
 interface Stored {
+  factualClaims: string[];
   draft: {
     prompt: { ar: string };
     answerPayload: Record<string, unknown>;
@@ -208,7 +209,41 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
     });
     expect(panda.authoring.mediaIntent).toMatchObject({ photographOnly: true });
     expect(panda.authoring.mediaIntent).not.toHaveProperty('partFillsFrame');
+    expect(panda.authoring.mediaIntent).not.toHaveProperty('requiredPart');
     expect(panda.draft.answerPayload.acceptedAnswers).toContain('دب الباندا');
+  });
+
+  it('names the horn as the part a rhino close-up must show (round 3)', async () => {
+    const rhino = await run({
+      mechanicKey: BOMB_SLUG,
+      familyKey: 'animal-close-up',
+      variantKey: 'feature',
+      item: picture({
+        imageSubject: 'White rhinoceros horn close-up',
+        imageAltText: 'لقطة مقرّبة لقرن على خطم حيوان ضخم.',
+        acceptedAnswers: ['وحيد القرن', 'Rhino'],
+      }),
+    });
+    expect(rhino.authoring.mediaIntent).toMatchObject({
+      partFillsFrame: true,
+      requiredPart: 'the horn on the snout',
+    });
+  });
+
+  it('no longer accepts «Alligator» for the crocodile', async () => {
+    for (const familyKey of ['animal-close-up', 'animal-full-photo']) {
+      const stored = await run({
+        mechanicKey: BOMB_SLUG,
+        familyKey,
+        item: picture({ acceptedAnswers: ['تمساح', 'Crocodile', 'Alligator'] }),
+      });
+      expect(stored.draft.answerPayload.acceptedAnswers).toEqual([
+        'التمساح',
+        'تمساح',
+        'تمساح النيل',
+        'Crocodile',
+      ]);
+    }
   });
 
   it('gives a full photo no bare species name to search', async () => {
@@ -278,6 +313,50 @@ describe('a wild myth takes its options from the bank', () => {
     }[])
       expect(reason.optionId).not.toBe(payload.correctOptionId);
   });
+
+  /**
+   * Round 3: a gorilla question was saved with the model's hyena concept and
+   * hyena claims. The concept and claims are the entry's now, and a draft
+   * about another animal is stamped for the screen to refuse.
+   */
+  it('takes the concept and claims from the entry, and stamps a draft about another animal', async () => {
+    const offSubject = await run({
+      mechanicKey: 'read-your-opponent',
+      familyKey: 'myth-or-fact',
+      item: ryo({
+        concept: 'Koalas sleep for most of the day.',
+        factualClaims: ['Koalas sleep up to 20 hours a day.'],
+      }),
+      jobId: 'job-myth-2',
+    });
+    const entry = wildCatalog()
+      .families.find((f) => f.familyKey === 'myth-or-fact')!
+      .bank!.find((e) => e.key === offSubject.authoring.familyBankEntry)!;
+    expect(offSubject.authoring.concept).toBe(entry.brief);
+    expect(offSubject.factualClaims).toEqual(
+      entry.readings!.map(
+        (r) => `${r.source}${r.url ? ` (${r.url})` : ''}: «${r.quote}»`,
+      ),
+    );
+    expect(offSubject.authoring.familyBankSubject).toMatchObject({
+      status: 'off-subject',
+      modelConcept: 'Koalas sleep for most of the day.',
+    });
+
+    const onSubject = await run({
+      mechanicKey: 'read-your-opponent',
+      familyKey: 'myth-or-fact',
+      item: ryo({
+        concept: `About the ${entry.subject![entry.subject!.length - 1]}: ${entry.brief}`,
+        ...(entry.prompt ? {} : { prompt: `سؤال عن ${entry.subject![0]}؟` }),
+      }),
+      jobId: 'job-myth-2',
+    });
+    expect(onSubject.authoring.familyBankEntry).toBe(entry.key);
+    expect(onSubject.authoring.familyBankSubject).toEqual({
+      status: 'matched',
+    });
+  });
 });
 
 describe('a wild estimate takes its question and number from the bank', () => {
@@ -298,7 +377,7 @@ describe('a wild estimate takes its question and number from the bank', () => {
     ...over,
   });
 
-  it.each(['gestation', 'weight', 'top-speed'])(
+  it.each(['gestation', 'top-speed'])(
     'writes the %s entry’s prompt, number and slider over the model’s',
     async (variantKey) => {
       const stored = await run({
@@ -324,6 +403,28 @@ describe('a wild estimate takes its question and number from the bank', () => {
       expect(stored.authoring.stepsFromMin).toBe(
         (entry.correctValue! - entry.slider!.min) / entry.slider!.step,
       );
+      // The fact check reads the sources' own words, never the model's
+      // «commonly cited as about 62 km/h» (round 3).
+      expect(stored.authoring.concept).toBe(entry.brief);
+      expect(entry.readings!.length).toBeGreaterThanOrEqual(2);
+      expect(stored.factualClaims).toHaveLength(entry.readings!.length);
+      for (const [i, reading] of entry.readings!.entries())
+        expect(stored.factualClaims[i]).toContain(reading.quote);
+      expect(stored.factualClaims).not.toContain(
+        'Red kangaroo gestation is about 33 days.',
+      );
     },
   );
+
+  it('refuses a weight slot before anything is spent: every weight is withheld', async () => {
+    await expect(
+      run({
+        mechanicKey: 'closest',
+        familyKey: 'animal-stat-estimate',
+        variantKey: 'weight',
+        item: estimate(),
+        jobId: 'job-estimate-weight',
+      }),
+    ).rejects.toMatchObject({ code: 'FAMILY_BANK_EXHAUSTED' });
+  });
 });

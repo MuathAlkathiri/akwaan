@@ -19,6 +19,21 @@ import {
   SlotGenerationMode,
 } from './creative-plan.types';
 
+/** Name and stated pause reason of each family, for the owner-facing refusal. */
+function describeFamilies(
+  families: CanonicalFamily[],
+  keys: string[],
+): Array<{ familyKey: string; name?: string; reason?: string }> {
+  return keys.map((familyKey) => {
+    const fam = families.find((f) => f.familyKey === familyKey);
+    return {
+      familyKey,
+      ...(fam?.name ? { name: fam.name } : {}),
+      ...(fam?.pausedReason ? { reason: fam.pausedReason } : {}),
+    };
+  });
+}
+
 function effectiveEvidenceType(
   family: Partial<Pick<CanonicalFamily, 'evidenceType' | 'modality'>>,
   variant?: FamilyVariant,
@@ -472,6 +487,7 @@ export function allocateCreativeSlots(
       `Every family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is full (${fullFamilyKeys.join(', ')}). Add templates or families before generating more.`,
       {
         fullFamilyKeys,
+        fullFamilies: describeFamilies(allFamilies, fullFamilyKeys),
         mechanicKey: input.mechanicKey,
         scopeKey: input.scopeKey,
       },
@@ -488,6 +504,7 @@ export function allocateCreativeSlots(
           : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
       {
         pausedFamilyKeys,
+        pausedFamilies: describeFamilies(allFamilies, pausedFamilyKeys),
         unsupportedEvidenceFamilyKeys,
         totalCatalogFamilies: input.catalog.families.length,
         mechanicKey: input.mechanicKey,
@@ -747,6 +764,7 @@ export function allocateCreativeSlots(
       input.recent?.variantKeys?.[selectedWf.family.familyKey] ?? [],
       rng,
       input.mechanicKey,
+      input.count,
     );
     if (variant) {
       (variantsUsedInBatch[selectedWf.family.familyKey] ??= []).push(
@@ -822,6 +840,11 @@ export function allocateCreativeSlots(
       ...(evidenceType ? { evidenceType } : {}),
       ...(imageAcquisition ? { imageAcquisition } : {}),
       ...(imagePartCount ? { imagePartCount } : {}),
+      ...((variant?.recipeImage ?? selectedWf.family.recipeImage)
+        ? {
+            recipeImage: variant?.recipeImage ?? selectedWf.family.recipeImage,
+          }
+        : {}),
       ...(closestSliderMode ? { closestSliderMode } : {}),
       mode,
       difficulty,
@@ -945,6 +968,7 @@ function pickVariant(
   usedRecently: readonly string[],
   rng: () => number,
   mechanicKey: string,
+  batchCount = 1,
 ): FamilyVariant | undefined {
   const variants = (family.variants ?? []).filter(
     (variant) =>
@@ -965,14 +989,29 @@ function pickVariant(
       )
     : variants;
   if (drawn.length === 0) return undefined;
-  const unusedHere = drawn.filter(
+  // A template with a batchShare stops at its share of the batch, and waits
+  // until the family's other templates have had their turn here. Without
+  // one anywhere in the family, nothing below changes the draw.
+  const limit = (variant: FamilyVariant) =>
+    Math.max(1, Math.floor(batchCount * (variant.batchShare ?? 1)));
+  const withRoom = drawn.filter(
+    (variant) =>
+      variant.batchShare === undefined ||
+      usedInBatch.filter((key) => key === variant.key).length < limit(variant),
+  );
+  const open = withRoom.length > 0 ? withRoom : drawn;
+  const unusedAll = open.filter(
     (variant) => !usedInBatch.includes(variant.key),
   );
+  const unrationed = unusedAll.filter(
+    (variant) => variant.batchShare === undefined,
+  );
+  const unusedHere = unrationed.length > 0 ? unrationed : unusedAll;
   const fresh = unusedHere.filter(
     (variant) => !usedRecently.includes(variant.key),
   );
   const pool =
-    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : drawn;
+    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : open;
   return pool[Math.floor(rng() * pool.length) % pool.length];
 }
 

@@ -8,7 +8,6 @@ import {
   craftingSlots,
   gridMatches,
   isArabicSpellingOf,
-  isCraftingGridSlot,
   isLatinVariantOf,
   planCraftingItem,
   readCraftingDataset,
@@ -250,11 +249,5 @@ describe('words and answers', () => {
     expect(brief).toContain('imageMustNotShow ["Blaze Rod"]');
     expect(brief).toContain('ONE candidate about ONE picture');
     expect(brief).not.toMatch(/do not (choose|describe) a picture/i);
-  });
-
-  it('serves the Minecraft crafting-grid family only', () => {
-    expect(isCraftingGridSlot('minecraft', 'crafting-grid')).toBe(true);
-    expect(isCraftingGridSlot('gta', 'crafting-grid')).toBe(false);
-    expect(isCraftingGridSlot('minecraft', 'mob-drops')).toBe(false);
   });
 });

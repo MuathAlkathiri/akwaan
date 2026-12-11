@@ -176,6 +176,21 @@ describe("the clue race on a phone", () => {
     );
   });
 
+  it("names the other team as the one it waits for, whichever team failed", () => {
+    // The second team's own phone: it must never be told to wait for itself.
+    renderPhone(
+      phoneState({
+        canClaim: false,
+        attemptUsed: true,
+        actorTeamId: "team-beta",
+        failedTeamIdsJson: JSON.stringify(["team-beta"]),
+      }),
+    );
+    const blocked = screen.getByTestId("laqatha-claim-blocked");
+    expect(blocked).toHaveTextContent("ننتظر أسود الشمال.");
+    expect(blocked).not.toHaveTextContent("صقور الرياض");
+  });
+
   it("shows the server's own deadline and no clock of its own", () => {
     renderPhone();
     expect(screen.getAllByTestId("challenge-countdown")).toHaveLength(1);

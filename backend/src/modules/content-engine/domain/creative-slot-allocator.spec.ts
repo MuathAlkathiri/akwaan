@@ -1059,3 +1059,190 @@ describe('never asking a family for more answers than it has left', () => {
     ).toHaveLength(20);
   });
 });
+
+/**
+ * Animals/wild round 3: two very-easy standing photos in a bomb of three, and
+ * «مين أقرب» to be gestation with one speed at most. A template's
+ * `batchShare` caps it to its part of the batch and lets the family's other
+ * templates go first; a family without one is drawn as before.
+ */
+describe('a template held to its share of the batch (batchShare)', () => {
+  const catalog = (
+    variants: Array<{ key: string; batchShare?: number }>,
+  ): CanonicalFamilyCatalog => ({
+    version: 1,
+    worldKey: 'animals',
+    scopeKey: 'wild',
+    digest: 'catalog-batch-share',
+    structuredSources: ['k.md'],
+    families: [
+      {
+        familyKey: 'estimate',
+        name: 'تقدير',
+        description: 'd',
+        playerSolve: 'p',
+        scopeKey: 'wild',
+        worldKey: 'animals',
+        modality: 'numeric-estimation',
+        closestSliderMode: 'numeric-range',
+        evidenceType: 'none',
+        answerModes: ['closest'],
+        source: 'k.md',
+        mechanicFit: { closest: 'EXCELLENT' },
+        variants: variants.map((v) => ({ ...v, name: v.key, brief: v.key })),
+      },
+    ],
+  });
+  const draw = (
+    variants: Array<{ key: string; batchShare?: number }>,
+    count: number,
+    seed: string,
+    recent?: string[],
+  ) =>
+    allocateCreativeSlots({
+      worldKey: 'animals',
+      scopeKey: 'wild',
+      mechanicKey: 'closest',
+      count,
+      difficultyQuotas: { medium: count },
+      catalog: catalog(variants),
+      seed,
+      ...(recent
+        ? { recent: { familyKeys: [], variantKeys: { estimate: recent } } }
+        : {}),
+    }).slots.map((slot) => slot.variantKey);
+
+  it.each(['a', 'b', 'c', 'd', 'e', 'f'])(
+    'gives a batch of three two of the open template and one of the capped one (seed %s)',
+    (seed) => {
+      const keys = draw(
+        [{ key: 'gestation' }, { key: 'top-speed', batchShare: 0.34 }],
+        3,
+        seed,
+      );
+      expect(keys.filter((k) => k === 'top-speed')).toHaveLength(1);
+      expect(keys.filter((k) => k === 'gestation')).toHaveLength(2);
+      // The open template takes its turn first.
+      expect(keys[0]).toBe('gestation');
+    },
+  );
+
+  it('never draws the capped template in a one-slot batch while another is open', () => {
+    for (const seed of ['a', 'b', 'c', 'd'])
+      expect(
+        draw(
+          [{ key: 'in-action' }, { key: 'adult', batchShare: 0.34 }],
+          1,
+          seed,
+          ['in-action'],
+        ),
+      ).toEqual(['in-action']);
+  });
+
+  it('scales the cap with the batch', () => {
+    const keys = draw(
+      [{ key: 'gestation' }, { key: 'top-speed', batchShare: 0.34 }],
+      6,
+      'six',
+    );
+    expect(keys.filter((k) => k === 'top-speed')).toHaveLength(2);
+  });
+
+  it('rotates a family without batchShare as before', () => {
+    const keys = draw([{ key: 'a' }, { key: 'b' }, { key: 'c' }], 3, 'plain');
+    expect([...keys].sort()).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe('CreativeSlotAllocator · recipe templates', () => {
+  it('carries a template’s recipeImage onto its slots, and nothing onto others', () => {
+    const recipeImage = {
+      dataset: 'content-sources/video-games/resident-evil/recipes.json',
+      hidden: 'input' as const,
+    };
+    const catalog: CanonicalFamilyCatalog = {
+      version: 1,
+      worldKey: 'video-games',
+      scopeKey: 'resident-evil',
+      digest: 'd',
+      structuredSources: ['k.md'],
+      families: [
+        {
+          familyKey: 'survival-recipes',
+          name: 'وصفات النجاة',
+          description: 'd',
+          scopeKey: 'resident-evil',
+          worldKey: 'video-games',
+          modality: 'image',
+          evidenceType: 'image',
+          source: 'k.md',
+          mechanicFit: { marhala: 'EXCELLENT' },
+          variants: [
+            { key: 'missing-ingredient', name: 'ن', brief: 'b', recipeImage },
+            { key: 'other', name: 'م', brief: 'b' },
+          ],
+        },
+      ],
+    };
+    const result = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'resident-evil',
+      mechanicKey: 'marhala',
+      count: 6,
+      difficultyQuotas: { medium: 6, easy: 0, hard: 0 },
+      catalog,
+      seed: 'recipe-seed',
+    });
+    expect(result.slots.length).toBe(6);
+    for (const slot of result.slots) {
+      if (slot.variantKey === 'missing-ingredient')
+        expect(slot.recipeImage).toEqual(recipeImage);
+      else expect(slot.recipeImage).toBeUndefined();
+    }
+    expect(
+      result.slots.some((slot) => slot.variantKey === 'missing-ingredient'),
+    ).toBe(true);
+  });
+});
+
+describe('CreativeSlotAllocator · a family-wide recipe', () => {
+  it('carries the family’s recipeImage onto every slot of it (Minecraft’s grid)', () => {
+    const recipeImage = {
+      dataset: 'content-sources/video-games/minecraft/crafting-recipes.json',
+      hidden: 'input' as const,
+    };
+    const catalog: CanonicalFamilyCatalog = {
+      version: 1,
+      worldKey: 'video-games',
+      scopeKey: 'minecraft',
+      digest: 'd',
+      structuredSources: ['k.md'],
+      families: [
+        {
+          familyKey: 'crafting-grid',
+          name: 'طاولة التصنيع',
+          description: 'd',
+          scopeKey: 'minecraft',
+          worldKey: 'video-games',
+          modality: 'image',
+          evidenceType: 'image',
+          source: 'k.md',
+          mechanicFit: { bomb: 'EXCELLENT' },
+          recipeImage,
+        },
+      ],
+    };
+    const result = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'minecraft',
+      mechanicKey: 'bomb',
+      count: 3,
+      difficultyQuotas: { medium: 3, easy: 0, hard: 0 },
+      catalog,
+      seed: 'family-recipe',
+    });
+    expect(result.slots.length).toBe(3);
+    for (const slot of result.slots)
+      expect(slot.recipeImage).toEqual(recipeImage);
+  });
+});

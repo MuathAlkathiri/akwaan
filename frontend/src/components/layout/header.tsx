@@ -162,28 +162,38 @@ function MatchHeaderBar({
       {/* Below 820px the scoreboard cannot share a row with the logo and the
           control (it overlapped them), so it takes its own row underneath. */}
       <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-[819px]:py-2 min-[820px]:h-[4.5rem] min-[820px]:flex-nowrap sm:px-5 lg:px-8">
-        <Link
-          href="/"
-          className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
-          aria-label="أكوان - العودة للرئيسية"
-        >
-          <Image
-            src="/brand/logo-header.svg"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 640px) 112px, 80px"
-            className="object-contain"
-          />
-        </Link>
+        {/* The two ends grow equally from nothing and the scoreboard keeps its
+            own width, so the scoreboard stays in the true centre however wide
+            the control end gets. */}
+        <div className="shrink-0 min-[820px]:flex min-[820px]:min-w-28 min-[820px]:flex-1 min-[820px]:basis-0">
+          <Link
+            href="/"
+            className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
+            aria-label="أكوان - العودة للرئيسية"
+          >
+            <Image
+              src="/brand/logo-header.svg"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 640px) 112px, 80px"
+              className="object-contain"
+            />
+          </Link>
+        </div>
         {hud ? (
-          <div className="min-w-0 flex-1 max-[819px]:order-last max-[819px]:basis-full" data-testid="match-hud-safe-area">
+          <div
+            className="min-w-0 max-[819px]:order-last max-[819px]:basis-full min-[820px]:flex-initial"
+            data-testid="match-hud-safe-area"
+          >
             {hud}
           </div>
         ) : (
           <div className="flex-1" />
         )}
-        <div className="flex w-20 shrink-0 justify-end max-[819px]:ms-auto sm:w-28">{end}</div>
+        <div className="flex min-w-20 shrink-0 justify-end max-[819px]:ms-auto sm:min-w-28 min-[820px]:flex-1 min-[820px]:basis-0">
+          {end}
+        </div>
       </div>
     </header>
   );
@@ -241,7 +251,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
           : "border-b border-border/60",
       )}
     >
-      <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:h-[84px] lg:px-20">
+      <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:h-[84px] lg:px-20">
         <div className="flex shrink-0 items-center">
           <Link
             href="/"

@@ -629,40 +629,50 @@ function HotspotResolution({
     return () => window.clearTimeout(transition);
   }, [compact, originalImageUrl, modifiedImageUrl]);
 
-  const hotspotCenter = useMemo(() => {
-    if (!hotspot?.polygon || hotspot.polygon.length === 0)
-      return { x: 0.5, y: 0.5 };
-    const sum = hotspot.polygon.reduce(
-      (acc, p) => ({ x: acc.x + p.x, y: acc.y + p.y }),
-      { x: 0, y: 0 },
+  // One ring per changed instance: a paired part (both lamps, both wheels)
+  // has a second answer area, and either tap counted as correct.
+  const rings = useMemo(() => {
+    const polygons = [hotspot?.polygon, hotspot?.secondaryPolygon].filter(
+      (polygon): polygon is Array<{ x: number; y: number }> =>
+        Array.isArray(polygon) && polygon.length >= 3,
     );
-    return {
-      x: sum.x / hotspot.polygon.length,
-      y: sum.y / hotspot.polygon.length,
-    };
+    return polygons.map((polygon) => {
+      const center = polygon.reduce(
+        (acc, p) => ({
+          x: acc.x + p.x / polygon.length,
+          y: acc.y + p.y / polygon.length,
+        }),
+        { x: 0, y: 0 },
+      );
+      const reach = Math.max(...polygon.map((p) => Math.abs(p.x - center.x)));
+      return {
+        center,
+        size: Math.min(0.5, Math.max(0.12, reach * 2 + 0.05)),
+      };
+    });
   }, [hotspot]);
 
-  const ring = useMemo(() => {
-    const polygon = hotspot?.polygon ?? [];
-    if (polygon.length < 3) return undefined;
-    const reach = Math.max(
-      ...polygon.map((point) => Math.abs(point.x - hotspotCenter.x)),
-    );
-    return Math.min(0.5, Math.max(0.12, reach * 2 + 0.05));
-  }, [hotspot, hotspotCenter]);
-
   // The foreign part: a gold ring, with the rest of the picture dimmed.
-  const hotspotOverlay = ring ? (
-    <span
-      aria-hidden
-      className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-[hsl(var(--brand-gold))] shadow-[0_0_0_9999px_rgba(27,23,59,0.28)] outline outline-[3px] outline-[hsl(var(--brand-navy))]"
-      style={{
-        left: `${hotspotCenter.x * 100}%`,
-        top: `${hotspotCenter.y * 100}%`,
-        width: `${ring * 100}%`,
-      }}
-      data-testid="odd-piece-v2-reveal-hotspot-pin"
-    />
+  const hotspotOverlay = rings.length ? (
+    <>
+      {rings.map((ring, index) => (
+        <span
+          key={index}
+          aria-hidden
+          className={`absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-[hsl(var(--brand-gold))] outline outline-[3px] outline-[hsl(var(--brand-navy))]${index === 0 ? " shadow-[0_0_0_9999px_rgba(27,23,59,0.28)]" : ""}`}
+          style={{
+            left: `${ring.center.x * 100}%`,
+            top: `${ring.center.y * 100}%`,
+            width: `${ring.size * 100}%`,
+          }}
+          data-testid={
+            index === 0
+              ? "odd-piece-v2-reveal-hotspot-pin"
+              : "odd-piece-v2-reveal-hotspot-pin-secondary"
+          }
+        />
+      ))}
+    </>
   ) : null;
 
   const attemptOf = (teamId: string) =>
