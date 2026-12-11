@@ -95,6 +95,8 @@ import { CandidateMediaReviewService } from './application/candidate-media-revie
 import { MediaDiscoveryService } from './application/media-discovery.service';
 import { MediaLibraryService } from './application/media-library.service';
 import { ContentEngineMediaLibraryController } from './presentation/content-engine-media-library.controller';
+import { YoutubeProbeController } from './presentation/youtube-probe.controller';
+import { YoutubeProbeService } from './application/youtube-probe.service';
 import {
   EngineMediaLibraryDocument,
   EngineMediaLibrarySchema,
@@ -212,6 +214,7 @@ import {
     ContentEngineJobsController,
     ContentEngineInventoryController,
     ContentEngineMediaLibraryController,
+    YoutubeProbeController,
     ContentEngineAnswerAliasController,
   ],
   providers: [
@@ -320,6 +323,7 @@ import {
     MinecraftCraftingQuestionService,
     SourcedNumberQuestionService,
     LaTahriqhaDishService,
+    YoutubeProbeService,
     DifferenceSceneStore,
     DifferenceSceneService,
     CandidateMediaReviewService,

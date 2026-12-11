@@ -41,8 +41,12 @@ WORKDIR /app
 # ffmpeg is back (owner, 2026-12-08) for one job only: the content engine
 # cuts the sung part of a song out of its 30-second store preview
 # (AudioTrimmerService). It downloads nothing itself.
+# yt-dlp is back on trial (owner, 2026-12-11): only the admin YouTube probe
+# (`YoutubeProbeService`) calls it, to learn whether this host is allowed to
+# fetch a clip at all. Nothing in the engine uses it yet.
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates ffmpeg python3 tini \
+  && apt-get install -y --no-install-recommends ca-certificates ffmpeg python3 python3-pip tini \
+  && pip3 install --no-cache-dir --break-system-packages "yt-dlp[default]" \
   && rm -rf /var/lib/apt/lists/*
 
 ENV NODE_ENV=production
