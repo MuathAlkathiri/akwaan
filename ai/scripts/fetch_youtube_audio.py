@@ -9,6 +9,8 @@ yt-dlp and uploads it to the candidate's slot. The server cuts the clip.
     python3 ai/scripts/fetch_youtube_audio.py            # staging
     python3 ai/scripts/fetch_youtube_audio.py --dry-run  # list only
     python3 ai/scripts/fetch_youtube_audio.py --api https://<host> --keychain-service <name>
+    python3 ai/scripts/fetch_youtube_audio.py --install-service    # watch in the background
+    python3 ai/scripts/fetch_youtube_audio.py --uninstall-service
 
 The admin token is read from the environment (AKWAAN_ADMIN_TOKEN) or the
 macOS Keychain (account `akwaan`) and is never printed. yt-dlp lives in its
@@ -25,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -176,26 +179,28 @@ def fetch_audio(ytdlp: str, video_id: str, start_seconds: int | None, folder: Pa
     return target
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--api", default=DEFAULT_API, help="API origin (default: staging)")
-    parser.add_argument("--keychain-service", default=DEFAULT_KEYCHAIN_SERVICE)
-    parser.add_argument("--dry-run", action="store_true", help="list what is waiting; fetch nothing")
-    args = parser.parse_args(argv)
-    api = args.api.rstrip("/")
-    token = read_token(args.keychain_service)
+SERVICE_LABEL = "com.akwaan.youtube-fetch"
+SERVICE_HOME = Path.home() / "Library" / "Application Support" / "akwaan"
+SERVICE_PLIST = Path.home() / "Library" / "LaunchAgents" / f"{SERVICE_LABEL}.plist"
+SERVICE_LOG = Path.home() / "Library" / "Logs" / "akwaan-youtube-fetch.log"
+#: A yt-dlp upgrade is checked this often while watching, not on every pass.
+UPGRADE_EVERY_SECONDS = 6 * 3600
 
+
+def attempt_key(item: dict) -> tuple:
+    """What was tried: choosing again, or another start, is a new attempt."""
+    return (item.get("candidateId"), item.get("slotKey"), item.get("downloadUrl"), item.get("startSeconds"))
+
+
+def run_pass(api: str, token: str, ytdlp_of, skipped: set, quiet: bool) -> tuple[int, int]:
+    """Fetch and upload everything waiting once. Returns (attached, failed)."""
     waiting = call(api, token, "GET", "/admin/content-engine/pending-media-fetches").get("data", [])
+    waiting = [item for item in waiting if attempt_key(item) not in skipped]
     if not waiting:
-        print("Nothing is waiting.")
-        return 0
-    print(f"{len(waiting)} clip(s) waiting on {api}")
-    if args.dry_run:
-        for item in waiting:
-            print(f"  - {item.get('song') or item.get('title')}  [{item.get('videoId')}]")
-        return 0
-
-    ytdlp = ensure_ytdlp()
+        if not quiet:
+            print("Nothing is waiting.")
+        return 0, 0
+    print(f"{len(waiting)} clip(s) waiting on {api}", flush=True)
     done = failed = 0
     with tempfile.TemporaryDirectory(prefix="akwaan-yt-") as temp:
         for item in waiting:
@@ -204,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 if not is_video_id(video_id):
                     raise RuntimeError("not a YouTube video id")
-                audio = fetch_audio(ytdlp, video_id, item.get("startSeconds"), Path(temp))
+                audio = fetch_audio(ytdlp_of(), video_id, item.get("startSeconds"), Path(temp))
                 body, content_type = multipart(
                     {
                         "expectedMediaReviewRevision": str(item["expectedMediaReviewRevision"]),
@@ -223,12 +228,105 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 audio.unlink(missing_ok=True)
                 done += 1
-                print(f"  ok      {label}")
+                print(f"  ok      {label}", flush=True)
             except Exception as error:  # one bad clip never stops the rest
                 failed += 1
-                print(f"  FAILED  {label}: {error}")
-    print(f"Done: {done} attached, {failed} failed.")
-    return 1 if failed else 0
+                # Not sent again as it is: the same recording fails the same way.
+                skipped.add(attempt_key(item))
+                print(f"  FAILED  {label}: {error}", flush=True)
+    return done, failed
+
+
+def install_service(api: str, keychain_service: str, interval: int) -> None:
+    """Keep a copy watching in the background (a macOS LaunchAgent)."""
+    SERVICE_HOME.mkdir(parents=True, exist_ok=True)
+    script = SERVICE_HOME / "fetch_youtube_audio.py"
+    shutil.copyfile(Path(__file__).resolve(), script)
+    python = newest_python()
+    arguments = [python, str(script), "--watch", str(interval), "--api", api, "--keychain-service", keychain_service]
+    items = "".join(f"    <string>{value}</string>\n" for value in arguments)
+    SERVICE_PLIST.parent.mkdir(parents=True, exist_ok=True)
+    SERVICE_LOG.parent.mkdir(parents=True, exist_ok=True)
+    SERVICE_PLIST.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
+        '<plist version="1.0">\n<dict>\n'
+        f"  <key>Label</key><string>{SERVICE_LABEL}</string>\n"
+        f"  <key>ProgramArguments</key>\n  <array>\n{items}  </array>\n"
+        "  <key>RunAtLoad</key><true/>\n  <key>KeepAlive</key><true/>\n"
+        "  <key>ThrottleInterval</key><integer>30</integer>\n"
+        "  <key>EnvironmentVariables</key>\n  <dict>\n"
+        "    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>\n"
+        "  </dict>\n"
+        f"  <key>StandardOutPath</key><string>{SERVICE_LOG}</string>\n"
+        f"  <key>StandardErrorPath</key><string>{SERVICE_LOG}</string>\n"
+        "</dict>\n</plist>\n"
+    )
+    domain = f"gui/{os.getuid()}"
+    subprocess.run(["launchctl", "bootout", f"{domain}/{SERVICE_LABEL}"], capture_output=True)
+    started = subprocess.run(["launchctl", "bootstrap", domain, str(SERVICE_PLIST)], capture_output=True, text=True)
+    if started.returncode != 0:
+        raise SystemExit(f"launchctl could not start the service: {started.stderr.strip()}")
+    print(f"Watching {api} every {interval}s. Log: {SERVICE_LOG}")
+
+
+def uninstall_service() -> None:
+    subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{SERVICE_LABEL}"], capture_output=True)
+    SERVICE_PLIST.unlink(missing_ok=True)
+    (SERVICE_HOME / "fetch_youtube_audio.py").unlink(missing_ok=True)
+    print("The background fetch service is removed.")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--api", default=DEFAULT_API, help="API origin (default: staging)")
+    parser.add_argument("--keychain-service", default=DEFAULT_KEYCHAIN_SERVICE)
+    parser.add_argument("--dry-run", action="store_true", help="list what is waiting; fetch nothing")
+    parser.add_argument("--watch", type=int, metavar="SECONDS", help="keep running, checking this often")
+    parser.add_argument("--install-service", action="store_true", help="watch in the background from now on (macOS)")
+    parser.add_argument("--uninstall-service", action="store_true", help="remove the background service")
+    args = parser.parse_args(argv)
+    api = args.api.rstrip("/")
+    if args.uninstall_service:
+        uninstall_service()
+        return 0
+    token = read_token(args.keychain_service)
+    if args.install_service:
+        install_service(api, args.keychain_service, max(10, args.watch or 15))
+        return 0
+
+    if args.dry_run:
+        waiting = call(api, token, "GET", "/admin/content-engine/pending-media-fetches").get("data", [])
+        print(f"{len(waiting)} clip(s) waiting on {api}")
+        for item in waiting:
+            print(f"  - {item.get('song') or item.get('title')}  [{item.get('videoId')}]")
+        return 0
+
+    state = {"binary": None, "checked": 0.0}
+
+    def ytdlp_of() -> str:
+        # Installed or upgraded only when there is something to fetch.
+        if state["binary"] is None or time.time() - state["checked"] > UPGRADE_EVERY_SECONDS:
+            state["binary"] = ensure_ytdlp()
+            state["checked"] = time.time()
+        return state["binary"]
+
+    skipped: set = set()
+    if not args.watch:
+        done, failed = run_pass(api, token, ytdlp_of, skipped, quiet=False)
+        if done or failed:
+            print(f"Done: {done} attached, {failed} failed.")
+        return 1 if failed else 0
+
+    interval = max(10, args.watch)
+    print(f"Watching {api} every {interval}s", flush=True)
+    while True:
+        try:
+            # Read each pass: a renewed token in the Keychain is picked up.
+            run_pass(api, read_token(args.keychain_service), ytdlp_of, skipped, quiet=True)
+        except (Exception, SystemExit) as error:  # offline, a deploy, no token: try again
+            print(f"  pass failed: {str(error)[:200]}", flush=True)
+        time.sleep(interval)
 
 
 if __name__ == "__main__":

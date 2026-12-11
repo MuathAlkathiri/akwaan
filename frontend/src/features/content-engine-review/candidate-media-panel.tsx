@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -78,6 +78,8 @@ const FAILURE_REASON_LABELS: Record<string, string> = {
     "لقينا الأغنية، لكن البارت المطلوب مو موجود في المعاينة (30 ثانية) أو النسخة مو الأصلية. ارفع المقطع من عندك.",
   SONG_TOO_OLD:
     "الأغنية الموجودة في iTunes أقدم من 2015، ومن أول نغمة للأغاني الجديدة بس. ارفضها أو ارفع مقطع أغنية أحدث.",
+  SONG_TITLE_IN_CLIP:
+    "اسم الأغنية ينغنّى في كل مقطع لقيناه. اختر الصوت من جديد واكتب ثانية البداية.",
   SONG_NO_VOCALS:
     "معاينة الأغنية في iTunes موسيقى بس بدون غناء. ارفضها أو ارفع مقطع فيه صوت المطرب.",
   VOCALS_NOT_LOCATED:
@@ -106,6 +108,9 @@ const PROVIDER_LABELS: Record<string, string> = {
   "itunes-preview": "معاينة iTunes",
   youtube: "يوتيوب",
 };
+
+/** How often a card waiting on the fetch service looks again. */
+const AWAITING_FETCH_REFRESH_MS = 8_000;
 
 const CONFLICT_NOTICE =
   "تغيّرت وسائط هذا المرشح أثناء عملك. أُعيد تحميله؛ راجع الحالة الحالية واتخذ القرار من جديد.";
@@ -362,6 +367,22 @@ function MediaSlotCard({
   const [error, setError] = useState<ActionError | null>(null);
 
   const detailKey = ["content-engine-review-detail", candidate.candidateId];
+  // A chosen YouTube clip arrives from the fetch service a little later:
+  // the card looks again by itself until it lands or fails.
+  const awaitingFetch = Boolean(
+    candidate.mediaPlan?.some((entry) => entry.pendingFetch && !entry.asset?.url),
+  );
+  const candidateId = candidate.candidateId;
+  useEffect(() => {
+    if (!awaitingFetch) return;
+    const timer = setInterval(() => {
+      void client.invalidateQueries({
+        queryKey: ["content-engine-review-detail", candidateId],
+      });
+      void client.invalidateQueries({ queryKey: ["content-engine-review"] });
+    }, AWAITING_FETCH_REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [awaitingFetch, candidateId, client]);
   const onSuccess = (updated: ReviewCandidate) => {
     setError(null);
     onActionSucceeded();
@@ -694,6 +715,7 @@ function MediaSlotCard({
                     !assetUrl &&
                     slot?.pendingFetch?.downloadUrl === suggestion.downloadUrl
                   }
+                  waitingStart={slot?.pendingFetch?.startSeconds}
                   onChoose={(startSeconds) =>
                     mutation.mutate({
                       kind: "audioSuggestion",

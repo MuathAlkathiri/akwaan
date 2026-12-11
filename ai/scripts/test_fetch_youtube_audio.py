@@ -1,6 +1,6 @@
 import unittest
 
-from fetch_youtube_audio import is_video_id, multipart, plan_section
+from fetch_youtube_audio import attempt_key, is_video_id, multipart, plan_section
 
 
 class FetchYoutubeAudioTest(unittest.TestCase):
@@ -33,6 +33,12 @@ class FetchYoutubeAudioTest(unittest.TestCase):
         self.assertIn(b'name="expectedMediaReviewRevision"\r\n\r\n3\r\n', body)
         self.assertIn(b'name="asset"; filename="dQw4w9WgXcQ.mp3"', body)
         self.assertIn(b"ID3bytes", body)
+
+    def test_choosing_again_or_another_start_is_a_new_attempt(self):
+        item = {"candidateId": "c", "slotKey": "song-audio", "downloadUrl": "u", "startSeconds": None}
+        self.assertEqual(attempt_key(item), attempt_key(dict(item, expectedMediaReviewRevision=9)))
+        self.assertNotEqual(attempt_key(item), attempt_key(dict(item, startSeconds=95)))
+        self.assertNotEqual(attempt_key(item), attempt_key(dict(item, downloadUrl="v")))
 
 
 if __name__ == "__main__":

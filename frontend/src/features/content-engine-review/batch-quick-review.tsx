@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hueColour } from "@/features/live-game-session/closest-colour";
@@ -234,6 +234,21 @@ export function BatchQuickReview({
   const [outcomes, setOutcomes] = useState<Record<string, { outcome: Outcome; note?: string }>>({});
   const [running, setRunning] = useState<string | null>(null);
   const [choosing, setChoosing] = useState<string | null>(null);
+
+  // A chosen YouTube clip arrives from the fetch service a little later:
+  // the batch looks again by itself until every such clip lands or fails.
+  const awaitingFetch = pending.some((candidate) =>
+    candidate.mediaPlan?.some((entry) => entry.pendingFetch && !entry.asset?.url),
+  );
+  const refresh = useRef(onChanged);
+  useEffect(() => {
+    refresh.current = onChanged;
+  }, [onChanged]);
+  useEffect(() => {
+    if (!awaitingFetch) return;
+    const timer = setInterval(() => void refresh.current(), 8_000);
+    return () => clearInterval(timer);
+  }, [awaitingFetch]);
 
   const ready = pending.filter(
     (candidate) =>
@@ -476,7 +491,8 @@ export function BatchQuickReview({
                               suggestion={suggestion}
                               disabled={busy || choosing === candidate.candidateId}
                               waiting={slot.pendingFetch?.downloadUrl === suggestion.downloadUrl}
-                              onChoose={(startSeconds) =>
+                              waitingStart={slot.pendingFetch?.startSeconds}
+                  onChoose={(startSeconds) =>
                                 void chooseAudio(
                                   candidate,
                                   suggestion.downloadUrl,

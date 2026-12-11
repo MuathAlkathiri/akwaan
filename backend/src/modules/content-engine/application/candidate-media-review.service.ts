@@ -182,6 +182,7 @@ export class CandidateMediaReviewService {
             slotKey,
             derivedFrom!,
             file.buffer,
+            actor,
           )
         : null;
     const ingested =
@@ -248,17 +249,35 @@ export class CandidateMediaReviewService {
     // A fetched clip can be the wrong recording: the other results stay on
     // offer so the reviewer can choose again without a new search.
     const kept = fetched ? (next.previous?.suggestions ?? null) : null;
+    let attached = {
+      mediaPlan: kept
+        ? next.mediaPlan.map((entry) =>
+            entry.slotKey === slotKey ? { ...entry, suggestions: kept } : entry,
+          )
+        : next.mediaPlan,
+      mediaReviewRevision: next.mediaReviewRevision,
+    };
+    // The reviewer listened on YouTube and said where the clip starts: that
+    // was the decision, so the clip is approved as it lands (owner,
+    // 2026-12-11). A start the server found still waits for a listen.
+    if (fetched?.reviewerChoseStart) {
+      attached = this.transition(() =>
+        recordMediaReview(attached, {
+          slotKey,
+          expectedMediaReviewRevision: attached.mediaReviewRevision,
+          status: 'approved',
+          explanation: `Chosen on YouTube with a start of ${fetched.startSeconds}s`,
+          actorId: actor.id,
+          actorEmail: actor.email,
+          at: new Date(),
+        }),
+      );
+    }
     await this.write(candidate, {
       textRevisionMustMatch: true,
       set: {
-        mediaPlan: kept
-          ? next.mediaPlan.map((entry) =>
-              entry.slotKey === slotKey
-                ? { ...entry, suggestions: kept }
-                : entry,
-            )
-          : next.mediaPlan,
-        mediaReviewRevision: next.mediaReviewRevision,
+        mediaPlan: attached.mediaPlan,
+        mediaReviewRevision: attached.mediaReviewRevision,
         // The draft field the gate checks; only ever written from a stored
         // asset, and in exactly the canonical `ContentAssetDto` shape, which
         // draft creation validates with `forbidNonWhitelisted`. Type and
@@ -522,11 +541,13 @@ export class CandidateMediaReviewService {
     slotKey: string,
     sourceUrl: string,
     bytes: Buffer,
+    actor: AuthenticatedUser,
   ): Promise<{
     clip: Buffer;
     title: string;
     startSeconds: number;
     seconds: number;
+    reviewerChoseStart: boolean;
   }> {
     if (!this.trimmer?.isAvailable()) {
       throw new ServiceUnavailableException({
@@ -580,6 +601,14 @@ export class CandidateMediaReviewService {
       });
     }
     if (cut.status !== 'cut') {
+      // The slot stops waiting and says why, so the fetch tool does not send
+      // the same recording again and the reviewer sees what to do.
+      await this.recordFetchFailure(
+        candidate,
+        slotKey,
+        cut.failureReason,
+        actor,
+      );
       throw new UnprocessableEntityException({
         code: cut.failureReason,
         message:
@@ -591,7 +620,32 @@ export class CandidateMediaReviewService {
       title: chosen?.title ?? songTitle,
       startSeconds: cut.startSeconds,
       seconds: Math.round(cut.seconds),
+      reviewerChoseStart: startSeconds !== undefined,
     };
+  }
+
+  private async recordFetchFailure(
+    candidate: EngineCandidateDocument,
+    slotKey: string,
+    failureReason: string,
+    actor: AuthenticatedUser,
+  ): Promise<void> {
+    const state = this.state(candidate);
+    const mediaReviewRevision = state.mediaReviewRevision + 1;
+    await this.write(candidate, {
+      set: {
+        mediaPlan: state.mediaPlan.map((entry) =>
+          entry.slotKey === slotKey
+            ? { ...entry, pendingFetch: null, failureReason }
+            : entry,
+        ),
+        mediaReviewRevision,
+      },
+      event: this.event('media_fetch_failed', [slotKey], actor, candidate, {
+        mediaReviewRevision,
+        details: { failureReason },
+      }),
+    });
   }
 
   async recordReview(
