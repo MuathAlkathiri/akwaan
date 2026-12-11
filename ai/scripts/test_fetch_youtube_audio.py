@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -159,6 +160,58 @@ class FetchYoutubeAudioTest(unittest.TestCase):
         self.assertEqual(attempt_key(item), attempt_key(dict(item, expectedMediaReviewRevision=9)))
         self.assertNotEqual(attempt_key(item), attempt_key(dict(item, startSeconds=95)))
         self.assertNotEqual(attempt_key(item), attempt_key(dict(item, downloadUrl="v")))
+
+
+
+class ServicePathsTest(unittest.TestCase):
+    """Each API has its own background service, so production runs beside staging."""
+
+    def test_staging_keeps_the_names_it_was_installed_under(self):
+        paths = tool.service_paths(tool.DEFAULT_API + "/")
+        self.assertEqual(paths["label"], "com.akwaan.youtube-fetch")
+        self.assertEqual(paths["plist"].name, "com.akwaan.youtube-fetch.plist")
+        self.assertEqual(paths["log"].name, "akwaan-youtube-fetch.log")
+        self.assertEqual(paths["script"].name, "fetch_youtube_audio.py")
+
+    def test_another_api_gets_its_own_label_log_and_script(self):
+        staging = tool.service_paths(tool.DEFAULT_API)
+        production = tool.service_paths("https://akwaan-api.onrender.com")
+        self.assertEqual(production["label"], "com.akwaan.youtube-fetch.akwaan-api-onrender-com")
+        self.assertEqual(production["log"].name, "akwaan-youtube-fetch-akwaan-api-onrender-com.log")
+        for key in ("label", "plist", "log", "script"):
+            self.assertNotEqual(production[key], staging[key])
+
+    def test_installing_and_removing_production_never_touches_staging(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            calls = []
+
+            def fake_run(command, **kwargs):
+                calls.append(command)
+                return mock.Mock(returncode=0, stderr="")
+
+            staging = tool.service_paths(tool.DEFAULT_API)
+            with mock.patch.object(tool, "SERVICE_HOME", root / "home"), \
+                    mock.patch.object(tool, "LAUNCH_AGENTS", root / "agents"), \
+                    mock.patch.object(tool, "LOGS", root / "logs"), \
+                    mock.patch.object(tool, "newest_python", return_value="/usr/bin/python3"), \
+                    mock.patch.object(tool.subprocess, "run", side_effect=fake_run), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                staging = tool.service_paths(tool.DEFAULT_API)
+                staging["plist"].parent.mkdir(parents=True)
+                staging["plist"].write_text("staging")
+                tool.install_service("https://akwaan-api.onrender.com", "akwaan-prod-admin-token", 15)
+                production = tool.service_paths("https://akwaan-api.onrender.com")
+                plist = production["plist"].read_text()
+                self.assertIn("com.akwaan.youtube-fetch.akwaan-api-onrender-com", plist)
+                self.assertIn("akwaan-prod-admin-token", plist)
+                self.assertIn(str(production["log"]), plist)
+                tool.uninstall_service("https://akwaan-api.onrender.com")
+                self.assertFalse(production["plist"].exists())
+                self.assertEqual(staging["plist"].read_text(), "staging")
+            touched = [part for command in calls for part in command if "youtube-fetch" in part]
+            self.assertTrue(touched)
+            self.assertTrue(all(part.endswith(("akwaan-api-onrender-com", ".plist")) for part in touched))
 
 
 if __name__ == "__main__":
