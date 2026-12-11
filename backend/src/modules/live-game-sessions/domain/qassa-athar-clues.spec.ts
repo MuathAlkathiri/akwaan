@@ -238,6 +238,17 @@ describe('قصّ الأثر numbers as the table writes them', () => {
     expect(formatQassaAtharNumber(value, 'kg')).toBe(label);
   });
 
+  it.each([
+    [5.5, '5.5 سم'],
+    [99, '99 سم'],
+    [100, '1 م'],
+    [285, '2.85 م'],
+    [290, '2.9 م'],
+    [2400, '24 م'],
+  ])('writes %p cm as «%s»', (value, label) => {
+    expect(formatQassaAtharNumber(value, 'cm')).toBe(label);
+  });
+
   it('writes a count as the bare number', () => {
     expect(formatQassaAtharNumber(4, 'count')).toBe('4');
     expect(formatQassaAtharNumber(0)).toBe('0');
@@ -423,6 +434,33 @@ describe('قصّ الأثر list validation', () => {
       'animals[8]',
       'animals[9]',
     ]);
+  });
+
+  it('accepts alternative names, and refuses one that is another animal', () => {
+    const withAliases = (aliases: unknown) => ({
+      ...dataset,
+      animals: dataset.animals.map((entry, index) =>
+        index === 0 ? { ...entry, aliasesAr: aliases as string[] } : entry,
+      ),
+    });
+    expect(paths(withAliases(['ملك الغابة']))).toEqual([]);
+    expect(paths(withAliases(['  ']))).toEqual(['animals[0].aliasesAr']);
+    expect(paths(withAliases('ملك الغابة'))).toEqual(['animals[0].aliasesAr']);
+    // The eagle's own name, given to the lion as a second name.
+    expect(paths(withAliases([dataset.animals[1].nameAr]))).toEqual([
+      'animals[1]',
+    ]);
+  });
+
+  it('refuses two different numbers that the table would print the same', () => {
+    // 5440 and 5400 kg are both «5.4 طن»: the arrow would contradict the cell.
+    const heavy = withValues('a-camel', { weightKg: 5400 });
+    const animals = heavy.animals.map((entry) =>
+      entry.id === 'a-horse'
+        ? { ...entry, values: { ...entry.values, weightKg: 5440 } }
+        : entry,
+    );
+    expect(paths({ ...heavy, animals })).toEqual(['animals.weightKg']);
   });
 
   it('refuses a list too short to play a round to its eighth guess', () => {
