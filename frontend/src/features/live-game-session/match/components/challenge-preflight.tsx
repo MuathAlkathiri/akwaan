@@ -175,19 +175,42 @@ export function ChallengePreflight({
         className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[120px] md:h-[100px] md:min-h-0"
       >
         {bannerUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={bannerUrl}
-            alt=""
-            className="absolute inset-0 size-full object-cover"
-          />
+          // The World's planet, blown up and laid into the band's left end so
+          // its surface reads as texture, fading into the navy before the
+          // title. The picture is a transparent square with the planet filling
+          // about four fifths of it, so cropping it to the band with `cover`
+          // showed a blurry slice and the transparent margin at the edge.
+          // Every size is a share of the band's width, so the planet keeps the
+          // same place on a phone and on a television.
+          <span
+            aria-hidden
+            data-testid="preflight-band-world"
+            className="pointer-events-none absolute inset-y-0 left-0 w-[72%] overflow-hidden max-sm:w-[30%]"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to right, #000 0%, #000 42%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to right, #000 0%, #000 42%, transparent 100%)",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={bannerUrl}
+              alt=""
+              // Side = 1.2 × the layer; pulled left by 16% of its own side so
+              // the planet's surface, not the picture's transparent margin and
+              // rim glow, starts at the band's edge; centred vertically on the
+              // planet's middle band.
+              //
+              // On a phone the band is narrow and tall, so a side taken from
+              // its width would show the whole planet as a small ball. There
+              // the side comes from the band's height instead, and the layer
+              // is kept to the band's far end, so the title and pills stay on
+              // plain navy.
+              className="absolute left-0 top-1/2 aspect-square w-[120%] max-w-none -translate-x-[16%] -translate-y-1/2 opacity-60 blur-[1.5px] max-sm:h-[190%] max-sm:w-auto"
+            />
+          </span>
         )}
-        <span
-          aria-hidden
-          // The name reads on the right over solid navy; the World's picture
-          // opens out toward the left.
-          className="absolute inset-0 bg-[linear-gradient(270deg,hsl(var(--brand-navy))_0%,hsl(var(--brand-navy))_28%,hsl(var(--brand-navy)/0.7)_45%,hsl(var(--brand-navy)/0.12)_75%,transparent_100%)]"
-        />
         <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:py-0 md:min-h-0 md:gap-2">
           <h1 className="font-display text-display font-black leading-tight">
             {preflight.challengeName}
