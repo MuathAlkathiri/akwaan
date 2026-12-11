@@ -86,6 +86,7 @@ describe('CandidateGeneratorService — القنبلة from a list of pictured s
       undefined,
       undefined,
       undefined,
+      undefined,
       new BombPictureService(),
     );
     await generator.generate({

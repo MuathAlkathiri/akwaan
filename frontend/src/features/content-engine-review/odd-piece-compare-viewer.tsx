@@ -30,6 +30,7 @@ interface OddPieceV2Payload {
   modifiedImage?: OddPieceImageMeta;
   hotspot?: {
     polygon?: unknown;
+    secondaryPolygon?: unknown;
     tolerance?: number;
   };
 }
@@ -96,11 +97,19 @@ function resolveDimension(
   return null;
 }
 
-function HotspotSvgOverlay({ points }: { points: NormalizedPoint[] }) {
+function HotspotSvgOverlay({
+  points,
+  secondary = [],
+}: {
+  points: NormalizedPoint[];
+  /** The other instance of a paired part; it counts as the answer too. */
+  secondary?: NormalizedPoint[];
+}) {
   if (points.length < 3) return null;
-  const svgPoints = points
-    .map((point) => `${(point.x * 100).toFixed(2)},${(point.y * 100).toFixed(2)}`)
-    .join(" ");
+  const toSvg = (polygon: NormalizedPoint[]) =>
+    polygon
+      .map((point) => `${(point.x * 100).toFixed(2)},${(point.y * 100).toFixed(2)}`)
+      .join(" ");
 
   return (
     <svg
@@ -110,14 +119,23 @@ function HotspotSvgOverlay({ points }: { points: NormalizedPoint[] }) {
       aria-label="منطقة التعديل"
       data-testid="odd-piece-hotspot-overlay"
     >
-      <polygon
-        points={svgPoints}
-        fill="rgb(16 185 129 / 0.24)"
-        stroke="rgb(16 185 129)"
-        strokeWidth={0.8}
-        vectorEffect="non-scaling-stroke"
-        data-testid="odd-piece-hotspot-polygon"
-      />
+      {[points, secondary]
+        .filter((polygon) => polygon.length >= 3)
+        .map((polygon, index) => (
+          <polygon
+            key={index}
+            points={toSvg(polygon)}
+            fill="rgb(16 185 129 / 0.24)"
+            stroke="rgb(16 185 129)"
+            strokeWidth={0.8}
+            vectorEffect="non-scaling-stroke"
+            data-testid={
+              index === 0
+                ? "odd-piece-hotspot-polygon"
+                : "odd-piece-hotspot-polygon-secondary"
+            }
+          />
+        ))}
     </svg>
   );
 }
@@ -145,6 +163,7 @@ export function OddPieceCompareViewer({
 
   const payload = readPayload(candidate);
   const polygon = readValidPolygon(payload?.hotspot?.polygon);
+  const secondaryPolygon = readValidPolygon(payload?.hotspot?.secondaryPolygon);
   const hasHotspot = polygon.length >= 3;
 
   const originalSrc = originalResolved ? getMediaUrl(originalResolved.url) : null;
@@ -309,7 +328,7 @@ export function OddPieceCompareViewer({
                   data-testid="odd-piece-modified-img"
                 />
                 {hasHotspot && showHotspot && (
-                  <HotspotSvgOverlay points={polygon} />
+                  <HotspotSvgOverlay points={polygon} secondary={secondaryPolygon} />
                 )}
                 <div
                   className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -390,7 +409,7 @@ export function OddPieceCompareViewer({
                       data-testid="odd-piece-modified-img"
                     />
                     {hasHotspot && showHotspot && (
-                      <HotspotSvgOverlay points={polygon} />
+                      <HotspotSvgOverlay points={polygon} secondary={secondaryPolygon} />
                     )}
                   </>
                 ) : (
@@ -424,7 +443,7 @@ export function OddPieceCompareViewer({
                     data-testid="odd-piece-modified-img"
                   />
                   {hasHotspot && showHotspot && (
-                    <HotspotSvgOverlay points={polygon} />
+                    <HotspotSvgOverlay points={polygon} secondary={secondaryPolygon} />
                   )}
                 </div>
               </figure>
@@ -466,7 +485,7 @@ export function OddPieceCompareViewer({
                   data-testid="odd-piece-modified-img"
                 />
                 {hasHotspot && showHotspot && (
-                  <HotspotSvgOverlay points={polygon} />
+                  <HotspotSvgOverlay points={polygon} secondary={secondaryPolygon} />
                 )}
               </>
             ) : (

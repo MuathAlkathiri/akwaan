@@ -79,6 +79,8 @@ import { FcCardComposer } from './application/fc-card-composer.service';
 import { FcCardQuestionService } from './application/fc-card-question.service';
 import { MinecraftCraftingComposer } from './application/minecraft-crafting-composer.service';
 import { MinecraftCraftingQuestionService } from './application/minecraft-crafting-question.service';
+import { RecipeCompositor } from './application/recipe-compositor.service';
+import { RecipeQuestionService } from './application/recipe-question.service';
 import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
 import { LaTahriqhaDishService } from './application/la-tahriqha-dish.service';
 import { BombPictureService } from './application/bomb-picture.service';
@@ -323,6 +325,8 @@ import {
     FcCardQuestionService,
     MinecraftCraftingComposer,
     MinecraftCraftingQuestionService,
+    RecipeCompositor,
+    RecipeQuestionService,
     SourcedNumberQuestionService,
     LaTahriqhaDishService,
     BombPictureService,

@@ -1,7 +1,10 @@
 import { resolve } from 'path';
 import type { ConfigService } from '@nestjs/config';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
-import { CRAFTING_PROMPT } from '../domain/minecraft-crafting';
+import {
+  CRAFTING_PROMPT,
+  planCraftingItem,
+} from '../domain/minecraft-crafting';
 import {
   CRAFTING_LAYOUT,
   MinecraftCraftingComposer,
@@ -26,39 +29,20 @@ function setup(composer?: MinecraftCraftingComposer) {
   return { service, storePicture };
 }
 
-describe('MinecraftCraftingQuestionService', () => {
-  it('plans only Minecraft crafting-grid slots, one recipe each', () => {
-    const { service } = setup();
-    const { plans, unplanned } = service.planBatch({
-      jobId: 'job-1',
-      scopeKey: 'minecraft',
-      slots: [
-        { familyKey: 'crafting-grid' },
-        { familyKey: 'mob-drops' },
-        { familyKey: 'crafting-grid' },
-      ],
-    });
-    expect(unplanned).toEqual([]);
-    expect([...plans.keys()]).toEqual([0, 2]);
-    expect(plans.get(0)!.recipe.result).not.toBe(plans.get(2)!.recipe.result);
-    expect(
-      service.planBatch({
-        jobId: 'job-1',
-        scopeKey: 'gta',
-        slots: [{ familyKey: 'crafting-grid' }],
-      }).plans.size,
-    ).toBe(0);
-  });
+/** One grid, planned as the recipe compositor plans a crafting-grid slot. */
+const planFor = (service: MinecraftCraftingQuestionService, jobId: string) =>
+  planCraftingItem({
+    dataset: service.dataset()!,
+    seed: `${jobId}:0`,
+    takenRecipes: new Set(),
+    takenAnswers: new Set(),
+    used: new Set(),
+  })!;
 
+describe('MinecraftCraftingQuestionService', () => {
   it('builds a typed-answer item with the English answer first and the drawn grid', async () => {
     const { service, storePicture } = setup();
-    const plan = service
-      .planBatch({
-        jobId: 'job-2',
-        scopeKey: 'minecraft',
-        slots: [{ familyKey: 'crafting-grid' }],
-      })
-      .plans.get(0)!;
+    const plan = planFor(service, 'job-2');
     const built = await service.build({
       plan,
       raw: {
@@ -107,13 +91,7 @@ describe('MinecraftCraftingQuestionService', () => {
       }),
     } as unknown as MinecraftCraftingComposer;
     const { service } = setup(composer);
-    const plan = service
-      .planBatch({
-        jobId: 'job-3',
-        scopeKey: 'minecraft',
-        slots: [{ familyKey: 'crafting-grid' }],
-      })
-      .plans.get(0)!;
+    const plan = planFor(service, 'job-3');
     const built = await service.build({
       plan,
       raw: {},
@@ -131,13 +109,7 @@ describe('MinecraftCraftingQuestionService', () => {
 describe('MinecraftCraftingComposer', () => {
   it('leaves the asked slot empty and marked, and draws every other item', () => {
     const { service } = setup();
-    const plan = service
-      .planBatch({
-        jobId: 'job-4',
-        scopeKey: 'minecraft',
-        slots: [{ familyKey: 'crafting-grid' }],
-      })
-      .plans.get(0)!;
+    const plan = planFor(service, 'job-4');
     const svg = new MinecraftCraftingComposer(new SvgRasterizer()).buildSvg(
       plan,
       service.icons(),
@@ -153,13 +125,7 @@ describe('MinecraftCraftingComposer', () => {
 
   it('refuses to draw an item it has no icon for', () => {
     const { service } = setup();
-    const plan = service
-      .planBatch({
-        jobId: 'job-5',
-        scopeKey: 'minecraft',
-        slots: [{ familyKey: 'crafting-grid' }],
-      })
-      .plans.get(0)!;
+    const plan = planFor(service, 'job-5');
     expect(() =>
       new MinecraftCraftingComposer(new SvgRasterizer()).buildSvg(
         plan,
