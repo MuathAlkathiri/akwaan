@@ -72,6 +72,19 @@ import { isLaTahriqhaDishFamily } from '../domain/la-tahriqha-dishes';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
 import { isCraftingGridSlot } from '../domain/minecraft-crafting';
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
+import {
+  applyFamilyBankEntry,
+  familyBankBrief,
+  familyBankEntityId,
+  planFamilyBank,
+  remapDistractorRationale,
+} from '../domain/family-bank';
+import {
+  CatalogAnswerStamp,
+  catalogAcceptedAnswers,
+  catalogDifficulty,
+  matchCatalogAnswer,
+} from '../domain/catalog-answers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
 import {
@@ -2479,6 +2492,21 @@ export class CandidateGeneratorService {
         `no unused verified record fits slot(s) ${sourced.unplanned.join(', ')} — the dataset is missing, holds no verified record for the template, or every one is already in the library`,
       );
     }
+    // A family whose catalog carries a bank of fixed items (family-bank.ts):
+    // the engine draws the entry before the model is asked and writes what it
+    // fixes afterwards. Families without one are untouched.
+    const bank = planFamilyBank({
+      families: input.context.canonicalFamilies?.families ?? [],
+      slots: fcSlots,
+      seed: input.jobId,
+      used: new Set(input.existingEntityIds ?? []),
+    });
+    if (bank.unplanned.length) {
+      throw new CandidateParseError(
+        'FAMILY_BANK_EXHAUSTED',
+        `no unused bank entry fits slot(s) ${bank.unplanned.join(', ')} — the family's bank holds no entry for the template, or the batch asks for more than it holds`,
+      );
+    }
     // «كم مدة الأغنية؟»: the engine picks the store track and its duration
     // is the answer, before the model is asked; the question is the
     // engine's too, so the model's slot is a placeholder.
@@ -2644,7 +2672,8 @@ export class CandidateGeneratorService {
       (fc.plans.size ||
         sourced.plans.size ||
         crafting.plans.size ||
-        songLength.plans.size) &&
+        songLength.plans.size ||
+        bank.plans.size) &&
       input.generationPlan?.slots
         ? {
             ...input.generationPlan,
@@ -2653,6 +2682,12 @@ export class CandidateGeneratorService {
                 return {
                   ...slot,
                   creativeAngle: this.songLengths!.brief(),
+                };
+              const banked = bank.plans.get(ordinal);
+              if (banked)
+                return {
+                  ...slot,
+                  creativeAngle: `${slot.creativeAngle}\n    ${familyBankBrief(banked.entry)}`,
                 };
               const numbers = sourced.plans.get(ordinal);
               if (numbers)
@@ -3058,20 +3093,98 @@ export class CandidateGeneratorService {
           };
         }
       }
+      const slotFamily = assignedSlot
+        ? input.context.canonicalFamilies?.families?.find(
+            (family) => family.familyKey === assignedSlot.familyKey,
+          )
+        : undefined;
       // A close-up and a full photo of one animal are two questions where
       // the Scope's catalog says so (owner, animals/wild, 2026-12-11). The
       // presentation is the family's, written by the engine: what the model
       // put in its own payload under that name is never kept.
-      draft = withSubjectPresentation(
-        draft,
-        assignedSlot
-          ? input.context.canonicalFamilies?.families?.find(
-              (family) => family.familyKey === assignedSlot.familyKey,
-            )?.subjectPresentation
-          : undefined,
+      draft = withSubjectPresentation(draft, slotFamily?.subjectPresentation);
+      // The bank entry drawn for this slot: its question, options or number
+      // replace the model's (family-bank.ts), and the entry is the item's
+      // identity, so the library is not asked it twice.
+      const banked = bank.plans.get(ordinal);
+      if (banked) {
+        const written = draft;
+        draft = applyFamilyBankEntry(
+          draft,
+          banked.entry,
+          `${input.jobId}:${ordinal}`,
+        );
+        const rationale = (authoring as { distractorRationale?: unknown })
+          ?.distractorRationale;
+        // The grid arithmetic the screen checks is the engine's number's now.
+        const { slider, correctValue } = banked.entry;
+        if (slider && correctValue !== undefined) {
+          authoring = {
+            ...(authoring ?? {}),
+            stepsFromMin: Math.round((correctValue - slider.min) / slider.step),
+          } as typeof authoring;
+        }
+        if (banked.entry.options && rationale !== undefined) {
+          authoring = {
+            ...(authoring ?? {}),
+            distractorRationale: remapDistractorRationale(
+              rationale,
+              written,
+              draft,
+            ),
+          } as typeof authoring;
+        }
+        draft = {
+          ...draft,
+          metadata: {
+            ...((draft.metadata as Record<string, unknown> | undefined) ?? {}),
+            entityId: familyBankEntityId(banked.familyKey, banked.entry.key),
+          },
+        };
+      }
+      // A picture family's names and difficulty are the catalog's
+      // (catalog-answers.ts): the model only chose which animal.
+      let catalogAnswer: CatalogAnswerStamp | undefined;
+      let catalogSearch: string | undefined;
+      let slotDifficulty = assignedSlot?.difficulty;
+      const answerPayload = draft.answerPayload as
+        { mode?: unknown; acceptedAnswers?: unknown } | undefined;
+      if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
+        const match = matchCatalogAnswer(
+          Array.isArray(answerPayload.acceptedAnswers)
+            ? answerPayload.acceptedAnswers
+            : [],
+          slotFamily.answers,
+        );
+        if (match.status === 'matched') {
+          draft = {
+            ...draft,
+            answerPayload: {
+              ...answerPayload,
+              acceptedAnswers: catalogAcceptedAnswers(match.entry),
+            },
+          };
+          slotDifficulty = catalogDifficulty(
+            match.entry,
+            assignedSlot?.variantKey,
+            assignedSlot?.difficulty,
+          );
+          catalogSearch = match.entry.search;
+          catalogAnswer = { status: 'matched', answer: match.entry.answer };
+        } else {
+          catalogAnswer =
+            match.status === 'ambiguous'
+              ? { status: 'ambiguous', candidates: match.answers }
+              : { status: 'unknown' };
+        }
+      }
+      const slotVariant = slotFamily?.variants?.find(
+        (variant) => variant.key === assignedSlot?.variantKey,
       );
       const mergedAuthoring = {
         ...(authoring ?? {}),
+        ...(banked ? { familyBankEntry: banked.entry.key } : {}),
+        ...(catalogAnswer ? { catalogAnswer } : {}),
         ...(assignedSlot
           ? {
               assignedSlot: {
@@ -3096,7 +3209,7 @@ export class CandidateGeneratorService {
                   ? { closestSliderMode: assignedSlot.closestSliderMode }
                   : {}),
                 mode: assignedSlot.mode,
-                difficulty: assignedSlot.difficulty,
+                difficulty: slotDifficulty,
                 cognitiveTask: assignedSlot.cognitiveTask,
                 // The template the slot was written in: what the next
                 // batch reads to choose a different one.
@@ -3148,6 +3261,34 @@ export class CandidateGeneratorService {
                 }
               : {}),
           },
+        };
+      }
+      // What the catalog says of this family's pictures, for the search and
+      // the vision check: real photographs only, one part filling the frame
+      // for a detail template, and the species' plain name to search a
+      // close-up with (animals/wild round 2). A full photo is not given the
+      // bare name: Wikidata would answer it with the species' one catalogue
+      // photo and attach it unseen-for-pose ahead of the posed ones.
+      const closeUpSearch =
+        catalogSearch && slotFamily?.subjectPresentation === 'close-up'
+          ? `${catalogSearch} close-up`
+          : undefined;
+      const pictureIntent = (mergedAuthoring as { mediaIntent?: unknown })
+        .mediaIntent;
+      if (
+        pictureIntent &&
+        typeof pictureIntent === 'object' &&
+        (slotFamily?.photographOnly ||
+          slotVariant?.pictureFraming === 'detail' ||
+          closeUpSearch)
+      ) {
+        (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
+          ...(pictureIntent as Record<string, unknown>),
+          ...(slotFamily?.photographOnly ? { photographOnly: true } : {}),
+          ...(slotVariant?.pictureFraming === 'detail'
+            ? { partFillsFrame: true }
+            : {}),
+          ...(closeUpSearch ? { searchPhrases: [closeUpSearch] } : {}),
         };
       }
       // The same Scope says which wiki hosts its sounds (D-130): enrichment

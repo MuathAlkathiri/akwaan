@@ -2,6 +2,8 @@ import { ConfigService } from '@nestjs/config';
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import { allocateCreativeSlots } from '../domain/creative-slot-allocator';
+import { catalogAcceptedAnswers } from '../domain/catalog-answers';
+import { planFamilyBank } from '../domain/family-bank';
 import {
   familyModalityOf,
   resolveMediaRequirements,
@@ -297,6 +299,37 @@ describeIf('Animals World registration', () => {
       },
     );
 
+    /**
+     * Round 2: a likely generated giraffe passed, and a zebra head passed as
+     * "neck stripes". Both picture families take photographs only; the two
+     * close-up templates whose part must fill the frame say so.
+     */
+    it('takes real photographs only, and a detail for pattern and feature', () => {
+      for (const familyKey of ['animal-close-up', 'animal-full-photo'])
+        expect(family(familyKey)?.photographOnly).toBe(true);
+      const framing = Object.fromEntries(
+        (family('animal-close-up')?.variants ?? []).map((v) => [
+          v.key,
+          v.pictureFraming,
+        ]),
+      );
+      expect(framing).toEqual({
+        pattern: 'detail',
+        feature: 'detail',
+        'face-detail': undefined,
+      });
+      for (const v of family('animal-full-photo')?.variants ?? [])
+        expect(v.pictureFraming).toBeUndefined();
+    });
+
+    it('asks for a short search phrase, not a framed description', () => {
+      for (const familyKey of ['animal-close-up', 'animal-full-photo']) {
+        const description = family(familyKey)?.description ?? '';
+        expect(description).toContain('عبارة بحث قصيرة');
+        expect(description).not.toContain('whole body in frame');
+      }
+    });
+
     it('names the species the owner ruled for each full photo', () => {
       const description = family('animal-full-photo')?.description ?? '';
       for (const phrase of [
@@ -343,6 +376,77 @@ describeIf('Animals World registration', () => {
               ]);
       });
 
+      /**
+       * Round 2: the model left out «ذيب», «دب الباندا» and four of the
+       * kangaroo's names. The engine now writes them from `answers`, so
+       * `answers` must be the prose line, name for name.
+       */
+      it.each(['animal-close-up', 'animal-full-photo'])(
+        '%s lists every answer with exactly the names of its line',
+        (familyKey) => {
+          const entries = family(familyKey)?.answers ?? [];
+          expect(entries).toHaveLength(family(familyKey)!.capacity!);
+          for (const entry of entries) {
+            const [english, arabic] = line(entry.answer)
+              .replace(`- ${entry.answer}: `, '')
+              .split(' · ');
+            const listed = [...arabic.split('، '), ...english.split(', ')].map(
+              (name) => name.trim(),
+            );
+            expect([entry.answer, [...entry.accepted].sort()]).toEqual([
+              entry.answer,
+              [...listed].sort(),
+            ]);
+            expect(entry.search).toMatch(/^[A-Z][a-z]+(?: [a-z]+)*$/);
+          }
+          const answers = entries.map((e) => e.answer);
+          if (familyKey === 'animal-close-up')
+            expect([...answers].sort()).toEqual([...CLOSE_UP].sort());
+          else expect([...answers].sort()).toEqual([...PICTURE_ANSWERS].sort());
+        },
+      );
+
+      it('accepts «ذيب», «دب الباندا» and every kangaroo name in the engine’s list', () => {
+        const names = (familyKey: string, answer: string) =>
+          catalogAcceptedAnswers(
+            family(familyKey)!.answers!.find((e) => e.answer === answer)!,
+          );
+        expect(names('animal-full-photo', 'الذئب')).toEqual(
+          expect.arrayContaining(['ذيب', 'الذيب', 'الذئب الرمادي']),
+        );
+        expect(names('animal-close-up', 'الباندا')).toContain('دب الباندا');
+        expect(names('animal-full-photo', 'الكنغر')).toEqual(
+          expect.arrayContaining([
+            'كنغارو',
+            'الكانجارو',
+            'الكنغر الأحمر',
+            'Kangaroo',
+          ]),
+        );
+      });
+
+      it('marks the catalog’s very easy pictures, and only those', () => {
+        const veryEasy = (familyKey: string) =>
+          Object.fromEntries(
+            (family(familyKey)?.answers ?? [])
+              .filter((e) => e.veryEasy?.length)
+              .map((e) => [e.answer, e.veryEasy]),
+          );
+        expect(veryEasy('animal-close-up')).toEqual({
+          'الحمار الوحشي': ['pattern'],
+          الباندا: ['face-detail'],
+          الفيل: ['feature'],
+        });
+        expect(veryEasy('animal-full-photo')).toEqual({
+          الأسد: ['adult'],
+          الفيل: ['adult'],
+          الزرافة: ['adult'],
+          'الحمار الوحشي': ['adult'],
+          الباندا: ['adult'],
+          الغوريلا: ['adult'],
+        });
+      });
+
       it('refuses «قرد» for the gorilla and leaves the rhino’s old names to the owner', () => {
         expect(line('الغوريلا')).not.toMatch(/قرد|شمبانزي/);
         expect(line('وحيد القرن')).not.toMatch(/الخرتيت|الكركدن/);
@@ -359,28 +463,71 @@ describeIf('Animals World registration', () => {
     }>('wild-data-myths.json');
     // Data flagged three statements whose myth no source names; ANGLES keeps
     // the tiger and the gorilla as its own candidates, and the fox not.
-    const DROPPED = ['mf-fox-largest'];
+    // Review round 2: the panda's common name «دب الباندا» gives its
+    // statement away, so it reads nobody.
+    const DROPPED = ['mf-fox-largest', 'mf-panda-bear'];
 
-    it('holds the verified pool minus the fox, and no more', () => {
+    it('holds the verified pool minus the fox and the panda, and no more', () => {
       const facts = bank('خرافة وإلا حقيقة').match(/^\d+\. \*\*/gm) ?? [];
       const kept = pool.items.filter(
         (item) => item.status === 'verified' && !DROPPED.includes(item.id),
       );
       expect(facts).toHaveLength(kept.length);
-      expect(kept).toHaveLength(17);
-      expect(family('myth-or-fact')?.capacity).toBe(kept.length);
+      expect(kept).toHaveLength(16);
     });
 
-    it('withholds the fox statement and keeps the option rule from round 1', () => {
+    it('withholds the fox and the panda statements and keeps the option rule from round 1', () => {
       const text = bank('خرافة وإلا حقيقة');
       const [asked, withheld] = text.split('**محجوب');
       expect(asked).not.toContain('**الثعلب');
+      expect(asked).not.toContain('**الباندا');
       expect(withheld).toContain('الثعلب الأحمر أكبر الثعالب');
+      expect(withheld).toContain('الباندا العملاقة من عيلة الدببة');
       expect(text).toContain('**قاعدة الخيارات:**');
       expect(text).toContain('درجة قريبة منه');
       expect(text).toContain('ممنوع «بني داكن»');
       expect(text).toContain('ممنوع «من بقايا صيد الأسود»');
       expect(text).toContain('بدون أي قيد مكان');
+    });
+
+    /**
+     * Round 2: the model broke the option rule in two of three questions.
+     * The family now draws only from its bank, whose options the engine
+     * writes; the lion and the gorilla carry the reviewer's options.
+     */
+    it('draws only statements with a full fixed option set, the reviewer’s for the lion and the gorilla', () => {
+      const entries = family('myth-or-fact')?.bank ?? [];
+      expect(entries.map((e) => e.key)).toEqual([
+        'lion-lionesses-hunt',
+        'gorilla-plant-diet',
+        'zebra-black-skin',
+        'hyena-hunts-its-food',
+        'giraffe-seven-neck-vertebrae',
+      ]);
+      expect(family('myth-or-fact')?.capacity).toBe(entries.length);
+      for (const entry of entries) expect(entry.options).toHaveLength(4);
+      const byKey = Object.fromEntries(entries.map((e) => [e.key, e]));
+      expect(byKey['lion-lionesses-hunt']).toMatchObject({
+        prompt: 'مين اللي يصيد أكثر في قطيع الأسود؟',
+        options: [
+          'اللبوات',
+          'الذكر صاحب اللبدة',
+          'الأشبال الكبيرة',
+          'الذكور والإناث بالتساوي',
+        ],
+      });
+      expect(byKey['gorilla-plant-diet'].options).toEqual([
+        'النبات أساسًا: أوراق وسيقان',
+        'لحم الحيوانات الصغيرة',
+        'الحشرات',
+        'السمك والبيض',
+      ]);
+      expect(byKey['zebra-black-skin'].options).not.toContain('بني داكن');
+      expect(byKey['hyena-hunts-its-food'].options).not.toContain(
+        'من بقايا صيد الأسود',
+      );
+      expect(byKey['giraffe-seven-neck-vertebrae'].options).not.toContain('8');
+      expect(entries.some((e) => /باندا/.test(e.brief))).toBe(false);
     });
   });
 
@@ -456,24 +603,29 @@ describeIf('Animals World registration', () => {
       );
     });
 
-    it('asks weight only of the animals Data verified', () => {
-      const [asked] = section('الوزن').split('محجوب:');
+    it('asks weight only of the animals Data verified, the zebra withheld', () => {
+      const [asked, withheld] = section('الوزن').split('محجوب:');
+      // Coordinator, round 2: the plains zebra's sources spread 22%.
+      const WITHHELD = ['plains-zebra'];
       const verified = stats.animals.filter(
-        (a) => a.needs.weight?.status === 'verified',
+        (a) =>
+          a.needs.weight?.status === 'verified' && !WITHHELD.includes(a.id),
       );
       expect(verified.map((a) => a.id).sort()).toEqual(
-        [
-          'giant-panda',
-          'hippopotamus',
-          'lion',
-          'plains-zebra',
-          'spotted-hyena',
-        ].sort(),
+        ['giant-panda', 'hippopotamus', 'lion', 'spotted-hyena'].sort(),
       );
       for (const a of verified)
         expect(asked).toContain(`${LABEL[a.id]} ${a.needs.weight.value}`);
-      for (const nameAr of ['النمر', 'الفيل', 'الزرافة', 'الفهد', 'الغزال'])
+      for (const nameAr of [
+        'النمر',
+        'الفيل',
+        'الزرافة',
+        'الفهد',
+        'الغزال',
+        'الحمار الوحشي',
+      ])
         expect(asked).not.toContain(nameAr);
+      expect(withheld).toContain('الحمار الوحشي');
     });
 
     it('asks top speed only of the animals Data verified', () => {
@@ -488,20 +640,96 @@ describeIf('Animals World registration', () => {
         expect(asked).not.toContain(nameAr);
     });
 
-    it('counts thirteen gestations, five weights and six speeds', () => {
-      expect(family('animal-stat-estimate')?.capacity).toBe(13 + 5 + 6);
+    it('counts thirteen gestations, four weights and six speeds', () => {
+      expect(family('animal-stat-estimate')?.capacity).toBe(13 + 4 + 6);
     });
 
-    it('lets gestation carry the family and keeps speed rare', () => {
-      const shares = Object.fromEntries(
-        (family('animal-stat-estimate')?.variants ?? []).map((v) => [
-          v.key,
-          v.share,
-        ]),
-      );
-      expect(Object.keys(shares)).toEqual(['gestation', 'weight', 'top-speed']);
-      expect(shares.gestation).toBeUndefined();
-      expect(shares['top-speed']).toBeLessThan(shares.weight!);
+    /**
+     * Round 2 drew two gestations and no speed: a share lets a template
+     * miss its turn. The rule is "no measure twice before the others", so
+     * the three rotate with no share.
+     */
+    it('rotates the three measures with no share', () => {
+      const variants = family('animal-stat-estimate')?.variants ?? [];
+      expect(variants.map((v) => v.key)).toEqual([
+        'gestation',
+        'weight',
+        'top-speed',
+      ]);
+      for (const v of variants) expect(v.share).toBeUndefined();
+    });
+
+    describe('the bank the engine draws from', () => {
+      const entries = () => family('animal-stat-estimate')?.bank ?? [];
+      const VALUE_IN_PROSE: Record<string, string> = {
+        gestation: 'مدة الحمل',
+        weight: 'الوزن',
+        'top-speed': 'أقصى سرعة',
+      };
+
+      it('holds one entry per number in the prose bank, and the same number', () => {
+        const counts = { gestation: 0, weight: 0, 'top-speed': 0 } as Record<
+          string,
+          number
+        >;
+        for (const entry of entries()) {
+          counts[entry.variant!] += 1;
+          const [asked] = section(VALUE_IN_PROSE[entry.variant!]).split(
+            'محجوب:',
+          );
+          const id = entry.key.replace(/-(gestation|weight|top-speed)$/, '');
+          if (id === 'red-kangaroo' && entry.variant === 'gestation') {
+            expect(entry.correctValue).toBe(33);
+            continue;
+          }
+          expect([entry.key, asked]).toEqual([
+            entry.key,
+            expect.stringContaining(`${LABEL[id]} ${entry.correctValue}`),
+          ]);
+        }
+        expect(counts).toEqual({ gestation: 13, weight: 4, 'top-speed': 6 });
+        expect(entries()).toHaveLength(
+          family('animal-stat-estimate')!.capacity!,
+        );
+      });
+
+      it('gives every question its wording, «تقريبًا» included, and the kangaroo the short one', () => {
+        for (const entry of entries())
+          expect(entry.prompt).toMatch(/تقريبًا؟$/);
+        expect(
+          entries().find((e) => e.key === 'red-kangaroo-gestation'),
+        ).toMatchObject({
+          prompt: 'كم يوم تحمل أنثى الكنغر تقريبًا؟',
+          slider: { min: 0, max: 100, step: 1, unit: 'يوم' },
+        });
+      });
+
+      it('uses the sliders the bank names', () => {
+        for (const entry of entries().filter((e) => e.variant === 'gestation'))
+          if (entry.key !== 'red-kangaroo-gestation')
+            expect(entry.slider).toEqual({
+              min: 0,
+              max: 24,
+              step: 0.5,
+              unit: 'شهر',
+            });
+        for (const entry of entries().filter((e) => e.variant === 'top-speed'))
+          expect(entry.slider).toMatchObject({ min: 0, max: 120, step: 1 });
+        const weightMax = Object.fromEntries(
+          entries()
+            .filter((e) => e.variant === 'weight')
+            .map((e) => [e.key, e.slider?.max]),
+        );
+        expect(weightMax).toEqual({
+          'lion-weight': 400,
+          'spotted-hyena-weight': 150,
+          'giant-panda-weight': 150,
+          'hippopotamus-weight': 5000,
+        });
+        expect(entries().some((e) => e.key === 'plains-zebra-weight')).toBe(
+          false,
+        );
+      });
     });
   });
 
@@ -537,9 +765,12 @@ describeIf('Animals World registration', () => {
       }
     });
 
-    it('draws اقرأ خصمك from the myths only', () => {
-      const slots = draw('read-your-opponent', 6);
-      expect(slots).toHaveLength(6);
+    it('draws اقرأ خصمك from the myths only, at most as many as the bank holds', () => {
+      const slots = draw('read-your-opponent', 5);
+      expect(slots).toHaveLength(5);
+      expect(() => draw('read-your-opponent', 6)).toThrow(
+        'BATCH_EXCEEDS_FAMILY_ROOM',
+      );
       for (const slot of slots) {
         expect(slot.familyKey).toBe('myth-or-fact');
         expect(slot.variantKey).toBe('fix-the-myth');
@@ -556,16 +787,42 @@ describeIf('Animals World registration', () => {
     });
 
     it.each(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'])(
-      'puts gestation in every three-question مين أقرب batch, and speed at most once (seed %s)',
+      'draws each measure once in every three-question مين أقرب batch (seed %s)',
       (seed) => {
         const variants = draw('closest', 3, `closest-${seed}`).map(
           (s) => s.variantKey,
         );
-        expect(variants).toContain('gestation');
-        expect(variants.filter((v) => v === 'top-speed').length).toBeLessThan(
-          2,
+        expect([...variants].sort()).toEqual(
+          ['gestation', 'top-speed', 'weight'].sort(),
         );
       },
     );
+
+    it('plans a bank entry for every مين أقرب and اقرأ خصمك slot, never twice', () => {
+      for (const mechanicKey of ['closest', 'read-your-opponent']) {
+        const slots = draw(mechanicKey, 3, `bank-${mechanicKey}`);
+        const { plans, unplanned } = planFamilyBank({
+          families: wild().families,
+          slots,
+          seed: `animals-wild-bank-${mechanicKey}`,
+        });
+        expect(unplanned).toEqual([]);
+        expect(plans.size).toBe(3);
+        const keys = [...plans.values()].map((p) => p.entry.key);
+        expect(new Set(keys).size).toBe(3);
+        for (const [ordinal, plan] of plans)
+          if (plan.entry.variant)
+            expect(plan.entry.variant).toBe(slots[ordinal].variantKey);
+      }
+    });
+
+    it('plans nothing for the picture families', () => {
+      const { plans } = planFamilyBank({
+        families: wild().families,
+        slots: draw('bomb', 4),
+        seed: 'animals-wild-bomb',
+      });
+      expect(plans.size).toBe(0);
+    });
   });
 });

@@ -83,6 +83,10 @@ import {
 } from '../domain/search-request-budget';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import {
+  splitPictureIdentityClaims,
+  withPictureSettledClaims,
+} from '../domain/picture-identity-claims';
 
 /** The candidate statuses the review queue lists, and so must be planned. */
 const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
@@ -729,15 +733,23 @@ export class ContentEngineOrchestratorService {
         // FC card question, against the stored card it shows.
         // A لا تحرقها dish is checked card by card against the verified
         // record it was drawn from (`la-tahriqha-dishes.ts`).
+        // "The animal pictured is X" is the picture's to settle, not the
+        // web's: for a match question on a retrieved picture such a claim is
+        // recorded as settled by the vision check and never searched for.
+        const claims = splitPictureIdentityClaims(row);
         const result =
           this.sourcedNumbers?.verify(row) ??
           (await this.songLengths?.verify(row)) ??
           (await this.fcCards?.verify(row)) ??
           this.dishRecords().verify(row) ??
-          (await this.facts.verify(row.factualClaims ?? [], {
-            jobId: job.jobId,
-            candidateId: row.candidateId ?? String(row._id),
-          }));
+          withPictureSettledClaims(
+            await this.facts.verify(claims.web, {
+              jobId: job.jobId,
+              candidateId: row.candidateId ?? String(row._id),
+            }),
+            claims.settled,
+            claims.web.length,
+          );
         await this.updateCandidate(job, String(row._id), {
           factVerification: result,
           ...(result.state === 'CONTRADICTED'

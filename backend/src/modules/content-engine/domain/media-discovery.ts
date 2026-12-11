@@ -265,6 +265,47 @@ export function titleNamesSubject(
   });
 }
 
+/** Words that tell a person how the picture is framed, not what is in it. */
+const FRAMING_WORDS =
+  /\b(?:(?:with\s+)?(?:the\s+)?(?:whole|full|entire)\s+body(?:\s+(?:in|inside|within)\s+(?:the\s+)?frame)?|(?:fills?|filling)\s+the\s+frame|(?:in|inside|within)\s+(?:the\s+)?frame)\b/gi;
+/** Where a subject's name and pose end and its setting begins. */
+const SETTING =
+  /\s(?:in|on|at|with|against|among|inside|under|over|near|behind|through|across)\s/i;
+
+/**
+ * Shorter phrasings of a descriptive subject, for catalogues that match every
+ * word.
+ *
+ * Animals/wild round 2 authored subjects like "Grey wolf howling in snow,
+ * whole body in frame". Wikidata matches an entry's name exactly and Commons
+ * full-text search needs every word: on such a phrase the only Commons hits
+ * are scanned books whose OCR text happens to hold all the words (PDF and
+ * DjVu, which are not pictures), so both answered nothing and four of five
+ * pictures came from a web search — Pinterest. "Grey wolf howling" finds
+ * Commons' own howling wolves.
+ *
+ * The authored phrase is still asked first; these come after it. Returns
+ * nothing for a plain name, so a subject that was already a name searches
+ * exactly as before.
+ */
+export function plainSubjectPhrases(subject: string): string[] {
+  const phrase = subject.replace(/\s+/g, ' ').trim();
+  const head = phrase.split(/[,;:]|\s[-–—]\s/)[0] ?? '';
+  const named = head.replace(FRAMING_WORDS, ' ').replace(/\s+/g, ' ').trim();
+  const cut = SETTING.exec(` ${named} `);
+  const short = cut ? ` ${named} `.slice(0, cut.index).trim() : '';
+  const seen = new Set([phrase.toLowerCase()]);
+  const phrases: string[] = [];
+  for (const candidate of [named, short]) {
+    const key = candidate.toLowerCase();
+    if (!candidate || seen.has(key) || subjectTokens(candidate).length === 0)
+      continue;
+    seen.add(key);
+    phrases.push(candidate);
+  }
+  return phrases;
+}
+
 /**
  * Phrasings that favour a mark drawn without its owner's name on it.
  *
