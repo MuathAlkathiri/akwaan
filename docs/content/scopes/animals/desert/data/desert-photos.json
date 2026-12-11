@@ -1,0 +1,482 @@
+[
+  {
+    "scope": "desert",
+    "animal": "dromedary camel",
+    "scientific_name_checked": "Camelus dromedarius",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Dromedary camel",
+      "totalhits": 5903,
+      "first5_titles": [
+        "File:The camel driver and the dromedary.jpg",
+        "File:Dromedary and its camel driver.jpg",
+        "File:Dromedary in Thar desert.jpg",
+        "File:07. Camel Profile, near Silverton, NSW, 07.07.2007.jpg",
+        "File:Camel and it's rider in Giza.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Dromedary camel close-up",
+      "totalhits": 931,
+      "first5_titles": [
+        "File:Dromedary Camel @ Taipei Zoo (5234561723).jpg",
+        "File:Dromedary Camel (Camelus dromedarius) (4355606704).jpg",
+        "File:ASC Leiden - van de Bruinhorst Collection - Somaliland 2019 - 4658 - Close up of the heads of three dromedaries with long eyelashes, a a fourth dromedary with markings of its owner.jpg",
+        "File:A Treatise on the One-Humped Camel in Health and in Disease.djvu",
+        "File:Camel breeding in Sharm El sheikh.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Dromedary camel",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Camelus dromedarius",
+      "files": 27
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "arabian oryx",
+    "scientific_name_checked": "Oryx leucoryx",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Arabian oryx",
+      "totalhits": 645,
+      "first5_titles": [
+        "File:Arabian oryx (oryx leucoryx).jpg",
+        "File:Reem-Lavan001.jpg",
+        "File:Uruq Bani Ma'arid Reserve, Saudi Arabia (2025).jpg",
+        "File:Oryx leucoryx 59952005.jpg",
+        "File:Oryx leucoryx 11747503.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Arabian oryx close-up",
+      "totalhits": 147,
+      "first5_titles": [
+        "File:The opening up of Africa (IA openingupofafric00john).pdf",
+        "File:The National geographic magazine (IA nationalgeograp221911nati).pdf",
+        "File:History of ancient Egypt (IA historyofancient01rawl).pdf",
+        "File:The royal natural history (IA royalnaturalhist02unse).pdf",
+        "File:Historical And Descriptive Account Of British India Vol 3 (IA dli.pahar.0135).pdf"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Arabian oryx",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Oryx leucoryx",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 4,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "uromastyx",
+    "scientific_name_checked": "Uromastyx",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Uromastyx",
+      "totalhits": 547,
+      "first5_titles": [
+        "File:Monitor lizard swallows Uromastyx in Kuwait.jpg",
+        "File:Spiny-tailed lizards in Kuwait.jpg",
+        "File:Spiny-tailed lizards in Subiya Reserve 2.jpg",
+        "File:Spiny-tailed lizards in Subiya Reserve 3.jpg",
+        "File:Spiny-tailed Lizard.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Uromastyx close-up",
+      "totalhits": 11,
+      "first5_titles": [
+        "File:Contribution to the Anatomy of Hatteria (Rhynchocephalus, Owen) (IA jstor-108983).pdf",
+        "File:The zoological miscellany - to be continued occasionally (IA zoologicalmiscel00gray).pdf",
+        "File:Odontography; or, A treatise on the comparative anatomy of the teeth; their physiological relations, mode of development, and microscopic structure, in the vertebrate animals (IA odontographyort02owen).pdf",
+        "File:Report of Curator, Zoological Department (IA biostor-240884).pdf",
+        "File:Bibliographia zoologiæ et geologiæ. A general catalogue of all books, tracts, and memoirs on zoology and geology (IA bibliographiazoo04agasrich).pdf"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Uromastyx",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Uromastyx",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 5,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "jerboa",
+    "scientific_name_checked": "Dipodidae",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Jerboa",
+      "totalhits": 1029,
+      "first5_titles": [
+        "File:Jerboa figurine MET DP345458.jpg",
+        "File:Jerboa (PSF).png",
+        "File:Drawing of jerboa in the desert.jpg",
+        "File:James Bruce - Jerboa - B1977.14.8696 - Yale Center for British Art.jpg",
+        "File:James Heath - Jerboa - B1977.14.8571 - Yale Center for British Art.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Jerboa close-up",
+      "totalhits": 464,
+      "first5_titles": [
+        "File:Description of a Species of Jerboa, found in the upper Provinces of Hindustan, between Benares and Hurdwar (IA biostor-5718).pdf",
+        "File:Pedetes-capensis-skull.jpg",
+        "File:The story of Marco Polo (1899) (14577313408).jpg",
+        "File:Injair, Saudi Arabia, 1935 08.jpg",
+        "File:The Encyclopedia britannica (IA encyclopediabrit17bayn).pdf"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Jerboa",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Dipodidae",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 0,
+    "judgement": "none",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "hedgehog",
+    "scientific_name_checked": "Erinaceus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Hedgehog",
+      "totalhits": 26844,
+      "first5_titles": [
+        "File:West European Hedgehog (Erinaceus europaeus)1.jpg",
+        "File:Erinaceus roumanicus 2020 G2.jpg",
+        "File:Baby Hedgehog Sleeping.jpg",
+        "File:Baby Hedgehog Curious.jpg",
+        "File:Hedgehog among leaves.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Hedgehog close-up",
+      "totalhits": 3076,
+      "first5_titles": [
+        "File:A hedgehog close up - geograph.org.uk - 6895031.jpg",
+        "File:Close-up of a hedgehog grass head doll with a face mask.jpg",
+        "File:Close-up of a person trimming grass on a hedgehog grass head doll.jpg",
+        "File:South African hedgehog lying close up - DPLA - 99f194ab3746fbc43835fd7d3a0616a6.jpg",
+        "File:Close-up snout Erinaceus europaeus A 2011-05-12 HBP.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Hedgehog",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Erinaceus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 8,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "scorpion",
+    "scientific_name_checked": "Scorpiones",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Scorpion",
+      "totalhits": 70634,
+      "first5_titles": [
+        "File:Scorpion MK11.png",
+        "File:Scorpion Mortal Kombat X.png",
+        "File:Buthus ibericus.jpg",
+        "File:Scorpion (Busch Gardens Afrika).JPG",
+        "File:Preserved Scorpion in container.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Scorpion close-up",
+      "totalhits": 7788,
+      "first5_titles": [
+        "File:Scorpion up-close. (6173013381).jpg",
+        "File:Up Close With the Scorpion Tree (51136345441).jpg",
+        "File:Emperor scorpion close up.jpg",
+        "File:Close-up of a scorpion fish Scorpaenopsis oxycephala from the genus Scorpaenopsis.jpg",
+        "File:Yellow leaf scorpion fish close up, treasure chest, wakatobi, 2018 (44900199665).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Scorpion",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Scorpiones",
+      "files": 5
+    },
+    "photo_like_of_10_sampled": 4,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "horned viper",
+    "scientific_name_checked": "Cerastes cerastes",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Horned viper",
+      "totalhits": 1045,
+      "first5_titles": [
+        "File:Vipera ammodytes - Wilhelma 01.jpg",
+        "File:Vipera-ammodytes-ruffoi-weiblich.jpg",
+        "File:Benny Trapp Vipera ammodytes.jpg",
+        "File:Hornotter Vipera ammodytes.jpg",
+        "File:Vipera ammodytes 070901 1.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Horned viper close-up",
+      "totalhits": 391,
+      "first5_titles": [
+        "File:Snakes on a slope - strong anti-gravitactic responses and differential habitat use in the Saharan horned viper (Cerastes cerastes) in the Negev desert.pdf",
+        "File:Pseudocerastes fieldi close-up in Saudi Arabia.jpg",
+        "File:Popular natural history - a description of animal life, from the lowest forms up to man (IA popularnaturalhi02kinguoft).pdf",
+        "File:The history and gazetteer of the county of Derby- drawn up from actual observation, and from the best authorities (IA b22011924 0001).pdf",
+        "File:The survey of western Palestine. The fauna and flora of Palestine (1884) (14775858012).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Horned viper",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Cerastes cerastes",
+      "files": 4
+    },
+    "photo_like_of_10_sampled": 1,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "nubian ibex",
+    "scientific_name_checked": "Capra nubiana",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Nubian ibex",
+      "totalhits": 615,
+      "first5_titles": [
+        "File:Young female Nubian ibex in Mitzpe Ramon (40409).jpg",
+        "File:Juvenile Nubian ibex (50822).jpg",
+        "File:Israel-2013-Makhtesh Ramon 02 (Ibex).jpg",
+        "File:Fawn of Capra nubiana in Sde Boker 03.jpg",
+        "File:Capra nubiana, Israel 12.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Nubian ibex close-up",
+      "totalhits": 81,
+      "first5_titles": [
+        "File:The opening up of Africa (IA openingupofafric00john).pdf",
+        "File:The Hebrew tragedy (IA hebrewtragedy00cond).pdf",
+        "File:The hunting grounds of the old world (IA huntinggroundsof00halhrich).pdf",
+        "File:The annual report of the Zoological and Acclimatisation Society of Victoria, and report of the annual meeting of the Society (IA annualreportzoo26zool).pdf",
+        "File:The manners and customs of the ancient Egyptians (IA mannerscustoms03wilk).pdf"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Nubian ibex",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Capra nubiana",
+      "files": 25
+    },
+    "photo_like_of_10_sampled": 5,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "hare",
+    "scientific_name_checked": "Lepus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Hare",
+      "totalhits": 195535,
+      "first5_titles": [
+        "File:Hare in Jusandala 1.jpg",
+        "File:Centaur mosaïc return hunting hare Rhodes.jpg",
+        "File:Hare-programming-language-mascot.png",
+        "File:Feldhase.jpg",
+        "File:Rising Star Cave \"Cave of Bones\" Panel A Resting Hare, South Africa.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Hare close-up",
+      "totalhits": 53006,
+      "first5_titles": [
+        "File:Brown hare in close-up (Unsplash).jpg",
+        "File:Scrub Hare (Lepus saxatilis) close-up (30544290256) (2).jpg",
+        "File:Hare in close up.jpg",
+        "File:Snowshoe Hare track up close (82c86f47-1dd8-b71c-0792-c5054de409e5).jpg",
+        "File:Close-up of reverted seal matrix image with fox and hare (FindID 434051).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Hare",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Lepus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 5,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "arabian horse",
+    "scientific_name_checked": "Equus ferus caballus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Arabian horse",
+      "totalhits": 202962,
+      "first5_titles": [
+        "File:Arabian Horse Center (Kuwait).png",
+        "File:Black arabian horse head.jpg",
+        "File:Black Arabian horse eye.jpg",
+        "File:Priscilla Paetsch jumping with her Arabian Stallion, Zigaro.jpg",
+        "File:WM Nafis - Arabian horse.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Arabian horse close-up",
+      "totalhits": 15561,
+      "first5_titles": [
+        "File:Rabicano detail on a bay Arabian horse.jpg",
+        "File:The pure Arabians and Americo-Arabs (Huntington horses); a catalogue containing history, opinions and suggestions relative to the Arabian horses and horse breeding (1908) (14762985081).jpg",
+        "File:The pure Arabians and Americo-Arabs (Huntington horses); a catalogue containing history, opinions and suggestions relative to the Arabian horses and horse breeding (IA purearabiansamer00lawr).pdf",
+        "File:Stevenson New Arabian Nights (Scribner, 1895).djvu",
+        "File:The Arabian Nights (1909).djvu"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Arabian horse",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Equus ferus caballus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 5,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "goat",
+    "scientific_name_checked": "Capra aegagrus hircus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Goat",
+      "totalhits": 116831,
+      "first5_titles": [
+        "File:Capra aegagrus hircus in isla Margarita.jpg",
+        "File:Baby Goat in Margarita Island, Venezuela.jpg",
+        "File:Domestic goat kid in capeweed.jpg",
+        "File:Gorge du Verdon Goat 0254.jpg",
+        "File:Wild goat lying on a tree stump under colorful clouds at sunrise in Don Kek Si Phan Don Laos.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Goat close-up",
+      "totalhits": 41610,
+      "first5_titles": [
+        "File:Goat close up 03.svg",
+        "File:Lion and Small Goat by Charles Samuël - Close-up.jpg",
+        "File:Goat close-up portrait.jpg",
+        "File:Goat ear tumor.jpg",
+        "File:Swiss goats with bells close-up.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Goat",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Capra aegagrus hircus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 7,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "desert",
+    "animal": "sheep",
+    "scientific_name_checked": "Ovis aries",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Sheep",
+      "totalhits": 293012,
+      "first5_titles": [
+        "File:Flock of sheep.jpg",
+        "File:Sheep skeleton at MAV-USP.jpg",
+        "File:20101020 Sheep shepherd at Vistonida lake Glikoneri Rhodope Prefecture Thrace Greece.jpg",
+        "File:Swaledale Sheep, Lake District, England - June 2009.jpg",
+        "File:Stubai - Tiroler Bergschaf -BT- 01.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Sheep close-up",
+      "totalhits": 106381,
+      "first5_titles": [
+        "File:Sheep in Schlosspark Charlottenburg close up 1.jpg",
+        "File:Sheep in Schlosspark Charlottenburg close up 2.jpg",
+        "File:Close-up of sheep - geograph.org.uk - 3600592.jpg",
+        "File:Gulf Coast native sheep close-up.jpg",
+        "File:Sheep in Schlosspark Charlottenburg two close up 1.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Sheep",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Ovis aries",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  }
+]

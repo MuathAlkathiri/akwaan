@@ -1,0 +1,259 @@
+{
+ "asOf": "2026-12-12",
+ "columns": [
+  "class",
+  "diet",
+  "habitat",
+  "weightKg",
+  "legs"
+ ],
+ "weightUnit": "kg (numbers under 0.1 appear in kg, e.g. 0.0018)",
+ "heldBack": [],
+ "namesToReview": [
+  "الصقر (شاهين/حر/صقر)",
+  "النسر (نسر/عقاب)",
+  "البومة (بوم/بومة)",
+  "الحمامة (حمام/حمامة)",
+  "الفلامنجو (فلامنغو/النحام)",
+  "الغراب (غراب/غداف)",
+  "الببغاء (ببغاء/ببغا/درّة)",
+  "الديك (ديك/ديج)",
+  "البطة (بط/بطة)"
+ ],
+ "existingIdsReused": [
+  "golden-eagle",
+  "indian-peafowl",
+  "ostrich",
+  "emperor-penguin",
+  "scarlet-macaw"
+ ],
+ "sourcesPerEntry": {
+  "peregrine-falcon": "weight 0.9: ADW \"Average mass 907 g\"; BTO \"Weight 889.3g\". diet carnivore: ADW (birds 77-99% of prey). habitat mountains: ADW biomes list tundra...mountains (fits none cleanly); Wikipedia: cliffs for nesting.",
+  "golden-eagle": "REUSED existing id golden-eagle (nameAr was «النسر الذهبي», now the short owner name; old name kept as alias). weight 4.6 (existing value); BTO golden eagle \"Weight 4.5kg\" agrees (2%). Arabic: see flags (نسر vs عقاب).",
+  "barn-owl": "weight 0.34: BTO \"Weight 337.3g\". DISAGREES with ADW \"Range mass 430 to 620 g\" (midpoint 525) and National Geographic \"Weight : About a pound\"; range reflects subspecies/region. diet carnivore: ADW + NatGeo. habitat savanna: ADW biomes desert/savanna/forest/scrub forest/wetland (fits none cleanly), open country hunter.",
+  "indian-peafowl": "REUSED existing entry unchanged. ADW \"Average mass 4 kg\"; ADW diet omnivorous.",
+  "ostrich": "REUSED existing entry unchanged. weight 110 = midpoint of ADW \"Range mass 90 to 130 kg\" (computed). DIET FLAG: ADW says herbivore; National Geographic (\"Diet : Omnivore\") and Smithsonian National Zoo (\"Ostriches are omnivores, although most of their diet is plant-based\") say omnivore.",
+  "emperor-penguin": "REUSED existing id emperor-penguin (nameAr was «البطريق الإمبراطور», now short owner name, old name kept as alias). weight 35 = midpoint of ADW \"25 to 45 kg\" (computed; Wikipedia 22-45). Species fixed: emperor (the penguin most Saudis picture, black/white with yellow neck).",
+  "scarlet-macaw": "REUSED existing id scarlet-macaw (nameAr was «الماكاو القرمزي», now «الببغاء»; old name and «الماكاو» kept as aliases). weight 1.2: ADW \"Average mass 1200 g\" (Wikipedia \"about 1 kilogram\"). diet herbivore: ADW (fruit, nuts, seeds).",
+  "rock-dove": "weight 0.36: ADW \"Average mass 358.7 g\" (Wikipedia 238-380 g). diet herbivore: ADW \"They eat mainly seeds\", Wikipedia \"naturally granivorous\". habitat mountains: ADW \"Wild rock doves nest in crevices along rocky seaside cliffs\"; Wikipedia \"Cliffs and rock ledges are used for roosting and breeding in the wild\" (fits none cleanly; the pigeon a Saudi pictures is urban).",
+  "eurasian-hoopoe": "weight 0.067: BTO \"Weight 67.3g\"; Wikipedia \"weighs 46-89 g\" (midpoint 67.5). diet carnivore: RSPB \"Mainly eats large insects and their larvae. Also eats spiders ... lizards\". habitat savanna: Wikipedia \"heathland, wooded steppes, savannas and grasslands, as well as forest glades\".",
+  "greater-flamingo": "weight 3.1 = midpoint of SDZWA \"greater flamingo, 4.6 to 9 pounds (2.1 to 4.1 kilograms)\" (computed). DISAGREE: ADW 1.9-3 kg (midpoint 2.45), National Geographic \"8.75 pounds\" (3.97 kg), Audubon 2.2-4 kg. diet omnivore: National Geographic \"Diet : Omnivore\"; ADW says carnivore (molluscivore). habitat sea: ADW \"saltwater or marine\", Audubon \"Coasts and Shorelines, Saltwater Wetlands\". Aliases are spelling variants only; «النحام» is a different Arabic name and is NOT added (flag).",
+  "chicken": "weight 2.58: ADW \"Average mass 2580.2 g\" for the red junglefowl (Gallus gallus), the wild ancestor; domestic roosters vary by breed (Wikipedia: \"vary widely between breeds\"). diet omnivore: Wikipedia \"Chickens are omnivores\". habitat forest: ADW \"Terrestrial Biomes forest\" (red junglefowl); a domestic rooster lives on farms, the vocabulary has no farm value (flag).",
+  "mallard": "weight 1.08: ADW \"Average mass 1082 g\" (BTO 1210 g; Wikipedia 0.7-1.6 kg). diet omnivore: Wikipedia, National Geographic, Audubon. habitat freshwater: ADW aquatic biomes lakes and ponds, rivers and streams, coastal (also coastal).",
+  "common-raven": "weight 1.2: BTO \"Weight 1.2kg\" (Wikipedia 1.47 kg average; ADW 689-1625 g). diet omnivore: Audubon \"Omnivorous\", Wikipedia \"omnivorous diet\" (ADW says carnivore/scavenger). habitat mountains is a weak fit: ADW \"open landscapes, such as treeless tundra, seacoasts, open riverbanks, rocky cliffs\"; the raven lives in almost every habitat (flag). Species fixed: common raven (best sourced); the Arabian raven is the brown-necked raven (flag).",
+  "white-stork": "weight 3.3: BTO \"Weight 3.3kg\"; Wikipedia \"2.3-4.5 kg\"; Hellabrunn zoo \"2 - 4 kg\"; Animal Corner 2.5-4.4. OUTLIER: ADW says \"Average mass 8000 g\" (range 5-10 kg), ignored because four pages agree on ~3. diet carnivore: Wikipedia \"A carnivore, the white stork eats a wide range of animal prey\". habitat savanna: ADW biomes \"savanna or grassland\", wetlands."
+ },
+ "checks": {
+  "identicalOnAllFiveColumns": [
+   {
+    "a": "white-stork",
+    "b": "secretarybird (existing birds entry)",
+    "values": "bird, carnivore, savanna, 3.3, 2",
+    "note": "Stork weight 3.3 (BTO) equals the existing secretarybird 3.3. One of them must change; not decided here."
+   }
+  ],
+  "weightOnlySeparated(new vs any)": [
+   "golden-eagle 4.6 vs peregrine-falcon 0.9 vs existing andean-condor 11 (carnivore, mountains)",
+   "barn-owl 0.34 vs eurasian-hoopoe 0.067 vs white-stork 3.3 vs existing secretarybird 3.3 (carnivore, savanna)",
+   "indian-peafowl 4 vs chicken 2.58 (omnivore, forest)",
+   "scarlet-macaw 1.2 vs existing african-grey-parrot 0.41 vs existing southern-cassowary 44 (herbivore, forest)",
+   "emperor-penguin 35 vs existing snowy-owl 1.5 vs existing adelie-penguin 4.3 (carnivore, polar)"
+  ],
+  "otherScopes": "No entry of another Scope (wild, jungle, marine, desert, venomous) has class bird, so no new entry can equal one of them on all five columns."
+ },
+ "animals": [
+  {
+   "id": "peregrine-falcon",
+   "nameAr": "الصقر",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "mountains",
+    "weightKg": 0.9,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "golden-eagle",
+   "nameAr": "النسر",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "mountains",
+    "weightKg": 4.6,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "النسر الذهبي"
+   ]
+  },
+  {
+   "id": "barn-owl",
+   "nameAr": "البومة",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 0.34,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "indian-peafowl",
+   "nameAr": "الطاووس",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 4,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "ostrich",
+   "nameAr": "النعامة",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 110,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "emperor-penguin",
+   "nameAr": "البطريق",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "polar",
+    "weightKg": 35,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "البطريق الإمبراطور",
+    "بطريق الإمبراطور"
+   ]
+  },
+  {
+   "id": "scarlet-macaw",
+   "nameAr": "الببغاء",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 1.2,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الماكاو",
+    "الماكاو القرمزي"
+   ]
+  },
+  {
+   "id": "rock-dove",
+   "nameAr": "الحمامة",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "herbivore",
+    "habitat": "mountains",
+    "weightKg": 0.36,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "eurasian-hoopoe",
+   "nameAr": "الهدهد",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 0.067,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "greater-flamingo",
+   "nameAr": "الفلامنجو",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "sea",
+    "weightKg": 3.1,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "فلامينغو",
+    "فلامنغو"
+   ]
+  },
+  {
+   "id": "chicken",
+   "nameAr": "الديك",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 2.58,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "mallard",
+   "nameAr": "البطة",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "freshwater",
+    "weightKg": 1.08,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "common-raven",
+   "nameAr": "الغراب",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "mountains",
+    "weightKg": 1.2,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "white-stork",
+   "nameAr": "اللقلق",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 3.3,
+    "legs": 2
+   },
+   "aliasesAr": []
+  }
+ ]
+}

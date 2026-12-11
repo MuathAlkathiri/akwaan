@@ -1,0 +1,208 @@
+{
+ "asOf": "2026-12-12",
+ "columns": [
+  "class",
+  "diet",
+  "habitat",
+  "weightKg",
+  "legs"
+ ],
+ "weightUnit": "kg",
+ "animals": [
+  {
+   "id": "dromedary-camel",
+   "nameAr": "الجمل",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 495,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الإبل",
+    "البعير",
+    "الجمل العربي"
+   ]
+  },
+  {
+   "id": "arabian-oryx",
+   "nameAr": "المها العربي",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 155,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "desert-hedgehog",
+   "nameAr": "القنفذ الصحراوي",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 0.55,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "القنفذ"
+   ]
+  },
+  {
+   "id": "desert-jerboa",
+   "nameAr": "الجربوع",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 0.055,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "اليربوع"
+   ]
+  },
+  {
+   "id": "nubian-ibex",
+   "nameAr": "الوعل",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 47.5,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "domestic-horse",
+   "nameAr": "الحصان",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 500,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "domestic-goat",
+   "nameAr": "الماعز",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 45,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "domestic-sheep",
+   "nameAr": "الخروف",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 110,
+    "legs": 4
+   },
+   "aliasesAr": []
+  }
+ ],
+ "heldBack": [
+  {
+   "id": "egyptian-spiny-tailed-lizard",
+   "nameAr": "الضب",
+   "scopeId": "desert",
+   "values": {
+    "class": "reptile",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": null,
+    "legs": 4
+   },
+   "weightStatus": "unverified",
+   "why": "No weight stated by a reliable species page. WebMD (Egyptian uromastyx page): 'weigh up to about 3 1/2 pounds' (about 1.6 kg) but the same page gives length '3 to 4 feet', above every other source (Wikipedia and Reptile Database: total length up to 76 cm), and another WebMD page was reported as giving 99 to 254 pounds. Reptiles Magazine: 'weigh several pounds'. Unblocks with one reliable weight, e.g. a Saudi field study (Reptile Database lists a weight study of U. a. microlepis in Saudi Arabia, not read).",
+   "dietBasis": "Virginia Zoo and Reptiles Magazine say mostly plants, insects when available (owner may read it as omnivore)."
+  },
+  {
+   "id": "arabian-fat-tailed-scorpion",
+   "nameAr": "العقرب",
+   "scopeId": "desert",
+   "values": {
+    "class": "arachnid",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": null,
+    "legs": 8
+   },
+   "weightStatus": "unverified",
+   "why": "Species choice and weight both open. Androctonus crassicauda (Arabian fat-tailed scorpion): one page only (dimensions.com): 0.5-5 g; no second page. The deathstalker (Leiurus quinquestriatus, العقرب الأصفر) has ADW mass 1 to 2.5 g but is already in the file as venomous/deathstalker-scorpion with exactly desert, 0.0018, 8, so it cannot be a second entry. Unblocks with a species decision plus one sourced weight."
+  },
+  {
+   "id": "horned-viper",
+   "nameAr": "الأفعى",
+   "scopeId": "desert",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": null,
+    "legs": 0
+   },
+   "weightStatus": "unverified",
+   "why": "No reliable page states a weight for Cerastes cerastes or Cerastes gasperettii (ADW: length 30 to 85 cm). Unblocks with one sourced weight. Name issue: أفعى/ثعبان/حية."
+  },
+  {
+   "id": "cape-hare",
+   "nameAr": "الأرنب",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": null,
+    "legs": 4
+   },
+   "weightStatus": "disputed",
+   "why": "ADW Cape hare 'Range mass 4 to 5 kg'; a species account via search summary (page not read) 1.7-2.5 kg; a Qatar page 0.8-1.2 kg. Wikipedia Cape hare has no weight. Name issue: الأرنب is the domestic rabbit to most players."
+  }
+ ],
+ "reusedFromGameList": [
+  "dromedary-camel",
+  "arabian-oryx",
+  "desert-hedgehog",
+  "desert-jerboa"
+ ],
+ "sourcesPerEntry": {
+  "dromedary-camel": "reused as is (weight 495 = midpoint of ADW range 300 to 690 kg). Other pages: Wikipedia males 400-690, females 300-540; SDZWA 400-600 kg.",
+  "arabian-oryx": "reused as is (155 = midpoint of ADW 100 to 210 kg; Wikipedia 100 to 209 kg).",
+  "desert-hedgehog": "reused as is (0.55 = midpoint of ADW Paraechinus aethiopicus 400 to 700 g). Wikipedia Desert hedgehog says 280 to 510 g: the sources do not agree; the file's value was not changed. This is the desert hedgehog; the file also has long-eared-hedgehog (0.34 kg), so «القنفذ» has two candidates.",
+  "desert-jerboa": "reused as is (0.055 = ADW Jaculus jaculus 'Average mass 55 g').",
+  "nubian-ibex": "Capra nubiana. Weight 47.5 = midpoint of ADW 'Range mass 25 to 70 kg' (adw-Capra_nubiana read 2026-12-11). Wikipedia: males average 52-74.7, females 25.3-32.7 kg. Habitat: ADW lists biomes 'desert or dune' and 'mountains'; set desert, owner may prefer mountains. Diet herbivore: ADW 'herbs, shrubs, tree foliage'. Legs 4.",
+  "domestic-horse": "Equus caballus (Arabian horse for the picture). Weight 500 = Wikipedia Horse 'a horse, weighing on average 500 kilograms'; ADW range 227 to 900 kg; Wikipedia light riding horses 380-550. Habitat: horse is not a desert animal (ADW biomes: tundra, savanna, forest); desert is the Scope's word, not the animal's.",
+  "domestic-goat": "Capra hircus. Weight 45 = ADW 'Average mass 45 kg' (range 9 to 113); Wikipedia breed ranges 20-27 kg (small does) to over 140 (large bucks). Habitat desert: ADW lists desert among many biomes.",
+  "domestic-sheep": "Ovis aries. Weight 110 = midpoint of ADW 'Range mass 20 to 200 kg' (breed-dependent; Wikipedia ewes 20-113 kg). Weak value: the range is very wide. Habitat desert: ADW lists desert among many biomes."
+ },
+ "aliasesToFlagForOwner": {
+  "dromedary-camel": "الإبل، البعير، الجمل العربي are already in the file; owner accepted only ذيب and الحصني so far. «البعير» is a dialect name; «الإبل» is a plural/collective.",
+  "desert-jerboa": "اليربوع (already in the file, standard Arabic spelling of the same animal).",
+  "arabian-oryx": "No alias in the file. Saudi dialect name «الوضيحي» is used for the Arabian oryx (owner's/researcher's knowledge, not read from a source this round).",
+  "domestic-horse": "الفرس، الجواد: not added.",
+  "domestic-goat": "عنز، تيس، الجدي: not added.",
+  "domestic-sheep": "نعجة، غنم، كبش، حولي: not added."
+ }
+}

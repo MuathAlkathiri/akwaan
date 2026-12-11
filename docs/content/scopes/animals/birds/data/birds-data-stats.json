@@ -1,0 +1,720 @@
+{
+ "asOf": "2026-12-12",
+ "what": "Number facts for «مين أقرب» (animals/birds). Every reading is the page's own wording, extracted by script from the downloaded page text (a missing quote stops the script). Rule: usable only when a source states the figure and no reputable source differs by more than ~10%. Ranges alone and computed midpoints are not usable. Weights are not used.",
+ "sourcesNotReached": [
+  "allaboutbirds.org (Cornell) 403",
+  "britannica.com 403",
+  "nationalzoo.si.edu pages other than ostrich (404)",
+  "hub.jhu.edu 403",
+  "smithsonianmag.com 403",
+  "amnh.org 403",
+  "extension.missouri.edu 403",
+  "penguins.neaq.org (did not resolve)",
+  "ocean.si.edu 403",
+  "audubon.org barn-owl page 403",
+  "Wikipedia API rate-limited (429) on several pages; retried until read. No workaround attempted for refusals."
+ ],
+ "animals": [
+  {
+   "id": "ostrich",
+   "nameAr": "النعامة",
+   "species": "Struthio camelus (common ostrich)",
+   "needs": {
+    "top_speed": {
+     "status": "verified",
+     "value": 70,
+     "unit": "km/h",
+     "spreadPct": 8.7,
+     "readings": [
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/ostrich",
+       "wording": "​ Ostriches can sprint in short bursts up to 43 miles per hour (70 kilometers per hour), and they can maintain a steady speed of 31 miles per hour (50 kilometers per hour).",
+       "value": 70
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/ostrich",
+       "wording": "Retrieved December 11, 2026, from https://nationalzoo.si.edu/animals/ostrich Fun Facts The fastest bird on land, ostriches can sprint up to 43 miles (70 kilometers) per hour.",
+       "value": 70
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+       "wording": "It is distinctive in its appearance, with a long neck and legs, and can run for a long time at a speed of 55 km/h (34 mph) with short bursts up to about 70 km/h (43 mph), the fastest land speed of any bipedal animal.",
+       "value": 70
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Struthio_camelus/",
+       "wording": "They can achieve speeds of up to 40 miles per hour, and if cornered they can deliver a powerful blow with their legs.",
+       "value": 64.4,
+       "note": "40 mph = 64.4 km/h; 8.7% below 70"
+      }
+     ],
+     "note": "Three pages state 70; ADW (40 mph) is within 10%. Ask \"كم كلم/ساعة\"; the ostrich is the fastest land bird."
+    },
+    "egg_weight": {
+     "status": "verified",
+     "value": 1.5,
+     "unit": "kg",
+     "spreadPct": 10.3,
+     "readings": [
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/ostrich",
+       "wording": "Ostrich eggs are famous for their size, averaging 6 inches (15 centimeters) in length, 5 inches (13 centimeters) across, and weighing about 3 pounds (1,500 grams).",
+       "value": 1.5
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/ostrich",
+       "wording": "An average ostrich egg weighs around 3 pounds (about the weight of two dozen chicken eggs!) Ostriches have excellent eyesight.",
+       "value": 1.36,
+       "note": "3 lb = 1.36 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+       "wording": "Ostrich eggs are the largest of all eggs, though they are actually the smallest eggs relative to the size of the adult bird – on average they are 15 cm (5.9 in) long, 13 cm (5.1 in) wide, and weigh 1.4 kg (3.1 lb), over 20 times the weight of a chicken's egg and only 1 to 4% the size of the female.",
+       "value": 1.4
+      }
+     ],
+     "note": "Two pages say \"about 3 pounds\"; SDZWA also states 1,500 g; Wikipedia 1.4 kg (7% apart). Safest to ask in pounds (\"3 رطل\") or accept 1.4-1.5 kg."
+    },
+    "eye_diameter": {
+     "status": "verified",
+     "value": 5,
+     "unit": "cm",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/ostrich",
+       "wording": "They have big eyes—about 2 inches (5 centimeters) wide, which is the largest of any bird—and fine eyelashes that help protect their eyes from dust and sand.",
+       "value": 5
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+       "wording": "The long neck and legs keep their head up to 2.8 m (9 ft 2 in) above the ground, and their eyes are the largest of any land vertebrate, 50 mm (2.0 in) in diameter, helping them to see predators at a great distance.",
+       "value": 5
+      }
+     ],
+     "note": "Two pages. Small number: weak \"estimate\" question."
+    },
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/ostrich",
+       "wording": "After about 45 days of incubation, the chicks hatch from the eggs.",
+       "value": 45
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/ostrich",
+       "wording": "YOUNG Number of eggs laid: 7 to 10 per female Size of egg: 6 x 5 inches (15 x 13 centimeters) average; weighing about 3 pounds (1,500 grams) Incubation period: 42 to 46 days Number of young at hatch: Up to 60 from different females in a common nest Age of maturity: 3 to 4 years SIZE Height: Female, 5.7 to 6.2 feet (1.7 to 1.9 meters); male, 6.9 to 9 feet (21.",
+       "value": "42-46"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+       "wording": "The incubation period is 35 to 45 days, which is rather short compared to other ratites.",
+       "value": "35-45"
+      }
+     ],
+     "note": "One page states a single figure (45); the other two give ranges (42-46, 35-45). Wikipedia low end is 22% below 45. Not handed on."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/birds/facts/ostrich",
+       "wording": "Common Name : Ostrich Scientific Name : Struthio camelus Type : Birds Diet : Omnivore Group Name : Herd Average Life Span In The Wild : 30 to 40 years Size : 7 to 9 feet Weight : 220 to 350 pounds Size relative to a 6-ft man : IUCN Red List Status : ?",
+       "value": "30-40"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/ostrich",
+       "wording": "Lifespan In the wild, ostriches live up to 30-40 years.",
+       "value": "30-40"
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Struthio_camelus/",
+       "wording": "Ostriches do well in captivity and may live up to 50 years both in and out of the wild.",
+       "value": "50"
+      }
+     ],
+     "note": "Two pages give the same range; no page gives one figure; ADW says up to 50. Not usable."
+    }
+   }
+  },
+  {
+   "id": "barn-owl",
+   "nameAr": "البومة",
+   "species": "Tyto alba (barn owl); head and neck figures are for owls in general",
+   "needs": {
+    "incubation_days": {
+     "status": "verified",
+     "value": 30,
+     "unit": "days",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/birds/facts/barn-owl",
+       "wording": "The female lays her eggs two to three days apart so the chicks won’t hatch all at once, incubating them for about 30 days.",
+       "value": 30
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Western_barn_owl",
+       "wording": "The incubation period is about thirty days, hatching takes place over a prolonged period and the youngest chick may be several weeks younger than its oldest sibling.",
+       "value": 30
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+       "wording": "The female incubates the eggs for 29 to 34 days.",
+       "value": "29-34",
+       "note": "contains 30"
+      }
+     ],
+     "note": "Two pages say \"about 30\"; ADW range contains it."
+    },
+    "head_rotation": {
+     "status": "verified",
+     "value": 270,
+     "unit": "degrees",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/owl",
+       "wording": "And even though it seems that owls can twist their head completely around, most owls turn their head no more than 270 degrees in either direction.",
+       "value": 270
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Owl",
+       "wording": "Owls can rotate their heads and necks as much as 270°.",
+       "value": 270
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/article/how-owls-twist-heads-almost-360-degrees",
+       "wording": "WEIRD & WILD How Owls Twist Their Heads Almost 360 Degrees In an Exorcist-style display of flexibility, owls can rotate their necks a maximum of 270 degrees without breaking blood vessels or tearing tendons.",
+       "value": 270
+      },
+      {
+       "src": "ScienceDaily (Johns Hopkins release)",
+       "url": "https://www.sciencedaily.com/releases/2013/01/130131144102.htm",
+       "wording": "off blood supply to brain Date: January 31, 2013 Source: Johns Hopkins Medicine Summary: Medical illustrators and neurological imaging experts have figured out how night-hunting owls can almost fully rotate their heads -- by as much as 270 degrees in either direction -- without damaging the delicate blood vessels in their necks and heads, and without cutting off blood supply to their brains.",
+       "value": 270
+      }
+     ],
+     "note": "Four pages, same figure. Wording nuance: SDZWA/ScienceDaily \"in either direction\"; Wikipedia \"as much as 270\". Ask \"كم درجة يلف راسه (من الأمام لأقصى لفة)\" and accept 270."
+    },
+    "neck_vertebrae": {
+     "status": "verified",
+     "value": 14,
+     "unit": "count",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Owl",
+       "wording": "Owls have 14 neck vertebrae—humans have only seven—and their vertebral circulatory systems are adapted to allow them to rotate their heads without cutting off blood to the brain.",
+       "value": 14
+      },
+      {
+       "src": "ScienceDaily (Johns Hopkins release)",
+       "url": "https://www.sciencedaily.com/releases/2013/01/130131144102.htm",
+       "wording": "Twelve of the 14 cervical vertebrae in the owl's neck were found to have this adaptation.",
+       "value": 14
+      }
+     ],
+     "note": "Two pages. Small integer."
+    }
+   }
+  },
+  {
+   "id": "golden-eagle",
+   "nameAr": "النسر (العقاب الذهبي)",
+   "species": "Aquila chrysaetos (golden eagle)",
+   "needs": {
+    "incubation_days": {
+     "status": "verified",
+     "value": 42,
+     "unit": "days",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Aquila_chrysaetos/",
+       "wording": "Incubation lasts for 35 to 45 days (average 42 days).",
+       "value": 42
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Golden_eagle",
+       "wording": "Females lay up to four eggs, and then incubate them for six weeks.",
+       "value": 42,
+       "note": "six weeks = 42 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/golden-eagle",
+       "wording": "LIFE SPAN Up to 38 years in the wilderness; up to 50 years in expert care YOUNG Number of eggs laid: 1 to 3; usually 2 (in expert care; unknown in the wilderness) Incubation period: 41 to 45 days Age of maturity: 4 to 5 years SIZE Height: 2.5 to 3 feet (75 to 90 centimeters) Weight: Females, 7.9 to 14.5 pounds (3.6 to 6.6 kilograms); males, 6.2 to 9.9 pounds (2.8 to 4.5 kilograms) Wingspan: 6.2 to 7.4 feet (1.9 to 2.3 met",
+       "value": "41-45",
+       "note": "contains 42"
+      },
+      {
+       "src": "Audubon",
+       "url": "https://www.audubon.org/field-guide/bird/golden-eagle",
+       "wording": "Incubation is by both parents (female does more), 41-45 days.",
+       "value": "41-45",
+       "note": "contains 42"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/birds/facts/golden-eagle",
+       "wording": "Females lay from one to four eggs, and both parents incubate them for 40 to 45 days.",
+       "value": "40-45",
+       "note": "contains 42"
+      }
+     ],
+     "note": "ADW states 42 outright; Wikipedia says six weeks; the three ranges contain 42. Half-month rule not needed (days)."
+    },
+    "dive_speed": {
+     "status": "disputed",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": 66.8,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Aquila_chrysaetos/",
+       "wording": "They can fly up to 80 mph, though the average speed is 28-32 mph, and may reach speeds up to 200 mph in a dive.",
+       "value": 322
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Golden_eagle",
+       "wording": "When diving after prey, a golden eagle can reach 240 to 320 kilometres per hour (150 to 200 mph).",
+       "value": "240-320"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/golden-eagle",
+       "wording": "3 feet (75 to 90 centimeters) Weight: Females, 7.9 to 14.5 pounds (3.6 to 6.6 kilograms); males, 6.2 to 9.9 pounds (2.8 to 4.5 kilograms) Wingspan: 6.2 to 7.4 feet (1.9 to 2.3 meters) FUN FACTS Golden eagles can reach speeds of up to 120 miles (193 kilometers) per hour during a dive, in play or after prey.",
+       "value": 193
+      }
+     ],
+     "note": "Dive 322 (ADW) vs 193 (SDZWA): 67% apart. Withheld."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 26.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Aquila_chrysaetos/",
+       "wording": "In the wild, golden eagles have been known to live up to 32 years.",
+       "value": 32
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/golden-eagle",
+       "wording": "LIFE SPAN Up to 38 years in the wilderness; up to 50 years in expert care YOUNG Number of eggs laid: 1 to 3; usually 2 (in expert care; unknown in the wilderness) Incubation period: 41 to 45 days Age of maturity: 4 to 5 years SIZE Height: 2.5 to 3 feet (75 to 90 centimete",
+       "value": 38
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/birds/facts/golden-eagle",
+       "wording": "in Lincoln, Nebraska A golden eagle photographed in Lincoln, Nebraska Photograph by Joel Sartore, National Geographic Photo Ark Common Name : Golden Eagle Scientific Name : Aquila chrysaetos Type : Birds Diet : Carnivore Average Life Span In The Wild : 30 years Size : 33 to 38 inches; wingspan: 6 to 7.5 feet Weight : 6 to 15 pounds Size relative to a 6-ft man : IUCN Red List Status : ?",
+       "value": 30
+      }
+     ],
+     "note": "Maxima vs average mixed (32, 38, 30). Not usable."
+    }
+   }
+  },
+  {
+   "id": "emperor-penguin",
+   "nameAr": "البطريق",
+   "species": "Aptenodytes forsteri (emperor penguin)",
+   "needs": {
+    "dive_time": {
+     "status": "unverified",
+     "value": null,
+     "unit": "minutes",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/birds/facts/emperor-penguin",
+       "wording": "At sea, emperor penguins can dive to 1,850 feet—deeper than any other bird—and stay under for more than 20 minutes.",
+       "value": ">20"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+       "wording": "While hunting, the species can remain submerged around 20 minutes, diving to a depth of 535 m (1,755 ft).",
+       "value": 20
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+       "wording": "They can stay under for over 15 minutes and may travel up to 1000 km in one dive.",
+       "value": ">15"
+      }
+     ],
+     "note": "Two pages say ~20 (\"more than 20\", \"around 20\"); ADW says \"over 15\" (compatible, not the same figure). Judgement left to the coordinator: if \"about 20\" is accepted this is verified."
+    },
+    "dive_depth": {
+     "status": "disputed",
+     "value": null,
+     "unit": "m",
+     "spreadPct": 12.8,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+       "wording": "They can dive to depths of up to 500 m.",
+       "value": 500
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+       "wording": "While hunting, the species can remain submerged around 20 minutes, diving to a depth of 535 m (1,755 ft).",
+       "value": 535
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/birds/facts/emperor-penguin",
+       "wording": "At sea, emperor penguins can dive to 1,850 feet—deeper than any other bird—and stay under for more than 20 minutes.",
+       "value": 564,
+       "note": "1,850 ft = 564 m"
+      }
+     ],
+     "note": "500 / 535 / 564 m: 12.8% spread, above the ~10% limit. Withheld."
+    },
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+       "wording": "Breeding season April-December, Antarctic winter Average eggs per season 1 Average time to hatching 65 days Average fledging age 5 months Average time to independence 5 months Range age at sexual or reproductive maturity (female) 4 to 6 years Range age at sexual or reproductive maturity (male) 4 to 6 years Emperor penguins rely on thei",
+       "value": 65
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+       "wording": "The female lays a single egg, which is incubated for just over two months by the male while the female returns to the sea to feed; parents subsequently take turns foraging at sea and caring for their chick in the colony.",
+       "value": "just over 2 months"
+      }
+     ],
+     "note": "One page states a figure (65); Wikipedia says \"just over two months\". Not handed on."
+    }
+   }
+  },
+  {
+   "id": "peregrine-falcon",
+   "nameAr": "الصقر (الشاهين)",
+   "species": "Falco peregrinus (peregrine falcon)",
+   "needs": {
+    "dive_speed": {
+     "status": "disputed",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": 111.4,
+     "readings": [
+      {
+       "src": "Wikipedia (en) - claimed record",
+       "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+       "wording": "According to a National Geographic TV program, in 2005 Ken Franklin recorded a falcon stooping at a top speed of 389 km/h (242 mph).",
+       "value": 389
+      },
+      {
+       "src": "Wikipedia (en) - radar",
+       "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+       "wording": "Other sources state that radar tracks have never confirmed these kinds of speeds, with the highest reliably measured being 184 km/h (114 mph).",
+       "value": 184
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+       "wording": "In a stoop (dive), peregrine falcons have been clocked at speeds of over 180 miles per hour and are believed to be able to reach up to 200 mph.",
+       "value": 290,
+       "note": "180 mph = 290 km/h, \"over\""
+      },
+      {
+       "src": "Audubon",
+       "url": "https://www.audubon.org/field-guide/bird/peregrine-falcon",
+       "wording": "Falcon Falco peregrinus At a Glance Range & Identification Behavior Conservation Explore More Back to Top At a Glance One of the world's fastest birds; in power-diving from great heights to strike prey, the Peregrine Falcon may possibly reach 200 mph.",
+       "value": 322,
+       "note": "200 mph = 322 km/h, \"may possibly\""
+      }
+     ],
+     "note": "184 / 290 / 322 / 389 km/h: 111% spread, and the same Wikipedia page contradicts itself. Withheld."
+    },
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Audubon",
+       "url": "https://www.audubon.org/field-guide/bird/peregrine-falcon",
+       "wording": "Incubation is mostly by the female, 29-32 days.",
+       "value": "29-32"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+       "wording": "They are incubated for 29 to 33 days, mainly by the female, with the male also helping with the incubation of the eggs during the day, but only the female incubating them at night.",
+       "value": "29-33"
+      }
+     ],
+     "note": "Two overlapping ranges, no single figure. Not usable."
+    }
+   }
+  },
+  {
+   "id": "scarlet-macaw",
+   "nameAr": "الببغاء (الماكاو القرمزي)",
+   "species": "Ara macao (scarlet macaw)",
+   "needs": {
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ara_macao/",
+       "wording": "Range lifespan Status: wild 33 (high) years Typical lifespan Status: wild 40 to 50 years Average lifespan Status: captivity 64.0 years Max Planck Institute for Demographic Research Behavior Ara macao individuals gather in flocks to sleep at night, but maintain a monogamous pair bond for life.",
+       "value": "40-50"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Scarlet_macaw",
+       "wording": "The scarlet macaw can live up to 75 or even 90 years in captivity, although a more typical lifespan is 40 to 50 years.",
+       "value": "40-50"
+      }
+     ],
+     "note": "Two pages give the same range, none gives one figure. Not usable."
+    },
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ara_macao/",
+       "wording": "The clutch size is 2 to 4 white, rounded eggs with an incubation period of 24 to 25 days.",
+       "value": "24-25"
+      }
+     ],
+     "note": "One page."
+    }
+   }
+  },
+  {
+   "id": "chicken",
+   "nameAr": "الديك",
+   "species": "Gallus gallus domesticus (domestic chicken)",
+   "needs": {
+    "incubation_days": {
+     "status": "verified",
+     "value": 21,
+     "unit": "days",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Chicken",
+       "wording": "Fertile chicken eggs hatch at the end of the incubation period, about 21 days; the chick uses its egg tooth to break out of the shell.",
+       "value": 21
+      },
+      {
+       "src": "Mississippi State University Extension",
+       "url": "https://extension.msstate.edu/agriculture/livestock/poultry/incubation-duration-periods",
+       "wording": "In general, the incubation periods are 21 days for chickens, 23 days for bobwhite quail, 28 days for turkeys and most ducks, 17 days for Coturnix (pharaoh) quail and about 33 days for geese.",
+       "value": 21
+      }
+     ],
+     "note": "Hen, not rooster. Question could be \"كم يوم تحضن الدجاجة بيضها حتى تفقس؟\"."
+    }
+   }
+  },
+  {
+   "id": "mallard",
+   "nameAr": "البطة",
+   "species": "Anas platyrhynchos (mallard)",
+   "needs": {
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Mallard",
+       "wording": "Incubation takes 27 to 28 days and fledging takes 50 to 60 days.",
+       "value": "27-28"
+      },
+      {
+       "src": "Mississippi State University Extension",
+       "url": "https://extension.msstate.edu/agriculture/livestock/poultry/incubation-duration-periods",
+       "wording": "In general, the incubation periods are 21 days for chickens, 23 days for bobwhite quail, 28 days for turkeys and most ducks, 17 days for Coturnix (pharaoh) quail and about 33 days for geese.",
+       "value": 28,
+       "note": "\"most ducks\", not mallard specifically"
+      },
+      {
+       "src": "Audubon",
+       "url": "https://www.audubon.org/field-guide/bird/mallard",
+       "wording": "Incubation is by the female Mallard for 23-30 days.",
+       "value": "23-30"
+      }
+     ],
+     "note": "No page states \"28\" for the mallard itself; MSU says \"most ducks\". Not handed on."
+    }
+   }
+  },
+  {
+   "id": "indian-peafowl",
+   "nameAr": "الطاووس",
+   "species": "Pavo cristatus (Indian peafowl)",
+   "needs": {
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+       "wording": "The incubation period lasts up to 28 days.",
+       "value": 28
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+       "wording": "The eggs are incubated by the females for about 28 to 30 days.",
+       "value": "28-30"
+      }
+     ],
+     "note": "\"up to 28\" vs \"28 to 30\". Not usable."
+    }
+   }
+  },
+  {
+   "id": "greater-flamingo",
+   "nameAr": "الفلامنجو",
+   "species": "Phoenicopterus roseus (greater flamingo)",
+   "needs": {
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Phoenicopterus_roseus/",
+       "wording": "The incubation time of the egg is 27 to 31 days.",
+       "value": "27-31"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/flamingo",
+       "wording": "LIFE SPAN 20 to 30 years in the wild; up to 50 years in zoos YOUNG Number of eggs laid: Usually 1 Length of egg: 2 to 3.5 inches (78 to 90 millimeters) Weight of egg: 4 to t.9 ounces (115 to 140 grams) Incubation period: 27 to 31 days Weight at hatch: 2.5 to 3.2 ounces Age of maturity: 3 to 5 years SIZE Height: Tallest - greater flamingo, 3.9 to 4.7 feet (120 to 145 centimeters); shortest - lesser flamingo, 2.6 to 2.9 feet (80 to 90 centimeters); males of all",
+       "value": "27-31"
+      }
+     ],
+     "note": "Two pages, identical range, no single figure."
+    }
+   }
+  },
+  {
+   "id": "white-stork",
+   "nameAr": "اللقلق",
+   "species": "Ciconia ciconia (white stork)",
+   "needs": {
+    "wingspan": {
+     "status": "disputed",
+     "value": null,
+     "unit": "cm",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ciconia_ciconia/",
+       "wording": "Their wingspan is 155 to 165 cm.",
+       "value": "155-165"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/White_stork",
+       "wording": "The wingspan is 155–215 cm (61–85 in) and its weight is 2.3–4.5 kg (5.1–9.9 lb).",
+       "value": "155-215"
+      },
+      {
+       "src": "Animal Corner",
+       "url": "https://animalcorner.co.uk/animals/white-stork-birds",
+       "wording": "It has a wingspan of 195 – 215 centimetres (77 – 85 inches).",
+       "value": "195-215"
+      }
+     ],
+     "note": "Ranges conflict (165 top vs 215 top). Withheld."
+    }
+   }
+  },
+  {
+   "id": "eurasian-hoopoe",
+   "nameAr": "الهدهد",
+   "species": "Upupa epops (Eurasian hoopoe)",
+   "needs": {
+    "incubation_days": {
+     "status": "unverified",
+     "value": null,
+     "unit": "days",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Eurasian_hoopoe",
+       "wording": "The incubation period for the species is between 15 and 18 days, during which time the male feeds the female.",
+       "value": "15-18"
+      }
+     ],
+     "note": "One page."
+    }
+   }
+  }
+ ]
+}

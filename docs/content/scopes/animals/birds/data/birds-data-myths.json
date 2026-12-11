@@ -1,0 +1,485 @@
+{
+ "asOf": "2026-12-12",
+ "what": "myth-or-fact pool for animals/birds, version 1. Every item has two or more pages read raw on 2026-12-11/12; the wording is the page's own (extracted by script from the downloaded page text; a missing quote stops the script).",
+ "poolSize": 17,
+ "distinctAnimals": 11,
+ "items": [
+  {
+   "id": "mf-ostrich-sand",
+   "animal": "النعامة",
+   "species": "common ostrich",
+   "statementAr": "النعامة تدفن راسها في الرمل لما تحس بخطر.",
+   "truth": "false",
+   "mythCorrected": "Ostriches bury their heads in the sand",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "Contrary to the popular myth, ostriches do not bury their heads in the sand!",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200"
+    },
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "While tending to their nests, ostriches stick their heads low to the ground when turning over their eggs—this behavior may account for the popular myth that ostriches bury their heads in the sand when they sense danger.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200 (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/birds/facts/ostrich",
+     "wording": "Behavior and Diet Contrary to popular belief, ostriches do not bury their heads in the sand.",
+     "read": "2026-12-11/12",
+     "tier": "National Geographic animal page, raw page"
+    }
+   ],
+   "note": "Three independent pages name the myth themselves.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-owl-360",
+   "animal": "البومة",
+   "species": "owls (barn owl; figure is for owls in general)",
+   "statementAr": "البومة تقدر تلف راسها دورة كاملة 360 درجة.",
+   "truth": "false",
+   "mythCorrected": "Owls can turn their heads a full 360 degrees",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/owl",
+     "wording": "And even though it seems that owls can twist their head completely around, most owls turn their head no more than 270 degrees in either direction.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/article/how-owls-twist-heads-almost-360-degrees",
+     "wording": "WEIRD & WILD How Owls Twist Their Heads Almost 360 Degrees In an Exorcist-style display of flexibility, owls can rotate their necks a maximum of 270 degrees without breaking blood vessels or tearing tendons.",
+     "read": "2026-12-11/12",
+     "tier": "National Geographic article, raw page"
+    },
+    {
+     "url": "https://www.sciencedaily.com/releases/2013/01/130131144102.htm",
+     "wording": "off blood supply to brain Date: January 31, 2013 Source: Johns Hopkins Medicine Summary: Medical illustrators and neurological imaging experts have figured out how night-hunting owls can almost fully rotate their heads -- by as much as 270 degrees in either direction -- without damaging the delicate blood vessels in their necks and heads, and without cutting off blood supply to their brains.",
+     "read": "2026-12-11/12",
+     "tier": "Johns Hopkins press release (Science 2013), raw page"
+    }
+   ],
+   "note": "Pages say ~270 degrees in either direction; \"360\" is the myth.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-owl-eyes-fixed",
+   "animal": "البومة",
+   "species": "owls",
+   "statementAr": "عيون البومة ثابتة في مكانها وما تقدر تحرّكها.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/owl",
+     "wording": "With owls, the eyes are so big in comparison to the head that there is little room for eye muscles, meaning owls can’t move their eyes.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Owl",
+     "wording": "Owls have binocular vision, but they must rotate their entire heads to change the focus of their view because, like most birds, their eyes are fixed in their sockets.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-owl-neck-14",
+   "animal": "البومة",
+   "species": "owls",
+   "statementAr": "عدد فقرات رقبة البومة ضعف عدد فقرات رقبة الإنسان تقريبًا: 14 فقرة.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.sciencedaily.com/releases/2013/01/130131144102.htm",
+     "wording": "Twelve of the 14 cervical vertebrae in the owl's neck were found to have this adaptation.",
+     "read": "2026-12-11/12",
+     "tier": "Johns Hopkins press release (Science 2013), raw page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Owl",
+     "wording": "Owls have 14 neck vertebrae—humans have only seven—and their vertebral circulatory systems are adapted to allow them to rotate their heads without cutting off blood to the brain.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    }
+   ],
+   "note": "Wording says \"14 neck vertebrae—humans have only seven\" (Wikipedia). The human 7 is not in the ScienceDaily page; the statement keeps \"تقريبًا\" off the 14 itself.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-penguin-knees",
+   "animal": "البطريق",
+   "species": "penguins (emperor penguin picture)",
+   "statementAr": "للبطريق ركب، بس مخبّاة تحت الريش وجسمه.",
+   "truth": "true",
+   "mythCorrected": "Penguins have no knees",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://archive.imascientist.org.uk/antimonyj13-zone/question/do-penguins-have-knees/index.html",
+     "wording": "have the same bones in the legs as we do, a femur (the big one from your hip to your knee), a tibia and a fibula (the two from your knee to your ankle) and the leg is therefore jointed between the femur and the tibia/fibula, so yes, penguins do have knees, we just don’t see them under all the feathers.",
+     "read": "2026-12-11/12",
+     "tier": "I'm a Scientist (UK outreach), answer by a scientist; raw page"
+    },
+    {
+     "url": "https://www.animalwised.com/do-penguins-have-knees-5139.html",
+     "wording": "The answer is yes, penguins have knees.",
+     "read": "2026-12-11/12",
+     "tier": "AnimalWised, popular-science site; raw page"
+    }
+   ],
+   "note": "TIER WEAK: both pages are secondary (a scientist Q&A and a pop-science site). Reached but not read: New England Aquarium penguin blog (host did not resolve for curl), Smithsonian Ocean Portal (403), Britannica (403). Reviewer decides whether two secondary pages are enough.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-flamingo-diet-colour",
+   "animal": "الفلامنجو",
+   "species": "greater flamingo",
+   "statementAr": "لون الفلامنجو الوردي يجي من الأكل اللي ياكله.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/flamingo",
+     "wording": "The flamingo’s pink or reddish color comes from the rich sources of carotenoid pigments (like the pigments of carrots) in the algae and small crustaceans the birds eat.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Phoenicopterus_roseus/",
+     "wording": "The algae they consume help them maintain the pink tones in their plumage.",
+     "read": "2026-12-11/12",
+     "tier": "university database (ADW), raw page"
+    }
+   ],
+   "note": "ADW wording is weaker (\"help them maintain the pink tones\"); SDZWA states the cause outright.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-flamingo-chick-grey",
+   "animal": "الفلامنجو",
+   "species": "greater flamingo",
+   "statementAr": "فرخ الفلامنجو يفقس وردي مثل أبوه وأمه.",
+   "truth": "false",
+   "mythCorrected": "Flamingo chicks hatch pink",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/flamingo",
+     "wording": "At hatching, a flamingo chick has gray down feathers and is the size of a tennis ball.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/birds/facts/greater-flamingo",
+     "wording": "Young flamingos are born gray and white and do not turn pink for two years.",
+     "read": "2026-12-11/12",
+     "tier": "National Geographic animal page, raw page"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-falcon-parrot",
+   "animal": "الصقر",
+   "species": "falcons (peregrine falcon picture)",
+   "statementAr": "الصقر أقرب في القرابة للببغاء من النسر والعقاب.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.sciencenews.org/article/new-tree-life-confirms-strange-history-birds",
+     "wording": "Falcons are more closely related to parrots than to hawks and eagles, for instance, researchers report in the Dec.",
+     "read": "2026-12-11/12",
+     "tier": "Science News on Jarvis et al., Science 2014; raw page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Falcon",
+     "wording": "Falcons are not closely related to other birds of prey, being part of the class Australaves, and their nearest relatives are parrots and songbirds.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-peafowl-sexes",
+   "animal": "الطاووس",
+   "species": "Indian peafowl",
+   "statementAr": "الريش الطويل الملوّن اللي يشتهر فيه الطاووس للذكر، والأنثى لونها بني بدون هالذيل.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+     "wording": "The brightly coloured male has a blue coloured head with a fan-shaped crest and is best known for his long train.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+     "wording": "Females are brown, grey, and cream-colored.",
+     "read": "2026-12-11/12",
+     "tier": "university database (ADW), raw page"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-pigeon-milk",
+   "animal": "الحمام",
+   "species": "rock dove / feral pigeon",
+   "statementAr": "الحمام يطعم فراخه حليب ينتجه من جسمه.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rock_dove",
+     "wording": "For the first few days, the chicks are tended and fed (through regurgitation) exclusively on crop milk (also called \"pigeon milk\" or \"pigeon's milk\").",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    },
+    {
+     "url": "https://www.audubon.org/field-guide/bird/rock-pigeon",
+     "wording": "Young Both parents feed young \"pigeon milk.\" Young leave nest at about 25-32 days, or later in cold weather.",
+     "read": "2026-12-11/12",
+     "tier": "Audubon field guide, raw page"
+    }
+   ],
+   "note": "Species name flagged (حمامة vs حمام); the fact holds for rock doves and feral pigeons.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-hoopoe-smell",
+   "animal": "الهدهد",
+   "species": "Eurasian hoopoe",
+   "statementAr": "أنثى الهدهد وهي تحضن بيضها يفوح منها ريح لحم متعفّن.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.audubon.org/magazine/hoopoe-emissary-kings-secreter-stink",
+     "wording": "From this swollen node, the female expels generous amounts of a thick brown liquid that smells just like rotting meat, thanks to a notoriously malodorous compound within it called dimethyl-sulfide .",
+     "read": "2026-12-11/12",
+     "tier": "Audubon magazine, raw page"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/science/article/the-bird-that-paints-its-eggs-with-bacteria",
+     "wording": "But during breeding season, a female hoopoe’s uropygial gland becomes exceptionally large, and it makes a weird dark brown fluid that smells of rotting meat.",
+     "read": "2026-12-11/12",
+     "tier": "National Geographic article, raw page"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-stork-song",
+   "animal": "اللقلق",
+   "species": "white stork",
+   "statementAr": "اللقلق يغرّد مثل الطيور المغرّدة.",
+   "truth": "false",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/stork",
+     "wording": "Despite their long neck, storks lack muscles in their syrinx, or voice box, making birdsong impossible.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200 (page covers storks in general)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/White_stork",
+     "wording": "=== Communication === The adult white stork's main sound is noisy bill-clattering, which has been likened to distant machine gun fire.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    }
+   ],
+   "note": "The true half: its main sound is bill-clattering.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-touched-chicks",
+   "animal": "الطيور",
+   "species": "birds in general (no single animal)",
+   "statementAr": "الطير الأم تترك فرخها لو لمسه إنسان لأنها تشم ريحة يده.",
+   "truth": "false",
+   "mythCorrected": "Parent birds abandon chicks touched by humans",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://www.scientificamerican.com/article/fact-or-fiction-birds-abandon-young-at-human-touch/",
+     "wording": "Actually, birds have relatively small and simple olfactory nerves, which limit their sense of smell.",
+     "read": "2026-12-11/12",
+     "tier": "Scientific American, raw page"
+    },
+    {
+     "url": "https://www.livescience.com/33620-baby-bird-touch-mother-abandon.html",
+     "wording": "Wrong, says Miyoko Chu, a biologist at the Cornell Lab of Ornithology.",
+     "read": "2026-12-11/12",
+     "tier": "Live Science, raw page"
+    },
+    {
+     "url": "https://www.snopes.com/critters/wild/babybird.asp",
+     "wording": "However, Mother birds will not reject their babies because they smell human scent on them, nor will they refuse to set on eggs that have been handled by a person.",
+     "read": "2026-12-11/12",
+     "tier": "Snopes, raw page"
+    }
+   ],
+   "note": "No single animal: use only where a challenge allows a general birds statement.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-ostrich-eye",
+   "animal": "النعامة",
+   "species": "common ostrich",
+   "statementAr": "عين النعامة أكبر عين عند أي طائر.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://nationalzoo.si.edu/animals/ostrich",
+     "wording": "They have big eyes—about 2 inches (5 centimeters) wide, which is the largest of any bird—and fine eyelashes that help protect their eyes from dust and sand.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200 (Smithsonian National Zoo)"
+    },
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "to 2.7 meters) Weight: Female, 198 to 242 pounds (90 to 110 kilograms); male, 220 to 287 pounds (100 to 130 kilograms) FUN FACTS An ostrich’s eye is almost 2 inches (5 centimeters) across—the largest eye of any land animal.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-ostrich-egg",
+   "animal": "النعامة",
+   "species": "common ostrich",
+   "statementAr": "بيضة النعامة أكبر بيضة عند أي طائر حيّ اليوم.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/ostrich",
+     "wording": "Weighing in at more than 3 pounds (1,500 grams), the ostrich egg is the largest egg—in fact, the largest single cell—found on our planet today.",
+     "read": "2026-12-11/12",
+     "tier": "zoo / wildlife-alliance species page, raw page, HTTP 200"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+     "wording": "It lays the largest eggs of any living bird, though the extinct giant elephant bird (Aepyornis maximus) of Madagascar and the South Island giant moa (Dinornis robustus) of New Zealand both laid larger eggs.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-emperor-male-incubates",
+   "animal": "البطريق",
+   "species": "emperor penguin",
+   "statementAr": "في البطريق الإمبراطور الذكر هو اللي يحضن البيضة.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+     "wording": "The female lays a single egg, which is incubated for just over two months by the male while the female returns to the sea to feed; parents subsequently take turns foraging at sea and caring for their chick in the colony.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/birds/facts/emperor-penguin",
+     "wording": "Reproduction and Parenting Male emperors keep the newly laid eggs warm, but they do not sit on them, as many other birds do.",
+     "read": "2026-12-11/12",
+     "tier": "National Geographic animal page, raw page"
+    }
+   ],
+   "note": null,
+   "status": "verified"
+  },
+  {
+   "id": "mf-mallard-quack",
+   "animal": "البطة",
+   "species": "mallard",
+   "statementAr": "الكواك العالي المعروف عن البط يطلعه الذكر.",
+   "truth": "false",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+     "wording": "The familiar \"quack\" of ducks is from the female mallard--it is named the \"decrescendo call\", and can be heard for miles.",
+     "read": "2026-12-11/12",
+     "tier": "university database (ADW), raw page"
+    },
+    {
+     "url": "https://www.audubon.org/field-guide/bird/mallard",
+     "wording": "About the size of a Mallard or Herring Gull Color Blue, Brown, Gray, Green, Orange, Yellow Wing Shape Broad, Pointed, Tapered Tail Shape Rounded, Short, Square-tipped Songs and Calls The male Mallard utters soft, reedy notes; the female, a loud familiar quack.",
+     "read": "2026-12-11/12",
+     "tier": "Audubon field guide, raw page"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mallard",
+     "wording": "=== Vocal behaviour === A noisy species, the female has the deep quack stereotypically associated with ducks.",
+     "read": "2026-12-11/12",
+     "tier": "Wikipedia, raw API extract (second tier)"
+    }
+   ],
+   "note": "Wikipedia: males make a quieter, deeper quack-like sound, so \"الذكر ما يكوّك\" would be wrong; the statement is about the loud familiar quack.",
+   "status": "verified"
+  }
+ ],
+ "withheld": [
+  {
+   "id": "mf-raven-speech",
+   "animal": "الغراب",
+   "statementAr": "الغراب يقدر يقلّد كلام الإنسان.",
+   "reason": "CONTESTED between pages: Wikipedia says \"the common raven can mimic sounds from their environment, including human speech\"; ADW says \"Common ravens may be able to mimic sounds of other animals but this has not been unambiguously documented\".",
+   "quoteWP": "Like other corvids, the common raven can mimic sounds from their environment, including human speech.",
+   "quoteADW": "Common ravens may be able to mimic sounds of other animals but this has not been unambiguously documented.",
+   "status": "withheld"
+  },
+  {
+   "id": "mf-peregrine-fastest",
+   "animal": "الصقر",
+   "statementAr": "الصقر الشاهين أسرع حيوان في العالم.",
+   "reason": "Every page hedges: ADW \"perhaps the fastest animals on earth\", Wikipedia \"Some sources state ... which would make it the fastest animal\", Audubon \"One of the world's fastest birds ... may possibly reach 200 mph\". A stat entry on the dive speed is disputed (see stats file). A safe wording would be \"من أسرع الطيور\", which is not a surprise.",
+   "quoteADW": "IUCN Red List Least Concern More information IUCN Red List Least Concern More information US Migratory Bird Act Protected US Federal List No special status CITES Appendix I Other Comments Peregrine falcons are perhaps the fastest animals on earth.",
+   "quoteAudubon": "Photo: Bruno Struck/Audubon Photography Awards Peregrine Falcon Falco peregrinus At a Glance Range & Identification Behavior Conservation Explore More Back to Top At a Glance One of the world's fastest birds; in power-diving from great heights to strike prey, the Peregrine Falcon may possibly reach 200 mph.",
+   "status": "withheld"
+  },
+  {
+   "id": "mf-ostrich-eye-brain",
+   "animal": "النعامة",
+   "statementAr": "عين النعامة أكبر من مخّها.",
+   "reason": "ONE PAGE ONLY: Smithsonian National Zoo \"Their eyes are bigger than their brains!\". No second page read.",
+   "quoteNZP": "Their eyes are bigger than their brains!",
+   "status": "unverified"
+  }
+ ]
+}

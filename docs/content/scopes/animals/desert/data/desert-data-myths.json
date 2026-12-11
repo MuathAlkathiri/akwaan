@@ -1,0 +1,433 @@
+{
+ "asOf": "2026-12-12",
+ "what": "myth-or-fact pool for animals/desert, version 1. Each item has two or more pages read raw 2026-12-11 to 2026-12-12 (curl); every wording below was matched by script against the downloaded page text (a missing quote stops the script). Species are those fixed in DATA.md section 3.",
+ "poolSize": 16,
+ "distinctAnimals": 10,
+ "items": [
+  {
+   "id": "mf-camel-hump-water",
+   "animal": "الجمل",
+   "species": "dromedary (Camelus dromedarius)",
+   "statementAr": "سنام الجمل مخزن للماء.",
+   "truth": "false",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://www.livescience.com/why-do-camels-have-humps.html",
+     "source": "Live Science",
+     "wording": "camels store water in their humps, right? Not quite. Although camels do have tricks to make the most of water they find, their humps aren't one of them. So why do camels have humps on their backs? The answer: fat storage.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dromedary",
+     "source": "Wikipedia (API extract)",
+     "wording": "The hump is 20 cm (7.9 in) tall or more, and is made of fat bound together by fibrous tissue.",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Live Science states the belief itself. A third page (Cleveland Zoo) was fetched but not used.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-camel-calf-hump",
+   "animal": "الجمل",
+   "species": "dromedary",
+   "statementAr": "الجمل الصغير يولد وسنامه ظاهر.",
+   "truth": "false",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.livescience.com/why-do-camels-have-humps.html",
+     "source": "Live Science",
+     "wording": "Camel calves aren't born with these fat deposits and don't grow them while they are nursing.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://animals.sandiegozoo.org/animals/camel",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "The calf has no humps but small peaks of hide",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "SDZWA page is the genus page (dromedary and Bactrian); the sentence is about camel calves in general.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-dromedary-one-hump",
+   "animal": "الجمل",
+   "species": "dromedary",
+   "statementAr": "الجمل العربي له سنام واحد.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/camel",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "The dromedary camel has one hump and the Bactrian camel has two.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dromedary",
+     "source": "Wikipedia (API extract)",
+     "wording": "is a large camel of the genus Camelus with one hump on its back",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Easy item; probably most Saudis know it. Kept as a reserve for a warm-up round.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-scorpion-uv",
+   "animal": "العقرب",
+   "species": "scorpions (order Scorpiones; no single species fixed, see DATA.md)",
+   "statementAr": "العقارب تتوهّج تحت الأشعة فوق البنفسجية.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "Scorpions can easily be seen at night with an ultraviolet light due to a fluorescent material found in their hard outer covering",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scorpion",
+     "source": "Wikipedia (API extract)",
+     "wording": "The exoskeleton contains fluorescent chemicals and glows under ultraviolet light.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/scorpions",
+     "source": "National Geographic",
+     "wording": "Scorpions normally blend into their habitat, but shining a UV light on them results in a stunning sight.",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Three pages.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-scorpion-insect",
+   "animal": "العقرب",
+   "species": "scorpions",
+   "statementAr": "العقرب حشرة.",
+   "truth": "false",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "Scorpions are not insects but arachnids, like spiders, and have eight legs",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scorpion",
+     "source": "Wikipedia (API extract)",
+     "wording": "Scorpions (order Scorpiones) are predatory arachnids with eight legs",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "SDZWA states the correction itself.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-scorpion-mother-back",
+   "animal": "العقرب",
+   "species": "scorpions",
+   "statementAr": "أنثى العقرب تحمل صغارها على ظهرها.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/scorpion",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "scorpion mothers protect and carry their young on their backs",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Scorpion",
+     "source": "Wikipedia (API extract)",
+     "wording": "transporting them on her back",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "SDZWA sentence sits inside a paragraph on Egyptian mythology; the claim is stated as fact.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-hare-born-furred",
+   "animal": "الأرنب",
+   "species": "hares (genus Lepus, e.g. the Cape hare)",
+   "statementAr": "صغار الأرنب البري (الحُمَر) تولد بفرو وعيون مفتوحة.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.livescience.com/54183-difference-between-rabbits-and-hares.html",
+     "source": "Live Science",
+     "wording": "Hare babies (known as leverets) are born with fur and open eyes.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/article/141219-rabbits-hares-animals-science-mating-courtship",
+     "source": "National Geographic",
+     "wording": "Newborn hares, called leverets, are fully developed at birth—furred with open eyes",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hare",
+     "source": "Wikipedia (page HTML)",
+     "wording": "by being born fully furred and with eyes open",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Applies to hares, not to the domestic rabbit. The hare-versus-rabbit naming problem is in DATA.md section 6.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-rabbit-born-blind",
+   "animal": "الأرنب",
+   "species": "domestic/European rabbit",
+   "statementAr": "الأرنب الأليف يولد أعمى وبلا فرو.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.nationalgeographic.com/animals/article/141219-rabbits-hares-animals-science-mating-courtship",
+     "source": "National Geographic",
+     "wording": "newborn rabbits, called kittens or kits, are born undeveloped, with closed eyes, no fur",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hare",
+     "source": "Wikipedia (page HTML)",
+     "wording": "rabbits are altricial , being born blind and hairless",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Pair with the hare item: using both in one challenge would give one away. Reserve.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-oryx-extinct-wild",
+   "animal": "المها",
+   "species": "Arabian oryx (Oryx leucoryx)",
+   "statementAr": "المها العربي انقرض من البرية ثم أُعيد إليها من الأسر.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Arabian_oryx",
+     "source": "Wikipedia (API extract)",
+     "wording": "The Arabian oryx was extinct in the wild by the early 1970s, but was saved in zoos and private reserves, and was reintroduced into the wild starting in 1980.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://www.scientificamerican.com/blog/extinction-countdown/arabian-oryx-makes-history-as-first-species-to-be-upgraded-from-extinct-in-the-wild-to-vulnerable/",
+     "source": "Scientific American (blog, 2011)",
+     "wording": "the species was extinct in the wild just a few decades ago. The last wild Arabian Oryx was shot in 1972.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/news/2011/6/110617-arabian-oryx-unicorn-endangered-extinct-species-animals",
+     "source": "National Geographic (2011)",
+     "wording": "the last wild \"unicorn\" was shot in Oman in 1972",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Do not use any reintroduction year: Wikipedia says 1980, the IUCN factsheet (via search summary, page not read) says 1982.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-jerboa-no-drink",
+   "animal": "الجربوع",
+   "species": "lesser Egyptian jerboa (Jaculus jaculus)",
+   "statementAr": "الجربوع يعيش في الصحراء بدون ما يشرب ماء، ويكتفي برطوبة أكله.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+     "source": "Animal Diversity Web",
+     "wording": "Although lesser Egyptian jerboas lives in the desert, they do not drink, depending on the greens and insects that they eat to provide enough water and moisture.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lesser_Egyptian_jerboa",
+     "source": "Wikipedia (page HTML)",
+     "wording": "it does not need to drink in order to survive the arid desert conditions, relying on its food to provide it with all its water needs",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Species-specific (Jaculus jaculus).",
+   "status": "verified"
+  },
+  {
+   "id": "mf-viper-eggs",
+   "animal": "الأفعى",
+   "species": "desert horned viper (Cerastes cerastes)",
+   "statementAr": "الأفعى القرناء تبيض ولا تلد صغارًا أحياء.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cerastes_cerastes",
+     "source": "Wikipedia (API extract)",
+     "wording": "This species is oviparous, laying 8–23 eggs that hatch after 50 to 80 days of incubation.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Cerastes_cerastes/",
+     "source": "Animal Diversity Web",
+     "wording": "As an oviparous species, Cerastes cerastes offspring development occurs outside of the mother's body, in the fertilized eggs she lays.",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Only valid if the species is fixed as Cerastes cerastes. Not true of all vipers.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-viper-sidewind",
+   "animal": "الأفعى",
+   "species": "desert horned viper (Cerastes cerastes)",
+   "statementAr": "الأفعى القرناء تتحرك على الرمل بطريقة الانزلاق الجانبي (التعرّج).",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cerastes_cerastes",
+     "source": "Wikipedia (API extract)",
+     "wording": "Cerastes cerastes typically moves by sidewinding",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Cerastes_cerastes/",
+     "source": "Animal Diversity Web",
+     "wording": "Sidewinding is the primary method of locomotion for C. cerastes and the majority of desert snakes.",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Only valid if species fixed as Cerastes cerastes.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-hedgehog-eats-scorpion",
+   "animal": "القنفذ",
+   "species": "desert hedgehog (Paraechinus aethiopicus)",
+   "statementAr": "القنفذ الصحراوي يأكل العقارب.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/hedgehog",
+     "source": "San Diego Zoo Wildlife Alliance",
+     "wording": "When a desert hedgehog wants to eat a scorpion, it must first bite the stinger off the tail.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Paraechinus_aethiopicus/",
+     "source": "Animal Diversity Web",
+     "wording": "Prey include: insects, small invertebrates, the eggs of ground-nesting birds, frogs, snakes and scorpions.",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Two pages.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-horse-sleep",
+   "animal": "الحصان",
+   "species": "domestic horse (Equus caballus)",
+   "statementAr": "الحصان ينام واقفًا فقط ولا يرقد أبدًا.",
+   "truth": "false",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.petmd.com/horse/do-horses-sleep-standing",
+     "source": "PetMD",
+     "wording": "Horses sleep both while standing and while lying down.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Horse",
+     "source": "Wikipedia (API extract)",
+     "wording": "horses are able to sleep both standing up and lying down",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "False because of the word 'only'; the true half is that horses can doze standing.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-goat-pupil",
+   "animal": "الماعز",
+   "species": "domestic goat (Capra hircus)",
+   "statementAr": "بؤبؤ عين الماعز مستطيل أفقي، مو دائري.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Goat",
+     "source": "Wikipedia (page HTML)",
+     "wording": "Goats have horizontal, slit-shaped pupils",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://www.mentalfloss.com/animals/why-do-goats-have-such-weird-eyes",
+     "source": "Mental Floss",
+     "wording": "Their horizontal, rectangular pupils seem alien compared to the round pupils of people and dogs",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Two pages.",
+   "status": "verified"
+  },
+  {
+   "id": "mf-dhab-herbivore",
+   "animal": "الضب",
+   "species": "Egyptian spiny-tailed lizard (Uromastyx aegyptia)",
+   "statementAr": "الضب يعيش على النبات في الأساس، ولا يصطاد فريسته.",
+   "truth": "true",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://virginiazoo.org/animal/egyptian-spiny-tailed-lizard",
+     "source": "Virginia Zoo",
+     "wording": "They are herbivore eating greens and vegetables but known to eat insects during droughts when no other food is available.",
+     "read": "2026-12-11 to 2026-12-12"
+    },
+    {
+     "url": "https://reptilesmagazine.com/listings/lizard-species/egyptian-uromastyx/",
+     "source": "Reptiles Magazine",
+     "wording": "Egyptian Uromastyx eat plants and will take insects when available.",
+     "read": "2026-12-11 to 2026-12-12"
+    }
+   ],
+   "note": "Worded 'mainly' because both pages allow insects. This also supports diet = herbivore in the game list, but a plant-mostly diet with insects could be read as omnivore: owner's call.",
+   "status": "verified"
+  }
+ ],
+ "withheld": [
+  {
+   "id": "mf-hedgehog-snake-immune",
+   "animal": "القنفذ",
+   "statementAr": "القنفذ محصّن ضد سمّ الأفاعي.",
+   "reason": "Contested and one page only. Wikipedia (Hedgehog): 'hedgehogs have some natural immunity against some snake venom through the protein erinacin in their muscles, though in such small amounts that a viper bite may still be fatal.' SDZWA only says some hedgehogs eat venomous snakes; it does not say immune. Neither true nor false as worded.",
+   "status": "withheld"
+  },
+  {
+   "id": "mf-camel-drinks-100l",
+   "animal": "الجمل",
+   "statementAr": "الجمل يقدر يشرب أكثر من 100 لتر ماء دفعة وحدة.",
+   "reason": "Pages differ: Wikipedia 'up to 114 L', SDZWA 145 liters (32 gallons), Ripley's 32 gallons; the Library of Congress page (403 to curl, not read) is reported by a search summary as 20 gallons (about 76 L). Threshold claim cannot be called settled.",
+   "status": "withheld"
+  },
+  {
+   "id": "mf-camel-three-eyelids",
+   "animal": "الجمل",
+   "statementAr": "للجمل ثلاثة جفون.",
+   "reason": "Not searched to two pages; Wikipedia gives only 'thick, double-layered eyelashes'. Not recorded as a fact.",
+   "status": "unverified"
+  }
+ ]
+}
