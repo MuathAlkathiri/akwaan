@@ -1001,7 +1001,12 @@ export class Match {
    * recorded — so pressing it twice, or replaying the command after a reconnect,
    * cannot change a score.
    */
-  continueFromChallengeResult(input: { commandId: string; now: Date }): {
+  continueFromChallengeResult(input: {
+    commandId: string;
+    now: Date;
+    /** Open positions with nothing unseen left for this account. */
+    spentPositionKeys?: ReadonlySet<string>;
+  }): {
     stage: MatchStage;
   } {
     if (this.replay(input.commandId)) return { stage: this.state.stage };
@@ -1013,7 +1018,12 @@ export class Match {
         this.state.selectingTeamId,
       );
     }
-    if (unifiedMatchBoardPolicy.isComplete(this.unifiedBoard())) {
+    if (
+      unifiedMatchBoardPolicy.isComplete(
+        this.unifiedBoard(),
+        input.spentPositionKeys,
+      )
+    ) {
       this.state.status = MatchStatus.COMPLETED;
       this.state.completedAt = input.now;
       this.enterStage(MatchStage.MATCH_COMPLETE, input.now);

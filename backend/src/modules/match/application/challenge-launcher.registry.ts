@@ -45,6 +45,11 @@ export interface MatchSelectableContentItem {
    * `full-photo`). Absent on every other item.
    */
   subjectPresentation?: string;
+  /**
+   * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
+   * fill the challenge. Absent means non-reserve.
+   */
+  isFallback?: boolean;
 }
 
 /**

@@ -54,6 +54,10 @@ const messages: Record<string, string> = {
   // Content: the mechanic works, its Scope pool does not have enough for it.
   MATCH_INSUFFICIENT_PLAYABLE_CONTENT:
     "ما فيه محتوى كافي ومتوافق في نطاقات هذه المحطة لتشغيل هذا التحدي.",
+  // Not a fault: this account has played every question this challenge has.
+  // Nothing is ever repeated to fill it (owner, 2026-12-11).
+  MATCH_CONTENT_EXHAUSTED_FOR_ACCOUNT:
+    "خلّصتوها ✓ لعبتوا كل أسئلة هذا التحدي. اختاروا تحدي ثاني.",
   SCOPE_SELECTION_INCOMPLETE: "نطاقات هذه المحطة الأربعة ما كملت.",
   SCOPE_NOT_FOUND: "أحد نطاقات هذه المحطة ما عاد موجود.",
   SCOPE_NOT_IN_OCCURRENCE_WORLD: "أحد النطاقات مو تابع لعالم هذه المحطة.",

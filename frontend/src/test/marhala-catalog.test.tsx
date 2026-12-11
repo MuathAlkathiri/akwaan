@@ -27,6 +27,7 @@ vi.mock("@/features/world-management/hooks/use-world-content", () => ({
   useWorldContentMetadata: () => ({ data: { answerModeCompatibility: [] } }),
   useCreateContentItem: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useUpdateContentItem: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useSetContentItemsFallback: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
 import { ContentItemCard } from "@/features/world-management/components/content-items/content-item-card";

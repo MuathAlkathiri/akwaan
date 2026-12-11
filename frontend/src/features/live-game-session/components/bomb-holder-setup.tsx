@@ -240,8 +240,11 @@ export function BombHolderSetup({
                 >
                   {ready ? (
                     <>
-                      <Check className="size-5" aria-hidden />
-                      القنبلة مع <bdi>{nameOf(team.holderParticipantId)}</bdi>
+                      <Check className="size-5 shrink-0" aria-hidden />
+                      <span className="min-w-0">
+                        القنبلة مع{" "}
+                        <bdi>{nameOf(team.holderParticipantId)}</bdi>
+                      </span>
                     </>
                   ) : (
                     <>

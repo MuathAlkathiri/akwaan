@@ -76,7 +76,7 @@ export function ChallengeWinnerBanner({
               )}
             />
           )}
-          <span className="truncate">
+          <span className="min-w-0 break-words">
             {winnerId ? `فوز ${teamName(snapshot, winnerId)}` : "تعادل"}
           </span>
         </p>

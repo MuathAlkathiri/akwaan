@@ -27,6 +27,7 @@ interface FakeItem {
   scopeId: string;
   answerPayload: { mode: string; acceptedAnswers?: string[] };
   mechanicPayload?: Record<string, unknown>;
+  isFallback?: boolean;
 }
 
 const item = (
@@ -1130,6 +1131,28 @@ describe('subjectGuard — one animal once per bomb', () => {
       expect(
         selected.includes('close-0') && selected.includes('plain-lion'),
       ).toBe(false);
+    }
+  });
+
+  it('holds across the fresh and the «احتياطي» tiers together', async () => {
+    // Nine fresh close-ups; the reserve holds a full photo of each of the
+    // same nine and one new animal. Only the new animal may fill the tenth.
+    const closeUps = wild(10).filter((entry) => entry._id.startsWith('close-'));
+    const fullPhotos = wild(10).filter((entry) =>
+      entry._id.startsWith('full-'),
+    );
+    const pool = [
+      ...closeUps.slice(0, 9),
+      ...fullPhotos.map((entry) => ({ ...entry, isFallback: true })),
+    ];
+    for (let index = 0; index < 10; index += 1) {
+      const selected = await select(pool, {
+        matchId: `match-tiers-${index}`,
+        requirements: bomb,
+      }).result;
+      expect([...selected].sort()).toEqual(
+        [...closeUps.slice(0, 9).map((entry) => entry._id), 'full-9'].sort(),
+      );
     }
   });
 

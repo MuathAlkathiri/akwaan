@@ -90,6 +90,11 @@ export interface UnifiedBoardPosition {
   launchability: MatchSlotLaunchability;
   status: MatchSlotStatus;
   unavailableReason?: UnifiedUnavailableReason;
+  /**
+   * «خلّصتوها ✓»: still open, but this account has already been shown every
+   * question it could draw. Not selectable; questions are never repeated.
+   */
+  contentSpent?: true;
   runtimeId?: string;
   completedAt?: string;
   scoreSummary?: MatchTeamScore[];

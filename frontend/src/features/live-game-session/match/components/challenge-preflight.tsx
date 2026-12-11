@@ -246,7 +246,7 @@ export function ChallengePreflight({
 
       {/* How to play beside the teams and the join QR; on a phone the teams
           come first, since the host holds the phone up for the others. */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_300px] md:gap-5">
+      <div className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <ChallengeCard
           challengeKey={preflight.challengeKey}
           {...(preflight.description
@@ -259,7 +259,7 @@ export function ChallengePreflight({
           data-testid="preflight-bottom-bar"
           className={cn(
             STICKER.base,
-            "flex flex-col gap-3 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy max-md:order-first",
+            "flex flex-col gap-3 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy max-lg:order-first",
           )}
         >
           {/* On a screen the QR opens over the team list, in the same space,

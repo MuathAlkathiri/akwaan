@@ -14,6 +14,7 @@ import { MatchConvergenceSweeper } from './application/match-convergence.sweeper
 import { MatchChallengeReadinessService } from './application/match-challenge-readiness.service';
 import { MatchContentPool } from './application/match-content-pool.service';
 import { MatchContentSelector } from './application/match-content-selection.service';
+import { MatchContentAvailability } from './application/match-content-availability.service';
 import { MatchSnapshotComposer } from './application/match-snapshot.composer';
 import { MatchTransitionNotifier } from './application/match-transition.notifier';
 import { MatchWorldCatalog } from './application/match-world.catalog';
@@ -147,6 +148,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     MatchTransitionNotifier,
     MatchContentPool,
     MatchContentSelector,
+    MatchContentAvailability,
     MatchChallengeReadinessService,
     MatchWorldCatalog,
     // The aggregate is not a provider, so it holds these same instances directly:
