@@ -1,5 +1,6 @@
 import {
   CanonicalFamilyCatalog,
+  ClosestSliderMode,
   FamilyEvidenceType,
   FamilyImageAcquisition,
   MechanicFitRating,
@@ -35,8 +36,7 @@ export interface GenerationSlot {
   imageAcquisition?: FamilyImageAcquisition;
   imagePartCount?: number;
   /** Closest interaction chosen for this template, independent of evidence. */
-  closestSliderMode?:
-    'numeric-range' | 'between-anchors' | 'numeric-references';
+  closestSliderMode?: ClosestSliderMode;
   /** Strategic generation mode. */
   mode: SlotGenerationMode;
   /** Pinned difficulty for this slot. */

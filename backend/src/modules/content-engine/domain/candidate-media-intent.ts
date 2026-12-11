@@ -20,19 +20,24 @@ export const BOMB_IMAGE_KINDS = [
 
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
+import type { PictureSubjectRealm } from './canonical-family.types';
+
 export const FANDOM_WIKI_SUBDOMAIN_PATTERN = /^[a-z0-9][a-z0-9-]*$/i;
 
 /**
  * Where the picture must come from, copied from the Scope's `pictureSubject`
- * when the candidate is generated. `in-game`: a screenshot or render from
- * inside the named game, never a photograph of the real thing it was modelled
- * on. Absent, the picture is a real photograph, as it always was.
+ * when the candidate is generated. `in-game` / `in-anime`: a screenshot or
+ * official artwork from inside the named game or anime, never a real-world
+ * photograph, cosplayer, or stat chart. Absent, the picture is a real
+ * photograph, as it always was.
  */
 export interface MediaIntentPictureSubject {
-  realm: 'in-game';
-  /** The game or series, as players know it: "Call of Duty". */
+  realm: PictureSubjectRealm;
+  /** The game or anime, as players know it: "Call of Duty", "Naruto". */
   title: string;
   titleAr?: string;
+  /** Optional Fandom wiki subdomain (e.g. "naruto", "onepiece"). */
+  fandomWiki?: string;
   /**
    * The Scope's kinds of subject with no usable picture, with the words that
    * name them. Carried so the screen can refuse a picture slot about one.
@@ -56,6 +61,36 @@ export interface CandidateMediaIntent {
   assemblyInstruction?: string;
   /** Set for a Scope about a game: the picture is from inside the game. */
   pictureSubject?: MediaIntentPictureSubject;
+  /**
+   * The one picture the owner chose for this subject. When set, nothing is
+   * searched for: this file is fetched and attached.
+   */
+  pinned?: PinnedMedia;
+}
+
+/** A picture chosen by the owner ahead of time, with where it came from. */
+export interface PinnedMedia {
+  /** The file to download (https). */
+  url: string;
+  /** The page that states its licence and author. */
+  pageUrl: string;
+  licence: string;
+  author?: string;
+}
+
+/** A stored pinned picture, read strictly; anything incomplete is absent. */
+export function pinnedMediaOf(value: unknown): PinnedMedia | undefined {
+  const record = value as Partial<PinnedMedia> | null | undefined;
+  if (!record || typeof record !== 'object') return undefined;
+  const text = (entry: unknown) =>
+    typeof entry === 'string' ? entry.trim() : '';
+  const url = text(record.url);
+  const pageUrl = text(record.pageUrl);
+  const licence = text(record.licence);
+  if (!/^https:\/\//i.test(url) || !/^https:\/\//i.test(pageUrl) || !licence)
+    return undefined;
+  const author = text(record.author);
+  return { url, pageUrl, licence, ...(author ? { author } : {}) };
 }
 
 /** The realm a stored intent declares, read strictly; anything else is absent. */
@@ -63,13 +98,28 @@ export function pictureSubjectOf(
   value: unknown,
 ): MediaIntentPictureSubject | undefined {
   const record = value as
-    { realm?: unknown; title?: unknown; titleAr?: unknown } | null | undefined;
-  if (!record || typeof record !== 'object' || record.realm !== 'in-game')
+    {
+      realm?: unknown;
+      title?: unknown;
+      titleAr?: unknown;
+      fandomWiki?: unknown;
+    } | null | undefined;
+  if (
+    !record ||
+    typeof record !== 'object' ||
+    (record.realm !== 'in-game' && record.realm !== 'in-anime')
+  )
     return undefined;
   const title = typeof record.title === 'string' ? record.title.trim() : '';
   if (!title) return undefined;
   const titleAr =
     typeof record.titleAr === 'string' ? record.titleAr.trim() : '';
+  const rawWiki =
+    typeof record.fandomWiki === 'string'
+      ? record.fandomWiki.trim().toLowerCase()
+      : '';
+  const fandomWiki =
+    rawWiki && FANDOM_WIKI_SUBDOMAIN_PATTERN.test(rawWiki) ? rawWiki : '';
   const unpicturable = Array.isArray(
     (record as { unpicturable?: unknown }).unpicturable,
   )
@@ -88,9 +138,10 @@ export function pictureSubjectOf(
         .filter(Boolean) as Array<{ kind: string; terms: string[] }>)
     : [];
   return {
-    realm: 'in-game',
+    realm: record.realm,
     title,
     ...(titleAr ? { titleAr } : {}),
+    ...(fandomWiki ? { fandomWiki } : {}),
     ...(unpicturable.length ? { unpicturable } : {}),
   };
 }
@@ -138,6 +189,82 @@ export interface CandidateAudioIntent {
    * engine looks for this clip's original file to offer the reviewer.
    */
   fandomWiki?: string;
+  /**
+   * The clip is part of a real song (the Scope's `audioSource` is
+   * `song-preview`): enrichment finds the song's store preview, hears where
+   * the part is, and cuts it. `subject` names the song and its artist.
+   */
+  songPreview?: boolean;
+  /**
+   * من أول نغمة: the clip is the preview's opening this many seconds long (the
+   * auction ceiling), taken as it is. No part is located: the auction decides
+   * how much of it a team hears.
+   */
+  openingClipSeconds?: number;
+  /**
+   * من أول نغمة: store results released before this year are not the song
+   * (or the song is too old to ask about). Absent means any year.
+   */
+  minReleaseYear?: number;
+  /**
+   * من أول نغمة: the exact store track the song was chosen from (the engine's
+   * song catalog). When present the clip is cut from this preview and nothing
+   * else: no search, no closest title, no fallback to another result.
+   */
+  songTrack?: CandidateSongTrack;
+  /**
+   * من أول نغمة, «زمن الطيبين»: the song's titles. The clip window must hold
+   * the singer's voice and none of these sung; a preview with no such window
+   * gets no clip (`SONG_TITLE_IN_CLIP`). In طرب the title is the opening line,
+   * so a clip from the first sung word would sing the answer.
+   */
+  avoidSungTitles?: string[];
+  /**
+   * من أول نغمة: a song the model named for a Scope whose store recordings
+   * are not trusted. The store is not searched at all: its top result for a
+   * classic is a reissue, a concert or another singer, and attaching it
+   * unheard is how wrong songs shipped. YouTube results go to the reviewer.
+   */
+  skipStore?: boolean;
+}
+
+/** One store track, as the من أول نغمة song catalog recorded it. */
+export interface CandidateSongTrack {
+  trackId: number;
+  trackName: string;
+  artistName: string;
+  collectionName?: string;
+  previewUrl: string;
+  trackViewUrl: string;
+  releaseYear?: number;
+}
+
+function songTrackOf(raw: unknown): CandidateSongTrack | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const track = raw as Record<string, unknown>;
+  const str = (key: string): string =>
+    typeof track[key] === 'string' ? (track[key] as string).trim() : '';
+  const trackId = track.trackId;
+  if (typeof trackId !== 'number' || !Number.isInteger(trackId)) return null;
+  const previewUrl = str('previewUrl');
+  if (
+    !str('trackName') ||
+    !str('artistName') ||
+    !/^https:\/\//.test(previewUrl)
+  )
+    return null;
+  return {
+    trackId,
+    trackName: str('trackName'),
+    artistName: str('artistName'),
+    ...(str('collectionName') ? { collectionName: str('collectionName') } : {}),
+    previewUrl,
+    trackViewUrl: str('trackViewUrl') || previewUrl,
+    ...(typeof track.releaseYear === 'number' &&
+    Number.isInteger(track.releaseYear)
+      ? { releaseYear: track.releaseYear }
+      : {}),
+  };
 }
 
 export function audioIntentOf(
@@ -154,6 +281,7 @@ export function audioIntentOf(
   const sourceContext =
     typeof intent.sourceContext === 'string' ? intent.sourceContext.trim() : '';
   if (!subject || !cue || !sourceContext) return null;
+  const songTrack = songTrackOf(intent.songTrack);
   return {
     slotKey,
     subject,
@@ -165,6 +293,29 @@ export function audioIntentOf(
     ...(typeof intent.fandomWiki === 'string' &&
     FANDOM_WIKI_SUBDOMAIN_PATTERN.test(intent.fandomWiki.trim().toLowerCase())
       ? { fandomWiki: intent.fandomWiki.trim().toLowerCase() }
+      : {}),
+    ...(intent.songPreview === true ? { songPreview: true } : {}),
+    ...(typeof intent.openingClipSeconds === 'number' &&
+    Number.isFinite(intent.openingClipSeconds) &&
+    intent.openingClipSeconds > 0
+      ? { openingClipSeconds: intent.openingClipSeconds }
+      : {}),
+    ...(typeof intent.minReleaseYear === 'number' &&
+    Number.isInteger(intent.minReleaseYear)
+      ? { minReleaseYear: intent.minReleaseYear }
+      : {}),
+    ...(songTrack ? { songTrack } : {}),
+    ...(intent.skipStore === true ? { skipStore: true } : {}),
+    ...(Array.isArray(intent.avoidSungTitles) &&
+    intent.avoidSungTitles.some(
+      (title) => typeof title === 'string' && title.trim(),
+    )
+      ? {
+          avoidSungTitles: intent.avoidSungTitles
+            .filter((title): title is string => typeof title === 'string')
+            .map((title) => title.trim())
+            .filter(Boolean),
+        }
       : {}),
   };
 }
@@ -213,6 +364,9 @@ export function mediaIntentOf(
       : {}),
     ...(pictureSubjectOf(intent.pictureSubject)
       ? { pictureSubject: pictureSubjectOf(intent.pictureSubject) }
+      : {}),
+    ...(pinnedMediaOf(intent.pinned)
+      ? { pinned: pinnedMediaOf(intent.pinned) }
       : {}),
   };
 }

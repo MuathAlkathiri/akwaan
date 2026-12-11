@@ -1,0 +1,247 @@
+{
+ "asOf": "2026-12-11",
+ "method": "Wikimedia Commons API (action=query, list=search, srsearch \"<animal> filetype:audio\", namespace File; durations from imageinfo metadata) with 8 s between requests; Openverse API v1 /audio/?q=<animal>&page_size=20, 8 s between requests. Nothing downloaded or listened to. \"titlePlainlyRealRecording\" reads the title and description only.",
+ "perAnimal": {
+  "cheetah (الفهد)": [
+   {
+    "title": "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs (pone.0158546.s001.oga)",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+    "licence": "CC BY 4.0",
+    "durationSec": 24.1,
+    "titlePlainlyRealRecording": "yes",
+    "source": "Wikimedia Commons",
+    "note": "Description: \"Calls of adult cheetahs. Purr, hiss, growl, chirr, meow, chirp, howl.\" A compilation of several call types, needs cutting to isolate the chirp. Also on Openverse."
+   },
+   {
+    "title": "Rugido_Guepardo.wav",
+    "pageUrl": "https://freesound.org/people/Thingy17/sounds/470894",
+    "licence": "CC BY 3.0",
+    "durationSec": 2.0,
+    "titlePlainlyRealRecording": "unclear",
+    "source": "Freesound via Openverse",
+    "note": "Title is Spanish for \"cheetah roar\"; cheetahs do not roar (see mf-cheetah-roar), so this may be another animal or an effect. Under 3 s."
+   },
+   {
+    "title": "Steady The Calico (F#) (Feline, Fast, Furrie, Famous, Friendly, Finder).WAV",
+    "pageUrl": "https://freesound.org/people/BalancedEnergy10/sounds/265541",
+    "licence": "CC0 1.0",
+    "durationSec": 0.96,
+    "titlePlainlyRealRecording": "no",
+    "source": "Freesound via Openverse",
+    "note": "Title does not name the animal or call."
+   },
+   {
+    "title": "S28-05 Baby monkey and cheetah wrestling and playing.wav",
+    "pageUrl": "https://freesound.org/people/craigsmith/sounds/675446",
+    "licence": "CC0 1.0",
+    "durationSec": 73.71,
+    "titlePlainlyRealRecording": "unclear",
+    "source": "Freesound via Openverse",
+    "note": "Title says a monkey and a cheetah; two animals in one clip."
+   },
+   {
+    "title": "cheetah.wav",
+    "pageUrl": "https://freesound.org/people/fstagi/sounds/405570",
+    "licence": "CC BY-NC 3.0",
+    "durationSec": 0.73,
+    "titlePlainlyRealRecording": "unclear",
+    "source": "Freesound via Openverse",
+    "note": "Non-commercial licence; under 1 s. Not counted."
+   }
+  ],
+  "warthog (الخنزير الوحشي)": [
+   {
+    "title": "20200322 warthog screeching.ogg",
+    "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=88458563",
+    "licence": "CC BY-SA 4.0",
+    "durationSec": 2.67,
+    "titlePlainlyRealRecording": "yes",
+    "source": "Wikimedia Commons",
+    "note": "Description \"Warthog Screeching\". Under 3 s."
+   },
+   {
+    "title": "Kcg-za (warthog).ogg",
+    "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=180325183",
+    "licence": "CC0 1.0",
+    "durationSec": 1.04,
+    "titlePlainlyRealRecording": "unclear",
+    "source": "Wikimedia Commons",
+    "note": "Description is only the title. The \"Kcg-za\" prefix looks like a language-code pronunciation file; not confirmed to be the animal."
+   },
+   {
+    "title": "Tokage_the_Warthog.wav",
+    "pageUrl": "https://freesound.org/people/Animadierer/sounds/529806",
+    "licence": "CC0 1.0",
+    "durationSec": 9.62,
+    "titlePlainlyRealRecording": "unclear",
+    "source": "Freesound via Openverse",
+    "note": "Reads like a character name, not a recording of a real warthog."
+   }
+  ],
+  "serval (السرفال)": [
+   {
+    "title": "Artis, serval kat - SoundCloud - Beeld en Geluid.ogg",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Artis,_serval_kat_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+    "licence": "CC BY-SA 3.0",
+    "durationSec": 55.47,
+    "titlePlainlyRealRecording": "yes",
+    "source": "Wikimedia Commons",
+    "note": "Zoo recording (\"Artis: serval kat\"); needs cutting."
+   }
+  ],
+  "aardwolf (ذئب الأرض)": [],
+  "bat-eared fox (ثعلب الخفاش)": [],
+  "white rhinoceros (وحيد القرن الأبيض)": [
+   {
+    "title": "Rhinoceros sound effect.wav",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Rhinoceros_sound_effect.wav",
+    "licence": "CC0",
+    "durationSec": 63.39,
+    "titlePlainlyRealRecording": "unclear",
+    "source": "Wikimedia Commons",
+    "note": "Species not stated (white or black); title says \"sound effect\". Not counted as white-rhino-specific. Needs cutting."
+   }
+  ],
+  "Thomson's gazelle (غزال طومسون)": [],
+  "waterbuck (ظبي الماء)": [],
+  "hartebeest (الهارتبيست)": [],
+  "springbok (السبرينغبوك)": [
+   {
+    "title": "Springbok grunt (asthma).ogg",
+    "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=105574265",
+    "licence": "CC BY-SA 4.0",
+    "durationSec": 118.58,
+    "titlePlainlyRealRecording": "yes",
+    "source": "Wikimedia Commons",
+    "note": "Description \"A springbok asthmatic growl: Hoarse calls ...\"; needs cutting. A grunt, not a distinctive call."
+   }
+  ],
+  "topi (التوبي)": []
+ },
+ "spottedHyenaLaugh": [
+  {
+   "title": "Giggling call of a spotted hyena (Crocuta crocuta) - 1472-6785-10-9-S1 to S8.oga (8 files)",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Giggling_call_of_a_spotted_hyena_(Crocuta_crocuta)_-_1472-6785-10-9-S1.oga",
+   "licence": "CC BY 2.0",
+   "durationSec": "1.01 to 1.02",
+   "titlePlainlyRealRecording": "yes",
+   "source": "Wikimedia Commons",
+   "note": "Eight files, each one \"giggle bout\" from a named hyena. All about 1.0 s: none longer than 1.02 s."
+  },
+  {
+   "title": "Spotted Hyaena (Crocuta crocuta) (W1CDR0000381 BD12).ogg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Spotted_Hyaena_(Crocuta_crocuta)_(W1CDR0000381_BD12).ogg",
+   "licence": "CC BY 4.0",
+   "durationSec": 26.44,
+   "titlePlainlyRealRecording": "yes",
+   "source": "Wikimedia Commons",
+   "note": "Description: \"Spotted Hyaena whoop\". A whoop, not a laugh."
+  },
+  {
+   "title": "Spotted Hyena Grunting (Crocuta crocuta).ogg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Spotted_Hyena_Grunting_(Crocuta_crocuta).ogg",
+   "licence": "CC BY-SA 3.0",
+   "durationSec": 56.51,
+   "titlePlainlyRealRecording": "yes",
+   "source": "Wikimedia Commons",
+   "note": "Grunting, not a laugh."
+  },
+  {
+   "title": "HyenaLaugh0.wav",
+   "pageUrl": "https://freesound.org/people/sounagix/sounds/680843",
+   "licence": "CC0 1.0",
+   "durationSec": 2.46,
+   "titlePlainlyRealRecording": "unclear",
+   "source": "Freesound via Openverse",
+   "note": "Title says hyena laugh; no description read, could be a synthesised or sound-library effect. Also HyenaLaugh1 (2.39 s, https://freesound.org/people/sounagix/sounds/680844), HyenaLaugh2 (1.14 s, .../680845), HyenaLaugh3 (0.88 s, .../680846), all CC0 1.0."
+  },
+  {
+   "title": "Hyena-like Creature Noise sound effect",
+   "pageUrl": "https://freesound.org/people/Mastersoundboy2005/sounds/719047",
+   "licence": "CC0 1.0",
+   "durationSec": 9.96,
+   "titlePlainlyRealRecording": "no",
+   "source": "Freesound via Openverse",
+   "note": "\"Hyena-like creature\", a sound effect, not a real hyena. Also \"Hyena Kookaburra sound\" 6.19 s (.../719024), not a real recording."
+  },
+  {
+   "title": "hysterical1-12.wav (12 files)",
+   "pageUrl": "https://freesound.org/people/theplax/sounds/547680",
+   "licence": "CC BY 4.0 (one is CC BY 3.0)",
+   "durationSec": "0.4 to 4.3",
+   "titlePlainlyRealRecording": "no",
+   "source": "Freesound via Openverse",
+   "note": "Title \"hysterical\" does not name a hyena; returned for the query \"hyena laugh\". hysterical2 is 4.26 s."
+  }
+ ],
+ "counts": {
+  "cheetah (الفهد)": {
+   "candidateClips": 5,
+   "titleSaysRealRecording": 1,
+   "insideThreeToEightSeconds": 0
+  },
+  "warthog (الخنزير الوحشي)": {
+   "candidateClips": 3,
+   "titleSaysRealRecording": 1,
+   "insideThreeToEightSeconds": 0
+  },
+  "serval (السرفال)": {
+   "candidateClips": 1,
+   "titleSaysRealRecording": 1,
+   "insideThreeToEightSeconds": 0
+  },
+  "aardwolf (ذئب الأرض)": {
+   "candidateClips": 0,
+   "titleSaysRealRecording": 0,
+   "insideThreeToEightSeconds": 0
+  },
+  "bat-eared fox (ثعلب الخفاش)": {
+   "candidateClips": 0,
+   "titleSaysRealRecording": 0,
+   "insideThreeToEightSeconds": 0
+  },
+  "white rhinoceros (وحيد القرن الأبيض)": {
+   "candidateClips": 1,
+   "titleSaysRealRecording": 0,
+   "insideThreeToEightSeconds": 0
+  },
+  "Thomson's gazelle (غزال طومسون)": {
+   "candidateClips": 0,
+   "titleSaysRealRecording": 0,
+   "insideThreeToEightSeconds": 0
+  },
+  "waterbuck (ظبي الماء)": {
+   "candidateClips": 0,
+   "titleSaysRealRecording": 0,
+   "insideThreeToEightSeconds": 0
+  },
+  "hartebeest (الهارتبيست)": {
+   "candidateClips": 0,
+   "titleSaysRealRecording": 0,
+   "insideThreeToEightSeconds": 0
+  },
+  "springbok (السبرينغبوك)": {
+   "candidateClips": 1,
+   "titleSaysRealRecording": 1,
+   "insideThreeToEightSeconds": 0
+  },
+  "topi (التوبي)": {
+   "candidateClips": 0,
+   "titleSaysRealRecording": 0,
+   "insideThreeToEightSeconds": 0
+  }
+ },
+ "searchesWithZeroUsableResults": {
+  "Commons + Openverse": [
+   "aardwolf (only pronunciation files)",
+   "bat-eared fox (only pronunciation files)",
+   "white rhinoceros (Commons only a German word pronunciation; Openverse 0)",
+   "Thomson's gazelle (Commons returned unrelated music; Openverse 0)",
+   "waterbuck (0 on both)",
+   "hartebeest (pronunciation files only)",
+   "topi (Commons 0; Openverse results were Italian/Indonesian words and music)"
+  ],
+  "note": "The Openverse \"aardwolf\" query also returned \"20080125.dream.of.a.hyena.wav\" (CC BY 4.0, 61.1 s, Freesound); title does not indicate an aardwolf."
+ },
+ "oneRequestFailed": "Commons search for \"cheetah\" without a suffix returned error cirrussearch-too-busy-error on one later retry; the first cheetah search succeeded (6 hits), so no gap in results."
+}

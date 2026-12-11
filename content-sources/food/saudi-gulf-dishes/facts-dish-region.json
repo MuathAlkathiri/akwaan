@@ -1,0 +1,444 @@
+{
+ "scope": "saudi-gulf-dishes",
+ "family": "dish-region",
+ "retrieved": "2026-12-10",
+ "records": [
+  {
+   "subject_ar": "مرقوق",
+   "subject_en": "Marqooq",
+   "claimAr": "الطبق المناطقي لمنطقة الرياض (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Riyadh (Culinary Arts Commission, Jan 2024)",
+   "value": "الرياض",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "سليق",
+   "subject_en": "Saleeg",
+   "claimAr": "الطبق المناطقي لمنطقة مكة المكرمة (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Makkah (Culinary Arts Commission, Jan 2024)",
+   "value": "مكة المكرمة",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "أرز مديني",
+   "subject_en": "Madini rice",
+   "claimAr": "الطبق المناطقي لمنطقة المدينة المنورة (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Madinah (Culinary Arts Commission, Jan 2024)",
+   "value": "المدينة المنورة",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "مليحية",
+   "subject_en": "Mlaihiyya",
+   "claimAr": "الطبق المناطقي لمنطقة الحدود الشمالية (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Northern Borders (Culinary Arts Commission, Jan 2024)",
+   "value": "الحدود الشمالية",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "بكيلة",
+   "subject_en": "Bakeelah",
+   "claimAr": "الطبق المناطقي لمنطقة الجوف (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Al-Jawf (Culinary Arts Commission, Jan 2024)",
+   "value": "الجوف",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "خبز المقناة",
+   "subject_en": "Muqanah bread",
+   "claimAr": "الطبق المناطقي لمنطقة الباحة (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Al-Baha (Culinary Arts Commission, Jan 2024)",
+   "value": "الباحة",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "كبيبة حائل",
+   "subject_en": "Kubaibat Hail",
+   "claimAr": "الطبق المناطقي لمنطقة حائل (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Hail (Culinary Arts Commission, Jan 2024)",
+   "value": "حائل",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "رقش",
+   "subject_en": "Ar-Ruqsh",
+   "claimAr": "الطبق المناطقي لمنطقة نجران (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Najran (Culinary Arts Commission, Jan 2024)",
+   "value": "نجران",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "كليجا",
+   "subject_en": "Klija",
+   "claimAr": "الطبق المناطقي لمنطقة القصيم (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Qassim (Culinary Arts Commission, Jan 2024)",
+   "value": "القصيم",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "أرز حساوي",
+   "subject_en": "Hasawi rice",
+   "claimAr": "الطبق المناطقي لمنطقة المنطقة الشرقية (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Eastern Province (Culinary Arts Commission, Jan 2024)",
+   "value": "المنطقة الشرقية",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "مغش",
+   "subject_en": "Maghsh",
+   "claimAr": "الطبق المناطقي لمنطقة جازان (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Jazan (Culinary Arts Commission, Jan 2024)",
+   "value": "جازان",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "صيادية",
+   "subject_en": "Sayadiyah",
+   "claimAr": "الطبق المناطقي لمنطقة تبوك (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Tabuk (Culinary Arts Commission, Jan 2024)",
+   "value": "تبوك",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "حنيذ",
+   "subject_en": "Haneeth",
+   "claimAr": "الطبق المناطقي لمنطقة عسير (هيئة فنون الطهي)",
+   "claimEn": "Official regional dish of Aseer (Culinary Arts Commission, Jan 2024)",
+   "value": "عسير",
+   "unit": "region",
+   "year": 2024,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "جريش",
+   "subject_en": "Jareesh",
+   "claimAr": "الطبق الوطني للمملكة",
+   "claimEn": "National dish of Saudi Arabia (2023 initiative)",
+   "value": "national dish",
+   "unit": "text",
+   "year": 2023,
+   "sources": [
+    {
+     "name": "Saudipedia",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "subject_ar": "مقشوش",
+   "subject_en": "Maqshush",
+   "claimAr": "الحلوى الوطنية للمملكة",
+   "claimEn": "National dessert of Saudi Arabia",
+   "value": "national dessert",
+   "unit": "text",
+   "year": 2023,
+   "sources": [
+    {
+     "name": "Saudipedia",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "subject_ar": "مطازيز",
+   "subject_en": "Mataziz",
+   "claimAr": "مطازيز تشتهر بها القصيم",
+   "claimEn": "Mataziz associated with القصيم",
+   "value": "القصيم",
+   "unit": "region",
+   "year": null,
+   "sources": [
+    {
+     "name": "ar.wikipedia: مطازيز",
+     "url": "https://ar.wikipedia.org/wiki/مطازيز",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": "ar.wiki says Qassim; official regional dish of Qassim is Klija, so keep as 'known for', not 'official'"
+  },
+  {
+   "subject_ar": "عريكة",
+   "subject_en": "Areeka",
+   "claimAr": "عريكة تشتهر بها الباحة وعسير وجازان",
+   "claimEn": "Areeka associated with الباحة وعسير وجازان",
+   "value": "الباحة وعسير وجازان",
+   "unit": "region",
+   "year": null,
+   "sources": [
+    {
+     "name": "ar.wikipedia: عريكة",
+     "url": "https://ar.wikipedia.org/wiki/عريكة",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": ""
+  },
+  {
+   "subject_ar": "معصوب",
+   "subject_en": "Masoub",
+   "claimAr": "معصوب تشتهر بها تهامة / جازان",
+   "claimEn": "Masoub associated with تهامة / جازان",
+   "value": "تهامة / جازان",
+   "unit": "region",
+   "year": null,
+   "sources": [
+    {
+     "name": "ar.wikipedia: معصوب",
+     "url": "https://ar.wikipedia.org/wiki/معصوب",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": ""
+  },
+  {
+   "subject_ar": "سليق",
+   "subject_en": "Saleeg",
+   "claimAr": "سليق تشتهر بها الحجاز (الطائف بوجه خاص)",
+   "claimEn": "Saleeg associated with الحجاز (الطائف بوجه خاص)",
+   "value": "الحجاز (الطائف بوجه خاص)",
+   "unit": "region",
+   "year": null,
+   "sources": [
+    {
+     "name": "ar.wikipedia: سليق_طائفي",
+     "url": "https://ar.wikipedia.org/wiki/سليق_طائفي",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "single",
+   "note": ""
+  },
+  {
+   "subject_ar": "مرقوق",
+   "subject_en": "Marqooq",
+   "claimAr": "المرقوق تشتهر به نجد",
+   "claimEn": "Marqooq associated with Najd",
+   "value": "نجد",
+   "unit": "region",
+   "year": null,
+   "sources": [
+    {
+     "name": "ar.wikipedia: مرقوق",
+     "url": "https://ar.wikipedia.org/wiki/مرقوق",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia (Riyadh = Marqooq)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "subject_ar": "حنيذ",
+   "subject_en": "Haneeth",
+   "claimAr": "ANGLES says تهامة; official source says عسير",
+   "claimEn": "ANGLES example says Tihama; the Commission names Aseer",
+   "value": "عسير",
+   "unit": "region",
+   "year": null,
+   "sources": [
+    {
+     "name": "Saudi Gazette, 2024-01-08",
+     "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "name": "Saudipedia, list of regional dishes (cites SPA)",
+     "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "disputed",
+   "note": "Do not use 'تهامة' as the answer."
+  }
+ ]
+}

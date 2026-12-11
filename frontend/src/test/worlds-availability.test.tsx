@@ -148,6 +148,16 @@ describe("the worlds page reads availability from the catalog", () => {
     expect(within(upcomingList()!).queryByText("الأغاني")).toBeNull();
   });
 
+  it("invites a World suggestion as a sticker with a real link out", () => {
+    renderHome();
+    const box = screen.getByTestId("suggest-world");
+    expect(box).toHaveTextContent("في بالك عالم تبي نضيفه بعده؟");
+    const link = within(box).getByRole("link", { name: /اقترحه علينا في تيك توك/ });
+    expect(link).toHaveAttribute("href", "https://www.tiktok.com/@akwaansa");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link.className).toContain("shadow-[3px_4px_0");
+  });
+
   it("hides the whole section when nothing is coming", () => {
     setCatalog([MUSIC_AVAILABLE, world("anime", "أنمي", 2)]);
     renderHome();
@@ -166,7 +176,7 @@ describe("the worlds page reads availability from the catalog", () => {
     expect(card).toHaveTextContent("قريبًا");
   });
 
-  it("shows the World's own artwork when the catalog has some", () => {
+  it("keeps a World's own artwork hidden until it opens: every upcoming card wears one plate", () => {
     setCatalog([
       MUSIC_AVAILABLE,
       world("series", "المسلسلات", 6, "upcoming", {
@@ -176,7 +186,8 @@ describe("the worlds page reads availability from the catalog", () => {
     ]);
     renderHome();
     const card = screen.getByTestId("upcoming-world-series");
-    expect(card.querySelector("img")).toBeTruthy();
+    expect(card.querySelector("img")).toBeNull();
+    expect(within(card).getByTestId("upcoming-world-plate").querySelector("svg")).toBeTruthy();
     expect(card).toHaveTextContent("المسلسلات");
     expect(card).toHaveTextContent("قريبًا");
   });

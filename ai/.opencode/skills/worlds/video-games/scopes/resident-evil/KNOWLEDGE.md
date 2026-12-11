@@ -212,6 +212,71 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
         "marhala",
         "bomb"
       ]
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من ريزدنت إيفل على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الجزء: وين يقع بين جزأين على خط الإصدار، أو على خط زمن القصة. ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما.",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "release",
+          "name": "بين إصدارين",
+          "brief": "موضع جزء أو ريميك بين جزأين متباعدين في الإصدار",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "story",
+          "name": "على خط القصة",
+          "brief": "موضع أحداث جزء على خط زمن القصة بين بدايتها (Resident Evil 0) وجزء متأخر",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 50
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أصلية من ريزدنت إيفل فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون ثابت ومعروف (مثل الأعشاب الخضراء والحمراء والزرقاء، أو شعار Umbrella الأحمر). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "item",
+          "name": "لون عنصر",
+          "brief": "عنصر لونه ثابت ومعروف (عشبة، شعار، سائل، مفتاح ملون)",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 30,
+      "imageAcquisition": "retrieve"
     }
   ]
 }

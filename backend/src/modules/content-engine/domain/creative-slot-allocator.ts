@@ -405,7 +405,11 @@ export function allocateCreativeSlots(
     }
     if (
       !fam.variants?.length &&
-      !canAuthorFamilyEvidence(effectiveEvidenceType(fam), input.mechanicKey)
+      !canAuthorFamilyEvidence(
+        effectiveEvidenceType(fam),
+        input.mechanicKey,
+        fam.closestSliderMode,
+      )
     ) {
       unsupportedEvidenceFamilyKeys.push(fam.familyKey);
       continue;
@@ -427,6 +431,7 @@ export function allocateCreativeSlots(
           !canAuthorFamilyEvidence(
             effectiveEvidenceType(fam, variant),
             input.mechanicKey,
+            variant.closestSliderMode ?? fam.closestSliderMode,
           ),
       )
     ) {
@@ -773,13 +778,17 @@ export function allocateCreativeSlots(
     const sliderDirective =
       closestSliderMode === 'numeric-references'
         ? 'SLIDER: numeric-references. '
-        : input.mechanicKey === 'closest' &&
-            (closestSliderMode === 'between-anchors' ||
-              (closestSliderMode === undefined &&
-                variant &&
-                selectedWf.family.modality === 'position-estimation'))
-          ? 'SLIDER: between-anchors. '
-          : '';
+        : closestSliderMode === 'colour-hue'
+          ? 'SLIDER: colour-hue. '
+          : closestSliderMode === 'voice-mimic'
+            ? 'SLIDER: voice-mimic. '
+            : input.mechanicKey === 'closest' &&
+                (closestSliderMode === 'between-anchors' ||
+                  (closestSliderMode === undefined &&
+                    variant &&
+                    selectedWf.family.modality === 'position-estimation'))
+              ? 'SLIDER: between-anchors. '
+              : '';
 
     const creativeAngle = isComposedFamily(selectedWf.family.familyKey)
       ? 'DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.'
@@ -903,7 +912,9 @@ export function allocateCreativeSlots(
  */
 export function familyCapacity(
   family: Pick<CanonicalFamily, 'capacity' | 'variants'> &
-    Partial<Pick<CanonicalFamily, 'evidenceType' | 'modality'>>,
+    Partial<
+      Pick<CanonicalFamily, 'evidenceType' | 'modality' | 'closestSliderMode'>
+    >,
   config: Pick<PlannerDiversityConfig, 'familyCapacityPerVariant'>,
   mechanicKey?: string,
 ): number {
@@ -915,6 +926,7 @@ export function familyCapacity(
           canAuthorFamilyEvidence(
             effectiveEvidenceType(family, variant),
             mechanicKey,
+            variant.closestSliderMode ?? family.closestSliderMode,
           ),
       ).length ?? 0)
     : (family.variants?.length ?? 0);
@@ -940,17 +952,27 @@ function pickVariant(
       canAuthorFamilyEvidence(
         effectiveEvidenceType(family, variant),
         mechanicKey,
+        variant.closestSliderMode ?? family.closestSliderMode,
       ),
   );
   if (variants.length === 0) return undefined;
-  const unusedHere = variants.filter(
+  // A template with a share takes its turn only when the draw lets it: the
+  // rotation would otherwise give it an equal turn whatever its share.
+  const rationed = variants.some((variant) => variant.share !== undefined);
+  const drawn = rationed
+    ? variants.filter(
+        (variant) => variant.share === undefined || rng() < variant.share,
+      )
+    : variants;
+  if (drawn.length === 0) return undefined;
+  const unusedHere = drawn.filter(
     (variant) => !usedInBatch.includes(variant.key),
   );
   const fresh = unusedHere.filter(
     (variant) => !usedRecently.includes(variant.key),
   );
   const pool =
-    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : variants;
+    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : drawn;
   return pool[Math.floor(rng() * pool.length) % pool.length];
 }
 

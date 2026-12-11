@@ -99,15 +99,21 @@ describe("semantic colour never becomes a team's identity", () => {
 
 describe("team colour never means correct or wrong", () => {
   it("draws the reveal in the reserved semantic colours, not a team's", () => {
+    // اقرأ خصمك's reveal is staged in its own component. The read's verdict is
+    // the semantic stamp; the team colour appears only on the point, which says
+    // whose it is, never whether anyone was right.
     const panel = read(
-      "src/features/live-game-session/components/ryo-gameplay-panel.tsx",
+      "src/features/live-game-session/components/ryo-staged-reveal.tsx",
     );
-    const revealBlock = panel.slice(panel.indexOf('data-testid="ryo-reveal"'));
-    expect(revealBlock).not.toMatch(TEAM_UTILITY);
+    const verdictBlock = panel.slice(
+      panel.indexOf('data-testid="ryo-reveal-read-verdict"'),
+      panel.indexOf("Beat 3"),
+    );
+    expect(verdictBlock).not.toMatch(TEAM_UTILITY);
     // A full surface with its own foreground, so it is legible the instant it lands.
-    expect(panel).toContain("bg-sem-success");
-    expect(panel).toContain("bg-sem-error");
-    expect(panel).toContain("text-sem-reveal-foreground");
+    expect(verdictBlock).toContain("bg-sem-success");
+    expect(verdictBlock).toContain("bg-sem-error");
+    expect(verdictBlock).toContain("text-sem-reveal-foreground");
   });
 
   it("keeps the lock indicators out of the verdict colours, since locking in is not a verdict", () => {
@@ -185,6 +191,7 @@ describe("no component holds a raw colour", () => {
       "src/features/live-game-session/match/components/challenge-countdown.tsx",
       "src/features/live-game-session/match/components/answer-option.tsx",
       "src/features/live-game-session/components/ryo-gameplay-panel.tsx",
+      "src/features/live-game-session/components/ryo-staged-reveal.tsx",
       "src/components/akwaan/team-score.tsx",
       "src/lib/team-identity.ts",
     ];
@@ -201,6 +208,7 @@ describe("no component holds a raw colour", () => {
     for (const path of [
       "src/features/worlds/components/world-card.tsx",
       "src/features/live-game-session/components/ryo-gameplay-panel.tsx",
+      "src/features/live-game-session/components/ryo-staged-reveal.tsx",
       "src/features/live-game-session/match/components/match-shell.tsx",
     ]) {
       expect(read(path), path).not.toMatch(RAW_PALETTE);

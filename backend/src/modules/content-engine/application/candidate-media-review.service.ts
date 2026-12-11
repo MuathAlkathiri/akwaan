@@ -17,9 +17,11 @@ import {
   CandidateMediaEvent,
   CandidateMediaRights,
   CandidateMediaSlot,
+  CandidateMediaSuggestion,
   CandidateMediaTransitionError,
   recordMediaReview,
   replaceMediaSlotAsset,
+  requestMediaSlotFetch,
   withLiveRights,
 } from '../domain/candidate-media-plan';
 import {
@@ -27,13 +29,26 @@ import {
   MediaSlotRequirement,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
-import { mediaIntentOf } from '../domain/candidate-media-intent';
+import { audioIntentOf, mediaIntentOf } from '../domain/candidate-media-intent';
+import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
+import {
+  YOUTUBE_AUDIO_PROVIDER,
+  YOUTUBE_LICENCE_NOTE,
+  youtubeVideoIdOf,
+} from '../infrastructure/youtube-song-search.provider';
+import { MediaAudioCheckService } from './media-audio-check.service';
+import { cutSongOpening } from './song-opening-cutter';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { EngineAudioIngestionService } from '../infrastructure/engine-audio-ingestion.service';
+import {
+  MYINSTANTS_AUDIO_PROVIDER,
+  MyInstantsAudioDiscoveryProvider,
+} from '../infrastructure/myinstants-audio.discovery';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import {
   CandidateMediaAttachDto,
+  CandidateMediaFetchFailureDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
   CandidateMediaSuggestionDto,
@@ -55,6 +70,9 @@ const STORAGE_FAILURES = new Set([
   'STORAGE_LOCAL_WRITE_FAILED',
   'STORAGE_MIRROR_WRITE_FAILED',
 ]);
+
+/** A fetched recording's clip length when the question sets none. */
+const FETCHED_CLIP_SECONDS = 20;
 
 /**
  * Admin media actions on an Engine candidate (roadmap §30.22, Phase 3A).
@@ -82,6 +100,9 @@ export class CandidateMediaReviewService {
     private readonly review: ContentEngineReviewService,
     @Optional() private readonly mediaRights?: MediaRightsService,
     @Optional() private readonly audio?: EngineAudioIngestionService,
+    @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
+    @Optional() private readonly trimmer?: AudioTrimmerService,
+    @Optional() private readonly audioCheck?: MediaAudioCheckService,
   ) {}
 
   async attachUpload(
@@ -153,9 +174,22 @@ export class CandidateMediaReviewService {
         message: 'Audio ingestion is not configured',
       });
     }
+    // A recording the fetch tool brought from YouTube is the song at length:
+    // the clip is cut out of it here, by the same rule as a store preview.
+    const fetched =
+      requirement.mediaType === 'audio' && youtubeVideoIdOf(derivedFrom)
+        ? await this.cutFetchedRecording(
+            candidate,
+            slotKey,
+            derivedFrom!,
+            file.buffer,
+            dto.sectionStartSeconds ?? 0,
+            actor,
+          )
+        : null;
     const ingested =
       requirement.mediaType === 'audio'
-        ? await this.audio!.ingestBytes(file.buffer)
+        ? await this.audio!.ingestBytes(fetched?.clip ?? file.buffer)
         : await this.ingestion.ingestBytes({
             bytes: file.buffer,
             acquisition: 'upload',
@@ -183,6 +217,14 @@ export class CandidateMediaReviewService {
         // rather than relied on to come back out of the ingest.
         provenance: {
           ...ingested.provenance,
+          ...(fetched
+            ? {
+                acquisition: 'retrieve' as const,
+                provider: YOUTUBE_AUDIO_PROVIDER,
+                sourceUrl: derivedFrom,
+                licenceNote: `${YOUTUBE_LICENCE_NOTE} · ${fetched.title} · from ${fetched.startSeconds}s, ${fetched.seconds}s`,
+              }
+            : {}),
           actorId: actor.id,
           ...(derivedFrom ? { derivedFromUrl: derivedFrom } : {}),
         },
@@ -206,11 +248,38 @@ export class CandidateMediaReviewService {
           : null,
       },
     });
+    // A fetched clip can be the wrong recording: the other results stay on
+    // offer so the reviewer can choose again without a new search.
+    const kept = fetched ? (next.previous?.suggestions ?? null) : null;
+    let attached = {
+      mediaPlan: kept
+        ? next.mediaPlan.map((entry) =>
+            entry.slotKey === slotKey ? { ...entry, suggestions: kept } : entry,
+          )
+        : next.mediaPlan,
+      mediaReviewRevision: next.mediaReviewRevision,
+    };
+    // The reviewer listened on YouTube and said where the clip starts: that
+    // was the decision, so the clip is approved as it lands (owner,
+    // 2026-12-11). A start the server found still waits for a listen.
+    if (fetched?.reviewerChoseStart) {
+      attached = this.transition(() =>
+        recordMediaReview(attached, {
+          slotKey,
+          expectedMediaReviewRevision: attached.mediaReviewRevision,
+          status: 'approved',
+          explanation: `Chosen on YouTube with a start of ${fetched.startSeconds}s`,
+          actorId: actor.id,
+          actorEmail: actor.email,
+          at: new Date(),
+        }),
+      );
+    }
     await this.write(candidate, {
       textRevisionMustMatch: true,
       set: {
-        mediaPlan: next.mediaPlan,
-        mediaReviewRevision: next.mediaReviewRevision,
+        mediaPlan: attached.mediaPlan,
+        mediaReviewRevision: attached.mediaReviewRevision,
         // The draft field the gate checks; only ever written from a stored
         // asset, and in exactly the canonical `ContentAssetDto` shape, which
         // draft creation validates with `forbidNonWhitelisted`. Type and
@@ -237,13 +306,14 @@ export class CandidateMediaReviewService {
     actor: AuthenticatedUser,
   ) {
     const { candidate, requirement } = await this.target(candidateId, slotKey);
-    if (
-      requirement.mediaType !== 'image' ||
-      !requirement.acquisition.includes('retrieve')
-    ) {
+    const isImageRetrieve =
+      requirement.mediaType === 'image' &&
+      requirement.acquisition.includes('retrieve');
+    const isAudioSlot = requirement.mediaType === 'audio';
+    if (!isImageRetrieve && !isAudioSlot) {
       throw new BadRequestException({
         code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
-        message: `Slot "${slotKey}" does not accept a retrieved image`,
+        message: `Slot "${slotKey}" does not accept a retrieved suggestion`,
       });
     }
     this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
@@ -257,17 +327,65 @@ export class CandidateMediaReviewService {
     if (!chosen) {
       throw new BadRequestException({
         code: 'MEDIA_SUGGESTION_UNKNOWN',
-        message: 'That image is not one of the suggestions on this slot',
+        message: 'That asset is not one of the suggestions on this slot',
       });
     }
 
-    const ingested = await this.ingestion.ingestRemote({
-      url: chosen.downloadUrl,
-      provenance: {
-        provider: chosen.provider,
-        licenceNote: chosen.licenceNote,
-      },
-    });
+    if (isAudioSlot && chosen.provider === YOUTUBE_AUDIO_PROVIDER) {
+      return this.requestFetch(candidate, slotKey, chosen, dto, actor);
+    }
+
+    let ingested:
+      | Awaited<ReturnType<EngineImageIngestionService['ingestRemote']>>
+      | Awaited<ReturnType<EngineAudioIngestionService['ingestBytes']>>;
+    if (isAudioSlot) {
+      if (
+        chosen.mediaType !== 'audio' ||
+        chosen.provider !== MYINSTANTS_AUDIO_PROVIDER
+      ) {
+        throw new BadRequestException({
+          code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
+          message: `Slot "${slotKey}" does not support server-side fetch for provider "${chosen.provider}"`,
+        });
+      }
+      if (!this.audio || !this.myInstants) {
+        throw new ServiceUnavailableException({
+          code: 'AUDIO_INGESTION_UNAVAILABLE',
+          message: 'Audio ingestion is not configured',
+        });
+      }
+      let bytes: Buffer;
+      try {
+        bytes = await this.myInstants.fetchAudioBytes(chosen.downloadUrl);
+      } catch (error) {
+        throw new UnprocessableEntityException({
+          code: 'AUDIO_DOWNLOAD_FAILED',
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+      const audioResult = await this.audio.ingestBytes(bytes);
+      ingested =
+        audioResult.status === 'resolved'
+          ? {
+              ...audioResult,
+              provenance: {
+                ...audioResult.provenance,
+                acquisition: 'retrieve',
+                provider: chosen.provider,
+                sourceUrl: chosen.downloadUrl,
+                licenceNote: chosen.licenceNote,
+              },
+            }
+          : audioResult;
+    } else {
+      ingested = await this.ingestion.ingestRemote({
+        url: chosen.downloadUrl,
+        provenance: {
+          provider: chosen.provider,
+          licenceNote: chosen.licenceNote,
+        },
+      });
+    }
     if (ingested.status !== 'resolved') {
       const body = { code: ingested.failureReason, message: ingested.detail };
       if (STORAGE_FAILURES.has(ingested.failureReason)) {
@@ -334,6 +452,263 @@ export class CandidateMediaReviewService {
       }),
     });
     return this.review.detail(candidateId);
+  }
+
+  /**
+   * A YouTube result was chosen. This host is refused the sound itself, so
+   * the choice is recorded and the owner's fetch tool brings the recording.
+   */
+  private async requestFetch(
+    candidate: EngineCandidateDocument,
+    slotKey: string,
+    chosen: CandidateMediaSuggestion,
+    dto: CandidateMediaSuggestionDto,
+    actor: AuthenticatedUser,
+  ) {
+    const next = this.transition(() =>
+      requestMediaSlotFetch(this.state(candidate), {
+        slotKey,
+        expectedMediaReviewRevision: dto.expectedMediaReviewRevision,
+        pendingFetch: {
+          provider: chosen.provider,
+          downloadUrl: chosen.downloadUrl,
+          title: chosen.title,
+          ...(dto.startSeconds !== undefined
+            ? { startSeconds: dto.startSeconds }
+            : {}),
+          chosenBy: actor.id,
+          chosenAt: new Date().toISOString(),
+        },
+      }),
+    );
+    await this.write(candidate, {
+      set: {
+        mediaPlan: next.mediaPlan,
+        mediaReviewRevision: next.mediaReviewRevision,
+      },
+      event: this.event('media_fetch_requested', [slotKey], actor, candidate, {
+        mediaReviewRevision: next.mediaReviewRevision,
+        details: {
+          provider: chosen.provider,
+          pageUrl: chosen.pageUrl,
+          startSeconds: dto.startSeconds ?? null,
+        },
+      }),
+    });
+    return this.review.detail(candidate.candidateId);
+  }
+
+  /**
+   * Every open candidate slot waiting on the fetch tool, oldest choice first.
+   * The tool fetches each recording and sends it to the slot's upload route
+   * with `derivedFromUrl` set to `downloadUrl`.
+   */
+  async pendingFetches() {
+    const candidates = await this.candidates
+      .find({
+        'mediaPlan.pendingFetch.downloadUrl': { $exists: true },
+        publishedContentItemId: null,
+        reviewStatus: { $nin: ['approved', 'rejected'] },
+      })
+      .select('candidateId jobId mediaPlan mediaReviewRevision authoring draft')
+      .limit(500)
+      .lean()
+      .exec();
+    const pending = candidates.flatMap((candidate) =>
+      ((candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[])
+        .filter((slot) => slot.pendingFetch?.downloadUrl && !slot.asset?.url)
+        .map((slot) => {
+          const fetch = slot.pendingFetch!;
+          const intent = audioIntentOf(candidate.authoring, slot.slotKey);
+          return {
+            candidateId: candidate.candidateId,
+            jobId: String(candidate.jobId),
+            slotKey: slot.slotKey,
+            provider: fetch.provider,
+            downloadUrl: fetch.downloadUrl,
+            videoId: youtubeVideoIdOf(fetch.downloadUrl),
+            title: fetch.title,
+            song: intent?.subjectAr || intent?.subject || null,
+            startSeconds: fetch.startSeconds ?? null,
+            chosenAt: fetch.chosenAt,
+            expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+          };
+        }),
+    );
+    return pending.sort((a, b) => a.chosenAt.localeCompare(b.chosenAt));
+  }
+
+  private async cutFetchedRecording(
+    candidate: EngineCandidateDocument,
+    slotKey: string,
+    sourceUrl: string,
+    bytes: Buffer,
+    sectionStartSeconds: number,
+    actor: AuthenticatedUser,
+  ): Promise<{
+    clip: Buffer;
+    title: string;
+    startSeconds: number;
+    seconds: number;
+    reviewerChoseStart: boolean;
+  }> {
+    if (!this.trimmer?.isAvailable()) {
+      throw new ServiceUnavailableException({
+        code: 'AUDIO_TRIMMER_UNAVAILABLE',
+        message: 'The audio cutter is not available on this server',
+      });
+    }
+    const slot = this.state(candidate).mediaPlan.find(
+      (entry) => entry.slotKey === slotKey,
+    );
+    const chosen = (slot?.suggestions ?? []).find(
+      (suggestion) => suggestion.downloadUrl === sourceUrl,
+    );
+    const intent = audioIntentOf(candidate.authoring, slotKey);
+    const [songTitle, ...artist] = (
+      intent?.subjectAr ||
+      intent?.subject ||
+      chosen?.title ||
+      ''
+    ).split(/\s+[-–—]\s+/);
+    // The start the reviewer gave with this very recording, if any.
+    const chosenStart =
+      slot?.pendingFetch?.downloadUrl === sourceUrl
+        ? slot.pendingFetch.startSeconds
+        : undefined;
+    // A window of the recording only makes sense around a start inside it.
+    if (
+      sectionStartSeconds > 0 &&
+      (chosenStart === undefined || chosenStart < sectionStartSeconds)
+    ) {
+      throw new BadRequestException({
+        code: 'MEDIA_SECTION_MISMATCH',
+        message: 'The file sent does not hold the chosen start',
+      });
+    }
+    const startSeconds =
+      chosenStart === undefined ? undefined : chosenStart - sectionStartSeconds;
+    let cut: Awaited<ReturnType<typeof cutSongOpening>> | null = null;
+    try {
+      // The recording is used as it came: re-encoding minutes of sound to
+      // cut fifteen seconds timed out on this host (staging, 2026-12-11).
+      const sourceSeconds = await this.trimmer.durationSeconds(bytes);
+      // A window that ends before the chosen start: the video is shorter.
+      // Cutting would quietly hand back an earlier part instead.
+      if (!(sectionStartSeconds > 0 && startSeconds! >= sourceSeconds)) {
+        cut = await cutSongOpening(
+          { trimmer: this.trimmer, audioCheck: this.audioCheck },
+          {
+            source: bytes,
+            sourceSeconds,
+            seconds: intent?.openingClipSeconds ?? FETCHED_CLIP_SECONDS,
+            clipTitle: chosen?.title ?? songTitle,
+            songTitle,
+            artist: artist.join(' - '),
+            avoidSungTitles: intent?.avoidSungTitles,
+            startSeconds,
+            jobId: String(candidate.jobId),
+            reservationScope: `${candidate.candidateId}:${slotKey}`,
+            sourceKey: sourceUrl,
+          },
+        );
+      }
+    } catch (error) {
+      throw new UnprocessableEntityException({
+        code: 'AUDIO_CUT_FAILED',
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+    if (!cut) {
+      await this.recordFetchFailure(
+        candidate,
+        slotKey,
+        'START_BEYOND_RECORDING',
+        actor,
+      );
+      throw new UnprocessableEntityException({
+        code: 'START_BEYOND_RECORDING',
+        message: 'The start second is past the end of this recording',
+      });
+    }
+    if (cut.status !== 'cut') {
+      // The slot stops waiting and says why, so the fetch tool does not send
+      // the same recording again and the reviewer sees what to do.
+      await this.recordFetchFailure(
+        candidate,
+        slotKey,
+        cut.failureReason,
+        actor,
+      );
+      throw new UnprocessableEntityException({
+        code: cut.failureReason,
+        message:
+          'No usable clip was found in this recording; choose it again with a start second',
+      });
+    }
+    return {
+      clip: cut.clip,
+      title: chosen?.title ?? songTitle,
+      startSeconds: cut.startSeconds + sectionStartSeconds,
+      seconds: Math.round(cut.seconds),
+      reviewerChoseStart: chosenStart !== undefined,
+    };
+  }
+
+  /**
+   * The fetch tool could not bring the chosen clip. Only the choice it tried
+   * is cancelled: a newer one has moved the revision on.
+   */
+  async reportFetchFailure(
+    candidateId: string,
+    slotKey: string,
+    dto: CandidateMediaFetchFailureDto,
+    actor: AuthenticatedUser,
+  ) {
+    const { candidate } = await this.target(candidateId, slotKey);
+    this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
+    const slot = this.state(candidate).mediaPlan.find(
+      (entry) => entry.slotKey === slotKey,
+    );
+    if (slot?.pendingFetch?.downloadUrl !== dto.downloadUrl) {
+      throw new ConflictException({
+        code: 'MEDIA_FETCH_NOT_PENDING',
+        message: 'This slot is not waiting for that recording',
+      });
+    }
+    await this.recordFetchFailure(
+      candidate,
+      slotKey,
+      dto.reason,
+      actor,
+      dto.detail,
+    );
+    return this.review.detail(candidateId);
+  }
+
+  private async recordFetchFailure(
+    candidate: EngineCandidateDocument,
+    slotKey: string,
+    failureReason: string,
+    actor: AuthenticatedUser,
+    failureDetail: string | null = null,
+  ): Promise<void> {
+    const state = this.state(candidate);
+    const mediaReviewRevision = state.mediaReviewRevision + 1;
+    await this.write(candidate, {
+      set: {
+        mediaPlan: state.mediaPlan.map((entry) =>
+          entry.slotKey === slotKey
+            ? { ...entry, pendingFetch: null, failureReason, failureDetail }
+            : entry,
+        ),
+        mediaReviewRevision,
+      },
+      event: this.event('media_fetch_failed', [slotKey], actor, candidate, {
+        mediaReviewRevision,
+        details: { failureReason, failureDetail },
+      }),
+    });
   }
 
   async recordReview(

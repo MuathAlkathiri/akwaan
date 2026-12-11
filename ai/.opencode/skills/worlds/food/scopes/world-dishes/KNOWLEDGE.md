@@ -1,0 +1,198 @@
+# Scope Knowledge Profile: world-dishes
+
+> Family catalog: the Gate 1 families (owner, 2026-12-10) plus colour recall
+> for مين أقرب (owner, 2026-12-10, after Gate 1). «لا تحرقها» (`dish-ingredients`)
+> draws only from owner-approved records in `content-sources/food/world-dishes/dishes.json`.
+
+## Identity / Boundaries
+World Dishes as players in the region know them: «أكلات عالمية». See SCOPE.md for the boundary.
+
+## Strong Content Territories
+Awaiting the Families text.
+
+## Weak / Boring Territories
+Awaiting the Families text.
+
+## Machine-Readable Family Catalog
+
+The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engine from the Scope's owner-approved dish records, then the Gate 1 families for اقرأ خصمك، مين أقرب and القنبلة, and `character-colour-recall` (مين أقرب `colour-hue`, D-134).
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "food.world-dishes",
+  "families": [
+    {
+      "familyKey": "dish-ingredients",
+      "name": "لا تحرقها: مكوّنات الطبق",
+      "description": "النسخة المرجعية لطبق عالمي معروف (بيتزا مارغريتا، رول كاليفورنيا، سلطة يونانية…). ثماني بطاقات: خمس من المكوّنات اللي يعرف الناس الطبق فيها (معرفة عامة، مو وصفة بالمقادير)، وثلاث من طبق جار وغلط بوضوح. الإضافة اللي «تجي أحيانًا» ما تطلع بطاقة أبدًا. المحرك يركّب الطبق من سجل اعتمده المالك، والموديل ما يكتب شي. الزوايا: الطبق الأصلي.",
+      "playerSolve": "اختر من ثلاث إلى خمس بطاقات تعرف إنها في الطبق. بطاقة غلط وحدة تحرق الطبق كله.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "la_tahriqha"
+      ],
+      "status": "active",
+      "capacity": 25
+    },
+    {
+      "familyKey": "food-photo",
+      "name": "وش هذا؟ (صورة أكل)",
+      "description": "أطباق المطابخ غير العربية. صورة واحدة حقيقية بدون اسم الطبق أو المنتج أو المطعم مكتوب (لا منيو ولا علبة ولا غلاف ولا لافتة، D-013). كل صورة تحمل مصدرها وادعاء مكتوب بما تعرضه (D-116). الإجابات المقبولة بالعربي وكتابته الشائعة وبالإنجليزي إذا كان معروف به (D-124).",
+      "playerSolve": "تعرّف على اللي في الصورة في ثانيتين وقل اسمه.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "dish",
+          "name": "اسم الأكلة",
+          "brief": "صورة طبق عالمي معروف (رامن، تاكو، بايلا)",
+          "prompt": "وش اسم هالأكلة؟"
+        },
+        {
+          "key": "country",
+          "name": "بلد الأكلة",
+          "brief": "للأصول اللي ما عليها خلاف فقط (لا كباب، لا بقلاوة)",
+          "prompt": "هالأكلة من أي بلد؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "dish-roots",
+      "name": "أصل الأكلة",
+      "description": "أصل أو قصة اسم طبق عالمي، للأصول اللي ما عليها خلاف فقط (الرامن ← مقتبس من الصين، سلطة السيزر ← المكسيك). الجواب «المتوقع» غلط في كثير منها.",
+      "playerSolve": "اللي يعرف يتصنّع الشك، واللي ما يعرف يتصنّع الثقة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "adapted-from",
+          "name": "مقتبس من",
+          "brief": "«{أكلة} أصلها مقتبس من مطبخ أي بلد؟»"
+        },
+        {
+          "key": "name-meaning",
+          "name": "معنى الاسم",
+          "brief": "«اسم “{أكلة}” وش معناه؟»"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "odd-dish-out",
+      "name": "الدخيلة",
+      "description": "ثلاث أكلات من بلد ووحدة لا (ريزوتو، لازانيا، نيوكي، بايلا ← البايلا). بلد كل أكلة بدون خلاف.",
+      "playerSolve": "حدد المشترك بين ثلاث وطلّع الرابعة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-from-country",
+          "name": "مو من البلد",
+          "brief": "«أي وحدة من هذي الأكلات مو {جنسية}؟»"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "food-per-capita",
+      "name": "نصيب الفرد",
+      "description": "كم كيلو من صنف نصيب الفرد في دولة من العالم بالسنة، وسعرنا مرساة أحيانًا. الرقم من FAOSTAT «food available for consumption» (اللحوم والسمك مؤكدة من Our World in Data أيضًا؛ الباقي من FAOSTAT وحده، ومصدر واحد معتبر يكفي في الأكل)، والسنة مكتوبة في السؤال دائمًا (D-005)، وآخر سنة في الملف فقط، والأصناف اللي أقل من 5 كيلو ما تدخل، والصياغة «نصيب الفرد» مو «كم ياكل». المؤشر يبنيه المحرك حول الرقم بخطوة 1 (كيلو)، والرقم ما يجي في النص. لا سؤال عن لحم الخنزير. ما يجتمع سؤالان منها في دفعة وحدة من خمسة.",
+      "playerSolve": "قدّر الكيلوات بمرساة («تقريبًا كيلو في الأسبوع؟») وتجادلوا.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "per-capita-kg",
+          "name": "كيلو للفرد بالسنة",
+          "brief": "«كم كيلو سمك ومأكولات بحرية نصيب الفرد في اليابان بالسنة؟ (2024)» ← 42",
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة حقيقية يجيبها المحرك فيها طبق عالمي معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون صلصة الطماطم في هذي البيتزا»، «تذكّر لون السلمون في هذا السوشي»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. السؤال دائمًا يقول «في هذي الصورة» لأن لون الطبق يختلف من صورة لصورة. القطعة جزء واحد من الطبق بلون مشبّع (صلصة، خضار، سمك، كاري)؛ الخبز والعجين واللحم البني ما تدخل.",
+      "playerSolve": "ثبّت لون القطعة المسمّاة في الصورة قبل ما تتحول أبيض وأسود، ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "dish-part",
+          "name": "لون جزء من الطبق",
+          "brief": "جزء واحد مسمّى من طبق عالمي معروف، بلون مشبّع في الصورة، «في هذي الصورة»",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 30
+    }
+  ]
+}
+```

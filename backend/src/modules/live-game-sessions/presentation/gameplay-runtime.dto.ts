@@ -166,3 +166,32 @@ export class SubmitGameplaySocketCommandDto extends GameplayRoundSocketMutationD
   @IsObject()
   payload!: GameplayCommandPayload;
 }
+
+/**
+ * A Bomb reading still being spoken. Not a command: it carries no revisions
+ * and no required id, because a miss changes nothing (see `ProbeBombAnswer`).
+ */
+export class BombProbeSocketDto {
+  @IsUUID()
+  sessionId!: string;
+
+  @IsUUID()
+  roundId!: string;
+
+  @IsInt()
+  @Min(0)
+  itemIndex!: number;
+
+  @IsString()
+  @MaxLength(240)
+  heard!: string;
+
+  @IsOptional()
+  @IsUUID()
+  commandId?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(600)
+  clientJson?: string;
+}

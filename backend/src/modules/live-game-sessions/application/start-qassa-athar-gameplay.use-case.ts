@@ -1,0 +1,261 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { randomInt, randomUUID } from 'crypto';
+import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
+import { ChallengeTypeRepository } from '../../world-content/persistence/challenge-type.repository';
+import { WorldChallengeConfigurationRepository } from '../../world-content/persistence/world-challenge-configuration.repository';
+import {
+  GAMEPLAY_RUNTIME_REPOSITORY,
+  GameplayRuntimeRepository,
+} from '../domain/gameplay-runtime.repository';
+import {
+  LIVE_GAME_SESSION_REPOSITORY,
+  LiveGameSessionRepository,
+} from '../domain/live-game-session.repository';
+import { LiveSessionDomainError } from '../domain/live-session.errors';
+import {
+  QASSA_ATHAR_ROUND_COUNT,
+  QassaAtharDataset,
+  validateQassaAtharDataset,
+} from '../domain/qassa-athar-clues';
+import { QASSA_ATHAR_DATASET } from '../domain/qassa-athar-dataset';
+import { QASSA_ATHAR_MODE_KEY } from '../domain/qassa-athar-gameplay.plugin';
+import { CreateGameplayRuntime } from './gameplay-runtime.queries';
+import {
+  CreateGameplayRound,
+  StartGameplayRound,
+  StartGameplayRuntime,
+} from './gameplay-runtime.lifecycle';
+import { StartTeamTurn, SwitchActiveTeam } from './live-session-turn.use-cases';
+import {
+  buildTeamRotations,
+  createTeamActionAssignmentState,
+  serializeTeamActionAssignments,
+} from '../domain/team-action-assignment';
+import { eligibleParticipantsOf, teamCaptainsOf } from './start-top5.use-case';
+
+/**
+ * The animals that may be hidden in this match: those of the Scopes it was set
+ * up with. Guesses are still taken from the whole list — an animal outside the
+ * chosen Scopes can be guessed, it just can never be the answer.
+ */
+export function qassaAtharHiddenPool(
+  dataset: QassaAtharDataset,
+  scopeIds: readonly string[],
+): string[] {
+  const chosen = new Set(scopeIds);
+  return dataset.animals
+    .filter((animal) => chosen.has(animal.scopeId))
+    .map((animal) => animal.id);
+}
+
+/**
+ * The hidden animals for one challenge: one per round, never the same twice,
+ * all from the match's chosen Scopes.
+ *
+ * `randomIndex` is injected so the draw can be tested; the caller passes a
+ * cryptographic source.
+ */
+export function drawQassaAtharSecrets(
+  dataset: QassaAtharDataset,
+  scopeIds: readonly string[],
+  randomIndex: (exclusiveMax: number) => number,
+): string[] {
+  const pool = qassaAtharHiddenPool(dataset, scopeIds);
+  const drawn: string[] = [];
+  while (drawn.length < QASSA_ATHAR_ROUND_COUNT && pool.length) {
+    drawn.push(...pool.splice(randomIndex(pool.length), 1));
+  }
+  return drawn;
+}
+
+/**
+ * Starts «خمّن المخفي».
+ *
+ * The challenge uses no content items: its animals come from the reviewed list
+ * in code. This draws the three hidden animals, builds each team's turn
+ * rotation (captain first, where a team chose one) and opens round 1 for the
+ * team that picked the tile. There is no coin flip.
+ */
+@Injectable()
+export class StartQassaAtharGameplay {
+  constructor(
+    @Inject(LIVE_GAME_SESSION_REPOSITORY)
+    private readonly sessions: LiveGameSessionRepository,
+    @Inject(GAMEPLAY_RUNTIME_REPOSITORY)
+    private readonly runtimes: GameplayRuntimeRepository,
+    private readonly challengeTypes: ChallengeTypeRepository,
+    private readonly configurations: WorldChallengeConfigurationRepository,
+    private readonly createRuntime: CreateGameplayRuntime,
+    private readonly startRuntime: StartGameplayRuntime,
+    private readonly createRound: CreateGameplayRound,
+    private readonly startRound: StartGameplayRound,
+    private readonly startTeamTurn: StartTeamTurn,
+    private readonly switchActiveTeam: SwitchActiveTeam,
+  ) {}
+
+  async execute(input: {
+    sessionId: string;
+    actorId: string;
+    worldId: string;
+    slotKey: WorldChallengeSlotKey;
+    /** The team that picked the tile; it opens round 1. */
+    startingTeamId?: string;
+    /** Slugs of the Scopes chosen for this match; the hidden animals' pool. */
+    hiddenScopeIds: string[];
+  }) {
+    // An unreviewed or empty list is not playable. Refused here, before any
+    // session state changes, so a failed launch leaves nothing behind.
+    if (validateQassaAtharDataset(QASSA_ATHAR_DATASET).length) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_DATASET_NOT_READY',
+        'The خمّن المخفي animal list is not ready to play',
+      );
+    }
+    // Three rounds need three different animals from the chosen Scopes.
+    if (
+      qassaAtharHiddenPool(QASSA_ATHAR_DATASET, input.hiddenScopeIds).length <
+      QASSA_ATHAR_ROUND_COUNT
+    ) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_SCOPE_POOL_TOO_SMALL',
+        'The chosen Scopes hold too few animals to hide one per round',
+      );
+    }
+    const session = await this.sessions.findById(input.sessionId);
+    if (!session || session.controllerActorId !== input.actorId) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_LAUNCH_FORBIDDEN',
+        'Only the session controller can launch خمّن المخفي',
+      );
+    }
+    const sessionState = session.serialize();
+    if (sessionState.status !== 'active') {
+      throw new LiveSessionDomainError(
+        'SESSION_NOT_ACTIVE',
+        'Start the live session before launching خمّن المخفي',
+      );
+    }
+
+    const configuration = await this.configurations.findByWorldAndSlot(
+      input.worldId,
+      input.slotKey,
+    );
+    const mechanic = configuration
+      ? await this.challengeTypes.findById(
+          String(configuration.challengeTypeId),
+        )
+      : null;
+    if (!configuration || !mechanic || mechanic.slug !== QASSA_ATHAR_MODE_KEY) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_SLOT_INVALID',
+        'The selected board slot must use the خمّن المخفي mechanic',
+      );
+    }
+
+    const teams = sessionState.teams.map((team) => team.id);
+    if (teams.length !== 2) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_REQUIRES_TWO_TEAMS',
+        'خمّن المخفي is played between exactly two teams',
+      );
+    }
+    const startingTeamId = input.startingTeamId ?? sessionState.activeTeamId;
+    if (!startingTeamId || !teams.includes(startingTeamId)) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_STARTING_TEAM_INVALID',
+        'خمّن المخفي needs the team that picked the tile to start',
+      );
+    }
+
+    // Align the session's own turn with the Match's, so the runtime's active
+    // team and the session's are the same team from the first guess onward.
+    if (!sessionState.activeTeamId) {
+      await this.startTeamTurn.execute({
+        sessionId: input.sessionId,
+        actorId: input.actorId,
+        commandId: randomUUID(),
+        expectedRevision: session.revision,
+        teamId: startingTeamId,
+        reason: 'qassa-athar-start',
+      });
+    } else if (sessionState.activeTeamId !== startingTeamId) {
+      await this.switchActiveTeam.execute({
+        sessionId: input.sessionId,
+        actorId: input.actorId,
+        commandId: randomUUID(),
+        expectedRevision: session.revision,
+        teamId: startingTeamId,
+        reason: 'qassa-athar-start',
+      });
+    }
+    const launchedSession =
+      (await this.sessions.findById(input.sessionId)) ?? session;
+
+    // Every team's whole roster in turn, or its lobby captain. The plugin
+    // opens each turn for one phone.
+    const launchedState = launchedSession.serialize();
+    const rotations = createTeamActionAssignmentState(
+      buildTeamRotations({
+        teams,
+        participants: eligibleParticipantsOf(launchedState),
+        randomIndex: () => 0,
+        captains: teamCaptainsOf(launchedState),
+      }),
+    );
+
+    const actor = { kind: 'user' as const, actorId: input.actorId };
+    await this.createRuntime.execute({
+      sessionId: input.sessionId,
+      actor,
+      commandId: randomUUID(),
+      expectedSessionRevision: launchedSession.revision,
+      modeKey: QASSA_ATHAR_MODE_KEY,
+      modeVersion: 1,
+      initialState: {
+        challengeId: randomUUID(),
+        worldId: input.worldId,
+        slotKey: input.slotKey,
+        teamIdsJson: JSON.stringify(teams),
+        activeTeamId: startingTeamId,
+        // Drawn once, here, and never sent to any client.
+        secretIdsJson: JSON.stringify(
+          drawQassaAtharSecrets(
+            QASSA_ATHAR_DATASET,
+            input.hiddenScopeIds,
+            randomInt,
+          ),
+        ),
+        teamActionJson: serializeTeamActionAssignments(rotations),
+      } as never,
+    });
+
+    let runtime = (await this.runtimes.findBySessionId(input.sessionId))!;
+    await this.startRuntime.execute({
+      sessionId: input.sessionId,
+      actor,
+      commandId: randomUUID(),
+      expectedSessionRevision: launchedSession.revision,
+      expectedRuntimeRevision: runtime.revision,
+    });
+    runtime = (await this.runtimes.findBySessionId(input.sessionId))!;
+    await this.createRound.execute({
+      sessionId: input.sessionId,
+      actor,
+      commandId: randomUUID(),
+      expectedSessionRevision: launchedSession.revision,
+      expectedRuntimeRevision: runtime.revision,
+      activeTeamId: startingTeamId,
+    });
+    runtime = (await this.runtimes.findBySessionId(input.sessionId))!;
+    const roundId = runtime.serialize().activeRound!.id;
+    await this.startRound.execute({
+      sessionId: input.sessionId,
+      roundId,
+      actor,
+      commandId: randomUUID(),
+      expectedSessionRevision: launchedSession.revision,
+      expectedRuntimeRevision: runtime.revision,
+    });
+    return this.runtimes.findBySessionId(input.sessionId);
+  }
+}

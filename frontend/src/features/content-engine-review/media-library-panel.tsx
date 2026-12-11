@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { PlayerFacesPanel } from "./player-faces-panel";
+import { VehiclePhotosPanel } from "./vehicle-photos-panel";
 import type { MediaLibraryEntry } from "./types";
 
 /**
@@ -39,14 +40,21 @@ function errorMessage(err: unknown): string {
 }
 
 export function MediaLibraryPanel() {
-  const [view, setView] = useState<"library" | "player-faces">("library");
+  const [view, setView] = useState<"library" | "vehicle-photos" | "player-faces">("library");
   return (
     <div className="space-y-4">
       <nav aria-label="أقسام مكتبة الصور" className="flex flex-wrap gap-2">
         <Button type="button" variant={view === "library" ? "default" : "outline"} onClick={() => setView("library")}>صور المكتبة</Button>
+        <Button type="button" variant={view === "vehicle-photos" ? "default" : "outline"} onClick={() => setView("vehicle-photos")}>صور السيارات</Button>
         <Button type="button" variant={view === "player-faces" ? "default" : "outline"} onClick={() => setView("player-faces")}>وجوه اللاعبين</Button>
       </nav>
-      {view === "library" ? <LibraryEntries /> : <PlayerFacesPanel />}
+      {view === "library" ? (
+        <LibraryEntries />
+      ) : view === "vehicle-photos" ? (
+        <VehiclePhotosPanel />
+      ) : (
+        <PlayerFacesPanel />
+      )}
     </div>
   );
 }
@@ -84,7 +92,7 @@ function LibraryEntries() {
     onError: (err) => setError(errorMessage(err)),
   });
 
-  const entries = library.data ?? [];
+  const entries = (library.data ?? []).filter((entry) => entry.kind !== "vehicle-photo");
 
   return (
     <section className="space-y-4 rounded-2xl border bg-card p-4" data-testid="media-library-panel">

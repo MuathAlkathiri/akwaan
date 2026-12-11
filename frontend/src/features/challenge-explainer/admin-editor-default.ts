@@ -1,5 +1,8 @@
 // Empty form defaults for the legacy admin editor.
-import type { OneClueTutorialScenario } from "./tutorial-scenario";
+import type {
+  OneClueTutorialScenario,
+  QassaAtharTutorialScenario,
+} from "./tutorial-scenario";
 
 export const SAMPLE_ONE_CLUE_TUTORIAL_SCENARIO: OneClueTutorialScenario = {
   kind: "one-clue",
@@ -33,4 +36,31 @@ export const SAMPLE_ONE_CLUE_TUTORIAL_SCENARIO: OneClueTutorialScenario = {
     matchPointDelta: 1,
     reason: "one-clue.progressive-lock",
   },
+};
+
+/**
+ * What the «خمّن المخفي» editor authors: the hidden animal and the guesses, in
+ * order. Everything else in the stored scenario is derived by the server.
+ */
+export type QassaAtharTutorialDraft = Pick<
+  QassaAtharTutorialScenario,
+  "kind" | "version" | "hiddenAnimalId" | "guesses" | "caption"
+>;
+
+/**
+ * The editor's starting draft. The ids are the server animal list's own
+ * (`qassa-athar-animals.json`); there is no endpoint listing them, so the
+ * editor takes ids as text and starts from this known-good set.
+ */
+export const SAMPLE_QASSA_ATHAR_TUTORIAL_DRAFT: QassaAtharTutorialDraft = {
+  kind: "qassa-athar",
+  version: 1,
+  hiddenAnimalId: "dromedary-camel",
+  guesses: [
+    { team: "team-a", animalId: "lion" },
+    { team: "team-b", animalId: "plains-zebra" },
+    { team: "team-a", animalId: "arabian-oryx" },
+    { team: "team-b", animalId: "dromedary-camel" },
+  ],
+  caption: "",
 };

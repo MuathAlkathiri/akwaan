@@ -2,8 +2,8 @@
  * Turns a wiki sound file into a WAV the engine stores (D-130).
  *
  * The engine finds an audio slot's clip on the Scope's Fandom wiki but cannot
- * download it: Fandom's CDN refuses Render's datacenter addresses. It answers
- * any browser origin, though, so the reviewer's browser fetches the file,
+ * always download it: Fandom's CDN has refused Render's addresses. It answers
+ * a request that sends no Referer, so the reviewer's browser fetches the file,
  * decodes it (the wiki serves Ogg Vorbis) and writes 16-bit PCM WAV, which
  * every phone's browser plays and the server accepts.
  */

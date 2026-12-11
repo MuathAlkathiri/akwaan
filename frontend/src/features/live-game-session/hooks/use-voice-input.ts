@@ -34,6 +34,7 @@ export type VoiceInputState =
 
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
+  confidence?: number;
 }
 
 interface SpeechRecognitionResultLike {
@@ -65,6 +66,7 @@ interface SpeechRecognitionLike extends EventTarget {
   onresult: ((event: SpeechRecognitionEventLike) => void) | null;
   onerror: ((event: SpeechRecognitionErrorEventLike) => void) | null;
   onend: (() => void) | null;
+  onaudiostart?: (() => void) | null;
 }
 
 interface SpeechRecognitionConstructor {
@@ -89,9 +91,74 @@ const RESET_DELAY_MS = 1_200;
  * one, so the caller gets the list and lets the server judge it. Three is where
  * the list stops being guesses about this sentence and starts being noise.
  */
-const MAX_ALTERNATIVES = 3;
+const MAX_ALTERNATIVES = 6;
 /** Long enough that a restart is not a busy loop, short enough to feel live. */
 const RESTART_DELAY_MS = 250;
+/** The longest a struggling engine is left alone before the next try. */
+const MAX_RESTART_DELAY_MS = 2_000;
+/**
+ * A whole-turn listener keeps ONE engine open across tries (see `start`). When
+ * that engine ends by itself after hearing something — a platform that cannot
+ * stay open, or the service's own limit — the next one opens this soon after
+ * the end. After the end, never on a timer from the answer: a recogniser
+ * started while the last one still holds the microphone is refused by the
+ * browser (2026-12-08 playtest: a 60 ms timer left القنبلة's mic dead for the
+ * rest of the turn).
+ */
+const AFTER_ANSWER_RESTART_MS = 30;
+/** An engine that ends sooner than this without hearing anything is failing. */
+const EMPTY_END_MS = 1_000;
+/**
+ * A permission refusal after this hook has already heard the player is the
+ * browser refusing an overlapping start, not the player saying no. It is
+ * retried this many times in a row before it is believed — and "in a row"
+ * starts again with every picture, every sound heard, and every tap on the
+ * mic, so one bad moment cannot silence the rest of a turn.
+ */
+const MAX_REFUSALS_AFTER_HEARING = 3;
+
+/**
+ * Which speech engine is behind `SpeechRecognition`. They differ in ways the
+ * API does not report: Safari's continuous mode is unreliable, and Chrome on
+ * Android marks a reading that is still growing as final (with confidence 0).
+ */
+export type VoiceEngineKind = "ios" | "android" | "desktop";
+
+export function voiceEngineKind(
+  userAgent: string = typeof navigator === "undefined"
+    ? ""
+    : navigator.userAgent,
+  touchPoints: number = typeof navigator === "undefined"
+    ? 0
+    : (navigator.maxTouchPoints ?? 0),
+): VoiceEngineKind {
+  if (/iPhone|iPad|iPod/i.test(userAgent)) return "ios";
+  // iPadOS reports a desktop Mac; only its touch screen tells them apart.
+  if (/Macintosh/i.test(userAgent) && touchPoints > 1) return "ios";
+  if (/Android/i.test(userAgent)) return "android";
+  return "desktop";
+}
+
+/**
+ * What was measured about the last reading this hook handed over. Carried to
+ * the server's log by the caller so a playtest can be read back per device;
+ * it never decides anything.
+ */
+export interface VoiceAttemptMeta {
+  /** A final result, the engine ending without one, or a reading in progress. */
+  src: "final" | "end" | "interim";
+  eng: VoiceEngineKind;
+  /** Whether the engine was asked to stay open across sentences. */
+  cont: boolean;
+  /** From the first sound of this sentence to the hand-over. */
+  hearMs: number;
+  /** Readings seen before the hand-over. */
+  interims: number;
+  /** Engines opened since the turn, item or question last changed. */
+  engines: number;
+  /** Engine errors since the previous hand-over, most recent last. */
+  errors: string[];
+}
 
 export const DEFAULT_VOICE_LANG = "ar-SA";
 
@@ -102,6 +169,7 @@ export function useVoiceInput({
   lang = DEFAULT_VOICE_LANG,
   autoListen = false,
   onFinalTranscript,
+  onInterimTranscript,
 }: {
   /** The caller's own rule for "may this surface listen right now". */
   enabled: boolean;
@@ -123,6 +191,13 @@ export function useVoiceInput({
    * else the engine ranked below it.
    */
   onFinalTranscript: (transcript: string, alternatives: string[]) => void;
+  /**
+   * Called with the sentence in progress each time its reading changes, before
+   * the engine has decided it is over. Whole-turn listeners only: القنبلة asks
+   * the server whether the answer is in it yet, because in a loud room the
+   * engine's "final" comes late or never.
+   */
+  onInterimTranscript?: (transcript: string) => void;
 }): {
   state: VoiceInputState;
   transcript: string;
@@ -130,21 +205,54 @@ export function useVoiceInput({
   start: () => void;
   stop: (nextState?: VoiceInputState) => void;
   toggleMute: () => void;
+  /** Measurements of the last reading handed over; see `VoiceAttemptMeta`. */
+  meta: () => VoiceAttemptMeta | undefined;
 } {
   const [state, setState] = useState<VoiceInputState>("idle");
   const [transcript, setTranscript] = useState("");
   const [muted, setMuted] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike>();
+  // The running whole-turn engine, and how to make it forget the sentence in
+  // progress without letting go of the microphone.
+  const engineRef = useRef<{
+    recognition: SpeechRecognitionLike;
+    skip: () => void;
+  }>();
   // One semantic result per session. Speech engines emit `isFinal` more than
   // once for the same utterance, and a caller that submitted twice because of it
   // would be sending two gameplay commands for one sentence.
   const finalHandledRef = useRef(false);
   const clearTimerRef = useRef<number>();
   const callbackRef = useRef(onFinalTranscript);
+  const interimCallbackRef = useRef(onInterimTranscript);
+  const autoListenRef = useRef(autoListen);
+  // Set when an answer was just handed over, so the next listen comes at once.
+  const quickRestartRef = useRef(false);
+  // The microphone has worked in this hook's life: a later refusal is the
+  // browser, not the player.
+  const heardBeforeRef = useRef(false);
+  const refusalsRef = useRef(0);
+  // Engines in a row that ended at once without hearing anything.
+  const emptyEndsRef = useRef(0);
+  const enginesRef = useRef(0);
+  const errorsRef = useRef<string[]>([]);
+  const metaRef = useRef<VoiceAttemptMeta>();
+  const enabledRef = useRef(enabled);
+  const connectionRef = useRef(connection);
+  enabledRef.current = enabled;
+  connectionRef.current = connection;
 
   useEffect(() => {
     callbackRef.current = onFinalTranscript;
   }, [onFinalTranscript]);
+
+  useEffect(() => {
+    interimCallbackRef.current = onInterimTranscript;
+  }, [onInterimTranscript]);
+
+  useEffect(() => {
+    autoListenRef.current = autoListen;
+  }, [autoListen]);
 
   const clearTimer = useCallback(() => {
     if (clearTimerRef.current) {
@@ -158,6 +266,7 @@ export function useVoiceInput({
       clearTimer();
       const recognition = recognitionRef.current;
       recognitionRef.current = undefined;
+      engineRef.current = undefined;
       if (recognition) {
         recognition.onresult = null;
         recognition.onerror = null;
@@ -192,6 +301,25 @@ export function useVoiceInput({
   }, [connection, enabled, state, stop]);
 
   useEffect(() => {
+    // A new picture is a fresh start for everything that counts failures.
+    refusalsRef.current = 0;
+    emptyEndsRef.current = 0;
+    errorsRef.current = [];
+    const engine = engineRef.current;
+    if (
+      autoListenRef.current &&
+      engine &&
+      enabledRef.current &&
+      connectionRef.current === "connected"
+    ) {
+      // Same player, next picture (a skip): the microphone stays open. Only
+      // the sentence in progress is dropped — it was said to the old picture.
+      enginesRef.current = 1;
+      engine.skip();
+      setTranscript("");
+      return;
+    }
+    enginesRef.current = 0;
     stop(connection === "connected" ? "idle" : "reconnecting");
     // The key changes when the turn or current item changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -210,25 +338,82 @@ export function useVoiceInput({
 
     stop("idle");
     const recognition = new Recognition();
+    // A whole-turn listener keeps this one engine open for every try of the
+    // turn. Stopping it after each sentence and opening another left the
+    // phone deaf for 0.3–0.7 s — exactly when a player repeats the name
+    // (2026-12-10 diagnosis). Safari's continuous mode is unreliable, so iOS
+    // keeps the sentence-at-a-time engine and reopens at its end.
+    const hot = autoListenRef.current;
+    const kind = voiceEngineKind();
+    const continuous = hot && kind !== "ios";
     recognition.lang = lang;
-    recognition.continuous = false;
+    recognition.continuous = continuous;
     recognition.interimResults = true;
     recognition.maxAlternatives = MAX_ALTERNATIVES;
     recognitionRef.current = recognition;
     finalHandledRef.current = false;
+    enginesRef.current += 1;
     setTranscript("");
     setState("listening");
 
-    // The last reading the player has seen on screen, kept for an engine that
-    // ends the session without ever marking a result final (Safari on iPhone
-    // does): what they saw is what they said, so the end delivers it.
+    const startedAt = Date.now();
+    // Results below this index have been handed over (or dropped by a skip).
+    let delivered = 0;
+    // How many results the engine has reported so far.
+    let seen = 0;
+    // The sentence in progress as the player has seen it on screen, kept for
+    // an engine that ends without ever marking a result final (Safari on
+    // iPhone does): what they saw is what they said, so the end delivers it.
     let lastReading = "";
+    let sentenceStartedAt: number | undefined;
+    let interims = 0;
+    let heardSomething = false;
     // Set by any error but no-speech: the end that follows an error must leave
     // the error showing, not turn a half-heard reading into an answer.
     let failed = false;
-    const deliver = (finalTranscript: string, alternatives: string[]) => {
-      finalHandledRef.current = true;
+    // Whether the microphone had already worked before THIS engine started.
+    // What this engine itself hears does not count: a refusal in the same
+    // session is still the player's word.
+    const heardEarlier = heardBeforeRef.current;
+
+    const measure = (src: VoiceAttemptMeta["src"]): VoiceAttemptMeta => ({
+      src,
+      eng: kind,
+      cont: continuous,
+      hearMs: Date.now() - (sentenceStartedAt ?? Date.now()),
+      interims,
+      engines: enginesRef.current,
+      errors: errorsRef.current.slice(-3),
+    });
+    const heard = () => {
+      heardSomething = true;
+      heardBeforeRef.current = true;
+      refusalsRef.current = 0;
+      emptyEndsRef.current = 0;
+      sentenceStartedAt ??= Date.now();
+    };
+    const forgetSentence = () => {
+      lastReading = "";
+      sentenceStartedAt = undefined;
+      interims = 0;
+    };
+    const deliver = (
+      finalTranscript: string,
+      alternatives: string[],
+      src: "final" | "end",
+    ) => {
+      metaRef.current = measure(src);
+      errorsRef.current = [];
+      forgetSentence();
       setTranscript(finalTranscript);
+      if (hot) {
+        // No confirmation step and no pause: the answer goes now, and the
+        // engine goes on listening. Whatever the server makes of it, the
+        // player's next word is already being heard.
+        callbackRef.current(finalTranscript, alternatives);
+        return;
+      }
+      finalHandledRef.current = true;
       setState("processing");
       clearTimerRef.current = window.setTimeout(() => {
         setState("recognized");
@@ -240,24 +425,48 @@ export function useVoiceInput({
         }, RESET_DELAY_MS);
       }, RECOGNISED_DELAY_MS);
     };
+    // Chrome on Android marks a reading that is still growing as final, with
+    // confidence 0; the real final carries a confidence. Elsewhere a final is
+    // a final whatever its confidence.
+    const isFinal = (result: SpeechRecognitionResultLike) =>
+      result.isFinal && !(kind === "android" && result[0]?.confidence === 0);
+
+    if (hot) {
+      engineRef.current = {
+        recognition,
+        skip: () => {
+          delivered = seen;
+          forgetSentence();
+        },
+      };
+    }
+
+    recognition.onaudiostart = () => {
+      // The microphone opened: whatever was refused before is over.
+      refusalsRef.current = 0;
+    };
 
     recognition.onresult = (event) => {
-      let latestTranscript = "";
-      let finalTranscript = "";
-      let finalAlternatives: string[] = [];
-      for (
-        let index = event.resultIndex;
-        index < event.results.length;
-        index += 1
-      ) {
+      seen = event.results.length;
+      if (!hot && finalHandledRef.current) return;
+      // Read from the first result not yet handed over, not from the event's
+      // own index: an engine reports what it is sure of and what it is still
+      // deciding as separate results, and the sentence is all of them.
+      const parts: string[] = [];
+      for (let index = delivered; index < event.results.length; index += 1) {
         const result = event.results[index];
         const value = result?.[0]?.transcript?.trim() ?? "";
         if (!value) continue;
-        latestTranscript = value;
-        if (!result.isFinal) continue;
-        finalTranscript = value;
+        heard();
+        if (!isFinal(result)) {
+          parts.push(value);
+          continue;
+        }
+        const lead = parts.join(" ");
+        const withLead = (text: string) => (lead ? `${lead} ${text}` : text);
+        const finalTranscript = withLead(value);
         // The engine's own runners-up for this same sentence.
-        finalAlternatives = [];
+        const finalAlternatives: string[] = [];
         for (
           let rank = 1;
           rank < Math.min(result.length, MAX_ALTERNATIVES);
@@ -269,32 +478,51 @@ export function useVoiceInput({
           if (
             alternative &&
             alternative !== value &&
-            !finalAlternatives.includes(alternative)
+            !finalAlternatives.includes(withLead(alternative))
           ) {
-            finalAlternatives.push(alternative);
+            finalAlternatives.push(withLead(alternative));
           }
         }
+        parts.length = 0;
+        delivered = index + 1;
+        deliver(finalTranscript, finalAlternatives, "final");
+        if (!hot) {
+          recognition.stop();
+          return;
+        }
       }
-      if (latestTranscript) {
-        lastReading = latestTranscript;
-        setTranscript(latestTranscript);
+      const reading = parts.join(" ");
+      if (reading && reading !== lastReading) {
+        lastReading = reading;
+        interims += 1;
+        setTranscript(reading);
+        if (hot) {
+          metaRef.current = measure("interim");
+          interimCallbackRef.current?.(reading);
+        }
       }
-      if (!finalTranscript || finalHandledRef.current) return;
-
-      deliver(finalTranscript, finalAlternatives);
-      recognition.stop();
     };
 
     recognition.onerror = (event) => {
       recognitionRef.current = undefined;
       finalHandledRef.current = false;
+      errorsRef.current = [...errorsRef.current, event.error].slice(-3);
       if (event.error !== "no-speech") failed = true;
+      const refused =
+        event.error === "not-allowed" || event.error === "service-not-allowed";
       if (event.error === "no-speech") {
         setState("no-speech");
       } else if (
-        event.error === "not-allowed" ||
-        event.error === "service-not-allowed"
+        refused &&
+        heardEarlier &&
+        refusalsRef.current < MAX_REFUSALS_AFTER_HEARING
       ) {
+        // The mic worked a moment ago: this is the browser refusing a start
+        // that overlapped the last engine. Recover like any engine error,
+        // a little later each time.
+        refusalsRef.current += 1;
+        setState("error");
+      } else if (refused) {
         setState("permission-denied");
       } else {
         setState("error");
@@ -302,10 +530,31 @@ export function useVoiceInput({
     };
 
     recognition.onend = () => {
-      recognitionRef.current = undefined;
+      if (recognitionRef.current === recognition) {
+        recognitionRef.current = undefined;
+      }
+      if (engineRef.current?.recognition === recognition) {
+        engineRef.current = undefined;
+      }
       if (failed) return;
+      if (hot) {
+        if (lastReading) deliver(lastReading, [], "end");
+        if (heardSomething) {
+          // It heard the player and let go: the next engine opens at once.
+          quickRestartRef.current = true;
+          setState("idle");
+          return;
+        }
+        // Ended the moment it started, having heard nothing: something is
+        // wrong with it, and asking again at full speed will not help.
+        if (Date.now() - startedAt < EMPTY_END_MS) emptyEndsRef.current += 1;
+        setState((current) =>
+          current === "listening" ? "no-speech" : current,
+        );
+        return;
+      }
       if (!finalHandledRef.current && lastReading) {
-        deliver(lastReading, []);
+        deliver(lastReading, [], "end");
         return;
       }
       if (!finalHandledRef.current) {
@@ -329,10 +578,12 @@ export function useVoiceInput({
   }, [start]);
 
   const toggleMute = useCallback(() => {
-    setMuted((current) => {
-      if (!current) stop("idle");
-      return !current;
-    });
+    // A tap on the mic is the player asking for it: every count of past
+    // failures starts again, including a refusal that had been believed.
+    refusalsRef.current = 0;
+    emptyEndsRef.current = 0;
+    stop("idle");
+    setMuted((current) => !current);
   }, [stop]);
 
   /**
@@ -353,7 +604,19 @@ export function useVoiceInput({
     // re-renders on every clock tick: if the restart depended on `start`'s
     // identity, any future change that made `start` churn would clear and
     // re-arm the timer faster than it could fire, and the mic would never open.
-    const timer = window.setTimeout(() => startRef.current(), RESTART_DELAY_MS);
+    // A struggling engine is asked again a little later each time: a refused
+    // start, or one that ends the moment it begins, at full speed is a loop.
+    const struggles = refusalsRef.current + emptyEndsRef.current;
+    const delay = quickRestartRef.current
+      ? AFTER_ANSWER_RESTART_MS
+      : Math.min(
+          MAX_RESTART_DELAY_MS,
+          RESTART_DELAY_MS * 2 ** Math.max(0, struggles - 1),
+        );
+    const timer = window.setTimeout(() => {
+      quickRestartRef.current = false;
+      startRef.current();
+    }, delay);
     return () => window.clearTimeout(timer);
   }, [autoListen, connection, enabled, muted, state]);
 
@@ -363,5 +626,7 @@ export function useVoiceInput({
     setMuted(false);
   }, [lifecycleKey]);
 
-  return { state, transcript, muted, start, stop, toggleMute };
+  const meta = useCallback(() => metaRef.current, []);
+
+  return { state, transcript, muted, start, stop, toggleMute, meta };
 }

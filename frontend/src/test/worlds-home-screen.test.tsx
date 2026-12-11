@@ -17,6 +17,12 @@ const mocks = vi.hoisted(() => ({
   isAuthenticated: true,
   push: vi.fn(),
   createConfiguredMatch: vi.fn(),
+  /** Questions left per World for this account; unknown unless a test says. */
+  remaining: undefined as Map<string, number> | undefined,
+}));
+
+vi.mock("@/features/worlds/api/world-remaining", () => ({
+  useWorldRemaining: () => ({ data: mocks.remaining }),
 }));
 
 vi.mock("@/features/match-setup/api/create-configured-match", async (load) => ({
@@ -116,6 +122,22 @@ const scope = (index: number, worldId = football.id): PlayableScope => ({
   ],
 });
 
+/** Each World's own challenge, as its Scopes' board slots carry it. */
+const SIGNATURES: Record<string, [slug: string, displayName: string]> = {
+  football: ["top-5", "أفضل 5"],
+  anime: ["combo", "الكومبو"],
+  "video-games": ["marhala", "المرحلة"],
+  history: ["first-note", "من أول نغمة"],
+};
+
+const signatureSlot = (challengeTypeSlug: string, displayName: string) => ({
+  slotKey: "slot_2",
+  challengeTypeSlug,
+  family: "signature",
+  displayName,
+  sortOrder: 1,
+});
+
 beforeEach(() => {
   window.sessionStorage.clear();
   mocks.push.mockClear();
@@ -126,6 +148,7 @@ beforeEach(() => {
     snapshot: { sessionId: "session-9", status: "waiting" },
   });
   mocks.isAuthenticated = true;
+  mocks.remaining = undefined;
   mocks.worlds = {
     data: [
       football,
@@ -140,10 +163,17 @@ beforeEach(() => {
   };
   mocks.push.mockReset();
   mocks.scopes = mocks.worlds.data.flatMap((entry, worldIndex) =>
-    Array.from({ length: entry.id === football.id ? 5 : 4 }, (_, index) => ({
-      ...scope(index + 1, entry.id),
-      id: `scope-${worldIndex + 1}-${index + 1}`,
-    })),
+    Array.from({ length: entry.id === football.id ? 5 : 4 }, (_, index) => {
+      const base = scope(index + 1, entry.id);
+      const signature = SIGNATURES[entry.slug];
+      return {
+        ...base,
+        id: `scope-${worldIndex + 1}-${index + 1}`,
+        usableSlots: signature
+          ? [...base.usableSlots, signatureSlot(...signature)]
+          : base.usableSlots,
+      };
+    }),
   );
 });
 
@@ -180,27 +210,127 @@ describe("home is a dashboard of Worlds", () => {
     expect(screen.getAllByText("الكومبو").length).toBeGreaterThan(0);
   });
 
-  it("enters inline Scope Focus Mode instead of a modal or navigation", () => {
+  it("gives every World its own challenge, read from its Scopes, in a caption of one shape", () => {
+    renderHome();
+    // The chip comes from the signature slot, not from the World's name, so
+    // «تاريخ» (no name alias anywhere) still shows the challenge its Scopes carry.
+    for (const [name, label] of [
+      ["كرة القدم", "أفضل 5"],
+      ["أنمي", "الكومبو"],
+      ["ألعاب الفيديو", "المرحلة"],
+      ["تاريخ", "من أول نغمة"],
+    ] as const) {
+      const card = screen.getByRole("button", { name }).parentElement!;
+      expect(within(card).getByTestId("world-signature")).toHaveTextContent(label);
+    }
+    // Every caption reserves the same rows, so none is taller than another.
+    const captions = screen.getAllByTestId("world-caption");
+    expect(captions).toHaveLength(4);
+    for (const caption of captions) {
+      // Two rows only: the name and the challenge pill. No Scope slots.
+      expect(caption.children).toHaveLength(2);
+      // The name: one line, never wrapped, never cut with an ellipsis.
+      expect(caption.children[0]).toHaveClass("h-[1lh]");
+      expect(within(caption).getByTestId("world-name").firstElementChild).toHaveClass(
+        "whitespace-nowrap",
+      );
+      expect(caption.children[1]).toHaveClass("min-h-[1.625rem]");
+      expect(within(caption).queryAllByRole("listitem")).toHaveLength(0);
+    }
+  });
+
+  it("celebrates a World whose questions are all played and nudges to another", () => {
+    mocks.remaining = new Map([
+      [football.id, 0],
+      ["id-anime", 12],
+    ]);
+    renderHome();
+
+    const finished = screen.getByRole("button", { name: "كرة القدم" })
+      .parentElement!;
+    // «ختمته! (كأس) عالم جديد بانتظارك»: an achievement, not an empty count.
+    const badge = within(finished).getByTestId("world-finished");
+    expect(badge).toHaveTextContent("ختمته!");
+    expect(within(badge).getByLabelText("كأس")).toBeTruthy();
+    expect(
+      within(finished).getByTestId("world-finished-nudge"),
+    ).toHaveTextContent("عالم جديد بانتظارك");
+    expect(within(finished).queryByText("0")).toBeNull();
+
+    const open = screen.getByRole("button", { name: "أنمي" }).parentElement!;
+    expect(within(open).getByTestId("world-remaining")).toHaveTextContent(
+      "12سؤال",
+    );
+    expect(within(open).queryByTestId("world-finished")).toBeNull();
+    expect(within(open).getByTestId("world-signature")).toHaveTextContent(
+      "الكومبو",
+    );
+  });
+
+  it("shows no chip, but keeps the row, for a World whose Scopes carry no signature", () => {
+    mocks.scopes = mocks.scopes.map((entry) => ({
+      ...entry,
+      usableSlots: entry.usableSlots.filter((slot) => slot.family !== "signature"),
+    }));
+    renderHome();
+    const card = screen.getByRole("button", { name: "تاريخ" }).parentElement!;
+    expect(within(card).getByTestId("world-signature")).toBeEmptyDOMElement();
+  });
+
+  it("opens a World over the home page, which stays behind out of reach", () => {
     renderHome();
     fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
-    expect(screen.getByTestId("scope-focus-mode")).toBeInTheDocument();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "كرة القدم" })).toBeInTheDocument();
+
+    const overlay = screen.getByRole("dialog");
+    expect(overlay).toBe(screen.getByTestId("scope-focus-mode"));
+    expect(overlay).toHaveAttribute("aria-modal", "true");
     expect(
       screen.getByRole("heading", { name: "اختر نطاقات كرة القدم" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "كرة القدم" })).toBeInTheDocument();
     expect(
       screen.getByText("حدد النطاقات اللي تبغون تدخل في المباراة."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "نطاق 1" })).toBeInTheDocument();
-    expect(screen.getAllByTestId("scope-choice-card")[0]).toHaveAttribute(
+    // The orbit is the only view.
+    expect(screen.getByTestId("scope-orbit")).toBeInTheDocument();
+    expect(screen.getAllByTestId("scope-capsule")[0]).toHaveAttribute(
       "aria-pressed",
       "false",
     );
-    expect(screen.getAllByTestId("scope-name-overlay")[0]).toHaveTextContent(
-      "نطاق 1",
-    );
+    expect(screen.queryByRole("button", { name: "قائمة" })).toBeNull();
+    // The home is still drawn behind, hidden from assistive tech and inert.
+    expect(screen.getByTestId("world-selection-sidebar")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("world-selection-sidebar").closest("[inert]"),
+    ).not.toBeNull();
     expect(mocks.push).not.toHaveBeenCalled();
+  });
+
+  it("goes back on a press anywhere that is not a Scope or a control", () => {
+    renderHome();
+    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    fireEvent.click(screen.getByRole("button", { name: "نطاق 1" }));
+    // A Scope is a pick, not a way out.
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    // The tray and the World in the middle are not background either.
+    fireEvent.click(screen.getByTestId("scope-orbit-tray"));
+    fireEvent.click(screen.getByTestId("scope-orbit-world"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("scope-orbit"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    // Nothing unconfirmed was kept.
+    expect(screen.getByRole("button", { name: "كرة القدم" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+  });
+
+  it("goes back on Escape", () => {
+    renderHome();
+    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("builds a guest selection locally and updates the selected Worlds rail", () => {
@@ -224,9 +354,24 @@ describe("home is a dashboard of Worlds", () => {
     expect(
       within(screen.getByRole("button", { name: "كرة القدم" })).getByText("1"),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("نطاق 1، نطاق 2، نطاق 3، نطاق 4"),
-    ).toBeInTheDocument();
+    // The picks ride the World's pill in the selection bar, as one quiet
+    // line in pick order, and nowhere under the globe.
+    const bar = screen.getByTestId("world-selection-sidebar");
+    expect(within(bar).getByTestId("selected-scope-names")).toHaveTextContent(
+      "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4",
+    );
+    expect(within(bar).getAllByTestId("selected-scope-names")).toHaveLength(1);
+    // One quiet line that ends in «…» rather than growing the bar; the full
+    // list stays in its title.
+    const picks = within(bar).getByTestId("selected-scope-names");
+    expect(picks).toHaveClass("truncate");
+    expect(picks).toHaveAttribute("title", "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4");
+    // The bar is one row from a laptop up, its button at the far end.
+    expect(bar).toHaveClass("lg:flex-nowrap");
+    expect(bar.lastElementChild).toContainElement(
+      screen.getByTestId("worlds-home-start"),
+    );
+    expect(screen.queryByTestId("world-scope-chips")).toBeNull();
     expect(mocks.push).not.toHaveBeenCalled();
   });
 

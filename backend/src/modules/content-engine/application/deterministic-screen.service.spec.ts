@@ -1902,6 +1902,78 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       expect(res2.findings.some((f) => f.code.includes('OVERLAP'))).toBe(false);
     });
 
+    it('does not call a question a repeat when an unapproved one only shares its answer (D-007)', () => {
+      // Staging batch 6b15ab57 (2026-12-06): an RYO ultimate question was
+      // labelled «مكرر» against an old, undecided Bomb picture of the hero.
+      service.registerHistoricalRecords([
+        {
+          id: 'settled-cap-picture',
+          sourceType: 'SETTLED_CANDIDATE',
+          scopeKey: 'marvel-rivals',
+          draft: {
+            prompt: { ar: 'من هذه الشخصية؟' },
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: ['Captain America', 'كابتن أمريكا'],
+            },
+          },
+        },
+      ]);
+      const candidate = {
+        prompt: { ar: 'مين البطل اللي ألتمته يرمي درع دائري يرتد بين الأعداء؟' },
+        answerPayload: {
+          mode: 'multiple_choice',
+          options: [
+            { id: 'a', label: { ar: 'Captain America' } },
+            { id: 'b', label: { ar: 'Hulk' } },
+            { id: 'c', label: { ar: 'Magneto' } },
+            { id: 'd', label: { ar: 'Groot' } },
+          ],
+          correctOptionId: 'a',
+        },
+      };
+      const res = service.screen(candidate, null, {
+        scopeKey: 'marvel-rivals',
+      });
+      expect(res.passed).toBe(true);
+      expect(
+        res.findings.filter((f) => f.code === 'REPEAT_OF_UNAPPROVED_CANDIDATE'),
+      ).toEqual([]);
+    });
+
+    it('still calls the same question asked again a repeat of an unapproved one', () => {
+      const draft = {
+        prompt: { ar: 'ما هي عاصمة ألمانيا؟' },
+        answerPayload: {
+          mode: 'multiple_choice',
+          options: [
+            { id: '1', label: { ar: 'برلين' } },
+            { id: '2', label: { ar: 'ميونيخ' } },
+            { id: '3', label: { ar: 'هامبورغ' } },
+            { id: '4', label: { ar: 'فرانكفورت' } },
+          ],
+          correctOptionId: '1',
+        },
+      };
+      service.registerHistoricalRecords([
+        {
+          id: 'settled-germany',
+          sourceType: 'SETTLED_CANDIDATE',
+          scopeKey: 'capitals',
+          draft,
+        },
+      ]);
+      const res = service.screen(
+        { ...draft, prompt: { ar: 'ما عاصمة ألمانيا؟' } },
+        null,
+        { scopeKey: 'capitals' },
+      );
+      expect(res.passed).toBe(true);
+      expect(
+        res.findings.some((f) => f.code === 'REPEAT_OF_UNAPPROVED_CANDIDATE'),
+      ).toBe(true);
+    });
+
     it('blocks identical factual task even when distractors vary (DUPLICATE_HISTORICAL_CONTENT)', () => {
       service.registerHistoricalRecords([
         {
@@ -3313,5 +3385,169 @@ describe('a Closest answer that is a gap between two stated years', () => {
     // A target that is not a positive whole number is not a year gap.
     expect(yearGapAnswer('بين 2018 و2019', 0)).toBeNull();
     expect(yearGapAnswer('بين 2018 و2019', 1.5)).toBeNull();
+  });
+});
+
+describe('Closest colour-hue and voice-mimic screening', () => {
+  const service = new DeterministicScreenService({
+    get: () => undefined,
+  } as never);
+
+  it('accepts a valid colour-hue candidate without numeric endpoint/midpoint warnings', () => {
+    const result = service.screen(
+      {
+        prompt: { ar: 'ما درجة لون شعر ساكورا هارونو؟' },
+        answerPayload: { mode: 'closest', correctValue: 340 },
+        mechanicPayload: {
+          closestSlider: { mode: 'colour-hue', min: 0, max: 360, step: 1 },
+        },
+      },
+      {
+        assignedSlot: { closestSliderMode: 'colour-hue' },
+        colourTargetPart: 'pink hair',
+        mediaIntent: {
+          slotKey: 'item-image',
+          subject: 'Sakura Haruno',
+          kind: 'person',
+          mustNotShow: [],
+        },
+      },
+    );
+    expect(result.findings.filter((f) => f.severity === 'blocking')).toEqual([]);
+    expect(result.findings.map((f) => f.code)).not.toContain(
+      'CLOSEST_ANSWER_AT_ENDPOINT',
+    );
+  });
+
+  it('blocks colour-hue without mediaIntent or with wrong range', () => {
+    const missingMedia = service.screen(
+      {
+        prompt: { ar: 'ما درجة لون شعر ساكورا؟' },
+        answerPayload: { mode: 'closest', correctValue: 340 },
+        mechanicPayload: {
+          closestSlider: { mode: 'colour-hue', min: 0, max: 359, step: 1 },
+        },
+      },
+      { assignedSlot: { closestSliderMode: 'colour-hue' } },
+    );
+    const findingCodes = missingMedia.findings.map((f) => f.code);
+    expect(findingCodes).toContain('CLOSEST_COLOUR_RANGE_INVALID');
+    expect(findingCodes).toContain('CLOSEST_COLOUR_IMAGE_REQUIRED');
+  });
+
+  it('accepts a valid voice-mimic candidate without endpoint or leakage blocks', () => {
+    const result = service.screen(
+      {
+        prompt: { ar: 'قلّد صرخة لوفي: جومو جومو نو بيستول!' },
+        answerPayload: { mode: 'closest', correctValue: 100 },
+        mechanicPayload: {
+          closestSlider: {
+            mode: 'voice-mimic',
+            min: 0,
+            max: 100,
+            step: 1,
+            unit: '%',
+            clipKind: 'speech',
+            maxRecordSeconds: 6,
+            characterOrSource: 'مونكي دي لوفي',
+          },
+        },
+      },
+      {
+        assignedSlot: { closestSliderMode: 'voice-mimic' },
+        audioIntent: {
+          slotKey: 'item-audio',
+          subject: 'Monkey D. Luffy',
+          cue: 'Luffy shouting Gomu Gomu no Pistol',
+          sourceContext: 'One Piece signature attack shout',
+        },
+      },
+    );
+    expect(result.findings.filter((f) => f.severity === 'blocking')).toEqual([]);
+    expect(result.findings.map((f) => f.code)).not.toContain(
+      'CLOSEST_ANSWER_AT_ENDPOINT',
+    );
+  });
+
+  it('blocks voice-mimic when audioIntent or clipKind is missing', () => {
+    const result = service.screen(
+      {
+        prompt: { ar: 'قلّد صوت الشخصية' },
+        answerPayload: { mode: 'closest', correctValue: 100 },
+        mechanicPayload: {
+          closestSlider: {
+            mode: 'voice-mimic',
+            min: 0,
+            max: 100,
+            step: 1,
+            unit: '%',
+            maxRecordSeconds: 6,
+          },
+        },
+      },
+      { assignedSlot: { closestSliderMode: 'voice-mimic' } },
+    );
+    const findingCodes = result.findings.map((f) => f.code);
+    expect(findingCodes).toContain('CLOSEST_VOICE_AUDIO_INTENT_REQUIRED');
+    expect(findingCodes).toContain('CLOSEST_VOICE_MIMIC_CLIP_KIND_INVALID');
+  });
+
+  describe('odd-piece batch deduplication with shared fixed prompts', () => {
+    const makeOddPieceDraft = (
+      targetVehicleIdentity: string,
+      intruderVehicleIdentity: string,
+      intruderPartIdentity: string,
+      prompt = 'في هالصورة قطعة دخيلة من سيارة ثانية، حدّدها.',
+    ) => ({
+      prompt: { ar: prompt },
+      answerPayload: { mode: 'odd_piece' },
+      mechanicPayload: {
+        variant: 'odd-piece',
+        version: 2,
+        difficulty: 'medium',
+        targetVehicleIdentity,
+        targetVehicleLabel: targetVehicleIdentity,
+        intruderVehicleIdentity,
+        intruderVehicleLabel: intruderVehicleIdentity,
+        intruderPartIdentity,
+        intruderPartLabel: intruderPartIdentity,
+      },
+    });
+
+    it('passes distinct odd-piece items that share the exact same fixed prompt and blocks identical vehicle+intruder+part triples', () => {
+      const session = service.createSession({
+        worldKey: 'cars',
+        scopeKey: 'cars-general',
+      });
+      service.registerHistoricalRecords([], session);
+      service.beginBatch('', '', {
+        worldKey: 'cars',
+        scopeKey: 'cars-general',
+        session,
+      });
+
+      const first = service.screen(
+        makeOddPieceDraft('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+        null,
+        { candidateId: 'c1', worldKey: 'cars', scopeKey: 'cars-general', session },
+      );
+      const second = service.screen(
+        makeOddPieceDraft('ford-mustang-s550', 'porsche-911-992', 'steering-wheel'),
+        null,
+        { candidateId: 'c2', worldKey: 'cars', scopeKey: 'cars-general', session },
+      );
+      const third = service.screen(
+        makeOddPieceDraft('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+        null,
+        { candidateId: 'c3', worldKey: 'cars', scopeKey: 'cars-general', session },
+      );
+
+      expect(first.passed).toBe(true);
+      expect(second.passed).toBe(true);
+      expect(second.findings.map((f) => f.code)).not.toContain('DUPLICATE_IN_BATCH');
+      expect(second.findings.map((f) => f.code)).not.toContain('POTENTIAL_OVERLAP_IN_BATCH');
+      expect(third.passed).toBe(false);
+      expect(third.findings.map((f) => f.code)).toContain('DUPLICATE_IN_BATCH');
+    });
   });
 });

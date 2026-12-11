@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "scopeKey": "snacks-baqala",
+  "about": "لا تحرقها dish records for this Scope (schema: backend/src/modules/content-engine/domain/la-tahriqha-dishes.ts). Owned by the Data role. The engine draws only records with confidence 'verified', at least 3 sources, every canonical card listed in every source and every distractor checked absent from every source. Seeded 2026-12-10 by the Engine role from the Families worked examples in docs/content/scopes/food/<scope>/ANGLES.md that carry no (يحتاج تحقق); one source each, so pending. Here a «dish» is a بقالة product (owner, Gate 1, 2026-12-10). Empty: every product in the Families examples is marked (يحتاج تحقق).",
+  "dishes": [
+    {
+      "dishKey": "kitkat",
+      "dishName": {
+        "ar": "كيت كات",
+        "en": "KitKat"
+      },
+      "canonical": [
+        {
+          "ar": "ويفر"
+        },
+        {
+          "ar": "شوكولاتة"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "دقيق"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "سنيكرز",
+          "whyWrong": "«فول سوداني» من سنيكرز، وما يدخل في كيت كات"
+        },
+        {
+          "ar": "كراميل",
+          "sisterDish": "تويكس",
+          "whyWrong": "«كراميل» من تويكس، وما يدخل في كيت كات"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "باونتي",
+          "whyWrong": "«جوز هند» من باونتي، وما يدخل في كيت كات"
+        },
+        {
+          "ar": "نوجا",
+          "sisterDish": "سنيكرز",
+          "whyWrong": "«نوجا» من سنيكرز، وما يدخل في كيت كات"
+        },
+        {
+          "ar": "أرز مقرمش",
+          "sisterDish": "كرنش",
+          "whyWrong": "«أرز مقرمش» من كرنش، وما يدخل في كيت كات"
+        }
+      ],
+      "neverCard": [
+        "بندق",
+        "كريمة",
+        "زبدة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Kit-Kat-Split.jpg/1280px-Kit-Kat-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kit-Kat-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "dishKey": "snickers",
+      "dishName": {
+        "ar": "سنيكرز",
+        "en": "Snickers"
+      },
+      "canonical": [
+        {
+          "ar": "فول سوداني"
+        },
+        {
+          "ar": "كراميل"
+        },
+        {
+          "ar": "شوكولاتة"
+        },
+        {
+          "ar": "نوجا"
+        },
+        {
+          "ar": "سكر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "ويفر",
+          "sisterDish": "كيت كات",
+          "whyWrong": "«ويفر» من كيت كات، وما يدخل في سنيكرز"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "باونتي",
+          "whyWrong": "«جوز هند» من باونتي، وما يدخل في سنيكرز"
+        },
+        {
+          "ar": "بسكويت",
+          "sisterDish": "تويكس",
+          "whyWrong": "«بسكويت» من تويكس، وما يدخل في سنيكرز"
+        },
+        {
+          "ar": "بندق",
+          "sisterDish": "كيندر بوينو",
+          "whyWrong": "«بندق» من كيندر بوينو، وما يدخل في سنيكرز"
+        },
+        {
+          "ar": "أرز مقرمش",
+          "sisterDish": "كرنش",
+          "whyWrong": "«أرز مقرمش» من كرنش، وما يدخل في سنيكرز"
+        }
+      ],
+      "neverCard": [
+        "لوز",
+        "حليب"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Snickers-broken.JPG/1280px-Snickers-broken.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Snickers-broken.JPG",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "dishKey": "oreo",
+      "dishName": {
+        "ar": "أوريو",
+        "en": "Oreo"
+      },
+      "canonical": [
+        {
+          "ar": "كريمة"
+        },
+        {
+          "ar": "كاكاو"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "زيت"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "ويفر",
+          "sisterDish": "كيت كات",
+          "whyWrong": "«ويفر» من كيت كات، وما يدخل في أوريو"
+        },
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "بسكويت الفول السوداني",
+          "whyWrong": "«فول سوداني» من بسكويت الفول السوداني، وما يدخل في أوريو"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "باونتي",
+          "whyWrong": "«جوز هند» من باونتي، وما يدخل في أوريو"
+        },
+        {
+          "ar": "مربى",
+          "sisterDish": "بسكويت المربى",
+          "whyWrong": "«مربى» من بسكويت المربى، وما يدخل في أوريو"
+        },
+        {
+          "ar": "شوفان",
+          "sisterDish": "بسكويت الشوفان",
+          "whyWrong": "«شوفان» من بسكويت الشوفان، وما يدخل في أوريو"
+        }
+      ],
+      "neverCard": [
+        "فانيلا",
+        "حليب",
+        "شوكولاتة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Oreo-Two-Cookies.jpg/1280px-Oreo-Two-Cookies.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Oreo-Two-Cookies.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "dishKey": "kinder-bueno",
+      "dishName": {
+        "ar": "كيندر بوينو",
+        "en": "Kinder Bueno"
+      },
+      "canonical": [
+        {
+          "ar": "ويفر"
+        },
+        {
+          "ar": "بندق"
+        },
+        {
+          "ar": "شوكولاتة"
+        },
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "كريمة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "سنيكرز",
+          "whyWrong": "«فول سوداني» من سنيكرز، وما يدخل في كيندر بوينو"
+        },
+        {
+          "ar": "كراميل",
+          "sisterDish": "تويكس",
+          "whyWrong": "«كراميل» من تويكس، وما يدخل في كيندر بوينو"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "باونتي",
+          "whyWrong": "«جوز هند» من باونتي، وما يدخل في كيندر بوينو"
+        },
+        {
+          "ar": "لوز",
+          "sisterDish": "ألموند جوي",
+          "whyWrong": "«لوز» من ألموند جوي، وما يدخل في كيندر بوينو"
+        },
+        {
+          "ar": "نوجا",
+          "sisterDish": "ميلكي واي",
+          "whyWrong": "«نوجا» من ميلكي واي، وما يدخل في كيندر بوينو"
+        }
+      ],
+      "neverCard": [
+        "سكر",
+        "كاكاو"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Kinder-Bueno-Split.jpg/1280px-Kinder-Bueno-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinder-Bueno-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
+    },
+    {
+      "dishKey": "nutella",
+      "dishName": {
+        "ar": "نوتيلا",
+        "en": "Nutella"
+      },
+      "canonical": [
+        {
+          "ar": "بندق"
+        },
+        {
+          "ar": "كاكاو"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "حليب"
+        },
+        {
+          "ar": "زيت"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "زبدة الفول السوداني",
+          "whyWrong": "«فول سوداني» من زبدة الفول السوداني، وما يدخل في نوتيلا"
+        },
+        {
+          "ar": "بسكويت",
+          "sisterDish": "لوتس سبريد",
+          "whyWrong": "«بسكويت» من لوتس سبريد، وما يدخل في نوتيلا"
+        },
+        {
+          "ar": "طحينة",
+          "sisterDish": "حلاوة طحينية",
+          "whyWrong": "«طحينة» من حلاوة طحينية، وما يدخل في نوتيلا"
+        },
+        {
+          "ar": "كراميل",
+          "sisterDish": "كراميل سبريد",
+          "whyWrong": "«كراميل» من كراميل سبريد، وما يدخل في نوتيلا"
+        },
+        {
+          "ar": "قهوة",
+          "sisterDish": "تيراميسو",
+          "whyWrong": "«قهوة» من تيراميسو، وما يدخل في نوتيلا"
+        }
+      ],
+      "neverCard": [
+        "فانيلا",
+        "زبدة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Nutella_for_breakfast_-_Flickr_-_love.jsc.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Nutella_for_breakfast_-_Flickr_-_love.jsc.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Janine from South Korea, United States"
+      }
+    },
+    {
+      "dishKey": "twix",
+      "dishName": {
+        "ar": "تويكس",
+        "en": "Twix"
+      },
+      "canonical": [
+        {
+          "ar": "بسكويت"
+        },
+        {
+          "ar": "كراميل"
+        },
+        {
+          "ar": "شوكولاتة"
+        },
+        {
+          "ar": "سكر"
+        },
+        {
+          "ar": "حليب"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "سنيكرز",
+          "whyWrong": "«فول سوداني» من سنيكرز، وما يدخل في تويكس"
+        },
+        {
+          "ar": "نوجا",
+          "sisterDish": "ميلكي واي",
+          "whyWrong": "«نوجا» من ميلكي واي، وما يدخل في تويكس"
+        },
+        {
+          "ar": "جوز هند",
+          "sisterDish": "باونتي",
+          "whyWrong": "«جوز هند» من باونتي، وما يدخل في تويكس"
+        },
+        {
+          "ar": "بندق",
+          "sisterDish": "كيندر بوينو",
+          "whyWrong": "«بندق» من كيندر بوينو، وما يدخل في تويكس"
+        },
+        {
+          "ar": "أرز مقرمش",
+          "sisterDish": "كرنش",
+          "whyWrong": "«أرز مقرمش» من كرنش، وما يدخل في تويكس"
+        }
+      ],
+      "neverCard": [
+        "ويفر",
+        "لوز"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Twix_opened.jpg/1280px-Twix_opened.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Twix_opened.jpg",
+        "licence": "Public domain",
+        "author": "Scott Ehardt"
+      }
+    }
+  ]
+}

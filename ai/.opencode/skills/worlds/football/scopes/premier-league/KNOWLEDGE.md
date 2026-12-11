@@ -85,6 +85,9 @@ records; label live or changing data with an effective date.
 | 35 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 36 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 37 | `kit-season` | قميص أي موسم | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | Image | Multiple Choice (4 seasons) · 1D Numeric Slider |
+| 38 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 39 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
+| 40 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 
 ---
 
@@ -1535,6 +1538,106 @@ records; label live or changing data with an effective date.
         }
       ],
       "note": "سؤال الموسم لا الهوية: الشعار على الصدر لم يعد تسريبًا لأنه لا يجيب عن السنة. ولا حدّ أدنى للفارق بين الخيارات — قرار معاذ 2026-11-30: المراجع يحكم على كل بطاقة بعينه، فالمواسم المتجاورة قد تتشابه وقد لا تتشابه، ولا قاعدة تعرف الفرق أفضل من عينه. وقميص يحمل سنة مطبوعة عليه (قميص يوبيل مثلًا) يلتقطه فحص التسريب القائم نفسه."
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من الدوري الإنجليزي على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الحدث: بطولة أو انتقال أو مباراة مشهورة، وين تقع بين حدثين معروفين. ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما.",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "event",
+          "name": "بين حدثين",
+          "brief": "موضع حدث مشهور بين حدثين متباعدين معروفين",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "player-career",
+          "name": "في مسيرة لاعب",
+          "brief": "موضع لحظة في مسيرة لاعب معروف بين بدايتها ونهايتها",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أصلية من الدوري الإنجليزي فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص نادٍ إنجليزي الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "home-kit",
+          "name": "لون القميص",
+          "brief": "اللون الأساسي لقميص نادٍ إنجليزي (ممنوع الأبيض والأسود)",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "crest",
+          "name": "لون الشعار",
+          "brief": "لون مميز في شعار نادٍ إنجليزي",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من مباريات كرة القدم، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). تعليق مشهور أو صرخة جمهور أيقونية (مثل صرخة هدف معلّق معروف). (D-129، D-134).",
+      "playerSolve": "اسمع نبرة المقطع الأصلي وإيقاعه وقلّده بأقرب إحساس. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي اللعبة ويعرضه على المراجع. المقطع يرفعه المراجع من شاشة المراجعة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "commentary",
+          "name": "تعليق مشهور",
+          "brief": "لحظة تعليق أيقونية بنبرة مميزة، نوع speech",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 40,
+      "pausedReason": "ما فيه ويكي صوت لكرة القدم يدوّر فيه المحرك، والمقطع يحتاج رفعًا يدويًا. تنتظر مصدر صوت (D-134)."
     }
   ]
 }

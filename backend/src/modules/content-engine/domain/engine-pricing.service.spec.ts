@@ -11,11 +11,17 @@ const configWith = (table?: string): ConfigService =>
     get: (key: string) => (key === 'ENGINE_MODEL_PRICING' ? table : undefined),
   }) as ConfigService;
 
-/** 1 SAR per million in, 2 SAR per million out. */
+/** 1 SAR per million in, 2 SAR per million out, plus per-image / per-call rates. */
 const TABLE = JSON.stringify({
   'fake/fake-model': {
     inputMicrosPerMillion: MICROS_PER_SAR,
     outputMicrosPerMillion: 2 * MICROS_PER_SAR,
+  },
+  'fal/flux-kontext-pro': {
+    perImageMicros: 150_000,
+  },
+  'fal/sam-2': {
+    perCallMicros: 25_000,
   },
 });
 
@@ -78,5 +84,36 @@ describe('EnginePricingService', () => {
       completionTokens: 10,
     });
     expect(estimate).toBeGreaterThan(actualIfShort);
+  });
+
+  it('computes per-image and per-call cost in integer micros', () => {
+    const pricing = new EnginePricingService(configWith(TABLE));
+    expect(pricing.imageCostMicros('fal', 'flux-kontext-pro')).toBe(150_000);
+    expect(pricing.imageCostMicros('fal', 'flux-kontext-pro', 3)).toBe(450_000);
+    expect(pricing.imageCostMicros('fal', 'sam-2')).toBe(25_000);
+    expect(pricing.imageCostMicros('fal', 'sam-2', 2)).toBe(50_000);
+  });
+
+  it('fails closed on missing image/call rates or invalid counts', () => {
+    const pricing = new EnginePricingService(configWith(TABLE));
+    expect(() => pricing.imageCostMicros('fal', 'unknown-model')).toThrow(
+      PricingUnavailableError,
+    );
+    expect(() => pricing.imageCostMicros('fake', 'fake-model')).toThrow(
+      PricingUnavailableError,
+    );
+    expect(() => pricing.imageCostMicros('fal', 'flux-kontext-pro', 0)).toThrow(
+      PricingUnavailableError,
+    );
+    expect(() =>
+      pricing.imageCostMicros('fal', 'flux-kontext-pro', -1),
+    ).toThrow(PricingUnavailableError);
+  });
+
+  it('refuses token cost calculation for image-only rate entries', () => {
+    const pricing = new EnginePricingService(configWith(TABLE));
+    expect(() =>
+      pricing.costMicros('fal', 'flux-kontext-pro', { promptTokens: 100 }),
+    ).toThrow(PricingUnavailableError);
   });
 });

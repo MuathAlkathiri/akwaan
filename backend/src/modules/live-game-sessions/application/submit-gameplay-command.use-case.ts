@@ -43,6 +43,7 @@ import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
 import { COMBO_MODE_KEY } from '../domain/combo-gameplay.plugin';
 import { CLOSEST_MODE_KEY } from '../domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../domain/one-clue-gameplay.plugin';
+import { RYO_MODE_KEY } from '../domain/ryo-gameplay.plugin';
 import {
   findEligibleTeamParticipant,
   isEligibleTeamParticipant,
@@ -54,6 +55,7 @@ import { EKSHIFNI_MODE_KEY } from '../domain/ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_MODE_KEY } from '../domain/la-tahriqha-gameplay.plugin';
 import { FIRST_NOTE_MODE_KEY } from '../domain/first-note-gameplay.plugin';
 import { MOVING_XO_MODE_KEY } from '../domain/moving-xo-board';
+import { QASSA_ATHAR_MODE_KEY } from '../domain/qassa-athar-gameplay.plugin';
 
 /**
  * The authority behind `expire-team`, against the server clock and the
@@ -131,6 +133,47 @@ export function resolveGameplayCommandRepresentative(
   return findEligibleTeamParticipant(state.participants, requirement)?.id;
 }
 
+/**
+ * One line per judged Bomb answer. Carries the player's own words and the
+ * phone's measurements — never an accepted answer.
+ */
+export function bombAnswerLogEntry(
+  payload: GameplayCommandPayload,
+  eventType: string | undefined,
+  itemIndex: number,
+): Record<string, unknown> {
+  let alternatives = 0;
+  try {
+    const parsed: unknown = JSON.parse(
+      String(payload.alternativesJson ?? '[]'),
+    );
+    alternatives = Array.isArray(parsed) ? parsed.length : 0;
+  } catch {
+    alternatives = 0;
+  }
+  let client: unknown;
+  try {
+    client =
+      typeof payload.clientJson === 'string'
+        ? JSON.parse(payload.clientJson)
+        : undefined;
+  } catch {
+    client = undefined;
+  }
+  return {
+    itemIndex,
+    verdict:
+      eventType === 'bomb-answer-correct'
+        ? 'correct'
+        : eventType === 'bomb-answer-incorrect'
+          ? 'wrong'
+          : (eventType ?? 'unknown'),
+    heard: String(payload.answer ?? '').slice(0, 120),
+    alternatives,
+    ...(client && typeof client === 'object' ? { client } : {}),
+  };
+}
+
 @Injectable()
 export class SubmitGameplayCommand {
   private readonly logger = new Logger(SubmitGameplayCommand.name);
@@ -162,6 +205,9 @@ export class SubmitGameplayCommand {
      */
     provenance?: { serverOwned: true },
   ) {
+    // What a Bomb answer was heard as and how it was judged, with whatever the
+    // phone measured about it — for reading a playtest back per device.
+    let bombJudged: Record<string, unknown> | undefined;
     const result = await this.unitOfWork.execute(async (context) => {
       const session = await context.findSession(command.sessionId);
       if (!session) throw new LiveSessionNotFoundError(command.sessionId);
@@ -209,6 +255,7 @@ export class SubmitGameplayCommand {
         command.actor,
         session.serialize(),
         runtimeState,
+        provenance,
       );
       if (
         !definition.allowedRoundStatuses.includes(
@@ -277,6 +324,16 @@ export class SubmitGameplayCommand {
           roundState: round.modeState,
         },
       );
+      if (
+        runtimeState.modeKey === BOMB_MODE_KEY &&
+        command.commandType === 'submit-answer'
+      ) {
+        bombJudged = bombAnswerLogEntry(
+          payload,
+          handled.eventType,
+          Number(round.modeState.itemIndex),
+        );
+      }
       if (
         runtime.modeKey === TOP5_MODE_KEY &&
         handled.roundState.phase === 'completed' &&
@@ -378,12 +435,18 @@ export class SubmitGameplayCommand {
         // Before a mechanic's first activation the session has no active team
         // yet; the team a mechanic's own assignment names is then the one to
         // record (Bomb's chosen starting holder), so the holder lands too.
+        //
+        // A command that opens an interaction item names that item's team
+        // outright: the item's prompt is prepared for it below.
         activeTeamId:
-          session.serialize().activeTeamId ?? handled.assignment?.teamId,
+          handled.nextInteraction?.activeTeamId ??
+          session.serialize().activeTeamId ??
+          handled.assignment?.teamId,
         // A mechanic that names its own next decision-maker wins over the
         // "first connected player on the active team" fallback: the fallback
         // exists for mechanics that have no such concept.
         activeParticipantId:
+          handled.nextInteraction?.activeParticipantId ??
           handled.assignment?.participantId ??
           resolveGameplayCommandRepresentative(
             session.serialize(),
@@ -419,6 +482,18 @@ export class SubmitGameplayCommand {
           now,
         );
       }
+      if (handled.nextInteraction) {
+        this.openNextInteraction(
+          plugin,
+          session,
+          runtime,
+          round.id,
+          handled.nextInteraction,
+          command,
+          now,
+        );
+      }
+      this.completeRyoIfTerminal(runtime, command, now);
       const terminal =
         this.completeBombIfTerminal(session, runtime, command, now) ||
         this.completeTop5IfTerminal(runtime, command, now) ||
@@ -464,6 +539,11 @@ export class SubmitGameplayCommand {
         command,
         now,
       );
+      const qassaAtharTerminal = this.completeQassaAtharIfTerminal(
+        runtime,
+        command,
+        now,
+      );
       if (sessionChanged || activatedSession) {
         await context.saveSession(session, previousSessionRevision);
       }
@@ -482,7 +562,8 @@ export class SubmitGameplayCommand {
           firstNoteTerminal ||
           ekshifniTerminal ||
           laTahriqhaTerminal ||
-          movingXoTerminal,
+          movingXoTerminal ||
+          qassaAtharTerminal,
       };
     });
 
@@ -519,6 +600,14 @@ export class SubmitGameplayCommand {
     // No deadline wiring here. `notifyRuntimeMutated` above already converged
     // this session's timer against what was just committed — including clearing
     // it when the command was the one that resolved the deadline.
+    if (bombJudged) {
+      this.logger.log({
+        event: 'bomb_answer_judged',
+        sessionId: command.sessionId,
+        actorId: command.actor.actorId,
+        ...bombJudged,
+      });
+    }
     this.logger.log({
       event: 'gameplay_command_accepted',
       sessionId: command.sessionId,
@@ -792,6 +881,79 @@ export class SubmitGameplayCommand {
     return true;
   }
 
+  /**
+   * Prepares — and, unless it is held for its surfaces, opens — the item a mode
+   * command asked for (اقرأ خصمك after its reveal), through the plugin's own
+   * `preparePrompt`, in the transaction that advanced the mode state.
+   */
+  private openNextInteraction(
+    plugin: GameplayModePlugin,
+    session: LiveGameSession,
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    roundId: string,
+    next: NonNullable<GameplayCommandResult['nextInteraction']>,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): void {
+    if (!plugin.interaction) {
+      throw new LiveSessionDomainError(
+        'GAMEPLAY_INTERACTION_UNSUPPORTED',
+        'This mechanic has no interaction to open',
+      );
+    }
+    runtime.prepareInteraction(
+      plugin.interaction.preparePrompt(
+        {
+          sessionId: session.id,
+          runtimeId: runtime.id,
+          roundId,
+          activeTeamId: next.activeTeamId,
+          awaitingPresentationActivation: next.awaitingPresentationActivation,
+        },
+        next.input,
+        now,
+      ),
+      `${command.commandId}:prompt`,
+      'system',
+      now,
+    );
+    if (next.awaitingPresentationActivation) return;
+    runtime.mutateInteraction(
+      `${command.commandId}:open`,
+      'system',
+      now,
+      (value) => value.open(now),
+      'interaction-opened',
+    );
+  }
+
+  /** اقرأ خصمك ends when the last item's reveal is moved past, not before. */
+  private completeRyoIfTerminal(
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): boolean {
+    if (runtime.modeKey !== RYO_MODE_KEY) return false;
+    const state = runtime.serialize();
+    if (state.runtimeState.phase !== 'completed') return false;
+    const round = state.activeRound;
+    if (round) {
+      runtime.completeRound({
+        roundId: round.id,
+        commandId: `${command.commandId}:round-complete`,
+        actorId: 'system',
+        reason: 'ryo-three-items-completed',
+        result: {
+          scoreEventsJson: state.runtimeState.scoreEventsJson,
+          resultsJson: state.runtimeState.resultsJson,
+        },
+        now,
+      });
+    }
+    runtime.complete(`${command.commandId}:challenge`, 'system', now);
+    return true;
+  }
+
   private completeOneClueIfTerminal(
     runtime: import('../domain/gameplay-runtime').GameplayRuntime,
     command: GameplayRuntimeCommand,
@@ -916,6 +1078,40 @@ export class SubmitGameplayCommand {
    * Match reads that verdict once through the canonical convergence path, and
    * the internal dish points never touch a Match score on their own.
    */
+  /**
+   * Three rounds are done, so «خمّن المخفي» is done.
+   *
+   * The round carries the challenge's own verdict; the Match reads it once
+   * through the canonical convergence path, and the internal 3/2/1 points
+   * never touch a Match score on their own.
+   */
+  private completeQassaAtharIfTerminal(
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): boolean {
+    if (runtime.modeKey !== QASSA_ATHAR_MODE_KEY) return false;
+    const state = runtime.serialize();
+    if (state.runtimeState.phase !== 'completed') return false;
+    const round = state.activeRound;
+    if (round) {
+      runtime.completeRound({
+        roundId: round.id,
+        commandId: `${command.commandId}:round-complete`,
+        actorId: command.actor.actorId,
+        reason: 'qassa-athar-three-rounds-completed',
+        result: { resultJson: state.runtimeState.resultJson },
+        now,
+      });
+    }
+    runtime.complete(
+      `${command.commandId}:runtime-complete`,
+      command.actor.actorId,
+      now,
+    );
+    return true;
+  }
+
   private completeLaTahriqhaIfTerminal(
     runtime: import('../domain/gameplay-runtime').GameplayRuntime,
     command: GameplayRuntimeCommand,

@@ -2,8 +2,12 @@ import { createHash } from 'crypto';
 import {
   CanonicalFamily,
   CanonicalFamilyCatalog,
+  CatalogAudioSource,
+  CATALOG_AUDIO_SOURCES,
   CatalogPictureSubject,
   CatalogUnpicturableKind,
+  CLOSEST_SLIDER_MODES,
+  ClosestSliderMode,
   FAMILY_GENERATION_STATUSES,
   FamilyGenerationStatus,
   ExtractedTableFamily,
@@ -75,6 +79,15 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'la tahriqha': 'la-tahriqha',
   'la-tahriqha': 'la-tahriqha',
   'لا تحرقها': 'la-tahriqha',
+  // Animals Signature (D-136). Shown as «خمّن المخفي» since 2026-12-11; the
+  // key and the earlier name «قصّ الأثر» did not change. It draws no family,
+  // but a Scope table may still carry its column.
+  'qassa athar': 'qassa-athar',
+  'qassa-athar': 'qassa-athar',
+  'خمّن المخفي': 'qassa-athar',
+  'خمن المخفي': 'qassa-athar',
+  'قصّ الأثر': 'qassa-athar',
+  'قص الأثر': 'qassa-athar',
   // Still in the runtime, no longer a forward Signature (§16.5)
   'one clue': 'one-clue',
   'one-clue': 'one-clue',
@@ -249,14 +262,14 @@ export function parseFamilyBlock(
       }
       if (
         item.closestSliderMode !== undefined &&
-        !['numeric-range', 'between-anchors', 'numeric-references'].includes(
+        !(CLOSEST_SLIDER_MODES as readonly string[]).includes(
           String(item.closestSliderMode),
         )
       ) {
         throw new FamilyResolutionError(
           'INVALID_FAMILY_SLIDER_MODE',
           source,
-          `closestSliderMode on family "${familyKey}" must be numeric-range, between-anchors or numeric-references`,
+          `closestSliderMode on family "${familyKey}" must be one of ${CLOSEST_SLIDER_MODES.join(', ')}`,
         );
       }
       if (
@@ -272,6 +285,25 @@ export function parseFamilyBlock(
           'INVALID_FAMILY_IMAGE_PART_COUNT',
           source,
           `imagePartCount on family "${familyKey}" must be 2..9 and requires image evidence with imageAcquisition upload`,
+        );
+      }
+
+      // A presentation is a claim that the family's items are a different
+      // question from another family's items with the same answer, so it is
+      // read only where that is decided: a picture asked for its name.
+      if (
+        item.subjectPresentation !== undefined &&
+        (typeof item.subjectPresentation !== 'string' ||
+          !SLUG_PATTERN.test(item.subjectPresentation) ||
+          item.evidenceType !== 'image' ||
+          !Array.isArray(item.answerModes) ||
+          item.answerModes.length !== 1 ||
+          item.answerModes[0] !== 'match')
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_SUBJECT_PRESENTATION',
+          source,
+          `subjectPresentation on family "${familyKey}" must be a kebab-case key, on an image family whose only answer mode is match`,
         );
       }
 
@@ -419,13 +451,13 @@ export function parseFamilyBlock(
                   ((entry as FamilyVariant).imageAcquisition ??
                     item.imageAcquisition) === 'upload')) &&
               ((entry as FamilyVariant).closestSliderMode === undefined ||
-                [
-                  'numeric-range',
-                  'between-anchors',
-                  'numeric-references',
-                ].includes(
+                (CLOSEST_SLIDER_MODES as readonly string[]).includes(
                   String((entry as FamilyVariant).closestSliderMode),
                 )) &&
+              ((entry as FamilyVariant).share === undefined ||
+                (typeof (entry as FamilyVariant).share === 'number' &&
+                  (entry as FamilyVariant).share! > 0 &&
+                  (entry as FamilyVariant).share! < 1)) &&
               ((entry as FamilyVariant).status === undefined ||
                 FAMILY_GENERATION_STATUSES.includes(
                   (entry as FamilyVariant).status as FamilyGenerationStatus,
@@ -446,7 +478,7 @@ export function parseFamilyBlock(
           throw new FamilyResolutionError(
             'INVALID_FAMILY_VARIANTS',
             source,
-            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider and pause fields`,
+            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider, share and pause fields`,
           );
         }
         variants = (raw as FamilyVariant[]).map((entry) => ({
@@ -464,6 +496,7 @@ export function parseFamilyBlock(
           ...(entry.closestSliderMode
             ? { closestSliderMode: entry.closestSliderMode }
             : {}),
+          ...(entry.share !== undefined ? { share: entry.share } : {}),
           ...(entry.status ? { status: entry.status } : {}),
           ...(entry.pausedReason?.trim()
             ? { pausedReason: entry.pausedReason.trim() }
@@ -511,10 +544,12 @@ export function parseFamilyBlock(
         ...(item.imagePartCount
           ? { imagePartCount: item.imagePartCount as number }
           : {}),
+        ...(item.subjectPresentation
+          ? { subjectPresentation: item.subjectPresentation as string }
+          : {}),
         ...(item.closestSliderMode
           ? {
-              closestSliderMode: item.closestSliderMode as
-                'numeric-range' | 'between-anchors' | 'numeric-references',
+              closestSliderMode: item.closestSliderMode as ClosestSliderMode,
             }
           : {}),
         ...(scalability ? { scalability } : {}),
@@ -551,6 +586,10 @@ export function computeFamilyCatalogDigest(
     ...(f.evidenceType ? { evidenceType: f.evidenceType } : {}),
     ...(f.imageAcquisition ? { imageAcquisition: f.imageAcquisition } : {}),
     ...(f.imagePartCount ? { imagePartCount: f.imagePartCount } : {}),
+    // Added only when set, so every catalog without it keeps its digest.
+    ...(f.subjectPresentation
+      ? { subjectPresentation: f.subjectPresentation }
+      : {}),
     ...(f.closestSliderMode ? { closestSliderMode: f.closestSliderMode } : {}),
     scalability: f.scalability ?? null,
     mechanicFit: f.mechanicFit ?? null,
@@ -925,11 +964,15 @@ export function parsePictureSubject(
     const example = text('example');
     const realWorldExample = text('realWorldExample');
     const fandomWiki = text('fandomWiki').toLowerCase();
-    if (!subject || subject.realm !== 'in-game' || !title) {
+    const realm =
+      subject?.realm === 'in-game' || subject?.realm === 'in-anime'
+        ? subject.realm
+        : null;
+    if (!subject || !realm || !title) {
       throw new FamilyResolutionError(
         'INVALID_PICTURE_SUBJECT',
         source,
-        'pictureSubject must be { "realm": "in-game", "title": "<game>" }',
+        'pictureSubject must be { "realm": "in-game" | "in-anime", "title": "<title>" }',
       );
     }
     if (
@@ -951,7 +994,7 @@ export function parsePictureSubject(
       );
     }
     found = {
-      realm: 'in-game',
+      realm,
       title,
       ...(titleAr ? { titleAr } : {}),
       ...(fandomWiki ? { fandomWiki } : {}),
@@ -959,6 +1002,48 @@ export function parsePictureSubject(
       ...(realWorldExample ? { realWorldExample } : {}),
       ...(unpicturable ? { unpicturable } : {}),
     };
+  }
+  return found;
+}
+
+/**
+ * The Scope's `audioSource`, if its family block declares one. Strict for the
+ * same reason as `pictureSubject`: a misspelt value would silently leave every
+ * audio slot to a reviewer.
+ */
+export function parseAudioSource(
+  text: string,
+  source: string,
+): CatalogAudioSource | undefined {
+  FAMILY_BLOCK.lastIndex = 0;
+  let found: CatalogAudioSource | undefined;
+  for (const match of text.matchAll(FAMILY_BLOCK)) {
+    let record: Record<string, unknown> | undefined;
+    try {
+      record = asRecord(JSON.parse(match[1].trim()));
+    } catch {
+      continue;
+    }
+    const value = record?.audioSource;
+    if (value === undefined) continue;
+    if (
+      typeof value !== 'string' ||
+      !(CATALOG_AUDIO_SOURCES as readonly string[]).includes(value)
+    ) {
+      throw new FamilyResolutionError(
+        'INVALID_AUDIO_SOURCE',
+        source,
+        `audioSource must be one of: ${CATALOG_AUDIO_SOURCES.join(', ')}`,
+      );
+    }
+    if (found) {
+      throw new FamilyResolutionError(
+        'DUPLICATE_AUDIO_SOURCE',
+        source,
+        'audioSource is declared more than once',
+      );
+    }
+    found = value as CatalogAudioSource;
   }
   return found;
 }
@@ -1015,6 +1100,7 @@ export function resolveCanonicalFamilies(
   const seenKeys = new Map<string, string>();
 
   let pictureSubject: CatalogPictureSubject | undefined;
+  let audioSource: CatalogAudioSource | undefined;
 
   for (const section of sections) {
     const parsed = parseFamilyBlock(section.text, section.source, context);
@@ -1030,6 +1116,17 @@ export function resolveCanonicalFamilies(
         );
       }
       pictureSubject = declared;
+    }
+    const declaredAudio = parseAudioSource(section.text, section.source);
+    if (declaredAudio) {
+      if (audioSource) {
+        throw new FamilyResolutionError(
+          'DUPLICATE_AUDIO_SOURCE',
+          section.source,
+          'audioSource is declared in more than one source',
+        );
+      }
+      audioSource = declaredAudio;
     }
 
     structuredSources.push(section.source);
@@ -1060,6 +1157,7 @@ export function resolveCanonicalFamilies(
     digest,
     structuredSources,
     ...(pictureSubject ? { pictureSubject } : {}),
+    ...(audioSource ? { audioSource } : {}),
   };
 
   if (!options?.skipParityCheck && catalog.families.length > 0) {

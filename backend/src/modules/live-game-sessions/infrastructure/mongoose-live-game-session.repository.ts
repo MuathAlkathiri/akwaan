@@ -67,6 +67,25 @@ export class MongooseLiveGameSessionRepository implements LiveGameSessionReposit
     return rows.map((row) => row.sessionId);
   }
 
+  async findRecentlyActiveOwnedSessionIds(
+    controllerActorId: string,
+    since: Date,
+    limit: number,
+  ): Promise<string[]> {
+    // Narrowed by the `controllerActorId` index first; one host's sessions are
+    // few, so sorting the rest in memory is cheap.
+    const rows = await this.model
+      .find(
+        { controllerActorId, 'state.lastTransitionAt': { $gte: since } },
+        { sessionId: 1, _id: 0 },
+      )
+      .sort({ 'state.lastTransitionAt': -1 })
+      .limit(limit)
+      .lean()
+      .exec();
+    return rows.map((row) => row.sessionId);
+  }
+
   async save(
     session: LiveGameSession,
     expectedRevision: number,

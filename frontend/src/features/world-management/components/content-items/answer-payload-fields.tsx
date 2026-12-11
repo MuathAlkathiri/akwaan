@@ -19,10 +19,15 @@ import {
 import {
   CLOSEST_COLOUR_BOUNDS,
   CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
+  CLOSEST_VOICE_MIMIC_BOUNDS,
+  CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
   hasClosestSliderMode,
   hexToHue,
   hueToHex,
   type AnswerFormState,
+  type ClosestVoiceClipKind,
 } from "../../services/content-item-form.service";
 import type { ChallengeAnswerMode, VoteConsensusRule } from "../../types";
 
@@ -36,6 +41,8 @@ interface AnswerPayloadFieldsProps {
    * and only to decide whether the legacy number input is still on offer.
    */
   isNewItem?: boolean;
+  /** Optional hint from parent form whether an audio clip is already attached. */
+  hasAudioMedia?: boolean;
 }
 
 const CONSENSUS_RULES: VoteConsensusRule[] = [
@@ -53,6 +60,7 @@ export function AnswerPayloadFields({
   onChange,
   availableModes,
   isNewItem = false,
+  hasAudioMedia,
 }: AnswerPayloadFieldsProps) {
   const set = (patch: Partial<AnswerFormState>) =>
     onChange({ ...value, ...patch });
@@ -60,6 +68,9 @@ export function AnswerPayloadFields({
   /** «تذكّر اللون»: the answer is picked as a colour, not typed as a number. */
   const colourQuestion =
     value.mode === "closest" && value.closestInteraction === "colour-hue";
+  /** «تقليد الصوت»: similarity is scored 0..100 with target fixed to 100. */
+  const voiceMimicQuestion =
+    value.mode === "closest" && value.closestInteraction === "voice-mimic";
   const colourHue =
     colourQuestion &&
     value.correctValue.trim() !== "" &&
@@ -73,7 +84,7 @@ export function AnswerPayloadFields({
     value.mode === "vote" ||
     value.mode === "ryo";
   const usesNumeric =
-    value.mode === "closest" ||
+    (value.mode === "closest" && !voiceMimicQuestion) ||
     (value.mode === "ryo" &&
       !value.options.some((option) => option.label.trim()));
   const usesAcceptedAnswers = value.mode === "match" || value.mode === "split";
@@ -249,12 +260,15 @@ export function AnswerPayloadFields({
                 const leavingColour =
                   value.closestInteraction === "colour-hue" &&
                   next !== "colour-hue";
+                const leavingVoiceMimic =
+                  value.closestInteraction === "voice-mimic" &&
+                  next !== "voice-mimic";
                 set({
                   closestInteraction:
                     next as AnswerFormState["closestInteraction"],
-                  // The wheel is the range, so it is set for the author — and
-                  // taken back when they leave, or a number question would
-                  // inherit 0→360 and a hue as its answer.
+                  // Fixed-range modes set bounds for the author — and clear
+                  // them when leaving so a number question does not inherit
+                  // 0→360 or 0→100 and a synthetic target value.
                   ...(next === "colour-hue"
                     ? {
                         closestMin: CLOSEST_COLOUR_BOUNDS.min,
@@ -262,15 +276,31 @@ export function AnswerPayloadFields({
                         closestStep: CLOSEST_COLOUR_BOUNDS.step,
                         correctValue: "",
                       }
-                    : leavingColour
+                    : next === "voice-mimic"
                       ? {
-                          closestMin: "",
-                          closestMax: "",
-                          closestStep: "",
-                          correctValue: "",
+                          closestMin: CLOSEST_VOICE_MIMIC_BOUNDS.min,
+                          closestMax: CLOSEST_VOICE_MIMIC_BOUNDS.max,
+                          closestStep: CLOSEST_VOICE_MIMIC_BOUNDS.step,
+                          correctValue: CLOSEST_VOICE_MIMIC_BOUNDS.correctValue,
+                          acceptedTolerance: "",
                           closestRevealSeconds: "",
+                          closestVoiceClipKind:
+                            value.closestVoiceClipKind || "speech",
+                          closestVoiceMaxRecordSeconds:
+                            value.closestVoiceMaxRecordSeconds ||
+                            String(
+                              CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+                            ),
                         }
-                      : {}),
+                      : leavingColour || leavingVoiceMimic
+                        ? {
+                            closestMin: "",
+                            closestMax: "",
+                            closestStep: "",
+                            correctValue: "",
+                            closestRevealSeconds: "",
+                          }
+                        : {}),
                 });
                 setColourUnusable(false);
               }}
@@ -298,6 +328,7 @@ export function AnswerPayloadFields({
                   بين نقطتي ارتكاز
                 </SelectItem>
                 <SelectItem value="colour-hue">تذكّر اللون</SelectItem>
+                <SelectItem value="voice-mimic">تقليد الصوت</SelectItem>
               </SelectContent>
             </Select>
             {isNewItem && !hasClosestSliderMode(value.closestInteraction) && (
@@ -343,8 +374,103 @@ export function AnswerPayloadFields({
               </p>
             </div>
           )}
+          {voiceMimicQuestion && (
+            <div className="space-y-3" data-testid="closest-voice-mimic-fields">
+              <p className="text-caption font-medium text-muted-foreground">
+                النتيجة تُحسب تلقائيًا من 0 إلى 100 (القيمة المثالية 100) —
+                الفريق الأقرب لتقليد الصوت يفوز.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label
+                    className="mb-1.5 block text-small font-medium"
+                    htmlFor="closest-voice-clip-kind"
+                  >
+                    نوع المقطع
+                  </label>
+                  <Select
+                    value={value.closestVoiceClipKind}
+                    onValueChange={(next: string) => {
+                      const clipKind = next as ClosestVoiceClipKind;
+                      set({
+                        closestVoiceClipKind: clipKind,
+                        ...(clipKind === "sound-effect"
+                          ? { closestVoiceTargetTranscript: "" }
+                          : {}),
+                      });
+                    }}
+                  >
+                    <SelectTrigger
+                      id="closest-voice-clip-kind"
+                      aria-label="نوع المقطع"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="speech">
+                        كلام / جملة — 60% نبرة + 40% كلمات
+                      </SelectItem>
+                      <SelectItem value="sound-effect">
+                        صرخة / صوت — 100% نبرة وإيقاع
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <label
+                    className="mb-1.5 block text-small font-medium"
+                    htmlFor="closest-voice-max-record-seconds"
+                  >
+                    أقصى مدة تسجيل (بالثواني)
+                  </label>
+                  <Input
+                    id="closest-voice-max-record-seconds"
+                    type="number"
+                    min={CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS}
+                    max={CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS}
+                    step={1}
+                    placeholder={String(
+                      CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+                    )}
+                    value={value.closestVoiceMaxRecordSeconds}
+                    onChange={(e) =>
+                      set({ closestVoiceMaxRecordSeconds: e.target.value })
+                    }
+                  />
+                </div>
+              </div>
+              {value.closestVoiceClipKind === "speech" && (
+                <div>
+                  <label
+                    className="mb-1.5 block text-small font-medium"
+                    htmlFor="closest-voice-target-transcript"
+                  >
+                    النص المرجعي للجملة (اختياري)
+                  </label>
+                  <Input
+                    id="closest-voice-target-transcript"
+                    placeholder="اكتب الجملة المنطوقة لتحسين تقييم الكلمات"
+                    value={value.closestVoiceTargetTranscript}
+                    onChange={(e) =>
+                      set({ closestVoiceTargetTranscript: e.target.value })
+                    }
+                  />
+                </div>
+              )}
+              {!hasAudioMedia && (
+                <p
+                  className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-caption font-medium text-foreground"
+                  data-testid="closest-voice-audio-hint"
+                >
+                  تذكير: سؤال تقليد الصوت يتطلب ملف صوت مرجعي — اختر «صوت» في
+                  قسم «الوسائط» بالأسفل وارفع ملف المقطع الصوتي.
+                </p>
+              )}
+            </div>
+          )}
           {hasClosestSliderMode(value.closestInteraction) &&
-            !colourQuestion && (
+            !colourQuestion &&
+            !voiceMimicQuestion && (
               <>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <Input

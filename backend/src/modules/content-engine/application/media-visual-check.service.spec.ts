@@ -1,6 +1,9 @@
+import { BudgetExceededError } from '../domain/content-engine.constants';
 import {
   MediaVisualCheckService,
+  VISION_HIGH_DETAIL_PROMPT_TOKENS,
   VISION_MAX_OUTPUT_TOKENS,
+  hexToChromaticHue,
 } from './media-visual-check.service';
 import { OpenRouterEmptyCompletionError } from '../infrastructure/openrouter-ai.provider';
 
@@ -31,6 +34,7 @@ const build = (
     reply?: unknown;
     fail?: Error & { definitelyNotBilled?: boolean };
     reserveFails?: boolean;
+    downloader?: { fetchImage: jest.Mock };
   } = {},
 ) => {
   const budget = {
@@ -57,12 +61,13 @@ const build = (
       };
     }),
   };
-  const service = new MediaVisualCheckService(
-    budget as never,
-    config(options.values ?? ON) as never,
-    provider as never,
-  );
-  return { service, budget, provider };
+    const service = new MediaVisualCheckService(
+      budget as never,
+      config(options.values ?? ON) as never,
+      provider as never,
+      options.downloader as never,
+    );
+    return { service, budget, provider };
 };
 
 describe('MediaVisualCheckService', () => {
@@ -310,6 +315,177 @@ describe('MediaVisualCheckService', () => {
     });
   });
 
+  describe('a picture that must show a named subject, outside a game', () => {
+    const mars = {
+      ...request,
+      question: 'وش اسم هالشوكولاتة؟',
+      acceptedAnswers: ['مارس', 'Mars'],
+      mustNotShow: [],
+      subject: { name: 'Mars', nameAr: 'مارس', description: 'صورة شوكولاتة مارس' },
+    };
+    /** A clean reply to the plain-subject schema. */
+    const plain = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'unstated',
+      shownFraming: 'whole',
+    };
+
+    it('asks whether the picture shows it, and names what it is', async () => {
+      const { service, provider } = build({
+        reply: { ...plain, reason: 'a chocolate bar' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({ status: 'clear' });
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.prompt).toContain('The picture is meant to show: Mars (مارس)');
+      expect(call.prompt).toContain('صورة شوكولاتة مارس');
+      expect(call.responseSchema.required).toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('inGame');
+    });
+
+    it('is off-subject when the picture shows something else of that name', async () => {
+      const { service } = build({
+        reply: { ...plain, depictsSubject: false, reason: 'the planet Mars' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({
+        status: 'off-subject',
+        evidence: 'does not show Mars — the planet Mars',
+      });
+    });
+
+    it('still reports a leak first', async () => {
+      const { service } = build({
+        reply: { readableText: 'MARS', leaks: true, depictsSubject: true, reason: 'wrapper' },
+      });
+      await expect(service.check(mars)).resolves.toMatchObject({ status: 'leaks' });
+    });
+
+    it('is unchecked, never clear, when the question was not answered', async () => {
+      const { service } = build({
+        reply: { readableText: '', leaks: false, reason: 'no text' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({ status: 'unchecked' });
+    });
+
+    it('does not ask when no subject is given', async () => {
+      const { service, provider } = build();
+      await service.check(request);
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.prompt).not.toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('overlaidText');
+    });
+
+    it('asks for stamped-on text and both framings', async () => {
+      const { service, provider } = build({ reply: plain });
+      await service.check(mars);
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.responseSchema.required).toEqual(
+        expect.arrayContaining([
+          'overlaidText',
+          'claimedFraming',
+          'shownFraming',
+        ]),
+      );
+      expect(call.prompt).toContain('dreamstime');
+      expect(call.prompt).toContain('photographer credit');
+    });
+
+    const hyena = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الضبع المرقط', 'الضبع', 'Hyena'],
+      mustNotShow: [],
+      subject: {
+        name: 'Spotted hyena',
+        nameAr: 'الضبع المرقط',
+        description: 'صورة لحيوان مرقط يتحرك في السافانا، جسمه كله واضح',
+      },
+    };
+
+    it('is off-subject when a watermark or credit strip is stamped on, even naming no answer', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          readableText: 'gettyimages Credit: Tosca Korver / 500px 2222496546',
+          overlaidText: true,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'agency strip',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('stamped on the photograph');
+      expect(verdict.evidence).toContain('gettyimages');
+    });
+
+    it('is off-subject when the description claims the whole body and the picture is a portrait', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'whole',
+          shownFraming: 'part',
+          reason: 'head and shoulders',
+        },
+      });
+      const verdict = await service.check(hyena);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('whole Spotted hyena is in frame');
+    });
+
+    it('is off-subject when the description claims a close-up and the picture is the whole animal', async () => {
+      const { service } = build({
+        reply: {
+          ...plain,
+          claimedFraming: 'part',
+          shownFraming: 'whole',
+          reason: 'whole giraffe',
+        },
+      });
+      await expect(service.check(hyena)).resolves.toMatchObject({
+        status: 'off-subject',
+      });
+    });
+
+    it('is clear when the framing matches, or the description states none', async () => {
+      for (const [claimedFraming, shownFraming] of [
+        ['whole', 'whole'],
+        ['part', 'part'],
+        ['unstated', 'part'],
+        ['unstated', 'whole'],
+      ]) {
+        const { service } = build({
+          reply: { ...plain, claimedFraming, shownFraming, reason: 'ok' },
+        });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'clear',
+        });
+      }
+    });
+
+    it('is unchecked, never clear, when the overlay or framing answers are missing or unknown', async () => {
+      for (const reply of [
+        { readableText: '', leaks: false, depictsSubject: true, reason: 'x' },
+        { ...plain, shownFraming: 'half' },
+        { ...plain, claimedFraming: undefined },
+      ]) {
+        const { service } = build({ reply });
+        await expect(service.check(hyena)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
+    });
+  });
+
   describe('an empty or cut-off answer is a look that did not happen', () => {
     it.each([
       ['an empty reply', ''],
@@ -353,6 +529,525 @@ describe('MediaVisualCheckService', () => {
           }),
         }),
       );
+    });
+
+    it('fetches Referer-blocked Fandom CDN images server-side as inline data URIs for vision', async () => {
+      const fetchImage = jest.fn(async () => ({
+        bytes: Buffer.from([0x89, 0x50, 0x4e, 0x47]),
+        image: { mimetype: 'image/png', format: 'png', width: 800, height: 600 },
+      }));
+      const { service, provider, budget } = build({
+        downloader: { fetchImage },
+      });
+      const result = await service.check({
+        ...request,
+        imageUrl:
+          'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG/revision/latest?cb=20150924051028',
+      });
+
+      expect(result).toEqual({ status: 'clear' });
+      expect(fetchImage).toHaveBeenCalledTimes(1);
+      expect(budget.reserve).toHaveBeenCalledTimes(1);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { images: string[] },
+      ];
+      expect(sent.images[0]).toMatch(/^data:image\/(jpeg|png);base64,/);
+    });
+
+    it('returns unchecked without reserving vision budget when a Fandom CDN inline fetch fails', async () => {
+      const fetchImage = jest.fn(async () => {
+        throw new Error('HTTP_STATUS_NOT_OK');
+      });
+      const { service, provider, budget } = build({
+        downloader: { fetchImage },
+      });
+      const result = await service.check({
+        ...request,
+        imageUrl:
+          'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG/revision/latest?cb=20150924051028',
+      });
+
+      expect(result).toEqual({ status: 'unchecked' });
+      expect(budget.reserve).not.toHaveBeenCalled();
+      expect(provider.generateText).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('colour-hue extraction (colourTargetPart)', () => {
+    it('converts vivid hex colours to 0..359 hue and rejects achromatic values', () => {
+      expect(hexToChromaticHue('#FF0000')).toEqual({ hue: 0, hex: '#ff0000' });
+      expect(hexToChromaticHue('#FF8000')).toEqual({ hue: 30, hex: '#ff8000' });
+      expect(hexToChromaticHue('#00FF00')).toEqual({ hue: 120, hex: '#00ff00' });
+      expect(hexToChromaticHue('#0000FF')).toEqual({ hue: 240, hex: '#0000ff' });
+      expect(hexToChromaticHue('#000000')).toBeUndefined();
+      expect(hexToChromaticHue('#FFFFFF')).toBeUndefined();
+      expect(hexToChromaticHue('#808080')).toBeUndefined();
+      expect(hexToChromaticHue('#1A1918')).toBeUndefined();
+      expect(hexToChromaticHue('not-a-hex')).toBeUndefined();
+    });
+
+    it('returns extractedHue and extractedHex when the target part is visible and chromatic', async () => {
+      const { service, provider } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '#FF7A00',
+          reason: 'Orange jacket clearly visible on Naruto.',
+        },
+      });
+      const result = await service.check({
+        ...request,
+        inGameSubject: {
+          realm: 'in-anime',
+          name: 'Naruto Uzumaki',
+          title: 'Naruto',
+        },
+        colourTargetPart: 'orange jumpsuit jacket',
+      });
+      expect(result).toEqual({
+        status: 'clear',
+        extractedHue: 29,
+        extractedHex: '#ff7a00',
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string },
+      ];
+      expect(sent.prompt).toContain('orange jumpsuit jacket');
+    });
+
+    it('returns off-subject when the target part is achromatic or not visible', async () => {
+      const achromatic = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '#222222',
+          reason: 'Jacket appears dark grey/black in shadow.',
+        },
+      });
+      expect(
+        await achromatic.service.check({
+          ...request,
+          inGameSubject: {
+            realm: 'in-anime',
+            name: 'Naruto Uzumaki',
+            title: 'Naruto',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        }),
+      ).toMatchObject({ status: 'off-subject' });
+
+      const hidden = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '',
+          reason: 'Close-up face shot; jacket is out of frame.',
+        },
+      });
+      expect(
+        await hidden.service.check({
+          ...request,
+          inGameSubject: {
+            realm: 'in-anime',
+            name: 'Naruto Uzumaki',
+            title: 'Naruto',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        }),
+      ).toMatchObject({ status: 'off-subject' });
+    });
+  });
+
+  describe('checkOddPieceOriginal', () => {
+    const oddPieceInput = {
+      jobId: 'job-1',
+      reservationKey: 'cand-1:original-image:0',
+      imageBytes: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      imageMimetype: 'image/png',
+      targetVehicleIdentity: 'chevrolet-camaro-ss-2016',
+      targetVehicleLabel: '2016 Chevrolet Camaro SS',
+      viewType: 'exterior-rear' as const,
+      intruderPartIdentity: 'rear-taillights',
+      partDescription: 'rear taillights',
+    };
+
+    const passingReply = {
+      showsTargetVehicle: true,
+      generationMatches: true,
+      viewMatches: true,
+      partVisible: true,
+      partFrameShare: 0.09,
+      targetIsMainSubject: true,
+      revealingText: false,
+      partBoxes: [
+        { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.9, y: 0.95, width: 0.3, height: 0.3 },
+        { x: 0.5, y: 0.5, width: 0, height: 0.1 },
+      ],
+      badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
+      reason:
+        'Rear view of a sixth-gen Camaro SS with taillights clearly visible; spectators in background.',
+    };
+
+    it('accepts a passing photo (including background spectators/cars when target is main subject), sends high-detail inline image with strict schema, and settles budget', async () => {
+      const { service, provider, budget } = build({ reply: passingReply });
+
+      const result = await service.checkOddPieceOriginal(oddPieceInput);
+
+      expect(result).toEqual({
+        status: 'clear',
+        evidence: passingReply.reason,
+        oddPieceCheck: {
+          showsTargetVehicle: true,
+          generationMatches: true,
+          viewMatches: true,
+          partVisible: true,
+          partFrameShare: 0.09,
+          // Boxes are clipped to the frame; empty ones are dropped.
+          partBoxes: [
+            { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.9, y: 0.95, width: expect.closeTo(0.1), height: expect.closeTo(0.05) },
+          ],
+          badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
+          targetIsMainSubject: true,
+          revealingText: false,
+        },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.imageDetail).toBe('high');
+      expect(sent.images[0]).toMatch(/^data:image\/(jpeg|png);base64,/);
+      expect(sent.prompt).toContain('2016 Chevrolet Camaro SS');
+      expect(sent.prompt).toContain('exterior-rear');
+      expect(sent.prompt).toContain('rear-taillights');
+      expect(sent.prompt).toContain('targetIsMainSubject');
+      expect(sent.prompt).toContain('badgeBoxes');
+      expect(sent.prompt).toContain('between or above the taillights');
+      expect(sent.responseSchema.properties.badgeBoxes.maxItems).toBe(4);
+      expect(sent.prompt).toContain('in the background are acceptable');
+      expect(sent.responseSchema.required).toEqual([
+        'showsTargetVehicle',
+        'generationMatches',
+        'viewMatches',
+        'partVisible',
+        'partFrameShare',
+        'targetIsMainSubject',
+        'revealingText',
+        'partBoxes',
+        'badgeBoxes',
+        'reason',
+      ]);
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId: 'job-1:media-vision:cand-1:original-image:0',
+          stage: 'media_vision',
+          expected: expect.objectContaining({
+            promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+          }),
+        }),
+      );
+      expect(budget.settle).toHaveBeenCalledWith({
+        reservationId: 'job-1:media-vision:cand-1:original-image:0',
+        usage: { promptTokens: 2900, completionTokens: 30 },
+      });
+    });
+
+    it('accepts generationMatches === "unsure" when all other checks pass', async () => {
+      const { service } = build({
+        reply: { ...passingReply, generationMatches: 'unsure' },
+      });
+      const result = await service.checkOddPieceOriginal(oddPieceInput);
+      expect(result.status).toBe('clear');
+      expect(result.oddPieceCheck?.generationMatches).toBe('unsure');
+    });
+
+    it('asks for the rim face only on wheel-rim checks', async () => {
+      const promptFor = async (intruderPartIdentity: string) => {
+        const { service, provider } = build({ reply: passingReply });
+        await service.checkOddPieceOriginal({
+          ...oddPieceInput,
+          intruderPartIdentity,
+        });
+        return (
+          provider.generateText.mock.calls[0] as unknown as [
+            { prompt: string },
+          ]
+        )[0].prompt;
+      };
+
+      expect(await promptFor('wheel-rim')).toMatch(
+        /straight-on front or rear shot where the wheels show mostly as tyre edges is false/,
+      );
+      expect(await promptFor('front-grille')).not.toMatch(/rim face/);
+    });
+
+    it('accepts three-quarter views for exterior-front, exterior-rear, and exterior-side while keeping interior-cockpit strict', async () => {
+      const promptFor = async (
+        viewType:
+          | 'exterior-front'
+          | 'exterior-rear'
+          | 'exterior-side'
+          | 'interior-cockpit',
+      ): Promise<string> => {
+        const { service, provider } = build({ reply: passingReply });
+        await service.checkOddPieceOriginal({ ...oddPieceInput, viewType });
+        return (
+          provider.generateText.mock.calls[0] as unknown as [
+            { prompt: string },
+          ]
+        )[0].prompt;
+      };
+
+      const frontPrompt = await promptFor('exterior-front');
+      expect(frontPrompt).toMatch(/front or front three-quarter/i);
+      expect(frontPrompt).toMatch(/clearly visible/i);
+
+      const rearPrompt = await promptFor('exterior-rear');
+      expect(rearPrompt).toMatch(/rear or rear three-quarter/i);
+      expect(rearPrompt).toMatch(/clearly visible/i);
+
+      const sidePrompt = await promptFor('exterior-side');
+      expect(sidePrompt).toMatch(
+        /side profile, front three-quarter, or rear three-quarter/i,
+      );
+      expect(sidePrompt).toMatch(/clearly visible/i);
+
+      const interiorPrompt = await promptFor('interior-cockpit');
+      expect(interiorPrompt).toMatch(/strictly inside the cabin/i);
+      expect(interiorPrompt).not.toMatch(/three-quarter/i);
+    });
+
+    it.each([
+      ['wrong vehicle', { showsTargetVehicle: false }, 'off-subject', 'wrong vehicle'],
+      ['wrong generation', { generationMatches: false }, 'off-subject', 'wrong generation'],
+      ['wrong view', { viewMatches: false }, 'off-subject', 'wrong view'],
+      ['part hidden', { partVisible: false }, 'off-subject', 'part not visible'],
+      ['part too small (<0.02)', { partFrameShare: 0.015 }, 'off-subject', 'part too small'],
+      ['competing vehicle / not main subject', { targetIsMainSubject: false }, 'off-subject', 'target not main subject'],
+      ['revealing text overlay', { revealingText: true }, 'leaks', 'revealing text'],
+    ])(
+      'rejects when %s',
+      async (_label, patch, expectedStatus, expectedReason) => {
+        const { service } = build({ reply: { ...passingReply, ...patch } });
+        const result = await service.checkOddPieceOriginal(oddPieceInput);
+        expect(result.status).toBe(expectedStatus);
+        expect(result.evidence).toContain(expectedReason);
+      },
+    );
+
+    it('returns unchecked without reserving when disabled or on malformed/provider error', async () => {
+      const off = build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      });
+      expect(await off.service.checkOddPieceOriginal(oddPieceInput)).toEqual({
+        status: 'unchecked',
+      });
+      expect(off.budget.reserve).not.toHaveBeenCalled();
+
+      const badJson = build({ reply: { showsTargetVehicle: true } });
+      expect(
+        await badJson.service.checkOddPieceOriginal(oddPieceInput),
+      ).toEqual({ status: 'unchecked' });
+
+      const failed = build({ fail: new Error('network error') });
+      expect(
+        await failed.service.checkOddPieceOriginal(oddPieceInput),
+      ).toEqual({ status: 'unchecked' });
+      expect(failed.budget.settle).toHaveBeenCalled();
+    });
+  });
+
+  describe('checkOddPieceEdit', () => {
+    const editInput = {
+      jobId: 'job-1',
+      reservationKey: 'cand-1:modified-image:check',
+      originalBytes: Buffer.from([0xff, 0xd8, 0xff, 0x01]),
+      editedBytes: Buffer.from([0xff, 0xd8, 0xff, 0x02]),
+      mimetype: 'image/jpeg',
+      targetVehicleLabel: '2016 Chevrolet Camaro SS',
+      intruderVehicleLabel: '2018 Ford Mustang GT',
+      intruderPartIdentity: 'front-grille',
+    };
+    const goodReply = {
+      originalDesign: 'seven vertical slots with honeycomb mesh',
+      editedDesign: 'wide trapezoid with horizontal bars',
+      originalBadges: 'bowtie in the middle of the grille',
+      editedBadges: 'bowtie in the middle of the grille',
+      partShapeChanged: true,
+      onlyLightingChanged: false,
+      addedLogoOrText: false,
+      damageOutsidePart: false,
+      reason: 'The grille has a new hexagonal mesh.',
+    };
+
+    it('clears a clean edit and sends both images', async () => {
+      const { service, provider, budget } = build({ reply: goodReply });
+      expect(await service.checkOddPieceEdit(editInput)).toEqual({
+        status: 'clear',
+        issues: [],
+        reason: goodReply.reason,
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.images).toHaveLength(2);
+      expect(sent.prompt).toContain('originalBadges');
+      expect(sent.prompt).toContain('merged with another brand');
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining(['originalBadges', 'editedBadges']),
+      );
+      expect(budget.settle).toHaveBeenCalled();
+    });
+
+    it.each([
+      ['a logo was added', { addedLogoOrText: true }, 'added logo or text'],
+      ['only lighting changed', { onlyLightingChanged: true }, 'only the lighting changed'],
+      ['the shape did not change', { partShapeChanged: false }, 'part shape not changed'],
+      ['the area around was damaged', { damageOutsidePart: true }, 'damage around the part'],
+    ])('rejects when %s', async (_label, patch, issue) => {
+      const { service } = build({ reply: { ...goodReply, ...patch } });
+      const result = await service.checkOddPieceEdit(editInput);
+      expect(result.status).toBe('rejected');
+      expect(result.issues).toContain(issue);
+    });
+
+    it('never blocks: unchecked when off, malformed or failing', async () => {
+      const off = build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      });
+      expect((await off.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      expect(off.budget.reserve).not.toHaveBeenCalled();
+      const bad = build({ reply: { partShapeChanged: true } });
+      expect((await bad.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      const failed = build({ fail: new Error('network error') });
+      expect((await failed.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+    });
+  });
+
+  describe('tagVehiclePhoto', () => {
+    const sampleBytes = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
+    const scope = {
+      jobId: 'media-library-import:batch-1',
+      reservationKey: 'vehicle-tag:0:abcdef123456',
+    };
+    const passingTagReply = {
+      make: 'Chevrolet',
+      model: 'Corvette',
+      generation: 'C7',
+      yearFrom: 2014,
+      yearTo: 2019,
+      view: 'exterior-front',
+      visibleParts: ['front-grille', 'headlights-pair', 'not-a-real-part'],
+      isSingleCarMainSubject: true,
+      revealingText: false,
+      reason: 'Clear front three-quarter photograph of a C7 Corvette.',
+    };
+
+    it('reserves and settles budget with high-detail vision and maps tagged metadata', async () => {
+      const { service, budget, provider } = build({ reply: passingTagReply });
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId:
+            'media-library-import:batch-1:media-vision:vehicle-tag:0:abcdef123456',
+          jobId: 'media-library-import:batch-1',
+          stage: 'media_vision',
+          expected: {
+            promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+            maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+          },
+        }),
+      );
+      expect(budget.settle).toHaveBeenCalledWith({
+        reservationId:
+          'media-library-import:batch-1:media-vision:vehicle-tag:0:abcdef123456',
+        usage: { promptTokens: 2900, completionTokens: 30 },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, unknown>,
+      ];
+      expect(sent.imageDetail).toBe('high');
+      expect(result).toEqual({
+        status: 'tagged',
+        make: 'Chevrolet',
+        model: 'Corvette',
+        generation: 'C7',
+        yearFrom: 2014,
+        yearTo: 2019,
+        identityKey: 'chevrolet-corvette-c7',
+        view: 'exterior-front',
+        visibleParts: ['front-grille', 'headlights-pair'],
+        isSingleCarMainSubject: true,
+        revealingText: false,
+        reason: 'Clear front three-quarter photograph of a C7 Corvette.',
+      });
+    });
+
+    it.each([
+      [
+        'not a single car main subject',
+        { isSingleCarMainSubject: false },
+        'not a single car main subject',
+      ],
+      [
+        'revealing text overlay',
+        { revealingText: true },
+        'revealing text or watermark',
+      ],
+      [
+        'unidentified vehicle',
+        { make: '', model: '' },
+        'car could not be identified',
+      ],
+      [
+        'unclassified camera view',
+        { view: null },
+        'camera view could not be classified',
+      ],
+    ])('rejects when %s', async (_label, patch, expectedReason) => {
+      const { service } = build({ reply: { ...passingTagReply, ...patch } });
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+      expect(result.status).toBe('rejected');
+      expect(result.reason).toContain(expectedReason);
+    });
+
+    it('flags budgetExceeded when EngineBudgetService refuses reservation', async () => {
+      const { service, budget, provider } = build({ reply: passingTagReply });
+      budget.reserve.mockRejectedValueOnce(
+        new BudgetExceededError('batch', 10_000, 0),
+      );
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+      expect(result.status).toBe('unavailable');
+      expect(result.budgetExceeded).toBe(true);
+      expect(provider.generateText).not.toHaveBeenCalled();
     });
   });
 });

@@ -13,6 +13,9 @@ import {
 } from './content-exposure.service';
 import { isMovingXoPlayableItem } from './moving-xo-content.policy';
 import { ODD_PIECE_LAUNCHER_REQUIREMENTS } from './odd-piece-challenge.launcher';
+import { ClosestChallengeLauncher } from './closest-challenge.launcher';
+import { CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE } from '../../world-content/domain/world-content.types';
+import { BombChallengeLauncher } from './bomb-challenge.launcher';
 
 const ANIME = 'world-anime';
 const MATCH_ID = 'match-1';
@@ -22,8 +25,9 @@ interface FakeItem {
   _id: string;
   worldId: string;
   scopeId: string;
-  answerPayload: { mode: string };
+  answerPayload: { mode: string; acceptedAnswers?: string[] };
   mechanicPayload?: Record<string, unknown>;
+  isFallback?: boolean;
 }
 
 const item = (
@@ -949,5 +953,226 @@ describe('Moving XO usable inventory gate', () => {
     await expect(gate([...usable, ...noise])).rejects.toBeInstanceOf(
       MatchDomainError,
     );
+  });
+});
+
+describe('maxMatchingItems — Closest voice-mimic cap (D-129)', () => {
+  const closestLauncher = new ClosestChallengeLauncher(
+    {} as never,
+    {} as never,
+    {} as never,
+  );
+  const voiceItem = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+      mechanicPayload: {
+        closestSlider: {
+          mode: 'voice-mimic',
+          min: 0,
+          max: 100,
+          clipKind: 'speech',
+        },
+      },
+    });
+  const numericClosestItem = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+      mechanicPayload: {
+        closestSlider: {
+          mode: 'numeric-range',
+          min: 0,
+          max: 100,
+          step: 5,
+        },
+      },
+    });
+
+  it('picks at most 1 voice-mimic item and fills the rest with numeric items across any seed', async () => {
+    const pool = [
+      voiceItem('voice-1', 's0'),
+      voiceItem('voice-2', 's1'),
+      voiceItem('voice-3', 's2'),
+      numericClosestItem('num-1', 's0'),
+      numericClosestItem('num-2', 's3'),
+    ];
+
+    for (let index = 0; index < 25; index += 1) {
+      const selected = await select(pool, {
+        matchId: `match-voice-${index}`,
+        requirements: closestLauncher.launchRequirements,
+      }).result;
+
+      expect(selected).toHaveLength(3);
+      expect(new Set(selected).size).toBe(3);
+      const voiceSelected = selected.filter((id) => id.startsWith('voice-'));
+      const numericSelected = selected.filter((id) => id.startsWith('num-'));
+      expect(voiceSelected.length).toBeLessThanOrEqual(
+        CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE,
+      );
+      expect(voiceSelected.length).toBe(1);
+      expect(numericSelected.sort()).toEqual(['num-1', 'num-2']);
+    }
+  });
+
+  it('fails cleanly when non-voice items are insufficient to satisfy the cap', async () => {
+    const pool = [
+      voiceItem('voice-1', 's0'),
+      voiceItem('voice-2', 's1'),
+      voiceItem('voice-3', 's2'),
+      numericClosestItem('num-1', 's3'),
+    ];
+
+    await expect(
+      select(pool, { requirements: closestLauncher.launchRequirements }).result,
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
+  });
+
+  it('still selects 3 normal Closest items when no voice-mimic items are in the pool', async () => {
+    const pool = [
+      numericClosestItem('num-1', 's0'),
+      numericClosestItem('num-2', 's1'),
+      numericClosestItem('num-3', 's2'),
+    ];
+
+    const selected = await select(pool, {
+      requirements: closestLauncher.launchRequirements,
+    }).result;
+    expect(selected.sort()).toEqual(['num-1', 'num-2', 'num-3']);
+  });
+});
+
+/**
+ * A close-up and a full photo of one animal are two questions, but never both
+ * in one bomb (owner, animals/wild, 2026-12-11). Only items whose Scope
+ * declared a presentation are guarded.
+ */
+describe('subjectGuard — one animal once per bomb', () => {
+  const bomb = new BombChallengeLauncher(
+    { register: () => undefined } as never,
+    {} as never,
+    {} as never,
+  ).launchRequirements;
+  const picture = (
+    id: string,
+    scopeId: string,
+    acceptedAnswers: string[],
+    subjectPresentation?: string,
+  ): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.MATCH, acceptedAnswers },
+      ...(subjectPresentation
+        ? { mechanicPayload: { subjectPresentation } }
+        : {}),
+    });
+  const ANIMALS = [
+    ['الأسد', 'Lion'],
+    ['النمر', 'Tiger'],
+    ['الفيل', 'Elephant'],
+    ['الزرافة', 'Giraffe'],
+    ['الحمار الوحشي', 'Zebra'],
+    ['وحيد القرن', 'Rhino'],
+    ['الكنغر', 'Kangaroo'],
+    ['الباندا', 'Panda'],
+    ['التمساح', 'Crocodile'],
+    ['الذئب', 'Wolf'],
+    ['الدب', 'Bear'],
+    ['الضبع', 'Hyena'],
+  ];
+  /** Each animal as a close-up and as a full photo, worded differently. */
+  const wild = (count: number) =>
+    ANIMALS.slice(0, count).flatMap(([ar, en], index) => [
+      picture(`close-${index}`, POOL_0[index % 4], [ar, en], 'close-up'),
+      picture(
+        `full-${index}`,
+        POOL_0[(index + 1) % 4],
+        [ar.replace(/^ال/, ''), en.toLowerCase()],
+        'full-photo',
+      ),
+    ]);
+  const animalOf = (id: string) => id.split('-')[1];
+
+  it('is declared by القنبلة', () => {
+    expect(bomb.subjectGuard).toBeDefined();
+  });
+
+  it('never draws one animal twice, whatever the seed', async () => {
+    for (let index = 0; index < 25; index += 1) {
+      const selected = await select(wild(12), {
+        matchId: `match-wild-${index}`,
+        requirements: bomb,
+      }).result;
+      expect(selected).toHaveLength(10);
+      expect(new Set(selected.map(animalOf)).size).toBe(10);
+    }
+  });
+
+  it('fails cleanly when only a second picture of an animal could fill the bomb', async () => {
+    await expect(
+      select(wild(9), { requirements: bomb }).result,
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
+  });
+
+  it('never puts a plain item beside a presented one with the same answer', async () => {
+    const pool = [
+      ...wild(9).filter((entry) => entry._id.startsWith('close-')),
+      picture('plain-lion', 's1', ['أسد']),
+      picture('plain-other', 's2', ['شي ثاني']),
+    ];
+    for (let index = 0; index < 10; index += 1) {
+      const selected = await select(pool, {
+        matchId: `match-plain-${index}`,
+        requirements: bomb,
+      }).result;
+      expect(selected).toHaveLength(10);
+      expect(
+        selected.includes('close-0') && selected.includes('plain-lion'),
+      ).toBe(false);
+    }
+  });
+
+  it('holds across the fresh and the «احتياطي» tiers together', async () => {
+    // Nine fresh close-ups; the reserve holds a full photo of each of the
+    // same nine and one new animal. Only the new animal may fill the tenth.
+    const closeUps = wild(10).filter((entry) => entry._id.startsWith('close-'));
+    const fullPhotos = wild(10).filter((entry) =>
+      entry._id.startsWith('full-'),
+    );
+    const pool = [
+      ...closeUps.slice(0, 9),
+      ...fullPhotos.map((entry) => ({ ...entry, isFallback: true })),
+    ];
+    for (let index = 0; index < 10; index += 1) {
+      const selected = await select(pool, {
+        matchId: `match-tiers-${index}`,
+        requirements: bomb,
+      }).result;
+      expect([...selected].sort()).toEqual(
+        [...closeUps.slice(0, 9).map((entry) => entry._id), 'full-9'].sort(),
+      );
+    }
+  });
+
+  it('draws every other bomb exactly as before', async () => {
+    // Same answers, no presentation: nothing is guarded, so the draw is the
+    // one the plain requirements make.
+    const pool = [...library(), ...library()].map((entry, index) =>
+      picture(`${entry._id}-${index}`, entry.scopeId, ['نفس الجواب']),
+    );
+    for (let index = 0; index < 10; index += 1) {
+      const matchId = `match-plain-bomb-${index}`;
+      const guarded = await select(pool, {
+        matchId,
+        requirements: bomb,
+      }).result;
+      const plain = await select(pool, {
+        matchId,
+        requirements: BOMB_REQUIREMENTS,
+      }).result;
+      expect(guarded).toEqual(plain);
+    }
   });
 });

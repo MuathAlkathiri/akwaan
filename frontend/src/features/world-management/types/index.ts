@@ -241,6 +241,10 @@ export interface ContentItem {
   answerPayload: ContentAnswerPayload;
   mechanicPayload?: Record<string, unknown>;
   isReusableAcrossSessions: boolean;
+  /** «احتياطي»: shown only after this account's other questions run out. */
+  isFallback?: boolean;
+  /** ISO time the item was stored. */
+  createdAt?: string;
   status: ContentItemStatus;
   metadata?: { source?: string; notes?: string; tags?: string[] };
   readiness: ReadinessReport;

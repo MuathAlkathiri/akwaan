@@ -180,6 +180,23 @@ export class ContentItemRepository {
     return result.modifiedCount ?? 0;
   }
 
+  /**
+   * Marks items «احتياطي» (reserve) or back to non-reserve, many at once.
+   * Touches no other field, so an item's status, readiness and history stay as
+   * they were.
+   */
+  async setFallback(ids: string[], isFallback: boolean): Promise<number> {
+    const valid = ids.filter((id) => Types.ObjectId.isValid(id));
+    if (!valid.length) return 0;
+    const result = await this.model
+      .updateMany(
+        { _id: { $in: valid.map((id) => new Types.ObjectId(id)) } },
+        { $set: { isFallback } },
+      )
+      .exec();
+    return result.modifiedCount ?? 0;
+  }
+
   countByChallengeType(challengeTypeId: string): Promise<number> {
     return this.model
       .countDocuments({

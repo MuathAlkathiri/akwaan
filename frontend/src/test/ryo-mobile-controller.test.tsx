@@ -226,10 +226,20 @@ describe("اقرأ خصمك phone controller", () => {
     expect(document.body).not.toHaveTextContent("steal");
     const resolved = runtimeWith({
       role: "opposing",
-      outcome: { correct: false, decision: "steal", failedSteal: true },
+      outcome: {
+        correct: false,
+        decision: "steal",
+        failedSteal: true,
+        selectedAnswer: "تسعة",
+        correctAnswer: "ثمانية",
+        readMatchedOutcome: false,
+        itemIndex: 0,
+        answeringTeamId: "team-a",
+        opposingTeamId: "team-b",
+      },
     });
     // The item record the server appends when the outcome lands, which is
-    // what the shared reveal card reads.
+    // what the staged reveal times its beats and its point from.
     resolved.modeState.resultsJson = JSON.stringify([
       {
         itemIndex: 0,
@@ -242,7 +252,8 @@ describe("اقرأ خصمك phone controller", () => {
         scoreEventJson: JSON.stringify({
           teamId: "team-b",
           delta: 1,
-          createdAt: "2026-09-05T12:00:00.000Z",
+          // Four seconds before the mocked clock: every beat has landed.
+          createdAt: "2026-09-05T11:59:56.000Z",
         }),
       },
     ]);
@@ -254,11 +265,24 @@ describe("اقرأ خصمك phone controller", () => {
         </MobileGameplayShell>
       </LiveSessionContext.Provider>,
     );
-    // The answer's verdict is the shared reveal card; the phone keeps the read.
-    const reveal = screen.getByTestId("question-reveal");
-    expect(reveal).toHaveAttribute("data-verdict", "wrong");
-    expect(reveal).toHaveTextContent("ثمانية");
-    expect(screen.getByTestId("ryo-phone-reveal-read")).toBeInTheDocument();
+    // The phone draws the same three beats as the stage; the shared card no
+    // longer covers اقرأ خصمك. This item resolved long ago, so every beat is in.
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
+    const reveal = screen.getByTestId("ryo-staged-reveal");
+    expect(reveal).toHaveAttribute("data-beat", "point");
+    const answer = screen.getByTestId("ryo-reveal-answer");
+    expect(answer).toHaveAttribute("data-verdict", "wrong");
+    expect(answer).toHaveTextContent("ثمانية");
+    expect(answer).toHaveTextContent("تسعة");
+    expect(screen.getByTestId("ryo-reveal-read")).toHaveTextContent(
+      "متأكد منهم",
+    );
+    expect(screen.getByTestId("ryo-reveal-read-verdict")).toHaveTextContent(
+      "قراءة خاطئة",
+    );
+    expect(screen.getByTestId("ryo-reveal-point")).toHaveTextContent("+1");
+    // A player is never offered «التالي»: that is the host's.
+    expect(screen.queryByTestId("ryo-reveal-next")).toBeNull();
     expect(screen.queryByTestId("ryo-phone-decision-controls")).toBeNull();
   });
 

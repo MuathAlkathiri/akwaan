@@ -82,6 +82,12 @@
       "status": "AUTHORABLE",
       "profile": "ai/.opencode/skills/challenge-types/laqatha/SKILL.md"
     },
+    "la-tahriqha": {
+      "category": "SIGNATURE",
+      "boundWorld": "food",
+      "status": "AUTHORABLE",
+      "profile": "ai/.opencode/skills/challenge-types/la-tahriqha/SKILL.md"
+    },
     "one-clue": {
       "category": "SHARED",
       "status": "LEGACY",
@@ -119,6 +125,12 @@
     }
   },
   "worlds": {
+    "animals": {
+      "profile": "ai/.opencode/skills/worlds/animals/WORLD.md",
+      "scopes": [
+        "wild"
+      ]
+    },
     "anime": {
       "profile": "ai/.opencode/skills/worlds/anime/WORLD.md",
       "scopes": [
@@ -134,10 +146,12 @@
     "cars": {
       "profile": "ai/.opencode/skills/worlds/cars/WORLD.md",
       "scopes": [
-        "cars-mix",
+        "american-cars",
+        "chinese-cars",
         "german-cars",
         "japanese-cars",
-        "supercars"
+        "korean-cars",
+        "sports-cars"
       ]
     },
     "celebrities": {
@@ -153,6 +167,17 @@
         "non-arab-media-stars",
         "non-arab-music-stars",
         "non-arab-sports-stars"
+      ]
+    },
+    "food": {
+      "profile": "ai/.opencode/skills/worlds/food/WORLD.md",
+      "scopes": [
+        "arab-cuisine",
+        "restaurants-fast-food",
+        "saudi-gulf-dishes",
+        "snacks-baqala",
+        "sweets-coffee",
+        "world-dishes"
       ]
     },
     "football": {
@@ -190,10 +215,16 @@
     "music": {
       "profile": "ai/.opencode/skills/worlds/music/WORLD.md",
       "scopes": [
-        "arabic-music",
+        "egyptian-music",
         "gulf-music",
         "international-music",
-        "saudi-music"
+        "iraqi-music",
+        "levantine-music",
+        "maghreb-music",
+        "saudi-music",
+        "sheilat",
+        "spacetoon",
+        "zaman-al-tayyibin"
       ]
     },
     "puzzles": {
@@ -259,6 +290,12 @@
     }
   },
   "scopes": {
+    "animals/wild": {
+      "world": "animals",
+      "scopePath": "ai/.opencode/skills/worlds/animals/scopes/wild/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/wild/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/wild/EXEMPLARS.md"
+    },
     "anime/attack-on-titan": {
       "world": "anime",
       "scopePath": "ai/.opencode/skills/worlds/anime/scopes/attack-on-titan/SCOPE.md",
@@ -301,11 +338,17 @@
       "knowledgePath": "ai/.opencode/skills/worlds/anime/scopes/jujutsu-kaisen/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/anime/scopes/jujutsu-kaisen/EXEMPLARS.md"
     },
-    "cars/cars-mix": {
+    "cars/american-cars": {
       "world": "cars",
-      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/cars-mix/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/cars-mix/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/cars-mix/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/american-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/american-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/american-cars/EXEMPLARS.md"
+    },
+    "cars/chinese-cars": {
+      "world": "cars",
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/chinese-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/chinese-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/chinese-cars/EXEMPLARS.md"
     },
     "cars/german-cars": {
       "world": "cars",
@@ -319,11 +362,17 @@
       "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/japanese-cars/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/japanese-cars/EXEMPLARS.md"
     },
-    "cars/supercars": {
+    "cars/korean-cars": {
       "world": "cars",
-      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/supercars/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/supercars/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/supercars/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/korean-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/korean-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/korean-cars/EXEMPLARS.md"
+    },
+    "cars/sports-cars": {
+      "world": "cars",
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/sports-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/sports-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/sports-cars/EXEMPLARS.md"
     },
     "celebrities/arab-acting-stars": {
       "world": "celebrities",
@@ -384,6 +433,42 @@
       "scopePath": "ai/.opencode/skills/worlds/celebrities/scopes/non-arab-media-stars/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/celebrities/scopes/non-arab-media-stars/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/celebrities/scopes/non-arab-media-stars/EXEMPLARS.md"
+    },
+    "food/saudi-gulf-dishes": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/saudi-gulf-dishes/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/saudi-gulf-dishes/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/saudi-gulf-dishes/EXEMPLARS.md"
+    },
+    "food/restaurants-fast-food": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/restaurants-fast-food/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/restaurants-fast-food/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/restaurants-fast-food/EXEMPLARS.md"
+    },
+    "food/world-dishes": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/world-dishes/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/world-dishes/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/world-dishes/EXEMPLARS.md"
+    },
+    "food/sweets-coffee": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/sweets-coffee/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/sweets-coffee/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/sweets-coffee/EXEMPLARS.md"
+    },
+    "food/arab-cuisine": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/arab-cuisine/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/arab-cuisine/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/arab-cuisine/EXEMPLARS.md"
+    },
+    "food/snacks-baqala": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/snacks-baqala/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/snacks-baqala/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/snacks-baqala/EXEMPLARS.md"
     },
     "football/champions-league": {
       "world": "football",
@@ -487,11 +572,11 @@
       "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/movies-mix/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/movies-mix/EXEMPLARS.md"
     },
-    "music/arabic-music": {
+    "music/egyptian-music": {
       "world": "music",
-      "scopePath": "ai/.opencode/skills/worlds/music/scopes/arabic-music/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/arabic-music/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/arabic-music/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/egyptian-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/egyptian-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/egyptian-music/EXEMPLARS.md"
     },
     "music/gulf-music": {
       "world": "music",
@@ -505,11 +590,47 @@
       "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/international-music/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/international-music/EXEMPLARS.md"
     },
+    "music/iraqi-music": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/iraqi-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/iraqi-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/iraqi-music/EXEMPLARS.md"
+    },
+    "music/levantine-music": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/levantine-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/levantine-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/levantine-music/EXEMPLARS.md"
+    },
+    "music/maghreb-music": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/maghreb-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/maghreb-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/maghreb-music/EXEMPLARS.md"
+    },
     "music/saudi-music": {
       "world": "music",
       "scopePath": "ai/.opencode/skills/worlds/music/scopes/saudi-music/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/saudi-music/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/saudi-music/EXEMPLARS.md"
+    },
+    "music/sheilat": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/sheilat/EXEMPLARS.md"
+    },
+    "music/spacetoon": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/spacetoon/EXEMPLARS.md"
+    },
+    "music/zaman-al-tayyibin": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/zaman-al-tayyibin/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/zaman-al-tayyibin/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/zaman-al-tayyibin/EXEMPLARS.md"
     },
     "puzzles/observation-illusions": {
       "world": "puzzles",

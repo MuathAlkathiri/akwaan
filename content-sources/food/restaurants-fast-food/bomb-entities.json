@@ -1,0 +1,118 @@
+{
+ "scope": "food/restaurants-fast-food",
+ "dataset": "bomb-entities",
+ "generated": "2026-12-10",
+ "note": "Entities a Saudi 18-35 would name on sight; NOT fact-checked data. nameAr/aliases are accepted spoken answers (Arabic and English forms). pictureAmbiguity flags entities whose picture looks like another dish. No pictures fetched; mascots/logo entities need the media step to crop text. Brands shown neutrally.",
+ "entities": [
+  {
+   "nameAr": "بيق ماك",
+   "aliases": [
+    "بيج ماك",
+    "Big Mac",
+    "ماك"
+   ],
+   "nameEn": "Big Mac",
+   "variant": "which-chain",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "وبر",
+   "aliases": [
+    "ووبر",
+    "Whopper"
+   ],
+   "nameEn": "Whopper",
+   "variant": "which-chain",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بروستد البيك",
+   "aliases": [
+    "البيك",
+    "Al Baik",
+    "Albaik",
+    "البيك"
+   ],
+   "nameEn": "Al Baik broasted chicken",
+   "variant": "which-chain",
+   "pictureAmbiguity": "شكل الدجاج المقلي يشبه مطاعم ثانية"
+  },
+  {
+   "nameAr": "ناجتس",
+   "aliases": [
+    "ماك ناجتس",
+    "McNuggets"
+   ],
+   "nameEn": "Chicken McNuggets",
+   "variant": "which-chain",
+   "pictureAmbiguity": "تشبه ناجتس مطاعم ثانية"
+  },
+  {
+   "nameAr": "زنجر",
+   "aliases": [
+    "زنجر كنتاكي",
+    "Zinger",
+    "KFC"
+   ],
+   "nameEn": "KFC Zinger",
+   "variant": "which-chain",
+   "pictureAmbiguity": "يشبه برجر الدجاج الحار الثاني"
+  },
+  {
+   "nameAr": "بطاطس ماك",
+   "aliases": [
+    "ماكدونالدز",
+    "McDonald's",
+    "ماكدونالز"
+   ],
+   "nameEn": "McDonald's fries",
+   "variant": "which-chain",
+   "pictureAmbiguity": "بطاطس تشبه مطاعم ثانية"
+  },
+  {
+   "nameAr": "رونالد ماكدونالد",
+   "aliases": [
+    "ماكدونالدز",
+    "McDonald's",
+    "ماك",
+    "Ronald McDonald"
+   ],
+   "nameEn": "Ronald McDonald",
+   "variant": "mascot",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "الكولونيل ساندرز",
+   "aliases": [
+    "كنتاكي",
+    "KFC",
+    "كي اف سي"
+   ],
+   "nameEn": "Colonel Sanders (logo drawing)",
+   "variant": "mascot",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "ملك برجر كنج",
+   "aliases": [
+    "برجر كنج",
+    "Burger King",
+    "برجر كينغ"
+   ],
+   "nameEn": "Burger King mascot",
+   "variant": "mascot",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "ويندي",
+   "aliases": [
+    "ويندي",
+    "Wendy's",
+    "وينديز"
+   ],
+   "nameEn": "Wendy's girl",
+   "variant": "mascot",
+   "pictureAmbiguity": null
+  }
+ ]
+}

@@ -31,6 +31,7 @@ import {
   CandidateAssessmentDto,
   CandidateEditDto,
   CandidateMediaAttachDto,
+  CandidateMediaFetchFailureDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
   CandidateMediaSuggestionDto,
@@ -175,6 +176,28 @@ export class ContentEngineReviewController {
   ) {
     return envelope(
       await this.media.attachUpload(candidateId, slotKey, dto, asset, user),
+    );
+  }
+
+  /**
+   * Clips a reviewer chose that this host cannot fetch (YouTube). Read by
+   * the owner's fetch tool, which sends each recording to the route above.
+   */
+  @Get('pending-media-fetches')
+  async pendingMediaFetches() {
+    return envelope(await this.media.pendingFetches());
+  }
+
+  /** The fetch tool could not bring a chosen clip: the slot stops waiting. */
+  @Post('candidates/:candidateId/media/:slotKey/fetch-failure')
+  async reportMediaFetchFailure(
+    @Param('candidateId') candidateId: string,
+    @Param('slotKey') slotKey: string,
+    @Body() dto: CandidateMediaFetchFailureDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(
+      await this.media.reportFetchFailure(candidateId, slotKey, dto, user),
     );
   }
 

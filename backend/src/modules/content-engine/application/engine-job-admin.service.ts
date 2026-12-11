@@ -62,8 +62,10 @@ import {
   normalizeBatchIntentId,
   resolveMaxBatchSize,
   resolveOutputTokensPerCandidate,
+  resolveReasoningEffort,
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
+  generationMaxOutputTokens,
   validateTargetCount,
 } from '../domain/generation-specification';
 import {
@@ -573,7 +575,11 @@ export class EngineJobAdminService {
           callsExpected: 1,
           expected: {
             promptTokens: 1_000,
-            maxOutputTokens: countForEstimate * perCandidateTokens,
+            maxOutputTokens: generationMaxOutputTokens(
+              countForEstimate,
+              perCandidateTokens,
+              resolveReasoningEffort(this.config),
+            ),
           },
         });
         const judgeProbe = this.budget.estimate({

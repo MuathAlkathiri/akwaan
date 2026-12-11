@@ -147,6 +147,13 @@ describe("the phone is a controller", () => {
     expect(clues).toHaveTextContent("له دور في مسلسل طاش");
   });
 
+  it("says what locking costs, above the answer box", () => {
+    renderPhone();
+    expect(screen.getByTestId("one-clue-phone-lock-hint")).toHaveTextContent(
+      "عندكم محاولة وحدة. كل ما استنيتوا دليل، قلّت النقاط.",
+    );
+  });
+
   it("gives the answer a mobile-sized control and one send button", () => {
     renderPhone();
     const input = screen.getByTestId("one-clue-answer-input");

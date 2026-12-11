@@ -35,9 +35,20 @@ export interface CanonicalFamily {
   imageAcquisition?: FamilyImageAcquisition;
   /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
   imagePartCount?: number;
+  /**
+   * How this picture family shows its subject (`close-up`, `full-photo`), for
+   * a Scope whose owner ruled that two presentations of one subject are two
+   * questions (animals/wild, owner 2026-12-11).
+   *
+   * The engine stamps it on every match-mode item it writes for the family
+   * (`mechanicPayload.subjectPresentation`). Two items of the same Scope that
+   * carry different presentations are not a repeat of each other, and a bomb
+   * never plays two items with the same answer when either carries one.
+   * Absent everywhere else, so no other Scope changes.
+   */
+  subjectPresentation?: string;
   /** Default Closest interaction; a template can override it. */
-  closestSliderMode?:
-    'numeric-range' | 'between-anchors' | 'numeric-references';
+  closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */
   scalability?: string;
   /** Canonical ratings per mechanic key. */
@@ -114,8 +125,15 @@ export interface FamilyVariant {
   /** Overrides the family's fixed source-picture count. */
   imagePartCount?: number;
   /** Closest presentation requested by this template; independent of evidence. */
-  closestSliderMode?:
-    'numeric-range' | 'between-anchors' | 'numeric-references';
+  closestSliderMode?: ClosestSliderMode;
+  /**
+   * The most of its family's slots this template may take, as a fraction
+   * (0 < share < 1). Absent means an equal turn in the rotation. A template
+   * with a share is drawn for a slot only with that probability, so 0.01
+   * keeps it to about one slot in a hundred (owner 2026-12-10: classics in a
+   * country Music Scope).
+   */
+  share?: number;
   /** A blocked template need not pause the other templates of its family. */
   status?: FamilyGenerationStatus;
   pausedReason?: string;
@@ -127,6 +145,15 @@ export type FamilyEvidenceType = (typeof FAMILY_EVIDENCE_TYPES)[number];
 
 export const FAMILY_IMAGE_ACQUISITIONS = ['retrieve', 'upload'] as const;
 export type FamilyImageAcquisition = (typeof FAMILY_IMAGE_ACQUISITIONS)[number];
+
+export const CLOSEST_SLIDER_MODES = [
+  'numeric-range',
+  'between-anchors',
+  'numeric-references',
+  'colour-hue',
+  'voice-mimic',
+] as const;
+export type ClosestSliderMode = (typeof CLOSEST_SLIDER_MODES)[number];
 
 export function isVariantPausedFor(
   variant: Pick<FamilyVariant, 'status' | 'pausedFor'>,
@@ -152,19 +179,32 @@ export function isFamilyPausedFor(
   );
 }
 
+export type PictureSubjectRealm = 'in-game' | 'in-anime';
+
+/**
+ * Where the engine fetches this Scope's audio clips. `song-preview`: the clip
+ * is part of a real song, found as the song's official store preview, heard to
+ * find the part the question names, and cut to it (the Music World). Absent,
+ * clips come from the Scope's Fandom wiki or a reviewer, as before.
+ */
+export type CatalogAudioSource = 'song-preview';
+export const CATALOG_AUDIO_SOURCES: readonly CatalogAudioSource[] = [
+  'song-preview',
+];
+
 /**
  * What a picture the engine finds for this Scope must show. A Scope about a
- * game sets `realm: "in-game"`: the subject is a place, vehicle, character or
- * item as it exists inside the game, by its in-game name — Vinewood, not
- * Hollywood — never the real-world thing it was modelled on. Absent, a found
- * picture is a real photograph, as it always was.
+ * game sets `realm: "in-game"`, and a Scope about an anime sets
+ * `realm: "in-anime"`: the subject is a character, place, weapon, or item as
+ * it appears inside that work — never a real-world photograph, cosplayer, or
+ * stat chart. Absent, a found picture is a real photograph, as it always was.
  */
 export interface CatalogPictureSubject {
-  realm: 'in-game';
-  /** The game or series, as players know it: "Grand Theft Auto". */
+  realm: PictureSubjectRealm;
+  /** The game or anime, as players know it: "Grand Theft Auto", "Naruto". */
   title: string;
   titleAr?: string;
-  /** Optional Fandom wiki subdomain, e.g. "overwatch": where its sounds are found (D-130). */
+  /** Optional Fandom wiki subdomain for anime/work screenshots, e.g. "naruto". */
   fandomWiki?: string;
   /** One well-formed `imageSubject` for this Scope. */
   example?: string;
@@ -201,6 +241,8 @@ export interface CanonicalFamilyCatalog {
   families: CanonicalFamily[];
   /** Read from the block's `pictureSubject`; outside the families digest. */
   pictureSubject?: CatalogPictureSubject;
+  /** Read from the block's `audioSource`; outside the families digest. */
+  audioSource?: CatalogAudioSource;
   /** SHA-256 digest over the canonical normalized representation of families. */
   digest: string;
   /** Canonical repo-relative sources that contributed structured family blocks. */

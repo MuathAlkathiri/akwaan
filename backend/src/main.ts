@@ -5,6 +5,7 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { SwaggerModule } from '@nestjs/swagger';
 import { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import express from 'express';
 import { join } from 'path';
 import { AppModule } from './app.module';
@@ -96,8 +97,12 @@ async function bootstrap() {
   const app = await traceStartupStep('NestFactory.create', () =>
     // `rawBody` is for webhooks: a provider that signs its deliveries signs the
     // bytes it sent, and a re-serialised body is not those bytes.
-    NestFactory.create(AppModule, { rawBody: true }),
+    NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true }),
   );
+  // Closest `voice-mimic` submits base64-encoded audio clips (up to 350 KB raw
+  // ≈ 480 KB JSON), which exceeds Express's default 100 KB JSON limit. Using
+  // Nest's `useBodyParser` preserves `rawBody: true` for signed webhooks.
+  app.useBodyParser('json', { limit: '1mb' });
   const configService = app.get(ConfigService);
 
   // Only when configured: unset keeps Express's default (trust no proxy).

@@ -28,14 +28,9 @@ import { ScoringService } from '../../scoring/application/scoring.service';
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
 import {
   advanceRyoChallengeState,
-  ryoItemHasAudio,
-  openRyoItemAssignments,
+  holdRyoReveal,
   RYO_MODE_KEY,
-  ryoAnsweringTeam,
-  ryoAssignments,
-  withRyoAssignments,
 } from '../domain/ryo-gameplay.plugin';
-import { eligibleParticipantsOf } from './start-top5.use-case';
 
 export interface InteractionMutationCommand {
   sessionId: string;
@@ -280,136 +275,27 @@ export class GameplayInteractionUseCases {
     );
     const runtimeState = advanceRyoChallengeState(
       state.runtimeState,
-      events[0] as unknown as Record<string, unknown>,
+      events as unknown as Record<string, unknown>[],
       outcome.publicPayload,
     );
     const nextIndex = Number(runtimeState.currentItemIndex);
+    // The item holds on its reveal — the last one too, so the room sees the
+    // whole of it before the recap. The next item (or the end) is opened by
+    // `advance-ryo-item`: the host's «التالي», or the deadline scheduler when
+    // the hold in `deadlineAt` runs out.
     runtime.applyModeState({
       commandId: `${events[0].id}:state`,
       actorId: 'system',
-      runtimeState,
+      runtimeState: holdRyoReveal(runtimeState, now),
       roundState: {
         ...round.modeState,
-        phase: nextIndex === 3 ? 'completed' : 'resolved',
+        phase: 'resolved',
       },
       eventType: 'ryo-item-resolved',
       eventPayload: { itemIndex: nextIndex - 1 },
       now,
       sessionRevision: session.revision,
     });
-    if (nextIndex === 3) {
-      runtime.completeRound({
-        roundId: round.id,
-        commandId: `${events[0].id}:round`,
-        actorId: 'system',
-        reason: 'ryo-three-items-completed',
-        result: {
-          scoreEventsJson: runtimeState.scoreEventsJson,
-          resultsJson: runtimeState.resultsJson,
-        },
-        now,
-      });
-      runtime.complete(`${events[0].id}:challenge`, 'system', now);
-      return;
-    }
-    const items = JSON.parse(String(runtimeState.itemsJson)) as Array<
-      Record<string, unknown>
-    >;
-    const teams = JSON.parse(String(runtimeState.teamIdsJson)) as string[];
-    const starting = String(runtimeState.startingTeamId);
-    const answeringTeamId = ryoAnsweringTeam(teams, starting, nextIndex);
-    const opposingTeamId = teams.find((id) => id !== answeringTeamId)!;
-    // Both teams act once per item, so both rotations advance here — and a
-    // player who has since disconnected is skipped rather than left holding an
-    // action nobody can take.
-    const participants = eligibleParticipantsOf(session.serialize());
-    const opened = openRyoItemAssignments({
-      state: ryoAssignments(runtimeState),
-      answeringTeamId,
-      opposingTeamId,
-      participants,
-      now,
-    });
-    const advancedRuntimeState = withRyoAssignments(
-      { ...runtimeState, phase: 'collecting' },
-      opened.state,
-    );
-    runtime.applyModeState({
-      commandId: `${events[0].id}:advance`,
-      actorId: 'system',
-      runtimeState: advancedRuntimeState,
-      roundState: {
-        phase: 'collecting',
-        itemIndex: nextIndex,
-        answeringTeamId,
-        opposingTeamId,
-        answererParticipantId: opened.answererParticipantId,
-        deciderParticipantId: opened.deciderParticipantId,
-      },
-      eventType: 'ryo-item-advanced',
-      eventPayload: { itemIndex: nextIndex },
-      now,
-      sessionRevision: session.revision,
-      activeTeamId: answeringTeamId,
-      activeParticipantId: opened.answererParticipantId,
-    });
-    const plugin = this.requireInteractionPlugin(runtime);
-    const item = { ...items[nextIndex], itemIndex: nextIndex };
-    // Fair-start for items 2 and 3, and only where it buys fairness.
-    //
-    // Item 1 has always held a barrier; items 2 and 3 opened with a running
-    // clock the moment the previous item resolved. For a text question that is
-    // correct — the prompt is in the same snapshot that starts the clock, so
-    // there is nothing to wait for. For an audio question it is not: the clip
-    // starts buffering only once the screen has it, and every second of that
-    // came out of a ~10-second blind window. So the barrier is raised exactly
-    // where the asset is, and a text item keeps its existing lifecycle
-    // untouched.
-    const awaitingAudio = ryoItemHasAudio(advancedRuntimeState, nextIndex);
-    if (awaitingAudio) {
-      runtime.prepareNextPresentation(
-        `${events[0].id}:presentation`,
-        'system',
-        now,
-      );
-    }
-    runtime.prepareInteraction(
-      plugin.preparePrompt(
-        {
-          sessionId: session.id,
-          runtimeId: runtime.id,
-          roundId: round.id,
-          activeTeamId: answeringTeamId,
-          // An audio item is prepared without a clock and held until its
-          // surfaces acknowledge; `activatePresentation` then opens it and
-          // anchors the deadline to that instant. A text item keeps the
-          // canonical lifecycle: prepared, then opened immediately below.
-          awaitingPresentationActivation: awaitingAudio,
-        },
-        {
-          itemJson: JSON.stringify(item),
-          opposingTeamId,
-          answererParticipantId: opened.answererParticipantId,
-          deciderParticipantId: opened.deciderParticipantId,
-          // The item before this one resolved in this transaction, and its
-          // reveal card is timed from this instant; the plugin starts the new
-          // window when that card comes down.
-          previousResolvedAt: now.toISOString(),
-        },
-        now,
-      ),
-      `${events[0].id}:prompt`,
-      'system',
-      now,
-    );
-    if (awaitingAudio) return;
-    runtime.mutateInteraction(
-      `${events[0].id}:open`,
-      'system',
-      now,
-      (value) => value.open(now),
-      'interaction-opened',
-    );
   }
 
   withdraw(command: InteractionMutationCommand & { submissionId: string }) {

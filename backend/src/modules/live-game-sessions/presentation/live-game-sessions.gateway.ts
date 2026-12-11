@@ -45,6 +45,7 @@ import {
 } from './live-game-session.dto';
 import { GameplayRuntimeSocketFacade } from '../application/gameplay-runtime.socket-facade';
 import {
+  BombProbeSocketDto,
   CompleteGameplayRoundSocketDto,
   CreateGameplayRoundSocketDto,
   GameplayRoundSocketMutationDto,
@@ -521,6 +522,29 @@ export class LiveGameSessionsGateway
     return this.runtimeMutation(client, () =>
       this.gameplay.submit(client.data.actor, body),
     );
+  }
+
+  /**
+   * A Bomb reading still being spoken. Answered with `matched` and nothing
+   * else: on a miss nothing was written and there is no state to send, and on
+   * a hit the caller gets the same snapshot an answer command would bring.
+   */
+  @SubscribeMessage('live-session:bomb-probe')
+  bombProbe(
+    @ConnectedSocket() client: LiveSocket,
+    @MessageBody() body: BombProbeSocketDto,
+  ) {
+    return this.respond(client, async () => {
+      this.assertCommandRate(client);
+      const result = await this.gameplay.probeBombAnswer(
+        client.data.actor,
+        body,
+      );
+      if (result.matched) {
+        client.emit('live-session:snapshot', result.snapshot);
+      }
+      return { ok: true, matched: result.matched };
+    });
   }
 
   @SubscribeMessage('live-session:runtime-complete')

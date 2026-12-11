@@ -758,6 +758,127 @@ describe('CandidateMediaEnrichmentService', () => {
     });
   });
 
+  describe('a picture named after the subject that shows something else', () => {
+    const checked = () =>
+      input({
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'من هذا المدرب؟',
+          acceptedAnswers: ['أرسين فينغر'],
+        },
+      });
+
+    it('asks whether the picture shows the subject, outside a game Scope', async () => {
+      const { service, check } = build({ looks: {} });
+      await service.enrich(checked());
+      expect(check.mock.calls[0][0]).toMatchObject({
+        subject: { name: 'Arsène Wenger', nameAr: 'أرسين فينغر' },
+      });
+    });
+
+    it('skips it and attaches the next one that shows the subject', async () => {
+      const { service, ingestRemote } = build({
+        found: [media('a'), media('b')],
+        looks: { a: 'off-subject' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+        media('b').downloadUrl,
+      ]);
+      expect(outcome.resolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      // A picture of something else is not a choice worth showing.
+      expect(slot.suggestions ?? []).toEqual([]);
+    });
+
+    it('attaches nothing when every picture shows something else', async () => {
+      const { service, ingestRemote } = build({
+        found: [media('a'), media('b')],
+        looks: { a: 'off-subject', b: 'off-subject' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote).not.toHaveBeenCalled();
+      expect(outcome.unresolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH');
+    });
+
+    it("does not put the question to the owner's pinned picture", async () => {
+      const { service, check } = build({ looks: {} });
+      await service.enrich(
+        input({
+          authoring: {
+            ...authoring,
+            mediaIntent: {
+              ...authoring.mediaIntent,
+              pinned: {
+                url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg',
+                pageUrl: 'https://commons.wikimedia.org/wiki/File:pinned.jpg',
+                licence: 'CC BY-SA 4.0',
+              },
+            },
+          },
+          check: {
+            jobId: 'job-1',
+            candidateId: 'cand-1',
+            question: 'وش مكوّنات هذا الطبق؟',
+            acceptedAnswers: [],
+          },
+        }),
+      );
+      expect(check).toHaveBeenCalledTimes(1);
+      expect(check.mock.calls[0][0]).not.toHaveProperty('subject');
+    });
+  });
+
+  describe('a picture pinned to the record', () => {
+    const PIN = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg';
+    const pinnedInput = () =>
+      input({
+        authoring: {
+          ...authoring,
+          mediaIntent: {
+            ...authoring.mediaIntent,
+            pinned: {
+              url: PIN,
+              pageUrl: 'https://commons.wikimedia.org/wiki/File:pinned.jpg',
+              licence: 'CC BY-SA 4.0',
+              author: 'Someone',
+            },
+          },
+        },
+      });
+
+    it('fetches the pinned file and searches for nothing', async () => {
+      const { service, discover, ingestRemote } = build({});
+      const outcome = await service.enrich(pinnedInput());
+      expect(discover).not.toHaveBeenCalled();
+      expect(ingestRemote).toHaveBeenCalledTimes(1);
+      expect(ingestRemote.mock.calls[0][0]).toMatchObject({
+        url: PIN,
+        provenance: { provider: 'owner-pinned' },
+      });
+      expect(
+        (ingestRemote.mock.calls[0][0] as unknown as {
+          provenance: { licenceNote: string };
+        }).provenance.licenceNote,
+      ).toContain('CC BY-SA 4.0');
+      expect(outcome.resolved).toEqual(['item-image']);
+    });
+
+    it('waits with the reason when the pinned file cannot be fetched, without searching', async () => {
+      const { service, discover } = build({
+        ingest: () => failed('HTTP_STATUS_404'),
+      });
+      const outcome = await service.enrich(pinnedInput());
+      expect(discover).not.toHaveBeenCalled();
+      expect(outcome.unresolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_RETRIEVAL_FAILED:HTTP_STATUS_404');
+    });
+  });
+
   describe("the Admin's own library", () => {
     const LOCAL = '/uploads/world-content/content-items/engine-lib.png';
     const PUBLIC = 'https://media.example/engine-lib.png';
@@ -1000,6 +1121,78 @@ describe('CandidateMediaEnrichmentService', () => {
     );
     expect(outcome.set).toEqual({});
     expect(outcome.unresolved).toEqual(['item-image']);
+  });
+
+  it('writes the measured pixel hue into draft.answerPayload.correctValue for colour-hue candidates', async () => {
+    const { service, check } = build({ looks: { a: 'clear' } });
+    (check as jest.Mock).mockResolvedValueOnce({
+      status: 'clear',
+      extractedHue: 29,
+      extractedHex: '#ff7a00',
+    });
+    const outcome = await service.enrich(
+      input({
+        mechanicKey: 'closest',
+        scopeKey: 'naruto',
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'ما درجة لون سترة ناروتو أوزوماكي؟',
+          acceptedAnswers: [],
+        },
+        authoring: {
+          ...authoring,
+          assignedSlot: {
+            familyModality: 'image',
+            closestSliderMode: 'colour-hue',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+          mediaIntent: {
+            slotKey: 'item-image',
+            subject: 'Naruto Uzumaki',
+            subjectAr: 'ناروتو أوزوماكي',
+            kind: 'person',
+            mustNotShow: [],
+          },
+        },
+      }),
+    );
+    expect(check).toHaveBeenCalledWith(
+      expect.objectContaining({ colourTargetPart: 'orange jumpsuit jacket' }),
+    );
+    expect(outcome.resolved).toEqual(['item-image']);
+    expect(outcome.set['draft.answerPayload.correctValue']).toBe(29);
+  });
+
+  it('does not attach a colour-hue image when vision does not extract a chromatic hue', async () => {
+    const { service, check } = build({
+      found: [media('a')],
+      looks: { a: 'clear' },
+    });
+    check.mockResolvedValueOnce({ status: 'clear' });
+    const outcome = await service.enrich(
+      input({
+        mechanicKey: 'closest',
+        scopeKey: 'naruto',
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-2',
+          question: 'ما درجة لون سترة ناروتو أوزوماكي؟',
+          acceptedAnswers: [],
+        },
+        authoring: {
+          ...authoring,
+          assignedSlot: {
+            familyModality: 'image',
+            closestSliderMode: 'colour-hue',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        },
+      }),
+    );
+    expect(outcome.resolved).toEqual([]);
+    expect(outcome.unresolved).toEqual(['item-image']);
+    expect(outcome.set['draft.answerPayload.correctValue']).toBeUndefined();
   });
 });
 

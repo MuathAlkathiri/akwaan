@@ -1,3 +1,5 @@
+import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
   BadRequestException,
   ConflictException,
@@ -18,7 +20,10 @@ import {
   toChallengeTypeView,
   toScopeView,
 } from '../../world-content/application/world-content.mapper';
-import { ContentItemStatus } from '../../world-content/domain/world-content.constants';
+import {
+  ContentItemStatus,
+  ODD_PIECE_SLUG,
+} from '../../world-content/domain/world-content.constants';
 import { CreateContentItemDto } from '../../world-content/dto/content-item.dto';
 import { ChallengeTypeRepository } from '../../world-content/persistence/challenge-type.repository';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
@@ -203,6 +208,33 @@ const canonicalJson = (value: unknown): string => {
     .join(',')}}`;
 };
 
+const ODD_PIECE_MEDIA_FAILURE_LABELS: Record<string, string> = {
+  ODD_PIECE_NO_MATCHING_PHOTO: 'ما لقينا صورة مطابقة للسيارة المطلوبة',
+  MASK_AREA_TOO_SMALL: 'القطعة المطلوبة غير واضحة في الصورة',
+  MASK_AREA_TOO_LARGE: 'منطقة التعديل أكبر من القطعة نفسها، فوقفنا قبل التعديل',
+  ODD_PIECE_EDIT_REJECTED: 'الصورة المعدّلة طلع فيها شعار أو تشويه أو ما تغيّر شكل القطعة، حتى بعد إعادة المحاولة',
+  IMAGE_EDIT_HTTP_ERROR: 'فشل تعديل الصورة عند المزوّد',
+  IMAGE_EDIT_FAILED: 'فشل تعديل الصورة عند المزوّد',
+  ODD_PIECE_PHOTO_CHECK_UNAVAILABLE: 'فحص الصورة غير مفعّل',
+  IMAGE_TOO_LARGE: 'الصورة المعدّلة أكبر من الحد المسموح',
+  BATCH_CAP_EXCEEDED: 'تعدّت الدفعة حد الصرف',
+  MONTHLY_BUDGET_EXCEEDED: 'تعدّى المحرك ميزانية الشهر',
+  ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH: 'أبعاد الصورة المعدّلة ما تطابق الأصلية',
+  SEGMENTATION_HTTP_ERROR: 'فشل تحديد القطعة عند المزوّد',
+  SEGMENTATION_FAILED: 'فشل تحديد القطعة عند المزوّد',
+  SEGMENTATION_TIMEOUT: 'انتهت مهلة تحديد القطعة عند المزوّد',
+  IMAGE_EDIT_TIMEOUT: 'انتهت مهلة تعديل الصورة عند المزوّد',
+  MEDIA_DISCOVERY_NO_CANDIDATES: 'ما لقينا صورة مطابقة للسيارة المطلوبة',
+};
+
+/** Short Saudi-neutral Arabic label for a failed Odd Piece media slot code. */
+export function oddPieceMediaFailureLabel(
+  failureReason?: string | null,
+): string {
+  const code = failureReason?.trim() ?? '';
+  return ODD_PIECE_MEDIA_FAILURE_LABELS[code] ?? 'تجهيز الصورة فشل';
+}
+
 /** What a reviewer has to do about one media blocker, in the review language. */
 const mediaBlockerLine = (finding: {
   code: string;
@@ -254,6 +286,9 @@ const compatibleDraftAnswerModesForChallengeAnswerMode = (
       return ['closest'];
     case 'match':
       return ['match'];
+    case 'odd_piece':
+    case 'odd-piece':
+      return ['odd_piece'];
     default:
       return [];
   }
@@ -4136,6 +4171,21 @@ export class ContentEngineReviewService {
     };
   }
 
+  private failedRequiredOddPieceSlot(
+    candidate: PresentableCandidate,
+    job: PresentableJob | null,
+  ): CandidateMediaSlot | undefined {
+    if (job?.mechanicKey !== ODD_PIECE_SLUG) return undefined;
+    const plan = (candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[];
+    return plan.find(
+      (slot) =>
+        slot &&
+        slot.purpose === 'gameplay' &&
+        slot.required &&
+        slot.status === 'failed',
+    );
+  }
+
   private quickReviewReasons(
     candidate: PresentableCandidate,
     job: PresentableJob | null,
@@ -4143,6 +4193,7 @@ export class ContentEngineReviewService {
     options: { mediaAside?: boolean; overlapAside?: boolean } = {},
   ): string[] {
     const reasons: string[] = [];
+    const failedOddPiece = this.failedRequiredOddPieceSlot(candidate, job);
     if (
       (candidate.reviewStatus ?? 'pending') !== 'pending' ||
       candidate.publishedContentItemId
@@ -4162,18 +4213,38 @@ export class ContentEngineReviewService {
       typeof draft.answerPayload !== 'object'
     )
       reasons.push('بيانات السؤال أو الإجابة غير مكتملة.');
-    if (
+    if (failedOddPiece) {
+      if (!options.mediaAside) {
+        reasons.push(oddPieceMediaFailureLabel(failedOddPiece.failureReason));
+      }
+    } else if (
       job &&
       ![
         'read-your-opponent',
         'closest',
         'bomb',
+        'combo',
         'moving-xo',
         'marhala',
+        'first-note',
+        // لا تحرقها: the batch card shows the dish whole — name, picture and
+        // the eight cards with the five marked — so it is judged there.
+        'la-tahriqha',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
-    if (job?.mechanicKey === 'bomb') {
+    if (
+      job?.mechanicKey === 'la-tahriqha' &&
+      validateLaTahriqhaPayload(
+        candidate.draft?.mechanicPayload as Partial<LaTahriqhaPayload> | undefined,
+      ).length
+    )
+      reasons.push('بطاقات الطبق غير مكتملة: ثمانية، خمس صحيحة وثلاث مشتتة.');
+    if (
+      job?.mechanicKey === 'bomb' ||
+      job?.mechanicKey === 'combo' ||
+      job?.mechanicKey === 'first-note'
+    ) {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;
       if (
@@ -4185,6 +4256,28 @@ export class ContentEngineReviewService {
         )
       )
         reasons.push('الإجابات المقبولة غير مكتملة.');
+    }
+    if (job?.mechanicKey === 'first-note') {
+      const clue = (
+        candidate.draft?.mechanicPayload as
+          { contextualClue?: { ar?: unknown } } | undefined
+      )?.contextualClue?.ar;
+      if (typeof clue !== 'string' || !clue.trim())
+        reasons.push('تلميح ما قبل المزاد ناقص.');
+    }
+    if (job?.mechanicKey === 'combo') {
+      const stage = (
+        candidate.draft?.mechanicPayload as
+          | { comboStage?: unknown }
+          | undefined
+      )?.comboStage;
+      if (
+        typeof stage !== 'number' ||
+        !Number.isInteger(stage) ||
+        stage < 1 ||
+        stage > 4
+      )
+        reasons.push('مرحلة الكومبو غير مكتملة.');
     }
     const answer = draft?.answerPayload as
       | {
@@ -4332,6 +4425,7 @@ export class ContentEngineReviewService {
       reasons.push('توجد أدلة متناقضة تتطلب مراجعة تفصيلية.');
     if (
       !options.mediaAside &&
+      !failedOddPiece &&
       job &&
       !this.mediaReadiness(candidate, job).ready
     )
@@ -4359,6 +4453,12 @@ export class ContentEngineReviewService {
       }
     | { blocked: string } {
     if (!job) return { blocked: 'تعذر التحقق من هدف المرشح.' };
+    const failedOddPiece = this.failedRequiredOddPieceSlot(candidate, job);
+    if (failedOddPiece) {
+      return {
+        blocked: oddPieceMediaFailureLabel(failedOddPiece.failureReason),
+      };
+    }
     const readiness = this.mediaReadiness(candidate, job);
     if (readiness.ready) return { steps: [] };
     const steps = new Map<
@@ -4741,6 +4841,7 @@ export class ContentEngineReviewService {
       draftBlockers,
       mediaReadiness,
       quickReview: (() => {
+        const failedOddPiece = this.failedRequiredOddPieceSlot(candidate, job);
         const reasons = this.quickReviewReasons(
           candidate,
           job,
@@ -4778,7 +4879,11 @@ export class ContentEngineReviewService {
         return {
           eligible: reasons.length === 0,
           reasons:
-            'blocked' in media ? [...textReasons, media.blocked] : reasons,
+            'blocked' in media
+              ? failedOddPiece
+                ? [media.blocked, ...textReasons]
+                : [...textReasons, media.blocked]
+              : reasons,
           eligibleWithMediaSteps,
           mediaSteps: steps,
           eligibleWithNotDuplicate,

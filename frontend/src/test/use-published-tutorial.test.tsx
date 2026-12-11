@@ -45,7 +45,7 @@ describe("published tutorial cache scope", () => {
       { wrapper },
     );
     await waitFor(() =>
-      expect(result.current.data?.scenario.prompt).toBe("أنمي"),
+      expect((result.current.data?.scenario as { prompt?: string } | undefined)?.prompt).toBe("أنمي"),
     );
 
     notifyPublishedTutorialInvalidation({
@@ -60,7 +60,7 @@ describe("published tutorial cache scope", () => {
       worldId: "world-anime",
     });
     await waitFor(() =>
-      expect(result.current.data?.scenario.prompt).toBe("أنمي — محدث"),
+      expect((result.current.data?.scenario as { prompt?: string } | undefined)?.prompt).toBe("أنمي — محدث"),
     );
     expect(get).toHaveBeenCalledTimes(2);
   });

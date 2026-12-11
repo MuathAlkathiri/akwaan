@@ -217,7 +217,7 @@ describe("Bomb Multimodal Presentation", () => {
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "submit-answer",
-      payload: { answer: "إجابة صحيحة" },
+      payload: { answer: "إجابة صحيحة", clientJson: expect.any(String) },
     }, expect.anything());
   });
 

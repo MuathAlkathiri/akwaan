@@ -4,21 +4,21 @@ import { parseFamilyBlock, parsePictureSubject } from './canonical-families';
 import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
 import { isFcCardFamily } from './fc-card-angles';
-import { isComposedFamily } from './composed-visuals';
+import { isComposedFamily, isComposedVisualFamily } from './composed-visuals';
 import { isCraftingGridSlot } from './minecraft-crafting';
 
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
 const COUNTS: Record<string, number> = {
-  'marvel-rivals': 8,
-  valorant: 7,
-  'call-of-duty': 8,
-  minecraft: 11,
-  gta: 11,
-  overwatch: 8,
-  fifa: 5,
-  'god-of-war': 7,
-  'resident-evil': 4,
+  'marvel-rivals': 12,
+  valorant: 9,
+  'call-of-duty': 9,
+  minecraft: 14,
+  gta: 13,
+  overwatch: 10,
+  fifa: 7,
+  'god-of-war': 9,
+  'resident-evil': 6,
 };
 const SHARED = [
   'place-and-map',
@@ -103,7 +103,36 @@ const RETRIEVE_OPENED = new Set([
 const AUDIO_UPLOAD_OPENED = new Set([
   'overwatch/recognize-sound',
   'marvel-rivals/recognize-sound',
+  'valorant/recognize-sound',
+  'minecraft/recognize-sound',
 ]);
+
+/**
+ * مين أقرب's unified types (D-134): between-anchors, colour-hue and
+ * voice-mimic, on every Scope where the owner's map said they fit. Pictures
+ * come from the retrieve path, sounds from the Scope's wiki (D-130).
+ */
+const CLOSEST_MODES: Record<string, string[]> = {
+  overwatch: ['character-colour-recall', 'voice-mimic'],
+  'marvel-rivals': ['character-colour-recall', 'voice-mimic'],
+  valorant: ['character-colour-recall', 'voice-mimic'],
+  minecraft: ['order-position', 'character-colour-recall', 'voice-mimic'],
+  'call-of-duty': ['order-position'],
+  gta: ['order-position', 'character-colour-recall'],
+  'god-of-war': ['order-position', 'character-colour-recall'],
+  'resident-evil': ['order-position', 'character-colour-recall'],
+  fifa: ['order-position', 'character-colour-recall'],
+};
+const CLOSEST_MODE_OF: Record<string, string> = {
+  'order-position': 'between-anchors',
+  'character-colour-recall': 'colour-hue',
+  'voice-mimic': 'voice-mimic',
+};
+const CLOSEST_MODES_OPENED = new Set(
+  Object.entries(CLOSEST_MODES).flatMap(([scope, keys]) =>
+    keys.map((key) => `${scope}/${key}`),
+  ),
+);
 
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
@@ -113,7 +142,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 69 scoped families', () => {
+  it('registers exactly the nine approved scopes and 89 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -169,6 +198,18 @@ describe('approved Video Games family catalogs', () => {
           (scope === 'fifa' && isFcCardFamily(family.familyKey)) ||
           isCraftingGridSlot(scope, family.familyKey);
         const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
+        if (CLOSEST_MODES_OPENED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('active');
+          expect(family.pausedReason).toBeUndefined();
+          expect(drawable).toEqual(['closest']);
+          expect(family.closestSliderMode).toBe(
+            CLOSEST_MODE_OF[family.familyKey],
+          );
+          if (family.evidenceType === 'image') {
+            expect(family.imageAcquisition).toBe('retrieve');
+          }
+          continue;
+        }
         if (AUDIO_UPLOAD_OPENED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('active');
           expect(family.pausedReason).toBeUndefined();
@@ -211,7 +252,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(69);
+    expect(total).toBe(89);
     expect(sharedUses).toBe(28);
   });
 
@@ -349,6 +390,204 @@ describe('approved Video Games family catalogs', () => {
     expect(drawn('bomb').has('who-said-it')).toBe(false);
   });
 
+  it('gives Marvel Rivals two text families for اقرأ خصمك (D-132)', () => {
+    const source = `${BASE}/marvel-rivals/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'marvel-rivals' },
+    );
+    const byKey = new Map(families.map((family) => [family.familyKey, family]));
+    for (const key of ['wrong-role', 'ultimate-owner']) {
+      const family = byKey.get(key)!;
+      expect(family.status).toBe('active');
+      expect(family.modality).toBe('text');
+      expect(family.evidenceType).toBe('none');
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.mechanicFit?.['read-your-opponent']).toBe('EXCELLENT');
+      for (const other of ['marhala', 'bomb', 'closest']) {
+        expect(family.mechanicFit?.[other]).toBe('DO_NOT_FORCE');
+      }
+    }
+    expect(byKey.get('ultimate-owner')!.playerSolve).toContain(
+      "It's Jeff!",
+    );
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'marvel-rivals',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    // Before D-132 this batch failed: every family was paused for RYO.
+    const drawn = new Set(
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'marvel-rivals',
+        mechanicKey: 'read-your-opponent',
+        count: 5,
+        difficultyQuotas: { medium: 5 },
+        catalog,
+        seed: 'd-132',
+      }).slots.map((slot) => slot.familyKey),
+    );
+    expect([...drawn].sort()).toEqual(['ultimate-owner', 'wrong-role']);
+  });
+
+  it.each([
+    ['valorant', 'valorant', 'لأي عميل', 'UltEnemyCast'],
+    ['minecraft', 'minecraft', 'لأي موب', 'Enderman idle1'],
+  ])(
+    'opens %s recognize-sound on its Fandom wiki (D-133)',
+    (scope, wiki, question, fileForm) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const text = readFileSync(resolve(ROOT, source), 'utf8');
+      const families = parseFamilyBlock(text, source, {
+        worldKey: 'video-games',
+        scopeKey: scope,
+      });
+      // The engine searches this wiki for the clip the slot names.
+      expect(text).toContain(`"fandomWiki": "${wiki}"`);
+      const sound = families.find((f) => f.familyKey === 'recognize-sound')!;
+      expect(sound.status).toBe('active');
+      expect(sound.playerSolve).toContain(question);
+      expect(sound.playerSolve).toContain(fileForm);
+      const catalog = {
+        version: 1 as const,
+        worldKey: 'video-games',
+        scopeKey: scope,
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      };
+      const drawn = (mechanicKey: string) =>
+        new Set(
+          allocateCreativeSlots({
+            worldKey: 'video-games',
+            scopeKey: scope,
+            mechanicKey,
+            count: 12,
+            difficultyQuotas: { medium: 12 },
+            catalog,
+            seed: `d-133-${mechanicKey}`,
+          }).slots.map((slot) => slot.familyKey),
+        );
+      expect(drawn('marhala')).toContain('recognize-sound');
+      // القنبلة never carries sound (roadmap §23.4).
+      expect(drawn('bomb').has('recognize-sound')).toBe(false);
+    },
+  );
+
+  it.each(Object.entries(CLOSEST_MODES))(
+    'draws %s مين أقرب across its unified types (D-134)',
+    (scope, keys) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const text = readFileSync(resolve(ROOT, source), 'utf8');
+      const families = parseFamilyBlock(text, source, {
+        worldKey: 'video-games',
+        scopeKey: scope,
+      });
+      const result = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: scope,
+        mechanicKey: 'closest',
+        count: 24,
+        difficultyQuotas: { medium: 24 },
+        catalog: {
+          version: 1,
+          worldKey: 'video-games',
+          scopeKey: scope,
+          families,
+          digest: computeFamilyCatalogDigest(families),
+          structuredSources: [source],
+        },
+        seed: `d-134-${scope}`,
+      });
+      const drawn = new Set(result.slots.map((slot) => slot.familyKey));
+      for (const key of keys) {
+        expect(drawn).toContain(key);
+        for (const slot of result.slots.filter((s) => s.familyKey === key)) {
+          expect(slot.closestSliderMode).toBe(CLOSEST_MODE_OF[key]);
+        }
+      }
+      // Sounds come from the Scope's wiki, like recognize-sound (D-130).
+      if (keys.includes('voice-mimic')) {
+        expect(parsePictureSubject(text, source)?.fandomWiki).toBeTruthy();
+      }
+      // None of them reaches another challenge (D-114).
+      for (const mechanicKey of ['marhala', 'read-your-opponent', 'bomb']) {
+        let other: ReturnType<typeof allocateCreativeSlots>;
+        try {
+          other = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: scope,
+          mechanicKey,
+          count: 6,
+          difficultyQuotas: { medium: 6 },
+          catalog: {
+            version: 1,
+            worldKey: 'video-games',
+            scopeKey: scope,
+            families,
+            digest: computeFamilyCatalogDigest(families),
+            structuredSources: [source],
+          },
+          seed: `d-134-${scope}-${mechanicKey}`,
+          });
+        } catch (error) {
+          // A challenge with no open family here throws; nothing leaked in.
+          expect(String(error)).toContain('NO_COMPATIBLE_FAMILIES');
+          continue;
+        }
+        for (const slot of other.slots) {
+          expect(keys).not.toContain(slot.familyKey);
+        }
+      }
+    },
+  );
+
+  it('never borrows a family the puzzle composer draws (D-134)', () => {
+    // Staging batch 6b15b760 (2026-12-06): Marvel Rivals declared
+    // `colour-recall`, the puzzles composer's key, so the engine drew a
+    // balloon and a gift instead of the hero. A picture family of a real
+    // World takes the anime key, `character-colour-recall`.
+    const { readdirSync, existsSync } = require('fs') as typeof import('fs');
+    const worlds = resolve(ROOT, 'ai/.opencode/skills/worlds');
+    let checked = 0;
+    for (const world of readdirSync(worlds)) {
+      if (world === 'puzzles') continue;
+      const scopes = resolve(worlds, world, 'scopes');
+      if (!existsSync(scopes)) continue;
+      for (const scope of readdirSync(scopes)) {
+        const file = resolve(scopes, scope, 'KNOWLEDGE.md');
+        if (!existsSync(file)) continue;
+        const text = readFileSync(file, 'utf8');
+        if (!text.includes('```akwaan-families')) continue;
+        const families = parseFamilyBlock(text, file, {
+          worldKey: world,
+          scopeKey: scope,
+        });
+        for (const family of families) {
+          expect([world, scope, isComposedVisualFamily(family.familyKey)]).toEqual([
+            world,
+            scope,
+            false,
+          ]);
+          if (family.closestSliderMode === 'colour-hue') {
+            expect([world, scope, family.familyKey]).toEqual([
+              world,
+              scope,
+              'character-colour-recall',
+            ]);
+            checked += 1;
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(8 + 9 + 7);
+  });
+
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
     const source = `${BASE}/gta/KNOWLEDGE.md`;
     const families = parseFamilyBlock(
@@ -364,6 +603,7 @@ describe('approved Video Games family catalogs', () => {
     );
     for (const family of families) {
       if (RETRIEVE_OPENED.has(`gta/${family.familyKey}`)) continue;
+      if (CLOSEST_MODES_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (family.modality === 'image' || family.modality === 'audio') {
         expect(family.status).toBe('paused');
         expect(family.pausedReason).toBeTruthy();
@@ -457,8 +697,8 @@ describe('approved Video Games family catalogs', () => {
         worldKey: 'video-games',
         scopeKey: scope,
         mechanicKey: 'closest',
-        count: 12,
-        difficultyQuotas: { medium: 12 },
+        count: 36,
+        difficultyQuotas: { medium: 36 },
         catalog: {
           version: 1,
           worldKey: 'video-games',
@@ -469,18 +709,23 @@ describe('approved Video Games family catalogs', () => {
         },
         seed: `approved-angles-${scope}`,
       });
+      // The D-134 types share مين أقرب; this holds the numeric ones.
+      const numericSlots = result.slots.filter(
+        (slot) => !CLOSEST_MODES_OPENED.has(`${scope}/${slot.familyKey}`),
+      );
+      expect(numericSlots.length).toBeGreaterThan(2);
 
-      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+      expect(new Set(numericSlots.map((slot) => slot.familyKey))).toEqual(
         new Set(familyKeys),
       );
       if (familyKeys.length === 1) {
         // GTA and God of War run one template until Data verifies more
         // (sourced numbers: the other templates are paused).
         expect(
-          new Set(result.slots.slice(0, 3).map((slot) => slot.variantKey)).size,
+          new Set(numericSlots.slice(0, 3).map((slot) => slot.variantKey)).size,
         ).toBe(scope === 'gta' || scope === 'god-of-war' ? 1 : 3);
       }
-      for (const slot of result.slots) {
+      for (const slot of numericSlots) {
         const family = families.find(
           (item) => item.familyKey === slot.familyKey,
         );
@@ -560,10 +805,14 @@ describe('approved Video Games family catalogs', () => {
         catalog,
         seed: `fc-gate-1-${mechanicKey}`,
       });
-      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+      // مين أقرب also draws the D-134 types; the FC home stays one family.
+      const homeSlots = result.slots.filter(
+        (slot) => !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`),
+      );
+      expect(new Set(homeSlots.map((slot) => slot.familyKey))).toEqual(
         new Set([home.family]),
       );
-      expect(new Set(result.slots.map((slot) => slot.variantKey))).toEqual(
+      expect(new Set(homeSlots.map((slot) => slot.variantKey))).toEqual(
         new Set(home.variants),
       );
     }

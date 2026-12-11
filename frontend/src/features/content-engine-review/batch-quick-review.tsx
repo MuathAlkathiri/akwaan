@@ -1,15 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hueColour } from "@/features/live-game-session/closest-colour";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
+import { FAILURE_REASON_LABELS } from "./candidate-media-panel";
 import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
+import {
+  YOUTUBE_PROVIDER,
+  YoutubeAudioSuggestion,
+} from "@/features/content-engine-review/youtube-audio-suggestion";
 
 /**
  * The whole batch on one screen (owner, 2026-11-28): picture, question and
@@ -36,6 +41,46 @@ const REASONS: Array<[string, string]> = [
   ["UNSAFE_OR_INAPPROPRIATE", "غير لائقة"],
 ];
 
+const ODD_PIECE_FAILURE_LABELS: Record<string, string> = {
+  ODD_PIECE_NO_MATCHING_PHOTO: "ما لقينا صورة مطابقة للسيارة المطلوبة",
+  MASK_AREA_TOO_SMALL: "القطعة المطلوبة غير واضحة في الصورة",
+  IMAGE_EDIT_HTTP_ERROR: "فشل تعديل الصورة عند المزوّد",
+  IMAGE_EDIT_FAILED: "فشل تعديل الصورة عند المزوّد",
+  ODD_PIECE_PHOTO_CHECK_UNAVAILABLE: "فحص الصورة غير مفعّل",
+  IMAGE_TOO_LARGE: "الصورة المعدّلة أكبر من الحد المسموح",
+  BATCH_CAP_EXCEEDED: "تعدّت الدفعة حد الصرف",
+  MONTHLY_BUDGET_EXCEEDED: "تعدّى المحرك ميزانية الشهر",
+  ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH: "أبعاد الصورة المعدّلة ما تطابق الأصلية",
+  SEGMENTATION_HTTP_ERROR: "فشل تحديد القطعة عند المزوّد",
+  SEGMENTATION_FAILED: "فشل تحديد القطعة عند المزوّد",
+  SEGMENTATION_TIMEOUT: "انتهت مهلة تحديد القطعة عند المزوّد",
+  IMAGE_EDIT_TIMEOUT: "انتهت مهلة تعديل الصورة عند المزوّد",
+  MEDIA_DISCOVERY_NO_CANDIDATES: "ما لقينا صورة مطابقة للسيارة المطلوبة",
+};
+
+/** Why the fetch tool gave a chosen clip back: said above the results to choose from. */
+const FETCH_TOOL_FAILURES = new Set([
+  "LOCAL_FETCH_FAILED",
+  "START_BEYOND_RECORDING",
+  "SONG_CLIP_SILENT",
+]);
+
+const oddPieceFailureLabel = (code?: string | null): string =>
+  ODD_PIECE_FAILURE_LABELS[code?.trim() ?? ""] ?? "تجهيز الصورة فشل";
+
+const isOddPieceCandidate = (candidate: ReviewCandidate): boolean =>
+  candidate.job?.mechanicKey === "odd-piece" ||
+  (candidate.mediaPlan ?? []).some(
+    (slot) => slot.slotKey === "original-image" || slot.slotKey === "modified-image",
+  );
+
+const failedOddPieceSlot = (candidate: ReviewCandidate): CandidateMediaSlot | undefined => {
+  if (!isOddPieceCandidate(candidate)) return undefined;
+  return (candidate.mediaPlan ?? []).find(
+    (slot) => slot.purpose === "gameplay" && slot.required && slot.status === "failed",
+  );
+};
+
 const gameplaySlot = (candidate: ReviewCandidate): CandidateMediaSlot | undefined =>
   (candidate.mediaPlan ?? []).find((slot) => slot.purpose === "gameplay" && slot.required);
 
@@ -45,39 +90,96 @@ const pictureOf = (candidate: ReviewCandidate): string | null => {
   return url || candidate.draft?.media?.assets?.[0]?.url || null;
 };
 
-/** A sound slot (D-130): its clip plays where a picture would show. */
-const isAudioSlot = (slot: CandidateMediaSlot | undefined): boolean =>
+/** A sound slot (D-129 / D-130): its clip plays where a picture would show. */
+const isAudioSlot = (
+  slot: CandidateMediaSlot | undefined,
+  candidate?: ReviewCandidate,
+): boolean =>
   Boolean(
-    slot &&
-      ((slot.suggestions ?? []).some((suggestion) => suggestion.mediaType === "audio") ||
+    (slot &&
+      (slot.slotKey === "item-audio" ||
+        slot.slotKey === "song-audio" ||
+        (slot.suggestions ?? []).some((suggestion) => suggestion.mediaType === "audio") ||
         /^audio\//.test(slot.asset?.mimetype ?? "") ||
-        /\.(wav|mp3|ogg)(\?|$)/i.test(slot.asset?.url ?? "")),
+        /\.(wav|mp3|ogg)(\?|$)/i.test(slot.asset?.url ?? ""))) ||
+      candidate?.draft?.media?.type === "audio",
   );
 
-type ClosestSliderMeta = { mode?: string };
+type ClosestSliderMeta = {
+  mode?: string;
+  clipKind?: string;
+  characterOrSource?: string;
+  referenceTranscript?: string;
+};
 
 const closestSliderOf = (candidate: ReviewCandidate): ClosestSliderMeta | undefined =>
   (candidate.draft?.mechanicPayload as { closestSlider?: ClosestSliderMeta } | undefined)
     ?.closestSlider;
 
-/** «تذكّر اللون»: the answer is a hue, shown beside it as the colour played. */
-const colourHueOf = (candidate: ReviewCandidate): number | null =>
-  closestSliderOf(candidate)?.mode === "colour-hue" &&
-  typeof candidate.draft?.answerPayload?.correctValue === "number"
-    ? candidate.draft.answerPayload.correctValue
-    : null;
+/** من أول نغمة's pre-auction clue as the game shows it: «الفنان: محمد عبده». */
+function firstNoteClueOf(candidate: ReviewCandidate): string | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | { variant?: string; contextualClue?: { ar?: string }; clueLabel?: { ar?: string } }
+    | undefined;
+  const clue = payload?.variant === "first-note" ? payload.contextualClue?.ar?.trim() : "";
+  if (!clue) return null;
+  return `${payload?.clueLabel?.ar ?? "التلميح"}: ${clue}`;
+}
+
+/** لا تحرقها: the dish as the reviewer judges it — name, picture, eight cards. */
+type DishView = {
+  dishName: string;
+  dishNote?: string;
+  revealPicture: string | null;
+  cards: Array<{ localId: string; label: string; correct: boolean }>;
+};
+
+function laTahriqhaDishOf(candidate: ReviewCandidate): DishView | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | {
+        variant?: string;
+        dishName?: { ar?: string };
+        dishNote?: { ar?: string };
+        ingredients?: Array<{ localId?: string; label?: { ar?: string }; correct?: boolean }>;
+      }
+    | undefined;
+  if (payload?.variant !== "la-tahriqha") return null;
+  return {
+    dishName: payload.dishName?.ar?.trim() || "—",
+    dishNote: payload.dishNote?.ar?.trim() || undefined,
+    // Shown at the reveal only, so it lives in revealMedia, never in media.
+    revealPicture: candidate.draft?.revealMedia?.assets?.[0]?.url || null,
+    cards: (payload.ingredients ?? []).map((card, index) => ({
+      localId: card.localId ?? `card-${index}`,
+      label: card.label?.ar?.trim() || "—",
+      correct: card.correct === true,
+    })),
+  };
+}
 
 function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
+  const dish = laTahriqhaDishOf(candidate);
+  if (dish) {
+    const correct = dish.cards.filter((card) => card.correct).length;
+    return `${correct} صحيحة · ${dish.cards.length - correct} فخ`;
+  }
   if (payload.acceptedAnswers?.length) return payload.acceptedAnswers.join(" · ");
   if (payload.options?.length) {
     const right = payload.options.find((option) => option.id === payload.correctOptionId);
     return right?.label?.ar ?? "—";
   }
-  // The swatch beside it is the answer; the degrees are for the reviewer.
-  const hue = colourHueOf(candidate);
-  if (hue !== null) return `تذكّر اللون · ${hue}°`;
+  const slider = closestSliderOf(candidate);
+  if (slider?.mode === "colour-hue" && typeof payload.correctValue === "number") {
+    // The swatch beside it is the answer; the degrees are for the reviewer.
+    return `تذكّر اللون · ${payload.correctValue}°`;
+  }
+  if (slider?.mode === "voice-mimic") {
+    const kind = slider.clipKind === "sound-effect" ? "صوت/صرخة" : "كلام/جملة";
+    const meta = [slider.characterOrSource, slider.referenceTranscript].filter(Boolean).join(" — ");
+    return meta ? `تقليد الصوت (${kind}): ${meta}` : `تقليد الصوت (${kind})`;
+  }
   if (typeof payload.correctValue === "number") return String(payload.correctValue);
   return "—";
 }
@@ -141,9 +243,38 @@ export function BatchQuickReview({
   const [running, setRunning] = useState<string | null>(null);
   const [choosing, setChoosing] = useState<string | null>(null);
 
-  const ready = pending.filter((candidate) => !rejected.has(candidate.candidateId) && canGoInOneClick(candidate));
+  // A chosen YouTube clip arrives from the fetch service a little later:
+  // the batch looks again by itself until every such clip lands or fails.
+  const awaitingFetch = pending.some((candidate) =>
+    candidate.mediaPlan?.some((entry) => entry.pendingFetch && !entry.asset?.url),
+  );
+  const refresh = useRef(onChanged);
+  useEffect(() => {
+    refresh.current = onChanged;
+  }, [onChanged]);
+  useEffect(() => {
+    if (!awaitingFetch) return;
+    const timer = setInterval(() => void refresh.current(), 8_000);
+    return () => clearInterval(timer);
+  }, [awaitingFetch]);
+
+  const ready = pending.filter(
+    (candidate) =>
+      !rejected.has(candidate.candidateId) &&
+      !failedOddPieceSlot(candidate) &&
+      canGoInOneClick(candidate),
+  );
   const marked = pending.filter((candidate) => rejected.has(candidate.candidateId));
-  const waiting = pending.filter((candidate) => !rejected.has(candidate.candidateId) && !canGoInOneClick(candidate));
+  const broken = pending.filter(
+    (candidate) =>
+      !rejected.has(candidate.candidateId) && Boolean(failedOddPieceSlot(candidate)),
+  );
+  const waiting = pending.filter(
+    (candidate) =>
+      !rejected.has(candidate.candidateId) &&
+      !failedOddPieceSlot(candidate) &&
+      !canGoInOneClick(candidate),
+  );
 
   const toggle = (candidateId: string) =>
     setRejected((current) => {
@@ -186,19 +317,60 @@ export function BatchQuickReview({
     await onChanged();
   };
 
-  /** The wiki's CDN refuses the server; this browser fetches the clip and uploads it as WAV. */
-  const chooseAudio = async (candidate: ReviewCandidate, downloadUrl: string, title: string) => {
+  /**
+   * Attaches a suggested audio clip: MyInstants MP3s are fetched server-side
+   * (zero browser CORS issue); Fandom wiki Ogg clips are decoded to WAV in the
+   * browser because Fandom's CDN refuses Render's datacenter IPs (D-130).
+   */
+  const chooseAudio = async (
+    candidate: ReviewCandidate,
+    downloadUrl: string,
+    title: string,
+    provider?: string,
+    startSeconds?: number,
+  ) => {
     const slot = gameplaySlot(candidate);
     if (!slot) return;
     setChoosing(candidate.candidateId);
     try {
-      const wav = await audioClipToWav(downloadUrl, title);
+      // YouTube: the choice is recorded and the fetch tool brings the clip.
+      if (provider === "myinstants" || provider === YOUTUBE_PROVIDER) {
+        await api.chooseCandidateMediaSuggestion(candidate.candidateId, slot.slotKey, {
+          expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+          downloadUrl,
+          ...(startSeconds !== undefined ? { startSeconds } : {}),
+        });
+      } else {
+        const wav = await audioClipToWav(downloadUrl, title);
+        await api.attachCandidateMedia(
+          candidate.candidateId,
+          slot.slotKey,
+          candidate.mediaReviewRevision ?? 0,
+          wav,
+          downloadUrl,
+        );
+      }
+      await onChanged();
+    } catch (error) {
+      setOutcomes((current) => ({
+        ...current,
+        [candidate.candidateId]: { outcome: "failed", note: messageOf(error) },
+      }));
+    } finally {
+      setChoosing(null);
+    }
+  };
+
+  const uploadAudioFile = async (candidate: ReviewCandidate, file: File) => {
+    const slot = gameplaySlot(candidate);
+    if (!slot) return;
+    setChoosing(candidate.candidateId);
+    try {
       await api.attachCandidateMedia(
         candidate.candidateId,
         slot.slotKey,
         candidate.mediaReviewRevision ?? 0,
-        wav,
-        downloadUrl,
+        file,
       );
       await onChanged();
     } catch (error) {
@@ -243,6 +415,7 @@ export function BatchQuickReview({
             {ready.length} جاهز للاعتماد
             {marked.length ? ` · ${marked.length} للرفض` : ""}
             {waiting.length ? ` · ${waiting.length} يحتاج صورة أو صوت أو مراجعة تفصيلية` : ""}
+            {broken.length ? ` · ${broken.length} فشل تجهيز صورته` : ""}
           </p>
         </div>
         <Button
@@ -263,11 +436,18 @@ export function BatchQuickReview({
         {pending.map((candidate) => {
           const picture = pictureOf(candidate);
           const slot = gameplaySlot(candidate);
+          const slider = closestSliderOf(candidate);
+          const colourHue =
+            slider?.mode === "colour-hue" &&
+            typeof candidate.draft?.answerPayload?.correctValue === "number"
+              ? candidate.draft.answerPayload.correctValue
+              : null;
           const isRejected = rejected.has(candidate.candidateId);
-          const eligible = canGoInOneClick(candidate);
+          const failedSlot = failedOddPieceSlot(candidate);
+          const eligible = !failedSlot && canGoInOneClick(candidate);
           const result = outcomes[candidate.candidateId];
           const reasons = candidate.reviewEligibility?.quickReview?.reasons ?? [];
-          const audio = isAudioSlot(slot);
+          const audio = isAudioSlot(slot, candidate);
           const suggestions = (slot?.suggestions ?? []).filter(
             (suggestion) =>
               suggestion.visualCheck?.status !== "leaks" &&
@@ -277,11 +457,28 @@ export function BatchQuickReview({
             <article
               key={candidate.candidateId}
               data-testid={`batch-card-${candidate.candidateId}`}
+              data-media-failed={failedSlot ? "true" : undefined}
               className={`flex flex-col gap-2 rounded-lg border p-3 ${
-                isRejected ? "border-destructive/60 bg-destructive/5 opacity-70" : eligible ? "" : "border-dashed"
+                isRejected
+                  ? "border-destructive/60 bg-destructive/5 opacity-70"
+                  : failedSlot
+                    ? "border-destructive/60 bg-destructive/5"
+                    : eligible
+                      ? ""
+                      : "border-dashed"
               }`}
             >
-              {picture && audio ? (
+              {failedSlot ? (
+                <div
+                  data-testid="batch-card-media-failed"
+                  className="space-y-1 rounded-md border border-destructive/40 bg-destructive/10 p-3"
+                >
+                  <p className="text-caption font-semibold text-destructive">فشل تجهيز الصورة</p>
+                  <p className="text-small text-destructive">
+                    {oddPieceFailureLabel(failedSlot.failureReason)}
+                  </p>
+                </div>
+              ) : picture && audio ? (
                 <audio
                   controls
                   preload="none"
@@ -291,33 +488,81 @@ export function BatchQuickReview({
                 />
               ) : !picture && slot && audio ? (
                 <div className="space-y-2" data-testid="batch-card-audio-suggestions">
-                  <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
-                  <ul className="space-y-2">
-                    {suggestions.slice(0, 6).map((suggestion) => (
-                      <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
-                        <p className="truncate text-caption" title={suggestion.title}>
-                          {suggestion.title}
+                  {suggestions.length > 0 ? (
+                    <>
+                      {FETCH_TOOL_FAILURES.has(slot.failureReason ?? "") && (
+                        <p className="text-small text-destructive" data-testid="batch-card-fetch-failed">
+                          {FAILURE_REASON_LABELS[slot.failureReason ?? ""]}
                         </p>
-                        <RemoteAudioPlayer
-                          src={suggestion.previewUrl ?? suggestion.downloadUrl}
-                          title={suggestion.title}
-                          className="w-full"
-                        />
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          disabled={busy || choosing === candidate.candidateId}
-                          onClick={() => void chooseAudio(candidate, suggestion.downloadUrl, suggestion.title)}
-                        >
-                          {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
-                        </Button>
-                      </li>
-                    ))}
-                  </ul>
-                  {!suggestions.length && (
-                    <p className="text-caption text-destructive">ما لقينا صوت في الويكي؛ افتح التفاصيل وارفع ملف.</p>
+                      )}
+                      <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
+                      <ul className="space-y-2">
+                        {suggestions.slice(0, 6).map((suggestion) =>
+                          suggestion.provider === YOUTUBE_PROVIDER ? (
+                            <YoutubeAudioSuggestion
+                              key={suggestion.downloadUrl}
+                              suggestion={suggestion}
+                              disabled={busy || choosing === candidate.candidateId}
+                              waiting={slot.pendingFetch?.downloadUrl === suggestion.downloadUrl}
+                              waitingStart={slot.pendingFetch?.startSeconds}
+                  onChoose={(startSeconds) =>
+                                void chooseAudio(
+                                  candidate,
+                                  suggestion.downloadUrl,
+                                  suggestion.title,
+                                  suggestion.provider,
+                                  startSeconds,
+                                )
+                              }
+                            />
+                          ) : (
+                          <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
+                            <p className="truncate text-caption" title={suggestion.title}>
+                              {suggestion.title}
+                            </p>
+                            <RemoteAudioPlayer
+                              src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                              title={suggestion.title}
+                              className="w-full"
+                            />
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              disabled={busy || choosing === candidate.candidateId}
+                              onClick={() =>
+                                void chooseAudio(
+                                  candidate,
+                                  suggestion.downloadUrl,
+                                  suggestion.title,
+                                  suggestion.provider,
+                                )
+                              }
+                            >
+                              {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
+                            </Button>
+                          </li>
+                          ),
+                        )}
+                      </ul>
+                    </>
+                  ) : (
+                    <p className="text-caption text-destructive">ما فيه صوت مرفق؛ ارفع ملف MP3 أو WAV مباشرة.</p>
                   )}
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border px-2.5 py-1 text-caption font-medium hover:bg-muted">
+                    <input
+                      type="file"
+                      accept="audio/mpeg,.mp3,audio/wav,.wav"
+                      className="sr-only"
+                      disabled={busy || choosing === candidate.candidateId}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (file) void uploadAudioFile(candidate, file);
+                      }}
+                    />
+                    {choosing === candidate.candidateId ? "جارٍ الرفع…" : "رفع ملف صوتي (MP3/WAV)"}
+                  </label>
                 </div>
               ) : picture ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -348,6 +593,8 @@ export function BatchQuickReview({
                         <img
                           src={suggestion.previewUrl ?? suggestion.downloadUrl}
                           alt={suggestion.title}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
                           className="h-16 w-full object-cover"
                         />
                       </button>
@@ -364,20 +611,71 @@ export function BatchQuickReview({
                 </p>
               )}
               <p className="font-semibold leading-heading">{candidate.draft?.prompt?.ar ?? "—"}</p>
+              {(() => {
+                const dish = laTahriqhaDishOf(candidate);
+                if (!dish) return null;
+                // لا تحرقها: the dish at a glance — its picture (reveal only),
+                // its name, and the eight cards with the five that belong.
+                return (
+                  <div className="space-y-2" data-testid="batch-card-dish">
+                    {dish.revealPicture ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={getMediaUrl(dish.revealPicture)}
+                        alt={dish.dishName}
+                        className="h-36 w-full rounded-md bg-muted object-contain"
+                        data-testid="batch-card-dish-picture"
+                      />
+                    ) : (
+                      <p className="text-caption text-muted-foreground">بدون صورة للطبق (اختيارية، تظهر في الكشف)</p>
+                    )}
+                    <p className="text-body font-bold" data-testid="batch-card-dish-name">
+                      {dish.dishName}
+                      {dish.dishNote && (
+                        <span className="ms-2 text-small font-normal text-muted-foreground">{dish.dishNote}</span>
+                      )}
+                    </p>
+                    <ul className="grid grid-cols-2 gap-1" data-testid="batch-card-dish-cards">
+                      {dish.cards.map((card) => (
+                        <li
+                          key={card.localId}
+                          data-testid={`batch-card-dish-card-${card.correct ? "correct" : "trap"}`}
+                          className={`flex items-center gap-1 rounded border px-2 py-1 text-small ${
+                            card.correct ? "border-brand-navy bg-muted font-semibold" : "border-dashed text-muted-foreground"
+                          }`}
+                        >
+                          {card.correct ? (
+                            <Check className="size-3.5 shrink-0" aria-label="صحيحة" />
+                          ) : (
+                            <X className="size-3.5 shrink-0" aria-label="فخ" />
+                          )}
+                          <span>{card.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
+              {firstNoteClueOf(candidate) && (
+                // من أول نغمة: the one clue both teams see before bidding.
+                <p className="text-small text-muted-foreground" data-testid="batch-card-first-note-clue">
+                  {firstNoteClueOf(candidate)}
+                </p>
+              )}
               <p className="flex items-center gap-2 rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
-                {colourHueOf(candidate) !== null && (
+                {colourHue !== null && (
                   // Drawn exactly as the game draws the answer (hueColour), so
                   // the reviewer compares the picture with the colour played.
                   <span
                     aria-hidden
                     data-testid="batch-card-colour"
                     className="inline-block h-6 w-12 shrink-0 rounded border border-black/20"
-                    style={{ backgroundColor: hueColour(colourHueOf(candidate)!) }}
+                    style={{ backgroundColor: hueColour(colourHue) }}
                   />
                 )}
                 <span>{answerOf(candidate)}</span>
               </p>
-              {!eligible && !isRejected && picture && reasons.length > 0 && (
+              {!eligible && !isRejected && !failedSlot && (picture || !slot) && reasons.length > 0 && (
                 <p className="text-caption text-brand-bronze">{reasons[0]}</p>
               )}
               {result && (

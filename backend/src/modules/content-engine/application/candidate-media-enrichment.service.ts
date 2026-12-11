@@ -25,25 +25,99 @@ import {
 } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import {
+  EngineAudioIngestionService,
+  isMp3Bytes,
+  isPcmWavBytes,
+} from '../infrastructure/engine-audio-ingestion.service';
+import {
   FANDOM_WIKI_PROVIDER,
-  FandomAudioFile,
   FandomWikiDiscoveryProvider,
 } from '../infrastructure/fandom-wiki.discovery';
+import {
+  MYINSTANTS_AUDIO_PROVIDER,
+  MYINSTANTS_MAX_AUDITION_BYTES,
+  MyInstantsAudioDiscoveryProvider,
+} from '../infrastructure/myinstants-audio.discovery';
 import { MediaDiscoveryService } from './media-discovery.service';
 import {
   MEDIA_LIBRARY_PROVIDER,
   MediaLibraryService,
 } from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
+import { MediaAudioCheckService } from './media-audio-check.service';
+import {
+  ITUNES_PREVIEW_LICENCE_NOTE,
+  ITUNES_SONG_PREVIEW_PROVIDER,
+  ItunesSongPreviewDiscoveryProvider,
+} from '../infrastructure/itunes-song-preview.discovery';
+import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
+import {
+  rankYoutubeVideos,
+  YOUTUBE_AUDIO_PROVIDER,
+  YOUTUBE_LICENCE_NOTE,
+  YoutubeSongSearchProvider,
+  youtubeWatchUrl,
+} from '../infrastructure/youtube-song-search.provider';
+import {
+  cutSongOpening,
+  TRIMMED_MP3_BITS_PER_SECOND,
+} from './song-opening-cutter';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
 /** Wiki clips offered to an audio slot for the reviewer to listen to. */
 const AUDIO_SUGGESTION_LIMIT = 6;
+/** Max MyInstants clips fetched & auditioned with Gemini Audio per candidate. */
+const AUDIO_AUDITION_FETCH_LIMIT = 8;
+const AUDIO_AUDITION_MAX_CHECKS = 5;
+/** Larger than a soundboard MP3: a wiki's PCM WAV voice line runs ~300 KB. */
+const AUDIO_AUDITION_MAX_BYTES = 2 * 1024 * 1024;
+/** Anything smaller is a stub or an error page, not a clip worth a call. */
+const AUDIO_AUDITION_MIN_BYTES = 4_000;
+/** Store previews heard per song slot: each is one Gemini call. */
+const SONG_PREVIEW_MAX_CHECKS = 3;
+/** YouTube results offered when the store has no usable recording. */
+const YOUTUBE_SUGGESTION_LIMIT = 5;
+/** A song title folded for loose comparison across store and authored forms. */
+function songTitleKey(title: string | undefined): string {
+  return (title ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, '')
+    .replace(/^ال/, '');
+}
+
+/** One clip a source found, with how the server downloads it to listen. */
+interface AudioClipCandidate {
+  suggestion: CandidateMediaSuggestion;
+  fetchBytes: () => Promise<Buffer>;
+}
+
+/**
+ * The format Gemini is told it hears, from the bytes, never from a file name
+ * or a server's header (Fandom answers a refused request with a JPEG). Null
+ * when the bytes are no audio the check accepts.
+ */
+export function auditionMimeOf(
+  bytes: Buffer,
+): 'audio/mpeg' | 'audio/wav' | 'audio/ogg' | null {
+  if (isMp3Bytes(bytes)) return 'audio/mpeg';
+  if (isPcmWavBytes(bytes)) return 'audio/wav';
+  if (bytes.length >= 4 && bytes.subarray(0, 4).toString('ascii') === 'OggS')
+    return 'audio/ogg';
+  return null;
+}
 /** Web results offered when nothing trustworthy was found. One paid request. */
 const WEB_SUGGESTION_LIMIT = 6;
 /** Between download attempts, so a batch is never a burst at one host. */
 const DEFAULT_PAUSE_MS = 1_000;
+/** Provenance name for a picture the owner pinned to a record. */
+export const PINNED_MEDIA_PROVIDER = 'owner-pinned';
 
 export interface MediaEnrichmentInput {
   mechanicKey: string;
@@ -60,6 +134,11 @@ export interface MediaEnrichmentInput {
     candidateId: string;
     question: string;
     acceptedAnswers: string[];
+    voiceMimic?: {
+      clipKind: 'speech' | 'sound-effect';
+      characterOrSource: string;
+      referenceTranscript?: string;
+    };
   };
 }
 
@@ -104,11 +183,23 @@ export class CandidateMediaEnrichmentService {
     @Optional() private readonly visual?: MediaVisualCheckService,
     @Optional() private readonly library?: MediaLibraryService,
     @Optional() private readonly fandom?: FandomWikiDiscoveryProvider,
+    @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
+    @Optional() private readonly audioCheck?: MediaAudioCheckService,
+    @Optional() private readonly audioIngestion?: EngineAudioIngestionService,
+    @Optional()
+    private readonly songPreviews?: ItunesSongPreviewDiscoveryProvider,
+    @Optional() private readonly trimmer?: AudioTrimmerService,
+    @Optional() private readonly youtube?: YoutubeSongSearchProvider,
   ) {}
 
   /** False when no discovery provider is switched on. */
   isAvailable(): boolean {
-    return this.discovery.isAvailable() || Boolean(this.fandom);
+    return (
+      this.discovery.isAvailable() ||
+      Boolean(this.fandom) ||
+      Boolean(this.myInstants) ||
+      Boolean(this.songPreviews)
+    );
   }
 
   async enrich(input: MediaEnrichmentInput): Promise<MediaEnrichmentOutcome> {
@@ -139,10 +230,38 @@ export class CandidateMediaEnrichmentService {
       const slot = plan[index];
       // Only a slot that is still waiting. One that holds an asset, a decision
       // or an acknowledgment belongs to whoever put it there.
-      if (!slot || slot.status !== 'planned' || slot.asset?.url) continue;
+      // An optional picture is planned as `skipped` (nothing waits for it),
+      // but one the candidate asked for by name is still worth finding: the
+      // لا تحرقها dish picture shown at the reveal.
+      const wanted =
+        slot?.status === 'planned' ||
+        (slot?.status === 'skipped' &&
+          !requirement.required &&
+          requirement.mediaType === 'image' &&
+          requirement.acquisition.includes('retrieve') &&
+          mediaIntentOf(input.authoring, requirement.slotKey) !== null);
+      if (!slot || !wanted || slot.asset?.url) continue;
+      // The reviewer chose a clip and the fetch tool has not sent it yet.
+      if (slot.pendingFetch) continue;
       if (requirement.mediaType === 'audio') {
-        const offered = await this.offerAudio(input.authoring, requirement.slotKey);
+        const offered = await this.offerAudio(
+          input,
+          requirement,
+          plan,
+          revision,
+        );
         if (!offered) continue;
+        if (offered.attached) {
+          plan = offered.attached.mediaPlan;
+          revision = offered.attached.mediaReviewRevision;
+          set[`draft.${requirement.targetPath}`] = {
+            type: requirement.mediaType,
+            assets: [{ url: offered.attached.assetUrl }],
+          };
+          touched = true;
+          resolved.push(requirement.slotKey);
+          continue;
+        }
         if (
           slot.failureReason !== offered.failureReason ||
           JSON.stringify(slot.suggestions ?? []) !==
@@ -188,12 +307,23 @@ export class CandidateMediaEnrichmentService {
       // nothing is attached unless a model has looked and confirmed it shows
       // this subject inside this game.
       const inGame = intent.pictureSubject;
+      const rawColourTarget = (
+        input.authoring as { colourTargetPart?: unknown } | null | undefined
+      )?.colourTargetPart;
+      const colourTargetPart =
+        typeof rawColourTarget === 'string' && rawColourTarget.trim()
+          ? rawColourTarget.trim()
+          : undefined;
 
       // What a model saw written in each image it was shown. Empty when the
       // check is off; a missing entry always means "nobody looked".
       const looks = new Map<string, MediaVisualCheck>();
+      // `ownerChosen`: a picture the owner picked for this subject (pinned on
+      // the record, or uploaded to the library) is not asked whether it shows
+      // the subject; the owner already answered that.
       const lookAt = async (
         imageUrl: string,
+        ownerChosen = false,
       ): Promise<MediaVisualCheck | undefined> => {
         if (!input.check || !this.visual?.isAvailable()) return undefined;
         const known = looks.get(imageUrl);
@@ -213,20 +343,31 @@ export class CandidateMediaEnrichmentService {
           ...(inGame
             ? {
                 inGameSubject: {
+                  realm: inGame.realm,
                   name: intent.subject,
                   ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
                   title: inGame.title,
                   ...(intent.altText ? { description: intent.altText } : {}),
                 },
               }
-            : {}),
+            : ownerChosen
+              ? {}
+              : {
+                  subject: {
+                    name: intent.subject,
+                    ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
+                    ...(intent.altText ? { description: intent.altText } : {}),
+                  },
+                }),
+          ...(colourTargetPart ? { colourTargetPart } : {}),
         });
         looks.set(imageUrl, verdict);
         return verdict;
       };
       const shown = (media: DiscoveredMedia) =>
         media.previewUrl ?? media.downloadUrl;
-      const look = (media: DiscoveredMedia) => lookAt(shown(media));
+      const look = (media: DiscoveredMedia) =>
+        lookAt(shown(media), media.provider === PINNED_MEDIA_PROVIDER);
       const suggest = async (
         offered: DiscoveredMedia[],
       ): Promise<CandidateMediaSuggestion[]> => {
@@ -269,9 +410,15 @@ export class CandidateMediaEnrichmentService {
         // Only a public address can be shown to a model; a local one is used
         // unlooked-at, which records as "nobody looked", never as clear.
         const seen = /^https:\/\//i.test(owned.asset.url)
-          ? await lookAt(owned.asset.url)
+          ? await lookAt(owned.asset.url, true)
           : undefined;
-        if (seen?.status !== 'leaks') {
+        const usableOwned =
+          seen?.status !== 'leaks' &&
+          seen?.status !== 'off-subject' &&
+          (!colourTargetPart ||
+            !/^https:\/\//i.test(owned.asset.url) ||
+            typeof seen?.extractedHue === 'number');
+        if (usableOwned) {
           const next = replaceMediaSlotAsset(
             { mediaPlan: plan, mediaReviewRevision: revision },
             {
@@ -302,6 +449,9 @@ export class CandidateMediaEnrichmentService {
               },
             ],
           };
+          if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+            set['draft.answerPayload.correctValue'] = seen.extractedHue;
+          }
           touched = true;
           resolved.push(requirement.slotKey);
           continue;
@@ -311,8 +461,52 @@ export class CandidateMediaEnrichmentService {
 
       let found: DiscoveredMedia[];
       let webAsked = false;
-      if (inGame) {
-        found = await this.webSearch(intent);
+      if (intent.pinned) {
+        // The owner's choice for this subject: fetched as it is. If it cannot
+        // be fetched the slot waits with that reason; another picture is not
+        // searched for in its place.
+        found = [
+          {
+            provider: PINNED_MEDIA_PROVIDER,
+            rank: 0,
+            matchedPhrase: intent.subject,
+            title: intent.subject,
+            downloadUrl: intent.pinned.url,
+            width: 0,
+            height: 0,
+            originalUrl: intent.pinned.url,
+            pageUrl: intent.pinned.pageUrl,
+            originalMimetype: '',
+            licence: {
+              name: intent.pinned.licence,
+              url: null,
+              attributionRequired: null,
+            },
+            author: intent.pinned.author ?? null,
+            credit: null,
+            subjectVerified: true,
+          },
+        ];
+        webAsked = true;
+      } else if (inGame) {
+        // Ask Brave web search for both `in-game` and `in-anime` Scopes, and
+        // exclude `wikia.nocookie.net` URLs: Fandom's CDN returns HTTP 403 to
+        // cloud datacenter IPs (staging jobs `6b148136`, `6b15437f`, and
+        // `6b156238`), so offering Fandom URLs as suggestions produces
+        // unselectable 403 thumbnails in the Admin review UI.
+        const rawWebFound = await this.webSearch(intent);
+        const isWikiaHost = (item: DiscoveredMedia): boolean => {
+          try {
+            return /(?:^|\.)wikia\.nocookie\.net$/i.test(
+              new URL(item.downloadUrl).hostname,
+            );
+          } catch {
+            return false;
+          }
+        };
+        found = rawWebFound
+          .filter((item) => !isWikiaHost(item))
+          .slice(0, WEB_SUGGESTION_LIMIT);
         webAsked = true;
         if (found.length === 0) {
           wait(
@@ -375,6 +569,7 @@ export class CandidateMediaEnrichmentService {
       const confident = found.filter(
         (media) =>
           !inGame &&
+          !colourTargetPart &&
           (media.subjectVerified === true ||
             (nameIsEnough &&
               titleNamesSubject(media.title, [
@@ -407,7 +602,17 @@ export class CandidateMediaEnrichmentService {
           lastFailure = 'MEDIA_ANSWER_VISIBLE';
           continue;
         }
+        // Named after the subject and showing something else: the planet
+        // for the chocolate bar. Its name earned it a look, not a place.
+        if (seenFirst?.status === 'off-subject') {
+          lastFailure = 'MEDIA_SUBJECT_NOT_SHOWN';
+          continue;
+        }
         if (guessed && seenFirst?.status !== 'clear') {
+          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
+          continue;
+        }
+        if (colourTargetPart && typeof seenFirst?.extractedHue !== 'number') {
           lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
           continue;
         }
@@ -466,6 +671,9 @@ export class CandidateMediaEnrichmentService {
             },
           ],
         };
+        if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+          set['draft.answerPayload.correctValue'] = seen.extractedHue;
+        }
         attached = media;
         touched = true;
         resolved.push(requirement.slotKey);
@@ -483,6 +691,11 @@ export class CandidateMediaEnrichmentService {
           await offer('MEDIA_ANSWER_VISIBLE_IN_ALL', [
             ...found,
             ...(await this.webSearch(intent)),
+          ]);
+        } else if (lastFailure === 'MEDIA_SUBJECT_NOT_SHOWN') {
+          await offer('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH', [
+            ...found,
+            ...(webAsked ? [] : await this.webSearch(intent)),
           ]);
         } else {
           wait(lastFailure);
@@ -503,48 +716,583 @@ export class CandidateMediaEnrichmentService {
   }
 
   /**
-   * Finds the original clip an audio slot asks for on the Scope's wiki and
-   * offers it (D-130). Nothing is downloaded: Render is refused by Fandom's
-   * CDN, so the reviewer's browser plays the files and sends up the one they
-   * choose. Null when the slot has nothing to look for, leaving it untouched.
+   * Finds the clip an audio slot asks for and lets Gemini listen to it before
+   * anyone else does — the same check every picture gets. One path for every
+   * source: the Scope's Fandom wiki first (D-130), then the soundboard when it
+   * is switched on. A clip Gemini confirms is stored and attached when the
+   * server can keep its bytes (MP3 or PCM WAV); a confirmed Ogg is offered
+   * first, since only the reviewer's browser can turn it into WAV. A clip
+   * Gemini rejects is dropped. One it could not hear (no key, a refused
+   * download, a failed call) is still offered for the reviewer to judge.
+   * Null when the slot has nothing to look for, leaving it untouched.
    */
   private async offerAudio(
-    authoring: unknown,
-    slotKey: string,
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
   ): Promise<{
     suggestions: CandidateMediaSuggestion[];
     failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
   } | null> {
-    const intent = audioIntentOf(authoring, slotKey);
-    if (!intent?.fandomWiki || !this.fandom) return null;
-    let files: FandomAudioFile[] = [];
+    const intent = audioIntentOf(input.authoring, requirement.slotKey);
+    if (!intent) return null;
+    if (intent.songPreview && intent.skipStore) {
+      // A song the model named for a Scope of classics: the store's top
+      // result is not trusted, so only the reviewer's YouTube pick counts.
+      const suggestions = await this.youtubeSuggestions(intent);
+      return suggestions.length
+        ? { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' }
+        : { suggestions: [], failureReason: 'AUDIO_NOT_FOUND' };
+    }
+    if (intent.songPreview) {
+      const offered = await this.offerSongPart(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+      );
+      if (offered.attached) return offered;
+      // The store has no usable recording of this song (a cartoon theme, an
+      // old tape, a sheila): YouTube results go to the reviewer, who listens
+      // and picks. Nothing is attached without that choice.
+      const suggestions = await this.youtubeSuggestions(intent);
+      return suggestions.length
+        ? { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' }
+        : offered;
+    }
+    const fandom = intent.fandomWiki ? this.fandom : undefined;
+    if (!fandom && !this.myInstants) return null;
+
+    const auditionEnabled = Boolean(this.audioCheck?.isAvailable());
+    const searchLimit = auditionEnabled
+      ? AUDIO_AUDITION_FETCH_LIMIT
+      : AUDIO_SUGGESTION_LIMIT;
+    let searchFailed = false;
+    let clips: AudioClipCandidate[] = [];
+
+    if (fandom && intent.fandomWiki) {
+      const wiki = intent.fandomWiki;
+      try {
+        const files = await fandom.searchAudioOnWiki(wiki, intent.subject, {
+          limit: searchLimit,
+        });
+        clips = files.map((file) => ({
+          suggestion: {
+            provider: FANDOM_WIKI_PROVIDER,
+            title: file.title,
+            downloadUrl: file.url,
+            pageUrl: file.pageUrl,
+            width: 0,
+            height: 0,
+            licenceNote: `${wiki}.fandom.com`,
+            previewUrl: file.url,
+            mediaType: 'audio' as const,
+            mimetype: file.mimetype,
+          },
+          fetchBytes: () =>
+            fandom.fetchAudioBytes(file.url, {
+              maxBytes: AUDIO_AUDITION_MAX_BYTES,
+            }),
+        }));
+      } catch (error) {
+        searchFailed = true;
+        this.logger.warn(
+          `audio search on ${wiki} failed: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
+
+    if (clips.length === 0 && this.myInstants) {
+      const myInstants = this.myInstants;
+      try {
+        const found = await myInstants.searchAudio(
+          { subject: intent.subject, cue: intent.cue },
+          { limit: searchLimit },
+        );
+        clips = found.map((clip) => ({
+          suggestion: {
+            provider: MYINSTANTS_AUDIO_PROVIDER,
+            title: clip.title,
+            downloadUrl: clip.url,
+            pageUrl: clip.pageUrl,
+            width: 0,
+            height: 0,
+            licenceNote: 'myinstants.com',
+            previewUrl: clip.url,
+            mediaType: 'audio' as const,
+            mimetype: clip.mimetype,
+          },
+          fetchBytes: () =>
+            myInstants.fetchAudioBytes(clip.url, {
+              maxBytes: MYINSTANTS_MAX_AUDITION_BYTES,
+            }),
+        }));
+      } catch (error) {
+        searchFailed = true;
+        this.logger.warn(
+          `audio search on myinstants failed: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
+
+    if (clips.length === 0) {
+      return {
+        suggestions: [],
+        failureReason: searchFailed ? 'AUDIO_SEARCH_FAILED' : 'AUDIO_NOT_FOUND',
+      };
+    }
+    if (!auditionEnabled) {
+      return {
+        suggestions: clips
+          .slice(0, AUDIO_SUGGESTION_LIMIT)
+          .map((clip) => clip.suggestion),
+        failureReason: 'AUDIO_PICK_REQUIRED',
+      };
+    }
+
+    const verified: CandidateMediaSuggestion[] = [];
+    const unchecked: CandidateMediaSuggestion[] = [];
+    let checked = 0;
+    for (const clip of clips) {
+      const { suggestion } = clip;
+      if (checked >= AUDIO_AUDITION_MAX_CHECKS) {
+        unchecked.push(suggestion);
+        continue;
+      }
+      let bytes: Buffer | null = null;
+      try {
+        bytes = await clip.fetchBytes();
+      } catch (error) {
+        this.logger.warn(
+          `audio download for audition failed (${suggestion.title}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+      const mimetype = bytes ? auditionMimeOf(bytes) : null;
+      if (!bytes || !mimetype || bytes.length < AUDIO_AUDITION_MIN_BYTES) {
+        // Not heard: the server could not get a playable file. The reviewer's
+        // browser may still play it, so it is offered rather than dropped.
+        unchecked.push(suggestion);
+        continue;
+      }
+      checked += 1;
+      const verdict = await this.audioCheck!.check({
+        jobId: input.check?.jobId,
+        reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:${createHash('sha256').update(suggestion.downloadUrl).digest('hex').slice(0, 12)}`,
+        audioBytes: bytes,
+        mimetype,
+        clipTitle: suggestion.title,
+        promptAr: input.check?.question ?? '',
+        characterOrSource:
+          input.check?.voiceMimic?.characterOrSource ||
+          intent.subjectAr ||
+          intent.subject,
+        referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
+        clipKind: input.check?.voiceMimic?.clipKind ?? 'speech',
+        audioCue: intent.cue,
+        sourceContext: intent.sourceContext,
+      });
+      if (verdict.status === 'rejected') continue;
+      if (verdict.status === 'unchecked') {
+        unchecked.push(suggestion);
+        continue;
+      }
+      if (this.audioIngestion && mimetype !== 'audio/ogg') {
+        const ingested = await this.audioIngestion.ingestBytes(bytes);
+        if (ingested.status === 'resolved') {
+          const next = replaceMediaSlotAsset(
+            { mediaPlan: plan, mediaReviewRevision: revision },
+            {
+              requirement,
+              expectedMediaReviewRevision: revision,
+              asset: ingested.asset,
+              provenance: {
+                ...ingested.provenance,
+                acquisition: 'retrieve',
+                provider: suggestion.provider,
+                sourceUrl: suggestion.downloadUrl,
+                licenceNote: suggestion.licenceNote,
+              },
+              rights: ingested.rights,
+            },
+          );
+          return {
+            suggestions: [],
+            failureReason: '',
+            attached: {
+              mediaPlan: next.mediaPlan,
+              mediaReviewRevision: next.mediaReviewRevision,
+              assetUrl: ingested.asset.url,
+            },
+          };
+        }
+      }
+      verified.push(suggestion);
+    }
+
+    const offered = [...verified, ...unchecked].slice(
+      0,
+      AUDIO_SUGGESTION_LIMIT,
+    );
+    return {
+      suggestions: offered,
+      failureReason: offered.length ? 'AUDIO_PICK_REQUIRED' : 'AUDIO_NOT_FOUND',
+    };
+  }
+
+  /**
+   * The Music World's clips: the part of a real song a question asks players
+   * to sing. The song's official store preview is found, Gemini listens to it
+   * to confirm it is the original song and to say where that part is, and
+   * ffmpeg cuts that window. The clip is attached unreviewed with its rights
+   * marked advisory (D-012); the reviewer still approves it. Nothing found
+   * leaves the slot for a reviewer to upload, as every audio slot was before.
+   */
+  private async offerSongPart(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  }> {
+    const none = (failureReason: string) => ({
+      suggestions: [],
+      failureReason,
+    });
+    // من أول نغمة keeps the preview's opening as it is: nothing to locate, so
+    // no listening model is needed (or paid for).
+    const opening = intent.openingClipSeconds;
+    if (
+      !this.songPreviews ||
+      !this.trimmer?.isAvailable() ||
+      !this.audioIngestion ||
+      (!opening && !this.audioCheck?.isAvailable())
+    ) {
+      return none('SONG_AUDIO_UNAVAILABLE');
+    }
+
+    // The song was chosen from the engine's catalog: its clip comes from
+    // that exact track, never from a search that may land on another song.
+    if (opening && intent.songTrack) {
+      return this.attachSongOpening(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+        [intent.songTrack],
+        opening,
+      );
+    }
+    let songs: Awaited<
+      ReturnType<ItunesSongPreviewDiscoveryProvider['searchSongs']>
+    >;
     try {
-      files = await this.fandom.searchAudioOnWiki(
-        intent.fandomWiki,
-        intent.subject,
-        { limit: AUDIO_SUGGESTION_LIMIT },
+      songs = await this.songPreviews.searchSongs(
+        {
+          // "Al Amaken - Mohammed Abdu" searches better without the dash.
+          term: intent.subject.replace(/\s+[-–—]\s+/g, ' '),
+          ...(intent.subjectAr
+            ? { termAr: intent.subjectAr.replace(/\s+[-–—]\s+/g, ' ') }
+            : {}),
+        },
+        { limit: SONG_PREVIEW_MAX_CHECKS },
       );
     } catch (error) {
       this.logger.warn(
-        `audio search on ${intent.fandomWiki} failed: ${error instanceof Error ? error.message : String(error)}`,
+        `song preview search failed (${intent.subject}): ${error instanceof Error ? error.message : String(error)}`,
       );
-      return { suggestions: [], failureReason: 'AUDIO_SEARCH_FAILED' };
+      return none('AUDIO_SEARCH_FAILED');
     }
-    return {
-      suggestions: files.map((file) => ({
-        provider: FANDOM_WIKI_PROVIDER,
-        title: file.title,
-        downloadUrl: file.url,
-        pageUrl: file.pageUrl,
+    if (!songs.length) return none('AUDIO_NOT_FOUND');
+    if (opening) {
+      return this.attachSongOpening(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+        songs,
+        opening,
+      );
+    }
+    const audioCheck = this.audioCheck!;
+
+    for (const song of songs.slice(0, SONG_PREVIEW_MAX_CHECKS)) {
+      const clipTitle = `${song.trackName} — ${song.artistName}`;
+      let preview: Buffer;
+      try {
+        preview = await this.trimmer.toMp3(
+          await this.songPreviews.fetchPreviewBytes(song.previewUrl),
+        );
+      } catch (error) {
+        this.logger.warn(
+          `song preview unusable (${clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+        continue;
+      }
+      const previewSeconds = (preview.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
+      const located = await audioCheck.locateSongPart({
+        jobId: input.check?.jobId,
+        reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:song:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,
+        audioBytes: preview,
+        mimetype: 'audio/mpeg',
+        clipTitle,
+        songTitle: intent.subjectAr
+          ? `${intent.subject} (${intent.subjectAr})`
+          : intent.subject,
+        artist: input.check?.voiceMimic?.characterOrSource || song.artistName,
+        partCue: intent.cue,
+        referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
+        previewSeconds,
+      });
+      if (
+        located.status !== 'located' ||
+        located.startSeconds === undefined ||
+        located.durationSeconds === undefined
+      ) {
+        continue;
+      }
+      let clip: Buffer;
+      try {
+        clip = await this.trimmer.cutMp3(preview, {
+          startSeconds: located.startSeconds,
+          durationSeconds: located.durationSeconds,
+        });
+      } catch (error) {
+        this.logger.warn(
+          `song part cut failed (${clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+        continue;
+      }
+      const ingested = await this.audioIngestion.ingestBytes(clip);
+      if (ingested.status !== 'resolved') continue;
+      const next = replaceMediaSlotAsset(
+        { mediaPlan: plan, mediaReviewRevision: revision },
+        {
+          requirement,
+          expectedMediaReviewRevision: revision,
+          asset: ingested.asset,
+          provenance: {
+            ...ingested.provenance,
+            acquisition: 'retrieve',
+            provider: ITUNES_SONG_PREVIEW_PROVIDER,
+            sourceUrl: song.trackViewUrl,
+            licenceNote: `${ITUNES_PREVIEW_LICENCE_NOTE} · ${clipTitle} · ${located.startSeconds}s +${located.durationSeconds}s`,
+          },
+          rights: ingested.rights,
+        },
+      );
+      return {
+        suggestions: [],
+        failureReason: '',
+        attached: {
+          mediaPlan: next.mediaPlan,
+          mediaReviewRevision: next.mediaReviewRevision,
+          assetUrl: ingested.asset.url,
+        },
+      };
+    }
+    return none('SONG_PART_NOT_FOUND');
+  }
+
+  /**
+   * من أول نغمة: the first `seconds` of the best-matching song's preview. The
+   * song whose store title matches the authored one is preferred; failing
+   * that the store's top result, which the reviewer hears before approving.
+   */
+  private async attachSongOpening(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+    songs: Awaited<
+      ReturnType<ItunesSongPreviewDiscoveryProvider['searchSongs']>
+    >,
+    seconds: number,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  }> {
+    // A store result older than the floor is an older song of the same name
+    // (or the song itself is too old to ask about): never its clip.
+    const exact = Boolean(intent.songTrack);
+    const floor = exact ? undefined : intent.minReleaseYear;
+    const recent = floor
+      ? songs.filter(
+          (song) => song.releaseYear === undefined || song.releaseYear >= floor,
+        )
+      : songs;
+    if (!recent.length) {
+      return { suggestions: [], failureReason: 'SONG_TOO_OLD' };
+    }
+    const titles = [intent.subject, intent.subjectAr]
+      .map((subject) => songTitleKey(subject?.split(/\s+[-–—]\s+/)[0]))
+      .filter(Boolean);
+    // A search result is the song only when its title is the song's title.
+    // The first staging batch attached the top result whatever it was, and
+    // a short title ("Ya") was "contained" in many: wrong songs shipped.
+    const matches = (trackName: string) => {
+      const key = songTitleKey(trackName);
+      return (
+        Boolean(key) &&
+        titles.some(
+          (title) =>
+            key === title ||
+            (Math.min(key.length, title.length) >= 6 &&
+              (key.includes(title) || title.includes(key))),
+        )
+      );
+    };
+    const ordered = (
+      exact ? recent : recent.filter((song) => matches(song.trackName))
+    ).slice(0, SONG_PREVIEW_MAX_CHECKS);
+    if (!ordered.length) {
+      return { suggestions: [], failureReason: 'AUDIO_NOT_FOUND' };
+    }
+    let failure = 'SONG_PART_NOT_FOUND';
+    for (const song of ordered) {
+      const clipTitle = `${song.trackName} — ${song.artistName}`;
+      let clip: Buffer;
+      let startSeconds = 0;
+      try {
+        const preview = await this.trimmer!.toMp3(
+          await this.songPreviews!.fetchPreviewBytes(song.previewUrl),
+        );
+        const cut = await cutSongOpening(
+          { trimmer: this.trimmer!, audioCheck: this.audioCheck },
+          {
+            source: preview,
+            seconds,
+            clipTitle,
+            songTitle: song.trackName,
+            artist: song.artistName,
+            avoidSungTitles: intent.avoidSungTitles,
+            jobId: input.check?.jobId,
+            reservationScope: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}`,
+            sourceKey: song.previewUrl,
+          },
+        );
+        if (cut.status !== 'cut') {
+          failure = cut.failureReason;
+          continue;
+        }
+        clip = cut.clip;
+        startSeconds = cut.startSeconds;
+      } catch (error) {
+        this.logger.warn(
+          `song opening unusable (${clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+        continue;
+      }
+      const ingested = await this.audioIngestion!.ingestBytes(clip);
+      if (ingested.status !== 'resolved') continue;
+      const next = replaceMediaSlotAsset(
+        { mediaPlan: plan, mediaReviewRevision: revision },
+        {
+          requirement,
+          expectedMediaReviewRevision: revision,
+          asset: ingested.asset,
+          provenance: {
+            ...ingested.provenance,
+            acquisition: 'retrieve',
+            provider: ITUNES_SONG_PREVIEW_PROVIDER,
+            sourceUrl: song.trackViewUrl,
+            licenceNote: `${ITUNES_PREVIEW_LICENCE_NOTE} · ${clipTitle} · ${startSeconds ? `from ${startSeconds}s, ` : 'opening '}${seconds}s`,
+          },
+          rights: ingested.rights,
+        },
+      );
+      return {
+        suggestions: [],
+        failureReason: '',
+        attached: {
+          mediaPlan: next.mediaPlan,
+          mediaReviewRevision: next.mediaReviewRevision,
+          assetUrl: ingested.asset.url,
+        },
+      };
+    }
+    return { suggestions: [], failureReason: failure };
+  }
+
+  /**
+   * The song as YouTube lists it, official channels first. Metadata only:
+   * this host cannot fetch the sound, so the choice waits for the fetch tool.
+   */
+  private async youtubeSuggestions(
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+  ): Promise<CandidateMediaSuggestion[]> {
+    if (!this.youtube) return [];
+    // «الأماكن - محمد عبده»: the Arabic title and singer find the original.
+    const subject = intent.subjectAr || intent.subject;
+    const [, ...artist] = subject.split(/\s+[-–—]\s+/);
+    const artists = [
+      ...artist,
+      ...intent.subject.split(/\s+[-–—]\s+/).slice(1),
+      ...(intent.songTrack ? [intent.songTrack.artistName] : []),
+    ];
+    let videos: Awaited<ReturnType<YoutubeSongSearchProvider['search']>>;
+    try {
+      videos = await this.youtube.search(
+        subject.replace(/\s+[-–—]\s+/g, ' '),
+        YOUTUBE_SUGGESTION_LIMIT + 3,
+      );
+    } catch (error) {
+      this.logger.warn(
+        `youtube search failed (${subject}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return [];
+    }
+    return rankYoutubeVideos(videos, artists)
+      .slice(0, YOUTUBE_SUGGESTION_LIMIT)
+      .map((video) => ({
+        provider: YOUTUBE_AUDIO_PROVIDER,
+        title: [video.title, video.channel].filter(Boolean).join(' · '),
+        downloadUrl: youtubeWatchUrl(video.id),
+        pageUrl: youtubeWatchUrl(video.id),
         width: 0,
         height: 0,
-        licenceNote: `${intent.fandomWiki}.fandom.com`,
-        previewUrl: file.url,
+        licenceNote: YOUTUBE_LICENCE_NOTE,
         mediaType: 'audio' as const,
-        mimetype: file.mimetype,
-      })),
-      failureReason: files.length ? 'AUDIO_PICK_REQUIRED' : 'AUDIO_NOT_FOUND',
-    };
+        ...(video.seconds ? { durationSeconds: video.seconds } : {}),
+      }));
+  }
+
+  private async fandomSearch(
+    intent: CandidateMediaIntent,
+    fandomWiki: string,
+    title: string,
+  ): Promise<DiscoveredMedia[]> {
+    if (!this.fandom) return [];
+    try {
+      return await this.fandom.searchOnWiki(fandomWiki, intent.subject, {
+        limit: WEB_SUGGESTION_LIMIT,
+        title,
+      });
+    } catch {
+      return [];
+    }
   }
 
   /**
@@ -557,10 +1305,16 @@ export class CandidateMediaEnrichmentService {
   ): Promise<DiscoveredMedia[]> {
     if (!this.discovery.hasFallback()) return [];
     try {
+      const basePhrase = intent.pictureSubject
+        ? inGamePhrase(intent.subject, intent.pictureSubject.title)
+        : intent.subject;
+      const subject =
+        intent.pictureSubject?.realm === 'in-anime' &&
+        !/\banime\b/i.test(basePhrase)
+          ? `${basePhrase} anime`
+          : basePhrase;
       const result = await this.discovery.discover({
-        subject: intent.pictureSubject
-          ? inGamePhrase(intent.subject, intent.pictureSubject.title)
-          : intent.subject,
+        subject,
         kind: intent.kind,
         tier: 'fallback',
         limit: WEB_SUGGESTION_LIMIT,

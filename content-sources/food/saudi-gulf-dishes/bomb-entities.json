@@ -1,0 +1,209 @@
+{
+ "scope": "food/saudi-gulf-dishes",
+ "dataset": "bomb-entities",
+ "generated": "2026-12-10",
+ "note": "Entities a Saudi 18-35 would name on sight; NOT fact-checked data. nameAr/aliases are accepted spoken answers (Arabic and English forms). pictureAmbiguity flags entities whose picture looks like another dish. No pictures fetched; mascots/logo entities need the media step to crop text. Brands shown neutrally.",
+ "entities": [
+  {
+   "nameAr": "كبسة",
+   "aliases": [
+    "الكبسة",
+    "مجبوس",
+    "مكبوس",
+    "machboos",
+    "kabsa"
+   ],
+   "nameEn": "Kabsa",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه المندي والمضغوط في صورة عادية"
+  },
+  {
+   "nameAr": "مندي",
+   "aliases": [
+    "المندي",
+    "mandi"
+   ],
+   "nameEn": "Mandi",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه الكبسة إلا بصورة اللحم من الحفرة"
+  },
+  {
+   "nameAr": "مضغوط",
+   "aliases": [
+    "المضغوط",
+    "madghoot"
+   ],
+   "nameEn": "Madghout",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه الكبسة"
+  },
+  {
+   "nameAr": "جريش",
+   "aliases": [
+    "الجريش",
+    "jareesh"
+   ],
+   "nameEn": "Jareesh",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "هريس",
+   "aliases": [
+    "الهريس",
+    "harees"
+   ],
+   "nameEn": "Harees",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه الجريش"
+  },
+  {
+   "nameAr": "مرقوق",
+   "aliases": [
+    "المرقوق",
+    "margoog"
+   ],
+   "nameEn": "Margoog",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه المطازيز"
+  },
+  {
+   "nameAr": "مطازيز",
+   "aliases": [
+    "المطازيز",
+    "قبابيط",
+    "mataziz"
+   ],
+   "nameEn": "Mataziz",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه المرقوق"
+  },
+  {
+   "nameAr": "سليق",
+   "aliases": [
+    "السليق",
+    "saleeg",
+    "saliq"
+   ],
+   "nameEn": "Saleeg",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بلاليط",
+   "aliases": [
+    "البلاليط",
+    "balaleet"
+   ],
+   "nameEn": "Balaleet",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "لقيمات",
+   "aliases": [
+    "لقيمات القاضي",
+    "عوامة",
+    "luqaimat",
+    "lugaimat"
+   ],
+   "nameEn": "Luqaimat",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "معصوب",
+   "aliases": [
+    "المعصوب",
+    "مرسة",
+    "masoub"
+   ],
+   "nameEn": "Masoub",
+   "variant": "sweet",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "مطبق",
+   "aliases": [
+    "المطبق",
+    "murtabak",
+    "mutabbaq"
+   ],
+   "nameEn": "Mutabbaq",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "سمبوسة",
+   "aliases": [
+    "السمبوسة",
+    "sambousa",
+    "samosa"
+   ],
+   "nameEn": "Sambusa",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه السمبوسة الهندية"
+  },
+  {
+   "nameAr": "شوربة حب",
+   "aliases": [
+    "الحب",
+    "شوربة الحب"
+   ],
+   "nameEn": "Habb soup",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "ثريد",
+   "aliases": [
+    "الثريد",
+    "تشريب",
+    "tharid"
+   ],
+   "nameEn": "Thareed",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "عريكة",
+   "aliases": [
+    "العريكة",
+    "areeka"
+   ],
+   "nameEn": "Areeka",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "قرصان",
+   "aliases": [
+    "القرصان",
+    "garsan"
+   ],
+   "nameEn": "Qursan",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فول وتميس",
+   "aliases": [
+    "تميس",
+    "فول"
+   ],
+   "nameEn": "Ful and tamees",
+   "variant": "dish",
+   "pictureAmbiguity": "الفول المدمس المصري يشبهه"
+  },
+  {
+   "nameAr": "قهوة سعودية",
+   "aliases": [
+    "القهوة العربية",
+    "قهوة عربية"
+   ],
+   "nameEn": "Saudi coffee",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  }
+ ]
+}

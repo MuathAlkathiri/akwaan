@@ -1,6 +1,10 @@
+export const CLOSEST_VOICE_MIMIC_MODE = "voice-mimic" as const;
+export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+
 /** The authored slider of a مين أقرب item, as the server projects it. */
 export interface ClosestSlider {
-  mode: "numeric-range" | "between-anchors" | "colour-hue";
+  mode: "numeric-range" | "between-anchors" | "colour-hue" | "voice-mimic";
   min: number;
   max: number;
   step?: number;
@@ -9,6 +13,14 @@ export interface ClosestSlider {
   displayFormat?: "number" | "calendar-year";
   leftAnchor?: string;
   rightAnchor?: string;
+  /** `voice-mimic` only: whether the target clip is spoken dialogue or a sound effect. */
+  clipKind?: "speech" | "sound-effect";
+  /** `voice-mimic` only: maximum recording length per take in seconds (default 8, 3–10). */
+  maxRecordSeconds?: number;
+  /** `voice-mimic` only: optional phrase hint shown for speech clips. */
+  targetTranscript?: string;
+  /** `voice-mimic` only: measured length of the reference clip. */
+  clipSeconds?: number;
 }
 
 /**
@@ -29,6 +41,9 @@ export function formatClosestValue(
   value: number,
   slider?: ClosestSlider,
 ): string {
+  if (slider?.mode === CLOSEST_VOICE_MIMIC_MODE) {
+    return `${Math.round(value)}%`;
+  }
   if (
     slider?.mode === "numeric-range" &&
     slider.displayFormat === "calendar-year"

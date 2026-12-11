@@ -5,6 +5,63 @@ import {
 } from './content-identity.policy';
 import { RawContentItemInput } from './content-identity.types';
 
+describe('مين أقرب items whose number says nothing (staging batch 6b15b760)', () => {
+  const voice = (who: string, line: string): RawContentItemInput => ({
+    prompt: `قلّد صرخة ألتمت ${who} بأقرب نبرة وإيقاع`,
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: 100 },
+    mechanicPayload: {
+      closestSlider: {
+        mode: 'voice-mimic',
+        min: 0,
+        max: 100,
+        step: 1,
+        unit: '%',
+        clipKind: 'speech',
+        characterOrSource: who,
+        referenceTranscript: line,
+      },
+    },
+    metadata: { notes: `Voice mimic: ${who}` },
+  });
+  const colour = (part: string, hue: number): RawContentItemInput => ({
+    prompt: 'تذكّر لون القطعة في الصورة',
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: hue },
+    mechanicPayload: {
+      closestSlider: { mode: 'colour-hue', min: 0, max: 360, step: 1 },
+    },
+    metadata: { notes: `Colour target: ${part}` },
+  });
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    ).result;
+
+  it('tells two voice-mimic clips apart by who and what they imitate', () => {
+    expect(compare(voice('الهلك', 'Hulk smash!'), voice('غروت', 'I am Groot'))).not.toBe(
+      'DUPLICATE',
+    );
+    expect(
+      compare(voice('الهلك', 'Hulk smash!'), voice('الشيء', "It's clobberin' time!")),
+    ).not.toBe('DUPLICATE');
+  });
+
+  it('still catches the same clip asked twice', () => {
+    expect(compare(voice('غروت', 'I am Groot'), voice('غروت', 'I am Groot'))).toBe(
+      'DUPLICATE',
+    );
+  });
+
+  it('tells two colour items apart by the part, not the hue', () => {
+    expect(
+      compare(colour("Spider-Man's suit", 0), colour("Scarlet Witch's cape", 0)),
+    ).not.toBe('DUPLICATE');
+    expect(
+      compare(colour("Spider-Man's suit", 0), colour("Spider-Man's suit", 0)),
+    ).toBe('DUPLICATE');
+  });
+});
+
 describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
   it('treats unrelated factual and subjective prompts as inconclusive, not overlapping', () => {
     const factual: RawContentItemInput = {
@@ -661,6 +718,48 @@ describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
     );
     expect(compDish.result).toBe('DUPLICATE');
 
+    // 13b'. La Tahriqha (owner, Gate 1, 2026-12-10): the same dish is a new
+    // question only when three or more of its eight cards differ; a
+    // different dish is always a different question.
+    const plate = (dish: string, cards: string[]): RawContentItemInput => ({
+      prompt: 'وش مكوّنات هذا الطبق؟',
+      answerPayload: { mode: ChallengeAnswerMode.LA_TAHRIQHA },
+      mechanicPayload: {
+        dishName: { ar: dish },
+        ingredients: cards.map((label, index) => ({
+          label: { ar: label },
+          correct: index < 5,
+        })),
+      },
+      scopeKey: 'arab-cuisine',
+    });
+    const base = ['رز', 'عدس', 'معكرونة', 'حمص حب', 'صلصة طماطم', 'لحم مفروم', 'فول', 'برغل'];
+    const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+      compareContentIdentities(
+        extractContentIdentity(a),
+        extractContentIdentity(b),
+      );
+    const twoChanged = [...base.slice(0, 6), 'جبن', 'بيض'];
+    const threeChanged = [...base.slice(0, 5), 'جبن', 'بيض', 'زيتون'];
+    expect(compare(plate('كشري', base), plate('كشري', twoChanged))).toEqual(
+      expect.objectContaining({
+        result: 'DUPLICATE',
+        reasonCode: 'SAME_DISH_FEW_CARDS_CHANGED',
+      }),
+    );
+    expect(compare(plate('كشري', base), plate('الكشري', base)).result).toBe(
+      'DUPLICATE',
+    );
+    expect(compare(plate('كشري', base), plate('كشري', threeChanged))).toEqual(
+      expect.objectContaining({
+        result: 'DISTINCT',
+        reasonCode: 'DISTINCT_DISH_CARD_SET',
+      }),
+    );
+    expect(compare(plate('كشري', base), plate('مجدرة', base)).result).toBe(
+      'DISTINCT',
+    );
+
     // 13c. Odd piece different vehicle -> DISTINCT
     const oddA: RawContentItemInput = {
       prompt: 'القطعة الدخيلة',
@@ -1278,5 +1377,178 @@ describe('ContentIdentityPolicy: an FC card question is its card', () => {
     expect(
       compare(card('fc27:1', 'Olise'), halfClue('مين لاعب بايرن الفرنسي؟', 'Olise')).reasonCode,
     ).not.toBe('DISTINCT_FC_CARD');
+  });
+});
+
+describe('Odd Piece V2 shared neutral prompt deduplication', () => {
+  const sharedPrompt = 'في هالصورة قطعة دخيلة من سيارة ثانية، حدّدها.';
+  const oddPiece = (
+    targetVehicleIdentity: string,
+    intruderVehicleIdentity: string,
+    intruderPartIdentity: string,
+    prompt = sharedPrompt,
+  ): RawContentItemInput => ({
+    prompt,
+    scopeKey: 'cars',
+    answerPayload: { mode: ChallengeAnswerMode.ODD_PIECE },
+    mechanicPayload: {
+      variant: 'odd-piece',
+      version: 2,
+      targetVehicleIdentity,
+      intruderVehicleIdentity,
+      intruderPartIdentity,
+    },
+  });
+
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    );
+
+  it('marks two items with the same fixed prompt and different host vehicles as DISTINCT', () => {
+    const res = compare(
+      oddPiece('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+      oddPiece('porsche-911-992', 'tesla-model-3', 'center-screen'),
+    );
+    expect(res.result).toBe('DISTINCT');
+    expect(res.reasonCode).toBe('DISTINCT_SEMANTIC_TARGET');
+  });
+
+  it('marks two items with the same fixed prompt and same host vehicle but different intruder/part as DISTINCT', () => {
+    const diffPart = compare(
+      oddPiece('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+      oddPiece('ford-mustang-s550', 'porsche-911-992', 'steering-wheel'),
+    );
+    expect(diffPart.result).toBe('DISTINCT');
+    expect(diffPart.reasonCode).toBe('DISTINCT_PUZZLE_PAYLOAD');
+  });
+
+  it('marks two items with identical host + intruder + part as DUPLICATE even if fixed prompts differ', () => {
+    const dup = compare(
+      oddPiece(
+        'ford-mustang-s550',
+        'tesla-model-3',
+        'center-screen',
+        'في هالصورة قطعة دخيلة من سيارة ثانية، حدّدها.',
+      ),
+      oddPiece(
+        'ford-mustang-s550',
+        'tesla-model-3',
+        'center-screen',
+        'فيه قطعة في الصورة ما تنتمي لهالسيارة، حدّدها.',
+      ),
+    );
+    expect(dup.result).toBe('DUPLICATE');
+  });
+});
+
+/**
+ * Owner, animals/wild, 2026-12-11: a close-up and a full photo of the same
+ * animal are two bomb questions. Only items whose family declared a
+ * presentation in the catalog carry one (the engine writes it), and only
+ * those of one Scope with different presentations are held distinct.
+ */
+describe('declared subject presentations (animals/wild)', () => {
+  const picture = (
+    url: string,
+    acceptedAnswers: string[],
+    over: Partial<RawContentItemInput> & { presentation?: string } = {},
+  ): RawContentItemInput => {
+    const { presentation, ...rest } = over;
+    return {
+      scopeKey: 'wild',
+      worldKey: 'animals',
+      prompt: 'وش هذا الحيوان؟',
+      answerPayload: { mode: ChallengeAnswerMode.MATCH, acceptedAnswers },
+      media: { type: 'image', assets: [{ url, subject: url }] },
+      ...(presentation
+        ? { mechanicPayload: { subjectPresentation: presentation } }
+        : {}),
+      ...rest,
+    };
+  };
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    );
+
+  it('reads the presentation into the payload identity, and only when there is one', () => {
+    expect(
+      extractContentIdentity(
+        picture('a.jpg', ['الأسد'], { presentation: 'close-up' }),
+      ).mechanicPayload.subjectPresentation,
+    ).toBe('close-up');
+    expect(
+      extractContentIdentity(picture('a.jpg', ['الأسد'])).mechanicPayload,
+    ).not.toHaveProperty('subjectPresentation');
+  });
+
+  it('holds a close-up and a full photo of the same animal to be two questions', () => {
+    const result = compare(
+      picture('lion-eye.jpg', ['الأسد', 'Lion'], { presentation: 'close-up' }),
+      picture('lion-whole.jpg', ['الأسد', 'أسد', 'Lion'], {
+        presentation: 'full-photo',
+      }),
+    );
+    expect(result.result).toBe('DISTINCT');
+    expect(result.reasonCode).toBe('DISTINCT_SUBJECT_PRESENTATION');
+  });
+
+  it('still calls two pictures of one animal in the same presentation a repeat', () => {
+    const result = compare(
+      picture('lion-eye.jpg', ['الأسد'], { presentation: 'close-up' }),
+      picture('lion-mane.jpg', ['الأسد'], { presentation: 'close-up' }),
+    );
+    expect(result.result).toBe('DUPLICATE');
+  });
+
+  it('does not let one declared presentation free an item with none', () => {
+    const result = compare(
+      picture('lion-eye.jpg', ['الأسد'], { presentation: 'close-up' }),
+      picture('lion-whole.jpg', ['الأسد']),
+    );
+    expect(result.reasonCode).not.toBe('DISTINCT_SUBJECT_PRESENTATION');
+    expect(result.result).toBe('DUPLICATE');
+  });
+
+  it('decides nothing across Scopes, or without a Scope', () => {
+    const across = compare(
+      picture('lion-eye.jpg', ['الأسد'], { presentation: 'close-up' }),
+      picture('lion-whole.jpg', ['الأسد'], {
+        presentation: 'full-photo',
+        scopeKey: 'jungle',
+      }),
+    );
+    expect(across.reasonCode).not.toBe('DISTINCT_SUBJECT_PRESENTATION');
+    const unscoped = compare(
+      picture('lion-eye.jpg', ['الأسد'], {
+        presentation: 'close-up',
+        scopeKey: undefined,
+      }),
+      picture('lion-whole.jpg', ['الأسد'], {
+        presentation: 'full-photo',
+        scopeKey: undefined,
+      }),
+    );
+    expect(unscoped.result).toBe('DUPLICATE');
+  });
+
+  it('leaves two undeclared pictures with one answer exactly as before', () => {
+    // Every other World: the same answer under the same question is a repeat.
+    const result = compare(
+      picture('wenger-1.jpg', ['فينغر'], {
+        scopeKey: 'premier-league',
+        worldKey: 'football',
+        prompt: 'من هذا المدرب؟',
+      }),
+      picture('wenger-2.jpg', ['فينغر'], {
+        scopeKey: 'premier-league',
+        worldKey: 'football',
+        prompt: 'من هذا المدرب؟',
+      }),
+    );
+    expect(result.result).toBe('DUPLICATE');
   });
 });

@@ -2,15 +2,17 @@
 
 - `scopeId`: `anime.attack-on-titan`
 - `worldId`: `anime`
-- Boundary: anime continuity through a declared season or episode endpoint.
-- Included: characters, military branches, locations, Titans, abilities,
-  organizations, objects, events, and revealed world rules.
-- Excluded: manga-only material and any identity or motive beyond the endpoint.
+- Boundary: complete canonical TV anime continuity (Seasons 1–4 through *The Final Chapters* Specials 1 & 2, per D-110).
+- Included: characters, military branches, Marley Warrior Unit and political factions,
+  Walls and districts, the Nine Titans and named Pure Titans, ODM gear and weapons,
+  emblems, iconic locations, operations, and canonical story events through the TV anime finale.
+- Excluded: non-canon spin-offs and parodies (*Attack on Titan: Junior High*, chibi/gag specials),
+  2015 live-action films, video games, fan theories, and unverified wiki trivia.
 - `excludedChallengeTypeIds`: []
-- Pattern exclusions: classifications that reveal hidden identities prematurely.
-- Safety: spoiler sensitivity is exceptionally high; media follows the same endpoint.
+- Pattern exclusions: unstable allegiance, military rank, or transferred Nine Titan ownership without an explicit era anchor.
+- Safety: enforce strict D-110 anime visual standards (no cosplay, fanart, manga panels, action figures, live-action stills, or text-bearing posters/covers).
 
-## Approved Canonical Families (26 Families — V1)
+## Approved Canonical Families (30 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -24,7 +26,7 @@
 | 8 | `character-to-work` | الشخصية لأي عمل | Text Layout | `multiple_choice, match` |
 | 9 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | Text Layout | `multiple_choice, match` |
-| 11 | `first-appearance-order` | أيهما ظهر قبل | Text Layout | `multiple_choice` |
+| 11 | `first-appearance-order` | أيهم ظهر أولًا | Text Layout | `multiple_choice` |
 | 12 | `character-frame` | مين هذي الشخصية؟ | Image | `match` |
 | 13 | `scene-recall` | وش هذا المشهد؟ | Image | `match` |
 | 14 | `card-quote` | بطاقة الجملة | Composed picture | `match` |
@@ -40,3 +42,7 @@
 | 24 | `corps-member` | الانتماء للفيلق | Text Layout | `multiple_choice, match` |
 | 25 | `wall-order` | ترتيب الأسوار | Text only | `closest` |
 | 26 | `titan-size` | حجم العملاق | Text only | `closest` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
+| 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
+| 30 | `aot-visual-icon` | عمالقة ورموز القصة | Image | `match` |

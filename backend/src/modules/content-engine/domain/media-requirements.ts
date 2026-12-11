@@ -1,5 +1,6 @@
 import { createHash } from 'crypto';
 import {
+  ClosestSliderMode,
   FamilyEvidenceType,
   FamilyImageAcquisition,
 } from './canonical-family.types';
@@ -7,6 +8,7 @@ import {
   BOMB_SLUG,
   EKSHIFNI_SLUG,
   FIRST_NOTE_SLUG,
+  LA_TAHRIQHA_SLUG,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
   ODD_PIECE_SLUG,
@@ -44,12 +46,17 @@ export type MediaPurpose = 'gameplay' | 'decorative';
 export type MediaSlotMediaType = 'image' | 'audio';
 export type MediaAcquisition = 'retrieve' | 'generate' | 'edit' | 'upload';
 
-/** The audio-intent schema currently belongs to Marhala; other mechanics stay gated. */
+/** Audio-intent authoring is enabled for Marhala (D-130) and Closest voice-mimic (D-129). */
 export function canAuthorFamilyEvidence(
   evidenceType: FamilyEvidenceType | undefined,
   mechanicKey?: string,
+  closestSliderMode?: ClosestSliderMode,
 ): boolean {
-  return evidenceType !== 'audio' || mechanicKey === MARHALA_SLUG;
+  return (
+    evidenceType !== 'audio' ||
+    mechanicKey === MARHALA_SLUG ||
+    (mechanicKey === 'closest' && closestSliderMode === 'voice-mimic')
+  );
 }
 
 export interface MediaSlotRequirement {
@@ -88,6 +95,9 @@ export interface MediaRequirementEntry {
   exceptScopeKeys?: readonly string[];
   slots: readonly MediaSlotRequirement[];
 }
+
+/** من أول نغمة's one media slot: the song clip. */
+export const FIRST_NOTE_AUDIO_SLOT = 'song-audio';
 
 /** القنبلة's one media slot. */
 export const BOMB_IMAGE_SLOT = 'item-image';
@@ -147,16 +157,18 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
     ],
   },
   {
-    // من أول نغمة: exactly one playable audio asset.
+    // من أول نغمة: exactly one playable audio asset. The engine fetches the
+    // song's store preview and keeps its opening (the auction ceiling); a
+    // reviewer can still upload one instead.
     mechanicKey: FIRST_NOTE_SLUG,
     slots: [
       {
-        slotKey: 'song-audio',
+        slotKey: FIRST_NOTE_AUDIO_SLOT,
         purpose: 'gameplay',
         required: true,
         mediaType: 'audio',
         targetPath: 'media',
-        acquisition: ['upload'],
+        acquisition: ['retrieve', 'upload'],
         aspectPolicy: 'native',
       },
     ],
@@ -188,6 +200,25 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
         aspectPolicy: 'native',
         derivedFromSlot: 'original-image',
         uploadUnsupportedReason: 'ODD_PIECE_V2_IMAGE_FIELDS_NOT_SUPPORTED',
+      },
+    ],
+  },
+  {
+    // لا تحرقها: the dish picture is optional (§16.10) and shown only at the
+    // reveal. A photo during play shows the ingredients, so it never goes in
+    // `media`; it goes in `revealMedia`. Decorative and not required: a dish
+    // with no picture is a whole dish. Found by the same discovery as every
+    // other picture, from the record's latin dish name.
+    mechanicKey: LA_TAHRIQHA_SLUG,
+    slots: [
+      {
+        slotKey: 'dish-image',
+        purpose: 'decorative',
+        required: false,
+        mediaType: 'image',
+        targetPath: 'revealMedia',
+        acquisition: ['retrieve', 'upload'],
+        aspectPolicy: 'native',
       },
     ],
   },

@@ -150,10 +150,10 @@ export function MarhalaScreen({
           )}
         >
           <MarhalaBoard
-            // The board is wide, so on a short shared screen its *width* has to
-            // be governed by the height left over — otherwise a 1280×720 TV
-            // pushes the start row below the fold and the room scrolls.
-            className="max-w-[min(100%,calc((100dvh-22rem)*1.71))]"
+            // The board takes the width it is given. Fitting the whole stage
+            // to a short screen is FitStage's job, which zooms board and panel
+            // together; capping the board by the viewport here as well only
+            // left it small in a large empty card.
             teams={teams}
             positions={replay.positions}
             activeTeamId={view.activeTeamId}
@@ -183,7 +183,9 @@ export function MarhalaScreen({
 
         <aside
           className={cn(
-            "flex w-full flex-none flex-col gap-4 rounded-[28px] bg-brand-lavender p-[22px] lg:w-[400px]",
+            // Wide enough that a long question wraps into a few lines rather than
+            // a tall column the board has to stretch beside.
+            "flex w-full flex-none flex-col gap-4 rounded-[28px] bg-brand-lavender p-[22px] lg:w-[clamp(400px,40%,640px)]",
             STICKER,
           )}
         >
@@ -401,7 +403,7 @@ function StandingsStrip({
             data-testid={`marhala-standing-${team.id}`}
             data-standing-active={active ? "true" : "false"}
             className={cn(
-              "flex items-center justify-between gap-2.5 rounded-[14px] border-2 bg-white px-3.5 py-3",
+              "flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 rounded-[14px] border-2 bg-white px-3.5 py-3",
               NAVY_BORDER,
             )}
           >
@@ -893,7 +895,7 @@ function QuestionPanel({
         <MarhalaQuestionAudio url={media.url} />
       )}
 
-      <p className="font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
+      <p className="font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))] lg:text-h2">
         <BidiText>{marhalaPromptText(view)}</BidiText>
       </p>
       {/* The four choices, large, so the room can play along. Only labels: which

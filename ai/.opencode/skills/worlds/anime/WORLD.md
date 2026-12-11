@@ -65,4 +65,5 @@ or Content Patterns.
 - **Content Dimensions to Rotate Through**:
   - Main Protagonists, Antagonists & Organizations, Signature Abilities & Spells, Relics & Weapons, Legendary Battles, Factions & Squads.
 - **World-Specific Anti-Patterns**:
-  - *Spoiler Leaks*: Avoid late-manga unadapted plot twists.
+  - *Spoiler Leaks*: Follow D-110 — adapted anime events are allowed; strictly exclude unadapted manga.
+  - *Language & Naming (D-001, D-124)*: Write all player-facing Arabic prompts in natural friendly Saudi dialect (e.g., «مين اللي…؟», «وش اسم…؟», «أي واحد من هذولي…؟»), never dry textbook MSA or literal translation. Keep anime terms/names in the exact form Arab anime fans use (e.g., `ميزوكاجي`, `رايكاجي`, `تسونادي`, `كيسامي`, `شيبودن` — never truncated spellings like `ميزوكاج` or `تسوناد`). Keep `read-your-opponent` strictly at **4 plausible options** (D-043) with genuine uncertainty (40–80%), never obvious trivial facts.

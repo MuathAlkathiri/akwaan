@@ -55,6 +55,10 @@ import {
   SetParticipantReadiness,
 } from './application/live-participant.use-cases';
 import { ParticipantCredentialService } from './application/participant-credential.service';
+import {
+  FollowNextSession,
+  TakeOverPreviousPlayers,
+} from './application/next-session.use-cases';
 import { LiveGameModeRegistry } from './domain/live-game-mode.registry';
 import { LIVE_GAME_SESSION_REPOSITORY } from './domain/live-game-session.repository';
 import {
@@ -104,6 +108,7 @@ import {
   StartGameplayRuntime,
 } from './application/gameplay-runtime.lifecycle';
 import { SubmitGameplayCommand } from './application/submit-gameplay-command.use-case';
+import { ProbeBombAnswer } from './application/probe-bomb-answer.use-case';
 import { GameplayRuntimeSocketFacade } from './application/gameplay-runtime.socket-facade';
 import { GameplayRuntimeController } from './presentation/gameplay-runtime.controller';
 import { GameplayInteractionUseCases } from './application/gameplay-interaction.use-cases';
@@ -129,6 +134,7 @@ import { StartMarhalaGameplay } from './application/start-marhala-gameplay.use-c
 import { MarhalaQuestionSourceRegistry } from './application/marhala-question-source.registry';
 import { MarhalaTurnSupplier } from './application/marhala-turn.supplier';
 import { StartMovingXoGameplay } from './application/start-moving-xo-gameplay.use-case';
+import { StartQassaAtharGameplay } from './application/start-qassa-athar-gameplay.use-case';
 import { MovingXoQuestionSourceRegistry } from './application/moving-xo-question-source.registry';
 import { MovingXoTurnSupplier } from './application/moving-xo-turn.supplier';
 import { StartComboGameplay } from './application/start-combo-gameplay.use-case';
@@ -152,6 +158,9 @@ import { StartLaqathaGameplay } from './application/start-laqatha-gameplay.use-c
 import { StartFirstNoteGameplay } from './application/start-first-note-gameplay.use-case';
 import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use-case';
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
+import { VoiceMimicClipStore } from './application/voice-mimic-clip.store';
+import { VoiceMimicJudgeService } from './application/voice-mimic-judge.service';
+import { ClosestVoiceMimicController } from './presentation/closest-voice-mimic.controller';
 
 const applicationProviders = [
   StartFirstNoteGameplay,
@@ -180,6 +189,8 @@ const applicationProviders = [
   ResolveJoinCode,
   JoinLiveSession,
   ReconnectLiveParticipant,
+  TakeOverPreviousPlayers,
+  FollowNextSession,
   ChooseOwnTeam,
   SetParticipantReadiness,
   AssignParticipantTeam,
@@ -201,6 +212,7 @@ const applicationProviders = [
   CompleteGameplayRound,
   CancelGameplayRound,
   SubmitGameplayCommand,
+  ProbeBombAnswer,
   CompleteGameplayRuntime,
   CancelGameplayRuntime,
   GameplayRuntimeSocketFacade,
@@ -222,6 +234,8 @@ const applicationProviders = [
   StartLaqathaGameplay,
   StartEkshifniGameplay,
   StartLaTahriqhaGameplay,
+  VoiceMimicClipStore,
+  VoiceMimicJudgeService,
 ];
 
 @Module({
@@ -260,12 +274,14 @@ const applicationProviders = [
     GameplayRuntimeController,
     GameplayInteractionController,
     GameplayParticipantInteractionController,
+    ClosestVoiceMimicController,
   ],
   providers: [
     StartMarhalaGameplay,
     MarhalaQuestionSourceRegistry,
     MarhalaTurnSupplier,
     StartMovingXoGameplay,
+    StartQassaAtharGameplay,
     MovingXoQuestionSourceRegistry,
     MovingXoTurnSupplier,
     LiveGameModeRegistry,
@@ -338,6 +354,7 @@ const applicationProviders = [
     StartMarhalaGameplay,
     MovingXoQuestionSourceRegistry,
     StartMovingXoGameplay,
+    StartQassaAtharGameplay,
     CancelGameplayRuntime,
     GameplayObserverRegistry,
     GetLiveGameSession,

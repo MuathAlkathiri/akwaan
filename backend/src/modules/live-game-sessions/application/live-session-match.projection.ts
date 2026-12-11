@@ -53,6 +53,12 @@ export interface LiveSessionUnifiedBoardPosition {
   launchability: string;
   status: string;
   unavailableReason?: LiveSessionUnifiedUnavailableReason;
+  /**
+   * «خلّصتوها ✓»: still open, but the Match owner's account has already been
+   * shown every question this position could draw. Not selectable, and the
+   * Match can end without it. Never repeated to make it playable (§5.5).
+   */
+  contentSpent?: true;
   runtimeId?: string;
   completedAt?: string;
   scoreSummary?: LiveSessionMatchTeamScore[];

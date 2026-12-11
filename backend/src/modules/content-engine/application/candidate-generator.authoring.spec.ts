@@ -18,13 +18,22 @@ import {
   formatExistingContent,
   MOVING_XO_CANDIDATE_SCHEMA,
   MOVING_XO_TASK_GUIDANCE,
+  ODD_PIECE_CANDIDATE_SCHEMA,
+  ODD_PIECE_TASK_GUIDANCE,
   CLOSEST_TASK_GUIDANCE,
   CandidateGeneratorService,
   OUTPUT_TOKENS_PER_CANDIDATE,
   estimateGenerationPromptTokens,
+  filterKnowledgeToAssignedFamilies,
+  parseCandidateJsonObject,
   IMAGE_INTENT_SCHEMA_FIELDS,
   imageIntentFrom,
 } from './candidate-generator.service';
+import { ProviderOutputTokensExhaustedError } from '../domain/content-engine.constants';
+import {
+  ODD_PIECE_PROMPT_POOL,
+  selectOddPiecePrompt,
+} from '../domain/odd-piece-prompt';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { promptVersionFor } from '../domain/generation-specification';
 
@@ -224,7 +233,7 @@ describe('settling the grid of a derived مين أقرب answer', () => {
     });
 
     it('tells the model when to use it and to stay off the centre', () => {
-      expect(CLOSEST_TASK_GUIDANCE).toMatch(/THREE AUTHORABLE SLIDERS/);
+      expect(CLOSEST_TASK_GUIDANCE).toMatch(/FIVE AUTHORABLE SLIDERS/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/SLIDER: between-anchors/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/middle fifth/);
     });
@@ -280,6 +289,112 @@ describe('settling the grid of a derived مين أقرب answer', () => {
         factualClaims: ['الأول', 'الثاني', 'الثالث'],
       }),
     ).toThrow(/strictly between/);
+  });
+
+  it('authors colour-hue items with target part and mediaIntent', () => {
+    const item = parsed({
+      prompt: 'ما درجة لون سترة ناروتو أوزوماكي؟',
+      sliderMode: 'colour-hue',
+      min: 0,
+      max: 360,
+      step: 1,
+      correctValue: 28,
+      unit: '°',
+      colourTargetPart: 'orange jumpsuit jacket',
+      imageSubject: 'Naruto Uzumaki',
+      imageSubjectAr: 'ناروتو أوزوماكي',
+      imageKind: 'person',
+      imageMustNotShow: [],
+      imageAltText: 'ناروتو أوزوماكي يرتدي سترته البرتقالية',
+      factualClaims: ['سترة ناروتو أوزوماكي برتقالية اللون'],
+    });
+    expect(item.draft.mechanicPayload.closestSlider).toEqual({
+      mode: 'colour-hue',
+      min: 0,
+      max: 360,
+      step: 1,
+      revealSeconds: 3,
+    });
+    expect(item.draft.answerPayload.correctValue).toBe(28);
+    expect(item.authoring.colourTargetPart).toBe('orange jumpsuit jacket');
+    expect(item.authoring.mediaIntent).toMatchObject({
+      slotKey: 'item-image',
+      subject: 'Naruto Uzumaki',
+      kind: 'person',
+    });
+    expect(() =>
+      parsed({
+        sliderMode: 'colour-hue',
+        min: 0,
+        max: 360,
+        step: 1,
+        correctValue: 28,
+        colourTargetPart: '',
+        imageSubject: 'Naruto Uzumaki',
+        imageKind: 'person',
+      }),
+    ).toThrow(/colourTargetPart/);
+    expect(() =>
+      parsed({
+        sliderMode: 'colour-hue',
+        min: 0,
+        max: 360,
+        step: 1,
+        correctValue: 28,
+        colourTargetPart: 'orange jumpsuit jacket',
+      }),
+    ).toThrow(/imageSubject/);
+  });
+
+  it('authors voice-mimic items with clip metadata and audioIntent', () => {
+    const item = parsed({
+      prompt: 'قلّد صرخة ناروتو الشهيرة: راسينغان!',
+      sliderMode: 'voice-mimic',
+      min: 0,
+      max: 100,
+      step: 1,
+      correctValue: 100,
+      unit: '%',
+      voiceClipKind: 'speech',
+      voiceCharacterOrSource: 'ناروتو أوزوماكي',
+      voiceReferenceTranscript: 'راسينغان!',
+      voiceMaxRecordSeconds: 6,
+      audioSubject: 'Naruto Uzumaki',
+      audioSubjectAr: 'ناروتو أوزوماكي',
+      audioCue: 'Naruto shouting Rasengan in Japanese',
+      audioSourceContext: 'Naruto Shippuden iconic jutsu battle cry',
+      factualClaims: ['راسينغان هي التقنية الأشهر التي ينادي بها ناروتو أوزوماكي'],
+    });
+    expect(item.draft.mechanicPayload.closestSlider).toEqual({
+      mode: 'voice-mimic',
+      min: 0,
+      max: 100,
+      step: 1,
+      unit: '%',
+      clipKind: 'speech',
+      maxRecordSeconds: 6,
+      characterOrSource: 'ناروتو أوزوماكي',
+      referenceTranscript: 'راسينغان!',
+    });
+    expect(item.draft.answerPayload.correctValue).toBe(100);
+    expect(item.authoring.audioIntent).toEqual({
+      slotKey: 'item-audio',
+      subject: 'Naruto Uzumaki',
+      subjectAr: 'ناروتو أوزوماكي',
+      cue: 'Naruto shouting Rasengan in Japanese',
+      sourceContext: 'Naruto Shippuden iconic jutsu battle cry',
+    });
+    expect(() =>
+      parsed({
+        sliderMode: 'voice-mimic',
+        voiceClipKind: 'speech',
+        voiceCharacterOrSource: 'ناروتو أوزوماكي',
+        voiceMaxRecordSeconds: 6,
+        audioSubject: 'Naruto Uzumaki',
+        audioCue: '',
+        audioSourceContext: 'Naruto Shippuden',
+      }),
+    ).toThrow(/audioCue/);
   });
 
   it('leaves what it cannot settle for the screen to judge', () => {
@@ -870,6 +985,10 @@ describe('buildPrompt', () => {
       // composed, and the model is never called. The version exists only so
       // the request hash changes when the composition does.
       top_5: 'top5-v1',
+      odd_piece: 'odd-piece-v8',
+      // لا تحرقها, the same way: composed from verified dish records, never
+      // asked of the model (2026-12-10).
+      la_tahriqha: 'la-tahriqha-v1',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -1127,6 +1246,78 @@ describe('RYO authoring rationale', () => {
     expect(parsed.authoring.distractorRationale).toEqual([
       { optionId: 'zzz', why: '' },
     ]);
+  });
+
+  it('strips a redundant correctOptionId entry when all wrong options already carry rationales', () => {
+    // Staging job 6b155635: Claude Haiku included `"a": "الإجابة الصحيحة"` alongside
+    // all 3 real distractor rationales ("b", "c", "d").
+    const [parsed] = parseMc([
+      ryoItem({
+        options: [
+          { id: 'a', label: 'سينغوكو' },
+          { id: 'b', label: 'غارب' },
+          { id: 'c', label: 'أكاينو' },
+          { id: 'd', label: 'كيزارو' },
+        ],
+        correctOptionId: 'a',
+        distractorRationale: [
+          { optionId: 'a', why: 'الإجابة الصحيحة هنا.' },
+          { optionId: 'b', why: 'مشتت قريب.' },
+          { optionId: 'c', why: 'شخصية من نفس الحقبة.' },
+          { optionId: 'd', why: 'خلط شائع.' },
+        ],
+      }),
+    ]);
+    expect(parsed.authoring.distractorRationale).toEqual([
+      { optionId: 'b', why: 'مشتت قريب.' },
+      { optionId: 'c', why: 'شخصية من نفس الحقبة.' },
+      { optionId: 'd', why: 'خلط شائع.' },
+    ]);
+  });
+
+  it('keeps a correctOptionId entry when wrong options are missing so the screener still blocks it', () => {
+    const [parsed] = parseMc([
+      ryoItem({
+        correctOptionId: 'a',
+        distractorRationale: [{ optionId: 'a', why: 'it is correct' }],
+      }),
+    ]);
+    expect(parsed.authoring.distractorRationale).toEqual([
+      { optionId: 'a', why: 'it is correct' },
+    ]);
+  });
+});
+
+describe('filterKnowledgeToAssignedFamilies', () => {
+  it('prunes unassigned and paused families from the akwaan-families block while preserving prose and assigned families', () => {
+    const knowledge = [
+      '# Scope Knowledge',
+      'Important prose rules stay intact.',
+      '```akwaan-families',
+      JSON.stringify(
+        {
+          version: 1,
+          scope: 'anime.one-piece',
+          families: [
+            { familyKey: 'bounty-estimate', name: 'المكافأة' },
+            { familyKey: 'character-age', name: 'عمر الشخصية', status: 'paused' },
+            { familyKey: 'epithet-to-character', name: 'اللقب' },
+          ],
+        },
+        null,
+        2,
+      ),
+      '```',
+    ].join('\n');
+
+    const trimmed = filterKnowledgeToAssignedFamilies(
+      knowledge,
+      new Set(['bounty-estimate']),
+    );
+    expect(trimmed).toContain('Important prose rules stay intact.');
+    expect(trimmed).toContain('"familyKey": "bounty-estimate"');
+    expect(trimmed).not.toContain('"familyKey": "character-age"');
+    expect(trimmed).not.toContain('"familyKey": "epithet-to-character"');
   });
 });
 
@@ -1683,5 +1874,265 @@ describe('the image a non-Bomb candidate is about', () => {
       slotKey: 'item-image',
       kind: 'club-or-brand-mark',
     });
+  });
+});
+
+describe('parseCandidateJsonObject and truncation diagnostics', () => {
+  it('parses fenced JSON and JSON with trailing prose, while rejecting truncated JSON', () => {
+    expect(parseCandidateJsonObject('{"candidates":[1]}')).toEqual({
+      candidates: [1],
+    });
+    expect(
+      parseCandidateJsonObject('```json\n{"candidates":[{"a":"x}y"}]}\n```'),
+    ).toEqual({ candidates: [{ a: 'x}y' }] });
+    expect(
+      parseCandidateJsonObject(
+        'Here is the batch:\n{"candidates":[{"a":"ok"}]}\nDone!',
+      ),
+    ).toEqual({ candidates: [{ a: 'ok' }] });
+    expect(() =>
+      parseCandidateJsonObject('{"candidates":[{"prompt":"cut off'),
+    ).toThrow();
+  });
+
+  it('throws ProviderOutputTokensExhaustedError when partial JSON ended on finishReason=length', () => {
+    const svc = new CandidateGeneratorService(
+      {} as never,
+      {} as never,
+      {} as never,
+      { get: () => undefined } as never,
+    );
+    expect(() =>
+      (
+        svc as unknown as {
+          parse: (
+            raw: string,
+            count: number,
+            mode: string,
+            options: Record<string, unknown>,
+          ) => unknown;
+        }
+      ).parse('{"candidates":[{"slotIndex":0,"prompt":"cut off', 10, 'match', {
+        providerDiagnostics: { finishReason: 'length', reasoningTokens: 4000 },
+        providerUsage: { promptTokens: 12000, completionTokens: 8192 },
+      }),
+    ).toThrow(ProviderOutputTokensExhaustedError);
+  });
+
+  it('includes parseError, length, finishReason, and tail on CANDIDATE_JSON_INVALID', () => {
+    const svc = new CandidateGeneratorService(
+      {} as never,
+      {} as never,
+      {} as never,
+      { get: () => undefined } as never,
+    );
+    expect(() =>
+      (
+        svc as unknown as {
+          parse: (
+            raw: string,
+            count: number,
+            mode: string,
+            options: Record<string, unknown>,
+          ) => unknown;
+        }
+      ).parse('{"candidates":[{"prompt":"broken tail marker', 1, 'match', {
+        providerDiagnostics: { finishReason: 'stop' },
+        providerUsage: { completionTokens: 320 },
+      }),
+    ).toThrow(/len=44 \| finish=stop \| completion=320 \| tail=.*broken tail marker/);
+  });
+});
+
+describe('odd-piece fixed wording and car-only claims', () => {
+  const parseOddPiece = (candidates: Record<string, unknown>[]) => {
+    const svc = service() as unknown as {
+      parse: (
+        raw: string,
+        count: number,
+        mode: 'odd_piece',
+      ) => Array<{
+        factualClaims: string[];
+        draft: Record<string, unknown>;
+        authoring?: Record<string, unknown>;
+      }>;
+    };
+    return svc.parse(JSON.stringify({ candidates }), candidates.length, 'odd_piece');
+  };
+
+  const baseOddPieceCandidate = (over: Record<string, unknown> = {}) => ({
+    concept: 'Ford Mustang S550 interior with Tesla Model 3 touchscreen',
+    difficulty: 'medium',
+    targetVehicleIdentity: 'ford-mustang-s550-2015',
+    targetVehicleLabel: 'Ford Mustang S550 (2015)',
+    intruderVehicleIdentity: 'tesla-model-3-2017',
+    intruderVehicleLabel: 'Tesla Model 3 (2017)',
+    intruderPartIdentity: 'center-touchscreen',
+    intruderPartLabel: 'Center touchscreen',
+    viewType: 'interior-cockpit',
+    targetSearchQuery: 'Ford Mustang S550 interior dashboard',
+    intruderSearchQuery: 'Tesla Model 3 center touchscreen',
+    segmentationPrompt: 'center console screen',
+    editInstruction: 'Replace center screen with Tesla Model 3 touchscreen',
+    factualClaims: [
+      'The Ford Mustang S550 was introduced for the 2015 model year.',
+      'The vertical center touchscreen belongs to the Tesla Model 3 (2017 model year), not to the Mustang.',
+    ],
+    ...over,
+  });
+
+  it('schema no longer requires or declares prompt for odd-piece and keeps strict required/properties parity', () => {
+    const itemSchema = (
+      (ODD_PIECE_CANDIDATE_SCHEMA.properties as Record<string, unknown>)
+        .candidates as {
+        items: {
+          required: string[];
+          properties: Record<string, { description?: string }>;
+        };
+      }
+    ).items;
+
+    expect(itemSchema.required).not.toContain('prompt');
+    expect(itemSchema.properties).not.toHaveProperty('prompt');
+    expect([...itemSchema.required].sort()).toEqual(
+      Object.keys(itemSchema.properties).sort(),
+    );
+    expect(itemSchema.properties.factualClaims.description).toMatch(
+      /empty array/i,
+    );
+    expect(ODD_PIECE_TASK_GUIDANCE).not.toContain(
+      'The Arabic prompt must NEVER name',
+    );
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/factualClaims: return an empty array/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Prefer exterior views/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Exterior only: never use viewType interior-cockpit/);
+  });
+
+  it('always sets draft.prompt.ar from the fixed pool and ignores any model-provided prompt', () => {
+    const leakyPrompt = 'وسط المقصورة فيه مفتاح تحكم مختلف عن بقية الكونسول، أشر عليه.';
+    const [parsed] = parseOddPiece([
+      baseOddPieceCandidate({ prompt: leakyPrompt }),
+    ]);
+    const promptAr = (parsed.draft.prompt as { ar: string }).ar;
+
+    expect(ODD_PIECE_PROMPT_POOL).toContain(promptAr);
+    expect(promptAr).not.toBe(leakyPrompt);
+    expect(promptAr).toBe(
+      selectOddPiecePrompt({
+        targetVehicleIdentity: 'ford-mustang-s550-2015',
+        intruderPartIdentity: 'center-touchscreen',
+      }),
+    );
+  });
+
+  it('chooses the fixed prompt deterministically from targetVehicleIdentity + intruderPartIdentity', () => {
+    const [a] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderVehicleIdentity: 'tesla-model-3-2017',
+      }),
+    ]);
+    const [b] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderVehicleIdentity: 'porsche-taycan-2020',
+      }),
+    ]);
+
+    expect((a.draft.prompt as { ar: string }).ar).toBe(
+      (b.draft.prompt as { ar: string }).ar,
+    );
+  });
+
+  it('ignores model claims and writes one existence claim per vehicle', () => {
+    const [parsed] = parseOddPiece([
+      baseOddPieceCandidate({
+        factualClaims: [
+          'The 2019 Silverado 1500 is the third generation.',
+          'The intruder wheel design comes from the 2015 Ford F-150.',
+        ],
+      }),
+    ]);
+
+    expect(parsed.factualClaims).toEqual([
+      'The Ford Mustang S550 (2015) is a real production car model.',
+      'The Tesla Model 3 (2017) is a real production car model.',
+    ]);
+  });
+
+  it('always asks for a side view for a wheel-rim swap', () => {
+    const [wheel] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderPartIdentity: 'wheel-rim',
+        viewType: 'exterior-front',
+      }),
+    ]);
+    const [grille] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderPartIdentity: 'front-grille',
+        viewType: 'exterior-front',
+      }),
+    ]);
+    const intent = (parsed: { authoring?: Record<string, unknown> }) =>
+      parsed.authoring?.oddPieceMediaIntent as { viewType: string };
+
+    expect(intent(wheel).viewType).toBe('exterior-side');
+    expect(intent(grille).viewType).toBe('exterior-front');
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(
+      /wheel-rim always uses viewType exterior-side/,
+    );
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/platform twin/);
+    // Donor parts must differ in a big trait, not colour; grilles only on
+    // cars with a real upper grille; labels pair generation and year.
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Contrast test/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/two five-spoke wheels fail/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/plain black lower mesh/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/generation code and the model year/);
+  });
+
+  it('accepts a candidate with an empty factualClaims array', () => {
+    const [parsed] = parseOddPiece([
+      baseOddPieceCandidate({ factualClaims: [] }),
+    ]);
+    expect(parsed.factualClaims).toHaveLength(2);
+  });
+
+  it('adds the owner photo library to the odd-piece prompt only when it has cars', () => {
+    const library = [
+      {
+        make: 'Chevrolet',
+        model: 'Silverado',
+        generation: 'T1XX',
+        yearFrom: 2019,
+        yearTo: 2024,
+        views: ['exterior-front' as const, 'interior-cockpit' as const],
+        parts: ['front-grille' as const, 'steering-wheel' as const],
+        photoCount: 4,
+      },
+    ];
+    const withLibrary = service().buildPrompt(
+      context({ worldKey: 'cars', mechanicKey: 'odd-piece' }),
+      5,
+      'odd_piece',
+      { vehiclePhotoLibrary: library },
+    );
+    expect(withLibrary).toContain('## OWNER PHOTO LIBRARY');
+    expect(withLibrary).toContain(
+      '- Chevrolet Silverado (T1XX, 2019–2024): views exterior-front, interior-cockpit; parts front-grille, steering-wheel',
+    );
+
+    const without = service().buildPrompt(
+      context({ worldKey: 'cars', mechanicKey: 'odd-piece' }),
+      5,
+      'odd_piece',
+      { vehiclePhotoLibrary: [] },
+    );
+    expect(without).not.toContain('## OWNER PHOTO LIBRARY');
+
+    const otherMode = service().buildPrompt(
+      context({ worldKey: 'cars' }),
+      5,
+      'multiple_choice',
+      { vehiclePhotoLibrary: library },
+    );
+    expect(otherMode).not.toContain('## OWNER PHOTO LIBRARY');
   });
 });

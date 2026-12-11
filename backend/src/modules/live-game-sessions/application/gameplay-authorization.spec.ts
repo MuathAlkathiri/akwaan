@@ -124,4 +124,20 @@ describe('GameplayAuthorization', () => {
       ),
     ).toBe(false);
   });
+
+  it('lets only the server itself through an internal command', () => {
+    const authorization = new GameplayAuthorization();
+    const host = { kind: 'user' as const, actorId: 'host-1' };
+    const session = { controllerActorId: 'host-1', participants: [] };
+    const args = [host, session as never, {} as never] as const;
+    expect(authorization.can('internal', ...args)).toBe(false);
+    expect(() => authorization.assert('internal', ...args)).toThrow();
+    expect(() =>
+      authorization.assert('internal', ...args, { serverOwned: true }),
+    ).not.toThrow();
+    // The server's say-so widens nothing else: a host is still not a player.
+    expect(() =>
+      authorization.assert('connected-player', ...args, { serverOwned: true }),
+    ).toThrow();
+  });
 });

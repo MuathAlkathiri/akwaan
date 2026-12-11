@@ -37,6 +37,19 @@ export interface MatchSelectableContentItem {
   oddPieceVersion?: 2;
   /** Difficulty tier, one of each per launch. */
   oddPieceDifficulty?: OddPieceDifficulty;
+  /** `mechanicPayload.closestSlider.mode`, when authored for «مين أقرب». */
+  closestSliderMode?: string;
+  /**
+   * `mechanicPayload.subjectPresentation`, written by the Content Engine for
+   * a family whose Scope declared one (animals/wild: `close-up`,
+   * `full-photo`). Absent on every other item.
+   */
+  subjectPresentation?: string;
+  /**
+   * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
+   * fill the challenge. Absent means non-reserve.
+   */
+  isFallback?: boolean;
 }
 
 /**
@@ -84,6 +97,34 @@ export interface MatchChallengeLaunchRequirements {
     strata: ReadonlyArray<string | number>;
     /** How many items to draw from each stratum. */
     perStratum: number;
+  };
+
+  /**
+   * Optional upper cap on how many items matching `predicate` may be included
+   * in one challenge draw (e.g. at most 1 `voice-mimic` item out of 3 in
+   * «مين أقرب», D-129). Once `max` matching items have been chosen, further
+   * matching candidates are skipped; if fewer than `contentItemCount` items can
+   * be drawn under the cap, selection fails cleanly with an insufficient-content
+   * error.
+   */
+  maxMatchingItems?: {
+    predicate(item: MatchSelectableContentItem): boolean;
+    max: number;
+  };
+
+  /**
+   * Items that must not meet in one draw: two that share a subject key when
+   * either of them is guarded. Only a guarded item ever makes the draw skip
+   * one, so a pool with none draws exactly as without this. Like the cap
+   * above, a pool that cannot fill the challenge under it fails cleanly with
+   * an insufficient-content error.
+   *
+   * القنبلة: a close-up and a full photo of one animal are two questions, but
+   * never both in one bomb (owner, animals/wild, 2026-12-11).
+   */
+  subjectGuard?: {
+    keysOf(item: MatchSelectableContentItem): string[];
+    guards(item: MatchSelectableContentItem): boolean;
   };
 
   /**

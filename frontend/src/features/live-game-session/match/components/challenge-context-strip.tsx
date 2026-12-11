@@ -56,7 +56,7 @@ export function ChallengeContextStrip({
             {eyebrow}
           </p>
         )}
-        <h1 className="truncate font-display text-h2 font-extrabold">
+        <h1 className="break-words font-display text-h2 font-extrabold">
           {title}
         </h1>
       </div>

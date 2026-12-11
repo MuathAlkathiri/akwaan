@@ -36,6 +36,7 @@ import {
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
 import { MatchContentSelector } from './match-content-selection.service';
+import { MatchContentAvailability } from './match-content-availability.service';
 import { ContentExposureService } from './content-exposure.service';
 import { MatchContentPool } from './match-content-pool.service';
 import {
@@ -110,6 +111,7 @@ export class MatchUseCases {
     private readonly campaign: LaunchCampaignService,
     // Always provided by DI; absent only in unit tests that build this by hand.
     @Optional() private readonly creationFence?: MatchCreationFence,
+    @Optional() private readonly contentAvailability?: MatchContentAvailability,
   ) {}
 
   /**
@@ -454,10 +456,20 @@ export class MatchUseCases {
     const match = await this.mutate(
       command,
       (match) => this.transitions.continueReason(match),
-      (match, now) => {
+      async (match, now) => {
+        // «خلّصتوها ✓» positions cannot be played without a repeat, so a board
+        // left with only those ends the Match instead of waiting on them.
+        const spentPositionKeys = this.contentAvailability
+          ? await this.contentAvailability.spentPositionKeys(
+              match,
+              command.sessionId,
+              now,
+            )
+          : undefined;
         match.continueFromChallengeResult({
           commandId: command.commandId,
           now,
+          ...(spentPositionKeys ? { spentPositionKeys } : {}),
         });
       },
     );

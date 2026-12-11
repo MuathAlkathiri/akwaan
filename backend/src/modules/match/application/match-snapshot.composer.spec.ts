@@ -316,6 +316,23 @@ describe('MatchSnapshotComposer', () => {
     expect(serialized).not.toContain('event-1');
   });
 
+  it('shows a team by the name it was renamed to after setup', async () => {
+    const value = {
+      ...snapshot(),
+      teams: [
+        { id: 'team-alpha', name: 'الصقور' },
+        { id: 'team-beta', name: '' },
+      ],
+    } as LiveGameSessionSnapshot;
+    await composerFor(unifiedMatch()).enrich(value, player);
+
+    expect(value.match?.standings.map((team) => team.name)).toEqual([
+      'الصقور',
+      // A blank live name never replaces the one the Match holds.
+      'بيتا',
+    ]);
+  });
+
   describe('a preconfigured Match', () => {
     it('publishes its setup mode, three occurrences, and twelve positions', async () => {
       const value = snapshot();

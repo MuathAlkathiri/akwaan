@@ -29,6 +29,44 @@ import { MarhalaQuestionAudio } from "./marhala-screen";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useRyoAudioReplay } from "../hooks/use-ryo-audio-replay";
 import { WatchOnly } from "./watch-only";
+import {
+  RyoStagedReveal,
+  type RyoStagedRevealProps,
+} from "./ryo-staged-reveal";
+
+/**
+ * Every score event the latest resolved item minted, the deciding team's
+ * first. A record from before items could carry two has only `scoreEventJson`.
+ */
+function latestRyoScoreEvents(
+  resultsJson: unknown,
+): RyoStagedRevealProps["scoreEvents"] {
+  type Event = RyoStagedRevealProps["scoreEvents"][number];
+  const valid = (value: unknown): value is Event => {
+    const event = value as Record<string, unknown> | null;
+    return (
+      typeof event?.teamId === "string" &&
+      typeof event.delta === "number" &&
+      typeof event.createdAt === "string"
+    );
+  };
+  try {
+    const results = JSON.parse(String(resultsJson ?? "[]")) as Array<{
+      scoreEventJson?: unknown;
+      itemScoreEventsJson?: unknown;
+    }>;
+    const latest = results[results.length - 1];
+    if (typeof latest?.itemScoreEventsJson === "string") {
+      const listed = JSON.parse(latest.itemScoreEventsJson) as unknown;
+      if (Array.isArray(listed)) return listed.filter(valid);
+    }
+    if (typeof latest?.scoreEventJson !== "string") return [];
+    const single = JSON.parse(latest.scoreEventJson) as unknown;
+    return valid(single) ? [single] : [];
+  } catch {
+    return [];
+  }
+}
 
 /**
  * «إعادة المقطع» — one control, rendered on whichever surface the actor holds.
@@ -536,6 +574,74 @@ export function RyoGameplayPanel({
     snapshot?.teams ?? [],
   );
 
+  // The server holds a resolved item on its reveal (`between_items`) until the
+  // host moves on or the hold runs out, and the outcome stays on the resolved
+  // interaction for exactly that long. Whoever may cut it short is the server's
+  // call (`mode:advance-ryo-item`), not this screen's.
+  const [advancing, setAdvancing] = useState(false);
+  // A ref for the same reason replay uses one: two taps inside one tick do not
+  // re-render between themselves. The server refuses a second advance anyway.
+  const advancingRef = useRef(false);
+  useEffect(() => {
+    advancingRef.current = false;
+    setAdvancing(false);
+  }, [runtime.revision]);
+  const outcomePayload = interaction?.outcome?.payload;
+  const revealOutcomeTeams = outcomePayload
+    ? {
+        answeringId: String(outcomePayload.answeringTeamId ?? answeringTeamId),
+        opposingId: String(outcomePayload.opposingTeamId ?? opposingTeamId),
+      }
+    : undefined;
+  const reveal: RyoStagedRevealProps | undefined =
+    outcomePayload && revealOutcomeTeams
+      ? {
+          outcome: outcomePayload,
+          answering: {
+            id: revealOutcomeTeams.answeringId,
+            name: team(revealOutcomeTeams.answeringId),
+            identity: teamIdentityOf(
+              revealOutcomeTeams.answeringId,
+              snapshot?.teams ?? [],
+            ),
+          },
+          opposing: {
+            id: revealOutcomeTeams.opposingId,
+            name: team(revealOutcomeTeams.opposingId),
+            identity: teamIdentityOf(
+              revealOutcomeTeams.opposingId,
+              snapshot?.teams ?? [],
+            ),
+          },
+          scoreEvents: latestRyoScoreEvents(runtime.modeState.resultsJson),
+          ...(typeof runtime.modeState.revealEndsAt === "string"
+            ? { revealEndsAt: runtime.modeState.revealEndsAt }
+            : {}),
+          ...(runtime.availableActions.includes("mode:advance-ryo-item") &&
+          runtime.modeState.phase === "between_items"
+            ? {
+                onAdvance: () => {
+                  if (advancingRef.current) return;
+                  advancingRef.current = true;
+                  setAdvancing(true);
+                  gameplayCommand("gameplay-command", {
+                    roundId: round?.id,
+                    commandType: "advance-ryo-item",
+                    payload: {},
+                  });
+                },
+                advancing,
+              }
+            : {}),
+          lastItem: Number(outcomePayload.itemIndex ?? 0) >= 2,
+          size: phone ? "compact" : "stage",
+        }
+      : undefined;
+  const revealItemNumber = Math.min(
+    3,
+    Number(outcomePayload?.itemIndex ?? itemIndex) + 1,
+  );
+
   if (awaiting) {
     return (
       <ChallengeFrame
@@ -547,7 +653,9 @@ export function RyoGameplayPanel({
         progressValue={
           ((runtime.presentationSurface?.itemOrdinal ?? 1) - 1) * (100 / 3)
         }
-        className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto max-w-3xl"}
+        className={
+          phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"
+        }
       >
         <div
           className="grid place-items-center gap-4 py-16"
@@ -609,11 +717,26 @@ export function RyoGameplayPanel({
         setMyDecision={setMyDecision}
         submit={submit}
         outcome={interaction?.outcome?.payload}
+        reveal={reveal}
         replayCooldownMs={replay.cooldownMs}
         canReplay={replay.canRequest && !replaySending}
         showReplay={Boolean(hasAudio)}
         onReplay={requestReplay}
       />
+    );
+  }
+
+  // Only a held reveal takes the whole stage. An outcome outside the hold — the
+  // tutorial's worked example — keeps the question and both lock indicators,
+  // with the reveal beneath them.
+  if (reveal && runtime.modeState.phase === "between_items") {
+    return (
+      <ChallengeFrame
+        progressLabel={`السؤال ${revealItemNumber} من 3`}
+        {...(item ? { scope: runtimeScopeName(runtime) } : {})}
+      >
+        <RyoStagedReveal {...reveal} />
+      </ChallengeFrame>
     );
   }
 
@@ -662,6 +785,22 @@ export function RyoGameplayPanel({
             testId="ryo-lock-opposing"
           />
         </div>
+        {!decisionLocked && runtime.modeState.phase !== "between_items" ? (
+          <p
+            className="text-h3 font-extrabold text-brand-navy"
+            data-testid="ryo-tv-rule"
+          >
+            تتوقعون إنهم يعرفون الجواب؟ قراءة صح{" "}
+            <bdi dir="ltr" className="akwaan-numeral">
+              +1
+            </bdi>
+            ، غلط{" "}
+            <bdi dir="ltr" className="akwaan-numeral">
+              −1
+            </bdi>
+            .
+          </p>
+        ) : null}
         {item ? (
           <section className="flex flex-col items-start gap-5">
             {item.media?.type === "image" && item.media.url && (
@@ -816,54 +955,7 @@ export function RyoGameplayPanel({
             جارٍ تجهيز السؤال التالي…
           </p>
         )}
-        {interaction?.outcome && (
-          /**
-           * The one place a semantic colour belongs: a full-surface state that
-           * exists for the moment an answer resolves and then goes away. Nothing
-           * persistent in this product is allowed to be green or red, which is what
-           * makes this surface legible the instant it appears.
-           */
-          <div
-            data-testid="ryo-reveal"
-            className="akwaan-rise rounded-[var(--radius)] border-2 border-border bg-card p-5"
-            role="status"
-          >
-            {/* Only the read stays here. The answer and its verdict are the
-                shared reveal card over the stage, which every mechanic uses;
-                the read is what is particular to اقرأ خصمك, and after the
-                symmetric payoff a wrong answer can still be the deciding
-                team's point, so the read keeps its own verdict. The score is
-                left to the scoreboard, which is the only authority on it. */}
-            <div className="min-w-0 rounded-[var(--radius)] border-2 border-border p-4">
-              <p className="text-small font-black text-muted-foreground">
-                قراءة الخصم
-              </p>
-              <p className="mt-1 text-h3 font-black text-foreground">
-                {ryoDecisionRevealLabel(
-                  String(interaction.outcome.payload.decision),
-                )}
-              </p>
-              {/* The server says whether the read matched; this screen never
-                    works it out, so it cannot drift from the payoff. */}
-              {typeof interaction.outcome.payload.readMatchedOutcome ===
-                "boolean" && (
-                <p
-                  data-testid="ryo-reveal-read-verdict"
-                  className={cn(
-                    "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-body font-black",
-                    interaction.outcome.payload.readMatchedOutcome
-                      ? "border-brand-navy bg-sem-success text-sem-reveal-foreground"
-                      : "border-brand-navy bg-sem-error text-sem-reveal-foreground",
-                  )}
-                >
-                  {interaction.outcome.payload.readMatchedOutcome
-                    ? "قراءة صحيحة"
-                    : "قراءة خاطئة"}
-                </p>
-              )}
-            </div>
-          </div>
-        )}
+        {reveal && <RyoStagedReveal {...reveal} />}
       </div>
     </ChallengeFrame>
   );
@@ -888,6 +980,7 @@ function PhoneRyoController({
   setMyDecision,
   submit,
   outcome,
+  reveal,
   replayCooldownMs,
   canReplay,
   showReplay,
@@ -911,6 +1004,7 @@ function PhoneRyoController({
   setMyDecision: (decision: string) => void;
   submit: (payload: Record<string, string | number>) => void;
   outcome?: Record<string, unknown>;
+  reveal?: RyoStagedRevealProps;
   replayCooldownMs: number;
   canReplay: boolean;
   showReplay: boolean;
@@ -933,7 +1027,12 @@ function PhoneRyoController({
       compact
       {...(completed
         ? { title: "انتهى التحدي" }
-        : { progressLabel: `السؤال ${Math.min(3, itemIndex + 1)} من 3` })}
+        : {
+            progressLabel: `السؤال ${Math.min(
+              3,
+              Number(outcome?.itemIndex ?? itemIndex) + 1,
+            )} من 3`,
+          })}
       {...(!completed && item ? { scope: runtimeScopeName(runtime) } : {})}
       aside={
         remainingMs !== undefined && !outcome ? (
@@ -946,24 +1045,14 @@ function PhoneRyoController({
         className="flex min-h-0 flex-1 flex-col gap-3 text-center"
         data-testid="ryo-phone-controller"
       >
-        {outcome ? (
-          // The answer and its verdict are the shared reveal card, the same on
-          // every mechanic; what stays on the phone is the read, which is the
-          // part particular to اقرأ خصمك.
+        {outcome && reveal ? (
+          // The same three beats as the shared screen, sized for the hand:
+          // the answer, the read, then the point.
           <section
-            className="flex flex-1 flex-col gap-3"
+            className="flex flex-1 flex-col gap-3 overflow-y-auto text-start"
             data-testid="ryo-phone-reveal"
           >
-            <PhoneRyoRevealCard
-              label={role === "opposing" ? "قراءتكم" : "قراءتهم فيكم"}
-              headline={ryoDecisionRevealLabel(String(outcome.decision))}
-            />
-            <p className="mt-auto text-small font-bold text-muted-foreground">
-              تابعوا النتيجة على الشاشة
-            </p>
-            {/* The verdict sits after the reveal, not beside the question:
-                asked before the answer is known it would be a guess about the
-                question rather than an opinion of it. */}
+            <RyoStagedReveal {...reveal} />
           </section>
         ) : completed ? (
           <PhoneRyoWaiting testId="ryo-phone-complete">
@@ -1196,29 +1285,6 @@ function PhoneRyoController({
         )}
       </div>
     </ChallengeFrame>
-  );
-}
-
-/**
- * The read on a phone reveal: how the deciding side read the answer.
- *
- * Its verdict belongs to the shared screen, which can show both sides at once.
- */
-function PhoneRyoRevealCard({
-  label,
-  headline,
-}: {
-  label: string;
-  headline: string;
-}) {
-  return (
-    <div
-      data-testid="ryo-phone-reveal-read"
-      className="flex flex-col gap-2 rounded-[18px] border-[3px] border-brand-navy bg-card p-4 text-center text-foreground"
-    >
-      <p className="text-small font-black text-brand-slate">{label}</p>
-      <p className="text-h3 font-black">{headline}</p>
-    </div>
   );
 }
 

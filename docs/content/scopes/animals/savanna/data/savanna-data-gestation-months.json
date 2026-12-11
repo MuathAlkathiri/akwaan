@@ -1,0 +1,252 @@
+{
+ "asOf": "2026-12-11",
+ "rule": "months = days / 30.44, rounded to nearest 0.5; kept only if inside the source range, or if it equals the figure the source states in months (ANGLES 5.1)",
+ "items": [
+  {
+   "id": "lion",
+   "nameAr": "الأسد",
+   "sourceUrl": "https://animaldiversity.org/accounts/Panthera_leo/",
+   "sourceWording": "average 109 days; page text also 3.5 months",
+   "read": "2026-12-11",
+   "daysUsed": 109,
+   "rawMonths": 3.581,
+   "roundedHalfMonth": 3.5,
+   "statedMonths": 3.5,
+   "insideSourceRange": null,
+   "status": "usable",
+   "reason": "source states 3.5 months; 109/30.44 = 3.58 rounds to 3.5"
+  },
+  {
+   "id": "cheetah",
+   "nameAr": "الفهد",
+   "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+   "sourceWording": "range 90 to 95 days (page)",
+   "read": "2026-12-11",
+   "daysUsed": 92.5,
+   "rawMonths": 3.039,
+   "rangeDays": [
+    90,
+    95
+   ],
+   "rangeMonths": [
+    2.96,
+    3.12
+   ],
+   "roundedHalfMonth": 3.0,
+   "insideSourceRange": true,
+   "status": "usable"
+  },
+  {
+   "id": "african-bush-elephant",
+   "nameAr": "الفيل الأفريقي",
+   "sourceUrl": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+   "sourceWording": "average 670 days; page text 22 months",
+   "read": "2026-12-11",
+   "daysUsed": 670,
+   "rawMonths": 22.011,
+   "roundedHalfMonth": 22.0,
+   "statedMonths": 22,
+   "insideSourceRange": null,
+   "status": "usable",
+   "reason": "source states 22 months; computed 22.01 rounds to 22.0; known-too-well flag in ANGLES (22 months)"
+  },
+  {
+   "id": "giraffe",
+   "nameAr": "الزرافة",
+   "sourceUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+   "sourceWording": "range 400 to 468 days, average 457",
+   "read": "2026-12-11",
+   "daysUsed": 457,
+   "rawMonths": 15.013,
+   "rangeDays": [
+    400,
+    468
+   ],
+   "rangeMonths": [
+    13.14,
+    15.37
+   ],
+   "roundedHalfMonth": 15.0,
+   "insideSourceRange": true,
+   "status": "usable"
+  },
+  {
+   "id": "white-rhinoceros",
+   "nameAr": "وحيد القرن الأبيض",
+   "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+   "sourceWording": "range 530 to 550 days (no average on page)",
+   "read": "2026-12-11",
+   "daysUsed": 540,
+   "rawMonths": 17.74,
+   "rangeDays": [
+    530,
+    550
+   ],
+   "rangeMonths": [
+    17.41,
+    18.07
+   ],
+   "roundedHalfMonth": 17.5,
+   "insideSourceRange": true,
+   "status": "usable",
+   "note": "540 is the midpoint of the page range; 540/30.44 = 17.74 rounds to 17.5, not the 18 in ANGLES 5.1. Both 17.5 and 18 are inside the range (17.41 to 18.07). The rule as written gives 17.5."
+  },
+  {
+   "id": "spotted-hyena",
+   "nameAr": "الضبع المرقط",
+   "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "sourceWording": "average 110 days; prose says 4 months",
+   "read": "2026-12-11",
+   "daysUsed": 110,
+   "rawMonths": 3.614,
+   "roundedHalfMonth": 3.5,
+   "statedMonths": 4,
+   "status": "withheld",
+   "reason": "page conflict: 110 days = 3.61 months, same page prose says 4 months (= 121.8 days). 3.5 vs 4. Not decided here."
+  },
+  {
+   "id": "thomsons-gazelle",
+   "nameAr": "غزال طومسون",
+   "sourceUrl": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+   "sourceWording": "average 6 months",
+   "read": "2026-12-11",
+   "rawMonths": 6,
+   "roundedHalfMonth": 6.0,
+   "statedMonths": 6,
+   "insideSourceRange": null,
+   "status": "usable",
+   "reason": "source states 6 months; computed 6.00 rounds to 6.0"
+  },
+  {
+   "id": "blue-wildebeest",
+   "nameAr": "النو الأزرق",
+   "sourceUrl": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+   "sourceWording": "range 7 to 9 months; prose average 8 months",
+   "read": "2026-12-11",
+   "rawMonths": 8,
+   "roundedHalfMonth": 8.0,
+   "statedMonths": 8,
+   "insideSourceRange": null,
+   "status": "usable",
+   "reason": "source states 8 months; computed 8.00 rounds to 8.0"
+  },
+  {
+   "id": "hartebeest",
+   "nameAr": "الهارتبيست",
+   "sourceUrl": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/",
+   "sourceWording": "range 7.13 to 8.07 months (214-242 days in prose)",
+   "read": "2026-12-11",
+   "daysUsed": 228,
+   "rawMonths": 7.49,
+   "rangeDays": [
+    214,
+    242
+   ],
+   "rangeMonths": [
+    7.03,
+    7.95
+   ],
+   "roundedHalfMonth": 7.5,
+   "insideSourceRange": true,
+   "status": "usable",
+   "famousEnough": "ANGLES: little-known animals do not enter this family; recorded for completeness"
+  },
+  {
+   "id": "topi",
+   "nameAr": "التوبي",
+   "sourceUrl": "https://animaldiversity.org/accounts/Damaliscus_lunatus/",
+   "sourceWording": "range 7.83 to 8.03 months, average 8 months",
+   "read": "2026-12-11",
+   "rawMonths": 8,
+   "roundedHalfMonth": 8.0,
+   "statedMonths": 8,
+   "insideSourceRange": null,
+   "status": "usable",
+   "reason": "source states 8 months; computed 8.00 rounds to 8.0",
+   "famousEnough": "ANGLES: little-known animals do not enter this family; recorded for completeness"
+  },
+  {
+   "id": "serval",
+   "nameAr": "السرفال",
+   "sourceUrl": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+   "sourceWording": "range 65 to 75 days",
+   "read": "2026-12-11",
+   "daysUsed": 70,
+   "rawMonths": 2.3,
+   "rangeDays": [
+    65,
+    75
+   ],
+   "rangeMonths": [
+    2.14,
+    2.46
+   ],
+   "roundedHalfMonth": 2.5,
+   "insideSourceRange": false,
+   "status": "excluded by rule",
+   "reason": "2.5 months is outside the source range 2.14 to 2.46 months",
+   "famousEnough": "ANGLES: little-known animals do not enter this family; recorded for completeness"
+  },
+  {
+   "id": "warthog",
+   "nameAr": "الخنزير الوحشي",
+   "sourceUrl": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+   "sourceWording": "range 170 to 175 days, average 172",
+   "read": "2026-12-11",
+   "daysUsed": 172,
+   "rawMonths": 5.65,
+   "rangeDays": [
+    170,
+    175
+   ],
+   "rangeMonths": [
+    5.58,
+    5.75
+   ],
+   "roundedHalfMonth": 5.5,
+   "insideSourceRange": false,
+   "status": "excluded by rule",
+   "reason": "5.5 months is outside the source range 5.58 to 5.75 months",
+   "famousEnough": "ANGLES: little-known animals do not enter this family; recorded for completeness"
+  },
+  {
+   "id": "aardwolf",
+   "nameAr": "ذئب الأرض",
+   "sourceUrl": "https://animaldiversity.org/accounts/Proteles_cristata/",
+   "sourceWording": "average 90 days (single value, no range)",
+   "read": "2026-12-11",
+   "daysUsed": 90,
+   "rawMonths": 2.957,
+   "roundedHalfMonth": 3.0,
+   "status": "usable-with-note",
+   "reason": "single value 90 days, no range or month figure on page: 3.0 months = 91.3 days, 1.3 days away from the source value. Coordinator rules whether a single value counts.",
+   "famousEnough": "ANGLES: little-known animals do not enter this family; recorded for completeness"
+  },
+  {
+   "id": "bat-eared-fox",
+   "nameAr": "ثعلب الخفاش",
+   "sourceUrl": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+   "sourceWording": "range 60 to 70 days",
+   "read": "2026-12-11",
+   "daysUsed": 65,
+   "rawMonths": 2.135,
+   "rangeDays": [
+    60,
+    70
+   ],
+   "rangeMonths": [
+    1.97,
+    2.3
+   ],
+   "roundedHalfMonth": 2.0,
+   "insideSourceRange": true,
+   "status": "usable",
+   "famousEnough": "ANGLES: little-known animals do not enter this family; recorded for completeness"
+  }
+ ],
+ "stillWithheldBySourceConflict": [
+  "hippopotamus (324 vs 234 days on the same ADW page)",
+  "springbok (5.57-5.7 months table vs \"4-6 months\" prose; not re-read)",
+  "waterbuck (9.07-9.57 months table vs \"eight to eight and a half\" prose; not re-read)"
+ ]
+}

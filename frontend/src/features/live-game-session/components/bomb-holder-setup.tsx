@@ -128,6 +128,9 @@ export function BombHolderSetup({
               مين يمسك القنبلة؟
             </p>
             <p className="text-small font-bold text-muted-foreground">
+              اللي تختارونه يجاوب لحاله، وساعتكم تمشي وهو يفكر.
+            </p>
+            <p className="text-small font-bold text-muted-foreground">
               تقدر تختار نفسك. ما يبدأ الوقت لين يختار الفريقين.
             </p>
           </header>
@@ -237,8 +240,11 @@ export function BombHolderSetup({
                 >
                   {ready ? (
                     <>
-                      <Check className="size-5" aria-hidden />
-                      القنبلة مع <bdi>{nameOf(team.holderParticipantId)}</bdi>
+                      <Check className="size-5 shrink-0" aria-hidden />
+                      <span className="min-w-0">
+                        القنبلة مع{" "}
+                        <bdi>{nameOf(team.holderParticipantId)}</bdi>
+                      </span>
                     </>
                   ) : (
                     <>

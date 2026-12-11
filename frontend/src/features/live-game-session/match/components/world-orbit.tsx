@@ -123,8 +123,13 @@ function OrbitNode({
         position.unavailableReason ?? "launcher_not_implemented"
       ]
     : undefined;
+  // «خلّصتوها ✓» (owner, 2026-12-11): every question this position could
+  // draw has been played on this account. An achievement, not a fault, so it
+  // reads like a finished circle, never like the greyed-out unplayable one.
+  const spent =
+    !completed && !inProgress && !unplayable && position.contentSpent === true;
   const Icon = challengeIcon(position.challengeKey);
-  const interactive = canSelect || inProgress;
+  const interactive = (canSelect && !spent) || inProgress;
 
   const ownerTeamId = completed ? winnerOf(position) : undefined;
   const owner = ownerTeamId
@@ -153,7 +158,9 @@ function OrbitNode({
       : `مكتمل · تعادل${tally ? ` · ${tally}` : ""}`
     : inProgress
       ? "قيد اللعب"
-      : unplayable
+      : spent
+        ? "خلّصتوها · لعبتوا كل أسئلته"
+        : unplayable
         ? (reason?.detail ?? reason?.label ?? "غير متاح")
         : blockedReason
           ? "مقفل الحين"
@@ -176,6 +183,7 @@ function OrbitNode({
           // Gold is game state: this one is done. Whose it is rides on the
           // corner as a dot, never as the circle's own colour.
           completed && "bg-[hsl(var(--brand-gold))]",
+          spent && "bg-[hsl(var(--brand-gold)/.35)] shadow-none",
           inProgress && "bg-[#E3DAF6]",
           unplayable &&
             "border-[hsl(var(--brand-navy)/.22)] bg-muted shadow-none",
@@ -192,8 +200,12 @@ function OrbitNode({
             className="size-[44%] animate-spin motion-reduce:animate-none"
             aria-hidden
           />
-        ) : completed ? (
-          <Check className="size-[46%]" strokeWidth={3} aria-label="مكتمل" />
+        ) : completed || spent ? (
+          <Check
+            className="size-[46%]"
+            strokeWidth={3}
+            aria-label={completed ? "مكتمل" : "خلّصتوها"}
+          />
         ) : (
           <Icon
             className={cn(
@@ -223,6 +235,14 @@ function OrbitNode({
       >
         {position.challengeName}
       </span>
+      {spent && (
+        <span
+          data-testid="position-content-spent"
+          className="text-small font-bold whitespace-nowrap text-brand-slate"
+        >
+          خلّصتوها ✓
+        </span>
+      )}
     </>
   );
 
@@ -232,6 +252,7 @@ function OrbitNode({
     "data-challenge-key": position.challengeKey,
     "data-position-status": position.status,
     "data-launchability": position.launchability,
+    ...(spent ? { "data-content-spent": "true" } : {}),
   } as const;
 
   const shell = cn(

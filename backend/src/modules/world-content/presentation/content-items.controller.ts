@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -20,12 +21,14 @@ import { WorldContentAssetMutator } from '../application/world-content-asset.mut
 import {
   CreateContentItemDto,
   QueryContentItemsDto,
+  SetContentItemsFallbackDto,
   UpdateContentItemDto,
 } from '../dto/content-item.dto';
 import {
   envelope,
   UploadedWorldContentAsset,
   worldContentAssetInterceptor,
+  worldContentAudioInterceptor,
 } from './world-content.http';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../auth/auth.types';
@@ -55,6 +58,14 @@ export class ContentItemsController {
     return envelope(this.assets.uploadContentItemAsset(asset));
   }
 
+  @Post('upload-audio')
+  @UseInterceptors(worldContentAudioInterceptor)
+  @ApiConsumes('multipart/form-data')
+  uploadAudio(@UploadedFile() asset?: UploadedWorldContentAsset) {
+    if (!asset) throw new BadRequestException('Audio file is required');
+    return envelope(this.assets.uploadContentItemAudio(asset));
+  }
+
   @Get()
   list(@Query() query: QueryContentItemsDto) {
     return envelope(this.contentItems.list(query));
@@ -63,6 +74,14 @@ export class ContentItemsController {
   @Post()
   create(@Body() dto: CreateContentItemDto) {
     return envelope(this.contentItems.create(dto));
+  }
+
+  /** «احتياطي»: reserve questions, drawn only once the others run out. */
+  @Post('fallback')
+  setFallback(@Body() dto: SetContentItemsFallbackDto) {
+    return envelope(
+      this.contentItems.setFallback(dto.itemIds, dto.isFallback),
+    );
   }
 
   @Get(':contentItemId')

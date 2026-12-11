@@ -18,7 +18,8 @@
   "pictureSubject": {
     "realm": "in-game",
     "title": "Valorant",
-    "titleAr": "فالورانت"
+    "titleAr": "فالورانت",
+    "fandomWiki": "valorant"
   },
   "families": [
     {
@@ -48,8 +49,8 @@
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "صوت عميل أو ألتمت أو سلاح معروف؛ تمييز فوري دون مقطع طويل",
-      "playerSolve": "صوت عميل أو ألتمت أو سلاح معروف؛ تمييز فوري دون مقطع طويل",
+      "description": "جملة الألتمت اللي يسمعها الخصم لما العميل يفعّل الألتمت، والسؤال «الألتمت هذا لأي عميل؟». الإجابة اسم العميل، لا اسم القدرة (D-133، مثل أوفرواتش D-130).",
+      "playerSolve": "جملة الألتمت اللي يسمعها فريق الخصم لما العميل يفعّل الألتمت (مثل ألتمت Jett أو Phoenix أو Sova)، والسؤال «الألتمت هذا لأي عميل؟». الإجابة اسم العميل بالإنجليزي كما يعرفه اللاعبون (D-124)، والخيارات الثلاثة الباقية عملاء من نفس الدور (Duelist أو Initiator أو Controller أو Sentinel). الصوت ما ينطق اسم العميل ولا اسم القدرة. ابدأ بالعملاء المعروفين. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي فالورانت ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Agent>UltEnemyCast» ملزوقة بدون مسافات، مثل «JettUltEnemyCast» أو «SageUltEnemyCast»، واسم KAY/O فيها «KAYOUltEnemyCast» (D-133).",
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -60,8 +61,7 @@
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "status": "active",
       "pausedFor": [
         "read-your-opponent"
       ],
@@ -194,6 +194,65 @@
       "pausedFor": [
         "read-your-opponent"
       ]
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من فالورانت، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). جمل الألتمت ممتعة للتقليد (مثل ألتمت Jett أو Phoenix أو Sova). (D-129، D-134).",
+      "playerSolve": "اسمع نبرة المقطع الأصلي وإيقاعه وقلّده بأقرب إحساس. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي اللعبة ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Agent>UltEnemyCast» ملزوقة بدون مسافات، مثل «JettUltEnemyCast»، واسم KAY/O «KAYOUltEnemyCast» (D-133).",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "ultimate-line",
+          "name": "جملة الألتمت",
+          "brief": "جملة الألتمت اللي يسمعها الخصم لعميل معروف، نوع speech",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أصلية من فالورانت فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون مميز لعميل أو قدرته (مثل سموم Viper الخضراء، أو نار Phoenix البرتقالية، أو كهرباء Neon الزرقاء، أو جدار Sage). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "agent-signature",
+          "name": "لون العميل",
+          "brief": "اللون المميز لزي عميل أو قدرة من قدراته",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 50,
+      "imageAcquisition": "retrieve"
     }
   ]
 }

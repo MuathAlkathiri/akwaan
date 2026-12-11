@@ -1,0 +1,1287 @@
+{
+ "asOf": "2026-12-11",
+ "columns": [
+  "class",
+  "diet",
+  "habitat",
+  "weightKg",
+  "legs"
+ ],
+ "weightUnit": "kg (numbers under 0.1 appear in kg, e.g. 0.0018)",
+ "animals": [
+  {
+   "id": "lion",
+   "nameAr": "الأسد",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 199,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "tiger",
+   "nameAr": "النمر",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 257,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "التايغر",
+    "النمر البنغالي"
+   ]
+  },
+  {
+   "id": "gray-wolf",
+   "nameAr": "الذئب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 40,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الذئب الرمادي"
+   ]
+  },
+  {
+   "id": "brown-bear",
+   "nameAr": "الدب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 340,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الدب البني"
+   ]
+  },
+  {
+   "id": "red-fox",
+   "nameAr": "الثعلب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 8.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الثعلب الأحمر"
+   ]
+  },
+  {
+   "id": "spotted-hyena",
+   "nameAr": "الضبع",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 63,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الضبع المرقط"
+   ]
+  },
+  {
+   "id": "african-bush-elephant",
+   "nameAr": "الفيل",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 4050,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الفيل الأفريقي"
+   ]
+  },
+  {
+   "id": "giraffe",
+   "nameAr": "الزرافة",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 1555,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "plains-zebra",
+   "nameAr": "الحمار الوحشي",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 280,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الزيبرا"
+   ]
+  },
+  {
+   "id": "white-rhinoceros",
+   "nameAr": "وحيد القرن",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 2300,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "وحيد القرن الأبيض"
+   ]
+  },
+  {
+   "id": "western-gorilla",
+   "nameAr": "الغوريلا",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 180,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الغوريلا الغربية"
+   ]
+  },
+  {
+   "id": "chimpanzee",
+   "nameAr": "القرد",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 48,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الشمبانزي"
+   ]
+  },
+  {
+   "id": "red-kangaroo",
+   "nameAr": "الكنغر",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 72.5,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الكنغر الأحمر",
+    "الكانجارو"
+   ]
+  },
+  {
+   "id": "giant-panda",
+   "nameAr": "الباندا",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 103,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الباندا العملاقة"
+   ]
+  },
+  {
+   "id": "nile-crocodile",
+   "nameAr": "التمساح",
+   "scopeId": "wild",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 227,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "تمساح النيل"
+   ]
+  },
+  {
+   "id": "gazelle",
+   "nameAr": "الغزال",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 16.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "غزال أعفر",
+    "الظبي"
+   ]
+  },
+  {
+   "id": "cheetah",
+   "nameAr": "الفهد",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 47,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الشيتا"
+   ]
+  },
+  {
+   "id": "hippopotamus",
+   "nameAr": "فرس النهر",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "freshwater",
+    "weightKg": 2900,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "هيبو"
+   ]
+  },
+  {
+   "id": "jaguar",
+   "nameAr": "الجاغوار",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 100,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "اليغوار"
+   ]
+  },
+  {
+   "id": "red-panda",
+   "nameAr": "الباندا الحمراء",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 5,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "okapi",
+   "nameAr": "الأوكابي",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 290,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "south-american-tapir",
+   "nameAr": "التابير",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 200,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "التابير الجنوبي"
+   ]
+  },
+  {
+   "id": "sumatran-rhinoceros",
+   "nameAr": "وحيد القرن السومطري",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 800,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "eurasian-lynx",
+   "nameAr": "الوشق الأوراسي",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 27,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الوشق"
+   ]
+  },
+  {
+   "id": "kinkajou",
+   "nameAr": "الكينكاجو",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 3.3,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "sun-bear",
+   "nameAr": "دب الشمس",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 46,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الدب الشمسي"
+   ]
+  },
+  {
+   "id": "clouded-leopard",
+   "nameAr": "النمر الملبّد",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 20,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الفهد الملبد"
+   ]
+  },
+  {
+   "id": "asiatic-black-bear",
+   "nameAr": "الدب الأسود الآسيوي",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 100,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "green-iguana",
+   "nameAr": "الإغوانا الخضراء",
+   "scopeId": "jungle",
+   "values": {
+    "class": "reptile",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 7,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الإيغوانا"
+   ]
+  },
+  {
+   "id": "red-eyed-tree-frog",
+   "nameAr": "ضفدع الشجر أحمر العينين",
+   "scopeId": "jungle",
+   "values": {
+    "class": "amphibian",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 0.011,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "blue-whale",
+   "nameAr": "الحوت الأزرق",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 190000,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "fin-whale",
+   "nameAr": "الحوت الزعنفي",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 70000,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "bluefin-tuna",
+   "nameAr": "التونة الزرقاء",
+   "scopeId": "marine",
+   "values": {
+    "class": "fish",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 250,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "التونة ذات الزعنفة الزرقاء"
+   ]
+  },
+  {
+   "id": "leatherback-turtle",
+   "nameAr": "السلحفاة الجلدية",
+   "scopeId": "marine",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 575,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "sea-otter",
+   "nameAr": "قضاعة البحر",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 30,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "dugong",
+   "nameAr": "الأطوم",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "sea",
+    "weightKg": 315,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "عروس البحر",
+    "بقرة البحر"
+   ]
+  },
+  {
+   "id": "beluga",
+   "nameAr": "الحوت الأبيض",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "polar",
+    "weightKg": 1500,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "البيلوغا"
+   ]
+  },
+  {
+   "id": "narwhal",
+   "nameAr": "النرْوال",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "polar",
+    "weightKg": 1250,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "حوت وحيد القرن"
+   ]
+  },
+  {
+   "id": "walrus",
+   "nameAr": "الفظ",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "polar",
+    "weightKg": 1000,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "shortfin-mako",
+   "nameAr": "قرش الماكو",
+   "scopeId": "marine",
+   "values": {
+    "class": "fish",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 105,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "hawksbill-turtle",
+   "nameAr": "سلحفاة منقار الصقر",
+   "scopeId": "marine",
+   "values": {
+    "class": "reptile",
+    "diet": "omnivore",
+    "habitat": "sea",
+    "weightKg": 80,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "السلحفاة الصقرية"
+   ]
+  },
+  {
+   "id": "golden-eagle",
+   "nameAr": "النسر الذهبي",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "mountains",
+    "weightKg": 4.6,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "indian-peafowl",
+   "nameAr": "الطاووس",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 4,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "scarlet-macaw",
+   "nameAr": "الماكاو القرمزي",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 1.2,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الماكاو"
+   ]
+  },
+  {
+   "id": "harpy-eagle",
+   "nameAr": "النسر الهاربي",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 7,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الهاربي"
+   ]
+  },
+  {
+   "id": "wandering-albatross",
+   "nameAr": "القطرس",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 8.1,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "القطرس الجوال"
+   ]
+  },
+  {
+   "id": "atlantic-puffin",
+   "nameAr": "البفن",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 0.5,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "البفن الأطلسي"
+   ]
+  },
+  {
+   "id": "southern-cassowary",
+   "nameAr": "الكاسواري",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 44,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "greater-roadrunner",
+   "nameAr": "عدّاء الطريق",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "desert",
+    "weightKg": 0.28,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الرودرانر"
+   ]
+  },
+  {
+   "id": "snowy-owl",
+   "nameAr": "البومة الثلجية",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "polar",
+    "weightKg": 1.5,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "andean-condor",
+   "nameAr": "الكوندور",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "mountains",
+    "weightKg": 11,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الكوندور الأنديزي"
+   ]
+  },
+  {
+   "id": "common-kingfisher",
+   "nameAr": "الرفراف",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 0.034,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "northern-gannet",
+   "nameAr": "الأطيش",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 3,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الأطيش الشمالي"
+   ]
+  },
+  {
+   "id": "emu",
+   "nameAr": "الإيمو",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "omnivore",
+    "habitat": "savanna",
+    "weightKg": 38,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "african-grey-parrot",
+   "nameAr": "الببغاء الرمادي",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 0.41,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الببغاء الأفريقي",
+    "الجاكو"
+   ]
+  },
+  {
+   "id": "emperor-penguin",
+   "nameAr": "البطريق الإمبراطور",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "polar",
+    "weightKg": 35,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "بطريق الإمبراطور"
+   ]
+  },
+  {
+   "id": "adelie-penguin",
+   "nameAr": "بطريق أديلي",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "polar",
+    "weightKg": 4.3,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "البطريق أديلي"
+   ]
+  },
+  {
+   "id": "fennec-fox",
+   "nameAr": "الفنك",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "desert",
+    "weightKg": 1.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "ثعلب الفنك"
+   ]
+  },
+  {
+   "id": "sand-cat",
+   "nameAr": "قط الرمل",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 2.4,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "قط الرمال"
+   ]
+  },
+  {
+   "id": "ruppells-fox",
+   "nameAr": "ثعلب الرمل",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "desert",
+    "weightKg": 2.4,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "ثعلب روبل"
+   ]
+  },
+  {
+   "id": "desert-hedgehog",
+   "nameAr": "القنفذ الصحراوي",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 0.55,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "القنفذ"
+   ]
+  },
+  {
+   "id": "desert-jerboa",
+   "nameAr": "الجربوع",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 0.055,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "اليربوع"
+   ]
+  },
+  {
+   "id": "addax",
+   "nameAr": "الأداكس",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 93,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "goitered-gazelle",
+   "nameAr": "غزال الريم",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 30,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "asian-wild-ass",
+   "nameAr": "الحمار الوحشي الآسيوي",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 230,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الأونجر"
+   ]
+  },
+  {
+   "id": "fat-sand-rat",
+   "nameAr": "جرذ الرمل السمين",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 0.17,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "جرذ الرمل"
+   ]
+  },
+  {
+   "id": "american-alligator",
+   "nameAr": "التمساح الأمريكي",
+   "scopeId": "venomous",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 150,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الأليغاتور"
+   ]
+  },
+  {
+   "id": "morelets-crocodile",
+   "nameAr": "تمساح موريليت",
+   "scopeId": "venomous",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 51,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "spectacled-caiman",
+   "nameAr": "الكايمان",
+   "scopeId": "venomous",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 40,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الكايمان ذو النظارات"
+   ]
+  },
+  {
+   "id": "gaboon-viper",
+   "nameAr": "أفعى الغابون",
+   "scopeId": "venomous",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 8.5,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "sidewinder",
+   "nameAr": "الأفعى المجلجلة الجانبية",
+   "scopeId": "venomous",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 0.25,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "سايدواندر"
+   ]
+  },
+  {
+   "id": "brown-tree-snake",
+   "nameAr": "الثعبان الشجري البني",
+   "scopeId": "venomous",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 0.52,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "cane-toad",
+   "nameAr": "ضفدع القصب",
+   "scopeId": "venomous",
+   "values": {
+    "class": "amphibian",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 0.11,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "deathstalker-scorpion",
+   "nameAr": "العقرب الأصفر",
+   "scopeId": "venomous",
+   "values": {
+    "class": "arachnid",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 0.0018,
+    "legs": 8
+   },
+   "aliasesAr": [
+    "ديث ستوكر"
+   ]
+  },
+  {
+   "id": "desert-hairy-scorpion",
+   "nameAr": "العقرب الصحراوي الشعري",
+   "scopeId": "venomous",
+   "values": {
+    "class": "arachnid",
+    "diet": "carnivore",
+    "habitat": "desert",
+    "weightKg": 0.005,
+    "legs": 8
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "platypus",
+   "nameAr": "البلاتيبوس",
+   "scopeId": "venomous",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 1.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "منقار البط",
+    "خلد الماء"
+   ]
+  },
+  {
+   "id": "sunda-slow-loris",
+   "nameAr": "اللوريس البطيء",
+   "scopeId": "venomous",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 0.64,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "banded-sea-krait",
+   "nameAr": "الأفعى البحرية المخططة",
+   "scopeId": "venomous",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 1.2,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "سي كريت"
+   ]
+  },
+  {
+   "id": "three-toed-sloth",
+   "nameAr": "الكسلان ثلاثي الأصابع",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 3.9,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "common-dolphin",
+   "nameAr": "الدلفين الشائع",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 118,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "arabian-oryx",
+   "nameAr": "المها العربي",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 155,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "long-eared-hedgehog",
+   "nameAr": "القنفذ طويل الأذن",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "desert",
+    "weightKg": 0.34,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "sperm-whale",
+   "nameAr": "حوت العنبر",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 42500,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "great-barracuda",
+   "nameAr": "الباراكودا",
+   "scopeId": "marine",
+   "values": {
+    "class": "fish",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 40,
+    "legs": 0
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "manta-ray",
+   "nameAr": "شيطان البحر",
+   "scopeId": "marine",
+   "values": {
+    "class": "fish",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 1300,
+    "legs": 0
+   },
+   "aliasesAr": [
+    "المانتا"
+   ]
+  },
+  {
+   "id": "secretarybird",
+   "nameAr": "الطائر الكاتب",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 3.3,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "ostrich",
+   "nameAr": "النعامة",
+   "scopeId": "birds",
+   "values": {
+    "class": "bird",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 110,
+    "legs": 2
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "dromedary-camel",
+   "nameAr": "الجمل",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 495,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الإبل",
+    "البعير",
+    "الجمل العربي"
+   ]
+  }
+ ],
+ "heldBack": [],
+ "namesToReview": [
+  "عدّاء الطريق",
+  "الأطيش",
+  "غزال الريم",
+  "الكايمان",
+  "الأفعى المجلجلة الجانبية",
+  "قط الرمل",
+  "ثعلب الرمل",
+  "جرذ الرمل السمين",
+  "النرْوال",
+  "الأداكس",
+  "النمر",
+  "الغزال",
+  "القرد",
+  "الدب",
+  "الثعلب"
+ ]
+}

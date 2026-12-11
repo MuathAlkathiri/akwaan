@@ -5,6 +5,7 @@ import {
   SOURCED_NUMBER_FAMILIES,
   planSourcedNumberItem,
   settleSourcedNumberPrompt,
+  sourcedDatasetPolicy,
   sourcedNumberFamilyOf,
   sourcedNumberSlider,
   usableSourcedRecords,
@@ -650,5 +651,315 @@ describe('God of War gameplay-numbers from the sourced dataset', () => {
     expect(runic.pausedReason).toBeTruthy();
     const runicVideo = (runic.variants ?? []).find((v) => v.key === 'video');
     expect(runicVideo?.status).toBe('paused');
+  });
+});
+
+/**
+ * Food «مين أقرب» numbers (docs/content/scopes/food/DATA.md): FAOSTAT food
+ * supply per person in three Scopes and The Economist's Big Mac index in
+ * restaurants. One reputable publisher is enough in Food (owner's standing
+ * rule), so these families take `single` records; the question always states
+ * the year or the release, and the unit is the slider's.
+ */
+describe('Food numbers from the sourced datasets', () => {
+  const PER_CAPITA_SCOPES = [
+    'saudi-gulf-dishes',
+    'arab-cuisine',
+    'world-dishes',
+  ];
+  const load = (path: string) =>
+    usableSourcedRecords(
+      JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as unknown,
+      sourcedDatasetPolicy(path),
+    );
+  const askable = (scopeKey: string, familyKey: string) => {
+    const family = sourcedNumberFamilyOf(scopeKey, familyKey, 'closest')!;
+    return family.prepare!(load(family.datasetPath));
+  };
+  const planFor = (
+    scopeKey: string,
+    familyKey: string,
+    pick: (record: SourcedNumberRecord) => boolean,
+  ) => {
+    const family = sourcedNumberFamilyOf(scopeKey, familyKey, 'closest')!;
+    const records = load(family.datasetPath);
+    const plan = planSourcedNumberItem({
+      family,
+      records: records.filter(pick),
+      seed: 'food:0',
+      taken: new Set(),
+    })!;
+    return { family, records, plan };
+  };
+
+  it('registers food-per-capita in three Scopes and big-mac-index in restaurants, for مين أقرب only', () => {
+    for (const scopeKey of PER_CAPITA_SCOPES) {
+      const family = sourcedNumberFamilyOf(
+        scopeKey,
+        'food-per-capita',
+        'closest',
+      );
+      expect(family?.datasetPath).toBe(
+        `content-sources/food/${scopeKey}/numbers-per-capita.json`,
+      );
+      expect(family?.acceptsSingleSource).toBe(true);
+      expect(
+        sourcedNumberFamilyOf(scopeKey, 'food-per-capita', 'bomb'),
+      ).toBeUndefined();
+    }
+    expect(
+      sourcedNumberFamilyOf('restaurants-fast-food', 'big-mac-index', 'closest')
+        ?.datasetPath,
+    ).toBe('content-sources/food/restaurants-fast-food/big-mac-index.json');
+    // The single-source policy is Food's: video-game datasets keep two.
+    expect(sourcedDatasetPolicy(gta.datasetPath).acceptsSingleSource).toBe(
+      false,
+    );
+  });
+
+  it('asks known commodities, latest year, five kilos or more: 77 / 98 / 182 records', () => {
+    const counts = Object.fromEntries(
+      PER_CAPITA_SCOPES.map((scopeKey) => [
+        scopeKey,
+        askable(scopeKey, 'food-per-capita').length,
+      ]),
+    );
+    expect(counts).toEqual({
+      'saudi-gulf-dishes': 77,
+      'arab-cuisine': 98,
+      'world-dishes': 182,
+    });
+    for (const scopeKey of PER_CAPITA_SCOPES)
+      for (const record of askable(scopeKey, 'food-per-capita')) {
+        expect(record.year).toBe(2024);
+        expect(record.value).toBeGreaterThanOrEqual(5);
+        expect(record.subject_en).not.toMatch(
+          /^(Honey|Pulses|Vegetable oils|Butter|Pig)/,
+        );
+      }
+  });
+
+  it('asks the Big Mac price in 28 known countries, latest release, anchored on ours', () => {
+    const records = askable('restaurants-fast-food', 'big-mac-index');
+    expect(records).toHaveLength(28);
+    for (const record of records) {
+      expect(record.date).toBe('2026-07-01');
+      expect(record.anchor_value).toBe(19);
+      // A country priced as we are would have its answer in the question.
+      expect(record.value).not.toBe(19);
+    }
+    const names = records.map((record) => record.subject_en);
+    expect(names.some((name) => name.includes('Saudi Arabia'))).toBe(false);
+    expect(names.some((name) => name.includes('Israel'))).toBe(false);
+    expect(names.some((name) => name.includes('Moldova'))).toBe(false);
+  });
+
+  it('words a per-capita question with its year and unit: Saudi rice in 2024', () => {
+    const { plan } = planFor(
+      'saudi-gulf-dishes',
+      'food-per-capita',
+      (record) =>
+        record.subject_en === 'Rice and products — Saudi Arabia' &&
+        record.year === 2024,
+    );
+    expect(plan.templatePrompt).toBe(
+      'كم كيلو رز نصيب الفرد في السعودية بالسنة؟ (2024)',
+    );
+    expect(plan.unit).toBe('كجم للفرد في السنة');
+    expect(plan.record.value).toBe(57);
+    expect(plan.period).toBe('2024');
+    expect(plan.slider.step).toBe(1);
+    expect(plan.entityId).toBe(
+      'composed:numbers:saudi-gulf-dishes:food-per-capita:per_capita_kg:rice-and-products-saudi-arabia',
+    );
+    // The template satisfies its own rules.
+    expect(settleSourcedNumberPrompt(plan, plan.templatePrompt).source).toBe(
+      'model',
+    );
+  });
+
+  it('keeps a model question that states the year, and replaces one that drops it, eats or adds a number', () => {
+    const { plan } = planFor(
+      'world-dishes',
+      'food-per-capita',
+      (record) =>
+        record.subject_en === 'Aquatic animals (fish and seafood) — Japan' &&
+        record.year === 2024,
+    );
+    const kept = 'في 2024، كم كيلو سمك نصيب الفرد في اليابان بالسنة؟';
+    expect(settleSourcedNumberPrompt(plan, kept)).toEqual({
+      prompt: kept,
+      source: 'model',
+    });
+    expect(
+      settleSourcedNumberPrompt(
+        plan,
+        'كم كيلو سمك نصيب الفرد في اليابان بالسنة؟',
+      ),
+    ).toMatchObject({ source: 'template', reason: 'PROMPT_MISSING:2024' });
+    expect(
+      settleSourcedNumberPrompt(
+        plan,
+        'في 2024، كم كيلو سمك ياكل الفرد في اليابان؟ نصيب الفرد بالسنة',
+      ),
+    ).toMatchObject({ source: 'template', reason: 'PROMPT_FORBIDDEN:ياكل' });
+    expect(
+      settleSourcedNumberPrompt(
+        plan,
+        'في 2024، كم كيلو سمك نصيب الفرد في اليابان بالسنة؟ أكثر من 30؟',
+      ),
+    ).toMatchObject({ source: 'template', reason: 'PROMPT_STATES_A_NUMBER' });
+  });
+
+  it('words a Big Mac question with the release, the riyal and our price: Japan, July 2026', () => {
+    const { plan } = planFor(
+      'restaurants-fast-food',
+      'big-mac-index',
+      (record) => /— (Japan|Saudi Arabia) \(/.test(record.subject_en),
+    );
+    expect(plan.templatePrompt).toBe(
+      'البيق ماك عندنا بـ19 ريال. كم سعره في اليابان بالريال؟ (يوليو 2026)',
+    );
+    expect(plan.unit).toBe('ريال');
+    expect(plan.record.value).toBe(12);
+    expect(plan.period).toBe('2026-07-01');
+    expect(settleSourcedNumberPrompt(plan, plan.templatePrompt).source).toBe(
+      'model',
+    );
+    expect(
+      settleSourcedNumberPrompt(
+        plan,
+        'البيق ماك عندنا بـ19 ريال، كم سعره في اليابان بالريال؟',
+      ),
+    ).toMatchObject({ source: 'template', reason: 'PROMPT_MISSING:2026' });
+  });
+
+  it('plans every askable record into a question that passes its own rules, on a reachable slider', () => {
+    const pairs: Array<[string, string]> = [
+      ...PER_CAPITA_SCOPES.map(
+        (scopeKey) => [scopeKey, 'food-per-capita'] as [string, string],
+      ),
+      ['restaurants-fast-food', 'big-mac-index'],
+    ];
+    for (const [scopeKey, familyKey] of pairs) {
+      const family = sourcedNumberFamilyOf(scopeKey, familyKey, 'closest')!;
+      const records = load(family.datasetPath);
+      const total = family.prepare!(records).length;
+      const taken = new Set<string>();
+      for (let i = 0; i < total; i += 1) {
+        const plan = planSourcedNumberItem({
+          family,
+          records,
+          seed: `${scopeKey}:${i}`,
+          taken,
+        })!;
+        const { min, max, step } = plan.slider;
+        const value = plan.record.value;
+        expect(step).toBe(1);
+        expect(min).toBeLessThan(value);
+        expect(max).toBeGreaterThan(value);
+        expect(max - min).toBeGreaterThanOrEqual(8);
+        expect(plan.templatePrompt).toContain((plan.period ?? '').slice(0, 4));
+        expect(plan.templatePrompt.length).toBeLessThanOrEqual(140);
+        expect(
+          settleSourcedNumberPrompt(plan, plan.templatePrompt).source,
+        ).toBe('model');
+      }
+      expect(taken.size).toBe(total);
+    }
+  });
+
+  it('verifies the planned record, contradicts a changed answer, and refuses unusable records', () => {
+    const { records, plan } = planFor(
+      'saudi-gulf-dishes',
+      'food-per-capita',
+      (record) => record.subject_en === 'Dates — Saudi Arabia',
+    );
+    const policy = sourcedDatasetPolicy(plan.datasetPath);
+    const stamp = {
+      dataset: plan.datasetPath,
+      subject: plan.record.subject_en,
+      metric: plan.record.metric,
+      value: plan.record.value,
+      period: plan.period,
+    };
+    const supported = verifySourcedNumber({
+      stamp,
+      correctValue: plan.record.value,
+      claim: 'claim',
+      records,
+      policy,
+    })!;
+    expect(supported.state).toBe('SUPPORTED');
+    expect(supported.automaticAdvance).toBe(true);
+    expect(supported.claims[0].evidence[0].url).toContain('faostat');
+    // The 2023 row of the same subject is a different record.
+    expect(
+      verifySourcedNumber({
+        stamp: { ...stamp, period: '2023' },
+        correctValue: plan.record.value,
+        claim: 'claim',
+        records,
+        policy,
+      })?.claims[0].evidence[0].excerpt,
+    ).toContain('(2023)');
+    expect(
+      verifySourcedNumber({
+        stamp,
+        correctValue: plan.record.value + 3,
+        claim: 'claim',
+        records,
+        policy,
+      })!.state,
+    ).toBe('CONTRADICTED');
+    // Without Food's single-source policy, a FAOSTAT-only record is no evidence.
+    expect(
+      verifySourcedNumber({
+        stamp,
+        correctValue: plan.record.value,
+        claim: 'claim',
+        records,
+      }),
+    ).toBeNull();
+
+    // Unusable: disputed, no source, not a whole positive number, or a
+    // single record under the two-source rule.
+    const base = plan.record;
+    expect(
+      usableSourcedRecords(
+        [
+          { ...base, confidence: 'disputed' },
+          { ...base, sources: [] },
+          { ...base, value: 0 },
+          { ...base, value: 4.5 },
+        ],
+        policy,
+      ),
+    ).toEqual([]);
+    expect(usableSourcedRecords([base])).toEqual([]);
+    expect(usableSourcedRecords([base], policy)).toEqual([base]);
+
+    // Not askable: honey (too small to place), a commodity with no Arabic
+    // wording, a country Data did not name in Arabic.
+    const family = sourcedNumberFamilyOf(
+      'saudi-gulf-dishes',
+      'food-per-capita',
+      'closest',
+    )!;
+    expect(
+      family.prepare!([
+        { ...base, subject_en: 'Honey — Saudi Arabia', value: 9 },
+        { ...base, subject_en: 'Pigmeat — Saudi Arabia' },
+        { ...base, subject_ar: null },
+      ]),
+    ).toEqual([]);
+    expect(
+      planSourcedNumberItem({
+        family,
+        records: [{ ...base, subject_ar: null }],
+        seed: 'x',
+        taken: new Set(),
+      }),
+    ).toBeNull();
   });
 });

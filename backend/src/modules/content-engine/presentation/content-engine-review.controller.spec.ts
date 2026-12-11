@@ -56,7 +56,7 @@ describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)
 
   const base = '/admin/content-engine/candidates/{candidateId}/media/{slotKey}';
 
-  it('exposes exactly the four media actions as POST routes with both path parameters', async () => {
+  it('exposes exactly the five media actions as POST routes with both path parameters', async () => {
     const document = await documentFor();
     const mediaPaths = Object.keys(document.paths).filter((path) =>
       path.includes('/media/'),
@@ -64,6 +64,7 @@ describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)
     expect(mediaPaths.sort()).toEqual(
       [
         `${base}/asset`,
+        `${base}/fetch-failure`,
         `${base}/review`,
         `${base}/rights-acknowledgement`,
         `${base}/suggestion`,
@@ -93,6 +94,7 @@ describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)
       );
     expect(contentTypes(`${base}/asset`)).toEqual(['multipart/form-data']);
     expect(contentTypes(`${base}/review`)).toEqual(['application/json']);
+    expect(contentTypes(`${base}/fetch-failure`)).toEqual(['application/json']);
     expect(contentTypes(`${base}/rights-acknowledgement`)).toEqual([
       'application/json',
     ]);

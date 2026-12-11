@@ -9,7 +9,6 @@ import { marhalaRevealAdapter } from "./adapters/marhala";
 import { movingXoRevealAdapter } from "./adapters/moving-xo";
 import { oddPieceRevealAdapter } from "./adapters/odd-piece";
 import { oneClueRevealAdapter } from "./adapters/one-clue";
-import { ryoRevealAdapter } from "./adapters/ryo";
 import type { RevealMoment } from "./reveal-moment";
 
 /**
@@ -27,7 +26,6 @@ export type RevealAdapter = (
 
 /** The adapters, by mode key: one per mechanic. */
 export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
-  "read-your-opponent": ryoRevealAdapter,
   closest: closestRevealAdapter,
   "one-clue": oneClueRevealAdapter,
   combo: comboRevealAdapter,
@@ -47,9 +45,13 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
  * coverage test.
  */
 export const REVEAL_EXCEPTIONS: Record<string, string> = {
+  "read-your-opponent":
+    "staged three-beat reveal held by the server between items (ryo-staged-reveal)",
   "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",
   rakkibha:
     "cancelled by the owner (2026-12-05); isolated, kept for possible reuse",
+  "qassa-athar":
+    "the guess's row on the clue table is the reveal; a round nobody wins shows the animal's own row (owner, 2026-12-11)",
 };
 
 /**

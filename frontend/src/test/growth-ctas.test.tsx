@@ -1,0 +1,299 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { buildWhatsAppUrl, extractJoinCode, shareOrCopy } from "@/lib/share";
+import { Footer } from "@/components/layout/footer";
+import { HowToPlayHero } from "@/features/how-to-play/components/how-to-play-hero";
+import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
+import { UnifiedMatchComplete } from "@/features/live-game-session/match/components/unified-match-complete";
+import type { LiveSessionSnapshot } from "@/features/live-game-session/model";
+
+const nav = vi.hoisted(() => ({
+  push: vi.fn(),
+}));
+
+const catalog = vi.hoisted(() => ({
+  worlds: [
+    {
+      id: "w-1",
+      name: "كرة القدم",
+      slug: "football",
+      sortOrder: 1,
+      scopeCount: 4,
+      challengeConfigurationCount: 4,
+      playable: true,
+    },
+    {
+      id: "w-2",
+      name: "الأنمي",
+      slug: "anime",
+      sortOrder: 2,
+      scopeCount: 4,
+      challengeConfigurationCount: 4,
+      playable: true,
+    },
+    {
+      id: "w-3",
+      name: "الألعاب",
+      slug: "video-games",
+      sortOrder: 3,
+      scopeCount: 4,
+      challengeConfigurationCount: 4,
+      playable: true,
+    },
+  ],
+  fetchWorlds: vi.fn(),
+  fetchScopes: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: nav.push }),
+  usePathname: () => "/",
+}));
+
+vi.mock("@/features/worlds/api/player-catalog.api", () => ({
+  fetchPlayableWorlds: () => catalog.fetchWorlds(),
+  fetchPlayableWorld: vi.fn(),
+  fetchPlayableScopes: (worldId: string) => catalog.fetchScopes(worldId),
+}));
+
+vi.mock("@/features/worlds/api/world-remaining", () => ({
+  useWorldRemaining: () => ({ data: undefined }),
+}));
+
+vi.mock("@/features/entitlements/components/launch-allowance", () => ({
+  LaunchAllowance: () => null,
+}));
+
+vi.mock("@/components/auth/auth-provider", () => ({
+  useAuth: () => ({
+    user: null,
+    isAdmin: false,
+    isAuthenticated: false,
+    logout: vi.fn(),
+  }),
+}));
+
+vi.mock("sonner", () => ({
+  toast: {
+    success: vi.fn(),
+    error: vi.fn(),
+  },
+}));
+
+import { WorldsHome } from "@/features/worlds/components/worlds-home";
+
+function makeClient() {
+  return new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+}
+
+function completedMatchSnapshot(): LiveSessionSnapshot {
+  return {
+    sessionId: "sess-1",
+    revision: 12,
+    status: "completed",
+    availableActions: [],
+    teams: [
+      { id: "team-a", name: "الأزرق", active: true },
+      { id: "team-b", name: "الأحمر", active: true },
+    ],
+    participants: [],
+    match: {
+      stage: "match_complete",
+      result: { winnerTeamId: "team-a", tie: false },
+      standings: [
+        { teamId: "team-a", name: "الأزرق", displayTotal: 7, signedTotal: 7 },
+        { teamId: "team-b", name: "الأحمر", displayTotal: 5, signedTotal: 5 },
+      ],
+      scoring: {
+        matchTotals: [
+          { teamId: "team-a", displayTotal: 7, signedTotal: 7 },
+          { teamId: "team-b", displayTotal: 5, signedTotal: 5 },
+        ],
+      },
+      unified: {
+        occurrences: [
+          {
+            occurrenceIndex: 0,
+            worldId: "w-1",
+            worldName: "كرة القدم",
+            subtotals: [
+              { teamId: "team-a", displayTotal: 3, signedTotal: 3 },
+              { teamId: "team-b", displayTotal: 1, signedTotal: 1 },
+            ],
+          },
+        ],
+        board: {
+          completedPositionCount: 12,
+          totalPositionCount: 12,
+          positions: [
+            {
+              positionKey: "0-0",
+              occurrenceIndex: 0,
+              status: "completed",
+              challengeName: "القنبلة",
+            },
+          ],
+        },
+      },
+    },
+  } as unknown as LiveSessionSnapshot;
+}
+
+describe("share and join helpers", () => {
+  it("extracts join codes from raw text or full invite URLs", () => {
+    expect(extractJoinCode("  yq6w-btn  ")).toBe("YQ6WBTN");
+    expect(
+      extractJoinCode("https://playakwaan.com/join/live-session/ab12cd?src=wa"),
+    ).toBe("AB12CD");
+    expect(extractJoinCode("   ")).toBe("");
+  });
+
+  it("builds a direct WhatsApp share URL and falls back to clipboard when Web Share is unavailable", async () => {
+    expect(buildWhatsAppUrl("يلا نلعب")).toBe(
+      `https://wa.me/?text=${encodeURIComponent("يلا نلعب")}`,
+    );
+
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "share", {
+      value: undefined,
+      configurable: true,
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+
+    const outcome = await shareOrCopy({
+      title: "أكوان",
+      text: "تعالوا نلعب",
+      url: "https://playakwaan.com",
+    });
+
+    expect(outcome).toBe("copied");
+    expect(writeText).toHaveBeenCalledWith(
+      "تعالوا نلعب\nhttps://playakwaan.com",
+    );
+  });
+});
+
+describe("staging growth CTAs", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.clear();
+    catalog.fetchWorlds.mockResolvedValue(catalog.worlds);
+    catalog.fetchScopes.mockImplementation(async (worldId: string) =>
+      [1, 2, 3, 4].map((index) => ({
+        id: `${worldId}-scope-${index}`,
+        name: `نطاق ${index}`,
+        sortOrder: index,
+        usableSlots: ["slot_1"],
+      })),
+    );
+  });
+
+  it("offers join-by-code and how-to-play in the Hero and random selection in the Worlds section", async () => {
+    render(
+      <QueryClientProvider client={makeClient()}>
+        <WorldsHome />
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getByRole("link", { name: /كيف تلعب/ })).toHaveAttribute(
+      "href",
+      "/how-to-play",
+    );
+
+    // Players join a room: the same word the QR, the invite and the dialog use.
+    expect(screen.getByTestId("hero-join-code-trigger")).toHaveTextContent(
+      "ادخل للغرفة",
+    );
+    await userEvent.click(screen.getByTestId("hero-join-code-trigger"));
+    await userEvent.type(screen.getByTestId("hero-join-code-input"), "yq6wbtn");
+    await userEvent.click(screen.getByTestId("hero-join-code-submit"));
+    expect(nav.push).toHaveBeenCalledWith("/join/live-session/YQ6WBTN");
+
+    const randomButton = await screen.findByTestId("worlds-home-random-pick");
+    await userEvent.click(randomButton);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("worlds-home-start")).not.toBeDisabled();
+    });
+  });
+
+  it("renders role-aware share, WhatsApp, and PNG card CTAs on match completion without cluttering the TV screen", () => {
+    const client = makeClient();
+    const wrap = (actor: "participant" | "controller" | "shared-screen") =>
+      render(
+        <QueryClientProvider client={client}>
+          <LiveSessionContext.Provider
+            value={
+              {
+                snapshot: completedMatchSnapshot(),
+                connection: "connected",
+                command: vi.fn(),
+              } as unknown as React.ContextType<typeof LiveSessionContext>
+            }
+          >
+            <UnifiedMatchComplete actor={actor} />
+          </LiveSessionContext.Provider>
+        </QueryClientProvider>,
+      );
+
+    const participantView = wrap("participant");
+    expect(screen.getByTestId("match-complete-share")).toBeInTheDocument();
+    expect(screen.getByTestId("match-complete-whatsapp")).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://wa.me/?text="),
+    );
+    expect(screen.getByTestId("match-complete-save-card")).toBeInTheDocument();
+    expect(screen.getByTestId("match-complete-host-own")).toHaveAttribute(
+      "href",
+      "/#worlds",
+    );
+    participantView.unmount();
+
+    const controllerView = wrap("controller");
+    expect(screen.getByTestId("match-complete-new-match")).toHaveAttribute(
+      "href",
+      "/#worlds",
+    );
+    expect(screen.getByTestId("match-complete-whatsapp")).toBeInTheDocument();
+    expect(screen.getByTestId("match-complete-save-card")).toBeInTheDocument();
+    controllerView.unmount();
+
+    wrap("shared-screen");
+    expect(screen.queryByTestId("match-complete-actions")).toBeNull();
+  });
+
+  it("renders the 16:9 how-to-play explainer stage and links TikTok in the footer", async () => {
+    render(
+      <>
+        <HowToPlayHero />
+        <Footer />
+      </>,
+    );
+
+    expect(screen.getByTestId("how-to-play-stage")).toBeInTheDocument();
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, "play")
+      .mockResolvedValue(undefined);
+    await userEvent.click(screen.getByTestId("how-to-play-stage-play"));
+    expect(play).toHaveBeenCalled();
+    play.mockRestore();
+    const video = screen.getByTestId("how-to-play-video");
+    expect(video).toBeInTheDocument();
+    expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
+
+    const tiktokLink = screen.getByRole("link", {
+      name: /تابع أكوان على تيك توك @akwaansa/,
+    });
+    expect(tiktokLink).toHaveAttribute(
+      "href",
+      "https://www.tiktok.com/@akwaansa",
+    );
+  });
+});

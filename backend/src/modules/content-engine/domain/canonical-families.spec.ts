@@ -1056,3 +1056,107 @@ describe('a Scope that pictures a game', () => {
     }
   });
 });
+
+describe('the Animals Signature column', () => {
+  /**
+   * «خمّن المخفي» (`qassa-athar`, D-136) draws no family, but a Scope table
+   * may rate it. Each of its headers lands on the key, so the parity check
+   * compares that column instead of dropping it.
+   */
+  it.each([
+    'خمّن المخفي',
+    'خمن المخفي',
+    'قصّ الأثر',
+    'قص الأثر',
+    '`qassa-athar`',
+    'Qassa Athar',
+  ])('reads the %s column as qassa-athar', (header) => {
+    const text = [
+      `| Family | ${header} | القنبلة |`,
+      '|---|---|---|',
+      '| animal-close-up | DO_NOT_FORCE | EXCELLENT |',
+      '',
+    ].join('\n');
+    const [family] = extractFamilyTables(text, 'KNOWLEDGE.md');
+    expect(family.mechanicFit).toEqual({
+      'qassa-athar': 'DO_NOT_FORCE',
+      bomb: 'EXCELLENT',
+    });
+  });
+});
+
+/**
+ * `subjectPresentation` (owner, animals/wild, 2026-12-11): a picture family
+ * may declare how it shows its subject, so that a close-up and a full photo
+ * of one animal are two questions. Read only on an image family asked in the
+ * match mode; absent, nothing about a family or its digest changes.
+ */
+describe('subjectPresentation on a family', () => {
+  const context = { worldKey: 'animals', scopeKey: 'wild' };
+  const PICTURE = {
+    familyKey: 'animal-close-up',
+    name: 'لقطة مقرّبة',
+    description: 'جزء مكبّر من حيوان',
+    evidenceType: 'image',
+    imageAcquisition: 'retrieve',
+    mechanicFit: { bomb: 'EXCELLENT' },
+    answerModes: ['match'],
+  };
+  const parse = (family: Record<string, unknown>) =>
+    parseFamilyBlock(
+      block({ version: 1, scope: 'animals.wild', families: [family] }),
+      'wild/KNOWLEDGE.md',
+      context,
+    );
+
+  it('reads it from a match-mode picture family', () => {
+    expect(
+      parse({ ...PICTURE, subjectPresentation: 'close-up' })[0]
+        .subjectPresentation,
+    ).toBe('close-up');
+    expect(parse(PICTURE)[0]).not.toHaveProperty('subjectPresentation');
+  });
+
+  it.each([
+    ['not a slug', { subjectPresentation: 'Close Up' }],
+    ['not a string', { subjectPresentation: 3 }],
+    [
+      'a text family',
+      { subjectPresentation: 'close-up', evidenceType: 'none' },
+    ],
+    [
+      'a multiple-choice family',
+      { subjectPresentation: 'close-up', answerModes: ['multiple_choice'] },
+    ],
+    [
+      'a family with a second answer mode',
+      { subjectPresentation: 'close-up', answerModes: ['match', 'closest'] },
+    ],
+  ])('refuses one on %s', (_label, over) => {
+    expect(() => parse({ ...PICTURE, ...over })).toThrow(
+      /INVALID_FAMILY_SUBJECT_PRESENTATION/,
+    );
+  });
+
+  it('changes the catalog digest only where it is declared', () => {
+    const digest = (family: Record<string, unknown>) =>
+      resolveCanonicalFamilies(
+        [
+          {
+            slot: 'knowledge',
+            source: 'wild/KNOWLEDGE.md',
+            text: block({
+              version: 1,
+              scope: 'animals.wild',
+              families: [family],
+            }),
+          },
+        ],
+        context,
+      ).digest;
+    expect(digest(PICTURE)).toBe(digest({ ...PICTURE }));
+    expect(digest({ ...PICTURE, subjectPresentation: 'close-up' })).not.toBe(
+      digest(PICTURE),
+    );
+  });
+});

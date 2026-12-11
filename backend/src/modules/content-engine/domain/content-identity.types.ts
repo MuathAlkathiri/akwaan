@@ -103,12 +103,20 @@ export interface MechanicPayloadIdentity {
   };
   /** Media subject identifiers (independent of CDN host or URL query). */
   mediaSubjectKeys?: string[];
+  /**
+   * How the item shows its subject, when its family declares it
+   * (`mechanicPayload.subjectPresentation`, written by the engine). Absent on
+   * every item of a Scope that has not opted in.
+   */
+  subjectPresentation?: string;
   /** Discrete pieces / assembly parts. */
   pieces?: string[];
   /** Authored ingredients (5 correct, 3 traps for La Tahriqha). */
   ingredients?: {
     correct: string[];
     traps: string[];
+    /** The dish's name, folded; absent on a payload that carries none. */
+    dish?: string;
   };
   /** Raw payload digest if non-standard. */
   rawPayloadDigest?: string;
@@ -141,6 +149,8 @@ export interface ContentIdentity {
 export type ComparisonReasonCode =
   | 'IDENTICAL_GAMEPLAY_TASK'
   | 'SAME_SOURCED_RECORD'
+  | 'SAME_DISH_FEW_CARDS_CHANGED'
+  | 'DISTINCT_DISH_CARD_SET'
   | 'DISTINCT_SOURCED_RECORD'
   | 'SAME_TASK_REWORDED_PROMPT'
   | 'SAME_PUZZLE_REORDERED_OPTIONS'
@@ -150,6 +160,7 @@ export type ComparisonReasonCode =
   | 'SAME_PUZZLE_CONFLICTING_ANSWER'
   | 'DISTINCT_SEMANTIC_TARGET'
   | 'DISTINCT_COMPOSED_DRAWING'
+  | 'DISTINCT_SUBJECT_PRESENTATION'
   | 'DISTINCT_FC_CARD'
   | 'SAME_FC_CARD_QUESTION'
   | 'DISTINCT_COGNITIVE_TASK'

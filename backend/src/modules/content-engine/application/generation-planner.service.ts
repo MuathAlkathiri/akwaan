@@ -2,6 +2,7 @@ import { Injectable, Optional } from '@nestjs/common';
 import { createHash } from 'crypto';
 import {
   CanonicalFamilyCatalog,
+  CatalogAudioSource,
   CatalogPictureSubject,
 } from '../domain/canonical-family.types';
 import {
@@ -388,7 +389,10 @@ export class GenerationPlannerService {
    */
   formatPlanForPrompt(
     plan: GenerationPlan,
-    options: { pictureSubject?: CatalogPictureSubject } = {},
+    options: {
+      pictureSubject?: CatalogPictureSubject;
+      audioSource?: CatalogAudioSource;
+    } = {},
   ): string {
     const quotaLines = Object.entries(plan.difficultyQuotas)
       .map(([tier, qty]) => `  - ${tier}: exactly ${qty} item(s)`)
@@ -483,6 +487,12 @@ export class GenerationPlannerService {
               'A slot marked `Picture: UPLOAD REQUIRED` needs an authentic image supplied and reviewed by a human. Fill `imageSubject` with the precise identity of the pictured game asset or scene, `imageSubjectAr`, `imageKind`, `imageMustNotShow`, and `imageAltText`. Do not ask the engine to find a photograph or invent an image. The question must require seeing the supplied picture and must not reveal its answer in text. The candidate remains blocked until the correct image is uploaded and reviewed.',
               'If that slot also states N AUTHENTIC PARTS, name exactly N original source pictures in `imageParts`, in display order, and explain their placement/crop/masking in `imageAssemblyInstruction`. The reviewer uploads ONE flattened final image. Leave both fields empty on all other slots. Source pictures must be from the named game/edition and independently reviewable; do not claim they have been acquired or licensed.',
             ]
+          : []),
+        ...(options.audioSource === 'song-preview' &&
+        (plan.slots ?? []).some(
+          (slot) => (slot.evidenceType ?? slot.familyModality) === 'audio',
+        )
+          ? [SONG_PREVIEW_AUDIO_INSTRUCTION]
           : []),
         ...((plan.slots ?? []).some((slot) => slot.variantKey)
           ? [
@@ -674,9 +684,12 @@ export class GenerationPlannerService {
     mechanicKey: string,
     worldKey: string,
   ): GenerationPlanMediaIntent {
-    const isMediaNative = ['marhala', 'bomb', 'odd-piece'].includes(
-      mechanicKey,
-    );
+    const isMediaNative = [
+      'marhala',
+      'bomb',
+      'odd-piece',
+      'first-note',
+    ].includes(mechanicKey);
     return {
       gameplayMediaRequired: isMediaNative,
       displayArtworkPolicy: `World Question Fallback for ${worldKey} only when gameplay media is absent. Display artwork must never reveal answers or distract from gameplay.`,
@@ -693,6 +706,23 @@ export class GenerationPlannerService {
  * game, under the game's own name, with the game named in the search phrase.
  * Every game-specific word comes from the Scope's `pictureSubject`.
  */
+/**
+ * Said to the generator when the Scope's clips are parts of real songs
+ * (`audioSource: "song-preview"`). The engine searches the song's store
+ * preview with `audioSubject`, so it must be the song and its artist as the
+ * store lists them, and it cuts the part `audioCue` names — which therefore
+ * has to be a sung part a 30-second preview is likely to hold.
+ */
+export const SONG_PREVIEW_AUDIO_INSTRUCTION = [
+  'A slot marked `Audio: REQUIRED` in this Scope plays a short part of a REAL SONG, which the engine fetches from the song\'s official 30-second store preview and cuts to the part you name. Fill the audio fields for that:',
+  '  - audioSubject: the song title and the artist in Latin script, exactly as music stores list them (e.g. "Al Amaken - Mohammed Abdu", "Tamally Maak - Amr Diab", "Bohemian Rhapsody - Queen").',
+  '  - audioSubjectAr: the song title and the artist in Arabic (e.g. «الأماكن — محمد عبده»).',
+  '  - audioCue: the iconic SUNG part players imitate — the chorus or hook everyone knows, usually not the intro, since previews start mid-song (e.g. "the chorus line Al amaken kollaha mushtaqa lak").',
+  '  - audioSourceContext: the song, artist, and album or year of the original studio version (never a remix, cover or live version).',
+  '  - voiceClipKind "speech" for a sung line; voiceCharacterOrSource: the artist in Arabic; voiceReferenceTranscript: at most 4 words of that part.',
+  'Pick only famous songs by the Scope\'s artists that are on music stores; never an obscure track, a cover, or a song with contested attribution.',
+].join('\n');
+
 export const retrievedInGamePictureInstruction = (
   subject: CatalogPictureSubject,
 ): string => {
@@ -713,6 +743,23 @@ export const retrievedInGamePictureInstruction = (
     (bar) =>
       `NEVER choose a ${bar.kind} as the subject of a picture slot in ${subject.title}, even where the slot's family direction mentions one: ${bar.reason}${bar.instead ? ` Choose instead: ${bar.instead}` : ''}`,
   );
+  if (subject.realm === 'in-anime') {
+    const animeExample = subject.example
+      ? `: "${subject.example}"`
+      : `, as "<character/place/object name>, ${subject.title}"`;
+    const animeNotThis = subject.realWorldExample
+      ? ` — never "${subject.realWorldExample}"`
+      : '';
+    return [
+      `A slot marked \`Picture: REQUIRED\` asks about an authentic anime frame or official artwork from INSIDE the anime ${game}. For that slot, and ONLY that slot, fill \`imageSubject\`, \`imageSubjectAr\`, \`imageKind\`, \`imageMustNotShow\` and \`imageAltText\`.`,
+      `\`imageSubject\` is the canonical Latin-script name of the character, place, weapon, or organization followed by the anime title${animeExample}${animeNotThis}.`,
+      'Match the prompt strictly to what the answer names: ask «مين هذي الشخصية؟» only when the answer is a character name, «وش اسم هذا المكان؟» only for a place, and «وش اسم هذي المنظمة؟» only for an organization. Never ask «وش هذا المشهد؟» when the expected answer is a character or organization name.',
+      'Choose a visually iconic, unmistakably recognizable subject from the adapted anime (no unadapted manga characters, no cosplayers, no stat charts or text-only emblems).',
+      ...unpicturable,
+      `In \`factualClaims\`, write one concise verifiable English sentence using canonical names: "<answer> is a <character | place | organization | weapon> in ${subject.title} anime".`,
+      'Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt. Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',
+    ].join(' ');
+  }
   return [
     `A slot marked \`Picture: REQUIRED\` asks about a picture from INSIDE ${game}: a screenshot of one place, vehicle, character or item as it appears in the game. For that slot, and ONLY that slot, fill \`imageSubject\`, \`imageSubjectAr\`, \`imageKind\`, \`imageMustNotShow\` and \`imageAltText\`.`,
     `\`imageSubject\` is the subject's IN-GAME name followed by the exact game it appears in, in Latin script, so the picture search finds the game and not the real world${example}${notThis}.`,

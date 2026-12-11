@@ -22,9 +22,14 @@ import {
   type GameplayCommandDelivery,
 } from "../hooks/live-session-context";
 import {
+  type BombInterimProbe,
+  createBombInterimProbe,
+} from "../hooks/bomb-interim-probe";
+import {
   type BombVoiceState,
   useBombVoiceInput,
 } from "../hooks/use-bomb-voice-input";
+import type { VoiceAttemptMeta } from "../hooks/use-voice-input";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import {
   countdownSeconds,
@@ -291,7 +296,8 @@ export function BombGameplayPanel({
   runtime: GameplayRuntimeSnapshot;
 }) {
   const scopeName = runtimeScopeName(runtime);
-  const { snapshot, gameplayCommand, connection } = useLiveSession();
+  const { snapshot, gameplayCommand, bombProbe, connection } =
+    useLiveSession();
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
   const phone = useMobileSurface();
@@ -306,6 +312,19 @@ export function BombGameplayPanel({
   // The one command in flight. Its verdict comes from its own acknowledgement,
   // never from whatever else the session happens to report meanwhile.
   const pendingRef = useRef<PendingCommand>();
+  // A spoken answer that arrived while the one before it was still being
+  // judged. Spamming tries is part of القنبلة; dropping one because the
+  // previous verdict had not come back yet is not. Only the latest is kept,
+  // and it is sent the moment the previous one is answered wrong.
+  const queuedRef = useRef<{ value: string; alternatives: string[] }>();
+  const submitAnswerRef = useRef<
+    (value: string, alternatives?: string[], spoken?: boolean) => void
+  >(() => {});
+  // What the mic measured about the reading it last handed over. Read through
+  // a ref because the voice hook is created below the senders that use it.
+  const voiceMetaRef = useRef<() => VoiceAttemptMeta | undefined>(
+    () => undefined,
+  );
   const [acknowledged, setAcknowledged] = useState(0);
   const [notice, setNotice] = useState<AnswerNotice>();
   // What the server judged wrong, in the player's own words. With the mic on,
@@ -367,8 +386,13 @@ export function BombGameplayPanel({
   useEffect(() => {
     sendingRef.current = false;
     pendingRef.current = undefined;
+    // A try queued for the question that just moved on is not an answer to
+    // the next one.
+    queuedRef.current = undefined;
     setSending(false);
     setNotice(undefined);
+    // Nor is a reading that was waiting to be asked about.
+    interimProbeRef.current?.reset();
   }, [itemIndex, activeTeamId, phase, canSubmit, canSkip, roundId]);
 
   // An answer handed back for another try belongs to the question it was
@@ -397,6 +421,20 @@ export function BombGameplayPanel({
     // Disabling the field closed the phone keyboard; a player who has to
     // try again should not have to tap the field to get it back.
     if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
+    // The next spoken try, if one came in meanwhile, goes now. A move of the
+    // question clears the queue before this runs, so it never answers the
+    // wrong item.
+    if (outcome === "incorrect" || outcome === undefined) {
+      window.setTimeout(() => {
+        const queued = queuedRef.current;
+        queuedRef.current = undefined;
+        if (queued) {
+          submitAnswerRef.current(queued.value, queued.alternatives, true);
+        }
+      }, 0);
+    } else {
+      queuedRef.current = undefined;
+    }
   }, []);
 
   // The server processed the command and answered at `ackRevision`. A wrong
@@ -483,9 +521,17 @@ export function BombGameplayPanel({
   );
 
   const submitAnswer = useCallback(
-    (value: string, alternatives: string[] = []) => {
+    (value: string, alternatives: string[] = [], spoken = false) => {
       const trimmed = value.trim();
-      if (!trimmed || !answerEnabled || sendingRef.current) return;
+      if (!trimmed || !answerEnabled) return;
+      if (sendingRef.current) {
+        // A second tap of the same typed answer is not a second try; a new
+        // spoken one is.
+        if (spoken && trimmed !== pendingRef.current?.text) {
+          queuedRef.current = { value: trimmed, alternatives };
+        }
+        return;
+      }
       sendingRef.current = true;
       setSending(true);
       setNotice(undefined);
@@ -495,6 +541,10 @@ export function BombGameplayPanel({
       const heardToo = alternatives
         .map((alternative) => alternative.trim())
         .filter((alternative) => alternative && alternative !== trimmed);
+      // What the phone measured about this attempt, for the server's log.
+      const clientJson = JSON.stringify(
+        spoken ? (voiceMetaRef.current() ?? { src: "final" }) : { src: "typed" },
+      );
       try {
         gameplayCommand(
           "gameplay-command",
@@ -506,6 +556,7 @@ export function BombGameplayPanel({
               ...(heardToo.length
                 ? { alternativesJson: JSON.stringify(heardToo) }
                 : {}),
+              clientJson,
             },
           },
           follow("answer", trimmed),
@@ -519,6 +570,16 @@ export function BombGameplayPanel({
       setAnswer("");
     },
     [answerEnabled, follow, gameplayCommand, roundId, release],
+  );
+
+  useEffect(() => {
+    submitAnswerRef.current = submitAnswer;
+  }, [submitAnswer]);
+
+  const submitSpokenAnswer = useCallback(
+    (value: string, alternatives: string[]) =>
+      submitAnswer(value, alternatives, true),
+    [submitAnswer],
   );
 
   const skipItem = useCallback(() => {
@@ -537,13 +598,44 @@ export function BombGameplayPanel({
     }
   }, [canSkip, connection, follow, gameplayCommand, roundId, release]);
 
+  // A reading still being spoken is offered to the server, which alone knows
+  // whether the answer is in it. A hit passes the bomb at once — without
+  // waiting for the speech engine to decide the sentence is over, which in a
+  // loud room it never does. A miss is nothing: no "غلط", no attempt.
+  const probeTargetRef = useRef({ roundId, itemIndex, answerEnabled });
+  probeTargetRef.current = { roundId, itemIndex, answerEnabled };
+  const bombProbeRef = useRef(bombProbe);
+  bombProbeRef.current = bombProbe;
+  const interimProbeRef = useRef<BombInterimProbe>();
+  if (!interimProbeRef.current) {
+    interimProbeRef.current = createBombInterimProbe((heard) => {
+      const target = probeTargetRef.current;
+      if (!target.answerEnabled || !target.roundId) return;
+      bombProbeRef.current?.({
+        roundId: target.roundId,
+        itemIndex: target.itemIndex,
+        heard,
+        clientJson: JSON.stringify(
+          voiceMetaRef.current() ?? { src: "interim" },
+        ),
+      });
+    });
+  }
+  useEffect(() => () => interimProbeRef.current?.reset(), []);
+  const offerReading = useCallback(
+    (reading: string) => interimProbeRef.current?.offer(reading),
+    [],
+  );
+
   const voice = useBombVoiceInput({
     enabled: answerEnabled,
     connection,
     lifecycleKey: `${roundId}:${activeTeamId ?? ""}:${itemIndex}:${phase}`,
-    onAnswer: submitAnswer,
+    onAnswer: submitSpokenAnswer,
     onSkip: skipItem,
+    onReading: offerReading,
   });
+  voiceMetaRef.current = voice.meta ?? (() => undefined);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -843,7 +935,7 @@ export function BombGameplayPanel({
         }
       />
 
-      <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,300px)]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,300px)]">
         {stageTeams.map((team, index) => (
           <BombSide
             key={team.id}

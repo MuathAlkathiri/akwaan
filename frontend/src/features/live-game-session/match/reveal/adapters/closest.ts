@@ -1,5 +1,9 @@
 import { CLOSEST_COLOUR_MODE, hueColour } from "../../../closest-colour";
-import { formatClosestValue, type ClosestSlider } from "../../../closest-value";
+import {
+  CLOSEST_VOICE_MIMIC_MODE,
+  formatClosestValue,
+  type ClosestSlider,
+} from "../../../closest-value";
 import type { RevealAdapter } from "../read-reveal-moment";
 import { revealKey } from "../reveal-moment";
 import { parseJsonField } from "./json";
@@ -10,10 +14,12 @@ const CLOSEST_MODE_KEY = "closest";
 interface ClosestRevealedResult {
   itemIndex: number;
   correctValue: number;
-  sliderMode?: typeof CLOSEST_COLOUR_MODE;
+  sliderMode?: typeof CLOSEST_COLOUR_MODE | typeof CLOSEST_VOICE_MIMIC_MODE;
+  answers?: Record<string, number | null>;
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
   resolvedAt: string;
+  voiceComments?: Record<string, string | null>;
 }
 
 /**
@@ -30,6 +36,7 @@ interface ClosestRevealedResult {
  * question's value is a hue, which means nothing read aloud, so the card shows
  * the colour itself and names it with the phone's words; a between-anchors
  * position is not a number a player ever saw, so it gets the panel's wording.
+ * A voice-mimic question formats scores and target as percentages (`84%`, `100%`).
  */
 export const closestRevealAdapter: RevealAdapter = (state) => {
   const result = parseJsonField<ClosestRevealedResult>(
@@ -53,11 +60,32 @@ export const closestRevealAdapter: RevealAdapter = (state) => {
   const colour =
     result.sliderMode === CLOSEST_COLOUR_MODE ||
     slider?.mode === CLOSEST_COLOUR_MODE;
+  const voiceMimic =
+    result.sliderMode === CLOSEST_VOICE_MIMIC_MODE ||
+    slider?.mode === CLOSEST_VOICE_MIMIC_MODE;
+  const voiceSlider: ClosestSlider = {
+    mode: CLOSEST_VOICE_MIMIC_MODE,
+    min: 0,
+    max: 100,
+  };
   const correctAnswer = colour
     ? "اللون الصحيح"
-    : slider?.mode === "between-anchors"
-      ? "على المقياس"
-      : formatClosestValue(result.correctValue, slider);
+    : voiceMimic
+      ? formatClosestValue(result.correctValue, voiceSlider)
+      : slider?.mode === "between-anchors"
+        ? "على المقياس"
+        : formatClosestValue(result.correctValue, slider);
+  const winnerScore =
+    voiceMimic && winner && typeof result.answers?.[winner] === "number"
+      ? formatClosestValue(result.answers[winner]!, voiceSlider)
+      : undefined;
+  const winnerComment =
+    voiceMimic &&
+    winner &&
+    typeof result.voiceComments?.[winner] === "string" &&
+    result.voiceComments[winner]!.trim().length > 0
+      ? result.voiceComments[winner]!.trim()
+      : undefined;
   return {
     key: revealKey(CLOSEST_MODE_KEY, result.itemIndex, result.resolvedAt),
     resolvedAt: result.resolvedAt,
@@ -71,6 +99,8 @@ export const closestRevealAdapter: RevealAdapter = (state) => {
           },
         }
       : {}),
+    ...(winnerScore !== undefined ? { submittedAnswer: winnerScore } : {}),
+    ...(winnerComment !== undefined ? { detail: winnerComment } : {}),
     teamId: winner,
   };
 };

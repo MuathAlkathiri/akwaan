@@ -85,6 +85,7 @@ export interface CandidateMediaSlot {
     retrievedAt?: string;
     byteSize?: number;
     actorId?: string;
+    libraryEntryId?: string;
   } | null;
   rights?: {
     status: MediaRightsStatus;
@@ -110,6 +111,15 @@ export interface CandidateMediaSlot {
     explanation?: string | null;
   } | null;
   failureReason?: string | null;
+  failureDetail?: string | null;
+  /** A YouTube result the reviewer chose; the fetch tool has not sent it yet. */
+  pendingFetch?: {
+    provider: string;
+    downloadUrl: string;
+    title: string;
+    startSeconds?: number;
+    chosenAt: string;
+  } | null;
   visualCheck?: MediaVisualCheck | null;
   /** Other images discovery found for this slot; one can be chosen instead. */
   suggestions?: CandidateMediaSuggestion[] | null;
@@ -128,11 +138,13 @@ export interface CandidateMediaSuggestion {
   /** `audio`: a wiki clip offered to an audio slot (D-130); width/height are 0. */
   mediaType?: "audio";
   mimetype?: string;
+  /** A YouTube result's length. */
+  durationSeconds?: number;
 }
 
 /** What a model saw when it looked at the image for the answer written on it. */
 export interface MediaVisualCheck {
-  status: "clear" | "leaks" | "unchecked";
+  status: "clear" | "leaks" | "unchecked" | "off-subject";
   evidence?: string;
 }
 
@@ -405,6 +417,39 @@ export interface SpendingSummary {
   }>;
 }
 
+export type VehiclePhotoView =
+  | "exterior-front"
+  | "exterior-rear"
+  | "exterior-side"
+  | "interior-cockpit";
+
+export interface VehiclePhotoMetadata {
+  make: string;
+  model: string;
+  generation: string | null;
+  yearFrom: number | null;
+  yearTo: number | null;
+  identityKey: string;
+  view: VehiclePhotoView | null;
+  visibleParts: string[];
+  tagStatus: "tagged" | "rejected";
+  tagReason: string;
+  taggedBy: "vision";
+  taggedAt: string;
+}
+
+export interface VehiclePhotoImportSummary {
+  imported: number;
+  duplicates: number;
+  rejected: Array<{ file: string; reason: string }>;
+  tagged: Array<{
+    file: string;
+    identityKey: string;
+    view: VehiclePhotoView;
+    visibleParts: string[];
+  }>;
+}
+
 /** A picture the Admin chose, once, to stand for a named subject. */
 export interface MediaLibraryEntry {
   id: string;
@@ -418,6 +463,12 @@ export interface MediaLibraryEntry {
     width: number;
     height: number;
     sha256: string;
+  };
+  vehicle?: VehiclePhotoMetadata;
+  provenance?: {
+    provider: string;
+    uploadedBy?: string;
+    originalFilename?: string;
   };
   createdByEmail: string;
   createdAt: string | null;

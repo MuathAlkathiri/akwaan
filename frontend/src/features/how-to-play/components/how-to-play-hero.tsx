@@ -1,128 +1,87 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Play } from "lucide-react";
+import { STICKER } from "@/components/akwaan/sticker";
 import { cn } from "@/lib/utils";
 
-/** One of the two little faces from the logo, drawn the way the logo draws it. */
-function Face({
-  tone,
-  className,
-}: {
-  tone: "purple" | "gold";
-  className?: string;
-}) {
-  const fill =
-    tone === "purple" ? "hsl(var(--brand-purple))" : "hsl(var(--brand-gold))";
-  const ink = tone === "purple" ? "#F7F4ED" : "hsl(var(--brand-navy))";
-  return (
-    <svg aria-hidden viewBox="0 0 40 40" className={className}>
-      <circle
-        cx="21.5"
-        cy="22"
-        r="14"
-        fill="hsl(var(--brand-navy))"
-        stroke="hsl(var(--brand-navy))"
-        strokeWidth="4"
-      />
-      <circle
-        cx="19"
-        cy="19"
-        r="14"
-        fill={fill}
-        stroke="hsl(var(--brand-navy))"
-        strokeWidth="4"
-      />
-      <ellipse cx="14.5" cy="18" rx="2.3" ry="3.4" fill={ink} />
-      <ellipse cx="23.5" cy="18" rx="2.3" ry="3.4" fill={ink} />
-      <path
-        d="M15.5 24.5 Q19 27.5 22.5 24.5"
-        fill="none"
-        stroke={ink}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function ToyPhone({
-  tilt,
-  action,
-}: {
-  tilt: string;
-  action: "purple" | "gold";
-}) {
-  return (
-    <span
-      className={cn(
-        "flex h-32 w-[74px] shrink-0 flex-col gap-2 rounded-2xl bg-white px-2.5 py-3",
-        "border-[3px] border-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-        tilt,
-      )}
-    >
-      <span className="h-2.5 rounded-full bg-brand-mist" />
-      <span className="h-2.5 w-[70%] rounded-full bg-brand-mist" />
-      <span
-        className={cn(
-          "mt-auto h-[26px] rounded-[10px] border-2 border-[hsl(var(--brand-navy))]",
-          action === "purple"
-            ? "bg-[hsl(var(--brand-purple))]"
-            : "bg-[hsl(var(--brand-gold))]",
-        )}
-      />
-    </span>
-  );
-}
+const VIDEO_SRC = "/video/how-to-play.mp4";
+/**
+ * The video's own first frame (ffmpeg at 0s, 1280px). Being the first frame,
+ * pressing play continues the picture already on screen instead of swapping
+ * a card for a grey loading box.
+ */
+const POSTER_SRC = "/video/how-to-play-poster.jpg";
 
 /**
- * The opening: what Akwaan is, in two sentences and one picture.
+ * The opening of How to Play: the title and the explainer video.
  *
- * The picture is a toy, not a screenshot — one big navy screen between two
- * small tilted phones. That is the whole idea of the game, and the real
- * screens come in the steps right under it.
+ * The video is mounted from the start with its poster, and only its data waits
+ * for the click (`preload="none"`), so the stage never shows an empty or
+ * half-styled box: before play it is the poster under one play button, while
+ * the first second buffers it is still the poster, and then it is the video.
  */
 export function HowToPlayHero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  const start = () => {
+    setStarted(true);
+    void videoRef.current?.play()?.catch(() => {
+      // Autoplay refused (rare after a click): the native controls are now
+      // showing, so one more tap plays it.
+    });
+  };
+
   return (
-    <section className="flex flex-wrap items-center justify-between gap-x-14 gap-y-10 pb-2 pt-6 lg:pt-10">
-      <div className="flex max-w-[620px] flex-[1_1_440px] flex-col items-start">
-        <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
-          كيف تلعب{" "}
-          <span className="text-[hsl(var(--brand-purple))]">أكوان؟</span>
-        </h1>
-        <p className="mt-5 text-lead text-brand-slate">
-          شاشة وحدة تجمعكم، وجوال كل لاعب يصير أداة اللعب
-        </p>
-        <p className="mt-5 max-w-[560px] text-body text-brand-slate">
-          أكوان لعبة جماعية تلعبونها وأنتم في نفس الجلسة: شاشة وحدة قدامكم، وكل
-          لاعب يمسك جواله. فكرة اللعبة إن المعرفة وحدها ما تكفي — تحتاج تقرأ
-          خصمك، وتعرف العالم اللي اخترتوه.
-        </p>
-      </div>
+    <section className="flex flex-col gap-6 pt-4 lg:pt-8">
+      <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
+        كيف تلعب{" "}
+        <span className="text-[hsl(var(--brand-purple))]">أكوان؟</span>
+      </h1>
 
       <div
-        aria-hidden
-        className="relative mx-auto flex min-h-[300px] min-w-0 max-w-[480px] flex-[1_1_340px] items-end justify-center gap-3.5"
+        data-testid="how-to-play-stage"
+        className={cn(
+          "relative aspect-video w-full overflow-hidden rounded-[28px] bg-[hsl(var(--brand-navy))]",
+          STICKER.raised,
+        )}
       >
-        <ToyPhone tilt="-rotate-[8deg]" action="purple" />
-        <span
-          className={cn(
-            "mb-[26px] flex h-[190px] w-[260px] min-w-0 shrink flex-col gap-3 rounded-[20px] bg-[hsl(var(--brand-navy))] p-5",
-            "border-[3px] border-[hsl(var(--brand-navy))] shadow-[6px_7px_0_hsl(var(--brand-gold))]",
-          )}
-        >
-          <span className="h-3.5 w-[60%] rounded-full bg-[hsl(var(--brand-gold))]" />
-          <span className="h-3 w-[80%] rounded-full bg-[#3A3470]" />
-          <span className="mt-auto flex gap-2.5">
-            <span className="h-10 flex-1 rounded-xl bg-[hsl(var(--brand-purple))]" />
-            <span className="h-10 flex-1 rounded-xl bg-white" />
-          </span>
-        </span>
-        <ToyPhone tilt="rotate-[7deg]" action="gold" />
-        <Face
-          tone="purple"
-          className="absolute right-[6%] top-0 size-[62px] -rotate-[10deg]"
+        <video
+          ref={videoRef}
+          data-testid="how-to-play-video"
+          src={VIDEO_SRC}
+          poster={POSTER_SRC}
+          preload="none"
+          playsInline
+          controls={started}
+          className="h-full w-full object-cover"
         />
-        <Face
-          tone="gold"
-          className="absolute left-[8%] top-[30px] size-12 rotate-12"
-        />
+
+        {!started && (
+          <button
+            type="button"
+            data-testid="how-to-play-stage-play"
+            aria-label="شغّل شرح أكوان"
+            onClick={start}
+            className="group absolute inset-0 flex items-center justify-center bg-[hsl(var(--brand-navy)/0.28)] transition-colors hover:bg-[hsl(var(--brand-navy)/0.18)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[hsl(var(--brand-gold))]"
+          >
+            <span
+              className={cn(
+                "grid size-20 place-items-center rounded-full bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] transition-transform duration-150 group-hover:scale-105 sm:size-24",
+                STICKER.base,
+              )}
+            >
+              <Play
+                className="size-9 fill-current ps-1 sm:size-11"
+                aria-hidden
+              />
+            </span>
+            <span className="absolute bottom-4 start-4 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-3.5 py-1 text-small font-extrabold text-[hsl(var(--brand-navy))] shadow-[2px_3px_0_hsl(var(--brand-navy))] sm:bottom-6 sm:start-6">
+              شرح في 40 ثانية
+            </span>
+          </button>
+        )}
       </div>
     </section>
   );

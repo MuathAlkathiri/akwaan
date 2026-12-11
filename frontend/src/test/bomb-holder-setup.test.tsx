@@ -158,6 +158,9 @@ describe("the room's screen", () => {
 describe("the captain's phone", () => {
   it("lists connected teammates, the captain included, and sends the choice", () => {
     const command = mount("participant", "a2");
+    expect(screen.getByTestId("bomb-holder-picker")).toHaveTextContent(
+      "اللي تختارونه يجاوب لحاله، وساعتكم تمشي وهو يفكر.",
+    );
     expect(screen.getByTestId("bomb-holder-picker")).toBeInTheDocument();
     expect(screen.getByTestId("bomb-holder-option-a2")).toHaveTextContent(
       "أنا",

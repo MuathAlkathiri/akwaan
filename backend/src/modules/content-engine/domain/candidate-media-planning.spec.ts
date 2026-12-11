@@ -17,6 +17,8 @@ describe('candidate media planning', () => {
     enrichment: false,
     imageGeneration: false,
     wigoloDiscovery: false,
+    imageEditing: false,
+    imageSegmentation: false,
   };
   const on: EngineMediaFlags = { ...off, enrichment: true };
 

@@ -139,6 +139,7 @@ interaction on `mechanicPayload.closestSlider`.
 | `numeric-range` | `{ mode, min, max, step, unit?, displayFormat? }` |
 | `between-anchors` | `{ mode, min, max, leftAnchor, rightAnchor, step? }` |
 | `colour-hue` | `{ mode, min: 0, max: 360, step?, revealSeconds? }` |
+| `voice-mimic` | `{ mode, min: 0, max: 100, step?, clipKind, maxRecordSeconds?, targetTranscript? }` |
 
 **Never author:** `legacy`, an unset mode, or a fabricated default continuum.
 `legacy` — a Closest item carrying no `closestSlider` — exists only as backward
@@ -269,6 +270,56 @@ colour wheel to the colour it remembers, and the nearer colour wins.
 
 Blockers: `CLOSEST_COLOUR_RANGE_INVALID`, `CLOSEST_COLOUR_TARGET_INVALID`,
 `CLOSEST_COLOUR_REVEAL_INVALID`, `CLOSEST_COLOUR_IMAGE_REQUIRED`.
+
+## voice-mimic — «تقليد الصوت»
+
+Simultaneous voice mimicry across all Worlds (D-129 — an explicit exception to
+the slider-only rule D-050 alongside `colour-hue`). A short reference audio clip
+plays on the shared screen, and each team's assigned player (Captain / assigned
+turn answerer) records their mimicry at the same time; the closer similarity
+score to `100` wins the item.
+
+- **Timing & attempts:** **20 seconds** (`CLOSEST_VOICE_MIMIC_TIMER_SECONDS`),
+  up to **2 takes** (`CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS`) per team. Each take is
+  capped at `maxRecordSeconds` (whole seconds `3..10`, default `8`).
+- **Per-challenge cap:** **at most 1 `voice-mimic` item out of the 3 items** in
+  a `closest` challenge (`CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE = 1`), enforced
+  during Match content selection (`maxMatchingItems`).
+- **Fixed range & target:** `min: 0`, `max: 100`, `correctValue: 100` (and
+  `step: 1` at runtime).
+- **`clipKind` scoring weights:**
+  - `'speech'`: **60%** tone/delivery + **40%** words/transcript accuracy
+    (optional `targetTranscript` may be authored for speech grading).
+  - `'sound-effect'`: **100%** tone, energy, and rhythm similarity.
+- **Reference audio required:** `media.type` must be `'audio'` with at least one
+  asset carrying a non-empty `url`.
+- **Listening before recording:** the room hears the reference clip first.
+  The server opens recording `ceil(clipSeconds) + 1` seconds after the item
+  starts (8 s assumed when `clipSeconds` is absent), then the 20 s window runs.
+  `clipSeconds` is measured automatically when the clip is uploaded in Admin.
+- **One team at a time:** teams record in turn so two voices never overlap in
+  the room (first team alternates by item index). When the first team's take
+  is scored, it skips, or its time runs out, the clip plays again and the
+  second team gets its own listening window plus 20 s. Equal voice scores are
+  a tie (arrival order is not a tie-break when teams take turns).
+- **Clock stops on send:** the moment a take reaches the server its team's
+  clock stops while it is judged (bounded by a 60 s safety hold). If the judge
+  cannot score it, the team gets its remaining time back and can resend.
+- **Ephemeral recordings & scoring pipeline:** player voice recordings are
+  ephemeral (never persisted to long-term storage). The phone sends the take
+  as 16 kHz WAV; the server measures its real voice first and scores silence,
+  noise or under 0.5 s of voice 0 without a model. Otherwise an audio model
+  (OpenRouter `google/gemini-3.8-flash`, then fallbacks; `GEMINI_API_KEY`
+  direct last) transcribes the take on its own and separately rates voice,
+  delivery and rhythm against the reference. The score is computed in code;
+  wrong words cap a speech take at 30. When no model answers, nothing is
+  scored and the player is asked to send again — a take is never scored
+  without being heard.
+
+Blockers: `CLOSEST_VOICE_RANGE_INVALID`, `CLOSEST_VOICE_TARGET_INVALID`,
+`CLOSEST_VOICE_CLIP_SECONDS_INVALID`,
+`CLOSEST_VOICE_CLIP_KIND_INVALID`, `CLOSEST_VOICE_RECORD_SECONDS_INVALID`,
+`CLOSEST_VOICE_AUDIO_REQUIRED`.
 
 ## Midpoint — a QA signal, never a rejection
 

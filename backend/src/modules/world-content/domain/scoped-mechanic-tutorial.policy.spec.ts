@@ -220,6 +220,55 @@ describe('scoped mechanic tutorial flow contract', () => {
     ]);
   });
 
+  it('lets a World choose its own qassa-athar animals but not the version', () => {
+    const baseline = {
+      kind: 'qassa-athar' as const,
+      version: 1 as const,
+      hiddenAnimalId: 'cheetah',
+      guesses: [
+        { team: 'team-a' as const, animalId: 'plains-zebra' },
+        { team: 'team-b' as const, animalId: 'jaguar' },
+        { team: 'team-a' as const, animalId: 'cheetah' },
+      ],
+    };
+    const otherAnimals = {
+      ...baseline,
+      hiddenAnimalId: 'red-fox',
+      guesses: [
+        { team: 'team-a' as const, animalId: 'gray-wolf' },
+        { team: 'team-b' as const, animalId: 'brown-bear' },
+        { team: 'team-a' as const, animalId: 'red-fox' },
+      ],
+    };
+    expect(
+      validateScopedTutorialFlow('qassa-athar', otherAnimals, baseline),
+    ).toEqual([]);
+
+    const issues = validateScopedTutorialFlow(
+      'qassa-athar',
+      { ...baseline, version: 2 as 1 },
+      baseline,
+    );
+    expect(issues.map((item) => item.details?.field)).toEqual(['version']);
+    expect(
+      validateScopedTutorialFlow('qassa-athar', {
+        kind: 'marhala',
+        version: 1,
+        prompt: 'سؤال',
+        correctAnswer: 'صح',
+        submittedAnswer: 'صح',
+        teamAPosition: 1,
+        teamBPosition: 2,
+        activeTeam: 'team-a',
+        difficulty: 'hard',
+        movement: 4,
+        baseLanding: 5,
+        tile: 'normal',
+        finalLanding: 5,
+      }).map((item) => item.code),
+    ).toEqual(['SCOPED_TUTORIAL_KIND_MISMATCH']);
+  });
+
   it('locks Combo stage order, Marhala movement roles, and La Tahriqha structure', () => {
     const combo = {
       kind: 'combo' as const,

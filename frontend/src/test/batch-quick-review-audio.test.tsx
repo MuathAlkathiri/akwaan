@@ -150,4 +150,51 @@ describe("a sound question on the batch screen", () => {
       expect.stringContaining("/uploads/tracer.wav"),
     );
   });
+
+  it("attaches a MyInstants audio clip through chooseCandidateMediaSuggestion without browser decoding", async () => {
+    const api = await import("@/features/content-engine-review/api");
+    vi.mocked(audioClipToWav).mockClear();
+    const chooseSuggestion = vi
+      .spyOn(api, "chooseCandidateMediaSuggestion")
+      .mockResolvedValue({} as never);
+    const onChanged = vi.fn();
+    show(
+      [
+        soundCard({
+          mediaPlan: [
+            {
+              slotKey: "item-audio",
+              purpose: "gameplay",
+              required: true,
+              status: "planned",
+              suggestions: [
+                {
+                  provider: "myinstants",
+                  title: "Zoro Oni Giri",
+                  mediaType: "audio" as const,
+                  downloadUrl:
+                    "https://www.myinstants.com/media/sounds/zoro-onigiri.mp3",
+                  previewUrl:
+                    "https://www.myinstants.com/media/sounds/zoro-onigiri.mp3",
+                },
+              ],
+            },
+          ],
+        }),
+      ],
+      onChanged,
+    );
+
+    const card = screen.getByTestId("batch-card-s1");
+    fireEvent.click(
+      within(card).getByRole("button", { name: "استخدم هذا الصوت" }),
+    );
+
+    await waitFor(() => expect(onChanged).toHaveBeenCalled());
+    expect(audioClipToWav).not.toHaveBeenCalled();
+    expect(chooseSuggestion).toHaveBeenCalledWith("s1", "item-audio", {
+      expectedMediaReviewRevision: 4,
+      downloadUrl: "https://www.myinstants.com/media/sounds/zoro-onigiri.mp3",
+    });
+  });
 });

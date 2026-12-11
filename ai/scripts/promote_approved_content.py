@@ -596,6 +596,11 @@ CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "movies": ("movies", "world-1787503885931", "عالم الافلام", "عالم الأفلام"),
     "cars": ("cars", "world-1787503872700", "عالم السيارات"),
     "general-knowledge": ("general-knowledge", "world-1787503939420", "عالم المعلومات"),
+    "music": ("music", "الأغاني", "عالم الأغاني", "عالم الاغاني", "اغاني"),
+    # Food (owner, 2026-12-10) — no runtime World yet; expected on the canonical slug.
+    "food": ("food", "الأكل", "الاكل", "عالم الأكل", "عالم الاكل"),
+    # Animals (owner, 2026-12-11) — no runtime World yet; expected on the canonical slug.
+    "animals": ("animals", "الحيوانات", "عالم الحيوانات"),
 }
 
 CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
@@ -603,14 +608,44 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "champions-league": ("champions-league", "scope-1785790471367", "ابطال اوروبا", "أبطال أوروبا", "دوري أبطال أوروبا"),
     "world-cup": ("world-cup", "scope-1785788790909", "كأس العالم"),
     "saudi-league": ("saudi-league", "scope-1785790461277", "الدوري السعودي"),
-    "naruto": ("naruto", "scope-1785880972070", "ناروتو"),
-    "one-piece": ("one-piece", "scope-1785795316988", "ون بيس"),
+    "naruto": ("naruto", "scope-1785795316988", "ناروتو"),
+    "one-piece": ("one-piece", "scope-1785880972070", "ون بيس"),
     "attack-on-titan": ("attack-on-titan", "scope-1785880979981", "هجوم العمالقة"),
     "bleach": ("bleach", "scope-1785880986570", "بليتش"),
     "call-of-duty": ("call-of-duty", "scope-1785795334994", "كول اوف ديوتي"),
     "fifa": ("fifa", "scope-1785881042167", "فيفا"),
     "gta": ("gta", "قراند"),
     "overwatch": ("overwatch", "scope-1785881026837", "اوفر ووتش"),
+    # Cars — the six Scopes approved 2026-11-20 (roadmap §16.7).
+    "american-cars": ("american-cars", "scope-1788035599200", "سيارات أمريكية"),
+    "japanese-cars": ("japanese-cars", "scope-1788035582286", "سيارات يابانية"),
+    "german-cars": ("german-cars", "scope-1788035589713", "سيارات ألمانية"),
+    "korean-cars": ("korean-cars", "scope-1794604104363", "سيارات كورية"),
+    "sports-cars": ("sports-cars", "scope-1788035732770", "سيارات رياضية"),
+    "chinese-cars": ("chinese-cars", "scope-1794604119861", "سيارات صينية"),
+    # Music — canonical slugs reconciled in Production 2026-09-03 (§25.6),
+    # plus expansion scopes (levantine, iraqi, sheilat, maghreb).
+    "saudi-music": ("saudi-music", "أغاني سعودية", "اغاني سعودية"),
+    "gulf-music": ("gulf-music", "أغاني خليجية", "اغاني خليجية"),
+    "egyptian-music": ("egyptian-music", "أغاني مصرية", "اغاني مصرية"),
+    "international-music": ("international-music", "أغاني أجنبية", "اغاني اجنبية"),
+    "levantine-music": ("levantine-music", "أغاني شامية", "اغاني شامية"),
+    "iraqi-music": ("iraqi-music", "أغاني عراقية", "اغاني عراقية"),
+    "sheilat": ("sheilat", "شيلات", "الشيلات"),
+    "maghreb-music": ("maghreb-music", "أغاني مغاربية", "اغاني مغاربية"),
+    "zaman-al-tayyibin": ("zaman-al-tayyibin", "زمن الطيبين", "زمن الطيّبين"),
+    "spacetoon": ("spacetoon", "سبيستون", "سبيس تون"),
+    # Food — PROVISIONAL keys and names (2026-12-10) until the Families role's
+    # ANGLES.md lands; mirrored in authoring-target-aliases.ts.
+    "saudi-gulf-dishes": ("saudi-gulf-dishes", "أكلات سعودية وخليجية"),
+    "restaurants-fast-food": ("restaurants-fast-food", "مطاعم ووجبات سريعة"),
+    "world-dishes": ("world-dishes", "أكلات عالمية"),
+    "sweets-coffee": ("sweets-coffee", "حلويات وقهوة"),
+    "arab-cuisine": ("arab-cuisine", "مطبخ عربي"),
+    "snacks-baqala": ("snacks-baqala", "سناكات البقالة"),
+    # Animals — wild, «حيوانات البر», which replaced savanna (owner,
+    # 2026-12-11); mirrored in authoring-target-aliases.ts.
+    "wild": ("wild", "حيوانات البر", "البر"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

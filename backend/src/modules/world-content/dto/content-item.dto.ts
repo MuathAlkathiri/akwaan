@@ -1,7 +1,9 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
   ArrayMinSize,
+  ArrayNotEmpty,
   IsArray,
   IsBoolean,
   IsEnum,
@@ -174,4 +176,16 @@ export class QueryContentItemsDto {
   @IsOptional() @IsMongoId() scopeId?: string;
   @IsOptional() @IsMongoId() challengeTypeId?: string;
   @IsOptional() @IsEnum(ContentItemStatus) status?: ContentItemStatus;
+}
+
+/** The Admin's «احتياطي» switch, applied to one item or a selection. */
+export class SetContentItemsFallbackDto {
+  @IsArray()
+  @ArrayNotEmpty()
+  @ArrayMaxSize(5000)
+  @IsMongoId({ each: true })
+  itemIds!: string[];
+
+  @IsBoolean()
+  isFallback!: boolean;
 }

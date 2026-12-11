@@ -1,5 +1,5 @@
 import { isRetiredMechanic } from "@/features/live-game-session/match/challenge-identity";
-import type { PlayableWorld } from "../types";
+import type { PlayableScope, PlayableWorld } from "../types";
 
 /**
  * The signature mechanic each headline World is known by, for the home card
@@ -55,4 +55,40 @@ export function worldSignatureLabel(world: PlayableWorld): string | undefined {
       );
     }),
   )?.label;
+}
+
+/**
+ * A World's own challenge, read from its playable Scopes: the board slot whose
+ * family is `signature`. The catalogue makes a signature mechanic exclusive to
+ * one World, so this answers for a World added next month with no edit here,
+ * and it names the mechanic the way the World's board does (`displayName`).
+ *
+ * When Scopes disagree (one renamed, say), the name most of them use wins. A
+ * retired mechanic never counts, and a World with no signature slot answers
+ * undefined rather than a guess.
+ */
+export function worldSignatureFromScopes(
+  scopes: readonly PlayableScope[] | undefined,
+): string | undefined {
+  const votes = new Map<string, number>();
+  for (const scope of scopes ?? []) {
+    const slot = scope.usableSlots.find(
+      (entry) =>
+        entry.family === "signature" &&
+        !isRetiredMechanic(entry.challengeTypeSlug) &&
+        entry.displayName.trim(),
+    );
+    if (!slot) continue;
+    const label = slot.displayName.trim();
+    votes.set(label, (votes.get(label) ?? 0) + 1);
+  }
+  let best: string | undefined;
+  let bestVotes = 0;
+  for (const [label, count] of votes) {
+    if (count > bestVotes) {
+      best = label;
+      bestVotes = count;
+    }
+  }
+  return best;
 }

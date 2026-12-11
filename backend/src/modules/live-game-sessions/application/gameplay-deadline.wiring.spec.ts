@@ -54,7 +54,9 @@ const DEADLINE_CONTRACT: Record<
 > = {
   'core-round-runtime': { kind: 'interaction' },
   bomb: { kind: 'session-clock' },
-  'read-your-opponent': { kind: 'interaction' },
+  // The reveal hold between items. The answering window itself is still the
+  // interaction's (`prompt.deadlineAt`), armed whenever the hold is not.
+  'read-your-opponent': { kind: 'runtime-state' },
   'top-5': { kind: 'none' },
   rakkibha: { kind: 'runtime-state' },
   closest: { kind: 'runtime-state' },
@@ -69,6 +71,8 @@ const DEADLINE_CONTRACT: Record<
   // The dish window itself: thirty seconds of choosing, armed at Fair-Start.
   'la-tahriqha': { kind: 'runtime-state' },
   'moving-xo': { kind: 'runtime-state' },
+  // The sixty-second turn; a round's first turn is armed at Fair-Start.
+  'qassa-athar': { kind: 'runtime-state' },
 };
 
 /** A live runtime carrying whatever the mechanic uses to express a deadline. */

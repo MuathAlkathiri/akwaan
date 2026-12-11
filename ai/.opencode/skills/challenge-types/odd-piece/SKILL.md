@@ -159,12 +159,12 @@ never from obscurity:
   wheel from a clearly different maker.
 - **Medium — same class, medium part.** A rival's tail-light, exhaust layout or
   steering wheel.
-- **Hard — same maker or sibling model, small part.** A gear selector, mirror
-  cap or light signature from a closely related car. It must still be decidable
+- **Hard — same maker or sibling model, small part.** A light signature or
+  rear diffuser from a closely related car. It must still be decidable
   from design detail by someone who knows the cars, not a coin flip.
 
 Vary the part across a Challenge's three puzzles: three grilles in a row is a
-drill, not a game. Exterior and interior photographs are both valid.
+drill, not a game. Use exterior photographs only (see below).
 
 ## Content Safety Rules
 
@@ -182,6 +182,16 @@ are invalid.
 image and the original. No second edit, however small. The changed part must
 not also appear unchanged elsewhere in the frame — a car showing both its own
 wheel and the intruder wheel answers itself.
+
+**Wheels are one part.** A wheel-rim swap replaces *every* wheel visible in the
+photograph with the intruder's design, so the set is judged against the car's
+own wheel design, never by comparing one wheel with its siblings. Judge a
+wheel-rim item as a single, valid part like a grille or a headlight pair.
+
+**Exterior only.** Cabin swaps are paused: steering wheels, centre screens
+and gear selectors all came back as the same part with the badge removed, or
+as different screen content rather than a different part. An interior item is
+not valid until the edit model improves.
 
 **Visual fairness — the core rule of this mechanic.** The changed part must be
 findable by *automotive knowledge alone*. It must never be findable by:
@@ -212,8 +222,9 @@ swallows the neighbouring parts makes a wrong answer correct.
 ## Scope Compatibility
 
 Cars World only — `odd-piece` is bound to `cars` and is not intended to run in
-other Worlds. Canonical Cars Scopes in the authoring manifest are `cars-mix`,
-`german-cars`, `japanese-cars`, `supercars`. Respect each Scope's boundary: a
+other Worlds. Canonical Cars Scopes in the authoring manifest are the six
+approved on 2026-11-20: `american-cars`, `japanese-cars`, `german-cars`,
+`korean-cars`, `sports-cars`, `chinese-cars`. Respect each Scope's boundary: a
 German-cars puzzle should use vehicles that belong in that Scope's world of
 reference, for the target and for the part's donor.
 

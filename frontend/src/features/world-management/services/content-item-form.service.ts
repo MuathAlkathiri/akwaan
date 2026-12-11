@@ -445,6 +445,7 @@ export const CLOSEST_SLIDER_MODES = [
   "numeric-references",
   "between-anchors",
   "colour-hue",
+  "voice-mimic",
 ] as const;
 
 /** «تذكّر اللون»: the wheel is the range, so the author never sets these. */
@@ -454,6 +455,24 @@ export const CLOSEST_COLOUR_BOUNDS = {
   step: "1",
 } as const;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
+
+/** «تقليد الصوت»: similarity is always scored 0..100 with target fixed to 100. */
+export const CLOSEST_VOICE_MIMIC_BOUNDS = {
+  min: "0",
+  max: "100",
+  step: "1",
+  correctValue: "100",
+} as const;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
+export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
+
+export type ClosestVoiceClipKind = "speech" | "sound-effect";
+
+export const CLOSEST_VOICE_CLIP_KINDS: readonly ClosestVoiceClipKind[] = [
+  "speech",
+  "sound-effect",
+] as const;
 
 /**
  * The hue of a `#rrggbb` colour, or undefined when it has none.
@@ -795,9 +814,18 @@ export interface AnswerFormState {
     | "numeric-range"
     | "numeric-references"
     | "between-anchors"
-    | "colour-hue";
+    | "colour-hue"
+    | "voice-mimic";
   /** `colour-hue` only: seconds the picture stays in colour; blank = default. */
   closestRevealSeconds: string;
+  /** `voice-mimic` only: speech (tone + words) or sound-effect (tone + rhythm). */
+  closestVoiceClipKind: ClosestVoiceClipKind;
+  /** `voice-mimic` only: max recording duration in seconds (3–10, default 8). */
+  closestVoiceMaxRecordSeconds: string;
+  /** `voice-mimic` only: optional reference transcript when `clipKind === 'speech'`. */
+  closestVoiceTargetTranscript: string;
+  /** `voice-mimic` only: measured length of the reference clip, in seconds. */
+  closestVoiceClipSeconds: string;
   /**
    * How the number is read. Explicit, never inferred from magnitude — a count of
    * 1930 and the year 1930 are the same number.
@@ -834,6 +862,12 @@ export function emptyAnswerState(
     // slider, not for anything being authored now.
     closestInteraction: "",
     closestRevealSeconds: "",
+    closestVoiceClipKind: "speech",
+    closestVoiceMaxRecordSeconds: String(
+      CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+    ),
+    closestVoiceTargetTranscript: "",
+    closestVoiceClipSeconds: "",
     closestDisplayFormat: "number",
     closestMin: "",
     closestMax: "",
@@ -914,11 +948,19 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
     item.mechanicPayload as
       | {
           closestSlider?: {
-            mode?: "numeric-range" | "between-anchors" | "colour-hue";
+            mode?:
+              | "numeric-range"
+              | "between-anchors"
+              | "colour-hue"
+              | "voice-mimic";
             min?: number;
             max?: number;
             step?: number;
             revealSeconds?: number;
+            clipKind?: ClosestVoiceClipKind;
+            maxRecordSeconds?: number;
+            targetTranscript?: string;
+            clipSeconds?: number;
             unit?: string;
             displayFormat?: "number" | "calendar-year";
             leftAnchor?: string;
@@ -953,7 +995,11 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
       })),
       correctOptionId: payload.correctOptionId ?? "",
       correctValue:
-        payload.correctValue === undefined ? "" : String(payload.correctValue),
+        payload.correctValue === undefined
+          ? closestSlider?.mode === "voice-mimic"
+            ? CLOSEST_VOICE_MIMIC_BOUNDS.correctValue
+            : ""
+          : String(payload.correctValue),
       acceptedTolerance:
         payload.acceptedTolerance === undefined
           ? ""
@@ -976,12 +1022,35 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
         closestSlider?.revealSeconds === undefined
           ? ""
           : String(closestSlider.revealSeconds),
+      closestVoiceClipKind:
+        closestSlider?.clipKind === "sound-effect" ? "sound-effect" : "speech",
+      closestVoiceMaxRecordSeconds:
+        closestSlider?.maxRecordSeconds === undefined
+          ? String(CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS)
+          : String(closestSlider.maxRecordSeconds),
+      closestVoiceTargetTranscript: closestSlider?.targetTranscript ?? "",
+      closestVoiceClipSeconds:
+        typeof closestSlider?.clipSeconds === "number"
+          ? String(closestSlider.clipSeconds)
+          : "",
       closestMin:
-        closestSlider?.min === undefined ? "" : String(closestSlider.min),
+        closestSlider?.min === undefined
+          ? closestSlider?.mode === "voice-mimic"
+            ? CLOSEST_VOICE_MIMIC_BOUNDS.min
+            : ""
+          : String(closestSlider.min),
       closestMax:
-        closestSlider?.max === undefined ? "" : String(closestSlider.max),
+        closestSlider?.max === undefined
+          ? closestSlider?.mode === "voice-mimic"
+            ? CLOSEST_VOICE_MIMIC_BOUNDS.max
+            : ""
+          : String(closestSlider.max),
       closestStep:
-        closestSlider?.step === undefined ? "" : String(closestSlider.step),
+        closestSlider?.step === undefined
+          ? closestSlider?.mode === "voice-mimic"
+            ? CLOSEST_VOICE_MIMIC_BOUNDS.step
+            : ""
+          : String(closestSlider.step),
       closestDisplayFormat:
         closestSlider?.displayFormat === "calendar-year"
           ? "calendar-year"
@@ -1077,7 +1146,10 @@ export function buildAnswerPayload(
     case "closest":
       return {
         mode: "closest",
-        correctValue: toNumber(answer.correctValue) as number,
+        correctValue:
+          answer.closestInteraction === "voice-mimic"
+            ? 100
+            : (toNumber(answer.correctValue) as number),
         ...(toNumber(answer.acceptedTolerance) === undefined
           ? {}
           : { acceptedTolerance: toNumber(answer.acceptedTolerance) }),
@@ -1380,43 +1452,81 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
           ...(values.answer.mode === "closest" &&
           hasClosestSliderMode(values.answer.closestInteraction)
             ? {
-                closestSlider: {
-                  mode:
-                    values.answer.closestInteraction === "numeric-references"
-                      ? "numeric-range"
-                      : values.answer.closestInteraction,
-                  min: toNumber(values.answer.closestMin),
-                  max: toNumber(values.answer.closestMax),
-                  ...(toNumber(values.answer.closestStep) === undefined
-                    ? {}
-                    : { step: toNumber(values.answer.closestStep) }),
-                  ...(values.answer.closestInteraction === "numeric-range" ||
-                  values.answer.closestInteraction === "numeric-references"
-                    ? values.answer.closestDisplayFormat === "calendar-year"
-                      ? { displayFormat: "calendar-year" as const }
-                      : values.answer.closestUnit.trim()
-                        ? { unit: values.answer.closestUnit.trim() }
-                        : {}
-                    : values.answer.closestInteraction === "colour-hue"
-                      ? toNumber(values.answer.closestRevealSeconds) ===
-                        undefined
-                        ? {}
-                        : {
-                            revealSeconds: toNumber(
-                              values.answer.closestRevealSeconds,
-                            ),
-                          }
-                      : {
-                          leftAnchor: values.answer.closestLeftAnchor.trim(),
-                          rightAnchor: values.answer.closestRightAnchor.trim(),
-                        }),
-                  ...(values.answer.closestInteraction === "numeric-references"
+                closestSlider:
+                  values.answer.closestInteraction === "voice-mimic"
                     ? {
-                        leftAnchor: values.answer.closestLeftAnchor.trim(),
-                        rightAnchor: values.answer.closestRightAnchor.trim(),
+                        mode: "voice-mimic" as const,
+                        min: 0,
+                        max: 100,
+                        step: 1,
+                        clipKind: values.answer.closestVoiceClipKind,
+                        maxRecordSeconds:
+                          toNumber(
+                            values.answer.closestVoiceMaxRecordSeconds,
+                          ) ?? CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+                        ...((toNumber(values.answer.closestVoiceClipSeconds) ??
+                          0) > 0
+                          ? {
+                              clipSeconds: Math.min(
+                                30,
+                                toNumber(values.answer.closestVoiceClipSeconds)!,
+                              ),
+                            }
+                          : {}),
+                        ...(values.answer.closestVoiceClipKind === "speech" &&
+                        values.answer.closestVoiceTargetTranscript.trim()
+                          ? {
+                              targetTranscript:
+                                values.answer.closestVoiceTargetTranscript.trim(),
+                            }
+                          : {}),
                       }
-                    : {}),
-                },
+                    : {
+                        mode:
+                          values.answer.closestInteraction ===
+                          "numeric-references"
+                            ? "numeric-range"
+                            : values.answer.closestInteraction,
+                        min: toNumber(values.answer.closestMin),
+                        max: toNumber(values.answer.closestMax),
+                        ...(toNumber(values.answer.closestStep) === undefined
+                          ? {}
+                          : { step: toNumber(values.answer.closestStep) }),
+                        ...(values.answer.closestInteraction ===
+                          "numeric-range" ||
+                        values.answer.closestInteraction ===
+                          "numeric-references"
+                          ? values.answer.closestDisplayFormat ===
+                            "calendar-year"
+                            ? { displayFormat: "calendar-year" as const }
+                            : values.answer.closestUnit.trim()
+                              ? { unit: values.answer.closestUnit.trim() }
+                              : {}
+                          : values.answer.closestInteraction === "colour-hue"
+                            ? toNumber(values.answer.closestRevealSeconds) ===
+                              undefined
+                              ? {}
+                              : {
+                                  revealSeconds: toNumber(
+                                    values.answer.closestRevealSeconds,
+                                  ),
+                                }
+                            : {
+                                leftAnchor:
+                                  values.answer.closestLeftAnchor.trim(),
+                                rightAnchor:
+                                  values.answer.closestRightAnchor.trim(),
+                              }),
+                        ...(values.answer.closestInteraction ===
+                        "numeric-references"
+                          ? {
+                              leftAnchor:
+                                values.answer.closestLeftAnchor.trim(),
+                              rightAnchor:
+                                values.answer.closestRightAnchor.trim(),
+                            }
+                          : {}),
+                      },
               }
             : {}),
         }
@@ -1684,10 +1794,11 @@ export function findLocalFormProblems(
         problems.push("حدد الخيار الصحيح من بين الخيارات المتاحة.");
       }
     } else if (values.answer.mode === "closest") {
-      const min = toNumber(values.answer.closestMin);
-      const max = toNumber(values.answer.closestMax);
-      const step = toNumber(values.answer.closestStep);
-      const target = toNumber(values.answer.correctValue);
+      const isVoiceMimic = values.answer.closestInteraction === "voice-mimic";
+      const min = isVoiceMimic ? 0 : toNumber(values.answer.closestMin);
+      const max = isVoiceMimic ? 100 : toNumber(values.answer.closestMax);
+      const step = isVoiceMimic ? 1 : toNumber(values.answer.closestStep);
+      const target = isVoiceMimic ? 100 : toNumber(values.answer.correctValue);
       if (target === undefined) {
         problems.push("القيمة الصحيحة لمين أقرب مطلوبة ويجب أن تكون رقماً.");
       }
@@ -1723,66 +1834,98 @@ export function findLocalFormProblems(
     const interaction = values.answer.closestInteraction;
     if (authoring.isNewItem && !hasClosestSliderMode(interaction)) {
       problems.push(
-        "اختر طريقة التفاعل لمين أقرب: نطاق رقمي، بين نقطتي ارتكاز، أو تذكّر اللون.",
+        "اختر طريقة التفاعل لمين أقرب: نطاق رقمي، بين نقطتي ارتكاز، تذكّر اللون، أو تقليد الصوت.",
       );
     }
     if (hasClosestSliderMode(interaction)) {
       // The fast local half of the backend's own contract, so an author is told
       // at the form rather than by a save that fails.
-      const min = toNumber(values.answer.closestMin);
-      const max = toNumber(values.answer.closestMax);
-      const step = toNumber(values.answer.closestStep);
-      const target = toNumber(values.answer.correctValue);
-      if (min === undefined || max === undefined || min >= max)
-        problems.push(
-          "حدّد حدًّا أدنى وحدًّا أعلى صحيحين، والأدنى أقل من الأعلى.",
-        );
-      else if (target !== undefined && (target < min || target > max))
-        problems.push("الإجابة الصحيحة يجب أن تقع داخل النطاق المحدد.");
-      if (values.answer.closestStep.trim() && (step === undefined || step <= 0))
-        problems.push("الخطوة يجب أن تكون رقمًا موجبًا.");
-      if (
-        (interaction === "numeric-range" ||
-          interaction === "numeric-references") &&
-        values.answer.closestDisplayFormat === "calendar-year" &&
-        values.answer.closestUnit.trim()
-      )
-        problems.push("سؤال السنة لا يأخذ وحدة — الرقم نفسه هو السنة.");
-      if (interaction === "colour-hue") {
-        if (min !== 0 || max !== 360)
-          problems.push("سؤال اللون يغطي دائرة الألوان كاملة: من 0 إلى 360.");
-        if (target !== undefined && target >= 360)
-          problems.push("اختر اللون الصحيح من منتقي الألوان.");
-        const reveal = toNumber(values.answer.closestRevealSeconds);
+      if (interaction === "voice-mimic") {
         if (
-          values.answer.closestRevealSeconds.trim() &&
-          (reveal === undefined ||
-            !Number.isInteger(reveal) ||
-            reveal < 1 ||
-            reveal > CLOSEST_COLOUR_REVEAL_MAX_SECONDS)
+          !(CLOSEST_VOICE_CLIP_KINDS as readonly string[]).includes(
+            values.answer.closestVoiceClipKind,
+          )
         )
           problems.push(
-            `مدة ظهور الصورة ملوّنة عدد صحيح من 1 إلى ${CLOSEST_COLOUR_REVEAL_MAX_SECONDS} ثوانٍ.`,
+            "اختر نوع المقطع الصوتي: كلام / جملة أو صرخة / صوت.",
           );
-        if (values.mediaType !== "image")
-          problems.push("سؤال اللون يحتاج صورة: اللون موجود فيها.");
-      }
-      if (
-        interaction === "between-anchors" ||
-        interaction === "numeric-references"
-      ) {
-        const left = values.answer.closestLeftAnchor.trim();
-        const right = values.answer.closestRightAnchor.trim();
-        if (!left || !right || left === right)
-          problems.push("نقطتا الارتكاز مطلوبتان ويجب أن تكونا مختلفتين.");
+        const maxRecord = toNumber(values.answer.closestVoiceMaxRecordSeconds);
         if (
-          interaction === "numeric-references" &&
-          min !== undefined &&
-          max !== undefined &&
-          target !== undefined &&
-          !(min < target && target < max)
+          values.answer.closestVoiceMaxRecordSeconds.trim() &&
+          (maxRecord === undefined ||
+            !Number.isInteger(maxRecord) ||
+            maxRecord < CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS ||
+            maxRecord > CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS)
         )
-          problems.push("القيمة المطلوبة يجب أن تقع بين المرجعين الرقميين.");
+          problems.push(
+            `أقصى مدة تسجيل عدد صحيح من ${CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS} إلى ${CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS} ثوانٍ.`,
+          );
+        if (
+          values.mediaType !== "audio" ||
+          !values.mediaUrls.some((url) => url.trim())
+        )
+          problems.push(
+            "سؤال تقليد الصوت يحتاج ملف صوت مرجعي (الوسائط: صوت).",
+          );
+      } else {
+        const min = toNumber(values.answer.closestMin);
+        const max = toNumber(values.answer.closestMax);
+        const step = toNumber(values.answer.closestStep);
+        const target = toNumber(values.answer.correctValue);
+        if (min === undefined || max === undefined || min >= max)
+          problems.push(
+            "حدّد حدًّا أدنى وحدًّا أعلى صحيحين، والأدنى أقل من الأعلى.",
+          );
+        else if (target !== undefined && (target < min || target > max))
+          problems.push("الإجابة الصحيحة يجب أن تقع داخل النطاق المحدد.");
+        if (
+          values.answer.closestStep.trim() &&
+          (step === undefined || step <= 0)
+        )
+          problems.push("الخطوة يجب أن تكون رقمًا موجبًا.");
+        if (
+          (interaction === "numeric-range" ||
+            interaction === "numeric-references") &&
+          values.answer.closestDisplayFormat === "calendar-year" &&
+          values.answer.closestUnit.trim()
+        )
+          problems.push("سؤال السنة لا يأخذ وحدة — الرقم نفسه هو السنة.");
+        if (interaction === "colour-hue") {
+          if (min !== 0 || max !== 360)
+            problems.push("سؤال اللون يغطي دائرة الألوان كاملة: من 0 إلى 360.");
+          if (target !== undefined && target >= 360)
+            problems.push("اختر اللون الصحيح من منتقي الألوان.");
+          const reveal = toNumber(values.answer.closestRevealSeconds);
+          if (
+            values.answer.closestRevealSeconds.trim() &&
+            (reveal === undefined ||
+              !Number.isInteger(reveal) ||
+              reveal < 1 ||
+              reveal > CLOSEST_COLOUR_REVEAL_MAX_SECONDS)
+          )
+            problems.push(
+              `مدة ظهور الصورة ملوّنة عدد صحيح من 1 إلى ${CLOSEST_COLOUR_REVEAL_MAX_SECONDS} ثوانٍ.`,
+            );
+          if (values.mediaType !== "image")
+            problems.push("سؤال اللون يحتاج صورة: اللون موجود فيها.");
+        }
+        if (
+          interaction === "between-anchors" ||
+          interaction === "numeric-references"
+        ) {
+          const left = values.answer.closestLeftAnchor.trim();
+          const right = values.answer.closestRightAnchor.trim();
+          if (!left || !right || left === right)
+            problems.push("نقطتا الارتكاز مطلوبتان ويجب أن تكونا مختلفتين.");
+          if (
+            interaction === "numeric-references" &&
+            min !== undefined &&
+            max !== undefined &&
+            target !== undefined &&
+            !(min < target && target < max)
+          )
+            problems.push("القيمة المطلوبة يجب أن تقع بين المرجعين الرقميين.");
+        }
       }
     }
   }

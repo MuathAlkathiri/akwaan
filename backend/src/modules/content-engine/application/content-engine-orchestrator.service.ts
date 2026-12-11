@@ -11,6 +11,7 @@ import {
   REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { SongLengthQuestionService } from './song-length-question.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
@@ -26,6 +27,15 @@ import {
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
+import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
+import {
+  ODD_PIECE_SLUG,
+  FIRST_NOTE_SLUG,
+} from '../../world-content/domain/world-content.constants';
+import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
+import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
+import { MediaLibraryService } from './media-library.service';
+import type { VehiclePhotoHostSummary } from '../domain/vehicle-photo';
 import {
   GenerationSpecValidationError,
   GenerationSpecification,
@@ -46,6 +56,7 @@ import {
 } from './deterministic-screen.service';
 import { EngineBudgetService } from './engine-budget.service';
 import { FactVerificationService } from './fact-verification.service';
+import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
   APPROVED_PLAN_CHECKPOINT_STAGE,
   GenerationJobService,
@@ -112,7 +123,23 @@ export class ContentEngineOrchestratorService {
     private readonly sourcedNumbers?: SourcedNumberQuestionService,
     @Optional()
     private readonly fcCards?: FcCardQuestionService,
+    @Optional()
+    private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
+    @Optional()
+    private readonly mediaLibrary?: MediaLibraryService,
+    @Optional()
+    private readonly songLengths?: SongLengthQuestionService,
+    @Optional()
+    private readonly dishes?: LaTahriqhaDishService,
   ) {}
+
+  /** The dish records a composed لا تحرقها item is checked against. */
+  private dishRecords(): LaTahriqhaDishService {
+    return (this.dishRecordsFallback ??=
+      this.dishes ?? new LaTahriqhaDishService(this.config));
+  }
+
+  private dishRecordsFallback?: LaTahriqhaDishService;
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
     const leased = await this.jobs.lease({ owner });
@@ -387,12 +414,28 @@ export class ContentEngineOrchestratorService {
           try {
             existingPrompts = (session?.historicalRecords ?? [])
               .map((record) => {
+                const mode = (
+                  record.draft as { answerPayload?: { mode?: unknown } }
+                )?.answerPayload?.mode;
+                if (mode === 'odd_piece') {
+                  return oddPieceLibrarySignature(record.draft) ?? '';
+                }
                 const prompt = (record.draft as { prompt?: { ar?: unknown } })
                   ?.prompt?.ar;
                 return typeof prompt === 'string' ? prompt : '';
               })
               .filter(Boolean);
             existingEntityIds = (session?.historicalRecords ?? [])
+              // A song turned down with no clip attached was rejected for
+              // its missing audio, not for itself: it may be asked again
+              // (owner, 2026-12-11; five of nineteen pins were lost so).
+              .filter(
+                (record) =>
+                  !(
+                    record.rejectedWithoutMedia &&
+                    job.mechanicKey === FIRST_NOTE_SLUG
+                  ),
+              )
               .map(
                 (record) =>
                   (record.draft as { metadata?: { entityId?: unknown } })
@@ -559,6 +602,17 @@ export class ContentEngineOrchestratorService {
       });
 
       if (!rows.length) {
+        // Odd piece: the cars the owner has real photos of, so hosts are
+        // picked from them. Best effort — an unreadable library costs a hint.
+        let vehiclePhotoLibrary: VehiclePhotoHostSummary[] = [];
+        if (job.mechanicKey === ODD_PIECE_SLUG && this.mediaLibrary) {
+          try {
+            vehiclePhotoLibrary =
+              await this.mediaLibrary.listVehiclePhotoHosts();
+          } catch {
+            vehiclePhotoLibrary = [];
+          }
+        }
         await this.generator.generate({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
@@ -569,6 +623,7 @@ export class ContentEngineOrchestratorService {
           existingPrompts,
           existingEntityIds,
           ...(answerLibrary.length ? { answerLibrary } : {}),
+          ...(vehiclePhotoLibrary.length ? { vehiclePhotoLibrary } : {}),
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,
@@ -672,9 +727,13 @@ export class ContentEngineOrchestratorService {
         // An answer taken from a dataset record is checked against that record,
         // not searched for again: its two sources are the evidence. So is an
         // FC card question, against the stored card it shows.
+        // A لا تحرقها dish is checked card by card against the verified
+        // record it was drawn from (`la-tahriqha-dishes.ts`).
         const result =
           this.sourcedNumbers?.verify(row) ??
+          (await this.songLengths?.verify(row)) ??
           (await this.fcCards?.verify(row)) ??
+          this.dishRecords().verify(row) ??
           (await this.facts.verify(row.factualClaims ?? [], {
             jobId: job.jobId,
             candidateId: row.candidateId ?? String(row._id),
@@ -889,12 +948,20 @@ export class ContentEngineOrchestratorService {
     const compatibility = row.compatibilityEvaluation as {
       preDraft?: { blockers?: unknown[] };
     } | null;
-    // An item the engine drew is its picture: a judge that reads only the
-    // words would be paid to assess a puzzle it cannot see. The answer is
-    // right by construction, and a person looks at the drawing.
+    // An item the engine drew is its picture, and `colour-hue` / `voice-mimic`
+    // items depend on the retrieved image's measured colour or uploaded audio
+    // clip: a text-only judge cannot see the picture or hear the audio and
+    // would reject valid items before media enrichment runs.
     if (
       (row.authoring as { composedVisual?: unknown } | null)?.composedVisual
     ) {
+      return false;
+    }
+    const closestMode = (
+      (row.draft as { mechanicPayload?: { closestSlider?: { mode?: unknown } } } | null)
+        ?.mechanicPayload?.closestSlider?.mode
+    );
+    if (closestMode === 'colour-hue' || closestMode === 'voice-mimic') {
       return false;
     }
     const factState = facts?.state;
@@ -978,10 +1045,42 @@ export class ContentEngineOrchestratorService {
         ? { mediaPlan: outcome.mediaPlan }
         : {};
 
-      // Finding the image. Off unless enrichment and a discovery provider are
-      // both switched on; and whatever it finds arrives unreviewed, so the
-      // candidate stays blocked on a person either way.
+      const oddPieceIntent = (
+        (row.authoring as Record<string, unknown> | undefined)
+          ?.oddPieceMediaIntent ??
+        (row.draft as Record<string, unknown> | undefined)?.oddPieceMediaIntent
+      ) as OddPieceMediaIntent | undefined;
+
       if (
+        mayEnrich &&
+        job.mechanicKey === ODD_PIECE_SLUG &&
+        flags.enrichment &&
+        this.oddPieceMedia &&
+        oddPieceIntent &&
+        typeof oddPieceIntent.targetSearchQuery === 'string'
+      ) {
+        await this.jobs.renew({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+        });
+        const enriched = await this.oddPieceMedia.enrichCandidate({
+          candidateId: String(row._id),
+          jobId: job.jobId,
+          scopeKey: job.scopeKey,
+          mediaPlan: outcome.mediaPlan ?? stored,
+          mediaReviewRevision:
+            typeof row.mediaReviewRevision === 'number'
+              ? row.mediaReviewRevision
+              : 0,
+          intent: oddPieceIntent,
+        });
+        if (enriched.changed) {
+          Object.assign(changes, {
+            mediaPlan: enriched.mediaPlan,
+            ...enriched.draftSetPatch,
+          });
+        }
+      } else if (
         mayEnrich &&
         flags.enrichment &&
         this.mediaEnrichment?.isAvailable()
@@ -991,6 +1090,18 @@ export class ContentEngineOrchestratorService {
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
         });
+        const slider = (
+          row.draft as {
+            mechanicPayload?: {
+              closestSlider?: {
+                mode?: string;
+                clipKind?: 'speech' | 'sound-effect';
+                characterOrSource?: string;
+                referenceTranscript?: string;
+              };
+            };
+          } | null
+        )?.mechanicPayload?.closestSlider;
         const enriched = await this.mediaEnrichment.enrich({
           mechanicKey: job.mechanicKey,
           scopeKey: job.scopeKey,
@@ -1002,6 +1113,20 @@ export class ContentEngineOrchestratorService {
             candidateId: String(row.candidateId ?? row._id),
             question: questionTextOf(row.draft),
             acceptedAnswers: acceptedAnswersOf(row.draft),
+            ...(slider?.mode === 'voice-mimic'
+              ? {
+                  voiceMimic: {
+                    clipKind:
+                      slider.clipKind === 'sound-effect'
+                        ? 'sound-effect'
+                        : 'speech',
+                    characterOrSource: slider.characterOrSource ?? '',
+                    ...(slider.referenceTranscript
+                      ? { referenceTranscript: slider.referenceTranscript }
+                      : {}),
+                  },
+                }
+              : {}),
           },
         });
         Object.assign(changes, enriched.set);

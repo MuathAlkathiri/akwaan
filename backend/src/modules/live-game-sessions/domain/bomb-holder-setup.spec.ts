@@ -320,7 +320,7 @@ describe('Bomb initial holder setup', () => {
     }
   });
 
-  describe('after Start: initial holder on first arrival only', () => {
+  describe('after Start: the chosen holder on every arrival', () => {
     const playing = () => start(runtime(setup({ [A]: 'a1' }))).runtimeState;
 
     it('gives the bomb’s first arrival at a team to its initial holder', () => {
@@ -336,32 +336,30 @@ describe('Bomb initial holder setup', () => {
       expect(correct.assignment).toEqual({ teamId: B, participantId: 'b1' });
     });
 
-    it('never forces a later arrival back to the initial holder', () => {
-      // Team B has already had its first arrival.
+    it('gives every later arrival back to the chosen holder', () => {
+      // Owner, 2026-12-08: the holder a team chose keeps its bomb all game.
       const afterB = send(
         'submit-answer',
         { answer: 'ميسي' },
         playing(),
         'a1',
       ).runtimeState;
-      // Back to team A: its first turn was taken at Start, so existing rules decide.
       const toA = send(
         'submit-answer',
-        { answer: 'رونالدو' },
+        { answer: 'ميسي' },
         afterB,
         'b1',
         ROSTER,
         B,
       );
-      expect(toA.assignment).toBeUndefined();
-      // And to team B again: existing rules decide here too.
+      expect(toA.assignment).toEqual({ teamId: A, participantId: 'a1' });
       const toB = send(
         'submit-answer',
         { answer: 'ميسي' },
         toA.runtimeState,
-        'a2',
+        'a1',
       );
-      expect(toB.assignment).toBeUndefined();
+      expect(toB.assignment).toEqual({ teamId: B, participantId: 'b1' });
     });
 
     it('falls back to the existing rule when the initial holder is away', () => {

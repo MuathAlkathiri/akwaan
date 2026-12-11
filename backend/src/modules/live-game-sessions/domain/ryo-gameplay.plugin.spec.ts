@@ -157,6 +157,38 @@ describe('RYO gameplay plugin', () => {
     expect(restored.scoreEventsJson).toBe(state.scoreEventsJson);
   });
 
+  it('keeps both points of a doubted item that was answered right', () => {
+    let state = RYO_GAMEPLAY_PLUGIN.createInitialRuntimeState({
+      sessionId: 's',
+      runtimeId: 'r',
+      initialState: {
+        itemsJson: JSON.stringify([{ id: 'i1' }, { id: 'i2' }, { id: 'i3' }]),
+        teamIdsJson: JSON.stringify(['a', 'b']),
+        startingTeamId: 'a',
+        currentItemIndex: 0,
+        phase: 'collecting',
+        scoreEventsJson: '[]',
+        resultsJson: '[]',
+        teamActionJson: assignmentState,
+      },
+    });
+    state = advanceRyoChallengeState(
+      state,
+      [
+        { id: 'read', teamId: 'b', delta: -1 },
+        { id: 'vindicated', teamId: 'a', delta: 1 },
+      ],
+      { correct: true, decision: 'trust' },
+    );
+    expect(JSON.parse(String(state.scoreEventsJson))).toEqual([
+      expect.objectContaining({ teamId: 'b', delta: -1 }),
+      expect.objectContaining({ teamId: 'a', delta: 1 }),
+    ]);
+    const [result] = JSON.parse(String(state.resultsJson));
+    expect(JSON.parse(result.scoreEventJson)).toMatchObject({ teamId: 'b' });
+    expect(JSON.parse(result.itemScoreEventsJson)).toHaveLength(2);
+  });
+
   it('enforces answering and opposing team roles', () => {
     expect(() =>
       interaction.validateSubmissionForActor!(

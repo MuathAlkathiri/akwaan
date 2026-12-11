@@ -9,6 +9,11 @@ import {
   WorldChallengeSlotKey,
   WorldContentStatus,
 } from './world-content.constants';
+import type {
+  QassaAtharCell,
+  QassaAtharClue,
+  QassaAtharColumnKind,
+} from '../../live-game-sessions/domain/qassa-athar-clues';
 
 /**
  * Plain domain views. Policies operate on these rather than on Mongoose
@@ -169,11 +174,59 @@ export type ClosestSliderConfig =
       max: 360;
       step?: number;
       revealSeconds?: number;
+    }
+  | {
+      /**
+       * «تقليد الصوت» (D-129): a short reference audio clip plays and each
+       * team's assigned player records up to 2 takes within 20 seconds
+       * simultaneously. The server scores similarity 0–100 (tone/delivery +
+       * words when `clipKind === 'speech'`, tone/energy/rhythm when
+       * `clipKind === 'sound-effect'`) and `correctValue` is 100.
+       */
+      mode: 'voice-mimic';
+      min: 0;
+      max: 100;
+      step?: number;
+      clipKind: 'speech' | 'sound-effect';
+      maxRecordSeconds?: number;
+      targetTranscript?: string;
+      /**
+       * Length of the reference clip in seconds, measured when it is uploaded.
+       * The recording window opens only after the room has heard it.
+       */
+      clipSeconds?: number;
     };
 
 export const CLOSEST_COLOUR_HUE_MAX = 360;
 export const CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS = 4;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
+
+export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
+export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
+export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 20;
+/** Listening time assumed for a clip whose length was never measured. */
+export const CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS = 8;
+export const CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS = 30;
+/** Slack after the clip for the screen to load and start it. */
+export const CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS = 1;
+
+/**
+ * Seconds the room listens before the recording window opens: the clip's own
+ * length, rounded up, plus a second to load it.
+ */
+export function closestVoiceMimicListenSeconds(clipSeconds?: number): number {
+  const length =
+    typeof clipSeconds === 'number' &&
+    Number.isFinite(clipSeconds) &&
+    clipSeconds > 0
+      ? Math.min(CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS, clipSeconds)
+      : CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS;
+  return Math.ceil(length) + CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS;
+}
+export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
+export const CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE = 1;
 
 export interface ClosestMechanicPayload extends Record<string, unknown> {
   closestSlider?: ClosestSliderConfig;
@@ -485,6 +538,10 @@ export interface ContentItemView {
     | EkshifniPayload
     | LaTahriqhaPayload;
   isReusableAcrossSessions: boolean;
+  /** «احتياطي»: drawn only after the non-reserve unseen pool runs short. */
+  isFallback?: boolean;
+  /** When the item was stored, so the Admin can find older trial batches. */
+  createdAt?: string;
   status: ContentItemStatus;
   metadata?: {
     source?: string;
@@ -878,6 +935,44 @@ export interface StoredOddPieceV2TutorialScenario {
 
 export type StoredOddPieceTutorialScenario = StoredOddPieceV2TutorialScenario;
 
+/**
+ * «خمّن المخفي»: the editor picks the hidden animal and the guesses; every other
+ * field is derived on the server from the live animal list, in the exact
+ * shapes the game's own table projects (`rowsJson`, `cluesJson`,
+ * `columnsJson`), so the explainer and the match draw from one screen.
+ */
+export interface StoredQassaAtharTutorialScenario {
+  kind: 'qassa-athar';
+  version: 1;
+  hiddenAnimalId: string;
+  guesses: Array<{ team: 'team-a' | 'team-b'; animalId: string }>;
+  caption?: string;
+  columns: Array<{
+    key: string;
+    labelAr: string;
+    kind: QassaAtharColumnKind;
+  }>;
+  hiddenAnimalNameAr: string;
+  rows: Array<{
+    kind: 'guess';
+    guessNumber: number;
+    team: 'team-a' | 'team-b';
+    animalId: string;
+    nameAr: string;
+    correct: boolean;
+    cells: QassaAtharCell[];
+  }>;
+  /** Everything the table had established before the winning guess. */
+  clues: QassaAtharClue[];
+  outcome: {
+    winnerTeam: 'team-a' | 'team-b';
+    guessNumber: number;
+    points: number;
+    matchPointDelta: number;
+    reason: 'qassa-athar.found';
+  };
+}
+
 export type StoredTutorialScenario =
   | StoredRyoTutorialScenario
   | StoredClosestTutorialScenario
@@ -890,7 +985,8 @@ export type StoredTutorialScenario =
   | StoredLaqathaTutorialScenario
   | StoredFirstNoteTutorialScenario
   | StoredLaTahriqhaTutorialScenario
-  | StoredOddPieceTutorialScenario;
+  | StoredOddPieceTutorialScenario
+  | StoredQassaAtharTutorialScenario;
 
 /** Uniform issue shape for every validation and readiness surface. */
 export interface WorldContentIssue {

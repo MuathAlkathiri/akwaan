@@ -70,6 +70,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     "realm": "in-game",
     "title": "Minecraft",
     "titleAr": "ماينكرافت",
+    "fandomWiki": "minecraft",
     "example": "Woodland Mansion, Minecraft Java Edition"
   },
   "families": [
@@ -99,8 +100,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "صوت Mob أو Block أو حدث مسموع مميز",
-      "playerSolve": "صوت Mob أو Block أو حدث مسموع مميز",
+      "description": "صوت موب مميز من ثانية أو ثانيتين، والسؤال «الصوت هذا لأي موب؟». الإجابة اسم الموب (D-133).",
+      "playerSolve": "صوت موب معروف من داخل اللعبة (مثل فحيح الـCreeper قبل ما ينفجر، أو صوت الـEnderman، أو عواء الـWolf، أو صوت الـGhast)، والسؤال «الصوت هذا لأي موب؟». الإجابة اسم الموب بالإنجليزي كما يقوله القيمرز (D-124، D-126)، والخيارات الثلاثة الباقية موبات من نفس النوع (عدائية مع عدائية، مسالمة مع مسالمة). تجنّب الموبات اللي أصواتها شبه بعض (Zombie وHusk وDrowned، أو Skeleton وStray) في نفس السؤال. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي ماينكرافت ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Mob> idle1» أو «<Mob> hurt1» أو «<Mob> death»، مثل «Enderman idle1» أو «Wolf howl1» أو «Creeper fuse» (D-133).",
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -111,8 +112,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "status": "active",
       "pausedFor": [
         "read-your-opponent"
       ],
@@ -366,6 +366,106 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "pausedFor": [
         "read-your-opponent"
       ]
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من ماينكرافت، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). أصوات الموبات ممتعة للتقليد (مثل فحيح الـCreeper، أو صرخة الـGhast، أو «همم» الـVillager، أو عواء الـWolf). (D-129، D-134).",
+      "playerSolve": "اسمع نبرة المقطع الأصلي وإيقاعه وقلّده بأقرب إحساس. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي اللعبة ويعرضه على المراجع. نوع المقطع sound-effect. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Mob> idle1» أو «Creeper fuse» أو «Wolf howl1» (D-133).",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "mob-sound",
+          "name": "صوت موب",
+          "brief": "صوت موب معروف، نوع sound-effect",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أصلية من ماينكرافت فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة بلوك أو عنصر أو موب لونه ثابت في اللعبة (مثل الـCreeper الأخضر، أو الدايموند، أو الزمرد، أو الريدستون، أو اللابيس، أو الأميثيست). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان. السؤال بكلام القيمرز، وأسماء البلوكات والموبات بالإنجليزي (D-124، D-126).",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "block-item",
+          "name": "لون بلوك أو عنصر",
+          "brief": "خام أو بلوك أو عنصر لونه مميز وثابت",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "mob",
+          "name": "لون موب",
+          "brief": "موب لونه مميز وثابت (ممنوع الموبات اللي لونها عشوائي مثل الخروف)",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 60,
+      "imageAcquisition": "retrieve"
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من ماينكرافت على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الموب أو البلوك أو البيوم: متى انضاف للعبة على خط التحديثات، بين تحديثين معروفين (مثل Adventure Update وTrails & Tales، أو Nether Update وTricky Trials). ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما. أسماء التحديثات والموبات بالإنجليزي بكلام القيمرز (D-124، D-126).",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "mob",
+          "name": "بين تحديثين: موب",
+          "brief": "متى انضاف موب معروف (مثل Warden، Axolotl، Bee، Piglin)",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "block-biome",
+          "name": "بين تحديثين: بلوك أو بيوم",
+          "brief": "متى انضاف بلوك أو بيوم معروف (مثل Netherite، Cherry Grove، Deep Dark)",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 80
     }
   ]
 }

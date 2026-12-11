@@ -454,7 +454,7 @@ describe('the serialized request body OpenAI will validate', () => {
         };
       }
     ).candidates.items;
-    expect(item.properties.options.minItems).toBe(2);
+    expect(item.properties.options.minItems).toBe(4);
     expect(item.properties.options.maxItems).toBe(4);
     expect(item.properties.factualClaims.minItems).toBe(1);
     // And at source it is therefore still not strict-clean, by design.
@@ -579,7 +579,7 @@ describe('provider-specific schema adaptation', () => {
         };
       }
     ).candidates.items.properties.options;
-    expect(options.minItems).toBe(2);
+    expect(options.minItems).toBe(4);
     expect(options.maxItems).toBe(4);
     expect(wire).toEqual(RYO_CANDIDATE_SCHEMA);
   });

@@ -21,6 +21,7 @@ const mocks = vi.hoisted(() => ({
   startSession: vi.fn(),
   createMatch: vi.fn(),
   cancelSession: vi.fn(),
+  takeOverPlayers: vi.fn(),
 }));
 
 /** Every server call the wizard could possibly make, counted in one place. */
@@ -40,6 +41,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/features/live-game-session/api/live-session-api", () => ({
   createLiveSession: mocks.createSession,
   cancelLiveSession: mocks.cancelSession,
+  takeOverPreviousPlayers: mocks.takeOverPlayers,
 }));
 
 vi.mock("@/features/match-setup/api/unified-match.api", () => ({
@@ -177,6 +179,7 @@ beforeEach(() => {
   mocks.startSession.mockResolvedValue({ sessionId: "session-1", revision: 2 });
   mocks.createMatch.mockResolvedValue(boardSnapshot("session-1"));
   mocks.cancelSession.mockResolvedValue({ sessionId: "session-1", revision: 3 });
+  mocks.takeOverPlayers.mockResolvedValue({ invitedPlayerCount: 0 });
 });
 
 /** Picks a World, then its first four offered Scopes, then continues. */
@@ -250,25 +253,11 @@ describe("pre-match setup wizard", () => {
     expect(
       screen.getByRole("heading", { name: "اختر 4 نطاقات لهذا العالم" }),
     ).toBeTruthy();
-    expect(screen.getAllByTestId("scope-card-media")).toHaveLength(8);
+    // The orbit is the only view.
+    expect(screen.getAllByTestId("scope-capsule")).toHaveLength(8);
+    expect(screen.queryByRole("button", { name: "قائمة" })).toBeNull();
     expect(screen.getByTestId("scope-count")).toHaveTextContent("0/4");
     expect(serverCalls()).toBe(0);
-  });
-
-  it("does not count the retired ركّبها among a Scope's challenges", async () => {
-    // The fixture's slot_3 still holds rakkibha, as a stale catalogue could.
-    render(<MatchSetupWizard initialWorldId={ANIME} />);
-
-    await waitFor(() =>
-      expect(screen.getByTestId("match-setup-wizard").dataset.step).toBe(
-        "scopes",
-      ),
-    );
-    const counts = screen.getAllByText(/تحدٍ متاح/, { selector: "span" });
-    expect(counts.length).toBeGreaterThan(0);
-    for (const count of counts) {
-      expect(count.textContent?.replace(/\s+/g, "")).toBe("3تحدٍمتاح");
-    }
   });
 
   it("opens the Scope step for the chosen World and enforces exactly four", async () => {
@@ -279,12 +268,10 @@ describe("pre-match setup wizard", () => {
     expect(
       screen.getByRole("heading", { name: "اختر 4 نطاقات لهذا العالم" }),
     ).toBeTruthy();
-    expect(screen.getAllByTestId("scope-card-media")).toHaveLength(8);
-    expect(screen.getAllByTestId("scope-artwork-pending")).toHaveLength(8);
-    expect(screen.getAllByTestId("scope-card-media")[0]).toHaveClass(
-      "h-40",
-      "sm:h-44",
-    );
+    // No artwork per Scope: every capsule carries the same star disc.
+    expect(screen.getAllByTestId("scope-capsule")).toHaveLength(8);
+    expect(screen.getAllByTestId("scope-star-disc")).toHaveLength(8);
+    expect(screen.queryByTestId("scope-card-media")).toBeNull();
     expect(screen.getByTestId("scope-count").textContent).toBe("0/4");
     // Three Scopes cannot continue.
     for (const name of ANIME_FIRST_FOUR.slice(0, 3)) {
@@ -439,6 +426,9 @@ describe("pre-match setup wizard", () => {
       window.sessionStorage.getItem("live-session-reconnect:session-1"),
     ).toBe("reconnect-token");
     expect(mocks.cancelSession).not.toHaveBeenCalled();
+    // The phones of the host's previous game are invited across, once.
+    expect(mocks.takeOverPlayers).toHaveBeenCalledTimes(1);
+    expect(mocks.takeOverPlayers).toHaveBeenCalledWith("session-1");
   });
 
   it("does not duplicate creation on a double click", async () => {
@@ -462,6 +452,20 @@ describe("pre-match setup wizard", () => {
       expect(mocks.push).toHaveBeenCalledWith("/matches/session-1"),
     );
     expect(mocks.push).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens the new Match even when inviting the previous players fails", async () => {
+    const user = userEvent.setup();
+    mocks.takeOverPlayers.mockRejectedValue(new Error("offline"));
+    render(<MatchSetupWizard />);
+
+    await configureWholeMatch(user);
+    await user.click(screen.getByRole("button", { name: "جهّز الغرفة" }));
+
+    await waitFor(() =>
+      expect(mocks.push).toHaveBeenCalledWith("/matches/session-1"),
+    );
+    expect(mocks.cancelSession).not.toHaveBeenCalled();
   });
 
   describe("failure handling", () => {

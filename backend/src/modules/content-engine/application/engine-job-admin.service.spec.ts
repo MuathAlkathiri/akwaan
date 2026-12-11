@@ -237,8 +237,11 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
   // توب ٥ stood here until 2026-11-30, when it became generatable: every
   // family of it is composed from a ranked table the engine holds, so the
   // mechanic needed an answer mode even though the model never authors one.
-  // A mechanic with no authored answer mode at all takes its place.
-  it.each(['odd-piece'])(
+  // A mechanic with no authored answer mode at all takes its place. القطعة
+  // الدخيلة held it until 2026-12-07, when the engine learned to author it;
+  // اكشفني has no authored answer mode yet. لا تحرقها held it from its
+  // registration until 2026-12-10, when the engine learned to compose it.
+  it.each(['ekshifni'])(
     'keeps %s authoring-resolvable but blocks generation capability',
     async (mechanicKey) => {
       const { service, budget } = build(mechanicKey);
@@ -270,6 +273,21 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     const { service } = build(TOP5_SLUG);
 
     const result = await service.preflight(request(TOP5_SLUG));
+
+    expect(result.resolvable).toBe(true);
+    expect(result.generatorSupported).toBe(true);
+    expect(result.diagnostic?.code).not.toBe('MECHANIC_NOT_GENERATABLE');
+  });
+
+  /**
+   * لا تحرقها became generatable on 2026-12-10 the way توب ٥ did: composed
+   * from a verified dish record, never written by a model. Whether a Scope
+   * can fill a batch is then its records' business, not the mechanic's.
+   */
+  it('authors لا تحرقها, because the engine composes it from dish records', async () => {
+    const { service } = build('la-tahriqha');
+
+    const result = await service.preflight(request('la-tahriqha'));
 
     expect(result.resolvable).toBe(true);
     expect(result.generatorSupported).toBe(true);
@@ -318,7 +336,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(result.diagnostic).toBeUndefined();
   });
 
-  it.each(['odd-piece'])(
+  it.each(['ekshifni'])(
     'rejects unsupported %s before job persistence when preflight is skipped',
     async (mechanicKey) => {
       const jobs = {
@@ -448,7 +466,8 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
         updatedAt: new Date(),
       });
       const runtimeScopes = [
-        scope('s-naruto', 'w-anime', 'scope-1785880972070', 'ناروتو'),
+        scope('s-naruto', 'w-anime', 'scope-1785795316988', 'ناروتو'),
+        scope('s-one-piece', 'w-anime', 'scope-1785880972070', 'ون بيس'),
         scope('s-saudi', 'w-football', 'scope-1785790461277', 'الدوري السعودي'),
         // Overwatch's runtime slug; GTA has its own Scope with slug `gta`.
         scope('s-ow', 'w-vg', 'scope-1785881026837', 'Overwatch'),
@@ -489,6 +508,11 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(scopeOf('anime', 'naruto')).toMatchObject({
         name: 'ناروتو',
         runtimeScopeId: 's-naruto',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('anime', 'one-piece')).toMatchObject({
+        name: 'ون بيس',
+        runtimeScopeId: 's-one-piece',
         runtimeTargetResolved: true,
       });
       expect(scopeOf('football', 'saudi-league')).toMatchObject({

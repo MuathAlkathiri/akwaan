@@ -1,0 +1,310 @@
+{
+ "asOf": "2026-12-11",
+ "columns": [
+  "class",
+  "diet",
+  "habitat",
+  "weightKg",
+  "legs"
+ ],
+ "weightUnit": "kg (numbers under 0.1 appear in kg, e.g. 0.0018)",
+ "animals": [
+  {
+   "id": "lion",
+   "nameAr": "الأسد",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 199,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "tiger",
+   "nameAr": "النمر",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 257,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "التايغر",
+    "النمر البنغالي"
+   ]
+  },
+  {
+   "id": "gray-wolf",
+   "nameAr": "الذئب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 40,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الذئب الرمادي"
+   ]
+  },
+  {
+   "id": "brown-bear",
+   "nameAr": "الدب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 340,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الدب البني"
+   ]
+  },
+  {
+   "id": "red-fox",
+   "nameAr": "الثعلب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 8.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الثعلب الأحمر"
+   ]
+  },
+  {
+   "id": "spotted-hyena",
+   "nameAr": "الضبع",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 63,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الضبع المرقط"
+   ]
+  },
+  {
+   "id": "african-bush-elephant",
+   "nameAr": "الفيل",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 4050,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الفيل الأفريقي"
+   ]
+  },
+  {
+   "id": "giraffe",
+   "nameAr": "الزرافة",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 1555,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "plains-zebra",
+   "nameAr": "الحمار الوحشي",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 280,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الزيبرا"
+   ]
+  },
+  {
+   "id": "white-rhinoceros",
+   "nameAr": "وحيد القرن",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 2300,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "وحيد القرن الأبيض"
+   ]
+  },
+  {
+   "id": "western-gorilla",
+   "nameAr": "الغوريلا",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 180,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الغوريلا الغربية"
+   ]
+  },
+  {
+   "id": "chimpanzee",
+   "nameAr": "القرد",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 48,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الشمبانزي"
+   ]
+  },
+  {
+   "id": "red-kangaroo",
+   "nameAr": "الكنغر",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 72.5,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الكنغر الأحمر",
+    "الكانجارو"
+   ]
+  },
+  {
+   "id": "giant-panda",
+   "nameAr": "الباندا",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 103,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الباندا العملاقة"
+   ]
+  },
+  {
+   "id": "nile-crocodile",
+   "nameAr": "التمساح",
+   "scopeId": "wild",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 227,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "تمساح النيل"
+   ]
+  },
+  {
+   "id": "dorcas-gazelle",
+   "nameAr": "الغزال",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 16.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "غزال أعفر",
+    "الظبي"
+   ]
+  },
+  {
+   "id": "cheetah",
+   "nameAr": "الفهد",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 47,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الشيتا"
+   ]
+  },
+  {
+   "id": "hippopotamus",
+   "nameAr": "فرس النهر",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "freshwater",
+    "weightKg": 2900,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "هيبو"
+   ]
+  }
+ ],
+ "heldBack": [],
+ "namesToReview": [
+  "النمر",
+  "الغزال",
+  "القرد",
+  "الدب",
+  "الثعلب"
+ ],
+ "sourcesPerEntry": {
+  "lion": "weight 199: ADW range 126-272 kg midpoint (reused from file); SDZWA pooled midpoint 191",
+  "tiger": "weight 257: ADW whole-species range 91-423 midpoint (reused); NOT a Bengal figure, Bengal pooled midpoint 180 (WP); see numbers",
+  "gray-wolf": "weight 40: Wikipedia \"The mean body mass of the wolf is 40 kg\" (stated average). ADW range 23-80 midpoint would be 51.5. habitat: ADW lists tundra, taiga, chaparral, forest, scrub forest, mountains: fits no single vocabulary word; forest chosen",
+  "brown-bear": "weight 340: ADW range 80-600 midpoint (Wikipedia gives the same range). habitat: ADW lists tundra, taiga, desert, savanna, chaparral, forest: forest chosen, fits none cleanly. diet omnivore per ADW",
+  "red-fox": "weight 8.5: ADW range 3-14 midpoint. habitat: ADW lists desert, savanna, chaparral, forest, scrub forest, mountains, urban: forest chosen, fits none cleanly. diet omnivore (ADW page: eats animal and plant food)",
+  "spotted-hyena": "weight 63 (reused): ADW 45-80 midpoint 62.5, SDZWA 40-86 midpoint 63",
+  "african-bush-elephant": "weight 4050 (reused): ADW range 2000-6100 midpoint (computed)",
+  "giraffe": "weight 1555 (reused): ADW range 1180-1930 midpoint",
+  "plains-zebra": "weight 280 (reused): ADW range 175-385 midpoint",
+  "white-rhinoceros": "weight 2300 (reused): ADW range 1000-3600 midpoint",
+  "western-gorilla": "weight 180: ADW \"Average mass 180 kg\" (stated average; other pages pool to about 125). legs 2 is anatomical (legs vs arms): RULING NEEDED, alternative 4. diet herbivore per ADW \"Wild gorillas are herbivores\"",
+  "chimpanzee": "weight 48: ADW range 26-70 midpoint (WP male/female means imply 35). legs 2 anatomical: RULING NEEDED, alternative 4. diet omnivore (WP: primarily fruit, also leaves, seeds, and other foods)",
+  "red-kangaroo": "weight 72.5: Wikipedia male typical range 55-90 midpoint (females 18-40; no single adult figure exists, a choice). habitat: ADW lists desert, savanna, scrub forest: desert chosen, fits desert and savanna both. legs 2 anatomical (plus forelimbs): RULING NEEDED, alternative 4",
+  "giant-panda": "weight 103 (reused): ADW 80-125 midpoint 102.5",
+  "nile-crocodile": "weight 227: National Geographic stated average \"500 pounds\" (226.8 kg). Other pages 85-487; see numbers. class reptile; freshwater (file precedent: american-alligator)",
+  "dorcas-gazelle": "weight 16.5: ADW \"Average mass 16.5 kg\" for Gazella dorcas; Wikipedia 15-20 kg (midpoint 17.5). habitat desert: ADW dorcas biomes are desert and savanna",
+  "cheetah": "weight 47 (reused): ADW 21-72 midpoint 46.5; other pages 43-51.5. facts-only, never a picture answer",
+  "hippopotamus": "weight 2900 (reused): ADW 1300-4500 midpoint; SDZWA pooled 2950. facts-only, never a picture answer"
+ }
+}

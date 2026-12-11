@@ -1,3 +1,4 @@
+import { scopeQuestionBansOf } from '../domain/scope-question-bans';
 import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -12,11 +13,13 @@ import {
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   BOMB_MAX_PROMPT_LENGTH,
+  FIRST_NOTE_MIN_RELEASE_YEAR,
   COMBO_MAX_ACCEPTED_ANSWERS,
   MARHALA_OPTION_COUNT,
 } from './candidate-generator.service';
 import {
   BOMB_SLUG,
+  FIRST_NOTE_SLUG,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
@@ -60,6 +63,9 @@ import {
 } from '../domain/content-identity.types';
 import { classifyHistoricalApprovals } from './historical-approved-inventory';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
+import { dishCardProblems } from '../domain/la-tahriqha-dishes';
+import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
   candidateIdentityMetadata,
   CandidateIdentityConflictError,
@@ -106,6 +112,12 @@ export interface HistoricalContentRecord {
   identity?: ContentIdentity;
   /** R4-A: content version of the record, bound into overlap fingerprints. */
   contentHash?: string;
+  /**
+   * A rejected candidate that never had its gameplay media attached. It was
+   * turned down for a missing picture or clip, not for its subject, so a
+   * fixed list (pinned songs) may offer that subject again.
+   */
+  rejectedWithoutMedia?: boolean;
 }
 
 /**
@@ -1045,6 +1057,12 @@ export class DeterministicScreenService {
             scopeKey,
             worldKey,
             draft: candDraft,
+            ...(cand.reviewStatus === 'rejected' &&
+            Array.isArray(cand.mediaPlan) &&
+            cand.mediaPlan.length > 0 &&
+            !cand.mediaPlan.some((slot) => Boolean(slot?.asset))
+              ? { rejectedWithoutMedia: true }
+              : {}),
             identity: extractContentIdentity({
               scopeKey,
               worldKey,
@@ -1236,7 +1254,24 @@ export class DeterministicScreenService {
     // A slot whose template fixed the question was not asked for a wording.
     findings.push(...this.screenFixedPrompt(prompt, authoring));
 
+    // Questions the Scope's owner ruled out, whatever family wrote them.
+    for (const ban of scopeQuestionBansOf(screenOptions?.scopeKey)) {
+      if (ban.asks({ prompt, mechanicKey: screenOptions?.mechanicKey })) {
+        findings.push(blocking(ban.code, ban.reason));
+      }
+    }
+
     // --- answer payload integrity (mirrors the backend policy's rules) ---
+    if (payload.mode === 'la_tahriqha') {
+      // لا تحرقها: the eight cards are the answer. The runtime contract and
+      // the card checks, whoever produced the dish.
+      findings.push(...this.screenLaTahriqha(draft));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode === 'top_5') {
       findings.push(...this.screenTop5(draft, prompt));
       findings.push(...this.deferredNotes());
@@ -1270,6 +1305,14 @@ export class DeterministicScreenService {
                 ...this.screenMarhalaBand(draft, authoring),
                 ...this.screenPromptHygiene(prompt),
               ]
+            : screenOptions?.mechanicKey === FIRST_NOTE_SLUG
+              ? // من أول نغمة: a typed song title and one pre-auction clue
+                // that must not hand the title out before a note is heard.
+                [
+                  ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
+                  ...this.screenFirstNoteClue(draft, payload.acceptedAnswers),
+                  ...this.screenFirstNoteYear(authoring),
+                ]
             : screenOptions?.mechanicKey === MOVING_XO_SLUG
               ? // إكس أو takes a typed answer as it is: one text input on the
                 // phone, graded against the accepted answers. Nothing of
@@ -1284,6 +1327,68 @@ export class DeterministicScreenService {
                   payload.acceptedAnswers,
                   this.getActiveSession(screenOptions).answerLibrary,
                 )),
+      );
+      findings.push(...this.screenFamilyCompliance(draft, authoring));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
+    if (payload.mode === 'odd_piece') {
+      const mp = (draft.mechanicPayload ?? {}) as Record<string, unknown>;
+      if (mp.variant !== 'odd-piece' || mp.version !== 2) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_V2_PAYLOAD_REQUIRED',
+            'Odd Piece V2 requires variant "odd-piece" and version 2',
+          ),
+        );
+      }
+      const targetId =
+        typeof mp.targetVehicleIdentity === 'string'
+          ? mp.targetVehicleIdentity.trim()
+          : '';
+      const intruderId =
+        typeof mp.intruderVehicleIdentity === 'string'
+          ? mp.intruderVehicleIdentity.trim()
+          : '';
+      if (!targetId || !intruderId) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_IDENTITIES_REQUIRED',
+            'targetVehicleIdentity and intruderVehicleIdentity are required',
+          ),
+        );
+      } else if (targetId === intruderId) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_IDENTITIES_MUST_DIFFER',
+            'targetVehicleIdentity and intruderVehicleIdentity must differ',
+          ),
+        );
+      }
+      const leakNeedle = [
+        targetId,
+        typeof mp.targetVehicleLabel === 'string' ? mp.targetVehicleLabel : '',
+        intruderId,
+        typeof mp.intruderVehicleLabel === 'string'
+          ? mp.intruderVehicleLabel
+          : '',
+      ]
+        .map((v) => v.trim().toLocaleLowerCase())
+        .filter((v) => v.length >= 3);
+      const lowerPrompt = prompt.toLocaleLowerCase();
+      if (leakNeedle.some((needle) => lowerPrompt.includes(needle))) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_ANSWER_LEAK',
+            'Odd Piece prompt must not contain vehicle identities or labels',
+          ),
+        );
+      }
+      findings.push(
+        ...this.screenDeduplication(draft, authoring, screenOptions),
       );
       findings.push(...this.screenFamilyCompliance(draft, authoring));
       findings.push(...this.deferredNotes());
@@ -1865,6 +1970,26 @@ export class DeterministicScreenService {
   ): ScreenFinding[] {
     const findings = this.screenMatchAnswers(prompt, rawAnswers);
 
+    // Bomb is answered out loud and the phone listens in Arabic: a name it
+    // hears is written in Arabic letters. Answers in Latin letters only are
+    // left to sound matching, which cannot tell short names apart.
+    const answers = Array.isArray(rawAnswers)
+      ? rawAnswers.filter(
+          (answer): answer is string => typeof answer === 'string',
+        )
+      : [];
+    if (
+      answers.some((answer) => /[A-Za-z]/.test(answer)) &&
+      !answers.some((answer) => /[\u0600-\u06ff]/u.test(answer))
+    ) {
+      findings.push(
+        warning(
+          'BOMB_ANSWER_HAS_NO_ARABIC_SPELLING',
+          'every accepted answer is in Latin letters; add the usual Arabic spelling, because a spoken answer reaches the server in Arabic letters',
+        ),
+      );
+    }
+
     if ([...prompt].length >= BOMB_MAX_PROMPT_LENGTH) {
       findings.push(
         blocking(
@@ -1997,6 +2122,30 @@ export class DeterministicScreenService {
    * gates publication; what is checked here is the shape a reviewer would
    * otherwise have to open the card to see.
    */
+  /**
+   * لا تحرقها: exactly eight cards, five correct, stable ids (the runtime
+   * policy), then the card checks a record already passed — no two names for
+   * one ingredient, no distractor that is a kind of a correct card, no card
+   * the dish name hands out, no water, salt, pork or alcohol.
+   */
+  private screenLaTahriqha(draft: Record<string, unknown>): ScreenFinding[] {
+    const payload = draft.mechanicPayload as Partial<LaTahriqhaPayload> | undefined;
+    const findings = validateLaTahriqhaPayload(payload).map((entry) =>
+      blocking(entry.code, entry.message),
+    );
+    const cards = Array.isArray(payload?.ingredients) ? payload.ingredients : [];
+    findings.push(
+      ...dishCardProblems(
+        String(payload?.dishName?.ar ?? ''),
+        cards.map((card) => ({
+          label: String(card?.label?.ar ?? ''),
+          correct: card?.correct === true,
+        })),
+      ).map((entry) => blocking(entry.code, entry.message)),
+    );
+    return findings;
+  }
+
   private screenTop5(
     draft: Record<string, unknown>,
     prompt: string,
@@ -2122,6 +2271,85 @@ export class DeterministicScreenService {
     return findings;
   }
 
+  /** من أول نغمة: recent songs only (owner, 2026-12-08). */
+  private screenFirstNoteYear(
+    authoring: Record<string, unknown> | null | undefined,
+  ): ScreenFinding[] {
+    const record = (authoring ?? {}) as {
+      releaseYear?: unknown;
+      releaseYearFloor?: unknown;
+      songCatalogMiss?: unknown;
+    };
+    if (typeof record.songCatalogMiss === 'string') {
+      return [
+        blocking(
+          'FIRST_NOTE_SONG_NOT_IN_CATALOG',
+          `song id "${record.songCatalogMiss}" is not in the batch's song catalog`,
+        ),
+      ];
+    }
+    const year = record.releaseYear;
+    // A catalog song carries its tier's floor; null is the classic tier.
+    const floor =
+      record.releaseYearFloor === null
+        ? null
+        : typeof record.releaseYearFloor === 'number'
+          ? record.releaseYearFloor
+          : FIRST_NOTE_MIN_RELEASE_YEAR;
+    if (floor === null) return [];
+    if (typeof year !== 'number' || !Number.isInteger(year)) {
+      return [
+        blocking(
+          'FIRST_NOTE_RELEASE_YEAR_MISSING',
+          "من أول نغمة needs the song's release year",
+        ),
+      ];
+    }
+    return year < floor
+      ? [
+          blocking(
+            'FIRST_NOTE_SONG_TOO_OLD',
+            `released ${year}; this tier takes songs from ${floor} on`,
+          ),
+        ]
+      : [];
+  }
+
+  /** من أول نغمة: the clue exists and does not carry the song title. */
+  private screenFirstNoteClue(
+    draft: Record<string, unknown>,
+    rawAnswers: unknown,
+  ): ScreenFinding[] {
+    const clue = (
+      draft.mechanicPayload as { contextualClue?: { ar?: unknown } } | undefined
+    )?.contextualClue?.ar;
+    const clueText = typeof clue === 'string' ? clue.trim() : '';
+    if (!clueText) {
+      return [
+        blocking(
+          'FIRST_NOTE_CLUE_MISSING',
+          'من أول نغمة needs one pre-auction clue',
+        ),
+      ];
+    }
+    const clueKey = normalizeAnswer(clueText);
+    const leaks = (Array.isArray(rawAnswers) ? rawAnswers : []).some(
+      (answer) => {
+        const key =
+          typeof answer === 'string' ? normalizeAnswer(answer.trim()) : '';
+        return Boolean(key) && clueKey.includes(key);
+      },
+    );
+    return leaks
+      ? [
+          blocking(
+            'FIRST_NOTE_CLUE_REVEALS_TITLE',
+            'the pre-auction clue contains the song title',
+          ),
+        ]
+      : [];
+  }
+
   private screenPromptHygiene(prompt: string): ScreenFinding[] {
     const findings: ScreenFinding[] = [];
     if (prompt !== prompt.replace(/\s{2,}/g, ' ')) {
@@ -2159,7 +2387,9 @@ export class DeterministicScreenService {
     if (
       (assignedSliderMode === 'numeric-range' ||
         assignedSliderMode === 'between-anchors' ||
-        assignedSliderMode === 'numeric-references') &&
+        assignedSliderMode === 'numeric-references' ||
+        assignedSliderMode === 'colour-hue' ||
+        assignedSliderMode === 'voice-mimic') &&
       (assignedSliderMode === 'numeric-references'
         ? slider?.mode !== 'numeric-range' ||
           !slider.leftAnchor ||
@@ -2243,17 +2473,23 @@ export class DeterministicScreenService {
     const unit = slider.unit;
     const displayFormat = slider.displayFormat;
 
-    // A colour question needs a picture whose colour is known exactly, so
-    // the only author of one is the composer. A model that writes one has
-    // named a colour nothing was drawn in.
+    // A colour question needs a picture whose colour is known exactly — either
+    // drawn by the composer (`colour-recall`) or assigned to an image-backed
+    // `colour-hue` slot whose pixel hue is measured from the retrieved image.
     const composedColour =
       mode === 'colour-hue' &&
       (authoring?.composedVisual as { familyKey?: unknown } | undefined)
         ?.familyKey === 'colour-recall';
+    const authoredColour =
+      mode === 'colour-hue' && assignedSliderMode === 'colour-hue';
+    const authoredVoiceMimic =
+      mode === 'voice-mimic' && assignedSliderMode === 'voice-mimic';
     if (
       mode !== 'numeric-range' &&
       mode !== 'between-anchors' &&
-      !composedColour
+      !composedColour &&
+      !authoredColour &&
+      !authoredVoiceMimic
     ) {
       findings.push(
         blocking(
@@ -2263,8 +2499,8 @@ export class DeterministicScreenService {
       );
     }
     if (
-      composedColour &&
-      (min !== 0 || max !== 360 || !finite(target) || target >= 360)
+      (composedColour || authoredColour) &&
+      (min !== 0 || max !== 360 || !finite(target) || target < 0 || target >= 360)
     ) {
       findings.push(
         blocking(
@@ -2272,6 +2508,55 @@ export class DeterministicScreenService {
           'a colour question spans the whole wheel: min 0, max 360, and a hue below 360',
         ),
       );
+    }
+    if (authoredColour && !mediaIntentOf(authoring, 'item-image')) {
+      findings.push(
+        blocking(
+          'CLOSEST_COLOUR_IMAGE_REQUIRED',
+          'an authored colour-hue item requires an image intent',
+        ),
+      );
+    }
+    if (authoredVoiceMimic) {
+      const clipKind = slider.clipKind;
+      const maxRecordSeconds = slider.maxRecordSeconds;
+      if (min !== 0 || max !== 100 || target !== 100) {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_MIMIC_RANGE_INVALID',
+            'a voice-mimic question must use min 0, max 100, and target 100',
+          ),
+        );
+      }
+      if (clipKind !== 'speech' && clipKind !== 'sound-effect') {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_MIMIC_CLIP_KIND_INVALID',
+            'voice-mimic clipKind must be speech or sound-effect',
+          ),
+        );
+      }
+      if (
+        typeof maxRecordSeconds !== 'number' ||
+        !Number.isInteger(maxRecordSeconds) ||
+        maxRecordSeconds < 3 ||
+        maxRecordSeconds > 10
+      ) {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_MIMIC_DURATION_INVALID',
+            'voice-mimic maxRecordSeconds must be an integer between 3 and 10',
+          ),
+        );
+      }
+      if (!audioIntentOf(authoring, 'item-audio')) {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_AUDIO_INTENT_REQUIRED',
+            'a voice-mimic item needs an audio intent identifying the reference clip',
+          ),
+        );
+      }
     }
 
     if (!finite(min) || !finite(max) || min >= max) {
@@ -2430,8 +2715,11 @@ export class DeterministicScreenService {
       }
     }
 
+    const isSpecialClosestMode =
+      mode === 'colour-hue' || mode === 'voice-mimic';
+
     // --- leakage: the number itself must not sit in the question ----------
-    if (finite(target)) {
+    if (!isSpecialClosestMode && finite(target)) {
       const western = String(target);
       const arabicIndic = western.replace(
         /[0-9]/g,
@@ -2464,6 +2752,7 @@ export class DeterministicScreenService {
     // identity holds or the model did not do the work it claimed.
     const claimedSteps = authoring?.stepsFromMin;
     if (
+      !isSpecialClosestMode &&
       typeof claimedSteps === 'number' &&
       Number.isFinite(claimedSteps) &&
       finite(min) &&
@@ -2510,7 +2799,13 @@ export class DeterministicScreenService {
     // drags to the end and confirms wins outright. This is the same family as
     // the midpoint signal the mechanic profile already records — objective
     // enough to measure, subjective enough that only a human should reject it.
-    if (finite(min) && finite(max) && finite(target) && max > min) {
+    if (
+      !isSpecialClosestMode &&
+      finite(min) &&
+      finite(max) &&
+      finite(target) &&
+      max > min
+    ) {
       const span = max - min;
       if (target === min || target === max) {
         findings.push(
@@ -2541,7 +2836,13 @@ export class DeterministicScreenService {
     // shared, independently defensible continuum may put one answer at its
     // midpoint honestly. It is reported because a thumb that starts centred
     // wins such an item without anyone reasoning.
-    if (finite(min) && finite(max) && finite(target) && max > min) {
+    if (
+      !isSpecialClosestMode &&
+      finite(min) &&
+      finite(max) &&
+      finite(target) &&
+      max > min
+    ) {
       if (Math.abs(target - (min + max) / 2) <= 1e-8) {
         findings.push(
           warning(
@@ -2726,6 +3027,12 @@ export class DeterministicScreenService {
         );
       } else if (comparison.result === 'POTENTIAL_OVERLAP') {
         if (record.sourceType === 'SETTLED_CANDIDATE') {
+          // Same answer, different question: not a repeat (D-007, «same
+          // answer is fine»). Marked «مكرر» it sent the reviewer looking for a
+          // duplicate that is not there (staging batch 6b15ab57: RYO ultimate
+          // questions against old Bomb pictures of the same hero).
+          if (comparison.reasonCode === 'UNCERTAIN_FACTUAL_RELATIONSHIP')
+            continue;
           findings.push(
             warning(
               'REPEAT_OF_UNAPPROVED_CANDIDATE',

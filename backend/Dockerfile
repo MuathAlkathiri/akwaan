@@ -37,9 +37,16 @@ WORKDIR /app
 
 # python3 stays for wigolo (content-engine evidence retrieval), which shells out
 # to it for its optional SearXNG backend and falls back to its core backend
-# without it. ffmpeg and yt-dlp left with the legacy audio pipeline.
+# without it. yt-dlp left with the legacy audio pipeline and stays gone.
+# ffmpeg is back (owner, 2026-12-08) for one job only: the content engine
+# cuts the sung part of a song out of its 30-second store preview
+# (AudioTrimmerService). It downloads nothing itself.
+# yt-dlp is back on trial (owner, 2026-12-11): only the admin YouTube probe
+# (`YoutubeProbeService`) calls it, to learn whether this host is allowed to
+# fetch a clip at all. Nothing in the engine uses it yet.
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates python3 tini \
+  && apt-get install -y --no-install-recommends ca-certificates ffmpeg python3 python3-pip tini \
+  && pip3 install --no-cache-dir --break-system-packages "yt-dlp[default]" \
   && rm -rf /var/lib/apt/lists/*
 
 ENV NODE_ENV=production
@@ -58,6 +65,9 @@ COPY --from=build --chown=node:node /app/ai/.opencode ./ai/.opencode
 # Sourced datasets the engine reads at runtime (FC27 card sidecars, GTA store
 # prices). Without them sourced families refuse every slot as exhausted.
 COPY --from=build --chown=node:node /app/content-sources/video-games ./content-sources/video-games
+# The Food World's dish records and sourced numbers. Without them «لا تحرقها»
+# refuses every batch with LA_TAHRIQHA_NO_APPROVED_DISH.
+COPY --from=build --chown=node:node /app/content-sources/food ./content-sources/food
 
 ENV ENGINE_AUTHORING_ROOT=/app
 

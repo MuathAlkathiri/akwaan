@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import {
   MediaPreview,
   MediaRecordRows,
 } from "./candidate-media-viewer";
+import { OddPieceCompareViewer } from "./odd-piece-compare-viewer";
 import type {
   CandidateMediaFinding,
   CandidateMediaReadiness,
@@ -21,6 +22,10 @@ import type {
   ReviewCandidate,
 } from "./types";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
+import {
+  YOUTUBE_PROVIDER,
+  YoutubeAudioSuggestion,
+} from "@/features/content-engine-review/youtube-audio-suggestion";
 
 /**
  * §30.22 Phase 3B-1 — media review for one candidate.
@@ -60,13 +65,33 @@ const RIGHTS_LABELS: Record<string, string> = {
   BLOCKED: "حقوق محظورة",
 };
 
-const FAILURE_REASON_LABELS: Record<string, string> = {
+export const FAILURE_REASON_LABELS: Record<string, string> = {
+  AWAITING_LOCAL_FETCH:
+    "اخترت مقطع من اليوتيوب. يوصل هنا بعد ما تشغّل أمر الجلب على جهازك.",
+  LOCAL_FETCH_FAILED:
+    "جهازك ما قدر يجيب المقطع من اليوتيوب. اختر نتيجة ثانية أو جرّب مرة ثانية، أو ارفع المقطع من عندك.",
+  START_BEYOND_RECORDING:
+    "ثانية البداية بعد نهاية الفيديو. اختر الصوت من جديد واكتب ثانية أقل.",
   AUDIO_PICK_REQUIRED:
-    "لقينا أصوات في الويكي. اسمعها تحت واختر اللي يطابق السؤال.",
+    "لقينا أصوات مقترحة. اسمعها تحت واختر اللي يطابق السؤال.",
   AUDIO_NOT_FOUND:
-    "ما لقينا المقطع في الويكي. ارفع ملف MP3 أو WAV من عندك.",
+    "ما لقينا مقطع مطابق تلقائيًا. ارفع ملف MP3 أو WAV من عندك.",
   AUDIO_SEARCH_FAILED:
-    "البحث في الويكي ما اشتغل هالمرة. ارفع ملف MP3 أو WAV من عندك.",
+    "البحث الصوتي ما اشتغل هالمرة. ارفع ملف MP3 أو WAV من عندك.",
+  SONG_PART_NOT_FOUND:
+    "لقينا الأغنية، لكن البارت المطلوب مو موجود في المعاينة (30 ثانية) أو النسخة مو الأصلية. ارفع المقطع من عندك.",
+  SONG_TOO_OLD:
+    "الأغنية الموجودة في iTunes أقدم من 2015، ومن أول نغمة للأغاني الجديدة بس. ارفضها أو ارفع مقطع أغنية أحدث.",
+  SONG_TITLE_IN_CLIP:
+    "اسم الأغنية ينغنّى في كل مقطع لقيناه. اختر الصوت من جديد واكتب ثانية البداية.",
+  SONG_NO_VOCALS:
+    "معاينة الأغنية في iTunes موسيقى بس بدون غناء. ارفضها أو ارفع مقطع فيه صوت المطرب.",
+  SONG_CLIP_SILENT:
+    "المقطع المقصوص طلع صامت، فما انربط. اختر الصوت من جديد أو غيّر ثانية البداية.",
+  VOCALS_NOT_LOCATED:
+    "ما قدرنا نحدد وين يبدأ الغناء في المعاينة. جرّب مرة ثانية أو ارفع المقطع من عندك.",
+  SONG_AUDIO_UNAVAILABLE:
+    "جلب مقاطع الأغاني مو شغّال على هالسيرفر (ffmpeg أو فحص الصوت مطفي). ارفع المقطع من عندك.",
   MEDIA_UPLOAD_REQUIRED:
     "الوسيط الأصلي مطلوب. ارفعه ثم راجعه قبل اعتماد السؤال.",
   MEDIA_DISCOVERY_NO_CONFIDENT_MATCH:
@@ -85,7 +110,13 @@ const PROVIDER_LABELS: Record<string, string> = {
   "wikimedia-commons": "ويكيميديا كومنز",
   "brave-search": "بحث الويب",
   "fandom-wiki": "ويكي فاندوم",
+  myinstants: "MyInstants",
+  "itunes-preview": "معاينة iTunes",
+  youtube: "يوتيوب",
 };
+
+/** How often a card waiting on the fetch service looks again. */
+const AWAITING_FETCH_REFRESH_MS = 8_000;
 
 const CONFLICT_NOTICE =
   "تغيّرت وسائط هذا المرشح أثناء عملك. أُعيد تحميله؛ راجع الحالة الحالية واتخذ القرار من جديد.";
@@ -175,6 +206,20 @@ export function CandidateMediaPanel({
         ? "المرشح مرفوض؛ لا تُقبل تغييرات على الوسائط."
         : null;
   const rows = slotRows(readiness, candidate.mediaPlan ?? []);
+  const isOddPieceCandidate =
+    candidate.job?.mechanicKey === "odd-piece" ||
+    candidate.canonicalTarget?.mechanicKey === "odd-piece" ||
+    (candidate.draft?.mechanicPayload as { variant?: string } | undefined)?.variant ===
+      "odd-piece" ||
+    rows.some(
+      (row) => row.slotKey === "original-image" || row.slotKey === "modified-image",
+    );
+  const hasResolvedOddPieceImage = (candidate.mediaPlan ?? []).some(
+    (slot) =>
+      (slot.slotKey === "original-image" || slot.slotKey === "modified-image") &&
+      slot.status === "resolved" &&
+      Boolean(slot.asset?.url?.trim()),
+  );
 
   return (
     <section
@@ -228,6 +273,10 @@ export function CandidateMediaPanel({
         >
           {lockedReason}
         </p>
+      )}
+
+      {isOddPieceCandidate && hasResolvedOddPieceImage && (
+        <OddPieceCompareViewer candidate={candidate} />
       )}
 
       <div className="space-y-3">
@@ -324,6 +373,22 @@ function MediaSlotCard({
   const [error, setError] = useState<ActionError | null>(null);
 
   const detailKey = ["content-engine-review-detail", candidate.candidateId];
+  // A chosen YouTube clip arrives from the fetch service a little later:
+  // the card looks again by itself until it lands or fails.
+  const awaitingFetch = Boolean(
+    candidate.mediaPlan?.some((entry) => entry.pendingFetch && !entry.asset?.url),
+  );
+  const candidateId = candidate.candidateId;
+  useEffect(() => {
+    if (!awaitingFetch) return;
+    const timer = setInterval(() => {
+      void client.invalidateQueries({
+        queryKey: ["content-engine-review-detail", candidateId],
+      });
+      void client.invalidateQueries({ queryKey: ["content-engine-review"] });
+    }, AWAITING_FETCH_REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [awaitingFetch, candidateId, client]);
   const onSuccess = (updated: ReviewCandidate) => {
     setError(null);
     onActionSucceeded();
@@ -351,7 +416,13 @@ function MediaSlotCard({
       action:
         | { kind: "attach"; file: File }
         | { kind: "suggestion"; downloadUrl: string }
-        | { kind: "audioSuggestion"; downloadUrl: string; title: string }
+        | {
+            kind: "audioSuggestion";
+            downloadUrl: string;
+            title: string;
+            provider?: string;
+            startSeconds?: number;
+          }
         | { kind: "approve" }
         | { kind: "reject"; reasonCode: string; explanation: string }
         | { kind: "acknowledge"; note: string },
@@ -365,6 +436,23 @@ function MediaSlotCard({
             action.file,
           );
         case "audioSuggestion":
+          // YouTube: the choice is recorded and the fetch tool brings it.
+          if (
+            action.provider === "myinstants" ||
+            action.provider === YOUTUBE_PROVIDER
+          ) {
+            return api.chooseCandidateMediaSuggestion(
+              candidate.candidateId,
+              slotKey,
+              {
+                expectedMediaReviewRevision: revision,
+                downloadUrl: action.downloadUrl,
+                ...(action.startSeconds !== undefined
+                  ? { startSeconds: action.startSeconds }
+                  : {}),
+              },
+            );
+          }
           // The server cannot fetch from the wiki's CDN; this browser can.
           return audioClipToWav(action.downloadUrl, action.title).then((wav) =>
             api.attachCandidateMedia(
@@ -617,14 +705,34 @@ function MediaSlotCard({
       {!locked && audioSuggestions.length > 0 && (
         <section className="mt-3" data-testid="media-audio-suggestions">
           <h4 className="mb-1 text-small font-semibold">
-            أصوات مقترحة من الويكي ({audioSuggestions.length})
+            أصوات مقترحة ({audioSuggestions.length})
           </h4>
           <p className="mb-2 text-caption text-muted-foreground">
-            اسمع المقطع واختر اللي يطابق السؤال. المتصفح يجيبه ويرفعه، وبعدها
-            راجعه واعتمده.
+            اسمع المقطع واختر اللي يطابق السؤال، وبعدها راجعه واعتمده.
           </p>
           <ul className="space-y-2">
-            {audioSuggestions.map((suggestion) => (
+            {audioSuggestions.map((suggestion) =>
+              suggestion.provider === YOUTUBE_PROVIDER ? (
+                <YoutubeAudioSuggestion
+                  key={suggestion.downloadUrl}
+                  suggestion={suggestion}
+                  disabled={busy}
+                  waiting={
+                    !assetUrl &&
+                    slot?.pendingFetch?.downloadUrl === suggestion.downloadUrl
+                  }
+                  waitingStart={slot?.pendingFetch?.startSeconds}
+                  onChoose={(startSeconds) =>
+                    mutation.mutate({
+                      kind: "audioSuggestion",
+                      downloadUrl: suggestion.downloadUrl,
+                      title: suggestion.title,
+                      provider: suggestion.provider,
+                      startSeconds,
+                    })
+                  }
+                />
+              ) : (
               <li
                 key={suggestion.downloadUrl}
                 className="space-y-1 rounded-md border bg-background p-2"
@@ -649,6 +757,7 @@ function MediaSlotCard({
                         kind: "audioSuggestion",
                         downloadUrl: suggestion.downloadUrl,
                         title: suggestion.title,
+                        provider: suggestion.provider,
                       })
                     }
                   >
@@ -665,7 +774,8 @@ function MediaSlotCard({
                   </a>
                 </div>
               </li>
-            ))}
+              ),
+            )}
           </ul>
         </section>
       )}

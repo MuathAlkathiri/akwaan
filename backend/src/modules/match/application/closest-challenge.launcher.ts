@@ -12,6 +12,7 @@ import {
   CLOSEST_GAMEPLAY_PLUGIN,
 } from '../../live-game-sessions/domain/closest-gameplay.plugin';
 import { ChallengeAnswerMode } from '../../world-content/domain/world-content.constants';
+import { CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE } from '../../world-content/domain/world-content.types';
 import { MatchDomainError } from '../domain/match.errors';
 import {
   ChallengeLauncherRegistry,
@@ -37,6 +38,11 @@ export class ClosestChallengeLauncher
     },
     isPlayableItem: (item: MatchSelectableContentItem) =>
       item.answerMode === ChallengeAnswerMode.CLOSEST,
+    maxMatchingItems: {
+      predicate: (item: MatchSelectableContentItem) =>
+        item.closestSliderMode === 'voice-mimic',
+      max: CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE,
+    },
   };
 
   constructor(
