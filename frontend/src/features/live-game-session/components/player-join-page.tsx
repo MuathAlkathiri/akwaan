@@ -383,6 +383,10 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                              picked. */
                           value={field.value ?? ""}
                           onValueChange={field.onChange}
+                          // Radix's group is left-to-right unless told: it put
+                          // the first team on the left and the radio before
+                          // the name.
+                          dir="rtl"
                           className="grid grid-cols-2 gap-3"
                         >
                           {metadata.data!.teams.map((team, index) => {
@@ -421,15 +425,19 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                   value={team.id}
                                   className="shrink-0 border-brand-navy"
                                 />
-                                <span
-                                  aria-hidden
-                                  className={cn(
-                                    "size-3.5 shrink-0 rounded-full border-2 border-brand-navy",
-                                    identity.dot,
-                                  )}
-                                />
                                 <span className="min-w-0 flex-1 leading-heading">
+                                  {/* The dot sits in the name's line, not in a
+                                      column of its own: half a phone is too
+                                      narrow for radio, dot and name side by
+                                      side, and the badge below spilled out. */}
                                   <span className="block break-words">
+                                    <span
+                                      aria-hidden
+                                      className={cn(
+                                        "me-1.5 inline-block size-3 rounded-full border-2 border-brand-navy align-middle",
+                                        identity.dot,
+                                      )}
+                                    />
                                     {team.name}
                                   </span>
                                   {count !== undefined && (

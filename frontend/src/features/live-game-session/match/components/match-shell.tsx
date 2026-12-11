@@ -84,6 +84,17 @@ export function MatchShell({
   const captainInPreflight =
     match?.stage.key === "preflight" &&
     match.unified.preflight?.requiresPhones === true;
+  const showCaptain = canChangeCaptain && !captainInPreflight;
+  // How much of the Match is played, said in the bar on the board, where the
+  // room looks for the score; under the three Worlds it read as one World's.
+  const board = match?.unified.board;
+  const boardProgress =
+    started && match?.stage.key === "board" && board?.positions?.length
+      ? {
+          completed: board.completedPositionCount,
+          total: board.totalPositionCount,
+        }
+      : undefined;
   // The board is one fixed screen on a display wide enough to lay the three
   // Worlds side by side: it fits the viewport and never scrolls. The lobby is
   // the same kind of screen — the room is looking at it from the sofa, and the
@@ -153,8 +164,36 @@ export function MatchShell({
           variant="match"
           merged
           hud={hud}
-          {...(canChangeCaptain && !captainInPreflight
-            ? { end: <CaptainControl /> }
+          {...(showCaptain || boardProgress
+            ? {
+                end: (
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    {boardProgress && (
+                      <p
+                        aria-hidden
+                        data-testid="board-progress-pill"
+                        className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))] sm:min-h-10 sm:px-4 sm:text-body"
+                      >
+                        {/* A phone's bar has no room for the sentence: there it is a
+                            fraction, read left to right like any number. */}
+                        <span
+                          dir="ltr"
+                          className="text-lead font-extrabold sm:hidden"
+                        >
+                          {boardProgress.completed}/{boardProgress.total}
+                        </span>
+                        <span className="max-sm:hidden">
+                          <span className="me-1 text-h3 font-extrabold">
+                            {boardProgress.completed}
+                          </span>
+                          من {boardProgress.total} مكتملة
+                        </span>
+                      </p>
+                    )}
+                    {showCaptain && <CaptainControl />}
+                  </div>
+                ),
+              }
             : {})}
         />
 

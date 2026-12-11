@@ -357,13 +357,15 @@ export function ChallengePreflight({
                       ) : missing === 2 ? (
                         "باقي لاعبين"
                       ) : missing > 2 ? (
-                        <>
+                        // One span, so the spaces survive: as loose text in
+                        // the flex chip they collapsed into «باقي3لاعبين».
+                        <span>
                           باقي{" "}
                           <bdi dir="ltr" className="akwaan-numeral">
                             {missing}
                           </bdi>{" "}
                           لاعبين
-                        </>
+                        </span>
                       ) : (
                         "ننتظر اللاعبين"
                       )}

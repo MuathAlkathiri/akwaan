@@ -214,15 +214,23 @@ describe("unified board", () => {
     // The artwork is the World's name on this screen, so nothing is printed
     // under the orbit. Which station this is, and which World, still has to
     // reach a screen reader — and it is what tells two orbits of a repeated
-    // World apart. The Scopes are not on the board at all: they were chosen
-    // during setup, cannot change mid-Match, and twelve of them under three
-    // orbits was a paragraph nobody reads.
+    // World apart. Each World's own four Scopes sit under it as stickers,
+    // and only its own.
     expect(first.textContent).toContain("العالم الأول");
     expect(first.textContent).toContain("انمي");
     expect(third.textContent).toContain("العالم الثالث");
     expect(third.textContent).toContain("انمي");
     expect(first.textContent).not.toContain("العالم الثالث");
-    expect(first.textContent).not.toContain("نطاق");
+    const scopes = within(screen.getByTestId("world-scopes-0")).getAllByRole(
+      "listitem",
+    );
+    expect(scopes.map((scope) => scope.textContent)).toEqual([
+      "نطاق 0-0",
+      "نطاق 0-1",
+      "نطاق 0-2",
+      "نطاق 0-3",
+    ]);
+    expect(first.textContent).not.toContain("نطاق 2-0");
     expect(within(first).getAllByTestId(/^unified-position-/)).toHaveLength(4);
     expect(within(third).getAllByTestId(/^unified-position-/)).toHaveLength(4);
   });
