@@ -63,17 +63,13 @@
 - ذئب الأرض وغزال طومسون في «الشبيه»: خياران موثّقان فقط، فيُتركان خارج العائلة لين يوجد مصدر ثالث.
 
 ## قيد العمل
-- لا شي يشتغل. الخط واقف على «يحتاج معاذ» أدناه.
+- **PR [#423](https://github.com/MuathAlkathiri/akwaan/pull/423) → `staging`: مفتوح، ينتظر موافقة معاذ على الدمج.** فيه تسجيل العالم (E1)، E3، والكتالوج على Data v3.
+- بعد الدمج والنشر وإنشاء العالم والسكوب: خمس دفعات تجريبية، عائلة لكل دفعة، 3 أسئلة لكل وحدة (القاعدة: 2 إلى 3 لكل تجربة مدفوعة).
 
-## تغييرات المحرك المطلوبة (لم تُنفَّذ)
-- **E1 التسجيل (لازم قبل أي دفعة):** `ai/scripts/generate_authoring_manifest.py` (`CANONICAL_WORLDS`) + إعادة توليد الـ manifest؛ `content-engine/application/authoring-target-aliases.ts`؛ `ai/scripts/promote_approved_content.py`؛ عدّادات اختبارين؛ spec تسجيل جديد.
-- E3: `MECHANIC_HEADER_MAP` يضيف `qassa-athar`.
-- E4 (اختياري): سقف لكل قالب عشان ما تنصرف خانات على تكرار.
-- E2 (فقط لو قرر معاذ إن صورة ثانية لنفس الحيوان سؤال جديد).
-
-## دفعة تجريبية: الشروط والتكلفة
-- الشروط على staging: E1 مدموج ومنشور؛ World بـ slug `animals`؛ Scope بـ slug `savanna` بالضبط.
-- التقدير (من دفعات سابقة مسجّلة): الجولة الأولى للعوائل الأربع النشطة 0.15 إلى 0.30 ر.س؛ الست كلها 0.25 إلى 0.45 ر.س. كل دفعة تحت سقف 1 ر.س.
+## الكتالوج بعد جولة Engine الثانية
+`animal-close-up` 5 · `animal-full-photo` 5 · `animal-lookalike` **active** 6 · `myth-or-fact` 18 · `animal-stat-estimate` 22 · `animal-voice-mimic` paused.
+تحقق: `tsc` نظيف؛ jest `content-engine` 173 suite / 4566؛ python 16/16 و124/124. `test_authoring_registry.py` 4/5 (عدّ Puzzles فاشل من قبل).
+ملاحظة: منع التوأمين (الهارتبيست والتوبي) في نفس الدفعة غير مفروض بالكود؛ على Review.
 
 ## مؤجلة
 - `fastest-heaviest`: مركونة بقرار Gate 1 (الأوزان مكشوفة في «خمّن المخفي»، وتتداخل بين الجنسين).
@@ -84,9 +80,9 @@
 - Engine: هل صورتان حقيقيتان لنفس الحيوان تُعدّان تكرارًا (`content-identity.policy.ts`)؟ وهل الـ parser يقبل `qassa-athar` في `mechanicFit`؟
 
 ## يحتاج معاذ
-1. تأكيد إن ما فيه جلسة ثانية تشتغل على `content-engine` (ملفات `food` وخمسة سكوبات أنمي مفتوحة)، عشان ننفّذ E1.
-2. إنشاء World `animals` وScope `savanna` على staging من الـ Admin.
-3. الموافقة على تكلفة الدفعات التجريبية (التقدير أعلاه).
-4. الأصوات: محد سمع المقاطع. يحتاج أحد يسمع ويقص ويرفع MP3/WAV يدويًا، وقرار عن رخص CC BY / CC BY-SA.
+1. الموافقة على دمج PR #423 في `staging`.
+2. إنشاء World `animals` وScope `savanna` على staging من الـ Admin (لو الـ Admin أعطى slugs مولّدة تُضاف للـ aliases).
+3. تشغيل الدفعات يحتاج admin JWT على staging: إما يشغّلها معاذ من `stg.playakwaan.com/admin/content-engine`، أو يوفّر token للجلسة.
+4. الأصوات: محد سمع المقاطع؛ الرفع يدوي MP3/WAV، وقرار عن رخص CC BY / CC BY-SA.
 5. D-137 إلى D-139: تُضاف للـ ledger لما تؤكد.
 6. الحد مع سكوب `general-knowledge.human-body-nature`.
