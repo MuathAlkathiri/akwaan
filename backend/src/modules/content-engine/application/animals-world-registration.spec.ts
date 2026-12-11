@@ -288,8 +288,91 @@ describeIf('Animals World registration', () => {
       }
     });
 
-    it('counts seven gestations, eleven weights and four speeds', () => {
-      expect(family('animal-stat-estimate')?.capacity).toBe(7 + 11 + 4);
+    /**
+     * DATA v4 speed cross-check: only the hyena (60) and the hippo (30) agree
+     * across sources. Thomson's gazelle (60 to 90) and the white rhino (40 in
+     * ADW and zoos, 48 to 64 elsewhere) are withheld (review round 1).
+     */
+    it('asks top speed only of the hyena and the hippo', () => {
+      const text = bank('قدّر رقم الحيوان');
+      const start = text.indexOf('**أقصى سرعة');
+      const speeds = text.slice(start, text.indexOf('\n\n', start));
+      const [asked, withheld] = speeds.split('محجوب:');
+      expect(asked).toContain('الضبع المرقط\n60');
+      expect(asked).toContain('فرس النهر 30');
+      for (const nameAr of ['غزال طومسون', 'وحيد القرن الأبيض']) {
+        expect(asked).not.toContain(nameAr);
+        expect(withheld).toContain(nameAr);
+      }
+    });
+
+    it('counts seven gestations, eleven weights and two speeds', () => {
+      expect(family('animal-stat-estimate')?.capacity).toBe(7 + 11 + 2);
+    });
+
+    /**
+     * Round 1 drew two speeds and no gestation: gestation carried a 0.3 share
+     * and weight none, so weight was in every draw and gestation in a third.
+     * Gestation now has no share (always drawn) and speed the smallest.
+     */
+    it('lets gestation carry the family and keeps speed rare', () => {
+      const shares = Object.fromEntries(
+        (family('animal-stat-estimate')?.variants ?? []).map((v) => [
+          v.key,
+          v.share,
+        ]),
+      );
+      expect(shares.gestation).toBeUndefined();
+      expect(shares['top-speed']).toBeLessThan(shares.weight!);
+    });
+  });
+
+  describe('the myth-or-fact options', () => {
+    it('states the nested-or-near option rule and replaces the two flagged distractors', () => {
+      const text = bank('خرافة وإلا حقيقة');
+      expect(text).toContain('**قاعدة الخيارات:**');
+      expect(text).toContain('درجة قريبة منه');
+      expect(text).toContain('وردي');
+      expect(text).toContain('ممنوع «بني داكن»');
+      expect(text).toContain('«من النمل الأبيض والحشرات»');
+      expect(text).toContain('ممنوع «من بقايا صيد الأسود»');
+    });
+  });
+
+  /**
+   * Review round 1: the full-photo batch carried no English names while the
+   * close-up batch did, and a head portrait passed as "the whole body".
+   */
+  describe('the picture families', () => {
+    it.each(['animal-close-up', 'animal-full-photo'])(
+      '%s asks for English common names and states its framing in the alt text',
+      (familyKey) => {
+        const description = family(familyKey)?.description ?? '';
+        expect(description).toContain('الاسم الإنجليزي الشائع');
+        expect(description).toContain('altText');
+        expect(description).toContain('بضوء النهار');
+      },
+    );
+
+    it('lists an English common name for every savanna animal', () => {
+      const list = JSON.parse(
+        readFileSync(
+          resolve(
+            ROOT,
+            'backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json',
+          ),
+          'utf8',
+        ),
+      ) as { animals: Array<{ nameAr: string; scopeId: string }> };
+      const text = knowledge();
+      const start = text.indexOf('**الأسماء المقبولة في القنبلة');
+      const names = text.slice(start, text.indexOf('\n- ', start + 1));
+      const savannaAnimals = list.animals.filter(
+        (a) => a.scopeId === 'savanna',
+      );
+      expect(savannaAnimals).toHaveLength(18);
+      for (const { nameAr } of savannaAnimals)
+        expect(names).toMatch(new RegExp(`${nameAr}: [A-Z]`));
     });
   });
 
@@ -351,5 +434,25 @@ describeIf('Animals World registration', () => {
         expect(slot.variantKey).not.toBe('weight-ratio');
       }
     });
+
+    it.each(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'])(
+      'puts gestation in every three-question مين أقرب batch, and speed at most once (seed %s)',
+      (seed) => {
+        const slots = allocateCreativeSlots({
+          worldKey: 'animals',
+          scopeKey: 'savanna',
+          mechanicKey: 'closest',
+          count: 3,
+          difficultyQuotas: { medium: 3 },
+          catalog: savanna(),
+          seed: `animals-savanna-closest-${seed}`,
+        }).slots;
+        const variants = slots.map((s) => s.variantKey);
+        expect(variants).toContain('gestation');
+        expect(variants.filter((v) => v === 'top-speed').length).toBeLessThan(
+          2,
+        );
+      },
+    );
   });
 });
