@@ -22,6 +22,8 @@ export interface LaqathaView {
   canClaim: boolean;
   canSubmit: boolean;
   attemptUsed: boolean;
+  /** The phone's own team, projected only to phones; absent on the shared screen. */
+  actorTeamId?: string;
   reveal?: {
     answers?: Record<string, string | null>;
     resolvedAt?: string;
@@ -68,6 +70,9 @@ export function readLaqathaView(
     canClaim: state.canClaim === true,
     canSubmit: state.canSubmit === true,
     attemptUsed: state.attemptUsed === true,
+    ...(typeof state.actorTeamId === "string"
+      ? { actorTeamId: state.actorTeamId }
+      : {}),
     ...(state.revealJson
       ? { reveal: json<LaqathaView["reveal"]>(state.revealJson, undefined) }
       : {}),

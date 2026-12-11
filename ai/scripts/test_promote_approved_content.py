@@ -226,10 +226,15 @@ class TestAllowlistExcludesMarhala(unittest.TestCase):
         # milestones name is allowed: the other nine Celebrities Scopes exist in
         # the taxonomy but no milestone may write to them.
         celebrities_scopes = {"arab-media-stars"}
+        # عالم الأفلام (owner-approved 2026-12-11): its four beta Scopes, only
+        # through the one Movies milestone. «أفلام عربية» stays deferred.
+        movies_scopes = {"superheroes", "fantasy", "disney-pixar", "movies-mix"}
+        self.assertEqual(set(promoter.MILESTONES["movies-world-2026-12-11"].scope_slugs),
+                         movies_scopes)
         self.assertEqual(allowed, {"dragon-ball", "demon-slayer", "jujutsu-kaisen",
                                    "la-liga", "serie-a", "football-legends"}
                          | vg_scopes | fb_r1_scopes | spl_r1_scopes | music_scopes
-                         | celebrities_scopes)
+                         | celebrities_scopes | movies_scopes)
 
 
 
@@ -1103,6 +1108,7 @@ class TestGeneratedPackMilestones(unittest.TestCase):
                 "celebrities-ryo-batch-01",
                 "celebrities-closest-batch-01",
                 "celebrities-bomb-batch-01",
+                "movies-world-2026-12-11",
             },
         )
 
@@ -1637,3 +1643,117 @@ class TestRightsAreNotAPromotionGate(unittest.TestCase):
         target = PlanTarget(self.PROD)
         self.assertFalse(hasattr(target, "post"))
         celeb_plan(target)
+
+
+# --------------------------------------------------------------------------- #
+# عالم الأفلام — one milestone, four mechanics, القطها ladder, colour & voice sliders
+# --------------------------------------------------------------------------- #
+
+MOVIES_KEY = "movies-world-2026-12-11"
+
+
+def laqatha_question(qid: str = "superheroes:laqatha:A1", **over) -> dict:
+    question = {
+        "id": qid,
+        "mechanicSlug": "laqatha",
+        "scopeSlug": "superheroes",
+        "status": "ready",
+        "prompt": {"ar": "خمّن الفيلم من الأدلة الخمسة"},
+        "answerPayload": {"mode": "match", "acceptedAnswers": ["آيرون مان", "Iron Man"]},
+        "mechanicPayload": {"variant": "laqatha", "clues": [
+            {"order": i + 1, "value": 5 - i, "text": {"ar": f"دليل {i + 1}"}} for i in range(5)]},
+        "media": {"type": "none", "assets": []},
+        "metadata": {"familyKey": "laqatha-movie", "notes": "Iron Man (2008)"},
+    }
+    question.update(over)
+    return question
+
+
+class TestMoviesWorldMilestone(unittest.TestCase):
+    def manifest(self, *items: dict):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "movies.source.json"
+            path.write_text(json.dumps({"items": list(items)}, ensure_ascii=False), encoding="utf-8")
+            return promoter.build_manifest_from_file(promoter.MILESTONES[MOVIES_KEY], str(path))
+
+    def closest(self, slider: dict, value=10, media=None) -> dict:
+        question = closest_question("movies-mix:closest-colour:D4", value, slider)
+        question.update(mechanicSlug="closest", scopeSlug="movies-mix",
+                        media=media or {"type": "image", "assets": [{"url": "/uploads/x.jpg"}]})
+        return question
+
+    def test_declares_the_whole_world(self):
+        milestone = promoter.MILESTONES[MOVIES_KEY]
+        self.assertEqual(milestone.expected_items, 144)
+        self.assertEqual(set(milestone.expected_by_mechanic),
+                         {"laqatha", "read-your-opponent", "closest", "bomb"})
+        self.assertEqual(milestone.per_scope_items, 36)
+
+    def test_each_item_keeps_its_own_mechanic(self):
+        ryo = {"id": "fantasy:ryo:C1", "mechanicSlug": "read-your-opponent", "scopeSlug": "fantasy",
+               "status": "ready", "prompt": {"ar": "مين قال؟"},
+               "answerPayload": {"mode": "multiple_choice", "correctOptionId": "a",
+                                 "options": [{"id": k, "label": {"ar": k}} for k in "abcd"]}}
+        manifest = self.manifest(laqatha_question(), ryo)
+        self.assertEqual([i.mechanic_slugs for i in manifest.items],
+                         [("laqatha",), ("read-your-opponent",)])
+        self.assertEqual(manifest.items[0].source_marker, "movies-world-2026-12-11:superheroes:laqatha:A1")
+
+    def test_an_item_without_a_mechanic_is_refused_in_a_multi_mechanic_pack(self):
+        question = laqatha_question()
+        del question["mechanicSlug"]
+        with self.assertRaises(promoter.PromotionError):
+            self.manifest(question)
+
+    def test_an_undeclared_mechanic_is_refused(self):
+        with self.assertRaises(promoter.PromotionError):
+            self.manifest(laqatha_question(mechanicSlug="marhala"))
+
+    def test_the_laqatha_ladder_travels_whole(self):
+        payload = self.manifest(laqatha_question()).items[0].payload
+        clues = payload["mechanicPayload"]["clues"]
+        self.assertEqual(payload["mechanicPayload"]["variant"], "laqatha")
+        self.assertEqual([(c["order"], c["value"]) for c in clues], [(1, 5), (2, 4), (3, 3), (4, 2), (5, 1)])
+        self.assertEqual(payload["answerPayload"]["acceptedAnswers"][0], "آيرون مان")
+        self.assertIsNone(payload["media"])
+
+    def test_a_broken_ladder_fails_closed(self):
+        good = laqatha_question()["mechanicPayload"]
+        broken = [
+            {**good, "variant": "one-clue"},
+            {**good, "clues": good["clues"][:4]},
+            {**good, "clues": [{**c, "value": 1} for c in good["clues"]]},
+            {**good, "clues": [{"order": c["order"], "value": c["value"]} for c in good["clues"]]},
+        ]
+        for payload in broken:
+            with self.subTest(payload=payload):
+                with self.assertRaises(promoter.PromotionError):
+                    self.manifest(laqatha_question(mechanicPayload=payload))
+
+    def test_family_key_and_notes_travel(self):
+        metadata = self.manifest(laqatha_question()).items[0].payload["metadata"]
+        self.assertEqual(metadata["familyKey"], "laqatha-movie")
+        self.assertEqual(metadata["notes"], "Iron Man (2008)")
+
+    def test_colour_hue_slider_keeps_its_reveal(self):
+        item = self.manifest(self.closest({"mode": "colour-hue", "min": 0, "max": 360, "step": 1,
+                                           "revealSeconds": 3})).items[0]
+        self.assertEqual(item.payload["mechanicPayload"]["closestSlider"],
+                         {"mode": "colour-hue", "min": 0, "max": 360, "step": 1, "revealSeconds": 3})
+        self.assertEqual(item.media_path, "/uploads/x.jpg")
+
+    def test_colour_hue_must_span_the_wheel(self):
+        with self.assertRaises(promoter.PromotionError):
+            self.manifest(self.closest({"mode": "colour-hue", "min": 0, "max": 180, "step": 1}))
+
+    def test_voice_mimic_slider_keeps_its_reference(self):
+        slider = {"mode": "voice-mimic", "min": 0, "max": 100, "step": 1, "unit": "%",
+                  "clipKind": "speech", "maxRecordSeconds": 6,
+                  "characterOrSource": "المدمر", "referenceTranscript": "I'll be back."}
+        item = self.manifest(self.closest(slider, value=100, media={
+            "type": "audio", "assets": [{"url": "/uploads/clip.wav"}]})).items[0]
+        self.assertEqual(item.payload["mechanicPayload"]["closestSlider"], slider)
+
+    def test_voice_mimic_without_a_clip_kind_is_refused(self):
+        with self.assertRaises(promoter.PromotionError):
+            self.manifest(self.closest({"mode": "voice-mimic", "min": 0, "max": 100, "step": 1}, value=100))

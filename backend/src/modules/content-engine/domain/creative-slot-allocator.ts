@@ -19,6 +19,21 @@ import {
   SlotGenerationMode,
 } from './creative-plan.types';
 
+/** Name and stated pause reason of each family, for the owner-facing refusal. */
+function describeFamilies(
+  families: CanonicalFamily[],
+  keys: string[],
+): Array<{ familyKey: string; name?: string; reason?: string }> {
+  return keys.map((familyKey) => {
+    const fam = families.find((f) => f.familyKey === familyKey);
+    return {
+      familyKey,
+      ...(fam?.name ? { name: fam.name } : {}),
+      ...(fam?.pausedReason ? { reason: fam.pausedReason } : {}),
+    };
+  });
+}
+
 function effectiveEvidenceType(
   family: Partial<Pick<CanonicalFamily, 'evidenceType' | 'modality'>>,
   variant?: FamilyVariant,
@@ -472,6 +487,7 @@ export function allocateCreativeSlots(
       `Every family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is full (${fullFamilyKeys.join(', ')}). Add templates or families before generating more.`,
       {
         fullFamilyKeys,
+        fullFamilies: describeFamilies(allFamilies, fullFamilyKeys),
         mechanicKey: input.mechanicKey,
         scopeKey: input.scopeKey,
       },
@@ -488,6 +504,7 @@ export function allocateCreativeSlots(
           : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
       {
         pausedFamilyKeys,
+        pausedFamilies: describeFamilies(allFamilies, pausedFamilyKeys),
         unsupportedEvidenceFamilyKeys,
         totalCatalogFamilies: input.catalog.families.length,
         mechanicKey: input.mechanicKey,

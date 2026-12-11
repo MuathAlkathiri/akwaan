@@ -44,7 +44,12 @@ export interface OddPieceHotspotPuzzle {
   intruderVehicleLabel: string;
   intruderPartIdentity: string;
   intruderPartLabel: string;
-  hotspot: { polygon: Array<{ x: number; y: number }>; tolerance: number };
+  hotspot: {
+    polygon: Array<{ x: number; y: number }>;
+    /** The other instance of a paired part; a tap on either is correct. */
+    secondaryPolygon?: Array<{ x: number; y: number }>;
+    tolerance: number;
+  };
 }
 
 export interface OddPieceHotspotAttempt {
@@ -182,6 +187,8 @@ export function validateOddPieceHotspotPuzzle(
     );
   if (
     validateNormalizedPolygon(puzzle.hotspot?.polygon).length ||
+    (puzzle.hotspot?.secondaryPolygon !== undefined &&
+      validateNormalizedPolygon(puzzle.hotspot.secondaryPolygon).length) ||
     validateHotspotTolerance(puzzle.hotspot?.tolerance).length
   )
     throw new LiveSessionDomainError(
@@ -615,10 +622,13 @@ function reduceOddPieceHotspot(
           'This team already used its attempt',
         );
       const point = coordinatePayload(command.payload);
-      const correct = pointWithinNormalizedPolygon(
-        point,
+      const correct = [
         current.hotspot.polygon,
-        current.hotspot.tolerance,
+        ...(current.hotspot.secondaryPolygon
+          ? [current.hotspot.secondaryPolygon]
+          : []),
+      ].some((polygon) =>
+        pointWithinNormalizedPolygon(point, polygon, current.hotspot.tolerance),
       );
       const nextAttempts = [
         ...attempts,

@@ -19,6 +19,8 @@ export interface BuildOddPieceHotspotImageInput {
 
 export interface OddPieceV2HotspotInput {
   polygon: OddPieceNormalizedPoint[];
+  /** The other instance of a paired part; a tap on either is correct. */
+  secondaryPolygon?: OddPieceNormalizedPoint[];
   tolerance: number;
 }
 
