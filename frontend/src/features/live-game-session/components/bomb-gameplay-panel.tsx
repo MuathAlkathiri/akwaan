@@ -737,7 +737,9 @@ export function BombGameplayPanel({
             data-urgency={clockUrgency}
             aria-label={`باقي ${clockSeconds} ثانية على القنبلة`}
             className={cn(
-              "relative block size-24 shrink-0 transition-transform duration-base ease-akwaan",
+              // A short phone (667pt and below) gives the clock less room so
+              // the answer box and its buttons stay above the fold.
+              "relative block size-24 shrink-0 transition-transform duration-base ease-akwaan [@media(max-height:700px)]:size-[72px]",
               clockUrgency === "critical" && "scale-110",
             )}
           >
@@ -757,7 +759,10 @@ export function BombGameplayPanel({
         }
         className="flex min-h-0 flex-1 flex-col"
       >
-        <div dir="rtl" className="flex min-h-0 flex-1 flex-col gap-3">
+        <div
+          dir="rtl"
+          className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:700px)]:gap-2"
+        >
           <p className="-mt-2 text-small text-brand-slate">
             ساعتك تمشي
             {opponentTeamId && (
@@ -773,7 +778,9 @@ export function BombGameplayPanel({
               src={getMediaUrl(rawMediaUrl)}
               alt={altText}
               data-testid="bomb-phone-image"
-              className="h-[170px] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
+              // Capped by the screen as well as by 170px: on a 375×667 phone a
+              // fixed 170px picture pushed «إرسال» and «تخطي» below the fold.
+              className="h-[min(170px,20dvh)] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
             />
           )}
           <p
@@ -793,7 +800,7 @@ export function BombGameplayPanel({
           ) : (
             <form
               onSubmit={submit}
-              className="flex min-h-0 flex-1 flex-col gap-3"
+              className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:700px)]:gap-2"
               data-testid="bomb-phone-controls"
             >
               {/* Under the picture and small: listening never takes its place. */}
