@@ -121,6 +121,54 @@ describe("Odd Piece authoring", () => {
     );
   });
 
+  it("keeps a second changed area through an open-and-save in the form", () => {
+    const secondaryPolygon = [
+      { x: 0.7, y: 0.4 },
+      { x: 0.8, y: 0.4 },
+      { x: 0.8, y: 0.5 },
+      { x: 0.7, y: 0.5 },
+    ];
+    const saved = {
+      id: "item-two-lamps",
+      worldId: "cars",
+      scopeId: "scope-cars",
+      prompt: { ar: "حدد موضع القطعة الدخيلة" },
+      compatibleChallengeTypeIds: ["ct-odd-piece"],
+      answerPayload: { mode: "odd_piece" },
+      mechanicPayload: {
+        variant: "odd-piece",
+        version: 2,
+        difficulty: "medium",
+        targetVehicleIdentity: "bmw-m4-g82",
+        targetVehicleLabel: "BMW M4 G82",
+        intruderVehicleIdentity: "mercedes-amg-c63-w206",
+        intruderVehicleLabel: "Mercedes-AMG C63 W206",
+        intruderPartIdentity: "front-lamp",
+        intruderPartLabel: "المصباح الأمامي",
+        hotspot: {
+          polygon: [
+            { x: 0.2, y: 0.4 },
+            { x: 0.3, y: 0.4 },
+            { x: 0.3, y: 0.5 },
+            { x: 0.2, y: 0.5 },
+          ],
+          secondaryPolygon,
+          tolerance: 0.02,
+        },
+      },
+      isReusableAcrossSessions: false,
+      status: "draft",
+    } as unknown as ContentItem;
+
+    const hydrated = toContentItemForm(saved);
+    expect(hydrated.oddPiece.v2?.secondaryPolygon).toEqual(secondaryPolygon);
+
+    const payload = buildContentItemPayload(hydrated);
+    expect(payload.mechanicPayload).toMatchObject({
+      hotspot: { secondaryPolygon, tolerance: 0.02 },
+    });
+  });
+
   it("requires explicit V2 provenance, matching dimensions and bounded geometry", () => {
     const values = emptyContentItemForm("scope-cars");
     values.promptAr = "حدد موضع القطعة الدخيلة";
