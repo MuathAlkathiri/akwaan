@@ -238,7 +238,7 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
   });
 
   it('starts where the reviewer said, without listening', async () => {
-    const { service, trimmer, audioCheck } = build(
+    const { service, candidates, trimmer, audioCheck } = build(
       candidate({
         pendingFetch: {
           provider: 'youtube',
@@ -262,6 +262,73 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
       startSeconds: 42,
       durationSeconds: 15,
     });
+    // Listening on YouTube and naming the start was the decision.
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.review).toMatchObject({
+      status: 'approved',
+      actorId: 'admin-1',
+      assetUrl: URL_MP3,
+    });
+    expect(update.$set.mediaReviewRevision).toBe(3);
+  });
+
+  it('leaves a clip whose start the server found for the reviewer to hear', async () => {
+    const { service, candidates } = build(
+      candidate({
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
+    await service.attachUpload(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+      mp3,
+      actor,
+    );
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].review).toBeNull();
+    expect(update.$set.mediaReviewRevision).toBe(2);
+  });
+
+  it('stops waiting and says why when no clip can be cut', async () => {
+    const { service, candidates, audio, audioCheck } = build(
+      candidate({
+        failureReason: 'AWAITING_LOCAL_FETCH',
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
+    audioCheck.locateVocalStart.mockResolvedValueOnce({
+      status: 'silent',
+    } as never);
+    await expect(
+      service.attachUpload(
+        'cand-1',
+        'song-audio',
+        { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+        mp3,
+        actor,
+      ),
+    ).rejects.toMatchObject({ response: { code: 'SONG_NO_VOCALS' } });
+    expect(audio.ingestBytes).not.toHaveBeenCalled();
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.pendingFetch).toBeNull();
+    expect(slot.failureReason).toBe('SONG_NO_VOCALS');
+    expect(slot.suggestions).toHaveLength(2);
+    expect(update.$push.mediaEvents.action).toBe('media_fetch_failed');
   });
 
   it('refuses a recording nobody proposed for the slot', async () => {

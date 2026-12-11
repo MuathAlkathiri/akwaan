@@ -767,6 +767,7 @@ export interface CandidateMediaEvent {
   action:
     | 'media_attached'
     | 'media_fetch_requested'
+    | 'media_fetch_failed'
     | 'media_reviewed'
     | 'media_rights_acknowledged'
     | 'media_reviews_invalidated';
