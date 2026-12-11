@@ -554,10 +554,14 @@ export class CandidateMediaReviewService {
         : undefined;
     let cut: Awaited<ReturnType<typeof cutSongOpening>>;
     try {
+      // The recording is used as it came: re-encoding minutes of sound to
+      // cut fifteen seconds timed out on this host (staging, 2026-12-11).
+      const sourceSeconds = await this.trimmer.durationSeconds(bytes);
       cut = await cutSongOpening(
         { trimmer: this.trimmer, audioCheck: this.audioCheck },
         {
-          source: await this.trimmer.toMp3(bytes),
+          source: bytes,
+          sourceSeconds,
           seconds: intent?.openingClipSeconds ?? FETCHED_CLIP_SECONDS,
           clipTitle: chosen?.title ?? songTitle,
           songTitle,

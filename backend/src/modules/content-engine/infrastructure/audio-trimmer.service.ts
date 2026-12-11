@@ -2,6 +2,12 @@ import { Injectable, Logger } from '@nestjs/common';
 import { spawn, spawnSync } from 'child_process';
 
 const TRIM_TIMEOUT_MS = 20_000;
+/**
+ * A 30-second preview is well inside the base timeout; a recording of a few
+ * minutes on a half-CPU host is not, so each megabyte buys more time.
+ */
+const timeoutFor = (input: Buffer): number =>
+  TRIM_TIMEOUT_MS + Math.ceil(input.length / (1024 * 1024)) * 30_000;
 const MAX_OUTPUT_BYTES = 4 * 1024 * 1024;
 
 export interface TrimWindow {
@@ -41,7 +47,9 @@ export class AudioTrimmerService {
         this.available = false;
       }
       if (!this.available) {
-        this.logger.warn('ffmpeg not found: song clips are left for a reviewer');
+        this.logger.warn(
+          'ffmpeg not found: song clips are left for a reviewer',
+        );
       }
     }
     return this.available;
@@ -65,6 +73,46 @@ export class AudioTrimmerService {
     return this.run(input, window);
   }
 
+  /**
+   * How long the input plays, by decoding it (fast: nothing is encoded). A
+   * recording fetched from elsewhere has no known bitrate to read it off.
+   */
+  durationSeconds(input: Buffer): Promise<number> {
+    return new Promise<number>((resolve, reject) => {
+      const child = spawn(
+        this.binary,
+        ['-hide_banner', '-i', 'pipe:0', '-vn', '-f', 'null', '-'],
+        { stdio: ['pipe', 'ignore', 'pipe'] },
+      );
+      let stderr = '';
+      const timer = setTimeout(() => {
+        child.kill('SIGKILL');
+        reject(new Error('ffmpeg timed out'));
+      }, timeoutFor(input));
+      child.stderr.on('data', (chunk: Buffer) => {
+        stderr = (stderr + chunk.toString()).slice(-2000);
+      });
+      child.on('error', (error) => {
+        clearTimeout(timer);
+        reject(error);
+      });
+      child.on('close', (code) => {
+        clearTimeout(timer);
+        const times = [...stderr.matchAll(/time=(\d+):(\d+):(\d+(?:\.\d+)?)/g)];
+        const last = times.at(-1);
+        if (code !== 0 || !last) {
+          reject(new Error(`ffmpeg could not read the audio (exit ${code})`));
+          return;
+        }
+        resolve(
+          Number(last[1]) * 3600 + Number(last[2]) * 60 + Number(last[3]),
+        );
+      });
+      child.stdin.on('error', () => undefined);
+      child.stdin.end(input);
+    });
+  }
+
   private run(input: Buffer, window: TrimWindow | null): Promise<Buffer> {
     const args = ['-hide_banner', '-loglevel', 'error', '-i', 'pipe:0'];
     if (window) {
@@ -80,17 +128,30 @@ export class AudioTrimmerService {
         `afade=t=in:d=0.08,afade=t=out:st=${fadeOutAt}:d=0.15`,
       );
     }
-    args.push('-vn', '-ac', '2', '-ar', '44100', '-b:a', '160k', '-f', 'mp3', 'pipe:1');
+    args.push(
+      '-vn',
+      '-ac',
+      '2',
+      '-ar',
+      '44100',
+      '-b:a',
+      '160k',
+      '-f',
+      'mp3',
+      'pipe:1',
+    );
 
     return new Promise<Buffer>((resolve, reject) => {
-      const child = spawn(this.binary, args, { stdio: ['pipe', 'pipe', 'pipe'] });
+      const child = spawn(this.binary, args, {
+        stdio: ['pipe', 'pipe', 'pipe'],
+      });
       const chunks: Buffer[] = [];
       let size = 0;
       let stderr = '';
       const timer = setTimeout(() => {
         child.kill('SIGKILL');
         reject(new Error('ffmpeg timed out'));
-      }, TRIM_TIMEOUT_MS);
+      }, timeoutFor(input));
       child.stdout.on('data', (chunk: Buffer) => {
         size += chunk.length;
         if (size > MAX_OUTPUT_BYTES) {

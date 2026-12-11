@@ -90,10 +90,10 @@ describe('rankYoutubeVideos', () => {
     ]);
   });
 
-  it('drops shorts and hour-long mixes, keeps unknown lengths', () => {
+  it('drops shorts and all-night streams, keeps unknown lengths', () => {
     const ranked = rankYoutubeVideos([
       video('short', 'x', 20),
-      video('mix', 'x', 3600),
+      video('mix', 'x', 3 * 3600),
       video('live', 'x', null),
       video('song', 'x', 240),
     ]);

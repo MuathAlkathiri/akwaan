@@ -9,8 +9,13 @@ export type SongOpeningFailure =
   'VOCALS_NOT_LOCATED' | 'SONG_NO_VOCALS' | 'SONG_TITLE_IN_CLIP';
 
 export interface SongOpeningCutInput {
-  /** The source recording as MP3 at the trimmer's bitrate. */
+  /** The source recording as MP3. */
   source: Buffer;
+  /**
+   * How long the source plays. Absent, it is read off the size: right only
+   * for MP3 the trimmer itself wrote.
+   */
+  sourceSeconds?: number;
   /** How long the clip is. */
   seconds: number;
   clipTitle: string;
@@ -44,7 +49,9 @@ export async function cutSongOpening(
   input: SongOpeningCutInput,
 ): Promise<SongOpeningCut> {
   const { trimmer, audioCheck } = deps;
-  const sourceSeconds = (input.source.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
+  const sourceSeconds =
+    input.sourceSeconds ??
+    (input.source.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
   const digest = createHash('sha256')
     .update(input.sourceKey)
     .digest('hex')
