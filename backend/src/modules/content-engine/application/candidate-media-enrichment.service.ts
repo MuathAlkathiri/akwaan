@@ -742,6 +742,14 @@ export class CandidateMediaEnrichmentService {
   } | null> {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
+    if (intent.songPreview && intent.skipStore) {
+      // A song the model named for a Scope of classics: the store's top
+      // result is not trusted, so only the reviewer's YouTube pick counts.
+      const suggestions = await this.youtubeSuggestions(intent);
+      return suggestions.length
+        ? { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' }
+        : { suggestions: [], failureReason: 'AUDIO_NOT_FOUND' };
+    }
     if (intent.songPreview) {
       const offered = await this.offerSongPart(
         input,

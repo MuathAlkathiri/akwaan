@@ -219,6 +219,13 @@ export interface CandidateAudioIntent {
    * so a clip from the first sung word would sing the answer.
    */
   avoidSungTitles?: string[];
+  /**
+   * من أول نغمة: a song the model named for a Scope whose store recordings
+   * are not trusted. The store is not searched at all: its top result for a
+   * classic is a reissue, a concert or another singer, and attaching it
+   * unheard is how wrong songs shipped. YouTube results go to the reviewer.
+   */
+  skipStore?: boolean;
 }
 
 /** One store track, as the من أول نغمة song catalog recorded it. */
@@ -298,6 +305,7 @@ export function audioIntentOf(
       ? { minReleaseYear: intent.minReleaseYear }
       : {}),
     ...(songTrack ? { songTrack } : {}),
+    ...(intent.skipStore === true ? { skipStore: true } : {}),
     ...(Array.isArray(intent.avoidSungTitles) &&
     intent.avoidSungTitles.some(
       (title) => typeof title === 'string' && title.trim(),

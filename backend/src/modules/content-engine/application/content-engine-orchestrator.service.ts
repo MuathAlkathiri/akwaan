@@ -28,7 +28,10 @@ import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.se
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
-import { ODD_PIECE_SLUG } from '../../world-content/domain/world-content.constants';
+import {
+  ODD_PIECE_SLUG,
+  FIRST_NOTE_SLUG,
+} from '../../world-content/domain/world-content.constants';
 import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 import { MediaLibraryService } from './media-library.service';
@@ -423,6 +426,16 @@ export class ContentEngineOrchestratorService {
               })
               .filter(Boolean);
             existingEntityIds = (session?.historicalRecords ?? [])
+              // A song turned down with no clip attached was rejected for
+              // its missing audio, not for itself: it may be asked again
+              // (owner, 2026-12-11; five of nineteen pins were lost so).
+              .filter(
+                (record) =>
+                  !(
+                    record.rejectedWithoutMedia &&
+                    job.mechanicKey === FIRST_NOTE_SLUG
+                  ),
+              )
               .map(
                 (record) =>
                   (record.draft as { metadata?: { entityId?: unknown } })
