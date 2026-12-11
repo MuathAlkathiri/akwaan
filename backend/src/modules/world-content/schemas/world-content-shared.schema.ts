@@ -97,7 +97,7 @@ const QassaAtharTutorialGuessDefinition = new MongooseSchema(
 
 /**
  * The Laqatha / One Clue clue ladder: order 1–5, value 5–1, non-empty text.
- * Checked by hand because the same `clues` path also holds «قصّ الأثر»'s
+ * Checked by hand because the same `clues` path also holds «خمّن المخفي»'s
  * derived clue summary, which is a different shape.
  */
 function isLaqathaTutorialClue(value: unknown): boolean {
@@ -337,7 +337,7 @@ export const TutorialScenarioDefinition = new MongooseSchema(
       default: undefined,
     },
     version: { type: Number, enum: [1, 2], default: undefined },
-    // «قصّ الأثر» teaches with animals and verdict cells, not a question.
+    // «خمّن المخفي» teaches with animals and verdict cells, not a question.
     prompt: {
       type: String,
       required(this: { kind?: string }) {
@@ -374,7 +374,7 @@ export const TutorialScenarioDefinition = new MongooseSchema(
     entries: { type: [Top5TutorialEntryDefinition], default: undefined },
     decisions: { type: [Top5TutorialDecisionDefinition], default: undefined },
     stages: { type: [ComboTutorialStageDefinition], default: undefined },
-    // Laqatha and One Clue store their authored clue ladder here; «قصّ الأثر»
+    // Laqatha and One Clue store their authored clue ladder here; «خمّن المخفي»
     // stores its derived clue summary, a different shape. The domain
     // validators own both, so the path holds either.
     clues: {

@@ -1,5 +1,7 @@
 # «قصّ الأثر» — Animals World special challenge (design + logic handoff)
 
+> **2026-12-11:** the owner renamed the challenge on screen to «خمّن المخفي». The internal key `qassa-athar` and this file's name are unchanged; «قصّ الأثر» below is the earlier name.
+
 Copy of the project doc `claude/akwaan-animals-qassa-athar-design.md` (claude.ai Project "Akwan"), placed in the repo on 2026-12-11 so a Claude Code session can read it. Mockup source: `docs/design/QASSA_ATHAR_MOCKUP_SOURCE.md` (same folder).
 
 **Status 2026-12-11:** idea, rules and look **approved by Muath** in chat (rules: «اعتمد»; look: «صراحه روعه»; the table-with-all-columns-at-once variant chosen over progressive reveal: «كذا افضل»).

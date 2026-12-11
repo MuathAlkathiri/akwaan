@@ -25,7 +25,7 @@ const toAnimal = (entry: {
 });
 
 /**
- * The «قصّ الأثر» animal list and the columns its table is drawn from.
+ * The «خمّن المخفي» animal list and the columns its table is drawn from.
  *
  * The columns are data (Amendment 1, Muath, 2026-12-11): the server, the
  * shared screen and the phones all read them from here, so adding or removing

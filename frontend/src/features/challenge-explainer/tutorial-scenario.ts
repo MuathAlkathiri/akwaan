@@ -434,7 +434,7 @@ export type QassaAtharTutorialVerdict =
   "match" | "mismatch" | "higher" | "lower";
 
 /**
- * «قصّ الأثر» as a tutorial: one round, a hidden animal and the guesses that
+ * «خمّن المخفي» as a tutorial: one round, a hidden animal and the guesses that
  * find it.
  *
  * The editor authors only the hidden animal and the guesses in order. The

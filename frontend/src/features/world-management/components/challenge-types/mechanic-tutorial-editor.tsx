@@ -1647,7 +1647,7 @@ const QASSA_ATHAR_MIN_GUESSES = 3;
 const QASSA_ATHAR_MAX_GUESSES = 8;
 
 /**
- * «قصّ الأثر»: the hidden animal and the guesses that find it, in order.
+ * «خمّن المخفي»: the hidden animal and the guesses that find it, in order.
  *
  * Only ids are authored. The table, the clues and the points are worked out by
  * the server from the real animal list, so the preview is the saved draft as
@@ -1748,7 +1748,7 @@ function QassaAtharTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-small font-black">شرح قصّ الأثر</h3>
+          <h3 className="text-small font-black">شرح خمّن المخفي</h3>
           <p className="text-caption leading-ui text-muted-foreground">
             جولة وحدة: حيوان مخفي وتخمينات بالترتيب، تبدأ بالفريق الأول وتتناوب.
             آخر تخمين هو الحيوان المخفي. الجدول والأدلة والنقاط يحسبها الخادم.

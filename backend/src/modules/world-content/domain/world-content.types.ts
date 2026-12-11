@@ -932,7 +932,7 @@ export interface StoredOddPieceV2TutorialScenario {
 export type StoredOddPieceTutorialScenario = StoredOddPieceV2TutorialScenario;
 
 /**
- * «قصّ الأثر»: the editor picks the hidden animal and the guesses; every other
+ * «خمّن المخفي»: the editor picks the hidden animal and the guesses; every other
  * field is derived on the server from the live animal list, in the exact
  * shapes the game's own table projects (`rowsJson`, `cluesJson`,
  * `columnsJson`), so the explainer and the match draw from one screen.

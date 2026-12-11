@@ -301,7 +301,7 @@ describe('Match module architecture', () => {
       'live-game-sessions/application/start-moving-xo-gameplay.use-case',
       'live-game-sessions/domain/moving-xo-board',
       'live-game-sessions/domain/moving-xo-gameplay.plugin',
-      // قصّ الأثر plays from a reviewed list in code: the launcher checks that
+      // خمّن المخفي plays from a reviewed list in code: the launcher checks that
       // list is playable and reads the mechanic's verdict to report a result.
       'live-game-sessions/application/start-qassa-athar-gameplay.use-case',
       'live-game-sessions/domain/qassa-athar-clues',

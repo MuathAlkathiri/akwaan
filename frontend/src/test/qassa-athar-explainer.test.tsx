@@ -8,7 +8,7 @@ import { sceneProjection } from "@/features/challenge-explainer/scene-projection
 import { readQassaAtharView } from "@/features/live-game-session/match/qassa-athar.presentation";
 
 /**
- * «قصّ الأثر» as a three-step explainer, on the real panel.
+ * «خمّن المخفي» as a three-step explainer, on the real panel.
  *
  * The scenario is the stored shape the server derives; the scene only decides
  * how much of it each step shows. The hidden animal must not be readable —

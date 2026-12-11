@@ -315,7 +315,7 @@ describe("a running challenge is routed by its runtime mode key", () => {
     }
   });
 
-  it("gives every actor the same قصّ الأثر panel, because the server splits the view", () => {
+  it("gives every actor the same خمّن المخفي panel, because the server splits the view", () => {
     const state = match({ stage: "challenge", currentChallenge: running });
     for (const actor of [
       "participant",

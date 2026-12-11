@@ -1,8 +1,8 @@
 export const QASSA_ATHAR_MODE_KEY = "qassa-athar";
-export const QASSA_ATHAR_CHALLENGE_NAME = "قصّ الأثر";
+export const QASSA_ATHAR_CHALLENGE_NAME = "خمّن المخفي";
 
 /**
- * «قصّ الأثر» as the server projects it.
+ * «خمّن المخفي» as the server projects it.
  *
  * Nothing here knows the hidden animal. A row arrives already judged — each
  * cell carries the guessed animal's own value and a verdict — and the animal's

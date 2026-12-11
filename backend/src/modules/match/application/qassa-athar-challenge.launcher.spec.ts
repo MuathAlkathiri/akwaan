@@ -71,7 +71,7 @@ const code = async (action: () => Promise<unknown>) => {
 const runtimeWith = (runtimeState: Record<string, unknown>) =>
   ({ runtimeState }) as unknown as GameplayRuntimeState;
 
-describe('قصّ الأثر launcher', () => {
+describe('خمّن المخفي launcher', () => {
   it('registers itself and answers to its own key', () => {
     const { launcher: subject, registry } = launcher();
     subject.onModuleInit();

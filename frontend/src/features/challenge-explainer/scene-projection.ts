@@ -211,7 +211,7 @@ const challengeNames: Record<string, string> = {
   ekshifni: "اكشفني",
   "la-tahriqha": "لا تحرقها",
   "first-note": "من أول نغمة",
-  "qassa-athar": "قصّ الأثر",
+  "qassa-athar": "خمّن المخفي",
 };
 
 function buildChallengeResult(

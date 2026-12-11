@@ -1271,7 +1271,7 @@ const ODD_PIECE: ChallengeMotion = {
   },
 };
 
-/* ── قصّ الأثر ─────────────────────────────────────────────────────────── */
+/* ── خمّن المخفي ─────────────────────────────────────────────────────────── */
 
 /** The «the hidden one is bigger» cell: a miss that also points the way. */
 function Up({ x, y, r, a: name }: { x: number; y: number; r: number; a?: string }) {

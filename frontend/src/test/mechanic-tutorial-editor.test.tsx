@@ -1028,11 +1028,11 @@ describe("mechanic tutorial editor", () => {
     expect(screen.queryByTestId("tutorial-prompt")).toBeNull();
   });
 
-  it("authors قصّ الأثر as ids only, with each guess's team taken from its place", async () => {
+  it("authors خمّن المخفي as ids only, with each guess's team taken from its place", async () => {
     const user = userEvent.setup();
     const stored = state({
       mechanicKey: "qassa-athar",
-      mechanicName: "قصّ الأثر",
+      mechanicName: "خمّن المخفي",
       draft: SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
       hasUnpublishedChanges: true,
     });
