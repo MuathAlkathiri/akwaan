@@ -538,6 +538,10 @@ export interface ContentItemView {
     | EkshifniPayload
     | LaTahriqhaPayload;
   isReusableAcrossSessions: boolean;
+  /** «احتياطي»: drawn only after the non-reserve unseen pool runs short. */
+  isFallback?: boolean;
+  /** When the item was stored, so the Admin can find older trial batches. */
+  createdAt?: string;
   status: ContentItemStatus;
   metadata?: {
     source?: string;

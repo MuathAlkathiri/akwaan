@@ -223,6 +223,15 @@ export const updateContentItem = (contentItemId: string, data: Payload) =>
     apiClient.patch(`/admin/content-items/${contentItemId}`, data),
   );
 
+/** «احتياطي»: marks one question or many as reserve, or back to fresh. */
+export const setContentItemsFallback = (data: {
+  itemIds: string[];
+  isFallback: boolean;
+}) =>
+  unwrap<{ updated: number }>(
+    apiClient.post("/admin/content-items/fallback", data),
+  );
+
 /* Permanent deletion and detach (roadmap §19.1) */
 
 /**

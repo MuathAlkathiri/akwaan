@@ -12,6 +12,7 @@ import {
   HelpCircle,
   Shuffle,
   Trash2,
+  Trophy,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -777,6 +778,10 @@ function WorldSelectCard({
   onRemove?: () => void;
 }) {
   const signature = worldSignatureFromScopes(usePlayableScopes(world.id).data);
+  // «ختمته! (كأس) عالم جديد بانتظارك» (owner, 2026-12-11): every question in
+  // this World has been played on this account. Said as an achievement, with
+  // a nudge to another World — questions are never repeated to refill it.
+  const finished = remaining === 0;
   const nameRef = useRef<HTMLSpanElement>(null);
   useFitText(nameRef, world.name);
   return (
@@ -818,10 +823,27 @@ function WorldSelectCard({
                 STICKER.small,
               )}
             >
-              <span className="text-lead font-extrabold akwaan-numeral">
-                {remaining}
-              </span>
-              سؤال
+              {finished ? (
+                <span
+                  data-testid="world-finished"
+                  className="inline-flex items-center gap-1"
+                >
+                  ختمته!
+                  {/* An icon, not the emoji: the interface carries no pictographs. */}
+                  <Trophy
+                    className="size-4 text-[hsl(var(--brand-gold))]"
+                    strokeWidth={2.75}
+                    aria-label="كأس"
+                  />
+                </span>
+              ) : (
+                <>
+                  <span className="text-lead font-extrabold akwaan-numeral">
+                    {remaining}
+                  </span>
+                  سؤال
+                </>
+              )}
             </span>
           )}
 
@@ -860,7 +882,16 @@ function WorldSelectCard({
           data-testid="world-signature"
           className="flex min-h-[1.625rem] items-center justify-center"
         >
-          {signature && <ChallengePill>{signature}</ChallengePill>}
+          {finished ? (
+            <span
+              data-testid="world-finished-nudge"
+              className="text-small font-bold text-[hsl(var(--brand-navy))]"
+            >
+              عالم جديد بانتظارك
+            </span>
+          ) : (
+            signature && <ChallengePill>{signature}</ChallengePill>
+          )}
         </span>
       </div>
 

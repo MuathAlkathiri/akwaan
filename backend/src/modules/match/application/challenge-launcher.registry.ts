@@ -39,6 +39,11 @@ export interface MatchSelectableContentItem {
   oddPieceDifficulty?: OddPieceDifficulty;
   /** `mechanicPayload.closestSlider.mode`, when authored for «مين أقرب». */
   closestSliderMode?: string;
+  /**
+   * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
+   * fill the challenge. Absent means non-reserve.
+   */
+  isFallback?: boolean;
 }
 
 /**

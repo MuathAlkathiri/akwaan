@@ -90,6 +90,12 @@ export function toConfigurationView(
   };
 }
 
+/** `timestamps: true` adds this at runtime; the class does not declare it. */
+function createdAtOf(document: ContentItem): string | undefined {
+  const value = (document as unknown as { createdAt?: unknown }).createdAt;
+  return value instanceof Date ? value.toISOString() : undefined;
+}
+
 export function toContentItemView(document: ContentItem): ContentItemView {
   return {
     id: id(document._id as Types.ObjectId),
@@ -120,6 +126,8 @@ export function toContentItemView(document: ContentItem): ContentItemView {
       ? { mechanicPayload: document.mechanicPayload }
       : {}),
     isReusableAcrossSessions: document.isReusableAcrossSessions,
+    ...(document.isFallback ? { isFallback: true } : {}),
+    ...(createdAtOf(document) ? { createdAt: createdAtOf(document) } : {}),
     status: document.status,
     ...(document.metadata ? { metadata: document.metadata } : {}),
   };

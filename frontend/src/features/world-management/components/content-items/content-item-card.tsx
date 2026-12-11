@@ -1,8 +1,9 @@
 "use client";
-import { Pencil, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, Pencil, Trash2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ReadinessBadge, ReadinessChecklist } from "../shared";
 import { difficultyBadgeOf } from "../../services/mechanic-difficulty.presentation";
 import {
@@ -16,12 +17,22 @@ interface ContentItemCardProps {
   item: ContentItem;
   onEdit: () => void;
   onDelete: () => void;
+  /** «احتياطي» switch for this one question. */
+  onToggleFallback?: () => void;
+  fallbackPending?: boolean;
+  /** Present while the list is in selection mode. */
+  selected?: boolean;
+  onSelectedChange?: (selected: boolean) => void;
 }
 
 export function ContentItemCard({
   item,
   onEdit,
   onDelete,
+  onToggleFallback,
+  fallbackPending,
+  selected,
+  onSelectedChange,
 }: ContentItemCardProps) {
   // The difficulty the author saved on the item, for whichever mechanic asked for
   // one. Never derived from the item's Scope, which says nothing about difficulty,
@@ -30,10 +41,23 @@ export function ContentItemCard({
   return (
     <div className="space-y-2 rounded-xl border p-3">
       <div className="flex items-start gap-3">
+        {onSelectedChange && (
+          <Checkbox
+            className="mt-1"
+            checked={Boolean(selected)}
+            onCheckedChange={() => onSelectedChange(!selected)}
+            aria-label="تحديد السؤال"
+          />
+        )}
         <div className="min-w-0 flex-1">
           <p className="font-medium">{item.prompt.ar}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <Badge variant="outline">{CONTENT_STATUS_LABEL[item.status]}</Badge>
+            {item.isFallback && (
+              <Badge variant="secondary" data-testid="fallback-badge">
+                احتياطي
+              </Badge>
+            )}
             {difficulty && (
               <Badge
                 className="font-normal"
@@ -59,6 +83,26 @@ export function ContentItemCard({
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
+          {onToggleFallback && (
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              disabled={fallbackPending}
+              aria-label={
+                item.isFallback ? "أرجعه سؤالاً أساسياً" : "اجعله احتياطياً"
+              }
+              title={
+                item.isFallback ? "أرجعه سؤالاً أساسياً" : "اجعله احتياطياً"
+              }
+              onClick={onToggleFallback}
+            >
+              {item.isFallback ? (
+                <ArchiveRestore className="size-3.5" />
+              ) : (
+                <Archive className="size-3.5" />
+              )}
+            </Button>
+          )}
           <Button
             size="icon-sm"
             variant="ghost"
