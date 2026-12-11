@@ -211,6 +211,7 @@ const challengeNames: Record<string, string> = {
   ekshifni: "اكشفني",
   "la-tahriqha": "لا تحرقها",
   "first-note": "من أول نغمة",
+  "qassa-athar": "قصّ الأثر",
 };
 
 function buildChallengeResult(
@@ -625,6 +626,34 @@ function buildChallengeResult(
                     stolen: example.outcome.stolen,
                   },
                 ],
+        },
+      };
+    }
+    case "qassa-athar": {
+      const winnerTeamId = example.outcome.winnerTeam;
+      const points = example.outcome.points;
+      const totals = { [a]: 0, [b]: 0, [winnerTeamId]: points };
+      return {
+        ...base,
+        winnerTeamId,
+        tie: false,
+        matchPoints: example.outcome.matchPointDelta
+          ? [{ teamId: winnerTeamId, points: example.outcome.matchPointDelta }]
+          : [],
+        details: {
+          tie: false,
+          totals,
+          rounds: [
+            {
+              roundIndex: 0,
+              outcome: "won",
+              animalId: example.hiddenAnimalId,
+              nameAr: example.hiddenAnimalNameAr,
+              winnerTeamId,
+              points,
+              guessesUsed: example.outcome.guessNumber,
+            },
+          ],
         },
       };
     }
@@ -1360,6 +1389,77 @@ export function sceneProjection(
       if (step === 0 && actor === biddingTeamId) {
         allow("mode:submit-first-note-bid", "mode:pass-first-note-bid");
       }
+      break;
+    }
+    case "qassa-athar": {
+      // One round, three moments: the empty table, every guess but the one
+      // that finds it, then that guess. The scene's team ids are the
+      // scenario's own («team-a», «team-b»), so a row's team is its teamId.
+      const allRows = example.rows ?? [];
+      const shown =
+        step === 2 ? allRows : step === 1 ? allRows.slice(0, -1) : [];
+      const won = step === 2;
+      const active = won
+        ? example.outcome.winnerTeam
+        : (allRows[shown.length]?.team ?? (shown.length % 2 ? b : a));
+      // The search list never names the hidden animal before it is found:
+      // the demo's list is the guesses that missed.
+      const animals = allRows
+        .filter(
+          (row, index, rows) =>
+            row.animalId !== example.hiddenAnimalId &&
+            rows.findIndex((other) => other.animalId === row.animalId) ===
+              index,
+        )
+        .map((row) => ({ id: row.animalId, nameAr: row.nameAr }));
+      Object.assign(state, {
+        phase: won ? "won" : "awaiting_guess",
+        roundIndex: 0,
+        roundCount: 3,
+        guessNumber: won ? example.outcome.guessNumber : shown.length + 1,
+        maxGuesses: 8,
+        // The first guess is worth the most; the step before the find is
+        // worth exactly what the find then pays.
+        pointsNow: step === 0 ? 3 : example.outcome.points,
+        maxPoints: 3,
+        activeTeamId: active,
+        deadlineAt: won
+          ? null
+          : new Date(Date.parse(stamp) + 60_000).toISOString(),
+        columnsJson: json(example.columns ?? []),
+        rowsJson: json(
+          shown.map(({ team, ...row }) => ({
+            ...row,
+            teamId: team,
+            correct: won && row.correct,
+          })),
+        ),
+        cluesJson: json(step === 0 ? [] : (example.clues ?? [])),
+        animalsJson: json(animals),
+        assignedParticipantId: active,
+        isAssignedActor: actor === active,
+        isActiveTeam: actor === active,
+        totalsJson: json({
+          [a]: 0,
+          [b]: 0,
+          ...(won
+            ? { [example.outcome.winnerTeam]: example.outcome.points }
+            : {}),
+        }),
+        revealJson: won
+          ? json({
+              roundIndex: 0,
+              outcome: "won",
+              animalId: example.hiddenAnimalId,
+              nameAr: example.hiddenAnimalNameAr,
+              winnerTeamId: example.outcome.winnerTeam,
+              points: example.outcome.points,
+              guessesUsed: example.outcome.guessNumber,
+            })
+          : null,
+      });
+      if (step === 0 && actor === active)
+        allow("mode:submit-qassa-athar-guess");
       break;
     }
   }

@@ -22,6 +22,7 @@ const PICTURED = [
   "la-tahriqha",
   "marhala",
   "odd-piece",
+  "qassa-athar",
 ];
 
 afterEach(() => {

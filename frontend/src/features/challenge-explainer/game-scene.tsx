@@ -29,6 +29,7 @@ import { MarhalaPhonePanel } from "../live-game-session/components/marhala-phone
 import { EkshifniGameplayPanel } from "../live-game-session/components/ekshifni-gameplay-panel";
 import { LaTahriqhaGameplayPanel } from "../live-game-session/components/la-tahriqha-gameplay-panel";
 import { FirstNoteGameplayPanel } from "../live-game-session/components/first-note-gameplay-panel";
+import { QassaAtharGameplayPanel } from "../live-game-session/components/qassa-athar-gameplay-panel";
 import { playerCatalogKeys } from "../worlds/hooks/use-player-catalog";
 import {
   sceneProjection,
@@ -94,6 +95,11 @@ const captions = {
     "صاحب أقل مزايدة يسمع المقطع ويجاوب أول. لو غلط، الخصم يحاول يسرقها.",
     "الأكثر نقاط بعد 3 أغاني يفوز بالتحدي.",
   ],
+  "qassa-athar": [
+    "خمّنوا حيوان. فيه حيوان مخفي، وكل فريق يخمّن في دوره من الجوال.",
+    "اقرأوا الجدول. كل تخمين يطلع له صف: ✓ يطابق المخفي، ✕ ما يطابق، والسهم يقول المخفي أكبر أو أصغر. الأدلة للفريقين، فتخمين خصمكم يفيدكم.",
+    "بدّروا تكسبون. عرفتوه في أول 3 تخمينات؟ 3 نقاط. من 4 إلى 6 نقطتين. 7 و8 نقطة. معكم 8 تخمينات بس في الجولة.",
+  ],
 } as const;
 
 /**
@@ -158,6 +164,11 @@ const deviceRoles = {
     ["الكابتن يزايد", "كابتنهم زايد وينتظر"],
     ["يجاوب أول", "ينتظر فرصة السرقة"],
     ["يشوف النتيجة", "يشوف النتيجة"],
+  ],
+  "qassa-athar": [
+    ["يختار التخمين", "ينتظر دوره"],
+    ["يقرأ الأدلة", "يقرأ الأدلة"],
+    ["يشوف الحيوان", "يشوف الحيوان"],
   ],
 } as const;
 
@@ -325,6 +336,11 @@ function Surface({
   const teamName = (id: string) =>
     snapshot.teams.find((t) => t.id === id)?.name ?? "الفريق";
   function content() {
+    // «قصّ الأثر» ends the demo on its round's reveal — the table with the
+    // winning row and the animal it found — on every device.
+    if (example.kind === "qassa-athar") {
+      return <QassaAtharGameplayPanel runtime={runtime} />;
+    }
     if (step === 2) {
       const challengeResult = snapshot.match?.challengeResult;
       if (team) {

@@ -11,6 +11,7 @@ import { MechanicTutorialEditor } from "@/features/world-management/components/c
 import type { AdminTutorialState } from "@/features/world-management/api/mechanic-tutorial-api";
 import {
   SAMPLE_EKSHIFNI_TUTORIAL_SCENARIO,
+  SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
   SAMPLE_TOP5_TUTORIAL_SCENARIO,
 } from "@/features/challenge-explainer";
 
@@ -1025,5 +1026,48 @@ describe("mechanic tutorial editor", () => {
       await screen.findByTestId("tutorial-editor-error"),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("tutorial-prompt")).toBeNull();
+  });
+
+  it("authors قصّ الأثر as ids only, with each guess's team taken from its place", async () => {
+    const user = userEvent.setup();
+    const stored = state({
+      mechanicKey: "qassa-athar",
+      mechanicName: "قصّ الأثر",
+      draft: SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
+      hasUnpublishedChanges: true,
+    });
+    api.fetchAdminTutorial.mockResolvedValue(stored);
+    api.saveTutorialDraft.mockResolvedValue(stored);
+    render(<MechanicTutorialEditor mechanicKey="qassa-athar" worldId="w-1" />);
+
+    expect(
+      await screen.findByTestId("tutorial-qassa-athar-hidden"),
+    ).toHaveValue("dromedary-camel");
+    expect(screen.getByTestId("tutorial-qassa-athar-guess-2")).toHaveValue(
+      "arabian-oryx",
+    );
+    // The saved draft is the server's derived table, previewed as is.
+    expect(screen.getByTestId("tutorial-preview")).toBeInTheDocument();
+    expect(screen.queryByTestId("tutorial-qassa-athar-last-hint")).toBeNull();
+
+    await user.click(screen.getByTestId("tutorial-qassa-athar-remove-0"));
+    expect(screen.getByTestId("tutorial-qassa-athar-guess-0")).toHaveValue(
+      "plains-zebra",
+    );
+    await user.click(screen.getByTestId("tutorial-save"));
+    expect(api.saveTutorialDraft).toHaveBeenCalledWith(
+      "qassa-athar",
+      {
+        kind: "qassa-athar",
+        version: 1,
+        hiddenAnimalId: "dromedary-camel",
+        guesses: [
+          { team: "team-a", animalId: "plains-zebra" },
+          { team: "team-b", animalId: "arabian-oryx" },
+          { team: "team-a", animalId: "dromedary-camel" },
+        ],
+      },
+      "w-1",
+    );
   });
 });

@@ -16,6 +16,7 @@ import {
   deriveFirstNoteTutorialOutcome,
   deriveLaTahriqhaTutorialOutcome,
   deriveOddPieceTutorialOutcome,
+  deriveQassaAtharTutorial,
   isRetiredTutorialScenario,
   findTutorialOverlap,
   ClosestTutorialScenarioInput,
@@ -29,6 +30,7 @@ import {
   FirstNoteTutorialScenarioInput,
   LaTahriqhaTutorialScenarioInput,
   OddPieceTutorialScenarioInput,
+  QassaAtharTutorialScenarioInput,
   RyoTutorialScenarioInput,
   TutorialScenarioInput,
   tutorialKind,
@@ -179,9 +181,13 @@ export class MechanicTutorialService {
                               ? deriveOddPieceTutorialOutcome(
                                   input as OddPieceTutorialScenarioInput,
                                 )
-                              : deriveTutorialOutcome(
-                                  input as RyoTutorialScenarioInput,
-                                ),
+                              : tutorialKind(input) === 'qassa-athar'
+                                ? deriveQassaAtharTutorial(
+                                    input as QassaAtharTutorialScenarioInput,
+                                  ).outcome
+                                : deriveTutorialOutcome(
+                                    input as RyoTutorialScenarioInput,
+                                  ),
     };
   }
 
@@ -535,6 +541,23 @@ export class MechanicTutorialService {
   }
 
   private compose(input: TutorialScenarioInput): StoredTutorialScenario {
+    if (tutorialKind(input) === 'qassa-athar') {
+      const qassaAthar = input as QassaAtharTutorialScenarioInput;
+      return {
+        kind: 'qassa-athar',
+        version: 1,
+        hiddenAnimalId: qassaAthar.hiddenAnimalId.trim(),
+        guesses: qassaAthar.guesses.map((guess) => ({
+          team: guess.team,
+          animalId: guess.animalId.trim(),
+        })),
+        ...(qassaAthar.caption?.trim()
+          ? { caption: qassaAthar.caption.trim() }
+          : {}),
+        // Derived from the live animal list, never accepted from the client.
+        ...deriveQassaAtharTutorial(qassaAthar),
+      };
+    }
     if (tutorialKind(input) === 'ekshifni') {
       const ekshifni = input as EkshifniTutorialScenarioInput;
       return {
@@ -858,6 +881,11 @@ export class MechanicTutorialService {
   }
 
   private async overlapsFor(input: TutorialScenarioInput) {
+    if (tutorialKind(input) === 'qassa-athar') {
+      // No prompt and no answer text: the explainer shows animals and verdict
+      // cells from the shared list, which no catalog question can be.
+      return [];
+    }
     if (tutorialKind(input) === 'ekshifni') {
       return this.overlaps((input as EkshifniTutorialScenarioInput).prompt);
     }
