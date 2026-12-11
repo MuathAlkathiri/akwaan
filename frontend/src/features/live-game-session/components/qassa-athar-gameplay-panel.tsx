@@ -740,7 +740,7 @@ export function QassaAtharGameplayPanel({
         {view.phase !== "preparing" && (
           <main
             className={cn(
-              "flex min-h-0 flex-1 items-stretch gap-9 overflow-hidden rounded-[28px] bg-brand-paper px-8 py-[22px] shadow-[7px_8px_0_hsl(var(--brand-navy))]",
+              "flex flex-1 flex-col items-stretch gap-5 rounded-[28px] bg-brand-paper px-4 py-4 lg:min-h-0 lg:flex-row lg:gap-9 lg:overflow-hidden lg:px-8 lg:py-[22px] shadow-[7px_8px_0_hsl(var(--brand-navy))]",
               NAVY,
             )}
           >
@@ -748,9 +748,9 @@ export function QassaAtharGameplayPanel({
               recap
             ) : (
               <>
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3.5">
-                  <div className="flex shrink-0 items-baseline justify-between gap-4">
-                    <h2 className="font-display text-[34px] font-extrabold leading-heading">
+                <div className="flex min-w-0 flex-col gap-3.5 lg:min-h-0 lg:flex-1">
+                  <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4">
+                    <h2 className="font-display text-[24px] font-extrabold leading-heading md:text-[34px]">
                       {ended ? "هذي كانت الأدلة" : "وش هو الحيوان المخفي؟"}
                     </h2>
                     <span className="text-body font-semibold text-brand-slate">
@@ -763,10 +763,14 @@ export function QassaAtharGameplayPanel({
                           : `${qassaAtharGuessCountLabel(view.rows.length)} وما أحد عرفه`}
                     </span>
                   </div>
-                  <ClueTable view={view} teamName={teamName} dotOf={dotOf} />
+                  {/* Below a laptop the columns keep a readable width and the
+                      table scrolls sideways on its own. */}
+                  <div className="max-lg:overflow-x-auto max-lg:pb-1.5 max-lg:ps-1.5 max-lg:[&>[role=table]]:min-w-[34rem]">
+                    <ClueTable view={view} teamName={teamName} dotOf={dotOf} />
+                  </div>
                   <Legend />
                 </div>
-                <aside className="flex w-[320px] flex-none flex-col items-center justify-center gap-3">
+                <aside className="flex w-full flex-none flex-col items-center justify-center gap-3 lg:w-[320px]">
                   {ended ? (
                     <>
                       <RevealSticker
@@ -809,7 +813,7 @@ export function QassaAtharGameplayPanel({
           </main>
         )}
         {view.phase !== "preparing" && view.phase !== "completed" && (
-          <div className="flex shrink-0 gap-5">
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:gap-5">
             {view.teamIds.map(statusCard)}
           </div>
         )}
