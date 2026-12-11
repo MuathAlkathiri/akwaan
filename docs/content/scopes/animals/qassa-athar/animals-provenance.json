@@ -2877,5 +2877,25 @@
   "flags": [
    "habitat forest is a proposal; weight and length are midpoints across subspecies - owner decides"
   ]
+ },
+ "giraffe": {
+  "scientificName": "Giraffa camelopardalis",
+  "provenance": null,
+  "newProvenance": {
+   "weightKg": {
+    "value": 1555,
+    "fieldRead": "Range mass 1180 to 1930 kg",
+    "computed": "midpoint = 1555",
+    "sourceUrl": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+    "readOn": "2026-12-11",
+    "method": "raw page HTML (audit/missing-length-candidates.json)"
+   }
+  },
+  "sourceUrls": [
+   "https://animaldiversity.org/accounts/Giraffa_camelopardalis/"
+  ],
+  "flags": [
+   "habitat: ADW lists savanna and scrub forest; savanna chosen - owner confirms"
+  ]
  }
 }
