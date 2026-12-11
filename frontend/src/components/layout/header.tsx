@@ -161,7 +161,7 @@ function MatchHeaderBar({
     >
       {/* Below 820px the scoreboard cannot share a row with the logo and the
           control (it overlapped them), so it takes its own row underneath. */}
-      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-[819px]:pb-2 min-[820px]:h-[4.5rem] min-[820px]:flex-nowrap sm:px-5 lg:px-8">
+      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-[819px]:py-2 min-[820px]:h-[4.5rem] min-[820px]:flex-nowrap sm:px-5 lg:px-8">
         <Link
           href="/"
           className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
