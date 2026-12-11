@@ -28,9 +28,12 @@ export const youtubeVideoIdOf = (url: unknown): string | null => {
   return match ? match[1] : null;
 };
 
-/** A song is a few minutes long: shorts, hour-long mixes and streams are out. */
+/**
+ * Shorts and all-night streams are out. The ceiling is high on purpose: a طرب
+ * song runs half an hour and more («صوتك يناديني» got no results at 15 min).
+ */
 const MIN_SECONDS = 40;
-const MAX_SECONDS = 15 * 60;
+const MAX_SECONDS = 90 * 60;
 
 /** Words a channel that owns the recording tends to carry in its name. */
 const OFFICIAL_CHANNEL =

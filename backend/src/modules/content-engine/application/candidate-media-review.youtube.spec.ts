@@ -81,11 +81,10 @@ const build = (current = candidate(), trimmerAvailable = true) => {
       storage: { objectKey: 'k', mirrored: true, reusedLocalFile: false },
     })),
   };
-  // 120 s at the trimmer's bitrate.
-  const normalised = Buffer.alloc(2_400_000, 1);
   const trimmer = {
     isAvailable: () => trimmerAvailable,
-    toMp3: jest.fn(async () => normalised),
+    toMp3: jest.fn(),
+    durationSeconds: jest.fn(async () => 120),
     cutMp3: jest.fn(async () => Buffer.from('cut-clip')),
   };
   const audioCheck = {
@@ -109,7 +108,7 @@ const build = (current = candidate(), trimmerAvailable = true) => {
     trimmer as never,
     audioCheck as never,
   );
-  return { service, candidates, audio, trimmer, audioCheck, normalised };
+  return { service, candidates, audio, trimmer, audioCheck };
 };
 
 const writeOf = (candidates: { updateOne: jest.Mock }) =>
@@ -183,19 +182,18 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
   });
 
   it('cuts the clip out of the fetched recording and names YouTube as its source', async () => {
-    const { service, candidates, audio, trimmer, audioCheck, normalised } =
-      build(
-        candidate({
-          failureReason: 'AWAITING_LOCAL_FETCH',
-          pendingFetch: {
-            provider: 'youtube',
-            downloadUrl: WATCH,
-            title: 't',
-            chosenBy: 'admin-1',
-            chosenAt: '2026-12-11T10:00:00.000Z',
-          },
-        }),
-      );
+    const { service, candidates, audio, trimmer, audioCheck } = build(
+      candidate({
+        failureReason: 'AWAITING_LOCAL_FETCH',
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-11T10:00:00.000Z',
+        },
+      }),
+    );
     await service.attachUpload(
       'cand-1',
       'song-audio',
@@ -203,7 +201,9 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
       mp3,
       actor,
     );
-    expect(trimmer.toMp3).toHaveBeenCalledWith(mp3.buffer);
+    // Used as it came: the whole recording is never re-encoded.
+    expect(trimmer.toMp3).not.toHaveBeenCalled();
+    expect(trimmer.durationSeconds).toHaveBeenCalledWith(mp3.buffer);
     expect(audioCheck.locateVocalStart).toHaveBeenCalledWith(
       expect.objectContaining({
         jobId: 'job-1',
@@ -212,7 +212,7 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
         previewSeconds: 120,
       }),
     );
-    expect(trimmer.cutMp3).toHaveBeenCalledWith(normalised, {
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
       startSeconds: 30,
       durationSeconds: 15,
     });
@@ -238,7 +238,7 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
   });
 
   it('starts where the reviewer said, without listening', async () => {
-    const { service, trimmer, audioCheck, normalised } = build(
+    const { service, trimmer, audioCheck } = build(
       candidate({
         pendingFetch: {
           provider: 'youtube',
@@ -258,7 +258,7 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
       actor,
     );
     expect(audioCheck.locateVocalStart).not.toHaveBeenCalled();
-    expect(trimmer.cutMp3).toHaveBeenCalledWith(normalised, {
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
       startSeconds: 42,
       durationSeconds: 15,
     });
