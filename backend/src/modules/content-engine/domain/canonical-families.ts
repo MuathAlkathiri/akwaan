@@ -291,6 +291,18 @@ export function parseFamilyBlock(
         );
       }
 
+      if (
+        item.recipeImage !== undefined &&
+        (parseRecipeImage(item.recipeImage) === null ||
+          item.evidenceType !== 'image')
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_RECIPE_IMAGE',
+          source,
+          `recipeImage on family "${familyKey}" must be { dataset: "content-sources/….json", hidden: "input" | "result" } on an image family`,
+        );
+      }
+
       // A presentation is a claim that the family's items are a different
       // question from another family's items with the same answer, so it is
       // read only where that is decided: a picture asked for its name.
@@ -606,6 +618,9 @@ export function parseFamilyBlock(
         ...(item.imagePartCount
           ? { imagePartCount: item.imagePartCount as number }
           : {}),
+        ...(item.recipeImage
+          ? { recipeImage: parseRecipeImage(item.recipeImage)! }
+          : {}),
         ...(item.subjectPresentation
           ? { subjectPresentation: item.subjectPresentation as string }
           : {}),
@@ -651,6 +666,8 @@ export function computeFamilyCatalogDigest(
     ...(f.evidenceType ? { evidenceType: f.evidenceType } : {}),
     ...(f.imageAcquisition ? { imageAcquisition: f.imageAcquisition } : {}),
     ...(f.imagePartCount ? { imagePartCount: f.imagePartCount } : {}),
+    // Added only when set, so every catalog without it keeps its digest.
+    ...(f.recipeImage ? { recipeImage: f.recipeImage } : {}),
     // Added only when set, so every catalog without it keeps its digest.
     ...(f.subjectPresentation
       ? { subjectPresentation: f.subjectPresentation }

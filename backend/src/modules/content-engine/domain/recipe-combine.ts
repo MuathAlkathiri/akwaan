@@ -335,3 +335,68 @@ export function combineClaim(plan: CombineItemPlan): string {
     plan.spot === 'result' ? `[${plan.resultName}]` : plan.resultName
   }${plan.recipe.only ? ` (${plan.recipe.only} only)` : ''} (${plan.recipe.source}), and no other item fits the hidden spot.`;
 }
+
+/**
+ * المرحلة is answered by picking one of 4 options (D-123): the answer and
+ * three close wrong ones, all from the same dataset, never written by the
+ * model. Closest first: for a hidden ingredient, items that share a recipe
+ * with what the picture shows (the other gunpowders); for a hidden result,
+ * results made from the same ingredients. No wrong option may also complete
+ * the picture. Null when the dataset holds fewer than three.
+ */
+export function combineOptions(
+  plan: CombineItemPlan,
+  dataset: CombineDataset,
+  seed: string,
+): {
+  options: Array<{ id: string; label: string }>;
+  correctOptionId: string;
+} | null {
+  const { recipe } = plan;
+  const named = (id: string) => Boolean(dataset.items[id]?.name);
+  const shown =
+    plan.spot === 'result'
+      ? [...recipe.inputs]
+      : [...recipe.inputs.filter((_, i) => i !== plan.spot), recipe.result];
+  const pool =
+    plan.spot === 'result'
+      ? [...new Set(dataset.recipes.map((r) => r.result))]
+      : [...new Set(dataset.recipes.flatMap((r) => r.inputs))];
+  const others = recipe.inputs.filter((_, i) => i !== plan.spot);
+  const fits = (candidate: string): boolean =>
+    plan.spot === 'result'
+      ? dataset.recipes.some(
+          (r) => r.result === candidate && sameItems(r.inputs, recipe.inputs),
+        )
+      : dataset.recipes.some(
+          (r) =>
+            r.result === recipe.result &&
+            sameItems(r.inputs, [...others, candidate]),
+        );
+  const closeness = (candidate: string): number =>
+    dataset.recipes.filter(
+      (r) =>
+        (r.inputs.includes(candidate) || r.result === candidate) &&
+        shown.some((item) => r.inputs.includes(item) || r.result === item),
+    ).length;
+  const wrong = pool
+    .filter((id) => id !== plan.answerItem && named(id) && !fits(id))
+    .sort(
+      (a, b) =>
+        closeness(b) - closeness(a) ||
+        hash(`${seed}:${a}`) - hash(`${seed}:${b}`),
+    );
+  if (wrong.length < 3) return null;
+  const four = [plan.answerItem, ...wrong.slice(0, 3)].sort(
+    (a, b) => hash(`${seed}:lay:${a}`) - hash(`${seed}:lay:${b}`),
+  );
+  const ids = ['a', 'b', 'c', 'd'];
+  const options = four.map((id, index) => ({
+    id: ids[index],
+    label: dataset.items[id].name,
+  }));
+  return {
+    options,
+    correctOptionId: ids[four.indexOf(plan.answerItem)],
+  };
+}

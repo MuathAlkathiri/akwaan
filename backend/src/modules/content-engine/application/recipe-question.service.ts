@@ -6,6 +6,7 @@ import type { FamilyRecipeImage } from '../domain/canonical-family.types';
 import {
   combineBrief,
   combineClaim,
+  combineOptions,
   combinePrompt,
   combineRecipePicture,
   planCombineItem,
@@ -14,21 +15,40 @@ import {
   type CombineDataset,
   type CombineItemPlan,
 } from '../domain/recipe-combine';
+import {
+  planCraftingItem,
+  type CraftingItemPlan,
+} from '../domain/minecraft-crafting';
+import type { RecipeLayoutKey } from '../domain/recipe-picture';
 import { ComposedVisualService } from './composed-visual.service';
+import { craftingRecipePicture } from './minecraft-crafting-composer.service';
+import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
 import { RecipeCompositor } from './recipe-compositor.service';
 
 export interface RecipeSlotLike {
   familyKey?: string | null;
   variantKey?: string | null;
+  difficulty?: string | null;
   recipeImage?: FamilyRecipeImage | null;
 }
 
-export interface PlannedRecipe {
-  plan: CombineItemPlan;
+interface PlannedBase {
   dataset: string;
   familyKey: string;
   variantKey?: string;
+  /** المرحلة's band, from the slot (D-123: answered from 4 options). */
+  marhalaBand?: 'easy' | 'medium' | 'hard';
 }
+
+const MARHALA = 'marhala';
+
+/** A recipe slot's plan; its kind is its dataset's layout. */
+export type PlannedRecipe =
+  | (PlannedBase & { kind: 'combine-row'; plan: CombineItemPlan })
+  | (PlannedBase & {
+      kind: 'minecraft-crafting-grid';
+      plan: CraftingItemPlan;
+    });
 
 export interface RecipeBuiltCandidate {
   draft: Record<string, unknown>;
@@ -61,12 +81,34 @@ interface LoadedDataset {
 @Injectable()
 export class RecipeQuestionService {
   private readonly loaded = new Map<string, LoadedDataset | null>();
+  private readonly layouts = new Map<string, RecipeLayoutKey | null>();
 
   constructor(
     @Optional() private readonly compositor?: RecipeCompositor,
     @Optional() private readonly composed?: ComposedVisualService,
     @Optional() private readonly config?: ConfigService,
+    @Optional()
+    private readonly craftingGrids?: MinecraftCraftingQuestionService,
   ) {}
+
+  /** The layout a dataset declares, or null when it is missing or unknown. */
+  layoutOf(path: string): RecipeLayoutKey | null {
+    if (this.layouts.has(path)) return this.layouts.get(path)!;
+    const file = join(this.authoringRoot(), path);
+    let layout: RecipeLayoutKey | null = null;
+    if (existsSync(file)) {
+      const raw = JSON.parse(readFileSync(file, 'utf8')) as {
+        layout?: unknown;
+      };
+      if (
+        raw?.layout === 'combine-row' ||
+        raw?.layout === 'minecraft-crafting-grid'
+      )
+        layout = raw.layout;
+    }
+    this.layouts.set(path, layout);
+    return layout;
+  }
 
   /**
    * The dataset with its icons read from disk. An item whose picture file is
@@ -109,9 +151,17 @@ export class RecipeQuestionService {
     jobId: string;
     slots: ReadonlyArray<RecipeSlotLike | undefined>;
     usedEntityIds?: readonly string[];
-  }): { plans: Map<number, PlannedRecipe>; unplanned: number[] } {
+    /** المرحلة needs four options per item, so a recipe without them is not planned. */
+    mechanicKey?: string;
+  }): {
+    plans: Map<number, PlannedRecipe>;
+    unplanned: number[];
+    /** The unplanned slots that are Crafting grids (D-127's own refusal). */
+    unplannedCraftingGrids: number[];
+  } {
     const plans = new Map<number, PlannedRecipe>();
     const unplanned: number[] = [];
+    const unplannedCraftingGrids: number[] = [];
     const used = new Set(input.usedEntityIds ?? []);
     const taken = new Map<
       string,
@@ -120,11 +170,54 @@ export class RecipeQuestionService {
     input.slots.forEach((slot, ordinal) => {
       if (!slot || !isRecipeSlot(slot)) return;
       const { dataset: path, hidden } = slot.recipeImage!;
-      const loaded = this.load(path);
       if (!taken.has(path))
         taken.set(path, { results: new Set(), answers: new Set() });
       const seen = taken.get(path)!;
-      const plan = loaded
+      const marhala = input.mechanicKey === MARHALA;
+      const base = {
+        dataset: path,
+        familyKey: slot.familyKey ?? '',
+        ...(slot.variantKey ? { variantKey: slot.variantKey } : {}),
+        ...(marhala
+          ? {
+              marhalaBand: (['easy', 'medium', 'hard'].includes(
+                slot.difficulty ?? '',
+              )
+                ? slot.difficulty
+                : 'medium') as 'easy' | 'medium' | 'hard',
+            }
+          : {}),
+      };
+      if (this.layoutOf(path) === 'minecraft-crafting-grid') {
+        // Minecraft's grid (D-127): one ingredient emptied, by its own rules.
+        // It is answered by typing; المرحلة (options, D-123) is paused for it.
+        const dataset =
+          hidden === 'input' && !marhala
+            ? this.craftingGrids?.dataset(path)
+            : null;
+        const grid = dataset
+          ? planCraftingItem({
+              dataset,
+              seed: `${input.jobId}:${ordinal}`,
+              takenRecipes: seen.results,
+              takenAnswers: seen.answers,
+              used,
+            })
+          : null;
+        if (grid)
+          plans.set(ordinal, {
+            ...base,
+            kind: 'minecraft-crafting-grid',
+            plan: grid,
+          });
+        else {
+          unplanned.push(ordinal);
+          unplannedCraftingGrids.push(ordinal);
+        }
+        return;
+      }
+      const loaded = this.load(path);
+      const planned = loaded
         ? planCombineItem({
             dataset: loaded.dataset,
             hidden,
@@ -134,26 +227,42 @@ export class RecipeQuestionService {
             used,
           })
         : null;
+      // المرحلة is answered from four options (D-123): a recipe the dataset
+      // cannot give three wrong ones for is refused like an empty slot.
+      const plan =
+        planned &&
+        (!marhala ||
+          combineOptions(planned, loaded!.dataset, 'eligibility') !== null)
+          ? planned
+          : null;
       if (!plan) {
         unplanned.push(ordinal);
         return;
       }
-      plans.set(ordinal, {
-        plan,
-        dataset: path,
-        familyKey: slot.familyKey ?? '',
-        ...(slot.variantKey ? { variantKey: slot.variantKey } : {}),
-      });
+      plans.set(ordinal, { ...base, kind: 'combine-row', plan });
     });
-    return { plans, unplanned };
+    return { plans, unplanned, unplannedCraftingGrids };
   }
 
   brief(planned: PlannedRecipe): string {
-    return combineBrief(planned.plan);
+    if (planned.kind === 'minecraft-crafting-grid')
+      return this.craftingGrids!.brief(planned.plan);
+    const brief = combineBrief(planned.plan);
+    return planned.marhalaBand
+      ? `${brief}\n    المرحلة (D-123): the engine writes the four options from the game's own items; return no options. Return difficultyJustification for band "${planned.marhalaBand}".`
+      : brief;
   }
 
   /** The picture's markup: for review samples and tests. */
   svg(planned: PlannedRecipe): string {
+    if (planned.kind === 'minecraft-crafting-grid') {
+      if (!this.compositor || !this.craftingGrids)
+        throw new Error('recipe compositor or crafting service missing');
+      return this.compositor.buildSvg(
+        craftingRecipePicture(planned.plan),
+        this.craftingGrids.icons(planned.dataset),
+      );
+    }
     const loaded = this.load(planned.dataset);
     if (!this.compositor || !loaded)
       throw new Error('recipe compositor or dataset missing');
@@ -168,8 +277,18 @@ export class RecipeQuestionService {
     planned: PlannedRecipe;
     raw: unknown;
     target: { mechanicKey: string; scopeKey: string };
+    /** The slot's seed (`jobId:ordinal`), as the Crafting grid records it. */
+    seed?: string;
   }): Promise<RecipeBuiltCandidate> {
     const { planned } = input;
+    if (planned.kind === 'minecraft-crafting-grid')
+      return this.craftingGrids!.build({
+        plan: planned.plan,
+        raw: input.raw,
+        seed: input.seed ?? '',
+        target: input.target,
+        dataset: planned.dataset,
+      });
     const { plan } = planned;
     const raw = (input.raw ?? {}) as Record<string, unknown>;
     const dataset = this.load(planned.dataset)?.dataset;
@@ -182,9 +301,28 @@ export class RecipeQuestionService {
       ANSWER_CAP,
     );
     const prompt = combinePrompt(plan);
+    const seed = input.seed ?? plan.entityId;
+    const choice =
+      planned.marhalaBand && dataset
+        ? combineOptions(plan, dataset, seed)
+        : null;
+    if (planned.marhalaBand && !choice)
+      throw new Error(`no four options for ${plan.entityId}`);
     const draft: Record<string, unknown> = {
       prompt: { ar: prompt },
-      answerPayload: { mode: 'match', acceptedAnswers },
+      answerPayload: choice
+        ? {
+            mode: 'multiple_choice',
+            options: choice.options.map((option) => ({
+              id: option.id,
+              label: { ar: option.label },
+            })),
+            correctOptionId: choice.correctOptionId,
+          }
+        : { mode: 'match', acceptedAnswers },
+      ...(planned.marhalaBand
+        ? { mechanicPayload: { marhalaDifficulty: planned.marhalaBand } }
+        : {}),
       metadata: {
         notes: `${plan.game} recipe ${plan.recipe.id} drawn by the engine with ${plan.spot === 'result' ? 'the result' : `ingredient ${plan.spot}`} hidden; the question is fixed.`,
         entityId: plan.entityId,
@@ -193,6 +331,15 @@ export class RecipeQuestionService {
     const picture = await this.picture(planned, input.target);
     if (picture.media) draft.media = picture.media;
     const authoring: Record<string, unknown> = {
+      ...(planned.marhalaBand
+        ? {
+            difficultyJustification:
+              typeof raw.difficultyJustification === 'string' &&
+              raw.difficultyJustification.trim()
+                ? raw.difficultyJustification.trim()
+                : `Engine band ${planned.marhalaBand}: ${plan.game} recipe ${plan.recipe.id}.`,
+          }
+        : {}),
       concept:
         typeof raw.concept === 'string' && raw.concept.trim()
           ? raw.concept.trim()
@@ -237,7 +384,7 @@ export class RecipeQuestionService {
 
   /** Draws the recipe and stores it as the item's picture. */
   async picture(
-    planned: PlannedRecipe,
+    planned: Extract<PlannedRecipe, { kind: 'combine-row' }>,
     target: { mechanicKey: string; scopeKey: string },
   ): Promise<Awaited<ReturnType<ComposedVisualService['storePicture']>>> {
     const loaded = this.load(planned.dataset);

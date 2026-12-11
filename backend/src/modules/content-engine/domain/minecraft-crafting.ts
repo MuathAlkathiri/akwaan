@@ -14,8 +14,6 @@ import { COMPOSED_ENTITY_PREFIX } from './content-identity.policy';
 
 export const CRAFTING_DATASET_PATH =
   'content-sources/video-games/minecraft/crafting-recipes.json';
-export const CRAFTING_SCOPE_KEY = 'minecraft';
-export const CRAFTING_FAMILY_KEY = 'crafting-grid';
 
 export interface CraftingItem {
   name: string;
@@ -58,14 +56,6 @@ export interface CraftingItemPlan {
   entityId: string;
   gameVersion: string;
   sources: CraftingDataset['sources'];
-}
-
-/** True for the one family this composer serves. */
-export function isCraftingGridSlot(
-  scopeKey: string | undefined,
-  familyKey: string | null | undefined,
-): boolean {
-  return scopeKey === CRAFTING_SCOPE_KEY && familyKey === CRAFTING_FAMILY_KEY;
 }
 
 /** A dataset as read from disk; anything malformed yields no recipes. */

@@ -4,6 +4,8 @@ import { ConfigService } from '@nestjs/config';
 import { AuthoringContextService } from './authoring-context.service';
 import { RecipeQuestionService } from './recipe-question.service';
 import { RecipeCompositor } from './recipe-compositor.service';
+import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
+import { CRAFTING_PROMPT } from '../domain/minecraft-crafting';
 import { SvgRasterizer } from '../infrastructure/svg-rasterizer';
 import { RECIPE_PROMPTS } from '../domain/recipe-combine';
 import { parseRecipeImage } from '../domain/canonical-family.types';
@@ -22,13 +24,14 @@ describe('recipe templates, as the catalogue declares them', () => {
   const service = new AuthoringContextService({
     get: () => undefined,
   } as unknown as ConfigService);
+  const config = {
+    get: (key: string) => (key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined),
+  } as unknown as ConfigService;
   const recipes = new RecipeQuestionService(
     new RecipeCompositor(new SvgRasterizer()),
     undefined,
-    {
-      get: (key: string) =>
-        key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined,
-    } as unknown as ConfigService,
+    config,
+    new MinecraftCraftingQuestionService(undefined, undefined, config),
   );
 
   const declared: {
@@ -48,7 +51,14 @@ describe('recipe templates, as the catalogue declares them', () => {
       } catch {
         continue;
       }
-      for (const family of families)
+      for (const family of families) {
+        // A family may declare it for all its templates (Minecraft's grid).
+        if (family.recipeImage)
+          declared.push({
+            where: `${worldKey}/${scopeKey}/${family.familyKey}`,
+            variant: '*',
+            recipeImage: family.recipeImage,
+          });
         for (const variant of family.variants ?? [])
           if (variant.recipeImage)
             declared.push({
@@ -57,11 +67,13 @@ describe('recipe templates, as the catalogue declares them', () => {
               prompt: variant.prompt,
               recipeImage: variant.recipeImage,
             });
+      }
     }
   }
 
-  it('finds Resident Evil’s two recipe templates', () => {
+  it('finds Minecraft’s grid and Resident Evil’s two recipe templates', () => {
     expect(declared.map((d) => `${d.where}:${d.variant}`).sort()).toEqual([
+      'video-games/minecraft/crafting-grid:*',
       'video-games/resident-evil/survival-recipes:ingredients',
       'video-games/resident-evil/survival-recipes:missing-ingredient',
     ]);
@@ -80,9 +92,15 @@ describe('recipe templates, as the catalogue declares them', () => {
   );
 
   it.each(declared)(
-    '$where:$variant fixes the question the engine writes',
-    ({ prompt, recipeImage }) => {
-      expect(prompt).toBe(RECIPE_PROMPTS[recipeImage.hidden]);
+    '$where:$variant fixes the question the engine writes, if it names one',
+    ({ variant, prompt, recipeImage }) => {
+      const engine =
+        recipes.layoutOf(recipeImage.dataset) === 'minecraft-crafting-grid'
+          ? CRAFTING_PROMPT
+          : RECIPE_PROMPTS[recipeImage.hidden];
+      // A template must say it; a whole family's declaration has no prompt.
+      if (variant !== '*') expect(prompt).toBe(engine);
+      else expect(prompt).toBeUndefined();
     },
   );
 

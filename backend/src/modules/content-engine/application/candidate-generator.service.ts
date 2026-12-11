@@ -70,8 +70,11 @@ import {
 } from './la-tahriqha-dish.service';
 import { isLaTahriqhaDishFamily } from '../domain/la-tahriqha-dishes';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
-import { isCraftingGridSlot } from '../domain/minecraft-crafting';
-import { isRecipeSlot, RecipeQuestionService } from './recipe-question.service';
+import {
+  isRecipeSlot,
+  RecipeQuestionService,
+  type PlannedRecipe,
+} from './recipe-question.service';
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import {
   applyFamilyBankEntry,
@@ -2543,36 +2546,11 @@ export class CandidateGeneratorService {
         `no unused store track with a length fits slot(s) ${songLength.unplanned.join(', ')} — the Scope has no song catalog, the store returned none, or every one is already in the library`,
       );
     }
-    // Minecraft crafting (D-127): the engine picks the recipe and the slot
-    // it empties before the model is asked, and draws the grid itself.
-    const hasCraftingSlots = fcSlots.some((slot) =>
-      isCraftingGridSlot(input.context.scopeKey, slot?.familyKey),
-    );
-    if (hasCraftingSlots && !this.craftingGrids) {
-      throw new CandidateParseError(
-        'CRAFTING_GRID_NOT_CONFIGURED',
-        'a crafting-grid slot was planned and no crafting service is bound',
-      );
-    }
-    const crafting =
-      hasCraftingSlots && this.craftingGrids
-        ? this.craftingGrids.planBatch({
-            jobId: input.jobId,
-            scopeKey: input.context.scopeKey,
-            slots: fcSlots,
-            usedEntityIds: input.existingEntityIds,
-          })
-        : { plans: new Map(), unplanned: [] as number[] };
-    if (crafting.unplanned.length) {
-      throw new CandidateParseError(
-        'CRAFTING_GRID_EXHAUSTED',
-        `no unused recipe fits slot(s) ${crafting.unplanned.join(', ')} — the dataset is missing or every askable slot is already in the library`,
-      );
-    }
-    // Recipe compositor: a template with `recipeImage` has its recipe and
-    // hidden spot picked from the Scope's dataset before the model is asked,
-    // and its picture drawn by the engine. A slot it cannot fill refuses the
-    // batch here, before any spend.
+    // Recipe compositor: a family or template with `recipeImage` — the
+    // Minecraft Crafting grid (D-127), Resident Evil's item combining — has
+    // its recipe and hidden spot picked from the Scope's dataset before the
+    // model is asked, and its picture drawn by the engine. A slot it cannot
+    // fill refuses the batch here, before any spend.
     const hasRecipeSlots = fcSlots.some((slot) => isRecipeSlot(slot));
     if (hasRecipeSlots && !this.recipes) {
       throw new CandidateParseError(
@@ -2586,8 +2564,20 @@ export class CandidateGeneratorService {
             jobId: input.jobId,
             slots: fcSlots,
             usedEntityIds: input.existingEntityIds,
+            mechanicKey: input.context.mechanicKey,
           })
-        : { plans: new Map(), unplanned: [] as number[] };
+        : {
+            plans: new Map<number, PlannedRecipe>(),
+            unplanned: [] as number[],
+            unplannedCraftingGrids: [] as number[],
+          };
+    // A Crafting grid keeps its own refusal (D-127), which Admin knows.
+    if (recipeSlots.unplannedCraftingGrids.length) {
+      throw new CandidateParseError(
+        'CRAFTING_GRID_EXHAUSTED',
+        `no unused recipe fits slot(s) ${recipeSlots.unplannedCraftingGrids.join(', ')} — the dataset is missing or every askable slot is already in the library`,
+      );
+    }
     if (recipeSlots.unplanned.length) {
       throw new CandidateParseError(
         'RECIPE_IMAGE_EXHAUSTED',
@@ -2698,7 +2688,6 @@ export class CandidateGeneratorService {
     const promptPlan =
       (fc.plans.size ||
         sourced.plans.size ||
-        crafting.plans.size ||
         recipeSlots.plans.size ||
         songLength.plans.size ||
         bank.plans.size) &&
@@ -2731,16 +2720,6 @@ export class CandidateGeneratorService {
                   ...kept,
                   evidenceType: 'none' as const,
                   creativeAngle: `${slot.creativeAngle}\n    ${this.recipes!.brief(drawn)}`,
-                };
-              }
-              const grid = crafting.plans.get(ordinal);
-              if (grid) {
-                const { imageAcquisition: _drawn, ...kept } = slot;
-                void _drawn;
-                return {
-                  ...kept,
-                  evidenceType: 'none' as const,
-                  creativeAngle: `${slot.creativeAngle}\n    ${this.craftingGrids!.brief(grid)}`,
                 };
               }
               const plan = fc.plans.get(ordinal);
@@ -2955,13 +2934,13 @@ export class CandidateGeneratorService {
               .filter((ordinal) => ordinal >= 0)
               .concat([...fc.plans.keys()])
               .concat([...sourced.plans.keys()])
-              .concat([...crafting.plans.keys()])
+              .concat([...recipeSlots.plans.keys()])
               .concat([...songLength.plans.keys()]),
           ),
           rawOrdinals: new Set([
             ...fc.plans.keys(),
             ...sourced.plans.keys(),
-            ...crafting.plans.keys(),
+            ...recipeSlots.plans.keys(),
             ...songLength.plans.keys(),
           ]),
           providerDiagnostics,
@@ -2987,6 +2966,12 @@ export class CandidateGeneratorService {
         const fcPlan = fc.plans.get(ordinal);
         if (fcPlan) {
           actual[fcPlan.band] += 1;
+          return;
+        }
+        // So did the recipe compositor, for a recipe slot.
+        const recipeBand = recipeSlots.plans.get(ordinal)?.marhalaBand;
+        if (recipeBand) {
+          actual[recipeBand] += 1;
           return;
         }
         if (
@@ -3098,27 +3083,7 @@ export class CandidateGeneratorService {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
           },
-        });
-        draft = built.draft;
-        factualClaims = built.factualClaims;
-        authoring = built.authoring as CandidateAuthoring;
-        if (built.mediaPlan) {
-          composedMedia = {
-            mediaPlan: built.mediaPlan,
-            mediaReviewRevision: built.mediaReviewRevision ?? 1,
-          };
-        }
-      }
-      const craftingPlan = crafting.plans.get(ordinal);
-      if (craftingPlan && this.craftingGrids) {
-        const built = await this.craftingGrids.build({
-          plan: craftingPlan,
-          raw: parsed[ordinal].raw,
           seed: `${input.jobId}:${ordinal}`,
-          target: {
-            mechanicKey: input.context.mechanicKey,
-            scopeKey: input.context.scopeKey,
-          },
         });
         draft = built.draft;
         factualClaims = built.factualClaims;

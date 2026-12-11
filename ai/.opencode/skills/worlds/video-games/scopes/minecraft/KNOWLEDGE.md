@@ -195,6 +195,10 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       ],
       "status": "active",
       "evidenceType": "image",
+      "recipeImage": {
+        "dataset": "content-sources/video-games/minecraft/crafting-recipes.json",
+        "hidden": "input"
+      },
       "pausedFor": [
         "marhala",
         "read-your-opponent"

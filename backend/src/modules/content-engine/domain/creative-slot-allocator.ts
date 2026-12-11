@@ -822,7 +822,11 @@ export function allocateCreativeSlots(
       ...(evidenceType ? { evidenceType } : {}),
       ...(imageAcquisition ? { imageAcquisition } : {}),
       ...(imagePartCount ? { imagePartCount } : {}),
-      ...(variant?.recipeImage ? { recipeImage: variant.recipeImage } : {}),
+      ...((variant?.recipeImage ?? selectedWf.family.recipeImage)
+        ? {
+            recipeImage: variant?.recipeImage ?? selectedWf.family.recipeImage,
+          }
+        : {}),
       ...(closestSliderMode ? { closestSliderMode } : {}),
       mode,
       difficulty,

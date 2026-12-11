@@ -39,6 +39,11 @@ export interface CanonicalFamily {
   /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
   imagePartCount?: number;
   /**
+   * The family's picture is a recipe the engine draws from a Scope dataset
+   * (recipe compositor); a template's own `recipeImage` wins over it.
+   */
+  recipeImage?: FamilyRecipeImage;
+  /**
    * How this picture family shows its subject (`close-up`, `full-photo`), for
    * a Scope whose owner ruled that two presentations of one subject are two
    * questions (animals/wild, owner 2026-12-11).

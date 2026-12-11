@@ -1,5 +1,6 @@
 import {
   askableSpots,
+  combineOptions,
   combineRecipePicture,
   planCombineItem,
   readCombineDataset,
@@ -236,5 +237,69 @@ describe('combine recipes (Resident Evil item combining)', () => {
       'Yellow Gunpowder',
       'هاي قريد قن باودر',
     ]);
+  });
+});
+
+describe('combine recipe options (المرحلة, D-123)', () => {
+  it('gives four options: the answer and three close ones that do not fit', () => {
+    const d = dataset();
+    const plan = planCombineItem({
+      dataset: d,
+      hidden: 'input',
+      seed: 'x',
+      takenResults: new Set(['det', 'hga', 'mag']),
+      takenAnswers: new Set(),
+      used: new Set(),
+    })!;
+    expect(plan.answerItem).toBe('hy');
+    const out = combineOptions(plan, d, 'seed-1')!;
+    expect(out.options).toHaveLength(4);
+    const labels = out.options.map((o) => o.label);
+    expect(new Set(labels).size).toBe(4);
+    expect(out.options.find((o) => o.id === out.correctOptionId)!.label).toBe(
+      'High-Grade Gunpowder (Yellow)',
+    );
+    // Gunpowder + Gunpowder (or Large) is Handgun Ammo, not Shotgun Shells,
+    // so the other gunpowders are fair — and the closest — wrong options.
+    expect(labels).toEqual(
+      expect.arrayContaining(['Gunpowder', 'Gunpowder (Large)']),
+    );
+    expect(combineOptions(plan, d, 'seed-1')).toEqual(out);
+  });
+
+  it('never offers a wrong option that also completes the picture', () => {
+    const d = dataset();
+    const recipe = d.recipes.find((r) => r.id === 'ss-1')!;
+    const plan = {
+      recipe,
+      spot: 0,
+      answerItem: 'gp',
+      answerName: 'Gunpowder',
+      resultName: 'Shotgun Shells',
+      entityId: 'e',
+      game: 'g',
+      title: 't',
+      sources: [],
+    };
+    // ? + Yellow = Shotgun Shells also takes Gunpowder (Large).
+    for (const seed of ['a', 'b', 'c', 'd', 'e']) {
+      const labels = combineOptions(plan, d, seed)!.options.map((o) => o.label);
+      expect(labels).not.toContain('Gunpowder (Large)');
+    }
+  });
+
+  it('offers other results when the result is hidden', () => {
+    const d = dataset();
+    const plan = planCombineItem({
+      dataset: d,
+      hidden: 'result',
+      seed: 'x',
+      takenResults: new Set(['det', 'ss', 'hga']),
+      takenAnswers: new Set(),
+      used: new Set(),
+    })!;
+    const labels = combineOptions(plan, d, 's')!.options.map((o) => o.label);
+    expect(labels).toContain('MAG Ammo');
+    expect(labels).toContain('Shotgun Shells');
   });
 });
