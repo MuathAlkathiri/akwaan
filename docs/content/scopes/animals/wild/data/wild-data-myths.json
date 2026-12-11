@@ -1,0 +1,532 @@
+{
+ "asOf": "2026-12-11",
+ "what": "myth-or-fact pool for animals/wild, version 1. Every item has two pages read raw on the date shown. Items reused from savanna v3 keep their original quote; where v3 had one source a second page was added.",
+ "poolSize": 18,
+ "distinctAnimals": 14,
+ "items": [
+  {
+   "id": "mf-giraffe-mute",
+   "animal": "الزرافة",
+   "species": "giraffe",
+   "statementAr": "الزرافة حيوان أخرس لا يصدر أي صوت.",
+   "truth": "false",
+   "mythCorrected": "Giraffes are silent",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4565008/",
+     "wording": "we detected harmonic, sustained and frequency-modulated “humming” vocalizations during night recordings ... These results show that giraffes do produce vocalizations",
+     "read": "2026-12-11",
+     "tier": "peer-reviewed paper, BMC Research Notes 2015; raw page, HTTP 200"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Giraffe",
+     "wording": "Early biologists suggested giraffes were mute and unable to create enough air flow to vibrate their vocal folds. This has been proved to the contrary",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    }
+   ],
+   "note": "Wikipedia names the old belief itself.",
+   "origin": "reused from savanna v3 + new second source",
+   "status": "verified"
+  },
+  {
+   "id": "mf-giraffe-7-vertebrae",
+   "animal": "الزرافة",
+   "species": "giraffe",
+   "statementAr": "عدد فقرات رقبة الزرافة هو نفسه عند الإنسان: سبع فقرات.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4547811/",
+     "wording": "It has been proposed that the giraffe possesses 8 cervical vertebrae due to the morphologic similarities between the giraffe T1 and a typical ruminant C7. Evidence on the phylogenetic constraint to the number of cervical vertebrae in mammals, however, suggests that the giraffe has 7 cervical vertebrae",
+     "read": "2026-12-11",
+     "tier": "peer-reviewed paper PLoS ONE 2015; raw page, HTTP 200"
+    },
+    {
+     "url": "https://www.snopes.com/fact-check/giraffes-neck-bones-humans/",
+     "wording": "Both giraffes and humans have seven neck bones known as the cervical vertebrae. (Rating: True)",
+     "read": "2026-12-11",
+     "tier": "secondary (fact-check), raw page, HTTP 200"
+    }
+   ],
+   "note": "Savanna note: the 8-vertebrae suggestion was made earlier; the PLoS paper leans to 7.",
+   "origin": "reused from savanna v3",
+   "status": "verified"
+  },
+  {
+   "id": "mf-elephant-mouse",
+   "animal": "الفيل الأفريقي",
+   "species": "elephant",
+   "statementAr": "الفيل يخاف من الفأر.",
+   "truth": "false",
+   "mythCorrected": "Elephants are afraid of mice",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://www.livescience.com/33261-elephants-afraid-of-mice-.html",
+     "wording": "However, there's no evidence to back up either of those claims. ... It's more likely that elephants, which have relatively poor eyesight, simply become startled when mice dart past.",
+     "read": "2026-12-11",
+     "tier": "secondary (science news), raw page, HTTP 200"
+    },
+    {
+     "url": "https://www.snopes.com/fact-check/of-mice-and-then/",
+     "wording": "Claim: Elephants are afraid of mice. Status: False.",
+     "read": "2026-12-11",
+     "tier": "secondary (fact-check), raw page, HTTP 200"
+    }
+   ],
+   "note": null,
+   "origin": "reused from savanna v3",
+   "status": "verified"
+  },
+  {
+   "id": "mf-zebra-skin-white",
+   "animal": "الحمار الوحشي",
+   "species": "zebra",
+   "statementAr": "جلد الحمار الوحشي تحت فروه أبيض اللون.",
+   "truth": "false",
+   "mythCorrected": "Zebra skin is white under the fur",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.livescience.com/zebras-black-and-white",
+     "wording": "Although zebras have black skin, different developmental processes determine their fur color, just like a light-skinned person can have dark hair, Caro said.",
+     "read": "2026-12-11",
+     "tier": "secondary (science news), raw page, HTTP 200"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Zebra",
+     "wording": "The coat appears to be white with black stripes, as indicated by the belly and legs when unstriped, but the skin is black",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    }
+   ],
+   "note": null,
+   "origin": "reused from savanna v3 + new second source",
+   "status": "verified"
+  },
+  {
+   "id": "mf-zebra-stripes-unique",
+   "animal": "الحمار الوحشي",
+   "species": "zebra",
+   "statementAr": "لكل حمار وحشي نمط خطوط فريد يميّزه عن غيره.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+     "wording": "Each individual's stripe pattern is unique and acts as an identifying characteristic similar to fingerprints in human beings.",
+     "read": "2026-12-11",
+     "tier": "university database, raw page, HTTP 200"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Plains_zebra",
+     "wording": "no two individuals look exactly alike",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    }
+   ],
+   "note": null,
+   "origin": "reused from savanna v3 + new second source",
+   "status": "verified"
+  },
+  {
+   "id": "mf-white-rhino-colour",
+   "animal": "وحيد القرن الأبيض",
+   "species": "white rhinoceros",
+   "statementAr": "لون وحيد القرن الأبيض أفتح بكثير من لون وحيد القرن الأسود.",
+   "truth": "false",
+   "mythCorrected": "The white rhino is white / paler than the black rhino",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://www.savetherhino.org/rhino-info/species/white-rhino/",
+     "wording": "Skin colour: the colour of their skin is grey. There is no difference in the skin colour of white and black rhinos, despite their names",
+     "read": "2026-12-11",
+     "tier": "conservation NGO, raw page, HTTP 200"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+     "wording": "White rhinoceroses have pale gray skin",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    }
+   ],
+   "note": "ADW says \"pale gray\"; Save the Rhino says the skin is grey with no colour difference between the two species.",
+   "origin": "reused from savanna v3 + new second source",
+   "status": "verified"
+  },
+  {
+   "id": "mf-rhino-horn-bone",
+   "animal": "وحيد القرن الأبيض",
+   "species": "white rhinoceros",
+   "statementAr": "قرن وحيد القرن مصنوع من العظم.",
+   "truth": "false",
+   "mythCorrected": "Rhino horn is bone",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://people.ohio.edu/witmerl/2006_rhino_horn.htm",
+     "wording": "composed entirely of tiny keratin tubes embedded in a keratinous matrix, without any bony core",
+     "read": "2026-12-11",
+     "tier": "university"
+    },
+    {
+     "url": "https://www.savetherhino.org/our-work/protecting-rhinos/what-is-rhino-horn-made-of",
+     "wording": "composed primarily of keratin",
+     "read": "2026-12-11",
+     "tier": "NGO"
+    }
+   ],
+   "note": null,
+   "origin": "reused from savanna v3",
+   "status": "verified"
+  },
+  {
+   "id": "mf-lioness-hunt",
+   "animal": "الأسد",
+   "species": "lion",
+   "statementAr": "في السافانا المفتوحة، اللبوات هن من يقمن بمعظم الصيد في القطيع.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+     "wording": "Showy males have more difficulty hunting than females because of their conspicuousness, therefore females in a pride do the majority of hunting.",
+     "read": "2026-12-11",
+     "tier": "university database, raw page, HTTP 200"
+    },
+    {
+     "url": "https://www.nationalgeographic.com/animals/mammals/facts/lion",
+     "wording": "Female lions are the pride's primary hunters and leaders",
+     "read": "2026-12-11",
+     "tier": "NatGeo animal facts"
+    }
+   ],
+   "note": "CAVEAT: Wikipedia (Lion) says \"Some evidence suggests, however, that males are just as successful as females\" when they hunt solo. The two sources used say females do most of the hunting in a pride; the statement keeps \"in a pride\".",
+   "origin": "reused from savanna v3 + new second source",
+   "status": "verified"
+  },
+  {
+   "id": "mf-hyena-cats",
+   "animal": "الضبع المرقط",
+   "species": "spotted hyena",
+   "statementAr": "الضبع أقرب في القرابة إلى القطط منه إلى الكلاب.",
+   "truth": "true",
+   "mythCorrected": "Hyenas are related to dogs",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Hyaenidae/",
+     "wording": "Hyaenidae are most closely related to the viverrids, herpestids, and cats.",
+     "read": "2026-12-11",
+     "tier": "university database, raw page, HTTP 200"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hyena",
+     "wording": "Suborder: Feliformia ... Although phylogenetically closer to felines and viverrids, hyenas are behaviourally and morphologically similar to canids in several elements due to convergent evolution",
+     "read": "2026-12-11",
+     "tier": "Wikipedia (second tier; uncontested)"
+    }
+   ],
+   "note": null,
+   "origin": "reused from savanna v3",
+   "status": "verified"
+  },
+  {
+   "id": "mf-hyena-scavenger",
+   "animal": "الضبع المرقط",
+   "species": "spotted hyena",
+   "statementAr": "الضبع المرقط يعيش أساسًا على جيف الحيوانات التي تقتلها حيوانات أخرى.",
+   "truth": "false",
+   "mythCorrected": "Hyenas are scavengers",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+     "wording": "reputation for being mostly scavengers, however, this is not accurate. A study in the Kalahari found that 70 % of the diet was composed of direct kills",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Spotted_hyena",
+     "wording": "it is primarily a hunter but may also scavenge",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    }
+   ],
+   "note": "Savanna v3 used a second ADW page (Hyaenidae); replaced with an independent page.",
+   "origin": "reused from savanna v3 + new second source",
+   "status": "verified"
+  },
+  {
+   "id": "mf-wolf-howl-moon",
+   "animal": "الذئب",
+   "species": "gray wolf",
+   "statementAr": "الذئاب تعوي لأنها ترى القمر.",
+   "truth": "false",
+   "mythCorrected": "Wolves howl at the moon",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://nationalzoo.si.edu/node/10397",
+     "wording": "it is a myth that wolves howl at the moon",
+     "read": "2026-12-11",
+     "tier": "Smithsonian National Zoo, raw page, HTTP 200"
+    },
+    {
+     "url": "https://livescience.com/animals/why-do-wolves-howl",
+     "wording": "Wolves howl for a variety of reasons. But none of them are triggered by the sight of the moon.",
+     "read": "2026-12-11",
+     "tier": "Live Science, raw page, HTTP 200"
+    }
+   ],
+   "note": null,
+   "origin": "new",
+   "status": "verified"
+  },
+  {
+   "id": "mf-tiger-swim",
+   "animal": "النمر",
+   "species": "tiger",
+   "statementAr": "النمور تتجنب الماء ولا تحب السباحة.",
+   "truth": "false",
+   "mythCorrected": "Big cats / tigers avoid water",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animals.sandiegozoo.org/animals/tiger",
+     "wording": "Excellent and powerful swimmers, tigers are often found during the day relaxing or waiting to ambush prey in ponds, streams, and rivers. They seek out water to swim while most other cats avoid it",
+     "read": "2026-12-11",
+     "tier": "San Diego Zoo Wildlife Alliance"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Panthera_tigris/",
+     "wording": "Tigers are excellent swimmers and water doesn't usually act as a barrier to their movement",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    }
+   ],
+   "note": "Third page: Smithsonian NZP \"Tigers are adept swimmers. They often go into the water to escape flies or cool off\". The page SDZWA says other cats avoid water, which supports the belief being about cats. The belief itself is not named as a myth by either page; assumption flagged.",
+   "origin": "new",
+   "status": "verified"
+  },
+  {
+   "id": "mf-panda-bear",
+   "animal": "الباندا",
+   "species": "giant panda",
+   "statementAr": "الباندا العملاقة من فصيلة الدببة.",
+   "truth": "true",
+   "mythCorrected": "The panda is a raccoon relative",
+   "mythDocumentedBySource": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Giant_panda",
+     "wording": "In 1985, molecular studies indicated that the giant panda is a true bear, part of the family Ursidae",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+     "wording": "Today it is widely accepted with little doubt that that giant pandas belong to the bear family",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    }
+   ],
+   "note": "WP names the earlier classification dispute (\"shares characteristics with both bears and raccoons\").",
+   "origin": "new",
+   "status": "verified"
+  },
+  {
+   "id": "mf-kangaroo-newborn",
+   "animal": "الكنغر",
+   "species": "red kangaroo",
+   "statementAr": "صغير الكنغر عند ولادته أصغر من حبة كرز، ويصل إلى الجراب بنفسه.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.nationalgeographic.com/animals/mammals/facts/red-kangaroo",
+     "wording": "at birth is smaller than a cherry. The infant immediately climbs into its mother's pouch",
+     "read": "2026-12-11",
+     "tier": "NatGeo animal facts"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Macropus_rufus/",
+     "wording": "Red kangaroo joeys are tiny when born, averaging only 2.5 centimeters long and 0.75 grams. After the joey is born, it crawls up the mother's fur, into her pouch",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    }
+   ],
+   "note": "Third page: Australian Museum says \"the size of a jellybean\".",
+   "origin": "new",
+   "status": "verified"
+  },
+  {
+   "id": "mf-croc-tongue",
+   "animal": "التمساح",
+   "species": "Nile crocodile",
+   "statementAr": "لسان التمساح ملتصق بقاع فمه فلا يستطيع إخراجه.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://www.scientificamerican.com/article/t-rex-couldnt-stick-out-its-tongue/",
+     "wording": "In alligators, crocodiles and their relatives, muscle and connective tissue fix the animals’ tongues along the entire length, from base to tip",
+     "read": "2026-12-11",
+     "tier": "Scientific American, raw page (study reported there is PLOS ONE)"
+    },
+    {
+     "url": "https://scienceinsights.org/why-cant-crocodiles-stick-out-their-tongue/",
+     "wording": "This attachment prevents the crocodile from protruding the tongue past the line of its teeth and out of its mouth",
+     "read": "2026-12-11",
+     "tier": "ScienceInsights, general-interest site (weaker tier)"
+    }
+   ],
+   "note": "The first page is about crocodilians generally (alligators and crocodiles); neither is a Nile-crocodile-specific page. Second source is weaker tier. Britannica could not be read (HTTP 403, not worked around).",
+   "origin": "new",
+   "status": "verified"
+  },
+  {
+   "id": "mf-bear-delayed-implantation",
+   "animal": "الدب",
+   "species": "brown bear",
+   "statementAr": "الدب البني الأنثى تحمل البويضة المخصبة عدة أشهر قبل أن تلتصق بالرحم.",
+   "truth": "true",
+   "mythCorrected": "none (surprise fact)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+     "wording": "Total gestation time, including pre-implantation, ranges from 180 to 266 days",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Brown_bear",
+     "wording": "a female's fertilized egg divides and floats freely in the uterus for six months",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    }
+   ],
+   "note": "ADW also: implantation about 5 months after mating (see page).",
+   "origin": "new",
+   "status": "verified"
+  },
+  {
+   "id": "mf-gorilla-herbivore",
+   "animal": "الغوريلا",
+   "species": "western gorilla",
+   "statementAr": "الغوريلا البرية تعيش أساسًا على النباتات.",
+   "truth": "true",
+   "mythCorrected": "Gorillas are meat eaters / aggressive carnivores",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+     "wording": "Wild gorillas are herbivores, subsisting mainly on juicy stemmed plants",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    },
+    {
+     "url": "https://nationalzoo.si.edu/animals/western-lowland-gorilla",
+     "wording": "Gorillas are primarily herbivorous, eating the leaves and stems of herbs, shrubs and vines",
+     "read": "2026-12-11",
+     "tier": "Smithsonian National Zoo"
+    }
+   ],
+   "note": "The meat-eater belief is not named by either page; assumption flagged. Wikipedia/other pages also mention insects; \"mainly\" keeps the statement true.",
+   "origin": "new",
+   "status": "verified"
+  },
+  {
+   "id": "mf-fox-largest",
+   "animal": "الثعلب",
+   "species": "red fox",
+   "statementAr": "الثعلب الأحمر هو أكبر أنواع الثعالب الحقيقية.",
+   "truth": "true",
+   "mythCorrected": "none (plain fact, no myth attached)",
+   "mythDocumentedBySource": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Red_fox",
+     "wording": "The red fox (Vulpes vulpes) is the largest of the true foxes",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+     "wording": "Red foxes are the largest of the Vulpes species",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    }
+   ],
+   "note": "No widely believed myth found for the fox in sources; this is a plain fact, weak as a myth-or-fact statement. Fox pupils: only Wikipedia states \"oval and vertically oriented\" (single source, withheld).",
+   "origin": "new",
+   "status": "verified"
+  }
+ ],
+ "reserve": [
+  {
+   "id": "mf-hyena-female-dominant",
+   "statementAr": "في عشيرة الضباع المرقطة، الإناث هي المسيطرة على الذكور.",
+   "truth": "true",
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+     "wording": "All females are dominant to all males",
+     "read": "2026-12-11",
+     "tier": "ADW"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Spotted_hyena",
+     "wording": "Spotted hyena society is matriarchal; females are larger than males and dominate them",
+     "read": "2026-12-11",
+     "tier": "Wikipedia, raw API extract"
+    }
+   ],
+   "status": "verified (reserve, not in the 18)"
+  }
+ ],
+ "withheld": [
+  {
+   "id": "mf-elephant-jump",
+   "reason": "one source only (Live Science 2016); the cause is stated as unstudied. Second source not found."
+  },
+  {
+   "id": "mf-lion-cub-spots",
+   "reason": "one source (ADW); no second source read this round."
+  },
+  {
+   "id": "mf-hippo-kills-more-than-lions",
+   "reason": "DISPUTED (carried from savanna): no authoritative lion comparison."
+  },
+  {
+   "id": "mf-gorilla-chest-beating-fists",
+   "reason": "CONTESTED between pages read: ADW says gorillas beat their chests \"with their fists\", SDZWA says \"with cupped hands\". Withheld."
+  },
+  {
+   "id": "mf-wolf-alpha",
+   "reason": "not researched this round; not reachable in the time spent."
+  },
+  {
+   "id": "mf-fox-vertical-pupils",
+   "reason": "Wikipedia only (\"pupils are oval and vertically oriented\"); ADW and NatGeo pages have nothing. Single source."
+  },
+  {
+   "id": "mf-croc-tears",
+   "reason": "not researched this round."
+  },
+  {
+   "id": "mf-bear-fast-runner",
+   "reason": "speed single-sourced (NatGeo 30 mph); not a safe statement."
+  }
+ ]
+}

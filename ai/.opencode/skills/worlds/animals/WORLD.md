@@ -1,16 +1,17 @@
 # World Experience Profile: animals
 
 Six Scopes approved by name by the owner (2026-12-11,
-`docs/content/scopes/animals/WORLD_PLAN.md` §1): السافانا، الغابة، بحرية، طيور،
-صحراوية، سامّة. Only السافانا (`savanna`) is declared in this catalog so far;
-its families were approved at Gate 1 (owner, 2026-12-11,
-`docs/content/scopes/animals/savanna/STATUS.md`). The other five Scopes get a
-folder when their own Gate 1 passes. Ledger entries D-137 to D-139 are drafts
+`docs/content/scopes/animals/WORLD_PLAN.md` §1). The owner then replaced
+السافانا with the wider «حيوانات البر» (`wild`, 2026-12-11,
+`docs/content/scopes/animals/wild/ANGLES.md`): well-known animals with one
+common Arabic name. Only `wild` is declared in this catalog so far; the other
+five Scopes (الغابة، بحرية، طيور، صحراوية، سامّة) get a folder when their own
+Gate 1 passes. Ledger entries D-137 to D-139 are drafts
 (`docs/content/scopes/animals/LEDGER_PROPOSED_*.md`) and are not cited here as
 decisions.
 
 ## World Identity
-الحيوانات اللي يعرفها الكل: السافانا، والغابة، والبحر، والطيور، والصحراء، والسامّة.
+الحيوانات اللي يعرفها الكل: حيوانات البر، والغابة، والبحر، والطيور، والصحراء، والسامّة.
 عالم بصري وصوتي، تعرفه من الصورة أو من الصوت، ويفتح نقاش «لا والله هذا مو كذا».
 
 ## Player Experience
@@ -53,9 +54,11 @@ decisions.
 - `worldId`: `animals`
 - Identity: wild animals as players know them from documentaries, zoos, trips
   and films, split into six Scopes by where they live or what they are.
-- Scopes (approved by name, owner 2026-12-11): `savanna` (السافانا), `jungle`
+- Scopes (approved by name, owner 2026-12-11; `wild` replaced `savanna` the
+  same day): `wild` (حيوانات البر), `jungle`
   (الغابة), `marine` (بحرية), `birds` (طيور), `desert` (صحراوية), `venomous`
-  (سامّة). Names are shown as they are, without «حيوانات» before them. Each
+  (سامّة). Names are shown as they are: «حيوانات البر» carries the word, the
+  others are shown without «حيوانات» before them. Each
   animal belongs to exactly one Scope; its Scope is the `scopeId` it carries in
   `backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`, the
   reviewed animal list. A question about an animal belongs to that animal's
@@ -66,6 +69,10 @@ decisions.
   it, with no text, no cartoon and no drawn or generated likeness; real animal
   sound clips from open sources (Wikimedia Commons, Freesound; CC0, CC BY or
   CC BY-SA with the author named).
+- Picture answers (owner, 2026-12-11): no spotted cat — cheetah, leopard,
+  jaguar — is ever the answer to a picture in this World; the names «النمر»
+  and «الفهد» cross between them in Saudi speech. «النمر» is pictured as an
+  orange striped tiger, never a white one.
 - Safety:
   - no gore: no kill, carcass, injury or blood picture or clip, no hunting or
     poaching scene;
@@ -106,7 +113,7 @@ decisions.
 - Usable: the famous lookalike of a less-known animal (when the distinguishing
   mark is sourced and visible).
 - Left out of every Scope unless its own Gate 1 says otherwise: between-anchors
-  and colour recall in مين أقرب (most savanna animals are brown or grey, and
+  and colour recall in مين أقرب (most wild animals are brown or grey, and
   colour-hue refuses those), counting, Latin names.
 - Rotate through: recognition · myths · numbers · sound.
 

@@ -40,6 +40,28 @@ const MIME_BY_EXTENSION: Record<string, string> = {
 const CLOUD_BLOCKED_IMAGE_HOST = /(?:^|\.)wikia\.nocookie\.net$/i;
 
 /**
+ * Stock-photo agencies. What they serve to a search is a sales preview with
+ * the agency's watermark or credit strip burned in, and the licence is for
+ * sale, not given. Round 1 of animals/savanna (2026-12-11) attached a
+ * dreamstime giraffe with the watermark across its middle and a Getty hyena
+ * with "gettyimages · Credit: …" over the picture; the vision check passed
+ * both. A result is dropped when either its image or its page is on one of
+ * these hosts (Getty serves from `media.gettyimages.com` for pages on
+ * `gettyimages.fr` and the like). `ftcdn.net` is Adobe Stock's image CDN.
+ */
+const STOCK_PHOTO_HOST =
+  /(?:^|\.)(?:dreamstime|gettyimages|istockphoto|shutterstock|alamy|depositphotos|123rf|bigstockphoto|canstockphoto|ftcdn)\.[a-z]{2,}(?:\.[a-z]{2})?$|(?:^|\.)(?:create\.vista\.com|stock\.adobe\.com)$/i;
+
+/** True for an address on a stock-photo agency's host (see above). */
+export function isStockPhotoHost(address: string): boolean {
+  try {
+    return STOCK_PHOTO_HOST.test(new URL(address).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * General web image search, through the Brave Search API.
  *
  * It finds nearly anything — which is the point and the problem. A result is
@@ -112,6 +134,7 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
         continue;
       }
       if (CLOUD_BLOCKED_IMAGE_HOST.test(parsedImageUrl.hostname)) continue;
+      if (isStockPhotoHost(imageUrl) || isStockPhotoHost(pageUrl)) continue;
       const extension = /\.([a-z0-9]+)(?:[?#]|$)/i
         .exec(parsedImageUrl.pathname)?.[1]
         ?.toLowerCase();

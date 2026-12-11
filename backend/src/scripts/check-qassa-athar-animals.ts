@@ -16,7 +16,7 @@ import {
  *
  * Exit code 1 means the challenge would refuse to start on this list.
  */
-const SCOPES = ['savanna', 'jungle', 'marine', 'birds', 'desert', 'venomous'];
+const SCOPES = ['wild', 'jungle', 'marine', 'birds', 'desert', 'venomous'];
 
 function main(): number {
   const dataset = QASSA_ATHAR_DATASET;

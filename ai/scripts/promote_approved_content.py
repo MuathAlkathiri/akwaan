@@ -663,8 +663,9 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "sweets-coffee": ("sweets-coffee", "حلويات وقهوة"),
     "arab-cuisine": ("arab-cuisine", "مطبخ عربي"),
     "snacks-baqala": ("snacks-baqala", "سناكات البقالة"),
-    # Animals — savanna (owner, 2026-12-11); mirrored in authoring-target-aliases.ts.
-    "savanna": ("savanna", "السافانا"),
+    # Animals — wild, «حيوانات البر», which replaced savanna (owner,
+    # 2026-12-11); mirrored in authoring-target-aliases.ts.
+    "wild": ("wild", "حيوانات البر", "البر"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

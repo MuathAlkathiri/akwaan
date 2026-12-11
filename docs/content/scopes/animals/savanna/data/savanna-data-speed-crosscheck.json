@@ -1,0 +1,69 @@
+{
+  "dateRead": "2026-12-11",
+  "method": "Raw pages fetched with curl (no browser). Number and wording copied from the page text. Rule from the coordinator: spread above ~15% between sources = disputed and withheld; no value is picked. Spread = (max - min) / min in km/h, mph converted at 1.609.",
+  "blockedPages": [
+    "britannica.com (403 for thomsons, hippo, hyena, rhino)",
+    "api.eol.org (403)",
+    "animals.sandiegozoo.org gazelle/hyena slugs tried returned 404 (SD hyena page found under /spotted-hyena)",
+    "nationalzoo.si.edu hippo/hyena/rhino slugs 404",
+    "awf.org slugs 404",
+    "No workaround attempted."
+  ],
+  "values": {
+    "thomsons": {
+      "poolValue": 70,
+      "verdict": "disputed - withheld",
+      "spreadPct": "60 to 90 km/h = 50%; 70 vs 80 = 14%; 70 vs 90 = 29%",
+      "sources": [
+        {"src": "ADW (animaldiversity.org/accounts/Eudorcas_thomsonii/)", "kmh": 70, "wording": "exceptionally fast runners, able to run at speeds up to 70 km/hour"},
+        {"src": "Bioparc Valencia (bioparcvalencia.es/en/animal/gacela-de-thomson/)", "kmh": 70, "wording": "capable of running at speeds in excess of 70 km/h (wording matches ADW; not independent)"},
+        {"src": "Wikipedia en Thomson's gazelle (lead and Behaviour sections)", "kmh": 80, "wording": "estimated speeds up to 80 km/h (50 mph); also 'can run extremely fast, up to 80 km/h (50 mph)'"},
+        {"src": "Zoo Leipzig (zoo-leipzig.de/en/animal/thomsons-gazelle)", "kmh": 60, "wording": "flee while zigzagging at speeds of over 60 km/h"},
+        {"src": "National Geographic Kids (nationalgeographic.com/animals/mammals/facts/thomsons-gazelle)", "kmh": 64, "wording": "can reach speeds of 40 miles an hour"},
+        {"src": "FactAnimal (factanimal.com/?p=17701)", "kmh": 90, "wording": "Top Speed: 90 km/h (55 mph)"},
+        {"src": "The Star Kenya 2021-07-02 (the-star.co.ke/news/2021-07-02-the-speedy-gazelles)", "kmh": 90, "wording": "recorded top speeds of up to 90km/hr"}
+      ]
+    },
+    "rhino": {
+      "poolValue": 40,
+      "verdict": "disputed - withheld (rule applied literally; 5 institutional sources agree on 40, see note)",
+      "spreadPct": "40 to 64 = 60%; 40 vs 48-50 = 20-25%",
+      "sources": [
+        {"src": "ADW (animaldiversity.org/accounts/Ceratotherium_simum/)", "kmh": 40, "wording": "can run at speeds of 24 km/hr, and can reach up to 40 km/hr for short periods of time"},
+        {"src": "Perth Zoo (perthzoo.wa.gov.au/animal/southern-white-rhinoceros)", "kmh": 40, "wording": "allowing them to run up to speeds of 40 km/h"},
+        {"src": "Toronto Zoo (torontozoo.com/animals/White rhinoceros)", "kmh": 40, "wording": "can gallop for short spurts at 40km/hr ... trot ... 24km/hr"},
+        {"src": "Save the Rhino (savetherhino.org/rhino-info/species/white-rhinos/)", "kmh": 40, "wording": "can run very fast, up to 40 km/h for short periods"},
+        {"src": "SDZWA library fact sheet (ielc.libguides.com/sdzg/factsheets/whiterhino/behavior)", "kmh": 40, "wording": "Galloping speed: Charge up to 40 km/hr (24.8 mi/hr), by adult males when provoked; trotting 29 km/hr"},
+        {"src": "Wikipedia en White rhinoceros (page contradicts itself)", "kmh": 64, "wording": "can run up to 40 mph (64 km/h) for very short bursts. They can maintain speeds of around 30-31 mph (48-50 km/h)"},
+        {"src": "Wikipedia en White rhinoceros, later section", "kmh": 50, "wording": "can run 50 km/h (31 mph). [citation needed]"},
+        {"src": "A-Z Animals (a-z-animals.com/animals/white-rhinoceros/)", "kmh": 48, "wording": "top speed can exceed 30 miles per hour (48 km/h); infobox 'Top Speed 25 mph running'; 'Can run ~40-50 km/h'"}
+      ],
+      "note": "SD Zoo's main rhino page gives 40 mph (64 km/h) for the BLACK rhino, not white. The 64 on Wikipedia may be 40 mph read as km/h; this is not settled here."
+    },
+    "hippo": {
+      "poolValue": 30,
+      "verdict": "disputed (borderline, 18%) - withheld under the 15% rule",
+      "spreadPct": "30 to 35.4 = 18%",
+      "sources": [
+        {"src": "ADW (animaldiversity.org/accounts/Hippopotamus_amphibius/)", "kmh": 30, "wording": "able to move at speeds up to 30 km per hour and can maintain these speeds for several hundred meters"},
+        {"src": "Wikipedia en Hippopotamus", "kmh": 30, "wording": "reported to reach 30 km/h (19 mph) but this has not been confirmed"},
+        {"src": "SDZWA hippo page (animals.sandiegozoo.org/animals/hippo)", "kmh": 30, "wording": "can charge at up to 14 miles per hour (30 kilometers per hour) on land"},
+        {"src": "A-Z Animals (a-z-animals.com/animals/hippopotamus/)", "kmh": 30, "wording": "Top Speed 19 mph, Around 30 km/h"},
+        {"src": "Discover Wildlife (discoverwildlife.com ... facts-about-hippos)", "kmh": 30, "wording": "Hippos can reach speeds of up to 19 mph (30 kmh)"},
+        {"src": "National Geographic (nationalgeographic.com/animals/mammals/facts/hippopotamus)", "kmh": 35.4, "wording": "hippos can reach speeds of up to 22 miles per hour on land over short distances"}
+      ]
+    },
+    "hyena": {
+      "poolValue": 60,
+      "verdict": "stays",
+      "spreadPct": "0%",
+      "sources": [
+        {"src": "ADW (animaldiversity.org/accounts/Crocuta_crocuta/)", "kmh": 60, "wording": "often chases its prey long distances at speeds up to 60 km/hr"},
+        {"src": "Wikipedia en Spotted hyena", "kmh": 60, "wording": "chased over a long distance ... at speeds of up to 60 kilometres per hour (37 mph)"},
+        {"src": "SDZWA hyena page (animals.sandiegozoo.org/animals/spotted-hyena)", "kmh": 60, "wording": "running at up to 37 miles per hour (60 kilometers per hour)"}
+      ],
+      "note": "National Geographic hyena page gives no number ('fast and can run for long distances')."
+    }
+  },
+  "notChecked": "Elephant 24, wild dog 55, hartebeest 75, cheetah 96 and giraffe 46 in savanna-data-stats.json were not cross-checked in this pass."
+}

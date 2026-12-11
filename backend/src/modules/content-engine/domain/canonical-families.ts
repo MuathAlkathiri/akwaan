@@ -288,6 +288,25 @@ export function parseFamilyBlock(
         );
       }
 
+      // A presentation is a claim that the family's items are a different
+      // question from another family's items with the same answer, so it is
+      // read only where that is decided: a picture asked for its name.
+      if (
+        item.subjectPresentation !== undefined &&
+        (typeof item.subjectPresentation !== 'string' ||
+          !SLUG_PATTERN.test(item.subjectPresentation) ||
+          item.evidenceType !== 'image' ||
+          !Array.isArray(item.answerModes) ||
+          item.answerModes.length !== 1 ||
+          item.answerModes[0] !== 'match')
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_SUBJECT_PRESENTATION',
+          source,
+          `subjectPresentation on family "${familyKey}" must be a kebab-case key, on an image family whose only answer mode is match`,
+        );
+      }
+
       const scalability = (
         typeof item.scalability === 'string' ? item.scalability : ''
       ).trim();
@@ -525,6 +544,9 @@ export function parseFamilyBlock(
         ...(item.imagePartCount
           ? { imagePartCount: item.imagePartCount as number }
           : {}),
+        ...(item.subjectPresentation
+          ? { subjectPresentation: item.subjectPresentation as string }
+          : {}),
         ...(item.closestSliderMode
           ? {
               closestSliderMode: item.closestSliderMode as ClosestSliderMode,
@@ -564,6 +586,10 @@ export function computeFamilyCatalogDigest(
     ...(f.evidenceType ? { evidenceType: f.evidenceType } : {}),
     ...(f.imageAcquisition ? { imageAcquisition: f.imageAcquisition } : {}),
     ...(f.imagePartCount ? { imagePartCount: f.imagePartCount } : {}),
+    // Added only when set, so every catalog without it keeps its digest.
+    ...(f.subjectPresentation
+      ? { subjectPresentation: f.subjectPresentation }
+      : {}),
     ...(f.closestSliderMode ? { closestSliderMode: f.closestSliderMode } : {}),
     scalability: f.scalability ?? null,
     mechanicFit: f.mechanicFit ?? null,

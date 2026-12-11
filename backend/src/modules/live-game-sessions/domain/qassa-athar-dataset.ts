@@ -41,7 +41,9 @@ const toAnimal = (entry: {
  * module** (Muath, 2026-12-11). It is the only copy: the researcher edits it,
  * the server ships it, and nothing here repeats a value from it. It sits under
  * `backend/src` because the server image carries nothing from `docs/`. The
- * source of every value is in `docs/content/scopes/animals/qassa-athar/`.
+ * source of every value is in `docs/content/scopes/animals/qassa-athar/`, and
+ * for the eighteen «حيوانات البر» (`wild`) animals in
+ * `docs/content/scopes/animals/wild/data/wild-game-list.json`.
  * Only `animals` is played; `heldBack`, `missingLength` and `namesToReview`
  * are the researcher's notes. Check an edit with `npm run check:qassa-athar`.
  *

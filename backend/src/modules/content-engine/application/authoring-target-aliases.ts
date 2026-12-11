@@ -107,10 +107,11 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
     'حروف وكلمات',
     'لعب بالحروف',
   ],
-  // Animals — savanna, the one Scope past Gate 1 (owner, 2026-12-11).
+  // Animals — wild, «حيوانات البر», the one Scope past Gate 1. It replaced
+  // savanna (owner, 2026-12-11); the runtime Scope is renamed after merge.
   // animals-world-registration.spec.ts fails if this block and the authoring
-  // manifest drift apart. No runtime Scope exists yet.
-  savanna: ['savanna', 'السافانا'],
+  // manifest drift apart.
+  wild: ['wild', 'حيوانات البر', 'البر'],
 };
 
 export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<

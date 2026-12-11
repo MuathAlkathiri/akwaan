@@ -35,6 +35,18 @@ export interface CanonicalFamily {
   imageAcquisition?: FamilyImageAcquisition;
   /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
   imagePartCount?: number;
+  /**
+   * How this picture family shows its subject (`close-up`, `full-photo`), for
+   * a Scope whose owner ruled that two presentations of one subject are two
+   * questions (animals/wild, owner 2026-12-11).
+   *
+   * The engine stamps it on every match-mode item it writes for the family
+   * (`mechanicPayload.subjectPresentation`). Two items of the same Scope that
+   * carry different presentations are not a repeat of each other, and a bomb
+   * never plays two items with the same answer when either carries one.
+   * Absent everywhere else, so no other Scope changes.
+   */
+  subjectPresentation?: string;
   /** Default Closest interaction; a template can override it. */
   closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */

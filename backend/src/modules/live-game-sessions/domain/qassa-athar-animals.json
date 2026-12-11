@@ -10,9 +10,126 @@
  "weightUnit": "kg (numbers under 0.1 appear in kg, e.g. 0.0018)",
  "animals": [
   {
+   "id": "lion",
+   "nameAr": "الأسد",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 199,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "tiger",
+   "nameAr": "النمر",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 257,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "التايغر",
+    "النمر البنغالي"
+   ]
+  },
+  {
+   "id": "gray-wolf",
+   "nameAr": "الذئب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 40,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الذئب الرمادي"
+   ]
+  },
+  {
+   "id": "brown-bear",
+   "nameAr": "الدب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 340,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الدب البني"
+   ]
+  },
+  {
+   "id": "red-fox",
+   "nameAr": "الثعلب",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "forest",
+    "weightKg": 8.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الثعلب الأحمر"
+   ]
+  },
+  {
+   "id": "spotted-hyena",
+   "nameAr": "الضبع",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 63,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الضبع المرقط"
+   ]
+  },
+  {
+   "id": "african-bush-elephant",
+   "nameAr": "الفيل",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 4050,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "الفيل الأفريقي"
+   ]
+  },
+  {
+   "id": "giraffe",
+   "nameAr": "الزرافة",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 1555,
+    "legs": 4
+   },
+   "aliasesAr": []
+  },
+  {
    "id": "plains-zebra",
    "nameAr": "الحمار الوحشي",
-   "scopeId": "savanna",
+   "scopeId": "wild",
    "values": {
     "class": "mammal",
     "diet": "herbivore",
@@ -25,97 +142,116 @@
    ]
   },
   {
-   "id": "hippopotamus",
-   "nameAr": "فرس النهر",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "freshwater",
-    "weightKg": 2900,
-    "legs": 4
-   },
-   "aliasesAr": [
-    "هيبو"
-   ]
-  },
-  {
-   "id": "blue-wildebeest",
-   "nameAr": "النو الأزرق",
-   "scopeId": "savanna",
+   "id": "white-rhinoceros",
+   "nameAr": "وحيد القرن",
+   "scopeId": "wild",
    "values": {
     "class": "mammal",
     "diet": "herbivore",
     "habitat": "savanna",
-    "weightKg": 194,
+    "weightKg": 2300,
     "legs": 4
    },
    "aliasesAr": [
-    "الونديبيست"
+    "وحيد القرن الأبيض"
    ]
   },
   {
-   "id": "warthog",
-   "nameAr": "الخنزير الوحشي",
-   "scopeId": "savanna",
+   "id": "western-gorilla",
+   "nameAr": "الغوريلا",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 180,
+    "legs": 2
+   },
+   "aliasesAr": [
+    "الغوريلا الغربية"
+   ]
+  },
+  {
+   "id": "chimpanzee",
+   "nameAr": "القرد",
+   "scopeId": "wild",
    "values": {
     "class": "mammal",
     "diet": "omnivore",
-    "habitat": "savanna",
-    "weightKg": 100,
-    "legs": 4
+    "habitat": "forest",
+    "weightKg": 48,
+    "legs": 2
    },
    "aliasesAr": [
-    "الورثوغ"
+    "الشمبانزي"
    ]
   },
   {
-   "id": "serval",
-   "nameAr": "السرفال",
-   "scopeId": "savanna",
+   "id": "red-kangaroo",
+   "nameAr": "الكنغر",
+   "scopeId": "wild",
    "values": {
     "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 14,
-    "legs": 4
-   },
-   "aliasesAr": []
-  },
-  {
-   "id": "aardwolf",
-   "nameAr": "ذئب الأرض",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 11,
-    "legs": 4
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 72.5,
+    "legs": 2
    },
    "aliasesAr": [
-    "الضبع الأرضي"
+    "الكنغر الأحمر",
+    "الكانجارو"
    ]
   },
   {
-   "id": "bat-eared-fox",
-   "nameAr": "ثعلب الخفاش",
-   "scopeId": "savanna",
+   "id": "giant-panda",
+   "nameAr": "الباندا",
+   "scopeId": "wild",
    "values": {
     "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 4.2,
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 103,
     "legs": 4
    },
    "aliasesAr": [
-    "الثعلب ذو الأذنين الكبيرتين"
+    "الباندا العملاقة"
+   ]
+  },
+  {
+   "id": "nile-crocodile",
+   "nameAr": "التمساح",
+   "scopeId": "wild",
+   "values": {
+    "class": "reptile",
+    "diet": "carnivore",
+    "habitat": "freshwater",
+    "weightKg": 227,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "تمساح النيل"
+   ]
+  },
+  {
+   "id": "gazelle",
+   "nameAr": "الغزال",
+   "scopeId": "wild",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 16.5,
+    "legs": 4
+   },
+   "aliasesAr": [
+    "غزال أعفر",
+    "الظبي"
    ]
   },
   {
    "id": "cheetah",
    "nameAr": "الفهد",
-   "scopeId": "savanna",
+   "scopeId": "wild",
    "values": {
     "class": "mammal",
     "diet": "carnivore",
@@ -128,33 +264,18 @@
    ]
   },
   {
-   "id": "spotted-hyena",
-   "nameAr": "الضبع المرقط",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 63,
-    "legs": 4
-   },
-   "aliasesAr": [
-    "الضبع"
-   ]
-  },
-  {
-   "id": "white-rhinoceros",
-   "nameAr": "وحيد القرن الأبيض",
-   "scopeId": "savanna",
+   "id": "hippopotamus",
+   "nameAr": "فرس النهر",
+   "scopeId": "wild",
    "values": {
     "class": "mammal",
     "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 2300,
+    "habitat": "freshwater",
+    "weightKg": 2900,
     "legs": 4
    },
    "aliasesAr": [
-    "وحيد القرن"
+    "هيبو"
    ]
   },
   {
@@ -170,21 +291,6 @@
    },
    "aliasesAr": [
     "اليغوار"
-   ]
-  },
-  {
-   "id": "giant-panda",
-   "nameAr": "الباندا العملاقة",
-   "scopeId": "jungle",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "forest",
-    "weightKg": 103,
-    "legs": 4
-   },
-   "aliasesAr": [
-    "الباندا"
    ]
   },
   {
@@ -1024,59 +1130,6 @@
    ]
   },
   {
-   "id": "lion",
-   "nameAr": "الأسد",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 199,
-    "legs": 4
-   },
-   "reason": "weight: ADW page shows only Range mass 126-272 (midpoint 199); round 1 used 158 (excluded record weights). Uniform rule vs typical adult - owner decides",
-   "aliasesAr": []
-  },
-  {
-   "id": "thomsons-gazelle",
-   "nameAr": "غزال طومسون",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 25,
-    "legs": 4
-   },
-   "aliasesAr": []
-  },
-  {
-   "id": "waterbuck",
-   "nameAr": "ظبي الماء",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 230,
-    "legs": 4
-   },
-   "aliasesAr": []
-  },
-  {
-   "id": "hartebeest",
-   "nameAr": "الهارتبيست",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 138,
-    "legs": 4
-   },
-   "aliasesAr": []
-  },
-  {
    "id": "three-toed-sloth",
    "nameAr": "الكسلان ثلاثي الأصابع",
    "scopeId": "jungle",
@@ -1124,60 +1177,6 @@
     "diet": "omnivore",
     "habitat": "desert",
     "weightKg": 0.34,
-    "legs": 4
-   },
-   "aliasesAr": []
-  },
-  {
-   "id": "tiger",
-   "nameAr": "النمر",
-   "scopeId": "jungle",
-   "values": {
-    "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "forest",
-    "weightKg": 257,
-    "legs": 4
-   },
-   "aliasesAr": [
-    "التايغر"
-   ]
-  },
-  {
-   "id": "springbok",
-   "nameAr": "السبرينغبوك",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 40,
-    "legs": 4
-   },
-   "aliasesAr": []
-  },
-  {
-   "id": "topi",
-   "nameAr": "التوبي",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 119,
-    "legs": 4
-   },
-   "aliasesAr": []
-  },
-  {
-   "id": "african-bush-elephant",
-   "nameAr": "الفيل الأفريقي",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 4050,
     "legs": 4
    },
    "aliasesAr": []
@@ -1265,40 +1264,10 @@
     "البعير",
     "الجمل العربي"
    ]
-  },
-  {
-   "id": "giraffe",
-   "nameAr": "الزرافة",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 1555,
-    "legs": 4
-   },
-   "aliasesAr": []
   }
  ],
- "heldBack": [
-  {
-   "id": "aardvark",
-   "nameAr": "خنزير الأرض",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 61,
-    "legs": 4
-   },
-   "reason": "near-lookalike of spotted-hyena on all columns (61 vs 63 kg, 129 vs 130 cm); recommend drop aardvark"
-  }
- ],
+ "heldBack": [],
  "namesToReview": [
-  "النو الأزرق",
-  "ثعلب الخفاش",
-  "ذئب الأرض",
   "عدّاء الطريق",
   "الأطيش",
   "غزال الريم",
@@ -1309,6 +1278,10 @@
   "جرذ الرمل السمين",
   "النرْوال",
   "الأداكس",
-  "الهارتبيست"
+  "النمر",
+  "الغزال",
+  "القرد",
+  "الدب",
+  "الثعلب"
  ]
 }
