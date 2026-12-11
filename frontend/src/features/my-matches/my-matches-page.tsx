@@ -282,7 +282,7 @@ function MatchCard({
             className={cn("min-w-0", index === 1 && "col-start-3")}
           >
             <p
-              className="truncate text-small font-bold text-brand-navy sm:text-body"
+              className="line-clamp-2 break-words text-small font-bold text-brand-navy sm:text-body"
               title={team.name}
             >
               {team.name}

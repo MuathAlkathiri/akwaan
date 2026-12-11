@@ -106,7 +106,7 @@ export function ChallengeCountdown({
           {urgency !== "calm" && (
             <UrgencyIcon
               urgency={urgency}
-              className="absolute top-[12%] size-5 lg:size-6"
+              className="absolute top-[12%] size-5 max-md:top-[6%] max-md:size-3.5 lg:size-6"
             />
           )}
           {urgency === "expired" ? (
@@ -156,7 +156,7 @@ export function ChallengeCountdown({
         {urgency !== "calm" && (
           <UrgencyIcon
             urgency={urgency}
-            className="absolute top-1.5 size-3.5"
+            className="absolute -top-2 size-5 rounded-full bg-white p-0.5"
             data-testid="challenge-countdown-urgent-cue"
           />
         )}
