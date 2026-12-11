@@ -45,8 +45,10 @@ const toAnimal = (entry: {
  * Only `animals` is played; `heldBack`, `missingLength` and `namesToReview`
  * are the researcher's notes. Check an edit with `npm run check:qassa-athar`.
  *
- * Weight is the source's average, or the middle of its adult range; length
- * likewise. The values are sourced but, by the researcher's own note, not yet
+ * Weight is the source's average, or the middle of its adult range. A sixth
+ * column, body length, was tried and dropped (Muath, 2026-12-11): the source
+ * gives height for birds and shoulder height for the elephant, so it mixed
+ * measures and kept the best-known animals out. The values are sourced but, by the researcher's own note, not yet
  * checked by hand against a sample.
  *
  * Each animal's `scopeId` is its Scope's slug in the Animals World, and
@@ -95,7 +97,6 @@ export const QASSA_ATHAR_DATASET: QassaAtharDataset = {
     },
     { key: 'weightKg', labelAr: 'الوزن', kind: 'numeric', unit: 'kg' },
     { key: 'legs', labelAr: 'الأرجل', kind: 'numeric', unit: 'count' },
-    { key: 'lengthCm', labelAr: 'الطول', kind: 'numeric', unit: 'cm' },
   ],
   animals: ANIMALS_FILE.animals.map(toAnimal),
 };

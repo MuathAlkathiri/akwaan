@@ -5,11 +5,9 @@
   "diet",
   "habitat",
   "weightKg",
-  "legs",
-  "lengthCm"
+  "legs"
  ],
  "weightUnit": "kg (numbers under 0.1 appear in kg, e.g. 0.0018)",
- "lengthUnit": "cm",
  "animals": [
   {
    "id": "plains-zebra",
@@ -20,8 +18,7 @@
     "diet": "herbivore",
     "habitat": "savanna",
     "weightKg": 280,
-    "legs": 4,
-    "lengthCm": 232
+    "legs": 4
    },
    "aliasesAr": [
     "الزيبرا"
@@ -36,8 +33,7 @@
     "diet": "herbivore",
     "habitat": "freshwater",
     "weightKg": 2900,
-    "legs": 4,
-    "lengthCm": 398
+    "legs": 4
    },
    "aliasesAr": [
     "هيبو"
@@ -52,8 +48,7 @@
     "diet": "herbivore",
     "habitat": "savanna",
     "weightKg": 194,
-    "legs": 4,
-    "lengthCm": 123
+    "legs": 4
    },
    "aliasesAr": [
     "الونديبيست"
@@ -68,8 +63,7 @@
     "diet": "omnivore",
     "habitat": "savanna",
     "weightKg": 100,
-    "legs": 4,
-    "lengthCm": 120
+    "legs": 4
    },
    "aliasesAr": [
     "الورثوغ"
@@ -84,8 +78,7 @@
     "diet": "carnivore",
     "habitat": "savanna",
     "weightKg": 14,
-    "legs": 4,
-    "lengthCm": 60
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -98,8 +91,7 @@
     "diet": "carnivore",
     "habitat": "savanna",
     "weightKg": 11,
-    "legs": 4,
-    "lengthCm": 95
+    "legs": 4
    },
    "aliasesAr": [
     "الضبع الأرضي"
@@ -114,8 +106,7 @@
     "diet": "carnivore",
     "habitat": "savanna",
     "weightKg": 4.2,
-    "legs": 4,
-    "lengthCm": 56
+    "legs": 4
    },
    "aliasesAr": [
     "الثعلب ذو الأذنين الكبيرتين"
@@ -130,8 +121,7 @@
     "diet": "carnivore",
     "habitat": "savanna",
     "weightKg": 47,
-    "legs": 4,
-    "lengthCm": 131
+    "legs": 4
    },
    "aliasesAr": [
     "الشيتا"
@@ -146,8 +136,7 @@
     "diet": "carnivore",
     "habitat": "savanna",
     "weightKg": 63,
-    "legs": 4,
-    "lengthCm": 130
+    "legs": 4
    },
    "aliasesAr": [
     "الضبع"
@@ -162,8 +151,7 @@
     "diet": "herbivore",
     "habitat": "savanna",
     "weightKg": 2300,
-    "legs": 4,
-    "lengthCm": 356
+    "legs": 4
    },
    "aliasesAr": [
     "وحيد القرن"
@@ -178,8 +166,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 100,
-    "legs": 4,
-    "lengthCm": 175
+    "legs": 4
    },
    "aliasesAr": [
     "اليغوار"
@@ -194,8 +181,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 103,
-    "legs": 4,
-    "lengthCm": 165
+    "legs": 4
    },
    "aliasesAr": [
     "الباندا"
@@ -210,8 +196,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 5,
-    "legs": 4,
-    "lengthCm": 59
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -224,8 +209,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 290,
-    "legs": 4,
-    "lengthCm": 215
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -238,8 +222,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 200,
-    "legs": 4,
-    "lengthCm": 212
+    "legs": 4
    },
    "aliasesAr": [
     "التابير الجنوبي"
@@ -254,8 +237,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 800,
-    "legs": 4,
-    "lengthCm": 300
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -268,8 +250,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 27,
-    "legs": 4,
-    "lengthCm": 100
+    "legs": 4
    },
    "aliasesAr": [
     "الوشق"
@@ -284,8 +265,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 3.3,
-    "legs": 4,
-    "lengthCm": 108
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -298,8 +278,7 @@
     "diet": "omnivore",
     "habitat": "forest",
     "weightKg": 46,
-    "legs": 4,
-    "lengthCm": 135
+    "legs": 4
    },
    "aliasesAr": [
     "الدب الشمسي"
@@ -314,8 +293,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 20,
-    "legs": 4,
-    "lengthCm": 175
+    "legs": 4
    },
    "aliasesAr": [
     "الفهد الملبد"
@@ -330,8 +308,7 @@
     "diet": "omnivore",
     "habitat": "forest",
     "weightKg": 100,
-    "legs": 4,
-    "lengthCm": 150
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -344,8 +321,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 7,
-    "legs": 4,
-    "lengthCm": 175
+    "legs": 4
    },
    "aliasesAr": [
     "الإيغوانا"
@@ -360,8 +336,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 0.011,
-    "legs": 4,
-    "lengthCm": 5.5
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -374,8 +349,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 190000,
-    "legs": 0,
-    "lengthCm": 2600
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -388,8 +362,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 70000,
-    "legs": 0,
-    "lengthCm": 2400
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -402,8 +375,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 250,
-    "legs": 0,
-    "lengthCm": 200
+    "legs": 0
    },
    "aliasesAr": [
     "التونة ذات الزعنفة الزرقاء"
@@ -418,8 +390,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 575,
-    "legs": 0,
-    "lengthCm": 153
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -432,8 +403,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 30,
-    "legs": 4,
-    "lengthCm": 125
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -446,8 +416,7 @@
     "diet": "herbivore",
     "habitat": "sea",
     "weightKg": 315,
-    "legs": 0,
-    "lengthCm": 320
+    "legs": 0
    },
    "aliasesAr": [
     "عروس البحر",
@@ -463,8 +432,7 @@
     "diet": "carnivore",
     "habitat": "polar",
     "weightKg": 1500,
-    "legs": 0,
-    "lengthCm": 500
+    "legs": 0
    },
    "aliasesAr": [
     "البيلوغا"
@@ -479,8 +447,7 @@
     "diet": "carnivore",
     "habitat": "polar",
     "weightKg": 1250,
-    "legs": 0,
-    "lengthCm": 450
+    "legs": 0
    },
    "aliasesAr": [
     "حوت وحيد القرن"
@@ -495,8 +462,7 @@
     "diet": "carnivore",
     "habitat": "polar",
     "weightKg": 1000,
-    "legs": 0,
-    "lengthCm": 300
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -509,8 +475,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 105,
-    "legs": 0,
-    "lengthCm": 350
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -523,8 +488,7 @@
     "diet": "omnivore",
     "habitat": "sea",
     "weightKg": 80,
-    "legs": 0,
-    "lengthCm": 87
+    "legs": 0
    },
    "aliasesAr": [
     "السلحفاة الصقرية"
@@ -539,8 +503,7 @@
     "diet": "carnivore",
     "habitat": "mountains",
     "weightKg": 4.6,
-    "legs": 2,
-    "lengthCm": 77
+    "legs": 2
    },
    "aliasesAr": []
   },
@@ -553,8 +516,7 @@
     "diet": "omnivore",
     "habitat": "forest",
     "weightKg": 4,
-    "legs": 2,
-    "lengthCm": 150
+    "legs": 2
    },
    "aliasesAr": []
   },
@@ -567,8 +529,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 1.2,
-    "legs": 2,
-    "lengthCm": 89
+    "legs": 2
    },
    "aliasesAr": [
     "الماكاو"
@@ -583,8 +544,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 7,
-    "legs": 2,
-    "lengthCm": 99
+    "legs": 2
    },
    "aliasesAr": [
     "الهاربي"
@@ -599,8 +559,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 8.1,
-    "legs": 2,
-    "lengthCm": 123
+    "legs": 2
    },
    "aliasesAr": [
     "القطرس الجوال"
@@ -615,8 +574,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 0.5,
-    "legs": 2,
-    "lengthCm": 18
+    "legs": 2
    },
    "aliasesAr": [
     "البفن الأطلسي"
@@ -631,8 +589,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 44,
-    "legs": 2,
-    "lengthCm": 136
+    "legs": 2
    },
    "aliasesAr": []
   },
@@ -645,8 +602,7 @@
     "diet": "omnivore",
     "habitat": "desert",
     "weightKg": 0.28,
-    "legs": 2,
-    "lengthCm": 56
+    "legs": 2
    },
    "aliasesAr": [
     "الرودرانر"
@@ -661,8 +617,7 @@
     "diet": "carnivore",
     "habitat": "polar",
     "weightKg": 1.5,
-    "legs": 2,
-    "lengthCm": 68
+    "legs": 2
    },
    "aliasesAr": []
   },
@@ -675,8 +630,7 @@
     "diet": "carnivore",
     "habitat": "mountains",
     "weightKg": 11,
-    "legs": 2,
-    "lengthCm": 113
+    "legs": 2
    },
    "aliasesAr": [
     "الكوندور الأنديزي"
@@ -691,8 +645,7 @@
     "diet": "carnivore",
     "habitat": "freshwater",
     "weightKg": 0.034,
-    "legs": 2,
-    "lengthCm": 17
+    "legs": 2
    },
    "aliasesAr": []
   },
@@ -705,8 +658,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 3,
-    "legs": 2,
-    "lengthCm": 101
+    "legs": 2
    },
    "aliasesAr": [
     "الأطيش الشمالي"
@@ -721,8 +673,7 @@
     "diet": "omnivore",
     "habitat": "savanna",
     "weightKg": 38,
-    "legs": 2,
-    "lengthCm": 175
+    "legs": 2
    },
    "aliasesAr": []
   },
@@ -735,8 +686,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 0.41,
-    "legs": 2,
-    "lengthCm": 33
+    "legs": 2
    },
    "aliasesAr": [
     "الببغاء الأفريقي",
@@ -752,8 +702,7 @@
     "diet": "carnivore",
     "habitat": "polar",
     "weightKg": 35,
-    "legs": 2,
-    "lengthCm": 117
+    "legs": 2
    },
    "aliasesAr": [
     "بطريق الإمبراطور"
@@ -768,8 +717,7 @@
     "diet": "carnivore",
     "habitat": "polar",
     "weightKg": 4.3,
-    "legs": 2,
-    "lengthCm": 70
+    "legs": 2
    },
    "aliasesAr": [
     "البطريق أديلي"
@@ -784,8 +732,7 @@
     "diet": "omnivore",
     "habitat": "desert",
     "weightKg": 1.5,
-    "legs": 4,
-    "lengthCm": 30
+    "legs": 4
    },
    "aliasesAr": [
     "ثعلب الفنك"
@@ -800,8 +747,7 @@
     "diet": "carnivore",
     "habitat": "desert",
     "weightKg": 2.4,
-    "legs": 4,
-    "lengthCm": 51
+    "legs": 4
    },
    "aliasesAr": [
     "قط الرمال"
@@ -816,8 +762,7 @@
     "diet": "omnivore",
     "habitat": "desert",
     "weightKg": 2.4,
-    "legs": 4,
-    "lengthCm": 46
+    "legs": 4
    },
    "aliasesAr": [
     "ثعلب روبل"
@@ -832,8 +777,7 @@
     "diet": "carnivore",
     "habitat": "desert",
     "weightKg": 0.55,
-    "legs": 4,
-    "lengthCm": 19
+    "legs": 4
    },
    "aliasesAr": [
     "القنفذ"
@@ -848,8 +792,7 @@
     "diet": "herbivore",
     "habitat": "desert",
     "weightKg": 0.055,
-    "legs": 4,
-    "lengthCm": 10
+    "legs": 4
    },
    "aliasesAr": [
     "اليربوع"
@@ -864,8 +807,7 @@
     "diet": "herbivore",
     "habitat": "desert",
     "weightKg": 93,
-    "legs": 4,
-    "lengthCm": 160
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -878,8 +820,7 @@
     "diet": "herbivore",
     "habitat": "desert",
     "weightKg": 30,
-    "legs": 4,
-    "lengthCm": 110
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -892,8 +833,7 @@
     "diet": "herbivore",
     "habitat": "desert",
     "weightKg": 230,
-    "legs": 4,
-    "lengthCm": 221
+    "legs": 4
    },
    "aliasesAr": [
     "الأونجر"
@@ -908,8 +848,7 @@
     "diet": "herbivore",
     "habitat": "desert",
     "weightKg": 0.17,
-    "legs": 4,
-    "lengthCm": 16
+    "legs": 4
    },
    "aliasesAr": [
     "جرذ الرمل"
@@ -924,8 +863,7 @@
     "diet": "carnivore",
     "habitat": "freshwater",
     "weightKg": 150,
-    "legs": 4,
-    "lengthCm": 350
+    "legs": 4
    },
    "aliasesAr": [
     "الأليغاتور"
@@ -940,8 +878,7 @@
     "diet": "carnivore",
     "habitat": "freshwater",
     "weightKg": 51,
-    "legs": 4,
-    "lengthCm": 300
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -954,8 +891,7 @@
     "diet": "carnivore",
     "habitat": "freshwater",
     "weightKg": 40,
-    "legs": 4,
-    "lengthCm": 200
+    "legs": 4
    },
    "aliasesAr": [
     "الكايمان ذو النظارات"
@@ -970,8 +906,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 8.5,
-    "legs": 0,
-    "lengthCm": 120
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -984,8 +919,7 @@
     "diet": "carnivore",
     "habitat": "desert",
     "weightKg": 0.25,
-    "legs": 0,
-    "lengthCm": 50
+    "legs": 0
    },
    "aliasesAr": [
     "سايدواندر"
@@ -1000,8 +934,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 0.52,
-    "legs": 0,
-    "lengthCm": 170
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -1014,8 +947,7 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 0.11,
-    "legs": 4,
-    "lengthCm": 19
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1028,8 +960,7 @@
     "diet": "carnivore",
     "habitat": "desert",
     "weightKg": 0.0018,
-    "legs": 8,
-    "lengthCm": 9.5
+    "legs": 8
    },
    "aliasesAr": [
     "ديث ستوكر"
@@ -1044,8 +975,7 @@
     "diet": "carnivore",
     "habitat": "desert",
     "weightKg": 0.005,
-    "legs": 8,
-    "lengthCm": 15
+    "legs": 8
    },
    "aliasesAr": []
   },
@@ -1058,8 +988,7 @@
     "diet": "carnivore",
     "habitat": "freshwater",
     "weightKg": 1.5,
-    "legs": 4,
-    "lengthCm": 47
+    "legs": 4
    },
    "aliasesAr": [
     "منقار البط",
@@ -1075,8 +1004,7 @@
     "diet": "omnivore",
     "habitat": "forest",
     "weightKg": 0.64,
-    "legs": 4,
-    "lengthCm": 33
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1089,8 +1017,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 1.2,
-    "legs": 0,
-    "lengthCm": 125
+    "legs": 0
    },
    "aliasesAr": [
     "سي كريت"
@@ -1105,8 +1032,7 @@
     "diet": "carnivore",
     "habitat": "savanna",
     "weightKg": 199,
-    "legs": 4,
-    "lengthCm": 285
+    "legs": 4
    },
    "reason": "weight: ADW page shows only Range mass 126-272 (midpoint 199); round 1 used 158 (excluded record weights). Uniform rule vs typical adult - owner decides",
    "aliasesAr": []
@@ -1120,8 +1046,7 @@
     "diet": "herbivore",
     "habitat": "savanna",
     "weightKg": 25,
-    "legs": 4,
-    "lengthCm": 100
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1134,8 +1059,7 @@
     "diet": "herbivore",
     "habitat": "savanna",
     "weightKg": 230,
-    "legs": 4,
-    "lengthCm": 206
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1148,8 +1072,7 @@
     "diet": "herbivore",
     "habitat": "savanna",
     "weightKg": 138,
-    "legs": 4,
-    "lengthCm": 198
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1162,8 +1085,7 @@
     "diet": "herbivore",
     "habitat": "forest",
     "weightKg": 3.9,
-    "legs": 4,
-    "lengthCm": 61
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1176,8 +1098,7 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 118,
-    "legs": 0,
-    "lengthCm": 198
+    "legs": 0
    },
    "aliasesAr": []
   },
@@ -1190,8 +1111,7 @@
     "diet": "herbivore",
     "habitat": "desert",
     "weightKg": 155,
-    "legs": 4,
-    "lengthCm": 194
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1204,8 +1124,7 @@
     "diet": "omnivore",
     "habitat": "desert",
     "weightKg": 0.34,
-    "legs": 4,
-    "lengthCm": 19.5
+    "legs": 4
    },
    "aliasesAr": []
   },
@@ -1218,32 +1137,13 @@
     "diet": "carnivore",
     "habitat": "forest",
     "weightKg": 257,
-    "legs": 4,
-    "lengthCm": 284
+    "legs": 4
    },
    "aliasesAr": [
     "التايغر"
    ],
-   "reason": "habitat forest is a proposal (ADW names seven biomes, no main one); weight and length are midpoints across subspecies, smallest Sumatran female to largest Siberian male - owner decides"
-  }
- ],
- "heldBack": [
-  {
-   "id": "aardvark",
-   "nameAr": "خنزير الأرض",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "savanna",
-    "weightKg": 61,
-    "legs": 4,
-    "lengthCm": 129
-   },
-   "reason": "near-lookalike of spotted-hyena on all columns (61 vs 63 kg, 129 vs 130 cm); recommend drop aardvark"
-  }
- ],
- "missingLength": [
+   "reason": "habitat forest is a proposal (ADW names seven biomes, no main one); weight is the midpoint across subspecies, smallest Sumatran female to largest Siberian male - owner decides"
+  },
   {
    "id": "springbok",
    "nameAr": "السبرينغبوك",
@@ -1255,7 +1155,7 @@
     "weightKg": 40,
     "legs": 4
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": []
   },
   {
    "id": "topi",
@@ -1268,7 +1168,7 @@
     "weightKg": 119,
     "legs": 4
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": []
   },
   {
    "id": "african-bush-elephant",
@@ -1281,7 +1181,7 @@
     "weightKg": 4050,
     "legs": 4
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": []
   },
   {
    "id": "sperm-whale",
@@ -1294,7 +1194,7 @@
     "weightKg": 42500,
     "legs": 0
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": []
   },
   {
    "id": "great-barracuda",
@@ -1307,11 +1207,11 @@
     "weightKg": 40,
     "legs": 0
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": []
   },
   {
    "id": "manta-ray",
-   "nameAr": "شيطان البحر (المانتا)",
+   "nameAr": "شيطان البحر",
    "scopeId": "marine",
    "values": {
     "class": "fish",
@@ -1320,7 +1220,9 @@
     "weightKg": 1300,
     "legs": 0
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": [
+    "المانتا"
+   ]
   },
   {
    "id": "secretarybird",
@@ -1333,7 +1235,7 @@
     "weightKg": 3.3,
     "legs": 2
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": []
   },
   {
    "id": "ostrich",
@@ -1346,11 +1248,11 @@
     "weightKg": 110,
     "legs": 2
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": []
   },
   {
    "id": "dromedary-camel",
-   "nameAr": "الجمل (الإبل العربية)",
+   "nameAr": "الجمل",
    "scopeId": "desert",
    "values": {
     "class": "mammal",
@@ -1359,7 +1261,40 @@
     "weightKg": 495,
     "legs": 4
    },
-   "reason": "no comparable length in ADW"
+   "aliasesAr": [
+    "الإبل",
+    "البعير",
+    "الجمل العربي"
+   ]
+  },
+  {
+   "id": "giraffe",
+   "nameAr": "الزرافة",
+   "scopeId": "savanna",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 1555,
+    "legs": 4
+   },
+   "aliasesAr": [],
+   "reason": "added 2026-12-11 after the length column was dropped; ADW Range mass 1180 to 1930 kg, midpoint 1555; ADW lists savanna and scrub forest, savanna chosen - owner confirms"
+  }
+ ],
+ "heldBack": [
+  {
+   "id": "aardvark",
+   "nameAr": "خنزير الأرض",
+   "scopeId": "savanna",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "savanna",
+    "weightKg": 61,
+    "legs": 4
+   },
+   "reason": "near-lookalike of spotted-hyena on all columns (61 vs 63 kg, 129 vs 130 cm); recommend drop aardvark"
   }
  ],
  "namesToReview": [

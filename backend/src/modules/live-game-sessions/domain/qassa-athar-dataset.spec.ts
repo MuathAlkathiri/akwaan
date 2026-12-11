@@ -12,7 +12,7 @@ import {
 const SCOPES = ['savanna', 'jungle', 'marine', 'birds', 'desert', 'venomous'];
 
 describe('the قصّ الأثر dataset', () => {
-  it('declares six columns, weight and length as numbers', () => {
+  it('declares five columns, weight as a number', () => {
     expect(
       QASSA_ATHAR_DATASET.columns.map((column) => [
         column.key,
@@ -25,7 +25,6 @@ describe('the قصّ الأثر dataset', () => {
       ['habitat', 'categorical', undefined],
       ['weightKg', 'numeric', 'kg'],
       ['legs', 'numeric', 'count'],
-      ['lengthCm', 'numeric', 'cm'],
     ]);
   });
 
