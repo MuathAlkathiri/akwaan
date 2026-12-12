@@ -1,0 +1,1298 @@
+{
+  "dataset": "districts",
+  "scope": "video-games/gta",
+  "generated": "2026-12-12",
+  "note": "Bank for «الحي من الخريطة» (district-from-map), القنبلة: one picture, the district's locator map from its own GTA Fandom page, fixed question «وش اسم هذا الحي؟» (the entry is added in the prompt, e.g. «في GTA San Andreas، وش اسم هذا الحي؟»). Each row: Fandom page lead + infobox map file (read through the MediaWiki API 2026-12-12), second source Grand Theft Wiki lead (read 2026-12-12); every map file was downloaded and looked at. Map choice: GTA San Andreas = the city-level map file (…-LosSantosMap / SanFierroMap / LasVenturasMap, label-free, the district shaded red); Vice City = the full-city map (…-MapFull, label-free, shaded purple); GTA IV = the zoomed borough map (…-Map, label-free, shaded red; the full-city map makes districts too small); GTA V = the in-game GPS city map (…-IngameGPS-GTAV-LosSantosMap), which prints small place labels, so only districts whose own name (or a piece of it) is not printed are in rows, the others are in withheld. mapWritesName is false on every row; otherLabels lists any text on the map. A crop is only suggested for 2 GTA V rows (district is a small block); no row needs a crop to remove a name. Accepted aliases never include the city name. Difficulty is the Data role's judgement of fame (easy/medium/hard), not measured. Same name in two games (East Los Santos, Vinewood, Downtown Los Santos, Downtown) is fine because the prompt names the entry. Red is the target in the GTA V maps; blue, green and other tints are neighbouring districts. Spares checked and clean but left out for being obscure: GTA SA Playa del Seville, Las Colinas, Mulholland (two shaded blocks), Juniper Hollow, Calton Heights, Paradiso; GTA V Pillbox Hill, Banning, Textile City; GTA IV Berchem, Outlook. Images are downloaded under the scratchpad only; mapImageUrl is the Fandom CDN file.",
+  "rows": [
+    {
+      "key": "ganton",
+      "district": "Ganton",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Ganton",
+        "غانتون",
+        "قانتون",
+        "جانتون"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Ganton",
+        "quote": "Ganton is a neighborhood of Los Santos, San Andreas, that appears in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Ganton-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/2/2e/Ganton-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Ganton",
+        "quote": "Ganton is a deprived district in Grand Theft Auto: San Andreas located in the eastern part of Los Santos, San Andreas and based on real life Compton."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "idlewood",
+      "district": "Idlewood",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Idlewood",
+        "ايدلوود",
+        "أيدلوود",
+        "ايدل وود"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Idlewood",
+        "quote": "Idlewood is a neighborhood of Los Santos, San Andreas, that appears in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Idlewood-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/9/93/Idlewood-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Idlewood",
+        "quote": "Idlewood is a district in Los Santos, San Andreas. North of the district are Glen Park and Jefferson, while to the south are Willowfield and El Corona."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "east-los-santos",
+      "district": "East Los Santos",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "East Los Santos",
+        "ELS",
+        "East LS",
+        "ايست لوس سانتوس",
+        "شرق لوس سانتوس"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/East_Los_Santos_(3D_Universe)",
+        "quote": "East Los Santos is a neighborhood of Los Santos, San Andreas, that appears in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:EastLosSantos-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/8/87/EastLosSantos-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/East_Los_Santos_in_GTA_III_Era",
+        "quote": "East Los Santos is a large district in the east of Los Santos, hence the name. It exists in Grand Theft Auto: San Andreas and Grand Theft Auto V."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "The name \"East Los Santos\" also exists in GTA V; the prompt names the entry."
+    },
+    {
+      "key": "vinewood-sa",
+      "district": "Vinewood",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Vinewood",
+        "فاينوود",
+        "فينوود",
+        "فاين وود"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Vinewood_(3D_Universe)",
+        "quote": "Vinewood is an affluent neighborhood in Los Santos, San Andreas featured in Grand Theft Auto: San Andreas. It is bordered by Mulholland to the north, Richman to the northwest, Market to the south and east, Temple to the east and Rodeo to the west.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Vinewood-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/a/a4/Vinewood-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Vinewood_in_GTA_III_Era",
+        "quote": "Vinewood is a affluent district in Los Santos in Grand Theft Auto: San Andreas. It is located in the north-central region of the city."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Vinewood also exists in GTA V (different map); the prompt names the entry."
+    },
+    {
+      "key": "santa-maria-beach",
+      "district": "Santa Maria Beach",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Santa Maria Beach",
+        "Santa Maria",
+        "سانتا ماريا",
+        "سانتا ماريا بيتش"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Santa_Maria_Beach",
+        "quote": "Santa Maria Beach is a district to the south-west of the city center of Los Santos, and is controlled by the Grove Street Families.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:SantaMariaBeach-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/5/59/SantaMariaBeach-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Santa_Maria_Beach",
+        "quote": "Santa Maria Beach is a district to the southwest of the city center of Los Santos, and is controlled by the Grove Street Families."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Shaded strip sits at the far-left coast, partly cut by the image edge."
+    },
+    {
+      "key": "downtown-los-santos-sa",
+      "district": "Downtown Los Santos",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Downtown Los Santos",
+        "Downtown LS",
+        "داونتاون لوس سانتوس",
+        "وسط لوس سانتوس"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Downtown_Los_Santos_(3D_Universe)",
+        "quote": "Downtown Los Santos is a neighborhood of Los Santos, San Andreas, that appears in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:DowntownLosSantos-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/c/c6/DowntownLosSantos-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Downtown_Los_Santos_in_GTA_III_Era",
+        "quote": "Downtown Los Santos is a district of Los Santos, San Andreas, and is modeled after Downtown Los Angeles. This is the location of the city's tallest structures, as well as numerous small businesses and public facilities."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Downtown Los Santos also exists in GTA V; the prompt names the entry. The game calls it just \"Downtown\"."
+    },
+    {
+      "key": "verona-beach",
+      "district": "Verona Beach",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Verona Beach",
+        "Verona",
+        "فيرونا بيتش",
+        "فيرونا"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Verona_Beach",
+        "quote": "Verona Beach is a district and beach located in south-west Los Santos, San Andreas. It is bordered by Santa Maria Beach to the west, Verdant Bluffs, Commerce and Conference Center to the east and Market and Marina to the north.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:VeronaBeach-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/f/f3/VeronaBeach-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Verona_Beach",
+        "quote": "Verona Beach is a district and beach located south-west of Los Santos, San Andreas. It is based off of Venice Beach in Los Angeles."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "willowfield",
+      "district": "Willowfield",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Willowfield",
+        "ويلوفيلد",
+        "ويلو فيلد"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Willowfield",
+        "quote": "Willowfield is a district in southeastern Los Santos, San Andreas. The districts of Idlewood, Ganton and East Beach are located to the north, while the Los Santos International Airport and Ocean Docks are situated to the south.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Willowfield-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/9/99/Willowfield-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Willowfield",
+        "quote": "Willowfield is a neighborhood in southeastern Los Santos, San Andreas. It is mainly based on the census-designated place of Willowbrook in Los Angeles County, California, but because of its large industrial character and its location, it might also share some influence from West Compton, California."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "glen-park",
+      "district": "Glen Park",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Glen Park",
+        "غلين بارك",
+        "جلين بارك",
+        "قلين بارك"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Glen_Park",
+        "quote": "Glen Park is a neighborhood of Los Santos, San Andreas, that appears in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:GlenPark-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/b/b8/GlenPark-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Glen_Park",
+        "quote": "Glen Park is a district slightly to the north-east of the city centre of Los Santos San Andreas. It is based on the real life MacArthur Park and its layout is incredibly similar."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "jefferson",
+      "district": "Jefferson",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Jefferson",
+        "جيفرسون",
+        "جيفيرسون"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Jefferson_(neighborhood)",
+        "quote": "Jefferson is a neighborhood of Los Santos, San Andreas, that appears in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Jefferson-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/f/fd/Jefferson-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Jefferson,_Los_Santos",
+        "quote": "Jefferson is a district slightly to the northeast of the city center of Los Santos, San Andreas, modeled after the residential district of Watts in Los Angeles."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Fandom page is \"Jefferson (neighborhood)\" because Jefferson is also a car/surname; Grand Theft Wiki page is \"Jefferson, Los Santos\"."
+    },
+    {
+      "key": "rodeo",
+      "district": "Rodeo",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Rodeo",
+        "روديو"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Rodeo",
+        "quote": "Rodeo is a district to the west of the city centre of Los Santos, San Andreas, in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Rodeo-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/0/07/Rodeo-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Rodeo",
+        "quote": "Rodeo is a district to the west of the city center of Los Santos, San Andreas, and is not controlled by any of the four gangs based in Los Santos."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Shaded block touches the far-left edge of the image."
+    },
+    {
+      "key": "temple",
+      "district": "Temple",
+      "city": "Los Santos",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Temple",
+        "تيمبل",
+        "تمبل"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Temple",
+        "quote": "Temple (also known as Sunrise or Sunnyside), is a district of Los Santos, San Andreas, in Grand Theft Auto: San Andreas.",
+        "infobox": "| Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Temple-GTASA-LosSantosMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/2/27/Temple-GTASA-LosSantosMap.jpg",
+        "width": 1548,
+        "height": 1228
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Temple",
+        "quote": "Temple is a district of Los Santos, San Andreas. This middle-income neighborhood is surrounded by the districts of Downtown Los Santos, Market, Mulholland and Vinewood."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "downtown-san-fierro",
+      "district": "Downtown San Fierro",
+      "city": "San Fierro",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Downtown San Fierro",
+        "Downtown SF",
+        "داونتاون سان فييرو",
+        "وسط سان فييرو"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Downtown_San_Fierro",
+        "quote": "Downtown San Fierro (only referred to as Downtown in the game) is the center of San Fierro, San Andreas, and envelops the city's Financial district.",
+        "infobox": "| San Fierro, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:DowntownSanFierro-GTASA-SanFierroMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/2/20/DowntownSanFierro-GTASA-SanFierroMap.jpg",
+        "width": 1300,
+        "height": 1384
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Downtown_San_Fierro",
+        "quote": "Downtown San Fierro (only referred to Downtown in the game) is the center of San Fierro, San Andreas in Grand Theft Auto: San Andreas."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "The game calls it just \"Downtown\"."
+    },
+    {
+      "key": "old-venturas-strip",
+      "district": "Old Venturas Strip",
+      "city": "Las Venturas",
+      "entry": "GTA San Andreas",
+      "accepted": [
+        "Old Venturas Strip",
+        "Venturas Strip",
+        "اولد فنتوراس ستريب",
+        "فنتوراس ستريب"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Old_Venturas_Strip",
+        "quote": "The Old Venturas Strip is a district in Las Venturas, which appears in Grand Theft Auto: San Andreas. It houses all of the older and original casinos and is only a short drive away from The Strip.",
+        "infobox": "| Las Venturas, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:OldVenturasStrip-GTASA-LasVenturasMap.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/f/f3/OldVenturasStrip-GTASA-LasVenturasMap.jpg",
+        "width": 1300,
+        "height": 1384
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Old_Venturas_Strip",
+        "quote": "The Old Venturas Strip is a district in Las Venturas, which appears in Grand Theft Auto: San Andreas. It houses all of the older and original casinos and is only a short drive away from The Strip."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Do not accept \"The Strip\": that is a different Las Venturas district."
+    },
+    {
+      "key": "ocean-beach",
+      "district": "Ocean Beach",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Ocean Beach",
+        "اوشن بيتش",
+        "أوشن بيتش",
+        "اوشين بيتش"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Ocean_Beach_(3D_Universe)",
+        "quote": "Ocean Beach is a shopping district in Vice City, Florida, in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Vice City Beach, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:OceanBeach-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/7/7a/OceanBeach-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Ocean_Beach",
+        "quote": "Ocean Beach is a tourist and shopping district on the eastern island of Vice City and has the majority of Vice City's beach."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Shaded area includes the sea off the beach."
+    },
+    {
+      "key": "little-havana",
+      "district": "Little Havana",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Little Havana",
+        "ليتل هافانا",
+        "هافانا الصغيرة"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Little_Havana",
+        "quote": "Little Havana is a neighborhood in Vice City, Florida in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Vice City Mainland, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:LittleHavana-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/e/ef/LittleHavana-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Little_Havana",
+        "quote": "Little Havana is a district in the Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories renditions of Vice City, Florida."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "little-haiti",
+      "district": "Little Haiti",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Little Haiti",
+        "ليتل هايتي",
+        "هايتي",
+        "Haiti"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Little_Haiti",
+        "quote": "Little Haiti is a neighborhood in Vice City, Florida, that appears in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Vice City Mainland, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:LittleHaiti-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/4/4f/LittleHaiti-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Little_Haiti",
+        "quote": "Little Haiti is a district in Vice City, which is predominantly inhabited by Haitians and is home to the Haitians gang. The Haitians are led by Auntie Poulet, from her small wooden shack, which is in a slum in the center of Little Haiti."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "washington-beach",
+      "district": "Washington Beach",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Washington Beach",
+        "واشنطن بيتش",
+        "واشنطن"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Washington_Beach_(3D_Universe)",
+        "quote": "Washington Beach is a neighborhood in Vice City, Florida, in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Vice City Beach, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:WashingtonBeach-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/d/d0/WashingtonBeach-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Washington_Beach",
+        "quote": "Washington Beach is a small district in Vice City. It is the smallest district in Vice City."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Shaded area includes the sea off the beach."
+    },
+    {
+      "key": "vice-point",
+      "district": "Vice Point",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Vice Point",
+        "فايس بوينت",
+        "فاس بوينت"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Vice_Point",
+        "quote": "Vice Point is a more middle class and residential neighborhood of Vice City Beach in Vice City, Florida, in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Vice City Beach, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:VicePoint-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/a/ae/VicePoint-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Vice_Point",
+        "quote": "Caption: \"Vice Point in GTA Vice City, as viewed to the north.\" Lead: Vice Point is a more middle class and residential area of Vice Beach, covering the remaining areas of the island at the north. (Page is filed under Vice City; the lead itself names Vice Beach, so the city is confirmed by the caption.)"
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Shaded area includes the sea off the beach."
+    },
+    {
+      "key": "downtown-vice-city",
+      "district": "Downtown",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Downtown",
+        "Downtown Vice City",
+        "داونتاون",
+        "داون تاون"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Downtown_Vice_City_(3D_Universe)",
+        "quote": "Downtown is the business sector of Vice City, Florida, in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Vice City Mainland, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:Downtown-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/d/dd/Downtown-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Downtown_Vice_City",
+        "quote": "Downtown is the business sector of Vice City in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories. It is bordered by Little Haiti to the south and a body of water elsewhere."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Downtown also exists in San Andreas and GTA V; the prompt names the entry. Shaded area also covers the grey northwest peninsula."
+    },
+    {
+      "key": "starfish-island",
+      "district": "Starfish Island",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Starfish Island",
+        "Starfish",
+        "ستارفش ايلاند",
+        "ستارفيش ايلاند",
+        "جزيرة ستارفش"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Starfish_Island",
+        "quote": "Starfish Island is a large oval-shaped island at the center of Ocean Bay in Vice City, Florida, appearing in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Ocean Bay, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:StarfishIsland-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/5/55/StarfishIsland-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Starfish_Island",
+        "quote": "Starfish Island is a large oval-shaped island at the center of Vice City's bay."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "prawn-island",
+      "district": "Prawn Island",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Prawn Island",
+        "Prawn",
+        "برون ايلاند",
+        "جزيرة برون"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Prawn_Island",
+        "quote": "Prawn Island is a small island in northern Ocean Bay in Vice City, Florida, appearing in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Ocean Bay, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:PrawnIsland-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/9/98/PrawnIsland-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Prawn_Island",
+        "quote": "Prawn Island is a small island in northern Vice City, between Downtown and Vice Point. The island harbors InterGlobal Films and is the turf of the Sharks."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Small island in the north of the map."
+    },
+    {
+      "key": "viceport",
+      "district": "Viceport",
+      "city": "Vice City",
+      "entry": "GTA Vice City",
+      "accepted": [
+        "Viceport",
+        "Vice Port",
+        "فايس بورت",
+        "فايسبورت"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Viceport",
+        "quote": "Viceport, stylized as VicePort, is an industrial port in Vice City, Florida, in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories.",
+        "infobox": "| Vice City Mainland, Vice City, Florida",
+        "mapFile": "https://gta.fandom.com/wiki/File:Viceport-GTAVC-MapFull.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/5/57/Viceport-GTAVC-MapFull.jpg",
+        "width": 3660,
+        "height": 3660
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Viceport",
+        "quote": "Viceport (rarely spelled as Vice Port) is a district and the principal seaport in Vice City in Grand Theft Auto: Vice City and Grand Theft Auto: Vice City Stories."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified"
+    },
+    {
+      "key": "strawberry",
+      "district": "Strawberry",
+      "city": "Los Santos",
+      "entry": "GTA V",
+      "accepted": [
+        "Strawberry",
+        "ستروبيري",
+        "ستروبري"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Strawberry",
+        "quote": "Strawberry is a mixed commercial and residential neighborhood in South Los Santos, San Andreas, in Grand Theft Auto V and Grand Theft Auto Online.",
+        "infobox": "| South Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Strawberry-IngameGPS-GTAV-LosSantosMap.png",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/b/b9/Strawberry-IngameGPS-GTAV-LosSantosMap.png",
+        "width": 3072,
+        "height": 3072
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Strawberry",
+        "quote": "Strawberry is a neighbourhood in Los Santos, San Andreas. The neighbourhood is one of Los Santos' poorest, has a limited number of houses and many businesses, and is controlled by The Families gang."
+      },
+      "mapWritesName": false,
+      "otherLabels": "tiny grey GTA V place labels around the city (Vinewood Hills, Pacific Bluffs, Richman, Rockford Hills, Backlot City, Little Seoul, Vespucci, La Puerta, Downtown, Vinewood, East Los Santos, South Los Santos, Port of Los Santos, airport); the district's own name is not printed",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Red is the target district."
+    },
+    {
+      "key": "davis",
+      "district": "Davis",
+      "city": "Los Santos",
+      "entry": "GTA V",
+      "accepted": [
+        "Davis",
+        "ديفيس",
+        "دافيس"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Davis",
+        "quote": "The City of Davis, simply referred to as Davis, is an incorporated city in southern Los Santos County, San Andreas, appearing in Grand Theft Auto V and Grand Theft Auto Online.",
+        "infobox": "| South Los Santos|condition=Poor}}",
+        "mapFile": "https://gta.fandom.com/wiki/File:Davis-IngameGPS-GTAV-LosSantosMap.png",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/9/9a/Davis-IngameGPS-GTAV-LosSantosMap.png",
+        "width": 3072,
+        "height": 3072
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Davis",
+        "quote": "Davis is an incorporated city and neighbourhood of Los Santos appearing in Grand Theft Auto V and Grand Theft Auto Online."
+      },
+      "mapWritesName": false,
+      "otherLabels": "tiny grey GTA V place labels around the city (Vinewood Hills, Pacific Bluffs, Richman, Rockford Hills, Backlot City, Little Seoul, Vespucci, La Puerta, Downtown, Vinewood, East Los Santos, South Los Santos, Port of Los Santos, airport); the district's own name is not printed",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Red is the target district. Fandom lists Davis also as a city."
+    },
+    {
+      "key": "chamberlain-hills",
+      "district": "Chamberlain Hills",
+      "city": "Los Santos",
+      "entry": "GTA V",
+      "accepted": [
+        "Chamberlain Hills",
+        "Chamberlain",
+        "تشامبرلين هيلز",
+        "شامبرلين هيلز",
+        "تشامبرلين",
+        "شامبرلين"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Chamberlain_Hills",
+        "quote": "Chamberlain Hills is a neighborhood in the south region of Los Santos, San Andreas, appearing in Grand Theft Auto V and Grand Theft Auto Online.",
+        "infobox": "|",
+        "mapFile": "https://gta.fandom.com/wiki/File:ChamberlainHills-IngameGPS-GTAV-LosSantosMap.png",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/4/4a/ChamberlainHills-IngameGPS-GTAV-LosSantosMap.png",
+        "width": 3072,
+        "height": 3072
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Chamberlain_Hills",
+        "quote": "Chamberlain Hills is a low-income and gang controlled residential neighbourhood in southern Los Santos appearing in Grand Theft Auto V and Grand Theft Auto Online."
+      },
+      "mapWritesName": false,
+      "otherLabels": "tiny grey GTA V place labels around the city (Vinewood Hills, Pacific Bluffs, Richman, Rockford Hills, Backlot City, Little Seoul, Vespucci, La Puerta, Downtown, Vinewood, East Los Santos, South Los Santos, Port of Los Santos, airport); the district's own name is not printed",
+      "districtVisible": true,
+      "crop": "district is a small block at city scale: crop to the middle-south of the city so it fills more of the frame",
+      "verdict": "verified",
+      "note": "Red is the target district; small at full-city scale."
+    },
+    {
+      "key": "mirror-park",
+      "district": "Mirror Park",
+      "city": "Los Santos",
+      "entry": "GTA V",
+      "accepted": [
+        "Mirror Park",
+        "ميرور بارك",
+        "ميرور"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Mirror_Park",
+        "quote": "Mirror Park is a suburban neighborhood and park in Grand Theft Auto V and Grand Theft Auto Online located in East Vinewood, Los Santos.",
+        "infobox": "| East Vinewood, Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:MirrorPark-IngameGPS-GTAV-LosSantosMap.png",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/f/fc/MirrorPark-IngameGPS-GTAV-LosSantosMap.png",
+        "width": 3072,
+        "height": 3072
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Mirror_Park",
+        "quote": "Mirror Park is a middle class residential neighbourhood in Los Santos in Grand Theft Auto V and Grand Theft Auto Online."
+      },
+      "mapWritesName": false,
+      "otherLabels": "tiny grey GTA V place labels around the city (Vinewood Hills, Pacific Bluffs, Richman, Rockford Hills, Backlot City, Little Seoul, Vespucci, La Puerta, Downtown, Vinewood, East Los Santos, South Los Santos, Port of Los Santos, airport); the district's own name is not printed",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Red is the target district; one small separate red patch sits to the west of the main block (part of the same shading)."
+    },
+    {
+      "key": "rancho",
+      "district": "Rancho",
+      "city": "Los Santos",
+      "entry": "GTA V",
+      "accepted": [
+        "Rancho",
+        "رانشو",
+        "رانتشو"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Rancho",
+        "quote": "Rancho is a neighbourhood in southern Los Santos, San Andreas in Grand Theft Auto V and Grand Theft Auto Online. It is bordered by Strawberry to the north, Cypress Flats to the southeast, La Mesa to the northeast, and Davis to the west.",
+        "infobox": "| South Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:Rancho-IngameGPS-GTAV-LosSantosMap.png",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/9/93/Rancho-IngameGPS-GTAV-LosSantosMap.png",
+        "width": 3072,
+        "height": 3072
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Rancho",
+        "quote": "Rancho is a primarily Hispanic neighbourhood in Los Santos appearing in Grand Theft Auto V and Grand Theft Auto Online. Rancho has borders to Strawberry to the north, La Mesa to the east, Cypress Flats to the south east, Banning to the south and Davis to the west."
+      },
+      "mapWritesName": false,
+      "otherLabels": "tiny grey GTA V place labels around the city (Vinewood Hills, Pacific Bluffs, Richman, Rockford Hills, Backlot City, Little Seoul, Vespucci, La Puerta, Downtown, Vinewood, East Los Santos, South Los Santos, Port of Los Santos, airport); the district's own name is not printed",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Red is the target district."
+    },
+    {
+      "key": "mission-row",
+      "district": "Mission Row",
+      "city": "Los Santos",
+      "entry": "GTA V",
+      "accepted": [
+        "Mission Row",
+        "ميشن رو"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Mission_Row",
+        "quote": "Mission Row is a neighborhood in southeastern Downtown Los Santos in Grand Theft Auto V and Grand Theft Auto Online.",
+        "infobox": "| Downtown, Los Santos, San Andreas",
+        "mapFile": "https://gta.fandom.com/wiki/File:MissionRow-IngameGPS-GTAV-LosSantosMap.png",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/c/c9/MissionRow-IngameGPS-GTAV-LosSantosMap.png",
+        "width": 3072,
+        "height": 3072
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Mission_Row",
+        "quote": "Mission Row is a neighbourhood in Los Santos appearing in Grand Theft Auto V and Grand Theft Auto Online."
+      },
+      "mapWritesName": false,
+      "otherLabels": "tiny grey GTA V place labels around the city (Vinewood Hills, Pacific Bluffs, Richman, Rockford Hills, Backlot City, Little Seoul, Vespucci, La Puerta, Downtown, Vinewood, East Los Santos, South Los Santos, Port of Los Santos, airport); the district's own name is not printed",
+      "districtVisible": true,
+      "crop": "district is a small block at city scale: crop to the middle of the city so it fills more of the frame",
+      "verdict": "verified",
+      "note": "Red is the target district; small at full-city scale."
+    },
+    {
+      "key": "hove-beach",
+      "district": "Hove Beach",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "Hove Beach",
+        "هوف بيتش",
+        "هوف"
+      ],
+      "difficulty": "easy",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Hove_Beach",
+        "quote": "Hove Beach is a neighborhood in Grand Theft Auto IV, Episodes from Liberty City, and Grand Theft Auto: Chinatown Wars, located in the southern region of Broker, Liberty City.",
+        "infobox": "| Broker, Liberty City, Liberty",
+        "mapFile": "https://gta.fandom.com/wiki/File:HoveBeach-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/6/6f/HoveBeach-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Hove_Beach",
+        "quote": "Hove Beach is a neighborhood in southern Broker, Liberty City. It is bordered to the northeast by the Algonquin-Dukes Expressway (South Slopes); to the north by Gibson Street (Outlook); to the northwest by Cisco Street and Delaware Avenue (East Hook); to the west by the Humboldt River; to the south by Crockett Avenue (Firefly Island); and to the east by Onondaga Avenue (Firefly"
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Broker.  Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    },
+    {
+      "key": "star-junction",
+      "district": "Star Junction",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "Star Junction",
+        "ستار جنكشن",
+        "ستار جانكشن"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Star_Junction",
+        "quote": "Star Junction is an 8-block neighborhood in Grand Theft Auto IV, Episodes from Liberty City and Grand Theft Auto: Chinatown Wars located in the heart of Algonquin, Liberty City.",
+        "infobox": "|",
+        "mapFile": "https://gta.fandom.com/wiki/File:StarJunction-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/0/09/StarJunction-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Star_Junction",
+        "quote": "Star Junction is a district in the borough of Algonquin in Liberty City featured in Grand Theft Auto IV and Grand Theft Auto: Chinatown Wars."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Algonquin.  Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    },
+    {
+      "key": "northwood",
+      "district": "Northwood",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "Northwood",
+        "نورثوود",
+        "نورث وود"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Northwood",
+        "quote": "Northwood is a neighborhood in Grand Theft Auto IV, Grand Theft Auto: Episodes from Liberty City and Grand Theft Auto: Chinatown Wars located in the northern region of Algonquin, Liberty City.",
+        "infobox": "|",
+        "mapFile": "https://gta.fandom.com/wiki/File:Northwood-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/3/34/Northwood-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Northwood",
+        "quote": "Northwood is the northernmost neighborhood of Algonquin in the Grand Theft Auto IV and Grand Theft Auto: Chinatown Wars renditions of Liberty City."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Algonquin.  Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    },
+    {
+      "key": "little-italy",
+      "district": "Little Italy",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "Little Italy",
+        "ليتل ايطاليا",
+        "ليتل إيطاليا"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Little_Italy",
+        "quote": "Little Italy is a 3-block neighborhood in Grand Theft Auto IV, Grand Theft Auto: Episodes from Liberty City and Grand Theft Auto: Chinatown Wars located in the southern region of Algonquin, Liberty City.",
+        "infobox": "|",
+        "mapFile": "https://gta.fandom.com/wiki/File:LittleItaly-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/5/59/LittleItaly-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Little_Italy",
+        "quote": "Little Italy is an area in southern Algonquin, Liberty City, in Grand Theft Auto IV. It is the smallest area in the game."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Algonquin. Smallest area in the game; a thin bar on the map. Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    },
+    {
+      "key": "south-bohan",
+      "district": "South Bohan",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "South Bohan",
+        "ساوث بوهان"
+      ],
+      "difficulty": "medium",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/South_Bohan",
+        "quote": "South Bohan is a neighborhood in Grand Theft Auto IV, Episodes from Liberty City and Grand Theft Auto: Chinatown Wars located in Bohan, Liberty City.",
+        "infobox": "| Bohan, Liberty City, Liberty",
+        "mapFile": "https://gta.fandom.com/wiki/File:SouthBohan-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/4/45/SouthBohan-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/South_Bohan",
+        "quote": "South Bohan is a neighborhood in southern Bohan, Liberty City. It is bordered to the north by Switch Street (Fortside), to the west and to the south by an unnamed body of water, and to the east by Attica Avenue (Chase Point)."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Bohan. Do not accept \"Bohan\" alone: it is the borough. Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    },
+    {
+      "key": "cerveza-heights",
+      "district": "Cerveza Heights",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "Cerveza Heights",
+        "سيرفيزا هايتس",
+        "سيرفيزا"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Cerveza_Heights",
+        "quote": "Cerveza Heights is a neighborhood in Grand Theft Auto IV, Grand Theft Auto: Episodes from Liberty City and Grand Theft Auto: Chinatown Wars located in central Dukes, Liberty City.",
+        "infobox": "| Dukes, Liberty City, Liberty",
+        "mapFile": "https://gta.fandom.com/wiki/File:CervezaHeights-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/4/4e/CervezaHeights-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Cerveza_Heights",
+        "quote": "Cerveza Heights is a neighborhood in central Dukes. It is bordered to the northeast by Charleston Avenue (Meadows Park); Livingston Street and Hoober Street to the northwest (East Island City); Stone Street and Valley Forge Avenue to the west (BOABO); Brunner Street to the southwest (Downtown); Thornton Street to the south (Schottler); and Carson Street and Stillwater Avenue to"
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Dukes.  Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    },
+    {
+      "key": "schottler",
+      "district": "Schottler",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "Schottler",
+        "شوتلر",
+        "سكوتلر"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Schottler",
+        "quote": "Schottler is a neighborhood in Grand Theft Auto IV, Episodes from Liberty City and Grand Theft Auto: Chinatown Wars in central Broker, Liberty City.",
+        "infobox": "| Broker, Liberty City, Liberty",
+        "mapFile": "https://gta.fandom.com/wiki/File:Schottler-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/b/b8/Schottler-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Schottler",
+        "quote": "Schottler is a neighborhood in central Broker, Liberty City in Grand Theft Auto IV. It is bordered to the northeast and to the north by Thornton Street (Cerveza Heights); to the west by Montauk Avenue (Downtown); to the south by Earp Street (South Slopes); and to the east by Wenrohronon Avenue (Beechwood City)."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Broker.  Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    },
+    {
+      "key": "castle-gardens",
+      "district": "Castle Gardens",
+      "city": "Liberty City",
+      "entry": "GTA IV",
+      "accepted": [
+        "Castle Gardens",
+        "كاسل غاردنز",
+        "كاستل جاردنز",
+        "كاسل قاردنز"
+      ],
+      "difficulty": "hard",
+      "fandom": {
+        "url": "https://gta.fandom.com/wiki/Castle_Gardens",
+        "quote": "Castle Gardens is a neighborhood in Grand Theft Auto IV, Episodes from Liberty City and Grand Theft Auto: Chinatown Wars located in the southern region of Algonquin, Liberty City.",
+        "infobox": "| Algonquin, Liberty City, Liberty",
+        "mapFile": "https://gta.fandom.com/wiki/File:CastleGardens-GTAIV-Map.jpg",
+        "mapImageUrl": "https://static.wikia.nocookie.net/gtawiki/images/b/b1/CastleGardens-GTAIV-Map.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "secondSource": {
+        "source": "Grand Theft Wiki",
+        "url": "https://www.grandtheftwiki.com/Castle_Gardens",
+        "quote": "Castle Gardens is the southerly most neighborhood in Algonquin, as well as Liberty City as a whole (excluding Happiness Island)."
+      },
+      "mapWritesName": false,
+      "otherLabels": "none",
+      "districtVisible": true,
+      "crop": null,
+      "verdict": "verified",
+      "note": "Borough: Algonquin.  Zoomed locator map (1600 px): the full-city MapFull makes the district too small at phone size."
+    }
+  ],
+  "withheld": [
+    {
+      "district": "Grove Street",
+      "entry": "GTA San Andreas",
+      "reason": "A street, not a district: Fandom says \"a cul-de-sac street located in Los Santos\" and has no infobox locator map for it; Grand Theft Wiki says \"a cul-de-sac in Ganton\". Ganton is in the file instead."
+    },
+    {
+      "district": "Come-A-Lot",
+      "entry": "GTA San Andreas",
+      "reason": "A casino on the Strip, not a district (Grand Theft Wiki: \"a large medieval themed casino\")."
+    },
+    {
+      "district": "Del Perro",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: the city map prints \"DEL PERRO\" under the red shading and the zoomed map prints it too. A crop cannot remove it (label is inside the shaded area)."
+    },
+    {
+      "district": "Rockford Hills",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"ROCKFORD HILLS\" printed inside the red area."
+    },
+    {
+      "district": "Vinewood",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"VINEWOOD\" is printed on the map beside the shaded area (and a blue and green neighbour overlay confuses which is the target)."
+    },
+    {
+      "district": "East Vinewood",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"VINEWOOD\" is printed on the map; accepting a partial-name leak is not safe."
+    },
+    {
+      "district": "Downtown Los Santos",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"DOWNTOWN\" printed inside the red area."
+    },
+    {
+      "district": "Little Seoul",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"LITTLE SEOUL\" printed inside the red area."
+    },
+    {
+      "district": "Richman",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"RICHMAN\" printed on the map (on the blue neighbour overlay beside the red)."
+    },
+    {
+      "district": "Vespucci Beach",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"VESPUCCI\" is printed beside the shaded beach strip, which gives the answer away."
+    },
+    {
+      "district": "Vinewood Hills",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"VINEWOOD HILLS\" printed inside the red area (checked at native size on the 4000 px county map)."
+    },
+    {
+      "district": "Pacific Bluffs",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"PACIFIC BLUFFS\" printed inside the red area."
+    },
+    {
+      "district": "Morningwood",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"MORNINGWOOD\" printed along the shaded block."
+    },
+    {
+      "district": "Chumash",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"CHUMASH\" printed inside the red area."
+    },
+    {
+      "district": "La Puerta",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"LA PUERTA\" printed inside the red area."
+    },
+    {
+      "district": "Paleto Bay",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"PALETO BAY\" printed inside the red area on the Blaine County map."
+    },
+    {
+      "district": "Sandy Shores",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"SANDY SHORES\" printed inside the red area on the Blaine County map."
+    },
+    {
+      "district": "Harmony",
+      "entry": "GTA V",
+      "reason": "mapWritesName true: \"HARMONY\" printed just above the red area."
+    },
+    {
+      "district": "Grapeseed",
+      "entry": "GTA V",
+      "reason": "No name printed, but the red shading is overlapped by a blue overlay (purple blend), so which area is the district is unclear at phone size."
+    }
+  ]
+}

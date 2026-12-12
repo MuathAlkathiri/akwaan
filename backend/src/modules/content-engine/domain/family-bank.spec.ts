@@ -610,3 +610,110 @@ describe('two entries about one animal in a batch', () => {
     }
   });
 });
+
+describe('an entry rated for difficulty (GTA «وجه الشخصية», 2026-12-12)', () => {
+  it('reads easy, medium or hard and refuses any other level', () => {
+    const entry = { key: 'cj', brief: 'CJ', difficulty: 'easy' };
+    expect(parseFamilyBank([entry], { variantKeys: [] })).toEqual({
+      entries: [entry],
+    });
+    const parsed = parseFamilyBank([{ ...entry, difficulty: 'expert' }], {
+      variantKeys: [],
+    });
+    expect('error' in parsed && parsed.error).toContain('difficulty');
+  });
+
+  it('draws an entry at the slot’s difficulty while one is left, any other after', () => {
+    const bank: FamilyBankEntry[] = [
+      { key: 'cj', brief: 'a', difficulty: 'easy' },
+      { key: 'tommy', brief: 'b', difficulty: 'easy' },
+      { key: 'billy', brief: 'c', difficulty: 'hard' },
+      { key: 'joey', brief: 'd', difficulty: 'hard' },
+      { key: 'plain', brief: 'e' },
+    ];
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
+      const { plans, unplanned } = planFamilyBank({
+        families: [{ familyKey: 'face', bank }],
+        slots: [
+          { familyKey: 'face', difficulty: 'easy' },
+          { familyKey: 'face', difficulty: 'hard' },
+          { familyKey: 'face', difficulty: 'easy' },
+          { familyKey: 'face', difficulty: 'easy' },
+        ],
+        seed,
+      });
+      expect(unplanned).toEqual([]);
+      expect(plans.get(0)!.entry.difficulty).toBe('easy');
+      expect(plans.get(1)!.entry.difficulty).toBe('hard');
+      expect(plans.get(2)!.entry.difficulty).toBe('easy');
+      // No easy entry left: the slot still gets one.
+      expect(plans.get(3)!.entry.difficulty).not.toBe('easy');
+    }
+  });
+});
+
+describe('a typed answer the bank fixes (GTA القنبلة, 2026-12-12)', () => {
+  const MATCH = { answerModes: ['match'], variantKeys: [] };
+  const BOTH = {
+    answerModes: ['match', 'multiple_choice'],
+    variantKeys: ['cover', 'map'],
+  };
+  const cj = {
+    key: 'cj',
+    brief: 'CJ from San Andreas',
+    prompt: 'في GTA، مين هذي الشخصية؟',
+    accepted: ['CJ', 'Carl Johnson', 'سي جي'],
+  };
+
+  it('reads accepted answers on a match family and refuses them elsewhere', () => {
+    expect(parseFamilyBank([cj], MATCH)).toEqual({ entries: [cj] });
+    expect(parseFamilyBank([cj], MC)).toEqual({
+      error: expect.stringContaining('not answered by match'),
+    });
+    expect(parseFamilyBank([{ ...cj, accepted: [] }], MATCH)).toEqual({
+      error: expect.stringContaining('1 to 10 accepted answers'),
+    });
+    expect(
+      parseFamilyBank(
+        [{ ...cj, accepted: Array.from({ length: 11 }, (_, i) => `n${i}`) }],
+        MATCH,
+      ),
+    ).toEqual({ error: expect.stringContaining('1 to 10') });
+    expect(parseFamilyBank([{ ...cj, accepted: ['CJ', 'CJ'] }], MATCH)).toEqual(
+      { error: expect.stringContaining('twice') },
+    );
+  });
+
+  it('lets one family carry a typed template and a multiple-choice one, never both on one entry', () => {
+    const cover = { ...cj, key: 'sa-cover', variant: 'cover' };
+    const map = {
+      key: 'sa-map',
+      variant: 'map',
+      brief: 'map',
+      options: ['GTA San Andreas', 'GTA V', 'GTA IV', 'GTA III'],
+    };
+    expect(parseFamilyBank([cover, map], BOTH)).toEqual({
+      entries: [cover, map],
+    });
+    expect(
+      parseFamilyBank([{ ...map, accepted: ['San Andreas'] }], BOTH),
+    ).toEqual({ error: expect.stringContaining('both options and accepted') });
+  });
+
+  it('writes the accepted answers over the model’s and tells the model', () => {
+    const draft = applyFamilyBankEntry(
+      {
+        prompt: { ar: 'مين هذا؟' },
+        answerPayload: { mode: 'match', acceptedAnswers: ['Sweet'] },
+      },
+      cj,
+      'seed',
+    );
+    expect(draft.prompt).toEqual({ ar: 'في GTA، مين هذي الشخصية؟' });
+    expect(draft.answerPayload).toEqual({
+      mode: 'match',
+      acceptedAnswers: ['CJ', 'Carl Johnson', 'سي جي'],
+    });
+    expect(familyBankBrief(cj)).toContain('«CJ»، «Carl Johnson»، «سي جي»');
+  });
+});

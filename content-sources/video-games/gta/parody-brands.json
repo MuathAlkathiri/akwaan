@@ -1,0 +1,614 @@
+{
+  "dataset": "parody-brands",
+  "scope": "video-games/gta",
+  "generated": "2026-12-12",
+  "note": "Bank for «الماركة الساخرة» (parody-brand), المرحلة: an in-game GTA brand, the answer is the real brand it parodies, three wrong options are real brands of the same category. Sources read 2026-12-12 through the MediaWiki APIs of GTA Wiki (gta.fandom.com, action=parse) and Grand Theft Wiki (www.grandtheftwiki.com); quotes are the sources' own words with wiki markup removed. 'verified' = both wikis name the same real brand for the in-game brand, unhedged (no 'possibly/may/likely'), and neither names a second brand as an equal parody target. Each source carries a 'wording' tag (parody / based-on / caricature / take-on / spoof): where one source says only 'based on' it is marked. 'difficulty' is a Data-role judgement of how famous the pair is, not a sourced fact. 'entries' come from each Fandom infobox games field (GTA VI omitted: unreleased). 'logo.fandomFile' is the infobox image page on Fandom, for the reviewer. Options were checked so none is another real brand the same in-game name parodies, and none contains another option's words. Vehicle makes are out of scope.",
+  "rows": [
+    {
+      "key": "sprunk",
+      "brand": "Sprunk",
+      "real": "Sprite",
+      "category": "drink",
+      "entries": [
+        "Vice City",
+        "San Andreas",
+        "Liberty City Stories",
+        "Vice City Stories",
+        "GTA IV",
+        "Episodes from Liberty City",
+        "Chinatown Wars",
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "easy",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:Sprunk-HDUniverse-Logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Sprunk_(HD_Universe)",
+          "quote": "Sprunk is an obvious parody of Sprite.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Sprunk",
+          "quote": "The Sprunk logo and color scheme are a parody mix of Sprite and \"spunk\"",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "Sprite",
+        "7 Up",
+        "Fanta",
+        "Dr Pepper"
+      ],
+      "reasons": [
+        "نفس اللون الأخضر والليموني، مشروب غازي شفاف شهير",
+        "مشروب ليمون غازي ثاني معروف جداً",
+        "علبة ملونة ومشروب غازي مألوف في كل بقالة"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "ecola",
+      "brand": "eCola",
+      "real": "Coca-Cola",
+      "category": "drink",
+      "entries": [
+        "Vice City Stories",
+        "GTA IV",
+        "The Lost and Damned",
+        "The Ballad of Gay Tony",
+        "Chinatown Wars",
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "easy",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:E-Cola-logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Sprunk_(HD_Universe)",
+          "quote": "Sprunk co-exists with eCola, a parody of Coca-Cola.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/eCola",
+          "quote": "Its color and logo implies that eCola is a caricature of Coca-Cola.",
+          "wording": "caricature"
+        }
+      ],
+      "options": [
+        "Coca-Cola",
+        "Pepsi",
+        "Dr Pepper",
+        "RC Cola"
+      ],
+      "reasons": [
+        "منافس الكولا الأول وشعاره أحمر وأزرق",
+        "كولا بنكهة مختلفة وشعبية كبيرة",
+        "كولا قديمة معروفة بسعر أقل"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "burger-shot",
+      "brand": "Burger Shot",
+      "real": "Burger King",
+      "category": "fast-food",
+      "entries": [
+        "Vice City",
+        "San Andreas",
+        "Liberty City Stories",
+        "GTA IV",
+        "Episodes from Liberty City",
+        "Chinatown Wars",
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "easy",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:BurgerShot-GTALCS-Logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Burger_Shot_(HD_Universe)",
+          "quote": "The chain is a parody of American fast food chain Burger King.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Burger_Shot",
+          "quote": "In the late 2000s, Burger King, the real-world restaurant Burger Shot is spoofing, actually had a menu item named \"Burger Shots\"",
+          "wording": "spoof"
+        }
+      ],
+      "flag": "Fandom HD page adds that the chain 'suggests that it also parodies McDonald's' (hedged). McDonald's and Hardee's are deliberately kept out of the options.",
+      "options": [
+        "Burger King",
+        "Wendy's",
+        "Carl's Jr.",
+        "Jack in the Box"
+      ],
+      "reasons": [
+        "سلسلة برغر أمريكية كبيرة بنفس فكرة الطلب السريع",
+        "برغر مربع وإعلانات مشهورة",
+        "وجبات سريعة بنفس أجواء الدرايف ثرو"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "up-n-atom",
+      "brand": "Up-n-Atom",
+      "real": "In-N-Out",
+      "category": "fast-food",
+      "entries": [
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "medium",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:UpNAtom-GTAV-Logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Up-n-Atom_Burger",
+          "quote": "Up-n-Atom is evidently based on the hamburger chain In-N-Out Burger",
+          "wording": "based-on"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Up-n-Atom_Burger",
+          "quote": "The company is a parody of California-based In-N-Out Burger.",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "In-N-Out",
+        "Five Guys",
+        "Shake Shack",
+        "Whataburger"
+      ],
+      "reasons": [
+        "برغر طازج بأجواء المطاعم الأمريكية الشهيرة",
+        "برغر ومخفوق بتصميم عصري",
+        "سلسلة برغر أمريكية شهيرة بالجنوب"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "fruit",
+      "brand": "Fruit",
+      "real": "Apple",
+      "category": "tech",
+      "entries": [
+        "Liberty City Stories",
+        "Vice City Stories",
+        "GTA IV",
+        "Episodes from Liberty City",
+        "Chinatown Wars",
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "easy",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:Fruit-GTAV-Logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Fruit_(HD_Universe)",
+          "quote": "The company is a clear parody of Apple Inc., given the logo similarities, business sector, product lineup, and \"i\" naming scheme for their smartphones.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Fruit_Computers",
+          "quote": "Fruit Computers is mentioned in GTA IV to be established in 1975, one year before its parody, Apple, actually became an independent company.",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "Apple",
+        "Samsung",
+        "Huawei",
+        "Dell"
+      ],
+      "reasons": [
+        "منافس الهواتف الأول عالمياً",
+        "شركة هواتف وأجهزة ضخمة",
+        "شركة كمبيوترات معروفة"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "lifeinvader",
+      "brand": "Lifeinvader",
+      "real": "Facebook",
+      "category": "media",
+      "entries": [
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "easy",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:Lifeinvader-GTAV-Logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Lifeinvader",
+          "quote": "It is a parody of Facebook, while the interface is based on the old Facebook Wall instead of the current Timeline.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Lifeinvader",
+          "quote": "Lifeinvader is an online social networking service in Grand Theft Auto V based on Facebook.",
+          "wording": "based-on"
+        }
+      ],
+      "flag": "Fandom also says it is 'to a lesser extent also based on Apple'; Apple kept out of options.",
+      "options": [
+        "Facebook",
+        "Instagram",
+        "Snapchat",
+        "TikTok"
+      ],
+      "reasons": [
+        "تطبيق صور ومتابعة مشاهير مثل لايف إنفيدر",
+        "تطبيق شبكة اجتماعية للشباب",
+        "تطبيق فيديوهات قصيرة منتشر"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "bleeter",
+      "brand": "Bleeter",
+      "real": "Twitter",
+      "category": "media",
+      "entries": [
+        "The Ballad of Gay Tony",
+        "GTA V"
+      ],
+      "difficulty": "medium",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:Bleeter-GTAIV-Logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Bleeter",
+          "quote": "The service is an obvious parody of Twitter.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Bleeter",
+          "quote": "It is a parody of the social networking and microblogging site Twitter.",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "Twitter",
+        "Facebook",
+        "Reddit",
+        "Tumblr"
+      ],
+      "reasons": [
+        "أشهر شبكة اجتماعية لكن تقوم على صور وأخبار الأصدقاء",
+        "منصة نقاشات وتعليقات مثل المنشورات القصيرة",
+        "منصة تدوين قصيرة ومعروفة"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "weazel-news",
+      "brand": "Weazel News",
+      "real": "Fox News",
+      "category": "media",
+      "entries": [
+        "GTA IV",
+        "Episodes from Liberty City",
+        "Chinatown Wars",
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "medium",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:Weazel_News.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Weazel_News",
+          "quote": "Weazel News is a parody of Fox News, as both weasels and foxes are mammals native to North America.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Weazel_News",
+          "quote": "Weazel News is a news branch of Weazel that parodies Fox News.",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "Fox News",
+        "MSNBC",
+        "BBC News",
+        "Al Jazeera"
+      ],
+      "reasons": [
+        "قناة أخبار أمريكية كبيرة ومعروفة",
+        "قناة أخبار عالمية مشهورة",
+        "قناة أخبار عربية وعالمية معروفة"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "tube",
+      "brand": "TUBE",
+      "real": "Subway",
+      "category": "fast-food",
+      "entries": [
+        "Liberty City Stories"
+      ],
+      "difficulty": "hard",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:TUBE-GTALCS-Logo.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/TUBE",
+          "quote": "TUBE is a parody of the Subway as tube, particularly in London, and subway both to refer to the London Underground rail system.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/TUBE",
+          "quote": "Tube is a parody of the Subway restaurant.",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "Subway",
+        "Quiznos",
+        "Jimmy John's",
+        "Panera Bread"
+      ],
+      "reasons": [
+        "سلسلة ساندويتشات مشابهة للساندويتش الطويل",
+        "ساندويتشات سريعة بنفس الفكرة",
+        "مخبز ومطعم ساندويتشات معروف"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "bawsaq",
+      "brand": "BAWSAQ",
+      "real": "Nasdaq",
+      "category": "other",
+      "entries": [
+        "GTA IV",
+        "Episodes from Liberty City",
+        "Chinatown Wars",
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "medium",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:BAWSAQA.png"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/BAWSAQ",
+          "quote": "BAWSAQ is a parody of the real-life Nasdaq stock exchange",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Bawsaq",
+          "quote": "It is a parody of NASDAQ",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "Nasdaq",
+        "NYSE",
+        "FTSE",
+        "Nikkei"
+      ],
+      "reasons": [
+        "أشهر بورصة في وول ستريت",
+        "مؤشر البورصة البريطانية",
+        "مؤشر البورصة اليابانية"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    },
+    {
+      "key": "krapea",
+      "brand": "Krapea",
+      "real": "IKEA",
+      "category": "retail",
+      "entries": [
+        "GTA IV",
+        "Episodes from Liberty City",
+        "Chinatown Wars",
+        "GTA V",
+        "GTA Online"
+      ],
+      "difficulty": "medium",
+      "logo": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:Krapea-GTAIV-Logo.svg"
+      },
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Krapea",
+          "quote": "It is a parody of Swedish furniture manufacturer IKEA, whose products have often been criticized for being of poor quality.",
+          "wording": "parody"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Krapea",
+          "quote": "It is a parody of Swedish manufacturer IKEA.",
+          "wording": "parody"
+        }
+      ],
+      "options": [
+        "IKEA",
+        "Walmart",
+        "Costco",
+        "Home Depot"
+      ],
+      "reasons": [
+        "متجر ضخم يبيع أثاث وأغراض البيت",
+        "متجر جملة كبير بنظام عضوية",
+        "متجر أدوات وأثاث للبيت"
+      ],
+      "verdict": "verified",
+      "leakCheck": "in-game name does not contain the real name"
+    }
+  ],
+  "withheld": [
+    {
+      "brand": "Cluckin' Bell",
+      "reason": "Both wikis: 'based on Taco Bell and KFC' (two brands; GTW 'most likely'). Possibly Popeyes too."
+    },
+    {
+      "brand": "Pizza This",
+      "reason": "Fandom: 'likely a parody of Papa John's' (hedged); GTW states no parody."
+    },
+    {
+      "brand": "The Well Stacked Pizza Co.",
+      "reason": "Fandom: parody of Pizza Hut (cites game files); GTW names no real brand. One source only."
+    },
+    {
+      "brand": "Taco Bomb",
+      "reason": "Fandom: 'largely a parody of Taco Bell' with other chains; no GTW page. One source."
+    },
+    {
+      "brand": "Lucky Plucker",
+      "reason": "Fandom: 'indicate a parody of Popeyes'; GTW silent. One source."
+    },
+    {
+      "brand": "Bite!",
+      "reason": "Fandom: parody of Subway; GTW has no statement on its own page (only a cross-reference on TUBE). Same answer as TUBE/Substandard."
+    },
+    {
+      "brand": "Rusty Brown's Ring Donuts",
+      "reason": "GTW: parody of Dunkin' Donuts; Fandom: 'inspired by Dunkin' Donuts and Krispy Kreme' (two brands)."
+    },
+    {
+      "brand": "Wigwam Burger",
+      "reason": "Fandom: 'based on McDonald's'; GTW compares to Whataburger and McDonald's (two brands, hedged)."
+    },
+    {
+      "brand": "Eyefind",
+      "reason": "GTW: parody of Yahoo! (GTA IV, 'appears to be') and of Google (GTA V). Two brands."
+    },
+    {
+      "brand": "Whiz",
+      "reason": "Fandom: 'appears to be' Verizon; GTW: Sprint or Verizon. Sources disagree."
+    },
+    {
+      "brand": "Tinkle",
+      "reason": "Fandom: parody of AT&T; GTW silent. One source."
+    },
+    {
+      "brand": "Facade",
+      "reason": "GTW: parody of Microsoft; Fandom: 'likely based on Microsoft' (hedged) and Xbox division."
+    },
+    {
+      "brand": "Rimmers",
+      "reason": "Both wikis hedge ('most likely' / 'may be') Ray-Ban."
+    },
+    {
+      "brand": "Crevis",
+      "reason": "Fandom: 'may be a parody of The North Face'; GTW silent."
+    },
+    {
+      "brand": "ProLaps",
+      "reason": "Fandom: 'appears to be based on Reebok, with influences of Adidas, Asics, Nike' (many brands)."
+    },
+    {
+      "brand": "Bean Machine",
+      "reason": "Both: spoof of Starbucks plus Coffee Bean/Coffee Republic (two brands, 'probably')."
+    },
+    {
+      "brand": "Tarbrush Café",
+      "reason": "GTW: based on Starbucks; no Fandom page found. One source."
+    },
+    {
+      "brand": "Raine",
+      "reason": "Both: 'likely' Evian; Fandom adds Smartwater/Fiji. Hedged."
+    },
+    {
+      "brand": "Phat Chips",
+      "reason": "GTW: based on Frito-Lay; Fandom page silent. One source."
+    },
+    {
+      "brand": "Stalker's",
+      "reason": "GTW: parody of Walkers; Fandom silent; unknown to casual players."
+    },
+    {
+      "brand": "Sumo",
+      "reason": "Both: based on Sony, Fandom adds Samsung. Two brands."
+    },
+    {
+      "brand": "Swallow",
+      "reason": "Fandom: parodies Abercrombie & Fitch and Hollister (two); GTW page missing."
+    },
+    {
+      "brand": "You Tool",
+      "reason": "Fandom: parody of Home Depot and Lowe's at once (two brands)."
+    },
+    {
+      "brand": "Superstar Café",
+      "reason": "Fandom: 'seemingly' Hard Rock Cafe plus All Star Café; GTW: Hard Rock or All Star. Hedged, two readings."
+    },
+    {
+      "brand": "Bishop's Chicken / Chacey's / Marbles",
+      "reason": "Fandom states Church's / Arby's / Krystal parody but GTW has no matching page or statement; one source each, and obscure."
+    },
+    {
+      "brand": "Los Santos Customs",
+      "reason": "Both say West Coast Customs, but not a consumer brand a casual player knows."
+    },
+    {
+      "brand": "Globe Oil / Xero / Xoomer",
+      "reason": "Fuel brands, hedged (Gulf/Texaco; Exxon/Chevron; 'most likely' Exxon)."
+    },
+    {
+      "brand": "Pißwasser / Sprunk Xtreme",
+      "reason": "Alcohol skipped by brief; Sprunk Xtreme is 'either Mountain Dew MDX or AMP' (hedged)."
+    },
+    {
+      "brand": "Cherry Popper, Binco, Sub Urban, ZIP, Didier Sachs, Ponsonbys",
+      "reason": "No explicit sourced parody statement found (Binco: 'may refer to JNCO', 'possibly Ross')."
+    },
+    {
+      "brand": "Substandard",
+      "reason": "Same answer as TUBE (Subway), and Grand Theft Wiki only calls it a \"take on\" Subway; withheld so one batch never asks Subway twice (coordinator, 2026-12-12)."
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "dataset": "collectibles",
+  "scope": "video-games/gta",
+  "generated": "2026-12-12",
+  "note": "Fixed story-mode collectible counts per game. Every row has two sources that state the same number: GTA Wiki (Fandom, read through the MediaWiki API) and Grand Theft Wiki (API), except Monkey Mosaics and Epsilon Tracts whose second source is GamesRadar (Grand Theft Wiki has no GTA V page for them). Every quote is checked as a substring of the page wikitext (markup stripped) or the read page. Counts are for the original release of each game; the wikis note no change in the Definitive Edition remasters but this was not independently tested. Peyote Plants and Monkey Mosaics exist only in the PS4/Xbox One/PC versions of GTA V, so their prompts pin that version. Read 2026-12-12.",
+  "slider": {
+    "min": 0,
+    "max": 250,
+    "step": 1,
+    "unit": "قطعة",
+    "justification": "One continuum for the family: 0 to 250, step 1. The largest fixed collectible set in the whole series is 200 (GTA IV Flying Rats; Grand Theft Wiki Collectibles lists nothing larger across the 3D and HD universe story modes: next are 100 packages/tags and 99 balloons), so 250 leaves headroom above the largest possible answer without a cramped upper end. Step 1 because the true counts include 26, 27, 35, 36 and 99, which a step of 5 cannot reach; every banked and unbanked answer satisfies (value - 0) % 1 == 0 and 0 <= value <= 250. Per-row unitAr (حمامة، قفزة، طرد...) may replace the generic unit."
+  },
+  "repetitionCap": "At most 25% of banked rows share one answer value (currently max 4 of 17 = 23.5% for 50, 3 of 17 = 17.6% for 100). Per batch: at most one 100 and one 50, and never two rows with the same answer value in one match; at most one row per collectible type per match (a rampage or stunt-jump row once). Pool is 17 banked rows, which is small: rotate rather than repeat within a session.",
+  "rows": [
+    {
+      "key": "iii-hidden-packages",
+      "entry": "GTA III",
+      "collectible": "Hidden Packages",
+      "collectibleAr": "الطرود المخفية",
+      "count": 100,
+      "unitAr": "طرد",
+      "prompt": "في GTA III، كم طرد مخفي (Hidden Packages) في مدينة ليبرتي؟",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Hidden Packages in GTA III",
+          "url": "https://gta.fandom.com/wiki/Hidden_Packages_in_GTA_III",
+          "quote": "There are 100 Hidden Packages located all around Liberty City"
+        },
+        {
+          "source": "Grand Theft Wiki: Hidden Packages in GTA III",
+          "url": "https://www.grandtheftwiki.com/Hidden_Packages_in_GTA_III",
+          "quote": "has altogether 100 hidden packages to offer"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "iii-rampages",
+      "entry": "GTA III",
+      "collectible": "Rampages",
+      "collectibleAr": "تحديات الهياج (رامبيج)",
+      "count": 20,
+      "unitAr": "تحدي",
+      "prompt": "في GTA III، كم تحدي هياج (Rampages) في مدينة ليبرتي؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Rampages in GTA III",
+          "url": "https://gta.fandom.com/wiki/Rampages_in_GTA_III",
+          "quote": "There are a total of 20 Rampages located all around Liberty City"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA III section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 20 Rampages in Liberty City."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "iii-stunt-jumps",
+      "entry": "GTA III",
+      "collectible": "Unique Stunt Jumps",
+      "collectibleAr": "القفزات الاستعراضية",
+      "count": 20,
+      "unitAr": "قفزة",
+      "prompt": "في GTA III، كم قفزة استعراضية (Unique Stunt Jumps) في مدينة ليبرتي؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Unique Stunt Jumps in GTA III",
+          "url": "https://gta.fandom.com/wiki/Unique_Stunt_Jumps_in_GTA_III",
+          "quote": "There are 20 jumps located around Liberty City."
+        },
+        {
+          "source": "Grand Theft Wiki: Unique Stunt Jumps",
+          "url": "https://www.grandtheftwiki.com/Unique_Stunt_Jumps",
+          "quote": "There are 20 stunt jumps spread throughout Liberty City"
+        }
+      ],
+      "verdict": "verified",
+      "bank": false
+    },
+    {
+      "key": "vc-hidden-packages",
+      "entry": "GTA Vice City",
+      "collectible": "Hidden Packages",
+      "collectibleAr": "الطرود المخفية",
+      "count": 100,
+      "unitAr": "طرد",
+      "prompt": "في GTA Vice City، كم طرد مخفي (Hidden Packages) في المدينة؟",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Hidden Packages in GTA Vice City",
+          "url": "https://gta.fandom.com/wiki/Hidden_Packages_in_GTA_Vice_City",
+          "quote": "There are 100 Hidden Packages located all around Vice City"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA Vice City section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 100 Hidden Packages show up as green \"tiki statues\" in Vice City."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "vc-rampages",
+      "entry": "GTA Vice City",
+      "collectible": "Rampages",
+      "collectibleAr": "تحديات الهياج (رامبيج)",
+      "count": 35,
+      "unitAr": "تحدي",
+      "prompt": "في GTA Vice City، كم تحدي هياج (Rampages) في المدينة؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Rampages in GTA Vice City",
+          "url": "https://gta.fandom.com/wiki/Rampages_in_GTA_Vice_City",
+          "quote": "There are a total of 35 Rampages located all around Vice City"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA Vice City section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 35 Rampages in Vice City."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "vc-stunt-jumps",
+      "entry": "GTA Vice City",
+      "collectible": "Unique Stunt Jumps",
+      "collectibleAr": "القفزات الاستعراضية",
+      "count": 36,
+      "unitAr": "قفزة",
+      "prompt": "في GTA Vice City، كم قفزة استعراضية (Unique Stunt Jumps) في المدينة؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Unique Stunt Jumps in GTA Vice City",
+          "url": "https://gta.fandom.com/wiki/Unique_Stunt_Jumps_in_GTA_Vice_City",
+          "quote": "There are 36 jumps located around Vice City."
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA Vice City section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 36 Unique Jumps over Vice City."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "sa-tags",
+      "entry": "GTA San Andreas",
+      "collectible": "Tags",
+      "collectibleAr": "علامات العصابات (الجرافيتي)",
+      "count": 100,
+      "unitAr": "علامة",
+      "prompt": "في GTA San Andreas، كم علامة عصابات (Tags) يرشّها سي جي في لوس سانتوس؟",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Tags",
+          "url": "https://gta.fandom.com/wiki/Tags",
+          "quote": "There are 100 Tags located all around Los Santos"
+        },
+        {
+          "source": "Grand Theft Wiki: Tags",
+          "url": "https://www.grandtheftwiki.com/Tags",
+          "quote": "Carl Johnson has to search for a total of 100 gang tags"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "sa-oysters",
+      "entry": "GTA San Andreas",
+      "collectible": "Oysters",
+      "collectibleAr": "المحار",
+      "count": 50,
+      "unitAr": "محارة",
+      "prompt": "في GTA San Andreas، كم محارة (Oysters) مخبّاة في الولاية؟",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Oysters",
+          "url": "https://gta.fandom.com/wiki/Oysters",
+          "quote": "There are 50 Oysters located all around San Andreas"
+        },
+        {
+          "source": "Grand Theft Wiki: Oysters",
+          "url": "https://www.grandtheftwiki.com/Oysters",
+          "quote": "A total of 50 oysters are dotted across the state of San Andreas"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "sa-horseshoes",
+      "entry": "GTA San Andreas",
+      "collectible": "Horseshoes",
+      "collectibleAr": "حدوات الحصان",
+      "count": 50,
+      "unitAr": "حدوة",
+      "prompt": "في GTA San Andreas، كم حدوة حصان (Horseshoes) في لاس فينتوراس؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Horseshoes",
+          "url": "https://gta.fandom.com/wiki/Horseshoes",
+          "quote": "There are 50 Horseshoes located all around Las Venturas"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA San Andreas section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 50 Horseshoes in Las Venturas."
+        }
+      ],
+      "verdict": "verified",
+      "bank": false
+    },
+    {
+      "key": "sa-snapshots",
+      "entry": "GTA San Andreas",
+      "collectible": "Snapshots",
+      "collectibleAr": "اللقطات (الصور)",
+      "count": 50,
+      "unitAr": "لقطة",
+      "prompt": "في GTA San Andreas، كم لقطة تصوير (Snapshots) في سان فييرو؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Snapshots",
+          "url": "https://gta.fandom.com/wiki/Snapshots",
+          "quote": "There are 50 Snapshots located all around San Fierro"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA San Andreas section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 50 Snapshots in San Fierro."
+        }
+      ],
+      "verdict": "verified",
+      "bank": false
+    },
+    {
+      "key": "sa-stunt-jumps",
+      "entry": "GTA San Andreas",
+      "collectible": "Unique Stunt Jumps",
+      "collectibleAr": "القفزات الاستعراضية",
+      "count": 70,
+      "unitAr": "قفزة",
+      "prompt": "في GTA San Andreas، كم قفزة استعراضية (Unique Stunt Jumps) في الولاية؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Unique Stunt Jumps in GTA San Andreas",
+          "url": "https://gta.fandom.com/wiki/Unique_Stunt_Jumps_in_GTA_San_Andreas",
+          "quote": "There are 70 jumps located all around the San Andreas state."
+        },
+        {
+          "source": "Grand Theft Wiki: Unique Stunt Jumps in San Andreas",
+          "url": "https://www.grandtheftwiki.com/Unique_Stunt_Jumps_in_San_Andreas",
+          "quote": "the seventy unique stunt jumps in Grand Theft Auto: San Andreas"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "lcs-hidden-packages",
+      "entry": "GTA Liberty City Stories",
+      "collectible": "Hidden Packages",
+      "collectibleAr": "الطرود المخفية",
+      "count": 100,
+      "unitAr": "طرد",
+      "prompt": "في GTA Liberty City Stories، كم طرد مخفي (Hidden Packages) في المدينة؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Hidden Packages in GTA Liberty City Stories",
+          "url": "https://gta.fandom.com/wiki/Hidden_Packages_in_GTA_Liberty_City_Stories",
+          "quote": "There are 100 Hidden Packages located all around Liberty City"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA Liberty City Stories section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 100 hidden packages show up as gold hands"
+        }
+      ],
+      "verdict": "verified",
+      "bank": false
+    },
+    {
+      "key": "lcs-rampages",
+      "entry": "GTA Liberty City Stories",
+      "collectible": "Rampages",
+      "collectibleAr": "تحديات الهياج (رامبيج)",
+      "count": 20,
+      "unitAr": "تحدي",
+      "prompt": "في GTA Liberty City Stories، كم تحدي هياج (Rampages) في المدينة؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Rampages in GTA Liberty City Stories",
+          "url": "https://gta.fandom.com/wiki/Rampages_in_GTA_Liberty_City_Stories",
+          "quote": "There are a total of 20 Rampages located all around Liberty City"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA Liberty City Stories section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 20 Rampages in Liberty City."
+        }
+      ],
+      "verdict": "verified",
+      "bank": false
+    },
+    {
+      "key": "lcs-stunt-jumps",
+      "entry": "GTA Liberty City Stories",
+      "collectible": "Unique Stunt Jumps",
+      "collectibleAr": "القفزات الاستعراضية",
+      "count": 26,
+      "unitAr": "قفزة",
+      "prompt": "في GTA Liberty City Stories، كم قفزة استعراضية (Unique Stunt Jumps) في المدينة؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Unique Stunt Jumps in GTA Liberty City Stories",
+          "url": "https://gta.fandom.com/wiki/Unique_Stunt_Jumps_in_GTA_Liberty_City_Stories",
+          "quote": "There are 26 stunt jumps located around Liberty City."
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA Liberty City Stories section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 26 Unique Stunt Jumps over Liberty City."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "vcs-red-balloons",
+      "entry": "GTA Vice City Stories",
+      "collectible": "Red Balloons",
+      "collectibleAr": "البالونات الحمراء",
+      "count": 99,
+      "unitAr": "بالون",
+      "prompt": "في GTA Vice City Stories، كم بالون أحمر (Red Balloons) يفجّره اللاعب في المدينة؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Red Balloons",
+          "url": "https://gta.fandom.com/wiki/Red_Balloons",
+          "quote": "There are 99 Red Balloons located all around Vice City"
+        },
+        {
+          "source": "Grand Theft Wiki: Red Balloons",
+          "url": "https://www.grandtheftwiki.com/Red_Balloons",
+          "quote": "There are 99 red balloons across Vice City"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "iv-flying-rats",
+      "entry": "GTA IV",
+      "collectible": "Flying Rats",
+      "collectibleAr": "الحمام الطائر",
+      "count": 200,
+      "unitAr": "حمامة",
+      "prompt": "في GTA IV، كم حمامة طايرة (Flying Rats) في المدينة؟",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Flying Rats",
+          "url": "https://gta.fandom.com/wiki/Flying_Rats",
+          "quote": "There are 200 pigeons located all around Liberty City and Alderney"
+        },
+        {
+          "source": "Grand Theft Wiki: Flying Rats",
+          "url": "https://www.grandtheftwiki.com/Flying_Rats",
+          "quote": "Flying Rats are 200 collectible pigeons"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "iv-stunt-jumps",
+      "entry": "GTA IV",
+      "collectible": "Unique Stunt Jumps",
+      "collectibleAr": "القفزات الاستعراضية",
+      "count": 50,
+      "unitAr": "قفزة",
+      "prompt": "في GTA IV، كم قفزة استعراضية (Stunt Jumps) في مدينة ليبرتي؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Unique Stunt Jumps in GTA IV",
+          "url": "https://gta.fandom.com/wiki/Unique_Stunt_Jumps_in_GTA_IV",
+          "quote": "The player must complete all 50 jumps"
+        },
+        {
+          "source": "Grand Theft Wiki: Unique Stunt Jumps in GTA IV",
+          "url": "https://www.grandtheftwiki.com/Unique_Stunt_Jumps_in_GTA_IV",
+          "quote": "There are 50 stunt jumps that the player must complete"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "v-spaceship-parts",
+      "entry": "GTA V",
+      "collectible": "Spaceship Parts",
+      "collectibleAr": "قطع السفينة الفضائية",
+      "count": 50,
+      "unitAr": "قطعة",
+      "prompt": "في GTA V، كم قطعة من السفينة الفضائية (Spaceship Parts) مبعثرة في الولاية؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Spaceship Parts",
+          "url": "https://gta.fandom.com/wiki/Spaceship_Parts",
+          "quote": "There are 50 devices scattered around San Andreas"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA V section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 50 Spaceship Parts in Los Santos and Blaine County."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "v-letter-scraps",
+      "entry": "GTA V",
+      "collectible": "Letter Scraps",
+      "collectibleAr": "قصاصات الرسالة",
+      "count": 50,
+      "unitAr": "قصاصة",
+      "prompt": "في GTA V، كم قصاصة رسالة (Letter Scraps) مخبّاة في الولاية؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Letter Scraps",
+          "url": "https://gta.fandom.com/wiki/Letter_Scraps",
+          "quote": "The locations of all 50 Letter Scraps"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA V section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 50 Letter Scraps in Los Santos and Blaine County."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "v-nuclear-waste",
+      "entry": "GTA V",
+      "collectible": "Nuclear Waste",
+      "collectibleAr": "براميل النفايات النووية",
+      "count": 30,
+      "unitAr": "برميل",
+      "prompt": "في GTA V، كم برميل نفايات نووية (Nuclear Waste) في قاع البحر؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Nuclear Waste",
+          "url": "https://gta.fandom.com/wiki/Nuclear_Waste",
+          "quote": "The are a total of 30 Nuclear Waste barrels around San Andreas."
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA V section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 30 pieces of Nuclear Waste in Los Santos and Blaine County."
+        }
+      ],
+      "verdict": "verified",
+      "bank": true
+    },
+    {
+      "key": "v-submarine-parts",
+      "entry": "GTA V",
+      "collectible": "Submarine Parts",
+      "collectibleAr": "قطع الغواصة",
+      "count": 30,
+      "unitAr": "قطعة",
+      "prompt": "في GTA V، كم قطعة من الغواصة (Submarine Parts) مبعثرة تحت الماء؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Submarine Pieces",
+          "url": "https://gta.fandom.com/wiki/Submarine_Pieces",
+          "quote": "There are 30 pieces of the submarine"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA V section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 30 Submarine Parts in Los Santos and Blaine County."
+        }
+      ],
+      "verdict": "verified",
+      "bank": false,
+      "note": "Grand Theft Wiki Collectibles table says \"all 50 parts\" in the Submarine Parts row but its own GTA V list says 30; Fandom infobox/description say 30 (the real figure). Counted as agreeing on 30 but the GTW page contradicts itself: the Scope owner may prefer to drop the row. Not banked (coordinator, 2026-12-12): Grand Theft Wiki's own Collectibles table says 50 while its list says 30, so the two sources do not cleanly agree."
+    },
+    {
+      "key": "v-stunt-jumps",
+      "entry": "GTA V",
+      "collectible": "Stunt Jumps",
+      "collectibleAr": "القفزات الاستعراضية",
+      "count": 50,
+      "unitAr": "قفزة",
+      "prompt": "في GTA V، كم قفزة استعراضية (Stunt Jumps) في سان أندرياس؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Unique Stunt Jumps in GTA V",
+          "url": "https://gta.fandom.com/wiki/Unique_Stunt_Jumps_in_GTA_V",
+          "quote": "there are 50 set jumps"
+        },
+        {
+          "source": "Grand Theft Wiki: Collectibles (GTA V section)",
+          "url": "https://www.grandtheftwiki.com/Collectibles",
+          "quote": "There are 50 Stunt Jumps over Los Santos and Blaine County."
+        }
+      ],
+      "verdict": "verified",
+      "bank": false
+    },
+    {
+      "key": "v-peyote-plants",
+      "entry": "GTA V (الجيل الجديد: PS4 / Xbox One / PC)",
+      "collectible": "Peyote Plants",
+      "collectibleAr": "نبتة البيوت (الصبار)",
+      "count": 27,
+      "unitAr": "نبتة",
+      "prompt": "في GTA V (نسخة الجيل الجديد)، كم نبتة بيوت (Peyote Plants) في الولاية؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Peyote Plants in GTA V",
+          "url": "https://gta.fandom.com/wiki/Peyote_Plants_in_GTA_V",
+          "quote": "There are 27 standard collectible Peyote plant locations."
+        },
+        {
+          "source": "Grand Theft Wiki: Peyote Plants",
+          "url": "https://www.grandtheftwiki.com/Peyote_Plants",
+          "quote": "There are twenty-seven located across San Andreas"
+        }
+      ],
+      "verdict": "verified",
+      "bank": false,
+      "note": "Only in the PS4/Xbox One/PC versions. Hallucinogen theme: tone check before banking, so bank=false."
+    },
+    {
+      "key": "v-monkey-mosaics",
+      "entry": "GTA V (الجيل الجديد: PS4 / Xbox One / PC)",
+      "collectible": "Monkey Mosaics",
+      "collectibleAr": "لوحات القرد الفسيفسائية",
+      "count": 50,
+      "unitAr": "لوحة",
+      "prompt": "في GTA V (نسخة الجيل الجديد)، كم لوحة قرد فسيفساء (Monkey Mosaics) في الولاية؟",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Monkey Mosaics",
+          "url": "https://gta.fandom.com/wiki/Monkey_Mosaics",
+          "quote": "There is a total of 50 monkey mosaics to be photographed."
+        },
+        {
+          "source": "GamesRadar: GTA 5 Monkey Mosaics locations (2023-07-27)",
+          "url": "https://gamesradar.com/gta-5-monkey-mosaics-location-guide",
+          "quote": "Find all 50 Monkey Mosaics in Grand Theft Auto 5"
+        }
+      ],
+      "verdict": "verified",
+      "bank": false,
+      "note": "Second source is GamesRadar (Grand Theft Wiki has no page). Not banked: 50 is already at cap."
+    },
+    {
+      "key": "v-epsilon-tracts",
+      "entry": "GTA V",
+      "collectible": "Epsilon Tracts",
+      "collectibleAr": "نشرات إبسيلون",
+      "count": 10,
+      "unitAr": "نشرة",
+      "prompt": "في GTA V، كم نشرة من نشرات إبسيلون (Epsilon Tracts) يجمعها مايكل؟",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom): Epsilon Program (HD Universe)",
+          "url": "https://gta.fandom.com/wiki/Epsilon_Program_(HD_Universe)",
+          "quote": "The 10 Epsilon Tracts must be collected in a specific order"
+        },
+        {
+          "source": "GamesRadar: GTA 5 Kifflom guide",
+          "url": "https://www.gamesradar.com/au/gta-5-kifflom-guide",
+          "quote": "there are 10 total to find"
+        }
+      ],
+      "verdict": "verified",
+      "bank": true,
+      "note": "Second source is GamesRadar (Grand Theft Wiki has no GTA V page for it)."
+    }
+  ],
+  "withheld": [
+    {
+      "collectible": "Unique Stunt Jumps",
+      "entry": "GTA Vice City Stories",
+      "reason": "Differs by platform: 30 on PSP, 36 on PS2 (both wikis). Could be asked only with the platform pinned; not asked without a pin."
+    },
+    {
+      "collectible": "Rampages",
+      "entry": "GTA Vice City Stories",
+      "reason": "Differs by platform: 30 on PSP, 35 on PS2 (both wikis)."
+    },
+    {
+      "collectible": "Hidden Packages",
+      "entry": "GTA San Andreas",
+      "reason": "Not a collectible in the final game: Fandom says the ten packages of the unused \"collect.sc\" script were found in the Definitive Edition files only. No fixed in-game count."
+    },
+    {
+      "collectible": "Rampages",
+      "entry": "GTA San Andreas",
+      "reason": "Only 5 two-player Rampages exist, only on PS2/Xbox, not on PC/mobile, so version-dependent; not required for 100%."
+    },
+    {
+      "collectible": "Hidden Packages",
+      "entry": "GTA Vice City Stories",
+      "reason": "VCS has no Hidden Packages (its collectible is Red Balloons)."
+    },
+    {
+      "collectible": "Rampages",
+      "entry": "GTA IV / GTA V",
+      "reason": "GTA IV has none. GTA V rampages are five missions, not a fixed collectible, and Grand Theft Wiki has no matching page, so no second source."
+    },
+    {
+      "collectible": "Seagulls",
+      "entry": "GTA IV: The Lost and Damned / The Ballad of Gay Tony",
+      "reason": "50 in each episode (Grand Theft Wiki Collectibles). Episodes not in the requested entry list and only one wiki read; not recorded as a row."
+    },
+    {
+      "collectible": "Hidden Packages (GTA Advance), Security Cameras (Chinatown Wars)",
+      "entry": "GTA Advance / Chinatown Wars",
+      "reason": "Handheld spin-offs outside the requested entries; single wiki read."
+    }
+  ]
+}
