@@ -5,6 +5,11 @@ import {
   resolveCanonicalFamilies,
 } from './canonical-families';
 import { interpretSongPart } from '../application/media-audio-check.service';
+import {
+  audioIntentOf,
+  gameSoundYoutubeQuery,
+  withCatalogAudioSource,
+} from './candidate-media-intent';
 import { GenerationPlannerService } from '../application/generation-planner.service';
 
 const block = (extra: string) =>
@@ -31,6 +36,9 @@ describe('catalog audioSource', () => {
 
   it('refuses a misspelt source instead of silently ignoring it', () => {
     expect(() => parseAudioSource(block('"audioSource":"youtube",'), 'k')).toThrow(
+      /INVALID_AUDIO_SOURCE/,
+    );
+    expect(() => parseAudioSource(block('"audioSource":"game-youtub",'), 'k')).toThrow(
       /INVALID_AUDIO_SOURCE/,
     );
   });
@@ -60,6 +68,81 @@ describe('catalog audioSource', () => {
       expect(catalog.audioSource).toBe('song-preview');
       expect(catalog.families.map((f) => f.familyKey)).toContain('voice-mimic');
     }
+  });
+});
+
+describe('game-youtube audio source', () => {
+  const read = (scope: string) => {
+    const path = join(
+      __dirname,
+      '../../../../../ai/.opencode/skills/worlds/video-games/scopes',
+      scope,
+      'KNOWLEDGE.md',
+    );
+    return resolveCanonicalFamilies(
+      [{ slot: 'knowledge', source: path, text: readFileSync(path, 'utf8') }],
+      { worldKey: 'video-games', scopeKey: scope },
+    );
+  };
+
+  it('is declared by God of War, Call of Duty and GTA, with recognize-sound open for المرحلة only', () => {
+    for (const scope of ['god-of-war', 'call-of-duty', 'gta']) {
+      const catalog = read(scope);
+      expect(catalog.audioSource).toBe('game-youtube');
+      const sound = catalog.families.find(
+        (family) => family.familyKey === 'recognize-sound',
+      )!;
+      expect(sound.status).toBe('active');
+      expect(sound.pausedFor).toEqual(['read-your-opponent']);
+    }
+    expect(
+      read('call-of-duty')
+        .families.find((family) => family.familyKey === 'recognize-sound')!
+        .variants?.map((variant) => variant.key),
+    ).toEqual(['announcer']);
+  });
+
+  it('marks a game clip for YouTube with the game title, and keeps the wiki', () => {
+    const intent = { slotKey: 'item-audio', subject: 'x', cue: 'c', sourceContext: 's' };
+    expect(
+      withCatalogAudioSource(intent, {
+        pictureSubject: { title: 'God of War', fandomWiki: 'godofwar' },
+        audioSource: 'game-youtube',
+      }),
+    ).toEqual({
+      ...intent,
+      fandomWiki: 'godofwar',
+      youtubeSearch: true,
+      gameTitle: 'God of War',
+    });
+    expect(
+      withCatalogAudioSource(intent, { audioSource: 'song-preview' }),
+    ).toEqual({ ...intent, songPreview: true });
+    expect(withCatalogAudioSource(intent, undefined)).toEqual(intent);
+    // The stored flags survive the read back.
+    expect(
+      audioIntentOf(
+        {
+          audioIntent: withCatalogAudioSource(intent, {
+            pictureSubject: { title: 'Call of Duty' },
+            audioSource: 'game-youtube',
+          }),
+        },
+        'item-audio',
+      ),
+    ).toMatchObject({ youtubeSearch: true, gameTitle: 'Call of Duty' });
+  });
+
+  it('searches from the cue, then the game, then the context, without repeats', () => {
+    expect(
+      gameSoundYoutubeQuery({
+        cue: 'Sigrun boss theme',
+        gameTitle: 'God of War',
+        sourceContext: 'God of War (2018), the Valkyrie Queen fight in Niflheim',
+      }),
+    ).toBe(
+      'Sigrun boss theme God of War 2018 the Valkyrie Queen fight in Niflheim',
+    );
   });
 });
 
@@ -131,5 +214,16 @@ describe('song-preview generator instruction', () => {
     const plain = planner.formatPlanForPrompt(plan as never);
     expect(song).toContain('REAL SONG');
     expect(plain).not.toContain('REAL SONG');
+  });
+
+  it('tells the generator to write a YouTube-searchable cue for a game Scope', () => {
+    const game = planner.formatPlanForPrompt(plan as never, {
+      audioSource: 'game-youtube',
+    });
+    expect(game).toContain('ORIGINAL GAME AUDIO');
+    expect(game).not.toContain('REAL SONG');
+    expect(planner.formatPlanForPrompt(plan as never)).not.toContain(
+      'ORIGINAL GAME AUDIO',
+    );
   });
 });

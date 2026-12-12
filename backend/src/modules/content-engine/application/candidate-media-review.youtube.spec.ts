@@ -518,3 +518,67 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
     expect((await errorsOf(failure)).sort()).toEqual(['detail', 'reason']);
   });
 });
+
+describe('CandidateMediaReviewService — YouTube game sounds', () => {
+  const gameSound = (slot: Record<string, unknown>) => {
+    const current = candidate(slot);
+    current.authoring.audioIntent = {
+      slotKey: 'song-audio',
+      subject: 'Pave Low',
+      cue: 'Pave Low inbound announcer Modern Warfare 2',
+      sourceContext: 'Modern Warfare 2 multiplayer',
+      youtubeSearch: true,
+      gameTitle: 'Call of Duty',
+    } as never;
+    return current;
+  };
+  const pending = (startSeconds?: number) => ({
+    pendingFetch: {
+      provider: 'youtube',
+      downloadUrl: WATCH,
+      title: 't',
+      ...(startSeconds === undefined ? {} : { startSeconds }),
+      chosenBy: 'admin-1',
+      chosenAt: '2026-12-12T10:00:00.000Z',
+    },
+  });
+  const attach = (service: CandidateMediaReviewService) =>
+    service.attachUpload(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+      mp3,
+      actor,
+    );
+
+  it('cuts a short clip at the reviewer\'s second and approves it', async () => {
+    const { service, candidates, trimmer, audioCheck } = build(
+      gameSound(pending(73)),
+    );
+    await attach(service);
+    expect(audioCheck.locateVocalStart).not.toHaveBeenCalled();
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 73,
+      durationSeconds: 8,
+    });
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].review).toMatchObject({
+      status: 'approved',
+    });
+  });
+
+  it('starts at the beginning without a second, and waits for a listen', async () => {
+    const { service, candidates, trimmer, audioCheck } = build(
+      gameSound(pending()),
+    );
+    await attach(service);
+    // No singer to find in a game sound.
+    expect(audioCheck.locateVocalStart).not.toHaveBeenCalled();
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 0,
+      durationSeconds: 8,
+    });
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].review?.status).not.toBe('approved');
+  });
+});

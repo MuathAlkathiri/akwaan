@@ -62,6 +62,7 @@ import {
   BombImageKind,
   CandidateMediaIntent,
   CandidateAudioIntent,
+  withCatalogAudioSource,
 } from '../domain/candidate-media-intent';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { ResolvedAuthoringContext } from './authoring-context.service';
@@ -3440,28 +3441,15 @@ export class CandidateGeneratorService {
               : {}),
         };
       }
-      // The same Scope says which wiki hosts its sounds (D-130): enrichment
-      // looks there for the clip and offers it to the reviewer.
+      // The Scope says where its sounds come from: its Fandom wiki (D-130),
+      // a song's store preview (Music), or YouTube for a game (2026-12-12).
       const audio = (mergedAuthoring as { audioIntent?: unknown }).audioIntent;
-      if (pictureSubject?.fandomWiki && audio && typeof audio === 'object') {
-        (mergedAuthoring as { audioIntent?: unknown }).audioIntent = {
-          ...(audio as Record<string, unknown>),
-          fandomWiki: pictureSubject.fandomWiki,
-        };
-      }
-      // A Music Scope says its clips are parts of real songs: enrichment
-      // fetches the song's store preview and cuts the part itself.
-      const audioAfterWiki = (mergedAuthoring as { audioIntent?: unknown })
-        .audioIntent;
-      if (
-        input.context.canonicalFamilies?.audioSource === 'song-preview' &&
-        audioAfterWiki &&
-        typeof audioAfterWiki === 'object'
-      ) {
-        (mergedAuthoring as { audioIntent?: unknown }).audioIntent = {
-          ...(audioAfterWiki as Record<string, unknown>),
-          songPreview: true,
-        };
+      if (audio && typeof audio === 'object') {
+        (mergedAuthoring as { audioIntent?: unknown }).audioIntent =
+          withCatalogAudioSource(
+            audio as Record<string, unknown>,
+            input.context.canonicalFamilies,
+          );
       }
       const candidateAuthoring =
         Object.keys(mergedAuthoring).length > 0 ? mergedAuthoring : null;
