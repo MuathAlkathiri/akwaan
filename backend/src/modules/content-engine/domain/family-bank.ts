@@ -323,6 +323,18 @@ export function planFamilyBank(input: {
       (candidate) => candidate.familyKey === slot?.familyKey,
     );
     if (!family?.bank?.length) return;
+    // A bank written for some templates only leaves the others as they were:
+    // a slot in a template no entry names is generated without the bank
+    // (a second home's bank must not refuse the first home's live slots,
+    // D-114: GTA mission-memory, COD killstreak-recognition). A template the
+    // bank names and has run out of is still reported below.
+    if (
+      slot?.variantKey &&
+      !family.bank.some(
+        (entry) => !entry.variant || entry.variant === slot.variantKey,
+      )
+    )
+      return;
     const fits = family.bank.filter(
       (entry) =>
         !taken.has(entry.key) &&

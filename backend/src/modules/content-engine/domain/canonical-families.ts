@@ -561,6 +561,31 @@ export function parseFamilyBlock(
         }
         capacity = item.capacity;
       }
+      let mechanicCapacity: Record<string, number> | undefined;
+      if (item.mechanicCapacity !== undefined) {
+        const record = asRecord(item.mechanicCapacity);
+        const entries = record ? Object.entries(record) : [];
+        if (
+          capacity !== undefined ||
+          !entries.length ||
+          entries.some(
+            ([mKey, value]) =>
+              !mechanicFit?.[mKey] ||
+              typeof value !== 'number' ||
+              !Number.isInteger(value) ||
+              value < 1,
+          )
+        ) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_CAPACITY',
+            source,
+            `mechanicCapacity on family "${familyKey}" must map mechanics of its mechanicFit to positive whole numbers, and not stand beside capacity`,
+          );
+        }
+        mechanicCapacity = Object.fromEntries(
+          entries.sort(([a], [b]) => a.localeCompare(b)),
+        ) as Record<string, number>;
+      }
 
       const variantKeys = (variants ?? []).map((variant) => variant.key);
       // A picture family's answers and accepted names (catalog-answers.ts):
@@ -645,6 +670,7 @@ export function parseFamilyBlock(
         ...(pausedFor?.length ? { pausedFor } : {}),
         ...(variants?.length ? { variants } : {}),
         ...(capacity !== undefined ? { capacity } : {}),
+        ...(mechanicCapacity ? { mechanicCapacity } : {}),
         ...(answers ? { answers } : {}),
         ...(bank ? { bank } : {}),
         ...(item.photographOnly === true ? { photographOnly: true } : {}),
@@ -693,6 +719,7 @@ export function computeFamilyCatalogDigest(
     // same way: only when set.
     ...(f.variants?.length ? { variants: f.variants } : {}),
     ...(f.capacity !== undefined ? { capacity: f.capacity } : {}),
+    ...(f.mechanicCapacity ? { mechanicCapacity: f.mechanicCapacity } : {}),
     // What the engine writes over the model's, and what a picture must be:
     // added only when set, so every other catalog keeps its digest.
     ...(f.answers?.length ? { answers: f.answers } : {}),

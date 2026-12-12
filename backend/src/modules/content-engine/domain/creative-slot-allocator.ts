@@ -468,11 +468,11 @@ export function allocateCreativeSlots(
 
     // Full: the library already holds as many approved items of this family
     // as its templates can carry without repeating themselves.
-    const approved =
-      input.coverage?.families?.[fam.familyKey]?.humanApprovedCount ??
-      input.coverage?.families?.[fam.familyKey]?.capacityIndicator
-        ?.humanApprovedCount ??
-      0;
+    const approved = approvedTowardCapacity(
+      fam,
+      input.coverage?.families?.[fam.familyKey],
+      input.mechanicKey,
+    );
     if (approved >= familyCapacity(fam, config, input.mechanicKey)) {
       fullFamilyKeys.push(fam.familyKey);
       continue;
@@ -617,9 +617,13 @@ export function allocateCreativeSlots(
     // 10 inside the batch). The per-template default is only an estimate of
     // saturation — one numeric template can carry twenty different answers —
     // so it stays a soft limit, as before.
+    const declared = fam.capacity ?? fam.mechanicCapacity?.[input.mechanicKey];
     const room =
-      fam.capacity !== undefined
-        ? Math.max(0, fam.capacity - humanApprovedCount)
+      declared !== undefined
+        ? Math.max(
+            0,
+            declared - approvedTowardCapacity(fam, cov, input.mechanicKey),
+          )
         : Number.POSITIVE_INFINITY;
     if (!input.scopeConstraints?.exactFamilyDistribution) {
       maxAllowedSlots = Math.min(maxAllowedSlots, room);
@@ -927,6 +931,30 @@ export function allocateCreativeSlots(
 }
 
 /**
+ * The approved items a family's capacity is measured against: all of them,
+ * or, for a family capped per challenge, those of this challenge.
+ */
+function approvedTowardCapacity(
+  family: Pick<CanonicalFamily, 'mechanicCapacity'>,
+  coverage:
+    | {
+        humanApprovedCount?: number;
+        capacityIndicator?: { humanApprovedCount?: number };
+        byMechanic?: Record<string, { humanApprovedCount?: number }>;
+      }
+    | undefined,
+  mechanicKey: string,
+): number {
+  if (family.mechanicCapacity)
+    return coverage?.byMechanic?.[mechanicKey]?.humanApprovedCount ?? 0;
+  return (
+    coverage?.humanApprovedCount ??
+    coverage?.capacityIndicator?.humanApprovedCount ??
+    0
+  );
+}
+
+/**
  * Approved items a family may hold before the planner stops drawing it.
  *
  * Only a family that says how much it can carry is capped — by its own
@@ -935,6 +963,7 @@ export function allocateCreativeSlots(
  */
 export function familyCapacity(
   family: Pick<CanonicalFamily, 'capacity' | 'variants'> &
+    Partial<Pick<CanonicalFamily, 'mechanicCapacity'>> &
     Partial<
       Pick<CanonicalFamily, 'evidenceType' | 'modality' | 'closestSliderMode'>
     >,
@@ -942,6 +971,12 @@ export function familyCapacity(
   mechanicKey?: string,
 ): number {
   if (family.capacity !== undefined) return family.capacity;
+  // Per challenge: a challenge the family does not name is uncapped.
+  if (family.mechanicCapacity)
+    return (
+      (mechanicKey ? family.mechanicCapacity[mechanicKey] : undefined) ??
+      Number.POSITIVE_INFINITY
+    );
   const variants = mechanicKey
     ? (family.variants?.filter(
         (variant) =>

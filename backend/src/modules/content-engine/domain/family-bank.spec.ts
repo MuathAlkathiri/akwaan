@@ -311,6 +311,35 @@ describe('planFamilyBank', () => {
     expect(unplanned).toEqual([1]);
   });
 
+  it('leaves a template the bank names no entry for to the model, unreported', () => {
+    // A second home's bank (D-114) covers its own template only; the first
+    // home's live slots generate exactly as before.
+    const { plans, unplanned } = planFamilyBank({
+      families,
+      slots: [
+        { familyKey: 'stats', variantKey: 'top-speed' },
+        { familyKey: 'stats', variantKey: 'weight' },
+        { familyKey: 'stats', variantKey: 'top-speed' },
+      ],
+      seed: 'job',
+    });
+    expect(unplanned).toEqual([]);
+    expect([...plans.keys()]).toEqual([1]);
+    expect(plans.get(1)!.entry.key).toBe('w1');
+  });
+
+  it('still draws an unscoped entry for any template', () => {
+    const { plans, unplanned } = planFamilyBank({
+      families: [
+        { familyKey: 'any', bank: [{ key: 'x', brief: 'x' }] },
+      ],
+      slots: [{ familyKey: 'any', variantKey: 'whatever' }],
+      seed: 'job',
+    });
+    expect(unplanned).toEqual([]);
+    expect(plans.get(0)!.entry.key).toBe('x');
+  });
+
   it('prefers an entry the library does not hold yet', () => {
     for (const seed of ['a', 'b', 'c', 'd']) {
       const { plans } = planFamilyBank({

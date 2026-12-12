@@ -98,6 +98,13 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       [{ status: true }, 'INVALID_FAMILY_STATUS'],
       [{ pausedFor: 'bomb' }, 'INVALID_PAUSED_FOR'],
       [{ pausedFor: ['bomb', ''] }, 'INVALID_PAUSED_FOR'],
+      [{ mechanicCapacity: {} }, 'INVALID_FAMILY_CAPACITY'],
+      [{ mechanicCapacity: { marhala: 5 } }, 'INVALID_FAMILY_CAPACITY'],
+      [{ mechanicCapacity: { bomb: 0 } }, 'INVALID_FAMILY_CAPACITY'],
+      [
+        { mechanicCapacity: { bomb: 5 }, capacity: 9 },
+        'INVALID_FAMILY_CAPACITY',
+      ],
     ])('fails closed on %j', (extra, code) => {
       try {
         parseFamilyBlock(
@@ -113,6 +120,28 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       } catch (err: unknown) {
         expect((err as FamilyResolutionError).code).toBe(code);
       }
+    });
+
+    it('reads a capacity per challenge', () => {
+      const [family] = parseFamilyBlock(
+        block({
+          version: 1,
+          scope: 'puzzles.wordplay-letters',
+          families: [
+            {
+              ...VALID_FAMILY,
+              mechanicCapacity: { 'read-your-opponent': 12, bomb: 3 },
+            },
+          ],
+        }),
+        'skills/wordplay/KNOWLEDGE.md',
+        context,
+      );
+      expect(family.mechanicCapacity).toEqual({
+        bomb: 3,
+        'read-your-opponent': 12,
+      });
+      expect(family).not.toHaveProperty('capacity');
     });
 
     it('changes the catalog digest when a family is paused, and only then', () => {

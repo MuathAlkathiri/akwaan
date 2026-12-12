@@ -1058,6 +1058,82 @@ describe('never asking a family for more answers than it has left', () => {
       ).slots,
     ).toHaveLength(20);
   });
+
+  it('caps a challenge by its own number and its own approvals (mechanicCapacity)', () => {
+    // A D-114 second home: the text angle is held to its bank, counted on
+    // the approvals of its own challenge, while the live challenge it shares
+    // the family with stays uncapped.
+    const twoHomes = family('mission-memory', {
+      mechanicFit: {
+        marhala: 'EXCELLENT' as const,
+        'read-your-opponent': 'EXCELLENT' as const,
+      },
+      variants: [
+        {
+          key: 'mission-shot',
+          name: 'shot',
+          brief: 'shot',
+          pausedFor: ['read-your-opponent'],
+        },
+        {
+          key: 'mission-giver',
+          name: 'giver',
+          brief: 'giver',
+          pausedFor: ['marhala'],
+        },
+      ],
+      mechanicCapacity: { 'read-your-opponent': 10 },
+    });
+    const coverage = (byMechanic: Record<string, number>, total: number) =>
+      ({
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        totals: { humanApproved: total, operationalApproved: total },
+        families: {
+          'mission-memory': {
+            humanApprovedCount: total,
+            byMechanic: Object.fromEntries(
+              Object.entries(byMechanic).map(([key, humanApprovedCount]) => [
+                key,
+                { humanApprovedCount },
+              ]),
+            ),
+          },
+        },
+      }) as unknown as ScopeHistoricalCoverageReport;
+    const draw = (
+      mechanicKey: string,
+      count: number,
+      cov: ScopeHistoricalCoverageReport,
+    ) =>
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        mechanicKey,
+        count,
+        difficultyQuotas: { medium: count },
+        catalog: catalog([twoHomes]),
+        coverage: cov,
+        seed: 'two-homes',
+      });
+    const config = { familyCapacityPerVariant: 6 };
+    expect(familyCapacity(twoHomes, config, 'read-your-opponent')).toBe(10);
+    expect(familyCapacity(twoHomes, config, 'marhala')).toBe(
+      Number.POSITIVE_INFINITY,
+    );
+    // 40 marhala approvals do not count against the text angle…
+    const library = coverage({ marhala: 40, 'read-your-opponent': 4 }, 44);
+    expect(() => draw('read-your-opponent', 8, library)).toThrow(
+      /Only 6 more question/,
+    );
+    expect(draw('read-your-opponent', 6, library).slots).toHaveLength(6);
+    // …and the live challenge is drawn past the per-template default.
+    const marhala = draw('marhala', 20, library).slots;
+    expect(marhala).toHaveLength(20);
+    expect(new Set(marhala.map((slot) => slot.variantKey))).toEqual(
+      new Set(['mission-shot']),
+    );
+  });
 });
 
 /**

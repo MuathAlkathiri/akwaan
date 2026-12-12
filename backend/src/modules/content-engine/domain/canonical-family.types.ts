@@ -123,6 +123,15 @@ export interface CanonicalFamily {
    * small flat number for a family with none.
    */
   capacity?: number;
+  /**
+   * Approved items per challenge, for a family whose challenges draw from
+   * different stores (D-114 second home: a live picture angle, and a text
+   * angle over a bank). Each named challenge is capped by its own number
+   * against the approved items of that challenge; a challenge it does not
+   * name is uncapped, as a family without templates always was. Not with
+   * `capacity`.
+   */
+  mechanicCapacity?: Record<string, number>;
   /** Canonical repo-relative path of the profile where this family was declared. */
   source: string;
 }
