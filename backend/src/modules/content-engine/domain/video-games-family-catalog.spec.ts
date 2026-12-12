@@ -97,7 +97,6 @@ const RETRIEVE_OPENED = new Set([
  * the catalog paused, waiting for the owner, and nothing draws them.
  */
 const PROPOSED_PAUSED = new Set([
-  'overwatch/wrong-role',
   'valorant/wrong-role',
   'valorant/ability-owner',
   'resident-evil/inventory-items',
@@ -1079,6 +1078,155 @@ describe('approved Video Games family catalogs', () => {
       expect(family.pausedReason ?? '').not.toMatch(/حقوق|مرخّص|licen/i);
     }
   });
+  it('opens Overwatch read-your-opponent as two text families over sourced banks', () => {
+    // Owner, 2026-12-12: build the banks and open both families. Every option
+    // comes from content-sources/video-games/overwatch (Blizzard's hero pages
+    // and the Overwatch Wiki, Season 6), never from the model's memory.
+    const source = `${BASE}/overwatch/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'overwatch' },
+    );
+    const read = <T>(file: string) =>
+      JSON.parse(
+        readFileSync(
+          resolve(ROOT, `content-sources/video-games/overwatch/${file}`),
+          'utf8',
+        ),
+      ) as { rows: T[] };
+    const roles = new Map(
+      read<{ hero: string; role: string; verdict: string; bankable: boolean }>(
+        'hero-roles.json',
+      ).rows.map((row) => [row.hero, row]),
+    );
+    const abilities = read<{
+      hero: string;
+      ability: string;
+      verdict: string;
+      sharedWith?: string[];
+    }>('hero-abilities.json').rows;
+    const ownersOf = (ability: string) =>
+      abilities.filter((row) => row.ability === ability);
+
+    const wrongRole = families.find((f) => f.familyKey === 'wrong-role')!;
+    const oddAbility = families.find((f) => f.familyKey === 'odd-ability')!;
+    for (const family of [wrongRole, oddAbility]) {
+      expect(family.status).toBe('active');
+      expect(family.pausedReason).toBeUndefined();
+      expect(family.modality).toBe('text');
+      expect(family.evidenceType).toBe('none');
+      expect(family.imageAcquisition).toBeUndefined();
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.capacity).toBe(family.bank?.length);
+      for (const entry of family.bank ?? []) {
+        expect(entry.options).toHaveLength(4);
+        expect(entry.reasons).toHaveLength(3);
+        expect(entry.readings?.length).toBeGreaterThan(0);
+        // No question names its answer.
+        expect(entry.prompt).not.toContain(entry.options![0]);
+      }
+    }
+    expect(wrongRole.bank).toHaveLength(20);
+    expect(oddAbility.bank).toHaveLength(30);
+
+    // wrong-role: three heroes share a verified role, the answer does not,
+    // and no hero whose role changed (or is unsettled) is ever an option.
+    for (const entry of wrongRole.bank ?? []) {
+      const [answer, ...others] = entry.options!.map((hero) =>
+        roles.get(hero)!,
+      );
+      for (const row of [answer, ...others]) {
+        expect(row.verdict).toBe('verified');
+        expect(row.bankable).toBe(true);
+      }
+      expect(new Set(others.map((row) => row.role)).size).toBe(1);
+      expect(answer.role).not.toBe(others[0].role);
+      expect(entry.prompt).toBe(
+        entry.variant === 'odd-one-out'
+          ? `مين فيهم مو ${others[0].role}؟`
+          : `مين فيهم ${answer.role}؟`,
+      );
+    }
+    for (const hero of ['Doomfist', 'Symmetra', 'Sombra', 'Hudson'])
+      expect(roles.get(hero)?.bankable).toBe(false);
+
+    // odd-ability: three verified abilities of the named hero, one verified
+    // ability of exactly one other hero; no name two heroes share.
+    for (const entry of oddAbility.bank ?? []) {
+      expect(entry.variant).toBe('ability-names');
+      const hero = entry.prompt!.match(/^أي قدرة مو حق (.+)؟$/)![1];
+      const [intruder, ...own] = entry.options!;
+      for (const ability of own) {
+        const owners = ownersOf(ability);
+        expect(owners.map((row) => row.hero)).toEqual([hero]);
+        expect(owners[0].verdict).toBe('verified');
+        expect(owners[0].sharedWith).toBeUndefined();
+      }
+      const owners = ownersOf(intruder);
+      expect(owners).toHaveLength(1);
+      expect(owners[0].hero).not.toBe(hero);
+      expect(owners[0].verdict).toBe('verified');
+      expect(owners[0].sharedWith).toBeUndefined();
+    }
+    // A reveal confirms all four names of its question, so no name sits in
+    // two questions: one would give the other away in the same match.
+    const names = (oddAbility.bank ?? []).flatMap((entry) => entry.options!);
+    expect(new Set(names).size).toBe(names.length);
+    // The icon template stays paused; only the text one is drawn.
+    const icons = oddAbility.variants?.find((v) => v.key === 'ability-icons');
+    expect(icons?.status).toBe('paused');
+    expect(icons?.evidenceType).toBe('image');
+    expect(
+      oddAbility.variants?.find((v) => v.key === 'ability-names')?.status,
+    ).toBeUndefined();
+
+    // اقرأ خصمك draws only these two, from the bank, and no other challenge
+    // draws them.
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'overwatch',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    const { slots } = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'overwatch',
+      mechanicKey: 'read-your-opponent',
+      count: 20,
+      difficultyQuotas: { medium: 20 },
+      catalog,
+      seed: 'ow-ryo',
+    });
+    expect(new Set(slots.map((slot) => slot.familyKey))).toEqual(
+      new Set(['odd-ability', 'wrong-role']),
+    );
+    for (const slot of slots.filter((s) => s.familyKey === 'odd-ability'))
+      expect(slot.variantKey).toBe('ability-names');
+    const { plans, unplanned } = planFamilyBank({
+      families,
+      slots,
+      seed: 'ow-ryo',
+    });
+    expect(unplanned).toEqual([]);
+    expect(plans.size).toBe(20);
+    for (const mechanicKey of ['marhala', 'bomb', 'closest']) {
+      const drawn = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'overwatch',
+        mechanicKey,
+        count: 12,
+        difficultyQuotas: { medium: 12 },
+        catalog,
+        seed: `ow-${mechanicKey}`,
+      }).slots.map((slot) => slot.familyKey);
+      expect(drawn).not.toContain('odd-ability');
+      expect(drawn).not.toContain('wrong-role');
+    }
+  });
+
   it('keeps the 2026-12-12 proposals for the locked challenges unwired', () => {
     const load = (scope: string) => {
       const source = `${BASE}/${scope}/KNOWLEDGE.md`;
@@ -1108,7 +1256,6 @@ describe('approved Video Games family catalogs', () => {
       });
     // Still locked until the owner approves: no proposal is drawn.
     for (const [scope, mechanicKey] of [
-      ['overwatch', 'read-your-opponent'],
       ['valorant', 'read-your-opponent'],
       ['resident-evil', 'bomb'],
       ['god-of-war', 'marhala'],
@@ -1117,15 +1264,9 @@ describe('approved Video Games family catalogs', () => {
     ]) {
       expect(() => draw(scope, mechanicKey)).toThrow();
     }
-    // The odd-ability text template and the hidden-boss «which game» angle
-    // are added paused; the live bomb draw of hidden-boss is untouched.
-    const ow = load('overwatch').families.find(
-      (f) => f.familyKey === 'odd-ability',
-    )!;
-    expect(ow.status).toBe('paused');
-    expect(ow.variants?.find((v) => v.key === 'ability-names')?.status).toBe(
-      'paused',
-    );
+    // The hidden-boss «which game» angle is added paused; the live bomb draw
+    // of hidden-boss is untouched. (Overwatch's two proposals opened on
+    // 2026-12-12 over sourced banks: see the test above.)
     const gowBomb = draw('god-of-war', 'bomb').slots.filter(
       (slot) => slot.familyKey === 'hidden-boss',
     );
