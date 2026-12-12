@@ -1,0 +1,2450 @@
+{
+ "dataset": "runic-attacks",
+ "scope": "video-games/god-of-war",
+ "generated": "2026-12-12",
+ "note": "Runic Attacks (2018, Ragnarök), Greek-era magic and rage modes, each with its weapon and the pages that list it. verified = Fandom and a second list agree; single = Fandom only; disputed = spelling differs between sources. Icons: no clean menu icon was found on any reachable site; the 17 'icon' entries are Fandom gameplay screenshots (Fandom-only, refused to the game server, HUD in Ragnarök style even for 2018 attacks), so the Bomb icon variant stays paused. Generated 2026-12-12. Sources opened: godofwar.fandom.com via the MediaWiki API (api.php wikitext; the HTML pages return 403/402 to curl/WebFetch), PowerPyx (2018 list), Game8 (2018 Leviathan Axe + Blades of Chaos tables, and Ragnarok Leviathan page), Gamepressure (Ragnarok full list). Fextralife not reachable (DNS).\nGod of War (2018): 31 Runic Attacks, Fandom + PowerPyx agree on all 31 (Leviathan Axe 8 light + 8 heavy; Blades of Chaos 8 light + 7 heavy). Game8 lists only 27 (misses Glaive Storm, Fire of Ares, Prometheus Flame, Meteoric Slam). Game8 has Gift of Apollo with STUN '-/5'.\nGod of War Ragnarok: 28 (Leviathan 5+5, Blades 5+5, Draupnir Spear 4+4). Fandom and Gamepressure agree. Fire of Ares (2018) was renamed Atlas Eruption in Ragnarok (same attack; Fandom). Nemean Crush is a LIGHT attack in 2018 and a HEAVY attack in Ragnarok (Fandom Ragnarok list + Gamepressure). Many attacks exist in both games (e.g. Hel's Touch) - rows are per game; for a Bomb pool use one entry per name to avoid duplicates (see nameEn).\nSpelling: Fandom uses diacritics (Njörd's Tempest, Týr's Revenge, Skaði's Edge); Game8/Gamepressure drop them. nameEn follows Fandom page titles; in-game spelling is not confirmed from a screenshot. Honor/Honour the Fallen is disputed (see row). Gamepressure writes 'Fog of Fimbulvinter' (typo vs Fandom Fimbulwinter).\nIcons: no real menu icons found. 17 rows carry a Fandom 'Showcase' 1920x1080 gameplay screenshot (fandomOnly: static.wikia.nocookie.net, which the game server cannot fetch). Other rows have an animated gameplay clip in altMedia (2-10 MB, fandomOnly). All Showcase screenshots show a Ragnarok-style HUD even for 2018-only attacks (Týr's Revenge etc.); Fandom does not say which game captured them.\nLicence: not stated on any page I opened; recorded as unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com).\nMagic and rage rows are single-source (Fandom). Pool sizes: runic 2018 = 31, runic Ragnarok = 28 (unique names across both = 31 + 17 new = 48, minus Fire of Ares/Atlas Eruption same attack = 47), magic = 6, rage = 7.",
+ "rows": [
+  {
+   "key": "gow-2018-njord-s-tempest",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Njörd's Tempest",
+   "aliases": [
+    "Njord's Tempest"
+   ],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Nj%C3%B6rd's_Tempest_(Runic_Attack) (\"A rapidly spinning melee attack that clears out surrounding enemies and deals significant damage.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Njörd’s Tempest: A rapidly spinning melee attack that clears out surrounding enemies and deals significant damage."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Njord's Tempest listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/e/ea/Njords%27s_Tempest_Showcase.png/revision/latest?cb=20250727122847",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Njords%27s_Tempest_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/f/f4/Njord%27s_Tempest.gif/revision/latest?cb=20251024163349",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Njord%27s_Tempest.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4368549,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-fury-of-the-ice-troll",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Fury of the Ice Troll",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Fury_of_the_Ice_Troll_(Runic_Attack) (\"A quick radial shockwave attack that slows enemies and sends them flying back.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Fury of the Ice Troll: A quick radial shockwave attack that slows enemies and sends them flying back."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Fury of the Ice Troll listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/5/5d/Fury_of_The_Ice_Troll_Showcase.png/revision/latest?cb=20250727132045",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Fury_of_The_Ice_Troll_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/0/0e/Fury_of_the_Ice_Troll.gif/revision/latest?cb=20251026094804",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Fury_of_the_Ice_Troll.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4193019,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-tyr-s-revenge",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Týr's Revenge",
+   "aliases": [
+    "Tyr's Revenge"
+   ],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/T%C3%BDr's_Revenge_(Runic_Attack) (\"A powerful spinning attack against a single target, with a follow-up attack that slams the enemy to the ground\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Tyr’s Revenge: A powerful spinning attack against a single target, with a follow-up attack that slams the enemy to the ground."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Tyr's Revenge listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/b/bc/Tyr%27s_Revenge_Showcase.png/revision/latest?cb=20250727133316",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Tyr%27s_Revenge_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/5/56/Tyr%27s_Revenge.gif/revision/latest?cb=20251026094924",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Tyr%27s_Revenge.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5039078,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-leviathan-s-wake",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Leviathan's Wake",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Leviathan's_Wake_(Runic_Attack) (\"A powerful Axe throw that plows through any enemies in its path.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Leviathan’s Wake: A powerful axe throw that plows through any enemies on its path."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Leviathan's Wake listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/4/4e/Leviathan%27s_Wake.gif/revision/latest?cb=20251026094933",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Leviathan%27s_Wake.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3530901,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-charge-of-the-white-bear",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Charge of the White Bear",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Charge_of_the_White_Bear_(Runic_Attack) (\"A quick, propulsive dash attack with a follow-up strike. Kratos is protected during the dash.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Charge of the White Bear: A quick, propulsive dash attack with a follow-up strike. Kratos is protected during the dash."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Charge of the White Bear listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/9/94/Charge_of_the_White_Bear.gif/revision/latest?cb=20251026095241",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Charge_of_the_White_Bear.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3877699,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-wrath-of-the-frost-ancient",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Wrath of the Frost Ancient",
+   "aliases": [
+    "Wratch of the Frost Ancient (PowerPyx typo)"
+   ],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Wrath_of_the_Frost_Ancient_(Runic_Attack) (\"A powerful ice beam that slows all enemies on contact.\")"
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Wrath of the Frost Ancient listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/4/48/Wrath_of_the_Frost_Ancient.gif/revision/latest?cb=20251024162709",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Wrath_of_the_Frost_Ancient.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5227320,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-strike-of-the-utgard",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Strike of the Utgard",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Strike_of_the_Utgard_(Runic_Attack) (\"A wide-arcing attack that inflicts a moderate amount of FROST damage.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Strike of the Utgard: A wide-arcing attack that inflicts a moderate amount of Frost damage."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Strike of the Utgard listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/9/9b/Strike_of_the_Utgard.gif/revision/latest?cb=20251026095250",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Strike_of_the_Utgard.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3718920,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-hel-s-touch",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Hel's Touch",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Hel's_Touch_(Runic_Attack) (\"An extremely quick burst of energy of energy that interrupts and knocks back all nearby enemies.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Hel’s Touch: An extremely quick burst of energy that interrupts and knocks back all nearby enemies."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Hel's Touch listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/1/11/Hel%27s_Touch.gif/revision/latest?cb=20251024162122",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Hel%27s_Touch.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 2370666,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-thiazi-s-talon",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Thiazi's Talon",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Thiazi's_Talon_(Runic_Attack) (\"A propulsive slice attack that launches a small, vertical wave that inflicts medium FROST damage.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Thiazi’s Talon: A propulsive slice attack that launches a small, vertical wave that inflicts medium Frost damage."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Thiazi's Talon listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/5/57/Thiazi%27s_Talon_Showcase.png/revision/latest?cb=20250727132508",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Thiazi%27s_Talon_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/f/ff/Thiazi%27s_Talon.gif/revision/latest?cb=20251026095455",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Thiazi%27s_Talon.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3778019,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-ivaldi-s-anvil",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Ivaldi's Anvil",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Ivaldi's_Anvil_(Runic_Attack) (\"A devastating area-of-effect attack that freezes all enemies caught in the blast radius.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Ivaldi’s Anvil: A devastating area-of-effect attack that freezes all enemies caught in the blast radius."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Ivaldi's Anvil listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/a/a4/Ivaldi%27s_Anvil_Showcase.png/revision/latest?cb=20250727133601",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Ivaldi%27s_Anvil_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/6/65/Ivaldi%27s_Anvil.gif/revision/latest?cb=20251025104903",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Ivaldi%27s_Anvil.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4754185,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-mists-of-helheim",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Mists of Helheim",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Mists_of_Helheim_(Runic_Attack) (\"A lingering area-of-effect attack that creates a small hazard that inflicts FROST damage to all enemies inside\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Mists of Helheim: A lingering area-of-effect attack that creates a small hazard that inflicts FROST damage to all enemies inside."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Mists of Helheim listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/1/1f/Mists_of_Helheim.gif/revision/latest?cb=20251024163709",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Mists_of_Helheim.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4503019,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-frost-giant-s-frenzy",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Frost Giant's Frenzy",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Frost_Giant's_Frenzy_(Runic_Attack) (\"3 powerful slam attacks that launch enemies and then sends them flying.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Frost Giant’s Frenzy: 3 powerful slam attacks that launch enemies and then sends them flying."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Frost Giant's Frenzy listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/1/11/Frost_Giant%27s_Frenzy.gif/revision/latest?cb=20251026095504",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Frost_Giant%27s_Frenzy.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5019288,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-breath-of-thamur",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Breath of Thamur",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Breath_of_Thamur_(Runic_Attack) (\"A massive area-of-effect attack that deals damage to all enemies within an extremely large area.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Breath of Thamur: A massive area of effect attack that deals damage to all enemies within an extremely large area."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Breath of Thamur listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/3/37/Breath_of_Thamur_Showcase.png/revision/latest?cb=20250727123654",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Breath_of_Thamur_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/9/96/Breath_of_Thamur.gif/revision/latest?cb=20251025104911",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Breath_of_Thamur.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 7451776,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-blessings-of-the-frost",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Blessings of the Frost",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Blessings_of_the_Frost_(Runic_Attack) (\"Activate to temporarily empower up the Leviathan Axe with small explosions of FROST damage on every hit and sl\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Blessings of the Frost: Activate to temporarily power up the Leviathan Axe with small explosions of Frost damage on every hit and slight bonus to Runic and norm"
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "Blessings of the Frost listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/d/de/Blessings_of_the_Frost.gif/revision/latest?cb=20251026095834",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Blessings_of_the_Frost.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5719813,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-the-river-of-knives",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "The River of Knives",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/The_River_of_Knives_(Runic_Attack) (\"A destructive attack that sends out a line of ice shards that inflict FROST damage and launch enemies into the\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "The River of Knives: A destructive attack that sends out a line of ice shards that inflict FROST damage and launch enemies into the air upon contact."
+    },
+    {
+     "source": "Game8 list of Leviathan Axe Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316974",
+     "quote": "The River of Knives listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/b/bd/The_River_of_Knives.gif/revision/latest?cb=20251026095844",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:The_River_of_Knives.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3886210,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-glaive-storm",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Glaive Storm",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Glaive_Storm_(Runic_Attack) (\"Throw the Leviathan Axe towards any nearby targets, automatically seeking out, hitting, and inflicting FROST d\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Glaive Storm: Throw the Leviathan Axe towards any nearby targets, automatically seeking out, hitting, and inflicting Frost damage to any enemies caught in its p"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/e/e8/Glaive_Storm.gif/revision/latest?cb=20251026095853",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Glaive_Storm.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4818773,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-cyclone-of-chaos",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Cyclone of Chaos",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Cyclone_of_Chaos_(Runic_Attack) (\"A circling sweep attack that clears out all nearby enemies.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Cyclone of Chaos: A circling sweep attack that clears out all nearby enemies."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Cyclone of Chaos listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/5/53/Cyclone_of_Chaos_Showcase.png/revision/latest?cb=20250727124208",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Cyclone_of_Chaos_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/f/f2/Cyclone_of_Chaos.gif/revision/latest?cb=20251030155156",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Cyclone_of_Chaos.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5217637,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-nemean-crush",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Nemean Crush",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Nemean_Crush_(Runic_Attack) (\"A massive shockwave attack that sends all enemies flying back.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Nemean Crush: A massive shockwave attack that sends all enemies flying back."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Nemean Crush listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/3/3d/Nemean_Crush.gif/revision/latest?cb=20251101112128",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Nemean_Crush.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3995859,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-rampage-of-the-furies",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Rampage of the Furies",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Rampage_of_the_Furies_(Runic_Attack) (\"A robust flurry attack that ends in a powerful slam.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Rampage of the Furies: A robust flurry attack that ends in a powerful slam."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Rampage of the Furies listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/2/22/Rampage_of_The_Furies_Showcase.png/revision/latest?cb=20250727134012",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Rampage_of_The_Furies_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/1/1c/Rampage_of_the_Furies.gif/revision/latest?cb=20251030154633",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Rampage_of_the_Furies.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6601400,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-rage-of-the-titans",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Rage of the Titans",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Rage_of_the_Titans_(Runic_Attack) (\"A rapid blade attack that ends in a devastating swipe that launches enemies into the air.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Rage of the Titans: A rapid blade attack that ends in a devastating swipe that launches enemies into the air."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Rage of the Titans listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/1/1c/Rage_of_the_Titans.gif/revision/latest?cb=20251027170938",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Rage_of_the_Titans.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5820720,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-icarus-storm",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Icarus Storm",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Icarus_Storm_(Runic_Attack) (\"A spinning attack that hits all enemies along its path.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Icarus Storm: A spinning attack that hits all enemies along its path."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Icarus Storm listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/6/61/Icarus_Storm.gif/revision/latest?cb=20251027170947",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Icarus_Storm.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4164815,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-wrath-of-artemis",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Wrath of Artemis",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Wrath_of_Artemis_(Runic_Attack) (\"A slash attack that protects Kratos by pushing away all nearby enemies.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Wrath of Artemis: A slash that protects Kratos by pushing away all nearby enemies."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Wrath of Artemis listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/c/cb/Wrath_of_Artemis.gif/revision/latest?cb=20251103175020",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Wrath_of_Artemis.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 2978647,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-blast-of-hephaestus",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Blast of Hephaestus",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Blast_of_Hephaestus_(Runic_Attack) (\"A quick, fiery blast of energy that inflicts a small amount of BURN damage.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Blast of Hephaestus: A quick, fiery blast of energy that inflicts a small amount of BURN damage."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Blast of Hephaestus listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/3/3a/Blast_of_Hephaestus.gif/revision/latest?cb=20251103175031",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Blast_of_Hephaestus.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3523890,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-spartan-charge",
+   "game": "God of War (2018)",
+   "kind": "runic-light",
+   "nameEn": "Spartan Charge",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Spartan_Charge_(Runic_Attack) (\"A dash attack that slams enemies with a fiery shield and inflicts a small amount of BURN damage.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Spartan Charge: A dash attack that slams enemies with a fiery shield and inflicts a small amount of BURN damage."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Spartan Charge listed in table under Light Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/8/8c/Spartan_Charge.gif/revision/latest?cb=20251103175039",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Spartan_Charge.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4071413,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-tartarus-rage",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Tartarus Rage",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Tartarus_Rage_(Runic_Attack) (\"A destructive slam attack that hits enemies with 2 Blade slams.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Tartarus Rage: A destructive slam attack that hits enemies with 2 Blade slams."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Tartarus Rage listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/b/b6/Tartarus_Rage_Showcase.png/revision/latest?cb=20250727124553",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Tartarus_Rage_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/d/d9/Tartarus_Rage.gif/revision/latest?cb=20251101112137",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Tartarus_Rage.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3625996,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-fire-of-ares",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Fire of Ares",
+   "aliases": [
+    "Atlas Eruption (renamed name in Ragnarök)"
+   ],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Atlas_Eruption_(Runic_Attack) (\"A slam attack that sends out a fiery wave.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Fire of Ares: A slam attack that sends out a fiery wave"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/5/53/Fire_of_Ares-Atlas_Eruption_Showcase.png/revision/latest?cb=20250727132927",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Fire_of_Ares-Atlas_Eruption_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-2018-prometheus-flame",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Prometheus Flame",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Prometheus_Flame_(Runic_Attack) (\"A deadly slam attack that creates a small tear under up to 4 enemies before summoning a large pillar of flame \")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Prometheus Flame: A deadly slam attack that creates a small tear under up to 4 enemies before summoning a large pillar of flame beneath them."
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/6/6d/Prometheus_Flame.gif/revision/latest?cb=20251105165008",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Prometheus_Flame.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3851702,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-hyperion-slam",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Hyperion Slam",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Hyperion_Slam_(Runic_Attack) (\"A massive slam attack that causes a destructive explosion.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Hyperion Slam: A massive slam attack that causes a destructive explosion"
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Hyperion Slam listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/3/37/Hyperion_Slam.gif/revision/latest?cb=20251105165017",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Hyperion_Slam.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4639578,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-meteoric-slam",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Meteoric Slam",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Meteoric_Slam_(Runic_Attack) (\"A powerful slam attack that rains down fire in a wide arc, inflicting heavy BURN damage.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Meteoric Slam: A powerful slam attack that rains down fire in a wide arc, inflicting heavy BURN damage."
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/c/c5/Meteoric_Slam.gif/revision/latest?cb=20251102094546",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Meteoric_Slam.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6293887,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-hyperion-grapple",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Hyperion Grapple",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Hyperion_Grapple_(Runic_Attack) (\"Tosses the Blades of Chaos towards an enemy and on contact, launches Kratows towards them to inflict a large a\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Hyperion Grapple: Tosses the Blades of Chaos towards an enemy and on contact, launches Kratos towards them to inflict a large amount of STUN damage."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Hyperion Grapple listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/7/76/Hyperion_Grapple.gif/revision/latest?cb=20251106191603",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Hyperion_Grapple.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3299356,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2018-gift-of-apollo",
+   "game": "God of War (2018)",
+   "kind": "runic-heavy",
+   "nameEn": "Gift of Apollo",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(2018)",
+     "quote": "Fandom \"Runic Attacks (2018)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Gift_of_Apollo_(Runic_Attack) (\"Temporarily enhance the Blades of Chaos so that every hit gives Kratos a small amount of Health.\")"
+    },
+    {
+     "source": "PowerPyx \"God of War all runic attack locations\" (read 2026-12-12)",
+     "url": "https://www.powerpyx.com/god-of-war-all-runic-attack-locations-runes/",
+     "quote": "Gift of Apollo: Temporarily enhance the Blades of Chaos so that every hit gives Kratos a small amount of Health."
+    },
+    {
+     "source": "Game8 list of Blades of Chaos Runic Attacks (read 2026-12-12)",
+     "url": "https://game8.co/games/God-of-War-2018/archives/316975",
+     "quote": "Gift of Apollo listed in table under Heavy Runic Attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/b/ba/Gift_of_Apollo.gif/revision/latest?cb=20251106191615",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Gift_of_Apollo.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6000164,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-winter-s-bite",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Winter's Bite",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Winter's_Bite_(Runic_Attack) (\"Form a mass of ice around the Leviathan Axe and run up to strike the target with incredible force.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Winter's Bite listed under Leviathan Axe light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/e/ef/Winter%27s_Bite.gif/revision/latest?cb=20251023164139",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Winter%27s_Bite.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5233935,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-njord-s-tempest",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Njörd's Tempest",
+   "aliases": [
+    "Njord's Tempest"
+   ],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Nj%C3%B6rd's_Tempest_(Runic_Attack) (\"A rapidly spinning melee attack that clears out surrounding enemies and deals significant damage.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Njörd's Tempest listed under Leviathan Axe light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/e/ea/Njords%27s_Tempest_Showcase.png/revision/latest?cb=20250727122847",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Njords%27s_Tempest_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/d/de/Njord%27s_Tempest_Ragnarok.gif/revision/latest?cb=20251023164213",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Njord%27s_Tempest_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5795697,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-ragnarok-skadi-s-edge",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Skaði's Edge",
+   "aliases": [
+    "Skadi's Edge"
+   ],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Ska%C3%B0i's_Edge_(Runic_Attack) (\"A tracking Axe throw that ricochets between targets, marked by Pressing R1 repeatedly.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Skaði's Edge listed under Leviathan Axe light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/3/36/Skadi%27s_Edge.gif/revision/latest?cb=20251022161311",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Skadi%27s_Edge.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6417129,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-wrath-of-the-frost-ancient",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Wrath of the Frost Ancient",
+   "aliases": [
+    "Wratch of the Frost Ancient (PowerPyx typo)"
+   ],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Wrath_of_the_Frost_Ancient_(Runic_Attack) (\"A powerful ice beam that slows all enemies on contact.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Wrath of the Frost Ancient listed under Leviathan Axe light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/3/34/Wrath_of_the_Frost_Ancient_Ragnarok.gif/revision/latest?cb=20251022161501",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Wrath_of_the_Frost_Ancient_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6530504,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-hel-s-touch",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Hel's Touch",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Hel's_Touch_(Runic_Attack) (\"An extremely quick burst of energy of energy that interrupts and knocks back all nearby enemies.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Hel's Touch listed under Leviathan Axe light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/1/1a/Hel%27s_Touch_Ragnarok.gif/revision/latest?cb=20251022161220",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Hel%27s_Touch_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 2011714,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-mists-of-helheim",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Mists of Helheim",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Mists_of_Helheim_(Runic_Attack) (\"A lingering area-of-effect attack that creates a small hazard that inflicts FROST damage to all enemies inside\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Mists of Helheim listed under Leviathan Axe heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/7/7d/Mists_of_Helheim_Ragnarok.gif/revision/latest?cb=20251024163724",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Mists_of_Helheim_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 10465065,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-ivaldi-s-anvil",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Ivaldi's Anvil",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Ivaldi's_Anvil_(Runic_Attack) (\"A devastating area-of-effect attack that freezes all enemies caught in the blast radius.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Ivaldi's Anvil listed under Leviathan Axe heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/a/a4/Ivaldi%27s_Anvil_Showcase.png/revision/latest?cb=20250727133601",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Ivaldi%27s_Anvil_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/2/29/Ivaldi%27s_Anvil_Ragnarok.gif/revision/latest?cb=20251025104924",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Ivaldi%27s_Anvil_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5501675,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-ragnarok-fog-of-fimbulwinter",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Fog of Fimbulwinter",
+   "aliases": [
+    "Fog of Fimbulvinter (Gamepressure spelling, likely typo)"
+   ],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Fog_of_Fimbulwinter_(Runic_Attack) (\"A massive ice wave that inflicts Frost damage and freezes enemies in its path.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "\"Fog of Fimbulvinter\" listed under Leviathan heavy runic attacks (spelled Fimbulvinter there)"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/4/4b/Fog_of_Fimbulwinter.gif/revision/latest?cb=20251024163957",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Fog_of_Fimbulwinter.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 7424651,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-leviathan-s-roar",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Leviathan's Roar",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Leviathan's_Roar_(Runic_Attack) (\"A powerful Axe throw that returns with devastating impact. Kratos is fully protected while shielding.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Leviathan's Roar listed under Leviathan Axe heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/a/a7/Leviathan%27s_Roar.gif/revision/latest?cb=20251025104740",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Leviathan%27s_Roar.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5446058,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-breath-of-thamur",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Breath of Thamur",
+   "aliases": [],
+   "weapon": "Leviathan Axe",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Leviathan Axe Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Breath_of_Thamur_(Runic_Attack) (\"A massive area-of-effect attack that deals damage to all enemies within an extremely large area.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Breath of Thamur listed under Leviathan Axe heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/3/37/Breath_of_Thamur_Showcase.png/revision/latest?cb=20250727123654",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Breath_of_Thamur_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/7/70/Breath_of_Thamur_Ragnarok.gif/revision/latest?cb=20251025104934",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Breath_of_Thamur_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 8089212,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-ragnarok-flames-of-anguish",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Flames of Anguish",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Flames_of_Anguish_(Runic_Attack) (\"A quick uppercut that creates a fiery geyser, launching nearby enemies.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Flames of Anguish listed under Blades of Chaos light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/1/13/Flames_of_Anguish.gif/revision/latest?cb=20251030155652",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Flames_of_Anguish.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 3867394,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-hades-retribution",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Hades Retribution",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Hades_Retribution_(Runic_Attack) (\"A forceful stab that embeds a fiery bomb, which detonates after a brief delay.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Hades Retribution listed under Blades of Chaos light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/7/7a/Hades_Retribution.gif/revision/latest?cb=20251029180746",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Hades_Retribution.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5817661,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-helios-flare",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Helios Flare",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Helios_Flare_(Runic_Attack) (\"A long-range fire bolt that inflicts a moderate amount of burn damage.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Helios Flare listed under Blades of Chaos light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/6/6e/Helios_Flare.gif/revision/latest?cb=20251029180737",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Helios_Flare.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4187880,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-rampage-of-the-furies",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Rampage of the Furies",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Rampage_of_the_Furies_(Runic_Attack) (\"A robust flurry attack that ends in a powerful slam.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Rampage of the Furies listed under Blades of Chaos light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/2/22/Rampage_of_The_Furies_Showcase.png/revision/latest?cb=20250727134012",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Rampage_of_The_Furies_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/5/5a/Rampage_of_the_Furies_Ragnarok.gif/revision/latest?cb=20251030154859",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Rampage_of_the_Furies_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5491246,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-ragnarok-cyclone-of-chaos",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Cyclone of Chaos",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Cyclone_of_Chaos_(Runic_Attack) (\"A circling sweep attack that clears out all nearby enemies.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Cyclone of Chaos listed under Blades of Chaos light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/5/53/Cyclone_of_Chaos_Showcase.png/revision/latest?cb=20250727124208",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Cyclone_of_Chaos_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/8/8c/Cyclone_of_Chaos_Ragnarok.gif/revision/latest?cb=20251030154850",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Cyclone_of_Chaos_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6481660,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-ragnarok-nemean-crush",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Nemean Crush",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Nemean_Crush_(Runic_Attack) (\"A massive shockwave attack that sends all enemies flying back.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Nemean Crush listed under Blades of Chaos heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/e/ef/Nemean_Crush_Ragnarok.gif/revision/latest?cb=20251101112108",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Nemean_Crush_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5700863,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-tartarus-rage",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Tartarus Rage",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Tartarus_Rage_(Runic_Attack) (\"A destructive slam attack that hits enemies with 2 Blade slams.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Tartarus Rage listed under Blades of Chaos heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/b/b6/Tartarus_Rage_Showcase.png/revision/latest?cb=20250727124553",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Tartarus_Rage_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/7/77/Tartarus_Rage_Ragnarok.gif/revision/latest?cb=20251101112116",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Tartarus_Rage_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4992279,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-ragnarok-atlas-eruption",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Atlas Eruption",
+   "aliases": [
+    "Fire of Ares (God of War 2018 name of the same attack)"
+   ],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Atlas_Eruption_(Runic_Attack) (\"A slam attack that sends out a fiery wave.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Atlas Eruption listed under Blades of Chaos heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": {
+    "url": "https://static.wikia.nocookie.net/godofwar/images/5/53/Fire_of_Ares-Atlas_Eruption_Showcase.png/revision/latest?cb=20250727132927",
+    "pageUrl": "https://godofwar.fandom.com/wiki/File:Fire_of_Ares-Atlas_Eruption_Showcase.png",
+    "licence": "unknown (Sony Interactive Entertainment game art, via godofwar.fandom.com)",
+    "kind": "screenshot",
+    "fandomOnly": true,
+    "note": "1920x1080 clean gameplay screenshot of the attack, no attack name in image, but HUD elements visible (ability toast / compass). HEAD 200 from this machine, content-type image/webp (Fandom serves WebP). Not the attack's menu icon."
+   },
+   "altMedia": [],
+   "distinctIcon": "no standalone icon found; screenshot shows an effect only (many Blades of Chaos fire effects look alike orange rings/waves)"
+  },
+  {
+   "key": "gow-ragnarok-tame-the-beast",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Tame the Beast",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Tame_the_Beast_(Runic_Attack) (\"A series of Blade whips scorches nearby enemies. Press {{Button\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Tame the Beast listed under Blades of Chaos heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/d/dd/Tame_the_Beast.gif/revision/latest?cb=20251101112000",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Tame_the_Beast.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6936430,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-meteoric-slam",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Meteoric Slam",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Blades of Chaos Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Meteoric_Slam_(Runic_Attack) (\"A powerful slam attack that rains down fire in a wide arc, inflicting heavy BURN damage.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Meteoric Slam listed under Blades of Chaos heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/b/b5/Meteoric_Slam_Ragnarok.gif/revision/latest?cb=20251102094627",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Meteoric_Slam_Ragnarok.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5460493,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-huldra-charge",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Huldra Charge",
+   "aliases": [],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Huldra_Charge_(Runic_Attack) (\"A long-range Spear lunge that siphons and enemy's element.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Huldra Charge listed under Draupnir spear light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/6/6f/Huldra_Charge.gif/revision/latest?cb=20251113164619",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Huldra_Charge.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4090755,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-mountain-splitter",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Mountain Splitter",
+   "aliases": [],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Mountain_Splitter_(Runic_Attack) (\"Repeated long-range wind slices that stagger enemies. Press R1 precisely while slashing to enhance each wave.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Mountain Splitter listed under Draupnir spear light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/d/dd/Mountain_Splitter.gif/revision/latest?cb=20251113164611",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Mountain_Splitter.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5684806,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-thrust-of-a-thousand-soldiers",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Thrust of a Thousand Soldiers",
+   "aliases": [],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Thrust_of_a_Thousand_Soldiers_(Runic_Attack) (\"Perform a flurry of stabs with Draupnir which embed Spears into the enemy. Press {{Button\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Thrust of a Thousand Soldiers listed under Draupnir spear light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/0/0e/Thrust_of_a_Thousand_Soldiers.gif/revision/latest?cb=20251113164603",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Thrust_of_a_Thousand_Soldiers.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6547406,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-whisper-of-the-world",
+   "game": "God of War Ragnarök",
+   "kind": "runic-light",
+   "nameEn": "Whisper of the World",
+   "aliases": [],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Light Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Whisper_of_the_World_(Runic_Attack) (\"Drag all enemies inward before heaving them far away in a specific direction.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Whisper of the World listed under Draupnir spear light runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/c/c5/Whisper_of_the_World.gif/revision/latest?cb=20251114175158",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Whisper_of_the_World.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 5828976,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-artillery-of-the-ancients",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Artillery of the Ancients",
+   "aliases": [],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Artillery_of_the_Ancients_(Runic_Attack) (\"Hurl Draupnir to the sky, raining down multiplying Spears.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Artillery of the Ancients listed under Draupnir spear heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/9/9c/Artillery_of_the_Ancients.gif/revision/latest?cb=20251118164457",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Artillery_of_the_Ancients.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 7184288,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-honor-the-fallen",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Honor the Fallen",
+   "aliases": [
+    "Honour the Fallen"
+   ],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Honor_the_Fallen_(Runic_Attack) (\"A long-range, leaping dive that slams into enemies with overwhelming force.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Honour the Fallen listed under Draupnir spear heavy runic attacks"
+    }
+   ],
+   "confidence": "disputed",
+   "confidenceNote": "Fandom attack page title is \"Honor the Fallen\" (redirect from \"Honour the Fallen\"), but Fandom Ragnarök list and Gamepressure write \"Honour the Fallen\"; in-game spelling not confirmed from a screenshot of the game.",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/c/c9/Honor_the_Fallen.gif/revision/latest?cb=20251114175207",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Honor_the_Fallen.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 4117142,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-vindsvalr-s-windstorm",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "Vindsvalr's Windstorm",
+   "aliases": [],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/Vindsvalr's_Windstorm_(Runic_Attack) (\"An array of chaotic cyclones rampages through the field, damaging all enemies in their paths.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "Vindsvalr's Windstorm listed under Draupnir spear heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/b/b0/Vindsvalr%27s_Windstorm.gif/revision/latest?cb=20251118164514",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:Vindsvalr%27s_Windstorm.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 6481189,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-ragnarok-the-finger-of-ruin",
+   "game": "God of War Ragnarök",
+   "kind": "runic-heavy",
+   "nameEn": "The Finger of Ruin",
+   "aliases": [],
+   "weapon": "Draupnir Spear",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (via MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Runic_Attacks_(Ragnar%C3%B6k)",
+     "quote": "Fandom \"Runic Attacks (Ragnarök)\" page lists it under Draupnir Spear Heavy Runic Attacks; attack page: https://godofwar.fandom.com/wiki/The_Finger_of_Ruin_(Runic_Attack) (\"Summon a massive tornado to send enemies tumbling in its path.\")"
+    },
+    {
+     "source": "Gamepressure \"God of War Ragnarok: List of all Runic Attacks\" (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/runic-attacks/z210737",
+     "quote": "The Finger of Ruin listed under Draupnir spear heavy runic attacks"
+    }
+   ],
+   "confidence": "verified",
+   "icon": null,
+   "altMedia": [
+    {
+     "url": "https://static.wikia.nocookie.net/godofwar/images/5/54/The_Finger_of_Ruin.gif/revision/latest?cb=20251118164505",
+     "pageUrl": "https://godofwar.fandom.com/wiki/File:The_Finger_of_Ruin.gif",
+     "kind": "animated-clip",
+     "sizeBytes": 8176487,
+     "note": "480x270 animated gameplay clip (WebP/GIF), fandomOnly, large file; not an icon"
+    }
+   ],
+   "distinctIcon": "n/a (no icon)"
+  },
+  {
+   "key": "gow-2005-poseidons-rage",
+   "game": "God of War",
+   "kind": "magic",
+   "nameEn": "Poseidon's Rage",
+   "aliases": [],
+   "weapon": "Magic given by Poseidon (lightning ring)",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Poseidon's_Rage",
+     "quote": "Poseidon's Rage was one of the magic attacks that Kratos acquired in God of War ... received in the Aegean Sea from Poseidon himself"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-2005-zeus-fury",
+   "game": "God of War",
+   "kind": "magic",
+   "nameEn": "Zeus' Fury",
+   "aliases": [],
+   "weapon": "Magic given by Zeus (lightning bolts)",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Zeus'_Fury",
+     "quote": "Zeus' Fury was a power that was given to Kratos by Zeus ... summon bolts of lightning in his hands"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-2005-medusas-gaze",
+   "game": "God of War",
+   "kind": "magic",
+   "nameEn": "Medusa's Gaze",
+   "aliases": [],
+   "weapon": "Medusa's Head (given via Aphrodite)",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Medusa's_Gaze",
+     "quote": "Medusa's Gaze was a power that was given to Kratos in God of War ... used its Gorgon powers to turn his enemies into stone (infobox type: Head)"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)",
+   "confidenceNote": "Fandom infobox types it as \"Head\" rather than \"Magic\"; it is a magic-menu power in God of War but this classification is single-source."
+  },
+  {
+   "key": "gow-2005-army-of-hades",
+   "game": "God of War",
+   "kind": "magic",
+   "nameEn": "Army of Hades",
+   "aliases": [],
+   "weapon": "Magic given by Hades (soul summoning)",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Army_of_Hades",
+     "quote": "The Army of Hades was power that was given to Kratos by Hades ... summon the Souls of Hades"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-ii-atlas-quake",
+   "game": "God of War II",
+   "kind": "magic",
+   "nameEn": "Atlas Quake",
+   "aliases": [],
+   "weapon": "Magic received from the Titan Atlas",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Atlas_Quake",
+     "quote": "In God of War II, after Kratos ascended to the top of the Titan, Atlas, and unchained him, he received the Atlas Quake from Atlas."
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-ii-cronos-rage",
+   "game": "God of War II",
+   "kind": "magic",
+   "nameEn": "Cronos' Rage",
+   "aliases": [],
+   "weapon": "Magic received from the Titan Cronos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Cronos'_Rage",
+     "quote": "Cronos' Rage was a power that was given to Kratos in God of War II by the great Titan, Cronos."
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-2005-rage-of-the-gods",
+   "game": "God of War",
+   "kind": "rage",
+   "nameEn": "Rage of the Gods",
+   "aliases": [],
+   "weapon": "Blades of Chaos (unlocked at Blades level 2)",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_of_the_Gods",
+     "quote": "In God of War, Kratos gained the Rage of the Gods ability after he leveled up the Blades of Chaos to Level 2."
+    },
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_Ability",
+     "quote": "Rage Abilities ... (not used in God of War: Chains of Olympus)"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-ascension-rage-of-the-gods",
+   "game": "God of War: Ascension",
+   "kind": "rage",
+   "nameEn": "Rage of the Gods",
+   "aliases": [],
+   "weapon": "Blades of Chaos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_of_the_Gods",
+     "quote": "The Rage of the Gods was also present in God of War: Ascension"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-ii-rage-of-the-titans",
+   "game": "God of War II",
+   "kind": "rage",
+   "nameEn": "Rage of the Titans",
+   "aliases": [],
+   "weapon": "Blades of Athena / Kratos",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_of_the_Titans",
+     "quote": "That granted Kratos the Rage of the Titans."
+    },
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_Ability",
+     "quote": "God of War II: Rage of the Titans"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)",
+   "confidenceNote": "Fandom Rage of the Titans page and Rage Ability page agree; second independent source not opened."
+  },
+  {
+   "key": "gow-iii-rage-of-sparta",
+   "game": "God of War III",
+   "kind": "rage",
+   "nameEn": "Rage of Sparta",
+   "aliases": [],
+   "weapon": "Blade of Olympus",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_of_Sparta",
+     "quote": "The Rage of Sparta appeared as a Rage Ability in God of War III. ... Kratos could use only the Blade of Olympus."
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-gos-theras-bane",
+   "game": "God of War: Ghost of Sparta",
+   "kind": "rage",
+   "nameEn": "Thera's Bane",
+   "aliases": [],
+   "weapon": "Blades of Athena",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_Ability",
+     "quote": "Thera's Bane is the new rage ability gained after Kratos frees the Titan Thera ..."
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)",
+   "confidenceNote": "Fandom lists Thera's Bane as the Rage Ability of Ghost of Sparta; second source not opened."
+  },
+  {
+   "key": "gow-2018-spartan-rage",
+   "game": "God of War (2018)",
+   "kind": "rage",
+   "nameEn": "Spartan Rage",
+   "aliases": [],
+   "weapon": "Fists (weapons put away)",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Spartan_Rage",
+     "quote": "Spartan Rage is the Rage Ability in God of War (2018) and God of War Ragnarök."
+    },
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_Ability",
+     "quote": "Kratos puts away his Leviathan Axe and his Blades of Chaos, using his fists"
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  },
+  {
+   "key": "gow-ragnarok-spartan-rage",
+   "game": "God of War Ragnarök",
+   "kind": "rage",
+   "nameEn": "Spartan Rage",
+   "aliases": [],
+   "weapon": "Fists; variants Fury, Valor, Wrath, Legacy (Legacy = Blade of Olympus, from Valhalla)",
+   "sources": [
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Spartan_Rage",
+     "quote": "Spartan Rage is the Rage Ability in ... God of War Ragnarök."
+    },
+    {
+     "source": "God of War Fandom wiki (MediaWiki API wikitext, read 2026-12-12)",
+     "url": "https://godofwar.fandom.com/wiki/Rage_Ability",
+     "quote": "Spartan Rage now has four variants: Fury, Valor, Wrath and Legacy."
+    }
+   ],
+   "confidence": "single",
+   "icon": null,
+   "altMedia": [],
+   "distinctIcon": "n/a (no icon found)"
+  }
+ ],
+ "withheld": [
+  {
+   "claim": "Greek-era magic for Chains of Olympus, Ghost of Sparta, God of War III, Ascension",
+   "why": "Not collected from a page I opened. Fandom Rage Ability page says Rage is not used in Chains of Olympus. Fandom Powers listing for GoW III shows items (Head of Helios, Bow of Apollo, Boots of Hermes, Claws of Hades) that are weapons/items, not magic. Needs a dedicated pass."
+  },
+  {
+   "claim": "Typhon's Bane (God of War II)",
+   "why": "Fandom describes it as a weapon (wind bow), not magic; excluded."
+  },
+  {
+   "claim": "Poseidon's Rage / Zeus' Fury as separate God of War II rows",
+   "why": "Fandom says they remain available early in GoW II (Poseidon's Rage appears_in GoW and GoW II; Zeus' Fury appears_in GoW as used by Kratos). Not duplicated; same names as the GoW (2005) rows."
+  },
+  {
+   "claim": "Atreus Bow Abilities and Runic Summons (Ragnarök and 2018)",
+   "why": "Out of scope (not Runic Attacks of Kratos). Fandom lists Stinging Barrage, Sharpshooter Stare, Splintered Sigil, Falling Sky (bow abilities) and summons; not verified."
+  },
+  {
+   "claim": "Runic Attacks added by Valhalla DLC",
+   "why": "None are listed on the Fandom \"Runic Attacks (Ragnarök)\" page or on Gamepressure. Valhalla added the Legacy Spartan Rage variant per Fandom. Absence on two lists is not proof; Valhalla not checked on a dedicated page."
+  },
+  {
+   "claim": "In-game menu icons for runic attacks",
+   "why": "No standalone icon files found on Fandom, Game8, PowerPyx or Gamepressure. Fextralife hosts (godofwar.wiki.fextralife.com, godofwarragnarok.wiki.fextralife.com) did not resolve (DNS ENOTFOUND) from this machine, so Fextralife could not be read. Fandom \"Basic Info\" PNGs show the in-game card including the attack name as text, so unusable."
+  },
+  {
+   "claim": "Invented names from the earlier batch (Lightning Strike, Wind Vortex, Frost Nova, Earthquake, Spartan Strike, Ice Shard, Fire Burst, Rune Surge)",
+   "why": "None appear in any list opened. \"Rage of Sparta in God of War II\" is wrong: the GoW II rage is Rage of the Titans (Fandom Rage Ability + Rage of the Titans pages)."
+  }
+ ]
+}
