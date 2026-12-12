@@ -65,3 +65,7 @@
 ## 2026-12-11 — فتح المرحلة لثلاث عوائل صور (قرار معاذ)
 
 `place-and-map` و`weapon-from-image` و`visual-recognition` صارت متاحة للمرحلة (أُزيل `marhala` من `pausedFor`، وأُضيفت `mechanicAngles` للمرحلة والقنبلة). الثلاث أنتجت دفعات معتمدة في القنبلة بنفس مسار الصور. ⚠️ يخالف مبدأ D-114 (عائلة واحدة وتحدٍّ واحد) عن قصد، وخطر التكرار مع أسئلة القنبلة قائم (الـdedup لا يقارن بتاريخ السكوب). لم تُفتح: killstreak-recognition وwarzone-buy-station وzombies-lab (قص الأيقونات لم يُبنَ)، وrecognize-sound (بلا مصدر صوت). لم تُجرَّب دفعة مرحلة بعد؛ تُجرَّب على staging بتقدير تكلفة قبلها.
+
+## 2026-12-12 — اقرأ خصمك مفتوح نصّيًا (`killstreak-recognition` › `kill-cost`)
+
+قرار المالك: يُبنى البنك وتُفتح العائلة. `killstreak-recognition` صار لها قالبان (D-114): `streak-picture` للقنبلة كما كانت (صورة، `retrieve`، `capacity: 60` حتى لا يقفلها الافتراضي 6)، و`kill-cost` لاقرأ خصمك **نصّي بلا صورة** من `bank` فيه 17 سؤالًا (MW2 2009: 9، Black Ops: 8)، سؤال واحد لكل (جزء، عدد قتلات). البيانات والمصادر في `content-sources/video-games/call-of-duty/DATA.md`. لم تُشغَّل أي دفعة توليد.

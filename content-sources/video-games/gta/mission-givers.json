@@ -1,0 +1,2271 @@
+{
+  "dataset": "mission-givers",
+  "scope": "video-games/gta",
+  "generated": "2026-12-12",
+  "note": "Question family: 'Mission X in Game Y - who gives it to you?' Answer = the character who gives the story mission; distractors = other givers in the SAME game. All sources read 2026-12-12 through the MediaWiki API: GTA Wiki (gta.fandom.com/api.php, action=parse, wikitext) and Grand Theft Wiki (www.grandtheftwiki.com/api.php). A row is 'verified' only when BOTH wikis' intro sentence (or, where the intro names no giver, the mission infobox 'for' field) name the same giver. Quote [game] marks where the Fandom wikitext uses a game-icon template that renders as the game's name. 'fame' is a Data-role judgement for the reviewer, not a sourced fact. Arabic 'reasons' are drafts based on each distractor's role/relation in the same game (taken from the wiki intros) and are not individually fact-checked. Name forms: GTA V 'Lester' (wiki: Lester Crest), 'Simeon' (Simeon Yetarian), 'Lamar' (Lamar Davis); GTA IV 'Packie' (Patrick McReary), 'Vlad' (Vladimir Glebov), 'Roman' (Roman Bellic), 'Dimitri' (Dimitri Rascalov), 'Dwayne' (Dwayne Forge), 'Brucie' (Brucie Kibbutz), 'Elizabeta' (Elizabeta Torres), 'Derrick' (Derrick McReary), 'Little Jacob'; VC 'Colonel Cortez' (wiki: Juan Cortez); SA 'Woozie' (wiki: Wu Zi Mu), 'The Truth', 'Big Smoke', 'Sweet'. Three rows carry a title-name decoy (title contains a different character who is a distractor): gta3-sayonara-salvatore, gta4-uncle-vlad, gta5-franklin-and-lamar - reviewer decides. Pool entries: 'url' is a Fandom mission page where that character is named as giver; 'secondSource' is the matching Grand Theft Wiki page; bothSourcesNameGiver=true means both name them (infobox or intro).",
+  "distractorPools": {
+    "Grand Theft Auto III": [
+      {
+        "name": "Salvatore Leone",
+        "url": "https://gta.fandom.com/wiki/Last_Requests",
+        "evidenceMission": "Last Requests",
+        "secondSource": "https://www.grandtheftwiki.com/Last_Requests",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Joey Leone",
+        "url": "https://gta.fandom.com/wiki/Van_Heist",
+        "evidenceMission": "Van Heist",
+        "secondSource": "https://www.grandtheftwiki.com/Van_Heist",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Luigi Goterelli",
+        "url": "https://gta.fandom.com/wiki/Drive_Misty_For_Me",
+        "evidenceMission": "Drive Misty For Me",
+        "secondSource": "https://www.grandtheftwiki.com/Drive_Misty_For_Me",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Asuka Kasen",
+        "url": "https://gta.fandom.com/wiki/Espresso-2-Go!",
+        "evidenceMission": "Espresso-2-Go!",
+        "secondSource": "https://www.grandtheftwiki.com/Espresso-2-Go!",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "King Courtney",
+        "url": "https://gta.fandom.com/wiki/Kingdom_Come",
+        "evidenceMission": "Kingdom Come",
+        "secondSource": "https://www.grandtheftwiki.com/Kingdom_Come",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "8-Ball",
+        "url": "https://gta.fandom.com/wiki/Bomb_Da_Base:_Act_II",
+        "evidenceMission": "Bomb Da Base: Act II",
+        "secondSource": "https://www.grandtheftwiki.com/Bomb_Da_Base:_Act_II",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Donald Love",
+        "url": "https://gta.fandom.com/wiki/Waka-Gashira_Wipeout!",
+        "evidenceMission": "Waka-Gashira Wipeout!",
+        "secondSource": "https://www.grandtheftwiki.com/Waka-Gashira_Wipeout!",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Ray Machowski",
+        "url": "https://gta.fandom.com/wiki/Arms_Shortage",
+        "evidenceMission": "Arms Shortage",
+        "secondSource": "https://www.grandtheftwiki.com/Arms_Shortage",
+        "bothSourcesNameGiver": true
+      }
+    ],
+    "Grand Theft Auto: Vice City": [
+      {
+        "name": "Avery Carrington",
+        "url": "https://gta.fandom.com/wiki/Four_Iron",
+        "evidenceMission": "Four Iron",
+        "secondSource": "https://www.grandtheftwiki.com/Four_Iron",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Colonel Cortez",
+        "url": "https://gta.fandom.com/wiki/Mall_Shootout",
+        "evidenceMission": "Mall Shootout",
+        "secondSource": "https://www.grandtheftwiki.com/Mall_Shootout",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Ricardo Diaz",
+        "url": "https://gta.fandom.com/wiki/Phnom_Penh_'86",
+        "evidenceMission": "Phnom Penh '86",
+        "secondSource": "https://www.grandtheftwiki.com/Phnom_Penh_'86",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Ken Rosenberg",
+        "url": "https://gta.fandom.com/wiki/The_Party",
+        "evidenceMission": "The Party",
+        "secondSource": "https://www.grandtheftwiki.com/The_Party",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Phil Cassidy",
+        "url": "https://gta.fandom.com/wiki/Gun_Runner",
+        "evidenceMission": "Gun Runner",
+        "secondSource": "https://www.grandtheftwiki.com/Gun_Runner",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Earnest Kelly",
+        "url": "https://gta.fandom.com/wiki/Hit_the_Courier",
+        "evidenceMission": "Hit the Courier",
+        "secondSource": "https://www.grandtheftwiki.com/Hit_the_Courier",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Kent Paul",
+        "url": "https://gta.fandom.com/wiki/Death_Row",
+        "evidenceMission": "Death Row",
+        "secondSource": "https://www.grandtheftwiki.com/Death_Row",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Mr. Black",
+        "url": "https://gta.fandom.com/wiki/Autocide",
+        "evidenceMission": "Autocide",
+        "secondSource": "https://www.grandtheftwiki.com/Autocide",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Umberto Robina",
+        "url": "https://gta.fandom.com/wiki/Trojan_Voodoo",
+        "evidenceMission": "Trojan Voodoo",
+        "secondSource": "https://www.grandtheftwiki.com/Trojan_Voodoo",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Auntie Poulet",
+        "url": "https://gta.fandom.com/wiki/Juju_Scramble",
+        "evidenceMission": "Juju Scramble",
+        "secondSource": "https://www.grandtheftwiki.com/Juju_Scramble",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Mitch Baker",
+        "url": "https://gta.fandom.com/wiki/Alloy_Wheels_of_Steel",
+        "evidenceMission": "Alloy Wheels of Steel",
+        "secondSource": "https://www.grandtheftwiki.com/Alloy_Wheels_of_Steel",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Steve Scott",
+        "url": "https://gta.fandom.com/wiki/Dildo_Dodo",
+        "evidenceMission": "Dildo Dodo",
+        "secondSource": "https://www.grandtheftwiki.com/Dildo_Dodo",
+        "bothSourcesNameGiver": true
+      }
+    ],
+    "Grand Theft Auto: San Andreas": [
+      {
+        "name": "Sweet",
+        "url": "https://gta.fandom.com/wiki/Drive-Thru",
+        "evidenceMission": "Drive-Thru",
+        "secondSource": "https://www.grandtheftwiki.com/Drive-Thru",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Big Smoke",
+        "url": "https://gta.fandom.com/wiki/Wrong_Side_of_the_Tracks",
+        "evidenceMission": "Wrong Side of the Tracks",
+        "secondSource": "https://www.grandtheftwiki.com/Wrong_Side_of_the_Tracks",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Ryder",
+        "url": "https://gta.fandom.com/wiki/Home_Invasion",
+        "evidenceMission": "Home Invasion",
+        "secondSource": "https://www.grandtheftwiki.com/Home_Invasion",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "OG Loc",
+        "url": "https://gta.fandom.com/wiki/Life's_a_Beach",
+        "evidenceMission": "Life's a Beach",
+        "secondSource": "https://www.grandtheftwiki.com/Life's_a_Beach",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Cesar Vialpando",
+        "url": "https://gta.fandom.com/wiki/Photo_Opportunity",
+        "evidenceMission": "Photo Opportunity",
+        "secondSource": "https://www.grandtheftwiki.com/Photo_Opportunity",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "The Truth",
+        "url": "https://gta.fandom.com/wiki/Body_Harvest",
+        "evidenceMission": "Body Harvest",
+        "secondSource": "https://www.grandtheftwiki.com/Body_Harvest",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Mike Toreno",
+        "url": "https://gta.fandom.com/wiki/Interdiction",
+        "evidenceMission": "Interdiction",
+        "secondSource": "https://www.grandtheftwiki.com/Interdiction",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Zero",
+        "url": "https://gta.fandom.com/wiki/Air_Raid",
+        "evidenceMission": "Air Raid",
+        "secondSource": "https://www.grandtheftwiki.com/Air_Raid",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Woozie",
+        "url": "https://gta.fandom.com/wiki/Fender_Ketchup",
+        "evidenceMission": "Fender Ketchup",
+        "secondSource": "https://www.grandtheftwiki.com/Fender_Ketchup",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Salvatore Leone",
+        "url": "https://gta.fandom.com/wiki/Freefall",
+        "evidenceMission": "Freefall",
+        "secondSource": "https://www.grandtheftwiki.com/Freefall",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Frank Tenpenny",
+        "url": "https://gta.fandom.com/wiki/Misappropriation",
+        "evidenceMission": "Misappropriation",
+        "secondSource": "https://www.grandtheftwiki.com/Misappropriation",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Catalina",
+        "url": "https://gta.fandom.com/wiki/Tanker_Commander",
+        "evidenceMission": "Tanker Commander",
+        "secondSource": "https://www.grandtheftwiki.com/Tanker_Commander",
+        "bothSourcesNameGiver": true
+      }
+    ],
+    "Grand Theft Auto IV": [
+      {
+        "name": "Packie",
+        "url": "https://gta.fandom.com/wiki/Three_Leaf_Clover",
+        "evidenceMission": "Three Leaf Clover",
+        "secondSource": "https://www.grandtheftwiki.com/Three_Leaf_Clover",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Derrick",
+        "url": "https://gta.fandom.com/wiki/Tunnel_of_Death",
+        "evidenceMission": "Tunnel of Death",
+        "secondSource": "https://www.grandtheftwiki.com/Tunnel_of_Death",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Francis McReary",
+        "url": "https://gta.fandom.com/wiki/Final_Interview",
+        "evidenceMission": "Final Interview",
+        "secondSource": "https://www.grandtheftwiki.com/Final_Interview",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Vlad",
+        "url": "https://gta.fandom.com/wiki/Clean_Getaway",
+        "evidenceMission": "Clean Getaway",
+        "secondSource": "https://www.grandtheftwiki.com/Clean_Getaway",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Roman",
+        "url": "https://gta.fandom.com/wiki/Uncle_Vlad",
+        "evidenceMission": "Uncle Vlad",
+        "secondSource": "https://www.grandtheftwiki.com/Uncle_Vlad",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Dimitri",
+        "url": "https://gta.fandom.com/wiki/The_Master_and_the_Molotov",
+        "evidenceMission": "The Master and the Molotov",
+        "secondSource": "https://www.grandtheftwiki.com/The_Master_and_the_Molotov",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Mikhail Faustin",
+        "url": "https://gta.fandom.com/wiki/Rigged_to_Blow_(GTA_IV)",
+        "evidenceMission": "Rigged to Blow (GTA IV)",
+        "secondSource": "https://www.grandtheftwiki.com/Rigged_to_Blow_(GTA_IV)",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Ray Boccino",
+        "url": "https://gta.fandom.com/wiki/Museum_Piece",
+        "evidenceMission": "Museum Piece",
+        "secondSource": "https://www.grandtheftwiki.com/Museum_Piece",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Jimmy Pegorino",
+        "url": "https://gta.fandom.com/wiki/Pegorino's_Pride",
+        "evidenceMission": "Pegorino's Pride",
+        "secondSource": "https://www.grandtheftwiki.com/Pegorino's_Pride",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Phil Bell",
+        "url": "https://gta.fandom.com/wiki/To_Live_and_Die_in_Alderney",
+        "evidenceMission": "To Live and Die in Alderney",
+        "secondSource": "https://www.grandtheftwiki.com/To_Live_and_Die_in_Alderney",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Dwayne",
+        "url": "https://gta.fandom.com/wiki/Undress_to_Kill",
+        "evidenceMission": "Undress to Kill",
+        "secondSource": "https://www.grandtheftwiki.com/Undress_to_Kill",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Playboy X",
+        "url": "https://gta.fandom.com/wiki/Deconstruction_for_Beginners",
+        "evidenceMission": "Deconstruction for Beginners",
+        "secondSource": "https://www.grandtheftwiki.com/Deconstruction_for_Beginners",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Elizabeta",
+        "url": "https://gta.fandom.com/wiki/Blow_Your_Cover",
+        "evidenceMission": "Blow Your Cover",
+        "secondSource": "https://www.grandtheftwiki.com/Blow_Your_Cover",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Brucie",
+        "url": "https://gta.fandom.com/wiki/Easy_as_Can_Be",
+        "evidenceMission": "Easy as Can Be",
+        "secondSource": "https://www.grandtheftwiki.com/Easy_as_Can_Be",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Little Jacob",
+        "url": "https://gta.fandom.com/wiki/Shadow",
+        "evidenceMission": "Shadow",
+        "secondSource": "https://www.grandtheftwiki.com/Shadow",
+        "bothSourcesNameGiver": true
+      }
+    ],
+    "Grand Theft Auto V": [
+      {
+        "name": "Lester",
+        "url": "https://gta.fandom.com/wiki/Casing_the_Jewel_Store",
+        "evidenceMission": "Casing the Jewel Store",
+        "secondSource": "https://www.grandtheftwiki.com/Casing_the_Jewel_Store",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Simeon",
+        "url": "https://gta.fandom.com/wiki/Repossession",
+        "evidenceMission": "Repossession",
+        "secondSource": "https://www.grandtheftwiki.com/Repossession",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Lamar",
+        "url": "https://gta.fandom.com/wiki/Hood_Safari",
+        "evidenceMission": "Hood Safari",
+        "secondSource": "https://www.grandtheftwiki.com/Hood_Safari",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Steve Haines",
+        "url": "https://gta.fandom.com/wiki/By_the_Book",
+        "evidenceMission": "By the Book",
+        "secondSource": "https://www.grandtheftwiki.com/By_the_Book",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Dave Norton",
+        "url": "https://gta.fandom.com/wiki/Dead_Man_Walking",
+        "evidenceMission": "Dead Man Walking",
+        "secondSource": "https://www.grandtheftwiki.com/Dead_Man_Walking",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Martin Madrazo",
+        "url": "https://gta.fandom.com/wiki/Caida_Libre",
+        "evidenceMission": "Caida Libre",
+        "secondSource": "https://www.grandtheftwiki.com/Caida_Libre",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Solomon Richards",
+        "url": "https://gta.fandom.com/wiki/Legal_Trouble",
+        "evidenceMission": "Legal Trouble",
+        "secondSource": "https://www.grandtheftwiki.com/Legal_Trouble",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Devin Weston",
+        "url": "https://gta.fandom.com/wiki/Eye_in_the_Sky",
+        "evidenceMission": "Eye in the Sky",
+        "secondSource": "https://www.grandtheftwiki.com/Eye_in_the_Sky",
+        "bothSourcesNameGiver": true
+      },
+      {
+        "name": "Tao Cheng",
+        "url": "https://gta.fandom.com/wiki/Trevor_Philips_Industries",
+        "evidenceMission": "Trevor Philips Industries",
+        "secondSource": "https://www.grandtheftwiki.com/Trevor_Philips_Industries",
+        "bothSourcesNameGiver": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "gta3-bomb-da-base-act-2",
+      "game": "Grand Theft Auto III",
+      "mission": "Bomb Da Base: Act II",
+      "giver": "8-Ball",
+      "fame": "[high] Well-known explosives mission; direct continuation of Act I. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Bomb_Da_Base:_Act_II",
+          "quote": "Bomb Da Base: Act II is a mission in [game] given to protagonist Claude by explosives expert 8-Ball from his shop in Harwood, Portland, Liberty City.",
+          "infoboxFor": "{{For|game=III|8ball}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Bomb_Da_Base_Act_II",
+          "quote": "Bomb Da Base Act II is a mission in Grand Theft Auto III given to protagonist Claude by explosives expert 8-Ball from his shop in Saint Mark's, Portland, Liberty City.",
+          "infoboxFor": "[[8-Ball]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Salvatore Leone",
+        "Joey Leone",
+        "Luigi Goterelli"
+      ],
+      "reasons": [
+        "هو اللي عطاك الجزء الأول (Act I) من نفس المهمة",
+        "من عائلة ليون وله كراج يعطيك منه مهام",
+        "يعطيك مهام من ناديه بحي الرد لايت"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta3-dead-skunk-in-the-trunk",
+      "game": "Grand Theft Auto III",
+      "mission": "Dead Skunk in the Trunk",
+      "giver": "Joey Leone",
+      "fame": "[high] Widely-quoted title; early Leone-family mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Dead_Skunk_in_the_Trunk",
+          "quote": "Dead Skunk in the Trunk is a mission in Grand Theft Auto III given to Claude by Joey Leone from his garage in Trenton, Portland, Liberty City.",
+          "infoboxFor": "{{For|game=III|joey}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Dead_Skunk_in_the_Trunk",
+          "quote": "Dead Skunk in the Trunk is a mission in Grand Theft Auto III given to protagonist Claude by Joey Leone from his garage in Trenton, Portland, Liberty City.",
+          "infoboxFor": "[[Joey Leone]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Luigi Goterelli",
+        "Salvatore Leone",
+        "8-Ball"
+      ],
+      "reasons": [
+        "يعطيك مهام من ناديه بحي الرد لايت",
+        "دون عائلة ليون",
+        "خبير المتفجرات"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta3-last-requests",
+      "game": "Grand Theft Auto III",
+      "mission": "Last Requests",
+      "giver": "Salvatore Leone",
+      "fame": "[moderate] Final mission of the Leone arc. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Last_Requests",
+          "quote": "Last Requests is the final mission in [game] given to protagonist Claude by Leone Crime Family Don Salvatore Leone from his mansion in Portland Beach, Portland, Liberty City.",
+          "infoboxFor": "{{For|game=III|salvatore}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Last_Requests",
+          "quote": "Last Requests is a mission in Grand Theft Auto III given to protagonist Claude by Leone Family Don Salvatore Leone from his mansion in Saint Mark's, Portland, Liberty City.",
+          "infoboxFor": "[[Salvatore Leone]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Joey Leone",
+        "Luigi Goterelli",
+        "Asuka Kasen"
+      ],
+      "reasons": [
+        "من عائلة ليون وله كراج يعطيك منه مهام",
+        "يعطيك مهام من ناديه بحي الرد لايت",
+        "زعيمة الياكوزا"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta3-arms-shortage",
+      "game": "Grand Theft Auto III",
+      "mission": "Arms Shortage",
+      "giver": "Ray Machowski",
+      "fame": "[moderate] Corrupt-cop mission; recognisable GTA III oddity. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Arms_Shortage",
+          "quote": "Arms Shortage is a mission in [game] given by LCPD police officer Ray Machowski to protagonist Claude from the toilet block in Belleville Park, Staunton Island, Liberty City.",
+          "infoboxFor": "{{For|game=III|ray}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Arms_Shortage",
+          "quote": "Arms Shortage is a mission in Grand Theft Auto III given by LCPD police officer Ray Machowski to protagonist Claude from the toilet block in Belleville Park, Staunton Island, Liberty City.",
+          "infoboxFor": "[[Ray Machowski]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Donald Love",
+        "Asuka Kasen",
+        "8-Ball"
+      ],
+      "reasons": [
+        "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
+        "زعيمة الياكوزا",
+        "خبير المتفجرات"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta3-espresso-2-go",
+      "game": "Grand Theft Auto III",
+      "mission": "Espresso-2-Go!",
+      "giver": "Asuka Kasen",
+      "fame": "[moderate] Recognisable title (Yakuza arc). (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Espresso-2-Go!",
+          "quote": "Espresso-2-Go! is a mission in [game] given to protagonist Claude by new Yakuza leader Asuka Kasen from a Panlantic Construction Company construction site in Fort Staunton, Staunton Island, Liberty City.",
+          "infoboxFor": "{{For|game=III|asuka}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Espresso-2-Go!",
+          "quote": "Espresso-2-Go! is a mission in Grand Theft Auto III given to protagonist Claude by Yakuza co-leader Asuka Kasen from a Panlantic Construction Company construction site in Fort Staunton, Staunton Island, Liberty City.",
+          "infoboxFor": "[[Asuka Kasen]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Donald Love",
+        "King Courtney",
+        "Salvatore Leone"
+      ],
+      "reasons": [
+        "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
+        "زعيم عصابة اليارديز",
+        "دون عائلة ليون"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta3-waka-gashira-wipeout",
+      "game": "Grand Theft Auto III",
+      "mission": "Waka-Gashira Wipeout!",
+      "giver": "Donald Love",
+      "fame": "[high] Distinctive title; Yakuza-war mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Waka-Gashira_Wipeout!",
+          "quote": "Waka-Gashira Wipeout! is a mission in [game] given to protagonist Claude by media tycoon and businessman Donald Love from the Love Media building in the Bedford Point district of Staunton Island, Liberty City.",
+          "infoboxFor": "{{For|game=III|donald}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Waka-Gashira_Wipeout!",
+          "quote": "Waka-Gashira Wipeout! is a mission in Grand Theft Auto III given to protagonist Claude by media tycoon and businessman Donald Love from the Love Media building in Bedford Point, Staunton Island, Liberty City.",
+          "infoboxFor": "[[Donald Love]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Asuka Kasen",
+        "King Courtney",
+        "Salvatore Leone"
+      ],
+      "reasons": [
+        "زعيمة الياكوزا",
+        "زعيم عصابة اليارديز",
+        "دون عائلة ليون"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta3-kingdom-come",
+      "game": "Grand Theft Auto III",
+      "mission": "Kingdom Come",
+      "giver": "King Courtney",
+      "fame": "[moderate] Yardies arc mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Kingdom_Come",
+          "quote": "Kingdom Come is the final mission in [game] given to protagonist Claude by Uptown Yardies leader King Courtney from the payphone on the Liberty Campus in Staunton Island, Liberty City.",
+          "infoboxFor": "{{For|game=III|yardie}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Kingdom_Come",
+          "quote": "Kingdom Come is a mission in Grand Theft Auto III given to protagonist Claude by Uptown Yardies leader King Courtney in Liberty Campus, Staunton Island, Liberty City.",
+          "infoboxFor": "[[King Courtney]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Donald Love",
+        "Asuka Kasen",
+        "8-Ball"
+      ],
+      "reasons": [
+        "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
+        "زعيمة الياكوزا",
+        "خبير المتفجرات"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta3-drive-misty-for-me",
+      "game": "Grand Theft Auto III",
+      "mission": "Drive Misty For Me",
+      "giver": "Luigi Goterelli",
+      "fame": "[moderate] Recognisable pun title. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Drive_Misty_For_Me",
+          "quote": "Drive Misty For Me is a mission in Grand Theft Auto III given to protagonist Claude by Luigi Goterelli from Luigi's Sex Club 7 bar in the Red Light District of Portland, Liberty City.",
+          "infoboxFor": "{{For|game=III|luigi}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Drive_Misty_For_Me",
+          "quote": "Drive Misty For Me\" is a mission in Grand Theft Auto III given to protagonist Claude by Luigi Goterelli from Sex Club Seven bar in the Red Light District of Portland, Liberty City.",
+          "infoboxFor": "[[Luigi Goterelli]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Joey Leone",
+        "Salvatore Leone",
+        "Asuka Kasen"
+      ],
+      "reasons": [
+        "من عائلة ليون وله كراج يعطيك منه مهام",
+        "دون عائلة ليون",
+        "زعيمة الياكوزا"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta3-sayonara-salvatore",
+      "game": "Grand Theft Auto III",
+      "mission": "Sayonara Salvatore",
+      "giver": "Asuka Kasen",
+      "fame": "[high] Known as the Salvatore hit. NOTE: title contains Salvatore (a decoy, not the giver); reviewer decides if fair. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Sayonara_Salvatore",
+          "quote": "Sayonara Salvatore is a mission in Grand Theft Auto III, given to protagonist Claude by Yakuza co-leader Asuka Kasen from her condominium in the Newport district of Staunton Island, Liberty City.",
+          "infoboxFor": "{{For|game=III|asuka}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Sayonara_Salvatore",
+          "quote": "Sayonara Salvatore is a mission in Grand Theft Auto III, given to protagonist Claude by Yakuza co-leader Asuka Kasen from her condominium in the Newport district of Staunton Island, Liberty City",
+          "infoboxFor": "[[Asuka Kasen]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Ray Machowski",
+        "Donald Love",
+        "King Courtney"
+      ],
+      "reasons": [
+        "الشرطي الفاسد اللي يعطيك مهام من التلفون",
+        "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
+        "زعيم عصابة اليارديز"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): fix, «Salvatore Leone» replaced by «Ray Machowski» (could be ruled out without knowing the mission)"
+    },
+    {
+      "key": "gtavc-four-iron",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Four Iron",
+      "giver": "Avery Carrington",
+      "fame": "[high] One of the best-known Vice City missions. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Four_Iron",
+          "quote": "Four Iron is the first mission in [game] given to protagonist Tommy Vercetti by property developer Avery Carrington from his limo in his construction site in Vice Point, Vice City.",
+          "infoboxFor": "{{For|game=VC|avery}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Four_Iron",
+          "quote": "Four Iron is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by property developer Avery Carrington from his construction site in Vice Point, Vice City.",
+          "infoboxFor": "[[Avery Carrington]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Colonel Cortez",
+        "Ricardo Diaz",
+        "Ken Rosenberg"
+      ],
+      "reasons": [
+        "العقيد المتقاعد",
+        "بارون المخدرات",
+        "المحامي اللي يمشي أمورك"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtavc-demolition-man",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Demolition Man",
+      "giver": "Avery Carrington",
+      "fame": "[high] RC-helicopter demolition; named in the brief. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Demolition_Man",
+          "quote": "Demolition Man is a mission in [game] given to protagonist Tommy Vercetti by property developer Avery Carrington from his construction site in Vice Point, Vice City Beach, Vice City.",
+          "infoboxFor": "{{For|game=VC|avery}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Demolition_Man",
+          "quote": "Demolition Man is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Texas property developer Avery Carrington from his construction site in Vice Point, Vice City.",
+          "infoboxFor": "[[Avery Carrington]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Phil Cassidy",
+        "Colonel Cortez",
+        "Earnest Kelly"
+      ],
+      "reasons": [
+        "تاجر السلاح",
+        "العقيد المتقاعد",
+        "صاحب المطبعة"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtavc-the-party",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "The Party",
+      "giver": "Ken Rosenberg",
+      "fame": "[moderate] Early Ken Rosenberg mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/The_Party",
+          "quote": "The Party is the first mission in [game] given to the protagonist Tommy Vercetti by lawyer Ken Rosenberg from his office in Washington Beach, Vice City.",
+          "infoboxFor": "{{For|game=VC|lawyer}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/The_Party",
+          "quote": "The Party is a mission in Grand Theft Auto: Vice City given to the protagonist Tommy Vercetti by lawyer Ken Rosenberg from his office in Washington Beach, Vice City.",
+          "infoboxFor": "[[Ken Rosenberg]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Colonel Cortez",
+        "Phil Cassidy",
+        "Avery Carrington"
+      ],
+      "reasons": [
+        "العقيد المتقاعد",
+        "تاجر السلاح",
+        "مطوّر عقاري يعطيك مهام تخريب"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtavc-mall-shootout",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Mall Shootout",
+      "giver": "Colonel Cortez",
+      "fame": "[high] Well-known Vice City mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Mall_Shootout",
+          "quote": "Mall Shootout is a mission in [game] given to protagonist Tommy Vercetti by retired army colonel Juan Cortez from his yacht docked in Ocean Bay Marina in Ocean Beach, Vice City.",
+          "infoboxFor": "{{For|game=VC|colonel}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Mall_Shootout",
+          "quote": "Mall Shootout is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Juan Cortez from his yacht in Ocean Beach/Viceport, Vice City.",
+          "infoboxFor": "Colonel Cortez"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Ricardo Diaz",
+        "Avery Carrington",
+        "Phil Cassidy"
+      ],
+      "reasons": [
+        "بارون المخدرات",
+        "مطوّر عقاري يعطيك مهام تخريب",
+        "تاجر السلاح"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtavc-sir-yes-sir",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Sir, Yes Sir!",
+      "giver": "Colonel Cortez",
+      "fame": "[high] Well-known military mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Sir,_Yes_Sir!",
+          "quote": "Sir, Yes, Sir! is a mission in [game] given to protagonist Tommy Vercetti by retired army colonel Juan Cortez from his yacht docked in the Ocean Bay Marina in Ocean Beach, Vice City.",
+          "infoboxFor": "{{For|game=VC|colonel}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Sir,_Yes_Sir!",
+          "quote": "Sir, Yes, Sir! is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by retired army colonel Juan Cortez from his yacht docked in the Ocean Bay Marina in Ocean Beach/Viceport, Vice City.",
+          "infoboxFor": "[[Juan Cortez]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Phil Cassidy",
+        "Ricardo Diaz",
+        "Mitch Baker"
+      ],
+      "reasons": [
+        "تاجر السلاح",
+        "بارون المخدرات",
+        "زعيم عصابة الدراجات"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtavc-phnom-penh-86",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Phnom Penh '86",
+      "giver": "Ricardo Diaz",
+      "fame": "[high] Well-known Diaz-arc mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Phnom_Penh_'86",
+          "quote": "Phnom Penh '86 is a mission in [game] given to protagonist Tommy Vercetti by drug baron Ricardo Diaz from his mansion on Starfish Island, Vice City.",
+          "infoboxFor": "{{For|game=VC|diaz}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Phnom_Penh_'86",
+          "quote": "Phnom Penh '86 is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by drug baron Ricardo Diaz from his mansion on Starfish Island, Vice City.",
+          "infoboxFor": "[[Ricardo Diaz]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Colonel Cortez",
+        "Umberto Robina",
+        "Phil Cassidy"
+      ],
+      "reasons": [
+        "العقيد المتقاعد",
+        "زعيم الكوبيين",
+        "تاجر السلاح وماضيه بالحرب"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): fix, «Mr. Black» replaced by «Phil Cassidy» (could be ruled out without knowing the mission)"
+    },
+    {
+      "key": "gtavc-trojan-voodoo",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Trojan Voodoo",
+      "giver": "Umberto Robina",
+      "fame": "[moderate] Cubans-arc mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Trojan_Voodoo",
+          "quote": "Trojan Voodoo is the final mission in [game] given to protagonist Tommy Vercetti by Cubans leader Umberto Robina from his father's café in Little Havana, Vice City.",
+          "infoboxFor": "{{For|game=VC|cubans}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Trojan_Voodoo",
+          "quote": "Trojan Voodoo is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Cubans leader Umberto Robina from his father's café in Little Havana, Vice City.",
+          "infoboxFor": "[[Umberto Robina]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Auntie Poulet",
+        "Ricardo Diaz",
+        "Colonel Cortez"
+      ],
+      "reasons": [
+        "زعيمة الهايتيين",
+        "بارون المخدرات",
+        "العقيد المتقاعد"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtavc-dildo-dodo",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Dildo Dodo",
+      "giver": "Steve Scott",
+      "fame": "[high] Meme-famous title. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Dildo_Dodo",
+          "quote": "Dildo Dodo is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by porn film director Steve Scott at the InterGlobal Films studio in Prawn Island, Vice City.",
+          "infoboxFor": "{{For|game=VC|filmstudio}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Dildo_Dodo",
+          "quote": "Dildo Dodo is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by porn film director Steve Scott at the InterGlobal Films studio in Prawn Island, Vice City.",
+          "infoboxFor": "[[Steve Scott]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Mr. Black",
+        "Ken Rosenberg",
+        "Avery Carrington"
+      ],
+      "reasons": [
+        "يتصل عليك بالتلفون ويعطيك أهداف",
+        "المحامي اللي يمشي أمورك",
+        "مطوّر عقاري يعطيك مهام تخريب"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, crude title on a shared family screen"
+    },
+    {
+      "key": "gtavc-juju-scramble",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Juju Scramble",
+      "giver": "Auntie Poulet",
+      "fame": "[moderate] Distinctive Haitians-arc title. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Juju_Scramble",
+          "quote": "Juju Scramble is the first mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Haitian gang leader Auntie Poulet from her home in Little Haiti, Vice City.",
+          "infoboxFor": "{{For|game=VC|haitians}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Juju_Scramble",
+          "quote": "Juju Scramble is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Haitians leader Auntie Poulet from her home in Little Haiti, Vice City.",
+          "infoboxFor": "[[Auntie Poulet]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Umberto Robina",
+        "Mitch Baker",
+        "Ricardo Diaz"
+      ],
+      "reasons": [
+        "زعيم الكوبيين",
+        "زعيم عصابة الدراجات",
+        "بارون المخدرات"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, answer readable from the title (D-040): juju reads as voodoo, so Auntie Poulet; also obscure"
+    },
+    {
+      "key": "gtasa-wrong-side-of-the-tracks",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Wrong Side of the Tracks",
+      "giver": "Big Smoke",
+      "fame": "[high] The 'follow the damn train' mission; most memed SA mission. Wiki wording: Big Smoke gives it 'under inspiration from' CRASH, giver is still Big Smoke in both sources. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Wrong_Side_of_the_Tracks",
+          "quote": "Wrong Side of the Tracks is a mission in [game] given to protagonist Carl Johnson by Grove Street Families member Melvin \"Big Smoke\" Harris from his home in Idlewood, Los Santos, San Andreas.",
+          "infoboxFor": "{{For|game=SA|smoke}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Wrong_Side_of_the_Tracks",
+          "quote": "Wrong Side of the Tracks is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by secondary antagonist and high-ranking Grove Street Families member Melvin \"Big Smoke\" Harris, under inspiration from the primarily antagonistic C.R.A.S.H. team, from his house in Idlewood, Los Santos.",
+          "infoboxFor": "[[Big Smoke]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Sweet",
+        "Ryder",
+        "Frank Tenpenny"
+      ],
+      "reasons": [
+        "أخوك وزعيم الجروف ستريت",
+        "من شلة الجروف",
+        "الشرطي الفاسد"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtasa-drive-thru",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Drive-Thru",
+      "giver": "Sweet",
+      "fame": "[high] Iconic early Grove Street mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Drive-Thru",
+          "quote": "Drive-Thru is a mission in [game] given to protagonist Carl Johnson by Grove Street Families leader Sean \"Sweet\" Johnson from his home in Ganton, Los Santos, San Andreas.",
+          "infoboxFor": "{{For|game=SA|sweet}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Drive-Thru",
+          "quote": "Drive-Thru is the fifth storyline mission and third central storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by his brother, deuteragonist and Grove Street Families leader Sean \"Sweet\" Johnson from his house in the Grove Street cul-de-sac in Ganton, Los Santos, San Andreas.",
+          "infoboxFor": "[[Sweet]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Big Smoke",
+        "Ryder",
+        "OG Loc"
+      ],
+      "reasons": [
+        "صاحبك بالعصابة",
+        "من شلة الجروف",
+        "مغني الراب اللي يشتغل ببرجر شوت"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtasa-reuniting-the-families",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Reuniting the Families",
+      "giver": "Sweet",
+      "fame": "[high] Climax of the Los Santos arc. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Reuniting_the_Families",
+          "quote": "Reuniting the Families is a mission in Grand Theft Auto: San Andreas given to protagonist Carl Johnson by Grove Street Families leader Sean \"Sweet\" Johnson from his home in Ganton, Los Santos, San Andreas.",
+          "infoboxFor": "{{For|game=SA|sweet}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Reuniting_the_Families",
+          "quote": "Reuniting the Families is the twenty-sixth storyline mission and the twenty-fourth central storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by his brother, deueragonist and Grove Street Families leader Sean \"Sweet\" Johnson from his house in Ganton, Los Santos, San Andreas.",
+          "infoboxFor": "[[Sweet]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Cesar Vialpando",
+        "Big Smoke",
+        "The Truth"
+      ],
+      "reasons": [
+        "زعيم لوس أزتيكاس",
+        "صاحبك بالعصابة",
+        "الهبي صاحب المزرعة"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtasa-body-harvest",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Body Harvest",
+      "giver": "The Truth",
+      "fame": "[moderate] Memorable exile-chapter mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Body_Harvest",
+          "quote": "Body Harvest is a mission in [game] given to protagonist Carl Johnson by pot-growing hippie The Truth from the U Get Inn Motel in the town of Angel Pine in Whetstone, San Andreas.",
+          "infoboxFor": "{{For|game=SA|truth}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Body_Harvest",
+          "quote": "Body Harvest is the thirtieth storyline mission, the twenty-eighth central storyline mission and the third exile chapter mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by pot-growing hippie The Truth from the U Get Inn Motel in the town of Angel Pine in Whetstone, San Andreas.",
+          "infoboxFor": "[[The Truth]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Mike Toreno",
+        "Zero",
+        "Woozie"
+      ],
+      "reasons": [
+        "العميل الحكومي",
+        "صاحب متجر الإلكترونيات",
+        "زعيم التراياد"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtasa-freefall",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Freefall",
+      "giver": "Salvatore Leone",
+      "fame": "[high] Famous skydive-themed mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Freefall",
+          "quote": "Freefall is a mission in Grand Theft Auto: San Andreas given to protagonist Carl Johnson by Leone Family Don Salvatore Leone from the Caligula's Palace, a casino located along The Strip in Las Venturas, San Andreas.",
+          "infoboxFor": "{{For|game=SA|mafiaSal}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Freefall",
+          "quote": "Freefall is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by Leone Family don Salvatore from the office in Caligula's Palace, a casino located along The Strip in Las Venturas, San Andreas.",
+          "infoboxFor": "[[Salvatore Leone]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Woozie",
+        "Mike Toreno",
+        "Zero"
+      ],
+      "reasons": [
+        "زعيم التراياد",
+        "العميل الحكومي",
+        "صاحب متجر الإلكترونيات"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtasa-air-raid",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Air Raid",
+      "giver": "Zero",
+      "fame": "[high] Infamous RC-plane mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Air_Raid",
+          "quote": "Air Raid is a mission in [game] given to protagonist Carl Johnson by electronics expert Zero from his store in Garcia, San Fierro, San Andreas.",
+          "infoboxFor": "{{For|game=SA|zero}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Air_Raid",
+          "quote": "Air Raid is a playably voluntary but canonically mandatory storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by electronics expert Zero from his RC store in the Garcia district of San Fierro, San Andreas.",
+          "infoboxFor": "[[Zero]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Mike Toreno",
+        "Woozie",
+        "The Truth"
+      ],
+      "reasons": [
+        "العميل الحكومي",
+        "زعيم التراياد",
+        "الهبي صاحب المزرعة"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtasa-tanker-commander",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Tanker Commander",
+      "giver": "Catalina",
+      "fame": "[moderate] Early Red County mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Tanker_Commander",
+          "quote": "Tanker Commander is a mission in [game] given to protagonist Carl Johnson by Catalina from the Gasso filling station in the town of Dillimore in Red County, San Andreas.",
+          "infoboxFor": "{{For|game=SA|robberyCS}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Tanker_Commander",
+          "quote": "Tanker Commander is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by countryside criminal Catalina from the Gasso filling station in the town of Dillimore in Red County, San Andreas.",
+          "infoboxFor": null
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Ryder",
+        "Cesar Vialpando",
+        "Woozie"
+      ],
+      "reasons": [
+        "من شلة الجروف",
+        "زعيم لوس أزتيكاس وكان معك بالريف",
+        "زعيم التراياد"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): fix, «OG Loc» replaced by «Cesar Vialpando» (could be ruled out without knowing the mission)"
+    },
+    {
+      "key": "gtasa-are-you-going-to-san-fierro",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Are You Going to San Fierro?",
+      "giver": "The Truth",
+      "fame": "[high] Distinctive title; the move to San Fierro. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Are_You_Going_to_San_Fierro?",
+          "quote": "Are You Going to San Fierro? is a mission in [game] given to protagonist Carl Johnson by pot-growing hippie The Truth from his farm in Leafy Hollow, Flint County, San Andreas.",
+          "infoboxFor": "{{For|game=SA|truth}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Are_You_Going_to_San_Fierro?",
+          "quote": "Are You Going to San Fierro? is the thirty-seventh storyline mission, thirty-fifth central storyline mission and tenth exile chapter mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by aging hippie The Truth from his farm in the Leafy Hollow area of Flint County, San Andreas.",
+          "infoboxFor": "[[The Truth]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Cesar Vialpando",
+        "Zero",
+        "Woozie"
+      ],
+      "reasons": [
+        "زعيم لوس أزتيكاس",
+        "صاحب متجر الإلكترونيات",
+        "زعيم التراياد"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtasa-interdiction",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Interdiction",
+      "giver": "Mike Toreno",
+      "fame": "[moderate] Toreno mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Interdiction",
+          "quote": "Interdiction is a mission in Grand Theft Auto: San Andreas given to protagonist Carl Johnson by government agent Mike Toreno from his ranch near Robada Intersection in Tierra Robada, San Andreas.",
+          "infoboxFor": "{{For|game=SA|toreno}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Interdiction",
+          "quote": "Interdiction is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by undercover government agent Michael \"Mike\" Toreno from his ranch in Tierra Robada, San Andreas.",
+          "infoboxFor": "[[Mike Toreno]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "The Truth",
+        "Zero",
+        "Woozie"
+      ],
+      "reasons": [
+        "الهبي صاحب المزرعة",
+        "صاحب متجر الإلكترونيات",
+        "زعيم التراياد"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gtasa-misappropriation",
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Misappropriation",
+      "giver": "Frank Tenpenny",
+      "fame": "[moderate] Las Venturas CRASH mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Misappropriation",
+          "quote": "Misappropriation is a mission in [game] given to protagonist Carl Johnson by C.R.A.S.H. officer Frank Tenpenny from a house in Prickle Pine, Las Venturas, San Andreas.",
+          "infoboxFor": "{{For|game=SA|crash}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Misappropriation",
+          "quote": "Misappropriation is a mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by corrupt C.R.A.S.H. officer Frank Tenpenny in Grand Theft Auto: San Andreas from the C.R.A.S.H. residence in Prickle Pine, Las Venturas.",
+          "infoboxFor": "[[Community Resources Against Street Hoodlums|C.R.A.S.H.]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Big Smoke",
+        "Mike Toreno",
+        "Salvatore Leone"
+      ],
+      "reasons": [
+        "صاحبك بالعصابة",
+        "العميل الحكومي",
+        "دون عائلة ليون"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta4-three-leaf-clover",
+      "game": "Grand Theft Auto IV",
+      "mission": "Three Leaf Clover",
+      "giver": "Packie",
+      "fame": "[high] The bank robbery; GTA IV's best-known mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Three_Leaf_Clover",
+          "quote": "Three Leaf Clover is a mission in [game] given to protagonist Niko Bellic by Irish gangster Patrick McReary from his mother's house in Meadows Park, Dukes, Liberty City.",
+          "infoboxFor": "{{For|game=IV|packie}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Three_Leaf_Clover",
+          "quote": "Three Leaf Clover is the third and final mission offered by Patrick McReary in Grand Theft Auto IV.",
+          "infoboxFor": "[[Patrick McReary]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Derrick",
+        "Francis McReary",
+        "Roman"
+      ],
+      "reasons": [
+        "من عائلة ماكريري ويشارك بالسرقة",
+        "نائب مفوض الشرطة",
+        "ابن عمك"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta4-clean-getaway",
+      "game": "Grand Theft Auto IV",
+      "mission": "Clean Getaway",
+      "giver": "Vlad",
+      "fame": "[high] Early chase mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Clean_Getaway",
+          "quote": "Clean Getaway is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Russian loan shark Vladimir Glebov from the Comrades Bar in Hove Beach, Broker, Liberty City.",
+          "infoboxFor": "{{For|game=IV|vlad}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Clean_Getaway",
+          "quote": "Clean Getaway is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Vladimir Glebov from Comrades Bar in Hove Beach, Broker, Liberty City.",
+          "infoboxFor": "[[Vladimir Glebov]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Roman",
+        "Dimitri",
+        "Mikhail Faustin"
+      ],
+      "reasons": [
+        "ابن عمك",
+        "المجرم الروسي",
+        "زعيم المافيا الروسية"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta4-museum-piece",
+      "game": "Grand Theft Auto IV",
+      "mission": "Museum Piece",
+      "giver": "Ray Boccino",
+      "fame": "[high] Museum heist. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Museum_Piece",
+          "quote": "Museum Piece is a mission in [game] given to protagonist Niko Bellic by Italian mobster Ray Boccino from the Drusilla's restaurant in Little Italy, Algonquin, Liberty City.",
+          "infoboxFor": "{{For|game=IV|ray}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Museum_Piece",
+          "quote": "Museum Piece is a mission given to Niko Bellic by Ray Boccino in Grand Theft Auto IV.",
+          "infoboxFor": "[[Ray Boccino]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Phil Bell",
+        "Jimmy Pegorino",
+        "Dimitri"
+      ],
+      "reasons": [
+        "من عائلة بيجورينو",
+        "زعيم عائلة بيجورينو",
+        "المجرم الروسي"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta4-undress-to-kill",
+      "game": "Grand Theft Auto IV",
+      "mission": "Undress to Kill",
+      "giver": "Dwayne",
+      "fame": "[moderate] Dwayne mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Undress_to_Kill",
+          "quote": "Undress to Kill is a mission in [game] given to protagonist Niko Bellic by Dwayne Forge from the Governor Greg Johnson Projects in Northwood, Algonquin, Liberty City.",
+          "infoboxFor": "{{For|game=IV|dwayne}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Undress_to_Kill",
+          "quote": "Undress to Kill is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Dwayne Forge from his apartment in Algonquin, Liberty City.",
+          "infoboxFor": "[[Dwayne Forge]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Playboy X",
+        "Brucie",
+        "Little Jacob"
+      ],
+      "reasons": [
+        "زعيم عصابة نورث هولاند",
+        "تاجر السيارات الفاخرة",
+        "الجامايكي صاحبك"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta4-deconstruction-for-beginners",
+      "game": "Grand Theft Auto IV",
+      "mission": "Deconstruction for Beginners",
+      "giver": "Playboy X",
+      "fame": "[high] Well-known construction-site mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Deconstruction_for_Beginners",
+          "quote": "Deconstruction for Beginners is a mission in [game] given to protagonist Niko Bellic by Trey \"Playboy X\" Stewart from his penthouse in Northwood, Algonquin, Liberty City.",
+          "infoboxFor": "{{For|game=IV|playboyx}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Deconstruction_for_Beginners",
+          "quote": "Deconstruction for Beginners is a mission given to Niko Bellic by Playboy X to clear a construction site taken over by the Mafia and the Union.",
+          "infoboxFor": "[[Playboy X]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Dwayne",
+        "Ray Boccino",
+        "Francis McReary"
+      ],
+      "reasons": [
+        "صاحبك دواين",
+        "المافيوزي الإيطالي",
+        "نائب مفوض الشرطة"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta4-blow-your-cover",
+      "game": "Grand Theft Auto IV",
+      "mission": "Blow Your Cover",
+      "giver": "Elizabeta",
+      "fame": "[moderate] Bohan mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Blow_Your_Cover",
+          "quote": "Blow Your Cover is a mission in [game] given to protagonist Niko Bellic by Puerto Rican drug dealer Elizabeta Torres from her apartment at the South Bohan Projects in South Bohan, Bohan, Liberty City.",
+          "infoboxFor": "{{For|game=IV|elizabeta}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Blow_Your_Cover",
+          "quote": "(intro sentence names no giver) [mission infobox 'for' field: Elizabeta Torres]",
+          "infoboxFor": "[[Elizabeta Torres]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Playboy X",
+        "Little Jacob",
+        "Dwayne"
+      ],
+      "reasons": [
+        "زعيم عصابة نورث هولاند",
+        "الجامايكي صاحبك",
+        "صاحبك دواين"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta4-the-master-and-the-molotov",
+      "game": "Grand Theft Auto IV",
+      "mission": "The Master and the Molotov",
+      "giver": "Dimitri",
+      "fame": "[moderate] Russian Mafia arc mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/The_Master_and_the_Molotov",
+          "quote": "The Master and the Molotov is a mission in [game] given to protagonist Niko Bellic by Russian mobster Dimitri Rascalov from the Funland in Firefly Island, Broker, Liberty City.",
+          "infoboxFor": "{{For|game=IV|dimitri}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/The_Master_and_the_Molotov",
+          "quote": "The Master and the Molotov is a mission in Grand Theft Auto IV, given to protagonist Niko Bellic by Dimitri Rascalov from the Hove Beach district of Broker, Liberty City.",
+          "infoboxFor": "[[Dimitri Rascalov]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Vlad",
+        "Mikhail Faustin",
+        "Roman"
+      ],
+      "reasons": [
+        "المرابي الروسي",
+        "زعيم المافيا الروسية",
+        "ابن عمك"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta4-uncle-vlad",
+      "game": "Grand Theft Auto IV",
+      "mission": "Uncle Vlad",
+      "giver": "Roman",
+      "fame": "[moderate] Early mission. NOTE: title contains Vlad (a decoy, not the giver); reviewer decides if fair. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Uncle_Vlad",
+          "quote": "Uncle Vlad is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by his cousin Roman Bellic from his taxi depot office in Hove Beach, Broker, Liberty City.",
+          "infoboxFor": "{{For|game=IV|roman}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Uncle_Vlad",
+          "quote": "Uncle Vlad is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by his cousin Roman Bellic from his cab depot.",
+          "infoboxFor": "[[Roman Bellic]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Brucie",
+        "Dimitri",
+        "Little Jacob"
+      ],
+      "reasons": [
+        "تاجر السيارات الفاخرة",
+        "المجرم الروسي",
+        "الجامايكي صاحبك"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): fix, «Vlad» replaced by «Brucie» (could be ruled out without knowing the mission)"
+    },
+    {
+      "key": "gta4-easy-as-can-be",
+      "game": "Grand Theft Auto IV",
+      "mission": "Easy as Can Be",
+      "giver": "Brucie",
+      "fame": "[moderate] Brucie mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Easy_as_Can_Be",
+          "quote": "Easy as Can Be is a mission in [game] given to protagonist Niko Bellic by luxury automotive entrepreneur Brucie Kibbutz from his apartment in BOABO, Broker, Liberty City.",
+          "infoboxFor": "{{For|game=IV|brucie}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Easy_as_Can_Be",
+          "quote": "(intro sentence names no giver) [mission infobox 'for' field: Brucie Kibbutz]",
+          "infoboxFor": "[[Brucie Kibbutz]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Little Jacob",
+        "Dwayne",
+        "Roman"
+      ],
+      "reasons": [
+        "الجامايكي صاحبك",
+        "صاحبك دواين",
+        "ابن عمك"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta4-shadow",
+      "game": "Grand Theft Auto IV",
+      "mission": "Shadow",
+      "giver": "Little Jacob",
+      "fame": "[moderate] Little Jacob mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Shadow",
+          "quote": "Shadow is a mission in [game] given to protagonist Niko Bellic by Jamaican gangster \"Little\" Jacob Hughes from his apartment in Schottler, Broker, Liberty City.",
+          "infoboxFor": "{{For|game=IV|jacob}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Shadow",
+          "quote": "Shadow is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Rastafarian Little Jacob from his apartment on Dillon St in the Schottler district of Broker, Liberty City.",
+          "infoboxFor": "[[Little Jacob]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Brucie",
+        "Dwayne",
+        "Roman"
+      ],
+      "reasons": [
+        "تاجر السيارات الفاخرة",
+        "صاحبك دواين",
+        "ابن عمك"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta5-franklin-and-lamar",
+      "game": "Grand Theft Auto V",
+      "mission": "Franklin and Lamar",
+      "giver": "Simeon",
+      "fame": "[high] Franklin's opening mission. NOTE: title contains Lamar (a decoy, not the giver); reviewer decides if fair. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Franklin_and_Lamar",
+          "quote": "Franklin and Lamar is the first mission in [game], given to protagonist Franklin Clinton by car dealer Simeon Yetarian.",
+          "infoboxFor": "{{For|game=V|simeon}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Franklin_and_Lamar",
+          "quote": "(intro sentence names no giver) [mission infobox 'for' field: Simeon Yetarian]",
+          "infoboxFor": "[[Simeon Yetarian]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Lamar",
+        "Lester",
+        "Steve Haines"
+      ],
+      "reasons": [
+        "هو اللي يسابقك بالمهمة، بس مو هو اللي عطاك الشغلة",
+        "مخطط السرقات",
+        "عميل FIB الفاسد"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): fix, reason for «Lamar» rewritten"
+    },
+    {
+      "key": "gta5-repossession",
+      "game": "Grand Theft Auto V",
+      "mission": "Repossession",
+      "giver": "Simeon",
+      "fame": "[moderate] Early Franklin mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Repossession",
+          "quote": "Repossession is a mission in [game], given to protagonist Franklin Clinton by Armenian car salesman Simeon Yetarian from his business in Pillbox Hill.",
+          "infoboxFor": "{{For|game=V|simeon}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Repossession",
+          "quote": "Repossession is a mission in Grand Theft Auto V, given by Simeon Yetarian to Franklin Clinton.",
+          "infoboxFor": "[[Simeon Yetarian]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Lamar",
+        "Devin Weston",
+        "Martin Madrazo"
+      ],
+      "reasons": [
+        "صاحب فرانكلين",
+        "رجل الأعمال",
+        "زعيم الكارتل"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta5-hood-safari",
+      "game": "Grand Theft Auto V",
+      "mission": "Hood Safari",
+      "giver": "Lamar",
+      "fame": "[high] Well-known Franklin/Trevor mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Hood_Safari",
+          "quote": "Hood Safari is a mission in [game], given by Lamar Davis to protagonists Franklin Clinton and Trevor Philips at Franklin's House, in Strawberry, South Los Santos, San Andreas.",
+          "infoboxFor": "{{For|game=V|franklinft}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Hood_Safari",
+          "quote": "Hood Safari is a mission in Grand Theft Auto V given to protagonist Franklin Clinton, later joined by Trevor Philips, by Lamar Davis from the Strawberry safehouse in Strawberry, Los Santos.",
+          "infoboxFor": "[[Lamar Davis]] <small>(Franklin's \"F\" icon appears on the [[radar]])</small>"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Simeon",
+        "Lester",
+        "Martin Madrazo"
+      ],
+      "reasons": [
+        "تاجر السيارات",
+        "مخطط السرقات",
+        "زعيم الكارتل"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta5-chop",
+      "game": "Grand Theft Auto V",
+      "mission": "Chop",
+      "giver": "Lamar",
+      "fame": "[moderate] Introduces Chop. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Chop_(mission)",
+          "quote": "Chop is a mission in [game], given to protagonist Franklin Clinton by Lamar Davis.",
+          "infoboxFor": "{{For|game=V|franklinf}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Chop_(mission)",
+          "quote": "Chop is a mission in Grand Theft Auto V given to Franklin Clinton by Lamar Davis from the Strawberry safehouse on Forum Dr in Strawberry, Los Santos.",
+          "infoboxFor": "[[Lamar Davis]]<br /><small>(Franklin's \"F\" icon is seen on the [[Radar]])</smal"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Simeon",
+        "Steve Haines",
+        "Lester"
+      ],
+      "reasons": [
+        "تاجر السيارات",
+        "عميل FIB الفاسد",
+        "مخطط السرقات"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gta5-by-the-book",
+      "game": "Grand Theft Auto V",
+      "mission": "By the Book",
+      "giver": "Steve Haines",
+      "fame": "[high] The torture mission; widely discussed. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/By_the_Book",
+          "quote": "By the Book is a mission in [game], given by FIB agent Steve Haines to protagonists Michael De Santa and Trevor Philips at the Walker & Sons Warehouse, on Dutch London Street in Banning, South Los Santos, San Andreas.",
+          "infoboxFor": "[[Steve Haines]]"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/By_the_Book",
+          "quote": "By the Book is a mission in Grand Theft Auto V given to protagonists Michael De Santa and Trevor Philips by corrupt FIB agent Steve Haines from a warehouse along Dutch London St in Banning, Los Santos.",
+          "infoboxFor": "[[Steve Haines]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Dave Norton",
+        "Lester",
+        "Martin Madrazo"
+      ],
+      "reasons": [
+        "شريك هاينز في FIB، يمشي مع مايكل من أول القصة",
+        "مخطط السرقات",
+        "زعيم الكارتل"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): fix, reason for «Dave Norton» rewritten"
+    },
+    {
+      "key": "gta5-dead-man-walking",
+      "game": "Grand Theft Auto V",
+      "mission": "Dead Man Walking",
+      "giver": "Dave Norton",
+      "fame": "[moderate] FIB-arc mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Dead_Man_Walking",
+          "quote": "Dead Man Walking is a mission in [game], given to protagonist Michael De Santa by FIB agent Dave Norton.",
+          "infoboxFor": "{{For|game=V|davem}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Dead_Man_Walking",
+          "quote": "Dead Man Walking is a mission in Grand Theft Auto V given to protagonist Michael De Santa from corrupt FIB agent Dave Norton from the Galileo Observatory in Los Santos.",
+          "infoboxFor": "[[Dave Norton]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Steve Haines",
+        "Lester",
+        "Devin Weston"
+      ],
+      "reasons": [
+        "عميل FIB الفاسد",
+        "مخطط السرقات",
+        "رجل الأعمال"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta5-caida-libre",
+      "game": "Grand Theft Auto V",
+      "mission": "Caida Libre",
+      "giver": "Martin Madrazo",
+      "fame": "[moderate] Madrazo-arc mission. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Caida_Libre",
+          "quote": "Caida Libre is a mission in [game], given by Martin Madrazo to protagonists Michael De Santa and Trevor Philips.",
+          "infoboxFor": "{{For|game=V|madrazo}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Caida_Libre",
+          "quote": "Caida Libre is a mission in Grand Theft Auto V given to protagonists Michael De Santa and Trevor Philips by Madrazo Cartel leader Martin Madrazo from his ranch just outside Los Santos.",
+          "infoboxFor": "[[Martin Madrazo]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Devin Weston",
+        "Tao Cheng",
+        "Lester"
+      ],
+      "reasons": [
+        "رجل الأعمال",
+        "التاجر الصيني",
+        "مخطط السرقات"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, not famous enough for a casual fan (D-019)"
+    },
+    {
+      "key": "gta5-casing-the-jewel-store",
+      "game": "Grand Theft Auto V",
+      "mission": "Casing the Jewel Store",
+      "giver": "Lester",
+      "fame": "[high] Prelude to the Jewel Store Job. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Casing_the_Jewel_Store",
+          "quote": "Casing the Jewel Store is a mission in Grand Theft Auto V, given to protagonist Michael De Santa by Lester Crest.",
+          "infoboxFor": "{{For|game=V|lesterm}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Casing_the_Jewel_Store",
+          "quote": "Casing the Jewel Store is a mission in Grand Theft Auto V, given by Lester Crest to Michael De Santa from the Darnell Bros. garment factory on Popular St in La Mesa, Los Santos.",
+          "infoboxFor": "[[Lester Crest]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Steve Haines",
+        "Martin Madrazo",
+        "Devin Weston"
+      ],
+      "reasons": [
+        "عميل FIB الفاسد",
+        "زعيم الكارتل",
+        "رجل الأعمال"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, answer readable from the title (D-040): a heist prelude points to Lester; no other option plans heists"
+    },
+    {
+      "key": "gta5-friend-request",
+      "game": "Grand Theft Auto V",
+      "mission": "Friend Request",
+      "giver": "Lester",
+      "fame": "[moderate] Michael meets Lester. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Friend_Request",
+          "quote": "Friend Request is the first mission in [game] given to protagonist Michael De Santa by Lester Crest.",
+          "infoboxFor": "{{For|game=V|lesterm}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Friend_Request",
+          "quote": "Friend Request is a mission in Grand Theft Auto V, given by Lester Crest to Michael De Santa.",
+          "infoboxFor": "[[Lester Crest]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Solomon Richards",
+        "Dave Norton",
+        "Devin Weston"
+      ],
+      "reasons": [
+        "منتج الأفلام",
+        "عميل FIB الفاسد",
+        "رجل الأعمال"
+      ],
+      "bank": true,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
+    },
+    {
+      "key": "gtavc-alloy-wheels-of-steel",
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Alloy Wheels of Steel",
+      "giver": "Mitch Baker",
+      "fame": "[high] Distinctive bikers-arc title. (Data-role judgement; reviewer to confirm)",
+      "sources": [
+        {
+          "source": "GTA Wiki (Fandom)",
+          "url": "https://gta.fandom.com/wiki/Alloy_Wheels_of_Steel",
+          "quote": "Alloy Wheels of Steel is the first mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Bikers leader \"Big\" Mitch Baker from The Greasy Chopper bar in Downtown, Vice City.",
+          "infoboxFor": "{{For|game=VC|bikers}}"
+        },
+        {
+          "source": "Grand Theft Wiki",
+          "url": "https://www.grandtheftwiki.com/Alloy_Wheels_of_Steel",
+          "quote": "Alloy Wheels of Steel is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Bikers leader \"Big\" Mitch Baker from The Greasy Chopper bar in Downtown, Vice City.",
+          "infoboxFor": "[[Mitch Baker|Big Mitch Baker]]"
+        }
+      ],
+      "confidence": "verified",
+      "distractors": [
+        "Auntie Poulet",
+        "Umberto Robina",
+        "Phil Cassidy"
+      ],
+      "reasons": [
+        "زعيمة الهايتيين",
+        "زعيم الكوبيين",
+        "تاجر السلاح"
+      ],
+      "bank": false,
+      "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, answer readable from the title (D-040): wheels, and Mitch is the only biker option"
+    }
+  ],
+  "withheld": [
+    {
+      "game": "Grand Theft Auto III",
+      "mission": "Luigi's Girls",
+      "why": "Title contains the giver's name (Luigi)."
+    },
+    {
+      "game": "Grand Theft Auto III",
+      "mission": "Rigged to Blow",
+      "why": "Fandom infobox giver code is 'hood' (a group, no named person; intro empty) vs Grand Theft Wiki D-Ice. Single usable source."
+    },
+    {
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Rub Out",
+      "why": "Sources disagree: Fandom intro says Lance Vance gives it; Grand Theft Wiki says Tommy does it independently (infobox 'Tommy Vercetti, yet marked as Ricardo Diaz')."
+    },
+    {
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Keep Your Friends Close...",
+      "why": "No giver: Tommy performs it independently (both wikis)."
+    },
+    {
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Cop Land",
+      "why": "No giver: Tommy performs it independently (both wikis)."
+    },
+    {
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Bar Brawl",
+      "why": "No giver: Tommy performs it independently (both wikis)."
+    },
+    {
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "The Driver / The Shootist / The Job",
+      "why": "Malibu Club asset missions: giver is a property, not a character."
+    },
+    {
+      "game": "Grand Theft Auto: Vice City",
+      "mission": "Love Juice / Publicity Tour",
+      "why": "Giver is a band (Love Fist), not a single character."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Burning Desire",
+      "why": "Three givers (Tenpenny, Pulaski, Hernandez - C.R.A.S.H.) per both wikis."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Los Desperados",
+      "why": "Sources disagree: Fandom Sweet; Grand Theft Wiki Cesar Vialpando."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "A Home in the Hills",
+      "why": "Sources disagree: Fandom Wu Zi Mu; Grand Theft Wiki Madd Dogg (and Madd Dogg is a name-risk)."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "End of the Line",
+      "why": "Grand Theft Wiki: 'accessed independently' by CJ, only 'given by' Sweet loosely; start vs give ambiguous."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Beat Down on B Dup",
+      "why": "Grand Theft Wiki: 'accessed independently ... under the inspiration of' Sweet; Fandom says Sweet gives it. Start vs give ambiguous."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "The Green Sabre",
+      "why": "Grand Theft Wiki: accessed independently under inspiration of Sweet; Fandom intro empty. Ambiguous."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Fender Ketchup",
+      "why": "Grand Theft Wiki: accessed independently under inspiration of Woozie; Fandom says Wu Zi Mu gives it. Start vs give ambiguous."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Architectural Espionage / Cop Wheels",
+      "why": "Grand Theft Wiki infobox 'No Boss' and 'accessed independently'; Fandom says Wu Zi Mu gives them."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Yay Ka-Boom-Boom",
+      "why": "Fandom intro names a group (Mountain Cloud Boys Triad), not a person; only Grand Theft Wiki names Wu Zi Mu. Single source."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Vertical Bird",
+      "why": "Fandom infobox giver code is 'cj' but intro says Mike Toreno; Grand Theft Wiki infobox says Mike Toreno. Internal Fandom conflict."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Learning to Fly",
+      "why": "A mission strand (school), not one mission."
+    },
+    {
+      "game": "Grand Theft Auto: San Andreas",
+      "mission": "Ryder / OG Loc / Madd Dogg / Sweet's Girl (title-name missions)",
+      "why": "Excluded by brief: title contains the giver's name. Not fetched."
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "mission": "Crime and Punishment",
+      "why": "Grand Theft Wiki infobox lists three (Roman, Mikhail Faustin, Dimitri Rascalov); Fandom says Roman."
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "mission": "Rigged to Blow",
+      "why": "Grand Theft Wiki infobox lists Mikhail Faustin and Dimitri Rascalov; Fandom says Faustin only. Multiple/ disputed giver."
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "mission": "Out of Commission",
+      "why": "Grand Theft Wiki infobox lists Little Jacob and Niko Bellic; Fandom Little Jacob. Ending-dependent and double."
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "mission": "Hostile Negotiation",
+      "why": "Sources disagree: Fandom Mallorie Bardas; Grand Theft Wiki Roman Bellic ('triggered after a phone call')."
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "mission": "Weekend at Florian's",
+      "why": "Grand Theft Wiki infobox lists Niko Bellic '(Given by Ray Boccino)' and notes the mission is final or penultimate depending on trivia; ambiguous start vs give."
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "mission": "Pegorino's Pride",
+      "why": "Title contains the giver's name (Pegorino)."
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "mission": "Portrait of a Killer / Wrong is Right / Dust Off",
+      "why": "Giver is an anonymous contact / front company (United Liberty Paper), not a named character."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "The Jewel Store Job",
+      "why": "Heist: Fandom infobox giver code is 'heistlestermf' (Lester + Michael + Franklin) with empty intro; Grand Theft Wiki infobox lists 'Michael De Santa and Lester Crest'. Two givers/performers, not a clean single giver."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "The Paleto Score",
+      "why": "Heist: Fandom infobox code 'heistlester', empty intro; Grand Theft Wiki says given by Steve Haines and Dave Norton during Paleto Score Setup. Disputed/multiple."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "The Merryweather Heist / Blitz Play / The Bureau Raid",
+      "why": "Heists: intros empty on both wikis; infobox giver fields name different parties (Trevor Philips / Steve Haines / FIB icon). Unverified."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Monkey Business",
+      "why": "Two givers (Steve Haines and Dave Norton) per Grand Theft Wiki."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Three's Company",
+      "why": "Multiple givers (Dave Norton, Steve Haines, Andreas Sanchez)."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "The Long Stretch",
+      "why": "Two givers per Grand Theft Wiki (Lamar Davis and Stretch)."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Minor Turbulence",
+      "why": "Sources disagree: Fandom 'Trevor performs independently'; Grand Theft Wiki Ron Jakowski."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Nervous Ron",
+      "why": "Sources disagree: Fandom Ron Jakowski; Grand Theft Wiki Trevor Philips for himself."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Crystal Maze",
+      "why": "Sources disagree: Fandom 'Trevor does independently'; Grand Theft Wiki Tao Cheng."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Trevor Philips Industries",
+      "why": "Fandom: Tao Cheng 'and his translator' (two givers); Grand Theft Wiki: Tao Cheng. Ambiguous."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Deep Inside",
+      "why": "Fandom: Devin Weston; Grand Theft Wiki: Molly Schultz on behalf of Devin Weston. Two readings."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Cleaning Out the Bureau",
+      "why": "Sources disagree: Fandom Dave Norton ('although it appears under Lester Crest's list'); Grand Theft Wiki Lester Crest."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Pack Man",
+      "why": "Sources disagree: Fandom infobox code 'devinft' with garbled intro; Grand Theft Wiki Lamar Davis."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Lamar Down",
+      "why": "Sources disagree: Fandom Franklin performs with Michael/Trevor, no giver; Grand Theft Wiki Tanisha Jackson."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Daddy's Little Girl",
+      "why": "Sources disagree: Fandom Jimmy; Grand Theft Wiki Michael De Santa for himself."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Mr. Richards",
+      "why": "Title contains the giver's name (Richards); Grand Theft Wiki: 'who the mission is named after'."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Father/Son, Marriage Counseling, Friends Reunited, Did Somebody Say Yoga?, Reuniting the Family, Hang Ten, Scouting the Port, Surveying the Score, Derailed, Bury the Hatchet, The Third Way, Fresh Meat",
+      "why": "Protagonist starts it himself / no contact gives it (both wikis say 'for himself' or 'independently')."
+    },
+    {
+      "game": "Grand Theft Auto V",
+      "mission": "Prologue",
+      "why": "No giver; first scripted mission."
+    }
+  ]
+}

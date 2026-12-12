@@ -1209,6 +1209,253 @@ describe('approved Video Games family catalogs', () => {
     expect(plans.size).toBe(20);
   });
 
+  describe('read-your-opponent second homes in GTA and Call of Duty (D-114, 2026-12-12)', () => {
+    const load = (scope: string) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      return {
+        version: 1 as const,
+        worldKey: 'video-games',
+        scopeKey: scope,
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      };
+    };
+    const HOMES = [
+      {
+        scope: 'gta',
+        familyKey: 'mission-memory',
+        live: 'marhala',
+        liveVariant: 'mission-shot',
+        textVariant: 'mission-giver',
+        paused: ['bomb'],
+      },
+      {
+        scope: 'call-of-duty',
+        familyKey: 'killstreak-recognition',
+        live: 'bomb',
+        liveVariant: 'streak-picture',
+        textVariant: 'kill-cost',
+        paused: ['marhala'],
+      },
+    ] as const;
+
+    it.each(HOMES)(
+      '$scope/$familyKey keeps its live picture angle and adds a text template',
+      ({ scope, familyKey, live, liveVariant, textVariant, paused }) => {
+        const family = load(scope).families.find(
+          (f) => f.familyKey === familyKey,
+        )!;
+        expect(family.status).toBe('active');
+        expect(family.pausedReason).toBeUndefined();
+        // The family's own picture contract is the live angle's, unchanged.
+        expect(family.modality).toBe('image');
+        expect(family.evidenceType).toBe('image');
+        expect(family.imageAcquisition).toBe('retrieve');
+        expect(family.mechanicFit?.[live]).toBe('EXCELLENT');
+        expect(family.mechanicFit?.['read-your-opponent']).toBe('EXCELLENT');
+        expect(family.pausedFor).toEqual(paused);
+        expect(family.answerModes).toEqual(['match', 'multiple_choice']);
+        const [picture, text] = family.variants!;
+        expect(picture).toMatchObject({
+          key: liveVariant,
+          pausedFor: ['read-your-opponent'],
+        });
+        expect(picture.evidenceType).toBeUndefined();
+        expect(picture.imageAcquisition).toBeUndefined();
+        expect(text).toMatchObject({ key: textVariant, evidenceType: 'none' });
+        expect(text.pausedFor).toContain(live);
+        // Each home is capped by its own template, on its own challenge's
+        // approvals (familyApprovedCount).
+        expect(family.capacity).toBeUndefined();
+        expect(text.capacity).toBe(family.bank!.length);
+        // Had no templates, so it was uncapped; the per-template default (6)
+        // would close it early.
+        expect(picture.capacity).toBe(60);
+        for (const entry of family.bank!) {
+          expect(entry.variant).toBe(textVariant);
+          expect(entry.options).toHaveLength(4);
+          expect(entry.reasons).toHaveLength(3);
+          expect(entry.readings!.length).toBeGreaterThanOrEqual(2);
+          // No question names its answer.
+          expect(entry.prompt!.toLowerCase()).not.toContain(
+            entry.options![0].toLowerCase(),
+          );
+        }
+      },
+    );
+
+    it.each(HOMES)(
+      '$scope $live still draws $familyKey as a picture, untouched by the bank',
+      ({ scope, familyKey, live, liveVariant }) => {
+        const catalog = load(scope);
+        for (const seed of ['a', 'b', 'c', 'd', 'e']) {
+          // 40 live approvals (past the per-template default of 6) and 50 text
+          // ones (past the bank): the live angle is still drawn.
+          const { slots } = allocateCreativeSlots({
+            worldKey: 'video-games',
+            scopeKey: scope,
+            mechanicKey: live,
+            count: 12,
+            difficultyQuotas: { medium: 12 },
+            catalog,
+            coverage: {
+              worldKey: 'video-games',
+              scopeKey: scope,
+              totals: { humanApproved: 90, operationalApproved: 90 },
+              families: {
+                [familyKey]: {
+                  humanApprovedCount: 90,
+                  byMechanic: {
+                    [live]: { humanApprovedCount: 40 },
+                    'read-your-opponent': { humanApprovedCount: 50 },
+                  },
+                },
+              },
+            } as never,
+            seed: `${scope}-${live}-${seed}`,
+          });
+          const ours = slots.filter((slot) => slot.familyKey === familyKey);
+          expect(ours.length).toBeGreaterThan(0);
+          for (const slot of ours) {
+            expect(slot.variantKey).toBe(liveVariant);
+            expect(slot.evidenceType).toBe('image');
+            expect(slot.imageAcquisition).toBe('retrieve');
+          }
+          const { plans, unplanned } = planFamilyBank({
+            families: catalog.families,
+            slots,
+            seed,
+          });
+          expect(unplanned).toEqual([]);
+          expect(plans.size).toBe(0);
+        }
+      },
+    );
+
+    it.each(HOMES)(
+      '$scope read-your-opponent draws only the $textVariant bank, text-only',
+      ({ scope, familyKey, textVariant }) => {
+        const catalog = load(scope);
+        const bank = catalog.families.find((f) => f.familyKey === familyKey)!
+          .bank!;
+        const count = Math.min(7, bank.length);
+        const { slots } = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: scope,
+          mechanicKey: 'read-your-opponent',
+          count,
+          difficultyQuotas: { medium: count },
+          catalog,
+          seed: `${scope}-ryo`,
+        });
+        expect(slots.map((slot) => slot.familyKey)).toEqual(
+          Array(count).fill(familyKey),
+        );
+        for (const slot of slots) {
+          expect(slot.variantKey).toBe(textVariant);
+          expect(slot.evidenceType).toBe('none');
+          expect(slot.imageAcquisition).toBeUndefined();
+        }
+        const { plans, unplanned } = planFamilyBank({
+          families: catalog.families,
+          slots,
+          seed: `${scope}-ryo`,
+        });
+        expect(unplanned).toEqual([]);
+        expect(plans.size).toBe(count);
+        // One question per game or entry while another is left.
+        const firsts = [...plans.values()].map((plan) => plan.entry.subject![0]);
+        const kinds = new Set(bank.map((entry) => entry.subject![0])).size;
+        expect(new Set(firsts).size).toBe(Math.min(count, kinds));
+      },
+    );
+
+    it('builds the GTA bank from verified two-source rows, options from the same game', () => {
+      const data = JSON.parse(
+        readFileSync(
+          resolve(ROOT, 'content-sources/video-games/gta/mission-givers.json'),
+          'utf8',
+        ),
+      ) as {
+        distractorPools: Record<string, { name: string }[]>;
+        rows: {
+          key: string;
+          game: string;
+          giver: string;
+          confidence: string;
+          bank?: boolean;
+        }[];
+      };
+      const bank = load('gta').families.find(
+        (f) => f.familyKey === 'mission-memory',
+      )!.bank!;
+      const verified = data.rows.filter(
+        (row) => row.confidence === 'verified' && row.bank,
+      );
+      expect(bank.map((entry) => entry.key)).toEqual(
+        verified.map((row) => row.key),
+      );
+      for (const entry of bank) {
+        const row = verified.find((r) => r.key === entry.key)!;
+        expect(entry.options![0]).toBe(row.giver);
+        const pool = new Set(
+          (data.distractorPools[row.game] ?? []).map((giver) => giver.name),
+        );
+        for (const option of entry.options!) expect(pool).toContain(option);
+      }
+    });
+
+    it('builds the COD bank from verified kill costs, no second option at the same cost', () => {
+      const data = JSON.parse(
+        readFileSync(
+          resolve(
+            ROOT,
+            'content-sources/video-games/call-of-duty/killstreak-costs.json',
+          ),
+          'utf8',
+        ),
+      ) as {
+        streaks: {
+          entry: string;
+          name: string;
+          kills: number;
+          confidence: string;
+          stable: boolean;
+        }[];
+      };
+      const bank = load('call-of-duty').families.find(
+        (f) => f.familyKey === 'killstreak-recognition',
+      )!.bank!;
+      expect(bank.length).toBeGreaterThan(0);
+      // Never the same question text twice with different answers (D-007).
+      expect(new Set(bank.map((entry) => entry.prompt)).size).toBe(
+        bank.length,
+      );
+      for (const entry of bank) {
+        const [game] = entry.subject!;
+        const cost = (name: string) =>
+          data.streaks.find((s) => s.entry === game && s.name === name)!;
+        const answer = cost(entry.options![0]);
+        expect(answer.confidence).toBe('verified');
+        expect(answer.stable).toBe(true);
+        expect(entry.prompt).toContain(game);
+        expect(entry.prompt).toContain(
+          `${answer.kills} ${answer.kills <= 10 ? 'قتلات' : 'قتلة'} ورا بعض`,
+        );
+        expect(entry.prompt).toContain('بدون Hardline');
+        for (const option of entry.options!.slice(1)) {
+          expect(cost(option).kills).not.toBe(answer.kills);
+        }
+      }
+    });
+  });
+
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
     const source = `${BASE}/fifa/KNOWLEDGE.md`;
     const text = readFileSync(resolve(ROOT, source), 'utf8');
@@ -1495,8 +1742,6 @@ describe('approved Video Games family catalogs', () => {
     // Still locked until the owner approves: no proposal is drawn.
     for (const [scope, mechanicKey] of [
       ['resident-evil', 'bomb'],
-      ['gta', 'read-your-opponent'],
-      ['call-of-duty', 'read-your-opponent'],
     ]) {
       expect(() => draw(scope, mechanicKey)).toThrow();
     }
