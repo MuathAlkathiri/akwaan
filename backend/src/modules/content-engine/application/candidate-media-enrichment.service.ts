@@ -120,12 +120,77 @@ const DEFAULT_PAUSE_MS = 1_000;
 /** Provenance name for a picture the owner pinned to a record. */
 export const PINNED_MEDIA_PROVIDER = 'owner-pinned';
 
+/**
+ * A real-photo family (`photographOnly`) looks at more of what the catalogues
+ * hold before the web is asked: the same vision check, a few more looks.
+ */
+export const PHOTO_DISCOVERY_LIMIT = 6;
+/** Shorter side, in pixels, below which a real-photo picture is too small for a TV. */
+export const PHOTO_MIN_SHORT_SIDE = 800;
+/**
+ * Commons and Wikidata hand back a 1280 px wide rendition of a larger file
+ * (the width is ours: wikimedia-commons.discovery.ts), so a 16:9 photograph
+ * arrives 720 px tall. That limit is the rendition's, not the photograph's.
+ */
+export const PHOTO_RENDITION_MIN_SHORT_SIDE = 720;
+/** Asked of discovery; each result is then held to `photoLargeEnough`. */
+export const PHOTO_DISCOVERY_MIN_SHORT_SIDE = PHOTO_RENDITION_MIN_SHORT_SIDE;
+const WIKIMEDIA_PROVIDERS = new Set(['wikimedia-commons', 'wikidata']);
+
+/** Whether a picture is big enough to show on a TV in a real-photo family. */
+export function photoLargeEnough(
+  provider: string,
+  width: number,
+  height: number,
+): boolean {
+  const short = Math.min(width, height);
+  const long = Math.max(width, height);
+  if (WIKIMEDIA_PROVIDERS.has(provider) && long >= 1280)
+    return short >= PHOTO_RENDITION_MIN_SHORT_SIDE;
+  return short >= PHOTO_MIN_SHORT_SIDE;
+}
+
+/**
+ * Stock libraries, print shops and stores: what they show is a product or an
+ * agency's frame, and a real-photo family tries them only after every other
+ * web result.
+ */
+const STOCK_OR_SHOP_HOSTS =
+  /(?:^|\.)(?:unsplash\.com|pexels\.com|pixabay\.com|shutterstock\.com|istockphoto\.com|gettyimages\.[a-z.]+|alamy\.com|dreamstime\.com|depositphotos\.com|123rf\.com|stock\.adobe\.com|vecteezy\.com|freepik\.com|bbcearth\.com|greatbigcanvas\.com|fineartamerica\.com|redbubble\.com|etsy\.com|amazon\.[a-z.]+|ebay\.[a-z.]+|chewy\.com|walmart\.com|pinterest\.[a-z.]+|pinimg\.com)$/i;
+
+function isStockOrShop(media: DiscoveredMedia): boolean {
+  for (const url of [media.pageUrl, media.downloadUrl]) {
+    try {
+      if (STOCK_OR_SHOP_HOSTS.test(new URL(url).hostname)) return true;
+    } catch {
+      // An unreadable address says nothing about the host.
+    }
+  }
+  return false;
+}
+
+/** Web results with stock and shop pages moved last, order otherwise kept. */
+export function rankPhotoSources(
+  found: readonly DiscoveredMedia[],
+): DiscoveredMedia[] {
+  return [
+    ...found.filter((media) => !isStockOrShop(media)),
+    ...found.filter(isStockOrShop),
+  ];
+}
+
 export interface MediaEnrichmentInput {
   mechanicKey: string;
   scopeKey: string;
   authoring: unknown;
   mediaPlan: readonly CandidateMediaSlot[];
   mediaReviewRevision?: number | null;
+  /**
+   * Files other questions of the same batch already hold (their source
+   * addresses): never attached a second time (animals prod-1: one peacock
+   * head on two questions).
+   */
+  excludeSourceUrls?: readonly string[];
   /**
    * What is needed to look at an image for the answer written on it. Without
    * it (or with the check switched off) images are attached unlooked-at.
@@ -298,6 +363,23 @@ export class CandidateMediaEnrichmentService {
         wait('MEDIA_INTENT_MISSING');
         continue;
       }
+      // A real-photo family (`photographOnly`, the Animals catalogs): every
+      // picture attached is one a model looked at and found clear, of TV
+      // size, and not a file another question in the batch already holds.
+      const strict = intent.photographOnly === true;
+      // A close-up whose catalog part is unknown has nothing a look could
+      // confirm, so no search is spent on it (animals prod-1).
+      if (strict && intent.closeUp && !intent.requiredPart && !intent.pinned) {
+        wait('MEDIA_CLOSE_UP_PART_UNKNOWN');
+        continue;
+      }
+      const excluded = new Set(input.excludeSourceUrls ?? []);
+      const usable = (media: DiscoveredMedia): boolean =>
+        media.provider === PINNED_MEDIA_PROVIDER ||
+        (!excluded.has(media.downloadUrl) &&
+          !excluded.has(media.originalUrl) &&
+          (!strict ||
+            photoLargeEnough(media.provider, media.width, media.height)));
 
       // A Scope about a game: the picture must come from inside the game.
       // The catalogued sources (Wikidata, Commons) hold photographs of the
@@ -325,6 +407,7 @@ export class CandidateMediaEnrichmentService {
       const lookAt = async (
         imageUrl: string,
         ownerChosen = false,
+        sourceTitle?: string,
       ): Promise<MediaVisualCheck | undefined> => {
         if (!input.check || !this.visual?.isAvailable()) return undefined;
         const known = looks.get(imageUrl);
@@ -360,11 +443,19 @@ export class CandidateMediaEnrichmentService {
                     ...(intent.altText ? { description: intent.altText } : {}),
                     ...(intent.photographOnly ? { photographOnly: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
-                    ...(intent.partFillsFrame && intent.requiredPart
+                    ...(intent.closeUp ? { closeUp: true } : {}),
+                    ...((intent.partFillsFrame || intent.closeUp) &&
+                    intent.requiredPart
                       ? { requiredPart: intent.requiredPart }
+                      : {}),
+                    ...(intent.photographOnly && intent.species
+                      ? { species: intent.species }
                       : {}),
                   },
                 }),
+          ...(!inGame && !ownerChosen && intent.species && sourceTitle
+            ? { sourceTitle }
+            : {}),
           ...(colourTargetPart ? { colourTargetPart } : {}),
         });
         looks.set(imageUrl, verdict);
@@ -373,7 +464,11 @@ export class CandidateMediaEnrichmentService {
       const shown = (media: DiscoveredMedia) =>
         media.previewUrl ?? media.downloadUrl;
       const look = (media: DiscoveredMedia) =>
-        lookAt(shown(media), media.provider === PINNED_MEDIA_PROVIDER);
+        lookAt(
+          shown(media),
+          media.provider === PINNED_MEDIA_PROVIDER,
+          media.title,
+        );
       const suggest = async (
         offered: DiscoveredMedia[],
       ): Promise<CandidateMediaSuggestion[]> => {
@@ -512,6 +607,7 @@ export class CandidateMediaEnrichmentService {
         };
         found = rawWebFound
           .filter((item) => !isWikiaHost(item))
+          .filter(usable)
           .slice(0, WEB_SUGGESTION_LIMIT);
         webAsked = true;
         if (found.length === 0) {
@@ -544,11 +640,18 @@ export class CandidateMediaEnrichmentService {
               ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
               : {}),
             kind: intent.kind,
-            limit: ENRICHMENT_DISCOVERY_LIMIT,
+            // A real-photo family looks at more pictures, none under TV size
+            // (animals prod-1: a 600×400 dolphin, a 500 px Pexels page).
+            ...(strict
+              ? {
+                  limit: PHOTO_DISCOVERY_LIMIT,
+                  minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE,
+                }
+              : { limit: ENRICHMENT_DISCOVERY_LIMIT }),
           });
-          found = result.candidates;
+          found = result.candidates.filter(usable);
           if (found.length === 0) {
-            const fromWeb = await this.webSearch(intent);
+            const fromWeb = (await this.webSearch(intent)).filter(usable);
             webAsked = true;
             found = fromWeb;
             // "Nobody could be asked" and "nothing exists" need different
@@ -579,6 +682,8 @@ export class CandidateMediaEnrichmentService {
       // on the slot as suggestions for the reviewer to choose from.
       // In a game Scope nothing is tied to the subject by its name alone: a
       // web page titled after a gun shows the real gun as often as the game's.
+      // A real-photo family attaches nothing unseen at all (animals prod-1:
+      // a bleeding rhino and a zoo goat went through `unchecked`).
       const confident = found.filter(
         (media) =>
           !inGame &&
@@ -597,9 +702,13 @@ export class CandidateMediaEnrichmentService {
       // other pictures stay on the slot to swap in. A guess nobody looked at
       // is never attached.
       const guessed = confident.length === 0;
-      const pool = guessed
-        ? [...found, ...(webAsked ? [] : await this.webSearch(intent))]
-        : confident;
+      let webFound: DiscoveredMedia[] | null = webAsked ? [] : null;
+      const askWeb = async (): Promise<DiscoveredMedia[]> => {
+        if (webFound === null)
+          webFound = (await this.webSearch(intent)).filter(usable);
+        return webFound;
+      };
+      const pool = guessed ? [...found, ...(await askWeb())] : confident;
       const others = guessed
         ? []
         : found.filter((media) => !confident.includes(media));
@@ -607,90 +716,134 @@ export class CandidateMediaEnrichmentService {
       let attached: DiscoveredMedia | null = null;
       let lastFailure = 'MEDIA_RETRIEVAL_FAILED';
       let downloads = 0;
-      for (const media of pool) {
-        // The right subject with its name written across it is a spoiled
-        // question; it stays a suggestion, flagged, and the next one is tried.
-        const seenFirst = await look(media);
-        if (seenFirst?.status === 'leaks') {
-          lastFailure = 'MEDIA_ANSWER_VISIBLE';
-          continue;
-        }
-        // Named after the subject and showing something else: the planet
-        // for the chocolate bar. Its name earned it a look, not a place.
-        if (seenFirst?.status === 'off-subject') {
-          lastFailure = 'MEDIA_SUBJECT_NOT_SHOWN';
-          continue;
-        }
-        if (guessed && seenFirst?.status !== 'clear') {
-          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
-          continue;
-        }
-        if (colourTargetPart && typeof seenFirst?.extractedHue !== 'number') {
-          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
-          continue;
-        }
-        if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
-        downloads += 1;
-        const ingested = await this.ingestion.ingestRemote({
-          url: media.downloadUrl,
-          provenance: {
-            provider: media.provider,
-            licenceNote: licenceNoteOf(media),
-          },
-        });
-        if (ingested.status !== 'resolved') {
-          lastFailure = `MEDIA_RETRIEVAL_FAILED:${ingested.failureReason}`;
-          // Storage is ours, not the image's: another image will not fix it.
-          if (
-            ingested.failureReason === 'STORAGE_NOT_DURABLE' ||
-            ingested.failureReason === 'MEDIA_ENRICHMENT_DISABLED'
-          ) {
-            break;
+      let storageFailed = false;
+      /** Tries each in turn; true once one is attached. */
+      const tryAttach = async (
+        candidates: readonly DiscoveredMedia[],
+        mustBeClear: boolean,
+        offeredAfter: () => DiscoveredMedia[],
+      ): Promise<boolean> => {
+        for (const media of candidates) {
+          // The right subject with its name written across it is a spoiled
+          // question; it stays a suggestion, flagged, and the next one is tried.
+          const seenFirst = await look(media);
+          if (seenFirst?.status === 'leaks') {
+            lastFailure = 'MEDIA_ANSWER_VISIBLE';
+            continue;
           }
-          continue;
-        }
-
-        const next = replaceMediaSlotAsset(
-          { mediaPlan: plan, mediaReviewRevision: revision },
-          {
-            requirement,
-            expectedMediaReviewRevision: revision,
-            asset: ingested.asset,
-            provenance: ingested.provenance,
-            rights: ingested.rights,
-          },
-        );
-        const suggestions = await suggest([
-          ...pool.filter((other) => other !== media),
-          ...others,
-        ]);
-        const seen = looks.get(shown(media));
-        plan = next.mediaPlan.map((entry) =>
-          entry.slotKey === requirement.slotKey
-            ? { ...entry, suggestions, ...(seen ? { visualCheck: seen } : {}) }
-            : entry,
-        );
-        revision = next.mediaReviewRevision;
-        // The draft field the readiness gate compares the slot against, in the
-        // canonical `ContentAssetDto` shape.
-        set[`draft.${requirement.targetPath}`] = {
-          type: requirement.mediaType,
-          assets: [
-            {
-              url: ingested.asset.url,
-              ...(intent.altText
-                ? { altText: intent.altText.slice(0, 200) }
-                : {}),
+          // Named after the subject and showing something else: the planet
+          // for the chocolate bar. Its name earned it a look, not a place.
+          if (seenFirst?.status === 'off-subject') {
+            lastFailure = 'MEDIA_SUBJECT_NOT_SHOWN';
+            continue;
+          }
+          if (mustBeClear && seenFirst?.status !== 'clear') {
+            lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
+            continue;
+          }
+          if (colourTargetPart && typeof seenFirst?.extractedHue !== 'number') {
+            lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
+            continue;
+          }
+          if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
+          downloads += 1;
+          const ingested = await this.ingestion.ingestRemote({
+            url: media.downloadUrl,
+            provenance: {
+              provider: media.provider,
+              licenceNote: licenceNoteOf(media),
             },
-          ],
-        };
-        if (colourTargetPart && typeof seen?.extractedHue === 'number') {
-          set['draft.answerPayload.correctValue'] = seen.extractedHue;
+          });
+          if (ingested.status !== 'resolved') {
+            lastFailure = `MEDIA_RETRIEVAL_FAILED:${ingested.failureReason}`;
+            // Storage is ours, not the image's: another image will not fix it.
+            if (
+              ingested.failureReason === 'STORAGE_NOT_DURABLE' ||
+              ingested.failureReason === 'MEDIA_ENRICHMENT_DISABLED'
+            ) {
+              storageFailed = true;
+              return false;
+            }
+            continue;
+          }
+          // The size a provider reports is its claim; the file decides.
+          if (
+            strict &&
+            !photoLargeEnough(
+              media.provider,
+              ingested.asset.width,
+              ingested.asset.height,
+            )
+          ) {
+            lastFailure = 'MEDIA_IMAGE_TOO_SMALL';
+            continue;
+          }
+
+          const next = replaceMediaSlotAsset(
+            { mediaPlan: plan, mediaReviewRevision: revision },
+            {
+              requirement,
+              expectedMediaReviewRevision: revision,
+              asset: ingested.asset,
+              provenance: ingested.provenance,
+              rights: ingested.rights,
+            },
+          );
+          const suggestions = await suggest(
+            offeredAfter().filter((other) => other !== media),
+          );
+          const seen = looks.get(shown(media));
+          plan = next.mediaPlan.map((entry) =>
+            entry.slotKey === requirement.slotKey
+              ? {
+                  ...entry,
+                  suggestions,
+                  ...(seen ? { visualCheck: seen } : {}),
+                }
+              : entry,
+          );
+          revision = next.mediaReviewRevision;
+          // The draft field the readiness gate compares the slot against, in
+          // the canonical `ContentAssetDto` shape.
+          set[`draft.${requirement.targetPath}`] = {
+            type: requirement.mediaType,
+            assets: [
+              {
+                url: ingested.asset.url,
+                ...(intent.altText
+                  ? { altText: intent.altText.slice(0, 200) }
+                  : {}),
+              },
+            ],
+          };
+          if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+            set['draft.answerPayload.correctValue'] = seen.extractedHue;
+          }
+          attached = media;
+          touched = true;
+          resolved.push(requirement.slotKey);
+          return true;
         }
-        attached = media;
-        touched = true;
-        resolved.push(requirement.slotKey);
-        break;
+        return false;
+      };
+
+      await tryAttach(pool, guessed || strict, () => [...pool, ...others]);
+      // Every file named after the subject was refused for what it shows. The
+      // rest of what was found, then the web, are each looked at, and the
+      // first a model found clear is attached, as a guess is (owner,
+      // 2026-11-28). Animals prod-1: the whale full photo was left empty with
+      // three Commons suggestions on it marked `clear`.
+      const confidentFailure = lastFailure;
+      const judgedOut =
+        confidentFailure === 'MEDIA_ANSWER_VISIBLE' ||
+        confidentFailure === 'MEDIA_SUBJECT_NOT_SHOWN' ||
+        confidentFailure === 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH' ||
+        confidentFailure === 'MEDIA_IMAGE_TOO_SMALL';
+      let fallbackTried = false;
+      if (attached === null && !guessed && !storageFailed && judgedOut) {
+        fallbackTried = true;
+        const fallback = [...others, ...(await askWeb())];
+        await tryAttach(fallback, true, () => [...pool, ...fallback]);
       }
       if (attached === null) {
         if (guessed) {
@@ -700,16 +853,13 @@ export class CandidateMediaEnrichmentService {
               : 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH',
             pool,
           );
-        } else if (lastFailure === 'MEDIA_ANSWER_VISIBLE') {
-          await offer('MEDIA_ANSWER_VISIBLE_IN_ALL', [
-            ...found,
-            ...(await this.webSearch(intent)),
-          ]);
-        } else if (lastFailure === 'MEDIA_SUBJECT_NOT_SHOWN') {
-          await offer('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH', [
-            ...found,
-            ...(webAsked ? [] : await this.webSearch(intent)),
-          ]);
+        } else if (fallbackTried) {
+          await offer(
+            confidentFailure === 'MEDIA_ANSWER_VISIBLE'
+              ? 'MEDIA_ANSWER_VISIBLE_IN_ALL'
+              : 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH',
+            [...found, ...(await askWeb())],
+          );
         } else {
           wait(lastFailure);
         }
@@ -1331,8 +1481,15 @@ export class CandidateMediaEnrichmentService {
         kind: intent.kind,
         tier: 'fallback',
         limit: WEB_SUGGESTION_LIMIT,
+        ...(intent.photographOnly
+          ? { minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE }
+          : {}),
       });
-      return result.candidates;
+      // A real-photo family tries stock and shop pages last (animals prod-1:
+      // Unsplash, Pexels, BBC Earth, a canvas-print shop and a pet store).
+      return intent.photographOnly
+        ? rankPhotoSources(result.candidates)
+        : result.candidates;
     } catch (error) {
       // "Nothing found" and "the search refused us" end the same way for the
       // candidate; only the log can tell them apart.

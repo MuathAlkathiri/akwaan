@@ -541,3 +541,238 @@ describe('the paid judge and items the engine drew', () => {
     ).toBe(false);
   });
 });
+
+/**
+ * Animals prod-1 (2026-12-12): 9 of 48 picture questions reached
+ * `awaiting_review` with no picture (whale and shark full photos, kangaroo
+ * and rhino close-ups, the raven, the scorpion, the camel), the sea turtle
+ * was written twice in one close-up batch, and one peacock file was attached
+ * to two questions. A real-photo family (`photographOnly`) now parks each of
+ * these with its reason before a person is asked.
+ */
+describe('a real-photo animal picture at the end of the media stage', () => {
+  const LIVE = {
+    CONTENT_ENGINE_ENABLED: 'true',
+    ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+    ENGINE_MEDIA_VISION_CHECK_ENABLED: 'true',
+  };
+  const animal = (
+    id: string,
+    answer: string,
+    over: Record<string, unknown> = {},
+  ) => ({
+    _id: id,
+    candidateId: id,
+    status: 'awaiting_review',
+    findings: [{ code: 'EARLIER', severity: 'warning', message: 'kept' }],
+    draft: {
+      prompt: { ar: 'وش هذا الحيوان؟' },
+      answerPayload: { mode: 'match', acceptedAnswers: [answer] },
+    },
+    authoring: {
+      catalogAnswer: { status: 'matched', answer },
+      assignedSlot: {
+        slotIndex: 0,
+        familyKey: 'animal-close-up',
+        familyModality: 'image',
+        evidenceType: 'image',
+        imageAcquisition: 'retrieve',
+      },
+      mediaIntent: {
+        slotKey: 'item-image',
+        subject: `${answer} close-up`,
+        kind: 'other',
+        mustNotShow: [],
+        photographOnly: true,
+      },
+    },
+    ...over,
+  });
+  const resolvedPlan = (
+    sha: string,
+    sourceUrl = `https://img.example/${sha}.jpg`,
+  ) => ({
+    set: {
+      mediaPlan: [
+        {
+          slotKey: 'item-image',
+          purpose: 'gameplay',
+          required: true,
+          status: 'resolved',
+          asset: {
+            url: `/uploads/engine-${sha}.jpg`,
+            sha256: sha.padEnd(64, '0'),
+          },
+          provenance: { acquisition: 'retrieve', sourceUrl },
+        },
+      ],
+    },
+    resolved: ['item-image'],
+    unresolved: [],
+  });
+  const unresolvedPlan = (failureReason: string) => ({
+    set: {
+      mediaPlan: [
+        {
+          slotKey: 'item-image',
+          purpose: 'gameplay',
+          required: true,
+          status: 'planned',
+          failureReason,
+        },
+      ],
+    },
+    resolved: [],
+    unresolved: ['item-image'],
+  });
+  const stage = async (
+    rows: Record<string, unknown>[],
+    enrich: jest.Mock,
+    env: Record<string, string> = LIVE,
+  ) => {
+    const { service, updateOne } = build(rows, env, 'bomb', {
+      enrichment: { isAvailable: () => true, enrich },
+    });
+    await (
+      service as unknown as { planMedia: (j: unknown) => Promise<void> }
+    ).planMedia(
+      job({ mechanicKey: 'bomb', worldKey: 'animals', scopeKey: 'marine' }),
+    );
+    const sets = new Map<string, Record<string, unknown>>();
+    for (const call of updateOne.mock.calls)
+      sets.set(call[0]._id, {
+        ...(sets.get(call[0]._id) ?? {}),
+        ...call[1].$set,
+      });
+    return sets;
+  };
+
+  it('parks a question whose picture was not found, with the slot’s reason', async () => {
+    const enrich = jest.fn(async () =>
+      unresolvedPlan('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH'),
+    );
+    const sets = await stage([animal('whale', 'الحوت')], enrich);
+    const whale = sets.get('whale')!;
+    expect(whale.status).toBe('screened_reject');
+    expect(whale.failureReason).toContain('PICTURE_REQUIRED_NOT_FOUND');
+    expect(whale.findings).toEqual([
+      { code: 'EARLIER', severity: 'warning', message: 'kept' },
+      expect.objectContaining({
+        code: 'PICTURE_REQUIRED_NOT_FOUND',
+        severity: 'blocking',
+        message: expect.stringContaining('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH'),
+      }),
+    ]);
+  });
+
+  it('parks one the engine did not search for (a judged-out or fact-blocked raven)', async () => {
+    const enrich = jest.fn();
+    const sets = await stage(
+      [
+        animal('raven', 'الغراب', {
+          qualityEvaluation: { recommendation: 'REJECT' },
+        }),
+        animal('hedgehog', 'القنفذ', { status: 'fact_blocked' }),
+      ],
+      enrich,
+    );
+    expect(enrich).not.toHaveBeenCalled();
+    for (const id of ['raven', 'hedgehog']) {
+      expect(sets.get(id)).toMatchObject({ status: 'screened_reject' });
+      expect(String(sets.get(id)!.failureReason)).toContain(
+        'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
+      );
+    }
+  });
+
+  it('keeps a question whose picture was attached', async () => {
+    const enrich = jest.fn(async () => resolvedPlan('a'));
+    const sets = await stage([animal('dolphin', 'الدلفين')], enrich);
+    expect(sets.get('dolphin')).not.toHaveProperty('status');
+  });
+
+  it('parks the second question about the same animal in one family, before any search', async () => {
+    const enrich = jest.fn(async () => resolvedPlan('a'));
+    const sets = await stage(
+      [animal('turtle-1', 'السلحفاة'), animal('turtle-2', 'السلحفاة')],
+      enrich,
+    );
+    expect(enrich).toHaveBeenCalledTimes(1);
+    expect(sets.get('turtle-1')).not.toHaveProperty('status');
+    expect(sets.get('turtle-2')).toMatchObject({
+      status: 'screened_reject',
+      failureReason: expect.stringContaining(
+        'PICTURE_SUBJECT_REPEATED_IN_BATCH',
+      ),
+    });
+  });
+
+  it('still searches for the second when the first found no picture', async () => {
+    const enrich = jest
+      .fn()
+      .mockResolvedValueOnce(unresolvedPlan('MEDIA_ANSWER_VISIBLE_IN_ALL'))
+      .mockResolvedValueOnce(resolvedPlan('b'));
+    const sets = await stage(
+      [animal('turtle-1', 'السلحفاة'), animal('turtle-2', 'السلحفاة')],
+      enrich,
+    );
+    expect(enrich).toHaveBeenCalledTimes(2);
+    expect(sets.get('turtle-1')).toMatchObject({ status: 'screened_reject' });
+    expect(sets.get('turtle-2')).not.toHaveProperty('status');
+  });
+
+  it('lets the same animal stand once in each family', async () => {
+    const enrich = jest
+      .fn()
+      .mockResolvedValueOnce(resolvedPlan('a'))
+      .mockResolvedValueOnce(resolvedPlan('b'));
+    const full = animal('turtle-full', 'السلحفاة');
+    (full.authoring.assignedSlot as { familyKey: string }).familyKey =
+      'animal-full-photo';
+    const sets = await stage([animal('turtle-cu', 'السلحفاة'), full], enrich);
+    expect(enrich).toHaveBeenCalledTimes(2);
+    expect(sets.get('turtle-full')).not.toHaveProperty('status');
+  });
+
+  it('tells enrichment which files the batch already holds, and parks a file attached twice', async () => {
+    const enrich = jest
+      .fn()
+      .mockResolvedValueOnce(resolvedPlan('peacock'))
+      .mockResolvedValueOnce(
+        resolvedPlan('peacock', 'https://img.example/other-address.jpg'),
+      );
+    const sets = await stage(
+      [animal('peacock', 'الطاووس'), animal('hoopoe', 'الهدهد')],
+      enrich,
+    );
+    const second = enrich.mock.calls[1][0] as { excludeSourceUrls?: string[] };
+    expect(second.excludeSourceUrls).toEqual([
+      'https://img.example/peacock.jpg',
+    ]);
+    expect(sets.get('hoopoe')).toMatchObject({
+      status: 'screened_reject',
+      failureReason: expect.stringContaining('PICTURE_FILE_REPEATED_IN_BATCH'),
+    });
+  });
+
+  it('parks nothing outside a real-photo family, or when enrichment is off', async () => {
+    const plain = animal('gta', 'Vinewood');
+    delete (plain.authoring.mediaIntent as { photographOnly?: boolean })
+      .photographOnly;
+    const sets = await stage(
+      [
+        plain,
+        animal('twin', 'Vinewood', {
+          authoring: { ...plain.authoring },
+        }),
+      ],
+      jest.fn(async () => unresolvedPlan('MEDIA_DISCOVERY_NO_RESULT')),
+    );
+    for (const [, set] of sets) expect(set).not.toHaveProperty('status');
+
+    const off = await stage([animal('whale', 'الحوت')], jest.fn(), {
+      CONTENT_ENGINE_ENABLED: 'true',
+    });
+    expect(off.get('whale')).not.toHaveProperty('status');
+  });
+});

@@ -1265,6 +1265,279 @@ describe('CandidateMediaEnrichmentService', () => {
 });
 
 /**
+ * Animals prod-1 (2026-12-12): the whale full photo was left empty while
+ * three Commons suggestions on it were marked `clear`; the rhino and the
+ * goat were attached `unchecked`; a 600×400 dolphin and a 500 px Pexels
+ * search page were attached; stock sites were used where Commons had a
+ * passing picture.
+ */
+describe('a real-photo animal picture (photographOnly)', () => {
+  const whale = (over: Record<string, unknown> = {}) =>
+    input({
+      scopeKey: 'marine',
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'وش هذا الحيوان؟',
+        acceptedAnswers: ['الحوت', 'Whale'],
+      },
+      authoring: {
+        concept: 'A humpback whale breaching.',
+        mediaIntent: {
+          slotKey: 'item-image',
+          subject: 'Humpback whale breaching',
+          subjectAr: 'حوت أحدب يقفز',
+          kind: 'other',
+          mustNotShow: [],
+          altText: 'حوت يقفز فوق الماي والجسم كله داخل الإطار',
+          photographOnly: true,
+          species: 'Humpback whale',
+          searchPhrases: ['Humpback whale'],
+          ...over,
+        },
+      },
+    });
+  const commons = (name: string, title: string, size = [1280, 853]) => ({
+    ...media(name, title),
+    width: size[0],
+    height: size[1],
+  });
+  const web = (name: string, host: string, size = [1600, 1067]) => ({
+    ...media(name, `${name} whale`),
+    provider: 'brave-search',
+    downloadUrl: `https://${host}/${name}.jpg`,
+    originalUrl: `https://${host}/${name}.jpg`,
+    pageUrl: `https://${host}/page-${name}`,
+    width: size[0],
+    height: size[1],
+  });
+
+  it('tells the vision check the species, the file title and the close-up part', async () => {
+    const { service, check } = build({
+      found: [commons('a', 'Humpback whale breaching.jpg')],
+      looks: {},
+    });
+    await service.enrich(
+      whale({
+        closeUp: true,
+        requiredPart: 'the tail fluke raised above the water',
+      }),
+    );
+    expect(check.mock.calls[0][0]).toMatchObject({
+      sourceTitle: 'Humpback whale breaching.jpg',
+      subject: {
+        photographOnly: true,
+        closeUp: true,
+        species: 'Humpback whale',
+        requiredPart: 'the tail fluke raised above the water',
+      },
+    });
+  });
+
+  it('searches with a size floor for TV and more results to choose from', async () => {
+    const { service, discover } = build({ found: [], looks: {} });
+    await service.enrich(whale());
+    expect(discover.mock.calls[0][0]).toMatchObject({
+      minShortSide: 720,
+      limit: 6,
+    });
+  });
+
+  it('never attaches a picture nobody looked at, even one its catalogue entry names', async () => {
+    const { service, ingestRemote } = build({
+      found: [
+        { ...commons('a', 'Humpback whale.jpg'), subjectVerified: true },
+        commons('b', 'Humpback whale 2.jpg'),
+      ],
+      looks: { a: 'unchecked', b: 'unchecked' },
+    });
+    const outcome = await service.enrich(whale());
+    expect(ingestRemote).not.toHaveBeenCalled();
+    expect(outcome.unresolved).toEqual(['item-image']);
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.failureReason).toBe('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH');
+  });
+
+  it('attaches nothing at all when the vision check is off', async () => {
+    const { service, ingestRemote } = build({
+      found: [{ ...commons('a', 'Humpback whale.jpg'), subjectVerified: true }],
+    });
+    const outcome = await service.enrich(whale());
+    expect(ingestRemote).not.toHaveBeenCalled();
+    expect(outcome.resolved).toEqual([]);
+  });
+
+  it('uses a clear Commons picture when the ones named after the subject are refused (the whale)', async () => {
+    const { service, ingestRemote } = build({
+      found: [
+        commons('named', 'Humpback whale breaching.jpg'),
+        commons('faxafloi', 'Faxaflói Bay, Iceland, 5616.jpg'),
+      ],
+      web: [web('stock', 'images.unsplash.com')],
+      looks: { named: 'off-subject', faxafloi: 'clear', stock: 'clear' },
+    });
+    const outcome = await service.enrich(whale());
+    expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+      'https://img.example/faxafloi.jpg',
+    ]);
+    expect(outcome.resolved).toEqual(['item-image']);
+  });
+
+  it('refuses a picture too small for a TV, and takes the next', async () => {
+    const { service, ingestRemote } = build({
+      found: [],
+      web: [
+        web('small', 'dolphins-world.com', [600, 400]),
+        web('pexels', 'images.pexels.com', [500, 889]),
+        web('big', 'ocean.example.org'),
+      ],
+      looks: {},
+    });
+    const outcome = await service.enrich(whale());
+    expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+      'https://ocean.example.org/big.jpg',
+    ]);
+    expect(outcome.resolved).toEqual(['item-image']);
+  });
+
+  it('refuses a downloaded file whose real size is under the floor', async () => {
+    const { service, ingestRemote } = build({
+      found: [
+        commons('tiny', 'Humpback whale tiny.jpg'),
+        commons('fine', 'Humpback whale fine.jpg'),
+      ],
+      ingest: (url) => {
+        const name = url.split('/').pop()!.split('.')[0];
+        const result = stored(name);
+        return name === 'tiny'
+          ? { ...result, asset: { ...result.asset, width: 640, height: 427 } }
+          : result;
+      },
+      looks: {},
+    });
+    const outcome = await service.enrich(whale());
+    expect(ingestRemote).toHaveBeenCalledTimes(2);
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.asset?.url).toContain('engine-fine');
+  });
+
+  it('lets a Commons 1280 px rendition stand at 720 px tall, but not another site', async () => {
+    const { service, ingestRemote } = build({
+      found: [],
+      web: [
+        web('wide', 'news.example.com', [1280, 720]),
+        { ...commons('hd', 'Humpback whale HD.jpg', [1280, 720]) },
+      ],
+      looks: {},
+    });
+    await service.enrich(whale());
+    expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+      'https://img.example/hd.jpg',
+    ]);
+  });
+
+  it('tries stock and shop sites only after every other web result', async () => {
+    const { service, ingestRemote } = build({
+      found: [],
+      web: [
+        web('unsplash', 'images.unsplash.com'),
+        web('canvas', 'www.greatbigcanvas.com'),
+        web('museum', 'ocean.si.edu'),
+      ],
+      looks: { museum: 'off-subject' },
+    });
+    await service.enrich(whale());
+    expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+      'https://images.unsplash.com/unsplash.jpg',
+    ]);
+    const ordered = build({
+      found: [],
+      web: [
+        web('unsplash', 'images.unsplash.com'),
+        web('museum', 'ocean.si.edu'),
+      ],
+      looks: {},
+    });
+    await ordered.service.enrich(whale());
+    expect(ordered.ingestRemote.mock.calls[0][0].url).toBe(
+      'https://ocean.si.edu/museum.jpg',
+    );
+  });
+
+  it('never attaches a file another question in the batch already holds', async () => {
+    const { service, ingestRemote } = build({
+      found: [
+        commons('peacock', 'Indian peafowl head.png'),
+        commons('other', 'Indian peafowl feather.jpg'),
+      ],
+      looks: {},
+    });
+    await service.enrich({
+      ...whale(),
+      excludeSourceUrls: ['https://img.example/peacock.jpg'],
+    });
+    expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+      'https://img.example/other.jpg',
+    ]);
+  });
+
+  it('does not search for a close-up whose catalog part is unknown: nothing could confirm it', async () => {
+    const { service, discover, ingestRemote } = build({ looks: {} });
+    const outcome = await service.enrich(whale({ closeUp: true }));
+    expect(discover).not.toHaveBeenCalled();
+    expect(ingestRemote).not.toHaveBeenCalled();
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.failureReason).toBe('MEDIA_CLOSE_UP_PART_UNKNOWN');
+  });
+});
+
+/**
+ * Outside the animal catalogs the found-but-refused path now falls back the
+ * same way (owner, 2026-11-28: the engine takes its best guess a model has
+ * looked at and found clear, rather than leaving the slot empty).
+ */
+describe('after every file named after the subject is refused', () => {
+  it('attaches another found picture a model looked at and found clear', async () => {
+    const { service, ingestRemote } = build({
+      found: [media('a'), media('other', 'Highbury touchline 1998.jpg')],
+      looks: { a: 'off-subject', other: 'clear' },
+    });
+    const outcome = await service.enrich(
+      input({
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'من هذا المدرب؟',
+          acceptedAnswers: ['أرسين فينغر'],
+        },
+      }),
+    );
+    expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+      'https://img.example/other.jpg',
+    ]);
+    expect(outcome.resolved).toEqual(['item-image']);
+  });
+
+  it('still attaches none of them unseen', async () => {
+    const { service, ingestRemote } = build({
+      found: [media('a'), media('other', 'Highbury touchline 1998.jpg')],
+      looks: { a: 'off-subject', other: 'unchecked' },
+    });
+    await service.enrich(
+      input({
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'من هذا المدرب؟',
+          acceptedAnswers: ['أرسين فينغر'],
+        },
+      }),
+    );
+    expect(ingestRemote).not.toHaveBeenCalled();
+  });
+});
+
+/**
  * The stage, not the service: that the orchestrator calls enrichment where
  * §30.22 puts it — on survivors, behind the enrichment switch — and writes
  * what it returns in the same lease-fenced update as the plan.
