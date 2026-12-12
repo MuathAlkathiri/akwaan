@@ -32,13 +32,20 @@ const build = (
     existing?: Record<string, unknown> | null;
     ingest?: Record<string, unknown>;
     findThrows?: boolean;
+    /** Rows `find` answers with, in the order the database gives them. */
+    rows?: Record<string, unknown>[];
     deleted?: number;
     /** Undefined means no provider is switched on. */
     discovery?: Record<string, unknown>[];
   } = {},
 ) => {
   const entries = {
-    find: jest.fn(() => chain(options.existing ? [options.existing] : [])),
+    find: jest.fn(() => {
+      if (options.findThrows) throw new Error('db down');
+      return chain(
+        options.rows ?? (options.existing ? [options.existing] : []),
+      );
+    }),
     findOne: jest.fn(() => {
       if (options.findThrows) throw new Error('db down');
       return chain(options.existing ?? null);
@@ -208,12 +215,36 @@ describe('MediaLibraryService', () => {
       'club-or-brand-mark',
     );
     expect(found?.asset).toEqual(ASSET);
-    expect(entries.findOne).toHaveBeenCalledWith({
+    expect(entries.find).toHaveBeenCalledWith({
       kind: 'club-or-brand-mark',
       keys: {
         $in: [libraryKey('Leicester City F.C.'), libraryKey('ليستر سيتي')],
       },
     });
+  });
+
+  it('prefers the row the earliest name asked for matches', async () => {
+    const row = (name: string, url: string) => ({
+      _id: name,
+      name,
+      kind: 'place',
+      keys: [libraryKey(name)],
+      asset: { ...ASSET, url },
+      createdByEmail: 'a',
+    });
+    // The database answers the alias's row first; the main name still wins.
+    const { service } = build({
+      rows: [
+        row('Starfish', 'https://cdn.example/starfish.png'),
+        row('Starfish Island', 'https://cdn.example/starfish-island.png'),
+      ],
+    });
+    const found = await service.find(
+      ['Starfish Island', 'Starfish Island locator map', 'Starfish'],
+      'place',
+    );
+    expect(found?.name).toBe('Starfish Island');
+    expect(found?.asset.url).toBe('https://cdn.example/starfish-island.png');
   });
 
   it('answers null, never throws, when it cannot look', async () => {

@@ -6,6 +6,7 @@ import {
 } from '../domain/media-discovery';
 import { EngineImageIngestionResult } from '../infrastructure/engine-image-ingestion.service';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
+import { MediaLibraryService, libraryKey } from './media-library.service';
 import {
   CandidateMediaEnrichmentService,
   inGamePhrase,
@@ -982,6 +983,164 @@ describe('CandidateMediaEnrichmentService', () => {
       expect(outcome.set['draft.media']).toEqual({
         type: 'image',
         assets: [{ url: LOCAL, altText: 'مدرب فرنسي يقف على خط التماس.' }],
+      });
+    });
+
+    describe('a bank-drawn item (GTA prod 2026-12-13)', () => {
+      const GANTON = '/uploads/world-content/content-items/engine-ganton.png';
+      // The real library lookup over an in-memory collection, so the match
+      // on names (libraryKey, the kind, the order asked) is the service's own.
+      const libraryOf = (
+        rows: Array<{ name: string; kind: string; url: string }>,
+      ) => {
+        const docs = rows.map((row) => ({
+          _id: row.name,
+          name: row.name,
+          kind: row.kind,
+          keys: [libraryKey(row.name)],
+          asset: {
+            url: row.url,
+            mimetype: 'image/png',
+            width: 600,
+            height: 600,
+            sha256: 'd'.repeat(64),
+          },
+          createdByEmail: 'admin@example.com',
+        }));
+        const entries = {
+          find: jest.fn((query: { kind: string; keys: { $in: string[] } }) => {
+            const value = docs.filter(
+              (doc) =>
+                doc.kind === query.kind &&
+                doc.keys.some((key) => query.keys.$in.includes(key)),
+            );
+            const chain = {
+              limit: () => chain,
+              lean: () => chain,
+              exec: async () => value,
+            };
+            return chain;
+          }),
+        };
+        return new MediaLibraryService(
+          entries as never,
+          {} as never,
+          {} as never,
+        );
+      };
+      const serviceWith = (library: MediaLibraryService) => {
+        const discover = jest.fn(async () => ({ candidates: [], reports: [] }));
+        const service = new CandidateMediaEnrichmentService(
+          {
+            discover,
+            isAvailable: () => true,
+            hasFallback: () => false,
+          } as never,
+          { ingestRemote: jest.fn() } as never,
+          { isAvailable: () => false, check: jest.fn() } as never,
+          library,
+        );
+        service.pause = jest.fn(async () => undefined);
+        return { service, discover };
+      };
+      const district = (
+        extra: Record<string, unknown> = {},
+        subject = 'Ganton locator map GTA San Andreas',
+      ) =>
+        input({
+          scopeKey: 'gta',
+          authoring: {
+            concept: 'The locator map of Ganton.',
+            familyBankEntry: 'ganton',
+            mediaIntent: {
+              slotKey: 'item-image',
+              subject,
+              kind: 'place',
+              mustNotShow: ['Ganton'],
+              ...extra,
+            },
+          },
+        });
+
+      it("attaches the library's «Ganton» map though the model's subject is longer", async () => {
+        const { service, discover } = serviceWith(
+          libraryOf([{ name: 'Ganton', kind: 'place', url: GANTON }]),
+        );
+        const outcome = await service.enrich(
+          district({
+            libraryNames: ['Ganton'],
+            libraryAliases: ['غانتون', 'قانتون', 'جانتون'],
+          }),
+        );
+        expect(discover).not.toHaveBeenCalled();
+        expect(outcome.resolved).toEqual(['item-image']);
+        const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+        expect(slot).toMatchObject({
+          status: 'resolved',
+          asset: { url: GANTON },
+          provenance: { acquisition: 'upload', provider: 'media-library' },
+        });
+      });
+
+      it('without the bank names, the long subject misses as before', async () => {
+        const { service, discover } = serviceWith(
+          libraryOf([{ name: 'Ganton', kind: 'place', url: GANTON }]),
+        );
+        const outcome = await service.enrich(district());
+        expect(discover).toHaveBeenCalled();
+        expect(outcome.resolved).toEqual([]);
+      });
+
+      it('matches only a row of the same kind', async () => {
+        const { service } = serviceWith(
+          libraryOf([{ name: 'Ganton', kind: 'person', url: GANTON }]),
+        );
+        const outcome = await service.enrich(
+          district({ libraryNames: ['Ganton'] }),
+        );
+        expect(outcome.resolved).toEqual([]);
+      });
+
+      it("prefers the entry's main name over a short accepted alias", async () => {
+        const ISLAND = '/uploads/world-content/content-items/engine-island.png';
+        const OTHER = '/uploads/world-content/content-items/engine-other.png';
+        const { service } = serviceWith(
+          libraryOf([
+            { name: 'Starfish', kind: 'place', url: OTHER },
+            { name: 'Starfish Island', kind: 'place', url: ISLAND },
+          ]),
+        );
+        const outcome = await service.enrich(
+          district(
+            {
+              libraryNames: ['Starfish Island'],
+              libraryAliases: ['Starfish', 'ستارفش ايلاند'],
+            },
+            'Starfish Island locator map GTA Vice City',
+          ),
+        );
+        const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+        expect(slot.asset?.url).toBe(ISLAND);
+      });
+
+      it('asks the library with the bank names first, then the model, then the aliases', async () => {
+        const { service, find } = build({ owned: null });
+        await service.enrich(
+          district({
+            subjectAr: 'خريطة غانتون',
+            libraryNames: ['Ganton'],
+            libraryAliases: ['غانتون'],
+          }),
+        );
+        expect(find).toHaveBeenCalledWith(
+          [
+            'Ganton',
+            'Ganton locator map GTA San Andreas',
+            'خريطة غانتون',
+            'غانتون',
+          ],
+          'place',
+        );
       });
     });
 

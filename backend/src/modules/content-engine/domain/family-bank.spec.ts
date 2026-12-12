@@ -2,6 +2,7 @@ import {
   applyFamilyBankEntry,
   familyBankBrief,
   familyBankClaims,
+  familyBankLibraryNames,
   familyBankRationale,
   familyBankSubjectCheck,
   nestedOptionPair,
@@ -715,5 +716,39 @@ describe('a typed answer the bank fixes (GTA القنبلة, 2026-12-12)', () =>
       acceptedAnswers: ['CJ', 'Carl Johnson', 'سي جي'],
     });
     expect(familyBankBrief(cj)).toContain('«CJ»، «Carl Johnson»، «سي جي»');
+  });
+});
+
+describe('familyBankLibraryNames', () => {
+  it('puts the subject and answer first and keeps the other spellings apart', () => {
+    expect(
+      familyBankLibraryNames({
+        key: 'starfish-island',
+        brief: 'The locator map of Starfish Island.',
+        subject: ['Starfish Island'],
+        accepted: ['Starfish Island', 'Starfish', 'ستارفش ايلاند'],
+      }),
+    ).toEqual({
+      names: ['Starfish Island'],
+      aliases: ['Starfish', 'ستارفش ايلاند'],
+    });
+  });
+
+  it('keeps a character answer that differs from the subject among the names', () => {
+    expect(
+      familyBankLibraryNames({
+        key: 'carl-johnson',
+        brief: 'CJ.',
+        subject: ['Carl Johnson'],
+        accepted: ['CJ', 'Carl Johnson', 'سي جي'],
+      }),
+    ).toEqual({ names: ['Carl Johnson', 'CJ'], aliases: ['سي جي'] });
+  });
+
+  it('gives nothing for an entry with no names', () => {
+    expect(familyBankLibraryNames({ key: 'k', brief: 'b' })).toEqual({
+      names: [],
+      aliases: [],
+    });
   });
 });

@@ -76,6 +76,17 @@ export interface CandidateMediaIntent {
    * authored subject.
    */
   searchPhrases?: string[];
+  /**
+   * The bank entry's own names for this subject, written by the engine from
+   * the entry (`familyBankLibraryNames`), never by the model. The media
+   * library is asked with these first, then the model's subject.
+   */
+  libraryNames?: string[];
+  /**
+   * The entry's other accepted spellings: the library is asked with these
+   * last, after the model's subject.
+   */
+  libraryAliases?: string[];
   /** The family takes real photographs only (`photographOnly`). */
   photographOnly?: boolean;
   /** The template's picture is one part filling the frame (`pictureFraming`). */
@@ -363,6 +374,17 @@ export function audioIntentOf(
   };
 }
 
+/** A stored list of names, trimmed; absent when it holds none. */
+function namesOf(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const names = value
+    .filter((name): name is string => typeof name === 'string')
+    .map((name) => name.trim().slice(0, 120))
+    .filter(Boolean)
+    .slice(0, 12);
+  return names.length ? names : undefined;
+}
+
 /** The intent recorded for a slot, if the authoring metadata carries one. */
 export function mediaIntentOf(
   authoring: unknown,
@@ -421,6 +443,12 @@ export function mediaIntentOf(
             .map((phrase) => phrase.trim())
             .filter(Boolean),
         }
+      : {}),
+    ...(namesOf(intent.libraryNames)
+      ? { libraryNames: namesOf(intent.libraryNames) }
+      : {}),
+    ...(namesOf(intent.libraryAliases)
+      ? { libraryAliases: namesOf(intent.libraryAliases) }
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
     ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),

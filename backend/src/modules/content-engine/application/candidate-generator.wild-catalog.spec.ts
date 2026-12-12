@@ -53,6 +53,8 @@ const run = async (input: {
   difficulty?: string;
   item: Record<string, unknown>;
   jobId?: string;
+  /** Changes the parsed catalog before the run (a bank on a family). */
+  catalog?: (catalog: CanonicalFamilyCatalog) => void;
 }): Promise<Stored> => {
   const updateOne = jest.fn(() => ({
     exec: async () => ({ matchedCount: 1 }),
@@ -73,6 +75,7 @@ const run = async (input: {
     } as never,
   );
   const catalog = wildCatalog();
+  input.catalog?.(catalog);
   const base = new GenerationPlannerService().plan({
     worldKey: 'animals',
     scopeKey: 'wild',
@@ -316,6 +319,52 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
     });
     expect(stored.authoring.mediaIntent).not.toHaveProperty('closeUp');
     expect(stored.authoring.mediaIntent).not.toHaveProperty('requiredPart');
+  });
+});
+
+describe('a banked picture question names its library subject', () => {
+  /**
+   * GTA prod job 6b1dc16f83296ae0acc28773 (2026-12-13): the model wrote the
+   * subject «Ganton locator map GTA San Andreas» and the Admin's «Ganton»
+   * library map was not found. The entry's own names travel with the intent.
+   */
+  it("stamps the entry's names and other spellings on the media intent", async () => {
+    const stored = await run({
+      mechanicKey: BOMB_SLUG,
+      familyKey: 'animal-full-photo',
+      variantKey: 'in-action',
+      item: picture({ imageSubject: 'Grey wolf howling at night, full body' }),
+      catalog: (catalog) => {
+        const family = catalog.families.find(
+          (f) => f.familyKey === 'animal-full-photo',
+        )!;
+        family.bank = [
+          {
+            key: 'grey-wolf',
+            brief: 'A grey wolf, whole in the frame.',
+            subject: ['Grey wolf'],
+            accepted: ['ذئب', 'Wolf'],
+          },
+        ];
+      },
+    });
+    expect(stored.authoring.familyBankEntry).toBe('grey-wolf');
+    expect(stored.authoring.mediaIntent).toMatchObject({
+      subject: 'Grey wolf howling at night, full body',
+      libraryNames: ['Grey wolf', 'ذئب'],
+      libraryAliases: ['Wolf'],
+    });
+  });
+
+  it('leaves an unbanked picture intent without library names', async () => {
+    const stored = await run({
+      mechanicKey: BOMB_SLUG,
+      familyKey: 'animal-full-photo',
+      variantKey: 'in-action',
+      item: picture(),
+    });
+    expect(stored.authoring.mediaIntent).not.toHaveProperty('libraryNames');
+    expect(stored.authoring.mediaIntent).not.toHaveProperty('libraryAliases');
   });
 });
 

@@ -850,10 +850,20 @@ export class MediaLibraryService {
     ];
     if (keys.length === 0) return null;
     try {
-      const row = await this.entries
-        .findOne({ kind, keys: { $in: keys } })
+      // The names are in order of preference: the row the earliest name
+      // matches wins, so a short alias never beats a main name that also
+      // matched (two rows of one kind: «Starfish Island» and «Starfish»).
+      const rows = await this.entries
+        .find({ kind, keys: { $in: keys } })
+        .limit(20)
         .lean()
         .exec();
+      const rank = (row: { keys?: readonly string[] }) => {
+        const own = new Set(row.keys ?? []);
+        const at = keys.findIndex((key) => own.has(key));
+        return at < 0 ? keys.length : at;
+      };
+      const row = [...(rows ?? [])].sort((a, b) => rank(a) - rank(b))[0];
       return row ? this.view(row) : null;
     } catch {
       return null;
