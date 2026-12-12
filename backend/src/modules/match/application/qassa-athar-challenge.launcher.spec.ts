@@ -1,6 +1,9 @@
 import { GameplayRuntimeState } from '../../live-game-sessions/domain/gameplay-runtime';
-import { validateQassaAtharDataset } from '../../live-game-sessions/domain/qassa-athar-clues';
-import { QASSA_ATHAR_DATASET } from '../../live-game-sessions/domain/qassa-athar-dataset';
+import { buildQassaAtharDataset } from '../../live-game-sessions/domain/qassa-athar-content';
+import {
+  QASSA_ATHAR_FIXTURE_DATASET as QASSA_ATHAR_DATASET,
+  qassaAtharFixtureRecords,
+} from '../../live-game-sessions/domain/qassa-athar.fixture';
 import { QASSA_ATHAR_MODE_KEY } from '../../live-game-sessions/domain/qassa-athar-gameplay.plugin';
 import {
   drawQassaAtharSecrets,
@@ -12,7 +15,11 @@ import { QassaAtharChallengeLauncher } from './qassa-athar-challenge.launcher';
 const A = 'team-a';
 const B = 'team-b';
 
-function launcher(scopeSlugs: string[] = ['wild', 'desert']) {
+function launcher(
+  scopeSlugs: string[] = ['wild', 'desert'],
+  records = qassaAtharFixtureRecords(),
+  seen: string[] = [],
+) {
   const registry = { register: jest.fn() };
   const start = { execute: jest.fn() };
   const runtimes = {
@@ -28,16 +35,28 @@ function launcher(scopeSlugs: string[] = ['wild', 'desert']) {
       Promise.resolve(ids.map((id) => ({ slug: id.replace('id-', '') }))),
     ),
   };
+  const catalog = {
+    load: jest.fn(() => Promise.resolve(buildQassaAtharDataset(records))),
+  };
+  const exposures = {
+    selectable: jest.fn((_scope: unknown, ids: string[]) =>
+      Promise.resolve(ids.filter((id) => !seen.includes(id))),
+    ),
+  };
   return {
     registry,
     start,
     matches,
+    catalog,
+    exposures,
     launcher: new QassaAtharChallengeLauncher(
       registry as never,
       start as never,
       runtimes as never,
       matches as never,
       scopes as never,
+      catalog as never,
+      exposures as never,
     ),
   };
 }
@@ -82,13 +101,40 @@ describe('خمّن المخفي launcher', () => {
     expect(subject.supports({ challengeTypeSlug: 'moving-xo' })).toBe(false);
   });
 
-  it('asks for no content and needs phones', () => {
+  it('binds no deck and needs phones', () => {
     const { launcher: subject } = launcher();
     expect(subject.launchRequirements).toMatchObject({
       contentItemCount: 0,
       requiresPhones: true,
     });
-    expect(subject.presentedContentItemIds()).toEqual([]);
+  });
+
+  it('reports as presented the hidden animal of every opened round', () => {
+    const { launcher: subject } = launcher();
+    const ids = JSON.stringify(['item-a', 'item-b', 'item-c']);
+    const presented = (state: Record<string, unknown>, activated = true) =>
+      subject.presentedContentItemIds({
+        runtime: {
+          runtimeState: { secretContentItemIdsJson: ids, ...state },
+          ...(activated ? { presentationActivatedAt: new Date() } : {}),
+        } as unknown as GameplayRuntimeState,
+        orderedContentItemIds: [],
+      });
+    expect(
+      presented({ phase: 'awaiting_guess', roundIndex: 0 }, false),
+    ).toEqual([]);
+    expect(presented({ phase: 'awaiting_guess', roundIndex: 0 })).toEqual([
+      'item-a',
+    ]);
+    expect(presented({ phase: 'won', roundIndex: 1 })).toEqual([
+      'item-a',
+      'item-b',
+    ]);
+    expect(presented({ phase: 'completed', roundIndex: 2 })).toEqual([
+      'item-a',
+      'item-b',
+      'item-c',
+    ]);
   });
 
   it('refuses content items and a launch with no starting team', async () => {
@@ -105,22 +151,66 @@ describe('خمّن المخفي launcher', () => {
     ).toBe('QASSA_ATHAR_STARTING_TEAM_REQUIRED');
   });
 
-  it('launches only when the animal list in code is playable', async () => {
-    const { launcher: subject } = launcher();
-    const problems = validateQassaAtharDataset(QASSA_ATHAR_DATASET);
-    const outcome = await code(() => subject.validateLaunch(context()));
-    // Holds whichever way the list currently stands: an unapproved or empty
-    // list must stop the launch before anything else is asked.
-    if (problems.length) expect(outcome).toBe('QASSA_ATHAR_DATASET_NOT_READY');
-    else expect(outcome).not.toBe('QASSA_ATHAR_DATASET_NOT_READY');
+  it('launches from the World’s published animals', async () => {
+    const { launcher: subject, catalog } = launcher();
+    expect(await code(() => subject.validateLaunch(context()))).toBeUndefined();
+    expect(catalog.load).toHaveBeenCalledWith({ worldId: 'w' });
   });
 
-  it('hands the chosen Scopes’ slugs to the start, read from the Match', async () => {
-    const { launcher: subject, start, matches } = launcher(['marine', 'birds']);
+  it('refuses a World with too few published animals', async () => {
+    const { launcher: subject } = launcher(
+      ['wild'],
+      qassaAtharFixtureRecords().slice(0, 5),
+    );
+    expect(await code(() => subject.validateLaunch(context()))).toBe(
+      'QASSA_ATHAR_DATASET_NOT_READY',
+    );
+  });
+
+  it('refuses chosen Scopes that hold fewer than three animals', async () => {
+    // One marine animal and one bird in the fixture.
+    const { launcher: subject } = launcher(['marine', 'birds']);
+    expect(await code(() => subject.validateLaunch(context()))).toBe(
+      'QASSA_ATHAR_SCOPE_POOL_TOO_SMALL',
+    );
+  });
+
+  it('hands the start the catalog, the chosen Scopes and the unseen animals', async () => {
+    const {
+      launcher: subject,
+      start,
+      matches,
+      exposures,
+    } = launcher(['wild', 'marine'], qassaAtharFixtureRecords(), [
+      'item-lion',
+      'item-hippopotamus',
+    ]);
     await subject.launch(context());
     expect(matches.findById).toHaveBeenCalledWith('m');
-    expect(start.execute).toHaveBeenCalledWith(
-      expect.objectContaining({ hiddenScopeIds: ['marine', 'birds'] }),
+    expect(exposures.selectable).toHaveBeenCalledWith(
+      {
+        ownerAccountId: 'host',
+        challengeTypeKey: QASSA_ATHAR_MODE_KEY,
+        matchId: 'm',
+      },
+      expect.any(Array),
+      expect.any(Date),
+    );
+    const input = start.execute.mock.calls[0][0];
+    expect(input.hiddenScopeIds).toEqual(['wild', 'marine']);
+    expect(input.catalog.dataset.animals).toHaveLength(11);
+    // Every wild and marine animal except the two this account has met.
+    expect([...input.unseenAnimalIds].sort()).toEqual(
+      [
+        'brown-bear',
+        'cheetah',
+        'giraffe',
+        'gray-wolf',
+        'plains-zebra',
+        'red-fox',
+        'spotted-hyena',
+        'tiger',
+      ].sort(),
     );
   });
 
@@ -221,6 +311,24 @@ describe('drawing the hidden animals', () => {
       );
       expect(drawn.some((id) => id === 'x' || id === 'y')).toBe(false);
     }
+  });
+
+  it('draws only unseen animals when they can fill the challenge', () => {
+    for (let seed = 0; seed < 30; seed += 1) {
+      const drawn = drawQassaAtharSecrets(
+        dataset,
+        ['wild'],
+        (max) => (seed * 3) % max,
+        ['b', 'd', 'e'],
+      );
+      expect([...drawn].sort()).toEqual(['b', 'd', 'e']);
+    }
+  });
+
+  it('falls back to the whole pool when too few are unseen', () => {
+    expect(
+      drawQassaAtharSecrets(dataset, ['wild'], () => 0, ['e', 'x']),
+    ).toEqual(['a', 'b', 'c']);
   });
 
   it('draws fewer than three when the chosen Scopes hold fewer', () => {

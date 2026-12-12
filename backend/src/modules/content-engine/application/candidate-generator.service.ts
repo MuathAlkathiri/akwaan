@@ -44,7 +44,16 @@ import {
   MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
+  QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
+import {
+  QASSA_ATHAR_CANDIDATE_SCHEMA,
+  QASSA_ATHAR_TASK_GUIDANCE,
+  qassaAtharAcceptedAnswers,
+  qassaAtharFactualClaims,
+  qassaAtharPayloadOf,
+  readQassaAtharProposal,
+} from '../domain/qassa-athar-authoring';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
 import { FIRST_NOTE_AUDIO_SLOT } from '../domain/media-requirements';
@@ -1977,7 +1986,8 @@ export function composeGenerationPrompt(
     answerMode === 'odd_piece'
       ? 'Return JSON matching the provided schema. No commentary.'
       : 'Return JSON matching the provided schema. Arabic prompt text. No commentary.',
-    ...(answerMode === 'odd_piece'
+    // خمّن المخفي: the prompt is the animal's name, which is the answer.
+    ...(answerMode === 'odd_piece' || context.mechanicKey === QASSA_ATHAR_SLUG
       ? []
       : ['The correct answer must never appear in the prompt text.']),
     formattedPlan,
@@ -1986,6 +1996,8 @@ export function composeGenerationPrompt(
       : answerMode === 'match'
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
+          : context.mechanicKey === QASSA_ATHAR_SLUG
+            ? QASSA_ATHAR_TASK_GUIDANCE
           : context.mechanicKey === FIRST_NOTE_SLUG
             ? options?.themes
               ? [
@@ -2060,6 +2072,7 @@ export function composeGenerationPrompt(
     context.mechanicKey !== FIRST_NOTE_SLUG &&
     context.mechanicKey !== MARHALA_SLUG &&
     context.mechanicKey !== MOVING_XO_SLUG &&
+    context.mechanicKey !== QASSA_ATHAR_SLUG &&
     formatAnswerLibrary(options?.answerLibrary)
       ? [formatAnswerLibrary(options?.answerLibrary) as string]
       : []),
@@ -2098,6 +2111,11 @@ export interface GeneratedCandidate {
 /** Authoring rationale. Not a ContentItem field and never published. */
 export interface CandidateAuthoring {
   concept?: string;
+  /**
+   * خمّن المخفي: what the model said about the animal beyond the item — the
+   * Scope it placed it in (screened against the job's) and its English name.
+   */
+  qassaAthar?: { scopeKey?: string; nameEn?: string };
   /** RYO: why each *incorrect* option is plausible, keyed by option id. */
   distractorRationale?: { optionId: string; why: string }[];
   /** RYO: an authoring hypothesis about table difficulty, never a measurement. */
@@ -2843,6 +2861,8 @@ export class CandidateGeneratorService {
         : answerMode === 'match'
           ? input.context.mechanicKey === BOMB_SLUG
             ? BOMB_CANDIDATE_SCHEMA
+            : input.context.mechanicKey === QASSA_ATHAR_SLUG
+              ? QASSA_ATHAR_CANDIDATE_SCHEMA
             : input.context.mechanicKey === FIRST_NOTE_SLUG
               ? themes
                 ? FIRST_NOTE_THEME_CANDIDATE_SCHEMA
@@ -4081,6 +4101,47 @@ export class CandidateGeneratorService {
       },
     };
   }
+  /**
+   * خمّن المخفي: one animal, shaped as the item the game reads
+   * (`qassa-athar-content.ts`). The claims are the engine's, one per column
+   * value, so the fact check sees every value. A record with a missing or
+   * out-of-list value is not thrown out here: the deterministic screen holds
+   * back that one animal and the rest of the batch stands.
+   */
+  private parseQassaAthar(item: unknown): ParsedCandidate {
+    const proposal = readQassaAtharProposal(item);
+    if (!proposal.nameAr) {
+      throw new CandidateParseError(
+        'QASSA_ATHAR_NAME_REQUIRED',
+        'every خمّن المخفي candidate must name its animal',
+      );
+    }
+    const mechanicPayload = qassaAtharPayloadOf(proposal);
+    return {
+      factualClaims: qassaAtharFactualClaims(proposal, mechanicPayload),
+      draft: {
+        prompt: { ar: proposal.nameAr },
+        answerPayload: {
+          mode: 'match',
+          acceptedAnswers: qassaAtharAcceptedAnswers(
+            proposal.nameAr,
+            proposal.aliasesAr,
+          ),
+        },
+        mechanicPayload,
+        // The animal is the item's entity: a stored one is never proposed
+        // again under the same id (`existingEntityIds`).
+        metadata: { entityId: `qassa-athar:${mechanicPayload.animalId}` },
+      },
+      authoring: {
+        ...(proposal.concept ? { concept: proposal.concept } : {}),
+        qassaAthar: {
+          ...(proposal.scopeKey ? { scopeKey: proposal.scopeKey } : {}),
+          ...(proposal.nameEn ? { nameEn: proposal.nameEn } : {}),
+        },
+      },
+    };
+  }
   private parseFirstNote(item: unknown): ParsedCandidate {
     const value = item as {
       concept?: unknown;
@@ -5215,6 +5276,8 @@ export class CandidateGeneratorService {
       const parseOne =
         options?.mechanicKey === BOMB_SLUG
           ? (item: unknown) => this.parseBomb(item)
+          : options?.mechanicKey === QASSA_ATHAR_SLUG
+            ? (item: unknown) => this.parseQassaAthar(item)
           : options?.mechanicKey === FIRST_NOTE_SLUG
             ? (item: unknown) =>
                 options?.themes

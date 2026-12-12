@@ -157,6 +157,83 @@ function laTahriqhaDishOf(candidate: ReviewCandidate): DishView | null {
   };
 }
 
+/**
+ * خمّن المخفي: the animal's record as the reviewer judges it — one value per
+ * column, each beside the source it was read from. The labels are the table's
+ * (backend `qassa-athar-columns.ts`); an id this list does not know is shown
+ * as it came, so a new column or value is never hidden.
+ */
+const QASSA_ATHAR_COLUMN_LABELS: Record<string, string> = {
+  class: "الفئة",
+  diet: "الأكل",
+  habitat: "البيئة",
+  weightKg: "الوزن",
+  legs: "الأرجل",
+};
+const QASSA_ATHAR_VALUE_LABELS: Record<string, string> = {
+  mammal: "ثدييات",
+  bird: "طيور",
+  reptile: "زواحف",
+  amphibian: "برمائيات",
+  fish: "أسماك",
+  insect: "حشرات",
+  arachnid: "عنكبوتيات",
+  invertebrate: "لافقاريات",
+  carnivore: "لاحم",
+  herbivore: "عاشب",
+  omnivore: "قارت",
+  savanna: "سافانا",
+  desert: "صحراء",
+  forest: "غابة",
+  mountains: "جبال",
+  polar: "قطبي",
+  sea: "بحر",
+  freshwater: "مياه عذبة",
+};
+
+type AnimalView = {
+  animalId: string;
+  rows: Array<{ key: string; label: string; value: string; source: string | null }>;
+};
+
+function qassaAtharAnimalOf(candidate: ReviewCandidate): AnimalView | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | {
+        variant?: string;
+        animalId?: string;
+        values?: Record<string, string | number>;
+        sources?: Record<string, string>;
+      }
+    | undefined;
+  if (payload?.variant !== "qassa-athar-animal") return null;
+  const values = payload.values ?? {};
+  const keys = [
+    ...Object.keys(QASSA_ATHAR_COLUMN_LABELS),
+    ...Object.keys(values).filter((key) => !(key in QASSA_ATHAR_COLUMN_LABELS)),
+  ];
+  return {
+    animalId: payload.animalId ?? "—",
+    rows: keys.map((key) => {
+      const raw = values[key];
+      const value =
+        raw === undefined
+          ? "—"
+          : key === "weightKg"
+            ? `${raw} كجم`
+            : typeof raw === "string"
+              ? (QASSA_ATHAR_VALUE_LABELS[raw] ?? raw)
+              : String(raw);
+      const source = payload.sources?.[key];
+      return {
+        key,
+        label: QASSA_ATHAR_COLUMN_LABELS[key] ?? key,
+        value,
+        source: typeof source === "string" && /^https:\/\//.test(source) ? source : null,
+      };
+    }),
+  };
+}
+
 function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
@@ -654,6 +731,37 @@ export function BatchQuickReview({
                       ))}
                     </ul>
                   </div>
+                );
+              })()}
+              {(() => {
+                const animal = qassaAtharAnimalOf(candidate);
+                if (!animal) return null;
+                // خمّن المخفي: the record a guess is compared against, value
+                // by value, each with where it was read.
+                return (
+                  <dl className="grid grid-cols-[auto_1fr_auto] gap-x-2 gap-y-1 text-small" data-testid="batch-card-animal">
+                    {animal.rows.map((row) => (
+                      <div key={row.key} className="contents" data-testid={`batch-card-animal-${row.key}`}>
+                        <dt className="text-muted-foreground">{row.label}</dt>
+                        <dd className="font-semibold">{row.value}</dd>
+                        <dd>
+                          {row.source ? (
+                            <a
+                              href={row.source}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="text-caption underline"
+                              data-testid={`batch-card-animal-source-${row.key}`}
+                            >
+                              المصدر
+                            </a>
+                          ) : (
+                            <span className="text-caption text-destructive">بدون مصدر</span>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 );
               })()}
               {firstNoteClueOf(candidate) && (

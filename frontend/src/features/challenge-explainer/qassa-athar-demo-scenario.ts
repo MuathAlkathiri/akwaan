@@ -6,11 +6,11 @@ import type { QassaAtharTutorialScenario } from "./tutorial-scenario";
  * This file mirrors what the server derives; it is not a second source of the
  * rules. Every value was worked by hand from the backend's own files:
  *
- * - each animal's values from
- *   `backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`
+ * - each animal's values from its published Content Item (D-138; taken from
+ *   the list in code that the items were imported from)
  *   (الأسد 199 كجم · الحمار الوحشي 280 كجم · المها 155 كجم ·
  *   الجمل 500 كجم; all four are mammals with 4 legs),
- * - column labels and vocabulary labels from `qassa-athar-dataset.ts`,
+ * - column labels and vocabulary labels from `qassa-athar-columns.ts`,
  * - cell labels by `formatQassaAtharNumber` (kg under a tonne → «N كجم»,
  *   `count` → the bare number), verdicts by `computeQassaAtharFeedback`
  *   (`higher` = the hidden animal is above the guess),
@@ -21,7 +21,8 @@ import type { QassaAtharTutorialScenario } from "./tutorial-scenario";
  * - the points by `qassaAtharPointsForGuess(4)` = 2, which the server's
  *   tutorial derivation also writes as `matchPointDelta`.
  *
- * If the animal list changes, this file has to be worked again from it.
+ * If one of these animals' published values changes, this file has to be
+ * worked again from it.
  */
 export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
   {

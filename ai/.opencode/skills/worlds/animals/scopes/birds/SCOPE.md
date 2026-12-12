@@ -11,8 +11,8 @@ family catalog and fact bank in `KNOWLEDGE.md`.
 - The rule of the World (owner): a picture answer is an animal most Saudis
   know at first sight, **with one common Arabic name**.
 - Boundary: the 15 picture birds the owner approved, which are also the 15
-  `scopeId: "birds"` rows of the «خمّن المخفي» list
-  (`backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`):
+  «خمّن المخفي» animals of this Scope, published Content Items authored by the
+  Content Engine (D-138):
   الصقر، النسر، البومة، الطاووس، النعامة، البطريق، الببغاء، الحمامة، الهدهد،
   الفلامنجو، الديك، البطة، الغراب، نقّار الخشب، النورس.
 - Species (coordinator, 2026-12-12): الصقر = peregrine falcon, perched, never

@@ -6,8 +6,9 @@
 > `readings` taken from Data's own quotes (`correctSources[]` in
 > `data/birds-data-myths.json`, `readings[]` in `data/birds-data-stats.json`).
 > «الشبيه» (`animal-lookalike`) and «قلّد الحيوان» (`animal-voice-mimic`) are
-> declared paused. «خمّن المخفي» (`qassa-athar`) plays from code and has no
-> family here.
+> declared paused. «خمّن المخفي» (`qassa-athar`) is authored by the Content
+> Engine since D-138: its one family `qassa-athar-animals` proposes new
+> animals, one published Content Item each.
 
 ## Identity / Boundaries
 «الطيور»: طيور يعرفها أغلب السعوديين من أول نظرة، ولكل واحد اسم عربي شائع واحد. الطيور 15
@@ -79,7 +80,8 @@ The families for القنبلة، اقرأ خصمك and مين أقرب: §2.1, 
 `ANGLES.md` version 2 as written, less «دجاج» for الديك (coordinator,
 2026-12-12); the myth bank from §3.2 with the family fields of its prose. Each
 bank's `dataIds` is replaced by Data's `readings` (`expectedSplit` dropped).
-«خمّن المخفي» is rated `DO_NOT_FORCE` everywhere because it draws no family.
+«خمّن المخفي» is rated `DO_NOT_FORCE` on these; its own family
+`qassa-athar-animals` (last) is for it alone.
 The two picture families declare `subjectPresentation`.
 
 ```akwaan-families
@@ -1204,6 +1206,25 @@ The two picture families declare `subjectPresentation`.
       ],
       "status": "paused",
       "pausedReason": "موقوفة بقرار المنسّق مثل wild: ما فيه مقاطع مسموعة ومؤكدة"
+    },
+    {
+      "familyKey": "qassa-athar-animals",
+      "name": "حيوان جديد لخمّن المخفي",
+      "description": "كل عنصر حيوان واحد جديد لقائمة «خمّن المخفي» في هالسكوب، مو سؤال (D-138). الطيور: طيور يعرفها الناس من البيت والسوق والصيد والحدائق والوثائقيات (مثل الصقر والحمامة والبطريق). الحيوان معروف عند أغلب السعوديين والخليجيين من أول ما ينذكر اسمه، وما هو منشور في العالم بأي اسم من أسمائه في أي سكوب. له قيمة واحدة واضحة لكل عمود من أعمدة الجدول (الفئة، الأكل، البيئة، الوزن، الأرجل) من القوائم المغلقة في `qassa-athar-columns.ts`، وأي حيوان ما له قيمة واحدة واضحة في عمود ينترك وما يُستثنى. ما فيه عمود قارة. الوزن بالكيلو لبالغ نموذجي من مصدر واحد مسمّى ومقرّب، مو رقم قياسي. لكل قيمة رابط https يذكرها. الأسماء البديلة أسماء يكتبها لاعب صح (اسم لهجي، اختصار شائع، الاسم الإنجليزي)، أبدًا مو اسم حيوان ثاني ولا اسم فصيلة أوسع. ممنوع حيوانين بنفس القيم في كل الأعمدة.",
+      "playerSolve": "يخمّن اللاعبين الحيوان المخفي من اللي يطابقه كل تخمين في كل عمود.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active"
     }
   ]
 }

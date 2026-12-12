@@ -10,14 +10,14 @@ const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
 const COUNTS: Record<string, number> = {
   'marvel-rivals': 12,
-  valorant: 9,
+  valorant: 11,
   'call-of-duty': 9,
   minecraft: 14,
-  gta: 13,
-  overwatch: 10,
+  gta: 14,
+  overwatch: 11,
   fifa: 7,
-  'god-of-war': 9,
-  'resident-evil': 6,
+  'god-of-war': 10,
+  'resident-evil': 9,
 };
 const SHARED = [
   'place-and-map',
@@ -94,6 +94,23 @@ const RETRIEVE_OPENED = new Set([
 ]);
 
 /**
+ * Families proposed for the locked challenges on 2026-12-12
+ * (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md). They sit in
+ * the catalog paused, waiting for the owner, and nothing draws them.
+ */
+const PROPOSED_PAUSED = new Set([
+  'overwatch/wrong-role',
+  'valorant/wrong-role',
+  'valorant/ability-owner',
+  'resident-evil/inventory-items',
+  'resident-evil/where-it-happens',
+  // The owner's «أي جزء هذا؟», one pattern in four series Scopes.
+  'gta/which-entry',
+  'resident-evil/which-entry',
+  'god-of-war/which-entry',
+]);
+
+/**
  * Sound families opened for المرحلة (D-130): the engine writes which original
  * clip the question needs and the reviewer uploads the MP3, so no search finds
  * the sound. القنبلة never carries audio (roadmap §23.4).
@@ -140,7 +157,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 89 scoped families', () => {
+  it('registers exactly the nine approved scopes and 97 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -209,6 +226,11 @@ describe('approved Video Games family catalogs', () => {
           }
           continue;
         }
+        if (PROPOSED_PAUSED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('paused');
+          expect(family.pausedReason).toContain('بانتظار موافقة المالك');
+          continue;
+        }
         if (AUDIO_UPLOAD_OPENED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('active');
           expect(family.pausedReason).toBeUndefined();
@@ -251,7 +273,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(89);
+    expect(total).toBe(97);
     expect(sharedUses).toBe(28);
   });
 
@@ -853,6 +875,54 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
+  it('grounds resident-evil/missing-symbol on sourced real puzzles, still paused', () => {
+    const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
+    const family = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'resident-evil' },
+    ).find((f) => f.familyKey === 'missing-symbol');
+    const data = JSON.parse(
+      readFileSync(
+        resolve(
+          ROOT,
+          'content-sources/video-games/resident-evil/symbol-puzzles.json',
+        ),
+        'utf8',
+      ),
+    ) as {
+      rows: {
+        answer: string;
+        distractors: string[];
+        confidence: string;
+        screen: { verdict: string };
+        sources: { url: string }[];
+      }[];
+    };
+    // Unpausing comes after a reviewed trial batch (staging 6b133b1d invented
+    // 20 abstract puzzles from no RE game).
+    expect(family?.status).toBe('paused');
+    const bank = family?.bank ?? [];
+    const banked = data.rows.filter((row) => row.screen.verdict === 'bank');
+    expect(bank).toHaveLength(banked.length);
+    expect(family?.capacity).toBe(bank.length);
+    for (const row of banked) {
+      // Only puzzles two sources agree on reach the bank.
+      expect(row.confidence).toBe('verified');
+      expect(row.sources.length).toBeGreaterThanOrEqual(2);
+      const entry = bank.find((e) => e.options?.[0] === row.answer);
+      expect(entry).toBeDefined();
+      // Four options, every wrong one a piece the game itself offers, as
+      // Data recorded them.
+      expect(entry?.options).toHaveLength(4);
+      for (const option of entry?.options?.slice(1) ?? [])
+        expect(row.distractors).toContain(option);
+      expect(entry?.readings?.length).toBeGreaterThanOrEqual(2);
+      // The question never names its answer.
+      expect(entry?.prompt).not.toContain(row.answer);
+    }
+  });
+
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
     const source = `${BASE}/fifa/KNOWLEDGE.md`;
     const text = readFileSync(resolve(ROOT, source), 'utf8');
@@ -959,5 +1029,65 @@ describe('approved Video Games family catalogs', () => {
     for (const family of families) {
       expect(family.pausedReason ?? '').not.toMatch(/حقوق|مرخّص|licen/i);
     }
+  });
+  it('keeps the 2026-12-12 proposals for the locked challenges unwired', () => {
+    const load = (scope: string) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      return {
+        version: 1 as const,
+        worldKey: 'video-games',
+        scopeKey: scope,
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      };
+    };
+    const draw = (scope: string, mechanicKey: string) =>
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: scope,
+        mechanicKey,
+        count: 6,
+        difficultyQuotas: { medium: 6 },
+        catalog: load(scope),
+        seed: `locked-${scope}-${mechanicKey}`,
+      });
+    // Still locked until the owner approves: no proposal is drawn.
+    for (const [scope, mechanicKey] of [
+      ['overwatch', 'read-your-opponent'],
+      ['valorant', 'read-your-opponent'],
+      ['resident-evil', 'read-your-opponent'],
+      ['resident-evil', 'bomb'],
+      ['god-of-war', 'marhala'],
+      ['gta', 'read-your-opponent'],
+      ['call-of-duty', 'read-your-opponent'],
+    ]) {
+      expect(() => draw(scope, mechanicKey)).toThrow();
+    }
+    // The odd-ability text template and the hidden-boss «which game» angle
+    // are added paused; the live bomb draw of hidden-boss is untouched.
+    const ow = load('overwatch').families.find(
+      (f) => f.familyKey === 'odd-ability',
+    )!;
+    expect(ow.status).toBe('paused');
+    expect(ow.variants?.find((v) => v.key === 'ability-names')?.status).toBe(
+      'paused',
+    );
+    const gowBomb = draw('god-of-war', 'bomb').slots.filter(
+      (slot) => slot.familyKey === 'hidden-boss',
+    );
+    for (const slot of gowBomb) expect(slot.variantKey).not.toBe('which-game');
+    const hiddenBoss = load('god-of-war').families.find(
+      (f) => f.familyKey === 'hidden-boss',
+    )!;
+    expect(hiddenBoss.pausedFor).toContain('marhala');
+    expect(
+      hiddenBoss.variants?.find((v) => v.key === 'which-game')?.status,
+    ).toBe('paused');
   });
 });

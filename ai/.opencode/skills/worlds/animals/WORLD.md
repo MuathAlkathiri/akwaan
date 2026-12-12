@@ -40,7 +40,7 @@ decisions.
 
 ## World vs Scope Responsibility
 العالم يحدد النبرة والسلامة وقاعدة الحقائق وقاعدة «كل حيوان له سكوب واحد».
-السكوب يحدد قائمة حيواناته (من قائمة «خمّن المخفي») والعائلات وبنك الحقائق.
+السكوب يحدد حيواناته (عناصر «خمّن المخفي» المنشورة فيه، D-138) والعائلات وبنك الحقائق.
 
 ## World-Specific Anti-Patterns
 - معلومة عامة بغلاف حيوان («كم عدد…» من ذاكرة الموديل).
@@ -59,10 +59,9 @@ decisions.
   (الغابة), `marine` (البحر), `birds` (الطيور), `desert` (البادية; owner,
   2026-12-12), `venomous` (سامّة). Names are shown as they are: «حيوانات البر»
   carries the word, the others are shown without «حيوانات» before them. Each
-  animal belongs to exactly one Scope; its Scope is the `scopeId` it carries in
-  `backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`, the
-  reviewed animal list. A question about an animal belongs to that animal's
-  Scope only.
+  animal belongs to exactly one Scope: the Scope of its published «خمّن
+  المخفي» Content Item (D-138). A question about an animal belongs to that
+  animal's Scope only.
 - Tone: light, visual, surprising, argument-friendly. Saudi/Gulf friends 18–35
   on one TV with phones. Wording in natural Saudi speech.
 - Media anchors: real photographs of the animal or of one distinctive part of
@@ -94,12 +93,15 @@ decisions.
   animal itself, and a desert animal is asked as nature, never as heritage.
 - Signature mechanic: `qassa-athar`, shown to players as «خمّن المخفي» (D-136;
   display name changed by the owner on 2026-12-11, the key did not). Exclusive
-  to this World. It plays from code and the reviewed list in
-  `qassa-athar-animals.json`, not from families: the engine generates nothing
-  for it and no family is drawn for it. The hidden animal is drawn from the
-  match's chosen Scopes; guesses come from the whole World's list. Weights in
-  that list are visible to players as clues, so a weight question in another
-  challenge repeats what they may already have seen.
+  to this World. Since D-138 (2026-12-12) every animal is one published Content
+  Item in its Scope: the Content Engine proposes new animals through each
+  Scope's `qassa-athar-animals` family (profile
+  `ai/.opencode/skills/challenge-types/qassa-athar/SKILL.md`), each value is
+  fact-checked, review approves and publishing is per Scope. The columns are a
+  contract in code (`qassa-athar-columns.ts`). The hidden animal is drawn from
+  the match's chosen Scopes; guesses come from the whole World's published
+  animals. Weights are visible to players as clues, so a weight question in
+  another challenge repeats what they may already have seen.
 - Board composition (roadmap §3.1): four slots — this World's Signature
   `qassa-athar` plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
   `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
@@ -121,8 +123,8 @@ decisions.
 
 القاعدة في قلب العالم: إذا انكسرت، الفريق اللي خسر عنده حجة.
 
-1. **كل جواب حاسم له مصدر مكتوب في بنك السكوب** (`KNOWLEDGE.md`) أو في القائمة
-   المراجَعة (`qassa-athar-animals.json`). الموديل ما يجيب رقمًا ولا حقيقة من ذاكرته.
+1. **كل جواب حاسم له مصدر مكتوب في بنك السكوب** (`KNOWLEDGE.md`) أو في عنصر
+   «خمّن المخفي» المنشور (مصدر لكل قيمة، D-138). الموديل ما يجيب رقمًا ولا حقيقة من ذاكرته.
 2. **المحجوب ما يدخل أي سؤال:** اللي اختلف فيه المصدر مع نفسه، أو مصدره ما انفتح،
    أو عليه خلاف. ينكتب في البنك تحت «محجوب» عشان ما يرجع.
 3. **الخيار الغلط غلط أكيد** بالمصدر نفسه، مو «غالبًا غلط».

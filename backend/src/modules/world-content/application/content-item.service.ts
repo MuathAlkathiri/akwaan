@@ -1,15 +1,21 @@
+import {
+  QassaAtharCatalogService,
+  qassaAtharRecordOf,
+} from './qassa-athar-catalog.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ClientSession, Types } from 'mongoose';
 import { ContentItemCompatibilityPolicy } from '../domain/content-item-compatibility.policy';
 import {
   ChallengeFamily,
   ContentItemStatus,
+  QASSA_ATHAR_SLUG,
 } from '../domain/world-content.constants';
 import { assertNoIssues } from '../domain/world-content.errors';
 import {
   ContentAnswerPayload,
   ContentItemView,
   ReadinessReport,
+  WorldContentIssue,
 } from '../domain/world-content.types';
 import {
   CreateContentItemDto,
@@ -45,6 +51,7 @@ export class ContentItemService {
     private readonly worlds: WorldRepository,
     private readonly challengeTypes: ChallengeTypeRepository,
     private readonly policy: ContentItemCompatibilityPolicy,
+    private readonly qassaAthar: QassaAtharCatalogService,
   ) {}
 
   async list(query: QueryContentItemsDto): Promise<ContentItemSummary[]> {
@@ -219,8 +226,38 @@ export class ContentItemService {
         report.blockers,
         'This content item cannot be marked ready yet',
       );
+      assertNoIssues(
+        await this.qassaAtharWorldConflicts(candidate),
+        'This animal cannot sit beside the published ones',
+      );
     }
     return { compatibleFamilies };
+  }
+
+  /**
+   * «خمّن المخفي»: an animal is only playable beside the rest of its World's
+   * list (D-136, D-138), so publishing checks it against what is already
+   * published. The item's own payload was already checked by the policy.
+   */
+  private async qassaAtharWorldConflicts(
+    candidate: ContentItemView,
+  ): Promise<WorldContentIssue[]> {
+    const types = await this.challengeTypes.findByIds(
+      candidate.compatibleChallengeTypeIds,
+    );
+    if (!types.some((type) => type.slug === QASSA_ATHAR_SLUG)) return [];
+    const scope = await this.scopes.findById(candidate.scopeId);
+    const reasons = await this.qassaAthar.conflictsFor(
+      qassaAtharRecordOf(
+        { ...candidate, _id: candidate.id } as never,
+        scope?.slug ?? '',
+      ),
+      candidate.worldId,
+    );
+    return reasons.map((reason) => ({
+      code: 'QASSA_ATHAR_WORLD_CONFLICT',
+      message: reason,
+    }));
   }
 
   private async evaluate(

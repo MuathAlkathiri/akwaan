@@ -51,7 +51,7 @@ class TestAuthoringContext(unittest.TestCase):
     def test_mechanics_inventory(self):
         mechs = self.manifest["mechanics"]
         
-        expected_authorable = ["bomb", "marhala", "combo", "read-your-opponent", "closest", "top-5", "moving-xo", "odd-piece", "first-note", "laqatha", "la-tahriqha"]
+        expected_authorable = ["bomb", "marhala", "combo", "read-your-opponent", "closest", "top-5", "moving-xo", "odd-piece", "first-note", "laqatha", "la-tahriqha", "qassa-athar"]
         expected_retained_inactive = ["distributed-information"]
         expected_legacy = ["one-clue", "guess-your-teammate", "twenty-inquiries", "same-wavelength", "split", "split-clue", "who-among-us"]
         
@@ -112,14 +112,15 @@ class TestAuthoringContext(unittest.TestCase):
         self.assertNotEqual(run_resolver("la-tahriqha", "cars", "german-cars").returncode, 0)
 
         # Animals / wild (owner, 2026-12-11; it replaced savanna): the Shared
-        # Core resolves. Its Signature «خمّن المخفي» plays from code and draws
-        # no family, so it is not an authoring mechanic and the resolver
-        # refuses it. The retired savanna key resolves nowhere.
-        # marine, birds and desert «البادية» (owner, 2026-12-12) resolve the same.
+        # Core resolves. marine, birds and desert «البادية» (owner, 2026-12-12)
+        # resolve the same. Its Signature «خمّن المخفي» is authored by the
+        # engine since D-138 (one animal per Content Item), so it resolves in
+        # every Animals Scope and in no other World. The retired savanna key
+        # resolves nowhere.
         for scope in ("wild", "marine", "birds", "desert"):
-            for mechanic in ("bomb", "read-your-opponent", "closest"):
+            for mechanic in ("bomb", "read-your-opponent", "closest", "qassa-athar"):
                 self.assertEqual(run_resolver(mechanic, "animals", scope).returncode, 0)
-            self.assertNotEqual(run_resolver("qassa-athar", "animals", scope).returncode, 0)
+        self.assertNotEqual(run_resolver("qassa-athar", "food", "world-dishes").returncode, 0)
         self.assertNotEqual(run_resolver("bomb", "animals", "savanna").returncode, 0)
 
     def test_moving_xo_and_rakkibha_discovery_are_independent(self):
