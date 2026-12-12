@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { parseFamilyBlock, parsePictureSubject } from './canonical-families';
+import { planFamilyBank } from './family-bank';
 import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
 import { isFcCardFamily } from './fc-card-angles';
@@ -57,9 +58,6 @@ const RETRIEVE_PAUSED = new Set([
   // Staging batch 6b133d53 (2026-12-05): all eight team-up slots came back
   // as plain hero portraits, with no Team-Up ability or partner.
   'marvel-rivals/team-up',
-  // Staging batch 6b133b1d (2026-12-05): 20 invented abstract symbol
-  // puzzles, none from a real game; 4/20 pictures, none showing the puzzle.
-  'resident-evil/missing-symbol',
 ]);
 
 const RETRIEVE_OPENED = new Set([
@@ -877,7 +875,7 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
-  it('grounds resident-evil/missing-symbol on sourced real puzzles, still paused', () => {
+  it('opens resident-evil/missing-symbol as a text question over sourced real puzzles', () => {
     const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
     const family = parseFamilyBlock(
       readFileSync(resolve(ROOT, source), 'utf8'),
@@ -901,9 +899,15 @@ describe('approved Video Games family catalogs', () => {
         sources: { url: string }[];
       }[];
     };
-    // Unpausing comes after a reviewed trial batch (staging 6b133b1d invented
-    // 20 abstract puzzles from no RE game).
-    expect(family?.status).toBe('paused');
+    // Staging 6b133b1d invented 20 abstract puzzles from no RE game, so every
+    // question now comes from the bank. Opened 2026-12-12 without a picture: a
+    // bank entry cannot pin one, and search fails on this kind of shot.
+    expect(family?.status).toBe('active');
+    expect(family?.pausedReason).toBeUndefined();
+    expect(family?.modality).toBe('text');
+    expect(family?.evidenceType).toBe('none');
+    expect(family?.imageAcquisition).toBeUndefined();
+    expect(family?.pausedFor).toEqual(['bomb', 'marhala']);
     const bank = family?.bank ?? [];
     const banked = data.rows.filter((row) => row.screen.verdict === 'bank');
     expect(bank).toHaveLength(banked.length);
@@ -922,6 +926,49 @@ describe('approved Video Games family catalogs', () => {
       expect(entry?.readings?.length).toBeGreaterThanOrEqual(2);
       // The question never names its answer.
       expect(entry?.prompt).not.toContain(row.answer);
+    }
+  });
+
+  it('draws resident-evil read-your-opponent from the bank, two Village crest rows at most', () => {
+    const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'resident-evil' },
+    );
+    const { slots } = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'resident-evil',
+      mechanicKey: 'read-your-opponent',
+      count: 7,
+      difficultyQuotas: { medium: 7 },
+      catalog: {
+        version: 1,
+        worldKey: 'video-games',
+        scopeKey: 'resident-evil',
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      },
+      seed: 're-ryo',
+    });
+    expect(slots.map((slot) => slot.familyKey)).toEqual(
+      Array(7).fill('missing-symbol'),
+    );
+    // The five crest rows share two leading subjects (flask, ball), which
+    // planFamilyBank keeps apart while another subject is left: up to seven
+    // slots. A larger batch has to repeat one.
+    for (let run = 0; run < 25; run += 1) {
+      const { plans, unplanned } = planFamilyBank({
+        families,
+        slots,
+        seed: `re-crests-${run}`,
+      });
+      expect(unplanned).toEqual([]);
+      const crests = [...plans.values()].filter((plan) =>
+        plan.entry.subject?.[0].startsWith('Village Lord'),
+      );
+      expect(crests).toHaveLength(2);
     }
   });
 
@@ -1063,7 +1110,6 @@ describe('approved Video Games family catalogs', () => {
     for (const [scope, mechanicKey] of [
       ['overwatch', 'read-your-opponent'],
       ['valorant', 'read-your-opponent'],
-      ['resident-evil', 'read-your-opponent'],
       ['resident-evil', 'bomb'],
       ['god-of-war', 'marhala'],
       ['gta', 'read-your-opponent'],

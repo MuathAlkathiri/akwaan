@@ -63,7 +63,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
 
 ## Machine-Readable Family Catalog
 
-هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. اقرأ خصمك: `missing-symbol` وحدها، نصّية بلا صورة (قرار المالك 2026-12-12).
 
 ```akwaan-families
 {
@@ -202,9 +202,9 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
     {
       "familyKey": "missing-symbol",
       "name": "الرمز الناقص",
-      "description": "لغز رموز/قطع حقيقي من جزء مسمّى من ريزدنت إيفل (ميداليات، أحجار، رؤوس تماثيل، سيوف جداريات، قوارير وكرات شعارات اللوردات)؛ اختيار القطعة اللي تكمّل اللغز من أربع قطع تعرضها اللعبة نفسها. السؤال والخيارات من bank بالحرف، ممنوع أي لغز مو في البنك.",
+      "description": "سؤال مكتوب بلا صورة: لغز رموز/قطع حقيقي من جزء مسمّى من ريزدنت إيفل (ميداليات، أحجار، رؤوس تماثيل، سيوف جداريات، قوارير وكرات شعارات اللوردات)؛ اختيار القطعة اللي تكمّل اللغز من أربع قطع تعرضها اللعبة نفسها. السؤال والخيارات من bank بالحرف، ممنوع أي لغز مو في البنك.",
       "playerSolve": "يتذكر اللغز في الجزء المذكور ويربط الخانة الناقصة بالقطعة الصح بين قطع اللعبة نفسها.",
-      "modality": "image",
+      "modality": "text",
       "mechanicFit": {
         "marhala": "EXCELLENT",
         "read-your-opponent": "EXCELLENT",
@@ -214,10 +214,8 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "دفعة staging 6b133b1d (2026-12-05، اقرأ خصمك): الموديل اخترع 20 لغز رموز مجردًا بلا لغز حقيقي. البيانات وصلت (2026-12-12): 10 ألغاز حقيقية موثّقة بمصدرين في bank من content-sources/video-games/resident-evil/symbol-puzzles.json. تبقى مركونة حتى دفعة تجريبية مراجَعة؛ الصورة retrieve وقد تُظهر الجواب.",
-      "evidenceType": "image",
-      "imageAcquisition": "retrieve",
+      "status": "active",
+      "evidenceType": "none",
       "pausedFor": [
         "marhala",
         "bomb"
@@ -399,6 +397,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "key": "heisenberg-flask",
           "brief": "Resident Evil Village: Rose's four flasks each carry a Lord's crest; the Torso Flask (horse-and-horseshoe crest) was entrusted to Heisenberg (Evil Resource; Resident Evil Wiki).",
           "subject": [
+            "Village Lord flask",
             "Torso Flask",
             "Heisenberg",
             "هايزنبرغ",
@@ -438,6 +437,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "key": "moreau-flask",
           "brief": "Resident Evil Village: the Arms Flask (mermaid crest) is the one taken from Moreau (Evil Resource; Resident Evil Wiki).",
           "subject": [
+            "Village Lord flask",
             "Arms Flask",
             "Moreau",
             "مورو"
@@ -471,6 +471,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "key": "moreau-labyrinth-ball",
           "brief": "Resident Evil Village: the Mermaid Ball carries Moreau's crest and solves the labyrinth puzzle at Moreau's Reservoir (Evil Resource; Resident Evil Wiki).",
           "subject": [
+            "Village Lord ball",
             "Mermaid Ball",
             "Moreau",
             "مورو"
@@ -504,6 +505,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "key": "heisenberg-labyrinth-ball",
           "brief": "Resident Evil Village: the Iron Horse Ball carries Heisenberg's crest and solves the labyrinth puzzle in Heisenberg's Factory (Evil Resource; Resident Evil Wiki).",
           "subject": [
+            "Village Lord ball",
             "Iron Horse Ball",
             "Heisenberg",
             "هايزنبرغ",
@@ -538,6 +540,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "key": "dimitrescu-labyrinth-ball",
           "brief": "Resident Evil Village: the Flower Swords Ball carries Dimitrescu's crest and solves the labyrinth puzzle in the Merchant's Room of Castle Dimitrescu (Evil Resource; Resident Evil Wiki).",
           "subject": [
+            "Village Lord ball",
             "Flower Swords Ball",
             "Dimitrescu",
             "ديميتريسكو"
