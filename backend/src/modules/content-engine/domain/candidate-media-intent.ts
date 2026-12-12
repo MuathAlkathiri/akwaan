@@ -20,7 +20,11 @@ export const BOMB_IMAGE_KINDS = [
 
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
-import type { PictureSubjectRealm } from './canonical-family.types';
+import type {
+  CatalogAudioSource,
+  CatalogPictureSubject,
+  PictureSubjectRealm,
+} from './canonical-family.types';
 
 export const FANDOM_WIKI_SUBDOMAIN_PATTERN = /^[a-z0-9][a-z0-9-]*$/i;
 
@@ -253,6 +257,14 @@ export interface CandidateAudioIntent {
    * unheard is how wrong songs shipped. YouTube results go to the reviewer.
    */
   skipStore?: boolean;
+  /**
+   * A game sound whose Scope's `audioSource` is `game-youtube`: when the
+   * Fandom wiki (or soundboard) attaches nothing, YouTube results for the cue
+   * are offered for the reviewer to pick with a start second.
+   */
+  youtubeSearch?: boolean;
+  /** The game as players know it («Call of Duty»), added to the search. */
+  gameTitle?: string;
 }
 
 /** One store track, as the من أول نغمة song catalog recorded it. */
@@ -333,6 +345,10 @@ export function audioIntentOf(
       : {}),
     ...(songTrack ? { songTrack } : {}),
     ...(intent.skipStore === true ? { skipStore: true } : {}),
+    ...(intent.youtubeSearch === true ? { youtubeSearch: true } : {}),
+    ...(typeof intent.gameTitle === 'string' && intent.gameTitle.trim()
+      ? { gameTitle: intent.gameTitle.trim() }
+      : {}),
     ...(Array.isArray(intent.avoidSungTitles) &&
     intent.avoidSungTitles.some(
       (title) => typeof title === 'string' && title.trim(),
@@ -416,6 +432,61 @@ export function mediaIntentOf(
       : {}),
     ...(typeof intent.species === 'string' && intent.species.trim()
       ? { species: intent.species.trim().slice(0, 120) }
+      : {}),
+  };
+}
+
+/**
+ * What YouTube is asked for a game sound: the cue the generator wrote («Pave
+ * Low inbound announcer»), then the words of the game's title and of its
+ * source context that are not already said. Capped, since a long query
+ * finds nothing. Only the reviewer reads the results: players hear the cut
+ * clip and never see a video title.
+ */
+export function gameSoundYoutubeQuery(
+  intent: Pick<CandidateAudioIntent, 'cue' | 'sourceContext' | 'gameTitle'>,
+  maxWords = 14,
+): string {
+  const words: string[] = [];
+  const seen = new Set<string>();
+  for (const phrase of [intent.cue, intent.gameTitle, intent.sourceContext]) {
+    for (const raw of (phrase ?? '').split(/\s+/)) {
+      const word = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+      const key = word.toLowerCase();
+      if (!word || seen.has(key)) continue;
+      seen.add(key);
+      words.push(word);
+    }
+  }
+  return words.slice(0, maxWords).join(' ');
+}
+
+/**
+ * A generated clip request with what its Scope's catalog says about sound
+ * added: the wiki that hosts the Scope's sounds (D-130), that the clip is part
+ * of a real song (`song-preview`), or that YouTube is searched for a game
+ * sound when the wiki has none (`game-youtube`), with the game's title for the
+ * search.
+ */
+export function withCatalogAudioSource(
+  audioIntent: Record<string, unknown>,
+  catalog:
+    | {
+        pictureSubject?: Pick<CatalogPictureSubject, 'title' | 'fandomWiki'>;
+        audioSource?: CatalogAudioSource;
+      }
+    | undefined,
+): Record<string, unknown> {
+  const subject = catalog?.pictureSubject;
+  return {
+    ...audioIntent,
+    ...(subject?.fandomWiki ? { fandomWiki: subject.fandomWiki } : {}),
+    ...(catalog?.audioSource === 'song-preview' ? { songPreview: true } : {}),
+    ...(catalog?.audioSource === 'game-youtube'
+      ? {
+          youtubeSearch: true,
+          ...(subject?.title ? { gameTitle: subject.title } : {}),
+        }
       : {}),
   };
 }

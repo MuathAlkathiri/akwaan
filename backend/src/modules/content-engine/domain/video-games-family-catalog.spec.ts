@@ -119,6 +119,11 @@ const AUDIO_UPLOAD_OPENED = new Set([
   'marvel-rivals/recognize-sound',
   'valorant/recognize-sound',
   'minecraft/recognize-sound',
+  // Sounds from YouTube (`audioSource: "game-youtube"`, 2026-12-12): the
+  // reviewer picks each clip with a start second.
+  'god-of-war/recognize-sound',
+  'call-of-duty/recognize-sound',
+  'gta/recognize-sound',
 ]);
 
 /**
@@ -624,6 +629,7 @@ describe('approved Video Games family catalogs', () => {
     for (const family of families) {
       if (RETRIEVE_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (CLOSEST_MODES_OPENED.has(`gta/${family.familyKey}`)) continue;
+      if (AUDIO_UPLOAD_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (family.modality === 'image' || family.modality === 'audio') {
         expect(family.status).toBe('paused');
         expect(family.pausedReason).toBeTruthy();
@@ -1258,12 +1264,18 @@ describe('approved Video Games family catalogs', () => {
     for (const [scope, mechanicKey] of [
       ['valorant', 'read-your-opponent'],
       ['resident-evil', 'bomb'],
-      ['god-of-war', 'marhala'],
       ['gta', 'read-your-opponent'],
       ['call-of-duty', 'read-your-opponent'],
     ]) {
       expect(() => draw(scope, mechanicKey)).toThrow();
     }
+    // God of War's المرحلة opens with YouTube sounds only (2026-12-12); its
+    // locked proposal is still not drawn.
+    expect(
+      new Set(
+        draw('god-of-war', 'marhala').slots.map((slot) => slot.familyKey),
+      ),
+    ).toEqual(new Set(['recognize-sound']));
     // The hidden-boss «which game» angle is added paused; the live bomb draw
     // of hidden-boss is untouched. (Overwatch's two proposals opened on
     // 2026-12-12 over sourced banks: see the test above.)

@@ -131,3 +131,131 @@ describe('CandidateMediaEnrichmentService — YouTube suggestions', () => {
     expect(outcome.set.mediaPlan).toBeUndefined();
   });
 });
+
+describe('CandidateMediaEnrichmentService — YouTube game sounds', () => {
+  const gameAuthoring = (fandomWiki?: string) => ({
+    assignedSlot: { familyKey: 'recognize-sound', evidenceType: 'audio' },
+    audioIntent: {
+      slotKey: 'item-audio',
+      subject: 'Pave Low',
+      subjectAr: 'بيف لو',
+      cue: 'Pave Low inbound announcer',
+      sourceContext: 'Call of Duty: Modern Warfare 2 (2009) multiplayer',
+      youtubeSearch: true,
+      gameTitle: 'Call of Duty',
+      ...(fandomWiki ? { fandomWiki } : {}),
+    },
+  });
+  const videos = [
+    { id: 'shortlineid', title: 'Pave Low inbound', channel: 'fan', seconds: 6 },
+    { id: 'teasertooo1', title: 'blip', channel: 'fan', seconds: 1 },
+  ];
+  const buildGame = (
+    found: unknown[] | Error,
+    fandomFiles: unknown[] = [],
+  ) => {
+    const youtube = {
+      search: jest.fn(async () => {
+        if (found instanceof Error) throw found;
+        return found;
+      }),
+    };
+    const fandom = {
+      searchAudioOnWiki: jest.fn(async () => fandomFiles),
+      fetchAudioBytes: jest.fn(),
+    };
+    const service = new CandidateMediaEnrichmentService(
+      {
+        discover: jest.fn(),
+        isAvailable: () => false,
+        hasFallback: () => false,
+      } as never,
+      { ingestRemote: jest.fn() } as never,
+      undefined,
+      undefined,
+      fandom as never,
+      undefined,
+      { isAvailable: () => false } as never,
+      { ingestBytes: jest.fn() } as never,
+      undefined,
+      undefined,
+      youtube as never,
+    );
+    return { service, youtube, fandom };
+  };
+  const enrichGame = (
+    service: CandidateMediaEnrichmentService,
+    fandomWiki?: string,
+  ) =>
+    service.enrich({
+      mechanicKey: 'marhala',
+      scopeKey: 'call-of-duty',
+      authoring: gameAuthoring(fandomWiki),
+      mediaPlan: [slot({ slotKey: 'item-audio' })],
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'q',
+        acceptedAnswers: [],
+      },
+    });
+
+  it('searches YouTube with the cue and the game, keeping short uploads', async () => {
+    const { service, youtube } = buildGame(videos);
+    const outcome = await enrichGame(service);
+    expect(youtube.search).toHaveBeenCalledWith(
+      'Pave Low inbound announcer Call of Duty Modern Warfare 2 2009 multiplayer',
+      8,
+    );
+    const [waiting] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(waiting.failureReason).toBe('AUDIO_PICK_REQUIRED');
+    expect(waiting.suggestions).toEqual([
+      expect.objectContaining({
+        provider: 'youtube',
+        downloadUrl: 'https://www.youtube.com/watch?v=shortlineid',
+        durationSeconds: 6,
+      }),
+    ]);
+  });
+
+  it('offers the wiki first and YouTube after it', async () => {
+    const { service, fandom } = buildGame(videos, [
+      {
+        title: 'File:Pave Low inbound.ogg',
+        url: 'https://static.wikia.nocookie.net/cod/pave.ogg',
+        pageUrl: 'https://callofduty.fandom.com/wiki/File:Pave_Low_inbound.ogg',
+        mimetype: 'audio/ogg',
+      },
+    ]);
+    const outcome = await enrichGame(service, 'callofduty');
+    expect(fandom.searchAudioOnWiki).toHaveBeenCalled();
+    const [waiting] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(waiting.suggestions?.map((entry) => entry.provider)).toEqual([
+      'fandom-wiki',
+      'youtube',
+    ]);
+  });
+
+  it('keeps the wiki outcome when YouTube finds nothing or fails', async () => {
+    for (const found of [[], new Error('offline')]) {
+      const { service } = buildGame(found);
+      const outcome = await enrichGame(service, 'callofduty');
+      const [waiting] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(waiting.suggestions ?? []).toEqual([]);
+      expect(waiting.failureReason).toBe('AUDIO_NOT_FOUND');
+    }
+  });
+
+  it('never searches YouTube for a Scope that did not ask for it', async () => {
+    const { service, youtube } = buildGame(videos);
+    const plain = gameAuthoring('callofduty');
+    delete (plain.audioIntent as { youtubeSearch?: boolean }).youtubeSearch;
+    await service.enrich({
+      mechanicKey: 'marhala',
+      scopeKey: 'call-of-duty',
+      authoring: plain,
+      mediaPlan: [slot({ slotKey: 'item-audio' })],
+    });
+    expect(youtube.search).not.toHaveBeenCalled();
+  });
+});

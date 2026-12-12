@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
   audioIntentOf,
+  gameSoundYoutubeQuery,
   CandidateMediaIntent,
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
@@ -79,6 +80,8 @@ const AUDIO_AUDITION_MIN_BYTES = 4_000;
 const SONG_PREVIEW_MAX_CHECKS = 3;
 /** YouTube results offered when the store has no usable recording. */
 const YOUTUBE_SUGGESTION_LIMIT = 5;
+/** A game sound may be a short upload of one line; shorter is not a clip. */
+const GAME_SOUND_MIN_VIDEO_SECONDS = 3;
 /** A song title folded for loose comparison across store and authored forms. */
 function songTitleKey(title: string | undefined): string {
   return (title ?? '')
@@ -264,7 +267,8 @@ export class CandidateMediaEnrichmentService {
       this.discovery.isAvailable() ||
       Boolean(this.fandom) ||
       Boolean(this.myInstants) ||
-      Boolean(this.songPreviews)
+      Boolean(this.songPreviews) ||
+      Boolean(this.youtube)
     );
   }
 
@@ -930,6 +934,46 @@ export class CandidateMediaEnrichmentService {
         ? { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' }
         : offered;
     }
+    const found = await this.offerWikiAudio(
+      input,
+      requirement,
+      plan,
+      revision,
+      intent,
+    );
+    if (!intent.youtubeSearch || found?.attached) return found;
+    // A game Scope that takes its sounds from YouTube (`game-youtube`): the
+    // wiki attached nothing, so YouTube results for the cue are offered after
+    // whatever the wiki found. Nothing is attached without the reviewer's
+    // pick and start second; the local fetch service brings the clip.
+    const videos = await this.gameSoundSuggestions(intent);
+    if (!videos.length) return found;
+    return {
+      suggestions: [...(found?.suggestions ?? []), ...videos],
+      failureReason: 'AUDIO_PICK_REQUIRED',
+    };
+  }
+
+  /**
+   * The Scope's Fandom wiki first (D-130), then the soundboard when it is
+   * switched on, each clip heard by Gemini when it can be. Null when neither
+   * source is configured for this slot.
+   */
+  private async offerWikiAudio(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  } | null> {
     const fandom = intent.fandomWiki ? this.fandom : undefined;
     if (!fandom && !this.myInstants) return null;
 
@@ -1428,6 +1472,44 @@ export class CandidateMediaEnrichmentService {
       return [];
     }
     return rankYoutubeVideos(videos, artists)
+      .slice(0, YOUTUBE_SUGGESTION_LIMIT)
+      .map((video) => ({
+        provider: YOUTUBE_AUDIO_PROVIDER,
+        title: [video.title, video.channel].filter(Boolean).join(' · '),
+        downloadUrl: youtubeWatchUrl(video.id),
+        pageUrl: youtubeWatchUrl(video.id),
+        width: 0,
+        height: 0,
+        licenceNote: YOUTUBE_LICENCE_NOTE,
+        mediaType: 'audio' as const,
+        ...(video.seconds ? { durationSeconds: video.seconds } : {}),
+      }));
+  }
+
+  /**
+   * A game sound as YouTube lists it, searched from the cue and the game, not
+   * from the answer's name alone. Metadata only, like a song: this host cannot
+   * fetch the sound, so the clip waits for the reviewer's pick.
+   */
+  private async gameSoundSuggestions(
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+  ): Promise<CandidateMediaSuggestion[]> {
+    if (!this.youtube) return [];
+    const query = gameSoundYoutubeQuery(intent);
+    let videos: Awaited<ReturnType<YoutubeSongSearchProvider['search']>>;
+    try {
+      videos = await this.youtube.search(query, YOUTUBE_SUGGESTION_LIMIT + 3);
+    } catch (error) {
+      this.logger.warn(
+        `youtube search failed (${query}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return [];
+    }
+    return rankYoutubeVideos(
+      videos,
+      intent.gameTitle ? [intent.gameTitle] : [],
+      { minSeconds: GAME_SOUND_MIN_VIDEO_SECONDS },
+    )
       .slice(0, YOUTUBE_SUGGESTION_LIMIT)
       .map((video) => ({
         provider: YOUTUBE_AUDIO_PROVIDER,
