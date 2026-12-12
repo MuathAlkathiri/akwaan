@@ -497,7 +497,10 @@ export function parseFamilyBlock(
                   (entry as FamilyVariant).pausedFor?.every(
                     (mechanic) =>
                       typeof mechanic === 'string' && Boolean(mechanic.trim()),
-                  ))),
+                  ))) &&
+              ((entry as FamilyVariant).capacity === undefined ||
+                (Number.isInteger((entry as FamilyVariant).capacity) &&
+                  (entry as FamilyVariant).capacity! >= 1)),
           );
         const keys = valid
           ? (raw as FamilyVariant[]).map((entry) => entry.key)
@@ -506,7 +509,7 @@ export function parseFamilyBlock(
           throw new FamilyResolutionError(
             'INVALID_FAMILY_VARIANTS',
             source,
-            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider, share and pause fields`,
+            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider, share, pause and capacity fields`,
           );
         }
         variants = (raw as FamilyVariant[]).map((entry) => ({
@@ -543,6 +546,7 @@ export function parseFamilyBlock(
                 pausedFor: [...entry.pausedFor].map((key) => key.trim()).sort(),
               }
             : {}),
+          ...(entry.capacity !== undefined ? { capacity: entry.capacity } : {}),
         }));
       }
 
@@ -560,31 +564,6 @@ export function parseFamilyBlock(
           );
         }
         capacity = item.capacity;
-      }
-      let mechanicCapacity: Record<string, number> | undefined;
-      if (item.mechanicCapacity !== undefined) {
-        const record = asRecord(item.mechanicCapacity);
-        const entries = record ? Object.entries(record) : [];
-        if (
-          capacity !== undefined ||
-          !entries.length ||
-          entries.some(
-            ([mKey, value]) =>
-              !mechanicFit?.[mKey] ||
-              typeof value !== 'number' ||
-              !Number.isInteger(value) ||
-              value < 1,
-          )
-        ) {
-          throw new FamilyResolutionError(
-            'INVALID_FAMILY_CAPACITY',
-            source,
-            `mechanicCapacity on family "${familyKey}" must map mechanics of its mechanicFit to positive whole numbers, and not stand beside capacity`,
-          );
-        }
-        mechanicCapacity = Object.fromEntries(
-          entries.sort(([a], [b]) => a.localeCompare(b)),
-        ) as Record<string, number>;
       }
 
       const variantKeys = (variants ?? []).map((variant) => variant.key);
@@ -670,7 +649,6 @@ export function parseFamilyBlock(
         ...(pausedFor?.length ? { pausedFor } : {}),
         ...(variants?.length ? { variants } : {}),
         ...(capacity !== undefined ? { capacity } : {}),
-        ...(mechanicCapacity ? { mechanicCapacity } : {}),
         ...(answers ? { answers } : {}),
         ...(bank ? { bank } : {}),
         ...(item.photographOnly === true ? { photographOnly: true } : {}),
@@ -719,7 +697,6 @@ export function computeFamilyCatalogDigest(
     // same way: only when set.
     ...(f.variants?.length ? { variants: f.variants } : {}),
     ...(f.capacity !== undefined ? { capacity: f.capacity } : {}),
-    ...(f.mechanicCapacity ? { mechanicCapacity: f.mechanicCapacity } : {}),
     // What the engine writes over the model's, and what a picture must be:
     // added only when set, so every other catalog keeps its digest.
     ...(f.answers?.length ? { answers: f.answers } : {}),

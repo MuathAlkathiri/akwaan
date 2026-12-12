@@ -1,0 +1,1416 @@
+{
+  "dataset": "valorant-agents",
+  "scope": "video-games.valorant",
+  "generated": "2026-12-12",
+  "patch": {
+    "branch": "release-13.11",
+    "version": "13.11.00.6022148",
+    "buildDate": "2026-11-24T00:44:09Z",
+    "note": "Game client the second source reads. The official pages carry no patch number; they were read the same day."
+  },
+  "slots": "C, Q, E are the basic and signature abilities; X is the ultimate; passive is listed where the game files have one. valorant-api names them Grenade (C), Ability1 (Q), Ability2 (E), Ultimate (X).",
+  "names": "Ability names are the game files' spelling. The official pages print most of them in capitals (FAKEOUT, ALARMBOT); Clove's page writes «Pick-Me-Up» where the files write «Pick-me-up», Harbor's «COVE (COVE SMOKE)», Astra's «ASTRAL FORM / COSMIC DIVIDE».",
+  "rows": [
+    {
+      "agent": "Astra",
+      "role": "Controller",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Gravity Well",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Nova Pulse",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Nebula",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Cosmic Divide",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Astral Form",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "NOVA PULSE",
+        "NEBULA",
+        "GRAVITY WELL",
+        "ASTRAL FORM / COSMIC DIVIDE"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Astra (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/astra/",
+          "quote": "ROLE Controller"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Astra\", \"role\": {\"displayName\": \"Controller\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Breach",
+      "role": "Initiator",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Aftershock",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Flashpoint",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Fault Line",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Rolling Thunder",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "FLASHPOINT",
+        "FAULT LINE",
+        "AFTERSHOCK",
+        "ROLLING THUNDER"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Breach (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/breach/",
+          "quote": "ROLE Initiator"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Breach\", \"role\": {\"displayName\": \"Initiator\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Brimstone",
+      "role": "Controller",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Stim Beacon",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Incendiary",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Sky Smoke",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Orbital Strike",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "INCENDIARY",
+        "SKY SMOKE",
+        "STIM BEACON",
+        "ORBITAL STRIKE"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Brimstone (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/brimstone/",
+          "quote": "ROLE Controller"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Brimstone\", \"role\": {\"displayName\": \"Controller\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Chamber",
+      "role": "Sentinel",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Trademark",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Headhunter",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Rendezvous",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Tour De Force",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "HEADHUNTER",
+        "RENDEZVOUS",
+        "TRADEMARK",
+        "TOUR DE FORCE"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Chamber (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/chamber/",
+          "quote": "ROLE Sentinel"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Chamber\", \"role\": {\"displayName\": \"Sentinel\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Clove",
+      "role": "Controller",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Pick-me-up",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Meddle",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Ruse",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Not Dead Yet",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "Meddle",
+        "Ruse",
+        "Pick-Me-Up",
+        "Not Dead Yet"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Clove (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/clove/",
+          "quote": "ROLE Controller"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Clove\", \"role\": {\"displayName\": \"Controller\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Cypher",
+      "role": "Sentinel",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Trapwire",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Cyber Cage",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Spycam",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Neural Theft",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "CYBER CAGE",
+        "SPYCAM",
+        "TRAPWIRE",
+        "NEURAL THEFT"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Cypher (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/cypher/",
+          "quote": "ROLE Sentinel"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Cypher\", \"role\": {\"displayName\": \"Sentinel\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Deadlock",
+      "role": "Sentinel",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Barrier Mesh",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Sonic Sensor",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "GravNet",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Annihilation",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "SONIC SENSOR",
+        "BARRIER MESH",
+        "GRAVNET",
+        "ANNIHILATION"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Deadlock (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/deadlock/",
+          "quote": "ROLE Sentinel"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Deadlock\", \"role\": {\"displayName\": \"Sentinel\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Fade",
+      "role": "Initiator",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Prowler",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Seize",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Haunt",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Nightfall",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Terror Trails",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "SEIZE",
+        "HAUNT",
+        "PROWLER",
+        "NIGHTFALL"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Fade (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/fade/",
+          "quote": "ROLE Initiator"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Fade\", \"role\": {\"displayName\": \"Initiator\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Gekko",
+      "role": "Initiator",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Mosh Pit",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Wingman",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Dizzy",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Thrash",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Globule",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "WINGMAN",
+        "DIZZY",
+        "MOSH PIT",
+        "THRASH"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Gekko (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/gekko/",
+          "quote": "ROLE Initiator"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Gekko\", \"role\": {\"displayName\": \"Initiator\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Harbor",
+      "role": "Controller",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Storm Surge",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "High Tide",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Cove",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Reckoning",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "HIGH TIDE",
+        "STORM SURGE",
+        "COVE (COVE SMOKE)",
+        "RECKONING"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Harbor (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/harbor/",
+          "quote": "ROLE Controller"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Harbor\", \"role\": {\"displayName\": \"Controller\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Hush",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Flow",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Flashbulb",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Displacement",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Suspension",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Telekinesis",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "TELEKINESIS",
+        "FLASHBULB",
+        "FLOW",
+        "DISPLACEMENT",
+        "SUSPENSION"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Hush (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/hush/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Hush\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Iso",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Contingency",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Undercut",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Double Tap",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Kill Contract",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Focus",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "UNDERCUT",
+        "DOUBLE TAP",
+        "CONTINGENCY",
+        "KILL CONTRACT"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Iso (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/iso/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Iso\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Jett",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Cloudburst",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Updraft",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Tailwind",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Blade Storm",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Drift",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "UPDRAFT",
+        "TAILWIND",
+        "CLOUDBURST",
+        "BLADE STORM"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Jett (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/jett/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Jett\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "KAY/O",
+      "role": "Initiator",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "FRAG/ment",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "FLASH/drive",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "ZERO/point",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "NULL/cmd",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "FLASH/DRIVE",
+        "FRAG/MENT",
+        "NULL/CMD",
+        "ZERO/POINT"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: KAY/O (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/kay-o/",
+          "quote": "ROLE Initiator"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"KAY/O\", \"role\": {\"displayName\": \"Initiator\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Killjoy",
+      "role": "Sentinel",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Nanoswarm",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "ALARMBOT",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "TURRET",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Lockdown",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "ALARMBOT",
+        "TURRET",
+        "NANOSWARM",
+        "LOCKDOWN"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Killjoy (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/killjoy/",
+          "quote": "ROLE Sentinel"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Killjoy\", \"role\": {\"displayName\": \"Sentinel\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Miks",
+      "role": "Controller",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "M-pulse",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Harmonize",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Waveform",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Bassquake",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "HARMONIZE",
+        "WAVEFORM",
+        "M-pulse",
+        "BASSQUAKE"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Miks (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/miks/",
+          "quote": "ROLE Controller"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Miks\", \"role\": {\"displayName\": \"Controller\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Neon",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Fast Lane",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Relay Bolt",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "High Gear",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Overdrive",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Battery",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "RELAY BOLT",
+        "HIGH GEAR",
+        "FAST LANE",
+        "OVERDRIVE"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Neon (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/neon/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Neon\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Omen",
+      "role": "Controller",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Shrouded Step",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Paranoia",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Dark Cover",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "From the Shadows",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "PARANOIA",
+        "DARK COVER",
+        "SHROUDED STEP",
+        "FROM THE SHADOWS"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Omen (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/omen/",
+          "quote": "ROLE Controller"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Omen\", \"role\": {\"displayName\": \"Controller\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Phoenix",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Blaze",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Hot Hands",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Curveball",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Run it Back",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Inner Fire",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "CURVEBALL",
+        "HOT HANDS",
+        "BLAZE",
+        "RUN IT BACK"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Phoenix (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/phoenix/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Phoenix\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Raze",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Boom Bot",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Blast Pack",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Paint Shells",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Showstopper",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "BLAST PACK",
+        "PAINT SHELLS",
+        "BOOM BOT",
+        "SHOWSTOPPER"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Raze (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/raze/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Raze\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Reyna",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Leer",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Devour",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Dismiss",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Empress",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Vitality",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "DEVOUR",
+        "DISMISS",
+        "LEER",
+        "EMPRESS"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Reyna (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/reyna/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Reyna\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Sage",
+      "role": "Sentinel",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Barrier Orb",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Slow Orb",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Healing Orb",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Resurrection",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "SLOW ORB",
+        "HEALING ORB",
+        "BARRIER ORB",
+        "RESURRECTION"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Sage (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/sage/",
+          "quote": "ROLE Sentinel"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Sage\", \"role\": {\"displayName\": \"Sentinel\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Skye",
+      "role": "Initiator",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Regrowth",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Trailblazer",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Guiding Light",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Seekers",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "Regrowth",
+        "Guiding Light",
+        "Trailblazer",
+        "Seekers"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Skye (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/skye/",
+          "quote": "ROLE Initiator"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Skye\", \"role\": {\"displayName\": \"Initiator\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Sova",
+      "role": "Initiator",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Owl Drone",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Shock Bolt",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Recon Bolt",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Hunter's Fury",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "SHOCK BOLT",
+        "RECON BOLT",
+        "OWL DRONE",
+        "HUNTER'S FURY"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Sova (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/sova/",
+          "quote": "ROLE Initiator"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Sova\", \"role\": {\"displayName\": \"Initiator\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Tejo",
+      "role": "Initiator",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Stealth Drone",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Special Delivery",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Guided Salvo",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Armageddon",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "Stealth Drone",
+        "Special Delivery",
+        "Guided Salvo",
+        "Armageddon"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Tejo (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/tejo/",
+          "quote": "ROLE Initiator"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Tejo\", \"role\": {\"displayName\": \"Initiator\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Veto",
+      "role": "Sentinel",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Crosscut",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Chokehold",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Interceptor",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Evolution",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "CHOKEHOLD",
+        "CROSSCUT",
+        "INTERCEPTOR",
+        "EVOLUTION"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Veto (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/veto/",
+          "quote": "ROLE Sentinel"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Veto\", \"role\": {\"displayName\": \"Sentinel\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Viper",
+      "role": "Controller",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Snake Bite",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Poison Cloud",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Toxic Screen",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Viper's Pit",
+          "officialPage": true
+        },
+        {
+          "slot": "passive",
+          "name": "Toxin",
+          "officialPage": false
+        }
+      ],
+      "officialPageTitles": [
+        "POISON CLOUD",
+        "TOXIC SCREEN",
+        "SNAKE BITE",
+        "VIPER'S PIT"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Viper (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/viper/",
+          "quote": "ROLE Controller"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Viper\", \"role\": {\"displayName\": \"Controller\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Vyse",
+      "role": "Sentinel",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Razorvine",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Shear",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Arc Rose",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Steel Garden",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "Shear",
+        "Arc Rose",
+        "Razorvine",
+        "Steel Garden"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Vyse (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/vyse/",
+          "quote": "ROLE Sentinel"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Vyse\", \"role\": {\"displayName\": \"Sentinel\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Waylay",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "Saturate",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "Lightspeed",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "Refract",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "Convergent Paths",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "Saturate",
+        "Lightspeed",
+        "Refract",
+        "Convergent Paths"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Waylay (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/waylay/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Waylay\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    },
+    {
+      "agent": "Yoru",
+      "role": "Duelist",
+      "abilities": [
+        {
+          "slot": "C",
+          "name": "FAKEOUT",
+          "officialPage": true
+        },
+        {
+          "slot": "Q",
+          "name": "BLINDSIDE",
+          "officialPage": true
+        },
+        {
+          "slot": "E",
+          "name": "GATECRASH",
+          "officialPage": true
+        },
+        {
+          "slot": "X",
+          "name": "DIMENSIONAL DRIFT",
+          "officialPage": true
+        }
+      ],
+      "officialPageTitles": [
+        "BLINDSIDE",
+        "GATECRASH",
+        "FAKEOUT",
+        "DIMENSIONAL DRIFT"
+      ],
+      "sources": [
+        {
+          "source": "VALORANT official agent page: Yoru (playvalorant.com, read 2026-12-12)",
+          "url": "https://playvalorant.com/en-us/agents/yoru/",
+          "quote": "ROLE Duelist"
+        },
+        {
+          "source": "Game files via valorant-api.com, client release-13.11 (build 2026-11-24), read 2026-12-12",
+          "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+          "quote": "\"displayName\": \"Yoru\", \"role\": {\"displayName\": \"Duelist\"}"
+        }
+      ],
+      "confidence": "verified"
+    }
+  ]
+}

@@ -123,15 +123,6 @@ export interface CanonicalFamily {
    * small flat number for a family with none.
    */
   capacity?: number;
-  /**
-   * Approved items per challenge, for a family whose challenges draw from
-   * different stores (D-114 second home: a live picture angle, and a text
-   * angle over a bank). Each named challenge is capped by its own number
-   * against the approved items of that challenge; a challenge it does not
-   * name is uncapped, as a family without templates always was. Not with
-   * `capacity`.
-   */
-  mechanicCapacity?: Record<string, number>;
   /** Canonical repo-relative path of the profile where this family was declared. */
   source: string;
 }
@@ -222,6 +213,14 @@ export interface FamilyVariant {
   status?: FamilyGenerationStatus;
   pausedReason?: string;
   pausedFor?: string[];
+  /**
+   * Approved items this template can carry before it repeats itself, where
+   * the family's own `capacity` is not set; absent: the planner's default
+   * per template. A second home that is a bank (God of War `hidden-boss` ›
+   * `which-game`) says how many entries it has without capping the family's
+   * other home.
+   */
+  capacity?: number;
 }
 
 export const FAMILY_EVIDENCE_TYPES = ['none', 'image', 'audio'] as const;

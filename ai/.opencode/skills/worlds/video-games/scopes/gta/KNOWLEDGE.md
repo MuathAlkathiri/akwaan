@@ -220,7 +220,8 @@ franchise wikis when needed.
           "brief": "لقطة مهمة أو هدف بارز؛ تحديد اسم المهمة",
           "pausedFor": [
             "read-your-opponent"
-          ]
+          ],
+          "capacity": 60
         },
         {
           "key": "mission-giver",
@@ -229,12 +230,10 @@ franchise wikis when needed.
           "evidenceType": "none",
           "pausedFor": [
             "marhala"
-          ]
+          ],
+          "capacity": 28
         }
       ],
-      "mechanicCapacity": {
-        "read-your-opponent": 48
-      },
       "bank": [
         {
           "key": "gta3-bomb-da-base-act-2",
@@ -256,7 +255,7 @@ franchise wikis when needed.
               "quote": "Bomb Da Base Act II is a mission in Grand Theft Auto III given to protagonist Claude by explosives expert 8-Ball from his shop in Saint Mark's, Portland, Liberty City."
             }
           ],
-          "prompt": "في GTA III، مهمة «Bomb Da Base: Act II»: مين يعطيك إياها؟",
+          "prompt": "في GTA III، مين يعطيك مهمة «Bomb Da Base: Act II»؟",
           "options": [
             "8-Ball",
             "Salvatore Leone",
@@ -267,204 +266,6 @@ franchise wikis when needed.
             "هو اللي عطاك الجزء الأول (Act I) من نفس المهمة",
             "من عائلة ليون وله كراج يعطيك منه مهام",
             "يعطيك مهام من ناديه بحي الرد لايت"
-          ]
-        },
-        {
-          "key": "gta3-dead-skunk-in-the-trunk",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Dead Skunk in the Trunk» يعطيها Joey Leone (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Dead Skunk in the Trunk"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Dead_Skunk_in_the_Trunk",
-              "quote": "Dead Skunk in the Trunk is a mission in Grand Theft Auto III given to Claude by Joey Leone from his garage in Trenton, Portland, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Dead_Skunk_in_the_Trunk",
-              "quote": "Dead Skunk in the Trunk is a mission in Grand Theft Auto III given to protagonist Claude by Joey Leone from his garage in Trenton, Portland, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مهمة «Dead Skunk in the Trunk»: مين يعطيك إياها؟",
-          "options": [
-            "Joey Leone",
-            "Luigi Goterelli",
-            "Salvatore Leone",
-            "8-Ball"
-          ],
-          "reasons": [
-            "يعطيك مهام من ناديه بحي الرد لايت",
-            "دون عائلة ليون",
-            "خبير المتفجرات"
-          ]
-        },
-        {
-          "key": "gta3-last-requests",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Last Requests» يعطيها Salvatore Leone (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Last Requests"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Last_Requests",
-              "quote": "Last Requests is the final mission in [game] given to protagonist Claude by Leone Crime Family Don Salvatore Leone from his mansion in Portland Beach, Portland, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Last_Requests",
-              "quote": "Last Requests is a mission in Grand Theft Auto III given to protagonist Claude by Leone Family Don Salvatore Leone from his mansion in Saint Mark's, Portland, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مهمة «Last Requests»: مين يعطيك إياها؟",
-          "options": [
-            "Salvatore Leone",
-            "Joey Leone",
-            "Luigi Goterelli",
-            "Asuka Kasen"
-          ],
-          "reasons": [
-            "من عائلة ليون وله كراج يعطيك منه مهام",
-            "يعطيك مهام من ناديه بحي الرد لايت",
-            "زعيمة الياكوزا"
-          ]
-        },
-        {
-          "key": "gta3-arms-shortage",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Arms Shortage» يعطيها Ray Machowski (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Arms Shortage"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Arms_Shortage",
-              "quote": "Arms Shortage is a mission in [game] given by LCPD police officer Ray Machowski to protagonist Claude from the toilet block in Belleville Park, Staunton Island, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Arms_Shortage",
-              "quote": "Arms Shortage is a mission in Grand Theft Auto III given by LCPD police officer Ray Machowski to protagonist Claude from the toilet block in Belleville Park, Staunton Island, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مهمة «Arms Shortage»: مين يعطيك إياها؟",
-          "options": [
-            "Ray Machowski",
-            "Donald Love",
-            "Asuka Kasen",
-            "8-Ball"
-          ],
-          "reasons": [
-            "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
-            "زعيمة الياكوزا",
-            "خبير المتفجرات"
-          ]
-        },
-        {
-          "key": "gta3-espresso-2-go",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Espresso-2-Go!» يعطيها Asuka Kasen (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Espresso-2-Go!"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Espresso-2-Go!",
-              "quote": "Espresso-2-Go! is a mission in [game] given to protagonist Claude by new Yakuza leader Asuka Kasen from a Panlantic Construction Company construction site in Fort Staunton, Staunton Island, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Espresso-2-Go!",
-              "quote": "Espresso-2-Go! is a mission in Grand Theft Auto III given to protagonist Claude by Yakuza co-leader Asuka Kasen from a Panlantic Construction Company construction site in Fort Staunton, Staunton Island, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مهمة «Espresso-2-Go!»: مين يعطيك إياها؟",
-          "options": [
-            "Asuka Kasen",
-            "Donald Love",
-            "King Courtney",
-            "Salvatore Leone"
-          ],
-          "reasons": [
-            "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
-            "زعيم عصابة اليارديز",
-            "دون عائلة ليون"
-          ]
-        },
-        {
-          "key": "gta3-waka-gashira-wipeout",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Waka-Gashira Wipeout!» يعطيها Donald Love (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Waka-Gashira Wipeout!"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Waka-Gashira_Wipeout!",
-              "quote": "Waka-Gashira Wipeout! is a mission in [game] given to protagonist Claude by media tycoon and businessman Donald Love from the Love Media building in the Bedford Point district of Staunton Island, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Waka-Gashira_Wipeout!",
-              "quote": "Waka-Gashira Wipeout! is a mission in Grand Theft Auto III given to protagonist Claude by media tycoon and businessman Donald Love from the Love Media building in Bedford Point, Staunton Island, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مهمة «Waka-Gashira Wipeout!»: مين يعطيك إياها؟",
-          "options": [
-            "Donald Love",
-            "Asuka Kasen",
-            "King Courtney",
-            "Salvatore Leone"
-          ],
-          "reasons": [
-            "زعيمة الياكوزا",
-            "زعيم عصابة اليارديز",
-            "دون عائلة ليون"
-          ]
-        },
-        {
-          "key": "gta3-kingdom-come",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Kingdom Come» يعطيها King Courtney (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Kingdom Come"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Kingdom_Come",
-              "quote": "Kingdom Come is the final mission in [game] given to protagonist Claude by Uptown Yardies leader King Courtney from the payphone on the Liberty Campus in Staunton Island, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Kingdom_Come",
-              "quote": "Kingdom Come is a mission in Grand Theft Auto III given to protagonist Claude by Uptown Yardies leader King Courtney in Liberty Campus, Staunton Island, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مهمة «Kingdom Come»: مين يعطيك إياها؟",
-          "options": [
-            "King Courtney",
-            "Donald Love",
-            "Asuka Kasen",
-            "8-Ball"
-          ],
-          "reasons": [
-            "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
-            "زعيمة الياكوزا",
-            "خبير المتفجرات"
           ]
         },
         {
@@ -487,7 +288,7 @@ franchise wikis when needed.
               "quote": "Drive Misty For Me\" is a mission in Grand Theft Auto III given to protagonist Claude by Luigi Goterelli from Sex Club Seven bar in the Red Light District of Portland, Liberty City."
             }
           ],
-          "prompt": "في GTA III، مهمة «Drive Misty For Me»: مين يعطيك إياها؟",
+          "prompt": "في GTA III، مين يعطيك مهمة «Drive Misty For Me»؟",
           "options": [
             "Luigi Goterelli",
             "Joey Leone",
@@ -520,15 +321,15 @@ franchise wikis when needed.
               "quote": "Sayonara Salvatore is a mission in Grand Theft Auto III, given to protagonist Claude by Yakuza co-leader Asuka Kasen from her condominium in the Newport district of Staunton Island, Liberty City"
             }
           ],
-          "prompt": "في GTA III، مهمة «Sayonara Salvatore»: مين يعطيك إياها؟",
+          "prompt": "في GTA III، مين يعطيك مهمة «Sayonara Salvatore»؟",
           "options": [
             "Asuka Kasen",
-            "Salvatore Leone",
+            "Ray Machowski",
             "Donald Love",
             "King Courtney"
           ],
           "reasons": [
-            "اسمه بالعنوان وهو اللي توقعه",
+            "الشرطي الفاسد اللي يعطيك مهام من التلفون",
             "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
             "زعيم عصابة اليارديز"
           ]
@@ -553,7 +354,7 @@ franchise wikis when needed.
               "quote": "Four Iron is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by property developer Avery Carrington from his construction site in Vice Point, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مهمة «Four Iron»: مين يعطيك إياها؟",
+          "prompt": "في GTA Vice City، مين يعطيك مهمة «Four Iron»؟",
           "options": [
             "Avery Carrington",
             "Colonel Cortez",
@@ -586,7 +387,7 @@ franchise wikis when needed.
               "quote": "Demolition Man is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Texas property developer Avery Carrington from his construction site in Vice Point, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مهمة «Demolition Man»: مين يعطيك إياها؟",
+          "prompt": "في GTA Vice City، مين يعطيك مهمة «Demolition Man»؟",
           "options": [
             "Avery Carrington",
             "Phil Cassidy",
@@ -619,7 +420,7 @@ franchise wikis when needed.
               "quote": "The Party is a mission in Grand Theft Auto: Vice City given to the protagonist Tommy Vercetti by lawyer Ken Rosenberg from his office in Washington Beach, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مهمة «The Party»: مين يعطيك إياها؟",
+          "prompt": "في GTA Vice City، مين يعطيك مهمة «The Party»؟",
           "options": [
             "Ken Rosenberg",
             "Colonel Cortez",
@@ -652,7 +453,7 @@ franchise wikis when needed.
               "quote": "Mall Shootout is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Juan Cortez from his yacht in Ocean Beach/Viceport, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مهمة «Mall Shootout»: مين يعطيك إياها؟",
+          "prompt": "في GTA Vice City، مين يعطيك مهمة «Mall Shootout»؟",
           "options": [
             "Colonel Cortez",
             "Ricardo Diaz",
@@ -685,7 +486,7 @@ franchise wikis when needed.
               "quote": "Sir, Yes, Sir! is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by retired army colonel Juan Cortez from his yacht docked in the Ocean Bay Marina in Ocean Beach/Viceport, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مهمة «Sir, Yes Sir!»: مين يعطيك إياها؟",
+          "prompt": "في GTA Vice City، مين يعطيك مهمة «Sir, Yes Sir!»؟",
           "options": [
             "Colonel Cortez",
             "Phil Cassidy",
@@ -718,17 +519,17 @@ franchise wikis when needed.
               "quote": "Phnom Penh '86 is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by drug baron Ricardo Diaz from his mansion on Starfish Island, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مهمة «Phnom Penh '86»: مين يعطيك إياها؟",
+          "prompt": "في GTA Vice City، مين يعطيك مهمة «Phnom Penh '86»؟",
           "options": [
             "Ricardo Diaz",
             "Colonel Cortez",
             "Umberto Robina",
-            "Mr. Black"
+            "Phil Cassidy"
           ],
           "reasons": [
             "العقيد المتقاعد",
             "زعيم الكوبيين",
-            "يتصل عليك بالتلفون ويعطيك أهداف"
+            "تاجر السلاح وماضيه بالحرب"
           ]
         },
         {
@@ -751,7 +552,7 @@ franchise wikis when needed.
               "quote": "Trojan Voodoo is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Cubans leader Umberto Robina from his father's café in Little Havana, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مهمة «Trojan Voodoo»: مين يعطيك إياها؟",
+          "prompt": "في GTA Vice City، مين يعطيك مهمة «Trojan Voodoo»؟",
           "options": [
             "Umberto Robina",
             "Auntie Poulet",
@@ -762,72 +563,6 @@ franchise wikis when needed.
             "زعيمة الهايتيين",
             "بارون المخدرات",
             "العقيد المتقاعد"
-          ]
-        },
-        {
-          "key": "gtavc-dildo-dodo",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Dildo Dodo» يعطيها Steve Scott (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Dildo Dodo"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Dildo_Dodo",
-              "quote": "Dildo Dodo is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by porn film director Steve Scott at the InterGlobal Films studio in Prawn Island, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Dildo_Dodo",
-              "quote": "Dildo Dodo is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by porn film director Steve Scott at the InterGlobal Films studio in Prawn Island, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مهمة «Dildo Dodo»: مين يعطيك إياها؟",
-          "options": [
-            "Steve Scott",
-            "Mr. Black",
-            "Ken Rosenberg",
-            "Avery Carrington"
-          ],
-          "reasons": [
-            "يتصل عليك بالتلفون ويعطيك أهداف",
-            "المحامي اللي يمشي أمورك",
-            "مطوّر عقاري يعطيك مهام تخريب"
-          ]
-        },
-        {
-          "key": "gtavc-juju-scramble",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Juju Scramble» يعطيها Auntie Poulet (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Juju Scramble"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Juju_Scramble",
-              "quote": "Juju Scramble is the first mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Haitian gang leader Auntie Poulet from her home in Little Haiti, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Juju_Scramble",
-              "quote": "Juju Scramble is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Haitians leader Auntie Poulet from her home in Little Haiti, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مهمة «Juju Scramble»: مين يعطيك إياها؟",
-          "options": [
-            "Auntie Poulet",
-            "Umberto Robina",
-            "Mitch Baker",
-            "Ricardo Diaz"
-          ],
-          "reasons": [
-            "زعيم الكوبيين",
-            "زعيم عصابة الدراجات",
-            "بارون المخدرات"
           ]
         },
         {
@@ -850,7 +585,7 @@ franchise wikis when needed.
               "quote": "Wrong Side of the Tracks is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by secondary antagonist and high-ranking Grove Street Families member Melvin \"Big Smoke\" Harris, under inspiration from the primarily antagonistic C.R.A.S.H. team, from his house in Idlewood, Los Santos."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Wrong Side of the Tracks»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Wrong Side of the Tracks»؟",
           "options": [
             "Big Smoke",
             "Sweet",
@@ -883,7 +618,7 @@ franchise wikis when needed.
               "quote": "Drive-Thru is the fifth storyline mission and third central storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by his brother, deuteragonist and Grove Street Families leader Sean \"Sweet\" Johnson from his house in the Grove Street cul-de-sac in Ganton, Los Santos, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Drive-Thru»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Drive-Thru»؟",
           "options": [
             "Sweet",
             "Big Smoke",
@@ -916,7 +651,7 @@ franchise wikis when needed.
               "quote": "Reuniting the Families is the twenty-sixth storyline mission and the twenty-fourth central storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by his brother, deueragonist and Grove Street Families leader Sean \"Sweet\" Johnson from his house in Ganton, Los Santos, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Reuniting the Families»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Reuniting the Families»؟",
           "options": [
             "Sweet",
             "Cesar Vialpando",
@@ -949,7 +684,7 @@ franchise wikis when needed.
               "quote": "Body Harvest is the thirtieth storyline mission, the twenty-eighth central storyline mission and the third exile chapter mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by pot-growing hippie The Truth from the U Get Inn Motel in the town of Angel Pine in Whetstone, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Body Harvest»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Body Harvest»؟",
           "options": [
             "The Truth",
             "Mike Toreno",
@@ -982,7 +717,7 @@ franchise wikis when needed.
               "quote": "Freefall is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by Leone Family don Salvatore from the office in Caligula's Palace, a casino located along The Strip in Las Venturas, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Freefall»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Freefall»؟",
           "options": [
             "Salvatore Leone",
             "Woozie",
@@ -1015,7 +750,7 @@ franchise wikis when needed.
               "quote": "Air Raid is a playably voluntary but canonically mandatory storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by electronics expert Zero from his RC store in the Garcia district of San Fierro, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Air Raid»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Air Raid»؟",
           "options": [
             "Zero",
             "Mike Toreno",
@@ -1048,16 +783,16 @@ franchise wikis when needed.
               "quote": "Tanker Commander is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by countryside criminal Catalina from the Gasso filling station in the town of Dillimore in Red County, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Tanker Commander»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Tanker Commander»؟",
           "options": [
             "Catalina",
             "Ryder",
-            "OG Loc",
+            "Cesar Vialpando",
             "Woozie"
           ],
           "reasons": [
             "من شلة الجروف",
-            "مغني الراب اللي يشتغل ببرجر شوت",
+            "زعيم لوس أزتيكاس وكان معك بالريف",
             "زعيم التراياد"
           ]
         },
@@ -1081,7 +816,7 @@ franchise wikis when needed.
               "quote": "Are You Going to San Fierro? is the thirty-seventh storyline mission, thirty-fifth central storyline mission and tenth exile chapter mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by aging hippie The Truth from his farm in the Leafy Hollow area of Flint County, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مهمة «Are You Going to San Fierro?»: مين يعطيك إياها؟",
+          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Are You Going to San Fierro?»؟",
           "options": [
             "The Truth",
             "Cesar Vialpando",
@@ -1092,72 +827,6 @@ franchise wikis when needed.
             "زعيم لوس أزتيكاس",
             "صاحب متجر الإلكترونيات",
             "زعيم التراياد"
-          ]
-        },
-        {
-          "key": "gtasa-interdiction",
-          "variant": "mission-giver",
-          "brief": "GTA San Andreas: مهمة القصة «Interdiction» يعطيها Mike Toreno (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA San Andreas",
-            "Interdiction"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Interdiction",
-              "quote": "Interdiction is a mission in Grand Theft Auto: San Andreas given to protagonist Carl Johnson by government agent Mike Toreno from his ranch near Robada Intersection in Tierra Robada, San Andreas."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Interdiction",
-              "quote": "Interdiction is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by undercover government agent Michael \"Mike\" Toreno from his ranch in Tierra Robada, San Andreas."
-            }
-          ],
-          "prompt": "في GTA San Andreas، مهمة «Interdiction»: مين يعطيك إياها؟",
-          "options": [
-            "Mike Toreno",
-            "The Truth",
-            "Zero",
-            "Woozie"
-          ],
-          "reasons": [
-            "الهبي صاحب المزرعة",
-            "صاحب متجر الإلكترونيات",
-            "زعيم التراياد"
-          ]
-        },
-        {
-          "key": "gtasa-misappropriation",
-          "variant": "mission-giver",
-          "brief": "GTA San Andreas: مهمة القصة «Misappropriation» يعطيها Frank Tenpenny (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA San Andreas",
-            "Misappropriation"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Misappropriation",
-              "quote": "Misappropriation is a mission in [game] given to protagonist Carl Johnson by C.R.A.S.H. officer Frank Tenpenny from a house in Prickle Pine, Las Venturas, San Andreas."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Misappropriation",
-              "quote": "Misappropriation is a mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by corrupt C.R.A.S.H. officer Frank Tenpenny in Grand Theft Auto: San Andreas from the C.R.A.S.H. residence in Prickle Pine, Las Venturas."
-            }
-          ],
-          "prompt": "في GTA San Andreas، مهمة «Misappropriation»: مين يعطيك إياها؟",
-          "options": [
-            "Frank Tenpenny",
-            "Big Smoke",
-            "Mike Toreno",
-            "Salvatore Leone"
-          ],
-          "reasons": [
-            "صاحبك بالعصابة",
-            "العميل الحكومي",
-            "دون عائلة ليون"
           ]
         },
         {
@@ -1180,7 +849,7 @@ franchise wikis when needed.
               "quote": "Three Leaf Clover is the third and final mission offered by Patrick McReary in Grand Theft Auto IV."
             }
           ],
-          "prompt": "في GTA IV، مهمة «Three Leaf Clover»: مين يعطيك إياها؟",
+          "prompt": "في GTA IV، مين يعطيك مهمة «Three Leaf Clover»؟",
           "options": [
             "Packie",
             "Derrick",
@@ -1191,39 +860,6 @@ franchise wikis when needed.
             "من عائلة ماكريري ويشارك بالسرقة",
             "نائب مفوض الشرطة",
             "ابن عمك"
-          ]
-        },
-        {
-          "key": "gta4-clean-getaway",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Clean Getaway» يعطيها Vlad (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Clean Getaway"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Clean_Getaway",
-              "quote": "Clean Getaway is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Russian loan shark Vladimir Glebov from the Comrades Bar in Hove Beach, Broker, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Clean_Getaway",
-              "quote": "Clean Getaway is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Vladimir Glebov from Comrades Bar in Hove Beach, Broker, Liberty City."
-            }
-          ],
-          "prompt": "في GTA IV، مهمة «Clean Getaway»: مين يعطيك إياها؟",
-          "options": [
-            "Vlad",
-            "Roman",
-            "Dimitri",
-            "Mikhail Faustin"
-          ],
-          "reasons": [
-            "ابن عمك",
-            "المجرم الروسي",
-            "زعيم المافيا الروسية"
           ]
         },
         {
@@ -1246,7 +882,7 @@ franchise wikis when needed.
               "quote": "Museum Piece is a mission given to Niko Bellic by Ray Boccino in Grand Theft Auto IV."
             }
           ],
-          "prompt": "في GTA IV، مهمة «Museum Piece»: مين يعطيك إياها؟",
+          "prompt": "في GTA IV، مين يعطيك مهمة «Museum Piece»؟",
           "options": [
             "Ray Boccino",
             "Phil Bell",
@@ -1257,105 +893,6 @@ franchise wikis when needed.
             "من عائلة بيجورينو",
             "زعيم عائلة بيجورينو",
             "المجرم الروسي"
-          ]
-        },
-        {
-          "key": "gta4-undress-to-kill",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Undress to Kill» يعطيها Dwayne (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Undress to Kill"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Undress_to_Kill",
-              "quote": "Undress to Kill is a mission in [game] given to protagonist Niko Bellic by Dwayne Forge from the Governor Greg Johnson Projects in Northwood, Algonquin, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Undress_to_Kill",
-              "quote": "Undress to Kill is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Dwayne Forge from his apartment in Algonquin, Liberty City."
-            }
-          ],
-          "prompt": "في GTA IV، مهمة «Undress to Kill»: مين يعطيك إياها؟",
-          "options": [
-            "Dwayne",
-            "Playboy X",
-            "Brucie",
-            "Little Jacob"
-          ],
-          "reasons": [
-            "زعيم عصابة نورث هولاند",
-            "تاجر السيارات الفاخرة",
-            "الجامايكي صاحبك"
-          ]
-        },
-        {
-          "key": "gta4-deconstruction-for-beginners",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Deconstruction for Beginners» يعطيها Playboy X (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Deconstruction for Beginners"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Deconstruction_for_Beginners",
-              "quote": "Deconstruction for Beginners is a mission in [game] given to protagonist Niko Bellic by Trey \"Playboy X\" Stewart from his penthouse in Northwood, Algonquin, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Deconstruction_for_Beginners",
-              "quote": "Deconstruction for Beginners is a mission given to Niko Bellic by Playboy X to clear a construction site taken over by the Mafia and the Union."
-            }
-          ],
-          "prompt": "في GTA IV، مهمة «Deconstruction for Beginners»: مين يعطيك إياها؟",
-          "options": [
-            "Playboy X",
-            "Dwayne",
-            "Ray Boccino",
-            "Francis McReary"
-          ],
-          "reasons": [
-            "صاحبك دواين",
-            "المافيوزي الإيطالي",
-            "نائب مفوض الشرطة"
-          ]
-        },
-        {
-          "key": "gta4-blow-your-cover",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Blow Your Cover» يعطيها Elizabeta (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Blow Your Cover"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Blow_Your_Cover",
-              "quote": "Blow Your Cover is a mission in [game] given to protagonist Niko Bellic by Puerto Rican drug dealer Elizabeta Torres from her apartment at the South Bohan Projects in South Bohan, Bohan, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Blow_Your_Cover",
-              "quote": "(intro sentence names no giver) [mission infobox 'for' field: Elizabeta Torres]"
-            }
-          ],
-          "prompt": "في GTA IV، مهمة «Blow Your Cover»: مين يعطيك إياها؟",
-          "options": [
-            "Elizabeta",
-            "Playboy X",
-            "Little Jacob",
-            "Dwayne"
-          ],
-          "reasons": [
-            "زعيم عصابة نورث هولاند",
-            "الجامايكي صاحبك",
-            "صاحبك دواين"
           ]
         },
         {
@@ -1378,7 +915,7 @@ franchise wikis when needed.
               "quote": "The Master and the Molotov is a mission in Grand Theft Auto IV, given to protagonist Niko Bellic by Dimitri Rascalov from the Hove Beach district of Broker, Liberty City."
             }
           ],
-          "prompt": "في GTA IV، مهمة «The Master and the Molotov»: مين يعطيك إياها؟",
+          "prompt": "في GTA IV، مين يعطيك مهمة «The Master and the Molotov»؟",
           "options": [
             "Dimitri",
             "Vlad",
@@ -1411,83 +948,17 @@ franchise wikis when needed.
               "quote": "Uncle Vlad is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by his cousin Roman Bellic from his cab depot."
             }
           ],
-          "prompt": "في GTA IV، مهمة «Uncle Vlad»: مين يعطيك إياها؟",
+          "prompt": "في GTA IV، مين يعطيك مهمة «Uncle Vlad»؟",
           "options": [
             "Roman",
-            "Vlad",
+            "Brucie",
             "Dimitri",
             "Little Jacob"
           ],
           "reasons": [
-            "اسمه بالعنوان",
+            "تاجر السيارات الفاخرة",
             "المجرم الروسي",
             "الجامايكي صاحبك"
-          ]
-        },
-        {
-          "key": "gta4-easy-as-can-be",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Easy as Can Be» يعطيها Brucie (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Easy as Can Be"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Easy_as_Can_Be",
-              "quote": "Easy as Can Be is a mission in [game] given to protagonist Niko Bellic by luxury automotive entrepreneur Brucie Kibbutz from his apartment in BOABO, Broker, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Easy_as_Can_Be",
-              "quote": "(intro sentence names no giver) [mission infobox 'for' field: Brucie Kibbutz]"
-            }
-          ],
-          "prompt": "في GTA IV، مهمة «Easy as Can Be»: مين يعطيك إياها؟",
-          "options": [
-            "Brucie",
-            "Little Jacob",
-            "Dwayne",
-            "Roman"
-          ],
-          "reasons": [
-            "الجامايكي صاحبك",
-            "صاحبك دواين",
-            "ابن عمك"
-          ]
-        },
-        {
-          "key": "gta4-shadow",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Shadow» يعطيها Little Jacob (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Shadow"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Shadow",
-              "quote": "Shadow is a mission in [game] given to protagonist Niko Bellic by Jamaican gangster \"Little\" Jacob Hughes from his apartment in Schottler, Broker, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Shadow",
-              "quote": "Shadow is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by Rastafarian Little Jacob from his apartment on Dillon St in the Schottler district of Broker, Liberty City."
-            }
-          ],
-          "prompt": "في GTA IV، مهمة «Shadow»: مين يعطيك إياها؟",
-          "options": [
-            "Little Jacob",
-            "Brucie",
-            "Dwayne",
-            "Roman"
-          ],
-          "reasons": [
-            "تاجر السيارات الفاخرة",
-            "صاحبك دواين",
-            "ابن عمك"
           ]
         },
         {
@@ -1510,7 +981,7 @@ franchise wikis when needed.
               "quote": "(intro sentence names no giver) [mission infobox 'for' field: Simeon Yetarian]"
             }
           ],
-          "prompt": "في GTA V، مهمة «Franklin and Lamar»: مين يعطيك إياها؟",
+          "prompt": "في GTA V، مين يعطيك مهمة «Franklin and Lamar»؟",
           "options": [
             "Simeon",
             "Lamar",
@@ -1518,7 +989,7 @@ franchise wikis when needed.
             "Steve Haines"
           ],
           "reasons": [
-            "اسمه بالعنوان",
+            "هو اللي يسابقك بالمهمة، بس مو هو اللي عطاك الشغلة",
             "مخطط السرقات",
             "عميل FIB الفاسد"
           ]
@@ -1543,7 +1014,7 @@ franchise wikis when needed.
               "quote": "Repossession is a mission in Grand Theft Auto V, given by Simeon Yetarian to Franklin Clinton."
             }
           ],
-          "prompt": "في GTA V، مهمة «Repossession»: مين يعطيك إياها؟",
+          "prompt": "في GTA V، مين يعطيك مهمة «Repossession»؟",
           "options": [
             "Simeon",
             "Lamar",
@@ -1576,7 +1047,7 @@ franchise wikis when needed.
               "quote": "Hood Safari is a mission in Grand Theft Auto V given to protagonist Franklin Clinton, later joined by Trevor Philips, by Lamar Davis from the Strawberry safehouse in Strawberry, Los Santos."
             }
           ],
-          "prompt": "في GTA V، مهمة «Hood Safari»: مين يعطيك إياها؟",
+          "prompt": "في GTA V، مين يعطيك مهمة «Hood Safari»؟",
           "options": [
             "Lamar",
             "Simeon",
@@ -1609,7 +1080,7 @@ franchise wikis when needed.
               "quote": "Chop is a mission in Grand Theft Auto V given to Franklin Clinton by Lamar Davis from the Strawberry safehouse on Forum Dr in Strawberry, Los Santos."
             }
           ],
-          "prompt": "في GTA V، مهمة «Chop»: مين يعطيك إياها؟",
+          "prompt": "في GTA V، مين يعطيك مهمة «Chop»؟",
           "options": [
             "Lamar",
             "Simeon",
@@ -1642,7 +1113,7 @@ franchise wikis when needed.
               "quote": "By the Book is a mission in Grand Theft Auto V given to protagonists Michael De Santa and Trevor Philips by corrupt FIB agent Steve Haines from a warehouse along Dutch London St in Banning, Los Santos."
             }
           ],
-          "prompt": "في GTA V، مهمة «By the Book»: مين يعطيك إياها؟",
+          "prompt": "في GTA V، مين يعطيك مهمة «By the Book»؟",
           "options": [
             "Steve Haines",
             "Dave Norton",
@@ -1650,108 +1121,9 @@ franchise wikis when needed.
             "Martin Madrazo"
           ],
           "reasons": [
-            "عميل FIB الفاسد",
+            "شريك هاينز في FIB، يمشي مع مايكل من أول القصة",
             "مخطط السرقات",
             "زعيم الكارتل"
-          ]
-        },
-        {
-          "key": "gta5-dead-man-walking",
-          "variant": "mission-giver",
-          "brief": "GTA V: مهمة القصة «Dead Man Walking» يعطيها Dave Norton (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA V",
-            "Dead Man Walking"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Dead_Man_Walking",
-              "quote": "Dead Man Walking is a mission in [game], given to protagonist Michael De Santa by FIB agent Dave Norton."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Dead_Man_Walking",
-              "quote": "Dead Man Walking is a mission in Grand Theft Auto V given to protagonist Michael De Santa from corrupt FIB agent Dave Norton from the Galileo Observatory in Los Santos."
-            }
-          ],
-          "prompt": "في GTA V، مهمة «Dead Man Walking»: مين يعطيك إياها؟",
-          "options": [
-            "Dave Norton",
-            "Steve Haines",
-            "Lester",
-            "Devin Weston"
-          ],
-          "reasons": [
-            "عميل FIB الفاسد",
-            "مخطط السرقات",
-            "رجل الأعمال"
-          ]
-        },
-        {
-          "key": "gta5-caida-libre",
-          "variant": "mission-giver",
-          "brief": "GTA V: مهمة القصة «Caida Libre» يعطيها Martin Madrazo (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA V",
-            "Caida Libre"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Caida_Libre",
-              "quote": "Caida Libre is a mission in [game], given by Martin Madrazo to protagonists Michael De Santa and Trevor Philips."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Caida_Libre",
-              "quote": "Caida Libre is a mission in Grand Theft Auto V given to protagonists Michael De Santa and Trevor Philips by Madrazo Cartel leader Martin Madrazo from his ranch just outside Los Santos."
-            }
-          ],
-          "prompt": "في GTA V، مهمة «Caida Libre»: مين يعطيك إياها؟",
-          "options": [
-            "Martin Madrazo",
-            "Devin Weston",
-            "Tao Cheng",
-            "Lester"
-          ],
-          "reasons": [
-            "رجل الأعمال",
-            "التاجر الصيني",
-            "مخطط السرقات"
-          ]
-        },
-        {
-          "key": "gta5-casing-the-jewel-store",
-          "variant": "mission-giver",
-          "brief": "GTA V: مهمة القصة «Casing the Jewel Store» يعطيها Lester (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA V",
-            "Casing the Jewel Store"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Casing_the_Jewel_Store",
-              "quote": "Casing the Jewel Store is a mission in Grand Theft Auto V, given to protagonist Michael De Santa by Lester Crest."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Casing_the_Jewel_Store",
-              "quote": "Casing the Jewel Store is a mission in Grand Theft Auto V, given by Lester Crest to Michael De Santa from the Darnell Bros. garment factory on Popular St in La Mesa, Los Santos."
-            }
-          ],
-          "prompt": "في GTA V، مهمة «Casing the Jewel Store»: مين يعطيك إياها؟",
-          "options": [
-            "Lester",
-            "Steve Haines",
-            "Martin Madrazo",
-            "Devin Weston"
-          ],
-          "reasons": [
-            "عميل FIB الفاسد",
-            "زعيم الكارتل",
-            "رجل الأعمال"
           ]
         },
         {
@@ -1774,7 +1146,7 @@ franchise wikis when needed.
               "quote": "Friend Request is a mission in Grand Theft Auto V, given by Lester Crest to Michael De Santa."
             }
           ],
-          "prompt": "في GTA V، مهمة «Friend Request»: مين يعطيك إياها؟",
+          "prompt": "في GTA V، مين يعطيك مهمة «Friend Request»؟",
           "options": [
             "Lester",
             "Solomon Richards",
@@ -1785,39 +1157,6 @@ franchise wikis when needed.
             "منتج الأفلام",
             "عميل FIB الفاسد",
             "رجل الأعمال"
-          ]
-        },
-        {
-          "key": "gtavc-alloy-wheels-of-steel",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Alloy Wheels of Steel» يعطيها Mitch Baker (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Alloy Wheels of Steel"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Alloy_Wheels_of_Steel",
-              "quote": "Alloy Wheels of Steel is the first mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Bikers leader \"Big\" Mitch Baker from The Greasy Chopper bar in Downtown, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Alloy_Wheels_of_Steel",
-              "quote": "Alloy Wheels of Steel is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Bikers leader \"Big\" Mitch Baker from The Greasy Chopper bar in Downtown, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مهمة «Alloy Wheels of Steel»: مين يعطيك إياها؟",
-          "options": [
-            "Mitch Baker",
-            "Auntie Poulet",
-            "Umberto Robina",
-            "Phil Cassidy"
-          ],
-          "reasons": [
-            "زعيمة الهايتيين",
-            "زعيم الكوبيين",
-            "تاجر السلاح"
           ]
         }
       ]

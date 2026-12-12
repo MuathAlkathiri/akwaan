@@ -1,11 +1,12 @@
 # God of War — sourced data
 
-Three datasets back the God of War Scope's families. Each row carries the page it was read from and that page's own words.
+Four datasets back the God of War Scope's families. Each row carries the page it was read from and that page's own words.
 
 | File | Family | What it holds | How the engine uses it |
 |---|---|---|---|
 | `gameplay-numbers.json` | gameplay-numbers (مين أقرب) | collectible totals, trophies, years | `domain/sourced-numbers.ts` draws the number |
 | `required-weapon.json` | required-weapon (اقرأ خصمك) | obstacle or environment → the one weapon/tool that solves it, per game | its 14 verified one-tool rows are the family's `bank` in `KNOWLEDGE.md` (`domain/family-bank.ts`): the engine writes the question and the four options, all from the same game |
+| `boss-fights.json` | hidden-boss › which-game (المرحلة) | Greek-era boss fights, each with the one game Kratos fights it in | its 32 banked rows are the `bank` of `hidden-boss` (template `which-game` only): the engine writes «قتال <الزعيم> في أي جزء؟» and four Greek-era games |
 | `runic-attacks.json` | runic-attacks (القنبلة) | Runic Attack names per game and weapon; Greek-era magic and rage names | nothing yet: the family stays paused (no usable icon) |
 
 ## required-weapon.json (read 2026-12-12)
@@ -53,3 +54,16 @@ Three datasets back the God of War Scope's families. Each row carries the page i
   - The Blades of Chaos effects look alike.
 - So the Bomb icon angle stays paused. It needs owner-uploaded icons, or a text angle that Families designs (for example «سمّ هجمة رونية للـDraupnir Spear»).
 - Licence of every picture: unknown (Sony Interactive Entertainment game art).
+
+## boss-fights.json (read 2026-12-12)
+
+- **49 rows** over the six Greek-era games (God of War (2005), II, III, Chains of Olympus, Ghost of Sparta, Ascension): **44 verified · 4 single · 1 disputed**, plus 12 dropped bosses and 5 withheld notes.
+  - First source: the God of War Wiki (Fandom) boss list and each boss's page, read through the MediaWiki API.
+  - Second source: Gamepressure (II, III, Ascension), Almar's Guides (Chains of Olympus, Ghost of Sparta), StrategyWiki (2005, Chains of Olympus; a wiki too, so guide-style rather than fully independent), Wikipedia (Ascension).
+  - GameRevolution, Prima Games, GameSpot and GamesRadar refused (403).
+- **Dropped:** bosses fought in more than one game (Zeus, Barbarian King, Hercules, Skorpius, the Chimeras), Kratos' Ghost (the name gives Ghost of Sparta away), Atlas and Gaia (not fought as bosses), the Sisters of Fate as a group, and three minor fights.
+- **The bank takes 32 verified rows:** 2005 4 · II 7 · III 6 · Chains of Olympus 4 · Ghost of Sparta 6 · Ascension 5.
+  - Left out: Hydra King and Charybdis (the same fight as Hydra and Alecto), Aegaeon's Hand, low-fame minibosses (the Desert Sirens, Dark Rider, the Cerberus fights, the Fates one by one, Piraeus Lion), Tisiphone (a third Fury, rejected by the critic as the same question as Megaera and Alecto), and every single or disputed row.
+- **Options:** four Greek-era games, written per row with the reason each wrong one tempts. Look-alike pairs share a leading subject so a batch draws one of them: the Furies, the Gorgon sisters (Medusa, Euryale), the human kings (Persian King, Midas), the sea monsters (Hydra, Kraken, Scylla), the Titans (Typhon, Cronos, Aegaeon).
+- **Judgement calls:** Typhon is verified on the wiki and the level's name (the guide says «the Titan»); the Persian King is «a Persian General» in Almar's Guides. `fame` and the Arabic spellings are the Data role's own (transliterations).
+- **Capacity:** 32 on the template (`variants[which-game].capacity`), not on the family, so the bomb's portrait keeps its own.

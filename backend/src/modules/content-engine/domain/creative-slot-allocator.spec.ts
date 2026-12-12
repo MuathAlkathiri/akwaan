@@ -3,6 +3,7 @@ import {
   allocateCreativeSlots,
   calculateContinuousSaturationWeight,
   computeExplorationCount,
+  familyApprovedCount,
   familyCapacity,
   RECALL_ONLY_FAMILY_SHARE,
 } from './creative-slot-allocator';
@@ -1058,81 +1059,63 @@ describe('never asking a family for more answers than it has left', () => {
       ).slots,
     ).toHaveLength(20);
   });
+});
 
-  it('caps a challenge by its own number and its own approvals (mechanicCapacity)', () => {
-    // A D-114 second home: the text angle is held to its bank, counted on
-    // the approvals of its own challenge, while the live challenge it shares
-    // the family with stays uncapped.
-    const twoHomes = family('mission-memory', {
-      mechanicFit: {
-        marhala: 'EXCELLENT' as const,
-        'read-your-opponent': 'EXCELLENT' as const,
+/**
+ * A D-114 second home split by template (God of War `hidden-boss`: the bomb's
+ * portrait, and المرحلة's «في أي جزء؟» over a bank of 33 bosses). Each home
+ * counts its own approved items against its own templates' capacity, so the
+ * bomb's items never fill المرحلة and the bank's size never lifts the bomb.
+ */
+describe('a family with a second home on another template', () => {
+  const hiddenBoss = {
+    familyKey: 'hidden-boss',
+    variants: [
+      { key: 'portrait', name: 'p', brief: 'p', pausedFor: ['marhala'] },
+      {
+        key: 'which-game',
+        name: 'w',
+        brief: 'w',
+        pausedFor: ['bomb'],
+        capacity: 33,
       },
-      variants: [
+    ],
+  };
+  const coverage = {
+    families: {
+      'hidden-boss': {
+        humanApprovedCount: 9,
+        byMechanic: { bomb: { humanApprovedCount: 9 } },
+      },
+    },
+  } as unknown as ScopeHistoricalCoverageReport;
+  const config = { familyCapacityPerVariant: 6 };
+
+  it('sizes each home from its own templates', () => {
+    expect(familyCapacity(hiddenBoss, config, 'bomb')).toBe(6);
+    expect(familyCapacity(hiddenBoss, config, 'marhala')).toBe(33);
+    expect(familyCapacity(hiddenBoss, config)).toBe(39);
+  });
+
+  it('counts each home’s own approved items', () => {
+    expect(familyApprovedCount(hiddenBoss, coverage, 'bomb')).toBe(9);
+    expect(familyApprovedCount(hiddenBoss, coverage, 'marhala')).toBe(0);
+  });
+
+  it('still counts every item of a family with one home', () => {
+    expect(
+      familyApprovedCount(
         {
-          key: 'mission-shot',
-          name: 'shot',
-          brief: 'shot',
-          pausedFor: ['read-your-opponent'],
+          familyKey: 'hidden-boss',
+          variants: [{ key: 'p', name: 'p', brief: 'p' }],
         },
-        {
-          key: 'mission-giver',
-          name: 'giver',
-          brief: 'giver',
-          pausedFor: ['marhala'],
-        },
-      ],
-      mechanicCapacity: { 'read-your-opponent': 10 },
-    });
-    const coverage = (byMechanic: Record<string, number>, total: number) =>
-      ({
-        worldKey: 'video-games',
-        scopeKey: 'god-of-war',
-        totals: { humanApproved: total, operationalApproved: total },
-        families: {
-          'mission-memory': {
-            humanApprovedCount: total,
-            byMechanic: Object.fromEntries(
-              Object.entries(byMechanic).map(([key, humanApprovedCount]) => [
-                key,
-                { humanApprovedCount },
-              ]),
-            ),
-          },
-        },
-      }) as unknown as ScopeHistoricalCoverageReport;
-    const draw = (
-      mechanicKey: string,
-      count: number,
-      cov: ScopeHistoricalCoverageReport,
-    ) =>
-      allocateCreativeSlots({
-        worldKey: 'video-games',
-        scopeKey: 'god-of-war',
-        mechanicKey,
-        count,
-        difficultyQuotas: { medium: count },
-        catalog: catalog([twoHomes]),
-        coverage: cov,
-        seed: 'two-homes',
-      });
-    const config = { familyCapacityPerVariant: 6 };
-    expect(familyCapacity(twoHomes, config, 'read-your-opponent')).toBe(10);
-    expect(familyCapacity(twoHomes, config, 'marhala')).toBe(
-      Number.POSITIVE_INFINITY,
-    );
-    // 40 marhala approvals do not count against the text angle…
-    const library = coverage({ marhala: 40, 'read-your-opponent': 4 }, 44);
-    expect(() => draw('read-your-opponent', 8, library)).toThrow(
-      /Only 6 more question/,
-    );
-    expect(draw('read-your-opponent', 6, library).slots).toHaveLength(6);
-    // …and the live challenge is drawn past the per-template default.
-    const marhala = draw('marhala', 20, library).slots;
-    expect(marhala).toHaveLength(20);
-    expect(new Set(marhala.map((slot) => slot.variantKey))).toEqual(
-      new Set(['mission-shot']),
-    );
+        coverage,
+        'marhala',
+      ),
+    ).toBe(9);
+    expect(
+      familyApprovedCount({ familyKey: 'hidden-boss' }, coverage, 'bomb'),
+    ).toBe(9);
   });
 });
 
