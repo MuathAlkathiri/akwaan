@@ -1015,9 +1015,9 @@ describe('approved Video Games family catalogs', () => {
     const bank = family.bank ?? [];
     // Honest capacity: one question per banked location.
     expect(family.capacity).toBe(bank.length);
-    expect(bank.length).toBeGreaterThanOrEqual(15);
+    expect(bank.length).toBeGreaterThanOrEqual(18);
     // The Scope's mainline games (SCOPE.md); an original and its remake are
-    // one entry, and Requiem is outside the Scope's boundary.
+    // one entry. Requiem joined the Scope by owner decision, 2026-12-12.
     const ENTRIES = [
       'Resident Evil (1996)',
       'Resident Evil 0',
@@ -1029,6 +1029,7 @@ describe('approved Video Games family catalogs', () => {
       'Resident Evil 6',
       'Resident Evil 7: Biohazard',
       'Resident Evil Village',
+      'Resident Evil Requiem',
     ];
     const answers = new Set<string>();
     for (const entry of bank) {
@@ -1053,7 +1054,25 @@ describe('approved Video Games family catalogs', () => {
       answers.add(row.entry);
     }
     // Spread across the series, not one game's map.
-    expect(answers.size).toBeGreaterThanOrEqual(8);
+    expect(answers.size).toBeGreaterThanOrEqual(9);
+    // Requiem's three verified places are banked, and it is a wrong option
+    // where its American, modern setting tempts.
+    expect(
+      bank
+        .filter((entry) => entry.options![0] === 'Resident Evil Requiem')
+        .map((entry) => entry.key),
+    ).toEqual([
+      'wrenwood-hotel',
+      'rhodes-hill-chronic-care-center',
+      'ark-laboratory',
+    ]);
+    expect(
+      bank
+        .filter((entry) =>
+          entry.options!.slice(1).includes('Resident Evil Requiem'),
+        )
+        .map((entry) => entry.key),
+    ).toEqual(['tall-oaks', 'baker-estate']);
   });
 
   it('opens Valorant wrong-role and ability-owner over the sourced agent data', () => {
@@ -1427,7 +1446,9 @@ describe('approved Video Games family catalogs', () => {
           kills: number;
           confidence: string;
           stable: boolean;
+          inGameName?: string;
         }[];
+        questions: { key: string; bank: boolean }[];
       };
       const bank = load('call-of-duty').families.find(
         (f) => f.familyKey === 'killstreak-recognition',
@@ -1437,7 +1458,36 @@ describe('approved Video Games family catalogs', () => {
       expect(new Set(bank.map((entry) => entry.prompt)).size).toBe(
         bank.length,
       );
-      for (const entry of bank) {
+      // The banked rows of the dataset, in its order (owner, 2026-12-12: the
+      // 8 reversed twins and the MW2 Tactical Nuke joined the 17).
+      expect(bank.map((entry) => entry.key)).toEqual(
+        data.questions.filter((q) => q.bank).map((q) => q.key),
+      );
+      const reversed = bank.filter((entry) => /^\d+$/.test(entry.options![0]));
+      expect(reversed).toHaveLength(8);
+      expect(bank.map((entry) => entry.key)).toContain('mw2-tactical-nuke-25');
+      for (const entry of reversed) {
+        // «الـ<Killstreak> كم قتلة ورا بعض يبي؟»: the streak is named, the
+        // options are kill counts, every one a real cost in the same entry.
+        const [game, name] = entry.subject!;
+        const streak = data.streaks.find(
+          (s) => s.entry === game && s.name === name,
+        )!;
+        expect(streak.confidence).toBe('verified');
+        expect(streak.stable).toBe(true);
+        expect(entry.prompt).toBe(
+          `في ${game}، بدون Hardline: الـ${name} كم قتلة ورا بعض يبي؟`,
+        );
+        expect(entry.options![0]).toBe(String(streak.kills));
+        const costs = new Set(
+          data.streaks
+            .filter((s) => s.entry === game)
+            .map((s) => String(s.kills)),
+        );
+        for (const option of entry.options!) expect(costs).toContain(option);
+        expect(new Set(entry.options).size).toBe(4);
+      }
+      for (const entry of bank.filter((e) => !reversed.includes(e))) {
         const [game] = entry.subject!;
         const cost = (name: string) =>
           data.streaks.find((s) => s.entry === game && s.name === name)!;
@@ -1453,6 +1503,12 @@ describe('approved Video Games family catalogs', () => {
           expect(cost(option).kills).not.toBe(answer.kills);
         }
       }
+      // Names as the games' own string tables write them (2026-12-12).
+      const named = (entry: string, name: string) =>
+        data.streaks.find((s) => s.entry === entry && s.name === name)
+          ?.inGameName;
+      expect(named('Modern Warfare 2 (2009)', 'AC130')).toBe('AC130');
+      expect(named('Black Ops (2010)', 'Blackbird')).toBe('Blackbird');
     });
   });
 

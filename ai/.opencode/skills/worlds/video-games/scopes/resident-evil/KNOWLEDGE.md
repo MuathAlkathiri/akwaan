@@ -695,7 +695,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
     {
       "familyKey": "where-it-happens",
       "name": "وين صارت؟",
-      "description": "سؤال مكتوب بلا صورة: مكان من ريزدنت إيفل مكتوب باسمه الإنجليزي (جزيرة، مدينة، قلعة، منشأة، قطار)؛ تحديد الجزء الأساسي اللي تدور أحداثه فيه من أربعة أجزاء. السؤال والخيارات من bank بالحرف (content-sources/video-games/resident-evil/locations.json)، ممنوع أي مكان مو في البنك.",
+      "description": "سؤال مكتوب بلا صورة: مكان من ريزدنت إيفل (الأجزاء الأساسية حتى Requiem) مكتوب باسمه الإنجليزي (جزيرة، مدينة، قلعة، منشأة، قطار)؛ تحديد الجزء الأساسي اللي تدور أحداثه فيه من أربعة أجزاء. السؤال والخيارات من bank بالحرف (content-sources/video-games/resident-evil/locations.json)، ممنوع أي مكان مو في البنك.",
       "playerSolve": "اسم المكان بالإنجليزي كما في اللعبة (D-124)، والسؤال «<المكان> في أي جزء؟». الخيارات أربعة أجزاء أساسية بأسمائها الإنجليزية الرسمية، الأصل وريميكه جزء واحد (Resident Evil 4 تعني 2005 و2023)، ولا خياران لنسختين من نفس الجزء. ممنوع الأماكن اللي يعرفها كل أحد (Raccoon City، Spencer Mansion)، ومكان يتكرر في أكثر من جزء، ومكان في نسخة واحدة من جزء له ريميك، ومكان اسمه فيه كلمة من اسم الجزء.",
       "modality": "text",
       "mechanicFit": {
@@ -716,7 +716,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       ],
       "status": "active",
       "evidenceType": "none",
-      "capacity": 15,
+      "capacity": 18,
       "pausedFor": [
         "bomb",
         "marhala"
@@ -985,12 +985,12 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
             "Resident Evil 6",
             "Resident Evil 7: Biohazard",
             "Resident Evil 2",
-            "Resident Evil 4"
+            "Resident Evil Requiem"
           ],
           "reasons": [
             "RE7 في ريف أمريكي (Louisiana)",
             "RE2 في مدينة أمريكية وفيها Leon بعد",
-            "Leon بطل RE4 بعد"
+            "Requiem في الغرب الأوسط الأمريكي وLeon فيها بعد"
           ]
         },
         {
@@ -1089,12 +1089,12 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
             "Resident Evil 7: Biohazard",
             "Resident Evil Village",
             "Resident Evil 4",
-            "Resident Evil 6"
+            "Resident Evil Requiem"
           ],
           "reasons": [
             "Village تكمّل قصة Ethan",
             "RE4 كلها ريف وبيوت قروية",
-            "RE6 فيها مدينة أمريكية (Tall Oaks)"
+            "Requiem بعد أحداثها في أمريكا، بفندق ومصحة مهجورين"
           ]
         },
         {
@@ -1232,6 +1232,109 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
             "RE7 فيها مستنقعات Louisiana",
             "RE4 فيها بحيرة ووحش ماء (Del Lago)",
             "RE5 فيها مستنقعات"
+          ]
+        },
+        {
+          "key": "wrenwood-hotel",
+          "variant": "setting",
+          "brief": "Wrenwood Hotel is a setting of Resident Evil Requiem only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Wrenwood Hotel",
+            "فندق رينوود",
+            "فندق ورينوود"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Wrenwood_Hotel",
+              "quote": "was a hotel located in Wrenwood, a city in midwestern United States."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_Requiem",
+              "quote": "She is assigned to inspect a victim discovered in the derelict Wrenwood Hotel, where her mother, Alyssa, was murdered"
+            }
+          ],
+          "prompt": "Wrenwood Hotel في أي جزء؟",
+          "options": [
+            "Resident Evil Requiem",
+            "Resident Evil 7: Biohazard",
+            "Resident Evil 6",
+            "Resident Evil 2"
+          ],
+          "reasons": [
+            "RE7 فيها بيت أمريكي مهجور ومرعب",
+            "RE6 فيها مدينة أمريكية (Tall Oaks) وLeon بطلها",
+            "RE2 فيها Leon في مدينة أمريكية"
+          ]
+        },
+        {
+          "key": "rhodes-hill-chronic-care-center",
+          "variant": "setting",
+          "brief": "Rhodes Hill Chronic Care Center is a setting of Resident Evil Requiem only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Rhodes Hill Chronic Care Center",
+            "Rhodes Hill",
+            "مركز رودس هيل للرعاية المزمنة",
+            "مصحة رودس هيل"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Rhodes_Hill_Chronic_Care_Center",
+              "quote": "The Rhodes Hill Chronic Care Center is a sanatorium located in an unnamed Midwestern town in the United States."
+            },
+            {
+              "source": "Evil Resource",
+              "url": "https://www.evilresource.com/resident-evil-requiem/maps/rhodes-hill-care-center",
+              "quote": "Interactive maps for Resident Evil Requiem, including the Care Center 1F, the Care Center 2F, the Care Center 3F and the Care Center Basement."
+            }
+          ],
+          "prompt": "Rhodes Hill Chronic Care Center في أي جزء؟",
+          "options": [
+            "Resident Evil Requiem",
+            "Resident Evil 3",
+            "Resident Evil 7: Biohazard",
+            "Resident Evil 0"
+          ],
+          "reasons": [
+            "RE3 فيها مستشفى Raccoon",
+            "RE7 أحداثها في ريف أمريكي (Louisiana)",
+            "RE0 فيها مبنى قديم لأمبريلا قريب من Raccoon City"
+          ]
+        },
+        {
+          "key": "ark-laboratory",
+          "variant": "setting",
+          "brief": "ARK is a setting of Resident Evil Requiem only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "ARK",
+            "مختبر آرك",
+            "آرك"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/ARK_Laboratory",
+              "quote": "ARK was formerly Oswell E. Spencer's private laboratory for the Umbrella Corporation situated beneath Raccoon City."
+            },
+            {
+              "source": "Evil Resource",
+              "url": "https://www.evilresource.com/resident-evil-requiem/maps/ark",
+              "quote": "Interactive maps for Resident Evil Requiem, including the ARK (West), the ARK (East), the ARK B1, the ARK B2, the ARK B3, the ARK B4 and the ARK B5."
+            }
+          ],
+          "prompt": "ARK في أي جزء؟",
+          "options": [
+            "Resident Evil Requiem",
+            "Resident Evil 2",
+            "Resident Evil (1996)",
+            "Resident Evil – Code: Veronica"
+          ],
+          "reasons": [
+            "RE2 فيها NEST، مختبر أمبريلا تحت Raccoon City",
+            "RE1 فيها مختبر أمبريلا تحت قصر Spencer",
+            "CV فيها منشأة أمبريلا سرية في القطب الجنوبي"
           ]
         }
       ]

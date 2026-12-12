@@ -1075,7 +1075,10 @@
      "url": "https://www.evilresource.com/resident-evil-requiem/maps/wrenwood",
      "quote": "Interactive maps for Resident Evil Requiem, including the Main Street, the Wrenwood Hotel 1F and the Wrenwood Hotel 2F."
     }
-   ]
+   ],
+   "note": "Fandom appearance field: Resident Evil Requiem (2026) only.",
+   "bank": true,
+   "review": "Owner decision 2026-12-12: Requiem joins the Scope; banked under the same rules as the other rows (two sources, one entry, name does not give the entry away). Not yet re-reviewed by akwaan-content-critic."
   },
   {
    "key": "rhodes-hill-chronic-care-center",
@@ -1101,11 +1104,13 @@
      "quote": "Interactive maps for Resident Evil Requiem, including the Care Center 1F, the Care Center 2F, the Care Center 3F and the Care Center Basement."
     }
    ],
-   "note": "Wikipedia's Requiem article text read does not name it; two sources agree (wiki + Evil Resource)."
+   "note": "Wikipedia's Requiem article text read does not name it; two sources agree (wiki + Evil Resource). Fandom appearance field: Resident Evil Requiem only.",
+   "bank": true,
+   "review": "Owner decision 2026-12-12: Requiem joins the Scope; banked under the same rules as the other rows (two sources, one entry, name does not give the entry away). Not yet re-reviewed by akwaan-content-critic."
   },
   {
    "key": "ark-laboratory",
-   "location": "ARK Laboratory",
+   "location": "ARK",
    "entry": "Resident Evil Requiem",
    "versions": [],
    "versionOnly": false,
@@ -1127,7 +1132,12 @@
      "quote": "Interactive maps for Resident Evil Requiem, including the ARK (West), the ARK (East), the ARK B1, the ARK B2, the ARK B3, the ARK B4 and the ARK B5."
     }
    ],
-   "note": "Requiem is from 2026-02-27 (Wikipedia); Fandom Requiem pages are young and may still change. Pin to this read date."
+   "note": "Requiem is from 2026-02-27 (Wikipedia); Fandom Requiem pages are young and may still change. Pin to this read date. Name: the Fandom infobox names it «ARK» and Evil Resource's maps say «ARK (West)», «ARK B1»; «ARK Laboratory» is only the wiki's page title, so the question uses «ARK» (2026-12-12). Appearance field lists Resident Evil Requiem only; the place sits beneath Raccoon City, which makes RE2 (NEST) and RE1 (the Arklay lab) fair traps, not a second entry.",
+   "nameVariants": [
+    "ARK Laboratory (Fandom page title)"
+   ],
+   "bank": true,
+   "review": "Owner decision 2026-12-12: Requiem joins the Scope; banked under the same rules as the other rows (two sources, one entry, name does not give the entry away). Not yet re-reviewed by akwaan-content-critic."
   }
  ],
  "dropped": [
