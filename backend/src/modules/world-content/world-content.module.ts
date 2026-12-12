@@ -35,6 +35,7 @@ import {
   WorldMechanicTutorialsController,
 } from './presentation/mechanic-tutorials.controller';
 import { MechanicTutorialService } from './application/mechanic-tutorial.service';
+import { QassaAtharCatalogService } from './application/qassa-athar-catalog.service';
 import { ContentItemsController } from './presentation/content-items.controller';
 import { PlayerWorldsController } from './presentation/player-worlds.controller';
 import { ScopesController } from './presentation/scopes.controller';
@@ -104,6 +105,7 @@ import {
   ],
   providers: [
     MechanicTutorialService,
+    QassaAtharCatalogService,
     // domain policies
     ChallengePresentationPolicy,
     ChallengeTypePolicy,
@@ -157,6 +159,8 @@ import {
     ScopeRepository,
     // The admin activity log shows permanent deletions alongside other writes.
     AdminDeletionLogReader,
+    // «خمّن المخفي» plays its whole published animal list (D-138).
+    QassaAtharCatalogService,
   ],
 })
 export class WorldContentModule {}

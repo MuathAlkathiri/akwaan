@@ -17,7 +17,7 @@ import {
   qassaAtharPointsForGuess,
   summarizeQassaAtharClues,
 } from './qassa-athar-clues';
-import { QASSA_ATHAR_DATASET } from './qassa-athar-dataset';
+import { parseQassaAtharDataset } from './qassa-athar-content';
 import {
   assertTeamActionAuthorized,
   assignmentFor,
@@ -132,6 +132,13 @@ interface QassaAtharRuntime {
   roundResultsJson: string;
   deadlineAt: string | null;
   datasetVersion: number;
+  /**
+   * The animal list frozen at launch from the published items (D-138): the
+   * table cannot change under a match because someone published an animal.
+   */
+  datasetJson?: string;
+  /** The published item behind each hidden animal, by round. Never projected. */
+  secretContentItemIdsJson?: string;
   teamActionJson?: string;
   resultJson?: string | null;
 }
@@ -210,11 +217,45 @@ export function qassaAtharResult(
   return parse<QassaAtharResult | undefined>(runtime.resultJson, undefined);
 }
 
+/**
+ * `fallback` serves tests and any runtime without a frozen list; the
+ * registered plugin has none, so a runtime missing its list fails loudly
+ * instead of playing a list nobody published.
+ */
+/**
+ * The published items a room has been shown: the hidden animal of every round
+ * opened so far. A round's animal counts once its round is in play, whether or
+ * not anyone found it — the room spent that round on it.
+ */
+export function qassaAtharPresentedContentItemIds(
+  state: GameplayModeState,
+): string[] {
+  const runtime = runtimeOf(state);
+  const ids = parse<Array<string | null>>(runtime.secretContentItemIdsJson, []);
+  const opened =
+    runtime.phase === 'completed' ? ids.length : runtime.roundIndex + 1;
+  return ids
+    .slice(0, Math.max(0, opened))
+    .filter((id): id is string => typeof id === 'string' && id.length > 0);
+}
+
 export function createQassaAtharPlugin(
-  dataset: QassaAtharDataset,
+  fallback?: QassaAtharDataset,
 ): GameplayModePlugin {
+  function datasetOf(runtime: QassaAtharRuntime): QassaAtharDataset {
+    return (
+      parseQassaAtharDataset(runtime.datasetJson) ??
+      fallback ??
+      fail(
+        'INVALID_QASSA_ATHAR_RUNTIME_STATE',
+        'خمّن المخفي runtime carries no animal list',
+      )
+    );
+  }
+
   function validateRuntime(state: GameplayModeState): GameplayModeState {
     const runtime = runtimeOf(state);
+    const dataset = datasetOf(runtime);
     const invalid = (message: string) =>
       fail('INVALID_QASSA_ATHAR_RUNTIME_STATE', message);
     const teamIds = teamIdsOf(runtime);
@@ -333,6 +374,7 @@ export function createQassaAtharPlugin(
     rows: QassaAtharRow[],
     winnerTeamId: string | null,
   ): QassaAtharRuntime {
+    const dataset = datasetOf(runtime);
     const hidden = findQassaAtharAnimal(
       dataset,
       secretsOf(runtime)[runtime.roundIndex],
@@ -448,6 +490,7 @@ export function createQassaAtharPlugin(
           'The round is not playable until presentation activation',
         );
       }
+      const dataset = datasetOf(runtime);
       const animalId = command.payload.animalId;
       const animal =
         typeof animalId === 'string'
@@ -656,6 +699,7 @@ export function createQassaAtharPlugin(
    */
   function projectPublic(state: GameplayModeState): GameplayModeState {
     const runtime = runtimeOf(state);
+    const dataset = datasetOf(runtime);
     const rows = rowsOf(runtime);
     const results = roundResultsOf(runtime);
     const ended = runtime.phase === 'won' || runtime.phase === 'exhausted';
@@ -743,6 +787,7 @@ export function createQassaAtharPlugin(
     },
     createInitialRuntimeState(context) {
       const seed = runtimeOf(context.initialState ?? ({} as GameplayModeState));
+      const dataset = datasetOf(seed);
       const teamIds = teamIdsOf(seed);
       // The team that picked the tile opens round 1 — never a coin flip.
       const starterTeamId =
@@ -764,6 +809,12 @@ export function createQassaAtharPlugin(
         roundResultsJson: '[]',
         deadlineAt: null,
         datasetVersion: dataset.version,
+        ...(typeof seed.datasetJson === 'string'
+          ? { datasetJson: seed.datasetJson }
+          : {}),
+        ...(typeof seed.secretContentItemIdsJson === 'string'
+          ? { secretContentItemIdsJson: seed.secretContentItemIdsJson }
+          : {}),
         ...(typeof seed.teamActionJson === 'string'
           ? { teamActionJson: seed.teamActionJson }
           : {}),
@@ -826,5 +877,6 @@ export function createQassaAtharPlugin(
   };
 }
 
+/** Plays only the list frozen into each runtime at launch. */
 export const QASSA_ATHAR_GAMEPLAY_PLUGIN: GameplayModePlugin =
-  createQassaAtharPlugin(QASSA_ATHAR_DATASET);
+  createQassaAtharPlugin();

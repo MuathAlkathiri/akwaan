@@ -95,6 +95,30 @@ export class ContentItemRepository {
     );
   }
 
+  /**
+   * Every ready item of one mechanic, oldest first, in one World or in all of
+   * them. For a mechanic whose whole catalog is one game list («خمّن المخفي»
+   * guesses from the whole World), never for an admin listing. Bounded by
+   * `limit` so a runaway catalog cannot stall a launch.
+   */
+  listReadyForChallengeType(query: {
+    challengeTypeId: string;
+    worldId?: string;
+    limit: number;
+  }): Promise<ContentItem[]> {
+    return this.model
+      .find({
+        ...(query.worldId
+          ? { worldId: new Types.ObjectId(query.worldId) }
+          : {}),
+        compatibleChallengeTypeIds: new Types.ObjectId(query.challengeTypeId),
+        status: ContentItemStatus.READY,
+      })
+      .sort({ _id: 1 })
+      .limit(query.limit)
+      .exec();
+  }
+
   countByScope(scopeId: string): Promise<number> {
     return this.model
       .countDocuments({ scopeId: new Types.ObjectId(scopeId) })

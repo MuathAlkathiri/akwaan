@@ -1941,4 +1941,64 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
       });
     });
   });
+
+  describe('خمّن المخفي animals (D-138)', () => {
+    const qassa = typeMap(
+      challengeType({
+        id: 'challenge-qassa',
+        slug: 'qassa-athar',
+        answerMode: ChallengeAnswerMode.MATCH,
+      }),
+    );
+    const animal = (mechanicPayload: unknown) =>
+      contentItem({
+        compatibleChallengeTypeIds: ['challenge-qassa'],
+        prompt: { ar: 'قط الرمال' },
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: ['قط الرمال'],
+        },
+        mechanicPayload,
+      } as Partial<ContentItemView>);
+    const values = {
+      class: 'mammal',
+      diet: 'carnivore',
+      habitat: 'desert',
+      weightKg: 2.5,
+      legs: 4,
+    };
+
+    it('accepts one value per column', () => {
+      expect(
+        codes({
+          item: animal({
+            variant: 'qassa-athar-animal',
+            animalId: 'sand-cat',
+            values,
+          }),
+          challengeTypes: qassa,
+        }),
+      ).not.toContain('QASSA_ATHAR_PAYLOAD_INVALID');
+    });
+
+    it('blocks an animal with a missing or unknown value', () => {
+      expect(
+        codes({
+          item: animal({
+            variant: 'qassa-athar-animal',
+            animalId: 'sand-cat',
+            values: { ...values, habitat: 'moon' },
+          }),
+          challengeTypes: qassa,
+        }),
+      ).toContain('QASSA_ATHAR_PAYLOAD_INVALID');
+      expect(
+        codes({ item: animal(undefined), challengeTypes: qassa }),
+      ).toContain('QASSA_ATHAR_PAYLOAD_INVALID');
+    });
+
+    it('says nothing about an item no خمّن المخفي challenge references', () => {
+      expect(codes()).not.toContain('QASSA_ATHAR_PAYLOAD_INVALID');
+    });
+  });
 });

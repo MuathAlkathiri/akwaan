@@ -1,3 +1,5 @@
+import { QassaAtharCatalogService } from './qassa-athar-catalog.service';
+import { QASSA_ATHAR_SLUG } from '../domain/world-content.constants';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
@@ -34,6 +36,7 @@ import {
   RyoTutorialScenarioInput,
   TutorialScenarioInput,
   tutorialKind,
+  TutorialScenarioContext,
   validateMechanicTutorialScenario,
 } from '../domain/mechanic-tutorial.policy';
 import { StoredTutorialScenario } from '../domain/world-content.types';
@@ -69,6 +72,7 @@ export class MechanicTutorialService {
     private readonly worlds: WorldRepository,
     private readonly configurations: WorldChallengeConfigurationRepository,
     private readonly scopedTutorials: ScopedMechanicTutorialRepository,
+    private readonly qassaAthar: QassaAtharCatalogService,
   ) {}
 
   /** Admin view: both documents, so an editor can see what hosts currently get. */
@@ -111,7 +115,11 @@ export class MechanicTutorialService {
    */
   async saveDraft(mechanicKey: string, input: TutorialScenarioInput) {
     const mechanic = await this.findMechanic(mechanicKey);
-    const issues = validateMechanicTutorialScenario(mechanic.slug, input);
+    const issues = validateMechanicTutorialScenario(
+      mechanic.slug,
+      input,
+      await this.scenarioContext(mechanic.slug),
+    );
     if (issues.length) {
       throw new WorldContentValidationError(
         issues,
@@ -119,7 +127,7 @@ export class MechanicTutorialService {
       );
     }
 
-    const draft = this.compose(input);
+    const draft = this.compose(input, await this.scenarioContext(mechanic.slug));
     mechanic.tutorial = {
       ...(mechanic.tutorial ?? { publishedRevision: 0 }),
       draft,
@@ -133,7 +141,12 @@ export class MechanicTutorialService {
   /** Dry-run: the same checks publish applies, without writing anything. */
   async validate(mechanicKey: string, input: TutorialScenarioInput) {
     const mechanic = await this.findMechanic(mechanicKey);
-    const issues = validateMechanicTutorialScenario(mechanic.slug, input);
+    const context = await this.scenarioContext(mechanic.slug);
+    const issues = validateMechanicTutorialScenario(
+      mechanic.slug,
+      input,
+      context,
+    );
     const overlaps = issues.length ? [] : await this.overlapsFor(input);
     return {
       valid: issues.length === 0 && overlaps.length === 0,
@@ -184,6 +197,7 @@ export class MechanicTutorialService {
                               : tutorialKind(input) === 'qassa-athar'
                                 ? deriveQassaAtharTutorial(
                                     input as QassaAtharTutorialScenarioInput,
+                                    context.qassaAtharDataset!,
                                   ).outcome
                                 : deriveTutorialOutcome(
                                     input as RyoTutorialScenarioInput,
@@ -209,7 +223,11 @@ export class MechanicTutorialService {
       );
     }
 
-    const issues = validateMechanicTutorialScenario(mechanic.slug, draft);
+    const issues = validateMechanicTutorialScenario(
+      mechanic.slug,
+      draft,
+      await this.scenarioContext(mechanic.slug),
+    );
     if (issues.length) {
       throw new WorldContentValidationError(
         issues,
@@ -235,7 +253,7 @@ export class MechanicTutorialService {
     // Recomposed rather than copied: the outcome is re-derived from the rule at
     // the moment of publishing, so a published revision can never carry a score
     // the current rules would not produce.
-    const published = this.compose(draft);
+    const published = this.compose(draft, await this.scenarioContext(mechanic.slug));
     const revision = (mechanic.tutorial?.publishedRevision ?? 0) + 1;
     mechanic.tutorial = {
       ...(mechanic.tutorial ?? {}),
@@ -306,7 +324,7 @@ export class MechanicTutorialService {
         'Scoped tutorial scenario invalid',
       );
     }
-    const draft = this.compose(input) as unknown as Record<string, unknown>;
+    const draft = this.compose(input, await this.scenarioContext(pair.mechanic.slug)) as unknown as Record<string, unknown>;
     const value =
       record ??
       (await this.scopedTutorials.create({
@@ -341,7 +359,7 @@ export class MechanicTutorialService {
       valid: issues.length === 0 && overlaps.length === 0,
       issues,
       competitiveOverlap: overlaps,
-      outcome: issues.length ? null : this.compose(input).outcome,
+      outcome: issues.length ? null : this.compose(input, await this.scenarioContext(pair.mechanic.slug)).outcome,
     };
   }
 
@@ -388,7 +406,7 @@ export class MechanicTutorialService {
         'Tutorial overlaps competitive content',
       );
     }
-    const published = this.compose(draft) as unknown as Record<string, unknown>;
+    const published = this.compose(draft, await this.scenarioContext(pair.mechanic.slug)) as unknown as Record<string, unknown>;
     const previous = record.published;
     const nextRevision = (record.publishedRevision ?? 0) + 1;
     if (previous && record.publishedRevision > 0) {
@@ -491,7 +509,11 @@ export class MechanicTutorialService {
     mechanicKey: string,
     input: TutorialScenarioInput,
   ) {
-    const issues = validateMechanicTutorialScenario(mechanic.slug, input);
+    const issues = validateMechanicTutorialScenario(
+      mechanic.slug,
+      input,
+      await this.scenarioContext(mechanic.slug),
+    );
     if (!isScopedTutorialMechanicKey(mechanicKey)) {
       issues.push({
         code: 'SCOPED_TUTORIAL_MECHANIC_UNSUPPORTED',
@@ -540,7 +562,21 @@ export class MechanicTutorialService {
     return { world, mechanic, configuration };
   }
 
-  private compose(input: TutorialScenarioInput): StoredTutorialScenario {
+  /**
+   * What a scenario is checked against. Only «خمّن المخفي» needs anything: its
+   * explainer names animals, and those are the published list (D-138).
+   */
+  private async scenarioContext(
+    mechanicSlug: string,
+  ): Promise<TutorialScenarioContext> {
+    if (mechanicSlug !== QASSA_ATHAR_SLUG) return {};
+    return { qassaAtharDataset: (await this.qassaAthar.load()).dataset };
+  }
+
+  private compose(
+    input: TutorialScenarioInput,
+    context: TutorialScenarioContext,
+  ): StoredTutorialScenario {
     if (tutorialKind(input) === 'qassa-athar') {
       const qassaAthar = input as QassaAtharTutorialScenarioInput;
       return {
@@ -555,7 +591,7 @@ export class MechanicTutorialService {
           ? { caption: qassaAthar.caption.trim() }
           : {}),
         // Derived from the live animal list, never accepted from the client.
-        ...deriveQassaAtharTutorial(qassaAthar),
+        ...deriveQassaAtharTutorial(qassaAthar, context.qassaAtharDataset!),
       };
     }
     if (tutorialKind(input) === 'ekshifni') {

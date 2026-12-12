@@ -42,10 +42,10 @@ import {
   computeQassaAtharFeedback,
   summarizeQassaAtharClues,
 } from '../../live-game-sessions/domain/qassa-athar-clues';
-import { QASSA_ATHAR_DATASET } from '../../live-game-sessions/domain/qassa-athar-dataset';
+import { QASSA_ATHAR_FIXTURE_DATASET as QASSA_ATHAR_DATASET } from '../../live-game-sessions/domain/qassa-athar.fixture';
 
 const qassaAtharScenario = (
-  animalIds: string[] = ['plains-zebra', 'jaguar', 'cheetah'],
+  animalIds: string[] = ['plains-zebra', 'tiger', 'cheetah'],
 ): QassaAtharTutorialScenarioInput => ({
   kind: 'qassa-athar',
   version: 1,
@@ -57,15 +57,17 @@ const qassaAtharScenario = (
 });
 
 const qassaAtharCodes = (input: QassaAtharTutorialScenarioInput) =>
-  validateQassaAtharTutorialScenario(input).map((issue) => issue.code);
+  validateQassaAtharTutorialScenario(input, QASSA_ATHAR_DATASET).map((issue) => issue.code);
 
 describe('qassa-athar tutorial contract', () => {
   it('validates a three-guess find and derives the table from the live list', () => {
     const input = qassaAtharScenario();
-    expect(validateQassaAtharTutorialScenario(input)).toEqual([]);
-    expect(validateMechanicTutorialScenario('qassa-athar', input)).toEqual([]);
+    expect(validateQassaAtharTutorialScenario(input, QASSA_ATHAR_DATASET)).toEqual([]);
+    expect(validateMechanicTutorialScenario('qassa-athar', input, {
+        qassaAtharDataset: QASSA_ATHAR_DATASET,
+      })).toEqual([]);
 
-    const derived = deriveQassaAtharTutorial(input);
+    const derived = deriveQassaAtharTutorial(input, QASSA_ATHAR_DATASET);
     expect(derived.hiddenAnimalNameAr).toBe('الفهد');
     expect(derived.columns).toEqual(
       QASSA_ATHAR_DATASET.columns.map(({ key, labelAr, kind }) => ({
@@ -124,19 +126,27 @@ describe('qassa-athar tutorial contract', () => {
   it('pays two for a find on the fifth guess', () => {
     const input = qassaAtharScenario([
       'plains-zebra',
-      'jaguar',
+      'tiger',
       'gray-wolf',
       'spotted-hyena',
       'cheetah',
     ]);
-    expect(validateQassaAtharTutorialScenario(input)).toEqual([]);
-    expect(deriveQassaAtharTutorial(input).outcome).toEqual({
+    expect(validateQassaAtharTutorialScenario(input, QASSA_ATHAR_DATASET)).toEqual([]);
+    expect(deriveQassaAtharTutorial(input, QASSA_ATHAR_DATASET).outcome).toEqual({
       winnerTeam: 'team-a',
       guessNumber: 5,
       points: 2,
       matchPointDelta: 2,
       reason: 'qassa-athar.found',
     });
+  });
+
+  it('refuses a scenario when the published list cannot be read', () => {
+    expect(
+      validateQassaAtharTutorialScenario(qassaAtharScenario(), undefined).map(
+        (issue) => issue.code,
+      ),
+    ).toEqual(['TUTORIAL_QASSA_ATHAR_LIST_UNAVAILABLE']);
   });
 
   it('refuses an unsupported version', () => {
@@ -156,7 +166,7 @@ describe('qassa-athar tutorial contract', () => {
   });
 
   it('needs three to eight guesses', () => {
-    expect(qassaAtharCodes(qassaAtharScenario(['jaguar', 'cheetah']))).toEqual([
+    expect(qassaAtharCodes(qassaAtharScenario(['tiger', 'cheetah']))).toEqual([
       'TUTORIAL_QASSA_ATHAR_GUESS_COUNT',
     ]);
     const nine = QASSA_ATHAR_DATASET.animals
@@ -188,7 +198,7 @@ describe('qassa-athar tutorial contract', () => {
       qassaAtharCodes(
         qassaAtharScenario([
           'plains-zebra',
-          'jaguar',
+          'tiger',
           'plains-zebra',
           'cheetah',
         ]),
@@ -199,12 +209,12 @@ describe('qassa-athar tutorial contract', () => {
   it('ends with the hidden animal found, and only then', () => {
     expect(
       qassaAtharCodes(
-        qassaAtharScenario(['plains-zebra', 'jaguar', 'gray-wolf']),
+        qassaAtharScenario(['plains-zebra', 'tiger', 'gray-wolf']),
       ),
     ).toEqual(['TUTORIAL_QASSA_ATHAR_LAST_GUESS_NOT_HIDDEN']);
     expect(
       qassaAtharCodes(
-        qassaAtharScenario(['plains-zebra', 'cheetah', 'jaguar', 'gray-wolf']),
+        qassaAtharScenario(['plains-zebra', 'cheetah', 'tiger', 'gray-wolf']),
       ),
     ).toEqual([
       'TUTORIAL_QASSA_ATHAR_LAST_GUESS_NOT_HIDDEN',
