@@ -22,7 +22,7 @@
 ## What the banks take
 
 - **wrong-role (20):** four agents, three of one role and one of another. Every role comes from this file.
-- **ability-owner (40):** 31 «<ability> لأي عميل؟» with four same-role agents, and 9 «أي قدرة مو حق <agent>؟» with the agent's three non-ultimate abilities plus one from a same-role agent.
+- **ability-owner (38):** 29 «<ability> لأي عميل؟» with four same-role agents, and 9 «أي قدرة مو حق <agent>؟» with the agent's three non-ultimate abilities plus one from a same-role agent.
 - **Left out:** ultimates (that is `recognize-sound`'s ground, D-133), passives, Tailwind and Updraft (everyone knows them), and names that give their agent away: Viper's Poison Cloud, Toxic Screen and Snake Bite, Sage's Healing Orb, and KAY/O's slash names (FRAG/ment, FLASH/drive, ZERO/point). No ability name contains an agent's name.
 
 Media: none. Both families are text.

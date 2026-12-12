@@ -1064,7 +1064,7 @@ describe('approved Video Games family catalogs', () => {
     expect(wrongRole.filter((e) => e.variant === 'odd-one-out')).toHaveLength(10);
 
     const abilityOwner = byKey.get('ability-owner')!.bank!;
-    expect(abilityOwner).toHaveLength(40);
+    expect(abilityOwner).toHaveLength(38);
     const askedAbilities = new Set<string>();
     for (const entry of abilityOwner) {
       if (entry.variant === 'ability-name') {

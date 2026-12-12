@@ -327,16 +327,16 @@
           "reasons": [
             "Iso يرمي جدار Contingency ويتدرّع بـDouble Tap، فيبان دور ثاني",
             "Neon ترمي جدارين Fast Lane يحجبون الرؤية مثل دخان الـController",
-            "Yoru ينتقل ويخدع بـFakeout، فيبان Initiator أو دور غريب"
+            "Yoru يخدع بـFakeout ويكشف، فيبان Initiator"
           ]
         },
         {
-          "key": "odd-one-out-viper-chamber-deadlock-veto",
+          "key": "odd-one-out-viper-killjoy-deadlock-veto",
           "variant": "odd-one-out",
-          "brief": "Viper Controller، وChamber، Deadlock وVeto Sentinels (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Viper Controller، وKilljoy، Deadlock وVeto Sentinels (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
             "Viper",
-            "Chamber",
+            "Killjoy",
             "Deadlock",
             "Veto"
           ],
@@ -347,8 +347,8 @@
               "quote": "ROLE Controller"
             },
             {
-              "source": "VALORANT official agent page: Chamber",
-              "url": "https://playvalorant.com/en-us/agents/chamber/",
+              "source": "VALORANT official agent page: Killjoy",
+              "url": "https://playvalorant.com/en-us/agents/killjoy/",
               "quote": "ROLE Sentinel"
             },
             {
@@ -365,31 +365,31 @@
           "prompt": "مين فيهم مو Sentinel؟",
           "options": [
             "Viper",
-            "Chamber",
+            "Killjoy",
             "Deadlock",
             "Veto"
           ],
           "reasons": [
-            "Chamber يشيل الأوبريتر وينتقل بـRendezvous، فيبان Duelist",
+            "Killjoy تقتل بـTurret وNanoswarm، فتبان هجومية",
             "Deadlock تسكّر الممر بـBarrier Mesh، والجدار يذكّر بأدوات الـController",
             "Veto يدمّر أدوات الخصم بـInterceptor، فيبان Initiator"
           ]
         },
         {
-          "key": "odd-one-out-phoenix-skye-breach-kay-o",
+          "key": "odd-one-out-cypher-skye-breach-kay-o",
           "variant": "odd-one-out",
-          "brief": "Phoenix Duelist، وSkye، Breach وKAY/O Initiators (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Cypher Sentinel، وSkye، Breach وKAY/O Initiators (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
-            "Phoenix",
+            "Cypher",
             "Skye",
             "Breach",
             "KAY/O"
           ],
           "readings": [
             {
-              "source": "VALORANT official agent page: Phoenix",
-              "url": "https://playvalorant.com/en-us/agents/phoenix/",
-              "quote": "ROLE Duelist"
+              "source": "VALORANT official agent page: Cypher",
+              "url": "https://playvalorant.com/en-us/agents/cypher/",
+              "quote": "ROLE Sentinel"
             },
             {
               "source": "VALORANT official agent page: Skye",
@@ -409,31 +409,31 @@
           ],
           "prompt": "مين فيهم مو Initiator؟",
           "options": [
-            "Phoenix",
+            "Cypher",
             "Skye",
             "Breach",
             "KAY/O"
           ],
           "reasons": [
-            "Skye تعالج زملاءها بـRegrowth، فيحسبونها Sentinel مثل Sage",
+            "Skye قدراتها مخلوقات وعلاج، شكلها ما يشبه بقية الـInitiators",
             "Breach يفتح الموقع بالهزات ويقتل بـAftershock، فيبان Duelist",
-            "KAY/O يعطّل قدرات الخصم، فيبان Sentinel"
+            "KAY/O يرمي FRAG/ment يقتل، فيبان Duelist"
           ]
         },
         {
-          "key": "odd-one-out-tejo-brimstone-harbor-miks",
+          "key": "odd-one-out-sova-brimstone-harbor-miks",
           "variant": "odd-one-out",
-          "brief": "Tejo Initiator، وBrimstone، Harbor وMiks Controllers (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Sova Initiator، وBrimstone، Harbor وMiks Controllers (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
-            "Tejo",
+            "Sova",
             "Brimstone",
             "Harbor",
             "Miks"
           ],
           "readings": [
             {
-              "source": "VALORANT official agent page: Tejo",
-              "url": "https://playvalorant.com/en-us/agents/tejo/",
+              "source": "VALORANT official agent page: Sova",
+              "url": "https://playvalorant.com/en-us/agents/sova/",
               "quote": "ROLE Initiator"
             },
             {
@@ -454,15 +454,15 @@
           ],
           "prompt": "مين فيهم مو Controller؟",
           "options": [
-            "Tejo",
+            "Sova",
             "Brimstone",
             "Harbor",
             "Miks"
           ],
           "reasons": [
-            "Brimstone يضرب من الخريطة ويرمي Stim Beacon، شكله دعم هجوم",
+            "Brimstone يضرب من الخريطة مثل Initiator",
             "Harbor يرمي جدران موية أكثر من دخان، فيبان دور ثاني",
-            "Miks يعالج زميله ويسرّعه بـHarmonize، فيبان دعم مو Controller"
+            "Miks يعالج بـM-pulse ويسرّع زميله بـHarmonize، فيبان دعم مو Controller"
           ]
         },
         {
@@ -552,18 +552,18 @@
           "reasons": [
             "Jett تلعب الأوبريتر مثل Chamber، فيحسبونها هي اللي من دور ثاني",
             "Reyna ترجع صحتها بـDevour، فتبان دور ثاني",
-            "Waylay من أحدث العملاء، وقليل يعرف دورها"
+            "Waylay تحط علامة Refract وترجع لها، فتبان تلعب دفاع"
           ]
         },
         {
-          "key": "odd-one-out-hush-fade-gekko-tejo",
+          "key": "odd-one-out-hush-fade-gekko-breach",
           "variant": "odd-one-out",
-          "brief": "Hush Duelist، وFade، Gekko وTejo Initiators (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Hush Duelist، وFade، Gekko وBreach Initiators (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
             "Hush",
             "Fade",
             "Gekko",
-            "Tejo"
+            "Breach"
           ],
           "readings": [
             {
@@ -582,8 +582,8 @@
               "quote": "ROLE Initiator"
             },
             {
-              "source": "VALORANT official agent page: Tejo",
-              "url": "https://playvalorant.com/en-us/agents/tejo/",
+              "source": "VALORANT official agent page: Breach",
+              "url": "https://playvalorant.com/en-us/agents/breach/",
               "quote": "ROLE Initiator"
             }
           ],
@@ -592,29 +592,29 @@
             "Hush",
             "Fade",
             "Gekko",
-            "Tejo"
+            "Breach"
           ],
           "reasons": [
-            "Fade تمسك الأعداء بـSeize وتطاردهم، شكلها صيّادة مو Initiator",
+            "Fade تمسك الأعداء بـSeize مثل GravNet حق Deadlock، فتبان Sentinel",
             "Gekko مخلوقاته تزرع السبايك وتفكّه، فيبان دور ثاني",
-            "Tejo يطلق صواريخ من خريطة تكتيكية مثل Brimstone، فيبان Controller"
+            "Breach يفلّش بـFlashpoint مثل Flashbulb حق Hush، فيبان Duelist"
           ]
         },
         {
-          "key": "odd-one-out-neon-astra-omen-viper",
+          "key": "odd-one-out-sage-astra-omen-brimstone",
           "variant": "odd-one-out",
-          "brief": "Neon Duelist، وAstra، Omen وViper Controllers (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Sage Sentinel، وAstra، Omen وBrimstone Controllers (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
-            "Neon",
+            "Sage",
             "Astra",
             "Omen",
-            "Viper"
+            "Brimstone"
           ],
           "readings": [
             {
-              "source": "VALORANT official agent page: Neon",
-              "url": "https://playvalorant.com/en-us/agents/neon/",
-              "quote": "ROLE Duelist"
+              "source": "VALORANT official agent page: Sage",
+              "url": "https://playvalorant.com/en-us/agents/sage/",
+              "quote": "ROLE Sentinel"
             },
             {
               "source": "VALORANT official agent page: Astra",
@@ -627,22 +627,22 @@
               "quote": "ROLE Controller"
             },
             {
-              "source": "VALORANT official agent page: Viper",
-              "url": "https://playvalorant.com/en-us/agents/viper/",
+              "source": "VALORANT official agent page: Brimstone",
+              "url": "https://playvalorant.com/en-us/agents/brimstone/",
               "quote": "ROLE Controller"
             }
           ],
           "prompt": "مين فيهم مو Controller؟",
           "options": [
-            "Neon",
+            "Sage",
             "Astra",
             "Omen",
-            "Viper"
+            "Brimstone"
           ],
           "reasons": [
             "Astra تشتغل من Astral Form على الخريطة كلها، فتبان غير",
             "Omen ينتقل بـShrouded Step ويهاجم، فيبان Duelist",
-            "Viper تنلعب كأنها Sentinel في الدفاع"
+            "Brimstone يرمي Stim Beacon يسرّع الفريق، فيبان دعم"
           ]
         },
         {
@@ -730,8 +730,8 @@
             "Brimstone"
           ],
           "reasons": [
-            "Clove تنلعب هجومية وتقوم من الموت، فيحسبونها Duelist",
-            "Miks يعالج زميله ويسرّعه، فيبان دعم",
+            "Clove تقوم من الموت بـNot Dead Yet، شي ما يسويه أي Controller ثاني",
+            "Miks يعالج بـM-pulse ويسرّع زميله بـHarmonize، فيبان دعم",
             "Brimstone يرمي Incendiary ويضرب Orbital Strike، شكله هجوم"
           ]
         },
@@ -776,19 +776,19 @@
           ],
           "reasons": [
             "KAY/O روبوت يعطّل القدرات، فيبان Sentinel",
-            "Fade تتبّع وتخوّف، والجدد ما يعرفون دورها",
+            "Fade تكشف وتراقب بـHaunt مثل كاميرا Cypher",
             "Skye تعالج، فيحسبونها Sentinel مثل Sage"
           ]
         },
         {
-          "key": "pick-the-role-clove-reyna-phoenix-yoru",
+          "key": "pick-the-role-clove-iso-waylay-hush",
           "variant": "pick-the-role",
-          "brief": "Clove Controller، وReyna، Phoenix وYoru Duelists (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Clove Controller، وIso، Waylay وHush Duelists (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
             "Clove",
-            "Reyna",
-            "Phoenix",
-            "Yoru"
+            "Iso",
+            "Waylay",
+            "Hush"
           ],
           "readings": [
             {
@@ -797,53 +797,53 @@
               "quote": "ROLE Controller"
             },
             {
-              "source": "VALORANT official agent page: Reyna",
-              "url": "https://playvalorant.com/en-us/agents/reyna/",
+              "source": "VALORANT official agent page: Iso",
+              "url": "https://playvalorant.com/en-us/agents/iso/",
               "quote": "ROLE Duelist"
             },
             {
-              "source": "VALORANT official agent page: Phoenix",
-              "url": "https://playvalorant.com/en-us/agents/phoenix/",
+              "source": "VALORANT official agent page: Waylay",
+              "url": "https://playvalorant.com/en-us/agents/waylay/",
               "quote": "ROLE Duelist"
             },
             {
-              "source": "VALORANT official agent page: Yoru",
-              "url": "https://playvalorant.com/en-us/agents/yoru/",
+              "source": "VALORANT official agent page: Hush",
+              "url": "https://playvalorant.com/en-us/agents/hush/",
               "quote": "ROLE Duelist"
             }
           ],
           "prompt": "مين فيهم Controller؟",
           "options": [
             "Clove",
-            "Reyna",
-            "Phoenix",
-            "Yoru"
+            "Iso",
+            "Waylay",
+            "Hush"
           ],
           "reasons": [
-            "Reyna تاخذ من القتلى بـDevour مثل Pick-Me-Up حق Clove",
-            "Phoenix يرجع للحياة بألتمته مثل ما Clove ترجع",
-            "Yoru يخدع ويختفي، فيبان دور غريب"
+            "Iso يرمي جدار Contingency يحجب الرؤية مثل الدخان",
+            "Waylay ترمي Saturate تعيق اللاعبين مثل أدوات الـController",
+            "Hush تسحب الأعداء بـDisplacement وتتحكم بالمكان"
           ]
         },
         {
-          "key": "pick-the-role-skye-sage-killjoy-cypher",
+          "key": "pick-the-role-fade-deadlock-killjoy-cypher",
           "variant": "pick-the-role",
-          "brief": "Skye Initiator، وSage، Killjoy وCypher Sentinels (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Fade Initiator، وDeadlock، Killjoy وCypher Sentinels (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
-            "Skye",
-            "Sage",
+            "Fade",
+            "Deadlock",
             "Killjoy",
             "Cypher"
           ],
           "readings": [
             {
-              "source": "VALORANT official agent page: Skye",
-              "url": "https://playvalorant.com/en-us/agents/skye/",
+              "source": "VALORANT official agent page: Fade",
+              "url": "https://playvalorant.com/en-us/agents/fade/",
               "quote": "ROLE Initiator"
             },
             {
-              "source": "VALORANT official agent page: Sage",
-              "url": "https://playvalorant.com/en-us/agents/sage/",
+              "source": "VALORANT official agent page: Deadlock",
+              "url": "https://playvalorant.com/en-us/agents/deadlock/",
               "quote": "ROLE Sentinel"
             },
             {
@@ -859,13 +859,13 @@
           ],
           "prompt": "مين فيهم Initiator؟",
           "options": [
-            "Skye",
-            "Sage",
+            "Fade",
+            "Deadlock",
             "Killjoy",
             "Cypher"
           ],
           "reasons": [
-            "Sage تعالج مثل Skye",
+            "Deadlock تكشف بالصوت بـSonic Sensor وتدوّخ، شغل Initiator",
             "أدوات Killjoy تكشف الأعداء مثل شغل الـInitiator",
             "Cypher يجمع معلومات بالكاميرا مثل الـInitiator"
           ]
@@ -916,29 +916,29 @@
           ]
         },
         {
-          "key": "pick-the-role-chamber-jett-neon-raze",
+          "key": "pick-the-role-vyse-iso-waylay-raze",
           "variant": "pick-the-role",
-          "brief": "Chamber Sentinel، وJett، Neon وRaze Duelists (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Vyse Sentinel، وIso، Waylay وRaze Duelists (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
-            "Chamber",
-            "Jett",
-            "Neon",
+            "Vyse",
+            "Iso",
+            "Waylay",
             "Raze"
           ],
           "readings": [
             {
-              "source": "VALORANT official agent page: Chamber",
-              "url": "https://playvalorant.com/en-us/agents/chamber/",
+              "source": "VALORANT official agent page: Vyse",
+              "url": "https://playvalorant.com/en-us/agents/vyse/",
               "quote": "ROLE Sentinel"
             },
             {
-              "source": "VALORANT official agent page: Jett",
-              "url": "https://playvalorant.com/en-us/agents/jett/",
+              "source": "VALORANT official agent page: Iso",
+              "url": "https://playvalorant.com/en-us/agents/iso/",
               "quote": "ROLE Duelist"
             },
             {
-              "source": "VALORANT official agent page: Neon",
-              "url": "https://playvalorant.com/en-us/agents/neon/",
+              "source": "VALORANT official agent page: Waylay",
+              "url": "https://playvalorant.com/en-us/agents/waylay/",
               "quote": "ROLE Duelist"
             },
             {
@@ -949,14 +949,14 @@
           ],
           "prompt": "مين فيهم Sentinel؟",
           "options": [
-            "Chamber",
-            "Jett",
-            "Neon",
+            "Vyse",
+            "Iso",
+            "Waylay",
             "Raze"
           ],
           "reasons": [
-            "Jett أشهر من يلعب الأوبريتر مع Chamber",
-            "Neon تسكّر الطريق بجدارين Fast Lane مثل أدوات الدفاع",
+            "Iso يتدرّع بـDouble Tap ويرمي جدار، شغل دفاعي",
+            "Waylay تحط علامة Refract وترجع لها، فتبان تحمي مكان",
             "Raze تحط Boom Bot يدوّر على الأعداء، يشبه أدوات الـSentinel"
           ]
         },
@@ -1141,13 +1141,13 @@
           ]
         },
         {
-          "key": "pick-the-role-miks-skye-sova-gekko",
+          "key": "pick-the-role-miks-fade-tejo-gekko",
           "variant": "pick-the-role",
-          "brief": "Miks Controller، وSkye، Sova وGekko Initiators (صفحات العملاء الرسمية، release-13.11)",
+          "brief": "Miks Controller، وFade، Tejo وGekko Initiators (صفحات العملاء الرسمية، release-13.11)",
           "subject": [
             "Miks",
-            "Skye",
-            "Sova",
+            "Fade",
+            "Tejo",
             "Gekko"
           ],
           "readings": [
@@ -1157,13 +1157,13 @@
               "quote": "ROLE Controller"
             },
             {
-              "source": "VALORANT official agent page: Skye",
-              "url": "https://playvalorant.com/en-us/agents/skye/",
+              "source": "VALORANT official agent page: Fade",
+              "url": "https://playvalorant.com/en-us/agents/fade/",
               "quote": "ROLE Initiator"
             },
             {
-              "source": "VALORANT official agent page: Sova",
-              "url": "https://playvalorant.com/en-us/agents/sova/",
+              "source": "VALORANT official agent page: Tejo",
+              "url": "https://playvalorant.com/en-us/agents/tejo/",
               "quote": "ROLE Initiator"
             },
             {
@@ -1175,13 +1175,13 @@
           "prompt": "مين فيهم Controller؟",
           "options": [
             "Miks",
-            "Skye",
-            "Sova",
+            "Fade",
+            "Tejo",
             "Gekko"
           ],
           "reasons": [
-            "Skye تعالج مثل ما Miks يعالج بـM-pulse",
-            "Sova يغطي الموقع من بعيد بالسهم والدرون",
+            "Fade تحط Seize على منطقة وتقفلها",
+            "Tejo يطلق صواريخ Guided Salvo من خريطة تكتيكية مثل الـController",
             "Gekko يرمي Mosh Pit ويقفل المكان، يشبه شغل الـController"
           ]
         }
@@ -1216,7 +1216,7 @@
       ],
       "status": "active",
       "evidenceType": "none",
-      "capacity": 40,
+      "capacity": 38,
       "bank": [
         {
           "key": "name-curveball",
@@ -1379,7 +1379,7 @@
           ],
           "reasons": [
             "Neon تنزلق بـHigh Gear، والاسم يوحي بحركة من تحت",
-            "Raze كل قدراتها متفجرات، والاسم يوحي بضربة",
+            "Raze ترمي Blast Pack تحت الخصم وتفجّره",
             "Waylay ترمي Saturate تبطّئ اللاعبين"
           ]
         },
@@ -1412,7 +1412,7 @@
           ],
           "reasons": [
             "Waylay ترجع لعلامتها بـRefract، انتقال مثل Gatecrash",
-            "Jett أشهر Duelist في الدخول على الموقع",
+            "Jett تندفع بـTailwind، انتقال سريع مثل Gatecrash",
             "Neon تقتحم بسرعة High Gear"
           ]
         },
@@ -1577,7 +1577,7 @@
           ],
           "reasons": [
             "Fade ترسل Prowler يطارد الأعداء",
-            "Skye ترسل مخلوقات (Trailblazer وGuiding Light)",
+            "Skye ترسل Trailblazer وGuiding Light، مخلوقات مثل Wingman",
             "Tejo يرسل Stealth Drone يكشف الأعداء"
           ]
         },
@@ -1742,7 +1742,7 @@
           ],
           "reasons": [
             "Sova يكشف الأعداء بـRecon Bolt",
-            "Skye تكشف الأعداء بـGuiding Light",
+            "Skye تعرف مين انعمى من Guiding Light، فتكشف مكانهم",
             "KAY/O قدراته تكشف اللي تصيبه"
           ]
         },
@@ -1809,7 +1809,7 @@
           "reasons": [
             "Miks يرمي M-pulse، نفس كلمة pulse",
             "Harbor يرمي Storm Surge تتفجّر على الأرض",
-            "Brimstone يرمي قدراته من بعيد"
+            "Brimstone يرمي Stim Beacon على الأرض يأثّر على اللي حوله"
           ]
         },
         {
@@ -1908,7 +1908,7 @@
           "reasons": [
             "Astra قدراتها فضاء وعواصف كونية",
             "Viper تضعف اللي يدخل دخانها",
-            "Miks من أحدث العملاء، وأسماء قدراته جديدة على الناس"
+            "Miks يرمي M-pulse ينفجر على الأرض ويدوّخ"
           ]
         },
         {
@@ -1978,39 +1978,6 @@
           ]
         },
         {
-          "key": "name-harmonize",
-          "variant": "ability-name",
-          "brief": "Harmonize قدرة Miks (Controller، الزر Q)، والخيارات كلها Controllers (release-13.11)",
-          "subject": [
-            "Miks",
-            "Harmonize"
-          ],
-          "readings": [
-            {
-              "source": "VALORANT official agent page: Miks",
-              "url": "https://playvalorant.com/en-us/agents/miks/",
-              "quote": "HARMONIZE: EQUIP Harmonize."
-            },
-            {
-              "source": "VALORANT game files (release-13.11, via valorant-api.com)",
-              "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
-              "quote": "Miks: \"displayName\": \"Harmonize\""
-            }
-          ],
-          "prompt": "Harmonize لأي عميل؟",
-          "options": [
-            "Miks",
-            "Brimstone",
-            "Clove",
-            "Astra"
-          ],
-          "reasons": [
-            "Brimstone يعطي الفريق Stim Beacon",
-            "Clove تاخذ haste بعد ما تاخذ من الأعداء",
-            "Astra تحط نجومها وتربطها ببعض"
-          ]
-        },
-        {
           "key": "name-trademark",
           "variant": "ability-name",
           "brief": "Trademark قدرة Chamber (Sentinel، الزر C)، والخيارات كلها Sentinels (release-13.11)",
@@ -2072,8 +2039,8 @@
           ],
           "reasons": [
             "Veto ينتقل لـCrosscut، نفس فكرة Rendezvous",
-            "Cypher يشوف من كاميرته من بعيد، فيبان قدرة مكان",
-            "Vyse تحط أدواتها وترجعها"
+            "Cypher يربط Trapwire بين جدارين، والاسم يوحي بمكان لقاء",
+            "Vyse تقدر ترجع Shear وتحطه بمكان ثاني"
           ]
         },
         {
@@ -2176,39 +2143,6 @@
           ]
         },
         {
-          "key": "name-chokehold",
-          "variant": "ability-name",
-          "brief": "Chokehold قدرة Veto (Sentinel، الزر Q)، والخيارات كلها Sentinels (release-13.11)",
-          "subject": [
-            "Veto",
-            "Chokehold"
-          ],
-          "readings": [
-            {
-              "source": "VALORANT official agent page: Veto",
-              "url": "https://playvalorant.com/en-us/agents/veto/",
-              "quote": "CHOKEHOLD: EQUIP a viscous fragment of your mutation."
-            },
-            {
-              "source": "VALORANT game files (release-13.11, via valorant-api.com)",
-              "url": "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
-              "quote": "Veto: \"displayName\": \"Chokehold\""
-            }
-          ],
-          "prompt": "Chokehold لأي عميل؟",
-          "options": [
-            "Veto",
-            "Deadlock",
-            "Vyse",
-            "Cypher"
-          ],
-          "reasons": [
-            "Deadlock تمسك الأعداء بـGravNet",
-            "Vyse تعلّق الأعداء وتبطّئهم بـRazorvine",
-            "Cypher يمسك الأعداء بـTrapwire"
-          ]
-        },
-        {
           "key": "name-crosscut",
           "variant": "ability-name",
           "brief": "Crosscut قدرة Veto (Sentinel، الزر C)، والخيارات كلها Sentinels (release-13.11)",
@@ -2280,7 +2214,7 @@
           ],
           "reasons": [
             "Pick-Me-Up يبان اسم قدرة Duelist",
-            "Meddle اسم غريب ما يعلق",
+            "Meddle تضعف اللاعبين مثل Seize حق Fade، فتبان مو حق Controller",
             "Ruse دخان مثل Dark Cover، فاللاعب ما يدري أي دخان لمين"
           ]
         },
@@ -2371,12 +2305,12 @@
           ]
         },
         {
-          "key": "odd-fade-wingman",
+          "key": "odd-fade-trailblazer",
           "variant": "odd-ability",
-          "brief": "قدرات Fade (Initiator) غير الألتمت: Prowler، Seize، Haunt؛ وWingman حق Gekko، Initiator مثله (release-13.11)",
+          "brief": "قدرات Fade (Initiator) غير الألتمت: Prowler، Seize، Haunt؛ وTrailblazer حق Skye، Initiator مثله (release-13.11)",
           "subject": [
             "Fade",
-            "Gekko"
+            "Skye"
           ],
           "readings": [
             {
@@ -2395,20 +2329,20 @@
               "quote": "HAUNT: Equip a nightmarish entity."
             },
             {
-              "source": "VALORANT official agent page: Gekko",
-              "url": "https://playvalorant.com/en-us/agents/gekko/",
-              "quote": "WINGMAN: EQUIP Wingman FIRE to send Wingman forward seeking enemies."
+              "source": "VALORANT official agent page: Skye",
+              "url": "https://playvalorant.com/en-us/agents/skye/",
+              "quote": "Trailblazer: EQUIP a Tasmanian tiger trinket."
             }
           ],
           "prompt": "أي قدرة مو حق Fade؟",
           "options": [
-            "Wingman",
+            "Trailblazer",
             "Prowler",
             "Seize",
             "Haunt"
           ],
           "reasons": [
-            "Prowler مخلوق يطارد مثل Wingman تمامًا",
+            "Prowler مخلوق يطارد مثل Trailblazer بالضبط",
             "Seize تمسك الأعداء، والناس تحسبها لـDeadlock",
             "Haunt تكشف الأعداء مثل Recon Bolt حق Sova"
           ]
@@ -2586,12 +2520,12 @@
           ]
         },
         {
-          "key": "odd-sova-stealth-drone",
+          "key": "odd-sova-haunt",
           "variant": "odd-ability",
-          "brief": "قدرات Sova (Initiator) غير الألتمت: Owl Drone، Shock Bolt، Recon Bolt؛ وStealth Drone حق Tejo، Initiator مثله (release-13.11)",
+          "brief": "قدرات Sova (Initiator) غير الألتمت: Owl Drone، Shock Bolt، Recon Bolt؛ وHaunt حق Fade، Initiator مثله (release-13.11)",
           "subject": [
             "Sova",
-            "Tejo"
+            "Fade"
           ],
           "readings": [
             {
@@ -2610,22 +2544,22 @@
               "quote": "RECON BOLT: EQUIP a bow with recon bolt."
             },
             {
-              "source": "VALORANT official agent page: Tejo",
-              "url": "https://playvalorant.com/en-us/agents/tejo/",
-              "quote": "Stealth Drone: EQUIP a stealth drone."
+              "source": "VALORANT official agent page: Fade",
+              "url": "https://playvalorant.com/en-us/agents/fade/",
+              "quote": "HAUNT: Equip a nightmarish entity."
             }
           ],
           "prompt": "أي قدرة مو حق Sova؟",
           "options": [
-            "Stealth Drone",
+            "Haunt",
             "Owl Drone",
             "Shock Bolt",
             "Recon Bolt"
           ],
           "reasons": [
-            "Owl Drone درون مثل Stealth Drone بالضبط",
+            "Owl Drone يطير ويعلّم الأعداء، شكله مثل Prowler حق Fade",
             "Shock Bolt يبان اسم قدرة Neon (كهرباء)",
-            "Recon Bolt أشهر قدراته، بس ينلخبط مع Haunt حق Fade"
+            "Recon Bolt يكشف الأعداء مثل Haunt"
           ]
         }
       ]
