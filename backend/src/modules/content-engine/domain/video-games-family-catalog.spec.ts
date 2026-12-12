@@ -13,11 +13,11 @@ const COUNTS: Record<string, number> = {
   valorant: 11,
   'call-of-duty': 9,
   minecraft: 14,
-  gta: 13,
+  gta: 14,
   overwatch: 11,
   fifa: 7,
-  'god-of-war': 9,
-  'resident-evil': 8,
+  'god-of-war': 10,
+  'resident-evil': 9,
 };
 const SHARED = [
   'place-and-map',
@@ -105,6 +105,10 @@ const PROPOSED_PAUSED = new Set([
   'valorant/ability-owner',
   'resident-evil/inventory-items',
   'resident-evil/where-it-happens',
+  // The owner's «أي جزء هذا؟», one pattern in four series Scopes.
+  'gta/which-entry',
+  'resident-evil/which-entry',
+  'god-of-war/which-entry',
 ]);
 
 /**
@@ -154,7 +158,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 94 scoped families', () => {
+  it('registers exactly the nine approved scopes and 97 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -270,7 +274,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(94);
+    expect(total).toBe(97);
     expect(sharedUses).toBe(28);
   });
 
@@ -928,6 +932,8 @@ describe('approved Video Games family catalogs', () => {
       ['resident-evil', 'read-your-opponent'],
       ['resident-evil', 'bomb'],
       ['god-of-war', 'marhala'],
+      ['gta', 'read-your-opponent'],
+      ['call-of-duty', 'read-your-opponent'],
     ]) {
       expect(() => draw(scope, mechanicKey)).toThrow();
     }
