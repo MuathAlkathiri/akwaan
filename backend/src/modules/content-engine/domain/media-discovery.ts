@@ -233,16 +233,41 @@ const SUBJECT_NOISE = new Set([
   'استاد',
 ]);
 
+/**
+ * One-character words that tell two subjects apart: a digit («قراند 3» is not
+ * «قراند 4») and a Roman numeral or sequel letter ("GTA V" is not "GTA", and
+ * "Grand Theft Auto V" is not "Grand Theft Auto IV"). Every other single
+ * character is still dropped — a stray letter, an Arabic «و» written apart.
+ */
+const DISTINGUISHING_CHARACTER = /^(?:\d|[ivx])$/;
+
+/** Arabic-Indic and Persian digits, read as the ASCII digits they are. */
+const asciiDigits = (text: string): string =>
+  text.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) =>
+    String((digit.charCodeAt(0) & 0xf) % 10),
+  );
+
 /** Comparable words of a name: no accents, no punctuation, no bracketed gloss. */
 export function subjectTokens(text: string): string[] {
-  return text
-    .replace(/\([^)]*\)/g, ' ')
-    .normalize('NFD')
-    .replace(/\p{M}+/gu, '')
-    .toLowerCase()
-    .replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1')
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((token) => token.length > 1 && !SUBJECT_NOISE.has(token));
+  return (
+    asciiDigits(text)
+      .replace(/\([^)]*\)/g, ' ')
+      .normalize('NFD')
+      .replace(/\p{M}+/gu, '')
+      .toLowerCase()
+      // "F.C." → "fc": dotted letters run together are one word.
+      .replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1')
+      // "J. Smith", "I. Rakitić": a lone letter with a full stop before
+      // another word is an initial, never a numeral, so it stays dropped
+      // even when the letter is i, v or x.
+      .replace(/\b[a-z]\.(?=\s*\p{L})/gu, ' ')
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(
+        (token) =>
+          (token.length > 1 || DISTINGUISHING_CHARACTER.test(token)) &&
+          !SUBJECT_NOISE.has(token),
+      )
+  );
 }
 
 /**

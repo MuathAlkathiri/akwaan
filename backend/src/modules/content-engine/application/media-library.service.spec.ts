@@ -5,7 +5,11 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { FACE_SUBJECTS } from '../domain/football/player-faces';
-import { MediaLibraryService, libraryKey } from './media-library.service';
+import {
+  MediaLibraryService,
+  libraryKey,
+  storedEntryKeys,
+} from './media-library.service';
 
 const actor = { id: 'admin-1', email: 'admin@example.test' } as never;
 const ASSET = {
@@ -92,6 +96,89 @@ describe('libraryKey', () => {
       libraryKey('Manchester United'),
     );
   });
+
+  /**
+   * 2026-12-13: «قراند 3» and «قراند 4» both keyed «قراند», and "GTA V" keyed
+   * "gta", so GTA IV and V were refused as duplicates of GTA III and a GTA IV
+   * question could have been handed GTA III's cover.
+   */
+  it.each([
+    ['قراند 3', 'قراند 4'],
+    ['GTA V', 'GTA'],
+    ['GTA V', 'GTA IV'],
+    ['Grand Theft Auto V', 'Grand Theft Auto IV'],
+    ['Grand Theft Auto V', 'Grand Theft Auto'],
+    ['Grand Theft Auto III', 'Grand Theft Auto IV'],
+    ['Final Fantasy X', 'Final Fantasy'],
+    ['FIFA 2', 'FIFA 3'],
+  ])('keeps %s and %s apart by their number', (a, b) => {
+    expect(libraryKey(a)).not.toBe(libraryKey(b));
+  });
+
+  it('reads Arabic-Indic digits as the digits they are', () => {
+    expect(libraryKey('قراند ٣')).toBe(libraryKey('قراند 3'));
+    expect(libraryKey('قراند ٣')).not.toBe(libraryKey('قراند ٤'));
+    expect(libraryKey('كأس العالم ٢٠٢٢')).toBe(libraryKey('كأس العالم 2022'));
+  });
+
+  it('still ignores a person’s initial', () => {
+    expect(libraryKey('J. Smith')).toBe(libraryKey('Smith'));
+    // An initial that happens to be a numeral letter is still an initial.
+    expect(libraryKey('I. Rakitić')).toBe(libraryKey('Rakitic'));
+    expect(libraryKey('V. van Dijk')).toBe(libraryKey('van Dijk'));
+    expect(libraryKey('Leicester City F.C.')).toBe(
+      libraryKey('Leicester City'),
+    );
+  });
+});
+
+describe('storedEntryKeys', () => {
+  it('recomputes a named row from every name it answers to', () => {
+    expect(
+      storedEntryKeys({
+        kind: 'work-or-scene',
+        name: 'Grand Theft Auto IV',
+        nameAr: 'قراند ٤',
+        aliases: ['GTA IV', 'GTA 4'],
+      }).sort(),
+    ).toEqual(
+      [
+        libraryKey('Grand Theft Auto IV'),
+        libraryKey('قراند 4'),
+        libraryKey('GTA IV'),
+        libraryKey('GTA 4'),
+      ].sort(),
+    );
+  });
+
+  it('recomputes a tagged car photo from its tag, and leaves an untagged one on its name', () => {
+    const vehicle = {
+      tagStatus: 'tagged',
+      identityKey: 'bmw|3 series|e30',
+      make: 'BMW',
+      model: '3 Series',
+      generation: 'E30',
+    };
+    expect(
+      storedEntryKeys({
+        kind: 'vehicle-photo',
+        name: 'vehicle-photo:x',
+        vehicle,
+      }),
+    ).toEqual([
+      'bmw|3 series|e30',
+      libraryKey('BMW 3 Series'),
+      libraryKey('BMW 3 Series E30'),
+    ]);
+    expect(libraryKey('BMW 3 Series')).toBe('3 bmw series');
+    expect(
+      storedEntryKeys({
+        kind: 'vehicle-photo',
+        name: 'vehicle-photo:y',
+        vehicle: { ...vehicle, tagStatus: 'rejected' },
+      }),
+    ).toEqual(['vehicle-photo:y']);
+  });
 });
 
 describe('asking the archive for a player', () => {
@@ -176,6 +263,53 @@ describe('MediaLibraryService', () => {
     ).rejects.toBeInstanceOf(ConflictException);
     // Nothing was stored for an upload that was going to be refused.
     expect(ingestion.ingestBytes).not.toHaveBeenCalled();
+  });
+
+  it('stores GTA IV beside GTA III: a sequel is not a duplicate', async () => {
+    const gta3 = {
+      _id: 'gta3',
+      name: 'Grand Theft Auto III',
+      kind: 'work-or-scene',
+      keys: storedEntryKeys({
+        kind: 'work-or-scene',
+        name: 'Grand Theft Auto III',
+        nameAr: 'قراند 3',
+        aliases: ['GTA III'],
+      }),
+    };
+    const { service, entries } = build();
+    // The database's own `keys: { $in }` overlap, against the one stored row.
+    entries.findOne.mockImplementation(((query: {
+      kind: string;
+      keys: { $in: string[] };
+    }) =>
+      chain(
+        query.kind === gta3.kind &&
+          query.keys.$in.some((key) => gta3.keys.includes(key))
+          ? gta3
+          : null,
+      )) as never);
+
+    await expect(
+      service.add(
+        {
+          name: 'Grand Theft Auto IV',
+          nameAr: 'قراند ٤',
+          aliases: 'GTA IV',
+          kind: 'work-or-scene',
+        },
+        file,
+        actor,
+      ),
+    ).resolves.toMatchObject({ name: 'Grand Theft Auto IV' });
+    // The same game under another spelling is still refused.
+    await expect(
+      service.add(
+        { name: 'GTA III', nameAr: 'قراند ٣', kind: 'work-or-scene' },
+        file,
+        actor,
+      ),
+    ).rejects.toBeInstanceOf(ConflictException);
   });
 
   it.each([
