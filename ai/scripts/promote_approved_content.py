@@ -309,6 +309,21 @@ MILESTONES: dict[str, Milestone] = {
         external_source=True,
         per_scope_items=36,
     ),
+    # عالم الحيوانات — «خمّن المخفي» (D-138, owner 2026-12-12). The 52 animals of
+    # the four live Scopes that the game played from a list in code until the
+    # animals became content. The pack is generated from that retired list
+    # (ai/workbench/scripts/qassa_athar_legacy_pack.py) and supplied with
+    # --source-file. jungle and venomous have no Scope yet, so their 25 wait.
+    "qassa-athar-legacy-v4": Milestone(
+        key="qassa-athar-legacy-v4",
+        label="Animals خمّن المخفي: the 52 animals of the retired in-code list",
+        scope_slugs=("wild", "marine", "birds", "desert"),
+        source_prefix="qassa-athar-legacy-v4",
+        expected_by_mechanic={"qassa-athar": 52},
+        expected_items=52,
+        world_slug="animals",
+        external_source=True,
+    ),
 }
 
 
@@ -861,6 +876,45 @@ def closest_slider(question: dict, milestone_key: str, qid: str) -> dict:
     return slider
 
 
+QASSA_ATHAR_COLUMNS = ("class", "diet", "habitat", "weightKg", "legs")
+QASSA_ATHAR_NUMERIC = ("weightKg", "legs")
+
+
+def qassa_athar_payload(question: dict, milestone_key: str, qid: str) -> dict:
+    """One «خمّن المخفي» animal, projected to the runtime contract (D-138).
+
+    Fails closed on shape: the variant, a lowercase id, and exactly one value
+    per column — a number for weight and legs, text for the rest. Whether a
+    value is in its closed list is the backend policy's to say; it refuses the
+    item at `ready` and this run stops on that refusal.
+    """
+    raw = question.get("mechanicPayload") or {}
+
+    def refuse(detail: str) -> None:
+        raise PromotionError(f"{milestone_key}: {qid} cannot be promoted as خمّن المخفي — {detail}.")
+
+    if raw.get("variant") != "qassa-athar-animal":
+        refuse("mechanicPayload.variant must be 'qassa-athar-animal'")
+    animal_id = raw.get("animalId")
+    if not isinstance(animal_id, str) or not animal_id or animal_id != animal_id.lower() or " " in animal_id:
+        refuse("mechanicPayload.animalId must be a lowercase id")
+    values = raw.get("values") or {}
+    if sorted(values) != sorted(QASSA_ATHAR_COLUMNS):
+        refuse(f"values must be exactly {list(QASSA_ATHAR_COLUMNS)}")
+    for key in QASSA_ATHAR_COLUMNS:
+        value = values[key]
+        if key in QASSA_ATHAR_NUMERIC:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+                refuse(f"{key} must be a number, zero or more")
+        elif not isinstance(value, str) or not value.strip():
+            refuse(f"{key} must be one value")
+    payload = {"variant": "qassa-athar-animal", "animalId": animal_id,
+               "values": {key: values[key] for key in QASSA_ATHAR_COLUMNS}}
+    if isinstance(raw.get("sources"), dict):
+        payload["sources"] = raw["sources"]
+    return payload
+
+
 LAQATHA_VALUES = (5, 4, 3, 2, 1)
 
 
@@ -1166,6 +1220,8 @@ def build_manifest_from_file(
             mechanic_payload = {"closestSlider": closest_slider(question, milestone.key, qid)}
         elif mechanic == "laqatha":
             mechanic_payload = laqatha_payload(question, milestone.key, qid)
+        elif mechanic == "qassa-athar":
+            mechanic_payload = qassa_athar_payload(question, milestone.key, qid)
 
         # Media: read from the source when present and non-trivial. A `type: "none"`
         # entry means the item is text-only, which is valid for multimodal Bomb.

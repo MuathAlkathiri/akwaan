@@ -231,10 +231,15 @@ class TestAllowlistExcludesMarhala(unittest.TestCase):
         movies_scopes = {"superheroes", "fantasy", "disney-pixar", "movies-mix"}
         self.assertEqual(set(promoter.MILESTONES["movies-world-2026-12-11"].scope_slugs),
                          movies_scopes)
+        # عالم الحيوانات (D-138): the four live Scopes, only through the one
+        # خمّن المخفي milestone that moves the retired in-code animal list.
+        animals_scopes = {"wild", "marine", "birds", "desert"}
+        self.assertEqual(set(promoter.MILESTONES["qassa-athar-legacy-v4"].scope_slugs),
+                         animals_scopes)
         self.assertEqual(allowed, {"dragon-ball", "demon-slayer", "jujutsu-kaisen",
                                    "la-liga", "serie-a", "football-legends"}
                          | vg_scopes | fb_r1_scopes | spl_r1_scopes | music_scopes
-                         | celebrities_scopes | movies_scopes)
+                         | celebrities_scopes | movies_scopes | animals_scopes)
 
 
 
@@ -1109,6 +1114,7 @@ class TestGeneratedPackMilestones(unittest.TestCase):
                 "celebrities-closest-batch-01",
                 "celebrities-bomb-batch-01",
                 "movies-world-2026-12-11",
+                "qassa-athar-legacy-v4",
             },
         )
 
@@ -1757,3 +1763,63 @@ class TestMoviesWorldMilestone(unittest.TestCase):
     def test_voice_mimic_without_a_clip_kind_is_refused(self):
         with self.assertRaises(promoter.PromotionError):
             self.manifest(self.closest({"mode": "voice-mimic", "min": 0, "max": 100, "step": 1}, value=100))
+
+
+def qassa_athar_question(qid: str = "lion", **over) -> dict:
+    question = {
+        "id": qid,
+        "status": "ready",
+        "mechanicSlug": "qassa-athar",
+        "scopeSlug": "wild",
+        "prompt": {"ar": "الأسد"},
+        "answerPayload": {"mode": "match", "acceptedAnswers": ["الأسد"]},
+        "mechanicPayload": {
+            "variant": "qassa-athar-animal",
+            "animalId": "lion",
+            "values": {"class": "mammal", "diet": "carnivore", "habitat": "savanna",
+                       "weightKg": 199, "legs": 4},
+        },
+        "metadata": {"notes": "legacy list"},
+    }
+    question.update(over)
+    return question
+
+
+class TestQassaAtharLegacyMilestone(unittest.TestCase):
+    KEY = "qassa-athar-legacy-v4"
+
+    def manifest(self, *items: dict):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "qassa.source.json"
+            path.write_text(json.dumps({"items": list(items)}, ensure_ascii=False), encoding="utf-8")
+            return promoter.build_manifest_from_file(promoter.MILESTONES[self.KEY], str(path))
+
+    def test_declares_the_four_live_scopes_and_52_animals(self):
+        milestone = promoter.MILESTONES[self.KEY]
+        self.assertEqual(milestone.scope_slugs, ("wild", "marine", "birds", "desert"))
+        self.assertEqual(milestone.expected_by_mechanic, {"qassa-athar": 52})
+        self.assertEqual(milestone.world_slug, "animals")
+        self.assertTrue(milestone.external_source)
+
+    def test_the_animal_travels_whole(self):
+        item = self.manifest(qassa_athar_question()).items[0]
+        self.assertEqual(item.source_marker, "qassa-athar-legacy-v4:lion")
+        self.assertEqual(item.scope_slug, "wild")
+        self.assertEqual(item.payload["mechanicPayload"], qassa_athar_question()["mechanicPayload"])
+        self.assertEqual(item.payload["answerPayload"], {"mode": "match", "acceptedAnswers": ["الأسد"]})
+        self.assertEqual(item.payload["status"], "ready")
+
+    def test_a_broken_animal_fails_closed(self):
+        good = qassa_athar_question()["mechanicPayload"]
+        broken = [
+            {**good, "variant": "laqatha"},
+            {**good, "animalId": "Lion King"},
+            {**good, "values": {**good["values"], "continent": "africa"}},
+            {**good, "values": {k: v for k, v in good["values"].items() if k != "legs"}},
+            {**good, "values": {**good["values"], "weightKg": "199"}},
+            {**good, "values": {**good["values"], "diet": ""}},
+        ]
+        for payload in broken:
+            with self.subTest(payload=payload):
+                with self.assertRaises(promoter.PromotionError):
+                    self.manifest(qassa_athar_question(mechanicPayload=payload))
