@@ -253,6 +253,17 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها",
           "status": "paused",
           "pausedReason": "صفر صور في دفعة staging 6b12f9e8: ساحات القتال الخالية لا تُوجد عبر Brave. تعود مع صور مرفوعة."
+        },
+        {
+          "key": "which-game",
+          "name": "في أي جزء؟",
+          "brief": "اسم زعيم مكتوب بلا صورة؛ السؤال «قتال <الزعيم> في أي جزء؟» والخيارات أربعة أجزاء. الحقبة اليونانية فقط (God of War إلى Ascension، سبعة أجزاء): الزعماء الإسكندنافيين ما يعطون إلا خيارين قريبين (2018 وRagnarök). زعيم انقاتل في أكثر من جزء (Zeus في II وIII) مستبعد. الزعماء من قائمة الزعماء لكل جزء في ويكي السلسلة، لا من الذاكرة (D-006).",
+          "evidenceType": "none",
+          "pausedFor": [
+            "bomb"
+          ],
+          "status": "paused",
+          "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. بيت ثاني لهذي العائلة في المرحلة (D-114)، وتحتاج قائمة زعماء موثّقة لكل جزء."
         }
       ],
       "status": "active",

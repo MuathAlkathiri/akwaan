@@ -287,6 +287,88 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       ],
       "capacity": 30,
       "imageAcquisition": "retrieve"
+    },
+    {
+      "familyKey": "inventory-items",
+      "name": "من شنطة النجاة",
+      "description": "أغراض الشنطة وأسلحتها في ريزدنت إيفل من القائمة الموثّقة لكل جزء (Evil Resource، نفس مصدر الوصفات D-137). في القنبلة: صورة الغرض أو السلاح كما في شاشة الشنطة، والجواب اسمه بنظرة. في اقرأ خصمك: اسم الغرض مكتوب، والسؤال وش يسوي في جزء محدد.",
+      "playerSolve": "القنبلة: أيقونة الغرض أو render السلاح على خلفية نظيفة بلا اسم، والجواب اسمه بالإنجليزي كما تكتبه اللعبة (D-124). اقرأ خصمك: الغرض مكتوب باسمه والجزء مذكور، والخيارات الأربعة تأثيرات حقيقية لأغراض ثانية من نفس السلسلة (Blue Herb يعالج السم، First Aid Spray يرجّع الصحة كاملة). ممنوع خلطات الأعشاب في القنبلة لأن صورتها تكشف مكوّناتها (D-137)، وممنوع غرض يختلف تأثيره بين الأصل والريميك إلا إذا الجزء مكتوب. الأغراض والتأثيرات من صفحات Evil Resource لكل جزء، لا من الذاكرة (D-006).",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match",
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "item-icon",
+          "name": "وش هذا الغرض؟",
+          "brief": "أيقونة غرض من شاشة الشنطة (عشبة، مفتاح، شريط حبر، صندوق ذخيرة) بلا اسم؛ الجواب اسمه.",
+          "prompt": "وش اسم هذا الغرض؟",
+          "pausedFor": [
+            "read-your-opponent"
+          ]
+        },
+        {
+          "key": "weapon-render",
+          "name": "وش هذا السلاح؟",
+          "brief": "render سلاح بشكله الافتراضي بلا اسم (Red9، Matilda، W-870، Lightning Hawk)؛ الجواب اسمه كما في اللعبة.",
+          "prompt": "وش اسم هذا السلاح؟",
+          "pausedFor": [
+            "read-your-opponent"
+          ]
+        },
+        {
+          "key": "item-effect",
+          "name": "وش يسوي؟",
+          "brief": "اسم غرض مكتوب والجزء مذكور؛ السؤال «وش يسوي الـ<الغرض> في <الجزء>؟» والخيارات الأربعة تأثيرات حقيقية لأغراض ثانية من نفس الجزء، ما يُخترع تأثير. سؤال عشبة واحد بالكثير في الدفعة.",
+          "evidenceType": "none",
+          "pausedFor": [
+            "bomb"
+          ]
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج قائمة أغراض وأسلحة موثّقة لكل جزء من Evil Resource (الاسم، الأيقونة، التأثير).",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "mechanicAngles": {
+        "bomb": "تعرّف بنظرة: صورة الغرض أو السلاح، والجواب اسمه",
+        "read-your-opponent": "معرفة الاستعمال: الغرض مكتوب باسمه، والسؤال وش يسوي، والخيارات تأثيرات أغراض ثانية"
+      },
+      "capacity": 80
+    },
+    {
+      "familyKey": "where-it-happens",
+      "name": "وين صارت؟",
+      "description": "مكان من ريزدنت إيفل مكتوب باسمه (جزيرة، مدينة، قرية، منشأة)؛ تحديد الجزء اللي تدور أحداثه فيه.",
+      "playerSolve": "اسم المكان بالإنجليزي كما في اللعبة (D-124)، والسؤال «<المكان> في أي جزء؟». الخيارات أربعة أجزاء أساسية بأسمائها الإنجليزية الرسمية، وكلها من نفس الحقبة أو قريبة منها. ممنوع الأماكن اللي يعرفها كل أحد (Raccoon City، Spencer Mansion)، وممنوع مكان يتكرر في أكثر من جزء (RPD في 2 و3) إلا إذا السؤال يقول «أول ظهور». الأماكن من صفحات الأماكن في ويكي السلسلة لكل جزء، لا من الذاكرة (D-006).",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "setting",
+          "name": "المكان والجزء",
+          "brief": "اسم مكان؛ السؤال «<المكان> في أي جزء؟» والإجابة الجزء."
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج قائمة أماكن موثّقة لكل جزء من ويكي السلسلة.",
+      "evidenceType": "none",
+      "capacity": 40
     }
   ]
 }
