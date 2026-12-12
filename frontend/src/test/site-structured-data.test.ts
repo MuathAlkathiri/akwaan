@@ -4,7 +4,9 @@ import {
   SITE_NAME,
   SITE_URL,
   siteStructuredData,
+  websiteStructuredData,
 } from "@/lib/site";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 describe("the site's structured data", () => {
   it("declares a game, not a company", () => {
@@ -36,5 +38,28 @@ describe("the site's structured data", () => {
     const data = siteStructuredData();
     expect(data.url).toBe(SITE_URL);
     expect(String(data.image)).toMatch(/^https:\/\//);
+  });
+
+  it("links the official channels from the one list that holds them", () => {
+    // sameAs ties the TikTok account and the site into one entity. Read from
+    // social.ts, so a channel added there cannot be missing here.
+    const hrefs = SOCIAL_LINKS.map((link) => link.href);
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(siteStructuredData().sameAs).toEqual(hrefs);
+  });
+
+  it("names أكوان as publisher, with a logo Google will accept", () => {
+    for (const data of [siteStructuredData(), websiteStructuredData()]) {
+      const publisher = data.publisher as Record<string, unknown>;
+      expect(publisher["@type"]).toBe("Organization");
+      expect(publisher.name).toBe(SITE_NAME);
+      const logo = publisher.logo as Record<string, unknown>;
+      expect(String(logo.url)).toMatch(new RegExp(`^${SITE_URL}/`));
+      // Google's minimum for a logo is 112px.
+      expect(Number(logo.width)).toBeGreaterThanOrEqual(112);
+    }
+    // The game keeps its own type; the publisher is beside it, not instead.
+    expect(siteStructuredData()["@type"]).toBe("VideoGame");
+    expect(websiteStructuredData()["@type"]).toBe("WebSite");
   });
 });

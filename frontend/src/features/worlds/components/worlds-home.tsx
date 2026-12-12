@@ -484,8 +484,13 @@ function AkwaanHero() {
           </span>
         </h1>
 
+        {/* The name opens the lead on purpose. Before this it appeared in the
+            server-rendered page only once, in the footer's ©, so Google had
+            nothing on the home page to tie «أكوان» to playakwaan.com and showed
+            the bare domain in results instead of the name. */}
         <p className="mt-5 max-w-[35rem] text-lead text-brand-slate">
-          مو مجرد أسئلة، كل عالم له تحديه الخاص.{" "}
+          <b className="font-bold text-[hsl(var(--brand-navy))]">أكوان</b> لعبة
+          تحديات جماعية للمّة، مو مجرد أسئلة: كل عالم له تحديه الخاص.{" "}
           <b className="font-bold text-[hsl(var(--brand-navy))]">
             شاشة وحدة للكل
           </b>
