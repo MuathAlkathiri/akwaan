@@ -65,6 +65,7 @@ publisher material, supported by reliable gameplay evidence when needed.
 {
   "version": 1,
   "scope": "video-games.call-of-duty",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-game",
     "title": "Call of Duty",
@@ -121,13 +122,12 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "فحص ويكي كول أوف ديوتي (2026-12-06، وأُعيد 2026-12-12 بتصنيفات ملفات الصوت): مقاطع الـMultiplayer الصوتية لثلاثة أجزاء بس: MW2 (19، منها 6 نفس جملة «Enemy AC-130 above» بأصوات الفصائل)، MW3 (25، منها 10 جمل Littlebird)، BO2 (12، كلها صوت FBI واحد). CoD4 فيه 3، وAW ما فيه إلا موسيقى الفصائل (تصحيح لفحص 2026-12-06). الإجابات تدور على ثلاثة أجزاء فتنحفظ بسرعة. تنتظر مصدر صوت أوسع. القنبلة تمنع الصوت؛ زوايا الصوت للمرحلة فقط (D-122).",
+      "status": "active",
       "variants": [
         {
           "key": "announcer",
           "name": "صوت المعلق",
-          "brief": "مقطع قصير من معلق الـMultiplayer (بداية مباراة أو إعلان Killstreak) من ملف الويكي؛ السؤال «من أي جزء؟» والجواب اسم الجزء لا اسم الـKillstreak (D-122). جملة تسمّي Killstreak خاص بجزء واحد (مثل Pave Low) تُعدّ سهلة."
+          "brief": "مقطع قصير من معلق الـMultiplayer (بداية مباراة أو إعلان Killstreak) من يوتيوب (audioCue مثل \"Pave Low inbound announcer Modern Warfare 2\")؛ السؤال «من أي جزء؟» والجواب اسم الجزء لا اسم الـKillstreak (D-122). جملة تسمّي Killstreak خاص بجزء واحد (مثل Pave Low) تُعدّ سهلة."
         }
       ],
       "pausedFor": [
