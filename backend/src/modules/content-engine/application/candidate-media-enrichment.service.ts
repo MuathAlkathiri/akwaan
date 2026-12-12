@@ -507,8 +507,18 @@ export class CandidateMediaEnrichmentService {
 
       // The Admin's own picture for this subject, if they have uploaded one:
       // already chosen, already stored, so nothing is searched for or fetched.
+      // A bank entry's own names are asked first, in this order, and the
+      // first that names a row of this kind wins: the entry's subject and
+      // answer, then the model's subject, then the entry's other accepted
+      // spellings (GTA prod 2026-12-13: «Ganton locator map GTA San Andreas»
+      // missed the Admin's «Ganton» map).
       const owned = await this.library?.find(
-        [intent.subject, intent.subjectAr],
+        [
+          ...(intent.libraryNames ?? []),
+          intent.subject,
+          intent.subjectAr,
+          ...(intent.libraryAliases ?? []),
+        ],
         intent.kind,
       );
       if (owned) {
