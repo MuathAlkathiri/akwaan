@@ -1,0 +1,773 @@
+{
+  "dataset": "quotes",
+  "scope": "video-games/gta",
+  "generated": "2026-12-12",
+  "note": "Quote-who-said (اقتباس مكتوب ← مين قاله), challenge المرحلة: shows a famous English line, options are four characters from characters.json of the SAME entry (speaker first, three wrong options after). 24 rows verified. Every row has two sources read through the MediaWiki API on 2026-12-12: GTA Fandom (mission transcript, mission page or character-page quote) and Grand Theft Wiki (mission script or mission page); speaker agrees in both. `quote` is the in-game wording; where a source word it slightly differently (punctuation, a stage direction such as '(shoots Claude)' or '(coughs)', a leading sentence) the source's own text is in sources[].quote. Known wording variants: Ken Rosenberg row (Fandom transcript says 'could intimidate', Fandom page and GTW say 'can'); Dimitri row (Fandom transcript 'there's one thing I've learned', page quote and GTW 'there is one thing I have learned'); Lester row (Fandom transcript \"it's gonna be\", page quote and GTW 'it is gonna be'); Tenpenny 'we own you' row (Fandom page quote has a comma after 'height'). `difficulty` is the Data role's fame judgement, not a sourced fact. Two rows name a character who is NOT among the options, on purpose: Vlad row names Roman, Dimitri row names Niko Bellic. The Yusuf row has all four TBoGT characters as options (the entry has only four). Phil Cassidy is filed under Vice City Stories in characters.json but the line is from GTA III (Arms Shortage). Michael's Prologue line is credited to 'Michael Townley' in GTW (his alias in the prologue). Several lines contain strong profanity: the editor should decide whether to show them verbatim. `reasons` are generic Arabic lines (not the speaker, who said it, in which mission); the editor may want to write sharper ones.",
+  "rows": [
+    {
+      "key": "sa-cj-here-we-go-again",
+      "quote": "Ah shit, here we go again.",
+      "speaker": "CJ",
+      "entry": "GTA San Andreas",
+      "mission": "In the Beginning",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/In_the_Beginning/Transcript",
+          "quote": "Ah shit, here we go again. Worst place in the world."
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/First_Mission_(GTA_SA)/Script",
+          "quote": "CJ (to himself): Ah shit, here we go again. Worst place in the world."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "CJ",
+        "Sweet",
+        "Big Smoke",
+        "Ryder"
+      ],
+      "reasons": [
+        "أخو سي جي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "صديق سي جي من غروف ستريت: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "من رفقاء سي جي في غروف ستريت: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "sa-smoke-order",
+      "quote": "I'll have two number 9s, a number 9 large, a number 6 with extra dip, a number 7, two number 45s, one with cheese, and a large soda.",
+      "speaker": "Big Smoke",
+      "entry": "GTA San Andreas",
+      "mission": "Drive-Thru",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Drive-Thru/Transcript",
+          "quote": "I'll have two number 9s, a number 9 large, a number 6 with extra dip, a number 7, two number 45s, one with cheese and a large soda."
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Drive-Thru/Script",
+          "quote": "Big Smoke: I'll have two number 9s, a number 9 large, a number 6 with extra dip, a number 7, two number 45s, (Carl and Ryder turn to him, astounded) one with cheese, and a large soda."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Big Smoke",
+        "CJ",
+        "Ryder",
+        "Sweet"
+      ],
+      "reasons": [
+        "بطل الجزء وأكثر من يتكلم فيه: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "من رفقاء سي جي في غروف ستريت: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "أخو سي جي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "sa-smoke-wrong-house",
+      "quote": "You picked the wrong house, fool!",
+      "speaker": "Big Smoke",
+      "entry": "GTA San Andreas",
+      "mission": "Big Smoke",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Big_Smoke_(mission)/Transcript",
+          "quote": "You picked the wrong house, fool!"
+        },
+        {
+          "source": "Grand Theft Wiki, mission page",
+          "url": "https://www.grandtheftwiki.com/Big_Smoke_(mission)",
+          "quote": "Big Smoke: You picked the wrong house, fool!"
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Big Smoke",
+        "Ryder",
+        "Sweet",
+        "Officer Tenpenny"
+      ],
+      "reasons": [
+        "من رفقاء سي جي في غروف ستريت: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "أخو سي جي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "الشرطي الفاسد: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "sa-smoke-streets-cold",
+      "quote": "The streets is cold, dog. Like it says in the book, we are blessed and cursed.",
+      "speaker": "Big Smoke",
+      "entry": "GTA San Andreas",
+      "mission": "Big Smoke",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Big_Smoke_(mission)/Transcript",
+          "quote": "The streets is cold, Dog. Like it says in the book, we are blessed and cursed."
+        },
+        {
+          "source": "Grand Theft Wiki, mission page",
+          "url": "https://www.grandtheftwiki.com/Big_Smoke_(mission)",
+          "quote": "Big Smoke: Hey, I don't know why this had to happen, but I promise you, I'm going to find out who killed your moms. The streets is cold, dog. Like it says in the book, we are blessed and cursed."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Big Smoke",
+        "Sweet",
+        "The Truth",
+        "Cesar Vialpando"
+      ],
+      "reasons": [
+        "أخو سي جي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "الهيبي صاحب المزرعة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "حبيب كندل: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "sa-tenpenny-trash",
+      "quote": "You never understood what I did! Fifty of me and this town would be okay! I took the trash out!",
+      "speaker": "Officer Tenpenny",
+      "entry": "GTA San Andreas",
+      "mission": "End of the Line",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/End_of_the_Line/Transcript",
+          "quote": "You never understood what I did! Fifty of me, and this town would be okay! (coughs) I took the trash out!"
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/End_of_the_Line/Script",
+          "quote": "Assholes, you never understood what I did. Fifty of me and this town would be okay. I took the trash out."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Officer Tenpenny",
+        "Mike Toreno",
+        "Big Smoke",
+        "Ryder"
+      ],
+      "reasons": [
+        "العميل الحكومي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "صديق سي جي من غروف ستريت: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "من رفقاء سي جي في غروف ستريت: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "sa-toreno-white-knights",
+      "quote": "You just don't understand, do you, kid? It's all white knights and heroes. We have to make decisions, kid. You know, I try to set bad people on other bad people. And sometimes, I let good guys die.",
+      "speaker": "Mike Toreno",
+      "entry": "GTA San Andreas",
+      "mission": "Interdiction",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Fandom, character page quote",
+          "url": "https://gta.fandom.com/wiki/Mike_Toreno",
+          "quote": "You just don't understand, do you, kid? It's all white knights and heroes. We have to make decisions, kid. You know, I try to set bad people on other bad people. And sometimes, I let good guys die."
+        },
+        {
+          "source": "Grand Theft Wiki, mission page",
+          "url": "https://www.grandtheftwiki.com/Interdiction",
+          "quote": "Toreno: You just don't understand, do you, kid. Its all white knights and heroes. We have to make decisions, kid. You know, I try to set bad people on other bad people. And sometimes, I let good guys die."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Mike Toreno",
+        "Officer Tenpenny",
+        "The Truth",
+        "Woozie"
+      ],
+      "reasons": [
+        "الشرطي الفاسد: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "الهيبي صاحب المزرعة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "زعيم التراياد: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "sa-og-loc-artiste",
+      "quote": "Man, I'm an artiste! I'd rather be inside!",
+      "speaker": "OG Loc",
+      "entry": "GTA San Andreas",
+      "mission": "Management Issues",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Management_Issues/Transcript",
+          "quote": "Man, I'm an artiste! I'd rather be inside!"
+        },
+        {
+          "source": "Grand Theft Wiki, mission page",
+          "url": "https://www.grandtheftwiki.com/Management_Issues",
+          "quote": "OG Loc: Happy? Man, hell, no. I can't take this shit much longer. Man, I'm an artiste! I'd rather be inside!"
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "OG Loc",
+        "Ryder",
+        "Cesar Vialpando",
+        "The Truth"
+      ],
+      "reasons": [
+        "من رفقاء سي جي في غروف ستريت: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "حبيب كندل: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "الهيبي صاحب المزرعة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "vc-ken-jury",
+      "quote": "Do I look like I can intimidate a jury? I couldn't intimidate a child - and believe me, I've tried.",
+      "speaker": "Ken Rosenberg",
+      "entry": "GTA Vice City",
+      "mission": "Jury Fury",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, character page quote",
+          "url": "https://gta.fandom.com/wiki/Ken_Rosenberg",
+          "quote": "Do I look like I can intimidate a jury? I couldn't intimidate a child - and believe me, I've tried."
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Jury_Fury/Script",
+          "quote": "Ken Rosenberg: Oh, of course that's what I mean. Do I look like I can intimidate a jury? I couldn't intimidate a child - and believe me, I've tried."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Ken Rosenberg",
+        "Kent Paul",
+        "Lance Vance",
+        "Avery Carrington"
+      ],
+      "reasons": [
+        "المنتج البريطاني الثرثار: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "شريك تومي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "رجل العقارات الثري: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "vc-avery-gang-war",
+      "quote": "Nothing brings down real estate prices quicker than a good old-fashioned gang war.",
+      "speaker": "Avery Carrington",
+      "entry": "GTA Vice City",
+      "mission": "Two Bit Hit",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Two_Bit_Hit/Transcript",
+          "quote": "nothing brings down real estate prices quicker than a good old-fashioned gang war"
+        },
+        {
+          "source": "Grand Theft Wiki, mission page",
+          "url": "https://www.grandtheftwiki.com/Two_Bit_Hit",
+          "quote": "Avery: Donald, you just shut up and listen, and you might learn something. Now, nothing brings down real estate prices quicker than a good old-fashioned gang war"
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Avery Carrington",
+        "Sonny Forelli",
+        "Ricardo Diaz",
+        "Kent Paul"
+      ],
+      "reasons": [
+        "زعيم عائلة فوريلي اللي أرسل تومي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "تاجر المخدرات المتهوّر: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "المنتج البريطاني الثرثار: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "vc-sonny-24-carat",
+      "quote": "Vice City is twenty-four carat gold these days. The Colombians, the Mexicans, hell, even those Cuban refugees are cutting themselves a piece of some nice action.",
+      "speaker": "Sonny Forelli",
+      "entry": "GTA Vice City",
+      "mission": "In the Beginning...",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/In_The_Beginning.../Transcript",
+          "quote": "Vice City is twenty-four carat gold these days. The Colombians, the Mexicans, hell, even those Cuban refugees are cutting themselves a piece of some nice action."
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Introduction_(GTA_VC)/Script",
+          "quote": "Sonny Forelli: We treat him like an old friend and keep him busy out of town. OK? We been talking about expanding down South, right? Vice City is twenty-four carat gold these days. The Colombians, the Mexicans, hell, even those Cuban refugees are cutting themselves a piece of some nice action."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Sonny Forelli",
+        "Ricardo Diaz",
+        "Ken Rosenberg",
+        "Avery Carrington"
+      ],
+      "reasons": [
+        "تاجر المخدرات المتهوّر: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "المحامي المتوتر: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "رجل العقارات الثري: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "iii-catalina-small-time",
+      "quote": "Sorry, babe. I'm an ambitious girl and you, you're just small time.",
+      "speaker": "Catalina",
+      "entry": "GTA III",
+      "mission": "Introduction",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, mission page quote",
+          "url": "https://gta.fandom.com/wiki/Introduction_(GTA_III)",
+          "quote": "Sorry, babe. I'm an ambitious girl and you, you're just small time."
+        },
+        {
+          "source": "Grand Theft Wiki, mission page",
+          "url": "https://www.grandtheftwiki.com/Introduction_(GTA_III)",
+          "quote": "Catalina: Sorry babe. I'm an ambitious girl. And you (shoots Claude), you're just small time."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Catalina",
+        "Maria Latore",
+        "Asuka Kasen",
+        "Joey Leone"
+      ],
+      "reasons": [
+        "زوجة الدون اللي تورّطك: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "زعيمة الياكوزا اللي تعطيك مهام: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "ابن الدون وصاحب الكراج: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "iii-asuka-efficient-killer",
+      "quote": "You are an efficient killer, I like that in a man.",
+      "speaker": "Asuka Kasen",
+      "entry": "GTA III",
+      "mission": "Under Surveillance",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Under_Surveillance/Transcript",
+          "quote": "You are an efficient killer, I like that in a man."
+        },
+        {
+          "source": "Grand Theft Wiki, mission page",
+          "url": "https://www.grandtheftwiki.com/Under_Surveillance",
+          "quote": "Asuka Kasen: Salvatore's death comes as pleasurable news, you are an efficient killer. I like that in a man."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Asuka Kasen",
+        "Catalina",
+        "Maria Latore",
+        "Luigi Goterelli"
+      ],
+      "reasons": [
+        "الخائنة اللي تبدأ فيها القصة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "زوجة الدون اللي تورّطك: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "صاحب النادي وأول من يشغّلك: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "iii-luigi-my-girls",
+      "quote": "Remember no one messes with my girls! So keep your hands on the wheel!",
+      "speaker": "Luigi Goterelli",
+      "entry": "GTA III",
+      "mission": "Luigi's Girls",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Luigi's_Girls/Transcript",
+          "quote": "Remember no one messes with my girls! So keep your hands on the wheel!"
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Luigi's_Girls/Script",
+          "quote": "Luigi Goterelli: 8-Ball's got some business up stairs. Maybe you can do me a favor. One of my girls needs a ride so grab a car and pick up Misty from the clinic. Then bring her back here. Remember no one messes with my girls! So keep your hands on the wheel!"
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Luigi Goterelli",
+        "8-Ball",
+        "Salvatore Leone",
+        "Joey Leone"
+      ],
+      "reasons": [
+        "خبير المتفجرات اللي يرافقك من أول القصة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "دون عائلة ليون: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "ابن الدون وصاحب الكراج: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "iv-jacob-fist-clenched",
+      "quote": "Ya can't shake no hands when your fist be clenched. Ya hear me, breda?",
+      "speaker": "Little Jacob",
+      "entry": "GTA IV",
+      "mission": "Concrete Jungle",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Concrete_Jungle/Transcript",
+          "quote": "Ya can't shake no hands when your fist be clenched. Ya hear me, breda?"
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Concrete_Jungle/Script",
+          "quote": "Ya can't shake no hands when your fist be clenched. Ya hear me, breda?"
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Little Jacob",
+        "Roman Bellic",
+        "Brucie Kibbutz",
+        "Packie McReary"
+      ],
+      "reasons": [
+        "ابن عم نيكو وكثير الكلام: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "صاحب السيارات المتحمّس دايم: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "الإيرلندي اللي يشاركك السرقات: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "iv-dimitri-rules-of-the-game",
+      "quote": "You know, if there is one thing I have learned, it's that we must obey the rules of the game. We can pick the game, Niko Bellic, but we cannot change the rules.",
+      "speaker": "Dimitri Rascalov",
+      "entry": "GTA IV",
+      "mission": "The Master and the Molotov",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Fandom, character page quote",
+          "url": "https://gta.fandom.com/wiki/Dimitri_Rascalov",
+          "quote": "You know, if there is one thing I have learned, it's that we must obey the rules of the game. We can pick the game, Niko Bellic, but we cannot change the rules."
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/The_Master_and_the_Molotov/Script",
+          "quote": "Dimitri: Yes, that's the way it is. He'll be leaving his house in a little while and heading for the club. Do what you have to do. You know, if there is one thing I have learned, it's that we must obey the rules of the game. We can pick the game, Niko Bellic, but we cannot change the rules."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Dimitri Rascalov",
+        "Vlad Glebov",
+        "Packie McReary",
+        "Little Jacob"
+      ],
+      "reasons": [
+        "صاحب الدين المتعجرف على رومان: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "الإيرلندي اللي يشاركك السرقات: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "صديق نيكو الجامايكي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "tbogt-yusuf-lost-my-pants",
+      "quote": "We were just having a little creative meeting and things went a bit crazy and I somehow lost my pants!",
+      "speaker": "Yusuf Amir",
+      "entry": "The Ballad of Gay Tony",
+      "mission": "Caught with Your Pants Down",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, character page quote",
+          "url": "https://gta.fandom.com/wiki/Yusuf_Amir",
+          "quote": "We were just having a little creative meeting and things went a bit crazy and I somehow lost my pants!"
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Caught_with_your_Pants_Down/Script",
+          "quote": "Yusuf: Yes. And you know...we were just having a little creative meeting and things went a bit crazy and I somehow lost my pants."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Yusuf Amir",
+        "Gay Tony",
+        "Luis Lopez",
+        "Ray Bulgarin"
+      ],
+      "reasons": [
+        "صاحب النوادي وشريك لويس: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "بطل الجزء: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "رجل العصابات الروسي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "v-michael-thousand-things",
+      "quote": "You forget a thousand things every day. How 'bout you make sure this is one of 'em?",
+      "speaker": "Michael",
+      "entry": "GTA V",
+      "mission": "Prologue",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Prologue/Transcript",
+          "quote": "You forget a thousand things every day. How 'bout you make sure this is one of 'em?"
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Prologue_(GTA_V)/Script",
+          "quote": "Michael Townley: You forget a thousand things every day. How 'bout you make sure this is one of 'em?"
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Michael",
+        "Trevor",
+        "Franklin",
+        "Dave Norton"
+      ],
+      "reasons": [
+        "أحد الأبطال الثلاثة وأكثرهم جنونًا: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "أحد الأبطال الثلاثة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "عميل FIB اللي يضغط على مايكل: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "v-lester-darwinism",
+      "quote": "We are about to put the Darwinism back in social Darwinism, and brother, it is gonna be fun.",
+      "speaker": "Lester",
+      "entry": "GTA V",
+      "mission": "Friend Request",
+      "difficulty": "medium",
+      "sources": [
+        {
+          "source": "GTA Fandom, character page quote",
+          "url": "https://gta.fandom.com/wiki/Lester_Crest",
+          "quote": "We are about to put the Darwinism back in Social Darwinism, and brother, it is gonna be fun."
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Friend_Request/Script",
+          "quote": "Lester Crest: Get out of here! Call me when you're ready. We are about to put the Darwinism back in social Darwinism, and brother, it is gonna be fun."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Lester",
+        "Devin Weston",
+        "Dave Norton",
+        "Lamar"
+      ],
+      "reasons": [
+        "الملياردير المتعالي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "عميل FIB اللي يضغط على مايكل: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "صديق فرانكلين الكثير الهذرة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    },
+    {
+      "key": "v-trevor-international-drug-dealer",
+      "quote": "This is my life's work. I mean since I was a little kid I-I dreamt big. Y'know, I've always wanted to be an international drug dealer and... weapons trader. Alright, so I'm begging you, let's make this happen.",
+      "speaker": "Trevor",
+      "entry": "GTA V",
+      "mission": "Crystal Maze",
+      "difficulty": "hard",
+      "sources": [
+        {
+          "source": "GTA Fandom, transcript",
+          "url": "https://gta.fandom.com/wiki/Crystal_Maze/Transcript",
+          "quote": "This is my life's work. I mean since I was a little kid I-I dreamt big. Y'know, I've always wanted to be an international drug dealer and...weapons trader. Alright, so I'm begging you, let's make this happen."
+        },
+        {
+          "source": "Grand Theft Wiki, script",
+          "url": "https://www.grandtheftwiki.com/Crystal_Maze/Script",
+          "quote": "Trevor Philips: This is my life's work. I mean since I was a little kid I-I dreamt big. Y'know, I've always wanted to be an international drug dealer and... weapons trader. Alright, so I'm begging you, let's make this happen."
+        }
+      ],
+      "verdict": "verified",
+      "options": [
+        "Trevor",
+        "Michael",
+        "Lamar",
+        "Devin Weston"
+      ],
+      "reasons": [
+        "أحد الأبطال الثلاثة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "صديق فرانكلين الكثير الهذرة: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد",
+        "الملياردير المتعالي: من نفس الجزء وقريب من جو الجملة، فيلتبس على اللي ما يتذكر المشهد"
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "quote": "All we had to do was follow the damn train, CJ!",
+      "speaker": "Big Smoke",
+      "reason": "leak: names CJ, an option in the same entry (as the brief anticipated). Both wikis agree on speaker and wording (Fandom Big Smoke page, GTW Wrong Side of the Tracks)."
+    },
+    {
+      "quote": "I'm blind, Carl, not stupid.",
+      "speaker": "Woozie",
+      "reason": "leak: names Carl (CJ). Only the Fandom page quote seen; GTW not checked."
+    },
+    {
+      "quote": "It's time for the 'Lance Vance Dance'!",
+      "speaker": "Lance Vance",
+      "reason": "leak: names the speaker."
+    },
+    {
+      "quote": "Umberto Robina, a man, a cafe owner. A lover. A fighter...",
+      "speaker": "Umberto Robina",
+      "reason": "leak: names the speaker."
+    },
+    {
+      "quote": "Kent Paul, mate. Yeah, I'm the guvenor 'round here...",
+      "speaker": "Kent Paul",
+      "reason": "leak: names the speaker."
+    },
+    {
+      "quote": "Congratulations, huh? You all now have jobs in a startup. This is it... Trevor Philips Industries!",
+      "speaker": "Trevor",
+      "reason": "leak: names the speaker."
+    },
+    {
+      "quote": "Life is complicated. I killed people. Smuggled people. Sold people. Perhaps here...things will be different.",
+      "speaker": "Niko Bellic",
+      "reason": "Trailer narration (Things Will Be Different), not a game line, and the two wikis word it differently (Fandom 'I killed people. Smuggled people. Sold people.' vs GTW \"I've killed people, smuggled people, sold people.\"). Unverified; wording is for the coordinator to settle."
+    },
+    {
+      "quote": "More people want me dead than alive. I'm working for the Mafia... What is fun?",
+      "speaker": "Niko Bellic",
+      "reason": "Wording differs: Fandom Niko page 'scrape together a living so my cousin can fritter it away' vs GTW Buoys Ahoy/Script 'scrap together a living so that my cousin can fritter it away'. Speaker and mission agree (Buoys Ahoy). Unverified wording."
+    },
+    {
+      "quote": "Niko, it's your cousin! Let's go bowling!",
+      "speaker": "Roman Bellic",
+      "reason": "The in-game phone wording is not on either wiki's mission pages. Fandom Roman page only has 'Let's go bowling.' (phone); GTW has nothing. Also the usual wording names Niko. Unverified."
+    },
+    {
+      "quote": "I make you rich, I make you man. Maybe I'll make you a man with one leg but, I'll make you rich man with one leg.",
+      "speaker": "Ray Bulgarin",
+      "reason": "Both wikis agree on speaker and mission (Going Deep) but word it differently. Fandom Ray Bulgarin page: 'I make you rich, I make you man. Maybe I'll make you a man with one leg but, I'll make you rich man with one leg.' GTW Going Deep/Script: 'I like you. I make you rich. I make you man. Maybe I'll make you man with one leg, but I make you rich man with one leg.' Unverified wording; strong candidate once the coordinator picks a reading."
+    },
+    {
+      "quote": "A brother might stab you in the back, a woman certainly will, but a bike will never let you down.",
+      "speaker": "Johnny Klebitz",
+      "reason": "One source only (Fandom Johnny Klebitz page, 'in-game dialogue, not cutscene'). GTW has no copy."
+    },
+    {
+      "quote": "Be genetically different, baby!",
+      "speaker": "Brucie Kibbutz",
+      "reason": "One source only (Fandom Brucie page, radio ad). GTW No. 1/Script has 'genetically different' lines but with 'NB' (Niko's nickname, a leak) or 'Niko' in them."
+    },
+    {
+      "quote": "Hey, my bad, homie. I picked C, ain't that a bitch?",
+      "speaker": "Franklin",
+      "reason": "One source only: Fandom The Third Way/Transcript. GTW's The Third Way page has no script. A web search returned only fan wikis and IMDb (not readable headless)."
+    },
+    {
+      "quote": "Here's the problem. I don't know what I want. It's a bit, well, like pornography or a perfect turd...",
+      "speaker": "Trevor",
+      "reason": "One source only: Fandom Scouting the Port/Transcript. GTW has no script."
+    },
+    {
+      "quote": "Massage me, motherfucker!",
+      "speaker": "Trevor",
+      "reason": "One source only: Fandom The Merryweather Heist (Offshore)/Transcript. GTW has no script."
+    },
+    {
+      "quote": "...Now, I mean that as a friend. Namaste.",
+      "speaker": "Devin Weston",
+      "reason": "One source only: Fandom I Fought the Law.../Transcript and Devin Weston page. GTW has no script."
+    },
+    {
+      "quote": "Look, you wake up one day and, and your legs, they just give, and you just can't run anymore.",
+      "speaker": "Michael",
+      "reason": "One source only: Fandom Michael De Santa page quote (Fresh Meat). Not in the Fandom transcript pages read; GTW has none."
+    },
+    {
+      "quote": "If there was a rape button, I'd be using it right now...",
+      "speaker": "Jimmy",
+      "reason": "tone (sexual violence) and one source only."
+    },
+    {
+      "quote": "Anthony, its over for guys like us. We're dinosaurs. Or dodos. Or dildos...",
+      "speaker": "Salvatore Leone",
+      "reason": "One source only (Fandom Salvatore Leone page, LCS); tone (D-040 review cut the 'Dildo Dodo' mission for tone)."
+    },
+    {
+      "quote": "Look holmes, I love your sister. I honor her, she's my girl for life...",
+      "speaker": "Cesar Vialpando",
+      "reason": "Verified in both wikis (Cesar Vialpando mission) but fame judged too low for a famous-lines family; also names Kendl. Could be added as hard."
+    },
+    {
+      "quote": "Everybody is my cousin!",
+      "speaker": "Big Smoke",
+      "reason": "Verified in both wikis (Running Dog) but left out: Big Smoke already has three rows; available as a fourth."
+    },
+    {
+      "quote": "Man, what the hood done for me?...",
+      "speaker": "CJ",
+      "reason": "Fandom CJ page only; not searched for a second source."
+    },
+    {
+      "quote": "(Tommy Vercetti)",
+      "speaker": "Tommy Vercetti",
+      "reason": "No famous line found with two sources in the pages read. The one Fandom page quote ('my old man used to work on these') is not famous. Not exhaustively searched."
+    },
+    {
+      "quote": "(Lamar Davis)",
+      "speaker": "Lamar",
+      "reason": "No famous story-mode line found: the Fandom page quotes are GTA Online lines. Not exhaustively searched."
+    },
+    {
+      "quote": "(GTA Liberty City Stories, The Lost and Damned)",
+      "speaker": "Toni Cipriani, Vincenzo Cilli, Ma Cipriani, Massimo Torini, Donald Love, Billy Grey, Jim Fitzgerald, Ashley Butler",
+      "reason": "No famous line searched or found (brief: LCS/VCS/episodes only if truly famous). Entries LCS and The Lost and Damned have no rows."
+    },
+    {
+      "quote": "Life is amazing. Look at me. I got porn. I got drugs. I got money. I'm happy.",
+      "speaker": "Ricardo Diaz",
+      "reason": "Fandom page quote is from Vice City Stories; character is filed under Vice City; GTW has no copy. One source only."
+    },
+    {
+      "quote": "Grove Street - Home. At least it was before I fucked everything up.",
+      "speaker": "CJ",
+      "reason": "Strong profanity (the f-word) in the line; not shown verbatim to a family party audience (coordinator, 2026-12-12)."
+    },
+    {
+      "quote": "Now you get this straight. We own you. You're ours. We can shit on you from such a height you'll think God himself has crapped on you. You understand?",
+      "speaker": "Officer Tenpenny",
+      "reason": "Irreverent religious line («God himself has crapped on you») not suited to the audience; Tenpenny keeps «I took the trash out» (coordinator, 2026-12-12)."
+    },
+    {
+      "quote": "I'm a motherfucking genius!",
+      "speaker": "Ryder",
+      "reason": "Strong profanity (motherfucking) is the whole line (coordinator, 2026-12-12)."
+    },
+    {
+      "quote": "Goddamn, they're here! LOCK'N'LOAD!!",
+      "speaker": "Phil Cassidy",
+      "reason": "The line is from GTA III (Arms Shortage), but Phil Cassidy is filed under Vice City Stories in characters.json, so the prompt would name the wrong entry (coordinator, 2026-12-12)."
+    },
+    {
+      "quote": "And Roman... tell this fucking yokel here if he doesn't stop staring at me, I'll have his head chopped off and put a film of it on the internet!",
+      "speaker": "Vlad Glebov",
+      "reason": "Strong profanity, and the line names Roman, a same-entry character (coordinator, 2026-12-12)."
+    }
+  ]
+}
