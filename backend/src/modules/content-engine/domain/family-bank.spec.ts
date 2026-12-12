@@ -610,3 +610,44 @@ describe('two entries about one animal in a batch', () => {
     }
   });
 });
+
+describe('an entry rated for difficulty (GTA «وجه الشخصية», 2026-12-12)', () => {
+  it('reads easy, medium or hard and refuses any other level', () => {
+    const entry = { key: 'cj', brief: 'CJ', difficulty: 'easy' };
+    expect(parseFamilyBank([entry], { variantKeys: [] })).toEqual({
+      entries: [entry],
+    });
+    const parsed = parseFamilyBank([{ ...entry, difficulty: 'expert' }], {
+      variantKeys: [],
+    });
+    expect('error' in parsed && parsed.error).toContain('difficulty');
+  });
+
+  it('draws an entry at the slot’s difficulty while one is left, any other after', () => {
+    const bank: FamilyBankEntry[] = [
+      { key: 'cj', brief: 'a', difficulty: 'easy' },
+      { key: 'tommy', brief: 'b', difficulty: 'easy' },
+      { key: 'billy', brief: 'c', difficulty: 'hard' },
+      { key: 'joey', brief: 'd', difficulty: 'hard' },
+      { key: 'plain', brief: 'e' },
+    ];
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
+      const { plans, unplanned } = planFamilyBank({
+        families: [{ familyKey: 'face', bank }],
+        slots: [
+          { familyKey: 'face', difficulty: 'easy' },
+          { familyKey: 'face', difficulty: 'hard' },
+          { familyKey: 'face', difficulty: 'easy' },
+          { familyKey: 'face', difficulty: 'easy' },
+        ],
+        seed,
+      });
+      expect(unplanned).toEqual([]);
+      expect(plans.get(0)!.entry.difficulty).toBe('easy');
+      expect(plans.get(1)!.entry.difficulty).toBe('hard');
+      expect(plans.get(2)!.entry.difficulty).toBe('easy');
+      // No easy entry left: the slot still gets one.
+      expect(plans.get(3)!.entry.difficulty).not.toBe('easy');
+    }
+  });
+});

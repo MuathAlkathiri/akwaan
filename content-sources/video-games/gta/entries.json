@@ -1,0 +1,175 @@
+{
+  "dataset": "entries",
+  "scope": "video-games/gta",
+  "generated": "2026-12-12",
+  "note": "Bank for «الجزء من غلافه أو خريطته» (entry-from-cover-or-map), المرحلة only. One question per cover and one per city map. Covers: the infobox box art on each entry's GTA Fandom page, checked against the English Wikipedia infobox file (read 2026-12-12 through both MediaWiki APIs). Maps: GTA Fandom map files, size checked (all ≥ 2000 px). Maps are left out where another entry shares the same city map (LCS = III, VCS = VC, the two IV episodes = IV, Advance ≈ III), and Vice City never sits beside Vice City Stories in one option set (one name inside the other is refused by the bank parser). Distractors are nearby entries; on a map, never the same-city twin. Difficulty is a Data-role judgement, not a sourced fact; Arabic reasons are drafts.",
+  "rows": [
+    {
+      "entry": "GTA III",
+      "title": "Grand Theft Auto III",
+      "year": 2001,
+      "city": "Liberty City (3D Universe)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto_III",
+        "fandomFile": "https://gta.fandom.com/wiki/File:GTA3_Box_Art.jpg",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III",
+        "wikipediaFile": null
+      },
+      "map": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:GTA_III_Map.png"
+      }
+    },
+    {
+      "entry": "GTA Vice City",
+      "title": "Grand Theft Auto: Vice City",
+      "year": 2002,
+      "city": "Vice City (1986)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Vice_City",
+        "fandomFile": "https://gta.fandom.com/wiki/File:GTA_Vice_City_Box_Art.jpg",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City",
+        "wikipediaFile": null
+      },
+      "map": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:ViceCity-GTAVC-MapHD.jpg"
+      }
+    },
+    {
+      "entry": "GTA San Andreas",
+      "title": "Grand Theft Auto: San Andreas",
+      "year": 2004,
+      "city": "State of San Andreas (Los Santos, San Fierro, Las Venturas)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_San_Andreas",
+        "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTASA.png",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas",
+        "wikipediaFile": null
+      },
+      "map": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:StateofSanAndreas-GTASA-StreetMap.png"
+      }
+    },
+    {
+      "entry": "GTA Liberty City Stories",
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "year": 2005,
+      "city": "Liberty City (1998, same map as GTA III)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Liberty_City_Stories",
+        "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTALCS.png",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Liberty_City_Stories",
+        "wikipediaFile": null
+      },
+      "map": {
+        "excluded": "same Liberty City map as GTA III: a map question cannot tell them apart"
+      }
+    },
+    {
+      "entry": "GTA Vice City Stories",
+      "title": "Grand Theft Auto: Vice City Stories",
+      "year": 2006,
+      "city": "Vice City (1984, same map as Vice City)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Vice_City_Stories",
+        "fandomFile": "https://gta.fandom.com/wiki/File:GTAVCS-Cover.jpg",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City_Stories",
+        "wikipediaFile": null
+      },
+      "map": {
+        "excluded": "same Vice City map as Vice City"
+      }
+    },
+    {
+      "entry": "GTA Advance",
+      "title": "Grand Theft Auto Advance",
+      "year": 2004,
+      "city": "Liberty City (2000, top-down)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto_Advance",
+        "fandomFile": "https://gta.fandom.com/wiki/File:GTAA-SocialClubCover.jpg",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_Advance",
+        "wikipediaFile": "https://en.wikipedia.org/wiki/File:Grand_Theft_Auto_Advance_logo.jpg",
+        "note": "Wikipedia infobox shows the logo only; the box art is on GTA Fandom (Social Club cover)."
+      },
+      "map": {
+        "excluded": "Liberty City drawn like GTA III's; Fandom has district maps only"
+      }
+    },
+    {
+      "entry": "GTA Chinatown Wars",
+      "title": "Grand Theft Auto: Chinatown Wars",
+      "year": 2009,
+      "city": "Liberty City (HD Universe, without Alderney)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Chinatown_Wars",
+        "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTACW.png",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Chinatown_Wars",
+        "wikipediaFile": null
+      },
+      "map": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:LibertyCity-GTACW-Map.jpg"
+      }
+    },
+    {
+      "entry": "GTA IV",
+      "title": "Grand Theft Auto IV",
+      "year": 2008,
+      "city": "Liberty City (HD Universe)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto_IV",
+        "fandomFile": "https://gta.fandom.com/wiki/File:GTAIV-Boxart.jpg",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
+        "wikipediaFile": null
+      },
+      "map": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:LibertyCity-GTAIV-Map.png"
+      }
+    },
+    {
+      "entry": "The Lost and Damned",
+      "title": "Grand Theft Auto IV: The Lost and Damned",
+      "year": 2009,
+      "city": "Liberty City (same map as GTA IV)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/The_Lost_and_Damned",
+        "fandomFile": "https://gta.fandom.com/wiki/File:Tlad_boxart.JPG",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV:_The_Lost_and_Damned",
+        "wikipediaFile": null,
+        "note": "Wikipedia infobox file is named \"Grand Theft Auto IV coverart.jpg\"; use the Fandom box art (Tlad_boxart.JPG)."
+      },
+      "map": {
+        "excluded": "same map as GTA IV"
+      }
+    },
+    {
+      "entry": "The Ballad of Gay Tony",
+      "title": "Grand Theft Auto: The Ballad of Gay Tony",
+      "year": 2009,
+      "city": "Liberty City (same map as GTA IV)",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/The_Ballad_of_Gay_Tony",
+        "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-TBoGT.JPG",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Ballad_of_Gay_Tony",
+        "wikipediaFile": null
+      },
+      "map": {
+        "excluded": "same map as GTA IV"
+      }
+    },
+    {
+      "entry": "GTA V",
+      "title": "Grand Theft Auto V",
+      "year": 2013,
+      "city": "Los Santos and Blaine County",
+      "cover": {
+        "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto_V",
+        "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTAV.png",
+        "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
+        "wikipediaFile": "https://en.wikipedia.org/wiki/File:Grand_Theft_Auto_V.png"
+      },
+      "map": {
+        "fandomFile": "https://gta.fandom.com/wiki/File:LosSantos-GTAV-Map.jpg"
+      }
+    }
+  ]
+}
