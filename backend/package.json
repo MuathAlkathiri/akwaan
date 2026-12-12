@@ -37,6 +37,8 @@
     "migrate:canonical-mechanic-slugs": "ts-node -r tsconfig-paths/register src/scripts/migrate-canonical-mechanic-slugs.ts",
     "migrate:canonical-mechanic-slugs:dist": "node dist/scripts/migrate-canonical-mechanic-slugs.js",
     "migrate:remove-legacy-tutorial-text": "ts-node -r tsconfig-paths/register src/scripts/migrate-remove-legacy-tutorial-text.ts",
+    "migrate:media-library-keys": "ts-node -r tsconfig-paths/register src/scripts/migrate-media-library-keys.ts",
+    "migrate:media-library-keys:dist": "node dist/scripts/migrate-media-library-keys.js",
     "provision:production-mechanics": "ts-node -r tsconfig-paths/register src/scripts/provision-production-mechanics.ts",
     "provision:production-mechanics:dist": "node dist/scripts/provision-production-mechanics.js",
     "import:questions": "ts-node -r dotenv/config src/scripts/import-reviewed-questions.ts",

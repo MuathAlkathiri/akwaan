@@ -103,6 +103,73 @@ export function libraryKey(name: string): string {
   return [...new Set(subjectTokens(name))].sort().join(' ');
 }
 
+/** The keys of a named entry: one per name it answers to. */
+export function namedEntryKeys(
+  name: string,
+  nameAr: string | null | undefined,
+  aliases: readonly string[] | null | undefined,
+): string[] {
+  return [
+    ...new Set(
+      [name, nameAr ?? '', ...(aliases ?? [])].map(libraryKey).filter(Boolean),
+    ),
+  ];
+}
+
+/**
+ * The keys of a car photo: its identity, and its make and model with and
+ * without the generation. A photo the tagger did not accept answers only to
+ * its own entry name.
+ */
+export function vehiclePhotoKeys(
+  entryName: string,
+  vehicle:
+    | {
+        tagStatus?: string | null;
+        identityKey?: string | null;
+        make?: string | null;
+        model?: string | null;
+        generation?: string | null;
+      }
+    | null
+    | undefined,
+): string[] {
+  if (vehicle?.tagStatus !== 'tagged') return [entryName];
+  return [
+    ...new Set(
+      [
+        vehicle.identityKey ?? '',
+        libraryKey(`${vehicle.make ?? ''} ${vehicle.model ?? ''}`),
+        ...(vehicle.generation
+          ? [
+              libraryKey(
+                `${vehicle.make ?? ''} ${vehicle.model ?? ''} ${vehicle.generation}`,
+              ),
+            ]
+          : []),
+      ].filter(Boolean),
+    ),
+  ];
+}
+
+/**
+ * The keys a stored row should carry under the current `libraryKey` rule.
+ * Keys are written once, at upload, and `find`/`refuseClash` read the stored
+ * keys, never the names — so when the rule changes, rows written under the
+ * old one are re-keyed with this (`npm run migrate:media-library-keys`).
+ */
+export function storedEntryKeys(row: {
+  kind: string;
+  name: string;
+  nameAr?: string | null;
+  aliases?: readonly string[] | null;
+  vehicle?: Parameters<typeof vehiclePhotoKeys>[1];
+}): string[] {
+  return row.kind === VEHICLE_PHOTO_KIND
+    ? vehiclePhotoKeys(row.name, row.vehicle)
+    : namedEntryKeys(row.name, row.nameAr, row.aliases);
+}
+
 const STORAGE_FAILURES = new Set([
   'STORAGE_NOT_DURABLE',
   'STORAGE_LOCAL_WRITE_FAILED',
@@ -407,11 +474,7 @@ export class MediaLibraryService {
       name,
       nameAr,
       aliases,
-      keys: [
-        ...new Set(
-          [name, nameAr ?? '', ...aliases].map(libraryKey).filter(Boolean),
-        ),
-      ],
+      keys: namedEntryKeys(name, nameAr, aliases),
       kind,
     };
   }
@@ -660,20 +723,13 @@ export class MediaLibraryService {
         taggedBy: 'vision',
         taggedAt,
       };
-      const keys =
-        tag.status === 'tagged'
-          ? [
-              ...new Set(
-                [
-                  tag.identityKey,
-                  libraryKey(`${tag.make} ${tag.model}`),
-                  ...(tag.generation
-                    ? [libraryKey(`${tag.make} ${tag.model} ${tag.generation}`)]
-                    : []),
-                ].filter(Boolean),
-              ),
-            ]
-          : [entryName];
+      const keys = vehiclePhotoKeys(entryName, {
+        tagStatus: tag.status,
+        identityKey: tag.identityKey,
+        make: tag.make,
+        model: tag.model,
+        generation: tag.generation,
+      });
 
       const provenance: EngineMediaLibraryProvenance = {
         provider: VEHICLE_PHOTO_IMPORT_PROVIDER,
