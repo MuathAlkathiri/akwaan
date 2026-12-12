@@ -769,6 +769,54 @@ describe('approved Video Games family catalogs', () => {
     ).toThrow(/NO_COMPATIBLE_FAMILIES_FOR_MECHANIC/);
   });
 
+  it('grounds resident-evil/missing-symbol on sourced real puzzles, still paused', () => {
+    const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
+    const family = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'resident-evil' },
+    ).find((f) => f.familyKey === 'missing-symbol');
+    const data = JSON.parse(
+      readFileSync(
+        resolve(
+          ROOT,
+          'content-sources/video-games/resident-evil/symbol-puzzles.json',
+        ),
+        'utf8',
+      ),
+    ) as {
+      rows: {
+        answer: string;
+        distractors: string[];
+        confidence: string;
+        screen: { verdict: string };
+        sources: { url: string }[];
+      }[];
+    };
+    // Unpausing comes after a reviewed trial batch (staging 6b133b1d invented
+    // 20 abstract puzzles from no RE game).
+    expect(family?.status).toBe('paused');
+    const bank = family?.bank ?? [];
+    const banked = data.rows.filter((row) => row.screen.verdict === 'bank');
+    expect(bank).toHaveLength(banked.length);
+    expect(family?.capacity).toBe(bank.length);
+    for (const row of banked) {
+      // Only puzzles two sources agree on reach the bank.
+      expect(row.confidence).toBe('verified');
+      expect(row.sources.length).toBeGreaterThanOrEqual(2);
+      const entry = bank.find((e) => e.options?.[0] === row.answer);
+      expect(entry).toBeDefined();
+      // Four options, every wrong one a piece the game itself offers, as
+      // Data recorded them.
+      expect(entry?.options).toHaveLength(4);
+      for (const option of entry?.options?.slice(1) ?? [])
+        expect(row.distractors).toContain(option);
+      expect(entry?.readings?.length).toBeGreaterThanOrEqual(2);
+      // The question never names its answer.
+      expect(entry?.prompt).not.toContain(row.answer);
+    }
+  });
+
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
     const source = `${BASE}/fifa/KNOWLEDGE.md`;
     const text = readFileSync(resolve(ROOT, source), 'utf8');

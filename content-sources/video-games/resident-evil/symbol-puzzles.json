@@ -1,0 +1,2626 @@
+{
+  "version": 1,
+  "scopeKey": "resident-evil",
+  "familyKey": "missing-symbol",
+  "retrieved": "2026-12-12",
+  "about": "Real in-game symbol, crest, medallion, statue and piece puzzles across the main Resident Evil games. One row per puzzle with its answer, the pieces the game itself offers as wrong options, sources and candidate pictures. screen.verdict \"bank\" rows are copied into the missing-symbol bank in KNOWLEDGE.md.",
+  "confidenceRule": "verified = two independent sources agree on puzzle and answer; single = one reputable source; disputed = sources disagree",
+  "pictureRights": "unknown (Capcom game art, via fan wikis and guides) — D-012",
+  "rows": [
+    {
+      "id": "re1-roofed-passage-crests",
+      "game": "Resident Evil (1996)",
+      "location": "Roofed passage (wooden mount with four indentations, door to the courtyard)",
+      "puzzle": "Four copper crests set into the wall mount; plaque riddle: sun sets in the west, moon rises in the east, stars appear, wind blows",
+      "kind": "crest",
+      "ask": "Three crests are set in the mount; which crest completes the 'Gate of New Life'?",
+      "answer": "Wind Crest",
+      "inGameSet": [
+        "Sun Crest",
+        "Moon Crest",
+        "Star Crest",
+        "Wind Crest"
+      ],
+      "distractors": [
+        "Sun Crest",
+        "Moon Crest",
+        "Star Crest"
+      ],
+      "variantNote": "All four crests are required and can be placed in any order, so the picture must hide which three are 'already placed' or the three wrong options collide with them. In the Director's Cut the Wind Crest comes from the large gallery instead of the tiger statue. Distractors here are in-game but are the other three of the SAME set; if the question needs wrong options outside the puzzle, none exist in the game (take other round carved pieces: Eagle Medal, Wolf Medal, Gold Emblem - taken from outside the puzzle).",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://evilresource.com/resident-evil/guides/puzzles/solving-gate-of-new-life-crest-puzzle",
+          "quote": "You can place the crests in any order you wish, but the door will only become unlocked after placing the final piece."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Crest Puzzle",
+          "url": "https://residentevil.fandom.com/wiki/Crest_Puzzle",
+          "quote": "In the original versions of Resident Evil, the crest puzzle must be completed if you are to exit the Mansion into the Grounds."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://evilresource.com/images/guides/embed/re1/gate-of-new-life-incomplete.png",
+          "showsAnswer": false,
+          "note": "mount with empty indentations (Evil Resource guide image)"
+        },
+        {
+          "url": "https://evilresource.com/images/guides/embed/re1/gate-of-new-life-complete.png",
+          "showsAnswer": true,
+          "note": "mount with all four crests placed"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Iconic and recognisable, but with no single 'missing' piece the question is weak as a pick-the-missing-piece; works better as 'which crest does the riddle's last line (wind) point to'.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "no single missing crest: all four go in any order, so the picture either shows the answer by elimination or cannot be solved"
+      }
+    },
+    {
+      "id": "re1-courtyard-fountain-medals",
+      "game": "Resident Evil (1996)",
+      "location": "Courtyard fountain (leads to the underground laboratory lift)",
+      "puzzle": "Two medals from the Doom Books go into the fountain hollows; hollows show an eagle (east) and a wolf (west); the book title reads 'Eagle of East, Wolf of West'",
+      "kind": "other",
+      "ask": "Which medal goes in the east hollow of the fountain?",
+      "answer": "Eagle Medal",
+      "inGameSet": [
+        "Eagle Medal",
+        "Wolf Medal"
+      ],
+      "distractors": [
+        "Wolf Medal",
+        "Sun Crest",
+        "Gold Emblem"
+      ],
+      "variantNote": "Only two pieces in the puzzle, so two distractors come from OUTSIDE the puzzle (Sun Crest, Gold Emblem, same game). DISPUTE in text only: the Evil Resource item pages for both medals say 'indentation on the east side' (typo), while the Evil Resource puzzle guide and the book title give Eagle east / Wolf west. Use east=Eagle.",
+      "sources": [
+        {
+          "name": "Evil Resource - puzzle guide",
+          "url": "https://evilresource.com/resident-evil/guides/puzzles/solving-eagle-of-east-wolf-of-west-courtyard-fountain-puzzle",
+          "quote": "the Eagle Medal needs to be placed on the east side of the fountain, and the Wolf Medal needs to go on the west side"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Eagle Medal",
+          "url": "https://residentevil.fandom.com/wiki/Eagle_Medal",
+          "quote": "insert it into a giant water fountain, along with the Wolf Medal, in order to gain access to a lift"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://evilresource.com/images/guides/embed/re1/courtyard-fountain-hollow-eagle-of-east.png",
+          "showsAnswer": false,
+          "note": "fountain hollow showing the eagle (guide image; shows the hollow, not the medal answer)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Fair: the book title is a real clue; but only two real options.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "two-piece pair (Eagle/Wolf); two distractors from outside the puzzle; same knowledge as the RE2 waterfall medals"
+      }
+    },
+    {
+      "id": "re1-knight-keys",
+      "game": "Resident Evil (1996)",
+      "location": "Spencer Mansion, doors engraved with an emblem",
+      "puzzle": "Four knight-themed keys each open doors carrying the matching emblem (armor, sword, helmet, shield)",
+      "kind": "key-symbol",
+      "ask": "A door shows a helmet emblem; which key opens it?",
+      "answer": "Helmet Key",
+      "inGameSet": [
+        "Armor Key",
+        "Sword Key",
+        "Helmet Key",
+        "Shield Key"
+      ],
+      "distractors": [
+        "Armor Key",
+        "Sword Key",
+        "Shield Key"
+      ],
+      "variantNote": "Sword Key is exclusive to Chris (Jill can use the Lockpick instead). Which doors each key opens is the same in the Classic mode; Director's Cut Arrange differs.",
+      "sources": [
+        {
+          "name": "Evil Resource - Helmet Key",
+          "url": "https://evilresource.com/resident-evil/items/helmet-key",
+          "quote": "It is one of four knight-themed keys you acquire"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Helmet Key",
+          "url": "https://residentevil.fandom.com/wiki/Helmet_Key",
+          "quote": "It is a large silver key with a carving of a helmet on one side."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Very recognisable to fans; easy (shape matches name). Door-emblem screenshot not located.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "the door emblem names the key (helmet door → Helmet Key): no knowledge needed"
+      }
+    },
+    {
+      "id": "re1-tiger-statue-jewels",
+      "game": "Resident Evil (1996)",
+      "location": "Tiger statue room",
+      "puzzle": "Blue Jewel in the tiger's left eye (reveals Wind Crest), Red Jewel in the right eye (reveals the Colt Python)",
+      "kind": "statue",
+      "ask": "The statue reads 'some tigers have a red eye and a blue eye'; which jewel goes in its right eye?",
+      "answer": "Red Jewel",
+      "inGameSet": [
+        "Blue Jewel",
+        "Red Jewel"
+      ],
+      "distractors": [
+        "Blue Jewel"
+      ],
+      "variantNote": "Only two jewels exist in the 1996 puzzle, so no valid trio of distractors (the Remake adds a third, Yellow). Evil Resource and Fandom use different names (Jewel vs Gemstone).",
+      "sources": [
+        {
+          "name": "Evil Resource - puzzle guide",
+          "url": "https://evilresource.com/resident-evil/guides/puzzles/solving-tiger-statue-puzzle",
+          "quote": "It reads \"Some tigers have a red eye and a blue eye\"."
+        },
+        {
+          "name": "Evil Resource - Red Jewel",
+          "url": "https://evilresource.com/resident-evil/items/red-jewel",
+          "quote": "Use this in the right eye socket of the statue of a tiger"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Tiger statue room",
+          "url": "https://residentevil.fandom.com/wiki/Spencer_Mansion/Tiger_statue_room",
+          "quote": "Inserting the Blue Gemstone in the original Resident Evil will reveal the Wind Crest"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://evilresource.com/images/guides/embed/re1/tiger-statue-blue-eye-1.png",
+          "showsAnswer": false,
+          "note": "statue during the blue-eye step; check before use"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Fair clue, but pool is two items - not a 4-option puzzle.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Fair clue, but pool is two items - not a 4-option puzzle."
+      }
+    },
+    {
+      "id": "re1-piano-moonlight-sonata",
+      "game": "Resident Evil (1996)",
+      "location": "Piano bar",
+      "puzzle": "Sheet music is Beethoven's Moonlight Sonata; played by Jill or Rebecca; reveals a hidden Gold Emblem room",
+      "kind": "piano",
+      "ask": "Which piece is the sheet music for the piano?",
+      "answer": "Moonlight Sonata",
+      "inGameSet": [
+        "Moonlight Sonata"
+      ],
+      "distractors": [],
+      "variantNote": "Jill plays it herself; with Chris, Rebecca plays it. No symbol/piece choice exists.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://evilresource.com/resident-evil/guides/puzzles/solving-piano-bar-puzzle",
+          "quote": "it is Beethoven's \"Moonlight Sonata\""
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "No selectable options in-game; would be trivia.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: No selectable options in-game; would be trivia."
+      }
+    },
+    {
+      "id": "remake-courtyard-gravestone-crests",
+      "game": "Resident Evil (2002 remake, REmake)",
+      "location": "Courtyard, small headstone area (gravestones)",
+      "puzzle": "Four copper crests (Sun, Moon, Star, Wind) are slotted into gravestones; the Wind Crest on the large gravestone reveals the other three; yields the Magnum",
+      "kind": "crest",
+      "ask": "Which crest goes into the large gravestone first to reveal the other three?",
+      "answer": "Wind Crest",
+      "inGameSet": [
+        "Sun Crest",
+        "Moon Crest",
+        "Star Crest",
+        "Wind Crest"
+      ],
+      "distractors": [
+        "Sun Crest",
+        "Moon Crest",
+        "Star Crest"
+      ],
+      "variantNote": "Crests locations are the same across Jill/Chris. In the Remake the three other crests also need their reverse-side button pressed before placing (Evil Resource item pages).",
+      "sources": [
+        {
+          "name": "Evil Resource - Wind Crest",
+          "url": "https://www.evilresource.com/resident-evil-remake/items/wind-crest",
+          "quote": "use it to reveal the three other crests"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Crest Puzzle",
+          "url": "https://residentevil.fandom.com/wiki/Crest_Puzzle",
+          "quote": "In the Remake versions, they are instead used to retrieve a Magnum from a gravestone."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Recognisable; the choice among four is knowledge of the Remake order rather than deduction. No picture found.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "\"which crest goes first\" is a walkthrough order, not a symbol a fan reasons to"
+      }
+    },
+    {
+      "id": "remake-knight-keys",
+      "game": "Resident Evil (2002 remake, REmake)",
+      "location": "Spencer Mansion, doors engraved with an emblem",
+      "puzzle": "Armor, Sword, Helmet, Shield keys open doors with the matching emblem",
+      "kind": "key-symbol",
+      "ask": "Which key opens the door in the Attic Entry leading to the Attic?",
+      "answer": "Shield Key",
+      "inGameSet": [
+        "Armor Key",
+        "Sword Key",
+        "Helmet Key",
+        "Shield Key"
+      ],
+      "distractors": [
+        "Armor Key",
+        "Sword Key",
+        "Helmet Key"
+      ],
+      "variantNote": "Same set as the 1996 game; Remake door lists differ slightly. Sword Key comes from the Book of Curses in the crypt (Fandom).",
+      "sources": [
+        {
+          "name": "Evil Resource - Shield Key (Remake)",
+          "url": "https://www.evilresource.com/resident-evil-remake/items/shield-key",
+          "quote": "used to unlock the door in the Attic Entry leading to the Attic"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Armor Key",
+          "url": "https://residentevil.fandom.com/wiki/Armor_Key",
+          "quote": "Mansion locks with an emblem of an armor"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Easy and recognisable; mostly a lookup unless shown with the door emblem picture.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "door lookup; the emblem names the key"
+      }
+    },
+    {
+      "id": "remake-death-masks-crypt",
+      "game": "Resident Evil (2002 remake, REmake)",
+      "location": "Crypt behind the cemetery (four statues)",
+      "puzzle": "Four death masks (without eyes / nose / mouth / all) are placed on four statues with holes where those features should be",
+      "kind": "statue",
+      "ask": "Which mask goes on the statue with holes where the eyes, nose and mouth should be?",
+      "answer": "Mask without all (Mask w/out all)",
+      "inGameSet": [
+        "Mask without eyes",
+        "Mask without a nose",
+        "Mask without a mouth",
+        "Mask w/out all"
+      ],
+      "distractors": [
+        "Mask without eyes",
+        "Mask without a nose",
+        "Mask without a mouth"
+      ],
+      "variantNote": "UNVERIFIED pairing: no source I read states which mask goes on which statue; the answer is inferred from the statue descriptions. Mask locations also differ between Fandom (mouth mask in Portrait room) and Evil Resource (Large Gallery). The fourth mask name varies ('w/out all'); Evil Resource page for it was not found.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Cemetery behind the hall",
+          "url": "https://residentevil.fandom.com/wiki/Spencer_Mansion/Cemetery_behind_the_hall",
+          "quote": "There are four statues which require the Death masks to release the suspended coffin."
+        },
+        {
+          "name": "Evil Resource - Mask without eyes",
+          "url": "https://www.evilresource.com/resident-evil-remake/items/mask-without-eyes",
+          "quote": "used in conjunction with the three other masks in the Crypt in order to release the suspended coffin"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Good idea for a fan, but the mask-to-statue mapping is unproven in my sources.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Good idea for a fan, but the mask-to-statue mapping is unproven in my sources."
+      }
+    },
+    {
+      "id": "re2-unicorn-medal-statue",
+      "game": "Resident Evil 2 (1998)",
+      "location": "RPD main hall, statue of a maiden",
+      "puzzle": "The Unicorn Medal is placed in a slot in front of the statue to release the Spade Key",
+      "kind": "medallion",
+      "ask": "Which medal is placed on the Statue of a Maiden in the main hall?",
+      "answer": "Unicorn Medal",
+      "inGameSet": [
+        "Unicorn Medal"
+      ],
+      "distractors": [
+        "Eagle Medal",
+        "Wolf Medal",
+        "Jaguar Stone"
+      ],
+      "variantNote": "Distractors come from other puzzles of the SAME game (sewer medals, Claire's stone). Unicorn Medal is in the S.T.A.R.S. office in A scenarios and on Main Hall 2F in B scenarios; in Leon B it is not needed.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-2/items/unicorn-medal",
+          "quote": "used on the \"Statue of a Maiden\" in the Main Hall of the Police Station in order to acquire the Spade Key"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Unicorn Medal",
+          "url": "https://residentevil.fandom.com/wiki/Unicorn_Medal",
+          "quote": "Unicorn Medal is placed in a slot in front of a statue in the main hall to release the Spade Key."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/d/d4/Solving_spade_key_puzzle.jpg/revision/latest?cb=20181031183738",
+          "showsAnswer": true,
+          "note": "Spade Key falling out after the medal is placed (shows result)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Fair: the medal's engraving ('guide me to the maiden who turned to stone') hints it; fans know it.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re2-leon-sewer-chess-plugs",
+      "game": "Resident Evil 2 (1998)",
+      "location": "Sewage disposal, septic pool walkway (Leon)",
+      "puzzle": "Lock designed like a chess board missing four pieces: King, Rook, Bishop, Knight plugs",
+      "kind": "chess-plug",
+      "ask": "Leon's sewer lock is missing four chess pieces; King, Rook and Knight are found - which is the fourth?",
+      "answer": "Bishop Plug",
+      "inGameSet": [
+        "King Plug",
+        "Rook Plug",
+        "Bishop Plug",
+        "Knight Plug"
+      ],
+      "distractors": [
+        "Queen Plug",
+        "Pawn Plug",
+        "Diamond Key"
+      ],
+      "variantNote": "Leon A and B both. Queen Plug and Pawn Plug do NOT exist in this game (they are in the 2019 remake) - taken from outside; Diamond Key is the key that gets the Rook Plug room open. Not a deduction puzzle: pure recall of the four plug names.",
+      "sources": [
+        {
+          "name": "Evil Resource - Bishop Plug",
+          "url": "https://www.evilresource.com/resident-evil-2/items/bishop-plug",
+          "quote": "In conjunction with the King Plug, Knight Plug and the Rook Plug"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Bishop Plug",
+          "url": "https://residentevil.fandom.com/wiki/Bishop_Plug",
+          "quote": "a unique lock that is designed like a chess board missing four pieces"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Recognisable; fair-ish; no picture found; distractors include non-game pieces.",
+      "keep": true,
+      "screen": {
+        "verdict": "held",
+        "reason": "held: Queen/Pawn plugs do not exist in RE2 (1998) — the owner rule is distractors the game itself offers"
+      }
+    },
+    {
+      "id": "re2-sewer-waterfall-medals",
+      "game": "Resident Evil 2 (1998)",
+      "location": "Sewer passage 2 (waterfall mechanism)",
+      "puzzle": "Eagle Medal and Wolf Medal together stop the sewage waterfall",
+      "kind": "other",
+      "ask": "The Eagle Medal is placed; which medal stops the waterfall with it?",
+      "answer": "Wolf Medal",
+      "inGameSet": [
+        "Eagle Medal",
+        "Wolf Medal"
+      ],
+      "distractors": [
+        "Unicorn Medal",
+        "Jaguar Stone",
+        "Serpent Stone"
+      ],
+      "variantNote": "Both scenarios; Claire A has Sherry fetch the Wolf Medal. Distractors from the same game, other puzzles (outside this puzzle).",
+      "sources": [
+        {
+          "name": "Evil Resource - Wolf Medal",
+          "url": "https://www.evilresource.com/resident-evil-2/items/wolf-medal",
+          "quote": "Used in conjunction with the Eagle Medal on the waterfall mechanism"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Wolf Medal",
+          "url": "https://residentevil.fandom.com/wiki/Wolf_Medal",
+          "quote": "one of two medals needed to stop the flow of the water in the sewers"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/6/62/Medals_in_place_re2.jpg/revision/latest?cb=20181101161337",
+          "showsAnswer": true,
+          "note": "both medals in place (shows answer)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Fair: two obvious pieces; the question is simple.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "two-piece pair, near 100% for fans; overlaps the Unicorn Medal option set"
+      }
+    },
+    {
+      "id": "re2-claire-three-stones",
+      "game": "Resident Evil 2 (1998)",
+      "location": "Chief Irons' office (Claire only)",
+      "puzzle": "Jaguar, Eagle and Serpent stones are placed on the panel behind the picture to open the secret elevator",
+      "kind": "stone",
+      "ask": "Jaguar and Eagle stones are placed; which stone completes the panel?",
+      "answer": "Serpent Stone",
+      "inGameSet": [
+        "Jaguar Stone",
+        "Eagle Stone",
+        "Serpent Stone"
+      ],
+      "distractors": [
+        "Unicorn Medal",
+        "Wolf Medal",
+        "Eagle Medal"
+      ],
+      "variantNote": "Claire A and B only. The Jaguar Stone starts as two 'Blue Stone' halves; StrategyWiki calls the trio 'Blue, Eagle, Serpent' (same piece before combining). Distractors from other puzzles in the game.",
+      "sources": [
+        {
+          "name": "Evil Resource - Serpent Stone",
+          "url": "https://www.evilresource.com/resident-evil-2/items/serpent-stone",
+          "quote": "use it on the panel in Chief Irons' Office to access his secret elevator"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Jaguar Stone",
+          "url": "https://residentevil.fandom.com/wiki/Jaguar_Stone",
+          "quote": "It is one of the three stones needed to open a secret door in Chief Iron's office"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Fair for fans of the original; distractors are real game items though from other puzzles.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re2-suit-keys",
+      "game": "Resident Evil 2 (1998)",
+      "location": "Raccoon Police Station doors",
+      "puzzle": "Spade, Diamond, Heart, Club keys open doors with the matching suit lock",
+      "kind": "key-symbol",
+      "ask": "Which key opens the interrogation corridor's diamond lock (Evidence Room / Interrogation Room)?",
+      "answer": "Diamond Key",
+      "inGameSet": [
+        "Spade Key",
+        "Diamond Key",
+        "Heart Key",
+        "Club Key"
+      ],
+      "distractors": [
+        "Spade Key",
+        "Heart Key",
+        "Club Key"
+      ],
+      "variantNote": "Some key uses depend on scenario A/B. The door-lock emblem is only attested for the diamond lock on Fandom (Rook Plug page); not checked for others.",
+      "sources": [
+        {
+          "name": "Evil Resource - Diamond Key",
+          "url": "https://www.evilresource.com/resident-evil-2/items/diamond-key",
+          "quote": "one of four card-suit-themed keys you acquire"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Rook Plug",
+          "url": "https://residentevil.fandom.com/wiki/Rook_Plug",
+          "quote": "locked with a diamond-drawn lock"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Easy, mostly lookup of which door; weak as a puzzle.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Easy, mostly lookup of which door; weak as a puzzle."
+      }
+    },
+    {
+      "id": "re2r-lion-statue-symbols",
+      "game": "Resident Evil 2 (2019)",
+      "location": "RPD main hall 2F, lion statue holding a shield (Lion Medallion)",
+      "puzzle": "Enter three symbols from the Officer's Notebook on the statue to get the Lion Medallion",
+      "kind": "statue",
+      "ask": "Lion statue symbols (first scenario): Lion, Twig, __ ?",
+      "answer": "Eagle",
+      "inGameSet": [
+        "Lion",
+        "Twig",
+        "Eagle"
+      ],
+      "distractors": [
+        "Fish",
+        "Scorpion",
+        "Bow"
+      ],
+      "variantNote": "FIRST scenario (A) only: Lion, Twig, Eagle. Second run (B): Crown, Flame, Flying Bird. Distractor symbols come from the other statues' sets (Unicorn/Maiden), not the lion statue's own dial list (not found).",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Lion Medallion",
+          "url": "https://residentevil.fandom.com/wiki/Lion_Medallion",
+          "quote": "The symbols for the [1st] scenario are: Lion, Twig, Eagle."
+        },
+        {
+          "name": "PowerPyx",
+          "url": "https://www.powerpyx.com/resident-evil-2-remake-all-puzzle-solutions-guide/",
+          "quote": "Lion Statue: Lion, Twig, Eagle / Crown, Flame, Flying Bird (B Scenario)"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/5/5f/RE2make_-_Lion_Medallion_%281%29.jpg/revision/latest?cb=20190308070632",
+          "showsAnswer": true,
+          "note": "Scenario B solution on the statue (shows B answer, not A)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Answer is in an in-game notebook, so it is solvable by reading; not a memory test.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "dial code read from an in-game notebook (Lion, Twig, Eagle): walkthrough lookup"
+      }
+    },
+    {
+      "id": "re2r-unicorn-statue-symbols",
+      "game": "Resident Evil 2 (2019)",
+      "location": "RPD library/lounge, unicorn statue (Unicorn Medallion)",
+      "puzzle": "Three symbols entered on the unicorn statue",
+      "kind": "statue",
+      "ask": "Unicorn statue symbols (first scenario): Fish, __, third symbol?",
+      "answer": "Scorpion",
+      "inGameSet": [
+        "Fish",
+        "Scorpion",
+        "Jar"
+      ],
+      "distractors": [
+        "Twig",
+        "Bow",
+        "Snake"
+      ],
+      "variantNote": "FIRST scenario only: Fish, Scorpion, Jar (Fandom) / Aquarius (PowerPyx) - third symbol NAMING disputed, hence asking for Scorpion. 2nd run: Twins, Scale, Worm. Distractors from other statues' sets.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Puzzles in RE2 (2019)",
+          "url": "https://residentevil.fandom.com/wiki/Puzzles_in_Resident_Evil_2_(2019)",
+          "quote": "[1st]: Fish, Scorpion, Jar"
+        },
+        {
+          "name": "PowerPyx",
+          "url": "https://www.powerpyx.com/resident-evil-2-remake-all-puzzle-solutions-guide/",
+          "quote": "Unicorn Statue: Fish, Scorpion, Aquarius"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Same as lion statue; fair if the notebook is shown.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "dial code lookup; third symbol name disputed (Jar/Aquarius)"
+      }
+    },
+    {
+      "id": "re2r-maiden-statue-symbols",
+      "game": "Resident Evil 2 (2019)",
+      "location": "RPD 3F west storage room, maiden statue (Maiden Medallion)",
+      "puzzle": "Three symbols entered on the maiden statue",
+      "kind": "statue",
+      "ask": "Maiden statue symbols (first scenario): Maid, __, Snake?",
+      "answer": "Bow",
+      "inGameSet": [
+        "Maid",
+        "Bow",
+        "Snake"
+      ],
+      "distractors": [
+        "Twig",
+        "Fish",
+        "Eagle"
+      ],
+      "variantNote": "FIRST scenario only: Maid/Woman, Bow, Snake (Fandom 'Maid', PowerPyx 'Woman' - naming differs). 2nd run: Ram, Harp, Bird. Distractors from other statues' sets.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Puzzles in RE2 (2019)",
+          "url": "https://residentevil.fandom.com/wiki/Puzzles_in_Resident_Evil_2_(2019)",
+          "quote": "[1st]: Maid, Bow, Snake"
+        },
+        {
+          "name": "PowerPyx",
+          "url": "https://www.powerpyx.com/resident-evil-2-remake-all-puzzle-solutions-guide/",
+          "quote": "Maiden Statue: Woman, Bow, Snake / Ram, Harp, Bird (B Scenario)"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Fair if notebook shown.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "dial code lookup; first symbol name disputed (Maid/Woman)"
+      }
+    },
+    {
+      "id": "re2r-goddess-statue-medallions",
+      "game": "Resident Evil 2 (2019)",
+      "location": "RPD main hall, goddess statue",
+      "puzzle": "Lion, Unicorn and Maiden Medallions open the secret passage",
+      "kind": "medallion",
+      "ask": "Two medallions placed (Lion, Unicorn); which completes the goddess statue?",
+      "answer": "Maiden Medallion",
+      "inGameSet": [
+        "Lion Medallion",
+        "Unicorn Medallion",
+        "Maiden Medallion"
+      ],
+      "distractors": [
+        "Lion Medallion",
+        "Unicorn Medallion"
+      ],
+      "variantNote": "Same for Leon and Claire, both scenarios. Only three pieces in the game; the options would repeat placed pieces. No valid third distractor.",
+      "sources": [
+        {
+          "name": "Evil Resource - Lion Medallion",
+          "url": "https://www.evilresource.com/resident-evil-2-remake/items/lion-medallion",
+          "quote": "Inserting all the medallions will reveal a secret passage"
+        },
+        {
+          "name": "PowerPyx",
+          "url": "https://www.powerpyx.com/resident-evil-2-remake-all-puzzle-solutions-guide/",
+          "quote": "insert them in the Goddess Statue in the Main Hall"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Too small: 3 items, no real choice.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Too small: 3 items, no real choice."
+      }
+    },
+    {
+      "id": "re2r-monitor-room-chess-a",
+      "game": "Resident Evil 2 (2019)",
+      "location": "Sewers, Monitor Room (door to the U-Area)",
+      "puzzle": "Six chess plugs in wall sockets; Bishop, Pawn, Knight pre-placed; first run",
+      "kind": "chess-plug",
+      "ask": "First run: right wall holds Pawn, Queen and __ ?",
+      "answer": "King Plug",
+      "inGameSet": [
+        "King Plug",
+        "Queen Plug",
+        "Rook Plug",
+        "Bishop Plug",
+        "Knight Plug",
+        "Pawn Plug"
+      ],
+      "distractors": [
+        "Rook Plug",
+        "Bishop Plug",
+        "Knight Plug"
+      ],
+      "variantNote": "A SCENARIO / FIRST RUN: left wall Bishop, Rook, Knight; right wall Pawn, Queen, King (GamesRadar, PowerPyx; Vandal and Fandom list the same sets in the opposite order, reading from the far end). Differs on 2nd run.",
+      "sources": [
+        {
+          "name": "PowerPyx",
+          "url": "https://www.powerpyx.com/resident-evil-2-remake-all-puzzle-solutions-guide/",
+          "quote": "Right Wall = Pawn, Queen, King & Left Wall = Bishop, Rook, Knight"
+        },
+        {
+          "name": "GamesRadar",
+          "url": "https://gamesradar.com/resident-evil-2-remake-plug-puzzle-chess-piece-location-monitor-room",
+          "quote": "place the Bishop, Rook, and Knight on the left side wall and Pawn, Queen, and King into the right wall"
+        },
+        {
+          "name": "Vandal",
+          "url": "https://vandal.elespanol.com/en/resident-evil-2-remake/resident-evil-2-remake-chess-plug-puzzle-solution-a-and-b.html",
+          "quote": "place the Knight, Rook, and Bishop Plugs"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/0/03/RE2_remake_Plug_solution_%281st%29.png/revision/latest?cb=20190130210732",
+          "showsAnswer": true,
+          "note": "Fandom solution image, 1st run (shows answer)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Recognisable chess set; layout recall rather than deduction (a wall note hints); distractors all in-puzzle.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "which wall holds which plug is layout recall; sources list the order both ways"
+      }
+    },
+    {
+      "id": "re2r-monitor-room-chess-b",
+      "game": "Resident Evil 2 (2019)",
+      "location": "Sewers, Monitor Room",
+      "puzzle": "Same sockets, second run solution",
+      "kind": "chess-plug",
+      "ask": "Second run: left wall holds King, Bishop and __ ?",
+      "answer": "Queen Plug",
+      "inGameSet": [
+        "King Plug",
+        "Queen Plug",
+        "Rook Plug",
+        "Bishop Plug",
+        "Knight Plug",
+        "Pawn Plug"
+      ],
+      "distractors": [
+        "Rook Plug",
+        "Knight Plug",
+        "Pawn Plug"
+      ],
+      "variantNote": "B SCENARIO / 2ND RUN: left wall King, Bishop, Queen; right wall Knight, Rook, Pawn (GamesRadar, Vandal; PowerPyx reverse order). Fandom lists the same set differently (Knight, Rook, Pawn / King, Bishop, Queen).",
+      "sources": [
+        {
+          "name": "PowerPyx",
+          "url": "https://www.powerpyx.com/resident-evil-2-remake-all-puzzle-solutions-guide/",
+          "quote": "Right Wall = Pawn, Rook, Knight & Left Wall = Queen, Bishop, King"
+        },
+        {
+          "name": "GamesRadar",
+          "url": "https://gamesradar.com/resident-evil-2-remake-plug-puzzle-chess-piece-location-monitor-room",
+          "quote": "the King, Bishop and Queen go in the left wall, and the Knight, Rook, and Pawn in the right"
+        },
+        {
+          "name": "Vandal",
+          "url": "https://vandal.elespanol.com/en/resident-evil-2-remake/resident-evil-2-remake-chess-plug-puzzle-solution-a-and-b.html",
+          "quote": "On the left: starting from the far end, place the King, Bishop, and Queen Plugs."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Same as A; second-run only, so lower fan recognition.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Same as A; second-run only, so lower fan recognition."
+      }
+    },
+    {
+      "id": "re2r-suit-keys",
+      "game": "Resident Evil 2 (2019)",
+      "location": "Raccoon Police Station doors",
+      "puzzle": "Spade, Diamond, Heart, Club keys open doors",
+      "kind": "key-symbol",
+      "ask": "Which key unlocks the door between the Main Hall 2F and the Library?",
+      "answer": "Spade Key",
+      "inGameSet": [
+        "Spade Key",
+        "Diamond Key",
+        "Heart Key",
+        "Club Key"
+      ],
+      "distractors": [
+        "Diamond Key",
+        "Heart Key",
+        "Club Key"
+      ],
+      "variantNote": "Some door uses are scenario-specific. Door-lock emblem pictures not verified.",
+      "sources": [
+        {
+          "name": "Evil Resource - Spade Key",
+          "url": "https://www.evilresource.com/resident-evil-2-remake/items/spade-key",
+          "quote": "Used to unlock the door between the Main Hall 2F and the Library"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Lookup, not a puzzle.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Lookup, not a puzzle."
+      }
+    },
+    {
+      "id": "re3-1999-city-hall-gate-clock-gems",
+      "game": "Resident Evil 3: Nemesis (1999)",
+      "location": "Raccoon City Hall gate, gem clock",
+      "puzzle": "A twelve-gem clock beside the City Hall gate lacks two gems; Jill sets the missing ones to open the gate",
+      "kind": "key-symbol",
+      "ask": "The City Hall gate clock is missing two gems. One is the Emerald. Which is the other?",
+      "answer": "Sapphire",
+      "inGameSet": [
+        "Sapphire",
+        "Emerald"
+      ],
+      "distractors": [
+        "Amber Ball",
+        "Obsidian Ball",
+        "Crystal Ball"
+      ],
+      "variantNote": "Fixed. All three distractors are taken from OUTSIDE this puzzle (the Clock Tower ball puzzle, same game); no other named gem key items exist in this game. In-game they were the Blue Gem / Green Gem in the Japanese-original names.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-nemesis/items/sapphire",
+          "quote": "This is used in the clock puzzle to unlock the City Hall Gate."
+        },
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-nemesis/items/emerald",
+          "quote": "This is used in the clock puzzle to unlock the City Hall Gate."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Sapphire",
+          "quote": "\"A clock is not functioning. Two gems are missing from the hour plate.\""
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/a/af/Hall%27s_clock.jpg/revision/latest?cb=20120710194231",
+          "showsAnswer": false,
+          "note": "City Hall gate and the gem clock before solving (viewed; clock face small, gem colours hard to read)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Real, recognisable early-game puzzle, but the two gems are colour-coded blue/green rather than distinct symbols and only two are missing, so it is easy; distractors are weak (outside-puzzle balls).",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "distractors are Balls, the answer a gem: the option form gives it away"
+      }
+    },
+    {
+      "id": "re3-1999-clock-tower-three-balls",
+      "game": "Resident Evil 3: Nemesis (1999)",
+      "location": "Saint Michael Clock Tower, storeroom (Past/Present/Future Goddess clocks)",
+      "puzzle": "Amber, Crystal and Obsidian Balls are placed on the three goddess clocks to shift the hours and reveal the Gold Gear",
+      "kind": "other",
+      "ask": "Which ball adds three hours on the Present Goddess clock?",
+      "answer": "Amber Ball",
+      "inGameSet": [
+        "Amber Ball",
+        "Crystal Ball",
+        "Obsidian Ball"
+      ],
+      "distractors": [
+        "Crystal Ball",
+        "Obsidian Ball",
+        "Sapphire"
+      ],
+      "variantNote": "Only the Amber Ball's offsets were read (Past -3h, Present +3h, Future +6h). Crystal/Obsidian values and whether the start times are fixed were NOT read, so the full answer is unconfirmed. StrategyWiki was blocked (Cloudflare 403).",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-nemesis/items/amber-ball",
+          "quote": "Used in conjunction with the two other balls, the Crystal Ball and the Obsidian Ball, to retrieve the Gold Gear from behind the Present Goddess clock"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Amber_Ball",
+          "quote": "Minus three hours, using on the \"Past Goddess\"; Plus three hours, using in the \"Present Goddess\"; Plus six hours, using on the \"Future Goddess\""
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/f/ff/Amber_maiden.jpg/revision/latest?cb=20120610212031",
+          "showsAnswer": false,
+          "note": "maiden statue holding the Amber Ball tray (file downloaded, not viewed in detail)"
+        }
+      ],
+      "confidence": "single",
+      "fairness": "Arithmetic/rule puzzle, not a symbol puzzle; a fan could not reason to a named ball without the offsets.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Arithmetic/rule puzzle, not a symbol puzzle; a fan could not reason to a named ball without the offsets."
+      }
+    },
+    {
+      "id": "re3-1999-fountain-book-of-wisdom",
+      "game": "Resident Evil 3: Nemesis (1999)",
+      "location": "Downtown fountain, restaurant front road",
+      "puzzle": "A hollow beside the fountain reads 'Place your wisdom here'; the Book of Wisdom from the Mayor Warren statue is set there so the Future Compass can be taken safely",
+      "kind": "other",
+      "ask": "Which bronze object fits the hollow marked 'Place your wisdom here'?",
+      "answer": "Book of Wisdom",
+      "inGameSet": [
+        "Book of Wisdom",
+        "Future Compass"
+      ],
+      "distractors": [
+        "Future Compass",
+        "Square Crank",
+        "Winder Key"
+      ],
+      "variantNote": "Fixed. Distractors: Future Compass is from the same puzzle; Square Crank and Winder Key are other key items from outside the puzzle. ER and Fandom place the book/statue slightly differently (Three Points Street vs City Hall) but agree on the fountain step.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-nemesis/items/future-compass",
+          "quote": "Once you have acquired this compass you can place it on the statue of Mayor Warren"
+        },
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-nemesis/items/book-of-wisdom",
+          "quote": "This book is used to stop the water flow in the Water Feature Area."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Book_of_Wisdom",
+          "quote": "\"Place your wisdom here.\" There's a hollow space for something to be put in."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/f/f3/Book_hollow.jpg/revision/latest?cb=20120716163647",
+          "showsAnswer": false,
+          "note": "empty hollow with the on-screen text 'Place your wisdom here' (viewed)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Recognisable and the wording hints at the answer, but it is an item-fetch puzzle rather than a symbol puzzle; mild fit for the family.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "\"Place your wisdom here\" names the answer"
+      }
+    },
+    {
+      "id": "re3-1999-gold-silver-gear",
+      "game": "Resident Evil 3: Nemesis (1999)",
+      "location": "Clock Tower, bell mechanism",
+      "puzzle": "Gold Gear + Silver Gear combine into the Chronos Gear for the bell mechanism",
+      "kind": "other",
+      "ask": "Which gear do you combine with the Silver Gear?",
+      "answer": "Gold Gear",
+      "inGameSet": [
+        "Gold Gear",
+        "Silver Gear",
+        "Chronos Gear"
+      ],
+      "distractors": [
+        "Chronos Gear",
+        "Bezel Key",
+        "Winder Key"
+      ],
+      "variantNote": "Dropped: item combine, not a puzzle with a visible missing slot.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-nemesis/items/gold-gear",
+          "quote": "You need to combine this with the Silver Gear in order to create the Chronos Gear"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Gold_Gear",
+          "quote": "When it is combined with the Silver Gear, it forms the Chronos Gear"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Inventory combine; no picture of an incomplete puzzle.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Inventory combine; no picture of an incomplete puzzle."
+      }
+    },
+    {
+      "id": "re3-1999-park-fountain-crests",
+      "game": "Resident Evil 3: Nemesis (1999)",
+      "location": "Park",
+      "puzzle": "Brief suggested park fountain crests",
+      "kind": "crest",
+      "ask": "n/a",
+      "answer": "n/a",
+      "inGameSet": [],
+      "distractors": [],
+      "variantNote": "No such puzzle found: Evil Resource's complete key-item list for the game has no crest/medallion items, and the only fountain puzzle found is the Book of Wisdom one above. Not invented.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-nemesis/items",
+          "quote": "Key items list (Sapphire, Emerald, balls, gears, keys, cranks; no crests)"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "n/a",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: n/a"
+      }
+    },
+    {
+      "id": "re3-2020-clock-tower-commemoration-jewels",
+      "game": "Resident Evil 3 (2020)",
+      "location": "Subway ticket gate, Clock Tower Commemoration monument",
+      "puzzle": "Three jewels (Red, Blue, Green) are slotted into the monument in any order; each reveals a reward",
+      "kind": "key-symbol",
+      "ask": "Which jewel is missing when the Red and Green are already placed?",
+      "answer": "Blue Jewel",
+      "inGameSet": [
+        "Red Jewel",
+        "Blue Jewel",
+        "Green Jewel"
+      ],
+      "distractors": [
+        "Fancy Box",
+        "Battery",
+        "Locker Room Key"
+      ],
+      "variantNote": "Jewels go in any order and Jill auto-places them, so no positional puzzle. Distractors are outside the puzzle.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-remake/items/blue-jewel",
+          "quote": "one of three jewels that can be used on the puzzle in the Subway Ticket Gate"
+        },
+        {
+          "name": "GamePressure",
+          "url": "https://www.gamepressure.com/resident-evil-3-remake/clock-tower-commemoration-puzzle/z9d230",
+          "quote": "You can find the crystals in any order."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Essentially a fetch/collect task with colour names; no symbol reasoning.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Essentially a fetch/collect task with colour names; no symbol reasoning."
+      }
+    },
+    {
+      "id": "re3-2020-overall-note",
+      "game": "Resident Evil 3 (2020)",
+      "location": "whole game",
+      "puzzle": "No other symbol/crest/lock puzzles found",
+      "kind": "other",
+      "ask": "n/a",
+      "answer": "n/a",
+      "inGameSet": [],
+      "distractors": [],
+      "variantNote": "Evil Resource's key-item list contains only: Fire Hose, Bolt Cutters, Case, Lock Pick, Fancy Box, three Jewels, Alley Key, Battery Pack, ID cards, keys, tape player, vaccine parts, Override Key. Only the jewel monument is even remotely a puzzle.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-3-remake/items",
+          "quote": "Key items list"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Game has essentially no suitable puzzles; recommend no missing-symbol rows.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Game has essentially no suitable puzzles; recommend no missing-symbol rows."
+      }
+    },
+    {
+      "id": "re4-2005-castle-chimera-ornaments",
+      "game": "Resident Evil 4 (2005)",
+      "location": "Castle audience/main hall, chimera wall relief",
+      "puzzle": "Lion, Goat and Serpent Ornaments complete the chimera relief; the wall then slides up",
+      "kind": "statue",
+      "ask": "The chimera relief has the Lion and Goat ornaments placed. Which ornament is still missing?",
+      "answer": "Serpent Ornament",
+      "inGameSet": [
+        "Lion Ornament",
+        "Goat Ornament",
+        "Serpent Ornament"
+      ],
+      "distractors": [
+        "Piece of the Holy Beast, Eagle",
+        "Piece of the Holy Beast, Panther",
+        "Stone Tablet"
+      ],
+      "variantNote": "Same in main game; all distractors are wall-relief/tablet pieces from outside this puzzle (Island Holy Beast relief and Castle storage pedestal). ER lists Normal/Professional.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4/items/goat-ornament",
+          "quote": "once combined depicts a chimera. Once complete, the entire wall will slide up"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Goat_Ornament",
+          "quote": "to complete the Chimera relief"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/f/fb/Resident_Evil_4_Holy_Beast_slab.png/revision/latest?cb=20200116180227",
+          "showsAnswer": false,
+          "note": "UNSURE: Fandom file named 'Holy Beast slab', shows a relief with three empty slots and the caption 'Pieces are missing...'; could be the island relief or the chimera relief. Confirm before use."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Iconic, three clearly different animals; only the sculpted-relief shape tells the player which is missing, so a fan can reason it out but must remember the chimera's parts.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "same puzzle as the RE4 (2023) chimera row; distractors differ in form (\"Piece of the Holy Beast, …\")"
+      }
+    },
+    {
+      "id": "re4-2005-island-holy-beast-relief",
+      "game": "Resident Evil 4 (2005)",
+      "location": "Island, fortress/sand ruins wall relief",
+      "puzzle": "Three Holy Beast pieces (Panther, Eagle, Serpent) are set in the wall relief to open the exit",
+      "kind": "statue",
+      "ask": "Panther and Eagle pieces are placed in the island wall relief. Which piece is missing?",
+      "answer": "Piece of the Holy Beast, Serpent",
+      "inGameSet": [
+        "Piece of the Holy Beast, Panther",
+        "Piece of the Holy Beast, Eagle",
+        "Piece of the Holy Beast, Serpent"
+      ],
+      "distractors": [
+        "Lion Ornament",
+        "Goat Ornament",
+        "Serpent Ornament"
+      ],
+      "variantNote": "Same for every run. Distractors are the castle chimera ornaments (outside this puzzle, but the obvious tempting set).",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4/items/piece-of-the-holy-beast-serpent",
+          "quote": "You need to place this, along with the Eagle Piece and the Panther Piece"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Piece_of_the_Holy_Beast,_Panther",
+          "quote": "It is one of the three insignias needed to open the gate at the end of the Fortress Ruins in Chapter 5-3."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/f/fb/Resident_Evil_4_Holy_Beast_slab.png/revision/latest?cb=20200116180227",
+          "showsAnswer": false,
+          "note": "Fandom captions this 'Each of the three pieces are to be put into this wall' but the image looks like it may be the castle chimera relief; unconfirmed"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Late-game, less memorable than the castle relief; the Serpent piece is obtained from Krauser so recall of the relief itself is weak.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Late-game, less memorable than the castle relief; the Serpent piece is obtained from Krauser so recall of the relief itself is weak."
+      }
+    },
+    {
+      "id": "re4-2005-castle-grails",
+      "game": "Resident Evil 4 (2005)",
+      "location": "Castle lobby, windowed corridor, King and Queen statues",
+      "puzzle": "The King's Grail and Queen's Grail are placed in the hands of the matching statues to open the Ballroom door",
+      "kind": "statue",
+      "ask": "Which grail goes into the King statue's hands?",
+      "answer": "King's Grail",
+      "inGameSet": [
+        "King's Grail",
+        "Queen's Grail"
+      ],
+      "distractors": [
+        "Queen's Grail",
+        "Golden Sword",
+        "Platinum Sword"
+      ],
+      "variantNote": "On Easy the King's Grail is already placed. Two of three distractors are outside the puzzle (swords from the Barracks).",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4/items/kings-grail",
+          "quote": "Place this grail inside the hands of the King statue."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/King%27s_Grail",
+          "quote": "This item and the Queen's Grail are placed on the statues in the castle lobby"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/a/a0/KingsGrail.png/revision/latest?cb=20100615053154",
+          "showsAnswer": true,
+          "note": "item render of the King's Grail (not viewed in detail)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Name literally matches the statue, so it is a 50/50 with no hidden reasoning.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Name literally matches the statue, so it is a 50/50 with no hidden reasoning."
+      }
+    },
+    {
+      "id": "re4-2005-castle-swords",
+      "game": "Resident Evil 4 (2005)",
+      "location": "Castle Barracks sliding door",
+      "puzzle": "Swap the Platinum and Golden Swords between wall plates to open the door",
+      "kind": "other",
+      "ask": "Which sword sits on the platinum plate?",
+      "answer": "Platinum Sword",
+      "inGameSet": [
+        "Platinum Sword",
+        "Golden Sword"
+      ],
+      "distractors": [
+        "Golden Sword",
+        "King's Grail",
+        "Queen's Grail"
+      ],
+      "variantNote": "Dropped: two items, a swap, and the Fandom wording ('sword must be placed on the platinum plate') is thin.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4/items/platinum-sword",
+          "quote": "Simply swap this one for the Golden Sword, and vise versa, and the door will open."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Platinum_Sword",
+          "quote": "The sword must be placed on the platinum plate."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Binary swap.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Binary swap."
+      }
+    },
+    {
+      "id": "re4-2005-valley-hexagonal-emblem-halves",
+      "game": "Resident Evil 4 (2005)",
+      "location": "Valley gate (Chapter 1-2)",
+      "puzzle": "Two emblem halves combine into the Hexagonal Emblem that opens the valley's blue double doors",
+      "kind": "key-symbol",
+      "ask": "Which piece joins the Emblem (Left half) to open the valley gate?",
+      "answer": "Emblem (Right half)",
+      "inGameSet": [
+        "Emblem (Left half)",
+        "Emblem (Right half)",
+        "Hexagonal Emblem"
+      ],
+      "distractors": [
+        "Moonstone (Right half)",
+        "Round Insignia",
+        "Insignia Key"
+      ],
+      "variantNote": "Dropped: item combine; distractors from outside.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4/items/emblem-left-half",
+          "quote": "You need to combine this with the Emblem (Right half) in order to create the Hexagonal Emblem."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Emblem_(Right_half)",
+          "quote": "It is used to open a big door to escape the valley in Chapter 1-2"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Trivial pair.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Trivial pair."
+      }
+    },
+    {
+      "id": "re4-2005-misc-moonstone-insignia",
+      "game": "Resident Evil 4 (2005)",
+      "location": "Castle Courtyard / servant's quarters",
+      "puzzle": "Moonstone halves form Blue Moonstone; Salazar Family Insignia placed on a podium",
+      "kind": "other",
+      "ask": "n/a",
+      "answer": "Blue Moonstone / Salazar Family Insignia",
+      "inGameSet": [
+        "Moonstone (Left half)",
+        "Moonstone (Right half)",
+        "Salazar Family Insignia"
+      ],
+      "distractors": [],
+      "variantNote": "Dropped: item combines/one-slot placements; Moonstone pieces not needed on Easy.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4/items/blue-moonstone",
+          "quote": "created by combining the Moonstone (Left half) and the Moonstone (Right half)"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom)",
+          "url": "https://residentevil.fandom.com/wiki/Salazar_Family_Insignia",
+          "quote": "placing it in a pedestal in order to open a door"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Single-slot, no choice.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Single-slot, no choice."
+      }
+    },
+    {
+      "id": "re4r-2023-grand-hall-chimera-heads",
+      "game": "Resident Evil 4 (2023)",
+      "location": "Castle Grand Hall, headless chimera statue",
+      "puzzle": "Lion, Serpent and Goat heads are collected from rooms off the Grand Hall and slotted onto the chimera statue",
+      "kind": "statue",
+      "ask": "The chimera statue has the Lion and Goat heads fitted. Which head is missing?",
+      "answer": "Serpent Head",
+      "inGameSet": [
+        "Lion Head",
+        "Goat Head",
+        "Serpent Head"
+      ],
+      "distractors": [
+        "Unicorn Horn",
+        "Apostate's Head",
+        "Blasphemer's Head"
+      ],
+      "variantNote": "Same on all difficulties as far as read. Distractors are outside the puzzle (other statue pieces in the game); the original 2005 Ornament names are a closer match but belong to the other game.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4-remake/items/goat-head",
+          "quote": "A statue piece in the shape of a goat's head."
+        },
+        {
+          "name": "GamesRadar",
+          "url": "https://www.gamesradar.com/resident-evil-4-headless-statue-grand-hall",
+          "quote": "You need to collect three golden animal heads – a lion, a snake, and a goat"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://cdn.mos.cms.futurecdn.net/otEvvUPcNm226kGFmBpX98-1920-80.jpg",
+          "showsAnswer": true,
+          "note": "GamesRadar header image: statue with goat head attached, lion and snake heads shown (GamesRadar watermark; viewed)"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Iconic and instantly recognisable; head-per-body-part is easy to reason about.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re4r-2023-treasury-swords",
+      "game": "Resident Evil 4 (2023)",
+      "location": "Castle Treasury, four wall murals",
+      "puzzle": "Four decorative swords are placed on the four south-wall murals; each matches its scene",
+      "kind": "symbol-lock",
+      "ask": "Which sword goes on the mural of a soldier being knighted (kneeling knight)?",
+      "answer": "Golden Sword",
+      "inGameSet": [
+        "Iron Sword",
+        "Golden Sword",
+        "Bloodied Sword",
+        "Rusted Sword"
+      ],
+      "distractors": [
+        "Iron Sword",
+        "Bloodied Sword",
+        "Rusted Sword"
+      ],
+      "variantNote": "Fixed mural order (Iron: standing knight; Golden: kneeling/knighted; Bloodied: one knight stabbing another; Rusted: gravestone). Not checked per difficulty. Other murals depict the swords themselves, so the scene hints at the answer.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4-remake/items/golden-sword",
+          "quote": "This specific sword should be placed in the second wall mural on the southern side of the room, i.e. the depiction of a soldier being knighted."
+        },
+        {
+          "name": "PC Gamer",
+          "url": "https://www.pcgamer.com/resident-evil-4-remake-sword-puzzle",
+          "quote": "Knight kneeling: Golden Sword"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://cdn.mos.cms.futurecdn.net/uHcfqGpE3eh3aNxNiw2dnW-1920-80.jpg",
+          "showsAnswer": true,
+          "note": "PC Gamer header: Leon at the four murals; the murals already show painted swords; viewed"
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Best reasoning puzzle here: all four distractors are the game's own swords and a fan can match sword to scene, though the Rusted/Iron split needs memory.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re4r-2023-mural-cave-heads",
+      "game": "Resident Evil 4 (2023)",
+      "location": "Village, Mural Cave",
+      "puzzle": "Apostate's Head and Blasphemer's Head go on the two stone hands to release the Church Insignia",
+      "kind": "statue",
+      "ask": "n/a",
+      "answer": "Apostate's Head / Blasphemer's Head",
+      "inGameSet": [
+        "Apostate's Head",
+        "Blasphemer's Head"
+      ],
+      "distractors": [],
+      "variantNote": "Dropped: either head goes on either hand per a search snippet (page not opened); the heads are never confused with anything.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4-remake/items/apostates-head",
+          "quote": "Place this along with the Blasphemer's Head on the two giant stone hands"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Not a missing-piece puzzle.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Not a missing-piece puzzle."
+      }
+    },
+    {
+      "id": "re4r-2023-lake-hexagon-pieces",
+      "game": "Resident Evil 4 (2023)",
+      "location": "Village, Lake Jetty stone pedestal",
+      "puzzle": "Hexagon Pieces A, B and C rotate to form an image",
+      "kind": "symbol-lock",
+      "ask": "n/a",
+      "answer": "n/a",
+      "inGameSet": [
+        "Hexagon Piece A",
+        "Hexagon Piece B",
+        "Hexagon Piece C"
+      ],
+      "distractors": [],
+      "variantNote": "Dropped: rotation puzzle (no named missing piece) and search snippets say the solution varies by difficulty (PowerPyx, ProGameGuides). Not opened.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4-remake/items/hexagon-piece-a",
+          "quote": "rotate it so the pattern matches up, will reveal a hidden treasure"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Rotation puzzle; difficulty-dependent.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Rotation puzzle; difficulty-dependent."
+      }
+    },
+    {
+      "id": "re4r-2023-church-dials-unverified",
+      "game": "Resident Evil 4 (2023)",
+      "location": "Village church altar",
+      "puzzle": "Coloured dials rotated to align stained-glass light into the Iluminados insignia",
+      "kind": "symbol-lock",
+      "ask": "n/a",
+      "answer": "n/a",
+      "inGameSet": [
+        "Blue Dial"
+      ],
+      "distractors": [],
+      "variantNote": "UNVERIFIED and dropped: rotation puzzle; only Blue Dial named; other dial names not read.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4-remake/items/blue-dial",
+          "quote": "one of three coloured dials used to control the light display within the Church"
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Rotation, not piece choice.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Rotation, not piece choice."
+      }
+    },
+    {
+      "id": "re4r-2023-small-library-insignia-unicorn-horns",
+      "game": "Resident Evil 4 (2023)",
+      "location": "Castle Small Library C / Antechamber",
+      "puzzle": "Salazar Family Insignia fits a wall slot; two identical Unicorn Horns go into unicorn statues",
+      "kind": "other",
+      "ask": "n/a",
+      "answer": "n/a",
+      "inGameSet": [
+        "Salazar Family Insignia",
+        "Unicorn Horn"
+      ],
+      "distractors": [],
+      "variantNote": "Dropped: single-slot and identical-piece puzzles.",
+      "sources": [
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4-remake/items/salazar-family-insignia",
+          "quote": "inserted into the wall in the Small Library C room"
+        },
+        {
+          "name": "Evil Resource",
+          "url": "https://www.evilresource.com/resident-evil-4-remake/items/unicorn-horn",
+          "quote": "There are two of these metal horns to collect."
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "No choice among pieces.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: No choice among pieces."
+      }
+    },
+    {
+      "id": "re7-yard-toy-axe-shadow",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Main House yard (courtyard) beside the Testing Area door, hidden shadow plinth next to a sealed chest",
+      "puzzle": "A pedestal/light-projector plinth next to a white chest; the right object turned into the right angle throws a shadow that opens the chest (reward: Stabilizer)",
+      "kind": "shadow",
+      "ask": "Which item do you place on the yard's shadow plinth to open the chest?",
+      "answer": "Toy Axe",
+      "inGameSet": [
+        "Toy Axe",
+        "Wooden Statuette",
+        "Stone Statuette"
+      ],
+      "distractors": [
+        "Wooden Statuette",
+        "Stone Statuette",
+        "Ox Statuette"
+      ],
+      "distractorNote": "Wooden and Stone Statuette are the other two shadow-plinth items; Ox Statuette is a statuette key item from a different puzzle (door indentation), taken from outside the puzzle.",
+      "variantNote": "Same on all difficulties per Evil Resource; Toy Axe found in Main House attic (reached via Kid's Room). Shadow shape is a '7' per Gameranx only.",
+      "sources": [
+        {
+          "name": "Evil Resource - Toy Axe",
+          "url": "https://www.evilresource.com/resident-evil-7/items/toy-axe",
+          "quote": "This item is what must be used to solve the shadow plinth puzzle in the Courtyard in order to unlock the nearby large white chest."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Toy Axe",
+          "url": "https://residentevil.fandom.com/wiki/Toy_Axe",
+          "quote": "The Toy Axe is used to solve the shadow puzzle in the Yard where the Main House meets the Testing Area, which rewards the player with a Stabilizer."
+        },
+        {
+          "name": "Gameranx RE7 puzzle guide",
+          "url": "https://gameranx.com/features/id/89663/article/resident-evil-7-biohazard-how-to-solve-every-puzzle-solutions-guide/",
+          "quote": "Turn the Toy Axe so the shadow resembles a \"7\"."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/c/c4/RESIDENT_EVIL_7_biohazard_Toy_Axe_use_location.jpg",
+          "showsAnswer": false,
+          "note": "OPENED: empty pedestal, chest and '135 9' scratched on the wall; item not placed. Rights unknown."
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/a/a6/RESIDENT_EVIL_7_biohazard_Toy_Axe_solution.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; Fandom caption 'Puzzle solution'."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "A fan who found the hidden plinth can reason 'the item is an axe-shaped thing'; hidden/optional puzzle so only part of players saw it. Fair but obscure.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "optional hidden puzzle; shadow shape single-source"
+      }
+    },
+    {
+      "id": "re7-main-hall-wooden-statuette-shadow",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Main House 1F Main Hall, light projector plinth (reveals hidden passage)",
+      "puzzle": "Statuette from the drained 2F bathtub goes on the plinth; rotate it until the projected shadow forms the picture",
+      "kind": "shadow",
+      "ask": "Which statuette do you place on the Main Hall's light projector plinth?",
+      "answer": "Wooden Statuette",
+      "inGameSet": [
+        "Wooden Statuette",
+        "Stone Statuette",
+        "Toy Axe"
+      ],
+      "distractors": [
+        "Stone Statuette",
+        "Toy Axe",
+        "Ox Statuette"
+      ],
+      "distractorNote": "Stone Statuette and Toy Axe are the game's other plinth items; Ox Statuette is from outside the puzzle (door indentation in the same Main Hall area).",
+      "variantNote": "Madhouse: Wooden Statuette OR Scorpion Key is enough to progress, so the statuette can be skipped (Fandom). Shadow shape is an eagle/bird per Gameranx only (not confirmed by Evil Resource/Fandom). Correlated with the other plinth rows - use at most one or two in a batch.",
+      "sources": [
+        {
+          "name": "Evil Resource - Wooden Statuette",
+          "url": "https://www.evilresource.com/resident-evil-7/items/wooden-statuette",
+          "quote": "This is used to solve the Light Projector Plinth puzzle in the Main House's Main Hall in order to reveal the Hidden Passage."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Wooden Statuette",
+          "url": "https://residentevil.fandom.com/wiki/Wooden_Statuette",
+          "quote": "The Wooden Statuette is used to solve the shadowbox puzzle in Main Hall 1F to allow access to the Drawing Room."
+        },
+        {
+          "name": "Gameranx RE7 puzzle guide",
+          "url": "https://gameranx.com/features/id/89663/article/resident-evil-7-biohazard-how-to-solve-every-puzzle-solutions-guide/",
+          "quote": "Place it on the pedestal in Main House 1F, Main Hall. Adjust the statue so that an eagle shadow silhouette appears on the painting."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/0/0e/RESIDENT_EVIL_7_biohazard_Wooden_Statuette_use_location.jpg",
+          "showsAnswer": false,
+          "note": "NOT opened; Fandom caption 'Use location'. Rights unknown."
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/7/79/RESIDENT_EVIL_7_biohazard_Wooden_Statuette_solution.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; Fandom caption 'Puzzle solution'."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Main-path puzzle every player does (except Madhouse skip); item name is a lookup but shape-reasoning (bird shadow) is gettable.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re7-old-house-gallery-stone-statuette",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Old House 1F Gallery, light projector plinth (hidden passage)",
+      "puzzle": "Stone Statuette from the Old House cellar workbench is rotated on the gallery plinth to reveal a hidden passage",
+      "kind": "shadow",
+      "ask": "Which statuette solves the shadow puzzle in the Old House gallery?",
+      "answer": "Stone Statuette",
+      "inGameSet": [
+        "Stone Statuette",
+        "Wooden Statuette",
+        "Toy Axe"
+      ],
+      "distractors": [
+        "Wooden Statuette",
+        "Toy Axe",
+        "Ox Statuette"
+      ],
+      "distractorNote": "Ox Statuette from outside the puzzle.",
+      "variantNote": "Same on all difficulties (Evil Resource lists Easy/Normal/Madhouse identical).",
+      "sources": [
+        {
+          "name": "Evil Resource - Stone Statuette",
+          "url": "https://www.evilresource.com/resident-evil-7/items/stone-statuette",
+          "quote": "This is used to solve the Light Projector Plinth puzzle in the Gallery of the Old House in order to reveal the Hidden Passage."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Stone Statuette",
+          "url": "https://residentevil.fandom.com/wiki/Stone_Statuette",
+          "quote": "The Stone Statuette is used to solve the shadow puzzle in the Gallery of Old House 1F."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/8/83/RESIDENT_EVIL_7_biohazard_Stone_Statuette_use_locationjpg.jpg",
+          "showsAnswer": false,
+          "note": "NOT opened; Fandom caption 'Location to use'."
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/4/46/RESIDENT_EVIL_7_biohazard_Stone_Statuette_solution.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; Fandom caption 'Puzzle solution'."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Main-path Old House puzzle; answer set is the same three plinth items as the other shadow rows, so wrong options are credible. Neither source names the shadow shape.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "location lookup; no source names the shadow shape"
+      }
+    },
+    {
+      "id": "re7-main-corridor-ox-statuette-door",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Main House, door at the end of the Main Corridor leading to the Main Hall",
+      "puzzle": "A door has a statuette-shaped indentation; the headless ox statuette from the garage picture frame fits it",
+      "kind": "statue",
+      "ask": "Which statuette fits the indentation in the door to the Main Hall?",
+      "answer": "Ox Statuette",
+      "inGameSet": [
+        "Ox Statuette"
+      ],
+      "distractors": [
+        "Wooden Statuette",
+        "Stone Statuette",
+        "Toy Axe"
+      ],
+      "distractorNote": "All three are other statuette/plinth key items from the same game; none belongs to this puzzle.",
+      "variantNote": "Same on all difficulties. NB ludo.guide claims Ox Statuette makes a spider shadow - contradicts Evil Resource and Fandom; ludo.guide looks unreliable and was ignored.",
+      "sources": [
+        {
+          "name": "Evil Resource - Ox Statuette",
+          "url": "https://www.evilresource.com/resident-evil-7/items/ox-statuette",
+          "quote": "This is used in the indentation of the door at the end of the Main House's Main Corridor in order to access the Main Hall."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Ox Statuette",
+          "url": "https://residentevil.fandom.com/wiki/Ox_Statuette",
+          "quote": "The Ox Statuette is used to open up the Main Hall."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/3/3a/RESIDENT_EVIL_7_biohazard_Ox_Statuette_use_location.jpg",
+          "showsAnswer": false,
+          "note": "NOT opened; Fandom caption 'use location'."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Unique-looking item, 'headless ox' is memorable; but options are all key items so it is a recall question, not deduction.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "the ox-shaped indentation names the answer"
+      }
+    },
+    {
+      "id": "re7-crow-key-door",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Old House (door to Altar / 2F) and Main House Drawing Room door to Supplies",
+      "puzzle": "Doors decorated with a dead two-headed crow and an upside-down triangle match the key's bow",
+      "kind": "key-symbol",
+      "ask": "Which key opens the door decorated with a dead crow and an inverted triangle?",
+      "answer": "Crow Key",
+      "inGameSet": [
+        "Snake Key",
+        "Scorpion Key",
+        "Crow Key"
+      ],
+      "distractors": [
+        "Snake Key",
+        "Scorpion Key",
+        "Dissection Room Key"
+      ],
+      "distractorNote": "Snake/Scorpion Key are the sibling animal keys; Dissection Room Key is another Baker-house key from the same game (outside the animal-key set).",
+      "variantNote": "Same on all difficulties.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Crow Key",
+          "url": "https://residentevil.fandom.com/wiki/Crow_Key",
+          "quote": "The doors that can be unlocked with the Crow key are the ones that are decorated with a dead two-headed crow and an upside down triangle, which matches the bow of the key."
+        },
+        {
+          "name": "Evil Resource - Crow Key",
+          "url": "https://www.evilresource.com/resident-evil-7/items/crow-key",
+          "quote": "In the Main House, it unlocks the door in the Drawing Room leading to Supplies. In the Old House, it unlocks the western door in the Dilapidated Room leading to the Altar."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/2/2a/RESIDENT_EVIL_7_biohazard_Crow_Key_examine.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; key examine screen (shows the key, not a door). Door-picture not located."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Very recognisable to fans (the three animal keys); the door emblem gives a real visual clue. Best RE7 row for the key-symbol shape.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "the door emblem names the key"
+      }
+    },
+    {
+      "id": "re7-scorpion-key-door",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Main House 1F Main Hall door to the Stairway Entry; Recreation Room door to Grandma's Room",
+      "puzzle": "Doors with a scorpion emblem; key has a dead scorpion on a diamond-shaped bow",
+      "kind": "key-symbol",
+      "ask": "Which key opens the door marked with a scorpion?",
+      "answer": "Scorpion Key",
+      "inGameSet": [
+        "Snake Key",
+        "Scorpion Key",
+        "Crow Key"
+      ],
+      "distractors": [
+        "Snake Key",
+        "Crow Key",
+        "Dissection Room Key"
+      ],
+      "distractorNote": "Dissection Room Key from outside the animal-key set.",
+      "variantNote": "Key location differs by difficulty (Easy/Normal: Meat Storage in the Processing Area; Madhouse: Main Hall birdcage for 3 Antique Coins) - answer unaffected. Not required to finish the game.",
+      "sources": [
+        {
+          "name": "Evil Resource - Scorpion Key",
+          "url": "https://www.evilresource.com/resident-evil-7/items/scorpion-key",
+          "quote": "Unlocks the door in the 1F Main Hall leading to the Stairway Entry. Unlocks the door in the Recreation Room leading to Grandma's Room."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Scorpion Key",
+          "url": "https://residentevil.fandom.com/wiki/Scorpion_Key",
+          "quote": "The Scorpion Key is used to unlock doors with the scorpion decoration."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/9/95/RESIDENT_EVIL_7_biohazard_Scorpion_Key_examine.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; key examine screen."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Same family as the Crow row; keep one or both, not both in one batch.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "the door emblem names the key"
+      }
+    },
+    {
+      "id": "re7-snake-key-doors",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Main House: Kid's Room door, Master Bedroom door, Processing Area door below Morgue Entry",
+      "puzzle": "Doors with a dead snake attached; key has a big letter 'S' on the bow",
+      "kind": "key-symbol",
+      "ask": "Which key opens the doors that have a dead snake attached?",
+      "answer": "Snake Key",
+      "inGameSet": [
+        "Snake Key",
+        "Scorpion Key",
+        "Crow Key"
+      ],
+      "distractors": [
+        "Scorpion Key",
+        "Crow Key",
+        "Dissection Room Key"
+      ],
+      "distractorNote": "Dissection Room Key from outside the animal-key set. (The brief called it 'Serpent Key'; the in-game name is Snake Key.)",
+      "variantNote": "Same on all difficulties; also reused in the 'Bedroom' DLC.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Snake Key",
+          "url": "https://residentevil.fandom.com/wiki/Snake_Key",
+          "quote": "All 3 doors have a dead snake attached to the front."
+        },
+        {
+          "name": "Evil Resource - Snake Key",
+          "url": "https://www.evilresource.com/resident-evil-7/items/snake-key",
+          "quote": "Inside the body of the dead police deputy. Only obtainable after acquiring the D-Series Arm."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/3/3c/RESIDENT_EVIL_7_biohazard_Snake_Key_examine.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; key examine screen."
+        }
+      ],
+      "confidence": "single",
+      "fairness": "Evil Resource page only gives the location, not the doors; door/emblem facts come from Fandom alone, hence single.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "the door emblem names the key; single-source door facts"
+      }
+    },
+    {
+      "id": "re7-main-hall-dog-heads",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Main Hall front door (three dog-head relief slots)",
+      "puzzle": "Blue (Recreation Room book), White (Living Room grandfather clock via Clock Pendulum), Red (Morgue Entry, hanging) Dog's Heads go into the front door",
+      "kind": "other",
+      "ask": "Blue and White Dog's Heads are placed; which one is the missing third?",
+      "answer": "Red Dog's Head",
+      "inGameSet": [
+        "Blue Dog's Head",
+        "White Dog's Head",
+        "Red Dog's Head"
+      ],
+      "distractors": [
+        "Wooden Statuette",
+        "Ox Statuette",
+        "Crow Key"
+      ],
+      "distractorNote": "ONLY three pieces exist in the set, so all three distractors are from outside the puzzle - too easy/unfair as a 4-option row.",
+      "variantNote": "Same on all difficulties. Gameranx says the door leads to the yard; Evil Resource says it is the Main Hall front door - minor disagreement on what the door is called.",
+      "sources": [
+        {
+          "name": "Evil Resource - Red Dog's Head",
+          "url": "https://www.evilresource.com/resident-evil-7/items/red-dogs-head",
+          "quote": "used on conjunction with the Blue Dog's Head and the White Dog's Head on the front door of the Main House's Main Hall in order to unlock it."
+        },
+        {
+          "name": "Evil Resource - White Dog's Head",
+          "url": "https://www.evilresource.com/resident-evil-7/items/white-dogs-head",
+          "quote": "Inside the grandfather clock. You need to use the Clock Pendulum to retrieve it."
+        },
+        {
+          "name": "Evil Resource - Blue Dog's Head",
+          "url": "https://www.evilresource.com/resident-evil-7/items/blue-dogs-head",
+          "quote": "Inside the large book on the cabinet in the south west area of the room."
+        },
+        {
+          "name": "Gameranx RE7 puzzle guide",
+          "url": "https://gameranx.com/features/id/89663/article/resident-evil-7-biohazard-how-to-solve-every-puzzle-solutions-guide/",
+          "quote": "With all three dog head reliefs, you can open the door to the yard."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Iconic RE7 set but only 3 pieces, so no honest distractors; dropped.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Iconic RE7 set but only 3 pieces, so no honest distractors; dropped."
+      }
+    },
+    {
+      "id": "re7-testing-area-present-box-symbols",
+      "game": "Resident Evil 7: Biohazard (2017)",
+      "location": "Testing Area Party Room, present box",
+      "puzzle": "Present box opened with picture combination seen through the looking glass on the TVs",
+      "kind": "symbol-lock",
+      "ask": "Which symbol is in the present box combination?",
+      "answer": "Hanging Noose, Bell+Bird, Fetus (three symbols)",
+      "inGameSet": [
+        "Hanging Noose",
+        "Bell+Bird",
+        "Fetus"
+      ],
+      "distractors": [],
+      "distractorNote": "Other symbol set unknown; not researched.",
+      "variantNote": "Gameranx says the combination is always the same. Sequence of three symbols, not one named piece.",
+      "sources": [
+        {
+          "name": "Gameranx RE7 puzzle guide",
+          "url": "https://gameranx.com/features/id/89663/article/resident-evil-7-biohazard-how-to-solve-every-puzzle-solutions-guide/",
+          "quote": "The combination is always the same: Hanging Noose, Bell+Bird, Fetus."
+        }
+      ],
+      "pictures": [],
+      "confidence": "single",
+      "fairness": "Walkthrough-lookup sequence; fans will not know it; second source not found. Dropped.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Walkthrough-lookup sequence; fans will not know it; second source not found. Dropped."
+      }
+    },
+    {
+      "id": "re8-hall-of-the-four-mask-of-rage",
+      "game": "Resident Evil Village (2021)",
+      "location": "Castle Dimitrescu 1F, Hall of the Four (four statue busts; masks from Hall of Sorrow B2, Hall of Joy 2F, Hall of Pleasure 2F, Tower of Rage rooftop)",
+      "puzzle": "Four stone masks, each found in a hall named for its emotion, are fitted to the four statues to open the door to the Causeway",
+      "kind": "statue",
+      "ask": "Which mask is found on the castle roof in the Tower of Rage?",
+      "answer": "Mask of Rage",
+      "inGameSet": [
+        "Mask of Joy",
+        "Mask of Pleasure",
+        "Mask of Rage",
+        "Mask of Sorrow"
+      ],
+      "distractors": [
+        "Mask of Joy",
+        "Mask of Pleasure",
+        "Mask of Sorrow"
+      ],
+      "distractorNote": "All three distractors are the other masks of the same puzzle.",
+      "variantNote": "Same in Standard and Village of Shadows. The masks can be re-asked per mask (Joy/Pleasure/Sorrow variants: Hall of Joy 2F, Hall of Pleasure 2F, Hall of Sorrow B2). Left-to-right order on the statues not verified (Push Square page blocked).",
+      "sources": [
+        {
+          "name": "Evil Resource - Mask of Rage",
+          "url": "https://www.evilresource.com/resident-evil-village/items/mask-of-rage",
+          "quote": "On the statue in the middle of the tower."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Mask of Rage",
+          "url": "https://residentevil.fandom.com/wiki/Mask_of_Rage",
+          "quote": "At the Tower of Rage within Castle Dimitrescu PH."
+        },
+        {
+          "name": "Shacknews - Hall of the Four mask locations",
+          "url": "https://www.shacknews.com/article/124110/hall-of-the-four-mask-locations-resident-evil-village",
+          "quote": "the Mask of Rage is in the Tower of Rage."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/7/75/RE8_masks_usage.jpg",
+          "showsAnswer": false,
+          "note": "OPENED: Hall of the Four, four bust pedestals lit, door behind; I could not tell whether masks are on the busts (appears not). Fandom caption 'Place to be used'. Rights unknown."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Excellent: rooms are literally named for the emotions, all four options come from the puzzle, fans recognise the Hall of the Four.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Tower of Rage → Mask of Rage: the room names the answer"
+      }
+    },
+    {
+      "id": "re8-altar-torso-flask",
+      "game": "Resident Evil Village (2021)",
+      "location": "Village Altar, Giant's Chalice pedestal (four flasks of Rose)",
+      "puzzle": "Four flasks, each stamped with a Lord's crest, go into the Giant's Chalice; the Torso Flask was entrusted to Heisenberg",
+      "kind": "crest",
+      "ask": "Which flask bears the horse-and-horseshoe crest of Heisenberg?",
+      "answer": "Torso Flask",
+      "inGameSet": [
+        "Head Flask",
+        "Torso Flask",
+        "Arms Flask",
+        "Legs Flask"
+      ],
+      "distractors": [
+        "Head Flask",
+        "Arms Flask",
+        "Legs Flask"
+      ],
+      "distractorNote": "The other three flasks of the same set.",
+      "variantNote": "Same in Standard and Village of Shadows. Crest mapping: Head=Dimitrescu flower-and-swords, Torso=Heisenberg horse-and-horseshoe, Arms=Moreau mermaid, Legs=Beneviento sun-and-moon. Lord-to-flask verified by two sources; the crest drawings themselves come from Evil Resource only.",
+      "sources": [
+        {
+          "name": "Evil Resource - Torso Flask",
+          "url": "https://www.evilresource.com/resident-evil-village/items/torso-flask",
+          "quote": "A glass container with the horse and horseshoe crest... This one was entrusted to Karl Heisenberg"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Torso Flask",
+          "url": "https://residentevil.fandom.com/wiki/Torso_Flask",
+          "quote": "It is one of the four flasks containing Rosemary Winters and is the one given to Karl Heisenberg."
+        },
+        {
+          "name": "Evil Resource - Giant's Chalice",
+          "url": "https://www.evilresource.com/resident-evil-village/items/giants-chalice",
+          "quote": "You need to insert the Arms Flask, the Head Flask, the Legs Flask and the Torso Flask"
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/0/00/RE8_Torso_Flask_%283%29.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; Fandom Torso Flask file."
+        },
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/1/14/RE8_Giant%27s_Chalice_%283%29.jpg",
+          "showsAnswer": false,
+          "note": "OPENED: inventory screen of the Giant's Chalice ('room for four flasks'), not a puzzle scene."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Very recognisable (the altar scene and the four Lords); player must map crest to Lord. Good Village row.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re8-altar-arms-flask",
+      "game": "Resident Evil Village (2021)",
+      "location": "Village Altar, Giant's Chalice pedestal",
+      "puzzle": "Same four-flask set; the Arms Flask carries the mermaid crest of Moreau",
+      "kind": "crest",
+      "ask": "Which flask bears the mermaid crest of Moreau?",
+      "answer": "Arms Flask",
+      "inGameSet": [
+        "Head Flask",
+        "Torso Flask",
+        "Arms Flask",
+        "Legs Flask"
+      ],
+      "distractors": [
+        "Head Flask",
+        "Torso Flask",
+        "Legs Flask"
+      ],
+      "distractorNote": "The other three flasks.",
+      "variantNote": "Sibling of the Torso row; Legs Flask (Beneviento, sun-and-moon) and Head Flask (Dimitrescu, flower-and-swords) are further variants.",
+      "sources": [
+        {
+          "name": "Evil Resource - Arms Flask",
+          "url": "https://www.evilresource.com/resident-evil-village/items/arms-flask",
+          "quote": "A glass container with the mermaid crest... This one was entrusted to Salvatore Moreau"
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Arms Flask",
+          "url": "https://residentevil.fandom.com/wiki/Arms_Flask",
+          "quote": "the one taken from Salvatore Moreau."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "As above; correlated with the Torso row, use only one or two flask rows per batch.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re8-moreau-labyrinth-mermaid-ball",
+      "game": "Resident Evil Village (2021)",
+      "location": "Reservoir entrance (Windmill Yard), labyrinth before the elevator",
+      "puzzle": "Four metal balls, each embossed with a Lord's crest, are placed in four labyrinth puzzles (each yields a skull)",
+      "kind": "crest",
+      "ask": "Which ball solves the labyrinth outside Moreau's Reservoir?",
+      "answer": "Mermaid Ball",
+      "inGameSet": [
+        "Flower Swords Ball",
+        "Iron Horse Ball",
+        "Mermaid Ball",
+        "Sun and Moon Ball"
+      ],
+      "distractors": [
+        "Flower Swords Ball",
+        "Iron Horse Ball",
+        "Sun and Moon Ball"
+      ],
+      "distractorNote": "The other three balls of the same set.",
+      "variantNote": "Same in Standard and Village of Shadows. ",
+      "sources": [
+        {
+          "name": "Evil Resource - Mermaid Ball",
+          "url": "https://www.evilresource.com/resident-evil-village/items/mermaid-ball",
+          "quote": "A solid ball of metal that contains an image of the crest of Moreau. This is used to solve the labyrinth puzzle located in the Windmill Yard of Moreau's Reservoir."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Mermaid Ball",
+          "url": "https://residentevil.fandom.com/wiki/Mermaid_Ball",
+          "quote": "It's meant to be placed at the labyrinth located outside the entrance to Reservoir, before the elevator."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Four crests are the game's lord emblems; strong 'honest temptation' options.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re8-heisenberg-labyrinth-iron-horse-ball",
+      "game": "Resident Evil Village (2021)",
+      "location": "Heisenberg's Factory B4 (Vacant Room, right of The Duke)",
+      "puzzle": "Four metal balls, each embossed with a Lord's crest, are placed in four labyrinth puzzles (each yields a skull)",
+      "kind": "crest",
+      "ask": "Which ball solves the labyrinth in Heisenberg's Factory?",
+      "answer": "Iron Horse Ball",
+      "inGameSet": [
+        "Flower Swords Ball",
+        "Iron Horse Ball",
+        "Mermaid Ball",
+        "Sun and Moon Ball"
+      ],
+      "distractors": [
+        "Flower Swords Ball",
+        "Mermaid Ball",
+        "Sun and Moon Ball"
+      ],
+      "distractorNote": "The other three balls of the same set.",
+      "variantNote": "Same in Standard and Village of Shadows. Ball is cast with the Ball Mold in the Foundry (MB4).",
+      "sources": [
+        {
+          "name": "Evil Resource - Iron Horse Ball",
+          "url": "https://www.evilresource.com/resident-evil-village/items/iron-horse-ball",
+          "quote": "contains an image of the crest of Heisenberg... labyrinth puzzle located in the B4 Vacant Room of Heisenberg's Factory."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Iron Horse Ball",
+          "url": "https://residentevil.fandom.com/wiki/Iron_Horse_Ball",
+          "quote": "labyrinth located inside the room to the right of The Duke at Heisenberg's Factory B4."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Four crests are the game's lord emblems; strong 'honest temptation' options.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re8-dimitrescu-labyrinth-flower-swords-ball",
+      "game": "Resident Evil Village (2021)",
+      "location": "Castle Dimitrescu 1F Merchant's Room",
+      "puzzle": "Four metal balls, each embossed with a Lord's crest, are placed in four labyrinth puzzles (each yields a skull)",
+      "kind": "crest",
+      "ask": "Which ball solves the labyrinth in Castle Dimitrescu's Merchant's Room?",
+      "answer": "Flower Swords Ball",
+      "inGameSet": [
+        "Flower Swords Ball",
+        "Iron Horse Ball",
+        "Mermaid Ball",
+        "Sun and Moon Ball"
+      ],
+      "distractors": [
+        "Iron Horse Ball",
+        "Mermaid Ball",
+        "Sun and Moon Ball"
+      ],
+      "distractorNote": "The other three balls of the same set.",
+      "variantNote": "Same in Standard and Village of Shadows. ",
+      "sources": [
+        {
+          "name": "Evil Resource - Flower Swords Ball",
+          "url": "https://www.evilresource.com/resident-evil-village/items/flower-swords-ball",
+          "quote": "contains an image of the crest of Dimitrescu... labyrinth puzzle located in the Merchant's Room of Castle Dimitrescu."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Flower Swords Ball",
+          "url": "https://residentevil.fandom.com/wiki/Flower_Swords_Ball",
+          "quote": "placed at the labyrinth inside the Merchant's Room at Castle Dimitrescu 1F."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Four crests are the game's lord emblems; strong 'honest temptation' options.",
+      "keep": true,
+      "screen": {
+        "verdict": "bank",
+        "reason": "verified; a fan can reason to it; all four options are real items of the same game"
+      }
+    },
+    {
+      "id": "re8-beneviento-labyrinth-sun-and-moon-ball",
+      "game": "Resident Evil Village (2021)",
+      "location": "Village garden near Gardener's House (Evil Resource places it 'Gardener's House of the House Beneviento gardens')",
+      "puzzle": "Four metal balls, each embossed with a Lord's crest, are placed in four labyrinth puzzles (each yields a skull)",
+      "kind": "crest",
+      "ask": "Which ball is the crest of Beneviento?",
+      "answer": "Sun and Moon Ball",
+      "inGameSet": [
+        "Flower Swords Ball",
+        "Iron Horse Ball",
+        "Mermaid Ball",
+        "Sun and Moon Ball"
+      ],
+      "distractors": [
+        "Flower Swords Ball",
+        "Iron Horse Ball",
+        "Mermaid Ball"
+      ],
+      "distractorNote": "The other three balls of the same set.",
+      "variantNote": "Same in Standard and Village of Shadows. DISPUTED on WHERE the labyrinth is: Evil Resource says Gardener's House (House Beneviento gardens), Fandom says the typewriter room near the Garden at Village 1F. Which ball belongs to Beneviento is not in dispute, so ask by crest not by location.",
+      "sources": [
+        {
+          "name": "Evil Resource - Sun and Moon Ball",
+          "url": "https://www.evilresource.com/resident-evil-village/items/sun-and-moon-ball",
+          "quote": "contains an image of the crest of Beneviento. This is used to solve the labyrinth puzzle located in the Gardener's House of the House Beneviento gardens."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Sun and Moon Ball",
+          "url": "https://residentevil.fandom.com/wiki/Sun_and_Moon_Ball",
+          "quote": "labyrinth inside the room with a Typewriter near the Garden at The Village 1F."
+        }
+      ],
+      "pictures": [],
+      "confidence": "disputed",
+      "fairness": "Four crests are the game's lord emblems; strong 'honest temptation' options.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "disputed labyrinth location"
+      }
+    },
+    {
+      "id": "re8-village-castle-gate-maiden-crest",
+      "game": "Resident Evil Village (2021)",
+      "location": "Village, north-west gate to Castle Dimitrescu",
+      "puzzle": "Two circular crests set into the gate: Demon Crest (Luiza's Yard kiosk) and Maiden Crest (Church altar)",
+      "kind": "crest",
+      "ask": "The Demon Crest is already in the castle gate; which crest completes it?",
+      "answer": "Maiden Crest",
+      "inGameSet": [
+        "Demon Crest",
+        "Maiden Crest"
+      ],
+      "distractors": [
+        "Maroon Eye",
+        "Brass Medallion",
+        "Mask of Joy"
+      ],
+      "distractorNote": "ALL three distractors are from outside the puzzle (only two crests exist); Maroon Eye is the castle door item, Brass Medallion from House Beneviento, Mask of Joy from the castle.",
+      "variantNote": "Same in Standard and Village of Shadows.",
+      "sources": [
+        {
+          "name": "Evil Resource - Maiden Crest",
+          "url": "https://www.evilresource.com/resident-evil-village/items/maiden-crest",
+          "quote": "used in the village, along with the Demon Crest, to unlock the gate in the north west corner leading to the castle."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Maiden Crest",
+          "url": "https://residentevil.fandom.com/wiki/Maiden_Crest",
+          "quote": "It's meant to be placed on the door that leads to Castle Dimitrescu alongside the Demon Crest."
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Early, universally seen puzzle, easy; but pair-only so distractors are weak.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "two-piece pair; distractors from unrelated items"
+      }
+    },
+    {
+      "id": "re8-opera-hall-iron-insignia-key",
+      "game": "Resident Evil Village (2021)",
+      "location": "Castle Dimitrescu 1F Opera Hall piano (reward); opens castle and village doors",
+      "puzzle": "Playing the piano puzzle yields the key used on five different locked doors/gates",
+      "kind": "key-symbol",
+      "ask": "Which key is hidden in the Opera Hall piano and opens the Library door?",
+      "answer": "Iron Insignia Key",
+      "inGameSet": [
+        "Iron Insignia Key",
+        "Dimitrescu's Key",
+        "Courtyard Key",
+        "Heisenberg's Key"
+      ],
+      "distractors": [
+        "Dimitrescu's Key",
+        "Courtyard Key",
+        "Heisenberg's Key"
+      ],
+      "distractorNote": "Other named keys in the same game's key-item list (Evil Resource); Dimitrescu's Key also seen on the in-game inventory screenshot.",
+      "variantNote": "Piano puzzle wording differs (PowerPyx: press every key once; Fandom: orange-dot mechanic) - not asked. Door lists for the key differ slightly between Evil Resource and Fandom but both give 5 uses and the same reward location.",
+      "sources": [
+        {
+          "name": "Evil Resource - Iron Insignia Key",
+          "url": "https://www.evilresource.com/resident-evil-village/items/iron-insignia-key",
+          "quote": "Inside the piano on the 1F. You need to play all the notes of the sheet music to reveal it."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Iron Insignia Key",
+          "url": "https://residentevil.fandom.com/wiki/Iron_Insignia_Key",
+          "quote": "Inside the Opera Hall 1F, given when the piano puzzle is completed."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/3/3c/RE8_Iron_Insignia_Key_%283%29.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; Fandom Iron Insignia Key file."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Key is unique looking and recognisable; question is a recall item, not symbol deduction.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "recall of a reward item, not a symbol puzzle"
+      }
+    },
+    {
+      "id": "re8-altar-four-winged-unborn-key",
+      "game": "Resident Evil Village (2021)",
+      "location": "Village Altar, gate to East Old Town",
+      "puzzle": "The winged key is upgraded in stages (Winged Key -> Four-Winged Key -> Four-Winged Unborn Key -> Six-Winged Unborn Key); each stage opens a different altar door",
+      "kind": "key-symbol",
+      "ask": "Which key opens the altar gate to East Old Town?",
+      "answer": "Four-Winged Unborn Key",
+      "inGameSet": [
+        "Winged Key",
+        "Four-Winged Key",
+        "Four-Winged Unborn Key",
+        "Six-Winged Unborn Key"
+      ],
+      "distractors": [
+        "Winged Key",
+        "Four-Winged Key",
+        "Six-Winged Unborn Key"
+      ],
+      "distractorNote": "All three distractors are the other stages of the same key.",
+      "variantNote": "Winged Key: Cave Exit and the Maiden of War door; Four-Winged Key: Potter's Field; Four-Winged Unborn Key: East Old Town; Six-Winged Unborn Key: Moreau's Mining Cavern and Stronghold path. The same shape works for every stage.",
+      "sources": [
+        {
+          "name": "Evil Resource - Four-Winged Unborn Key",
+          "url": "https://www.evilresource.com/resident-evil-village/items/four-winged-unborn-key",
+          "quote": "This key is used to unlock the door in the village Altar leading to East Old Town."
+        },
+        {
+          "name": "Resident Evil Wiki (Fandom) - Four-Winged Unborn Key",
+          "url": "https://residentevil.fandom.com/wiki/Four-Winged_Unborn_Key",
+          "quote": "It's used to unlock the gate at the Altar that leads to East Old Town."
+        },
+        {
+          "name": "Evil Resource - Winged Key",
+          "url": "https://www.evilresource.com/resident-evil-village/items/winged-key",
+          "quote": "Unlocks the door in the Cave Altar leading to the Cave Exit."
+        }
+      ],
+      "pictures": [
+        {
+          "url": "https://static.wikia.nocookie.net/residentevil/images/7/73/RE8_Four-Winged_Unborn_Key_%283%29.jpg",
+          "showsAnswer": true,
+          "note": "NOT opened; Fandom Four-Winged Unborn Key file."
+        }
+      ],
+      "confidence": "verified",
+      "fairness": "Fans remember the wing counts; all four options are the same key family, an honest tempting set.",
+      "keep": true,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "which door each winged key opens is a walkthrough lookup"
+      }
+    },
+    {
+      "id": "re8-doll-workshop-medallion-door",
+      "game": "Resident Evil Village (2021)",
+      "location": "House Beneviento B1 Doll Workshop, sealed door to the Old Well",
+      "puzzle": "Door with three rotating medallions; Brass Medallion (from the Doll Woman's chest) goes in the empty slot and the other two are set to a flying raven and three closed eyes",
+      "kind": "medallion",
+      "ask": "Which symbol completes the three medallions?",
+      "answer": "Three closed eyes",
+      "inGameSet": [
+        "Flying raven",
+        "Three closed eyes"
+      ],
+      "distractors": [],
+      "distractorNote": "The other symbols on the discs are not documented in any source I opened; cannot fill without a screenshot of the discs.",
+      "variantNote": "Raven orientation differs by source: Fandom 'crow facing the right side', PowerPyx 'flying raven looking to the left (its right wing missing)', Gamepressure 'flying raven'. Disputed detail, not asked.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Puzzles in Resident Evil Village",
+          "url": "https://residentevil.fandom.com/wiki/Puzzles_in_Resident_Evil_Village",
+          "quote": "Crow facing the right side. Three closed eyes."
+        },
+        {
+          "name": "PowerPyx - RE Village all puzzle solutions",
+          "url": "https://www.powerpyx.com/resident-evil-8-village-all-puzzle-solutions-guide/",
+          "quote": "change the bottom symbol to 3 closed eyes."
+        },
+        {
+          "name": "Gamepressure - Sealed Door medallions",
+          "url": "https://gamepressure.com/resident-evil-village/sealed-door-medallions/zae678",
+          "quote": "Place the symbols of the three closed eyes and the flying raven in the remaining medallions"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "Real symbol-lock puzzle but I lack the disc symbol list and a picture; blocked until someone shows the disc faces.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Real symbol-lock puzzle but I lack the disc symbol list and a picture; blocked until someone shows the disc faces."
+      }
+    },
+    {
+      "id": "re8-hall-of-ablution-statues",
+      "game": "Resident Evil Village (2021)",
+      "location": "Castle Dimitrescu 2F Hall of Ablution",
+      "puzzle": "Four statues are turned to point at one another (clue plaque on the wall); opens the passage to the Distillery",
+      "kind": "statue",
+      "ask": "Which statue is the only one left unturned?",
+      "answer": "Man on the horse",
+      "inGameSet": [
+        "Fancy lady",
+        "Hooded lady",
+        "Man on the horse",
+        "Poor men"
+      ],
+      "distractors": [
+        "Fancy lady",
+        "Hooded lady",
+        "Poor men"
+      ],
+      "distractorNote": "Same puzzle's other statues, but they are descriptive labels, not in-game item names.",
+      "variantNote": "Sources differ: PowerPyx 'turn every statue once except the Horse'; Fandom lists end orientations incl. 'Man on the horse pointing to the hooded lady' (which can be consistent). No in-game names for statues.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Puzzles in Resident Evil Village",
+          "url": "https://residentevil.fandom.com/wiki/Puzzles_in_Resident_Evil_Village",
+          "quote": "Man on the horse pointing to the hooded lady."
+        },
+        {
+          "name": "PowerPyx - RE Village all puzzle solutions",
+          "url": "https://www.powerpyx.com/resident-evil-8-village-all-puzzle-solutions-guide/",
+          "quote": "Statues Puzzle: Turn every Statue once except the Horse."
+        }
+      ],
+      "pictures": [],
+      "confidence": "disputed",
+      "fairness": "Rule-style answer, not a named piece; statues have no in-game names. Dropped.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: Rule-style answer, not a named piece; statues have no in-game names. Dropped."
+      }
+    },
+    {
+      "id": "re8-atelier-five-bells",
+      "game": "Resident Evil Village (2021)",
+      "location": "Castle Dimitrescu Atelier",
+      "puzzle": "Shoot five hidden bells (front, moving behind wall, left of door, chandelier, window above painting)",
+      "kind": "bell",
+      "ask": "n/a",
+      "answer": "n/a (count of five bells)",
+      "inGameSet": [],
+      "distractors": [],
+      "distractorNote": "No named pieces.",
+      "variantNote": "Fandom and PowerPyx agree on five bells but list the positions slightly differently.",
+      "sources": [
+        {
+          "name": "Resident Evil Wiki (Fandom) - Puzzles in Resident Evil Village",
+          "url": "https://residentevil.fandom.com/wiki/Puzzles_in_Resident_Evil_Village",
+          "quote": "The player needs to shoot five bells in this room"
+        },
+        {
+          "name": "PowerPyx - RE Village all puzzle solutions",
+          "url": "https://www.powerpyx.com/resident-evil-8-village-all-puzzle-solutions-guide/",
+          "quote": "Shoot 5 Bells in Atelier room"
+        }
+      ],
+      "pictures": [],
+      "confidence": "verified",
+      "fairness": "An action puzzle with no choosable piece; not a missing-symbol shape. Dropped.",
+      "keep": false,
+      "screen": {
+        "verdict": "dropped",
+        "reason": "Data dropped it: An action puzzle with no choosable piece; not a missing-symbol shape. Dropped."
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# DATA — video-games / resident-evil · missing-symbol (اقرأ خصمك)
+
+تاريخ القراءة: 2026-12-12 · دور Data. الملف: `content-sources/video-games/resident-evil/symbol-puzzles.json` (صف لكل لغز: الجزء، المكان، اللغز، الجواب، القطع اللي تعرضها اللعبة نفسها كخيارات غلط، المصادر، صور مرشحة، الثقة، وحكم الفرز `screen`). السكربتات لمرة واحدة في `ai/workbench/scripts/re_symbol_*.py`.
+
+## لماذا
+
+دفعة staging `6b133b1d` (2026-12-05) اخترعت 20 لغز رموز مجرد (تناوب، تماثل، عدّ نقاط) من غير أي جزء، فرُكنت العائلة. هذا الملف قائمة ألغاز حقيقية من الأجزاء الرئيسية، والعائلة تُسحب منها فقط عبر `bank`.
+
+## العدد
+
+- **61 صفًا** على RE1 (1996)، REmake، RE2 (1998)، RE2 (2019)، RE3 (1999)، RE3 (2020)، RE4 (2005)، RE4 (2023)، RE7، Village. بعضها ملاحظات «لا يوجد لغز» (RE3 2020 مثلًا) لا ألغاز.
+- **الثقة:** verified (مصدران مستقلان متفقان) **45** · single **14** · disputed **2**.
+- **الفرز:** **bank 10** · held 1 · dropped 50.
+
+## البنك (10، كلها verified بمصدرين، وكل الخيارات قطع حقيقية من نفس الجزء)
+
+| الجزء | اللغز | الجواب | الخيارات الغلط |
+|---|---|---|---|
+| RE2 (1998) | تمثال العذراء، القاعة الرئيسية | Unicorn Medal | Eagle Medal، Wolf Medal، Jaguar Stone |
+| RE2 (1998)، كلير | لوحة مكتب آيرنز (جاكوار + نسر + ؟) | Serpent Stone | Eagle Medal، Wolf Medal، Unicorn Medal |
+| RE4 (2023) | تمثال الكيميرا، القاعة الكبرى | Serpent Head | Unicorn Horn، Apostate's Head، Blasphemer's Head |
+| RE4 (2023) | جدارية الفارس المنصَّب، غرفة الكنز | Golden Sword | Iron Sword، Bloodied Sword، Rusted Sword |
+| RE7 | قاعدة الظل، القاعة الرئيسية | Wooden Statuette | Stone Statuette، Ox Statuette، Toy Axe |
+| Village | قارورة هايزنبرغ | Torso Flask | Head/Arms/Legs Flask |
+| Village | قارورة مورو | Arms Flask | Head/Torso/Legs Flask |
+| Village | متاهة خزان مورو | Mermaid Ball | Iron Horse، Flower Swords، Sun and Moon Ball |
+| Village | متاهة مصنع هايزنبرغ | Iron Horse Ball | Mermaid، Flower Swords، Sun and Moon Ball |
+| Village | متاهة قلعة ديميتريسكو | Flower Swords Ball | Iron Horse، Mermaid، Sun and Moon Ball |
+
+أسماء الخيارات بالإنجليزي كما تكتبها اللعبة (تحققت من كل اسم على صفحة Evil Resource الخاصة به في 2026-12-12).
+
+**capacity = 10.** صادقة لا أكثر: RE1 وREmake وRE3 وRE3 (2020) ما لها ولا صف يمر. وقوارير Village وكراتها تختبر نفس معرفة شعارات اللوردات، فالأفضل ما يجتمع أكثر من اثنين منها في تحدٍّ واحد.
+
+## ليش سقط الباقي (الأنماط)
+
+- **الشعار يسمّي الجواب:** باب عليه خوذة ← Helmet Key؛ أبواب مفاتيح الغراب/العقرب/الأفعى في RE7؛ برج الغضب ← Mask of Rage؛ فتحة الثور ← Ox Statuette؛ «Place your wisdom here» ← Book of Wisdom.
+- **بحث في الدليل:** أقفال رموز تماثيل RE2 (2019) (Lion, Twig, Eagle… من دفتر في اللعبة، وأسماء الرموز مختلَف عليها: Jar/Aquarius، Maid/Woman)؛ أي جدار يحمل أي قطعة شطرنج؛ أي مفتاح يفتح أي باب؛ ترتيب الشعارات في REmake.
+- **ما فيه قطعة ناقصة واحدة:** شعارات RE1 الأربعة تنحط بأي ترتيب؛ جواهر RE3 (2020) بأي ترتيب؛ ألغاز الدوران والأجراس والتماثيل في Village وRE4 (2023).
+- **زوج فقط أو خيارات من نوع ثاني:** ميداليات النسر/الذئب، تاجي RE4، جواهر بوابة RE3 (خياراتها «Ball» والجواب جوهرة: الشكل يفضح الجواب).
+- **held:** قطع شطرنج ليون في RE2 (1998): الجواب Bishop Plug موثّق، لكن Queen/Pawn ما توجد في 1998 (من نسخة 2019)، وقاعدة المالك أن الخيارات من اللعبة نفسها.
+- **disputed:** مكان متاهة كرة بينيفينتو (Evil Resource: حديقة بيت بينيفينتو؛ Fandom: القرية)؛ حل تماثيل Hall of Ablution.
+
+## المصادر
+
+- **Evil Resource** (صفحات العناصر لكل جزء؛ أدلة الألغاز لـRE1 فقط) · **Resident Evil Wiki (Fandom)** عبر `api.php` · **PowerPyx** · **GamesRadar** · **PC Gamer** · **Gameranx** · **GamePressure** · **Vandal**.
+- **محظور/فشل:** StrategyWiki (Cloudflare 403)، روابط أدلة Evil Resource (404)، Push Square (فارغ). ludo.guide تجاهلناه (يخترع ظل عنكبوت لـOx Statuette، يخالف Evil Resource وFandom).
+
+## الصور
+
+- كل صف فيه `pictures` بـ`showsAnswer`. أغلب الصور من Fandom وأدلة الألعاب، **وأغلبها لم يُفتح** (مكتوب في `note`). الحقوق **unknown** (فن Capcom عبر مواقع معجبين) — D-012.
+- العائلة `imageAcquisition: retrieve`: الصورة يجيبها media discovery من وصف البنك، وفحص «الجواب ظاهر» الموجود يرفض اللي تُظهر الجواب. **الفجوة:** البنك لا يقدر يثبّت صورة بعينها لكل لغز (لا يوجد `picture` في `FamilyBankEntry`). أصغر تغيير مقترح: حقل اختياري `picture: PinnedMedia` في مدخل البنك يُمرَّر كصورة مثبّتة، بنفس شكل `pinnedMediaOf` المستعمل في «لا تحرقها». غير منفّذ هنا.
+
+## الربط
+
+- `missing-symbol` في `ai/.opencode/skills/worlds/video-games/scopes/resident-evil/KNOWLEDGE.md`: `bank` (10)، `capacity: 10`، `answerModes: ["multiple_choice"]` (البنك يكتب أربعة خيارات، D-043)، والوصف يمنع أي لغز خارج البنك. **الحالة باقية `paused`** حتى دفعة تجريبية مراجَعة.
+- الـspec `video-games-family-catalog.spec.ts` يقفل: البنك = صفوف `bank` في الملف، كلها verified بمصدرين، كل خيار غلط من `distractors` اللي سجّلها Data، والسؤال لا يذكر جوابه.
