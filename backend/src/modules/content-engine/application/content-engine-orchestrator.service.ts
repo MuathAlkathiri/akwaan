@@ -84,6 +84,14 @@ import {
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
 import {
+  attachedFilesOf,
+  missingRequiredPicture,
+  PICTURE_FILE_REPEATED_IN_BATCH,
+  PICTURE_REQUIRED_NOT_FOUND,
+  PICTURE_SUBJECT_REPEATED_IN_BATCH,
+  realPhotoPictureOf,
+} from '../domain/real-photo-batch';
+import {
   splitPictureIdentityClaims,
   withPictureSettledClaims,
 } from '../domain/picture-identity-claims';
@@ -1016,6 +1024,15 @@ export class ContentEngineOrchestratorService {
     { enrich = true }: { enrich?: boolean } = {},
   ): Promise<void> {
     const flags = resolveEngineMediaFlags(this.config);
+    // Real-photo picture questions (`photographOnly`) across the batch:
+    // which animals each family already has, and which files are taken.
+    const subjectsSeen = new Set<string>();
+    const filesSeen = new Set<string>();
+    const sourcesSeen: string[] = [];
+    // Only once the engine could have looked: with enrichment off the
+    // misconfiguration is what needs fixing, not every question.
+    const holdRealPhotos =
+      enrich && flags.enrichment && Boolean(this.mediaEnrichment?.isAvailable());
     for (const row of await this.rows(job.jobId)) {
       // Every status the review queue lists gets its plan. Planning is free,
       // and a reviewable row without one reads "no media record yet" with no
@@ -1055,6 +1072,22 @@ export class ContentEngineOrchestratorService {
       const stored = Array.isArray(row.mediaPlan)
         ? (row.mediaPlan as unknown as CandidateMediaSlot[])
         : [];
+      const realPhoto = holdRealPhotos
+        ? realPhotoPictureOf(row.authoring)
+        : null;
+      // The same animal twice in one family (animals prod-1: the sea turtle
+      // in marine): the later one is parked before a search is spent on it.
+      if (realPhoto?.subjectKey) {
+        if (subjectsSeen.has(realPhoto.subjectKey)) {
+          await this.parkRealPhoto(
+            job,
+            row,
+            PICTURE_SUBJECT_REPEATED_IN_BATCH,
+            `another question of this family in the batch is already about ${realPhoto.subjectKey.split(':').slice(1).join(':')}`,
+          );
+          continue;
+        }
+      }
       const changes: Record<string, unknown> = outcome.mediaPlan
         ? { mediaPlan: outcome.mediaPlan }
         : {};
@@ -1122,6 +1155,9 @@ export class ContentEngineOrchestratorService {
           authoring: row.authoring ?? null,
           mediaPlan: outcome.mediaPlan ?? stored,
           mediaReviewRevision: row.mediaReviewRevision ?? null,
+          ...(realPhoto && sourcesSeen.length
+            ? { excludeSourceUrls: [...sourcesSeen] }
+            : {}),
           check: {
             jobId: job.jobId,
             candidateId: String(row.candidateId ?? row._id),
@@ -1146,6 +1182,35 @@ export class ContentEngineOrchestratorService {
         Object.assign(changes, enriched.set);
       }
 
+      if (realPhoto) {
+        const finalPlan = (
+          Array.isArray(changes.mediaPlan) ? changes.mediaPlan : stored
+        ) as CandidateMediaSlot[];
+        // A picture question with no picture is no question (D-020): it is
+        // parked with the slot's reason instead of reaching a person
+        // (animals prod-1: 9 of 48).
+        const missing = missingRequiredPicture(finalPlan);
+        const files = attachedFilesOf(finalPlan);
+        const reused = files.sha256s.find((sha) => filesSeen.has(sha));
+        if (missing || reused) {
+          await this.parkRealPhoto(
+            job,
+            row,
+            missing ? PICTURE_REQUIRED_NOT_FOUND : PICTURE_FILE_REPEATED_IN_BATCH,
+            missing
+              ? `no picture for ${missing.slotKey} (${missing.failureReason})`
+              : 'the same picture file is already attached to another question of the batch',
+            changes,
+          );
+          continue;
+        }
+        // Counted once it stands: an animal whose first question found no
+        // picture still gets its second.
+        if (realPhoto.subjectKey) subjectsSeen.add(realPhoto.subjectKey);
+        for (const sha of files.sha256s) filesSeen.add(sha);
+        sourcesSeen.push(...files.sources);
+      }
+
       if (Object.keys(changes).length === 0) continue;
       await this.updateCandidate(job, String(row._id), changes);
     }
@@ -1155,6 +1220,26 @@ export class ContentEngineOrchestratorService {
       jobId: job.jobId,
       leaseEpoch: job.leaseEpoch,
       stage: 'media_enriched',
+    });
+  }
+
+  /**
+   * Takes a real-photo picture question out of the review queue with its
+   * reason, as a blocking finding beside the ones it already had.
+   */
+  private async parkRealPhoto(
+    job: LeasedJob,
+    row: { _id: unknown; findings?: unknown },
+    code: string,
+    message: string,
+    changes: Record<string, unknown> = {},
+  ): Promise<void> {
+    const findings = Array.isArray(row.findings) ? row.findings : [];
+    await this.updateCandidate(job, String(row._id), {
+      ...changes,
+      status: 'screened_reject',
+      failureReason: `${code}: ${message}`,
+      findings: [...findings, { code, severity: 'blocking', message }],
     });
   }
 

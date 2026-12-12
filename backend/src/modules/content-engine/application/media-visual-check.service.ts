@@ -122,47 +122,97 @@ const PICTURE_MEDIA = [
  */
 const DETAIL_FRAMINGS = ['whole', 'head', 'detail'] as const;
 
-/** The plain-subject schema with the questions a Scope opted into. */
-function plainSubjectSchema(subject: {
+/**
+ * What makes a real photograph unusable for a real-photo animal family
+ * (`photographOnly`), asked as a list so one answer covers them all.
+ * Animals prod-1 (2026-12-12): every one of these passed as `clear`.
+ */
+export const PHOTO_SCENE_PROBLEMS = [
+  'enclosure',
+  'human-made-object',
+  'composite',
+  'product-mockup',
+  'black-and-white-or-old-print',
+  'edited-colours',
+  'dead-or-handled',
+  'blood-or-injury',
+  'several-animals',
+] as const;
+
+/** The plain-subject subject fields the questions below depend on. */
+interface PlainSubjectOptIns {
   photographOnly?: boolean;
   partFillsFrame?: boolean;
+  closeUp?: boolean;
   requiredPart?: string;
-}): Record<string, unknown> {
-  if (!subject.photographOnly && !subject.partFillsFrame)
+  species?: string;
+  description?: string;
+}
+
+/** Whether the catalog part is asked of this picture. */
+const asksRequiredPart = (subject: PlainSubjectOptIns): boolean =>
+  Boolean(
+    subject.requiredPart?.trim() &&
+      (subject.partFillsFrame || subject.closeUp),
+  );
+
+/** The plain-subject schema with the questions a Scope opted into. */
+function plainSubjectSchema(
+  subject: PlainSubjectOptIns,
+): Record<string, unknown> {
+  if (!subject.photographOnly && !subject.partFillsFrame && !subject.closeUp)
     return PLAIN_SUBJECT_VISION_SCHEMA as unknown as Record<string, unknown>;
   const base = PLAIN_SUBJECT_VISION_SCHEMA;
   // A detail template also says which part it shows (animals/wild round
   // 3): the part the description names, whether it is in the picture, and
-  // the part the catalog requires.
-  const partQuestions = subject.partFillsFrame
+  // the part the catalog requires. Any close-up asks for the catalog part
+  // (animals prod-1: a peacock head passed for "a tail-feather eye").
+  const partQuestions = [
+    ...(subject.partFillsFrame ? ['namedPart', 'namedPartVisible'] : []),
+    ...(asksRequiredPart(subject) ? ['requiredPartVisible'] : []),
+  ];
+  const photoQuestions = subject.photographOnly
     ? [
-        'namedPart',
-        'namedPartVisible',
-        ...(subject.requiredPart ? ['requiredPartVisible'] : []),
+        'medium',
+        'sceneProblems',
+        ...(subject.species?.trim() ? ['showsSpecies'] : []),
+        ...(subject.description?.trim() ? ['descriptionMatches'] : []),
       ]
     : [];
   return {
     ...base,
     required: [
       ...base.required.filter((field) => field !== 'reason'),
-      ...(subject.photographOnly ? ['medium'] : []),
+      ...photoQuestions,
       ...partQuestions,
       'reason',
     ],
     properties: {
       ...base.properties,
       ...(subject.photographOnly
-        ? { medium: { type: 'string', enum: [...PICTURE_MEDIA] } }
+        ? {
+            medium: { type: 'string', enum: [...PICTURE_MEDIA] },
+            sceneProblems: {
+              type: 'array',
+              items: { type: 'string', enum: [...PHOTO_SCENE_PROBLEMS] },
+            },
+            ...(subject.species?.trim()
+              ? { showsSpecies: { type: 'boolean' } }
+              : {}),
+            ...(subject.description?.trim()
+              ? { descriptionMatches: { type: 'boolean' } }
+              : {}),
+          }
         : {}),
       ...(subject.partFillsFrame
         ? {
             shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] },
             namedPart: { type: 'string' },
             namedPartVisible: { type: 'boolean' },
-            ...(subject.requiredPart
-              ? { requiredPartVisible: { type: 'boolean' } }
-              : {}),
           }
+        : {}),
+      ...(asksRequiredPart(subject)
+        ? { requiredPartVisible: { type: 'boolean' } }
         : {}),
     },
   };
@@ -425,11 +475,30 @@ export interface MediaVisualCheckInput {
     /** Refuse a whole head or face where one part must fill the frame. */
     partFillsFrame?: boolean;
     /**
-     * With `partFillsFrame`: the part the catalog says the picture must show
-     * («the horn on its snout»). A picture without it is `off-subject`.
+     * With `partFillsFrame` or `closeUp`: the part the catalog says the
+     * picture must show («the horn on its snout»). A picture without it is
+     * `off-subject`.
      */
     requiredPart?: string;
+    /**
+     * The template is a close-up (`subjectPresentation: "close-up"`): the
+     * whole animal in frame is refused even when the description states no
+     * framing (animals prod-1: a whole woodpecker on a trunk).
+     */
+    closeUp?: boolean;
+    /**
+     * With `photographOnly`: the species the catalog names for this answer
+     * (its `search` name, scientific where the catalog gives one). A look-
+     * alike is `off-subject` (prod-1: the American sidewinder for the horned
+     * viper, a land tortoise for the green sea turtle).
+     */
+    species?: string;
   };
+  /**
+   * The found file's own title, shown with `subject.species` as evidence of
+   * what the photographer says it is («Asian forest scorpion in Khao Yai»).
+   */
+  sourceTitle?: string;
   /**
    * For `closest` `colour-hue` items: the visible part of the picture whose
    * chromatic hex colour must be measured from this exact image.
@@ -681,6 +750,9 @@ export class MediaVisualCheckService {
         namedPart?: unknown;
         namedPartVisible?: unknown;
         requiredPartVisible?: unknown;
+        sceneProblems?: unknown;
+        showsSpecies?: unknown;
+        descriptionMatches?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -757,14 +829,28 @@ export class MediaVisualCheckService {
         )
           ? (verdict.medium as (typeof PICTURE_MEDIA)[number])
           : null;
-        const requiredPart = strictPart
+        const requiredPart = asksRequiredPart(input.subject)
           ? input.subject.requiredPart?.trim()
           : undefined;
+        const photo = input.subject.photographOnly === true;
+        const species = photo ? input.subject.species?.trim() : undefined;
+        const described = photo && Boolean(input.subject.description?.trim());
+        // Every entry a known problem; anything else is a look that did not
+        // answer the question asked.
+        const sceneProblems =
+          Array.isArray(verdict.sceneProblems) &&
+          verdict.sceneProblems.every((entry) =>
+            (PHOTO_SCENE_PROBLEMS as readonly unknown[]).includes(entry),
+          )
+            ? (verdict.sceneProblems as string[])
+            : null;
         if (
           typeof verdict.overlaidText !== 'boolean' ||
           !claimed ||
           !shown ||
-          (input.subject.photographOnly && !medium) ||
+          (photo && (!medium || !sceneProblems)) ||
+          (species && typeof verdict.showsSpecies !== 'boolean') ||
+          (described && typeof verdict.descriptionMatches !== 'boolean') ||
           (strictPart &&
             (typeof verdict.namedPart !== 'string' ||
               typeof verdict.namedPartVisible !== 'boolean')) ||
@@ -792,6 +878,34 @@ export class MediaVisualCheckService {
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
         }
+        // A real photograph that is still no picture for a TV quiz about a
+        // live animal: a zoo pen, a drone, a composite, a print mockup, a
+        // book plate, a dead or bleeding animal (animals prod-1).
+        if (sceneProblems && sceneProblems.length > 0) {
+          const evidence = evidenceOf([
+            `scene problems: ${sceneProblems.join(', ')}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The catalog's species, not a look-alike that answers to the same
+        // Arabic word.
+        if (species && verdict.showsSpecies !== true) {
+          const evidence = evidenceOf([
+            `the animal is not ${species}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // A close-up is never the whole animal, whatever the description
+        // claims (animals prod-1: a whole woodpecker passed as a close-up).
+        if (input.subject.closeUp && !strictPart && shown === 'whole') {
+          const evidence = evidenceOf([
+            `a close-up of the ${input.subject.name} must not show the whole animal`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
         // One part must fill the frame: a whole head or face is a different,
         // easier picture than the one the template asks for.
         if (strictPart && shownDetail !== 'detail') {
@@ -806,18 +920,18 @@ export class MediaVisualCheckService {
         // The part itself must be there (animals/wild round 3): a rhino
         // close-up of an eye and muddy skin is "detail", and passed as
         // `clear` for a description and a catalog that both named the horn.
+        if (requiredPart && verdict.requiredPartVisible !== true) {
+          const evidence = evidenceOf([
+            `the close-up of the ${input.subject.name} must show ${requiredPart}; the picture does not`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
         if (strictPart) {
           const named =
             typeof verdict.namedPart === 'string'
               ? verdict.namedPart.trim()
               : '';
-          if (requiredPart && verdict.requiredPartVisible !== true) {
-            const evidence = evidenceOf([
-              `the close-up of the ${input.subject.name} must show ${requiredPart}; the picture does not`,
-              verdict.reason,
-            ]);
-            return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
-          }
           if (named && verdict.namedPartVisible !== true) {
             const evidence = evidenceOf([
               `the description names the ${named}; the picture does not show it`,
@@ -825,6 +939,17 @@ export class MediaVisualCheckService {
             ]);
             return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
           }
+        }
+        // Everything else the description says of the animal must hold too:
+        // the framing below only knows whole and part, so "flying" over a
+        // standing owl and "above the water" over a crocodile on sand passed
+        // (animals prod-1).
+        if (described && verdict.descriptionMatches !== true) {
+          const evidence = evidenceOf([
+            `the description does not match the picture (${input.subject.description?.trim().slice(0, 120)})`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
         }
         // The author's written claim of what the picture shows (D-116): a
         // head portrait is not "the whole body in frame", and a whole animal
@@ -1472,6 +1597,11 @@ export class MediaVisualCheckService {
             'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
             'Set "overlaidText" to true if anything was stamped on top of the photograph after it was taken, wherever it sits and however faint or translucent: a watermark or stock-agency name or logo (for example dreamstime, Getty Images, iStock, Shutterstock, Alamy), an agency or credit strip, a photographer credit or copyright line, an image ID number, a website address, or a caption bar. Look across the whole picture, the middle included, for faint repeated or diagonal marks. Writing that is part of the scene itself (a sign, a shirt, a product label, a badge) is false.',
             `Set "claimedFraming" from the author's description only: "whole" if it says the whole ${input.subject.name} is inside the frame (the whole body, the whole object, a full photo), "part" if it says a close-up or one part of it, "unstated" if it says neither${input.subject.description ? '' : ' (no description was given, so "unstated")'}.`,
+            ...(input.subject.closeUp && !input.subject.partFillsFrame
+              ? [
+                  `This picture is for a close-up question: it must show one part of the ${input.subject.name} up close, never the whole animal.`,
+                ]
+              : []),
             input.subject.partFillsFrame
               ? `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "head" if the whole head or the whole face is visible (a head or head-and-shoulders portrait, a face with both eyes or the eye, ear and muzzle together); "detail" only if one part or patch fills most of the frame and the whole head or face is NOT visible (a patch of coat pattern, a horn on the snout, the tip of a trunk, a pouch).`
               : `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "part" if it shows only a part of it (a head or head-and-shoulders portrait, a face, a patch of skin, a single feature).`,
@@ -1479,16 +1609,38 @@ export class MediaVisualCheckService {
               ? [
                   `Set "namedPart" from the author's description only: the one body part or feature it says the close-up shows, in a few English words (for example "horn", "trunk tip", "joey in the pouch", "paw holding bamboo", "neck stripes", "teeth"); empty string if it names none${input.subject.description ? '' : ' (no description was given, so empty)'}.`,
                   'Set "namedPartVisible" from the picture: true only if that exact part is clearly visible in this picture. An eye, an eyelid, eyelashes, wrinkled or muddy skin, or bare hide is NOT a horn, a trunk, a tusk, a pouch, a paw or a mouth of teeth: if the description names one of those and the picture shows only an eye or skin, it is false. True when "namedPart" is empty.',
-                  ...(input.subject.requiredPart
-                    ? [
-                        `Set "requiredPartVisible" from the picture: true only if it clearly shows ${input.subject.requiredPart}. Anything else of the ${input.subject.name} (an eye, skin, another part) is false.`,
-                      ]
-                    : []),
+                ]
+              : []),
+            ...(asksRequiredPart(input.subject)
+              ? [
+                  `Set "requiredPartVisible" from the picture: true only if it clearly shows ${input.subject.requiredPart?.trim()}. Anything else of the ${input.subject.name} (an eye, skin, its head when the part is elsewhere, the whole animal small in the frame, another part) is false.`,
                 ]
               : []),
             ...(input.subject.photographOnly
               ? [
                   'Set "medium" to "photograph" only for a real camera photograph of a real scene. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: look for anatomy that does not add up (legs, hooves, paws, toes or eyes that differ from each other or do not match the animal), waxy or painted-looking fur, skin or lips, impossibly clean HDR colour, and a background that melts or repeats. Set "illustration" for a drawing, painting, engraving, cartoon or scanned book plate, and "render" for a 3D or CGI image or a toy or model. When unsure between a real photograph and a generated one, do not choose "photograph".',
+                  [
+                    'This must be a photograph of a live animal in its own surroundings. List in "sceneProblems" every one of these you can see anywhere in the picture, background and edges included; an empty list only if there is none:',
+                    '"enclosure": any part of a zoo, farm or captive setting: cage or wire mesh (even faint or out of focus), a fence, gate or pen, concrete kerbs or paving, a painted or artificial rock wall, ropes or climbing frames, aquarium or vivarium glass, its edge, frame or reflection;',
+                    '"human-made-object": a person or part of one, a hand, a drone, a vehicle, a building, a feeder, a sign or other human-made object (a boat far off on the horizon of a sea photo does not count);',
+                    '"composite": two or more photographs put together: panels, a collage, a dividing line, a picture in a picture, the same animal shown twice;',
+                    '"product-mockup": the picture shown as a product: a canvas or framed print, a poster, a mug or phone case, a shop mockup with the print\'s edge, shadow, wall or frame visible;',
+                    '"black-and-white-or-old-print": black and white, sepia, a faded old slide or print, a scanned book or magazine page;',
+                    '"edited-colours": colours pushed far from daylight: an unnatural tinted background, neon or posterised colour;',
+                    '"dead-or-handled": a dead animal, a carcass, raw meat or seafood, a dish, taxidermy or a museum specimen, an animal held in hands, caught or tied;',
+                    '"blood-or-injury": blood, a fresh wound, a raw cut or an injury;',
+                    '"several-animals": two or more animals clearly visible as subjects (one far off and blurred in the background does not count).',
+                  ].join(' '),
+                  ...(input.subject.species?.trim()
+                    ? [
+                        `The animal must be this species, as the catalogue names it: ${input.subject.species.trim()}. Set "showsSpecies" to true only if the animal shown is that species. A different species or genus is false even when it looks alike or shares a word of the name: the American sidewinder rattlesnake (Crotalus cerastes) is not the horned viper Cerastes cerastes, a land tortoise with a domed shell is not a sea turtle, an Asian forest or emperor scorpion is not a fat-tailed Androctonus.${input.sourceTitle?.trim() ? ` The file is titled "${input.sourceTitle.trim().slice(0, 200)}": if that title names a different species or animal, it is false.` : ''}`,
+                      ]
+                    : []),
+                  ...(input.subject.description?.trim()
+                    ? [
+                        'Set "descriptionMatches" to true only if everything the author\'s description says about the animal\'s pose, action and setting is true of this picture: "flying" needs the animal in the air, not standing or perched; "on sand" needs sand; "above the water" needs water. False if any of it is contradicted by the picture.',
+                      ]
+                    : []),
                 ]
               : []),
           ]

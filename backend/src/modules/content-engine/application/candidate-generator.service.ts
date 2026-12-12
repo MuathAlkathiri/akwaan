@@ -3369,9 +3369,21 @@ export class CandidateGeneratorService {
       // close-up with (animals/wild round 2). A full photo is not given the
       // bare name: Wikidata would answer it with the species' one catalogue
       // photo and attach it unseen-for-pose ahead of the posed ones.
+      //
+      // Animals prod-1 (2026-12-12): the part, the species and the close-up
+      // itself now reach the vision check for every close-up, not only the
+      // `detail` templates (requiredPart was empty on 11 of 12, and a
+      // peacock head passed for a feather eye). A full photo of a real-photo
+      // family searches the catalog's species name after the model's own
+      // subject («Dromedary kneeling» found no camel): every such picture is
+      // looked at before it is attached, so the species' one catalogue photo
+      // cannot be attached unseen any more.
+      const closeUpFamily = slotFamily?.subjectPresentation === 'close-up';
       const closeUpSearch =
-        catalogSearch && slotFamily?.subjectPresentation === 'close-up'
-          ? `${catalogSearch} close-up`
+        catalogSearch && closeUpFamily ? `${catalogSearch} close-up` : undefined;
+      const speciesSearch =
+        catalogSearch && slotFamily?.photographOnly && !closeUpFamily
+          ? catalogSearch
           : undefined;
       const pictureIntent = (mergedAuthoring as { mediaIntent?: unknown })
         .mediaIntent;
@@ -3385,17 +3397,27 @@ export class CandidateGeneratorService {
         (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
           ...(pictureIntent as Record<string, unknown>),
           ...(slotFamily?.photographOnly ? { photographOnly: true } : {}),
-          ...(slotVariant?.pictureFraming === 'detail'
-            ? {
-                partFillsFrame: true,
-                // The part the catalog says this animal's close-up shows:
-                // the vision check refuses a picture without it (round 3).
-                ...(catalogCloseUpPart
-                  ? { requiredPart: catalogCloseUpPart }
-                  : {}),
-              }
+          ...(slotFamily?.photographOnly && catalogSearch
+            ? { species: catalogSearch }
             : {}),
-          ...(closeUpSearch ? { searchPhrases: [closeUpSearch] } : {}),
+          ...(slotVariant?.pictureFraming === 'detail'
+            ? { partFillsFrame: true }
+            : {}),
+          ...(closeUpFamily && slotFamily?.photographOnly
+            ? { closeUp: true }
+            : {}),
+          // The part the catalog says this animal's close-up shows: the
+          // vision check refuses a picture without it (round 3, prod-1).
+          ...(catalogCloseUpPart &&
+          (slotVariant?.pictureFraming === 'detail' ||
+            (closeUpFamily && slotFamily?.photographOnly))
+            ? { requiredPart: catalogCloseUpPart }
+            : {}),
+          ...(closeUpSearch
+            ? { searchPhrases: [closeUpSearch] }
+            : speciesSearch
+              ? { searchPhrases: [speciesSearch] }
+              : {}),
         };
       }
       // The same Scope says which wiki hosts its sounds (D-130): enrichment
