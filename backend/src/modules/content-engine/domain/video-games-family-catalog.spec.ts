@@ -97,11 +97,7 @@ const RETRIEVE_OPENED = new Set([
  * the catalog paused, waiting for the owner, and nothing draws them.
  */
 const PROPOSED_PAUSED = new Set([
-  'overwatch/wrong-role',
-  'valorant/wrong-role',
-  'valorant/ability-owner',
   'resident-evil/inventory-items',
-  'resident-evil/where-it-happens',
   // The owner's «أي جزء هذا؟», one pattern in four series Scopes.
   'gta/which-entry',
   'resident-evil/which-entry',
@@ -120,6 +116,11 @@ const AUDIO_UPLOAD_OPENED = new Set([
   'marvel-rivals/recognize-sound',
   'valorant/recognize-sound',
   'minecraft/recognize-sound',
+  // Sounds from YouTube (`audioSource: "game-youtube"`, 2026-12-12): the
+  // reviewer picks each clip with a start second.
+  'god-of-war/recognize-sound',
+  'call-of-duty/recognize-sound',
+  'gta/recognize-sound',
 ]);
 
 /**
@@ -625,6 +626,7 @@ describe('approved Video Games family catalogs', () => {
     for (const family of families) {
       if (RETRIEVE_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (CLOSEST_MODES_OPENED.has(`gta/${family.familyKey}`)) continue;
+      if (AUDIO_UPLOAD_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (family.modality === 'image' || family.modality === 'audio') {
         expect(family.status).toBe('paused');
         expect(family.pausedReason).toBeTruthy();
@@ -929,47 +931,529 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
-  it('draws resident-evil read-your-opponent from the bank, two Village crest rows at most', () => {
+  it('draws resident-evil read-your-opponent from its two banks, crests and Lord domains spread', () => {
     const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
     const families = parseFamilyBlock(
       readFileSync(resolve(ROOT, source), 'utf8'),
       source,
       { worldKey: 'video-games', scopeKey: 'resident-evil' },
     );
-    const { slots } = allocateCreativeSlots({
+    const catalog = {
+      version: 1 as const,
       worldKey: 'video-games',
       scopeKey: 'resident-evil',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    for (let run = 0; run < 25; run += 1) {
+      const { slots } = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'resident-evil',
+        mechanicKey: 'read-your-opponent',
+        count: 7,
+        difficultyQuotas: { medium: 7 },
+        catalog,
+        seed: `re-ryo-${run}`,
+      });
+      for (const slot of slots) {
+        expect(['missing-symbol', 'where-it-happens']).toContain(
+          slot.familyKey,
+        );
+      }
+      // Every slot of both families is a bank entry: nothing is invented.
+      const { plans, unplanned } = planFamilyBank({
+        families,
+        slots,
+        seed: `re-ryo-bank-${run}`,
+      });
+      expect(unplanned).toEqual([]);
+      expect(plans.size).toBe(slots.length);
+      const lead = (prefix: string) =>
+        [...plans.values()].filter((plan) =>
+          plan.entry.subject?.[0].startsWith(prefix),
+        ).length;
+      // The five crest rows share two leading subjects (flask, ball); the
+      // four Village Lord domains share one; Rockfort's two rows share one.
+      expect(lead('Village Lord f') + lead('Village Lord b')).toBeLessThanOrEqual(2);
+      expect(lead('Village Lord domain')).toBeLessThanOrEqual(1);
+      expect(lead('Rockfort')).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('opens resident-evil/where-it-happens as a text question over sourced locations', () => {
+    const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
+    const family = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'resident-evil' },
+    ).find((f) => f.familyKey === 'where-it-happens')!;
+    const data = JSON.parse(
+      readFileSync(
+        resolve(
+          ROOT,
+          'content-sources/video-games/resident-evil/locations.json',
+        ),
+        'utf8',
+      ),
+    ) as {
+      rows: {
+        key: string;
+        location: string;
+        entry: string;
+        verdict: string;
+        versionOnly: boolean;
+      }[];
+    };
+    expect(family.status).toBe('active');
+    expect(family.pausedReason).toBeUndefined();
+    expect(family.modality).toBe('text');
+    expect(family.evidenceType).toBe('none');
+    expect(family.imageAcquisition).toBeUndefined();
+    expect(family.answerModes).toEqual(['multiple_choice']);
+    expect(family.pausedFor).toEqual(['bomb', 'marhala']);
+    const bank = family.bank ?? [];
+    // Honest capacity: one question per banked location.
+    expect(family.capacity).toBe(bank.length);
+    expect(bank.length).toBeGreaterThanOrEqual(15);
+    // The Scope's mainline games (SCOPE.md); an original and its remake are
+    // one entry, and Requiem is outside the Scope's boundary.
+    const ENTRIES = [
+      'Resident Evil (1996)',
+      'Resident Evil 0',
+      'Resident Evil 2',
+      'Resident Evil 3',
+      'Resident Evil – Code: Veronica',
+      'Resident Evil 4',
+      'Resident Evil 5',
+      'Resident Evil 6',
+      'Resident Evil 7: Biohazard',
+      'Resident Evil Village',
+    ];
+    const answers = new Set<string>();
+    for (const entry of bank) {
+      const row = data.rows.find((r) => r.key === entry.key)!;
+      expect(row).toBeDefined();
+      expect(row.verdict).toBe('verified');
+      expect(row.versionOnly).toBe(false);
+      expect(entry.options?.[0]).toBe(row.entry);
+      expect(entry.options).toHaveLength(4);
+      expect(entry.reasons).toHaveLength(3);
+      for (const option of entry.options!) expect(ENTRIES).toContain(option);
+      expect(entry.prompt).toBe(`${row.location} في أي جزء؟`);
+      // No question names its answer.
+      const distinctive = row.entry
+        .replace('Resident Evil', '')
+        .replace(/[–:()]/g, ' ')
+        .split(/\s+/)
+        .filter((word) => word.length > 2);
+      for (const word of distinctive)
+        expect(entry.prompt!.toLowerCase()).not.toContain(word.toLowerCase());
+      expect(entry.readings?.length).toBe(2);
+      answers.add(row.entry);
+    }
+    // Spread across the series, not one game's map.
+    expect(answers.size).toBeGreaterThanOrEqual(8);
+  });
+
+  it('opens Valorant wrong-role and ability-owner over the sourced agent data', () => {
+    // Opened 2026-12-12 (LOCKED_CHALLENGES_DESIGN.md §2): Valorant had no
+    // اقرأ خصمك family. Every question and option is a bank entry checked
+    // against content-sources/video-games/valorant/agents.json (official agent
+    // pages + game files, release-13.11), so no role or ability name comes from
+    // the model's memory (Patch 11.10 swapped Harbor's Cascade for Storm Surge).
+    const source = `${BASE}/valorant/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'valorant' },
+    );
+    const data = JSON.parse(
+      readFileSync(
+        resolve(ROOT, 'content-sources/video-games/valorant/agents.json'),
+        'utf8',
+      ),
+    ) as {
+      patch: { branch: string };
+      rows: Array<{
+        agent: string;
+        role: string;
+        abilities: Array<{ slot: string; name: string }>;
+        confidence: string;
+      }>;
+    };
+    expect(data.patch.branch).toBe('release-13.11');
+    expect(data.rows).toHaveLength(30);
+    const fold = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const role = new Map(data.rows.map((row) => [row.agent, row.role]));
+    // Non-ultimate, non-passive abilities, by folded name → owner.
+    const owner = new Map<string, string>();
+    for (const row of data.rows) {
+      expect(row.confidence).toBe('verified');
+      for (const ability of row.abilities) {
+        if (['C', 'Q', 'E'].includes(ability.slot))
+          owner.set(fold(ability.name), row.agent);
+      }
+    }
+    const agentOf = (ability: string) => owner.get(fold(ability));
+    const roles = ['Duelist', 'Initiator', 'Controller', 'Sentinel'];
+    const excluded = ['tailwind', 'updraft'];
+
+    const byKey = new Map(families.map((family) => [family.familyKey, family]));
+    for (const key of ['wrong-role', 'ability-owner']) {
+      const family = byKey.get(key)!;
+      expect(family.status).toBe('active');
+      expect(family.pausedReason).toBeUndefined();
+      expect(family.modality).toBe('text');
+      expect(family.evidenceType).toBe('none');
+      expect(family.imageAcquisition).toBeUndefined();
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.mechanicFit?.['read-your-opponent']).toBe('EXCELLENT');
+      for (const other of ['marhala', 'bomb', 'closest']) {
+        expect(family.mechanicFit?.[other]).toBe('DO_NOT_FORCE');
+      }
+      expect(family.capacity).toBe(family.bank?.length);
+      for (const entry of family.bank ?? []) {
+        expect(entry.options).toHaveLength(4);
+        expect(entry.reasons).toHaveLength(3);
+        expect(entry.prompt).toBeTruthy();
+        // The question never names its answer.
+        expect(fold(entry.prompt!)).not.toContain(fold(entry.options![0]));
+        for (const reading of entry.readings ?? []) {
+          expect(reading.url).toMatch(/^https:\/\//);
+        }
+      }
+    }
+
+    const wrongRole = byKey.get('wrong-role')!.bank!;
+    expect(wrongRole).toHaveLength(20);
+    for (const entry of wrongRole) {
+      const [answer, ...three] = entry.options!;
+      const threeRoles = new Set(three.map((agent) => role.get(agent)));
+      expect(threeRoles.size).toBe(1);
+      const [shared] = [...threeRoles];
+      expect(roles).toContain(shared);
+      expect(roles).toContain(role.get(answer));
+      expect(role.get(answer)).not.toBe(shared);
+      expect(entry.prompt).toBe(
+        entry.variant === 'odd-one-out'
+          ? `مين فيهم مو ${shared}؟`
+          : `مين فيهم ${role.get(answer)}؟`,
+      );
+    }
+    expect(wrongRole.filter((e) => e.variant === 'odd-one-out')).toHaveLength(10);
+
+    const abilityOwner = byKey.get('ability-owner')!.bank!;
+    expect(abilityOwner).toHaveLength(38);
+    const askedAbilities = new Set<string>();
+    for (const entry of abilityOwner) {
+      if (entry.variant === 'ability-name') {
+        const ability = entry.prompt!.replace(/ لأي عميل؟$/, '');
+        const [answer, ...three] = entry.options!;
+        // A basic or signature ability (no ultimate, no passive), of the
+        // answer, with three agents of the same role.
+        expect(agentOf(ability)).toBe(answer);
+        expect(excluded).not.toContain(fold(ability));
+        expect(askedAbilities.has(fold(ability))).toBe(false);
+        askedAbilities.add(fold(ability));
+        for (const agent of three) {
+          expect(role.get(agent)).toBe(role.get(answer));
+        }
+        expect(new Set(entry.options).size).toBe(4);
+        for (const agent of role.keys()) {
+          expect(fold(ability)).not.toContain(fold(agent));
+        }
+      } else {
+        expect(entry.variant).toBe('odd-ability');
+        const agent = entry.prompt!.replace(/^أي قدرة مو حق (.+)؟$/, '$1');
+        const [intruder, ...own] = entry.options!;
+        expect(own.map(agentOf)).toEqual([agent, agent, agent]);
+        const other = agentOf(intruder);
+        expect(other).toBeDefined();
+        expect(other).not.toBe(agent);
+        expect(role.get(other!)).toBe(role.get(agent));
+        for (const ability of entry.options!) {
+          expect(excluded).not.toContain(fold(ability));
+        }
+      }
+    }
+    expect(abilityOwner.filter((e) => e.variant === 'odd-ability')).toHaveLength(9);
+
+    // اقرأ خصمك draws only these two text families, every slot from the bank.
+    const { slots } = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'valorant',
       mechanicKey: 'read-your-opponent',
-      count: 7,
-      difficultyQuotas: { medium: 7 },
+      count: 20,
+      difficultyQuotas: { medium: 20 },
       catalog: {
         version: 1,
         worldKey: 'video-games',
-        scopeKey: 'resident-evil',
+        scopeKey: 'valorant',
         families,
         digest: computeFamilyCatalogDigest(families),
         structuredSources: [source],
       },
-      seed: 're-ryo',
+      seed: 'val-ryo',
     });
-    expect(slots.map((slot) => slot.familyKey)).toEqual(
-      Array(7).fill('missing-symbol'),
-    );
-    // The five crest rows share two leading subjects (flask, ball), which
-    // planFamilyBank keeps apart while another subject is left: up to seven
-    // slots. A larger batch has to repeat one.
-    for (let run = 0; run < 25; run += 1) {
-      const { plans, unplanned } = planFamilyBank({
-        families,
-        slots,
-        seed: `re-crests-${run}`,
-      });
-      expect(unplanned).toEqual([]);
-      const crests = [...plans.values()].filter((plan) =>
-        plan.entry.subject?.[0].startsWith('Village Lord'),
-      );
-      expect(crests).toHaveLength(2);
+    expect(slots).toHaveLength(20);
+    for (const slot of slots) {
+      expect(['wrong-role', 'ability-owner']).toContain(slot.familyKey);
     }
+    const { plans, unplanned } = planFamilyBank({
+      families,
+      slots,
+      seed: 'val-ryo-bank',
+    });
+    expect(unplanned).toEqual([]);
+    expect(plans.size).toBe(20);
+  });
+
+  describe('read-your-opponent second homes in GTA and Call of Duty (D-114, 2026-12-12)', () => {
+    const load = (scope: string) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      return {
+        version: 1 as const,
+        worldKey: 'video-games',
+        scopeKey: scope,
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      };
+    };
+    const HOMES = [
+      {
+        scope: 'gta',
+        familyKey: 'mission-memory',
+        live: 'marhala',
+        liveVariant: 'mission-shot',
+        textVariant: 'mission-giver',
+        paused: ['bomb'],
+      },
+      {
+        scope: 'call-of-duty',
+        familyKey: 'killstreak-recognition',
+        live: 'bomb',
+        liveVariant: 'streak-picture',
+        textVariant: 'kill-cost',
+        paused: ['marhala'],
+      },
+    ] as const;
+
+    it.each(HOMES)(
+      '$scope/$familyKey keeps its live picture angle and adds a text template',
+      ({ scope, familyKey, live, liveVariant, textVariant, paused }) => {
+        const family = load(scope).families.find(
+          (f) => f.familyKey === familyKey,
+        )!;
+        expect(family.status).toBe('active');
+        expect(family.pausedReason).toBeUndefined();
+        // The family's own picture contract is the live angle's, unchanged.
+        expect(family.modality).toBe('image');
+        expect(family.evidenceType).toBe('image');
+        expect(family.imageAcquisition).toBe('retrieve');
+        expect(family.mechanicFit?.[live]).toBe('EXCELLENT');
+        expect(family.mechanicFit?.['read-your-opponent']).toBe('EXCELLENT');
+        expect(family.pausedFor).toEqual(paused);
+        expect(family.answerModes).toEqual(['match', 'multiple_choice']);
+        const [picture, text] = family.variants!;
+        expect(picture).toMatchObject({
+          key: liveVariant,
+          pausedFor: ['read-your-opponent'],
+        });
+        expect(picture.evidenceType).toBeUndefined();
+        expect(picture.imageAcquisition).toBeUndefined();
+        expect(text).toMatchObject({ key: textVariant, evidenceType: 'none' });
+        expect(text.pausedFor).toContain(live);
+        // Each home is capped by its own template, on its own challenge's
+        // approvals (familyApprovedCount).
+        expect(family.capacity).toBeUndefined();
+        expect(text.capacity).toBe(family.bank!.length);
+        // Had no templates, so it was uncapped; the per-template default (6)
+        // would close it early.
+        expect(picture.capacity).toBe(60);
+        for (const entry of family.bank!) {
+          expect(entry.variant).toBe(textVariant);
+          expect(entry.options).toHaveLength(4);
+          expect(entry.reasons).toHaveLength(3);
+          expect(entry.readings!.length).toBeGreaterThanOrEqual(2);
+          // No question names its answer.
+          expect(entry.prompt!.toLowerCase()).not.toContain(
+            entry.options![0].toLowerCase(),
+          );
+        }
+      },
+    );
+
+    it.each(HOMES)(
+      '$scope $live still draws $familyKey as a picture, untouched by the bank',
+      ({ scope, familyKey, live, liveVariant }) => {
+        const catalog = load(scope);
+        for (const seed of ['a', 'b', 'c', 'd', 'e']) {
+          // 40 live approvals (past the per-template default of 6) and 50 text
+          // ones (past the bank): the live angle is still drawn.
+          const { slots } = allocateCreativeSlots({
+            worldKey: 'video-games',
+            scopeKey: scope,
+            mechanicKey: live,
+            count: 12,
+            difficultyQuotas: { medium: 12 },
+            catalog,
+            coverage: {
+              worldKey: 'video-games',
+              scopeKey: scope,
+              totals: { humanApproved: 90, operationalApproved: 90 },
+              families: {
+                [familyKey]: {
+                  humanApprovedCount: 90,
+                  byMechanic: {
+                    [live]: { humanApprovedCount: 40 },
+                    'read-your-opponent': { humanApprovedCount: 50 },
+                  },
+                },
+              },
+            } as never,
+            seed: `${scope}-${live}-${seed}`,
+          });
+          const ours = slots.filter((slot) => slot.familyKey === familyKey);
+          expect(ours.length).toBeGreaterThan(0);
+          for (const slot of ours) {
+            expect(slot.variantKey).toBe(liveVariant);
+            expect(slot.evidenceType).toBe('image');
+            expect(slot.imageAcquisition).toBe('retrieve');
+          }
+          const { plans, unplanned } = planFamilyBank({
+            families: catalog.families,
+            slots,
+            seed,
+          });
+          expect(unplanned).toEqual([]);
+          expect(plans.size).toBe(0);
+        }
+      },
+    );
+
+    it.each(HOMES)(
+      '$scope read-your-opponent draws only the $textVariant bank, text-only',
+      ({ scope, familyKey, textVariant }) => {
+        const catalog = load(scope);
+        const bank = catalog.families.find((f) => f.familyKey === familyKey)!
+          .bank!;
+        const count = Math.min(7, bank.length);
+        const { slots } = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: scope,
+          mechanicKey: 'read-your-opponent',
+          count,
+          difficultyQuotas: { medium: count },
+          catalog,
+          seed: `${scope}-ryo`,
+        });
+        expect(slots.map((slot) => slot.familyKey)).toEqual(
+          Array(count).fill(familyKey),
+        );
+        for (const slot of slots) {
+          expect(slot.variantKey).toBe(textVariant);
+          expect(slot.evidenceType).toBe('none');
+          expect(slot.imageAcquisition).toBeUndefined();
+        }
+        const { plans, unplanned } = planFamilyBank({
+          families: catalog.families,
+          slots,
+          seed: `${scope}-ryo`,
+        });
+        expect(unplanned).toEqual([]);
+        expect(plans.size).toBe(count);
+        // One question per game or entry while another is left.
+        const firsts = [...plans.values()].map((plan) => plan.entry.subject![0]);
+        const kinds = new Set(bank.map((entry) => entry.subject![0])).size;
+        expect(new Set(firsts).size).toBe(Math.min(count, kinds));
+      },
+    );
+
+    it('builds the GTA bank from verified two-source rows, options from the same game', () => {
+      const data = JSON.parse(
+        readFileSync(
+          resolve(ROOT, 'content-sources/video-games/gta/mission-givers.json'),
+          'utf8',
+        ),
+      ) as {
+        distractorPools: Record<string, { name: string }[]>;
+        rows: {
+          key: string;
+          game: string;
+          giver: string;
+          confidence: string;
+          bank?: boolean;
+        }[];
+      };
+      const bank = load('gta').families.find(
+        (f) => f.familyKey === 'mission-memory',
+      )!.bank!;
+      const verified = data.rows.filter(
+        (row) => row.confidence === 'verified' && row.bank,
+      );
+      expect(bank.map((entry) => entry.key)).toEqual(
+        verified.map((row) => row.key),
+      );
+      for (const entry of bank) {
+        const row = verified.find((r) => r.key === entry.key)!;
+        expect(entry.options![0]).toBe(row.giver);
+        const pool = new Set(
+          (data.distractorPools[row.game] ?? []).map((giver) => giver.name),
+        );
+        for (const option of entry.options!) expect(pool).toContain(option);
+      }
+    });
+
+    it('builds the COD bank from verified kill costs, no second option at the same cost', () => {
+      const data = JSON.parse(
+        readFileSync(
+          resolve(
+            ROOT,
+            'content-sources/video-games/call-of-duty/killstreak-costs.json',
+          ),
+          'utf8',
+        ),
+      ) as {
+        streaks: {
+          entry: string;
+          name: string;
+          kills: number;
+          confidence: string;
+          stable: boolean;
+        }[];
+      };
+      const bank = load('call-of-duty').families.find(
+        (f) => f.familyKey === 'killstreak-recognition',
+      )!.bank!;
+      expect(bank.length).toBeGreaterThan(0);
+      // Never the same question text twice with different answers (D-007).
+      expect(new Set(bank.map((entry) => entry.prompt)).size).toBe(
+        bank.length,
+      );
+      for (const entry of bank) {
+        const [game] = entry.subject!;
+        const cost = (name: string) =>
+          data.streaks.find((s) => s.entry === game && s.name === name)!;
+        const answer = cost(entry.options![0]);
+        expect(answer.confidence).toBe('verified');
+        expect(answer.stable).toBe(true);
+        expect(entry.prompt).toContain(game);
+        expect(entry.prompt).toContain(
+          `${answer.kills} ${answer.kills <= 10 ? 'قتلات' : 'قتلة'} ورا بعض`,
+        );
+        expect(entry.prompt).toContain('بدون Hardline');
+        for (const option of entry.options!.slice(1)) {
+          expect(cost(option).kills).not.toBe(answer.kills);
+        }
+      }
+    });
   });
 
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
@@ -1079,6 +1563,155 @@ describe('approved Video Games family catalogs', () => {
       expect(family.pausedReason ?? '').not.toMatch(/حقوق|مرخّص|licen/i);
     }
   });
+  it('opens Overwatch read-your-opponent as two text families over sourced banks', () => {
+    // Owner, 2026-12-12: build the banks and open both families. Every option
+    // comes from content-sources/video-games/overwatch (Blizzard's hero pages
+    // and the Overwatch Wiki, Season 6), never from the model's memory.
+    const source = `${BASE}/overwatch/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'overwatch' },
+    );
+    const read = <T>(file: string) =>
+      JSON.parse(
+        readFileSync(
+          resolve(ROOT, `content-sources/video-games/overwatch/${file}`),
+          'utf8',
+        ),
+      ) as { rows: T[] };
+    const roles = new Map(
+      read<{ hero: string; role: string; verdict: string; bankable: boolean }>(
+        'hero-roles.json',
+      ).rows.map((row) => [row.hero, row]),
+    );
+    const abilities = read<{
+      hero: string;
+      ability: string;
+      verdict: string;
+      sharedWith?: string[];
+    }>('hero-abilities.json').rows;
+    const ownersOf = (ability: string) =>
+      abilities.filter((row) => row.ability === ability);
+
+    const wrongRole = families.find((f) => f.familyKey === 'wrong-role')!;
+    const oddAbility = families.find((f) => f.familyKey === 'odd-ability')!;
+    for (const family of [wrongRole, oddAbility]) {
+      expect(family.status).toBe('active');
+      expect(family.pausedReason).toBeUndefined();
+      expect(family.modality).toBe('text');
+      expect(family.evidenceType).toBe('none');
+      expect(family.imageAcquisition).toBeUndefined();
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.capacity).toBe(family.bank?.length);
+      for (const entry of family.bank ?? []) {
+        expect(entry.options).toHaveLength(4);
+        expect(entry.reasons).toHaveLength(3);
+        expect(entry.readings?.length).toBeGreaterThan(0);
+        // No question names its answer.
+        expect(entry.prompt).not.toContain(entry.options![0]);
+      }
+    }
+    expect(wrongRole.bank).toHaveLength(20);
+    expect(oddAbility.bank).toHaveLength(30);
+
+    // wrong-role: three heroes share a verified role, the answer does not,
+    // and no hero whose role changed (or is unsettled) is ever an option.
+    for (const entry of wrongRole.bank ?? []) {
+      const [answer, ...others] = entry.options!.map((hero) =>
+        roles.get(hero)!,
+      );
+      for (const row of [answer, ...others]) {
+        expect(row.verdict).toBe('verified');
+        expect(row.bankable).toBe(true);
+      }
+      expect(new Set(others.map((row) => row.role)).size).toBe(1);
+      expect(answer.role).not.toBe(others[0].role);
+      expect(entry.prompt).toBe(
+        entry.variant === 'odd-one-out'
+          ? `مين فيهم مو ${others[0].role}؟`
+          : `مين فيهم ${answer.role}؟`,
+      );
+    }
+    for (const hero of ['Doomfist', 'Symmetra', 'Sombra', 'Hudson'])
+      expect(roles.get(hero)?.bankable).toBe(false);
+
+    // odd-ability: three verified abilities of the named hero, one verified
+    // ability of exactly one other hero; no name two heroes share.
+    for (const entry of oddAbility.bank ?? []) {
+      expect(entry.variant).toBe('ability-names');
+      const hero = entry.prompt!.match(/^أي قدرة مو حق (.+)؟$/)![1];
+      const [intruder, ...own] = entry.options!;
+      for (const ability of own) {
+        const owners = ownersOf(ability);
+        expect(owners.map((row) => row.hero)).toEqual([hero]);
+        expect(owners[0].verdict).toBe('verified');
+        expect(owners[0].sharedWith).toBeUndefined();
+      }
+      const owners = ownersOf(intruder);
+      expect(owners).toHaveLength(1);
+      expect(owners[0].hero).not.toBe(hero);
+      expect(owners[0].verdict).toBe('verified');
+      expect(owners[0].sharedWith).toBeUndefined();
+    }
+    // A reveal confirms all four names of its question, so no name sits in
+    // two questions: one would give the other away in the same match.
+    const names = (oddAbility.bank ?? []).flatMap((entry) => entry.options!);
+    expect(new Set(names).size).toBe(names.length);
+    // The icon template stays paused; only the text one is drawn.
+    const icons = oddAbility.variants?.find((v) => v.key === 'ability-icons');
+    expect(icons?.status).toBe('paused');
+    expect(icons?.evidenceType).toBe('image');
+    expect(
+      oddAbility.variants?.find((v) => v.key === 'ability-names')?.status,
+    ).toBeUndefined();
+
+    // اقرأ خصمك draws only these two, from the bank, and no other challenge
+    // draws them.
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'overwatch',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    const { slots } = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'overwatch',
+      mechanicKey: 'read-your-opponent',
+      count: 20,
+      difficultyQuotas: { medium: 20 },
+      catalog,
+      seed: 'ow-ryo',
+    });
+    expect(new Set(slots.map((slot) => slot.familyKey))).toEqual(
+      new Set(['odd-ability', 'wrong-role']),
+    );
+    for (const slot of slots.filter((s) => s.familyKey === 'odd-ability'))
+      expect(slot.variantKey).toBe('ability-names');
+    const { plans, unplanned } = planFamilyBank({
+      families,
+      slots,
+      seed: 'ow-ryo',
+    });
+    expect(unplanned).toEqual([]);
+    expect(plans.size).toBe(20);
+    for (const mechanicKey of ['marhala', 'bomb', 'closest']) {
+      const drawn = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'overwatch',
+        mechanicKey,
+        count: 12,
+        difficultyQuotas: { medium: 12 },
+        catalog,
+        seed: `ow-${mechanicKey}`,
+      }).slots.map((slot) => slot.familyKey);
+      expect(drawn).not.toContain('odd-ability');
+      expect(drawn).not.toContain('wrong-role');
+    }
+  });
+
   it('keeps the 2026-12-12 proposals for the locked challenges unwired', () => {
     const load = (scope: string) => {
       const source = `${BASE}/${scope}/KNOWLEDGE.md`;
@@ -1108,34 +1741,167 @@ describe('approved Video Games family catalogs', () => {
       });
     // Still locked until the owner approves: no proposal is drawn.
     for (const [scope, mechanicKey] of [
-      ['overwatch', 'read-your-opponent'],
-      ['valorant', 'read-your-opponent'],
       ['resident-evil', 'bomb'],
-      ['god-of-war', 'marhala'],
-      ['gta', 'read-your-opponent'],
-      ['call-of-duty', 'read-your-opponent'],
     ]) {
       expect(() => draw(scope, mechanicKey)).toThrow();
     }
-    // The odd-ability text template and the hidden-boss «which game» angle
-    // are added paused; the live bomb draw of hidden-boss is untouched.
-    const ow = load('overwatch').families.find(
-      (f) => f.familyKey === 'odd-ability',
-    )!;
-    expect(ow.status).toBe('paused');
-    expect(ow.variants?.find((v) => v.key === 'ability-names')?.status).toBe(
-      'paused',
+    // God of War's المرحلة opened with YouTube sounds and hidden-boss ›
+    // which-game (2026-12-12): see «opens god-of-war hidden-boss › which-game».
+  });
+
+  it('opens god-of-war hidden-boss › which-game for المرحلة over sourced bosses, the bomb draw unchanged', () => {
+    const source = `${BASE}/god-of-war/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
     );
-    const gowBomb = draw('god-of-war', 'bomb').slots.filter(
-      (slot) => slot.familyKey === 'hidden-boss',
-    );
-    for (const slot of gowBomb) expect(slot.variantKey).not.toBe('which-game');
-    const hiddenBoss = load('god-of-war').families.find(
-      (f) => f.familyKey === 'hidden-boss',
-    )!;
-    expect(hiddenBoss.pausedFor).toContain('marhala');
+    const catalogOf = (list: typeof families) => ({
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'god-of-war',
+      families: list,
+      digest: computeFamilyCatalogDigest(list),
+      structuredSources: [source],
+    });
+    const hiddenBoss = families.find((f) => f.familyKey === 'hidden-boss')!;
+    const whichGame = hiddenBoss.variants!.find((v) => v.key === 'which-game')!;
+    expect(hiddenBoss.status).toBe('active');
+    expect(hiddenBoss.pausedFor).toEqual(['read-your-opponent']);
+    expect(whichGame.status).toBeUndefined();
+    expect(whichGame.pausedFor).toEqual(['bomb']);
+    expect(whichGame.evidenceType).toBe('none');
     expect(
-      hiddenBoss.variants?.find((v) => v.key === 'which-game')?.status,
-    ).toBe('paused');
+      hiddenBoss.variants!.find((v) => v.key === 'portrait')!.pausedFor,
+    ).toEqual(['marhala']);
+
+    // The family as it was before this second home opened: which-game
+    // paused, no bank, المرحلة closed. Its bomb draw is the same, slot for
+    // slot, and the bank plans none of its bomb slots.
+    const before = families.map((f) =>
+      f.familyKey !== 'hidden-boss'
+        ? f
+        : {
+            ...f,
+            answerModes: ['match'],
+            pausedFor: ['marhala', 'read-your-opponent'],
+            bank: undefined,
+            variants: f.variants!.map((v) =>
+              v.key === 'which-game'
+                ? { ...v, status: 'paused' as const, capacity: undefined }
+                : { ...v, pausedFor: undefined },
+            ),
+          },
+    );
+    const project = (slots: ReturnType<typeof allocateCreativeSlots>['slots']) =>
+      slots.map((slot) => ({
+        familyKey: slot.familyKey,
+        variantKey: slot.variantKey,
+        difficulty: slot.difficulty,
+        mode: slot.mode,
+        evidenceType: slot.evidenceType,
+        imageAcquisition: slot.imageAcquisition,
+        creativeAngle: slot.creativeAngle,
+      }));
+    for (let run = 0; run < 25; run += 1) {
+      const bomb = (list: typeof families) =>
+        allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'god-of-war',
+          mechanicKey: 'bomb',
+          count: 10,
+          difficultyQuotas: { medium: 10 },
+          catalog: catalogOf(list),
+          seed: `gow-bomb-${run}`,
+        }).slots;
+      const now = bomb(families);
+      expect(project(now)).toEqual(project(bomb(before)));
+      expect(now.some((slot) => slot.familyKey === 'hidden-boss')).toBe(true);
+      const plan = planFamilyBank({ families, slots: now, seed: `b-${run}` });
+      expect(plan.unplanned).toEqual([]);
+      expect(
+        [...plan.plans.values()].some((p) => p.familyKey === 'hidden-boss'),
+      ).toBe(false);
+    }
+
+    // المرحلة: every hidden-boss slot is which-game, text, and a bank entry.
+    let drawnBosses = 0;
+    for (let run = 0; run < 25; run += 1) {
+      const { slots } = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        mechanicKey: 'marhala',
+        count: 7,
+        difficultyQuotas: { medium: 7 },
+        catalog: catalogOf(families),
+        seed: `gow-marhala-${run}`,
+      });
+      const bossSlots = slots.filter((slot) => slot.familyKey === 'hidden-boss');
+      for (const slot of slots)
+        expect(['recognize-sound', 'hidden-boss']).toContain(slot.familyKey);
+      for (const slot of bossSlots) {
+        expect(slot.variantKey).toBe('which-game');
+        expect(slot.evidenceType).toBe('none');
+        expect(slot.imageAcquisition).toBeUndefined();
+      }
+      const { plans, unplanned } = planFamilyBank({
+        families,
+        slots,
+        seed: `m-${run}`,
+      });
+      expect(unplanned).toEqual([]);
+      const banked = [...plans.values()].filter(
+        (p) => p.familyKey === 'hidden-boss',
+      );
+      expect(banked).toHaveLength(bossSlots.length);
+      drawnBosses += bossSlots.length;
+      // The three Furies share one subject: one per batch.
+      expect(
+        banked.filter((p) => p.entry.subject?.[0] === 'Furies').length,
+      ).toBeLessThanOrEqual(1);
+    }
+    expect(drawnBosses).toBeGreaterThan(25);
+
+    // The bank: sourced, Greek era only, never naming its answer.
+    const data = JSON.parse(
+      readFileSync(
+        resolve(ROOT, 'content-sources/video-games/god-of-war/boss-fights.json'),
+        'utf8',
+      ),
+    ) as {
+      rows: { key: string; boss: string; game: string; verdict: string }[];
+      dropped: { boss: string }[];
+    };
+    const GREEK = [
+      'God of War (2005)',
+      'God of War II',
+      'God of War III',
+      'God of War: Chains of Olympus',
+      'God of War: Ghost of Sparta',
+      'God of War: Ascension',
+    ];
+    const bank = hiddenBoss.bank ?? [];
+    // Honest capacity: one question per banked boss, on the template only.
+    expect(whichGame.capacity).toBe(bank.length);
+    expect(hiddenBoss.capacity).toBeUndefined();
+    expect(bank.length).toBeGreaterThanOrEqual(30);
+    const dropped = new Set(data.dropped.map((d) => d.boss));
+    const answers = new Set<string>();
+    for (const entry of bank) {
+      const row = data.rows.find((r) => r.key === entry.key)!;
+      expect(row).toBeDefined();
+      expect(row.verdict).toBe('verified');
+      expect(dropped.has(row.boss)).toBe(false);
+      expect(entry.variant).toBe('which-game');
+      expect(entry.prompt).toBe(`قتال ${row.boss} في أي جزء؟`);
+      expect(entry.options?.[0]).toBe(row.game);
+      expect(entry.options).toHaveLength(4);
+      expect(entry.reasons).toHaveLength(3);
+      for (const option of entry.options!) expect(GREEK).toContain(option);
+      for (const word of ['Olympus', 'Sparta', 'Ascension', 'Chains'])
+        expect(entry.prompt).not.toContain(word);
+      answers.add(row.game);
+    }
+    expect(answers).toEqual(new Set(GREEK));
   });
 });

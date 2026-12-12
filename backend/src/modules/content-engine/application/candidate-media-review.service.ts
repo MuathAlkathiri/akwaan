@@ -73,6 +73,12 @@ const STORAGE_FAILURES = new Set([
 
 /** A fetched recording's clip length when the question sets none. */
 const FETCHED_CLIP_SECONDS = 20;
+/**
+ * A game sound from YouTube (`game-youtube`): an announcer line, a voice line
+ * or a theme's opening bars, starting at the reviewer's second. Long enough to
+ * recognise, short enough not to run into the next line.
+ */
+const GAME_SOUND_CLIP_SECONDS = 8;
 
 /**
  * Admin media actions on an Engine candidate (roadmap §30.22, Phase 3A).
@@ -601,12 +607,19 @@ export class CandidateMediaReviewService {
           {
             source: bytes,
             sourceSeconds,
-            seconds: intent?.openingClipSeconds ?? FETCHED_CLIP_SECONDS,
+            seconds:
+              intent?.openingClipSeconds ??
+              (intent?.youtubeSearch
+                ? GAME_SOUND_CLIP_SECONDS
+                : FETCHED_CLIP_SECONDS),
             clipTitle: chosen?.title ?? songTitle,
             songTitle,
             artist: artist.join(' - '),
             avoidSungTitles: intent?.avoidSungTitles,
-            startSeconds,
+            // A game sound has no singer to find: without the reviewer's
+            // second it starts where the recording starts.
+            startSeconds:
+              startSeconds ?? (intent?.youtubeSearch ? 0 : undefined),
             jobId: String(candidate.jobId),
             reservationScope: `${candidate.candidateId}:${slotKey}`,
             sourceKey: sourceUrl,

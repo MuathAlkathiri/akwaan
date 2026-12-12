@@ -213,6 +213,14 @@ export interface FamilyVariant {
   status?: FamilyGenerationStatus;
   pausedReason?: string;
   pausedFor?: string[];
+  /**
+   * Approved items this template can carry before it repeats itself, where
+   * the family's own `capacity` is not set; absent: the planner's default
+   * per template. A second home that is a bank (God of War `hidden-boss` ›
+   * `which-game`) says how many entries it has without capping the family's
+   * other home.
+   */
+  capacity?: number;
 }
 
 export const FAMILY_EVIDENCE_TYPES = ['none', 'image', 'audio'] as const;
@@ -259,12 +267,18 @@ export type PictureSubjectRealm = 'in-game' | 'in-anime';
 /**
  * Where the engine fetches this Scope's audio clips. `song-preview`: the clip
  * is part of a real song, found as the song's official store preview, heard to
- * find the part the question names, and cut to it (the Music World). Absent,
- * clips come from the Scope's Fandom wiki or a reviewer, as before.
+ * find the part the question names, and cut to it (the Music World).
+ * `game-youtube`: a game sound (a boss theme, an announcer line, a character's
+ * line). The Scope's Fandom wiki is tried first, as before; when it attaches
+ * nothing, YouTube results for the clip's cue are offered on the candidate and
+ * the reviewer picks one with a start second, which the local fetch service
+ * brings (owner, 2026-12-12). Absent, clips come from the Scope's Fandom wiki
+ * or a reviewer, as before.
  */
-export type CatalogAudioSource = 'song-preview';
+export type CatalogAudioSource = 'song-preview' | 'game-youtube';
 export const CATALOG_AUDIO_SOURCES: readonly CatalogAudioSource[] = [
   'song-preview',
+  'game-youtube',
 ];
 
 /**

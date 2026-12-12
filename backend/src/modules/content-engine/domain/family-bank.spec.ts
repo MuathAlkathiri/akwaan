@@ -311,6 +311,60 @@ describe('planFamilyBank', () => {
     expect(unplanned).toEqual([1]);
   });
 
+  it('leaves the family’s other home to the model, as if there were no bank (D-114)', () => {
+    // God of War hidden-boss: the bank is المرحلة's «في أي جزء؟»; the
+    // portrait is the bomb's, a challenge the banked template is closed to.
+    const split = [
+      {
+        familyKey: 'hidden-boss',
+        mechanicFit: {
+          bomb: 'EXCELLENT',
+          marhala: 'EXCELLENT',
+          closest: 'DO_NOT_FORCE',
+        },
+        variants: [
+          { key: 'portrait', pausedFor: ['marhala'] },
+          { key: 'which-game', pausedFor: ['bomb'] },
+        ],
+        bank: [{ key: 'thanatos', variant: 'which-game', brief: 'b' }],
+      },
+    ];
+    const { plans, unplanned } = planFamilyBank({
+      families: split,
+      slots: [
+        { familyKey: 'hidden-boss', variantKey: 'portrait' },
+        { familyKey: 'hidden-boss', variantKey: 'which-game' },
+      ],
+      seed: 'job',
+    });
+    expect(unplanned).toEqual([]);
+    expect([...plans.keys()]).toEqual([1]);
+  });
+
+  it('still refuses a template with no entry on the bank’s own challenge, or one paused', () => {
+    const shared = [
+      {
+        familyKey: 'stats',
+        mechanicFit: { closest: 'EXCELLENT' },
+        variants: [
+          { key: 'gestation' },
+          { key: 'weight', status: 'paused' },
+          { key: 'speed' },
+        ],
+        bank: [{ key: 'g1', variant: 'gestation', brief: 'g1' }],
+      },
+    ];
+    const { unplanned } = planFamilyBank({
+      families: shared,
+      slots: [
+        { familyKey: 'stats', variantKey: 'weight' },
+        { familyKey: 'stats', variantKey: 'speed' },
+      ],
+      seed: 'job',
+    });
+    expect(unplanned).toEqual([0, 1]);
+  });
+
   it('prefers an entry the library does not hold yet', () => {
     for (const seed of ['a', 'b', 'c', 'd']) {
       const { plans } = planFamilyBank({

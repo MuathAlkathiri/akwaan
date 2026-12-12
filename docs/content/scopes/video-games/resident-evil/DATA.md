@@ -54,3 +54,37 @@
 
 - `missing-symbol` في `ai/.opencode/skills/worlds/video-games/scopes/resident-evil/KNOWLEDGE.md`: `bank` (10)، `capacity: 10`، `answerModes: ["multiple_choice"]` (البنك يكتب أربعة خيارات، D-043)، والوصف يمنع أي لغز خارج البنك. فُتحت `active` لاقرأ خصمك **نصّية بلا صورة** بقرار المالك 2026-12-12 (انظر `STATUS.md`).
 - الـspec `video-games-family-catalog.spec.ts` يقفل: البنك = صفوف `bank` في الملف، كلها verified بمصدرين، كل خيار غلط من `distractors` اللي سجّلها Data، والسؤال لا يذكر جوابه.
+
+---
+
+# DATA — video-games / resident-evil · where-it-happens (اقرأ خصمك)
+
+تاريخ القراءة: 2026-12-12 · دور Data. الملف: `content-sources/video-games/resident-evil/locations.json` (صف لكل مكان: الجزء، النسخ اللي فيها المكان، الحقبة، الشهرة، المصادر باقتباساتها، الحكم). سكربت البنك لمرة واحدة: `ai/workbench/scripts/re_where_it_happens_bank.py`.
+
+## العدد
+
+- **38 صفًا** على الأجزاء الأساسية وRequiem: verified **32** · single **6** · disputed **0**، و10 أماكن مستبعدة.
+- **المصادر:** Resident Evil Wiki (Fandom) عبر `api.php`، وEvil Resource (خرائط كل جزء)، وWikipedia، وGamepressure. كل اقتباس تأكدنا إنه موجود حرفيًا في الصفحة.
+- **المستبعد:** RPD، Raccoon City وأحياؤها، Spencer Mansion، جبال Arklay، مصنع أمبريلا الكيميائي، Gun Shop Kendo، ميتم راكون، مجاري راكون (كلها في أكثر من جزء أو يعرفها كل أحد)، وAncient Village وقرية RE4 (اسمها فيه «Village»).
+
+## البنك (15، كلها verified بمصدرين)
+
+| الجزء | الأماكن |
+|---|---|
+| RE0 | Ecliptic Express، Umbrella Executive Training School |
+| RE2 | NEST |
+| Code: Veronica | Rockfort Island، Antarctic Base |
+| RE4 | Salazar Castle |
+| RE5 | Kijuju |
+| RE6 | Tall Oaks، Lanshiang، Edonia |
+| RE7 | Baker Estate، Salt Mine |
+| Village | House Beneviento، Heisenberg's Factory، Moreau's Reservoir |
+
+- **الأصل وريميكه جزء واحد:** الخيار «Resident Evil 4» يعني 2005 و2023، ولا خياران لنسختين من نفس الجزء. والأول اسمه «Resident Evil (1996)» لأن «Resident Evil» وحده داخل كل اسم ثاني (البنك يرفضه)، وهو مشتت بس.
+- **ليش سقط الباقي من الـ32:**
+  - مكان في نسخة واحدة من جزء له ريميك: Saint Michael Clock Tower وRaccoon Park (انشالوا من ريميك RE3)، Aqua Ring (REmake بس)، Guardhouse (اسمه Residence في REmake)، Raccoon General Hospital (الناقد: اسمه غير في ريميك RE3).
+  - اسم عام ما يتعرّف: The Island، Old House، Guest House، Treatment Plant، Experimental Facility.
+  - تكرار: Rockfort Airport وRockfort Prison ومركز التدريب (الناقد: نفس «Rockfort» ونفس الجواب)؛ Castle Dimitrescu (الناقد: مشهورة برّا اللاعبين، فما فيه قراءة في اقرأ خصمك).
+  - **Requiem** (3 أماكن موثّقة): برّا حدود السكوب في `SCOPE.md` (الأجزاء الأساسية حتى Village)، فلا هي جواب ولا خيار. قرار للمالك.
+- **الخيارات** أجزاء من نفس الحقبة أو قريبة، ولكل خيار غلط سبب يغري. NEST ما يجي معه RE3 خيار (ريميك RE3 فيه «NEST 2»). أماكن لوردات Village تشارك موضوعًا أول واحدًا، ومدن RE6 الثلاث بعد، فما يطلع منها أكثر من واحد في دفعة.
+- **capacity = 15.** RE1 وRE3 ما لها ولا مكان يمر، والتصميم كان يتوقع 40.

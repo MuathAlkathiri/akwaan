@@ -497,7 +497,10 @@ export function parseFamilyBlock(
                   (entry as FamilyVariant).pausedFor?.every(
                     (mechanic) =>
                       typeof mechanic === 'string' && Boolean(mechanic.trim()),
-                  ))),
+                  ))) &&
+              ((entry as FamilyVariant).capacity === undefined ||
+                (Number.isInteger((entry as FamilyVariant).capacity) &&
+                  (entry as FamilyVariant).capacity! >= 1)),
           );
         const keys = valid
           ? (raw as FamilyVariant[]).map((entry) => entry.key)
@@ -506,7 +509,7 @@ export function parseFamilyBlock(
           throw new FamilyResolutionError(
             'INVALID_FAMILY_VARIANTS',
             source,
-            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider, share and pause fields`,
+            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider, share, pause and capacity fields`,
           );
         }
         variants = (raw as FamilyVariant[]).map((entry) => ({
@@ -543,6 +546,7 @@ export function parseFamilyBlock(
                 pausedFor: [...entry.pausedFor].map((key) => key.trim()).sort(),
               }
             : {}),
+          ...(entry.capacity !== undefined ? { capacity: entry.capacity } : {}),
         }));
       }
 
