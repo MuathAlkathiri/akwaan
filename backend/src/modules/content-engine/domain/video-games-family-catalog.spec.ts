@@ -71,7 +71,6 @@ const RETRIEVE_OPENED = new Set([
   'call-of-duty/zombies-lab',
   'god-of-war/visual-recognition',
   'god-of-war/hidden-boss',
-  'god-of-war/required-weapon',
   'gta/place-and-map',
   'gta/visual-recognition',
   'gta/mission-memory',
@@ -767,6 +766,91 @@ describe('approved Video Games family catalogs', () => {
         },
       } as Parameters<typeof allocateCreativeSlots>[0]),
     ).toThrow(/NO_COMPATIBLE_FAMILIES_FOR_MECHANIC/);
+  });
+
+  it('draws God of War required-weapon from its sourced bank only', () => {
+    // Batch 6b12fedb (2026-12-04) was refused 20/20: the obstacle → weapon
+    // pairs came from the model's memory. Every pair is now a verified row of
+    // content-sources/video-games/god-of-war/required-weapon.json, and the
+    // options are the engine's, all from the same game.
+    const source = `${BASE}/god-of-war/KNOWLEDGE.md`;
+    const family = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
+    ).find((candidate) => candidate.familyKey === 'required-weapon');
+    const data = JSON.parse(
+      readFileSync(
+        resolve(
+          ROOT,
+          'content-sources/video-games/god-of-war/required-weapon.json',
+        ),
+        'utf8',
+      ),
+    ) as {
+      rows: Array<{
+        key: string;
+        game: string;
+        toolEn: string;
+        confidence: string;
+        sources: Array<{ url: string; quote: string }>;
+      }>;
+      distractorPools: Record<string, Array<{ toolEn: string }>>;
+    };
+    const rows = new Map(data.rows.map((row) => [row.key, row]));
+    expect(family?.evidenceType).toBe('none');
+    expect(family?.answerModes).toEqual(['multiple_choice']);
+    expect(family?.bank?.length).toBe(14);
+    expect(family?.capacity).toBe(family?.bank?.length);
+    for (const entry of family?.bank ?? []) {
+      const row = rows.get(entry.key);
+      expect(row?.confidence).toBe('verified');
+      expect(entry.options?.[0]).toBe(row?.toolEn);
+      expect(entry.options).toHaveLength(4);
+      expect(entry.reasons).toHaveLength(3);
+      expect(entry.prompt).toContain(row!.game);
+      const sameGame = new Set(
+        (data.distractorPools[row!.game] ?? []).map((tool) => tool.toolEn),
+      );
+      for (const option of entry.options ?? []) {
+        expect(sameGame.has(option)).toBe(true);
+      }
+      expect(entry.readings?.map((reading) => reading.quote)).toEqual(
+        row?.sources.map((s) => s.quote),
+      );
+    }
+  });
+
+  it('keeps the sourced Runic Attack names beside the paused family', () => {
+    const data = JSON.parse(
+      readFileSync(
+        resolve(
+          ROOT,
+          'content-sources/video-games/god-of-war/runic-attacks.json',
+        ),
+        'utf8',
+      ),
+    ) as {
+      rows: Array<{
+        game: string;
+        kind: string;
+        nameEn: string;
+        weapon: string;
+        sources: Array<{ url: string }>;
+      }>;
+    };
+    const runic = (game: string) =>
+      data.rows.filter(
+        (row) => row.game === game && row.kind.startsWith('runic-'),
+      );
+    expect(runic('God of War (2018)')).toHaveLength(31);
+    expect(runic('God of War Ragnarök')).toHaveLength(28);
+    for (const row of data.rows) {
+      expect(row.nameEn).toBeTruthy();
+      expect(row.weapon).toBeTruthy();
+      expect(row.sources.length).toBeGreaterThan(0);
+      for (const s of row.sources) expect(s.url).toMatch(/^https:\/\//);
+    }
   });
 
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {

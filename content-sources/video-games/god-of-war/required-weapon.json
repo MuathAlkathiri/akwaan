@@ -1,0 +1,847 @@
+{
+ "dataset": "required-weapon",
+ "scope": "video-games/god-of-war",
+ "generated": "2026-12-12",
+ "note": "Obstacle or environment interaction -> the one weapon/tool that solves it, per game. verified = one conclusive authoritative page or two agreeing; single = one page, not fully conclusive; disputed = sources give another solution. Only verified one-tool rows are in the catalog bank (KNOWLEDGE.md, family required-weapon). Fandom pages were read through the MediaWiki API (HTML is behind a bot check); cited URLs are the normal wiki pages. Pictures: Fandom files are refused to the game server (403 from cloud IPs); two GamesRadar pictures were found and both hint at the answer, so no picture is used.",
+ "rows": [
+  {
+   "key": "gow2018-hels-bramble",
+   "game": "God of War (2018)",
+   "variant": "obstacle",
+   "obstacleEn": "Hel's Bramble",
+   "obstacleDescription": "A thick black thorny plant growing in thick bushes that blocks a path or hides a chest in the realm of the dead.",
+   "toolEn": "Blades of Chaos",
+   "how": "Hit it with the Blades to set it on fire and burn it away",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Hel's_Bramble",
+     "quote": "The only safe way through it is to light it on fire with the Blades of Chaos."
+    },
+    {
+     "source": "Gamer Guides God of War 2018 walkthrough (read 2026-12-12)",
+     "url": "https://www.gamerguides.com/god-of-war-2018/guide/quests/the-journey/the-sickness",
+     "quote": "Attack them with the Blades of Chaos to set them alight and continue your trek across the bridge."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Wiki: 'almost completely indestructible with its only known weakness being magical fire'.",
+   "picture": null
+  },
+  {
+   "key": "gow2018-hel-runic-gear",
+   "game": "God of War (2018)",
+   "variant": "obstacle",
+   "obstacleEn": "Runic gear (Helheim ship platform)",
+   "obstacleDescription": "A turning runic gear that keeps a lift platform moving up and down on the deck of a ship.",
+   "toolEn": "Leviathan Axe",
+   "how": "Throw the axe at the gear to freeze it, recall the axe to release it",
+   "sources": [
+    {
+     "source": "Gamer Guides God of War 2018 walkthrough (read 2026-12-12)",
+     "url": "https://gamerguides.com/god-of-war-2018/guide/quests/the-journey/escape-from-helheim",
+     "quote": "throwing the axe at the runic gear to freeze it in place"
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "One walkthrough; no statement that nothing else works.",
+   "picture": null
+  },
+  {
+   "key": "gow2018-alfheim-red-light",
+   "game": "God of War (2018)",
+   "variant": "obstacle",
+   "obstacleEn": "Red light inside the appendages (Alfheim hive)",
+   "obstacleDescription": "A red glowing mass wrapped in fleshy appendages that keeps a light bridge switched off.",
+   "toolEn": "Leviathan Axe",
+   "how": "Strike the appendages away, then plunge the axe into the exposed light to freeze and shatter it",
+   "sources": [
+    {
+     "source": "Gamer Guides God of War 2018 walkthrough (read 2026-12-12)",
+     "url": "https://gamerguides.com/god-of-war-ps4/guide/quests/the-journey/the-light-of-alfheim",
+     "quote": "once the light is exposed, plunge the axe into it to freeze and shatter it causing the light bridge to return"
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "One walkthrough.",
+   "picture": null
+  },
+  {
+   "key": "gow2018-world-tree-sap",
+   "game": "God of War (2018)",
+   "variant": "obstacle",
+   "obstacleEn": "World Tree Sap (red sap barrier)",
+   "obstacleDescription": "Red glowing sap that clogs a passage; Kratos's normal attacks do nothing to it.",
+   "toolEn": "Shock Arrows",
+   "how": "Atreus shoots a Shatter Crystal (thrown or stuck on the sap) with a Shock Arrow so it explodes",
+   "sources": [
+    {
+     "source": "Gamer Guides God of War 2018 walkthrough (read 2026-12-12)",
+     "url": "https://gamerguides.com/god-of-war-2018/guide/quests/the-journey/inside-the-mountain",
+     "quote": "Outside of battle you can now shoot Shatter Crystals around the world to destroy all the Sap obstacles you’ve been seeing."
+    },
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Shatter_Crystals",
+     "quote": "They will explode when struck by Electric Arrows, shot by Atreus."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": false,
+   "exclusiveNote": "Two-part: the crystal is the carrier, electricity (Shock Arrows) the trigger. No source says outright that no other arrow works.",
+   "picture": null
+  },
+  {
+   "key": "gow2018-light-crystal",
+   "game": "God of War (2018)",
+   "variant": "environment",
+   "obstacleEn": "Light Crystal",
+   "obstacleDescription": "A blue crystal in a stand or sconce that does nothing until something hits it; a dark room or missing bridge is waiting on it.",
+   "toolEn": "Light Arrows",
+   "how": "Atreus shoots it to make a light bridge, torch or open a door",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Light_Crystals",
+     "quote": "They are activated when struck by Light Arrows, shot by Atreus."
+    },
+    {
+     "source": "Gamer Guides God of War 2018 walkthrough (read 2026-12-12)",
+     "url": "https://gamerguides.com/god-of-war-2018/guide/quests/the-journey/inside-the-mountain",
+     "quote": "Shoot the nearby Light Crystal to give yourself some light"
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Wiki: crystals are 'activated when struck by Light Arrows'.",
+   "picture": null
+  },
+  {
+   "key": "ragnarok-green-soundstone",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Soundstone (glowing green metal)",
+   "obstacleDescription": "A pile of metal, barrel or cart wrapped in a green glow that blocks a path and that Kratos's blows cannot damage.",
+   "toolEn": "Sonic Arrows",
+   "how": "Order Atreus to shoot it with a Sonic Arrow",
+   "sources": [
+    {
+     "source": "GamesRadar+ (read 2026-12-12, article last updated 9 Sep 2024)",
+     "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+     "quote": "piles of metal with a green glow around it, obstructing your way. This green material is called soundstone ... the Sonic bow and arrows, which destroy any green soundstone you can aim at."
+    },
+    {
+     "source": "Gamepressure (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-destroy-green-blockades/zf1054e",
+     "quote": "Kratos' standard attacks can't destroy them."
+    },
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Talon_Bow",
+     "quote": "Skjálfa: The sonic elemental arrow shots that implodes on objects infused with soundstone"
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Gamepressure: standard attacks cannot destroy them; sound arrows are the way.",
+   "picture": null,
+   "pictureNote": "GamesRadar image cTzUMcUspzeZU2vbERXmTB.jpg shows the barrier but the HUD prints 'Press [Square] to command Atreus to shoot a Sonic Arrow' - rejected, names the tool."
+  },
+  {
+   "key": "ragnarok-yellow-cracks",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Cracked rock with golden light (yellow cracks)",
+   "obstacleDescription": "A rock face or wall with glowing golden cracks in it; punching or hacking does nothing.",
+   "toolEn": "Draupnir Spear",
+   "how": "Throw the spear into the crack, then detonate it (several cracks: place a spear in each, then detonate all)",
+   "sources": [
+    {
+     "source": "GamesRadar+ (read 2026-12-12, article last updated 9 Sep 2024)",
+     "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+     "quote": "they need a weapon called the Draupnir Spear ... you can break any object with these glowing gold cracks on it by throwing the spear at it and then pressing Triangle to detonate the spear"
+    },
+    {
+     "source": "GameRant (page fetched 2026-12-12 through WebFetch)",
+     "url": "https://gamerant.com/god-war-ragnarok-blades-axe-spear-weapons-puzzles-good/",
+     "quote": "collapse rock faces through cracks with yellow light emanating out from them"
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "GamesRadar: 'they need' the spear.",
+   "pictureNote": "GamesRadar image jSM9s5cAX8uVSj6hLZWnCB.jpg shows the crack but the HUD prints 'Switch weapons to the Draupnir Spear' - rejected.",
+   "picture": null
+  },
+  {
+   "key": "ragnarok-wind-hole",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Weak point / wind hole",
+   "obstacleDescription": "A small opening in a wall with a swirling wind vortex blowing out of it, out of reach.",
+   "toolEn": "Draupnir Spear",
+   "how": "Throw the spear into the hole; it stays embedded as a bar to climb or swing from",
+   "sources": [
+    {
+     "source": "GamesRadar+ (read 2026-12-12, article last updated 9 Sep 2024)",
+     "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+     "quote": "Wind holes are small openings with a swirling wind vortex coming out of them you'll find in walls and, again, need the Draupnir Spear."
+    },
+    {
+     "source": "Gamepressure (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/what-to-do-with-holes-with-air/z2105c9",
+     "quote": "When trying to use the axe or the blades on them, your companions will remind you that you don't have the necessary equipment yet."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Axe and Blades explicitly fail on them (Gamepressure).",
+   "picture": {
+    "url": "https://cdn.mos.cms.futurecdn.net/Xdg78eSSLvMdCzsDZacMGB.jpg",
+    "pageUrl": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+    "licence": "unknown (Sony Interactive Entertainment game art, via GamesRadar+)",
+    "note": "Caption alt on GamesRadar: 'wind holes'. Shows a glowing opening in rock with Kratos holding a spear; HUD has a compass only, no label. The spear in hand hints at the answer. Not checked that the opening is clearly readable as a wind hole.",
+    "headStatus": "200 image/jpeg (curl -I, 2026-12-12)",
+    "fandomOnly": false
+   }
+  },
+  {
+   "key": "ragnarok-blue-bramble",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Blue vines / blue-flowered bramble",
+   "obstacleDescription": "Thick vines with blue flowers that block a chest or path and shrug off axe and fists.",
+   "toolEn": "Blades of Chaos",
+   "how": "Throw/aim the Blades at them to burn them away",
+   "sources": [
+    {
+     "source": "GamesRadar+ (read 2026-12-12, article last updated 9 Sep 2024)",
+     "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+     "quote": "Red vines are very similar to the blue ones you can burn away with the Blades of Chaos"
+    },
+    {
+     "source": "GameRant (page fetched 2026-12-12 through WebFetch)",
+     "url": "https://gamerant.com/god-war-ragnarok-blades-axe-spear-weapons-puzzles-good/",
+     "quote": "players need to simply aim and hurl the blades at them to burn it away"
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": false,
+   "exclusiveNote": "Sources do not say nothing else can burn them.",
+   "picture": null
+  },
+  {
+   "key": "ragnarok-red-vines",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Red vines / Red Heavy Vines",
+   "obstacleDescription": "Thick red-flowered vines in Vanaheim that are immune to Kratos's weapons.",
+   "toolEn": "Sigil Arrows",
+   "how": "Atreus/Freya shoots a sigil arrow onto the vines, then Kratos ignites the sigil with a ranged Blades of Chaos attack",
+   "sources": [
+    {
+     "source": "GamesRadar+ (read 2026-12-12, article last updated 9 Sep 2024)",
+     "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+     "quote": "shoot them with a Runic arrow so that they start glowing, then hit them with a heavy ranged attack from your Blades. That will ignite them and burn them away."
+    },
+    {
+     "source": "Gamepressure (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-destroy-red-heavy-vines/z01058b",
+     "quote": "Look at vines and order your companion to shoot a sigil arrow ... Use the Blades of Chaos to set fire to the sigil"
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": false,
+   "exclusiveNote": "Two-tool answer: Sigil Arrows + Blades of Chaos. A question must ask for the arrow (or for the pair) or it will be disputed.",
+   "picture": {
+    "url": "https://cdn.mos.cms.futurecdn.net/5kibxNDF8HjpcrX8dVMbQB.jpg",
+    "pageUrl": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+    "licence": "unknown (Sony Interactive Entertainment game art, via GamesRadar+)",
+    "note": "Shows vines already hit by the purple sigil (sigil glow visible, so it partly gives the answer); HUD icons only, no text.",
+    "headStatus": "200 image/jpeg (curl -I, 2026-12-12)",
+    "fandomOnly": false
+   }
+  },
+  {
+   "key": "ragnarok-red-connections",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Red connections (Alfheim)",
+   "obstacleDescription": "Clusters of red glowing strands between nodes that seal a ledge or corridor and grow back if only some are cut.",
+   "toolEn": "Leviathan Axe",
+   "how": "Throw the axe so it cuts every connection in one throw",
+   "sources": [
+    {
+     "source": "Gamepressure (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-stop-red-connections/z01056d",
+     "quote": "You have to use Leviathan to interrupt connections. Throw the axe to destroy them."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Page: 'You have to use Leviathan'.",
+   "sourceNote": "Gamepressure page opened at /how-to-stop-red-connections/z01056d (its title reads 'How to destroy connections in Alfheim?')",
+   "picture": null
+  },
+  {
+   "key": "ragnarok-frozen-gear",
+   "game": "God of War Ragnarök",
+   "variant": "environment",
+   "obstacleEn": "Gear on a large mechanism",
+   "obstacleDescription": "A big turning gear on a machine that must be stopped in place for the path to work.",
+   "toolEn": "Leviathan Axe",
+   "how": "Throw the axe at the gear to freeze it",
+   "sources": [
+    {
+     "source": "GameRant (page fetched 2026-12-12 through WebFetch)",
+     "url": "https://gamerant.com/god-war-ragnarok-blades-axe-spear-weapons-puzzles-good/",
+     "quote": "large mechanisms have a gear that can be frozen in place"
+    },
+    {
+     "source": "Gamepressure (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/exploration/z4100c0",
+     "quote": "you can use the Leviathan Axe to freeze certain objects"
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": false,
+   "exclusiveNote": "Sources do not say nothing else works.",
+   "picture": null
+  },
+  {
+   "key": "ragnarok-nornir-runes-spear",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Nornir chest runes the axe cannot destroy",
+   "obstacleDescription": "Tiny runes near a Nornir chest that an axe throw does not break.",
+   "toolEn": "Draupnir Spear",
+   "how": "Throw the spear at them",
+   "sources": [
+    {
+     "source": "GameRant (page fetched 2026-12-12 through WebFetch)",
+     "url": "https://gamerant.com/god-war-ragnarok-blades-axe-spear-weapons-puzzles-good/",
+     "quote": "Tiny runes appear near particular Nornir chests that cannot be destroyed with the axe"
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "Page (as returned by WebFetch summary) says the axe cannot; the spear is implied by its section. Not re-read raw.",
+   "picture": null
+  },
+  {
+   "key": "ragnarok-yellow-crystal-blockade",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Yellow crystal barricade",
+   "obstacleDescription": "A barricade of yellow crystals that Kratos's melee weapons cannot break.",
+   "toolEn": "Leviathan Axe",
+   "how": "Throw the axe at the nearby red jug to detonate it",
+   "sources": [
+    {
+     "source": "Gamepressure (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-destroy-yellow-blockades/z01054f",
+     "quote": "Throw the Leviathan at the jug to detonate it and destroy the barricade."
+    },
+    {
+     "source": "Gamepressure (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-destroy-yellow-blockades/z01054f",
+     "quote": "The second method is available only in those locations where you can find Fire Fombs"
+    }
+   ],
+   "confidence": "disputed",
+   "exclusive": false,
+   "exclusiveNote": "Two methods on the same page: axe at a red jug, OR fire bombs at some locations. Not a one-tool answer.",
+   "picture": null
+  },
+  {
+   "key": "ragnarok-blue-rune-lock",
+   "game": "God of War Ragnarök",
+   "variant": "obstacle",
+   "obstacleEn": "Blue circle rune symbol (rune lock)",
+   "obstacleDescription": "A gong-like blue circle that works as a lock; a door somewhere is waiting on a word.",
+   "toolEn": "Chisel (enchanted)",
+   "how": "Kratos carves a rune with the enchanted chisel",
+   "sources": [
+    {
+     "source": "GamesRadar+ (read 2026-12-12, article last updated 9 Sep 2024)",
+     "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+     "quote": "Kratos will use his chisel to crack them open. However, you'll need a modification first which is locked to the story"
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "The tool is a story item (chisel), not a weapon; the page does not name its in-game item. Not suitable as an option set with weapons.",
+   "picture": null
+  },
+  {
+   "key": "gow3-onyx",
+   "game": "God of War III",
+   "variant": "obstacle",
+   "obstacleEn": "Onyx (shields, walls, armour)",
+   "obstacleDescription": "Black stone that covers walls, shields and armour and shrugs off the blades.",
+   "toolEn": "Nemean Cestus",
+   "how": "Punch it to smash the onyx",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Nemean_Cestus",
+     "quote": "The Nemean Cestus was the only weapon that was able to destroy Onyx, a type of rock that frequently appeared in God of War III, in the form of shields, walls, and armor."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Wiki: 'the only weapon'.",
+   "picture": null
+  },
+  {
+   "key": "gow3-dry-brambles",
+   "game": "God of War III",
+   "variant": "obstacle",
+   "obstacleEn": "Dry brambles",
+   "obstacleDescription": "Dry thorn growth blocking the way in the Underworld, the cage that held Peirithous.",
+   "toolEn": "Bow of Apollo",
+   "how": "Shoot a flaming arrow at it to burn it",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Bow_of_Apollo",
+     "quote": "It was the only item which allowed Kratos to directly burn dry brambles."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Wiki: 'the only item'; the word 'directly' leaves room for indirect fire.",
+   "picture": null
+  },
+  {
+   "key": "gow3-bootprint-wall",
+   "game": "God of War III",
+   "variant": "environment",
+   "obstacleEn": "Wall marked with golden bootprints",
+   "obstacleDescription": "A sheer wall with glowing golden footprints across its face.",
+   "toolEn": "Boots of Hermes",
+   "how": "Run along the wall",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Boots_of_Hermes",
+     "quote": "giving him the ability to run along the sides of walls. Those walls were always marked with shining and golden bootprints."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": false,
+   "exclusiveNote": "No alternative named.",
+   "picture": null
+  },
+  {
+   "key": "gow3-invisible-siren",
+   "game": "God of War III",
+   "variant": "obstacle",
+   "obstacleEn": "Invisible Siren Seductress",
+   "obstacleDescription": "An enemy hidden by invisibility that cannot be targeted.",
+   "toolEn": "Head of Helios",
+   "how": "Shine the Head's beam on it",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Head_of_Helios",
+     "quote": "It was also used to remove the invisibility of Siren Seductress"
+    },
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Head_of_Helios",
+     "quote": "Solar Beam - Hold the head of Helios to reveal hidden secrets"
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": false,
+   "exclusiveNote": "No alternative named.",
+   "picture": null
+  },
+  {
+   "key": "gow3-icarus-vents",
+   "game": "God of War III",
+   "variant": "environment",
+   "obstacleEn": "Icarus Vent (shaft of air)",
+   "obstacleDescription": "A large shaft blowing air upward in Mount Olympus, with unreachable ledges above it.",
+   "toolEn": "Icarus Wings",
+   "how": "Glide into the vent to be lifted",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Icarus_Wings",
+     "quote": "large shafts that were called Icarus Vents that could propel Kratos to areas that he could not normally reach by jumping"
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "The wiki page text covers the God of War II and III wings together.",
+   "picture": null
+  },
+  {
+   "key": "gow3-daedalus-bridge",
+   "game": "God of War III",
+   "variant": "environment",
+   "obstacleEn": "Bridge to Daedalus's Chamber",
+   "obstacleDescription": "A bridge mechanism that is dead until it gets power.",
+   "toolEn": "Nemesis Whip",
+   "how": "Use the whip's electricity to power it",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Claws_of_Hades",
+     "quote": "the Nemean Cestus was used to smash through Onyx-armored enemies while Nemesis Whip was used to power the bridge to Daedalus's Chamber"
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "Stated in passing on a different weapon's page; the Nemesis Whip page was not found to repeat it.",
+   "picture": null
+  },
+  {
+   "key": "gow2-statue-beams",
+   "game": "God of War II",
+   "variant": "obstacle",
+   "obstacleEn": "Statue beams (Island of Creation)",
+   "obstacleDescription": "Statues firing beams that block the path.",
+   "toolEn": "Golden Fleece",
+   "how": "Hold it up to reflect the beam back",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Golden_Fleece",
+     "quote": "Kratos used it to solve various puzzles on the Island of Creation, which mainly consisted of reflecting the beams of statues that blocked his path."
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "No alternative named.",
+   "picture": null
+  },
+  {
+   "key": "gow2-fates-statue",
+   "game": "God of War II",
+   "variant": "environment",
+   "obstacleEn": "Statue of the Fates",
+   "obstacleDescription": "A statue of the three Sisters that lets time be slowed nearby.",
+   "toolEn": "Amulet of the Fates",
+   "how": "Activate it near the statue to slow time",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Amulet_of_the_Fates",
+     "quote": "The Amulet, however, could only be activated when it was close enough to a Fates Statue."
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "The page says where the Amulet works, not that statues need it.",
+   "picture": null
+  },
+  {
+   "key": "gos-damaged-door",
+   "game": "God of War: Ghost of Sparta",
+   "variant": "obstacle",
+   "obstacleEn": "Damaged door",
+   "obstacleDescription": "A cracked, damaged door that will not open.",
+   "toolEn": "Thera's Bane",
+   "how": "Place a Searing Core in the centre of the door; it explodes",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Thera's_Bane",
+     "quote": "Thera's Bane could be used to open damaged doors by placing a Searing Core in the center of the door, which caused an explosion."
+    }
+   ],
+   "confidence": "single",
+   "exclusive": false,
+   "exclusiveNote": "'could be used'; no alternative named.",
+   "picture": null
+  },
+  {
+   "key": "gow2005-pandora-underwater",
+   "game": "God of War (2005)",
+   "variant": "environment",
+   "obstacleEn": "Flooded passages in Pandora's Temple",
+   "obstacleDescription": "Water-filled sections of the temple that Kratos cannot normally stay in.",
+   "toolEn": "Poseidon's Trident",
+   "how": "Carry it to dive, swim and breathe underwater",
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Poseidon's_Trident",
+     "quote": "With it, Kratos could dive underwater, swim, and breathe infinitely. The Trident was essential to traverse the rest of Pandora's Temple."
+    }
+   ],
+   "confidence": "verified",
+   "exclusive": true,
+   "exclusiveNote": "Wiki: 'essential'. Other Greek games use other items for breathing (Ice of Poseidon in Ascension, Lance of Triton in Chains of Olympus, per the same page).",
+   "picture": null
+  }
+ ],
+ "distractorPools": {
+  "God of War (2018)": [
+   {
+    "toolEn": "Leviathan Axe",
+    "url": "https://godofwar.fandom.com/wiki/Leviathan_Axe"
+   },
+   {
+    "toolEn": "Blades of Chaos",
+    "url": "https://godofwar.fandom.com/wiki/Blades_of_Chaos"
+   },
+   {
+    "toolEn": "Guardian Shield",
+    "url": "https://godofwar.fandom.com/wiki/Guardian_Shield"
+   },
+   {
+    "toolEn": "Light Arrows",
+    "url": "https://godofwar.fandom.com/wiki/Talon_Bow"
+   },
+   {
+    "toolEn": "Shock Arrows",
+    "url": "https://godofwar.fandom.com/wiki/Talon_Bow"
+   },
+   {
+    "toolEn": "Spartan Rage",
+    "url": "https://godofwar.fandom.com/wiki/Spartan_Rage"
+   }
+  ],
+  "God of War Ragnarök": [
+   {
+    "toolEn": "Leviathan Axe",
+    "url": "https://godofwar.fandom.com/wiki/Leviathan_Axe"
+   },
+   {
+    "toolEn": "Blades of Chaos",
+    "url": "https://godofwar.fandom.com/wiki/Blades_of_Chaos"
+   },
+   {
+    "toolEn": "Draupnir Spear",
+    "url": "https://godofwar.fandom.com/wiki/Draupnir_Spear"
+   },
+   {
+    "toolEn": "Guardian Shield",
+    "url": "https://godofwar.fandom.com/wiki/Guardian_Shield"
+   },
+   {
+    "toolEn": "Sonic Arrows",
+    "url": "https://godofwar.fandom.com/wiki/Talon_Bow"
+   },
+   {
+    "toolEn": "Sigil Arrows",
+    "url": "https://godofwar.fandom.com/wiki/Talon_Bow"
+   },
+   {
+    "toolEn": "Spartan Rage",
+    "url": "https://godofwar.fandom.com/wiki/Spartan_Rage"
+   }
+  ],
+  "God of War III": [
+   {
+    "toolEn": "Blades of Exile",
+    "url": "https://godofwar.fandom.com/wiki/Blades_of_Exile"
+   },
+   {
+    "toolEn": "Claws of Hades",
+    "url": "https://godofwar.fandom.com/wiki/Claws_of_Hades"
+   },
+   {
+    "toolEn": "Nemean Cestus",
+    "url": "https://godofwar.fandom.com/wiki/Nemean_Cestus"
+   },
+   {
+    "toolEn": "Nemesis Whip",
+    "url": "https://godofwar.fandom.com/wiki/Nemesis_Whip"
+   },
+   {
+    "toolEn": "Bow of Apollo",
+    "url": "https://godofwar.fandom.com/wiki/Bow_of_Apollo"
+   },
+   {
+    "toolEn": "Head of Helios",
+    "url": "https://godofwar.fandom.com/wiki/Head_of_Helios"
+   },
+   {
+    "toolEn": "Boots of Hermes",
+    "url": "https://godofwar.fandom.com/wiki/Boots_of_Hermes"
+   },
+   {
+    "toolEn": "Icarus Wings",
+    "url": "https://godofwar.fandom.com/wiki/Icarus_Wings"
+   },
+   {
+    "toolEn": "Golden Fleece",
+    "url": "https://godofwar.fandom.com/wiki/Golden_Fleece"
+   }
+  ],
+  "God of War II": [
+   {
+    "toolEn": "Blade of Olympus",
+    "url": "https://godofwar.fandom.com/wiki/Blade_of_Olympus"
+   },
+   {
+    "toolEn": "Barbarian Hammer",
+    "url": "https://godofwar.fandom.com/wiki/Barbarian_Hammer"
+   },
+   {
+    "toolEn": "Spear of Destiny",
+    "url": "https://godofwar.fandom.com/wiki/Spear_of_Destiny"
+   },
+   {
+    "toolEn": "Typhon's Bane",
+    "url": "https://godofwar.fandom.com/wiki/Typhon's_Bane"
+   },
+   {
+    "toolEn": "Golden Fleece",
+    "url": "https://godofwar.fandom.com/wiki/Golden_Fleece"
+   },
+   {
+    "toolEn": "Icarus Wings",
+    "url": "https://godofwar.fandom.com/wiki/Icarus_Wings"
+   },
+   {
+    "toolEn": "Amulet of the Fates",
+    "url": "https://godofwar.fandom.com/wiki/Amulet_of_the_Fates"
+   },
+   {
+    "toolEn": "Blades of Athena",
+    "url": "https://godofwar.fandom.com/wiki/Blades_of_Athena"
+   }
+  ],
+  "God of War: Ghost of Sparta": [
+   {
+    "toolEn": "Thera's Bane",
+    "url": "https://godofwar.fandom.com/wiki/Thera's_Bane"
+   },
+   {
+    "toolEn": "Arms of Sparta",
+    "url": "https://godofwar.fandom.com/wiki/Arms_of_Sparta"
+   },
+   {
+    "toolEn": "Blades of Athena",
+    "url": "https://godofwar.fandom.com/wiki/Blades_of_Athena"
+   }
+  ],
+  "God of War (2005)": [
+   {
+    "toolEn": "Poseidon's Trident",
+    "url": "https://godofwar.fandom.com/wiki/Poseidon's_Trident"
+   },
+   {
+    "toolEn": "Poseidon's Rage",
+    "url": "https://godofwar.fandom.com/wiki/Poseidon's_Rage"
+   },
+   {
+    "toolEn": "Medusa's Gaze",
+    "url": "https://godofwar.fandom.com/wiki/Medusa's_Gaze"
+   },
+   {
+    "toolEn": "Zeus' Fury",
+    "url": "https://godofwar.fandom.com/wiki/Zeus'_Fury"
+   },
+   {
+    "toolEn": "Army of Hades",
+    "url": "https://godofwar.fandom.com/wiki/Army_of_Hades"
+   }
+  ]
+ },
+ "judgement": {
+  "perGameDistinctTools": {
+   "God of War (2018)": [
+    "Blades of Chaos",
+    "Leviathan Axe",
+    "Shock Arrows",
+    "Light Arrows"
+   ],
+   "God of War Ragnarök": [
+    "Sonic Arrows",
+    "Draupnir Spear",
+    "Blades of Chaos",
+    "Sigil Arrows",
+    "Leviathan Axe",
+    "(Chisel - not a weapon)"
+   ],
+   "God of War III": [
+    "Nemean Cestus",
+    "Bow of Apollo",
+    "Boots of Hermes",
+    "Head of Helios",
+    "Icarus Wings",
+    "Nemesis Whip"
+   ],
+   "God of War II": [
+    "Golden Fleece",
+    "Amulet of the Fates"
+   ],
+   "God of War: Ghost of Sparta": [
+    "Thera's Bane"
+   ],
+   "God of War (2005)": [
+    "Poseidon's Trident"
+   ]
+  },
+  "capacity": 18,
+  "notes": "Rows: 25 total. Four-option questions: 2018 (4 distinct answers, 6-tool pool), Ragnarök (5 weapon answers; pool of 7 tools but Atreus's arrows and Kratos's weapons are all plausible), GoW III (6 answers, pool of 9) can always have 3 same-game wrong tools. GoW II has 8 tools in the pool but only 2 sourced answers. Ghost of Sparta and GoW 2005 have one row each; a question is possible but each game is a single item. Capacity 18 = distinct (game, obstacle, tool) rows judged usable (verified/single, one-tool answer) minus repeats: Ragnarök repeats Draupnir (3 rows: cracks, wind hole, runes) and Axe (3 rows); asking the same answer twice in a batch is repetitive. The two-tool red vines row and the disputed yellow barricade row are usable only with a careful question. Real nuance: obstacle-to-tool pairs where one obstacle can be solved by two tools (yellow barricade) should be dropped or reworded. Pictures are scarce: only wind hole and red vines have a clean-ish non-Fandom image; for all others picture is null."
+ },
+ "withheld": [
+  {
+   "claim": "Leviathan Axe breaks ice in Ragnarök / 'frozen things thawed by Blades of Chaos'",
+   "why": "No opened page says either. What the pages say: the axe freezes things (gears, geyser water), the Blades burn brambles. A thaw rule was not found; do not use."
+  },
+  {
+   "claim": "Mjölnir is Kratos's weapon in 2018",
+   "why": "False per the brief; not looked up."
+  },
+  {
+   "claim": "Guardian Shield removes a glowing barrier",
+   "why": "No page opened says so; Guardian Shield page has no barrier role."
+  },
+  {
+   "claim": "Ragnarök Aurvangar water geyser puzzles (freeze geyser water with the axe, open cap with the Blades)",
+   "why": "Only seen in search-result summaries (GamesRadar/Exputer/GameRant URLs listed, not opened); GameRant's line 'water geysers ... that players can hurl their axe at' does not say freeze. Needs the geyser guide pages opened."
+  },
+  {
+   "claim": "Ragnarök Nornir braziers too far for the Blades need Sigil Arrows to extend range",
+   "why": "GameRant line only; not conclusive about exclusivity; not opened raw."
+  },
+  {
+   "claim": "Ragnarök sap (yellow) / Sigil arrows on specific objects beyond vines",
+   "why": "Search found no yellow-sap page; the yellow obstacle in Ragnarök is the yellow crystal barricade, recorded as disputed (axe-at-jug or fire bombs)."
+  },
+  {
+   "claim": "God of War III Boreas' Icestorm unlocks the Labyrinth",
+   "why": "Item activates mechanics; obstacle not specific enough for a tool question."
+  },
+  {
+   "claim": "God of War III Stone of Hyperion / Hera's Chalice garden puzzle",
+   "why": "A single puzzle, not a tool choice."
+  },
+  {
+   "claim": "Chains of Olympus Gauntlet of Zeus shatters stone and iron",
+   "why": "Wiki says 'shatter solid stone and iron (when possible...)' - qualified, not exclusive."
+  },
+  {
+   "claim": "Medusa's Gaze (2005) and Poseidon's Rage (2005) obstacle uses",
+   "why": "Pages opened describe only combat use; no obstacle use found."
+  },
+  {
+   "claim": "Typhon's Bane (GoW II) wind obstacles",
+   "why": "Page lists only combat use and freeing Prometheus; no tool-gated obstacle."
+  },
+  {
+   "claim": "Chains of Olympus: Lance of Triton / Ascension: Ice of Poseidon give underwater breathing",
+   "why": "Only a one-line aside on the Trident page; their own pages were not opened."
+  },
+  {
+   "claim": "Hel wind traps (Winds of Hel) in 2018",
+   "why": "Object, not a weapon/tool choice."
+  },
+  {
+   "claim": "Blades of Athena in the God of War (2005) distractor pool",
+   "why": "Removed at review: the Blades of Athena are God of War II's weapon (Kratos wields the Blades of Chaos in the 2005 game); the pool entry had no page saying otherwise."
+  }
+ ]
+}
