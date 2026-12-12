@@ -12,8 +12,9 @@ animals/savanna/` stays as the historical record.
 - Player-facing name: «حيوانات البر».
 - The rule of the Scope (owner): a picture answer is an animal most Saudis
   know at first sight, **with one common Arabic name**.
-- Boundary: exactly the 18 animals the reviewed list gives `scopeId: "wild"`
-  in `backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`:
+- Boundary: the 18 animals of the old «خمّن المخفي» list with `scopeId: "wild"`,
+  now published Content Items of this Scope (D-138; animals are authored by
+  the Content Engine, reviewed and published, not listed in code):
   الأسد، النمر، الذئب، الدب، الثعلب، الضبع، الفيل، الزرافة، الحمار الوحشي،
   وحيد القرن، الغوريلا، القرد، الكنغر، الباندا، التمساح، الغزال، الفهد،
   فرس النهر. The cheetah and the hippo are asked in words and numbers only:

@@ -6,13 +6,14 @@ import { allocateCreativeSlots } from '../domain/creative-slot-allocator';
 import { planFamilyBank } from '../domain/family-bank';
 import { AuthoringContextService } from './authoring-context.service';
 import { CANONICAL_SCOPE_ALIASES } from './authoring-target-aliases';
+import { QASSA_ATHAR_FAMILY_KEY } from '../domain/qassa-athar-authoring';
 
 /**
  * The three Animals Scopes that passed Gate 1 on 2026-12-12 (owner):
  * «البحر» (`marine`), «الطيور» (`birds`) and `desert`, shown as «البادية».
  *
- * This pins what each can do: it resolves for the Shared Core and never for
- * the Signature, its picture families answer exactly the animals the owner
+ * This pins what each can do: it resolves for the Shared Core and for the
+ * Signature, which draws only its own family (D-138), its picture families answer exactly the animals the owner
  * approved, with the names `ANGLES.md` version 2 gives (less what the owner
  * or the coordinator refused), and its banks are the entries Families wrote,
  * each carrying the sources' own words. `wild` has its own spec
@@ -20,10 +21,16 @@ import { CANONICAL_SCOPE_ALIASES } from './authoring-target-aliases';
  */
 const ROOT = resolve(__dirname, '../../../../..');
 const MANIFEST = resolve(ROOT, 'ai/.opencode/authoring-manifest.json');
-const ANIMALS_FILE = resolve(
-  ROOT,
-  'backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json',
-);
+/**
+ * A Scope's animals as Data handed them on. Since D-138 the played list is
+ * published Content Items; these files are the reviewed source they were
+ * written from.
+ */
+const animalsFile = (scopeKey: string) =>
+  resolve(
+    ROOT,
+    `docs/content/scopes/animals/${scopeKey}/data/${scopeKey}-game-list.json`,
+  );
 const describeIf = existsSync(MANIFEST) ? describe : describe.skip;
 
 const SHARED_CORE = ['read-your-opponent', 'closest', 'bomb'] as const;
@@ -210,9 +217,9 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
   const service = new AuthoringContextService({
     get: (key: string) => (key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined),
   } as unknown as ConfigService);
-  const list = () =>
+  const list = (scopeKey: string) =>
     (
-      JSON.parse(readFileSync(ANIMALS_FILE, 'utf8')) as {
+      JSON.parse(readFileSync(animalsFile(scopeKey), 'utf8')) as {
         animals: Array<{
           nameAr: string;
           scopeId: string;
@@ -246,20 +253,28 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
       expect(context.scopeKey).toBe(scope.scopeKey);
     });
 
-    it('never authors the Signature', () => {
-      expect(() =>
-        service.resolve(
-          {
-            mechanicKey: 'qassa-athar',
-            worldKey: 'animals',
-            scopeKey: scope.scopeKey,
-          },
-          { quiet: true },
-        ),
-      ).toThrow();
+    it('authors the Signature through its own family only', () => {
+      const context = service.resolve(
+        {
+          mechanicKey: 'qassa-athar',
+          worldKey: 'animals',
+          scopeKey: scope.scopeKey,
+        },
+        { quiet: true },
+      );
+      expect(context.scopeKey).toBe(scope.scopeKey);
+      for (const f of catalog().families)
+        expect([f.familyKey, f.mechanicFit?.['qassa-athar']]).toEqual([
+          f.familyKey,
+          f.familyKey === QASSA_ATHAR_FAMILY_KEY ? 'EXCELLENT' : 'DO_NOT_FORCE',
+        ]);
+      for (const mechanicKey of SHARED_CORE)
+        expect(family(QASSA_ATHAR_FAMILY_KEY).mechanicFit?.[mechanicKey]).toBe(
+          'DO_NOT_FORCE',
+        );
     });
 
-    it('holds four active families and pauses the lookalike and the voice mimic', () => {
+    it('holds five active families and pauses the lookalike and the voice mimic', () => {
       expect(
         Object.fromEntries(
           catalog().families.map((f) => [f.familyKey, f.status]),
@@ -271,6 +286,7 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
         'animal-stat-estimate': 'active',
         'animal-lookalike': 'paused',
         'animal-voice-mimic': 'paused',
+        'qassa-athar-animals': 'active',
       });
       for (const f of catalog().families.filter((x) => x.status === 'paused'))
         expect(f.pausedReason).toBeTruthy();
@@ -311,7 +327,7 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
 
       it('accept every alternative name the «خمّن المخفي» list gives', () => {
         const entries = family('animal-full-photo').answers ?? [];
-        for (const animal of list().filter(
+        for (const animal of list(scope.scopeKey).filter(
           (a) => a.scopeId === scope.scopeKey,
         )) {
           const entry = entries.find((e) => e.answer === animal.nameAr);

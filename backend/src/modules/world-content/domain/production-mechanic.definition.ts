@@ -331,9 +331,9 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
   }),
   definition({
     // «خمّن المخفي» — the Animals special challenge. Continuous: three rounds of
-    // up to eight guesses, played from a reviewed animal list in code. It
-    // consumes no content items, so MATCH here is only the nearest existing
-    // answer contract (the guess names one animal), as it is for "المرحلة".
+    // up to eight guesses. Each animal is a published MATCH item (D-138): its
+    // name and accepted answers are what a guess names, and its
+    // `mechanicPayload` carries the table's values.
     slug: QASSA_ATHAR_SLUG,
     family: ChallengeFamily.SIGNATURE,
     itemStructure: ChallengeItemStructure.CONTINUOUS,

@@ -22,7 +22,15 @@ import {
   FIRST_NOTE_SLUG,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
+  QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
+import { QassaAtharCatalogService } from '../../world-content/application/qassa-athar-catalog.service';
+import type { QassaAtharAnimal } from '../../live-game-sessions/domain/qassa-athar-clues';
+import {
+  qassaAtharAnimalOfDraft,
+  QassaAtharNeighbour,
+  qassaAtharScreenProblems,
+} from '../domain/qassa-athar-authoring';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import {
   composedFamilyDraws,
@@ -311,6 +319,14 @@ export interface DeterministicScreenSession {
    * means the Scope has no library and no answer-key rule applies.
    */
   answerLibrary?: AnswerLibraryEntry[];
+  /**
+   * خمّن المخفي: the World's published animals, read before the batch is
+   * screened (`loadQassaAtharWorld`). Absent means they could not be read;
+   * the publish gate still checks, and the screen says so.
+   */
+  qassaAtharWorld?: QassaAtharAnimal[];
+  /** خمّن المخفي: the animals of this batch that passed so far. */
+  qassaAtharBatch?: QassaAtharAnimal[];
 }
 
 export const INCOMPLETE_HISTORICAL_FINDING_CODES = [
@@ -532,7 +548,48 @@ export class DeterministicScreenService {
     @Optional()
     @InjectModel(AnswerAlias.name)
     private readonly answerAliases?: Model<AnswerAlias>,
+    @Optional()
+    private readonly qassaAtharCatalog?: QassaAtharCatalogService,
   ) {}
+
+  /**
+   * خمّن المخفي: reads the World's published animals into the session, so
+   * every candidate of the batch is screened against the whole World — a
+   * guess may name any animal of it, whatever Scope the hidden one is from.
+   * Best effort: an unreadable catalog leaves the list absent and the screen
+   * warns; publishing checks the World again either way.
+   */
+  async loadQassaAtharWorld(
+    params: { worldKey?: string; scopeKey?: string },
+    session?: DeterministicScreenSession,
+  ): Promise<void> {
+    const target = session ?? this.defaultSession;
+    target.qassaAtharWorld = undefined;
+    target.qassaAtharBatch = [];
+    if (
+      !this.qassaAtharCatalog ||
+      !this.worlds ||
+      !this.scopes ||
+      !params.worldKey ||
+      !params.scopeKey
+    )
+      return;
+    try {
+      const resolved = await resolveHistoricalTarget(
+        this.worlds,
+        this.scopes,
+        params.worldKey,
+        params.scopeKey,
+      );
+      if (!resolved) return;
+      const catalog = await this.qassaAtharCatalog.load({
+        worldId: String(resolved.world._id),
+      });
+      target.qassaAtharWorld = [...catalog.dataset.animals];
+    } catch {
+      target.qassaAtharWorld = undefined;
+    }
+  }
 
   private readonly defaultSession: DeterministicScreenSession = {
     historicalRecords: [],
@@ -661,6 +718,7 @@ export class DeterministicScreenService {
     const session = options?.session ?? this.defaultSession;
     session.seenInBatch = new Map<string, string>();
     session.seenBatchCandidates = [];
+    session.qassaAtharBatch = [];
     if (options?.scopeKey) {
       session.scopeKey = options.scopeKey;
     }
@@ -1272,6 +1330,16 @@ export class DeterministicScreenService {
     }
 
     // --- answer payload integrity (mirrors the backend policy's rules) ---
+    if (screenOptions?.mechanicKey === QASSA_ATHAR_SLUG) {
+      // خمّن المخفي: the item is an animal record, not a question. Its prompt
+      // is its name, so none of the match-question rules apply.
+      findings.push(...this.screenQassaAthar(draft, authoring, screenOptions));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode === 'la_tahriqha') {
       // لا تحرقها: the eight cards are the answer. The runtime contract and
       // the card checks, whoever produced the dish.
@@ -2201,6 +2269,62 @@ export class DeterministicScreenService {
    * one ingredient, no distractor that is a kind of a correct card, no card
    * the dish name hands out, no water, salt, pork or alcohol.
    */
+  /**
+   * خمّن المخفي: the payload contract, a source per value, the job's Scope,
+   * and the animal beside every other one a guess could name — the World's
+   * published animals, the Scope's stored ones and this batch's. A shared
+   * name, a twin in every column, a repeated id or a number printed alike
+   * blocks (D-136, D-138).
+   */
+  private screenQassaAthar(
+    draft: Record<string, unknown>,
+    authoring: Record<string, unknown> | null | undefined,
+    options: ScreenOptions,
+  ): ScreenFinding[] {
+    const session = this.getActiveSession(options);
+    const neighbours: QassaAtharNeighbour[] = [
+      ...(session.qassaAtharWorld ?? []).map((animal) => ({
+        animal,
+        origin: 'published' as const,
+      })),
+      ...session.historicalRecords.flatMap((record) => {
+        const animal = qassaAtharAnimalOfDraft(
+          record.draft,
+          record.scopeKey ?? '',
+        );
+        return animal ? [{ animal, origin: 'library' as const }] : [];
+      }),
+      ...(session.qassaAtharBatch ?? []).map((animal) => ({
+        animal,
+        origin: 'batch' as const,
+      })),
+    ];
+    const findings = qassaAtharScreenProblems({
+      draft,
+      proposedScopeKey: (
+        authoring as { qassaAthar?: { scopeKey?: unknown } } | null | undefined
+      )?.qassaAthar?.scopeKey as string | undefined,
+      jobScopeKey: options.scopeKey ?? session.scopeKey,
+      neighbours,
+    }).map((problem) => blocking(problem.code, problem.message));
+    if (!session.qassaAtharWorld) {
+      findings.push(
+        warning(
+          'QASSA_ATHAR_WORLD_NOT_CHECKED',
+          "the World's published animals could not be read for this screen; publishing checks them again",
+        ),
+      );
+    }
+    if (!findings.some((finding) => finding.severity === 'blocking')) {
+      const animal = qassaAtharAnimalOfDraft(
+        draft,
+        options.scopeKey ?? session.scopeKey ?? '',
+      );
+      if (animal) session.qassaAtharBatch = [...(session.qassaAtharBatch ?? []), animal];
+    }
+    return findings;
+  }
+
   private screenLaTahriqha(draft: Record<string, unknown>): ScreenFinding[] {
     const payload = draft.mechanicPayload as Partial<LaTahriqhaPayload> | undefined;
     const findings = validateLaTahriqhaPayload(payload).map((entry) =>

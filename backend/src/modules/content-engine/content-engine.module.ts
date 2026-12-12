@@ -126,6 +126,7 @@ import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song
 import { AudioTrimmerService } from './infrastructure/audio-trimmer.service';
 import { YoutubeSongSearchProvider } from './infrastructure/youtube-song-search.provider';
 import { FirstNoteSongCatalogService } from './application/first-note-song-catalog.service';
+import { QassaAtharCatalogService } from '../world-content/application/qassa-athar-catalog.service';
 import { SongLengthQuestionService } from './application/song-length-question.service';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
@@ -295,6 +296,9 @@ import {
     ContentItemRepository,
     ContentItemCompatibilityPolicy,
     ContentItemService,
+    // خمّن المخفي: ContentItemService checks an animal against its World's
+    // published ones at publish, and the screen reads the same list.
+    QassaAtharCatalogService,
     AnswerAliasAdminService,
     EngineJobAdminService,
     EngineInventoryService,

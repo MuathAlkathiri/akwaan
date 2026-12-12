@@ -31,7 +31,9 @@ import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import {
   ODD_PIECE_SLUG,
   FIRST_NOTE_SLUG,
+  QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
+import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
 import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 import { MediaLibraryService } from './media-library.service';
@@ -462,6 +464,22 @@ export class ContentEngineOrchestratorService {
               label: answerChoiceLabel(entry.forms),
               ...(entry.kind ? { kind: entry.kind } : {}),
             }));
+            // خمّن المخفي: a guess may name any animal of the World, so the
+            // model is shown every published one, not only this Scope's.
+            if (job.mechanicKey === QASSA_ATHAR_SLUG) {
+              await this.screen.loadQassaAtharWorld?.(
+                { worldKey: job.worldKey, scopeKey: job.scopeKey },
+                session,
+              );
+              existingPrompts = [
+                ...new Set([
+                  ...existingPrompts,
+                  ...(session?.qassaAtharWorld ?? []).map(
+                    (animal) => animal.nameAr,
+                  ),
+                ]),
+              ];
+            }
           } catch {
             existingPrompts = [];
             existingEntityIds = [];
@@ -671,6 +689,14 @@ export class ContentEngineOrchestratorService {
         },
         screenSession,
       );
+      // خمّن المخفي: every animal is screened against the World's published
+      // ones, which no Scope inventory holds.
+      if (job.mechanicKey === QASSA_ATHAR_SLUG) {
+        await this.screen.loadQassaAtharWorld?.(
+          { worldKey: job.worldKey, scopeKey: job.scopeKey },
+          screenSession,
+        );
+      }
       if (screenSession) {
         this.screen.beginBatch(context.historicalExemplars, context.mechanic, {
           scopeKey: job.scopeKey,
@@ -984,6 +1010,15 @@ export class ContentEngineOrchestratorService {
         ?.mechanicPayload?.closestSlider?.mode
     );
     if (closestMode === 'colour-hue' || closestMode === 'voice-mimic') {
+      return false;
+    }
+    // خمّن المخفي: an animal record, not a question. Each value was fact
+    // checked and the record screened against the World; a question judge
+    // has nothing to read and the reviewer judges the record itself.
+    if (
+      (row.draft as { mechanicPayload?: { variant?: unknown } } | null)
+        ?.mechanicPayload?.variant === QASSA_ATHAR_PAYLOAD_VARIANT
+    ) {
       return false;
     }
     const factState = facts?.state;
