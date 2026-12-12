@@ -651,3 +651,69 @@ describe('an entry rated for difficulty (GTA «وجه الشخصية», 2026-12-
     }
   });
 });
+
+describe('a typed answer the bank fixes (GTA القنبلة, 2026-12-12)', () => {
+  const MATCH = { answerModes: ['match'], variantKeys: [] };
+  const BOTH = {
+    answerModes: ['match', 'multiple_choice'],
+    variantKeys: ['cover', 'map'],
+  };
+  const cj = {
+    key: 'cj',
+    brief: 'CJ from San Andreas',
+    prompt: 'في GTA، مين هذي الشخصية؟',
+    accepted: ['CJ', 'Carl Johnson', 'سي جي'],
+  };
+
+  it('reads accepted answers on a match family and refuses them elsewhere', () => {
+    expect(parseFamilyBank([cj], MATCH)).toEqual({ entries: [cj] });
+    expect(parseFamilyBank([cj], MC)).toEqual({
+      error: expect.stringContaining('not answered by match'),
+    });
+    expect(parseFamilyBank([{ ...cj, accepted: [] }], MATCH)).toEqual({
+      error: expect.stringContaining('1 to 10 accepted answers'),
+    });
+    expect(
+      parseFamilyBank(
+        [{ ...cj, accepted: Array.from({ length: 11 }, (_, i) => `n${i}`) }],
+        MATCH,
+      ),
+    ).toEqual({ error: expect.stringContaining('1 to 10') });
+    expect(parseFamilyBank([{ ...cj, accepted: ['CJ', 'CJ'] }], MATCH)).toEqual(
+      { error: expect.stringContaining('twice') },
+    );
+  });
+
+  it('lets one family carry a typed template and a multiple-choice one, never both on one entry', () => {
+    const cover = { ...cj, key: 'sa-cover', variant: 'cover' };
+    const map = {
+      key: 'sa-map',
+      variant: 'map',
+      brief: 'map',
+      options: ['GTA San Andreas', 'GTA V', 'GTA IV', 'GTA III'],
+    };
+    expect(parseFamilyBank([cover, map], BOTH)).toEqual({
+      entries: [cover, map],
+    });
+    expect(
+      parseFamilyBank([{ ...map, accepted: ['San Andreas'] }], BOTH),
+    ).toEqual({ error: expect.stringContaining('both options and accepted') });
+  });
+
+  it('writes the accepted answers over the model’s and tells the model', () => {
+    const draft = applyFamilyBankEntry(
+      {
+        prompt: { ar: 'مين هذا؟' },
+        answerPayload: { mode: 'match', acceptedAnswers: ['Sweet'] },
+      },
+      cj,
+      'seed',
+    );
+    expect(draft.prompt).toEqual({ ar: 'في GTA، مين هذي الشخصية؟' });
+    expect(draft.answerPayload).toEqual({
+      mode: 'match',
+      acceptedAnswers: ['CJ', 'Carl Johnson', 'سي جي'],
+    });
+    expect(familyBankBrief(cj)).toContain('«CJ»، «Carl Johnson»، «سي جي»');
+  });
+});

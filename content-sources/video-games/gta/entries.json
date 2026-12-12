@@ -13,7 +13,14 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto_III",
         "fandomFile": "https://gta.fandom.com/wiki/File:GTA3_Box_Art.jpg",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "GTA III",
+          "GTA 3",
+          "Grand Theft Auto III",
+          "قراند 3",
+          "جي تي اي 3"
+        ]
       },
       "map": {
         "fandomFile": "https://gta.fandom.com/wiki/File:GTA_III_Map.png"
@@ -28,7 +35,14 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Vice_City",
         "fandomFile": "https://gta.fandom.com/wiki/File:GTA_Vice_City_Box_Art.jpg",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "GTA Vice City",
+          "Vice City",
+          "GTA VC",
+          "فايس سيتي",
+          "قراند فايس سيتي"
+        ]
       },
       "map": {
         "fandomFile": "https://gta.fandom.com/wiki/File:ViceCity-GTAVC-MapHD.jpg"
@@ -43,7 +57,15 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_San_Andreas",
         "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTASA.png",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "GTA San Andreas",
+          "San Andreas",
+          "GTA SA",
+          "سان أندرياس",
+          "سان اندرياس",
+          "قراند سان أندرياس"
+        ]
       },
       "map": {
         "fandomFile": "https://gta.fandom.com/wiki/File:StateofSanAndreas-GTASA-StreetMap.png"
@@ -58,7 +80,13 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Liberty_City_Stories",
         "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTALCS.png",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Liberty_City_Stories",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "GTA Liberty City Stories",
+          "Liberty City Stories",
+          "LCS",
+          "ليبرتي سيتي ستوريز"
+        ]
       },
       "map": {
         "excluded": "same Liberty City map as GTA III: a map question cannot tell them apart"
@@ -73,7 +101,13 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Vice_City_Stories",
         "fandomFile": "https://gta.fandom.com/wiki/File:GTAVCS-Cover.jpg",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City_Stories",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "GTA Vice City Stories",
+          "Vice City Stories",
+          "VCS",
+          "فايس سيتي ستوريز"
+        ]
       },
       "map": {
         "excluded": "same Vice City map as Vice City"
@@ -89,7 +123,13 @@
         "fandomFile": "https://gta.fandom.com/wiki/File:GTAA-SocialClubCover.jpg",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_Advance",
         "wikipediaFile": "https://en.wikipedia.org/wiki/File:Grand_Theft_Auto_Advance_logo.jpg",
-        "note": "Wikipedia infobox shows the logo only; the box art is on GTA Fandom (Social Club cover)."
+        "note": "Wikipedia infobox shows the logo only; the box art is on GTA Fandom (Social Club cover).",
+        "accepted": [
+          "GTA Advance",
+          "Grand Theft Auto Advance",
+          "جي تي اي أدفانس",
+          "قراند أدفانس"
+        ]
       },
       "map": {
         "excluded": "Liberty City drawn like GTA III's; Fandom has district maps only"
@@ -104,7 +144,13 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto:_Chinatown_Wars",
         "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTACW.png",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Chinatown_Wars",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "GTA Chinatown Wars",
+          "Chinatown Wars",
+          "تشايناتاون وورز",
+          "شايناتاون وورز"
+        ]
       },
       "map": {
         "fandomFile": "https://gta.fandom.com/wiki/File:LibertyCity-GTACW-Map.jpg"
@@ -119,7 +165,14 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto_IV",
         "fandomFile": "https://gta.fandom.com/wiki/File:GTAIV-Boxart.jpg",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "GTA IV",
+          "GTA 4",
+          "Grand Theft Auto IV",
+          "قراند 4",
+          "جي تي اي 4"
+        ]
       },
       "map": {
         "fandomFile": "https://gta.fandom.com/wiki/File:LibertyCity-GTAIV-Map.png"
@@ -135,7 +188,13 @@
         "fandomFile": "https://gta.fandom.com/wiki/File:Tlad_boxart.JPG",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV:_The_Lost_and_Damned",
         "wikipediaFile": null,
-        "note": "Wikipedia infobox file is named \"Grand Theft Auto IV coverart.jpg\"; use the Fandom box art (Tlad_boxart.JPG)."
+        "note": "Wikipedia infobox file is named \"Grand Theft Auto IV coverart.jpg\"; use the Fandom box art (Tlad_boxart.JPG).",
+        "accepted": [
+          "The Lost and Damned",
+          "Lost and Damned",
+          "TLAD",
+          "ذا لوست آند دامند"
+        ]
       },
       "map": {
         "excluded": "same map as GTA IV"
@@ -150,7 +209,13 @@
         "fandomPage": "https://gta.fandom.com/wiki/The_Ballad_of_Gay_Tony",
         "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-TBoGT.JPG",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Ballad_of_Gay_Tony",
-        "wikipediaFile": null
+        "wikipediaFile": null,
+        "accepted": [
+          "The Ballad of Gay Tony",
+          "Ballad of Gay Tony",
+          "TBoGT",
+          "ذا بالاد أوف قاي توني"
+        ]
       },
       "map": {
         "excluded": "same map as GTA IV"
@@ -165,7 +230,14 @@
         "fandomPage": "https://gta.fandom.com/wiki/Grand_Theft_Auto_V",
         "fandomFile": "https://gta.fandom.com/wiki/File:CoverArt-GTAV.png",
         "wikipediaPage": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
-        "wikipediaFile": "https://en.wikipedia.org/wiki/File:Grand_Theft_Auto_V.png"
+        "wikipediaFile": "https://en.wikipedia.org/wiki/File:Grand_Theft_Auto_V.png",
+        "accepted": [
+          "GTA V",
+          "GTA 5",
+          "Grand Theft Auto V",
+          "قراند 5",
+          "جي تي اي 5"
+        ]
       },
       "map": {
         "fandomFile": "https://gta.fandom.com/wiki/File:LosSantos-GTAV-Map.jpg"

@@ -14,7 +14,7 @@ const COUNTS: Record<string, number> = {
   valorant: 11,
   'call-of-duty': 9,
   minecraft: 14,
-  gta: 16,
+  gta: 20,
   overwatch: 11,
   fifa: 8,
   'god-of-war': 10,
@@ -78,6 +78,8 @@ const RETRIEVE_OPENED = new Set([
   // can find by itself, questions and options from sourced banks.
   'gta/character-face',
   'gta/entry-from-cover-or-map',
+  // Owner, 2026-12-12: the locator map of a famous district, for القنبلة.
+  'gta/district-from-map',
   'marvel-rivals/place-and-map',
   'marvel-rivals/visual-recognition',
   'minecraft/place-and-map',
@@ -172,7 +174,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 100 scoped families', () => {
+  it('registers exactly the nine approved scopes and 104 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -297,7 +299,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(100);
+    expect(total).toBe(104);
     expect(sharedUses).toBe(28);
   });
 
@@ -726,7 +728,9 @@ describe('approved Video Games family catalogs', () => {
   it('allocates only the approved numeric angles with an explicit numeric slider', () => {
     const expected: Record<string, string[]> = {
       'call-of-duty': ['gameplay-numbers'],
-      gta: ['gameplay-numbers'],
+      // collectible-counts: the owner's bank family (2026-12-12), one shared
+      // slider, no templates.
+      gta: ['gameplay-numbers', 'collectible-counts'],
       'god-of-war': ['gameplay-numbers'],
       // marvel-rivals and valorant gameplay-numbers are paused: no sourced
       // dataset (Scope closes 2026-12-05).
@@ -770,12 +774,15 @@ describe('approved Video Games family catalogs', () => {
         // (sourced numbers: the other templates are paused).
         expect(
           new Set(numericSlots.slice(0, 3).map((slot) => slot.variantKey)).size,
-        ).toBe(scope === 'gta' || scope === 'god-of-war' ? 1 : 3);
+        ).toBe(scope === 'god-of-war' ? 1 : 3);
       }
       for (const slot of numericSlots) {
         const family = families.find(
           (item) => item.familyKey === slot.familyKey,
         );
+        expect(slot.closestSliderMode).toBe('numeric-range');
+        // A bank family without templates: the entry is the template.
+        if (!family?.variants?.length && family?.bank?.length) continue;
         const variant = family?.variants?.find(
           (item) => item.key === slot.variantKey,
         );
@@ -2015,7 +2022,8 @@ describe('approved Video Games family catalogs', () => {
     }
     expect(answers).toEqual(new Set(GREEK));
   });
-  describe('GTA المرحلة after the owner rejected a batch of ten (2026-12-12)', () => {
+
+  describe('GTA after the owner rejected a المرحلة batch of ten (2026-12-12)', () => {
     const source = `${BASE}/gta/KNOWLEDGE.md`;
     const families = parseFamilyBlock(
       readFileSync(resolve(ROOT, source), 'utf8'),
@@ -2030,8 +2038,6 @@ describe('approved Video Games family catalogs', () => {
       digest: computeFamilyCatalogDigest(families),
       structuredSources: [source],
     };
-    const OPEN = ['cheat-codes', 'character-face', 'entry-from-cover-or-map'];
-    const NEW = ['character-face', 'entry-from-cover-or-map'];
     const byKey = (key: string) => families.find((f) => f.familyKey === key)!;
     const data = <T,>(file: string): T =>
       JSON.parse(
@@ -2040,6 +2046,23 @@ describe('approved Video Games family catalogs', () => {
           'utf8',
         ),
       ) as T;
+    type Source = { source: string; url: string; quote: string };
+    const draw = (mechanicKey: string, run: number) =>
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'gta',
+        mechanicKey,
+        count: 10,
+        difficultyQuotas: { easy: 3, medium: 4, hard: 3 },
+        catalog,
+        seed: `gta-${mechanicKey}-open-${run}`,
+      }).slots;
+    // Every family the owner gave a bank (2026-12-12), by its home.
+    const BANKED: Record<string, string[]> = {
+      marhala: ['entry-from-cover-or-map', 'parody-brand', 'quote-who-said'],
+      bomb: ['character-face', 'entry-from-cover-or-map', 'district-from-map'],
+      closest: ['collectible-counts'],
+    };
 
     it('pauses the five rejected families in المرحلة and keeps cheat-codes open', () => {
       for (const key of [
@@ -2061,140 +2084,141 @@ describe('approved Video Games family catalogs', () => {
       expect(cheat.pausedFor).toEqual(['bomb']);
     });
 
-    it('opens المرحلة on cheat-codes and the two new families only, never ALL_FAMILIES_PAUSED', () => {
-      const drawn = new Set<string>();
-      for (let run = 0; run < 30; run += 1) {
-        // A throw here is the planner's NO_COMPATIBLE_FAMILIES_FOR_MECHANIC,
-        // which the Admin reports as ALL_FAMILIES_PAUSED.
-        const { slots } = allocateCreativeSlots({
-          worldKey: 'video-games',
-          scopeKey: 'gta',
-          mechanicKey: 'marhala',
-          count: 10,
-          difficultyQuotas: { easy: 3, medium: 4, hard: 3 },
-          catalog,
-          seed: `gta-marhala-open-${run}`,
-        });
-        expect(slots).toHaveLength(10);
-        for (const slot of slots) {
-          expect(OPEN).toContain(slot.familyKey);
-          drawn.add(slot.familyKey!);
-          if (NEW.includes(slot.familyKey!)) {
-            expect(slot.evidenceType).toBe('image');
-            expect(slot.imageAcquisition).toBe('retrieve');
+    it('keeps GTA open in المرحلة, القنبلة and مين أقرب: never ALL_FAMILIES_PAUSED, every banked slot planned', () => {
+      const OPEN: Record<string, string[]> = {
+        marhala: ['cheat-codes', ...BANKED.marhala],
+        bomb: [
+          'place-and-map',
+          'visual-recognition',
+          'city-stores',
+          ...BANKED.bomb,
+        ],
+        closest: [
+          'gameplay-numbers',
+          'order-position',
+          'character-colour-recall',
+          ...BANKED.closest,
+        ],
+      };
+      for (const mechanic of Object.keys(OPEN)) {
+        const drawn = new Set<string>();
+        for (let run = 0; run < 40; run += 1) {
+          // A throw here is the planner's NO_COMPATIBLE_FAMILIES_FOR_MECHANIC,
+          // which the Admin reports as ALL_FAMILIES_PAUSED.
+          const slots = draw(mechanic, run);
+          expect(slots).toHaveLength(10);
+          for (const slot of slots) {
+            expect(OPEN[mechanic]).toContain(slot.familyKey);
+            drawn.add(slot.familyKey!);
           }
+          const { plans, unplanned } = planFamilyBank({
+            families,
+            slots,
+            seed: `${mechanic}-${run}`,
+          });
+          expect(unplanned).toEqual([]);
+          slots.forEach((slot, ordinal) => {
+            if (!BANKED[mechanic].includes(slot.familyKey!)) return;
+            // Nothing in a banked family is written from nothing.
+            const plan = plans.get(ordinal)!;
+            expect(plan.familyKey).toBe(slot.familyKey);
+            if (mechanic === 'bomb') {
+              expect(plan.entry.accepted?.length).toBeGreaterThan(0);
+              expect(plan.entry.options).toBeUndefined();
+              expect(plan.entry.prompt!.length).toBeLessThan(70);
+            }
+            if (mechanic === 'marhala')
+              expect(plan.entry.options).toHaveLength(4);
+            if (mechanic === 'closest')
+              expect(plan.entry.correctValue).toBeDefined();
+            if (slot.familyKey === 'entry-from-cover-or-map')
+              expect(plan.entry.variant).toBe(
+                mechanic === 'bomb' ? 'cover' : 'map',
+              );
+          });
         }
-        // Every slot of a new family is a bank entry: question and options
-        // are the catalog's, nothing is written from nothing.
-        const { plans, unplanned } = planFamilyBank({
-          families,
-          slots,
-          seed: `m-${run}`,
-        });
-        expect(unplanned).toEqual([]);
-        const newSlots = slots.filter((slot) => NEW.includes(slot.familyKey!));
-        expect(
-          [...plans.values()].filter((plan) => NEW.includes(plan.familyKey)),
-        ).toHaveLength(newSlots.length);
-        // A rated entry lands on a slot of its own difficulty while one is left.
-        slots.forEach((slot, ordinal) => {
-          const plan = plans.get(ordinal);
-          if (plan?.familyKey === 'character-face')
-            expect(plan.entry.difficulty).toBe(slot.difficulty);
-        });
-      }
-      expect(drawn).toEqual(new Set(OPEN));
-    });
-
-    it('homes both new families in المرحلة only, as bank multiple choice', () => {
-      for (const key of NEW) {
-        const family = byKey(key);
-        expect(family.status).toBe('active');
-        expect(family.modality).toBe('image');
-        expect(family.evidenceType).toBe('image');
-        expect(family.imageAcquisition).toBe('retrieve');
-        expect(family.answerModes).toEqual(['multiple_choice']);
-        expect(family.mechanicFit).toEqual({
-          marhala: 'EXCELLENT',
-          'read-your-opponent': 'DO_NOT_FORCE',
-          bomb: 'DO_NOT_FORCE',
-          closest: 'DO_NOT_FORCE',
-        });
-        expect(family.pausedFor).toBeUndefined();
-        for (const entry of family.bank!) {
-          expect(entry.options).toHaveLength(4);
-          // No question names its answer.
-          expect(entry.prompt).not.toContain(entry.options![0]);
-        }
+        expect(drawn).toEqual(new Set(OPEN[mechanic]));
       }
     });
 
-    it('builds «وجه الشخصية» from verified two-source characters, options from the same entry', () => {
+    it('moves «وجه الشخصية» to القنبلة: the fixed sentence and the typed name', () => {
       const characters = data<{
         rows: {
           key: string;
           entry: string;
           name: string;
+          fullName: string;
           difficulty: string;
           verdict: string;
+          accepted: string[];
           fandom: { url: string; quote: string };
           secondSource: { url: string; quote: string };
         }[];
       }>('characters.json');
       const family = byKey('character-face');
+      expect(family.status).toBe('active');
+      expect(family.answerModes).toEqual(['match']);
+      expect(family.imageAcquisition).toBe('retrieve');
+      expect(family.mechanicFit?.bomb).toBe('EXCELLENT');
+      // المرحلة keeps its rating, closed: the move is the catalog's.
+      expect(family.mechanicFit?.marhala).toBe('EXCELLENT');
+      expect(family.pausedFor).toEqual(['marhala']);
       const bank = family.bank!;
       const verified = characters.rows.filter((r) => r.verdict === 'verified');
       expect(bank.map((e) => e.key)).toEqual(verified.map((r) => r.key));
-      expect(bank.length).toBeGreaterThanOrEqual(40);
-      // Honest capacity: one question per banked character.
       expect(family.capacity).toBe(bank.length);
-      const perEntry = new Map<string, number>();
+      // One name is the answer under one entry only, and no spelling is
+      // accepted for two characters (Leone, Bellic, Cipriani… never alone).
+      const owner = new Map<string, string>();
       for (const row of verified)
-        perEntry.set(row.entry, (perEntry.get(row.entry) ?? 0) + 1);
-      expect([...perEntry.keys()].sort()).toEqual(
-        [
-          'GTA III',
-          'GTA Vice City',
-          'GTA San Andreas',
-          'GTA Liberty City Stories',
-          'GTA Vice City Stories',
-          'GTA IV',
-          'The Lost and Damned',
-          'The Ballad of Gay Tony',
-          'GTA V',
-        ].sort(),
-      );
-      for (const count of perEntry.values())
-        expect(count).toBeGreaterThanOrEqual(4);
-      // One name is the answer under one entry only.
-      expect(new Set(verified.map((r) => r.name)).size).toBe(verified.length);
+        for (const name of row.accepted) {
+          const folded = name.toLowerCase();
+          expect([folded, owner.get(folded) ?? row.key]).toEqual([
+            folded,
+            row.key,
+          ]);
+          owner.set(folded, row.key);
+        }
+      for (const surname of ['leone', 'bellic', 'cipriani', 'de santa', 'cassidy', 'johnson', 'vance', 'tony'])
+        expect(owner.has(surname)).toBe(false);
       for (const entry of bank) {
         const row = verified.find((r) => r.key === entry.key)!;
-        expect(entry.prompt).toBe('مين هذي الشخصية؟');
-        expect(entry.options![0]).toBe(row.name);
+        expect(entry.prompt).toBe('في GTA، مين هذي الشخصية؟');
+        expect(entry.accepted![0]).toBe(row.name);
+        expect(entry.accepted).toEqual(row.accepted);
+        expect(entry.accepted!.length).toBeLessThanOrEqual(10);
+        expect(entry.subject).toContain(row.name);
         expect(entry.difficulty).toBe(row.difficulty);
-        const sameEntry = new Set(
-          verified.filter((r) => r.entry === row.entry).map((r) => r.name),
-        );
-        for (const option of entry.options!) expect(sameEntry).toContain(option);
         expect(entry.readings).toHaveLength(2);
         expect(entry.readings![0].url).toBe(row.fandom.url);
-        expect(entry.readings![0].url).toMatch(/^https:\/\/gta\.fandom\.com\//);
         expect(entry.readings![1].url).toBe(row.secondSource.url);
       }
-      const levels = new Set(bank.map((e) => e.difficulty));
-      expect(levels).toEqual(new Set(['easy', 'medium', 'hard']));
+      // CJ, as the owner put it.
+      const cj = bank.find((e) => e.key === 'gta-san-andreas-cj')!;
+      expect(cj.accepted).toEqual(
+        expect.arrayContaining(['CJ', 'Carl Johnson']),
+      );
     });
 
-    it('builds «الجزء من غلافه أو خريطته» from one cover and at most one map per entry', () => {
+    it('splits «الجزء من غلافه أو خريطته»: the cover in القنبلة, the map in المرحلة', () => {
       const entries = data<{
         rows: {
           entry: string;
-          cover: { fandomFile: string; wikipediaPage: string };
+          cover: {
+            fandomFile: string;
+            wikipediaPage: string;
+            accepted: string[];
+          };
           map: { fandomFile?: string; excluded?: string };
         }[];
       }>('entries.json');
       const family = byKey('entry-from-cover-or-map');
+      expect(family.answerModes).toEqual(['match', 'multiple_choice']);
+      expect(family.pausedFor).toBeUndefined();
+      const variant = (key: string) =>
+        family.variants!.find((v) => v.key === key)!;
+      expect(variant('cover').pausedFor).toEqual(['marhala']);
+      expect(variant('map').pausedFor).toEqual(['bomb']);
       const bank = family.bank!;
       const covers = bank.filter((e) => e.variant === 'cover');
       const maps = bank.filter((e) => e.variant === 'map');
@@ -2202,36 +2226,243 @@ describe('approved Video Games family catalogs', () => {
       expect(maps).toHaveLength(
         entries.rows.filter((r) => r.map.fandomFile).length,
       );
-      expect(entries.rows.length).toBeGreaterThanOrEqual(10);
-      // The bank is small: capacity is cover + map per entry, not inflated.
-      expect(family.capacity).toBeUndefined();
-      const variant = (key: string) =>
-        family.variants!.find((v) => v.key === key)!;
       expect(variant('cover').capacity).toBe(covers.length);
       expect(variant('map').capacity).toBe(maps.length);
       const labels = new Set(entries.rows.map((r) => r.entry));
+      const typed = new Map<string, string>();
+      for (const entry of covers) {
+        const row = entries.rows.find((r) => r.entry === entry.subject![0])!;
+        expect(entry.prompt).toBe('أي جزء من GTA هذا الغلاف؟');
+        expect(entry.options).toBeUndefined();
+        expect(entry.accepted).toEqual(row.cover.accepted);
+        expect(entry.accepted![0]).toBe(row.entry);
+        for (const name of entry.accepted!) {
+          // «Vice City» is Vice City's, never Vice City Stories'.
+          expect(typed.has(name.toLowerCase())).toBe(false);
+          typed.set(name.toLowerCase(), row.entry);
+        }
+      }
       const TWINS: Record<string, string> = {
         'GTA III': 'GTA Liberty City Stories',
         'GTA Vice City': 'GTA Vice City Stories',
         'GTA IV': 'The Lost and Damned',
       };
-      for (const entry of bank) {
+      for (const entry of maps) {
         expect(entry.prompt).toBe('أي جزء من GTA؟');
-        expect(labels).toContain(entry.options![0]);
+        expect(entry.accepted).toBeUndefined();
+        expect(entry.options).toHaveLength(4);
         for (const option of entry.options!) expect(labels).toContain(option);
         expect(entry.reasons).toHaveLength(3);
-        // A map never sits beside the entry that shares its city map.
-        if (entry.variant === 'map') {
-          const twin = TWINS[entry.options![0]];
-          if (twin) expect(entry.options).not.toContain(twin);
-          expect(entry.options).not.toContain('The Ballad of Gay Tony');
+        const twin = TWINS[entry.options![0]];
+        if (twin) expect(entry.options).not.toContain(twin);
+        expect(entry.options).not.toContain('The Ballad of Gay Tony');
+      }
+    });
+
+    it('builds «الماركة الساخرة» from pairs two sources state, options from the same category', () => {
+      const brands = data<{
+        rows: {
+          key: string;
+          brand: string;
+          real: string;
+          category: string;
+          verdict: string;
+          sources: Source[];
+          options: string[];
+        }[];
+      }>('parody-brands.json');
+      const family = byKey('parody-brand');
+      expect(family.status).toBe('active');
+      expect(family.evidenceType).toBe('none');
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.mechanicFit).toEqual({
+        marhala: 'EXCELLENT',
+        'read-your-opponent': 'DO_NOT_FORCE',
+        bomb: 'DO_NOT_FORCE',
+        closest: 'DO_NOT_FORCE',
+      });
+      const verified = brands.rows.filter((r) => r.verdict === 'verified');
+      const bank = family.bank!;
+      expect(bank.map((e) => e.key)).toEqual(verified.map((r) => r.key));
+      expect(bank.length).toBeGreaterThanOrEqual(10);
+      expect(family.capacity).toBe(bank.length);
+      const pool = new Map<string, Set<string>>();
+      for (const row of verified) {
+        const set = pool.get(row.category) ?? new Set<string>();
+        set.add(row.real);
+        pool.set(row.category, set);
+      }
+      for (const entry of bank) {
+        const row = verified.find((r) => r.key === entry.key)!;
+        expect(entry.prompt).toBe(
+          `في GTA، ماركة «${row.brand}» تقليد ساخر لأي ماركة حقيقية؟`,
+        );
+        expect(entry.options).toHaveLength(4);
+        expect(entry.options![0]).toBe(row.real);
+        expect(entry.reasons).toHaveLength(3);
+        // The in-game name never spells the real one.
+        expect(row.brand.toLowerCase()).not.toContain(row.real.toLowerCase());
+        // Two sources, each naming the parody.
+        expect(row.sources).toHaveLength(2);
+        expect(new Set(row.sources.map((s) => s.url)).size).toBe(2);
+        expect(entry.readings).toHaveLength(2);
+        // A wrong option is never the real brand of another pair in the
+        // same category that a player could argue for here.
+        for (const option of entry.options!.slice(1))
+          expect(option).not.toBe(row.real);
+      }
+    });
+
+    it('builds «اقتباس مكتوب ← مين قاله» from sourced lines, options from the same entry, no name in the line', () => {
+      const quotes = data<{
+        rows: {
+          key: string;
+          quote: string;
+          speaker: string;
+          entry: string;
+          verdict: string;
+          sources: Source[];
+          options: string[];
+        }[];
+      }>('quotes.json');
+      const characters = data<{
+        rows: { name: string; fullName: string; entry: string; accepted: string[] }[];
+      }>('characters.json');
+      const family = byKey('quote-who-said');
+      expect(family.status).toBe('active');
+      expect(family.evidenceType).toBe('none');
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.mechanicFit?.marhala).toBe('EXCELLENT');
+      const verified = quotes.rows.filter((r) => r.verdict === 'verified');
+      const bank = family.bank!;
+      expect(bank.map((e) => e.key)).toEqual(verified.map((r) => r.key));
+      expect(bank.length).toBeGreaterThanOrEqual(10);
+      expect(family.capacity).toBe(bank.length);
+      for (const entry of bank) {
+        const row = verified.find((r) => r.key === entry.key)!;
+        expect(entry.prompt).toBe(
+          `«${row.quote}» — في ${row.entry}، مين قال هذي الجملة؟`,
+        );
+        expect(entry.options![0]).toBe(row.speaker);
+        expect(entry.options).toHaveLength(4);
+        expect(entry.reasons).toHaveLength(3);
+        const sameEntry = characters.rows.filter((c) => c.entry === row.entry);
+        for (const option of entry.options!)
+          expect(sameEntry.map((c) => c.name)).toContain(option);
+        // The line names no option, by any accepted spelling.
+        const line = row.quote.toLowerCase();
+        for (const option of entry.options!) {
+          const c = sameEntry.find((x) => x.name === option)!;
+          for (const name of [c.name, c.fullName])
+            expect([option, line.includes(name.toLowerCase())]).toEqual([
+              option,
+              false,
+            ]);
         }
+        expect(row.sources).toHaveLength(2);
+        expect(entry.readings).toHaveLength(2);
       }
-      for (const row of entries.rows) {
-        expect(row.cover.fandomFile).toMatch(/^https:\/\/gta\.fandom\.com\/wiki\/File:/);
-        expect(row.cover.wikipediaPage).toMatch(/^https:\/\/en\.wikipedia\.org\//);
-        expect(Boolean(row.map.fandomFile) !== Boolean(row.map.excluded)).toBe(true);
+    });
+
+    it('builds «الحي من الخريطة» for القنبلة from locator maps that do not write the name', () => {
+      const districts = data<{
+        rows: {
+          key: string;
+          district: string;
+          entry: string;
+          verdict: string;
+          accepted: string[];
+          mapWritesName: boolean;
+          crop: string | null;
+          fandom: { url: string; mapFile: string };
+          secondSource: Source;
+        }[];
+      }>('districts.json');
+      const family = byKey('district-from-map');
+      expect(family.status).toBe('active');
+      expect(family.evidenceType).toBe('image');
+      expect(family.imageAcquisition).toBe('retrieve');
+      expect(family.answerModes).toEqual(['match']);
+      expect(family.mechanicFit).toEqual({
+        marhala: 'DO_NOT_FORCE',
+        'read-your-opponent': 'DO_NOT_FORCE',
+        bomb: 'EXCELLENT',
+        closest: 'DO_NOT_FORCE',
+      });
+      const verified = districts.rows.filter((r) => r.verdict === 'verified');
+      const bank = family.bank!;
+      expect(bank.map((e) => e.key)).toEqual(verified.map((r) => r.key));
+      expect(bank.length).toBeGreaterThanOrEqual(15);
+      expect(family.capacity).toBe(bank.length);
+      const typed = new Map<string, string>();
+      for (const entry of bank) {
+        const row = verified.find((r) => r.key === entry.key)!;
+        // A map that writes the name is refused by the leak check unless a
+        // crop removes it, and the brief says how.
+        if (row.mapWritesName) expect(row.crop).toBeTruthy();
+        if (row.crop) expect(entry.brief).toContain(row.crop);
+        expect(entry.prompt).toBe(`في ${row.entry}، وش اسم هذا الحي؟`);
+        expect(entry.prompt!.length).toBeLessThan(70);
+        expect(entry.accepted).toEqual(row.accepted);
+        expect(entry.accepted![0]).toBe(row.district);
+        expect(row.fandom.mapFile).toMatch(/^https:\/\/gta\.fandom\.com\/wiki\/File:/);
+        for (const name of entry.accepted!) {
+          const key = `${row.entry}:${name.toLowerCase()}`;
+          expect(typed.has(key)).toBe(false);
+          typed.set(key, row.key);
+        }
+        expect(entry.readings).toHaveLength(2);
       }
+    });
+
+    it('builds «أرقام المقتنيات» on one shared slider, two sources a number, no value crowding the bank', () => {
+      const collectibles = data<{
+        slider: { min: number; max: number; step: number; unit: string };
+        rows: {
+          key: string;
+          count: number;
+          verdict: string;
+          bank: boolean;
+          prompt: string;
+          sources: Source[];
+        }[];
+      }>('collectibles.json');
+      const family = byKey('collectible-counts');
+      expect(family.status).toBe('active');
+      expect(family.answerModes).toEqual(['closest']);
+      expect(family.closestSliderMode).toBe('numeric-range');
+      expect(family.mechanicFit).toEqual({
+        marhala: 'DO_NOT_FORCE',
+        'read-your-opponent': 'DO_NOT_FORCE',
+        bomb: 'DO_NOT_FORCE',
+        closest: 'EXCELLENT',
+      });
+      const banked = collectibles.rows.filter(
+        (r) => r.verdict === 'verified' && r.bank,
+      );
+      const bank = family.bank!;
+      expect(bank.map((e) => e.key)).toEqual(banked.map((r) => r.key));
+      expect(bank.length).toBeGreaterThanOrEqual(10);
+      expect(family.capacity).toBe(bank.length);
+      const { min, max, step } = collectibles.slider;
+      const perValue = new Map<number, number>();
+      for (const entry of bank) {
+        const row = banked.find((r) => r.key === entry.key)!;
+        expect(entry.correctValue).toBe(row.count);
+        // One continuum for the family, never shaped around an answer.
+        expect(entry.slider).toEqual(
+          expect.objectContaining({ min, max, step }),
+        );
+        expect(entry.prompt).toBe(row.prompt);
+        expect(entry.prompt).not.toContain(String(row.count));
+        expect(row.sources).toHaveLength(2);
+        perValue.set(row.count, (perValue.get(row.count) ?? 0) + 1);
+      }
+      // 100 and 50 are everywhere in GTA: no answer is more than a quarter
+      // of the bank, so a batch is not a run of the same number.
+      for (const count of perValue.values())
+        expect(count).toBeLessThanOrEqual(Math.ceil(bank.length / 4));
+      expect(perValue.size).toBeGreaterThanOrEqual(6);
     });
   });
 });

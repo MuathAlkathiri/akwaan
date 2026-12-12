@@ -70,6 +70,13 @@ export interface FamilyBankEntry {
    * them with the option set).
    */
   reasons?: string[];
+  /**
+   * A typed answer (القنبلة): the names a player may type, the head first
+   * (GTA «وجه الشخصية» 2026-12-12: «CJ», «Carl Johnson», «سي جي»). Given,
+   * they are the item's `acceptedAnswers` instead of the model's, so a bomb
+   * question's answer is the bank's as much as a multiple choice's options.
+   */
+  accepted?: string[];
   /** «مين أقرب»: the answer on the slider. */
   correctValue?: number;
   slider?: FamilyBankSlider;
@@ -87,6 +94,9 @@ export type FamilyBankDifficulty = (typeof FAMILY_BANK_DIFFICULTIES)[number];
 const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_OPTIONS = 4;
 const MAX_UNIT_LENGTH = 40;
+/** `COMBO_MAX_ACCEPTED_ANSWERS` and the Bomb contract's 1–10 aliases. */
+const MAX_ACCEPTED = 10;
+const MAX_ACCEPTED_LENGTH = 120;
 
 const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -146,6 +156,7 @@ export function parseFamilyBank(
     return { error: 'bank must be a non-empty array' };
   const multipleChoice = family.answerModes?.includes('multiple_choice');
   const closest = family.answerModes?.includes('closest');
+  const match = family.answerModes?.includes('match');
   const entries: FamilyBankEntry[] = [];
   const keys = new Set<string>();
   for (const [index, item] of raw.entries()) {
@@ -243,6 +254,30 @@ export function parseFamilyBank(
           error: `${at} (${key}): «${labels[nested[0]]}» is contained in «${labels[nested[1]]}»`,
         };
       entry.options = labels;
+    }
+    if (value.accepted !== undefined) {
+      if (!match)
+        return {
+          error: `${at} (${key}) has accepted answers on a family not answered by match`,
+        };
+      if (entry.options)
+        return {
+          error: `${at} (${key}) has both options and accepted answers`,
+        };
+      const names = Array.isArray(value.accepted)
+        ? value.accepted.map(text)
+        : [];
+      if (
+        names.length < 1 ||
+        names.length > MAX_ACCEPTED ||
+        names.some((name) => !name || name.length > MAX_ACCEPTED_LENGTH)
+      )
+        return {
+          error: `${at} (${key}) needs 1 to ${MAX_ACCEPTED} accepted answers of at most ${MAX_ACCEPTED_LENGTH} characters`,
+        };
+      if (new Set(names).size !== names.length)
+        return { error: `${at} (${key}) lists an accepted answer twice` };
+      entry.accepted = names as string[];
     }
     if (value.reasons !== undefined) {
       const reasons = Array.isArray(value.reasons)
@@ -451,6 +486,11 @@ export function familyBankBrief(entry: FamilyBankEntry): string {
           .map((option, i) => `«${option}»${i === 0 ? ' (correct)' : ''}`)
           .join('، ')}. Return them as given, the first one correct.`
       : '',
+    entry.accepted
+      ? `The answer is fixed and the engine writes it: ${entry.accepted
+          .map((name) => `«${name}»`)
+          .join('، ')}. Return them as acceptedAnswers, the first one the answer.`
+      : '',
     entry.slider && entry.correctValue !== undefined
       ? `The answer is ${entry.correctValue} ${entry.slider.unit}; the engine writes it and the slider (${entry.slider.min} to ${entry.slider.max}, step ${entry.slider.step}).`
       : '',
@@ -606,7 +646,8 @@ export function familyBankRationale(
 /**
  * The draft with what the entry fixes written over the model's: the prompt,
  * the options (in an order seeded by the slot, so the right one is not
- * always first) and the correct option, or the number and the slider.
+ * always first) and the correct option, the accepted answers of a typed
+ * answer, or the number and the slider.
  */
 export function applyFamilyBankEntry(
   draft: Record<string, unknown>,
@@ -633,6 +674,11 @@ export function applyFamilyBankEntry(
       correctOptionId: ids[order.findIndex(({ index }) => index === 0)],
     };
   }
+  if (entry.accepted)
+    next.answerPayload = {
+      mode: 'match',
+      acceptedAnswers: [...entry.accepted],
+    };
   if (entry.slider && entry.correctValue !== undefined) {
     const payload =
       next.mechanicPayload && typeof next.mechanicPayload === 'object'
