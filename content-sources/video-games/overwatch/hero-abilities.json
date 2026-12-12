@@ -1,0 +1,2857 @@
+{
+ "dataset": "hero-abilities",
+ "scope": "video-games/overwatch",
+ "generated": "2026-12-12",
+ "pinnedTo": "Season 6: Chasing Shadows (patch 2026-12-08)",
+ "note": "Every ability the official hero page lists, in the page's order and spelling, with the page's description. verified = the Overwatch Wiki lists the same name on the same hero (perks are on the wiki lists too and were used to make sure no intruder is one of the hero's perks). sharedWith = another hero has an ability of the same name; those are never options.",
+ "rows": [
+  {
+   "hero": "Hudson",
+   "ability": "Stakeout",
+   "verdict": "verified",
+   "description": "Enemies that are capturing or contesting the objective are revealed to you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+    "https://overwatch.fandom.com/wiki/Hudson"
+   ]
+  },
+  {
+   "hero": "Hudson",
+   "ability": "Interrogator",
+   "verdict": "verified",
+   "description": "Handgun that fires four simultaneous shots.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+    "https://overwatch.fandom.com/wiki/Hudson"
+   ]
+  },
+  {
+   "hero": "Hudson",
+   "ability": "Weatherproof",
+   "verdict": "verified",
+   "description": "Open your unbreakable umbrella to knock back enemies and block incoming damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+    "https://overwatch.fandom.com/wiki/Hudson"
+   ]
+  },
+  {
+   "hero": "Hudson",
+   "ability": "Roughhouse",
+   "verdict": "verified",
+   "description": "Dash forward and strike enemies, slowing their movement.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+    "https://overwatch.fandom.com/wiki/Hudson"
+   ]
+  },
+  {
+   "hero": "Hudson",
+   "ability": "High Line",
+   "verdict": "verified",
+   "description": "Launch a grappling hand that attaches to terrain, swinging you forward.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+    "https://overwatch.fandom.com/wiki/Hudson"
+   ]
+  },
+  {
+   "hero": "Hudson",
+   "ability": "Lights Out",
+   "verdict": "verified",
+   "description": "Fire an explosive that plunges the enemy into darkness, limiting their visibility. Increases Hudson's attack and movement speed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+    "https://overwatch.fandom.com/wiki/Hudson"
+   ]
+  },
+  {
+   "hero": "Ana",
+   "ability": "Biotic Rifle",
+   "verdict": "verified",
+   "description": "Long-range rifle that heals allies and damages enemies. Hold to zoom in.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ana/",
+    "https://overwatch.fandom.com/wiki/Ana"
+   ]
+  },
+  {
+   "hero": "Ana",
+   "ability": "Sleep Dart",
+   "verdict": "verified",
+   "description": "Fires a dart that puts an enemy to sleep.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ana/",
+    "https://overwatch.fandom.com/wiki/Ana"
+   ]
+  },
+  {
+   "hero": "Ana",
+   "ability": "Biotic Grenade",
+   "verdict": "verified",
+   "description": "Throws a grenade that heals and increases healing on allies, while damaging and preventing healing on enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ana/",
+    "https://overwatch.fandom.com/wiki/Ana"
+   ]
+  },
+  {
+   "hero": "Ana",
+   "ability": "Nano Boost",
+   "verdict": "verified",
+   "description": "Increases an ally's damage, while reducing damage taken.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ana/",
+    "https://overwatch.fandom.com/wiki/Ana"
+   ]
+  },
+  {
+   "hero": "Anran",
+   "ability": "Zhuque Fans",
+   "verdict": "verified",
+   "description": "Hand fans that shoot fiery projectiles.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "https://overwatch.fandom.com/wiki/Anran"
+   ]
+  },
+  {
+   "hero": "Anran",
+   "ability": "Fan the Flames",
+   "verdict": "verified",
+   "description": "Hot wind blast that amplifies burning damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "https://overwatch.fandom.com/wiki/Anran"
+   ]
+  },
+  {
+   "hero": "Anran",
+   "ability": "Dancing Blaze",
+   "verdict": "verified",
+   "description": "Dodge all damage while striking nearby enemies, healing yourself for each enemy hit.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "https://overwatch.fandom.com/wiki/Anran"
+   ]
+  },
+  {
+   "hero": "Anran",
+   "ability": "Inferno Rush",
+   "verdict": "verified",
+   "description": "Propel yourself forward and damage enemies you impact.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "https://overwatch.fandom.com/wiki/Anran"
+   ]
+  },
+  {
+   "hero": "Anran",
+   "ability": "Vermillion Ascent",
+   "verdict": "verified",
+   "description": "Charge forward, exploding on impact and instantly igniting enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "https://overwatch.fandom.com/wiki/Anran"
+   ]
+  },
+  {
+   "hero": "Anran",
+   "ability": "Vermillion Revival",
+   "verdict": "verified",
+   "description": "When dead, revive yourself in a fiery explosion.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "https://overwatch.fandom.com/wiki/Anran"
+   ]
+  },
+  {
+   "hero": "Anran",
+   "ability": "Ignition",
+   "verdict": "verified",
+   "description": "Hit enemies with fire attacks to burn them.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "https://overwatch.fandom.com/wiki/Anran"
+   ]
+  },
+  {
+   "hero": "Ashe",
+   "ability": "The Viper",
+   "verdict": "verified",
+   "description": "Semi-automatic rifle. Hold to zoom in, increasing damage and accuracy but slowing rate of fire.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ashe/",
+    "https://overwatch.fandom.com/wiki/Ashe"
+   ]
+  },
+  {
+   "hero": "Ashe",
+   "ability": "Coach Gun",
+   "verdict": "verified",
+   "description": "Blast enemies in front of you and knock yourself backwards.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ashe/",
+    "https://overwatch.fandom.com/wiki/Ashe"
+   ]
+  },
+  {
+   "hero": "Ashe",
+   "ability": "Dynamite",
+   "verdict": "verified",
+   "description": "Throw an explosive that detonates after a short delay or immediately when shot.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ashe/",
+    "https://overwatch.fandom.com/wiki/Ashe"
+   ]
+  },
+  {
+   "hero": "Ashe",
+   "ability": "B.O.B.",
+   "verdict": "verified",
+   "description": "Deploy Bob. He charges forward and knocks enemies into the air, then attacks with his arm cannons.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ashe/",
+    "https://overwatch.fandom.com/wiki/Ashe"
+   ]
+  },
+  {
+   "hero": "Baptiste",
+   "ability": "Biotic Launcher",
+   "verdict": "verified",
+   "description": "Three-round burst gun. Lob a healing projectile that heals all allies near the impact.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/baptiste/",
+    "https://overwatch.fandom.com/wiki/Baptiste"
+   ]
+  },
+  {
+   "hero": "Baptiste",
+   "ability": "Regenerative Burst",
+   "verdict": "verified",
+   "description": "Activate to heal yourself and nearby allies instantly, with additional healing over time. Instant heal is doubled for targets less than half health.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/baptiste/",
+    "https://overwatch.fandom.com/wiki/Baptiste"
+   ]
+  },
+  {
+   "hero": "Baptiste",
+   "ability": "Immortality Field",
+   "verdict": "verified",
+   "description": "Toss a device that prevents allies from dying. The device can be destroyed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/baptiste/",
+    "https://overwatch.fandom.com/wiki/Baptiste"
+   ]
+  },
+  {
+   "hero": "Baptiste",
+   "ability": "Amplification Matrix",
+   "verdict": "verified",
+   "description": "Project a matrix that doubles the damage and healing effects of allied projectiles.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/baptiste/",
+    "https://overwatch.fandom.com/wiki/Baptiste"
+   ]
+  },
+  {
+   "hero": "Baptiste",
+   "ability": "Exo Boots",
+   "verdict": "verified",
+   "description": "Hold crouch to jump higher.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/baptiste/",
+    "https://overwatch.fandom.com/wiki/Baptiste"
+   ]
+  },
+  {
+   "hero": "Bastion",
+   "ability": "Configuration: Assault",
+   "verdict": "verified",
+   "description": "A slow-moving tank with a powerful rotary cannon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/bastion/",
+    "https://overwatch.fandom.com/wiki/Bastion"
+   ]
+  },
+  {
+   "hero": "Bastion",
+   "ability": "Configuration: Recon",
+   "verdict": "verified",
+   "description": "Mobile, with a lightweight and highly accurate weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/bastion/",
+    "https://overwatch.fandom.com/wiki/Bastion"
+   ]
+  },
+  {
+   "hero": "Bastion",
+   "ability": "A-36 Tactical Grenade",
+   "verdict": "verified",
+   "description": "Fire a bomb that bounces off walls and explodes when it impacts enemies or the ground.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/bastion/",
+    "https://overwatch.fandom.com/wiki/Bastion"
+   ]
+  },
+  {
+   "hero": "Bastion",
+   "ability": "Reconfigure",
+   "verdict": "verified",
+   "description": "Switch between weapon configurations.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/bastion/",
+    "https://overwatch.fandom.com/wiki/Bastion"
+   ]
+  },
+  {
+   "hero": "Bastion",
+   "ability": "Configuration: Artillery",
+   "verdict": "verified",
+   "description": "Become immobile and fire up to 3 powerful artillery shells.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/bastion/",
+    "https://overwatch.fandom.com/wiki/Bastion"
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "ability": "Rocket Flail",
+   "verdict": "verified",
+   "description": "Melee weapon with extended range.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "https://overwatch.fandom.com/wiki/Brigitte"
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "ability": "Repair Pack",
+   "verdict": "verified",
+   "description": "Heals an ally for a short duration.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "https://overwatch.fandom.com/wiki/Brigitte"
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "ability": "Whip Shot",
+   "verdict": "verified",
+   "description": "Launch your flail forward to knock an enemy away from you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "https://overwatch.fandom.com/wiki/Brigitte"
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "ability": "Barrier Shield",
+   "verdict": "verified",
+   "description": "Hold to deploy a frontal energy barrier.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "https://overwatch.fandom.com/wiki/Brigitte"
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "ability": "Shield Bash",
+   "verdict": "verified",
+   "description": "Available when Barrier Shield is deployed. Dash forward to knock back an enemy.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "https://overwatch.fandom.com/wiki/Brigitte"
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "ability": "Rally",
+   "verdict": "verified",
+   "description": "Gain armor, empower Barrier Shield, and provide extra health to nearby allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "https://overwatch.fandom.com/wiki/Brigitte"
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "ability": "Inspire",
+   "verdict": "verified",
+   "description": "Dealing damage to enemies heals nearby allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "https://overwatch.fandom.com/wiki/Brigitte"
+   ]
+  },
+  {
+   "hero": "Cassidy",
+   "ability": "Peacekeeper",
+   "verdict": "verified",
+   "description": "Accurate, powerful revolver. Wildly fire remaining rounds.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/cassidy/",
+    "https://overwatch.fandom.com/wiki/Cassidy"
+   ]
+  },
+  {
+   "hero": "Cassidy",
+   "ability": "Combat Roll",
+   "verdict": "verified",
+   "description": "Roll in the direction you're moving to take reduced damage and reload.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/cassidy/",
+    "https://overwatch.fandom.com/wiki/Cassidy"
+   ]
+  },
+  {
+   "hero": "Cassidy",
+   "ability": "Flashbang",
+   "verdict": "verified",
+   "description": "Hinder enemies in front of you, slowing them and disabling movement abilities.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/cassidy/",
+    "https://overwatch.fandom.com/wiki/Cassidy"
+   ]
+  },
+  {
+   "hero": "Cassidy",
+   "ability": "Deadeye",
+   "verdict": "verified",
+   "description": "Face off against your enemies. Press Q to lock on, then Q or ABILITY 3 to fire.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/cassidy/",
+    "https://overwatch.fandom.com/wiki/Cassidy"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Plasma Saber",
+   "verdict": "verified",
+   "description": "",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Portable Fusion Repeater",
+   "verdict": "verified",
+   "description": "Heavy machine gun.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Power Barrier",
+   "verdict": "verified",
+   "description": "Hold to deploy a frontal energy barrier.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Surging Strike",
+   "verdict": "verified",
+   "description": "While Power Barrier is deployed, strike forward to damage and push enemies back.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Fusion Repeater",
+   "verdict": "verified",
+   "description": "Activate a rapid-fire machine gun.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Propulsors",
+   "verdict": "verified",
+   "description": "Consume fuel to surge in any horizontal direction.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Eject!",
+   "verdict": "verified",
+   "sharedWith": [
+    "D.Va"
+   ],
+   "description": "Eject out of your mech when it is destroyed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Limit Break",
+   "verdict": "verified",
+   "description": "Unleash a sweeping slash that grants self overhealth and amplifies damage taken by enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "ability": "Call Mech",
+   "verdict": "verified",
+   "sharedWith": [
+    "D.Va"
+   ],
+   "description": "Reassemble mech.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "https://overwatch.fandom.com/wiki/D.Mon"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Fusion Cannons",
+   "verdict": "verified",
+   "description": "Automatic short-range spread weapons.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Light Gun",
+   "verdict": "verified",
+   "description": "Automatic weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Boosters",
+   "verdict": "verified",
+   "description": "Fly in the direction you are facing.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Defense Matrix",
+   "verdict": "verified",
+   "description": "Block projectiles in an area in front of you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Micro Missiles",
+   "verdict": "verified",
+   "description": "Launch a volley of explosive rockets.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Self-Destruct",
+   "verdict": "verified",
+   "description": "Eject and overload your mech, causing it to explode after a short time.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Call Mech",
+   "verdict": "verified",
+   "sharedWith": [
+    "D.Mon"
+   ],
+   "description": "Call down a new mech.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "ability": "Eject!",
+   "verdict": "verified",
+   "sharedWith": [
+    "D.Mon"
+   ],
+   "description": "Eject out of your mech when it is destroyed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "https://overwatch.fandom.com/wiki/D.Va"
+   ]
+  },
+  {
+   "hero": "Doctrine",
+   "ability": "Eternal Scepter",
+   "verdict": "verified",
+   "description": "Mid-range weapon that heals allies and damages enemies. Infused: Fires a larger piercing blast.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doctrine/",
+    "https://overwatch.fandom.com/wiki/Doctrine"
+   ]
+  },
+  {
+   "hero": "Doctrine",
+   "ability": "Infuse",
+   "verdict": "verified",
+   "description": "Add a powerful effect to your next ability.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doctrine/",
+    "https://overwatch.fandom.com/wiki/Doctrine"
+   ]
+  },
+  {
+   "hero": "Doctrine",
+   "ability": "Invigorating Drones",
+   "verdict": "verified",
+   "description": "Deploy drones to an ally, granting attack speed and healing. Infused: Also deploy drones to yourself.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doctrine/",
+    "https://overwatch.fandom.com/wiki/Doctrine"
+   ]
+  },
+  {
+   "hero": "Doctrine",
+   "ability": "Shrouded Momentum",
+   "verdict": "verified",
+   "description": "Rush horizontally with damage reduction. Infused: Gain free-flight.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doctrine/",
+    "https://overwatch.fandom.com/wiki/Doctrine"
+   ]
+  },
+  {
+   "hero": "Doctrine",
+   "ability": "Deliverance",
+   "verdict": "verified",
+   "description": "Launch a swarm of drones that reduces enemy maximum health and grants allies overhealth.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doctrine/",
+    "https://overwatch.fandom.com/wiki/Doctrine"
+   ]
+  },
+  {
+   "hero": "Domina",
+   "ability": "Photon Magnum",
+   "verdict": "verified",
+   "description": "Medium-range beam that culminates in a high impact shot.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/domina/",
+    "https://overwatch.fandom.com/wiki/Domina"
+   ]
+  },
+  {
+   "hero": "Domina",
+   "ability": "Barrier Array",
+   "verdict": "verified",
+   "description": "Construct a segmented barrier.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/domina/",
+    "https://overwatch.fandom.com/wiki/Domina"
+   ]
+  },
+  {
+   "hero": "Domina",
+   "ability": "Sonic Repulsors",
+   "verdict": "verified",
+   "description": "Push enemies back, stunning them if they hit a wall.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/domina/",
+    "https://overwatch.fandom.com/wiki/Domina"
+   ]
+  },
+  {
+   "hero": "Domina",
+   "ability": "Crystal Charge",
+   "verdict": "verified",
+   "description": "Project an explosive crystal and reactivate to detonate it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/domina/",
+    "https://overwatch.fandom.com/wiki/Domina"
+   ]
+  },
+  {
+   "hero": "Domina",
+   "ability": "Panopticon",
+   "verdict": "verified",
+   "description": "Fire a hard-light barrier that imprisons enemies and detonates on expiration.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/domina/",
+    "https://overwatch.fandom.com/wiki/Domina"
+   ]
+  },
+  {
+   "hero": "Doomfist",
+   "ability": "Hand Cannon",
+   "verdict": "verified",
+   "description": "Short-range weapon with spread. Reloads automatically.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doomfist/",
+    "https://overwatch.fandom.com/wiki/Doomfist"
+   ]
+  },
+  {
+   "hero": "Doomfist",
+   "ability": "Rocket Punch",
+   "verdict": "verified",
+   "description": "Hold to charge then release to launch forward and knock an enemy back. Damage increases if the enemy hits a wall.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doomfist/",
+    "https://overwatch.fandom.com/wiki/Doomfist"
+   ]
+  },
+  {
+   "hero": "Doomfist",
+   "ability": "Seismic Slam",
+   "verdict": "verified",
+   "description": "Leap and smash the ground.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doomfist/",
+    "https://overwatch.fandom.com/wiki/Doomfist"
+   ]
+  },
+  {
+   "hero": "Doomfist",
+   "ability": "Power Block",
+   "verdict": "verified",
+   "description": "Protect yourself from frontal attacks. Blocking heavy damage empowers Rocket Punch.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doomfist/",
+    "https://overwatch.fandom.com/wiki/Doomfist"
+   ]
+  },
+  {
+   "hero": "Doomfist",
+   "ability": "Meteor Strike",
+   "verdict": "verified",
+   "description": "Press Q to leap up into the air. Move the targeting circle, then press ABILITY 3 to strike the targeted area.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/doomfist/",
+    "https://overwatch.fandom.com/wiki/Doomfist"
+   ]
+  },
+  {
+   "hero": "Echo",
+   "ability": "Tri-Shot",
+   "verdict": "verified",
+   "description": "Fires 3 shots at once, in a triangle pattern.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/echo/",
+    "https://overwatch.fandom.com/wiki/Echo"
+   ]
+  },
+  {
+   "hero": "Echo",
+   "ability": "Sticky Bombs",
+   "verdict": "verified",
+   "description": "Fire a volley of sticky bombs that detonate after a delay.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/echo/",
+    "https://overwatch.fandom.com/wiki/Echo"
+   ]
+  },
+  {
+   "hero": "Echo",
+   "ability": "Flight",
+   "verdict": "verified",
+   "description": "Fly forward quickly and then free-fly briefly.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/echo/",
+    "https://overwatch.fandom.com/wiki/Echo"
+   ]
+  },
+  {
+   "hero": "Echo",
+   "ability": "Focusing Beam",
+   "verdict": "verified",
+   "description": "Channel a beam for a few seconds. Deals very high damage to targets under half health.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/echo/",
+    "https://overwatch.fandom.com/wiki/Echo"
+   ]
+  },
+  {
+   "hero": "Echo",
+   "ability": "Duplicate",
+   "verdict": "verified",
+   "description": "Become a copy of the targeted hero. They cannot swap heroes for the duration.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/echo/",
+    "https://overwatch.fandom.com/wiki/Echo"
+   ]
+  },
+  {
+   "hero": "Echo",
+   "ability": "Glide",
+   "verdict": "verified",
+   "description": "Hold jump to glide while falling.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/echo/",
+    "https://overwatch.fandom.com/wiki/Echo"
+   ]
+  },
+  {
+   "hero": "Emre",
+   "ability": "Synthetic Burst Rifle",
+   "verdict": "verified",
+   "description": "Three-round burst weapon. Hold to zoom in, tightening accuracy and increasing fall off range.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/emre/",
+    "https://overwatch.fandom.com/wiki/Emre"
+   ]
+  },
+  {
+   "hero": "Emre",
+   "ability": "Cyber Frag",
+   "verdict": "verified",
+   "description": "Throw a grenade that detonates shortly after bouncing.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/emre/",
+    "https://overwatch.fandom.com/wiki/Emre"
+   ]
+  },
+  {
+   "hero": "Emre",
+   "ability": "Override Protocol",
+   "verdict": "verified",
+   "description": "An override initiates, transforming you into a living weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/emre/",
+    "https://overwatch.fandom.com/wiki/Emre"
+   ]
+  },
+  {
+   "hero": "Emre",
+   "ability": "Altered Vitals",
+   "verdict": "verified",
+   "description": "Passive health regeneration activates sooner and instantly restores 30 health when activated.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/emre/",
+    "https://overwatch.fandom.com/wiki/Emre"
+   ]
+  },
+  {
+   "hero": "Freja",
+   "ability": "Bola Shot",
+   "verdict": "verified",
+   "description": "Fire an explosive bola. Hitting an enemy wraps them up and pulls in other nearby enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/freja/",
+    "https://overwatch.fandom.com/wiki/Freja"
+   ]
+  },
+  {
+   "hero": "Freja",
+   "ability": "Quick Dash",
+   "verdict": "verified",
+   "description": "Vault in the direction you're moving and refresh Take Aim.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/freja/",
+    "https://overwatch.fandom.com/wiki/Freja"
+   ]
+  },
+  {
+   "hero": "Freja",
+   "ability": "Take Aim",
+   "verdict": "verified",
+   "sharedWith": [
+    "Ashe"
+   ],
+   "description": "Slow your momentum to take aim with a high speed explosive bolt. Using Quick Dash refreshes Take Aim.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/freja/",
+    "https://overwatch.fandom.com/wiki/Freja"
+   ]
+  },
+  {
+   "hero": "Freja",
+   "ability": "Updraft",
+   "verdict": "verified",
+   "description": "Launch upward with a gust of wind.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/freja/",
+    "https://overwatch.fandom.com/wiki/Freja"
+   ]
+  },
+  {
+   "hero": "Genji",
+   "ability": "Shuriken",
+   "verdict": "verified",
+   "description": "Throw an accurate burst of 3 projectiles. Throw a fan of 3 projectiles in an arc.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/genji/",
+    "https://overwatch.fandom.com/wiki/Genji"
+   ]
+  },
+  {
+   "hero": "Genji",
+   "ability": "Deflect",
+   "verdict": "verified",
+   "description": "Deflect incoming projectiles towards the direction you are aiming and block melee attacks.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/genji/",
+    "https://overwatch.fandom.com/wiki/Genji"
+   ]
+  },
+  {
+   "hero": "Genji",
+   "ability": "Swift Strike",
+   "verdict": "verified",
+   "description": "Rapidly dash forward and inflict damage on enemies. Eliminations reset the cooldown.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/genji/",
+    "https://overwatch.fandom.com/wiki/Genji"
+   ]
+  },
+  {
+   "hero": "Genji",
+   "ability": "Dragonblade",
+   "verdict": "verified",
+   "description": "Unsheathe a deadly melee weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/genji/",
+    "https://overwatch.fandom.com/wiki/Genji"
+   ]
+  },
+  {
+   "hero": "Genji",
+   "ability": "Cyber-Agility",
+   "verdict": "verified",
+   "description": "Climb on walls and double jump.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/genji/",
+    "https://overwatch.fandom.com/wiki/Genji"
+   ]
+  },
+  {
+   "hero": "Hanzo",
+   "ability": "Storm Bow",
+   "verdict": "verified",
+   "description": "Hold to charge then release to launch arrows further.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+    "https://overwatch.fandom.com/wiki/Hanzo"
+   ]
+  },
+  {
+   "hero": "Hanzo",
+   "ability": "Storm Arrows",
+   "verdict": "verified",
+   "description": "The next 5 arrows ricochet and fire instantly at reduced damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+    "https://overwatch.fandom.com/wiki/Hanzo"
+   ]
+  },
+  {
+   "hero": "Hanzo",
+   "ability": "Sonic Arrow",
+   "verdict": "verified",
+   "description": "Reveals enemies for a short time upon impact.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+    "https://overwatch.fandom.com/wiki/Hanzo"
+   ]
+  },
+  {
+   "hero": "Hanzo",
+   "ability": "Lunge",
+   "verdict": "verified",
+   "description": "Double Jump.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+    "https://overwatch.fandom.com/wiki/Hanzo"
+   ]
+  },
+  {
+   "hero": "Hanzo",
+   "ability": "Dragonstrike",
+   "verdict": "verified",
+   "description": "Launch a deadly Dragon Spirit that devastates enemies it passes through.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+    "https://overwatch.fandom.com/wiki/Hanzo"
+   ]
+  },
+  {
+   "hero": "Hanzo",
+   "ability": "Wall Climb",
+   "verdict": "verified",
+   "sharedWith": [
+    "Kiriko"
+   ],
+   "description": "Jump at walls to climb up them.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+    "https://overwatch.fandom.com/wiki/Hanzo"
+   ]
+  },
+  {
+   "hero": "Hazard",
+   "ability": "Bonespur",
+   "verdict": "verified",
+   "description": "Fire a burst of spikes.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+    "https://overwatch.fandom.com/wiki/Hazard"
+   ]
+  },
+  {
+   "hero": "Hazard",
+   "ability": "Spike Guard",
+   "verdict": "verified",
+   "description": "Protect yourself from frontal damage, firing homing spikes at nearby enemies and regenerating ammo.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+    "https://overwatch.fandom.com/wiki/Hazard"
+   ]
+  },
+  {
+   "hero": "Hazard",
+   "ability": "Violent Leap",
+   "verdict": "verified",
+   "description": "Lunge forward. Activate again to slash at enemies, knocking them back.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+    "https://overwatch.fandom.com/wiki/Hazard"
+   ]
+  },
+  {
+   "hero": "Hazard",
+   "ability": "Jagged Wall",
+   "verdict": "verified",
+   "description": "Launch a spiked wall that damages and knocks back nearby enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+    "https://overwatch.fandom.com/wiki/Hazard"
+   ]
+  },
+  {
+   "hero": "Hazard",
+   "ability": "Downpour",
+   "verdict": "verified",
+   "description": "Rain down a torrent of spikes, immobilizing enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+    "https://overwatch.fandom.com/wiki/Hazard"
+   ]
+  },
+  {
+   "hero": "Hazard",
+   "ability": "Vault",
+   "verdict": "verified",
+   "description": "Scale short walls and grab ledges.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+    "https://overwatch.fandom.com/wiki/Hazard"
+   ]
+  },
+  {
+   "hero": "Illari",
+   "ability": "Solar Rifle",
+   "verdict": "verified",
+   "description": "Long range auto-charging rifle. Medium range healing beam that consumes solar energy.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/illari/",
+    "https://overwatch.fandom.com/wiki/Illari"
+   ]
+  },
+  {
+   "hero": "Illari",
+   "ability": "Captive Sun",
+   "verdict": "verified",
+   "description": "Fire an explosive ball of solar energy. Enemies hit are slowed and explode after taking significant damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/illari/",
+    "https://overwatch.fandom.com/wiki/Illari"
+   ]
+  },
+  {
+   "hero": "Illari",
+   "ability": "Healing Pylon",
+   "verdict": "verified",
+   "description": "Deploy a pylon that heals allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/illari/",
+    "https://overwatch.fandom.com/wiki/Illari"
+   ]
+  },
+  {
+   "hero": "Illari",
+   "ability": "Outburst",
+   "verdict": "verified",
+   "description": "Launches you in the direction you are moving, knocking back enemies. Hold jump to go higher.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/illari/",
+    "https://overwatch.fandom.com/wiki/Illari"
+   ]
+  },
+  {
+   "hero": "Jetpack Cat",
+   "ability": "Biotic Pawjectiles",
+   "verdict": "verified",
+   "description": "Mid-range projectile spread that heals allies and damages enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/",
+    "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+   ]
+  },
+  {
+   "hero": "Jetpack Cat",
+   "ability": "Frenetic Flight",
+   "verdict": "verified",
+   "description": "Accelerate in your movement direction. Fuel recovery is slower while carrying another player.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/",
+    "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+   ]
+  },
+  {
+   "hero": "Jetpack Cat",
+   "ability": "Lifeline",
+   "verdict": "verified",
+   "description": "Toggle into transport mode, allowing an ally to be towed. Increases movement speed and heals your ally.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/",
+    "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+   ]
+  },
+  {
+   "hero": "Jetpack Cat",
+   "ability": "Purr",
+   "verdict": "verified",
+   "description": "Pulsing area heal that increases in frequency over time. Knockback nearby enemies when activated.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/",
+    "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+   ]
+  },
+  {
+   "hero": "Jetpack Cat",
+   "ability": "Catnapper",
+   "verdict": "verified",
+   "description": "Dive towards a ground location, knocking down enemies and tethering the nearest one to you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/",
+    "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+   ]
+  },
+  {
+   "hero": "Junker Queen",
+   "ability": "Scattergun",
+   "verdict": "verified",
+   "description": "Pump action shotgun.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junker-queen/",
+    "https://overwatch.fandom.com/wiki/Junker_Queen"
+   ]
+  },
+  {
+   "hero": "Junker Queen",
+   "ability": "Commanding Shout",
+   "verdict": "verified",
+   "description": "Grants temporary health and movement speed to yourself and allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junker-queen/",
+    "https://overwatch.fandom.com/wiki/Junker_Queen"
+   ]
+  },
+  {
+   "hero": "Junker Queen",
+   "ability": "Carnage",
+   "verdict": "verified",
+   "description": "Wound all enemies in front of you, dealing damage over time and reducing the cooldown for each enemy hit.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junker-queen/",
+    "https://overwatch.fandom.com/wiki/Junker_Queen"
+   ]
+  },
+  {
+   "hero": "Junker Queen",
+   "ability": "Rampage",
+   "verdict": "verified",
+   "description": "Charge forward. Wounds enemies, dealing damage over time and preventing them from being healed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junker-queen/",
+    "https://overwatch.fandom.com/wiki/Junker_Queen"
+   ]
+  },
+  {
+   "hero": "Junker Queen",
+   "ability": "Adrenaline Rush",
+   "verdict": "verified",
+   "description": "Heal from all damage over time dealt by wounds.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junker-queen/",
+    "https://overwatch.fandom.com/wiki/Junker_Queen"
+   ]
+  },
+  {
+   "hero": "Junkrat",
+   "ability": "Frag Launcher",
+   "verdict": "verified",
+   "description": "Bouncing explosive projectile weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junkrat/",
+    "https://overwatch.fandom.com/wiki/Junkrat"
+   ]
+  },
+  {
+   "hero": "Junkrat",
+   "ability": "Concussion Mine",
+   "verdict": "verified",
+   "description": "Throw a knockback mine with LSHIFT then detonate it with ABILITY 1.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junkrat/",
+    "https://overwatch.fandom.com/wiki/Junkrat"
+   ]
+  },
+  {
+   "hero": "Junkrat",
+   "ability": "Steel Trap",
+   "verdict": "verified",
+   "description": "Place an immobilizing trap.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junkrat/",
+    "https://overwatch.fandom.com/wiki/Junkrat"
+   ]
+  },
+  {
+   "hero": "Junkrat",
+   "ability": "RIP-Tire",
+   "verdict": "verified",
+   "description": "Drive and detonate an exploding tire.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junkrat/",
+    "https://overwatch.fandom.com/wiki/Junkrat"
+   ]
+  },
+  {
+   "hero": "Junkrat",
+   "ability": "Total Mayhem",
+   "verdict": "verified",
+   "description": "Deals no damage to self with explosives. Drop bombs on death.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/junkrat/",
+    "https://overwatch.fandom.com/wiki/Junkrat"
+   ]
+  },
+  {
+   "hero": "Juno",
+   "ability": "Mediblaster",
+   "verdict": "verified",
+   "description": "Burst fire weapon that heals allies and damages enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/juno/",
+    "https://overwatch.fandom.com/wiki/Juno"
+   ]
+  },
+  {
+   "hero": "Juno",
+   "ability": "Pulsar Torpedoes",
+   "verdict": "verified",
+   "description": "Press to lock on, then SECONDARY FIRE to fire homing projectiles. Heals allies over time and damages enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/juno/",
+    "https://overwatch.fandom.com/wiki/Juno"
+   ]
+  },
+  {
+   "hero": "Juno",
+   "ability": "Orbital Ray",
+   "verdict": "verified",
+   "description": "Call down a ray that travels forward, healing allies and increasing their damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/juno/",
+    "https://overwatch.fandom.com/wiki/Juno"
+   ]
+  },
+  {
+   "hero": "Juno",
+   "ability": "Hyper Ring",
+   "verdict": "verified",
+   "description": "Deploy a ring that increases movement speed of allies that pass through it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/juno/",
+    "https://overwatch.fandom.com/wiki/Juno"
+   ]
+  },
+  {
+   "hero": "Juno",
+   "ability": "Glide Boost",
+   "verdict": "verified",
+   "description": "Glide horizontally with increased movement speed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/juno/",
+    "https://overwatch.fandom.com/wiki/Juno"
+   ]
+  },
+  {
+   "hero": "Juno",
+   "ability": "Martian Overboots",
+   "verdict": "verified",
+   "description": "While airborne, press SPACE to double jump and hold SPACE to hover.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/juno/",
+    "https://overwatch.fandom.com/wiki/Juno"
+   ]
+  },
+  {
+   "hero": "Kiriko",
+   "ability": "Healing Ofuda",
+   "verdict": "verified",
+   "description": "Channel a burst of healing talismans that can seek targeted allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/kiriko/",
+    "https://overwatch.fandom.com/wiki/Kiriko"
+   ]
+  },
+  {
+   "hero": "Kiriko",
+   "ability": "Kunai",
+   "verdict": "verified",
+   "description": "Thrown long-ranged projectile.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/kiriko/",
+    "https://overwatch.fandom.com/wiki/Kiriko"
+   ]
+  },
+  {
+   "hero": "Kiriko",
+   "ability": "Swift Step",
+   "verdict": "verified",
+   "description": "Teleport directly to an ally.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/kiriko/",
+    "https://overwatch.fandom.com/wiki/Kiriko"
+   ]
+  },
+  {
+   "hero": "Kiriko",
+   "ability": "Protection Suzu",
+   "verdict": "verified",
+   "description": "Throw a protective charm to make allies become briefly invulnerable and cleansed of most negative effects.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/kiriko/",
+    "https://overwatch.fandom.com/wiki/Kiriko"
+   ]
+  },
+  {
+   "hero": "Kiriko",
+   "ability": "Kitsune Rush",
+   "verdict": "verified",
+   "description": "Summon a fox spirit that rushes forward, accelerating the movement, attack speed, and cooldowns of allies that follow in its path.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/kiriko/",
+    "https://overwatch.fandom.com/wiki/Kiriko"
+   ]
+  },
+  {
+   "hero": "Lifeweaver",
+   "ability": "Healing Blossom",
+   "verdict": "verified",
+   "description": "Hold to charge a healing burst. Release to heal a targeted ally. Passively charges at a reduced rate when not in use.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+    "https://overwatch.fandom.com/wiki/Lifeweaver"
+   ]
+  },
+  {
+   "hero": "Lifeweaver",
+   "ability": "Thorn Volley",
+   "verdict": "verified",
+   "description": "Rapidly fires pairs of projectiles.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+    "https://overwatch.fandom.com/wiki/Lifeweaver"
+   ]
+  },
+  {
+   "hero": "Lifeweaver",
+   "ability": "Petal Platform",
+   "verdict": "verified",
+   "description": "Throw a platform that springs upwards when stepped on. Resets when not in use.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+    "https://overwatch.fandom.com/wiki/Lifeweaver"
+   ]
+  },
+  {
+   "hero": "Lifeweaver",
+   "ability": "Rejuvenating Dash",
+   "verdict": "verified",
+   "description": "Dash towards your traveling direction and lightly heal yourself.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+    "https://overwatch.fandom.com/wiki/Lifeweaver"
+   ]
+  },
+  {
+   "hero": "Lifeweaver",
+   "ability": "Life Grip",
+   "verdict": "verified",
+   "description": "Pull an ally to your location, protecting them as they travel.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+    "https://overwatch.fandom.com/wiki/Lifeweaver"
+   ]
+  },
+  {
+   "hero": "Lifeweaver",
+   "ability": "Tree of Life",
+   "verdict": "verified",
+   "description": "Place a tree that instantly heals allies upon sprouting and continues healing periodically as it lives.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+    "https://overwatch.fandom.com/wiki/Lifeweaver"
+   ]
+  },
+  {
+   "hero": "Lúcio",
+   "ability": "Sonic Amplifier",
+   "verdict": "verified",
+   "description": "Sonic projectile launcher.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+    "https://overwatch.fandom.com/wiki/L%C3%BAcio"
+   ]
+  },
+  {
+   "hero": "Lúcio",
+   "ability": "Crossfade",
+   "verdict": "verified",
+   "description": "Switches between two songs: Healing Boost heals nearby allies, and Speed Boost makes nearby allies move faster.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+    "https://overwatch.fandom.com/wiki/L%C3%BAcio"
+   ]
+  },
+  {
+   "hero": "Lúcio",
+   "ability": "Amp It Up",
+   "verdict": "verified",
+   "description": "Increase the effectiveness of your current song.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+    "https://overwatch.fandom.com/wiki/L%C3%BAcio"
+   ]
+  },
+  {
+   "hero": "Lúcio",
+   "ability": "Soundwave",
+   "verdict": "verified",
+   "description": "Create a short-range blast wave to knock enemies away from you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+    "https://overwatch.fandom.com/wiki/L%C3%BAcio"
+   ]
+  },
+  {
+   "hero": "Lúcio",
+   "ability": "Sound Barrier",
+   "verdict": "verified",
+   "description": "Create temporary extra health for nearby allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+    "https://overwatch.fandom.com/wiki/L%C3%BAcio"
+   ]
+  },
+  {
+   "hero": "Lúcio",
+   "ability": "Wall Ride",
+   "verdict": "verified",
+   "description": "Jump onto a wall to ride along it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+    "https://overwatch.fandom.com/wiki/L%C3%BAcio"
+   ]
+  },
+  {
+   "hero": "Mauga",
+   "ability": "Overrun",
+   "verdict": "verified",
+   "description": "Charge forward and stomp to launch enemies. You are unstoppable while charging.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mauga/",
+    "https://overwatch.fandom.com/wiki/Mauga"
+   ]
+  },
+  {
+   "hero": "Mauga",
+   "ability": "Cardiac Overdrive",
+   "verdict": "verified",
+   "description": "Gain damage reduction and nearby allies heal themselves by dealing damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mauga/",
+    "https://overwatch.fandom.com/wiki/Mauga"
+   ]
+  },
+  {
+   "hero": "Mauga",
+   "ability": "Berserker",
+   "verdict": "verified",
+   "description": "Gain temporary health when dealing critical damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mauga/",
+    "https://overwatch.fandom.com/wiki/Mauga"
+   ]
+  },
+  {
+   "hero": "Mauga",
+   "ability": "Cage Fight",
+   "verdict": "verified",
+   "description": "Deploy a barrier that traps yourself and enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mauga/",
+    "https://overwatch.fandom.com/wiki/Mauga"
+   ]
+  },
+  {
+   "hero": "Mei",
+   "ability": "Endothermic Blaster",
+   "verdict": "verified",
+   "description": "Short-range spray weapon that slows enemies. Long-range icicle launcher.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mei/",
+    "https://overwatch.fandom.com/wiki/Mei"
+   ]
+  },
+  {
+   "hero": "Mei",
+   "ability": "Cryo-Freeze",
+   "verdict": "verified",
+   "description": "Become invulnerable and heal yourself.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mei/",
+    "https://overwatch.fandom.com/wiki/Mei"
+   ]
+  },
+  {
+   "hero": "Mei",
+   "ability": "Ice Wall",
+   "verdict": "verified",
+   "description": "Create a wall in front of you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mei/",
+    "https://overwatch.fandom.com/wiki/Mei"
+   ]
+  },
+  {
+   "hero": "Mei",
+   "ability": "Blizzard",
+   "verdict": "verified",
+   "description": "Launch a weather control drone that freezes enemies in a wide area.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mei/",
+    "https://overwatch.fandom.com/wiki/Mei"
+   ]
+  },
+  {
+   "hero": "Mercy",
+   "ability": "Caduceus Staff",
+   "verdict": "verified",
+   "description": "Hold to heal an ally. Hold to increase an ally's damage inflicted.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+    "https://overwatch.fandom.com/wiki/Mercy"
+   ]
+  },
+  {
+   "hero": "Mercy",
+   "ability": "Caduceus Blaster",
+   "verdict": "verified",
+   "description": "Automatic weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+    "https://overwatch.fandom.com/wiki/Mercy"
+   ]
+  },
+  {
+   "hero": "Mercy",
+   "ability": "Guardian Angel",
+   "verdict": "verified",
+   "description": "Fly towards an ally. While in flight, Jump launches you forward, and Crouch launches you upward.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+    "https://overwatch.fandom.com/wiki/Mercy"
+   ]
+  },
+  {
+   "hero": "Mercy",
+   "ability": "Resurrect",
+   "verdict": "verified",
+   "description": "Revive a dead teammate.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+    "https://overwatch.fandom.com/wiki/Mercy"
+   ]
+  },
+  {
+   "hero": "Mercy",
+   "ability": "Angelic Descent",
+   "verdict": "verified",
+   "description": "Fall very slowly.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+    "https://overwatch.fandom.com/wiki/Mercy"
+   ]
+  },
+  {
+   "hero": "Mercy",
+   "ability": "Valkyrie",
+   "verdict": "verified",
+   "description": "Gain the ability to fly. Abilities are enhanced.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+    "https://overwatch.fandom.com/wiki/Mercy"
+   ]
+  },
+  {
+   "hero": "Mizuki",
+   "ability": "Spirit Glaive",
+   "verdict": "verified",
+   "description": "Bouncing projectile that damages enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+    "https://overwatch.fandom.com/wiki/Mizuki"
+   ]
+  },
+  {
+   "hero": "Mizuki",
+   "ability": "Healing Kasa",
+   "verdict": "verified",
+   "description": "Throw your hat to bounce it between allies, healing them.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+    "https://overwatch.fandom.com/wiki/Mizuki"
+   ]
+  },
+  {
+   "hero": "Mizuki",
+   "ability": "Binding Chain",
+   "verdict": "verified",
+   "description": "Launch your chain at an enemy, hindering their movement.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+    "https://overwatch.fandom.com/wiki/Mizuki"
+   ]
+  },
+  {
+   "hero": "Mizuki",
+   "ability": "Katashiro Return",
+   "verdict": "verified",
+   "description": "Leap forward, gaining increased movement speed. Reactivate to teleport back.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+    "https://overwatch.fandom.com/wiki/Mizuki"
+   ]
+  },
+  {
+   "hero": "Mizuki",
+   "ability": "Kekkai Sanctuary",
+   "verdict": "verified",
+   "description": "Create a sanctuary that heals allies within and absorbs enemy projectiles that pass through it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+    "https://overwatch.fandom.com/wiki/Mizuki"
+   ]
+  },
+  {
+   "hero": "Mizuki",
+   "ability": "Remedy Aura",
+   "verdict": "verified",
+   "description": "Heal nearby allies. Grows stronger when damaging and healing others.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+    "https://overwatch.fandom.com/wiki/Mizuki"
+   ]
+  },
+  {
+   "hero": "Moira",
+   "ability": "Biotic Grasp",
+   "verdict": "verified",
+   "description": "Hold to heal all allies in front of you. Consumes biotic energy. Long range beam weapon. Damage dealt heals you and replenishes your biotic energy.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/moira/",
+    "https://overwatch.fandom.com/wiki/Moira"
+   ]
+  },
+  {
+   "hero": "Moira",
+   "ability": "Biotic Orb",
+   "verdict": "verified",
+   "description": "Launch a bouncing sphere that either heals nearby allies or damages nearby enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/moira/",
+    "https://overwatch.fandom.com/wiki/Moira"
+   ]
+  },
+  {
+   "hero": "Moira",
+   "ability": "Fade",
+   "verdict": "verified",
+   "description": "Disappear, move faster, and become invulnerable, but you cannot shoot.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/moira/",
+    "https://overwatch.fandom.com/wiki/Moira"
+   ]
+  },
+  {
+   "hero": "Moira",
+   "ability": "Coalescence",
+   "verdict": "verified",
+   "description": "Fire a beam that heals allies and damages enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/moira/",
+    "https://overwatch.fandom.com/wiki/Moira"
+   ]
+  },
+  {
+   "hero": "Orisa",
+   "ability": "Augmented Fusion Driver",
+   "verdict": "verified",
+   "description": "Automatic heat based weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/orisa/",
+    "https://overwatch.fandom.com/wiki/Orisa"
+   ]
+  },
+  {
+   "hero": "Orisa",
+   "ability": "Energy Javelin",
+   "verdict": "verified",
+   "description": "Launch your javelin at an enemy to stun and knock them back. More effective if the enemy hits a wall.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/orisa/",
+    "https://overwatch.fandom.com/wiki/Orisa"
+   ]
+  },
+  {
+   "hero": "Orisa",
+   "ability": "Fortify",
+   "verdict": "verified",
+   "description": "Gain temporary health, reducing all damage taken and becoming unstoppable.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/orisa/",
+    "https://overwatch.fandom.com/wiki/Orisa"
+   ]
+  },
+  {
+   "hero": "Orisa",
+   "ability": "Javelin Spin",
+   "verdict": "verified",
+   "description": "Spin your javelin to destroy projectiles and block melee attacks, while also pushing enemies and increasing forward speed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/orisa/",
+    "https://overwatch.fandom.com/wiki/Orisa"
+   ]
+  },
+  {
+   "hero": "Orisa",
+   "ability": "Terra Surge",
+   "verdict": "verified",
+   "description": "Sweep in enemies and anchor down, gaining the effects of Fortify and charging up a surge of damage. Use Q to unleash the surge early.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/orisa/",
+    "https://overwatch.fandom.com/wiki/Orisa"
+   ]
+  },
+  {
+   "hero": "Pharah",
+   "ability": "Rocket Launcher",
+   "verdict": "verified",
+   "description": "Long-range explosive projectile weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+    "https://overwatch.fandom.com/wiki/Pharah"
+   ]
+  },
+  {
+   "hero": "Pharah",
+   "ability": "Jet Dash",
+   "verdict": "verified",
+   "description": "Boost horizontally.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+    "https://overwatch.fandom.com/wiki/Pharah"
+   ]
+  },
+  {
+   "hero": "Pharah",
+   "ability": "Jump Jet",
+   "verdict": "verified",
+   "description": "Fly rapidly upwards. Grants some fuel.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+    "https://overwatch.fandom.com/wiki/Pharah"
+   ]
+  },
+  {
+   "hero": "Pharah",
+   "ability": "Concussive Blast",
+   "verdict": "verified",
+   "description": "Launch an explosive blast to knock back enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+    "https://overwatch.fandom.com/wiki/Pharah"
+   ]
+  },
+  {
+   "hero": "Pharah",
+   "ability": "Barrage",
+   "verdict": "verified",
+   "description": "Launch a continuous volley of mini-rockets.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+    "https://overwatch.fandom.com/wiki/Pharah"
+   ]
+  },
+  {
+   "hero": "Pharah",
+   "ability": "Hover Jets",
+   "verdict": "verified",
+   "description": "Hold to hover. Slows falling when fuel is empty. Fuel only regenerates while on the ground.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+    "https://overwatch.fandom.com/wiki/Pharah"
+   ]
+  },
+  {
+   "hero": "Ramattra",
+   "ability": "Void Accelerator (Omnic Form)",
+   "verdict": "verified",
+   "description": "Fire a stream of projectiles.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ramattra/",
+    "https://overwatch.fandom.com/wiki/Ramattra"
+   ]
+  },
+  {
+   "hero": "Ramattra",
+   "ability": "Void Barrier (Omnic Form)",
+   "verdict": "verified",
+   "description": "Create a barrier at the targeted location.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ramattra/",
+    "https://overwatch.fandom.com/wiki/Ramattra"
+   ]
+  },
+  {
+   "hero": "Ramattra",
+   "ability": "Pummel (Nemesis Form)",
+   "verdict": "verified",
+   "description": "Punch, creating a wave of piercing energy with every swing.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ramattra/",
+    "https://overwatch.fandom.com/wiki/Ramattra"
+   ]
+  },
+  {
+   "hero": "Ramattra",
+   "ability": "Ravenous Vortex",
+   "verdict": "verified",
+   "description": "Fire a sphere of energy that detonates on the ground, slowing and pulling down enemies. Re-activate to detonate early.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ramattra/",
+    "https://overwatch.fandom.com/wiki/Ramattra"
+   ]
+  },
+  {
+   "hero": "Ramattra",
+   "ability": "Annihilation",
+   "verdict": "verified",
+   "description": "Enter Nemesis Form and create a deadly swarm that lashes out at nearby enemies, persisting longer when damaging enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/ramattra/",
+    "https://overwatch.fandom.com/wiki/Ramattra"
+   ]
+  },
+  {
+   "hero": "Reaper",
+   "ability": "Hellfire Shotguns",
+   "verdict": "verified",
+   "description": "Short-range spread weapons.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reaper/",
+    "https://overwatch.fandom.com/wiki/Reaper"
+   ]
+  },
+  {
+   "hero": "Reaper",
+   "ability": "Shadow Step",
+   "verdict": "verified",
+   "description": "Teleport to a targeted location.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reaper/",
+    "https://overwatch.fandom.com/wiki/Reaper"
+   ]
+  },
+  {
+   "hero": "Reaper",
+   "ability": "Wraith Form",
+   "verdict": "verified",
+   "description": "Move faster and become invulnerable, but you cannot shoot.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reaper/",
+    "https://overwatch.fandom.com/wiki/Reaper"
+   ]
+  },
+  {
+   "hero": "Reaper",
+   "ability": "Death Blossom",
+   "verdict": "verified",
+   "description": "Damage all nearby enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reaper/",
+    "https://overwatch.fandom.com/wiki/Reaper"
+   ]
+  },
+  {
+   "hero": "Reaper",
+   "ability": "The Reaping",
+   "verdict": "verified",
+   "description": "Dealing damage heals you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reaper/",
+    "https://overwatch.fandom.com/wiki/Reaper"
+   ]
+  },
+  {
+   "hero": "Reinhardt",
+   "ability": "Rocket Hammer",
+   "verdict": "verified",
+   "description": "Devastating melee weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reinhardt/",
+    "https://overwatch.fandom.com/wiki/Reinhardt"
+   ]
+  },
+  {
+   "hero": "Reinhardt",
+   "ability": "Charge",
+   "verdict": "verified",
+   "description": "Charge forward and smash an enemy against a wall.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reinhardt/",
+    "https://overwatch.fandom.com/wiki/Reinhardt"
+   ]
+  },
+  {
+   "hero": "Reinhardt",
+   "ability": "Fire Strike",
+   "verdict": "verified",
+   "description": "Launch a fiery projectile.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reinhardt/",
+    "https://overwatch.fandom.com/wiki/Reinhardt"
+   ]
+  },
+  {
+   "hero": "Reinhardt",
+   "ability": "Barrier Field",
+   "verdict": "verified",
+   "description": "Hold to deploy a frontal energy barrier.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reinhardt/",
+    "https://overwatch.fandom.com/wiki/Reinhardt"
+   ]
+  },
+  {
+   "hero": "Reinhardt",
+   "ability": "Earthshatter",
+   "verdict": "verified",
+   "description": "Knock down all enemies in front of you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/reinhardt/",
+    "https://overwatch.fandom.com/wiki/Reinhardt"
+   ]
+  },
+  {
+   "hero": "Roadhog",
+   "ability": "Scrap Gun",
+   "verdict": "verified",
+   "description": "Short-range shotgun that fires in two bursts.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/roadhog/",
+    "https://overwatch.fandom.com/wiki/Roadhog"
+   ]
+  },
+  {
+   "hero": "Roadhog",
+   "ability": "Trash Compactor",
+   "verdict": "verified",
+   "description": "Absorb enemy projectiles, compacting them into an explosive ball of scrap.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/roadhog/",
+    "https://overwatch.fandom.com/wiki/Roadhog"
+   ]
+  },
+  {
+   "hero": "Roadhog",
+   "ability": "Chain Hook",
+   "verdict": "verified",
+   "description": "Drag a targeted enemy towards you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/roadhog/",
+    "https://overwatch.fandom.com/wiki/Roadhog"
+   ]
+  },
+  {
+   "hero": "Roadhog",
+   "ability": "Take a Breather",
+   "verdict": "verified",
+   "description": "Heal yourself and reduce damage taken.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/roadhog/",
+    "https://overwatch.fandom.com/wiki/Roadhog"
+   ]
+  },
+  {
+   "hero": "Roadhog",
+   "ability": "Whole Hog",
+   "verdict": "verified",
+   "description": "Damage and knock back enemies in front of you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/roadhog/",
+    "https://overwatch.fandom.com/wiki/Roadhog"
+   ]
+  },
+  {
+   "hero": "Shion",
+   "ability": "Kira Pistols",
+   "verdict": "verified",
+   "description": "Rapid-fire anima pistols.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/shion/",
+    "https://overwatch.fandom.com/wiki/Shion"
+   ]
+  },
+  {
+   "hero": "Shion",
+   "ability": "Execution",
+   "verdict": "verified",
+   "description": "Fire an X-shaped volley. Hold to tighten its spread.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/shion/",
+    "https://overwatch.fandom.com/wiki/Shion"
+   ]
+  },
+  {
+   "hero": "Shion",
+   "ability": "Joyride",
+   "verdict": "verified",
+   "description": "Rev your engine. Reactivate to dismount and launch your bike forward.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/shion/",
+    "https://overwatch.fandom.com/wiki/Shion"
+   ]
+  },
+  {
+   "hero": "Shion",
+   "ability": "Evade",
+   "verdict": "verified",
+   "description": "Dash and briefly gain overhealth.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/shion/",
+    "https://overwatch.fandom.com/wiki/Shion"
+   ]
+  },
+  {
+   "hero": "Shion",
+   "ability": "Satsuriku Spree",
+   "verdict": "verified",
+   "description": "Rush forward 3 times in a storm of gunfire.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/shion/",
+    "https://overwatch.fandom.com/wiki/Shion"
+   ]
+  },
+  {
+   "hero": "Sierra",
+   "ability": "Helix Rifle",
+   "verdict": "verified",
+   "description": "Automatic assault weapon. Shoots in a spiral pattern, gaining accuracy with sustained fire.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sierra/",
+    "https://overwatch.fandom.com/wiki/Sierra"
+   ]
+  },
+  {
+   "hero": "Sierra",
+   "ability": "Tracking Shot",
+   "verdict": "verified",
+   "description": "Marks an enemy. Helix Rifle shots automatically track marked enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sierra/",
+    "https://overwatch.fandom.com/wiki/Sierra"
+   ]
+  },
+  {
+   "hero": "Sierra",
+   "ability": "Tremor Charge",
+   "verdict": "verified",
+   "description": "Throw a charge that creates a shockwave on impact.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sierra/",
+    "https://overwatch.fandom.com/wiki/Sierra"
+   ]
+  },
+  {
+   "hero": "Sierra",
+   "ability": "Anchor Drone",
+   "verdict": "verified",
+   "description": "Launch an Anchor Drone. Reactivate to grapple to it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sierra/",
+    "https://overwatch.fandom.com/wiki/Sierra"
+   ]
+  },
+  {
+   "hero": "Sierra",
+   "ability": "Trailblazer",
+   "verdict": "verified",
+   "description": "Deploy a drone that flies forward and drops explosives.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sierra/",
+    "https://overwatch.fandom.com/wiki/Sierra"
+   ]
+  },
+  {
+   "hero": "Sigma",
+   "ability": "Hyperspheres",
+   "verdict": "verified",
+   "description": "Launch two charges which implode after a short duration, dealing damage in an area.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sigma/",
+    "https://overwatch.fandom.com/wiki/Sigma"
+   ]
+  },
+  {
+   "hero": "Sigma",
+   "ability": "Kinetic Grasp",
+   "verdict": "verified",
+   "description": "Absorb projectiles in front of you and convert them into extra health.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sigma/",
+    "https://overwatch.fandom.com/wiki/Sigma"
+   ]
+  },
+  {
+   "hero": "Sigma",
+   "ability": "Accretion",
+   "verdict": "verified",
+   "description": "Gather a mass of debris and throw it at an enemy to knock them down.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sigma/",
+    "https://overwatch.fandom.com/wiki/Sigma"
+   ]
+  },
+  {
+   "hero": "Sigma",
+   "ability": "Experimental Barrier",
+   "verdict": "verified",
+   "description": "Hold to propel a floating barrier; release to stop. Press again to recall the barrier to you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sigma/",
+    "https://overwatch.fandom.com/wiki/Sigma"
+   ]
+  },
+  {
+   "hero": "Sigma",
+   "ability": "Gravitic Flux",
+   "verdict": "verified",
+   "description": "Manipulate gravity to lift enemies into the air and slam them back down.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sigma/",
+    "https://overwatch.fandom.com/wiki/Sigma"
+   ]
+  },
+  {
+   "hero": "Sojourn",
+   "ability": "Railgun",
+   "verdict": "verified",
+   "description": "Rapid firing projectiles that generate energy on hit. High impact shot that consumes stored energy and pierces enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sojourn/",
+    "https://overwatch.fandom.com/wiki/Sojourn"
+   ]
+  },
+  {
+   "hero": "Sojourn",
+   "ability": "Power Slide",
+   "verdict": "verified",
+   "description": "Ground slide that can cancel into a high jump.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sojourn/",
+    "https://overwatch.fandom.com/wiki/Sojourn"
+   ]
+  },
+  {
+   "hero": "Sojourn",
+   "ability": "Disruptor Shot",
+   "verdict": "verified",
+   "description": "Launch an energy burst that deals damage to enemies within it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sojourn/",
+    "https://overwatch.fandom.com/wiki/Sojourn"
+   ]
+  },
+  {
+   "hero": "Sojourn",
+   "ability": "Overclock",
+   "verdict": "verified",
+   "description": "Railgun energy auto-charges for a short duration.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sojourn/",
+    "https://overwatch.fandom.com/wiki/Sojourn"
+   ]
+  },
+  {
+   "hero": "Soldier: 76",
+   "ability": "Heavy Pulse Rifle",
+   "verdict": "verified",
+   "description": "Automatic assault weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/soldier-76/",
+    "https://overwatch.fandom.com/wiki/Soldier:_76"
+   ]
+  },
+  {
+   "hero": "Soldier: 76",
+   "ability": "Sprint",
+   "verdict": "verified",
+   "description": "Run faster while moving forward.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/soldier-76/",
+    "https://overwatch.fandom.com/wiki/Soldier:_76"
+   ]
+  },
+  {
+   "hero": "Soldier: 76",
+   "ability": "Biotic Field",
+   "verdict": "verified",
+   "description": "Deploy a field that heals you and your allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/soldier-76/",
+    "https://overwatch.fandom.com/wiki/Soldier:_76"
+   ]
+  },
+  {
+   "hero": "Soldier: 76",
+   "ability": "Helix Rockets",
+   "verdict": "verified",
+   "description": "Launch a volley of explosive rockets.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/soldier-76/",
+    "https://overwatch.fandom.com/wiki/Soldier:_76"
+   ]
+  },
+  {
+   "hero": "Soldier: 76",
+   "ability": "Tactical Visor",
+   "verdict": "verified",
+   "description": "Automatically aims your weapon at targets in view.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/soldier-76/",
+    "https://overwatch.fandom.com/wiki/Soldier:_76"
+   ]
+  },
+  {
+   "hero": "Sombra",
+   "ability": "Machine Pistol",
+   "verdict": "verified",
+   "description": "Short-range automatic weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sombra/",
+    "https://overwatch.fandom.com/wiki/Sombra"
+   ]
+  },
+  {
+   "hero": "Sombra",
+   "ability": "Hotfix",
+   "verdict": "verified",
+   "description": "Heal an ally over time for a set amount of health. Can also freely hack health packs and most enemy deployables.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sombra/",
+    "https://overwatch.fandom.com/wiki/Sombra"
+   ]
+  },
+  {
+   "hero": "Sombra",
+   "ability": "Cyberspace",
+   "verdict": "verified",
+   "description": "Launch a projectile that explodes on impact, creating a zone that weakens enemies and heals allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sombra/",
+    "https://overwatch.fandom.com/wiki/Sombra"
+   ]
+  },
+  {
+   "hero": "Sombra",
+   "ability": "Translocator",
+   "verdict": "verified",
+   "description": "Throw a beacon and teleport to it. Become stealthed for a short duration after teleporting.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sombra/",
+    "https://overwatch.fandom.com/wiki/Sombra"
+   ]
+  },
+  {
+   "hero": "Sombra",
+   "ability": "EMP",
+   "verdict": "verified",
+   "description": "Deal damage to all nearby enemies equal to a percentage of their current health, hacking them and destroying barriers around you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/sombra/",
+    "https://overwatch.fandom.com/wiki/Sombra"
+   ]
+  },
+  {
+   "hero": "Symmetra",
+   "ability": "Photon Projector",
+   "verdict": "verified",
+   "description": "Short-range beam weapon with increasing damage. Hold to charge, release to fire explosive orb.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/symmetra/",
+    "https://overwatch.fandom.com/wiki/Symmetra"
+   ]
+  },
+  {
+   "hero": "Symmetra",
+   "ability": "Sentry Turret",
+   "verdict": "verified",
+   "description": "Deploy a small turret that damages and slows enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/symmetra/",
+    "https://overwatch.fandom.com/wiki/Symmetra"
+   ]
+  },
+  {
+   "hero": "Symmetra",
+   "ability": "Teleporter",
+   "verdict": "verified",
+   "description": "Create two temporary teleporters that enable instant travel between them.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/symmetra/",
+    "https://overwatch.fandom.com/wiki/Symmetra"
+   ]
+  },
+  {
+   "hero": "Symmetra",
+   "ability": "Photon Barrier",
+   "verdict": "verified",
+   "description": "Deploy a massive energy barrier.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/symmetra/",
+    "https://overwatch.fandom.com/wiki/Symmetra"
+   ]
+  },
+  {
+   "hero": "Torbjörn",
+   "ability": "Rivet Gun",
+   "verdict": "verified",
+   "description": "Slow firing, long-ranged weapon. Inaccurate but powerful short-range weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/torbjorn/",
+    "https://overwatch.fandom.com/wiki/Torbj%C3%B6rn"
+   ]
+  },
+  {
+   "hero": "Torbjörn",
+   "ability": "Forge Hammer",
+   "verdict": "verified",
+   "description": "Swing to repair your turret or damage an enemy.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/torbjorn/",
+    "https://overwatch.fandom.com/wiki/Torbj%C3%B6rn"
+   ]
+  },
+  {
+   "hero": "Torbjörn",
+   "ability": "Deploy Turret",
+   "verdict": "verified",
+   "description": "Deploy a self-building turret.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/torbjorn/",
+    "https://overwatch.fandom.com/wiki/Torbj%C3%B6rn"
+   ]
+  },
+  {
+   "hero": "Torbjörn",
+   "ability": "Overload",
+   "verdict": "verified",
+   "description": "Gain additional extra health as well as improved attack, movement, and reload speed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/torbjorn/",
+    "https://overwatch.fandom.com/wiki/Torbj%C3%B6rn"
+   ]
+  },
+  {
+   "hero": "Torbjörn",
+   "ability": "Molten Core",
+   "verdict": "verified",
+   "description": "Create pools of molten slag that damage enemies. Deals additional damage to armor.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/torbjorn/",
+    "https://overwatch.fandom.com/wiki/Torbj%C3%B6rn"
+   ]
+  },
+  {
+   "hero": "Tracer",
+   "ability": "Pulse Pistols",
+   "verdict": "verified",
+   "description": "Short-range automatic weapons.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/tracer/",
+    "https://overwatch.fandom.com/wiki/Tracer"
+   ]
+  },
+  {
+   "hero": "Tracer",
+   "ability": "Blink",
+   "verdict": "verified",
+   "description": "Teleport in the direction you are moving.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/tracer/",
+    "https://overwatch.fandom.com/wiki/Tracer"
+   ]
+  },
+  {
+   "hero": "Tracer",
+   "ability": "Recall",
+   "verdict": "verified",
+   "description": "Travel back in time to your previous location and health.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/tracer/",
+    "https://overwatch.fandom.com/wiki/Tracer"
+   ]
+  },
+  {
+   "hero": "Tracer",
+   "ability": "Pulse Bomb",
+   "verdict": "verified",
+   "description": "Throw out a powerful sticky explosive.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/tracer/",
+    "https://overwatch.fandom.com/wiki/Tracer"
+   ]
+  },
+  {
+   "hero": "Vendetta",
+   "ability": "Palatine Fang",
+   "verdict": "verified",
+   "description": "Hard-light greatsword. Combo swings to end with a destructive overhead slash.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+    "https://overwatch.fandom.com/wiki/Vendetta"
+   ]
+  },
+  {
+   "hero": "Vendetta",
+   "ability": "Warding Stance",
+   "verdict": "verified",
+   "description": "Block with your sword, reducing frontal damage and deflecting melee attacks. Blocking damage depletes energy.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+    "https://overwatch.fandom.com/wiki/Vendetta"
+   ]
+  },
+  {
+   "hero": "Vendetta",
+   "ability": "Whirlwind Dash",
+   "verdict": "verified",
+   "description": "Rush forward into a circular slash.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+    "https://overwatch.fandom.com/wiki/Vendetta"
+   ]
+  },
+  {
+   "hero": "Vendetta",
+   "ability": "Soaring Slice",
+   "verdict": "verified",
+   "description": "Hurl your sword in the direction you are facing and then fly to it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+    "https://overwatch.fandom.com/wiki/Vendetta"
+   ]
+  },
+  {
+   "hero": "Vendetta",
+   "ability": "Projected Edge",
+   "verdict": "verified",
+   "description": "Available while Warding Stance is active. Consume energy to fire a wide projectile.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+    "https://overwatch.fandom.com/wiki/Vendetta"
+   ]
+  },
+  {
+   "hero": "Vendetta",
+   "ability": "Sundering Blade",
+   "verdict": "verified",
+   "description": "Cleave through most defenses, dealing severe damage to enemies in front of you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+    "https://overwatch.fandom.com/wiki/Vendetta"
+   ]
+  },
+  {
+   "hero": "Venture",
+   "ability": "SMART Excavator",
+   "verdict": "verified",
+   "description": "Launch a seismic charge that bursts after a short distance.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/venture/",
+    "https://overwatch.fandom.com/wiki/Venture"
+   ]
+  },
+  {
+   "hero": "Venture",
+   "ability": "Drill Dash",
+   "verdict": "verified",
+   "description": "Dash forward while above or underground, pushing enemies back. The cooldown is accelerated while Burrow is active.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/venture/",
+    "https://overwatch.fandom.com/wiki/Venture"
+   ]
+  },
+  {
+   "hero": "Venture",
+   "ability": "Burrow",
+   "verdict": "verified",
+   "description": "Move underground and become invulnerable. Press or hold LSHIFT to emerge and damage enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/venture/",
+    "https://overwatch.fandom.com/wiki/Venture"
+   ]
+  },
+  {
+   "hero": "Venture",
+   "ability": "Tectonic Shock",
+   "verdict": "verified",
+   "description": "Send out damaging shockwaves.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/venture/",
+    "https://overwatch.fandom.com/wiki/Venture"
+   ]
+  },
+  {
+   "hero": "Widowmaker",
+   "ability": "Widow's Kiss",
+   "verdict": "verified",
+   "description": "Automatic assault weapon. Hold for long-ranged sniper weapon.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/widowmaker/",
+    "https://overwatch.fandom.com/wiki/Widowmaker"
+   ]
+  },
+  {
+   "hero": "Widowmaker",
+   "ability": "Grappling Hook",
+   "verdict": "verified",
+   "description": "Launch a hook that pulls you towards a ledge.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/widowmaker/",
+    "https://overwatch.fandom.com/wiki/Widowmaker"
+   ]
+  },
+  {
+   "hero": "Widowmaker",
+   "ability": "Venom Mine",
+   "verdict": "verified",
+   "description": "Launch a poison trap.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/widowmaker/",
+    "https://overwatch.fandom.com/wiki/Widowmaker"
+   ]
+  },
+  {
+   "hero": "Widowmaker",
+   "ability": "Infra-Sight",
+   "verdict": "verified",
+   "description": "Provide your team with a view of the enemy's location.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/widowmaker/",
+    "https://overwatch.fandom.com/wiki/Widowmaker"
+   ]
+  },
+  {
+   "hero": "Winston",
+   "ability": "Tesla Cannon",
+   "verdict": "verified",
+   "description": "Electric frontal-cone weapon. Hold to charge, release to fire focused electricity.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/winston/",
+    "https://overwatch.fandom.com/wiki/Winston"
+   ]
+  },
+  {
+   "hero": "Winston",
+   "ability": "Jump Pack",
+   "verdict": "verified",
+   "description": "Leap forward into the air. Landing on an enemy damages them.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/winston/",
+    "https://overwatch.fandom.com/wiki/Winston"
+   ]
+  },
+  {
+   "hero": "Winston",
+   "ability": "Barrier Projector",
+   "verdict": "verified",
+   "description": "Deploy a protective energy dome.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/winston/",
+    "https://overwatch.fandom.com/wiki/Winston"
+   ]
+  },
+  {
+   "hero": "Winston",
+   "ability": "Primal Rage",
+   "verdict": "verified",
+   "description": "Gain immense health, but you can only leap and punch enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/winston/",
+    "https://overwatch.fandom.com/wiki/Winston"
+   ]
+  },
+  {
+   "hero": "Wrecking Ball",
+   "ability": "Quad Cannons",
+   "verdict": "verified",
+   "description": "Automatic assault weapons.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+    "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+   ]
+  },
+  {
+   "hero": "Wrecking Ball",
+   "ability": "Grappling Claw",
+   "verdict": "verified",
+   "description": "Launch a grappling claw to rapidly swing around the area. Enables high speed collisions to damage and knockback enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+    "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+   ]
+  },
+  {
+   "hero": "Wrecking Ball",
+   "ability": "Roll",
+   "verdict": "verified",
+   "description": "Transform into a ball and increase maximum movement speed.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+    "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+   ]
+  },
+  {
+   "hero": "Wrecking Ball",
+   "ability": "Piledriver",
+   "verdict": "verified",
+   "description": "Slam into the ground below to damage and launch enemies upward.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+    "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+   ]
+  },
+  {
+   "hero": "Wrecking Ball",
+   "ability": "Adaptive Shield",
+   "verdict": "verified",
+   "description": "Create temporary extra health that increases with more nearby enemies. Some of the health can be transferred to allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+    "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+   ]
+  },
+  {
+   "hero": "Wrecking Ball",
+   "ability": "Minefield",
+   "verdict": "verified",
+   "description": "Deploy a massive field of proximity mines.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+    "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+   ]
+  },
+  {
+   "hero": "Wuyang",
+   "ability": "Xuanwu Staff",
+   "verdict": "verified",
+   "description": "Fire a damaging water orb. Hold to control its trajectory and empower its explosion.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wuyang/",
+    "https://overwatch.fandom.com/wiki/Wuyang"
+   ]
+  },
+  {
+   "hero": "Wuyang",
+   "ability": "Restorative Stream",
+   "verdict": "verified",
+   "description": "Place a passive healing stream on an ally. Hold on the target to manually heal at an improved rate, consuming resource.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wuyang/",
+    "https://overwatch.fandom.com/wiki/Wuyang"
+   ]
+  },
+  {
+   "hero": "Wuyang",
+   "ability": "Rushing Torrent",
+   "verdict": "verified",
+   "description": "Ride water to move faster and jump higher.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wuyang/",
+    "https://overwatch.fandom.com/wiki/Wuyang"
+   ]
+  },
+  {
+   "hero": "Wuyang",
+   "ability": "Tidal Blast",
+   "verdict": "verified",
+   "description": "Protect an ally or yourself with water that detonates after a short duration. The explosion knocks down enemies and massively heals the host target.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wuyang/",
+    "https://overwatch.fandom.com/wiki/Wuyang"
+   ]
+  },
+  {
+   "hero": "Wuyang",
+   "ability": "Guardian Wave",
+   "verdict": "verified",
+   "description": "Send a water wave forward that increases the amount of healing received by allies and knocks back enemies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/wuyang/",
+    "https://overwatch.fandom.com/wiki/Wuyang"
+   ]
+  },
+  {
+   "hero": "Zarya",
+   "ability": "Particle Cannon",
+   "verdict": "verified",
+   "description": "Short-range linear beam weapon. Energy grenade launcher.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+    "https://overwatch.fandom.com/wiki/Zarya"
+   ]
+  },
+  {
+   "hero": "Zarya",
+   "ability": "Particle Barrier",
+   "verdict": "verified",
+   "description": "Create a damage barrier around you.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+    "https://overwatch.fandom.com/wiki/Zarya"
+   ]
+  },
+  {
+   "hero": "Zarya",
+   "ability": "Projected Barrier",
+   "verdict": "verified",
+   "description": "Create a damage barrier around an ally.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+    "https://overwatch.fandom.com/wiki/Zarya"
+   ]
+  },
+  {
+   "hero": "Zarya",
+   "ability": "Graviton Surge",
+   "verdict": "verified",
+   "description": "Launch a gravity well that pulls enemies to it.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+    "https://overwatch.fandom.com/wiki/Zarya"
+   ]
+  },
+  {
+   "hero": "Zarya",
+   "ability": "Energy",
+   "verdict": "verified",
+   "description": "Damage blocked by barriers increases Particle Cannon damage.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+    "https://overwatch.fandom.com/wiki/Zarya"
+   ]
+  },
+  {
+   "hero": "Zenyatta",
+   "ability": "Orb of Destruction",
+   "verdict": "verified",
+   "description": "Energy projectile weapon. Charge to release more projectiles.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zenyatta/",
+    "https://overwatch.fandom.com/wiki/Zenyatta"
+   ]
+  },
+  {
+   "hero": "Zenyatta",
+   "ability": "Orb of Discord",
+   "verdict": "verified",
+   "description": "Launch this orb at an enemy to increase the damage they take.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zenyatta/",
+    "https://overwatch.fandom.com/wiki/Zenyatta"
+   ]
+  },
+  {
+   "hero": "Zenyatta",
+   "ability": "Orb of Harmony",
+   "verdict": "verified",
+   "description": "Launch this orb at an ally to heal them.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zenyatta/",
+    "https://overwatch.fandom.com/wiki/Zenyatta"
+   ]
+  },
+  {
+   "hero": "Zenyatta",
+   "ability": "Transcendence",
+   "verdict": "verified",
+   "description": "Become invulnerable, move faster, and heal nearby allies.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zenyatta/",
+    "https://overwatch.fandom.com/wiki/Zenyatta"
+   ]
+  },
+  {
+   "hero": "Zenyatta",
+   "ability": "Snap Kick",
+   "verdict": "verified",
+   "description": "Quick melee damage increased by 50%, and its knockback is significantly increased.",
+   "sources": [
+    "https://overwatch.blizzard.com/en-us/heroes/zenyatta/",
+    "https://overwatch.fandom.com/wiki/Zenyatta"
+   ]
+  }
+ ]
+}

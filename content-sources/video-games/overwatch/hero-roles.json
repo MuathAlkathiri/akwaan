@@ -1,0 +1,1058 @@
+{
+ "dataset": "hero-roles",
+ "scope": "video-games/overwatch",
+ "generated": "2026-12-12",
+ "pinnedTo": "Season 6: Chasing Shadows (patch 2026-12-08)",
+ "note": "Every hero on the official hero gallery, with its role (Tank / Damage / Support) and sub-role. verified = the official page and the Overwatch Wiki agree. bankable = may appear in a wrong-role question; heroes whose role changed (or that are too new to be settled) are excluded (D-040). Sub-roles are recorded but never asked.",
+ "rows": [
+  {
+   "hero": "Hudson",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": false,
+   "excludedBecause": "Released 2026-12-08 (Season 6); the wiki says he was first teased as a Support.",
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Hudson",
+     "quote": "Hudson is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Ana",
+   "role": "Support",
+   "subRole": "Tactician",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/ana/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Ana",
+     "quote": "Ana is a Tactician Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Anran",
+   "role": "Damage",
+   "subRole": "Flanker",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/anran/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Anran",
+     "quote": "Anran is a Flanker Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Ashe",
+   "role": "Damage",
+   "subRole": "Sharpshooter",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/ashe/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Ashe",
+     "quote": "Ashe is a Sharpshooter Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Baptiste",
+   "role": "Support",
+   "subRole": "Tactician",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/baptiste/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Baptiste",
+     "quote": "Baptiste is a Tactician Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Bastion",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/bastion/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Bastion",
+     "quote": "Bastion is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Brigitte",
+   "role": "Support",
+   "subRole": "Survivor",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Brigitte",
+     "quote": "Brigitte is a Survivor Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Cassidy",
+   "role": "Damage",
+   "subRole": "Sharpshooter",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/cassidy/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Cassidy",
+     "quote": "Cassidy, originally named McCree until 2021, is a Sharpshooter Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "D.Mon",
+   "role": "Tank",
+   "subRole": "Stalwart",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/D.Mon",
+     "quote": "D.Mon is a Stalwart Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "D.Va",
+   "role": "Tank",
+   "subRole": "Initiator",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/dva/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/D.Va",
+     "quote": "D.Va is an Initiator Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Doctrine",
+   "role": "Support",
+   "subRole": "Survivor",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/doctrine/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Doctrine",
+     "quote": "Doctrine is a Survivor Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Domina",
+   "role": "Tank",
+   "subRole": "Stalwart",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/domina/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Domina",
+     "quote": "Domina is a Stalwart Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Doomfist",
+   "role": "Tank",
+   "subRole": "Initiator",
+   "verdict": "verified",
+   "bankable": false,
+   "excludedBecause": "Moved from Damage to Tank (Overwatch 2 launch, 2022).",
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/doomfist/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Doomfist",
+     "quote": "Doomfist is an Initiator Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Echo",
+   "role": "Damage",
+   "subRole": "Recon",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/echo/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Echo",
+     "quote": "Echo is a Recon Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Emre",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/emre/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Emre",
+     "quote": "Emre is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Freja",
+   "role": "Damage",
+   "subRole": "Recon",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/freja/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Freja",
+     "quote": "Freja is a Recon Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Genji",
+   "role": "Damage",
+   "subRole": "Flanker",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/genji/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Genji",
+     "quote": "Genji is a Flanker Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Hanzo",
+   "role": "Damage",
+   "subRole": "Sharpshooter",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Hanzo",
+     "quote": "Hanzo is a Sharpshooter Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Hazard",
+   "role": "Tank",
+   "subRole": "Initiator",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Hazard",
+     "quote": "Hazard is an Initiator Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Illari",
+   "role": "Support",
+   "subRole": "Survivor",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/illari/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Illari",
+     "quote": "Illari is a Survivor Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Jetpack Cat",
+   "role": "Support",
+   "subRole": "Tactician",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Jetpack_Cat",
+     "quote": "Jetpack Cat is a Tactician Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Junker Queen",
+   "role": "Tank",
+   "subRole": "Stalwart",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/junker-queen/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Junker_Queen",
+     "quote": "Junker Queen is a Stalwart Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Junkrat",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/junkrat/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Junkrat",
+     "quote": "Junkrat is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Juno",
+   "role": "Support",
+   "subRole": "Survivor",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/juno/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Juno",
+     "quote": "Juno is a Survivor Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Kiriko",
+   "role": "Support",
+   "subRole": "Medic",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/kiriko/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Kiriko",
+     "quote": "Kiriko is a Medic Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Lifeweaver",
+   "role": "Support",
+   "subRole": "Medic",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Lifeweaver",
+     "quote": "Lifeweaver is a Medic Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Lúcio",
+   "role": "Support",
+   "subRole": "Tactician",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/L%C3%BAcio",
+     "quote": "Lúcio is a Tactician Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Mauga",
+   "role": "Tank",
+   "subRole": "Bruiser",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/mauga/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Mauga",
+     "quote": "Mauga is a Bruiser Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Mei",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/mei/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Mei",
+     "quote": "Mei is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Mercy",
+   "role": "Support",
+   "subRole": "Medic",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Mercy",
+     "quote": "Mercy is a Medic Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Mizuki",
+   "role": "Support",
+   "subRole": "Survivor",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Mizuki",
+     "quote": "Mizuki is a Survivor Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Moira",
+   "role": "Support",
+   "subRole": "Medic",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/moira/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Moira",
+     "quote": "Moira is a Medic Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Orisa",
+   "role": "Tank",
+   "subRole": "Bruiser",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/orisa/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Orisa",
+     "quote": "Orisa is a Bruiser Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Pharah",
+   "role": "Damage",
+   "subRole": "Recon",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Pharah",
+     "quote": "Pharah is a Recon Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Ramattra",
+   "role": "Tank",
+   "subRole": "Stalwart",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/ramattra/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Ramattra",
+     "quote": "Ramattra is a Stalwart Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Reaper",
+   "role": "Damage",
+   "subRole": "Flanker",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/reaper/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Reaper",
+     "quote": "Reaper is a Flanker Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Reinhardt",
+   "role": "Tank",
+   "subRole": "Stalwart",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/reinhardt/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Reinhardt",
+     "quote": "Reinhardt is a Stalwart Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Roadhog",
+   "role": "Tank",
+   "subRole": "Bruiser",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/roadhog/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Roadhog",
+     "quote": "Roadhog is a Bruiser Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Shion",
+   "role": "Damage",
+   "subRole": "Flanker",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/shion/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Shion",
+     "quote": "Shion is a Flanker Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Sierra",
+   "role": "Damage",
+   "subRole": "Recon",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/sierra/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Sierra",
+     "quote": "Sierra is a Recon Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Sigma",
+   "role": "Tank",
+   "subRole": "Stalwart",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/sigma/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Sigma",
+     "quote": "Sigma is a Stalwart Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Sojourn",
+   "role": "Damage",
+   "subRole": "Sharpshooter",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/sojourn/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Sojourn",
+     "quote": "Sojourn is a Sharpshooter Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Soldier: 76",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/soldier-76/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Soldier:_76",
+     "quote": "Soldier: 76 is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Sombra",
+   "role": "Support",
+   "subRole": "Tactician",
+   "verdict": "verified",
+   "bankable": false,
+   "excludedBecause": "Reworked from Damage into Support (2026); the wiki calls her the only Damage hero reworked into a Support.",
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/sombra/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Sombra",
+     "quote": "Sombra is a Tactician Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Symmetra",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": false,
+   "excludedBecause": "Moved from Support to Damage (2018).",
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/symmetra/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Symmetra",
+     "quote": "Symmetra is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Torbjörn",
+   "role": "Damage",
+   "subRole": "Specialist",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/torbjorn/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Torbj%C3%B6rn",
+     "quote": "Torbjörn is a Specialist Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Tracer",
+   "role": "Damage",
+   "subRole": "Flanker",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/tracer/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Tracer",
+     "quote": "Tracer is a Flanker Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Vendetta",
+   "role": "Damage",
+   "subRole": "Flanker",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Vendetta",
+     "quote": "Vendetta is a Flanker Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Venture",
+   "role": "Damage",
+   "subRole": "Flanker",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/venture/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Venture",
+     "quote": "Venture is a Flanker Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Widowmaker",
+   "role": "Damage",
+   "subRole": "Sharpshooter",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/widowmaker/",
+     "quote": "Damage"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Widowmaker",
+     "quote": "Widowmaker is a Sharpshooter Damage hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Winston",
+   "role": "Tank",
+   "subRole": "Initiator",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/winston/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Winston",
+     "quote": "Winston is an Initiator Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Wrecking Ball",
+   "role": "Tank",
+   "subRole": "Initiator",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Wrecking_Ball",
+     "quote": "Wrecking Ball is an Initiator Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Wuyang",
+   "role": "Support",
+   "subRole": "Survivor",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/wuyang/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Wuyang",
+     "quote": "Wuyang is a Survivor Support hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Zarya",
+   "role": "Tank",
+   "subRole": "Bruiser",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+     "quote": "Tank"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Zarya",
+     "quote": "Zarya is a Bruiser Tank hero in Overwatch."
+    }
+   ]
+  },
+  {
+   "hero": "Zenyatta",
+   "role": "Support",
+   "subRole": "Tactician",
+   "verdict": "verified",
+   "bankable": true,
+   "sources": [
+    {
+     "name": "Overwatch official hero page",
+     "url": "https://overwatch.blizzard.com/en-us/heroes/zenyatta/",
+     "quote": "Support"
+    },
+    {
+     "name": "Overwatch Wiki (Fandom)",
+     "url": "https://overwatch.fandom.com/wiki/Zenyatta",
+     "quote": "Zenyatta is a Tactician Support hero in Overwatch."
+    }
+   ]
+  }
+ ]
+}
