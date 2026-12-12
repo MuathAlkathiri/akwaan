@@ -98,8 +98,6 @@ const RETRIEVE_OPENED = new Set([
  */
 const PROPOSED_PAUSED = new Set([
   'overwatch/wrong-role',
-  'valorant/wrong-role',
-  'valorant/ability-owner',
   'resident-evil/inventory-items',
   'resident-evil/where-it-happens',
   // The owner's «أي جزء هذا؟», one pattern in four series Scopes.
@@ -972,6 +970,159 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
+  it('opens Valorant wrong-role and ability-owner over the sourced agent data', () => {
+    // Opened 2026-12-12 (LOCKED_CHALLENGES_DESIGN.md §2): Valorant had no
+    // اقرأ خصمك family. Every question and option is a bank entry checked
+    // against content-sources/video-games/valorant/agents.json (official agent
+    // pages + game files, release-13.11), so no role or ability name comes from
+    // the model's memory (Patch 11.10 swapped Harbor's Cascade for Storm Surge).
+    const source = `${BASE}/valorant/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'valorant' },
+    );
+    const data = JSON.parse(
+      readFileSync(
+        resolve(ROOT, 'content-sources/video-games/valorant/agents.json'),
+        'utf8',
+      ),
+    ) as {
+      patch: { branch: string };
+      rows: Array<{
+        agent: string;
+        role: string;
+        abilities: Array<{ slot: string; name: string }>;
+        confidence: string;
+      }>;
+    };
+    expect(data.patch.branch).toBe('release-13.11');
+    expect(data.rows).toHaveLength(30);
+    const fold = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const role = new Map(data.rows.map((row) => [row.agent, row.role]));
+    // Non-ultimate, non-passive abilities, by folded name → owner.
+    const owner = new Map<string, string>();
+    for (const row of data.rows) {
+      expect(row.confidence).toBe('verified');
+      for (const ability of row.abilities) {
+        if (['C', 'Q', 'E'].includes(ability.slot))
+          owner.set(fold(ability.name), row.agent);
+      }
+    }
+    const agentOf = (ability: string) => owner.get(fold(ability));
+    const roles = ['Duelist', 'Initiator', 'Controller', 'Sentinel'];
+    const excluded = ['tailwind', 'updraft'];
+
+    const byKey = new Map(families.map((family) => [family.familyKey, family]));
+    for (const key of ['wrong-role', 'ability-owner']) {
+      const family = byKey.get(key)!;
+      expect(family.status).toBe('active');
+      expect(family.pausedReason).toBeUndefined();
+      expect(family.modality).toBe('text');
+      expect(family.evidenceType).toBe('none');
+      expect(family.imageAcquisition).toBeUndefined();
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.mechanicFit?.['read-your-opponent']).toBe('EXCELLENT');
+      for (const other of ['marhala', 'bomb', 'closest']) {
+        expect(family.mechanicFit?.[other]).toBe('DO_NOT_FORCE');
+      }
+      expect(family.capacity).toBe(family.bank?.length);
+      for (const entry of family.bank ?? []) {
+        expect(entry.options).toHaveLength(4);
+        expect(entry.reasons).toHaveLength(3);
+        expect(entry.prompt).toBeTruthy();
+        // The question never names its answer.
+        expect(fold(entry.prompt!)).not.toContain(fold(entry.options![0]));
+        for (const reading of entry.readings ?? []) {
+          expect(reading.url).toMatch(/^https:\/\//);
+        }
+      }
+    }
+
+    const wrongRole = byKey.get('wrong-role')!.bank!;
+    expect(wrongRole).toHaveLength(20);
+    for (const entry of wrongRole) {
+      const [answer, ...three] = entry.options!;
+      const threeRoles = new Set(three.map((agent) => role.get(agent)));
+      expect(threeRoles.size).toBe(1);
+      const [shared] = [...threeRoles];
+      expect(roles).toContain(shared);
+      expect(roles).toContain(role.get(answer));
+      expect(role.get(answer)).not.toBe(shared);
+      expect(entry.prompt).toBe(
+        entry.variant === 'odd-one-out'
+          ? `مين فيهم مو ${shared}؟`
+          : `مين فيهم ${role.get(answer)}؟`,
+      );
+    }
+    expect(wrongRole.filter((e) => e.variant === 'odd-one-out')).toHaveLength(10);
+
+    const abilityOwner = byKey.get('ability-owner')!.bank!;
+    expect(abilityOwner).toHaveLength(40);
+    const askedAbilities = new Set<string>();
+    for (const entry of abilityOwner) {
+      if (entry.variant === 'ability-name') {
+        const ability = entry.prompt!.replace(/ لأي عميل؟$/, '');
+        const [answer, ...three] = entry.options!;
+        // A basic or signature ability (no ultimate, no passive), of the
+        // answer, with three agents of the same role.
+        expect(agentOf(ability)).toBe(answer);
+        expect(excluded).not.toContain(fold(ability));
+        expect(askedAbilities.has(fold(ability))).toBe(false);
+        askedAbilities.add(fold(ability));
+        for (const agent of three) {
+          expect(role.get(agent)).toBe(role.get(answer));
+        }
+        expect(new Set(entry.options).size).toBe(4);
+        for (const agent of role.keys()) {
+          expect(fold(ability)).not.toContain(fold(agent));
+        }
+      } else {
+        expect(entry.variant).toBe('odd-ability');
+        const agent = entry.prompt!.replace(/^أي قدرة مو حق (.+)؟$/, '$1');
+        const [intruder, ...own] = entry.options!;
+        expect(own.map(agentOf)).toEqual([agent, agent, agent]);
+        const other = agentOf(intruder);
+        expect(other).toBeDefined();
+        expect(other).not.toBe(agent);
+        expect(role.get(other!)).toBe(role.get(agent));
+        for (const ability of entry.options!) {
+          expect(excluded).not.toContain(fold(ability));
+        }
+      }
+    }
+    expect(abilityOwner.filter((e) => e.variant === 'odd-ability')).toHaveLength(9);
+
+    // اقرأ خصمك draws only these two text families, every slot from the bank.
+    const { slots } = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'valorant',
+      mechanicKey: 'read-your-opponent',
+      count: 20,
+      difficultyQuotas: { medium: 20 },
+      catalog: {
+        version: 1,
+        worldKey: 'video-games',
+        scopeKey: 'valorant',
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      },
+      seed: 'val-ryo',
+    });
+    expect(slots).toHaveLength(20);
+    for (const slot of slots) {
+      expect(['wrong-role', 'ability-owner']).toContain(slot.familyKey);
+    }
+    const { plans, unplanned } = planFamilyBank({
+      families,
+      slots,
+      seed: 'val-ryo-bank',
+    });
+    expect(unplanned).toEqual([]);
+    expect(plans.size).toBe(20);
+  });
+
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
     const source = `${BASE}/fifa/KNOWLEDGE.md`;
     const text = readFileSync(resolve(ROOT, source), 'utf8');
@@ -1109,7 +1260,6 @@ describe('approved Video Games family catalogs', () => {
     // Still locked until the owner approves: no proposal is drawn.
     for (const [scope, mechanicKey] of [
       ['overwatch', 'read-your-opponent'],
-      ['valorant', 'read-your-opponent'],
       ['resident-evil', 'bomb'],
       ['god-of-war', 'marhala'],
       ['gta', 'read-your-opponent'],
