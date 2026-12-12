@@ -253,6 +253,70 @@
       ],
       "capacity": 50,
       "imageAcquisition": "retrieve"
+    },
+    {
+      "familyKey": "wrong-role",
+      "name": "الدور الغلط",
+      "description": "أربعة عملاء من فالورانت، ثلاثة منهم من دور واحد (Duelist أو Initiator أو Controller أو Sentinel) وواحد من دور ثاني؛ تحديد الدخيل أو صاحب الدور المطلوب.",
+      "playerSolve": "أربعة عملاء والسؤال عن دورهم كما يظهر في شاشة اختيار العميل. الخيارات أسماء العملاء بالإنجليزي كما في اللعبة (D-124). كل سؤال فيه عميل واحد على الأقل دوره يلخبط (Clove تنلعب كأنها Duelist وهي Controller، Deadlock وVyse من الجدد، Gekko وTejo). الأدوار من بنك موثّق من بيانات اللعبة (قائمة العملاء الرسمية) مثبّت على Patch، ولا يُكتب دور من الذاكرة (D-006). يختلف عن «القدرة لمين؟» (أسماء قدرات) وعن «اعرف الصوت» (صوت ألتمت في المرحلة).",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "odd-one-out",
+          "name": "مين مو من الدور",
+          "brief": "ثلاثة عملاء من دور واحد وواحد من دور ثاني؛ السؤال «مين فيهم مو <الدور>؟» والإجابة العميل الدخيل."
+        },
+        {
+          "key": "pick-the-role",
+          "name": "مين من الدور",
+          "brief": "ثلاثة عملاء من دور واحد وواحد من دور ثاني؛ السؤال «مين فيهم <الدور الثاني>؟» والإجابة العميل الوحيد من هالدور."
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج بنك أدوار موثّق من قائمة العملاء الرسمية مثبّت على Patch.",
+      "evidenceType": "none",
+      "capacity": 20
+    },
+    {
+      "familyKey": "ability-owner",
+      "name": "القدرة لمين؟",
+      "description": "اسم قدرة عادية أو مميزة (Signature) لعميل كما هو في اللعبة؛ تحديد العميل صاحبها، أو القدرة الدخيلة بين أربع قدرات. الألتمت مستبعد هنا لأنه مكان «اعرف الصوت» في المرحلة (D-133).",
+      "playerSolve": "اسم القدرة يُكتب بالإنجليزي حرفيًا كما في اللعبة (D-124)، والسؤال «هالقدرة لأي عميل؟». الخيارات الأربعة عملاء من نفس الدور. ممنوع اسم قدرة فيه اسم العميل، وممنوع القدرات اللي يعرفها كل أحد (Tailwind لـJett، Updraft). الأسماء من بنك موثّق مثبّت على Patch، لأن Riot تغيّر القدرات: Patch 11.10 بدّل Cascade حق Harbor بـStorm Surge. لا يُكتب اسم قدرة من الذاكرة (D-006).",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "ability-name",
+          "name": "اسم القدرة",
+          "brief": "اسم قدرة عادية أو مميزة؛ السؤال «هالقدرة لأي عميل؟» والإجابة اسم العميل."
+        },
+        {
+          "key": "odd-ability",
+          "name": "القدرة الدخيلة",
+          "brief": "أربع قدرات بأسمائها، ثلاث لعميل واحد وواحدة لعميل ثاني من نفس الدور؛ السؤال «أي قدرة مو حق <العميل>؟» والإجابة القدرة الدخيلة."
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج بنك قدرات موثّق من بيانات اللعبة مثبّت على Patch.",
+      "evidenceType": "none",
+      "capacity": 50
     }
   ]
 }
