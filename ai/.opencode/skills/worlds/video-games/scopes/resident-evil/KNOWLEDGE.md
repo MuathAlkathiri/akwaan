@@ -63,7 +63,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
 
 ## Machine-Readable Family Catalog
 
-هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. اقرأ خصمك: `missing-symbol` وحدها، نصّية بلا صورة (قرار المالك 2026-12-12).
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. اقرأ خصمك: `missing-symbol` و`where-it-happens`، نصّيتان بلا صورة، وأسئلتهما وخياراتهما من `bank` (قرار المالك 2026-12-12).
 
 ```akwaan-families
 {
@@ -695,8 +695,8 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
     {
       "familyKey": "where-it-happens",
       "name": "وين صارت؟",
-      "description": "مكان من ريزدنت إيفل مكتوب باسمه (جزيرة، مدينة، قرية، منشأة)؛ تحديد الجزء اللي تدور أحداثه فيه.",
-      "playerSolve": "اسم المكان بالإنجليزي كما في اللعبة (D-124)، والسؤال «<المكان> في أي جزء؟». الخيارات أربعة أجزاء أساسية بأسمائها الإنجليزية الرسمية، وكلها من نفس الحقبة أو قريبة منها. ممنوع الأماكن اللي يعرفها كل أحد (Raccoon City، Spencer Mansion)، وممنوع مكان يتكرر في أكثر من جزء (RPD في 2 و3) إلا إذا السؤال يقول «أول ظهور». الأماكن من صفحات الأماكن في ويكي السلسلة لكل جزء، لا من الذاكرة (D-006).",
+      "description": "سؤال مكتوب بلا صورة: مكان من ريزدنت إيفل مكتوب باسمه الإنجليزي (جزيرة، مدينة، قلعة، منشأة، قطار)؛ تحديد الجزء الأساسي اللي تدور أحداثه فيه من أربعة أجزاء. السؤال والخيارات من bank بالحرف (content-sources/video-games/resident-evil/locations.json)، ممنوع أي مكان مو في البنك.",
+      "playerSolve": "اسم المكان بالإنجليزي كما في اللعبة (D-124)، والسؤال «<المكان> في أي جزء؟». الخيارات أربعة أجزاء أساسية بأسمائها الإنجليزية الرسمية، الأصل وريميكه جزء واحد (Resident Evil 4 تعني 2005 و2023)، ولا خياران لنسختين من نفس الجزء. ممنوع الأماكن اللي يعرفها كل أحد (Raccoon City، Spencer Mansion)، ومكان يتكرر في أكثر من جزء، ومكان في نسخة واحدة من جزء له ريميك، ومكان اسمه فيه كلمة من اسم الجزء.",
       "modality": "text",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
@@ -714,10 +714,527 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "brief": "اسم مكان؛ السؤال «<المكان> في أي جزء؟» والإجابة الجزء."
         }
       ],
-      "status": "paused",
-      "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج قائمة أماكن موثّقة لكل جزء من ويكي السلسلة.",
+      "status": "active",
       "evidenceType": "none",
-      "capacity": 40
+      "capacity": 15,
+      "pausedFor": [
+        "bomb",
+        "marhala"
+      ],
+      "bank": [
+        {
+          "key": "ecliptic-express",
+          "variant": "setting",
+          "brief": "Ecliptic Express is a setting of Resident Evil 0 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Ecliptic Express",
+            "إكليبتيك إكسبرس",
+            "قطار إكليبتيك إكسبرس"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Ecliptic_Express",
+              "quote": "The Ecliptic Express was a limited express train service used by Umbrella USA for transporting its employees between cities."
+            },
+            {
+              "source": "Gamepressure Resident Evil Zero HD guide",
+              "url": "https://www.gamepressure.com/residentevilzerohd/ecliptic-express-train/z6966a",
+              "quote": "Resident Evil Zero HD: Ecliptic Express Train"
+            }
+          ],
+          "prompt": "Ecliptic Express في أي جزء؟",
+          "options": [
+            "Resident Evil 0",
+            "Resident Evil (1996)",
+            "Resident Evil 3",
+            "Resident Evil – Code: Veronica"
+          ],
+          "reasons": [
+            "نفس الليلة ونفس جبال Arklay، والفريق نفسه يبدأ من الغابة",
+            "RE3 فيها عربة قطار يهربون فيها من المدينة",
+            "CV كلها تنقّل بين جزيرة وقاعدة، فوسيلة نقل تقرّب لها"
+          ]
+        },
+        {
+          "key": "umbrella-executive-training-school",
+          "variant": "setting",
+          "brief": "Umbrella Executive Training School is a setting of Resident Evil 0 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Umbrella Executive Training School",
+            "مدرسة أمبريلا لتدريب الكوادر",
+            "مركز تدريب أمبريلا"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Umbrella_Executive_Training_School",
+              "quote": "The Umbrella Executive Training School was a boarding school and laboratory complex located in the Arklay Mountains at least eight miles north of Raccoon City."
+            },
+            {
+              "source": "Evil Resource",
+              "url": "https://www.evilresource.com/resident-evil-zero/maps/training-facility",
+              "quote": "Interactive maps for Resident Evil Zero, including the Training Facility B1, the Training Facility 1F, the Training Facility 2F and the Training Facility 3F."
+            }
+          ],
+          "prompt": "Umbrella Executive Training School في أي جزء؟",
+          "options": [
+            "Resident Evil 0",
+            "Resident Evil (1996)",
+            "Resident Evil – Code: Veronica",
+            "Resident Evil 2"
+          ],
+          "reasons": [
+            "مبنى لأمبريلا في نفس جبال Arklay، ويتلخبط مع القصر",
+            "CV فيها منشأة تدريب عسكرية في Rockfort",
+            "RE2 فيها منشآت أمبريلا تحت الأرض"
+          ]
+        },
+        {
+          "key": "nest",
+          "variant": "setting",
+          "brief": "NEST is a setting of Resident Evil 2 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "NEST",
+            "نيست",
+            "مختبر نيست تحت الأرض",
+            "المختبر السري تحت راكون سيتي"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/NEST",
+              "quote": "was a secret research facility operated by the pharmaceutical giant Umbrella Corporation under the direction of Dr. William Birkin."
+            },
+            {
+              "source": "Evil Resource",
+              "url": "https://www.evilresource.com/resident-evil-2/maps",
+              "quote": "A complete set of interactive maps for Resident Evil 2, including the Raccoon City Streets, the Police Station, the Raccoon Sewers, the Raccoon City Outskirts and the Underground Laboratory."
+            }
+          ],
+          "prompt": "NEST في أي جزء؟",
+          "options": [
+            "Resident Evil 2",
+            "Resident Evil 0",
+            "Resident Evil (1996)",
+            "Resident Evil – Code: Veronica"
+          ],
+          "reasons": [
+            "RE0 فيها مختبرات أمبريلا قبل كارثة المدينة",
+            "RE1 فيها مختبر أمبريلا تحت القصر",
+            "CV فيها منشآت أمبريلا سرية بعد"
+          ]
+        },
+        {
+          "key": "rockfort-island",
+          "variant": "setting",
+          "brief": "Rockfort Island is a setting of Resident Evil – Code: Veronica only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Rockfort",
+            "Rockfort Island",
+            "جزيرة روكفورت"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Rockfort_Island",
+              "quote": "Rockfort Island was an island in the South Pacific Ocean. The island was taken over by the Umbrella Corporation in the 1990s to accommodate its growing paramilitary"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_–_Code:_Veronica",
+              "quote": "Claire is imprisoned on Rockfort Island, a prison complex owned by the corporation, situated in the Southern Ocean."
+            }
+          ],
+          "prompt": "Rockfort Island في أي جزء؟",
+          "options": [
+            "Resident Evil – Code: Veronica",
+            "Resident Evil 4",
+            "Resident Evil 2",
+            "Resident Evil 0"
+          ],
+          "reasons": [
+            "آخر جزء من RE4 على جزيرة",
+            "Claire بطلة RE2 بعد، فاسمها يجيب الجزء",
+            "RE0 نفس الحقبة وفيها منشآت أمبريلا معزولة"
+          ]
+        },
+        {
+          "key": "antarctic-base",
+          "variant": "setting",
+          "brief": "Antarctic Base is a setting of Resident Evil – Code: Veronica only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Antarctic Base",
+            "القاعدة القطبية",
+            "قاعدة أنتاركتيكا"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Antarctic_Base",
+              "quote": "The Antarctic Base was an expansive complex built by the Umbrella Corporation in Antarctica, south of the 82nd parallel."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_–_Code:_Veronica",
+              "quote": "directing it towards another Umbrella facility in Antarctica"
+            }
+          ],
+          "prompt": "Antarctic Base في أي جزء؟",
+          "options": [
+            "Resident Evil – Code: Veronica",
+            "Resident Evil 5",
+            "Resident Evil 6",
+            "Resident Evil 0"
+          ],
+          "reasons": [
+            "RE5 فيها منشأة أبحاث سرية في آخرها",
+            "RE6 تتنقل بين دول كثيرة حول العالم",
+            "RE0 فيها منشأة تدريب معزولة لأمبريلا"
+          ]
+        },
+        {
+          "key": "salazar-castle",
+          "variant": "setting",
+          "brief": "Salazar Castle is a setting of Resident Evil 4 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Salazar Castle",
+            "قلعة سالازار"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Salazar_Castle",
+              "quote": "Salazar Castle was an enormous fortress located in Valdelobos, a mountainous region of Spain."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_4",
+              "quote": "another of Saddler's henchmen who owns the castle"
+            }
+          ],
+          "prompt": "Salazar Castle في أي جزء؟",
+          "options": [
+            "Resident Evil 4",
+            "Resident Evil Village",
+            "Resident Evil 5",
+            "Resident Evil 6"
+          ],
+          "reasons": [
+            "Village فيها قلعة أوروبية ثانية (Dimitrescu)",
+            "RE5 جاية بعد RE4 بنفس الأسلوب",
+            "Leon بطل في RE6 بعد"
+          ]
+        },
+        {
+          "key": "kijuju",
+          "variant": "setting",
+          "brief": "Kijuju is a setting of Resident Evil 5 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Kijuju",
+            "كيجوجو"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Kijuju",
+              "quote": "Kijuju is a city in an unnamed West African country, and the capital of the Kijuju Autonomous Zone."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_5",
+              "quote": "is dispatched to Kijuju in West Africa"
+            }
+          ],
+          "prompt": "Kijuju في أي جزء؟",
+          "options": [
+            "Resident Evil 5",
+            "Resident Evil 4",
+            "Resident Evil 6",
+            "Resident Evil Village"
+          ],
+          "reasons": [
+            "RE4 في ريف بعيد وأعداؤها بنفس الأسلوب",
+            "RE6 تتنقل بين مدن ودول",
+            "Village بعد في مكان ناءٍ بعيد عن أمريكا"
+          ]
+        },
+        {
+          "key": "tall-oaks",
+          "variant": "setting",
+          "brief": "Tall Oaks is a setting of Resident Evil 6 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "RE6 setting",
+            "Tall Oaks",
+            "تول أوكس"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Tall_Oaks",
+              "quote": "Tall Oaks was a small city in the New England region of the Northeastern United States."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_6",
+              "quote": "the venue, located in the American town of Tall Oaks, is hit by a gaseous form of the C-virus"
+            }
+          ],
+          "prompt": "Tall Oaks في أي جزء؟",
+          "options": [
+            "Resident Evil 6",
+            "Resident Evil 7: Biohazard",
+            "Resident Evil 2",
+            "Resident Evil 4"
+          ],
+          "reasons": [
+            "RE7 في ريف أمريكي (Louisiana)",
+            "RE2 في مدينة أمريكية وفيها Leon بعد",
+            "Leon بطل RE4 بعد"
+          ]
+        },
+        {
+          "key": "lanshiang",
+          "variant": "setting",
+          "brief": "Lanshiang is a setting of Resident Evil 6 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "RE6 setting",
+            "Lanshiang",
+            "لانشيانغ",
+            "لانشيانج"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Lanshiang",
+              "quote": "is a city in the People's Republic of China."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_6",
+              "quote": "a new team in Lanshiang, where Neo-Umbrella has launched an open offensive"
+            }
+          ],
+          "prompt": "Lanshiang في أي جزء؟",
+          "options": [
+            "Resident Evil 6",
+            "Resident Evil 5",
+            "Resident Evil 4",
+            "Resident Evil Village"
+          ],
+          "reasons": [
+            "RE5 برّا أمريكا وأوروبا، في أفريقيا",
+            "RE4 في بلد أوروبي بأسماء أماكن غريبة",
+            "Village في أوروبا الشرقية بأسماء غريبة"
+          ]
+        },
+        {
+          "key": "edonia",
+          "variant": "setting",
+          "brief": "Edonia is a setting of Resident Evil 6 only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "RE6 setting",
+            "Edonia",
+            "إيدونيا",
+            "إدونيا"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Edonia",
+              "quote": "Edonia, officially the Republic of Edonia, is a country in Eastern Europe."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_6",
+              "quote": "is fighting in a civil war within the Eastern European country of Edonia"
+            }
+          ],
+          "prompt": "Edonia في أي جزء؟",
+          "options": [
+            "Resident Evil 6",
+            "Resident Evil Village",
+            "Resident Evil 4",
+            "Resident Evil 5"
+          ],
+          "reasons": [
+            "Village بعد في أوروبا الشرقية",
+            "RE4 في أوروبا (إسبانيا)",
+            "RE5 فيها Chris وقتال بأسلوب عسكري"
+          ]
+        },
+        {
+          "key": "baker-estate",
+          "variant": "setting",
+          "brief": "Baker Estate is a setting of Resident Evil 7: Biohazard only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Baker Estate",
+            "عزبة بيكر",
+            "بيت عائلة بيكر"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Baker_Estate",
+              "quote": "The Baker Estate was a large property located in the parishes of Dulvey, Louisiana. Owned by the Baker family for raising cattle and keeping horses"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_7:_Biohazard",
+              "quote": "explores the Baker family's abandoned rural estate in Dulvey, Louisiana, to try and save his wife Mia"
+            }
+          ],
+          "prompt": "Baker Estate في أي جزء؟",
+          "options": [
+            "Resident Evil 7: Biohazard",
+            "Resident Evil Village",
+            "Resident Evil 4",
+            "Resident Evil 6"
+          ],
+          "reasons": [
+            "Village تكمّل قصة Ethan",
+            "RE4 كلها ريف وبيوت قروية",
+            "RE6 فيها مدينة أمريكية (Tall Oaks)"
+          ]
+        },
+        {
+          "key": "salt-mine",
+          "variant": "setting",
+          "brief": "Salt Mine is a setting of Resident Evil 7: Biohazard only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Salt Mine",
+            "منجم الملح"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Abercrombie_Salt_Mine",
+              "quote": "The Abercrombie Salt Mine, formerly known as the Patterson Mine, was a mine near the Baker Estate in South Dulvey, Louisiana."
+            },
+            {
+              "source": "Evil Resource",
+              "url": "https://www.evilresource.com/resident-evil-7/maps/salt-mine",
+              "quote": "Interactive maps for Resident Evil 7 Biohazard, including the Swamp, the Salt Mine B3, the Salt Mine B2 and the Salt Mine B1."
+            }
+          ],
+          "prompt": "Salt Mine في أي جزء؟",
+          "options": [
+            "Resident Evil 7: Biohazard",
+            "Resident Evil Village",
+            "Resident Evil 4",
+            "Resident Evil 5"
+          ],
+          "reasons": [
+            "Village فيها أماكن كثير تحت الأرض",
+            "RE4 فيها منجم وعربات مناجم",
+            "RE5 فيها كهوف وممرات تحت الأرض"
+          ]
+        },
+        {
+          "key": "house-beneviento",
+          "variant": "setting",
+          "brief": "House Beneviento is a setting of Resident Evil Village only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Village Lord domain",
+            "House Beneviento",
+            "بيت بينيفينتو",
+            "منزل بينيفينتو"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/House_Beneviento",
+              "quote": "is a mansion built overlooking a waterfall in a mountainous region of Eastern Europe."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+              "quote": "rules from her mansion, House Beneviento"
+            }
+          ],
+          "prompt": "House Beneviento في أي جزء؟",
+          "options": [
+            "Resident Evil Village",
+            "Resident Evil 7: Biohazard",
+            "Resident Evil (1996)",
+            "Resident Evil 4"
+          ],
+          "reasons": [
+            "بيت مرعب يذكّر ببيت Baker",
+            "RE1 كلها داخل قصر واحد",
+            "RE4 فيها ريف أوروبي وبيوت قروية"
+          ]
+        },
+        {
+          "key": "heisenbergs-factory",
+          "variant": "setting",
+          "brief": "Heisenberg's Factory is a setting of Resident Evil Village only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Village Lord domain",
+            "Heisenberg's Factory",
+            "مصنع هايزنبرغ"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Heisenberg_Factory",
+              "quote": "Heisenberg's Factory was a massive complex located within an Eastern European mountain range on the outskirts of a small village."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+              "quote": "leads an army of cybernetic mutant humanoids (known as Soldats) from a contemporary factory"
+            }
+          ],
+          "prompt": "Heisenberg's Factory في أي جزء؟",
+          "options": [
+            "Resident Evil Village",
+            "Resident Evil 7: Biohazard",
+            "Resident Evil 6",
+            "Resident Evil 5"
+          ],
+          "reasons": [
+            "RE7 قبلها مباشرة وبطلها Ethan بعد",
+            "RE6 فيها منشآت ومختبرات ضخمة",
+            "RE5 فيها حقول نفط ومنشآت Tricell"
+          ]
+        },
+        {
+          "key": "moreaus-reservoir",
+          "variant": "setting",
+          "brief": "Moreau's Reservoir is a setting of Resident Evil Village only, among the main games (Resident Evil Wiki; second source in content-sources/video-games/resident-evil/locations.json).",
+          "subject": [
+            "Village Lord domain",
+            "Moreau's Reservoir",
+            "خزان موريو",
+            "سد موريو"
+          ],
+          "readings": [
+            {
+              "source": "Resident Evil Wiki, Fandom",
+              "url": "https://residentevil.fandom.com/wiki/Moreau%27s_Reservoir",
+              "quote": "The Reservoir is a location in Eastern Europe located close to an abandoned flooded fishing village."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+              "quote": "Salvatore Moreau, is a grotesque \"merman\" who operates from a reservoir near the village"
+            }
+          ],
+          "prompt": "Moreau's Reservoir في أي جزء؟",
+          "options": [
+            "Resident Evil Village",
+            "Resident Evil 7: Biohazard",
+            "Resident Evil 4",
+            "Resident Evil 5"
+          ],
+          "reasons": [
+            "RE7 فيها مستنقعات Louisiana",
+            "RE4 فيها بحيرة ووحش ماء (Del Lago)",
+            "RE5 فيها مستنقعات"
+          ]
+        }
+      ]
     },
     {
       "familyKey": "which-entry",

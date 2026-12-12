@@ -1,0 +1,1272 @@
+{
+ "dataset": "boss-fights",
+ "scope": "video-games/god-of-war",
+ "generated": "2026-12-12",
+ "note": "Greek-era God of War boss fights: boss -> the ONE game where Kratos fights it. Read 2026-12-12. First source is the God of War Wiki (Fandom), read through its MediaWiki API (HTML is behind a bot check) and cited by normal wiki URL; the boss list per game is the wiki 'Bosses' page and the 'God of War <game> Bosses' categories. Second source is an independent walkthrough or reference: Gamepressure (God of War 2, 3, Ascension), Almar's Guides (Chains of Olympus, Ghost of Sparta), StrategyWiki (God of War 2005), Wikipedia (Ascension). Quotes are each source's own words with link markup removed. verdict: verified = wiki + second source agree the boss is fought in that game; single = one source only; disputed = sources disagree about it being a boss. Only verified rows are meant to be banked. fame is the Data role's judgement (high/medium/low), not sourced. subjectAr are transliterations (not sourced), 2-3 common spellings. No Betrayal, no Norse games. A boss that is also a boss in another game, or whose printed name would name its answer or is ambiguous across games, is in 'dropped'.",
+ "games": [
+  "God of War (2005)",
+  "God of War II",
+  "God of War III",
+  "God of War: Chains of Olympus",
+  "God of War: Ghost of Sparta",
+  "God of War: Ascension"
+ ],
+ "rows": [
+  {
+   "key": "gow2005-hydra",
+   "boss": "Hydra",
+   "game": "God of War (2005)",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "هيدرا",
+    "الهيدرا"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Hydra",
+     "quote": "The Hydra was a multi-headed sea monster that terrorized the Aegean Sea and was the first boss in God of War."
+    },
+    {
+     "source": "StrategyWiki (read 2026-12-12 via its MediaWiki API)",
+     "url": "https://strategywiki.org/wiki/God_of_War/Monsters",
+     "quote": "As the game's main narrative begins, Kratos has been assigned by Poseidon, god of the sea, to kill the beast, which has been challenging his sovereignty by destroying ships and killing sailors."
+    }
+   ],
+   "note": "Same sea-monster sequence as Hydra King (the big head). Hydra also appears only as a flashback in God of War III, not a fight."
+  },
+  {
+   "key": "gow2005-hydra-king",
+   "boss": "Hydra King",
+   "game": "God of War (2005)",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "ملك الهيدرا",
+    "هيدرا الملك"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Hydra_King",
+     "quote": "Kratos fights the Hydra King on the Aegean Sea."
+    },
+    {
+     "source": "StrategyWiki (read 2026-12-12 via its MediaWiki API)",
+     "url": "https://strategywiki.org/wiki/God_of_War/Aegean_Sea",
+     "quote": "Climb the net and you'll see the largest head, the third one. Keep slashing at it, and use Poseidon's Rage when it gets close enough."
+    }
+   ],
+   "note": "The dominant head of the Hydra fight; StrategyWiki does not use the name 'Hydra King'."
+  },
+  {
+   "key": "gow2005-medusa",
+   "boss": "Medusa",
+   "game": "God of War (2005)",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "ميدوسا",
+    "ميدوزا"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Medusa",
+     "quote": "Medusa was first of the Gorgon sisters in Greek mythology, and one of the many foes encountered by Kratos."
+    },
+    {
+     "source": "StrategyWiki (read 2026-12-12 via its MediaWiki API)",
+     "url": "https://strategywiki.org/wiki/God_of_War/Monsters",
+     "quote": "Aphrodite tasks Kratos with killing Medusa and bringing her Medusa's head as a sacrifice."
+    }
+   ]
+  },
+  {
+   "key": "gow2005-desert-sirens",
+   "boss": "The Desert Sirens",
+   "game": "God of War (2005)",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "حوريات الصحراء",
+    "سيرينات الصحراء"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/The_Desert_Sirens",
+     "quote": "Kratos kills the sirens by wearing them down with his normal attacks, then grabs them and then breaks their spinal column."
+    },
+    {
+     "source": "StrategyWiki (read 2026-12-12 via its MediaWiki API)",
+     "url": "https://strategywiki.org/wiki/God_of_War/Desert_of_Lost_Souls",
+     "quote": "The desert may seem like a challenge, but all you really have to do to find the three sirens is what Athena instructed you to do: listen for the song."
+    }
+   ],
+   "note": "Three generic siren enemies fought as a trio; sirens are ordinary enemies elsewhere."
+  },
+  {
+   "key": "gow2005-pandoras-guardian",
+   "boss": "Pandora's Guardian",
+   "game": "God of War (2005)",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "حارس باندورا",
+    "حارس صندوق باندورا"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Pandora's_Guardian",
+     "quote": "Pandora's Guardian, encountered in God of War, was a 20 foot tall, Undead Minotaur who wore nearly impenetrable armor."
+    },
+    {
+     "source": "StrategyWiki (read 2026-12-12 via its MediaWiki API)",
+     "url": "https://strategywiki.org/wiki/God_of_War/Monsters",
+     "quote": "Kratos kills it by first chipping away its armor and then firing the ballista at it, impaling it to a door; in its death throes, the beast's hoof smashes open a sealed door, allowing Kratos to procede."
+    }
+   ],
+   "note": "StrategyWiki calls it 'Guardian of Pandora's Box (Giant Minotaur)'."
+  },
+  {
+   "key": "gow2005-ares",
+   "boss": "Ares",
+   "game": "God of War (2005)",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "آريس",
+    "أريس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Ares",
+     "quote": "Ares is the final boss of God of War and is easily one of the most difficult bosses in the entire series."
+    },
+    {
+     "source": "StrategyWiki (read 2026-12-12 via its MediaWiki API)",
+     "url": "https://strategywiki.org/wiki/God_of_War/Monsters",
+     "quote": "Though he kills Kratos once, Kratos climbs out of Hades and uses Pandora's Box to engage him in combat."
+    }
+   ],
+   "note": "Ares is a character in other games but is fought as a boss only here."
+  },
+  {
+   "key": "gow2-colossus-of-rhodes",
+   "boss": "Colossus of Rhodes",
+   "game": "God of War II",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "عملاق رودس",
+    "كولوسوس رودس",
+    "تمثال رودس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Colossus_of_Rhodes",
+     "quote": "The Colossus of Rhodes was a large bronze statue in the port of the city of Rhodes that acted as the first boss, being given life by Zeus, at the beginning of God of War II."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/rhodes/zeb39",
+     "quote": "You'll be facing the Colossus for the first time here."
+    }
+   ],
+   "note": "Also appears in the God of War III intro (not a boss there)."
+  },
+  {
+   "key": "gow2-typhon",
+   "boss": "Typhon",
+   "game": "God of War II",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "تايفون",
+    "تيفون"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Typhon",
+     "quote": "The titan tried to give a last powerful blow, but Kratos shot his other eye using the bane, rendering him blind."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/lair-of-the-titan/z6b3a",
+     "quote": "You now stand before the Titan that's inhabiting this island."
+    }
+   ],
+   "note": "The guide does not print the name 'Typhon' for the fight; it says 'the Titan' and names the power 'Typhon's Bane' earned there. Wiki and the level name (Lair of Typhon) say it is Typhon."
+  },
+  {
+   "key": "gow2-dark-rider",
+   "boss": "Dark Rider",
+   "game": "God of War II",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "الفارس المظلم",
+    "فارس القدر"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Dark_Rider",
+     "quote": "He was killed in a duel, high above the Island of Creation, in a battle with Kratos, riding his Pegasus."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-temple-of-lahkesis/z7b3b",
+     "quote": "At the end you'll fight a slightly more powerful mini-boss."
+    }
+   ],
+   "note": "Gamepressure calls the Griffin-rider leader a mini-boss without naming him; the Dark Griffin is the mount."
+  },
+  {
+   "key": "gow2-wild-cerberus",
+   "boss": "Wild Cerberus",
+   "game": "God of War II",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "سيربيروس البري",
+    "سيربيروس المتوحش"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Wild_Cerberus",
+     "quote": "The Wild Cerberus (also called Horned Cerberus) is a sub-boss and the first species of Cerberus found in God of War II."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-temple-of-lahkesis/z7b3b",
+     "quote": "You'll reach a room where you have to defeat some more guard dogs as well as a three-headed, Cerberus-like beast."
+    }
+   ],
+   "note": "Gamepressure does not name it 'Wild'. Cerberus is a generic enemy in several games."
+  },
+  {
+   "key": "gow2-mole-cerberus",
+   "boss": "Mole Cerberus",
+   "game": "God of War II",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "سيربيروس الخلد",
+    "سيربيروس الأعمى"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Mole_Cerberus",
+     "quote": "During the fight, the Cerberus ate one of Jason's arms that held the Golden Fleece."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-ruins-of-the-forgotten/z7b41",
+     "quote": "The three-headed dog is not really that difficult - despite being a kind of sub-boss, it's actually easier than some of the regular opponents."
+    }
+   ],
+   "note": "Gamepressure does not use the name 'Mole'; it places the fight where Kratos gets the Golden Fleece (wiki: the Fleece is inside the Mole Cerberus)."
+  },
+  {
+   "key": "gow2-theseus",
+   "boss": "Theseus",
+   "game": "God of War II",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "ثيسيوس",
+    "ثيسيس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Theseus",
+     "quote": "He acts as a boss in God of War II."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-steeds-of-time/z8b3c",
+     "quote": "You'll encounter your second boss battle here, and your opponent will be none other than Theseus himself."
+    }
+   ]
+  },
+  {
+   "key": "gow2-euryale",
+   "boss": "Euryale",
+   "game": "God of War II",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "يوريال",
+    "يورياليه"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Euryale",
+     "quote": "After a furious battle with the Ghost of Sparta, Euryale was killed by decapitation."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/temple-of-euryale-part-2/z8b42",
+     "quote": "You'll now fight Euryale."
+    }
+   ]
+  },
+  {
+   "key": "gow2-perseus",
+   "boss": "Perseus",
+   "game": "God of War II",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "بيرسيوس",
+    "برسيوس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Perseus",
+     "quote": "He is a boss in God of War II."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-hall-of-atropos/zab44",
+     "quote": "Another boss waits for you here. This time it's Perseus."
+    }
+   ],
+   "note": "Perseus is only a multiplayer skin in Ascension, not a boss."
+  },
+  {
+   "key": "gow2-icarus",
+   "boss": "Icarus",
+   "game": "God of War II",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "إيكاروس",
+    "إيكارس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Icarus",
+     "quote": "They fight the whole way down, but Icarus soon suffers a beating at the Spartan's hands and pleads for his life stating he believes the Sisters sent Kratos to help him."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-great-chasm/zcb46",
+     "quote": "You will now have to fight Icarus."
+    }
+   ]
+  },
+  {
+   "key": "gow2-last-spartan",
+   "boss": "The Last Spartan",
+   "game": "God of War II",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "آخر محارب إسبرطي",
+    "آخر الإسبرطيين"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Last_Spartan",
+     "quote": "A battle ensued between both men, neither knowing who they were fighting."
+    }
+   ],
+   "note": "Only the wiki and a Wikipedia cast line name him; no walkthrough read names the fight. The name contains 'Spartan' (fine for God of War II)."
+  },
+  {
+   "key": "gow2-kraken",
+   "boss": "Kraken",
+   "game": "God of War II",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "كراكن",
+    "الكراكن"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Kraken",
+     "quote": "The Kraken appears after Kratos battles and kills the Last Spartan, attacking Kratos by slamming at him with her giant tentacles and by spitting slime from her mouth."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-phoenix-chamber/z9b4c",
+     "quote": "After a longer scene you'll be fighting another boss, an abomination called Kraken."
+    }
+   ],
+   "note": "The wiki says a Kraken also appears in Ragnarok (a Norse game, outside scope); the fight there is not a Greek-era boss."
+  },
+  {
+   "key": "gow2-lahkesis",
+   "boss": "Lahkesis",
+   "game": "God of War II",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "لاخيسيس",
+    "لاكيسيس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Lahkesis",
+     "quote": "Kratos fought against her at her throne."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/temple-of-the-fates/zab4d",
+     "quote": "Your first opponent will be Lahkesis."
+    }
+   ],
+   "note": "Lahkesis and Atropos are also fought together at the end."
+  },
+  {
+   "key": "gow2-atropos",
+   "boss": "Atropos",
+   "game": "God of War II",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "أتروبوس",
+    "أتروبس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Atropos",
+     "quote": "Atropos battled Kratos and was eventually defeated, being left behind in the alternate world."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/temple-of-the-fates/zab4d",
+     "quote": "Use your magic against Atropos herself as well."
+    }
+   ]
+  },
+  {
+   "key": "gow2-clotho",
+   "boss": "Clotho",
+   "game": "God of War II",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "كلوثو",
+    "كلوتو"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Clotho",
+     "quote": "Kratos defies Clotho in order to complete his goal and she summoned her minions, such as Cyclopes, Minotaurs, Sirens and Gorgons to fight at her side but Kratos manages to survive."
+    },
+    {
+     "source": "Gamepressure God of War 2 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar2/the-loom-chamber-part-1/zbb4e",
+     "quote": "Clotho stands before you in all her, ahem, glory. You can slow down time freely during this battle."
+    }
+   ]
+  },
+  {
+   "key": "gow3-poseidon",
+   "boss": "Poseidon",
+   "game": "God of War III",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "بوسيدون",
+    "بوسايدون"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Poseidon",
+     "quote": "After Kratos defeats his minions, Poseidon then emerges from the seas in an enormous, ferocious watery construct, projecting Hippocampi from his chariot."
+    },
+    {
+     "source": "Gamepressure God of War 3 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar3/poseidon/z1245f",
+     "quote": "This is your first serious battle and the enemy is Poseidon."
+    }
+   ],
+   "note": "Poseidon also appears in Ascension multiplayer as a god (not a boss) and in earlier games as a character."
+  },
+  {
+   "key": "gow3-hades",
+   "boss": "Hades",
+   "game": "God of War III",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "هاديس",
+    "هيدز"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Hades",
+     "quote": "Hades appears as the second major boss of God of War III and the first one which depends on the player's progression after having their power reset at the start of the game."
+    },
+    {
+     "source": "Gamepressure God of War 3 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar3/story/zb24e0",
+     "quote": "in order to get this trophy you have to kill Hades. The battle will be multiphase and only when you finish the last one you will achieve a desired effect."
+    }
+   ],
+   "note": "Hades is only a challenge/flashback elsewhere."
+  },
+  {
+   "key": "gow3-helios",
+   "boss": "Helios",
+   "game": "God of War III",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "هيليوس",
+    "هيليوس الإله"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Helios",
+     "quote": "In God of War III, Kratos killed Helios by ripping his head off, causing the sun to be blocked by dark clouds, and an endless torrent of rain to pour down, then followed by thunderstorms and tornadoes."
+    },
+    {
+     "source": "Gamepressure God of War 3 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar3/minotaur-horns/z424e9",
+     "quote": "the arena on which you will kill the god of the sun - Helios."
+    }
+   ],
+   "note": "In Chains of Olympus Helios is rescued, not fought."
+  },
+  {
+   "key": "gow3-hermes",
+   "boss": "Hermes",
+   "game": "God of War III",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "هيرميس",
+    "هرمس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Hermes",
+     "quote": "Kratos then overpowered him and severed his half-brother's legs in order to claim his winged boots."
+    },
+    {
+     "source": "Gamepressure God of War 3 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar3/olympian-citadel/ze246b",
+     "quote": "You will have to fight Hermes."
+    }
+   ]
+  },
+  {
+   "key": "gow3-cronos",
+   "boss": "Cronos",
+   "game": "God of War III",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "كرونوس",
+    "كرونس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Cronos",
+     "quote": "Kratos indeed killed his grandfather, Cronos, and sought to kill his father, Zeus."
+    },
+    {
+     "source": "Gamepressure God of War 3 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar3/story/zb24e0",
+     "quote": "in order to unlock the trophy you have to kill the Cronos. You will come across him in the Pit of Tartarus."
+    }
+   ],
+   "note": "Cronos also appears in Ghost of Sparta/other games as a character, not a boss."
+  },
+  {
+   "key": "gow3-hephaestus",
+   "boss": "Hephaestus",
+   "game": "God of War III",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "هيفايستوس",
+    "هيفستوس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Bosses",
+     "quote": "== God of War III == (boss list) ...Hades, Chimera, Helios, Hermes, Hercules, Double Chimera, Cronos, Hephaestus, Skorpius, Hades Cerberus Breeder, Zeus"
+    },
+    {
+     "source": "Gamepressure God of War 3 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar3/godly-possessions/z024e5",
+     "quote": "Hephaestus' Ring: during another visit to the Forge (the last one, after killing Cronos), you will have to fight Hephaestus."
+    }
+   ],
+   "note": "Wiki source here is the Bosses list page (the Hephaestus page itself has no fight sentence); the boss list is a list, so the quote is an abridged reading of it."
+  },
+  {
+   "key": "gow3-hades-cerberus-breeder",
+   "boss": "Hades Cerberus Breeder",
+   "game": "God of War III",
+   "fame": "low",
+   "verdict": "disputed",
+   "subjectAr": [
+    "سيربيروس هاديس",
+    "مربي سيربيروس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Hades_Cerberus_Breeder",
+     "quote": "The Hades Cerberus Breeder is an exceptionally powerful Cerberus that Kratos encounters near the end of God of War III."
+    },
+    {
+     "source": "Gamepressure God of War 3 walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwar3/judges-of-the-underworld-part-2/ze247a",
+     "quote": "You will have to kill a big Cerberus and some Satyrs."
+    }
+   ],
+   "note": "The wiki's own trivia says it is 'actually a lesser enemy' rather than a true boss, though the wiki lists it among the bosses. Not for banking."
+  },
+  {
+   "key": "gow3-hippocampi",
+   "boss": "Hippocampi",
+   "game": "God of War III",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "هيبوكامبي",
+    "أحصنة البحر"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Hippocampi",
+     "quote": "The fight against the Hippocampi took place around various parts of Gaia."
+    }
+   ],
+   "note": "Group sub-boss fought around Gaia; only the wiki names it. The Arabic second spelling is a translation (sea horses), not a transliteration."
+  },
+  {
+   "key": "gow3-perses",
+   "boss": "Perses",
+   "game": "God of War III",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "بيرسيس",
+    "برسيس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Perses",
+     "quote": "After having fought his way through the hordes, Kratos used a ballista to damage Helios' Sun Chariot, causing him to fly straight into Perses' hand."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War_III",
+     "quote": "Kratos continues his ascent, murdering powerful foes such as the Titan Perses and the Sun God Helios, plunging Greece into eternal darkness in the process."
+    }
+   ],
+   "note": "Wikipedia says Kratos 'murders' Perses; no walkthrough read shows a health-bar boss fight. Treated as not a clear boss fight."
+  },
+  {
+   "key": "coo-basilisk",
+   "boss": "Basilisk",
+   "game": "God of War: Chains of Olympus",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "الباسيليسك",
+    "باسيليسك"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Basilisk",
+     "quote": "The Basilisk is a large reptilian-like creature that appears as one of the first bosses in God of War: Chains of Olympus."
+    },
+    {
+     "source": "Almar's Guides God of War: Chains of Olympus walkthrough, chapter 1 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarchainsofolympus/fullplaythrough/chapter1/",
+     "quote": "After fighting off the Cyclops a giant Basilisk will burst through the wall and attack you - this is your first boss fight."
+    }
+   ],
+   "note": "Fought three times in the game (first and final encounters)."
+  },
+  {
+   "key": "coo-persian-king",
+   "boss": "Persian King",
+   "game": "God of War: Chains of Olympus",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "الملك الفارسي",
+    "ملك الفرس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Persian_King",
+     "quote": "He is the first boss you encounter in the game."
+    },
+    {
+     "source": "StrategyWiki (read 2026-12-12 via its MediaWiki API)",
+     "url": "https://strategywiki.org/wiki/God_of_War:_Chains_of_Olympus/Enemies",
+     "quote": "The leader of the Persian attack ot Attica, the Persian King isn't the king for nothing."
+    }
+   ],
+   "note": "Almar's Guides calls this boss 'a Persian General' ('our next boss, a Persian General'); the name 'Persian King' is the wiki's and StrategyWiki's."
+  },
+  {
+   "key": "coo-charon",
+   "boss": "Charon",
+   "game": "God of War: Chains of Olympus",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "شارون",
+    "خارون",
+    "كارون"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Charon",
+     "quote": "Charon refuses to give Kratos passage, as he is still living, so the two of them fight for the control of the ship."
+    },
+    {
+     "source": "Almar's Guides God of War: Chains of Olympus walkthrough, chapter 2 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarchainsofolympus/fullplaythrough/chapter2/",
+     "quote": "Charon will come riding up to you on a boat and you'll have to fight him to proceed."
+    }
+   ],
+   "note": "Fought twice in this game."
+  },
+  {
+   "key": "coo-persephone",
+   "boss": "Persephone",
+   "game": "God of War: Chains of Olympus",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "بيرسيفوني",
+    "بيرسفوني"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Persephone",
+     "quote": "In her final battle with Kratos, Persephone displayed numerous types of special abilities."
+    },
+    {
+     "source": "Almar's Guides God of War: Chains of Olympus walkthrough, chapter 3 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarchainsofolympus/fullplaythrough/chapter3/",
+     "quote": "On your way up the stairs there will be a cinematic involving Persephone after which the final boss fight begins."
+    }
+   ],
+   "note": "Final boss."
+  },
+  {
+   "key": "gos-scylla",
+   "boss": "Scylla",
+   "game": "God of War: Ghost of Sparta",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "سيلا",
+    "سكيلا"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Scylla",
+     "quote": "Scylla is the opening boss battle that Kratos confronts on his journey to Atlantis."
+    },
+    {
+     "source": "Almar's Guides God of War: Ghost of Sparta walkthrough, chapter 1 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarghostofsparta/fullplaythrough/chapter1/",
+     "quote": "Once you defeat the tentacle there will be a scene after which you'll find yourself on land fighting a really big monster named Scylla (pictured above)."
+    }
+   ],
+   "note": "Her sister Charybdis (Ascension) is a different boss in a different game; mention only for confusion risk."
+  },
+  {
+   "key": "gos-callisto",
+   "boss": "Callisto",
+   "game": "God of War: Ghost of Sparta",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "كاليستو",
+    "كاليستو الأم"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Callisto",
+     "quote": "As she whispered the name of Kratos' father into his ear, Callisto was transformed into a hideous beast whom Kratos was then forced to fight."
+    },
+    {
+     "source": "Almar's Guides God of War: Ghost of Sparta walkthrough, chapter 1 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarghostofsparta/fullplaythrough/chapter1/",
+     "quote": "After the cutscene there will be a tough fight against your first real boss of this game, Callisto."
+    }
+   ]
+  },
+  {
+   "key": "gos-erinys",
+   "boss": "Erinys",
+   "game": "God of War: Ghost of Sparta",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "إرينيس",
+    "إيرينيس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Erinys",
+     "quote": "His search had led him to the Aroania Pass in the Mounts of Aroania, where he encountered Erinys across the bridge and began to battle her."
+    },
+    {
+     "source": "Almar's Guides God of War: Ghost of Sparta walkthrough, chapter 3 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarghostofsparta/fullplaythrough/chapter3/",
+     "quote": "Her name is Erinys and she isn't here to take Kratos out on a lovely date."
+    }
+   ],
+   "note": "The Furies of Ascension are the Erinyes (plural) in myth; the single name Erinys is Ghost of Sparta's boss."
+  },
+  {
+   "key": "gos-piraeus-lion",
+   "boss": "Piraeus Lion",
+   "game": "God of War: Ghost of Sparta",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "أسد بيرايوس",
+    "أسد بيريوس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Piraeus_Lion",
+     "quote": "In God of War: Ghost of Sparta, the Piraeus Lion is a gigantic lion, who act as a mini-boss in the game."
+    },
+    {
+     "source": "Almar's Guides God of War: Ghost of Sparta walkthrough, chapter 3 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarghostofsparta/fullplaythrough/chapter3/",
+     "quote": "When you first enter this area there will be a scene with The Dissenter closing the gate and a big enemy named Piraeus Lion coming out to attack you."
+    }
+   ],
+   "note": "Mini-boss per the wiki."
+  },
+  {
+   "key": "gos-midas",
+   "boss": "Midas",
+   "game": "God of War: Ghost of Sparta",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "ميداس",
+    "الملك ميداس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Midas",
+     "quote": "Ignoring his warnings as he walked towards him, Kratos grabbed Midas and beat him unconscious."
+    },
+    {
+     "source": "Almar's Guides God of War: Ghost of Sparta walkthrough, chapter 4 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarghostofsparta/fullplaythrough/chapter4/",
+     "quote": "This part is actually quite annoying, you beat up King Midas but you don't kill him - you only incapacitate him."
+    }
+   ],
+   "note": "He is beaten but not killed; he is a boss fight in the wiki's list."
+  },
+  {
+   "key": "gos-deimos",
+   "boss": "Deimos",
+   "game": "God of War: Ghost of Sparta",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "ديموس",
+    "ديمُس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Deimos",
+     "quote": "The Spartan Brothers charged at Thanatos, and fought the God of Death together, until Thanatos transformed into a gigantic winged monster, grabbed Deimos, and crushed him against the cliff side, which effectively killed him."
+    },
+    {
+     "source": "Almar's Guides God of War: Ghost of Sparta walkthrough, chapter 5 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarghostofsparta/fullplaythrough/chapter5/",
+     "quote": "You will have a cutscene once he is free after which there will be a boss fight against him."
+    }
+   ],
+   "note": "Fought as a boss when freed; Deimos also fights beside Kratos against Thanatos."
+  },
+  {
+   "key": "gos-thanatos",
+   "boss": "Thanatos",
+   "game": "God of War: Ghost of Sparta",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "ثاناتوس",
+    "ثانتوس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Thanatos",
+     "quote": "Both brothers ignore his mockeries and begin to fight the God of Death."
+    },
+    {
+     "source": "Almar's Guides God of War: Ghost of Sparta walkthrough, chapter 5 (read 2026-12-12)",
+     "url": "https://almarsguides.com/retro/walkthroughs/psp/games/godofwarghostofsparta/fullplaythrough/chapter5/",
+     "quote": "Deimos will join you for the final battle against Thanatos and you'll even be able to command him a little bit - kind of similar to how you command Atreus in God of War (2018)."
+    }
+   ],
+   "note": "Final boss."
+  },
+  {
+   "key": "asc-aegaeon",
+   "boss": "Aegaeon",
+   "game": "God of War: Ascension",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "إيجايون",
+    "إيجيون"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Aegaeon",
+     "quote": "Aegaeon (Greek: Αἰγαίων) was one of the three Hecatonchires and the first boss in God of War: Ascension."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension",
+     "quote": "Chasing her through the prison, he discovers that the prison itself is Aegaeon the Hecatonchires, the first traitor of the Furies who had broken a blood oath to Zeus; he was turned into the Prison of the Damned as punishment."
+    }
+   ],
+   "note": "Gamepressure frames the fight as a 'beast out from the Hecatonchire head'. The Hecatonchires is a giant, not a name confusable with other games."
+  },
+  {
+   "key": "asc-aegaeons-hand",
+   "boss": "Aegaeon's Hand",
+   "game": "God of War: Ascension",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "يد إيجايون",
+    "يد الهيكاتونشير"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Aegaeon's_Hand",
+     "quote": "During the battle, Kratos weakens the monster by allowing one of the prison's parts to collapse on him twice."
+    },
+    {
+     "source": "Gamepressure God of War Ascension walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwarascension/chapter-1-prison-of-the-damned/za4b31",
+     "quote": "As you progress, the first major boss encounter awaits: the Hand of Hecatonchire."
+    }
+   ],
+   "note": "Gamepressure calls it 'the Hand of Hecatonchire'. Printed name must be checked: 'Hand of Hecatonchire' is the common label."
+  },
+  {
+   "key": "asc-megaera",
+   "boss": "Megaera",
+   "game": "God of War: Ascension",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "ميغيرا",
+    "ميجيرا"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Megaera",
+     "quote": "After a long brutal fight between the two, Megaera is slammed through the wall and her mask gets damaged; she immediately counters by choking Kratos, who saves himself by tearing off Megaera's arm."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension",
+     "quote": "Overcoming an illusion created by the Fury Tisiphone and her familiar Daemon, Kratos finds and kills Megaera, retrieving the Amulet of Uroborus, which the Furies had confiscated from him when he was imprisoned."
+    }
+   ]
+  },
+  {
+   "key": "asc-tisiphone",
+   "boss": "Tisiphone",
+   "game": "God of War: Ascension",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "تيسيفوني",
+    "تيزيفوني"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Tisiphone",
+     "quote": "After confronting Alecto and Tisiphone, Kratos is thrown into battle against the two remaining Furies."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension",
+     "quote": "Enraged, Alecto and Tisiphone attack Kratos, who retrieves the eyes, and Alecto transforms into a Charybdis."
+    }
+   ]
+  },
+  {
+   "key": "asc-alecto",
+   "boss": "Alecto",
+   "game": "God of War: Ascension",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "أليكتو",
+    "أليكتو الملكة"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Alecto",
+     "quote": "After a long battle against the sisters, Kratos heavily injures Alecto's monster form by impaling a ship mast into her mouth and carving her skull open."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension",
+     "quote": "Enraged, Alecto and Tisiphone attack Kratos, who retrieves the eyes, and Alecto transforms into a Charybdis."
+    }
+   ],
+   "note": "Final boss; her monster form is the Charybdis."
+  },
+  {
+   "key": "asc-daimon",
+   "boss": "Daimon",
+   "game": "God of War: Ascension",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "دايمون",
+    "ديمون"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Daimon",
+     "quote": "In Delos, during Kratos' first battle with the Furies in the game, Tisiphone has Daimon's and Megaera's aid against Kratos."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension",
+     "quote": "Overcoming an illusion created by the Fury Tisiphone and her familiar Daemon, Kratos finds and kills Megaera, retrieving the Amulet of Uroborus, which the Furies had confiscated from him when he was imprisoned."
+    }
+   ],
+   "note": "Spelling conflict: the wiki says 'Daimon', Wikipedia says 'Daemon'. Wikipedia does not say Kratos fights it as a boss. Both readings kept; not decided."
+  },
+  {
+   "key": "asc-charybdis",
+   "boss": "Charybdis",
+   "game": "God of War: Ascension",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "خاريبديس",
+    "كاريبديس"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Charybdis",
+     "quote": "Kratos, after his fight against Megeara, finally reaches Alecto's Chamber, where it is revealed that Charybdis is really Alecto."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension",
+     "quote": "Charybdis was recast as the creature that Alecto transforms into during the final fight of the game."
+    }
+   ],
+   "note": "The same fight as Alecto's final form; it would duplicate Alecto. Charybdis is also Scylla's mythical pair (Ghost of Sparta), a confusion risk."
+  },
+  {
+   "key": "asc-castor-and-pollux",
+   "boss": "Castor and Pollux",
+   "game": "God of War: Ascension",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "كاستور وبولوكس",
+    "كاستور وبولوكس التوأم"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Pollux_and_Castor",
+     "quote": "They are both old in age, but use their amulet to reverse their youth to do battle."
+    },
+    {
+     "source": "Gamepressure God of War Ascension walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwarascension/walkthrough-chapter-12-the-oracles-chamber/z04b4f",
+     "quote": "When you find yourself in front of Castor, grab a rock from your left and throw at him."
+    }
+   ],
+   "note": "They also appear as multiplayer bosses in the same game. Wiki page is titled 'Pollux and Castor'; the wiki category says 'Castor and Pollux'."
+  },
+  {
+   "key": "asc-manticore",
+   "boss": "Manticore",
+   "game": "God of War: Ascension",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "مانتيكور",
+    "مانتيكورا"
+   ],
+   "sources": [
+    {
+     "source": "God of War Wiki, Fandom (read 2026-12-12 via its MediaWiki API; the HTML page is behind a bot check)",
+     "url": "https://godofwar.fandom.com/wiki/Manticore",
+     "quote": "The Manticore is a mythological Persian beast and a mini boss in God of War: Ascension."
+    },
+    {
+     "source": "Gamepressure God of War Ascension walkthrough, chapter page (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/godofwarascension/fight-with-the-manticore/z14b47",
+     "quote": "At the top you find the Manticore. The encounter has two phases."
+    }
+   ],
+   "note": "Fought more than once in Ascension (and in its multiplayer); no other game's boss."
+  }
+ ],
+ "dropped": [
+  {
+   "boss": "Zeus",
+   "games": [
+    "God of War II",
+    "God of War III"
+   ],
+   "reason": "Boss in two games (wiki categories God of War II Bosses and God of War III Bosses)."
+  },
+  {
+   "boss": "Barbarian King (Alrik)",
+   "games": [
+    "God of War (2005)",
+    "God of War II"
+   ],
+   "reason": "Appears in 2005 as the Barbarian King and is the God of War II Barbarian King boss; brief says drop. Gamepressure God of War 2 confirms the fight in II (Bog of the Forgotten)."
+  },
+  {
+   "boss": "Hercules",
+   "games": [
+    "God of War III",
+    "God of War: Ascension (multiplayer)"
+   ],
+   "reason": "Boss in God of War III and a multiplayer boss in Ascension (wiki: God of War III Bosses + God of War (Multiplayer) Bosses)."
+  },
+  {
+   "boss": "Skorpius",
+   "games": [
+    "God of War III",
+    "God of War: Ascension (multiplayer)"
+   ],
+   "reason": "Boss in God of War III and a multiplayer boss in Ascension (wiki: both categories)."
+  },
+  {
+   "boss": "Chimera / Double Chimera",
+   "games": [
+    "God of War III",
+    "God of War: Ascension"
+   ],
+   "reason": "Wiki Chimera page: 'In both God of War 3 and God of War: Ascension, the Chimera always serve as the third boss.' Same name, two games. Ascension's 'Ice Chimera' is the wiki's boss-list label but the same creature name; dropped to avoid ambiguity."
+  },
+  {
+   "boss": "Kratos' Ghost",
+   "games": [
+    "God of War: Ghost of Sparta"
+   ],
+   "reason": "Name contains 'Ghost', a distinctive word of the game's title (Ghost of Sparta); a question would name its answer. Also a mirror-image fight, low fame."
+  },
+  {
+   "boss": "Atlas",
+   "games": [
+    "God of War: Chains of Olympus"
+   ],
+   "reason": "Wiki lists 'Persephone and Atlas' as one fight, but Almar's Guides shows Atlas is chained in a quick-time event, not fought. Atlas also features in God of War II (a level) and other games; not a clean one-game boss."
+  },
+  {
+   "boss": "Gaia",
+   "games": [
+    "God of War III"
+   ],
+   "reason": "In the wiki God of War III Bosses category, but Kratos does not fight Gaia as a boss; she also appears in several games."
+  },
+  {
+   "boss": "Sisters of Fate (as a group)",
+   "games": [
+    "God of War II"
+   ],
+   "reason": "Replaced by the three separate rows Lahkesis, Atropos, Clotho; the Fates also appear (not fought) in other games."
+  },
+  {
+   "boss": "Dissenter",
+   "games": [
+    "God of War: Ghost of Sparta"
+   ],
+   "reason": "Wiki Bosses page pairs 'Piraeus Lion and Dissenter'; the Dissenter page has no boss category and no read source shows a fight. Not a boss."
+  },
+  {
+   "boss": "Dark Griffin",
+   "games": [
+    "God of War II"
+   ],
+   "reason": "The Dark Rider's mount, fought in the same sequence as the Dark Rider; merged into the Dark Rider row."
+  },
+  {
+   "boss": "Alrik's Horse",
+   "games": [
+    "God of War II"
+   ],
+   "reason": "Part of the Barbarian King fight; Barbarian King is dropped."
+  }
+ ],
+ "withheld": [
+  "Harpy Boss: cut content from God of War (2005), never fought.",
+  "Fear Kratos (God of War III, Challenge of Exile): an optional challenge, not a story boss; the name contains 'Kratos'.",
+  "Ascension 'Fight with Cerberus' and 'Fight with the Cyclope' appear as boss pages on Gamepressure but not in the wiki Bosses list for Ascension; not read further, not recorded as rows.",
+  "Fandom wiki lists no separate 'Hecatonchires' or 'Ascension multiplayer' bosses for campaign scope; multiplayer-only bosses (Training Soldier, Polyphemus, Olympian Sentinel) skipped.",
+  "Doppelgangers (God of War 2005): StrategyWiki lists them under Bosses, but they are a swarm of Kratos clones, not on the wiki's God of War (2005) Bosses category; not recorded."
+ ]
+}

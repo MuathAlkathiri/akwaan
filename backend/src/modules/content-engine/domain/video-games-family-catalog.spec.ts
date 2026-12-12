@@ -101,7 +101,6 @@ const PROPOSED_PAUSED = new Set([
   'valorant/wrong-role',
   'valorant/ability-owner',
   'resident-evil/inventory-items',
-  'resident-evil/where-it-happens',
   // The owner's «أي جزء هذا؟», one pattern in four series Scopes.
   'gta/which-entry',
   'resident-evil/which-entry',
@@ -935,47 +934,129 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
-  it('draws resident-evil read-your-opponent from the bank, two Village crest rows at most', () => {
+  it('draws resident-evil read-your-opponent from its two banks, crests and Lord domains spread', () => {
     const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
     const families = parseFamilyBlock(
       readFileSync(resolve(ROOT, source), 'utf8'),
       source,
       { worldKey: 'video-games', scopeKey: 'resident-evil' },
     );
-    const { slots } = allocateCreativeSlots({
+    const catalog = {
+      version: 1 as const,
       worldKey: 'video-games',
       scopeKey: 'resident-evil',
-      mechanicKey: 'read-your-opponent',
-      count: 7,
-      difficultyQuotas: { medium: 7 },
-      catalog: {
-        version: 1,
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    for (let run = 0; run < 25; run += 1) {
+      const { slots } = allocateCreativeSlots({
         worldKey: 'video-games',
         scopeKey: 'resident-evil',
-        families,
-        digest: computeFamilyCatalogDigest(families),
-        structuredSources: [source],
-      },
-      seed: 're-ryo',
-    });
-    expect(slots.map((slot) => slot.familyKey)).toEqual(
-      Array(7).fill('missing-symbol'),
-    );
-    // The five crest rows share two leading subjects (flask, ball), which
-    // planFamilyBank keeps apart while another subject is left: up to seven
-    // slots. A larger batch has to repeat one.
-    for (let run = 0; run < 25; run += 1) {
+        mechanicKey: 'read-your-opponent',
+        count: 7,
+        difficultyQuotas: { medium: 7 },
+        catalog,
+        seed: `re-ryo-${run}`,
+      });
+      for (const slot of slots) {
+        expect(['missing-symbol', 'where-it-happens']).toContain(
+          slot.familyKey,
+        );
+      }
+      // Every slot of both families is a bank entry: nothing is invented.
       const { plans, unplanned } = planFamilyBank({
         families,
         slots,
-        seed: `re-crests-${run}`,
+        seed: `re-ryo-bank-${run}`,
       });
       expect(unplanned).toEqual([]);
-      const crests = [...plans.values()].filter((plan) =>
-        plan.entry.subject?.[0].startsWith('Village Lord'),
-      );
-      expect(crests).toHaveLength(2);
+      expect(plans.size).toBe(slots.length);
+      const lead = (prefix: string) =>
+        [...plans.values()].filter((plan) =>
+          plan.entry.subject?.[0].startsWith(prefix),
+        ).length;
+      // The five crest rows share two leading subjects (flask, ball); the
+      // four Village Lord domains share one; Rockfort's two rows share one.
+      expect(lead('Village Lord f') + lead('Village Lord b')).toBeLessThanOrEqual(2);
+      expect(lead('Village Lord domain')).toBeLessThanOrEqual(1);
+      expect(lead('Rockfort')).toBeLessThanOrEqual(1);
     }
+  });
+
+  it('opens resident-evil/where-it-happens as a text question over sourced locations', () => {
+    const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
+    const family = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'resident-evil' },
+    ).find((f) => f.familyKey === 'where-it-happens')!;
+    const data = JSON.parse(
+      readFileSync(
+        resolve(
+          ROOT,
+          'content-sources/video-games/resident-evil/locations.json',
+        ),
+        'utf8',
+      ),
+    ) as {
+      rows: {
+        key: string;
+        location: string;
+        entry: string;
+        verdict: string;
+        versionOnly: boolean;
+      }[];
+    };
+    expect(family.status).toBe('active');
+    expect(family.pausedReason).toBeUndefined();
+    expect(family.modality).toBe('text');
+    expect(family.evidenceType).toBe('none');
+    expect(family.imageAcquisition).toBeUndefined();
+    expect(family.answerModes).toEqual(['multiple_choice']);
+    expect(family.pausedFor).toEqual(['bomb', 'marhala']);
+    const bank = family.bank ?? [];
+    // Honest capacity: one question per banked location.
+    expect(family.capacity).toBe(bank.length);
+    expect(bank.length).toBeGreaterThanOrEqual(15);
+    // The Scope's mainline games (SCOPE.md); an original and its remake are
+    // one entry, and Requiem is outside the Scope's boundary.
+    const ENTRIES = [
+      'Resident Evil (1996)',
+      'Resident Evil 0',
+      'Resident Evil 2',
+      'Resident Evil 3',
+      'Resident Evil – Code: Veronica',
+      'Resident Evil 4',
+      'Resident Evil 5',
+      'Resident Evil 6',
+      'Resident Evil 7: Biohazard',
+      'Resident Evil Village',
+    ];
+    const answers = new Set<string>();
+    for (const entry of bank) {
+      const row = data.rows.find((r) => r.key === entry.key)!;
+      expect(row).toBeDefined();
+      expect(row.verdict).toBe('verified');
+      expect(row.versionOnly).toBe(false);
+      expect(entry.options?.[0]).toBe(row.entry);
+      expect(entry.options).toHaveLength(4);
+      expect(entry.reasons).toHaveLength(3);
+      for (const option of entry.options!) expect(ENTRIES).toContain(option);
+      expect(entry.prompt).toBe(`${row.location} في أي جزء؟`);
+      // No question names its answer.
+      const distinctive = row.entry
+        .replace('Resident Evil', '')
+        .replace(/[–:()]/g, ' ')
+        .split(/\s+/)
+        .filter((word) => word.length > 2);
+      for (const word of distinctive)
+        expect(entry.prompt!.toLowerCase()).not.toContain(word.toLowerCase());
+      expect(entry.readings?.length).toBe(2);
+      answers.add(row.entry);
+    }
+    // Spread across the series, not one game's map.
+    expect(answers.size).toBeGreaterThanOrEqual(8);
   });
 
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
@@ -1122,15 +1203,9 @@ describe('approved Video Games family catalogs', () => {
     ]) {
       expect(() => draw(scope, mechanicKey)).toThrow();
     }
-    // God of War's المرحلة opens with YouTube sounds only (2026-12-12); its
-    // locked proposal is still not drawn.
-    expect(
-      new Set(
-        draw('god-of-war', 'marhala').slots.map((slot) => slot.familyKey),
-      ),
-    ).toEqual(new Set(['recognize-sound']));
-    // The odd-ability text template and the hidden-boss «which game» angle
-    // are added paused; the live bomb draw of hidden-boss is untouched.
+    // God of War's المرحلة opened with YouTube sounds and hidden-boss ›
+    // which-game (2026-12-12): see «opens god-of-war hidden-boss › which-game».
+    // The odd-ability text template is added paused.
     const ow = load('overwatch').families.find(
       (f) => f.familyKey === 'odd-ability',
     )!;
@@ -1138,16 +1213,161 @@ describe('approved Video Games family catalogs', () => {
     expect(ow.variants?.find((v) => v.key === 'ability-names')?.status).toBe(
       'paused',
     );
-    const gowBomb = draw('god-of-war', 'bomb').slots.filter(
-      (slot) => slot.familyKey === 'hidden-boss',
+  });
+
+  it('opens god-of-war hidden-boss › which-game for المرحلة over sourced bosses, the bomb draw unchanged', () => {
+    const source = `${BASE}/god-of-war/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
     );
-    for (const slot of gowBomb) expect(slot.variantKey).not.toBe('which-game');
-    const hiddenBoss = load('god-of-war').families.find(
-      (f) => f.familyKey === 'hidden-boss',
-    )!;
-    expect(hiddenBoss.pausedFor).toContain('marhala');
+    const catalogOf = (list: typeof families) => ({
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'god-of-war',
+      families: list,
+      digest: computeFamilyCatalogDigest(list),
+      structuredSources: [source],
+    });
+    const hiddenBoss = families.find((f) => f.familyKey === 'hidden-boss')!;
+    const whichGame = hiddenBoss.variants!.find((v) => v.key === 'which-game')!;
+    expect(hiddenBoss.status).toBe('active');
+    expect(hiddenBoss.pausedFor).toEqual(['read-your-opponent']);
+    expect(whichGame.status).toBeUndefined();
+    expect(whichGame.pausedFor).toEqual(['bomb']);
+    expect(whichGame.evidenceType).toBe('none');
     expect(
-      hiddenBoss.variants?.find((v) => v.key === 'which-game')?.status,
-    ).toBe('paused');
+      hiddenBoss.variants!.find((v) => v.key === 'portrait')!.pausedFor,
+    ).toEqual(['marhala']);
+
+    // The family as it was before this second home opened: which-game
+    // paused, no bank, المرحلة closed. Its bomb draw is the same, slot for
+    // slot, and the bank plans none of its bomb slots.
+    const before = families.map((f) =>
+      f.familyKey !== 'hidden-boss'
+        ? f
+        : {
+            ...f,
+            answerModes: ['match'],
+            pausedFor: ['marhala', 'read-your-opponent'],
+            bank: undefined,
+            variants: f.variants!.map((v) =>
+              v.key === 'which-game'
+                ? { ...v, status: 'paused' as const, capacity: undefined }
+                : { ...v, pausedFor: undefined },
+            ),
+          },
+    );
+    const project = (slots: ReturnType<typeof allocateCreativeSlots>['slots']) =>
+      slots.map((slot) => ({
+        familyKey: slot.familyKey,
+        variantKey: slot.variantKey,
+        difficulty: slot.difficulty,
+        mode: slot.mode,
+        evidenceType: slot.evidenceType,
+        imageAcquisition: slot.imageAcquisition,
+        creativeAngle: slot.creativeAngle,
+      }));
+    for (let run = 0; run < 25; run += 1) {
+      const bomb = (list: typeof families) =>
+        allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'god-of-war',
+          mechanicKey: 'bomb',
+          count: 10,
+          difficultyQuotas: { medium: 10 },
+          catalog: catalogOf(list),
+          seed: `gow-bomb-${run}`,
+        }).slots;
+      const now = bomb(families);
+      expect(project(now)).toEqual(project(bomb(before)));
+      expect(now.some((slot) => slot.familyKey === 'hidden-boss')).toBe(true);
+      const plan = planFamilyBank({ families, slots: now, seed: `b-${run}` });
+      expect(plan.unplanned).toEqual([]);
+      expect(
+        [...plan.plans.values()].some((p) => p.familyKey === 'hidden-boss'),
+      ).toBe(false);
+    }
+
+    // المرحلة: every hidden-boss slot is which-game, text, and a bank entry.
+    let drawnBosses = 0;
+    for (let run = 0; run < 25; run += 1) {
+      const { slots } = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        mechanicKey: 'marhala',
+        count: 7,
+        difficultyQuotas: { medium: 7 },
+        catalog: catalogOf(families),
+        seed: `gow-marhala-${run}`,
+      });
+      const bossSlots = slots.filter((slot) => slot.familyKey === 'hidden-boss');
+      for (const slot of slots)
+        expect(['recognize-sound', 'hidden-boss']).toContain(slot.familyKey);
+      for (const slot of bossSlots) {
+        expect(slot.variantKey).toBe('which-game');
+        expect(slot.evidenceType).toBe('none');
+        expect(slot.imageAcquisition).toBeUndefined();
+      }
+      const { plans, unplanned } = planFamilyBank({
+        families,
+        slots,
+        seed: `m-${run}`,
+      });
+      expect(unplanned).toEqual([]);
+      const banked = [...plans.values()].filter(
+        (p) => p.familyKey === 'hidden-boss',
+      );
+      expect(banked).toHaveLength(bossSlots.length);
+      drawnBosses += bossSlots.length;
+      // The three Furies share one subject: one per batch.
+      expect(
+        banked.filter((p) => p.entry.subject?.[0] === 'Furies').length,
+      ).toBeLessThanOrEqual(1);
+    }
+    expect(drawnBosses).toBeGreaterThan(25);
+
+    // The bank: sourced, Greek era only, never naming its answer.
+    const data = JSON.parse(
+      readFileSync(
+        resolve(ROOT, 'content-sources/video-games/god-of-war/boss-fights.json'),
+        'utf8',
+      ),
+    ) as {
+      rows: { key: string; boss: string; game: string; verdict: string }[];
+      dropped: { boss: string }[];
+    };
+    const GREEK = [
+      'God of War (2005)',
+      'God of War II',
+      'God of War III',
+      'God of War: Chains of Olympus',
+      'God of War: Ghost of Sparta',
+      'God of War: Ascension',
+    ];
+    const bank = hiddenBoss.bank ?? [];
+    // Honest capacity: one question per banked boss, on the template only.
+    expect(whichGame.capacity).toBe(bank.length);
+    expect(hiddenBoss.capacity).toBeUndefined();
+    expect(bank.length).toBeGreaterThanOrEqual(30);
+    const dropped = new Set(data.dropped.map((d) => d.boss));
+    const answers = new Set<string>();
+    for (const entry of bank) {
+      const row = data.rows.find((r) => r.key === entry.key)!;
+      expect(row).toBeDefined();
+      expect(row.verdict).toBe('verified');
+      expect(dropped.has(row.boss)).toBe(false);
+      expect(entry.variant).toBe('which-game');
+      expect(entry.prompt).toBe(`قتال ${row.boss} في أي جزء؟`);
+      expect(entry.options?.[0]).toBe(row.game);
+      expect(entry.options).toHaveLength(4);
+      expect(entry.reasons).toHaveLength(3);
+      for (const option of entry.options!) expect(GREEK).toContain(option);
+      for (const word of ['Olympus', 'Sparta', 'Ascension', 'Chains'])
+        expect(entry.prompt).not.toContain(word);
+      answers.add(row.game);
+    }
+    expect(answers).toEqual(new Set(GREEK));
   });
 });

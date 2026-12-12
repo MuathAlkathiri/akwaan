@@ -1,0 +1,1216 @@
+{
+ "dataset": "locations",
+ "scope": "video-games/resident-evil",
+ "generated": "2026-12-12",
+ "note": "Locations dataset for the 'which entry is it?' question family. Method: Fandom Resident Evil Wiki pages read through the MediaWiki API (HTML is behind a bot check); one second independent source per row: Evil Resource map/file pages (meta descriptions and file lists), Wikipedia article extracts, or a Gamepressure guide page. Verdict: verified = Fandom page plus at least one independent source agree; single = one source, or a name that only the wiki uses; disputed = none found. One-entry rule applied with the Fandom location templates for each game and the infobox appearance fields. versions records releases within an original/remake pair; versionOnly true = only one of the pair has the location (or presence in the other is unsourced, see note). Fame and era are the collector's judgement. Arabic subject spellings are transliterations unless a natural Arabic name exists; not checked against Arabic sources. Wikipedia article texts were read through the extracts API; RE5 Wikipedia text was not checked for oil fields or other areas. Pool is thin for RE1, RE2 and RE4, and RE6 has no area rows below city level because chapter locations differ per character campaign.",
+ "entries": [
+  "Resident Evil (1996)",
+  "Resident Evil 0",
+  "Resident Evil 2",
+  "Resident Evil 3",
+  "Resident Evil – Code: Veronica",
+  "Resident Evil 4",
+  "Resident Evil 5",
+  "Resident Evil 6",
+  "Resident Evil 7: Biohazard",
+  "Resident Evil Village",
+  "Resident Evil Requiem"
+ ],
+ "rows": [
+  {
+   "key": "arklay-laboratory",
+   "location": "Arklay Laboratory",
+   "entry": "Resident Evil (1996)",
+   "versions": [
+    "1996",
+    "2002"
+   ],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "مختبر أركلاي"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Arklay_Laboratory",
+     "quote": "The Arklay Laboratory was a research outpost located deep within the Arklay Mountains in the Midwestern United States."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)",
+     "quote": "At an underground laboratory beneath the mansion, the player discovers that Wesker is the mole"
+    }
+   ],
+   "note": "Setting is confirmed by both sources, but the wiki's name 'Arklay Laboratory' is not confirmed as the in-game name (Evil Resource and Wikipedia call it the underground laboratory). Fandom infobox lists Resident Evil (1996) and (2002) as appearances. Name needs a judgement before use."
+  },
+  {
+   "key": "guardhouse",
+   "location": "Guardhouse",
+   "entry": "Resident Evil (1996)",
+   "versions": [
+    "1996",
+    "2002"
+   ],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "بيت الحرس",
+    "الغارد هاوس (تعريب)"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Guardhouse",
+     "quote": "The dormitory, or boarding house, was a medium-scale building adjacent to the Spencer Mansion. It was used as a hall of dormitories for long-time workers such as research staff and guards."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil/maps/guardhouse-residence",
+     "quote": "Interactive maps for Resident Evil, including the Guardhouse 1F and the Guardhouse B1."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-remake/maps/guardhouse-residence",
+     "quote": "Interactive maps for Resident Evil Remake, including the Residence 1F, the Aqua Ring B1 and the Aqua Ring B2."
+    }
+   ],
+   "note": "Name differs by release: Fandom page 'Guardhouse' says local name 'Guardhouse' in the original game and 'Residence' in the 2002 remake (Fandom page title is 'Dormitory'). Evil Resource agrees (Guardhouse in 1996, Residence in 2002). The label 'Guardhouse' is only the 1996 name."
+  },
+  {
+   "key": "aqua-ring",
+   "location": "Aqua Ring",
+   "entry": "Resident Evil (1996)",
+   "versions": [
+    "2002"
+   ],
+   "versionOnly": true,
+   "era": "classic",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "أكوا رينغ",
+    "حلقة الماء (ترجمة)"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Aqua_Ring",
+     "quote": "The aqua ring was located directly below the dormitory on the grounds of the Spencer Mansion."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-remake/maps/guardhouse-residence",
+     "quote": "Interactive maps for Resident Evil Remake, including the Residence 1F, the Aqua Ring B1 and the Aqua Ring B2."
+    }
+   ],
+   "note": "Presence in the 1996 original is not sourced here (Evil Resource's 1996 page lists only Guardhouse 1F and B1), so versions lists only 2002 and versionOnly is true until someone sources the original."
+  },
+  {
+   "key": "ecliptic-express",
+   "location": "Ecliptic Express",
+   "entry": "Resident Evil 0",
+   "versions": [
+    "2002 GC",
+    "2016 HD"
+   ],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "إكليبتيك إكسبرس",
+    "قطار إكليبتيك إكسبرس"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Ecliptic_Express",
+     "quote": "The Ecliptic Express was a limited express train service used by Umbrella USA for transporting its employees between cities."
+    },
+    {
+     "source": "Gamepressure Resident Evil Zero HD guide (read 2026-12-12)",
+     "url": "https://www.gamepressure.com/residentevilzerohd/ecliptic-express-train/z6966a",
+     "quote": "Resident Evil Zero HD: Ecliptic Express Train"
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_Zero",
+     "quote": "As she explores the train, she teams up with Billy Coen"
+    }
+   ],
+   "note": "Resident Evil 0 has one game plus its HD remaster (same content); versions are not a remade pair."
+  },
+  {
+   "key": "umbrella-executive-training-school",
+   "location": "Umbrella Executive Training School",
+   "entry": "Resident Evil 0",
+   "versions": [],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "مدرسة أمبريلا لتدريب الكوادر",
+    "مركز تدريب أمبريلا"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Umbrella_Executive_Training_School",
+     "quote": "The Umbrella Executive Training School was a boarding school and laboratory complex located in the Arklay Mountains at least eight miles north of Raccoon City."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-zero/maps/training-facility",
+     "quote": "Interactive maps for Resident Evil Zero, including the Training Facility B1, the Training Facility 1F, the Training Facility 2F and the Training Facility 3F."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_Zero",
+     "quote": "explore an abandoned training facility for employees of the pharmaceutical company Umbrella in the outskirts of Raccoon City"
+    }
+   ],
+   "note": "In-game localisations call it Training Facility / Management Training Facility / Umbrella Research Center (Fandom infobox). Code: Veronica also has a Military Training Facility on Rockfort Island, so the short name 'Training Facility' is ambiguous; keep the long name."
+  },
+  {
+   "key": "arklay-treatment-plant",
+   "location": "Treatment Plant",
+   "entry": "Resident Evil 0",
+   "versions": [],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "محطة المعالجة"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Arklay_treatment_plant",
+     "quote": "This unnamed treatment plant was a facility owned and operated by Umbrella USA."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-zero/maps/treatment-plant",
+     "quote": "Interactive maps for Resident Evil Zero, including the Treatment Plant B5, the Treatment Plant B6, the Treatment Plant B7, the Treatment Plant B8..."
+    }
+   ],
+   "note": "The wiki says the plant is unnamed; 'Treatment Plant' is the area name used by Evil Resource. Generic name, low recognisability."
+  },
+  {
+   "key": "nest",
+   "location": "NEST",
+   "entry": "Resident Evil 2",
+   "versions": [
+    "1998",
+    "2019"
+   ],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "نيست",
+    "مختبر نيست تحت الأرض",
+    "المختبر السري تحت راكون سيتي"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/NEST",
+     "quote": "was a secret research facility operated by the pharmaceutical giant Umbrella Corporation under the direction of Dr. William Birkin."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-2/maps",
+     "quote": "A complete set of interactive maps for Resident Evil 2, including the Raccoon City Streets, the Police Station, the Raccoon Sewers, the Raccoon City Outskirts and the Underground Laboratory."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-2-remake/files",
+     "quote": "Laboratory Nap Room Log [IMPORTANT] NEST-wide Alert ID Wristbands"
+    }
+   ],
+   "note": "Fandom's NEST page lists RE0 and RE3-era events as lore only; the name NEST is used in the RE2 files. RE3 remake has a separate 'NEST 2' (Evil Resource) which is a different name and was not researched; flag if the question could be confused with it."
+  },
+  {
+   "key": "saint-michael-clock-tower",
+   "location": "Saint Michael Clock Tower",
+   "entry": "Resident Evil 3",
+   "versions": [
+    "1999"
+   ],
+   "versionOnly": true,
+   "era": "classic",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "برج ساعة سانت مايكل",
+    "برج الساعة"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Saint_Michael_Clock_Tower",
+     "quote": "The St. Michael Clock Tower was a clock tower in Raccoon City. A major landmark in its tourism industry"
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_3:_Nemesis",
+     "quote": "At the Clock Tower, Jill summons the helicopter by ringing the Clock Tower's bell"
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_3_(2020_video_game)",
+     "quote": "several locations from the original were cut—namely, the clock tower, the graveyard, the park, and city hall"
+    }
+   ],
+   "note": "Cut from the 2020 remake (Wikipedia). Other entries also have clock towers (RE2 remake RPD clock tower, RE4 remake castle clock tower per Fandom/Evil Resource), so keep the 'Saint Michael' qualifier."
+  },
+  {
+   "key": "raccoon-general-hospital",
+   "location": "Raccoon General Hospital",
+   "entry": "Resident Evil 3",
+   "versions": [
+    "1999",
+    "2020"
+   ],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "مستشفى راكون العام",
+    "مستشفى راكون"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Raccoon_General_Hospital",
+     "quote": "Raccoon General Hospital also referred to simply as Raccoon Hospital was the primary medical facility serving Raccoon City."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-3-nemesis/maps/raccoon-city-hospital",
+     "quote": "Interactive maps for Resident Evil 3: Nemesis, including the Hospital 1F, the Hospital 4F and the Hospital B3."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-3-remake/maps/hospital",
+     "quote": "Interactive maps for Resident Evil 3 Remake, including the Hospital 1F, the Hospital 2F and the Underground Storage."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_3_(2020_video_game)",
+     "quote": "Carlos finds Jill half a day later and takes her to the hospital, hoping to find a cure."
+    }
+   ],
+   "note": "The Fandom infobox lists RE3 (1999) and Outbreak only; the remake presence comes from Evil Resource and Wikipedia. Name contains 'Raccoon', which also names the city; not a distinctive-word clash for RE3 since it is the city's own name."
+  },
+  {
+   "key": "raccoon-park",
+   "location": "Raccoon Park",
+   "entry": "Resident Evil 3",
+   "versions": [
+    "1999"
+   ],
+   "versionOnly": true,
+   "era": "classic",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "حديقة راكون",
+    "متنزه راكون"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Raccoon_Park",
+     "quote": "Raccoon Park was an urban park located in Raccoon City, serving as a popular attraction for residents through various events"
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_3:_Nemesis",
+     "quote": "Jill proceeds towards the Raccoon Park to search for an escape route"
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_3_(2020_video_game)",
+     "quote": "several locations from the original were cut—namely, the clock tower, the graveyard, the park, and city hall"
+    }
+   ],
+   "note": "Cut from the 2020 remake. Fandom lists RE2 (2019) as 'Mentioned' only."
+  },
+  {
+   "key": "dead-factory",
+   "location": "Dead Factory",
+   "entry": "Resident Evil 3",
+   "versions": [
+    "1999"
+   ],
+   "versionOnly": true,
+   "era": "classic",
+   "fame": "medium",
+   "verdict": "single",
+   "subjectAr": [
+    "المصنع الميت",
+    "ديد فاكتوري",
+    "مصنع حرق النفايات"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Incineration_Disposal_Plant_P-12A",
+     "quote": "Incineration Disposal Plant P-12A was a biological waste processing facility owned and operated by the Umbrella Corporation. It was located in the industrial zone in north-eastern Raccoon City."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_3:_Nemesis",
+     "quote": "escapes to an abandoned Umbrella factory at the edge of town through the worm’s tunnels"
+    }
+   ],
+   "note": "Wikipedia does not name it; the name 'Dead Factory' is from the Fandom page redirect/alias. Fandom's appearance list shows only the 1999 game. Whether the 2020 remake keeps this area is not confirmed (Evil Resource's remake map list has a 'Demolition Site' instead); versionOnly true is an assumption to be checked."
+  },
+  {
+   "key": "rockfort-island",
+   "location": "Rockfort Island",
+   "entry": "Resident Evil – Code: Veronica",
+   "versions": [],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "جزيرة روكفورت"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Rockfort_Island",
+     "quote": "Rockfort Island was an island in the South Pacific Ocean. The island was taken over by the Umbrella Corporation in the 1990s to accommodate its growing paramilitary"
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_–_Code:_Veronica",
+     "quote": "Claire is imprisoned on Rockfort Island, a prison complex owned by the corporation, situated in the Southern Ocean."
+    }
+   ],
+   "note": "Wiki says South Pacific Ocean, Wikipedia says Southern Ocean; the island is the same, the ocean wording differs (not used in the question)."
+  },
+  {
+   "key": "antarctic-base",
+   "location": "Antarctic Base",
+   "entry": "Resident Evil – Code: Veronica",
+   "versions": [],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "القاعدة القطبية",
+    "قاعدة أنتاركتيكا"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Antarctic_Base",
+     "quote": "The Antarctic Base was an expansive complex built by the Umbrella Corporation in Antarctica, south of the 82nd parallel."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_–_Code:_Veronica",
+     "quote": "directing it towards another Umbrella facility in Antarctica"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-code-veronica/maps/antarctic-transport-terminal",
+     "quote": "Interactive maps for Resident Evil Code: Veronica, including the Antarctic Transport Terminal 1F, the Antarctic Transport Terminal B1..."
+    }
+   ],
+   "note": "Evil Resource calls the area the Antarctic Transport Terminal. Fandom notes other media reference the base (Umbrella Corps map, Recollections), not main-series settings."
+  },
+  {
+   "key": "rockfort-prison",
+   "location": "Rockfort Prison",
+   "entry": "Resident Evil – Code: Veronica",
+   "versions": [],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "سجن روكفورت"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Rockfort_Prison",
+     "quote": "Rockfort Island hosted a large concentration camp under the control of the Umbrella Corporation."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-code-veronica/maps/prison",
+     "quote": "Interactive maps for Resident Evil Code: Veronica, including the Prison B1, the Prison 1F and the Iron Bridge."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_–_Code:_Veronica",
+     "quote": "Claire is imprisoned on Rockfort Island, a prison complex owned by the corporation"
+    }
+   ],
+   "note": "Name contains 'Rockfort', also in Rockfort Island; use only one of the two per question set."
+  },
+  {
+   "key": "rockfort-airport",
+   "location": "Rockfort Airport",
+   "entry": "Resident Evil – Code: Veronica",
+   "versions": [],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "مطار روكفورت"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Rockfort_Airport",
+     "quote": "was an Umbrella facility on Rockfort Island."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-code-veronica/maps/airport",
+     "quote": "Interactive maps for Resident Evil Code: Veronica, including the Airport 1F, the Airport 2F and the Transport Plane."
+    }
+   ]
+  },
+  {
+   "key": "rockfort-military-training-center",
+   "location": "Rockfort Island Military Training Center",
+   "entry": "Resident Evil – Code: Veronica",
+   "versions": [],
+   "versionOnly": false,
+   "era": "classic",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "مركز التدريب العسكري في روكفورت"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Military_Training_Center",
+     "quote": "The Rockfort Island Military Training Center was an elite training camp located on Rockfort Island"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-code-veronica/maps/military-training-facility",
+     "quote": "Interactive maps for Resident Evil Code: Veronica, including the Passage, the Military Training Facility 1F, the Military Training Facility 2F..."
+    }
+   ],
+   "note": "Evil Resource names it Military Training Facility. Low recognisability; shares 'Rockfort' and 'Training' words with other rows."
+  },
+  {
+   "key": "salazar-castle",
+   "location": "Salazar Castle",
+   "entry": "Resident Evil 4",
+   "versions": [
+    "2005",
+    "2023"
+   ],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "قلعة سالازار"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Salazar_Castle",
+     "quote": "Salazar Castle was an enormous fortress located in Valdelobos, a mountainous region of Spain."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_4",
+     "quote": "another of Saddler's henchmen who owns the castle"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-4/maps/castle",
+     "quote": "Interactive maps for Resident Evil 4, including the Castle Bailey 1, the Castle Bailey 2, the Castle Bailey 3, the Castle Pit, the Castle Mines..."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-4-remake/maps/castle-bailey",
+     "quote": "Interactive maps for Resident Evil 4 Remake, including the Castle Entry, the Castle Audience Chamber 1F, the Castle Audience Chamber 2F..."
+    }
+   ]
+  },
+  {
+   "key": "valdelobos",
+   "location": "Valdelobos",
+   "entry": "Resident Evil 4",
+   "versions": [
+    "2005",
+    "2023"
+   ],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "فالديلوبوس",
+    "وادي الذئاب (ترجمة الاسم)"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Valdelobos",
+     "quote": "Valdelobos (English: \"Valley of Wolves\") is a mountainous region of Spain."
+    }
+   ],
+   "note": "Only one source found; Wikipedia's RE4 article does not use the name. Likely not used in game text by name; low fame."
+  },
+  {
+   "key": "the-island",
+   "location": "The Island",
+   "entry": "Resident Evil 4",
+   "versions": [
+    "2005",
+    "2023"
+   ],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "الجزيرة"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/The_Island",
+     "quote": "This unnamed island is a small island situated either in a large lake or off the coast of Spain near Valdelobos."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-4/maps/island",
+     "quote": "Interactive maps for Resident Evil 4, including the Island Bay, the Island Facility 1F, the Island Facility 2F, the Island Waste Disposal..."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-4-remake/maps/island",
+     "quote": "Interactive maps for Resident Evil 4 Remake, including the Island Wharf, the Island Wharf Upper Level, the Island Facility 1F, the Island Facility 2F..."
+    }
+   ],
+   "note": "Unnamed in the game ('The Island' is a descriptive label); contains 'Island' like Rockfort Island. Treat as a weak question subject."
+  },
+  {
+   "key": "kijuju",
+   "location": "Kijuju",
+   "entry": "Resident Evil 5",
+   "versions": [],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "كيجوجو"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Kijuju",
+     "quote": "Kijuju is a city in an unnamed West African country, and the capital of the Kijuju Autonomous Zone."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_5",
+     "quote": "is dispatched to Kijuju in West Africa"
+    }
+   ]
+  },
+  {
+   "key": "experimental-facility",
+   "location": "Experimental Facility",
+   "entry": "Resident Evil 5",
+   "versions": [],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "منشأة التجارب"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Experimental_Facility",
+     "quote": "The Experimental Facility is a location that appears in Resident Evil 5."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-5/maps/chapter-5-1",
+     "quote": "Interactive maps for Resident Evil 5, including the Underground Garden, the Progenitor Virus House and the Experimental Facility."
+    }
+   ],
+   "note": "Generic name; other entries have experimental or testing facilities (RE4 Island, RE2 remake lab). Low recognisability."
+  },
+  {
+   "key": "uroboros-research-facility",
+   "location": "Uroboros Research Facility",
+   "entry": "Resident Evil 5",
+   "versions": [],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "منشأة أبحاث أوروبوروس"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Uroboros_Research_Facility",
+     "quote": "The Uroboros Research Facility is a location in Resident Evil 5, featuring Chapter 5-2 where the Uroboros Mkono is battled."
+    }
+   ],
+   "note": "Only the wiki found; Evil Resource names no matching area."
+  },
+  {
+   "key": "tall-oaks",
+   "location": "Tall Oaks",
+   "entry": "Resident Evil 6",
+   "versions": [],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "تول أوكس"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Tall_Oaks",
+     "quote": "Tall Oaks was a small city in the New England region of the Northeastern United States."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_6",
+     "quote": "the venue, located in the American town of Tall Oaks, is hit by a gaseous form of the C-virus"
+    }
+   ]
+  },
+  {
+   "key": "lanshiang",
+   "location": "Lanshiang",
+   "entry": "Resident Evil 6",
+   "versions": [],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "لانشيانغ",
+    "لانشيانج"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Lanshiang",
+     "quote": "is a city in the People's Republic of China."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_6",
+     "quote": "a new team in Lanshiang, where Neo-Umbrella has launched an open offensive"
+    }
+   ],
+   "note": "Fandom notes an Umbrella Corps map named Lanshiang (spin-off; irrelevant to the main-series question)."
+  },
+  {
+   "key": "edonia",
+   "location": "Edonia",
+   "entry": "Resident Evil 6",
+   "versions": [],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "إيدونيا",
+    "إدونيا"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Edonia",
+     "quote": "Edonia, officially the Republic of Edonia, is a country in Eastern Europe."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_6",
+     "quote": "is fighting in a civil war within the Eastern European country of Edonia"
+    }
+   ],
+   "note": "A country rather than a facility; same with Edonia's capital City of Edonia in Chris/Jake chapters."
+  },
+  {
+   "key": "quad-tower",
+   "location": "Quad Tower",
+   "entry": "Resident Evil 6",
+   "versions": [],
+   "versionOnly": false,
+   "era": "action",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "كواد تاور",
+    "برج كواد"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Quad_Tower",
+     "quote": "The Quad Tower was a four-towered skyscraper complex in the Tatchi district of Lanshiang."
+    }
+   ],
+   "note": "Only the wiki found; Wikipedia's RE6 article does not name it."
+  },
+  {
+   "key": "baker-estate",
+   "location": "Baker Estate",
+   "entry": "Resident Evil 7: Biohazard",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "عزبة بيكر",
+    "بيت عائلة بيكر"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Baker_Estate",
+     "quote": "The Baker Estate was a large property located in the parishes of Dulvey, Louisiana. Owned by the Baker family for raising cattle and keeping horses"
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_7:_Biohazard",
+     "quote": "explores the Baker family's abandoned rural estate in Dulvey, Louisiana, to try and save his wife Mia"
+    }
+   ],
+   "note": "Fandom lists Resident Evil Village as 'Mentioned' only (Dulvey and Jack Baker are referred to in dialogue), so it is not a Village setting. Name contains the character surname Baker; fine for RE7."
+  },
+  {
+   "key": "old-house",
+   "location": "Old House",
+   "entry": "Resident Evil 7: Biohazard",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "البيت القديم"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Baker_Estate",
+     "quote": "The Estate included several key structures, such as the Main House, Old House, Guest House, Greenhouse, Testing Area (Barn), and the Boathouse."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-7/maps/old-house",
+     "quote": "Interactive maps for Resident Evil 7 Biohazard, including the Old House 1F, the Old House 2F, the Old House (West) 1F and the Old House (West) 2F."
+    }
+   ],
+   "note": "Generic name; usable only with the Baker Estate context removed."
+  },
+  {
+   "key": "guest-house",
+   "location": "Guest House",
+   "entry": "Resident Evil 7: Biohazard",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "بيت الضيوف"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Baker_Estate",
+     "quote": "The Estate included several key structures, such as the Main House, Old House, Guest House, Greenhouse, Testing Area (Barn), and the Boathouse."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-7/maps",
+     "quote": "A complete set of interactive maps for Resident Evil 7 Biohazard, including the Guest House, the Main House, the Yard, the Old House, the Testing Area, the Boat House, the Wrecked Ship, the Ship and the Salt Mine."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_7:_Biohazard",
+     "quote": "to film the abandoned guest house"
+    }
+   ],
+   "note": "Generic name."
+  },
+  {
+   "key": "salt-mine",
+   "location": "Salt Mine",
+   "entry": "Resident Evil 7: Biohazard",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "منجم الملح"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Abercrombie_Salt_Mine",
+     "quote": "The Abercrombie Salt Mine, formerly known as the Patterson Mine, was a mine near the Baker Estate in South Dulvey, Louisiana."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-7/maps/salt-mine",
+     "quote": "Interactive maps for Resident Evil 7 Biohazard, including the Swamp, the Salt Mine B3, the Salt Mine B2 and the Salt Mine B1."
+    }
+   ],
+   "note": "Evil Resource and the wiki agree it is a playable area (Not a Hero DLC also visits it). Generic name."
+  },
+  {
+   "key": "annabelle",
+   "location": "Annabelle",
+   "entry": "Resident Evil 7: Biohazard",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "low",
+   "verdict": "single",
+   "subjectAr": [
+    "أنابيل",
+    "السفينة أنابيل"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Annabelle",
+     "quote": "The Annabelle was an LNG carrier which operated in the Gulf of Mexico."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-7/maps/wrecked-ship",
+     "quote": "Interactive maps for Resident Evil 7 Biohazard, including the Wrecked Ship S3, the Wrecked Ship S2, the Wrecked Ship S1, the Wrecked Ship 1F..."
+    }
+   ],
+   "note": "Setting (the wrecked ship) is confirmed by Evil Resource, but the name 'Annabelle' appears only on the wiki, so single for the name. Name is also the creepy-doll name for many players."
+  },
+  {
+   "key": "castle-dimitrescu",
+   "location": "Castle Dimitrescu",
+   "entry": "Resident Evil Village",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "قلعة ديميتريسكو"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Castle_Dimitrescu",
+     "quote": "was a large Mediæval castle owned by the Dimitrescu family and located in Eastern Europe."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+     "quote": "resides at Castle Dimitrescu with her three daughters Bela, Cassandra, and Daniela"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-village/maps/castle-dimitrescu",
+     "quote": "Interactive maps for Resident Evil Village, including the Castle Dimitrescu Entry, the Castle Dimitrescu 1F, the Castle Dimitrescu 2F, the Castle Dimitrescu B1..."
+    }
+   ]
+  },
+  {
+   "key": "house-beneviento",
+   "location": "House Beneviento",
+   "entry": "Resident Evil Village",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "بيت بينيفينتو",
+    "منزل بينيفينتو"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/House_Beneviento",
+     "quote": "is a mansion built overlooking a waterfall in a mountainous region of Eastern Europe."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+     "quote": "rules from her mansion, House Beneviento"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-village/maps/house-beneviento",
+     "quote": "Interactive maps for Resident Evil Village, including the House Beneviento Entry, the House Beneviento 1F, the House Beneviento 2F and the House Beneviento B1."
+    }
+   ]
+  },
+  {
+   "key": "heisenbergs-factory",
+   "location": "Heisenberg's Factory",
+   "entry": "Resident Evil Village",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "high",
+   "verdict": "verified",
+   "subjectAr": [
+    "مصنع هايزنبرغ"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Heisenberg_Factory",
+     "quote": "Heisenberg's Factory was a massive complex located within an Eastern European mountain range on the outskirts of a small village."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+     "quote": "leads an army of cybernetic mutant humanoids (known as Soldats) from a contemporary factory"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-village/maps/heisenbergs-factory",
+     "quote": "Interactive maps for Resident Evil Village, including the Heisenberg's Factory Entry, the Heisenberg's Factory 1F, the Heisenberg's Factory B1..."
+    }
+   ],
+   "note": "The wiki's description contains the word 'village' in lower case; the location name itself does not."
+  },
+  {
+   "key": "moreaus-reservoir",
+   "location": "Moreau's Reservoir",
+   "entry": "Resident Evil Village",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "خزان موريو",
+    "سد موريو"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Moreau%27s_Reservoir",
+     "quote": "The Reservoir is a location in Eastern Europe located close to an abandoned flooded fishing village."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+     "quote": "Salvatore Moreau, is a grotesque \"merman\" who operates from a reservoir near the village"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-village/maps/moreaus-reservoir",
+     "quote": "Interactive maps for Resident Evil Village, including the Moreau's Reservoir Entry, the Moreau's Reservoir B1 and the Moreau's Reservoir."
+    }
+   ]
+  },
+  {
+   "key": "wrenwood-hotel",
+   "location": "Wrenwood Hotel",
+   "entry": "Resident Evil Requiem",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "فندق رينوود"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Wrenwood_Hotel",
+     "quote": "was a hotel located in Wrenwood, a city in midwestern United States."
+    },
+    {
+     "source": "Wikipedia (read 2026-12-12 via its API)",
+     "url": "https://en.wikipedia.org/wiki/Resident_Evil_Requiem",
+     "quote": "She is assigned to inspect a victim discovered in the derelict Wrenwood Hotel, where her mother, Alyssa, was murdered"
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-requiem/maps/wrenwood",
+     "quote": "Interactive maps for Resident Evil Requiem, including the Main Street, the Wrenwood Hotel 1F and the Wrenwood Hotel 2F."
+    }
+   ]
+  },
+  {
+   "key": "rhodes-hill-chronic-care-center",
+   "location": "Rhodes Hill Chronic Care Center",
+   "entry": "Resident Evil Requiem",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "medium",
+   "verdict": "verified",
+   "subjectAr": [
+    "مركز رودس هيل للرعاية المزمنة"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/Rhodes_Hill_Chronic_Care_Center",
+     "quote": "The Rhodes Hill Chronic Care Center is a sanatorium located in an unnamed Midwestern town in the United States."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-requiem/maps/rhodes-hill-care-center",
+     "quote": "Interactive maps for Resident Evil Requiem, including the Care Center 1F, the Care Center 2F, the Care Center 3F and the Care Center Basement."
+    }
+   ],
+   "note": "Wikipedia's Requiem article text read does not name it; two sources agree (wiki + Evil Resource)."
+  },
+  {
+   "key": "ark-laboratory",
+   "location": "ARK Laboratory",
+   "entry": "Resident Evil Requiem",
+   "versions": [],
+   "versionOnly": false,
+   "era": "modern",
+   "fame": "low",
+   "verdict": "verified",
+   "subjectAr": [
+    "مختبر آرك"
+   ],
+   "sources": [
+    {
+     "source": "Resident Evil Wiki, Fandom (read 2026-12-12 via its MediaWiki API; HTML is behind a bot check)",
+     "url": "https://residentevil.fandom.com/wiki/ARK_Laboratory",
+     "quote": "ARK was formerly Oswell E. Spencer's private laboratory for the Umbrella Corporation situated beneath Raccoon City."
+    },
+    {
+     "source": "Evil Resource (read 2026-12-12)",
+     "url": "https://www.evilresource.com/resident-evil-requiem/maps/ark",
+     "quote": "Interactive maps for Resident Evil Requiem, including the ARK (West), the ARK (East), the ARK B1, the ARK B2, the ARK B3, the ARK B4 and the ARK B5."
+    }
+   ],
+   "note": "Requiem is from 2026-02-27 (Wikipedia); Fandom Requiem pages are young and may still change. Pin to this read date."
+  }
+ ],
+ "dropped": [
+  {
+   "location": "Raccoon Police Department",
+   "entries": [
+    "Resident Evil 2",
+    "Resident Evil 3",
+    "Resident Evil Requiem"
+   ],
+   "reason": "Setting in RE2, RE3 and (Fandom Requiem location template lists its rooms) Requiem; more than one entry."
+  },
+  {
+   "location": "Raccoon City / Uptown and Downtown Raccoon City",
+   "entries": [
+    "Resident Evil 2",
+    "Resident Evil 3",
+    "Resident Evil Requiem"
+   ],
+   "reason": "Everyone knows it, and a setting in several entries. Instructed drop."
+  },
+  {
+   "location": "Spencer Mansion",
+   "entries": [
+    "Resident Evil (1996)",
+    "Resident Evil 0"
+   ],
+   "reason": "Instructed drop; everyone knows it, and it is a setting in RE1 and RE0 (the template page lists it as the first RE1 location)."
+  },
+  {
+   "location": "Arklay Mountains",
+   "entries": [
+    "Resident Evil (1996)",
+    "Resident Evil 0"
+   ],
+   "reason": "Fandom infoboxes place both the Spencer Mansion and the RE0 training school and treatment plant in the Arklay Mountains; more than one entry."
+  },
+  {
+   "location": "Umbrella Chemical Plant",
+   "entries": [
+    "Resident Evil 0",
+    "Resident Evil 2"
+   ],
+   "reason": "Fandom: 'This location appears in Resident Evil 2, Resident Evil 0, Resident Evil Outbreak and The Umbrella Chronicles'."
+  },
+  {
+   "location": "Gun Shop Kendo",
+   "entries": [
+    "Resident Evil 2",
+    "Resident Evil 3",
+    "Resident Evil Requiem"
+   ],
+   "reason": "Appears in the Fandom location templates of RE2, RE2 remake, RE3 remake and Requiem; more than one entry."
+  },
+  {
+   "location": "Raccoon City Orphanage",
+   "entries": [
+    "Resident Evil 2",
+    "Resident Evil Requiem"
+   ],
+   "reason": "Fandom appearance: RE2 (2019) and Requiem; also absent from the 1998 RE2, so would be versionOnly even if Requiem were excluded."
+  },
+  {
+   "location": "Raccoon Sewers",
+   "entries": [
+    "Resident Evil 2",
+    "Resident Evil 3"
+   ],
+   "reason": "Evil Resource has sewer maps in both RE2 and RE3 remake; not enough evidence it is a one-entry place."
+  },
+  {
+   "location": "Ancient Village (RE5 Ndipaya caves)",
+   "entries": [
+    "Resident Evil 5"
+   ],
+   "reason": "Name contains 'Village', the distinctive word of Resident Evil Village. Verified setting (Fandom page + Evil Resource 'Ancient Village - Upper/Lower')."
+  },
+  {
+   "location": "The Village (RE4 Valdelobos village, Village Square, Hunter's Lodge area)",
+   "entries": [
+    "Resident Evil 4"
+   ],
+   "reason": "Name contains 'Village'; the RE4 area is called Village in Evil Resource."
+  }
+ ]
+}

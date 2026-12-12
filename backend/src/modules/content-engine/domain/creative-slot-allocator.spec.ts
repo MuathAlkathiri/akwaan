@@ -3,6 +3,7 @@ import {
   allocateCreativeSlots,
   calculateContinuousSaturationWeight,
   computeExplorationCount,
+  familyApprovedCount,
   familyCapacity,
   RECALL_ONLY_FAMILY_SHARE,
 } from './creative-slot-allocator';
@@ -1057,6 +1058,64 @@ describe('never asking a family for more answers than it has left', () => {
         20,
       ).slots,
     ).toHaveLength(20);
+  });
+});
+
+/**
+ * A D-114 second home split by template (God of War `hidden-boss`: the bomb's
+ * portrait, and المرحلة's «في أي جزء؟» over a bank of 33 bosses). Each home
+ * counts its own approved items against its own templates' capacity, so the
+ * bomb's items never fill المرحلة and the bank's size never lifts the bomb.
+ */
+describe('a family with a second home on another template', () => {
+  const hiddenBoss = {
+    familyKey: 'hidden-boss',
+    variants: [
+      { key: 'portrait', name: 'p', brief: 'p', pausedFor: ['marhala'] },
+      {
+        key: 'which-game',
+        name: 'w',
+        brief: 'w',
+        pausedFor: ['bomb'],
+        capacity: 33,
+      },
+    ],
+  };
+  const coverage = {
+    families: {
+      'hidden-boss': {
+        humanApprovedCount: 9,
+        byMechanic: { bomb: { humanApprovedCount: 9 } },
+      },
+    },
+  } as unknown as ScopeHistoricalCoverageReport;
+  const config = { familyCapacityPerVariant: 6 };
+
+  it('sizes each home from its own templates', () => {
+    expect(familyCapacity(hiddenBoss, config, 'bomb')).toBe(6);
+    expect(familyCapacity(hiddenBoss, config, 'marhala')).toBe(33);
+    expect(familyCapacity(hiddenBoss, config)).toBe(39);
+  });
+
+  it('counts each home’s own approved items', () => {
+    expect(familyApprovedCount(hiddenBoss, coverage, 'bomb')).toBe(9);
+    expect(familyApprovedCount(hiddenBoss, coverage, 'marhala')).toBe(0);
+  });
+
+  it('still counts every item of a family with one home', () => {
+    expect(
+      familyApprovedCount(
+        {
+          familyKey: 'hidden-boss',
+          variants: [{ key: 'p', name: 'p', brief: 'p' }],
+        },
+        coverage,
+        'marhala',
+      ),
+    ).toBe(9);
+    expect(
+      familyApprovedCount({ familyKey: 'hidden-boss' }, coverage, 'bomb'),
+    ).toBe(9);
   });
 });
 

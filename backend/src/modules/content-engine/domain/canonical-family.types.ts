@@ -213,6 +213,14 @@ export interface FamilyVariant {
   status?: FamilyGenerationStatus;
   pausedReason?: string;
   pausedFor?: string[];
+  /**
+   * Approved items this template can carry before it repeats itself, where
+   * the family's own `capacity` is not set; absent: the planner's default
+   * per template. A second home that is a bank (God of War `hidden-boss` ›
+   * `which-game`) says how many entries it has without capping the family's
+   * other home.
+   */
+  capacity?: number;
 }
 
 export const FAMILY_EVIDENCE_TYPES = ['none', 'image', 'audio'] as const;
