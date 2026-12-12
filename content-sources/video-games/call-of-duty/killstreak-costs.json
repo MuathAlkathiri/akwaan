@@ -2,7 +2,7 @@
   "dataset": "killstreak-costs",
   "scope": "video-games/call-of-duty",
   "generated": "2026-12-12",
-  "note": "Kill costs for the question 'In <Entry>, without Hardline, which Killstreak needs N kills?'. Usable entries: MW2 (2009) and Black Ops (2010), each cost verified by Call of Duty Wiki (Fandom, via MediaWiki API) plus one independent guide (hXcHector for MW2; SegmentNext for BO; Engadget pre-release list supports BO only). CoD4 and World at War withheld (3 streaks). MW3 (2011) withheld (pointstreaks). Pairs with equal cost exist in both usable entries, so each question omits the same-cost partner (field omittedSameCost). Arabic reasons are short Gulf colloquial drafts; cost numbers are the load-bearing part. Names are as shown by the sources; in-game spelling not independently confirmed for AC130/AC-130 and Blackbird.",
+  "note": "Kill costs for the question 'In <Entry>, without Hardline, which Killstreak needs N kills?'. Usable entries: MW2 (2009) and Black Ops (2010), each cost verified by Call of Duty Wiki (Fandom, via MediaWiki API) plus one independent guide (hXcHector for MW2; SegmentNext for BO; Engadget pre-release list supports BO only). CoD4 and World at War withheld (3 streaks). MW3 (2011) withheld (pointstreaks). Pairs with equal cost exist in both usable entries, so each question omits the same-cost partner (field omittedSameCost). Arabic reasons are short Gulf colloquial drafts; cost numbers are the load-bearing part. Names are the in-game names: every banked name matches the game's own English string table (MW2: KILLSTREAKS_*, Black Ops: KILLSTREAK_*), read 2026-12-12; AC130 (MW2) and Blackbird (Black Ops) carry inGameNameSources.",
   "hardline": {
     "Modern Warfare 2 (2009)": {
       "effect": "Each killstreak needs 1 less kill (UAV 3->2, Care Package 4->3, Predator 5->4 ...). Pro version only affects deathstreaks.",
@@ -399,8 +399,8 @@
       "entry": "Modern Warfare 2 (2009)",
       "name": "AC130",
       "nameVariants": [
-        "AC-130",
-        "AC-130 (killstreak)"
+        "AC-130 (Fandom page title; hXcHector)",
+        "Gunship (Fandom alternate name, other entries)"
       ],
       "kills": 11,
       "sources": [
@@ -426,7 +426,22 @@
       "confidence": "verified",
       "stable": true,
       "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording).",
-      "nameNote": "Wiki table shows 'AC130'; hXcHector and the wiki page title use 'AC-130'. In-game spelling not independently confirmed - coordinator to pick one."
+      "nameNote": "Wiki table shows 'AC130'; hXcHector and the wiki page title use 'AC-130'. In-game spelling not independently confirmed - coordinator to pick one.",
+      "inGameName": "AC130",
+      "inGameNameSources": [
+        {
+          "source": "MW2 (2009) English multiplayer string table (game-file dump, GitHub Hefesto0/CoD-Localized-Strings)",
+          "url": "https://github.com/Hefesto0/CoD-Localized-Strings/blob/main/Modern%20Warfare%202/english/localized_code_post_gfx_mp.str",
+          "quote": "REFERENCE KILLSTREAKS_AC130 / LANG_ENGLISH \"AC130\"; KILLSTREAKS_AC130_DESC \"Be the gunner of an AC130.\"",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom), AC-130 (killstreak), Modern Warfare 2 infobox",
+          "url": "https://callofduty.fandom.com/wiki/AC-130_(killstreak)",
+          "quote": "{{Infobox/killstreak |name=AC130 |type=Killstreak |kills=11",
+          "read": "2026-12-12 via MediaWiki API"
+        }
+      ]
     },
     {
       "entry": "Modern Warfare 2 (2009)",
@@ -468,13 +483,28 @@
           "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
           "quote": "Nuke / 25 Kills to Activate",
           "read": "2026-12-12"
+        },
+        {
+          "source": "MW2 (2009) mp/killstreakTable.csv (game-file dump, GitHub akaTrxgic/CoD-Tables)",
+          "url": "https://github.com/akaTrxgic/CoD-Tables/blob/main/MW2/killstreakTable.csv",
+          "quote": "6,nuke,KILLSTREAKS_TACTICAL_NUKE,KILLSTREAKS_TACTICAL_NUKE_DESC,25,...",
+          "read": "2026-12-12"
         }
       ],
       "confidence": "verified",
       "stable": true,
       "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording).",
       "excludeFromAnswers": true,
-      "flag": "Owner rule: too well known, never an answer. Recorded only."
+      "flag": "Owner rule: too well known, never an answer. Recorded only.",
+      "inGameName": "Tactical Nuke",
+      "inGameNameSources": [
+        {
+          "source": "MW2 (2009) English multiplayer string table",
+          "url": "https://github.com/Hefesto0/CoD-Localized-Strings/blob/main/Modern%20Warfare%202/english/localized_code_post_gfx_mp.str",
+          "quote": "REFERENCE KILLSTREAKS_TACTICAL_NUKE / LANG_ENGLISH \"Tactical Nuke\"",
+          "read": "2026-12-12"
+        }
+      ]
     },
     {
       "entry": "Black Ops (2010)",
@@ -803,7 +833,7 @@
       "entry": "Black Ops (2010)",
       "name": "Blackbird",
       "nameVariants": [
-        "Blackbird",
+        "SR-71 Blackbird (Fandom page title)",
         "SR-71"
       ],
       "kills": 8,
@@ -830,7 +860,22 @@
       "confidence": "verified",
       "stable": true,
       "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
-      "nameNote": "Wiki table shows 'Blackbird'; the wiki page is 'SR-71 Blackbird'; SegmentNext shows 'Blackbird'. Recommend display name 'Blackbird' (shown by two sources)."
+      "nameNote": "Wiki table shows 'Blackbird'; the wiki page is 'SR-71 Blackbird'; SegmentNext shows 'Blackbird'. Recommend display name 'Blackbird' (shown by two sources).",
+      "inGameName": "Blackbird",
+      "inGameNameSources": [
+        {
+          "source": "Black Ops (2010) English multiplayer string table (game-file dump, GitHub B2ORG/locstrings)",
+          "url": "https://github.com/B2ORG/locstrings/blob/main/t5/english/en_code_post_gfx_mp.str",
+          "quote": "REFERENCE KILLSTREAK_SATELLITE / LANG_ENGLISH \"Blackbird\"; KILLSTREAK_SATELLITE_INBOUND \"Blackbird inbound\"",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom), SR-71 Blackbird, Black Ops killstreak infobox",
+          "url": "https://callofduty.fandom.com/wiki/SR-71_Blackbird",
+          "quote": "{{Infobox/killstreak |name = Blackbird |type=Killstreak |price = 4500 |kills = 8",
+          "read": "2026-12-12 via MediaWiki API"
+        }
+      ]
     },
     {
       "entry": "Black Ops (2010)",
@@ -1232,6 +1277,33 @@
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
     },
     {
+      "key": "mw2-counter-uav-kill-count",
+      "form": "reverse",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 4,
+      "answer": "4",
+      "streak": "Counter-UAV",
+      "distractors": [
+        "3",
+        "5",
+        "6"
+      ],
+      "distractorKills": [
+        3,
+        5,
+        6
+      ],
+      "reasons": [
+        "3 رقم الـUAV، الستريك اللي يشوّش عليه",
+        "5 رقم الـPredator Missile",
+        "6 رقم الـPrecision Airstrike"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin mw2-counter-uav-4: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
+    },
+    {
       "key": "mw2-sentry-gun-5",
       "entry": "Modern Warfare 2 (2009)",
       "kills": 5,
@@ -1257,6 +1329,33 @@
       "note": "Predator Missile (5) left out. Cross-entry trap: Sentry Gun is 6 in Black Ops.",
       "bank": false,
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
+    },
+    {
+      "key": "mw2-sentry-gun-kill-count",
+      "form": "reverse",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 5,
+      "answer": "5",
+      "streak": "Sentry Gun",
+      "distractors": [
+        "4",
+        "6",
+        "7"
+      ],
+      "distractorKills": [
+        4,
+        6,
+        7
+      ],
+      "reasons": [
+        "4 رقم الـCare Package، والسنتري ينزل بصندوق مثله",
+        "6 رقم السنتري في Black Ops",
+        "7 رقم الـHarrier Strike"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin mw2-sentry-gun-5: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
     },
     {
       "key": "mw2-predator-missile-5",
@@ -1365,6 +1464,33 @@
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
     },
     {
+      "key": "mw2-attack-helicopter-kill-count",
+      "form": "reverse",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 7,
+      "answer": "7",
+      "streak": "Attack Helicopter",
+      "distractors": [
+        "5",
+        "9",
+        "11"
+      ],
+      "distractorKills": [
+        5,
+        9,
+        11
+      ],
+      "reasons": [
+        "5 رقم الـPredator Missile",
+        "9 رقم الـPave Low، الهيلكوبتر الأقوى",
+        "11 رقم الـChopper Gunner"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin mw2-attack-helicopter-7: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
+    },
+    {
       "key": "mw2-emergency-airdrop-8",
       "entry": "Modern Warfare 2 (2009)",
       "kills": 8,
@@ -1471,6 +1597,33 @@
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
     },
     {
+      "key": "mw2-chopper-gunner-kill-count",
+      "form": "reverse",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 11,
+      "answer": "11",
+      "streak": "Chopper Gunner",
+      "distractors": [
+        "7",
+        "9",
+        "15"
+      ],
+      "distractorKills": [
+        7,
+        9,
+        15
+      ],
+      "reasons": [
+        "7 رقم الـAttack Helicopter",
+        "9 رقمه في Black Ops",
+        "15 رقم الـEMP"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin mw2-chopper-gunner-11: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
+    },
+    {
       "key": "mw2-ac130-11",
       "entry": "Modern Warfare 2 (2009)",
       "kills": 11,
@@ -1493,7 +1646,7 @@
       "omittedSameCost": [
         "Chopper Gunner"
       ],
-      "note": "Chopper Gunner (11) left out. Spelling AC130 vs AC-130 unresolved.",
+      "note": "Chopper Gunner (11) left out. Spelling AC130 confirmed: the MW2 string table and the Fandom infobox both write «AC130» (2026-12-12).",
       "bank": true,
       "review": "Critic review 2026-12-12 (akwaan-content-critic): keep"
     },
@@ -1523,6 +1676,32 @@
       "review": "Critic review 2026-12-12 (akwaan-content-critic): fix, «Counter-UAV» (4, too far to tempt) replaced by «Stealth Bomber» (9)"
     },
     {
+      "key": "mw2-tactical-nuke-25",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 25,
+      "answer": "Tactical Nuke",
+      "distractors": [
+        "EMP",
+        "Chopper Gunner",
+        "AC130"
+      ],
+      "distractorKills": [
+        15,
+        11,
+        11
+      ],
+      "reasons": [
+        "الإي إم بي أعلى ستريك بعده، يبي 15 قتلة",
+        "تشوبر قنر يبي 11 قتلة",
+        "الـAC130 يبي 11 قتلة"
+      ],
+      "omittedSameCost": [],
+      "difficulty": "easy",
+      "note": "Owner decision 2026-12-12: the Nuke enters as an easy item (critic: «سهل = شك ثقة», D-041). Unique cost 25, nothing omitted. Cost verified by Fandom, hXcHector and the game's killstreakTable.csv.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added as an easy item (critic had flagged it missing, akwaan-content-critic 2026-12-12)."
+    },
+    {
       "key": "bo-spy-plane-3",
       "entry": "Black Ops (2010)",
       "kills": 3,
@@ -1548,6 +1727,33 @@
       "note": "RC-XD (3) left out. Review 2026-12-12: «Counter-Spy Plane» replaced by «SAM Turret», one name inside the other (the engine refuses nested options).",
       "bank": false,
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
+    },
+    {
+      "key": "bo-spy-plane-kill-count",
+      "form": "reverse",
+      "entry": "Black Ops (2010)",
+      "kills": 3,
+      "answer": "3",
+      "streak": "Spy Plane",
+      "distractors": [
+        "4",
+        "5",
+        "8"
+      ],
+      "distractorKills": [
+        4,
+        5,
+        8
+      ],
+      "reasons": [
+        "4 رقم الـCounter-Spy Plane",
+        "5 رقم الـCare Package",
+        "8 رقم الـBlackbird، النسخة المطوّرة منه"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin bo-spy-plane-3: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
     },
     {
       "key": "bo-rc-xd-3",
@@ -1656,6 +1862,33 @@
       "note": "Napalm Strike (5) left out. Cross-entry trap: Care Package is 4 in MW2.",
       "bank": false,
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
+    },
+    {
+      "key": "bo-care-package-kill-count",
+      "form": "reverse",
+      "entry": "Black Ops (2010)",
+      "kills": 5,
+      "answer": "5",
+      "streak": "Care Package",
+      "distractors": [
+        "3",
+        "4",
+        "6"
+      ],
+      "distractorKills": [
+        3,
+        4,
+        6
+      ],
+      "reasons": [
+        "3 رقم الـRC-XD",
+        "4 رقمه في MW2",
+        "6 رقم الـSentry Gun"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin bo-care-package-5: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
     },
     {
       "key": "bo-napalm-strike-5",
@@ -1820,6 +2053,33 @@
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
     },
     {
+      "key": "bo-blackbird-kill-count",
+      "form": "reverse",
+      "entry": "Black Ops (2010)",
+      "kills": 8,
+      "answer": "8",
+      "streak": "Blackbird",
+      "distractors": [
+        "3",
+        "7",
+        "11"
+      ],
+      "distractorKills": [
+        3,
+        7,
+        11
+      ],
+      "reasons": [
+        "3 رقم الـSpy Plane",
+        "7 رقم الـAttack Helicopter",
+        "11 رقم الـGunship"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin bo-blackbird-8: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
+    },
+    {
       "key": "bo-rolling-thunder-8",
       "entry": "Black Ops (2010)",
       "kills": 8,
@@ -1924,6 +2184,33 @@
       "note": "Attack Dogs (11) left out. Wii caveat applies to the answer.",
       "bank": false,
       "review": "Critic review 2026-12-12 (akwaan-content-critic): cut, same question text as its twin at this kill count (D-007); the better-known twin is kept"
+    },
+    {
+      "key": "bo-gunship-kill-count",
+      "form": "reverse",
+      "entry": "Black Ops (2010)",
+      "kills": 11,
+      "answer": "11",
+      "streak": "Gunship",
+      "distractors": [
+        "7",
+        "8",
+        "9"
+      ],
+      "distractorKills": [
+        7,
+        8,
+        9
+      ],
+      "reasons": [
+        "7 رقم الـAttack Helicopter",
+        "8 رقم الـRolling Thunder",
+        "9 رقم الـChopper Gunner"
+      ],
+      "omittedSameCost": [],
+      "note": "Reversed form of the cut twin bo-gunship-11: the streak is named, the options are kill counts, each a real cost in this entry.",
+      "bank": true,
+      "review": "Owner decision 2026-12-12: added in the reversed form the critic proposed (akwaan-content-critic 2026-12-12, «الـX كم قتلة ورا بعض يبي؟», kill counts as options); not yet re-reviewed as a finished item."
     }
   ],
   "withheld": [
@@ -1941,11 +2228,6 @@
       "entry": "Modern Warfare 3 (2011)",
       "name": "(whole entry)",
       "why": "Pointstreaks, not kill streaks: wiki Strike Chain page says rewards 'are awarded to players for accumulating a certain number of points', points are gained 'also for shooting down air support, and completing objectives'; Support package does not reset on death (Game Informer 2011: 'All of your kills during a round count towards your next killstreak, and you won't lose any progress if you catch a bullet to the head'; GamesRadar+: 'Pointstreaks DO NOT reset when you die'; Charlie INTEL: 'The Support strike never reset itself'); costs also differ per package. 'N kills in a row' would be false. Not banked."
-    },
-    {
-      "entry": "Modern Warfare 2 (2009)",
-      "name": "Tactical Nuke",
-      "why": "Cost 25 verified (Fandom + hXcHector) but excluded from answers by owner rule (too well known). Also not used as a distractor (too easy to eliminate)."
     }
   ]
 }

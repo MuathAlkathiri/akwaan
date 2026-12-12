@@ -87,3 +87,15 @@
 ## 2026-12-12 — where-it-happens مفتوحة نصّية
 
 قرار المالك: يُبنى البنك وتُفتح العائلة. `where-it-happens` صارت `active` لـ**اقرأ خصمك** فقط (`pausedFor: bomb, marhala`)، نصّية بلا صورة، `capacity: 15`، والسؤال «<المكان> في أي جزء؟» وخياراته الأربعة من `bank` كما هي (`content-sources/video-games/resident-evil/locations.json`، التفاصيل في `DATA.md`). اقرأ خصمك في هذا السكوب صار عائلتين: `missing-symbol` (10) و`where-it-happens` (15). راجع الأمثلة `akwaan-content-critic` (11 اعتماد، 5 تعديل، 2 رفض قبل التعديل، والرفض والتعديل مطبّقين). لم تُشغَّل أي دفعة توليد.
+
+## 2026-12-12 — Requiem داخل السكوب
+
+قرار المالك: Resident Evil Requiem (2026) صار من أجزاء السكوب، وانضاف لحدود `SCOPE.md`.
+
+- انضافت أماكنه الثلاثة الموثّقة لبنك `where-it-happens` بنفس قواعد الباقي: مصدران، جزء واحد بس (حقل الظهور في Fandom ما فيه إلا Requiem)، واسم ما يكشف الجزء.
+  - Wrenwood Hotel.
+  - Rhodes Hill Chronic Care Center.
+  - ARK: هذا اسمه في اللعبة، و«ARK Laboratory» عنوان صفحة الويكي بس.
+- Requiem صار خيارًا غلطًا في سؤالين يغري فيهما بإعداده الأمريكي الحديث: Tall Oaks (بدل RE4) وBaker Estate (بدل RE6).
+- `capacity` صار **18** = البنك.
+- الأسئلة الجديدة ما راجعها الناقد. لم تُشغَّل أي دفعة توليد.

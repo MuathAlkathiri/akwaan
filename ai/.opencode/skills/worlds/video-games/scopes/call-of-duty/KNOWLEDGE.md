@@ -237,7 +237,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "killstreak-recognition",
       "name": "Killstreaks",
-      "description": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه. وفي اقرأ خصمك (بيت ثانٍ، D-114): الجزء وعدد القتلات مكتوبين، والجواب الـKillstreak اللي يحتاجه، من bank فقط.",
+      "description": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه. وفي اقرأ خصمك (بيت ثانٍ، D-114): الجزء وعدد القتلات مكتوبين والجواب الـKillstreak اللي يحتاجه، أو الـKillstreak مكتوب والجواب عدد قتلاته؛ من bank فقط.",
       "playerSolve": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه",
       "modality": "image",
       "mechanicFit": {
@@ -248,7 +248,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       },
       "mechanicAngles": {
         "bomb": "تعرّف بصري: صورة الـKillstreak، والجواب اسمه",
-        "read-your-opponent": "سلّم المكافآت: العدد مكتوب، والجواب الـKillstreak اللي يحتاجه"
+        "read-your-opponent": "سلّم المكافآت: العدد مكتوب والجواب الـKillstreak، أو الـKillstreak مكتوب والجواب العدد"
       },
       "answerModes": [
         "match",
@@ -273,12 +273,12 @@ publisher material, supported by reliable gameplay evidence when needed.
         {
           "key": "kill-cost",
           "name": "كم قتلة؟",
-          "brief": "سؤال مكتوب بلا صورة: الجزء وعدد القتلات مكتوبين، و«بدون Hardline»؛ «أي Killstreak يبي <العدد> قتلات ورا بعض؟» والخيارات أسماء Killstreaks من نفس الجزء، ولا خيار ثانٍ بنفس العدد. السؤال والخيارات من bank بالحرف (content-sources/video-games/call-of-duty/killstreak-costs.json).",
+          "brief": "سؤال مكتوب بلا صورة، و«بدون Hardline» والجزء مكتوبين. شكلان: «أي Killstreak يبي <العدد> قتلات ورا بعض؟» والخيارات أسماء Killstreaks من نفس الجزء، ولا خيار ثانٍ بنفس العدد؛ أو مقلوب «الـ<Killstreak> كم قتلة ورا بعض يبي؟» والخيارات أعداد قتلات، كلها تكاليف حقيقية لستريكات في نفس الجزء، وواحد صحيح. السؤال والخيارات من bank بالحرف (content-sources/video-games/call-of-duty/killstreak-costs.json).",
           "evidenceType": "none",
           "pausedFor": [
             "bomb"
           ],
-          "capacity": 17
+          "capacity": 26
         }
       ],
       "bank": [
@@ -351,6 +351,72 @@ publisher material, supported by reliable gameplay evidence when needed.
             "الأسهل، يبي 3 قتلات بس",
             "صندوق مثله بس يبي 5 قتلات",
             "إسقاط جوي بأربع صناديق، يبي 8 قتلات"
+          ]
+        },
+        {
+          "key": "mw2-counter-uav-kill-count",
+          "variant": "kill-cost",
+          "brief": "Modern Warfare 2 (2009): الـKillstreak «Counter-UAV» يحتاج 4 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Modern Warfare 2 (2009)",
+            "Counter-UAV"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 4 | Killstreak Reward: Counter-UAV | Deploys a UAV that disables the enemies' radar and renders hostile UAVs useless."
+            },
+            {
+              "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+              "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+              "quote": "Counter-UAV / 4 Kills to Activate"
+            }
+          ],
+          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـCounter-UAV كم قتلة ورا بعض يبي؟",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "6"
+          ],
+          "reasons": [
+            "3 رقم الـUAV، الستريك اللي يشوّش عليه",
+            "5 رقم الـPredator Missile",
+            "6 رقم الـPrecision Airstrike"
+          ]
+        },
+        {
+          "key": "mw2-sentry-gun-kill-count",
+          "variant": "kill-cost",
+          "brief": "Modern Warfare 2 (2009): الـKillstreak «Sentry Gun» يحتاج 5 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Modern Warfare 2 (2009)",
+            "Sentry Gun"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 5 | Killstreak Reward: Sentry Gun | Player must throw a red smoke grenade to mark the location of an air drop package containing an M134 Minigun configured as an automatic M5 sentry gun."
+            },
+            {
+              "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+              "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+              "quote": "Sentry Gun / 5 Kills to Activate"
+            }
+          ],
+          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـSentry Gun كم قتلة ورا بعض يبي؟",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "7"
+          ],
+          "reasons": [
+            "4 رقم الـCare Package، والسنتري ينزل بصندوق مثله",
+            "6 رقم السنتري في Black Ops",
+            "7 رقم الـHarrier Strike"
           ]
         },
         {
@@ -463,6 +529,44 @@ publisher material, supported by reliable gameplay evidence when needed.
           ]
         },
         {
+          "key": "mw2-attack-helicopter-kill-count",
+          "variant": "kill-cost",
+          "brief": "Modern Warfare 2 (2009): الـKillstreak «Attack Helicopter» يحتاج 7 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Modern Warfare 2 (2009)",
+            "Attack Helicopter"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 7 | Killstreak Reward: Attack Helicopter | Deploys an Mi-24 Hind or AH-1 Cobra attack helicopter armed with a single machine gun that flies around the map and attacks enemy players."
+            },
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Attack_Helicopter",
+              "quote": "appears in Call of Duty: Modern Warfare 2 as a seven killstreak reward (six with Hardline)"
+            },
+            {
+              "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+              "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+              "quote": "Attack Helicopter / 7 Kills to Activate"
+            }
+          ],
+          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـAttack Helicopter كم قتلة ورا بعض يبي؟",
+          "options": [
+            "7",
+            "5",
+            "9",
+            "11"
+          ],
+          "reasons": [
+            "5 رقم الـPredator Missile",
+            "9 رقم الـPave Low، الهيلكوبتر الأقوى",
+            "11 رقم الـChopper Gunner"
+          ]
+        },
+        {
           "key": "mw2-emergency-airdrop-8",
           "variant": "kill-cost",
           "brief": "Modern Warfare 2 (2009): الـKillstreak «Emergency Airdrop» يحتاج 8 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ).",
@@ -539,6 +643,39 @@ publisher material, supported by reliable gameplay evidence when needed.
           ]
         },
         {
+          "key": "mw2-chopper-gunner-kill-count",
+          "variant": "kill-cost",
+          "brief": "Modern Warfare 2 (2009): الـKillstreak «Chopper Gunner» يحتاج 11 قتلة ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Modern Warfare 2 (2009)",
+            "Chopper Gunner"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 11 | Killstreak Reward: Chopper Gunner | Deploys an AH-64 Apache or Mi-28 Havoc attack helicopter, armed with a 25mm cannon, controlled by the player on the ground."
+            },
+            {
+              "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+              "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+              "quote": "Chopper Gunner / 11 Kills to Activate"
+            }
+          ],
+          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـChopper Gunner كم قتلة ورا بعض يبي؟",
+          "options": [
+            "11",
+            "7",
+            "9",
+            "15"
+          ],
+          "reasons": [
+            "7 رقم الـAttack Helicopter",
+            "9 رقمه في Black Ops",
+            "15 رقم الـEMP"
+          ]
+        },
+        {
           "key": "mw2-ac130-11",
           "variant": "kill-cost",
           "brief": "Modern Warfare 2 (2009): الـKillstreak «AC130» يحتاج 11 قتلة ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ).",
@@ -607,6 +744,82 @@ publisher material, supported by reliable gameplay evidence when needed.
             "قاذفة الشبح تبي 9 قتلات",
             "تشوبر قنر يبي 11 قتلة",
             "الـ AC130 يبي 11 قتلة"
+          ]
+        },
+        {
+          "key": "mw2-tactical-nuke-25",
+          "variant": "kill-cost",
+          "brief": "Modern Warfare 2 (2009): الـKillstreak «Tactical Nuke» يحتاج 25 قتلة ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). سؤال سهل.",
+          "subject": [
+            "Modern Warfare 2 (2009)",
+            "Tactical Nuke"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 25 | Killstreak Reward: Tactical Nuke | }."
+            },
+            {
+              "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+              "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+              "quote": "Nuke / 25 Kills to Activate"
+            },
+            {
+              "source": "MW2 (2009) mp/killstreakTable.csv (game-file dump, GitHub akaTrxgic/CoD-Tables)",
+              "url": "https://github.com/akaTrxgic/CoD-Tables/blob/main/MW2/killstreakTable.csv",
+              "quote": "6,nuke,KILLSTREAKS_TACTICAL_NUKE,KILLSTREAKS_TACTICAL_NUKE_DESC,25,..."
+            }
+          ],
+          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 25 قتلة ورا بعض؟",
+          "options": [
+            "Tactical Nuke",
+            "EMP",
+            "Chopper Gunner",
+            "AC130"
+          ],
+          "reasons": [
+            "الإي إم بي أعلى ستريك بعده، يبي 15 قتلة",
+            "تشوبر قنر يبي 11 قتلة",
+            "الـAC130 يبي 11 قتلة"
+          ]
+        },
+        {
+          "key": "bo-spy-plane-kill-count",
+          "variant": "kill-cost",
+          "brief": "Black Ops (2010): الـKillstreak «Spy Plane» يحتاج 3 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Black Ops (2010)",
+            "Spy Plane"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 3 | Killstreak Reward: Spy Plane | Displays enemy positions on mini-map, updating every 3–4 seconds for 45 seconds."
+            },
+            {
+              "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+              "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+              "quote": "Spy Plane - Kills required: 3"
+            },
+            {
+              "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+              "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+              "quote": "3 Kills - Spy Plane"
+            }
+          ],
+          "prompt": "في Black Ops (2010)، بدون Hardline: الـSpy Plane كم قتلة ورا بعض يبي؟",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "8"
+          ],
+          "reasons": [
+            "4 رقم الـCounter-Spy Plane",
+            "5 رقم الـCare Package",
+            "8 رقم الـBlackbird، النسخة المطوّرة منه"
           ]
         },
         {
@@ -688,6 +901,49 @@ publisher material, supported by reliable gameplay evidence when needed.
             "الـRC-XD يبي 3 قتلات، أول درجة في السلّم",
             "الصندوق يبي 5 قتلات",
             "بلاك بيرد يبي 8 قتلات"
+          ]
+        },
+        {
+          "key": "bo-care-package-kill-count",
+          "variant": "kill-cost",
+          "brief": "Black Ops (2010): الـKillstreak «Care Package» يحتاج 5 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Black Ops (2010)",
+            "Care Package"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 5 | Killstreak Reward: Care Package | Airdrop a random killstreak reward, ammunition, a Death Machine or a Grim Reaper."
+            },
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Care_Package",
+              "quote": "It now requires a five killstreak (four with Hardline) to obtain"
+            },
+            {
+              "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+              "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+              "quote": "Care Package - Kills required: 5"
+            },
+            {
+              "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+              "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+              "quote": "5 Kills - Care Package"
+            }
+          ],
+          "prompt": "في Black Ops (2010)، بدون Hardline: الـCare Package كم قتلة ورا بعض يبي؟",
+          "options": [
+            "5",
+            "3",
+            "4",
+            "6"
+          ],
+          "reasons": [
+            "3 رقم الـRC-XD",
+            "4 رقمه في MW2",
+            "6 رقم الـSentry Gun"
           ]
         },
         {
@@ -820,6 +1076,44 @@ publisher material, supported by reliable gameplay evidence when needed.
           ]
         },
         {
+          "key": "bo-blackbird-kill-count",
+          "variant": "kill-cost",
+          "brief": "Black Ops (2010): الـKillstreak «Blackbird» يحتاج 8 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Black Ops (2010)",
+            "Blackbird"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 8 | Killstreak Reward: Blackbird | Call in an SR-71 Blackbird which shows enemies and the directions in which they are facing."
+            },
+            {
+              "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+              "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+              "quote": "Blackbird - Kills required: 8"
+            },
+            {
+              "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+              "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+              "quote": "8 Kills - Blackbird"
+            }
+          ],
+          "prompt": "في Black Ops (2010)، بدون Hardline: الـBlackbird كم قتلة ورا بعض يبي؟",
+          "options": [
+            "8",
+            "3",
+            "7",
+            "11"
+          ],
+          "reasons": [
+            "3 رقم الـSpy Plane",
+            "7 رقم الـAttack Helicopter",
+            "11 رقم الـGunship"
+          ]
+        },
+        {
           "key": "bo-rolling-thunder-8",
           "variant": "kill-cost",
           "brief": "Black Ops (2010): الـKillstreak «Rolling Thunder» يحتاج 8 قتلات ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ).",
@@ -946,6 +1240,49 @@ publisher material, supported by reliable gameplay evidence when needed.
             "الكوبرا تبي 7 قتلات",
             "القاذفة تبي 8 قتلات",
             "تشوبر قنر يبي 9 قتلات"
+          ]
+        },
+        {
+          "key": "bo-gunship-kill-count",
+          "variant": "kill-cost",
+          "brief": "Black Ops (2010): الـKillstreak «Gunship» يحتاج 11 قتلة ورا بعض بدون Hardline (Call of Duty Wiki ومصدر ثانٍ). السؤال مقلوب: الـKillstreak مكتوب والجواب عدد القتلات.",
+          "subject": [
+            "Black Ops (2010)",
+            "Gunship"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Killstreak",
+              "quote": "Kills Required: 11 | Killstreak Reward: Gunship | }."
+            },
+            {
+              "source": "Call of Duty Wiki (Fandom)",
+              "url": "https://callofduty.fandom.com/wiki/Gunship_(Black_Ops)",
+              "quote": "is awarded upon achieving an 11 killstreak, or a 10 killstreak while using Hardline."
+            },
+            {
+              "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+              "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+              "quote": "Gunship - Kills required: 11"
+            },
+            {
+              "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+              "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+              "quote": "11 Kills - Gunship"
+            }
+          ],
+          "prompt": "في Black Ops (2010)، بدون Hardline: الـGunship كم قتلة ورا بعض يبي؟",
+          "options": [
+            "11",
+            "7",
+            "8",
+            "9"
+          ],
+          "reasons": [
+            "7 رقم الـAttack Helicopter",
+            "8 رقم الـRolling Thunder",
+            "9 رقم الـChopper Gunner"
           ]
         }
       ]
