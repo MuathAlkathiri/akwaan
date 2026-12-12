@@ -71,6 +71,7 @@
 
 **ما يعيد كل مركونة:**
 - **missing-symbol:** Data — قائمة موثّقة بألغاز الرموز الحقيقية لكل جزء (مثلًا: ألغاز تماثيل/ميداليات RPD وأقفال الأقراص في RE2 2019، ألغاز الشعارات في RE1، ألغاز الظل في RE7، ألغاز الأجراس/البيانو في Village)، مع لقطة in-game لكل لغز تُخفى فيها خانة واحدة، أي `imageAcquisition: upload` أو composer قصّ. بعدها دفعة 10 تجريبية.
+- **missing-symbol — تحديث 2026-12-12:** البيانات وصلت (`DATA.md`، `content-sources/video-games/resident-evil/symbol-puzzles.json`): 61 صفًا، 10 في `bank` العائلة (كلها verified بمصدرين)، `capacity: 10`. العائلة **باقية مركونة**؛ الخطوة التالية دفعة اقرأ خصمك تجريبية 10 على staging (~0.10 ر.س بسعر دفعة 6b133b1d) بقرار معاذ، ثم مراجعة.
 - **unknown-monster:** silhouette/detail يحتاجان صورًا مرفوعة؛ الصوت مسار غير مفحوص.
 - **survival-recipes / umbrella-files:** لا عائق محتوى معروف؛ دفعة 20 لكل واحدة حين يصل runtime المرحلة الجديد إلى staging. ملاحظة: `survival-recipes` تعتمد على وصفات خاصة بكل جزء (RE7 يختلف عن RE4 وVillage)، فتُراجع الوصفة مقابل الجزء المذكور.
 
