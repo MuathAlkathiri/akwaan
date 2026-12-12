@@ -29,7 +29,7 @@
 
 أسماء الخيارات بالإنجليزي كما تكتبها اللعبة (تحققت من كل اسم على صفحة Evil Resource الخاصة به في 2026-12-12).
 
-**capacity = 10.** صادقة لا أكثر: RE1 وREmake وRE3 وRE3 (2020) ما لها ولا صف يمر. وقوارير Village وكراتها تختبر نفس معرفة شعارات اللوردات، فالأفضل ما يجتمع أكثر من اثنين منها في تحدٍّ واحد.
+**capacity = 10.** صادقة لا أكثر: RE1 وREmake وRE3 وRE3 (2020) ما لها ولا صف يمر. وقوارير Village وكراتها تختبر نفس معرفة شعارات اللوردات، فما يجتمع أكثر من اثنين منها في دفعة حتى 7 أسئلة (`subject[0]` المشترك «Village Lord flask» / «Village Lord ball»).
 
 ## ليش سقط الباقي (الأنماط)
 
@@ -48,9 +48,9 @@
 ## الصور
 
 - كل صف فيه `pictures` بـ`showsAnswer`. أغلب الصور من Fandom وأدلة الألعاب، **وأغلبها لم يُفتح** (مكتوب في `note`). الحقوق **unknown** (فن Capcom عبر مواقع معجبين) — D-012.
-- العائلة `imageAcquisition: retrieve`: الصورة يجيبها media discovery من وصف البنك، وفحص «الجواب ظاهر» الموجود يرفض اللي تُظهر الجواب. **الفجوة:** البنك لا يقدر يثبّت صورة بعينها لكل لغز (لا يوجد `picture` في `FamilyBankEntry`). أصغر تغيير مقترح: حقل اختياري `picture: PinnedMedia` في مدخل البنك يُمرَّر كصورة مثبّتة، بنفس شكل `pinnedMediaOf` المستعمل في «لا تحرقها». غير منفّذ هنا.
+- العائلة الآن نصّية (`evidenceType: none`)، فلا يُبحث عن صورة. **الفجوة:** البنك لا يقدر يثبّت صورة بعينها لكل لغز (لا يوجد `picture` في `FamilyBankEntry`). أصغر تغيير مقترح: حقل اختياري `picture: PinnedMedia` في مدخل البنك يُمرَّر كصورة مثبّتة، بنفس شكل `pinnedMediaOf` المستعمل في «لا تحرقها». غير منفّذ هنا.
 
 ## الربط
 
-- `missing-symbol` في `ai/.opencode/skills/worlds/video-games/scopes/resident-evil/KNOWLEDGE.md`: `bank` (10)، `capacity: 10`، `answerModes: ["multiple_choice"]` (البنك يكتب أربعة خيارات، D-043)، والوصف يمنع أي لغز خارج البنك. **الحالة باقية `paused`** حتى دفعة تجريبية مراجَعة.
+- `missing-symbol` في `ai/.opencode/skills/worlds/video-games/scopes/resident-evil/KNOWLEDGE.md`: `bank` (10)، `capacity: 10`، `answerModes: ["multiple_choice"]` (البنك يكتب أربعة خيارات، D-043)، والوصف يمنع أي لغز خارج البنك. فُتحت `active` لاقرأ خصمك **نصّية بلا صورة** بقرار المالك 2026-12-12 (انظر `STATUS.md`).
 - الـspec `video-games-family-catalog.spec.ts` يقفل: البنك = صفوف `bank` في الملف، كلها verified بمصدرين، كل خيار غلط من `distractors` اللي سجّلها Data، والسؤال لا يذكر جوابه.
