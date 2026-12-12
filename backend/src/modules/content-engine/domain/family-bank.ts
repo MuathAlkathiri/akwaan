@@ -471,6 +471,30 @@ export function familyBankEntityId(
   return `family-bank:${familyKey}:${entryKey}`;
 }
 
+/**
+ * The entry's own names for the media library to be asked with (GTA prod job
+ * 6b1dc16f83296ae0acc28773, 2026-12-13: the Admin's «Ganton» map was not
+ * found, because the model wrote the picture's subject as «Ganton locator map
+ * GTA San Andreas»). `names` are the entry's subject names and its answer
+ * (the first accepted spelling): asked before the model's subject. `aliases`
+ * are the other accepted spellings («Starfish», «CJ»): short, so asked only
+ * after the model's subject, never ahead of a main name.
+ */
+export function familyBankLibraryNames(entry: FamilyBankEntry): {
+  names: string[];
+  aliases: string[];
+} {
+  const clean = (values: readonly string[] | undefined) =>
+    (values ?? []).map((value) => value.trim()).filter(Boolean);
+  const names = [
+    ...new Set([...clean(entry.subject), ...clean(entry.accepted).slice(0, 1)]),
+  ];
+  const aliases = clean(entry.accepted)
+    .slice(1)
+    .filter((alias) => !names.includes(alias));
+  return { names, aliases: [...new Set(aliases)] };
+}
+
 /** What the model is told about its slot. */
 export function familyBankBrief(entry: FamilyBankEntry): string {
   return [

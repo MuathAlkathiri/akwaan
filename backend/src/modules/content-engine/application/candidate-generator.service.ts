@@ -93,6 +93,7 @@ import {
   familyBankBrief,
   familyBankClaims,
   familyBankEntityId,
+  familyBankLibraryNames,
   familyBankRationale,
   familyBankSubjectCheck,
   type FamilyBankSubjectStamp,
@@ -3384,6 +3385,22 @@ export class CandidateGeneratorService {
               : {}),
           },
         };
+      }
+      // A bank entry's picture is looked up in the media library by the
+      // entry's own names before the model's wording of the subject (GTA prod
+      // 2026-12-13: «Ganton locator map GTA San Andreas» missed the Admin's
+      // «Ganton» map). See `familyBankLibraryNames`.
+      const bankIntent = (mergedAuthoring as { mediaIntent?: unknown })
+        .mediaIntent;
+      if (banked && bankIntent && typeof bankIntent === 'object') {
+        const { names, aliases } = familyBankLibraryNames(banked.entry);
+        if (names.length || aliases.length) {
+          (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
+            ...(bankIntent as Record<string, unknown>),
+            ...(names.length ? { libraryNames: names } : {}),
+            ...(aliases.length ? { libraryAliases: aliases } : {}),
+          };
+        }
       }
       // What the catalog says of this family's pictures, for the search and
       // the vision check: real photographs only, one part filling the frame

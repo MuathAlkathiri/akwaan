@@ -58,6 +58,12 @@ const RETRIEVE_PAUSED = new Set([
   // Staging batch 6b133d53 (2026-12-05): all eight team-up slots came back
   // as plain hero portraits, with no Team-Up ability or partner.
   'marvel-rivals/team-up',
+  // Owner, 2026-12-13 (prod job 6b1dc16f83296ae0acc28773): their القنبلة
+  // questions need an in-game screenshot no search finds; the batch's items
+  // came out without pictures.
+  'gta/place-and-map',
+  'gta/visual-recognition',
+  'gta/city-stores',
 ]);
 
 const RETRIEVE_OPENED = new Set([
@@ -69,10 +75,7 @@ const RETRIEVE_OPENED = new Set([
   'call-of-duty/zombies-lab',
   'god-of-war/visual-recognition',
   'god-of-war/hidden-boss',
-  'gta/place-and-map',
-  'gta/visual-recognition',
   'gta/mission-memory',
-  'gta/city-stores',
   'gta/cheat-codes',
   // The owner's replacements for المرحلة (2026-12-12): pictures the engine
   // can find by itself, questions and options from sourced banks.
@@ -2084,15 +2087,27 @@ describe('approved Video Games family catalogs', () => {
       expect(cheat.pausedFor).toEqual(['bomb']);
     });
 
+    it('pauses the screenshot families in القنبلة, their last home (2026-12-13)', () => {
+      for (const key of [
+        'place-and-map',
+        'city-stores',
+        'visual-recognition',
+      ]) {
+        const family = byKey(key);
+        expect(family.status).toBe('paused');
+        // Ratings kept: it comes back by removing status.
+        expect(family.mechanicFit?.bomb).toBe('EXCELLENT');
+        expect(family.pausedFor ?? []).not.toContain('bomb');
+        expect(family.pausedReason).toContain('2026-12-13');
+      }
+    });
+
     it('keeps GTA open in المرحلة, القنبلة and مين أقرب: never ALL_FAMILIES_PAUSED, every banked slot planned', () => {
       const OPEN: Record<string, string[]> = {
         marhala: ['cheat-codes', ...BANKED.marhala],
-        bomb: [
-          'place-and-map',
-          'visual-recognition',
-          'city-stores',
-          ...BANKED.bomb,
-        ],
+        // The screenshot families left القنبلة on 2026-12-13: only the
+        // banks remain, so a batch is never ALL_FAMILIES_PAUSED.
+        bomb: [...BANKED.bomb],
         closest: [
           'gameplay-numbers',
           'order-position',

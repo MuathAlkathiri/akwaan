@@ -64,7 +64,7 @@ franchise wikis when needed.
 
 ## Machine-Readable Family Catalog
 
-هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. اقرأ خصمك: `mission-memory` بقالب نصّي ثانٍ `mission-giver` «مين يعطيك المهمة؟» بلا صورة، من `bank` موثّق (قرار المالك 2026-12-12، D-114)؛ قالب اللقطة باقٍ للمرحلة كما هو. المرحلة (قرار المالك 2026-12-12 بعد رفض دفعة من 10): `mission-memory` موقوفة فيها (`pausedFor`)، و`heists` و`niko-phone` و`gangs-and-neighborhoods` و`recognize-sound` كان بيتها الوحيد المفتوح، فصارت `status: paused`؛ لأن أسئلتها تحتاج لقطة أو جملة صوتية ما تنجاب آليًا؛ `cheat-codes` باقية، وانضافت عائلتين بنك صورهما تنجاب آليًا: `character-face` «وجه الشخصية» (content-sources/video-games/gta/characters.json) و`entry-from-cover-or-map` «الجزء من غلافه أو خريطته» (content-sources/video-games/gta/entries.json). بعدها (قرار المالك 2026-12-12، بعد بحث في اختبارات الويب المشهورة): `character-face` انتقلت للقنبلة «في GTA، مين هذي الشخصية؟» والجواب الاسم يُكتب بأشكاله المقبولة؛ و`entry-from-cover-or-map` انقسمت: الغلاف للقنبلة بلا خيارات، والخريطة باقية في المرحلة بخيارات (`pausedFor` لكل قالب). وانضافت أربع عوائل بنك: `parody-brand` «الماركة الساخرة» و`quote-who-said` «اقتباس مكتوب ← مين قاله» للمرحلة، و`district-from-map` «الحي من الخريطة» للقنبلة، و`collectible-counts` «أرقام المقتنيات» لمين أقرب (content-sources/video-games/gta/: parody-brands.json، quotes.json، districts.json، collectibles.json).
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. اقرأ خصمك: `mission-memory` بقالب نصّي ثانٍ `mission-giver` «مين يعطيك المهمة؟» بلا صورة، من `bank` موثّق (قرار المالك 2026-12-12، D-114)؛ قالب اللقطة باقٍ للمرحلة كما هو. المرحلة (قرار المالك 2026-12-12 بعد رفض دفعة من 10): `mission-memory` موقوفة فيها (`pausedFor`)، و`heists` و`niko-phone` و`gangs-and-neighborhoods` و`recognize-sound` كان بيتها الوحيد المفتوح، فصارت `status: paused`؛ لأن أسئلتها تحتاج لقطة أو جملة صوتية ما تنجاب آليًا؛ `cheat-codes` باقية، وانضافت عائلتين بنك صورهما تنجاب آليًا: `character-face` «وجه الشخصية» (content-sources/video-games/gta/characters.json) و`entry-from-cover-or-map` «الجزء من غلافه أو خريطته» (content-sources/video-games/gta/entries.json). بعدها (قرار المالك 2026-12-12، بعد بحث في اختبارات الويب المشهورة): `character-face` انتقلت للقنبلة «في GTA، مين هذي الشخصية؟» والجواب الاسم يُكتب بأشكاله المقبولة؛ و`entry-from-cover-or-map` انقسمت: الغلاف للقنبلة بلا خيارات، والخريطة باقية في المرحلة بخيارات (`pausedFor` لكل قالب). وانضافت أربع عوائل بنك: `parody-brand` «الماركة الساخرة» و`quote-who-said` «اقتباس مكتوب ← مين قاله» للمرحلة، و`district-from-map` «الحي من الخريطة» للقنبلة، و`collectible-counts` «أرقام المقتنيات» لمين أقرب (content-sources/video-games/gta/: parody-brands.json، quotes.json، districts.json، collectibles.json). القنبلة (قرار المالك 2026-12-13): `place-and-map` و`city-stores` و`visual-recognition` صارت `status: paused` لأن سؤالها يحتاج لقطة من داخل اللعبة ما تنجاب آليًا؛ بيوت القنبلة المفتوحة في GTA: `character-face` وقالب الغلاف في `entry-from-cover-or-map` و`district-from-map`.
 
 ```akwaan-families
 {
@@ -94,13 +94,14 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "موقوفة (قرار المالك 2026-12-13): كانت القنبلة بيتها الوحيد المفتوح، وسؤالها يحتاج لقطة من داخل اللعبة ما تنجاب آليًا؛ دفعة 2026-12-13 طلعت أسئلتها بلا صور. تقييماتها باقية: ترجع بحذف status."
     },
     {
       "familyKey": "recognize-sound",
@@ -139,13 +140,14 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "موقوفة (قرار المالك 2026-12-13): كانت القنبلة بيتها الوحيد المفتوح، وسؤالها يحتاج لقطة من داخل اللعبة ما تنجاب آليًا؛ دفعة 2026-12-13 طلعت أسئلتها بلا صور. تقييماتها باقية: ترجع بحذف status."
     },
     {
       "familyKey": "gameplay-numbers",
@@ -1227,13 +1229,14 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "موقوفة (قرار المالك 2026-12-13): كانت القنبلة بيتها الوحيد المفتوح، وسؤالها يحتاج لقطة من داخل اللعبة ما تنجاب آليًا؛ دفعة 2026-12-13 طلعت أسئلتها بلا صور. تقييماتها باقية: ترجع بحذف status."
     },
     {
       "familyKey": "niko-phone",
