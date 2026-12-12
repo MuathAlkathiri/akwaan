@@ -69,6 +69,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 {
   "version": 1,
   "scope": "video-games.god-of-war",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-game",
     "title": "God of War",
@@ -116,8 +117,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "فحص ويكي قود أوف وور (2026-12-06): كل الويكي فيه 15 ملف صوت بس، ما تكفي عائلة. تنتظر مصدر صوت أوسع. القنبلة تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "status": "active",
       "pausedFor": [
         "read-your-opponent"
       ],

@@ -70,6 +70,7 @@ franchise wikis when needed.
 {
   "version": 1,
   "scope": "video-games.gta",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-game",
     "title": "Grand Theft Auto",
@@ -116,8 +117,7 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "فحص ويكي GTA (2026-12-06): فيه مقطع أو مقطعين لكل شخصية («<Name>-<Game>-Quote»)، لكن الموديل ما يعرف وش تقول الشخصية في المقطع، وفحص الصوت يرفض المقطع إذا ما طابق الجملة المطلوبة. تنتظر طريقة نعرف فيها نص المقطع. القنبلة تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "status": "active",
       "pausedFor": [
         "read-your-opponent"
       ],

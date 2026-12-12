@@ -494,6 +494,12 @@ export class GenerationPlannerService {
         )
           ? [SONG_PREVIEW_AUDIO_INSTRUCTION]
           : []),
+        ...(options.audioSource === 'game-youtube' &&
+        (plan.slots ?? []).some(
+          (slot) => (slot.evidenceType ?? slot.familyModality) === 'audio',
+        )
+          ? [GAME_YOUTUBE_AUDIO_INSTRUCTION]
+          : []),
         ...((plan.slots ?? []).some((slot) => slot.variantKey)
           ? [
               "A Direction that begins with TEMPLATE names the scenario that slot MUST be written in. It is not a suggestion: do not swap it for the family's usual example, and do not write two slots of one family in the same scenario. Two items of one family must differ in KIND, not only in their numbers or words.",
@@ -721,6 +727,21 @@ export const SONG_PREVIEW_AUDIO_INSTRUCTION = [
   '  - audioSourceContext: the song, artist, and album or year of the original studio version (never a remix, cover or live version).',
   '  - voiceClipKind "speech" for a sung line; voiceCharacterOrSource: the artist in Arabic; voiceReferenceTranscript: at most 4 words of that part.',
   'Pick only famous songs by the Scope\'s artists that are on music stores; never an obscure track, a cover, or a song with contested attribution.',
+].join('\n');
+
+/**
+ * Said to the generator when a game Scope's sounds come from YouTube
+ * (`audioSource: "game-youtube"`). The engine searches YouTube with
+ * `audioCue` and the game's title, so the cue must be the words a person
+ * would type to find that one sound, and the reviewer then picks the video and
+ * the second it starts at.
+ */
+export const GAME_YOUTUBE_AUDIO_INSTRUCTION = [
+  'A slot marked `Audio: REQUIRED` in this Scope plays a short clip (about 8 seconds) of ORIGINAL GAME AUDIO that a reviewer picks from YouTube results the engine searches for you. Fill the audio fields for that:',
+  '  - audioCue: the English words someone would type into YouTube to find this exact sound, naming the sound, the character or boss, and the game edition (e.g. "Pave Low inbound announcer Modern Warfare 2", "Sigrun boss theme God of War 2018", "Kratos Boy voice line God of War 2018"). Never a paraphrase, never Arabic.',
+  '  - audioSubject: the thing heard, in Latin script (the boss, the character, the killstreak); audioSubjectAr: the same in Arabic.',
+  '  - audioSourceContext: the game and edition, and where the sound plays (a match start, the boss fight, a cutscene).',
+  'Choose only sounds that are famous and easy to find in a single YouTube video: a boss or menu theme, a multiplayer announcer line, a character\'s catchphrase. Never a line you cannot quote exactly. The question must depend on hearing the clip and must not state its answer in text.',
 ].join('\n');
 
 export const retrievedInGamePictureInstruction = (
