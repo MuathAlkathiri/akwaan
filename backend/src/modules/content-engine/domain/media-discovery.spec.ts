@@ -24,6 +24,24 @@ describe('titleNamesSubject', () => {
     expect(titleNamesSubject(title, [subject, undefined])).toBe(false);
   });
 
+  it.each([
+    ['Grand Theft Auto IV cover.jpg', 'Grand Theft Auto V'],
+    ['Grand Theft Auto logo.svg', 'GTA V'],
+    ['Grand Theft Auto 3 box.jpg', 'Grand Theft Auto 4'],
+  ])('%s does not name the sequel %s', (title, subject) => {
+    expect(titleNamesSubject(title, [subject])).toBe(false);
+  });
+
+  it.each([
+    ['Grand Theft Auto V logo.svg', 'Grand Theft Auto V'],
+    ['قراند ٣.jpg', 'قراند 3'],
+    // A person's initial is not asked of the file's name.
+    ['Virgil van Dijk 2019.jpg', 'V. van Dijk'],
+    ['Smith at Wembley.jpg', 'J. Smith'],
+  ])('%s still names %s', (title, subject) => {
+    expect(titleNamesSubject(title, [subject])).toBe(true);
+  });
+
   it('never matches an empty subject', () => {
     expect(titleNamesSubject('anything.jpg', ['', 'F.C.'])).toBe(false);
   });
