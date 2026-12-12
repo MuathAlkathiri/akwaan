@@ -194,6 +194,11 @@ describe("home is a dashboard of Worlds", () => {
     // makes the product's claim, not that it is punctuated a particular way.
     expect(headline).toHaveTextContent("3 عوالم مختلفة");
     expect(headline).toHaveTextContent("منافسة واحدة");
+    // The name has to be in the hero itself, not only the footer: it is what
+    // lets a search result show «أكوان» rather than the bare domain.
+    const lead = headline.nextElementSibling;
+    expect(lead?.tagName).toBe("P");
+    expect(lead).toHaveTextContent(/^أكوان لعبة تحديات جماعية/);
     // Each active World is a circular portal button keyed by its name.
     expect(
       screen.getByRole("button", { name: "كرة القدم" }),

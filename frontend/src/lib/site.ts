@@ -4,6 +4,8 @@
  * The address was written out in `layout.tsx`, `robots.ts` and `sitemap.ts`
  * separately; a fourth copy for structured data would be the one that drifts.
  */
+import { SOCIAL_LINKS } from "@/lib/social";
+
 export const SITE_URL = "https://playakwaan.com";
 
 export const SITE_NAME = "أكوان";
@@ -22,6 +24,36 @@ export const SITE_DESCRIPTION =
  * together; the bare name alone cannot.
  */
 const ALTERNATE_NAMES = ["اكوان", "لعبة أكوان", "Akwaan", "akwaan"] as const;
+
+/**
+ * The official channels, read from `social.ts` so a new one lands here too.
+ * `sameAs` is how a crawler learns that the TikTok account and this site are
+ * one أكوان.
+ */
+function officialProfiles(): string[] {
+  return SOCIAL_LINKS.map((link) => link.href);
+}
+
+/**
+ * Who publishes the game, as Google reads it for the name and logo shown in
+ * results. A publisher is an `Organization` by schema.org's own definition;
+ * the game itself stays `VideoGame` (see below). The logo is the full mark at
+ * 180px: Google wants at least 112px, so the 96px favicon would be too small.
+ */
+function publisher(): Record<string, unknown> {
+  return {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/apple-icon.png`,
+      width: 180,
+      height: 180,
+    },
+    sameAs: officialProfiles(),
+  };
+}
 
 /**
  * The home page's JSON-LD.
@@ -49,6 +81,8 @@ export function siteStructuredData(): Record<string, unknown> {
     applicationCategory: "GameApplication",
     operatingSystem: "Any",
     numberOfPlayers: { "@type": "QuantitativeValue", minValue: 2 },
+    sameAs: officialProfiles(),
+    publisher: publisher(),
   };
 }
 
@@ -66,5 +100,6 @@ export function websiteStructuredData(): Record<string, unknown> {
     alternateName: [...ALTERNATE_NAMES],
     url: SITE_URL,
     inLanguage: "ar",
+    publisher: publisher(),
   };
 }
