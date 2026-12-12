@@ -53,7 +53,11 @@ const fold = (value: string): string =>
 export function rankYoutubeVideos(
   videos: readonly YoutubeVideo[],
   artistNames: readonly string[] = [],
+  options: { minSeconds?: number } = {},
 ): YoutubeVideo[] {
+  // A game sound can be a ten-second upload of one announcer line; a song
+  // shorter than MIN_SECONDS is a teaser.
+  const minSeconds = options.minSeconds ?? MIN_SECONDS;
   const artists = artistNames.map(fold).filter((name) => name.length >= 3);
   const official = (video: YoutubeVideo) => {
     const channel = fold(video.channel);
@@ -65,7 +69,7 @@ export function rankYoutubeVideos(
   const usable = videos.filter(
     (video) =>
       video.seconds === null ||
-      (video.seconds >= MIN_SECONDS && video.seconds <= MAX_SECONDS),
+      (video.seconds >= minSeconds && video.seconds <= MAX_SECONDS),
   );
   return [...usable.filter(official), ...usable.filter((v) => !official(v))];
 }
