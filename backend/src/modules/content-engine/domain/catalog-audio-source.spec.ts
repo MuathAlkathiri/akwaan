@@ -85,14 +85,16 @@ describe('game-youtube audio source', () => {
     );
   };
 
-  it('is declared by God of War, Call of Duty and GTA, with recognize-sound open for المرحلة only', () => {
+  it('is declared by God of War, Call of Duty and GTA, with recognize-sound open for المرحلة only (GTA paused 2026-12-12)', () => {
     for (const scope of ['god-of-war', 'call-of-duty', 'gta']) {
       const catalog = read(scope);
       expect(catalog.audioSource).toBe('game-youtube');
       const sound = catalog.families.find(
         (family) => family.familyKey === 'recognize-sound',
       )!;
-      expect(sound.status).toBe('active');
+      // GTA's recognize-sound was paused by the owner on 2026-12-12 (a
+      // rejected المرحلة batch): the source stays declared for when it opens.
+      expect(sound.status).toBe(scope === 'gta' ? 'paused' : 'active');
       expect(sound.pausedFor).toEqual(['read-your-opponent']);
     }
     expect(

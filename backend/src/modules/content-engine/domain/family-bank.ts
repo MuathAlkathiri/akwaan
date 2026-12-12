@@ -73,7 +73,16 @@ export interface FamilyBankEntry {
   /** «مين أقرب»: the answer on the slider. */
   correctValue?: number;
   slider?: FamilyBankSlider;
+  /**
+   * How hard the entry is, when Data rated it (GTA «وجه الشخصية»: how famous
+   * the character is). Given, the planner prefers an entry at the slot's own
+   * difficulty and the item carries the entry's. Absent: as before.
+   */
+  difficulty?: FamilyBankDifficulty;
 }
+
+export const FAMILY_BANK_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type FamilyBankDifficulty = (typeof FAMILY_BANK_DIFFICULTIES)[number];
 
 const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_OPTIONS = 4;
@@ -188,9 +197,21 @@ export function parseFamilyBank(
         };
       readings = parsed as FamilyBankReading[];
     }
+    if (
+      value.difficulty !== undefined &&
+      !FAMILY_BANK_DIFFICULTIES.includes(
+        value.difficulty as FamilyBankDifficulty,
+      )
+    )
+      return {
+        error: `${at} (${key}) has a difficulty other than easy, medium or hard`,
+      };
     const entry: FamilyBankEntry = {
       key,
       ...(variant ? { variant } : {}),
+      ...(value.difficulty !== undefined
+        ? { difficulty: value.difficulty as FamilyBankDifficulty }
+        : {}),
       brief,
       ...(subject ? { subject } : {}),
       ...(readings ? { readings } : {}),
@@ -352,7 +373,8 @@ function isOtherHome(family: BankFamily, variantKey?: string): boolean {
 export function planFamilyBank(input: {
   families: ReadonlyArray<BankFamily>;
   slots: ReadonlyArray<
-    { familyKey?: string | null; variantKey?: string } | undefined
+    | { familyKey?: string | null; variantKey?: string; difficulty?: string }
+    | undefined
   >;
   seed: string;
   /** `familyKey:entryKey` of entries already in the library. */
@@ -388,7 +410,13 @@ export function planFamilyBank(input: {
     const otherSubject = unseen.filter(
       (entry) => !entry.subject?.length || !subjects.has(entry.subject[0]),
     );
-    const pool = otherSubject.length ? otherSubject : unseen;
+    const spread = otherSubject.length ? otherSubject : unseen;
+    // An entry rated at the slot's difficulty first, while one is left: a
+    // famous face for an easy slot, a side character for a hard one.
+    const level = spread.filter(
+      (entry) => entry.difficulty && entry.difficulty === slot?.difficulty,
+    );
+    const pool = level.length ? level : spread;
     if (!pool.length) {
       unplanned.push(ordinal);
       return;

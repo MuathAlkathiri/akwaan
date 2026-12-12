@@ -14,7 +14,7 @@ const COUNTS: Record<string, number> = {
   valorant: 11,
   'call-of-duty': 9,
   minecraft: 14,
-  gta: 14,
+  gta: 16,
   overwatch: 11,
   fifa: 8,
   'god-of-war': 10,
@@ -72,11 +72,12 @@ const RETRIEVE_OPENED = new Set([
   'gta/place-and-map',
   'gta/visual-recognition',
   'gta/mission-memory',
-  'gta/gangs-and-neighborhoods',
-  'gta/heists',
   'gta/city-stores',
-  'gta/niko-phone',
   'gta/cheat-codes',
+  // The owner's replacements for المرحلة (2026-12-12): pictures the engine
+  // can find by itself, questions and options from sourced banks.
+  'gta/character-face',
+  'gta/entry-from-cover-or-map',
   'marvel-rivals/place-and-map',
   'marvel-rivals/visual-recognition',
   'minecraft/place-and-map',
@@ -120,7 +121,20 @@ const AUDIO_UPLOAD_OPENED = new Set([
   // reviewer picks each clip with a start second.
   'god-of-war/recognize-sound',
   'call-of-duty/recognize-sound',
+]);
+
+/**
+ * GTA families whose only open home was المرحلة, paused there by the owner on
+ * 2026-12-12 after rejecting a batch of ten: each question needed one exact
+ * in-game shot or voice line the engine cannot fetch, so it came back with no
+ * media. Paused outright (their one home, D-114), ratings kept: removing
+ * `status` brings each back.
+ */
+const MARHALA_REJECTED = new Set([
   'gta/recognize-sound',
+  'gta/gangs-and-neighborhoods',
+  'gta/heists',
+  'gta/niko-phone',
 ]);
 
 /**
@@ -158,7 +172,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 98 scoped families', () => {
+  it('registers exactly the nine approved scopes and 100 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -239,6 +253,12 @@ describe('approved Video Games family catalogs', () => {
           expect(drawable).toEqual(['marhala']);
           continue;
         }
+        if (MARHALA_REJECTED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('paused');
+          expect(family.pausedReason).toContain('2026-12-12');
+          expect(drawable).toEqual(['marhala']);
+          continue;
+        }
         if (RETRIEVE_PAUSED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('paused');
           expect(family.pausedReason).toBeTruthy();
@@ -247,7 +267,10 @@ describe('approved Video Games family catalogs', () => {
         }
         if (retrieved) {
           expect(family.status).toBe('active');
-          expect(family.pausedReason).toBeUndefined();
+          // An active family's reason can only explain a challenge it is
+          // paused for (GTA mission-memory in المرحلة, 2026-12-12).
+          if (family.pausedReason) expect(family.pausedFor?.length).toBeGreaterThan(0);
+          else expect(family.pausedReason).toBeUndefined();
           expect(family.imageAcquisition).toBe('retrieve');
           continue;
         }
@@ -274,7 +297,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(98);
+    expect(total).toBe(100);
     expect(sharedUses).toBe(28);
   });
 
@@ -627,6 +650,7 @@ describe('approved Video Games family catalogs', () => {
       if (RETRIEVE_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (CLOSEST_MODES_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (AUDIO_UPLOAD_OPENED.has(`gta/${family.familyKey}`)) continue;
+      if (MARHALA_REJECTED.has(`gta/${family.familyKey}`)) continue;
       if (family.modality === 'image' || family.modality === 'audio') {
         expect(family.status).toBe('paused');
         expect(family.pausedReason).toBeTruthy();
@@ -1263,8 +1287,39 @@ describe('approved Video Games family catalogs', () => {
         paused: ['marhala'],
       },
     ] as const;
+    // GTA's picture home (المرحلة) was paused by the owner on 2026-12-12; its
+    // text home stays, checked below with the other.
+    const LIVE_HOMES = HOMES.filter((home) => home.scope !== 'gta');
 
-    it.each(HOMES)(
+    it('gta/mission-memory keeps its text home after المرحلة was paused (2026-12-12)', () => {
+      const catalog = load('gta');
+      const family = catalog.families.find(
+        (f) => f.familyKey === 'mission-memory',
+      )!;
+      expect(family.status).toBe('active');
+      expect(family.pausedFor).toEqual(['bomb', 'marhala']);
+      expect(family.pausedReason).toContain('2026-12-12');
+      expect(family.variants!.map((v) => v.key)).toEqual([
+        'mission-shot',
+        'mission-giver',
+      ]);
+      for (const seed of ['a', 'b', 'c', 'd', 'e']) {
+        const { slots } = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'gta',
+          mechanicKey: 'marhala',
+          count: 8,
+          difficultyQuotas: { medium: 8 },
+          catalog,
+          seed: `gta-marhala-${seed}`,
+        });
+        expect(slots.some((slot) => slot.familyKey === 'mission-memory')).toBe(
+          false,
+        );
+      }
+    });
+
+    it.each(LIVE_HOMES)(
       '$scope/$familyKey keeps its live picture angle and adds a text template',
       ({ scope, familyKey, live, liveVariant, textVariant, paused }) => {
         const family = load(scope).families.find(
@@ -1309,7 +1364,7 @@ describe('approved Video Games family catalogs', () => {
       },
     );
 
-    it.each(HOMES)(
+    it.each(LIVE_HOMES)(
       '$scope $live still draws $familyKey as a picture, untouched by the bank',
       ({ scope, familyKey, live, liveVariant }) => {
         const catalog = load(scope);
@@ -1959,5 +2014,224 @@ describe('approved Video Games family catalogs', () => {
       answers.add(row.game);
     }
     expect(answers).toEqual(new Set(GREEK));
+  });
+  describe('GTA المرحلة after the owner rejected a batch of ten (2026-12-12)', () => {
+    const source = `${BASE}/gta/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'gta' },
+    );
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'gta',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    const OPEN = ['cheat-codes', 'character-face', 'entry-from-cover-or-map'];
+    const NEW = ['character-face', 'entry-from-cover-or-map'];
+    const byKey = (key: string) => families.find((f) => f.familyKey === key)!;
+    const data = <T,>(file: string): T =>
+      JSON.parse(
+        readFileSync(
+          resolve(ROOT, `content-sources/video-games/gta/${file}`),
+          'utf8',
+        ),
+      ) as T;
+
+    it('pauses the five rejected families in المرحلة and keeps cheat-codes open', () => {
+      for (const key of [
+        'recognize-sound',
+        'gangs-and-neighborhoods',
+        'heists',
+        'niko-phone',
+      ]) {
+        const family = byKey(key);
+        // المرحلة was their only open home: paused outright, ratings kept.
+        expect(family.status).toBe('paused');
+        expect(family.mechanicFit?.marhala).toBe('EXCELLENT');
+        expect(family.pausedFor ?? []).not.toContain('marhala');
+        expect(family.pausedReason).toContain('2026-12-12');
+      }
+      expect(byKey('mission-memory').pausedFor).toContain('marhala');
+      const cheat = byKey('cheat-codes');
+      expect(cheat.status).toBe('active');
+      expect(cheat.pausedFor).toEqual(['bomb']);
+    });
+
+    it('opens المرحلة on cheat-codes and the two new families only, never ALL_FAMILIES_PAUSED', () => {
+      const drawn = new Set<string>();
+      for (let run = 0; run < 30; run += 1) {
+        // A throw here is the planner's NO_COMPATIBLE_FAMILIES_FOR_MECHANIC,
+        // which the Admin reports as ALL_FAMILIES_PAUSED.
+        const { slots } = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'gta',
+          mechanicKey: 'marhala',
+          count: 10,
+          difficultyQuotas: { easy: 3, medium: 4, hard: 3 },
+          catalog,
+          seed: `gta-marhala-open-${run}`,
+        });
+        expect(slots).toHaveLength(10);
+        for (const slot of slots) {
+          expect(OPEN).toContain(slot.familyKey);
+          drawn.add(slot.familyKey!);
+          if (NEW.includes(slot.familyKey!)) {
+            expect(slot.evidenceType).toBe('image');
+            expect(slot.imageAcquisition).toBe('retrieve');
+          }
+        }
+        // Every slot of a new family is a bank entry: question and options
+        // are the catalog's, nothing is written from nothing.
+        const { plans, unplanned } = planFamilyBank({
+          families,
+          slots,
+          seed: `m-${run}`,
+        });
+        expect(unplanned).toEqual([]);
+        const newSlots = slots.filter((slot) => NEW.includes(slot.familyKey!));
+        expect(
+          [...plans.values()].filter((plan) => NEW.includes(plan.familyKey)),
+        ).toHaveLength(newSlots.length);
+        // A rated entry lands on a slot of its own difficulty while one is left.
+        slots.forEach((slot, ordinal) => {
+          const plan = plans.get(ordinal);
+          if (plan?.familyKey === 'character-face')
+            expect(plan.entry.difficulty).toBe(slot.difficulty);
+        });
+      }
+      expect(drawn).toEqual(new Set(OPEN));
+    });
+
+    it('homes both new families in المرحلة only, as bank multiple choice', () => {
+      for (const key of NEW) {
+        const family = byKey(key);
+        expect(family.status).toBe('active');
+        expect(family.modality).toBe('image');
+        expect(family.evidenceType).toBe('image');
+        expect(family.imageAcquisition).toBe('retrieve');
+        expect(family.answerModes).toEqual(['multiple_choice']);
+        expect(family.mechanicFit).toEqual({
+          marhala: 'EXCELLENT',
+          'read-your-opponent': 'DO_NOT_FORCE',
+          bomb: 'DO_NOT_FORCE',
+          closest: 'DO_NOT_FORCE',
+        });
+        expect(family.pausedFor).toBeUndefined();
+        for (const entry of family.bank!) {
+          expect(entry.options).toHaveLength(4);
+          // No question names its answer.
+          expect(entry.prompt).not.toContain(entry.options![0]);
+        }
+      }
+    });
+
+    it('builds «وجه الشخصية» from verified two-source characters, options from the same entry', () => {
+      const characters = data<{
+        rows: {
+          key: string;
+          entry: string;
+          name: string;
+          difficulty: string;
+          verdict: string;
+          fandom: { url: string; quote: string };
+          secondSource: { url: string; quote: string };
+        }[];
+      }>('characters.json');
+      const family = byKey('character-face');
+      const bank = family.bank!;
+      const verified = characters.rows.filter((r) => r.verdict === 'verified');
+      expect(bank.map((e) => e.key)).toEqual(verified.map((r) => r.key));
+      expect(bank.length).toBeGreaterThanOrEqual(40);
+      // Honest capacity: one question per banked character.
+      expect(family.capacity).toBe(bank.length);
+      const perEntry = new Map<string, number>();
+      for (const row of verified)
+        perEntry.set(row.entry, (perEntry.get(row.entry) ?? 0) + 1);
+      expect([...perEntry.keys()].sort()).toEqual(
+        [
+          'GTA III',
+          'GTA Vice City',
+          'GTA San Andreas',
+          'GTA Liberty City Stories',
+          'GTA Vice City Stories',
+          'GTA IV',
+          'The Lost and Damned',
+          'The Ballad of Gay Tony',
+          'GTA V',
+        ].sort(),
+      );
+      for (const count of perEntry.values())
+        expect(count).toBeGreaterThanOrEqual(4);
+      // One name is the answer under one entry only.
+      expect(new Set(verified.map((r) => r.name)).size).toBe(verified.length);
+      for (const entry of bank) {
+        const row = verified.find((r) => r.key === entry.key)!;
+        expect(entry.prompt).toBe('مين هذي الشخصية؟');
+        expect(entry.options![0]).toBe(row.name);
+        expect(entry.difficulty).toBe(row.difficulty);
+        const sameEntry = new Set(
+          verified.filter((r) => r.entry === row.entry).map((r) => r.name),
+        );
+        for (const option of entry.options!) expect(sameEntry).toContain(option);
+        expect(entry.readings).toHaveLength(2);
+        expect(entry.readings![0].url).toBe(row.fandom.url);
+        expect(entry.readings![0].url).toMatch(/^https:\/\/gta\.fandom\.com\//);
+        expect(entry.readings![1].url).toBe(row.secondSource.url);
+      }
+      const levels = new Set(bank.map((e) => e.difficulty));
+      expect(levels).toEqual(new Set(['easy', 'medium', 'hard']));
+    });
+
+    it('builds «الجزء من غلافه أو خريطته» from one cover and at most one map per entry', () => {
+      const entries = data<{
+        rows: {
+          entry: string;
+          cover: { fandomFile: string; wikipediaPage: string };
+          map: { fandomFile?: string; excluded?: string };
+        }[];
+      }>('entries.json');
+      const family = byKey('entry-from-cover-or-map');
+      const bank = family.bank!;
+      const covers = bank.filter((e) => e.variant === 'cover');
+      const maps = bank.filter((e) => e.variant === 'map');
+      expect(covers).toHaveLength(entries.rows.length);
+      expect(maps).toHaveLength(
+        entries.rows.filter((r) => r.map.fandomFile).length,
+      );
+      expect(entries.rows.length).toBeGreaterThanOrEqual(10);
+      // The bank is small: capacity is cover + map per entry, not inflated.
+      expect(family.capacity).toBeUndefined();
+      const variant = (key: string) =>
+        family.variants!.find((v) => v.key === key)!;
+      expect(variant('cover').capacity).toBe(covers.length);
+      expect(variant('map').capacity).toBe(maps.length);
+      const labels = new Set(entries.rows.map((r) => r.entry));
+      const TWINS: Record<string, string> = {
+        'GTA III': 'GTA Liberty City Stories',
+        'GTA Vice City': 'GTA Vice City Stories',
+        'GTA IV': 'The Lost and Damned',
+      };
+      for (const entry of bank) {
+        expect(entry.prompt).toBe('أي جزء من GTA؟');
+        expect(labels).toContain(entry.options![0]);
+        for (const option of entry.options!) expect(labels).toContain(option);
+        expect(entry.reasons).toHaveLength(3);
+        // A map never sits beside the entry that shares its city map.
+        if (entry.variant === 'map') {
+          const twin = TWINS[entry.options![0]];
+          if (twin) expect(entry.options).not.toContain(twin);
+          expect(entry.options).not.toContain('The Ballad of Gay Tony');
+        }
+      }
+      for (const row of entries.rows) {
+        expect(row.cover.fandomFile).toMatch(/^https:\/\/gta\.fandom\.com\/wiki\/File:/);
+        expect(row.cover.wikipediaPage).toMatch(/^https:\/\/en\.wikipedia\.org\//);
+        expect(Boolean(row.map.fandomFile) !== Boolean(row.map.excluded)).toBe(true);
+      }
+    });
   });
 });

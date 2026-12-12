@@ -3261,7 +3261,8 @@ export class CandidateGeneratorService {
       let catalogAnswer: CatalogAnswerStamp | undefined;
       let catalogSearch: string | undefined;
       let catalogCloseUpPart: string | undefined;
-      let slotDifficulty = assignedSlot?.difficulty;
+      // A bank entry Data rated carries its own difficulty (family-bank.ts).
+      let slotDifficulty = banked?.entry.difficulty ?? assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
       if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
