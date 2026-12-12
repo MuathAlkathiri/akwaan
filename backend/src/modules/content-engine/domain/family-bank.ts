@@ -305,8 +305,52 @@ const pick = <T>(items: readonly T[], seed: string): T =>
  * for its template is reported; the caller refuses the batch before anything
  * is spent.
  */
+/** The family's shape `planFamilyBank` reads beyond its bank. */
+interface BankFamily {
+  familyKey: string;
+  bank?: FamilyBankEntry[];
+  mechanicFit?: Readonly<Record<string, string>>;
+  pausedFor?: readonly string[];
+  variants?: ReadonlyArray<{
+    key: string;
+    status?: string;
+    pausedFor?: readonly string[];
+  }>;
+}
+
+/**
+ * Whether `variantKey` is a template no bank entry is for, open only to
+ * challenges every banked template is closed to. A template paused outright,
+ * or one sharing a challenge with a banked template, is not: a slot forced
+ * onto it is refused rather than written from nothing.
+ */
+function isOtherHome(family: BankFamily, variantKey?: string): boolean {
+  const variant = family.variants?.find((v) => v.key === variantKey);
+  if (!variant || variant.status === 'paused') return false;
+  const open = (template: NonNullable<BankFamily['variants']>[number]) =>
+    Object.entries(family.mechanicFit ?? {})
+      .filter(
+        ([mechanic, fit]) =>
+          fit !== 'DO_NOT_FORCE' &&
+          !family.pausedFor?.includes(mechanic) &&
+          template.status !== 'paused' &&
+          !template.pausedFor?.includes(mechanic),
+      )
+      .map(([mechanic]) => mechanic);
+  const bankedKeys = new Set((family.bank ?? []).map((entry) => entry.variant));
+  const banked = (family.variants ?? []).filter((v) => bankedKeys.has(v.key));
+  const mine = open(variant);
+  return (
+    mine.length > 0 &&
+    banked.length > 0 &&
+    mine.every((mechanic) =>
+      banked.every((template) => !open(template).includes(mechanic)),
+    )
+  );
+}
+
 export function planFamilyBank(input: {
-  families: ReadonlyArray<{ familyKey: string; bank?: FamilyBankEntry[] }>;
+  families: ReadonlyArray<BankFamily>;
   slots: ReadonlyArray<
     { familyKey?: string | null; variantKey?: string } | undefined
   >;
@@ -323,12 +367,16 @@ export function planFamilyBank(input: {
       (candidate) => candidate.familyKey === slot?.familyKey,
     );
     if (!family?.bank?.length) return;
+    const serves = (entry: FamilyBankEntry) =>
+      !entry.variant || !slot?.variantKey || entry.variant === slot.variantKey;
+    // A template no entry is written for, on another challenge than every
+    // banked template, is the family's other home (D-114): its slot is
+    // generated as before. God of War `hidden-boss` banks «في أي جزء؟» for
+    // المرحلة, and its portrait keeps the bomb's picture search.
+    if (!family.bank.some(serves) && isOtherHome(family, slot?.variantKey))
+      return;
     const fits = family.bank.filter(
-      (entry) =>
-        !taken.has(entry.key) &&
-        (!entry.variant ||
-          !slot?.variantKey ||
-          entry.variant === slot.variantKey),
+      (entry) => !taken.has(entry.key) && serves(entry),
     );
     const fresh = fits.filter(
       (entry) =>

@@ -468,11 +468,11 @@ export function allocateCreativeSlots(
 
     // Full: the library already holds as many approved items of this family
     // as its templates can carry without repeating themselves.
-    const approved =
-      input.coverage?.families?.[fam.familyKey]?.humanApprovedCount ??
-      input.coverage?.families?.[fam.familyKey]?.capacityIndicator
-        ?.humanApprovedCount ??
-      0;
+    const approved = familyApprovedCount(
+      fam,
+      input.coverage,
+      input.mechanicKey,
+    );
     if (approved >= familyCapacity(fam, config, input.mechanicKey)) {
       fullFamilyKeys.push(fam.familyKey);
       continue;
@@ -570,11 +570,11 @@ export function allocateCreativeSlots(
     const fitMultiplier = getMechanicFitMultiplier(fitRating);
 
     // Provenance isolation: evaluated strictly against humanApprovedCount
-    const cov = input.coverage?.families?.[fam.familyKey];
-    const humanApprovedCount =
-      cov?.humanApprovedCount ??
-      cov?.capacityIndicator?.humanApprovedCount ??
-      0;
+    const humanApprovedCount = familyApprovedCount(
+      fam,
+      input.coverage,
+      input.mechanicKey,
+    );
 
     const saturationWeight = calculateContinuousSaturationWeight(
       humanApprovedCount,
@@ -895,11 +895,11 @@ export function allocateCreativeSlots(
   if (input.coverage) {
     const familyCountsRecord: Record<string, number> = {};
     for (const fam of eligibleFamilies) {
-      const cov = input.coverage.families?.[fam.familyKey];
-      familyCountsRecord[fam.familyKey] =
-        cov?.humanApprovedCount ??
-        cov?.capacityIndicator?.humanApprovedCount ??
-        0;
+      familyCountsRecord[fam.familyKey] = familyApprovedCount(
+        fam,
+        input.coverage,
+        input.mechanicKey,
+      );
     }
 
     coverageDigest = createHash('sha256')
@@ -951,11 +951,38 @@ export function familyCapacity(
             mechanicKey,
             variant.closestSliderMode ?? family.closestSliderMode,
           ),
-      ).length ?? 0)
-    : (family.variants?.length ?? 0);
-  return variants > 0
-    ? variants * config.familyCapacityPerVariant
+      ) ?? [])
+    : (family.variants ?? []);
+  return variants.length > 0
+    ? variants.reduce(
+        (sum, variant) =>
+          sum + (variant.capacity ?? config.familyCapacityPerVariant),
+        0,
+      )
     : Number.POSITIVE_INFINITY;
+}
+
+/**
+ * Approved items of `family` that count toward its capacity for
+ * `mechanicKey`. A family whose templates are split between challenges (a
+ * D-114 second home: God of War `hidden-boss`, the bomb's portrait and
+ * المرحلة's «في أي جزء؟») counts only that challenge's items, so one home
+ * filling up never closes the other. Every other family counts all its items,
+ * as before.
+ */
+export function familyApprovedCount(
+  family: Pick<CanonicalFamily, 'familyKey' | 'variants'>,
+  coverage: SlotAllocationInput['coverage'],
+  mechanicKey: string,
+): number {
+  const cov = coverage?.families?.[family.familyKey];
+  const total =
+    cov?.humanApprovedCount ?? cov?.capacityIndicator?.humanApprovedCount ?? 0;
+  const splitHomes = family.variants?.some(
+    (variant) => variant.pausedFor?.length,
+  );
+  if (!splitHomes || !cov?.byMechanic) return total;
+  return cov.byMechanic[mechanicKey]?.humanApprovedCount ?? 0;
 }
 
 /**
