@@ -15,7 +15,7 @@ const COUNTS: Record<string, number> = {
   minecraft: 14,
   gta: 14,
   overwatch: 11,
-  fifa: 7,
+  fifa: 8,
   'god-of-war': 10,
   'resident-evil': 9,
 };
@@ -108,6 +108,8 @@ const PROPOSED_PAUSED = new Set([
   'gta/which-entry',
   'resident-evil/which-entry',
   'god-of-war/which-entry',
+  // The owner's follow-up: FIFA main menu (CoD's angles went elsewhere).
+  'fifa/which-entry',
 ]);
 
 /**
@@ -157,7 +159,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 97 scoped families', () => {
+  it('registers exactly the nine approved scopes and 98 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -273,7 +275,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(97);
+    expect(total).toBe(98);
     expect(sharedUses).toBe(28);
   });
 

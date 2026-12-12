@@ -130,7 +130,7 @@ function Balance({ balance }: { balance?: number }) {
   );
 }
 
-/** Three things that are true about paying here, and the ways to pay. */
+/** What is true about paying here, and the ways to pay. */
 function Assurances() {
   return (
     <section className="flex flex-wrap items-start gap-7 sm:gap-10">
@@ -138,7 +138,6 @@ function Assurances() {
         {[
           "ما فيه اشتراك ولا تجديد تلقائي، تدفع مرة وخلاص.",
           "المباريات ما لها تاريخ انتهاء.",
-          "الدفع يتم عند مُيسّر، وبيانات بطاقتك ما تمرّ على أكوان أبدًا.",
         ].map((line) => (
           <li key={line} className="flex items-center gap-3 text-body">
             <span

@@ -40,6 +40,21 @@ export const metadata: Metadata = {
     template: "%s | أكوان",
   },
   description: siteDescription,
+  // Declared here rather than as files in `app/`. Next's file convention wrote
+  // the .ico out as `sizes="16x16"` at a URL that never changed, so after the
+  // favicon was redrawn Google kept showing the old one. Google wants a size
+  // that is a multiple of 48px, or an SVG, so the .ico is declared at 48 and
+  // a 96px PNG sits beside it. Bump `?v=` whenever favicon.ico is redrawn.
+  // The files live in `public/`, not `app/`: kept in both places, each icon
+  // would be emitted twice.
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "48x48", type: "image/x-icon" },
+      { url: "/favicon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "لعبة جماعية",
     "ألعاب لمة",
