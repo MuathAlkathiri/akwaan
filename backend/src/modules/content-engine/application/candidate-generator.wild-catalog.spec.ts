@@ -207,10 +207,59 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
       variantKey: 'face-detail',
       item: picture({ acceptedAnswers: ['باندا'] }),
     });
-    expect(panda.authoring.mediaIntent).toMatchObject({ photographOnly: true });
+    // A head template is not one part filling the frame, but it is still a
+    // close-up of the catalog's part (animals prod-1: requiredPart was empty
+    // on 11 of 12 close-ups, so a peacock head passed for a feather eye).
+    expect(panda.authoring.mediaIntent).toMatchObject({
+      photographOnly: true,
+      closeUp: true,
+      species: 'Giant panda',
+    });
     expect(panda.authoring.mediaIntent).not.toHaveProperty('partFillsFrame');
-    expect(panda.authoring.mediaIntent).not.toHaveProperty('requiredPart');
+    expect(
+      (panda.authoring.mediaIntent as { requiredPart?: string }).requiredPart,
+    ).toEqual(expect.any(String));
     expect(panda.draft.answerPayload.acceptedAnswers).toContain('دب الباندا');
+  });
+
+  it.each(['pattern', 'feature', 'face-detail'])(
+    'gives every close-up under %s the catalog part, the species and the close-up flag (prod-1)',
+    async (variantKey) => {
+      const stored = await run({
+        mechanicKey: BOMB_SLUG,
+        familyKey: 'animal-close-up',
+        variantKey,
+        item: picture({
+          imageSubject: 'Red kangaroo close-up',
+          acceptedAnswers: ['كنغر', 'Kangaroo'],
+        }),
+        jobId: `job-close-up-${variantKey}`,
+      });
+      const kangaroo = wildCatalog()
+        .families.find((f) => f.familyKey === 'animal-close-up')!
+        .answers!.find((a) => a.answer === 'الكنغر')!;
+      expect(stored.authoring.catalogAnswer).toEqual({
+        status: 'matched',
+        answer: 'الكنغر',
+      });
+      expect(stored.authoring.mediaIntent).toMatchObject({
+        closeUp: true,
+        species: kangaroo.search,
+        requiredPart: kangaroo.closeUpPart,
+      });
+    },
+  );
+
+  it('gives a close-up whose answer is not in the catalog no part, so its picture cannot pass', async () => {
+    const stored = await run({
+      mechanicKey: BOMB_SLUG,
+      familyKey: 'animal-close-up',
+      variantKey: 'face-detail',
+      item: picture({ acceptedAnswers: ['كوالا', 'Koala'] }),
+      jobId: 'job-close-up-koala',
+    });
+    expect(stored.authoring.mediaIntent).toMatchObject({ closeUp: true });
+    expect(stored.authoring.mediaIntent).not.toHaveProperty('requiredPart');
   });
 
   it('names the horn as the part a rhino close-up must show (round 3)', async () => {
@@ -246,7 +295,14 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
     }
   });
 
-  it('gives a full photo no bare species name to search', async () => {
+  /**
+   * Animals prod-1: «Dromedary kneeling» found nothing although Commons holds
+   * hundreds of camels, and a loose subject brought back another species.
+   * The catalog's species name is now searched after the model's subject,
+   * and the vision check confirms that species; every picture is looked at
+   * before it is attached, so a catalogue photo is never attached unseen.
+   */
+  it('gives a full photo the catalog species to search after its own subject, and to confirm', async () => {
     const stored = await run({
       mechanicKey: BOMB_SLUG,
       familyKey: 'animal-full-photo',
@@ -255,8 +311,11 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
     });
     expect(stored.authoring.mediaIntent).toMatchObject({
       photographOnly: true,
+      species: 'Grey wolf',
+      searchPhrases: ['Grey wolf'],
     });
-    expect(stored.authoring.mediaIntent).not.toHaveProperty('searchPhrases');
+    expect(stored.authoring.mediaIntent).not.toHaveProperty('closeUp');
+    expect(stored.authoring.mediaIntent).not.toHaveProperty('requiredPart');
   });
 });
 

@@ -78,9 +78,21 @@ export interface CandidateMediaIntent {
   partFillsFrame?: boolean;
   /**
    * The part the picture must show, from the catalog's answer
-   * (`closeUpPart`), never the model's. Written only with `partFillsFrame`.
+   * (`closeUpPart`), never the model's. Written with `partFillsFrame` or
+   * `closeUp`.
    */
   requiredPart?: string;
+  /**
+   * A close-up family of a real-photo catalog (`subjectPresentation:
+   * "close-up"`): the picture is refused whole, and refused outright when the
+   * catalog gives no `requiredPart` to confirm (animals prod-1).
+   */
+  closeUp?: boolean;
+  /**
+   * The species the catalog names for the answer (its `search` name), which
+   * the vision check confirms: never the model's subject.
+   */
+  species?: string;
 }
 
 /** A picture chosen by the owner ahead of time, with where it came from. */
@@ -396,10 +408,14 @@ export function mediaIntentOf(
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
     ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
-    ...(intent.partFillsFrame === true &&
+    ...(intent.closeUp === true ? { closeUp: true } : {}),
+    ...((intent.partFillsFrame === true || intent.closeUp === true) &&
     typeof intent.requiredPart === 'string' &&
     intent.requiredPart.trim()
       ? { requiredPart: intent.requiredPart.trim().slice(0, 200) }
+      : {}),
+    ...(typeof intent.species === 'string' && intent.species.trim()
+      ? { species: intent.species.trim().slice(0, 120) }
       : {}),
   };
 }

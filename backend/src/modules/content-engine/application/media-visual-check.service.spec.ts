@@ -501,6 +501,9 @@ describe('MediaVisualCheckService', () => {
       shownFraming: 'detail',
       namedPart: 'neck stripes',
       namedPartVisible: true,
+      // Asked of every photographOnly picture since animals prod-1.
+      sceneProblems: [],
+      descriptionMatches: true,
     };
     const zebra = {
       ...request,
@@ -760,6 +763,230 @@ describe('MediaVisualCheckService', () => {
           status: 'unchecked',
         });
       }
+    });
+  });
+
+  /**
+   * Animals prod-1 (2026-12-12): 33 of 48 picture questions rejected, most
+   * of them passed as `clear` by this check: zoo fences and cage mesh, a
+   * drone, a two-panel composite, a canvas-print mockup, a 1913 book plate, a
+   * raw octopus arm, a bleeding rhino, an American sidewinder for the horned
+   * viper, a land tortoise for the sea turtle, a whole woodpecker as a
+   * close-up, a peacock head for "a tail-feather eye", and birds standing
+   * under alt text that said "flying".
+   */
+  describe('a real-photo animal family (animals prod-1)', () => {
+    const passing = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'part',
+      shownFraming: 'part',
+      medium: 'photograph',
+      sceneProblems: [],
+      descriptionMatches: true,
+      showsSpecies: true,
+      requiredPartVisible: true,
+      reason: 'ok',
+    };
+    const viper = {
+      ...request,
+      question: 'وش هذا الحيوان؟',
+      acceptedAnswers: ['الأفعى', 'حية'],
+      mustNotShow: [],
+      subject: {
+        name: 'Cerastes cerastes head close-up',
+        nameAr: 'راس الأفعى القرناء',
+        description: 'لقطة مقرّبة لراس زاحف بقرنين صغيرين فوق العينين',
+        photographOnly: true,
+        closeUp: true,
+        species: 'Cerastes cerastes',
+        requiredPart: 'the head with the two horns above the eyes',
+      },
+    };
+    const sent = (provider: { generateText: jest.Mock }) =>
+      (
+        provider.generateText.mock.calls[0] as unknown as [
+          {
+            prompt: string;
+            responseSchema: {
+              required: string[];
+              properties: Record<
+                string,
+                { enum?: string[]; items?: { enum?: string[] } }
+              >;
+            };
+          },
+        ]
+      )[0];
+
+    it('is clear for a live animal of the catalog species, part shown, nothing wrong', async () => {
+      const { service } = build({ reply: passing });
+      await expect(service.check(viper)).resolves.toEqual({ status: 'clear' });
+    });
+
+    it('asks for scene problems, the species, the description and the catalog part', async () => {
+      const { service, provider } = build({ reply: passing });
+      await service.check({
+        ...viper,
+        sourceTitle: 'Sidewinder head close up.jpg',
+      });
+      const call = sent(provider);
+      expect(call.responseSchema.required).toEqual(
+        expect.arrayContaining([
+          'sceneProblems',
+          'showsSpecies',
+          'descriptionMatches',
+          'requiredPartVisible',
+        ]),
+      );
+      expect(call.responseSchema.properties.sceneProblems.items?.enum).toEqual(
+        expect.arrayContaining([
+          'enclosure',
+          'human-made-object',
+          'composite',
+          'product-mockup',
+          'black-and-white-or-old-print',
+          'dead-or-handled',
+          'blood-or-injury',
+        ]),
+      );
+      expect(call.prompt).toContain('Cerastes cerastes');
+      expect(call.prompt).toContain('Sidewinder head close up.jpg');
+      expect(call.prompt).toContain('the head with the two horns above the eyes');
+    });
+
+    it.each([
+      'enclosure',
+      'human-made-object',
+      'composite',
+      'product-mockup',
+      'black-and-white-or-old-print',
+      'edited-colours',
+      'dead-or-handled',
+      'blood-or-injury',
+      'several-animals',
+    ])('is off-subject for a picture with %s', async (problem) => {
+      const { service } = build({
+        reply: { ...passing, sceneProblems: [problem], reason: 'seen' },
+      });
+      const verdict = await service.check(viper);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain(problem);
+    });
+
+    it('is off-subject for another species (the American sidewinder)', async () => {
+      const { service } = build({
+        reply: {
+          ...passing,
+          showsSpecies: false,
+          reason: 'Crotalus cerastes, a rattlesnake',
+        },
+      });
+      const verdict = await service.check(viper);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('Cerastes cerastes');
+    });
+
+    it('is off-subject when the description is contradicted (flying, but standing)', async () => {
+      const { service } = build({
+        reply: {
+          ...passing,
+          claimedFraming: 'unstated',
+          shownFraming: 'whole',
+          descriptionMatches: false,
+          reason: 'the bird stands on a post',
+        },
+      });
+      const verdict = await service.check({
+        ...viper,
+        subject: {
+          name: 'Barn owl',
+          description: 'بومة تحلق والجسم كله داخل الإطار',
+          photographOnly: true,
+          species: 'Barn owl',
+        },
+      });
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('description');
+    });
+
+    it('refuses the whole animal for a close-up even when the alt text claims nothing', async () => {
+      const { service } = build({
+        reply: {
+          ...passing,
+          claimedFraming: 'unstated',
+          shownFraming: 'whole',
+          reason: 'a whole woodpecker on a trunk',
+        },
+      });
+      const verdict = await service.check(viper);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('close-up');
+    });
+
+    it('refuses a close-up without the catalog part, whatever the template (peacock head)', async () => {
+      const { service } = build({
+        reply: {
+          ...passing,
+          requiredPartVisible: false,
+          reason: 'a peacock head with its crest',
+        },
+      });
+      const verdict = await service.check(viper);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('must show');
+    });
+
+    it('is unchecked, never clear, when any of the new answers is missing', async () => {
+      for (const missing of [
+        'sceneProblems',
+        'showsSpecies',
+        'descriptionMatches',
+        'requiredPartVisible',
+      ]) {
+        const reply: Record<string, unknown> = { ...passing };
+        delete reply[missing];
+        const { service } = build({ reply });
+        await expect(service.check(viper)).resolves.toEqual({
+          status: 'unchecked',
+        });
+      }
+      const { service } = build({
+        reply: { ...passing, sceneProblems: ['a fence'] },
+      });
+      await expect(service.check(viper)).resolves.toEqual({
+        status: 'unchecked',
+      });
+    });
+
+    it('asks none of it of a family that did not opt in', async () => {
+      const { service, provider } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          overlaidText: false,
+          claimedFraming: 'unstated',
+          shownFraming: 'whole',
+          reason: 'ok',
+        },
+      });
+      await expect(
+        service.check({
+          ...viper,
+          subject: { name: 'Mars', nameAr: 'مارس', description: 'شوكولاتة' },
+        }),
+      ).resolves.toEqual({ status: 'clear' });
+      const call = sent(provider);
+      for (const field of [
+        'sceneProblems',
+        'showsSpecies',
+        'descriptionMatches',
+        'requiredPartVisible',
+      ])
+        expect(call.responseSchema.required).not.toContain(field);
     });
   });
 
