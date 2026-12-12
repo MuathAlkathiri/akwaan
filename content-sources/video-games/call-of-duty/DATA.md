@@ -20,20 +20,26 @@
 - **Stability:**
   - No source records a cost change by patch, mode or Hardcore in either entry. That is an absence of evidence, not a positive check.
   - The Black Ops Wii version lacks Valkyrie Rockets, Chopper Gunner and Gunship (Fandom, one source). That is availability, not cost, so those rows are kept with a `platformCaveat`.
-- **Withheld answer:** the Tactical Nuke (25), because everyone knows it. It is recorded and flagged.
+- **Tactical Nuke (MW2, 25):** first withheld because everyone knows it. The owner added it on 2026-12-12 as an easy item (`mw2-tactical-nuke-25`). Its cost has three sources: Fandom, hXcHector, and the game's own `mp/killstreakTable.csv` (a dump on GitHub, akaTrxgic/CoD-Tables).
 - **Equal costs:** most rungs hold two streaks, for example the MW2 Chopper Gunner and AC130, both 11. The partner is never among the options; each row lists it in `omittedSameCost`.
-- **29 question rows. The bank takes 17.** An independent `akwaan-content-critic` review on 2026-12-12 judged all 29. Each row records its verdict in `review`.
+- **38 question rows. The bank takes 26.** An independent `akwaan-content-critic` review on 2026-12-12 judged the first 29. Each row records its verdict in `review`.
   - **12 cut:** each had the same question text as its twin at the same kill count with a different answer (D-007). The better-known twin is kept, so there is one question per (entry, kill count).
   - **1 fixed:** mw2-emp-15, where Counter-UAV (4) was too far from 15 to tempt and was swapped for Stealth Bomber (9).
+  - **8 reversed (owner, 2026-12-12):** the critic proposed these for 8 of the cut twins. Each one names the streak and asks «الـX كم قتلة ورا بعض يبي؟». The options are four kill counts, each a real cost of a streak in the same entry, and one is correct (rows `form: "reverse"`, keys `*-kill-count`). Each prompt names its streak, so no two questions share text. They have not been re-reviewed as finished items.
+    - MW2: Counter-UAV 4, Sentry Gun 5, Attack Helicopter 7, Chopper Gunner 11.
+    - Black Ops: Spy Plane 3, Care Package 5, Blackbird 8, Gunship 11.
+  - **1 added (owner, 2026-12-12):** the Tactical Nuke, as an easy question. Its wrong options are EMP, Chopper Gunner and AC130.
 - **Data fixes before the review:** four rows had one option name inside another (UAV/Counter-UAV, Spy Plane/Counter-Spy Plane), which the engine refuses. The inner or outer option was swapped for another streak from the same entry, as recorded in each row's `note`.
-- **Spelling:**
-  - AC130 is used, as in the Fandom table. The page title and hXcHector write AC-130.
-  - Blackbird is used. The page title is SR-71 Blackbird.
-  - The in-game spelling is not independently confirmed.
-- **Question:** «في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 11 قتلة ورا بعض؟» It says «قتلات» for 3 to 10 and «قتلة» from 11.
+- **Spelling (confirmed 2026-12-12):** the bank uses the in-game names.
+  - **MW2: «AC130».** The game's English string table has `KILLSTREAKS_AC130` = "AC130" (dump on GitHub, Hefesto0/CoD-Localized-Strings), and the Fandom MW2 infobox says `name=AC130`. «AC-130» is only Fandom's page title and hXcHector's spelling.
+  - **Black Ops: «Blackbird».** The game's English string table has `KILLSTREAK_SATELLITE` = "Blackbird" (dump on GitHub, B2ORG/locstrings), and the Fandom infobox says `name = Blackbird`. «SR-71 Blackbird» is only the page title.
+  - Every other banked name matches the same string tables too.
+  - Each streak row records this in `inGameName` and `inGameNameSources`.
+- **Questions:**
+  - Forward: «في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 11 قتلة ورا بعض؟» It says «قتلات» for 3 to 10 and «قتلة» from 11.
+  - Reversed: «في Black Ops (2010)، بدون Hardline: الـBlackbird كم قتلة ورا بعض يبي؟», with the options 8 / 3 / 7 / 11.
+  - Both forms sit in the one `kill-cost` template («كم قتلة؟»). Its brief describes both.
 - **Capacities:**
-  - The `kill-cost` template has capacity 17, which is the bank.
+  - The `kill-cost` template has capacity 26, which is the bank (17 + 8 reversed + the Nuke).
   - The `streak-picture` template (القنبلة, the family's live picture angle) has capacity 60. The family had no templates before, so it was uncapped, and the planner's default of 6 per template would have closed it early. 60 is an estimate of the named killstreaks and scorestreaks across the series.
-- **Open for the owner:**
-  - Reversed questions for 8 of the cut twins, «الـX كم قتلة ورا بعض يبي؟», with numbers as the options.
-  - The Nuke as an easy item.
+- **Owner decisions applied (2026-12-12):** the 8 reversed questions, the Nuke as an easy item, and in-game spelling. The `streak-picture` cap of 60 stays.
