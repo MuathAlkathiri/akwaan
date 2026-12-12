@@ -17,7 +17,10 @@ import {
   QassaAtharDataset,
   validateQassaAtharDataset,
 } from '../domain/qassa-athar-clues';
-import { QASSA_ATHAR_DATASET } from '../domain/qassa-athar-dataset';
+import {
+  QassaAtharContentDataset,
+  serializeQassaAtharDataset,
+} from '../domain/qassa-athar-content';
 import { QASSA_ATHAR_MODE_KEY } from '../domain/qassa-athar-gameplay.plugin';
 import { CreateGameplayRuntime } from './gameplay-runtime.queries';
 import {
@@ -52,6 +55,11 @@ export function qassaAtharHiddenPool(
  * The hidden animals for one challenge: one per round, never the same twice,
  * all from the match's chosen Scopes.
  *
+ * `preferredIds` — the animals this account has not been asked yet — are drawn
+ * from when they can fill the challenge alone; otherwise the whole pool is,
+ * since an animal met before is still a fair round (every animal is guessable
+ * anyway) and refusing the challenge would be worse.
+ *
  * `randomIndex` is injected so the draw can be tested; the caller passes a
  * cryptographic source.
  */
@@ -59,8 +67,12 @@ export function drawQassaAtharSecrets(
   dataset: QassaAtharDataset,
   scopeIds: readonly string[],
   randomIndex: (exclusiveMax: number) => number,
+  preferredIds?: readonly string[],
 ): string[] {
-  const pool = qassaAtharHiddenPool(dataset, scopeIds);
+  const all = qassaAtharHiddenPool(dataset, scopeIds);
+  const preferred = preferredIds ? new Set(preferredIds) : undefined;
+  const fresh = preferred ? all.filter((id) => preferred.has(id)) : all;
+  const pool = fresh.length >= QASSA_ATHAR_ROUND_COUNT ? fresh : all;
   const drawn: string[] = [];
   while (drawn.length < QASSA_ATHAR_ROUND_COUNT && pool.length) {
     drawn.push(...pool.splice(randomIndex(pool.length), 1));
@@ -71,8 +83,9 @@ export function drawQassaAtharSecrets(
 /**
  * Starts «خمّن المخفي».
  *
- * The challenge uses no content items: its animals come from the reviewed list
- * in code. This draws the three hidden animals, builds each team's turn
+ * The animals are the World's published items (D-138), read by the launcher
+ * and frozen here into the runtime, so a match plays the list it started with.
+ * This draws the three hidden animals, builds each team's turn
  * rotation (captain first, where a team chose one) and opens round 1 for the
  * team that picked the tile. There is no coin flip.
  */
@@ -102,10 +115,15 @@ export class StartQassaAtharGameplay {
     startingTeamId?: string;
     /** Slugs of the Scopes chosen for this match; the hidden animals' pool. */
     hiddenScopeIds: string[];
+    /** The World's published animals, as the catalog built them. */
+    catalog: QassaAtharContentDataset;
+    /** Animal ids this account has not been asked yet; preferred as hidden. */
+    unseenAnimalIds?: string[];
   }) {
+    const dataset = input.catalog.dataset;
     // An unreviewed or empty list is not playable. Refused here, before any
     // session state changes, so a failed launch leaves nothing behind.
-    if (validateQassaAtharDataset(QASSA_ATHAR_DATASET).length) {
+    if (validateQassaAtharDataset(dataset).length) {
       throw new LiveSessionDomainError(
         'QASSA_ATHAR_DATASET_NOT_READY',
         'The خمّن المخفي animal list is not ready to play',
@@ -113,7 +131,7 @@ export class StartQassaAtharGameplay {
     }
     // Three rounds need three different animals from the chosen Scopes.
     if (
-      qassaAtharHiddenPool(QASSA_ATHAR_DATASET, input.hiddenScopeIds).length <
+      qassaAtharHiddenPool(dataset, input.hiddenScopeIds).length <
       QASSA_ATHAR_ROUND_COUNT
     ) {
       throw new LiveSessionDomainError(
@@ -203,6 +221,13 @@ export class StartQassaAtharGameplay {
       }),
     );
 
+    // Drawn once, here, and never sent to any client.
+    const secretIds = drawQassaAtharSecrets(
+      dataset,
+      input.hiddenScopeIds,
+      randomInt,
+      input.unseenAnimalIds,
+    );
     const actor = { kind: 'user' as const, actorId: input.actorId };
     await this.createRuntime.execute({
       sessionId: input.sessionId,
@@ -217,14 +242,13 @@ export class StartQassaAtharGameplay {
         slotKey: input.slotKey,
         teamIdsJson: JSON.stringify(teams),
         activeTeamId: startingTeamId,
-        // Drawn once, here, and never sent to any client.
-        secretIdsJson: JSON.stringify(
-          drawQassaAtharSecrets(
-            QASSA_ATHAR_DATASET,
-            input.hiddenScopeIds,
-            randomInt,
-          ),
+        secretIdsJson: JSON.stringify(secretIds),
+        // Server-only: which published items the hidden animals are, so the
+        // Match can spend them once shown. Never projected.
+        secretContentItemIdsJson: JSON.stringify(
+          secretIds.map((id) => input.catalog.contentItemIdByAnimalId[id]),
         ),
+        datasetJson: serializeQassaAtharDataset(dataset),
         teamActionJson: serializeTeamActionAssignments(rotations),
       } as never,
     });

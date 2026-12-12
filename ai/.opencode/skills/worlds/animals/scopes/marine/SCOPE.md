@@ -12,10 +12,9 @@ family catalog and fact bank in `KNOWLEDGE.md`.
   know at first sight, **with one common Arabic name**.
 - Boundary: the nine picture animals the owner approved: الحوت، الدلفين،
   القرش، الأخطبوط، السلحفاة، حصان البحر، الفقمة، قنديل البحر، نجم البحر.
-  الهامور is asked in words only, never as a picture. The «خمّن المخفي» list
-  (`backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`)
-  gives `scopeId: "marine"` to the nine less the seahorse (no usable weight),
-  plus الهامور.
+  الهامور is asked in words only, never as a picture. The «خمّن المخفي»
+  animals of this Scope are published Content Items authored by the Content
+  Engine (D-138): the nine less the seahorse (no usable weight), plus الهامور.
 - Species (coordinator, 2026-12-12): «الحوت» = the humpback whale for the
   photo and the list values (blue-whale facts are asked by naming «الحوت
   الأزرق» in words); الدلفين = bottlenose; القرش = great white; السلحفاة =

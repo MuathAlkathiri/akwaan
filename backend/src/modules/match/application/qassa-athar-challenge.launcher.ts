@@ -5,9 +5,10 @@ import {
   GameplayRuntimeRepository,
 } from '../../live-game-sessions/domain/gameplay-runtime.repository';
 import { validateQassaAtharDataset } from '../../live-game-sessions/domain/qassa-athar-clues';
-import { QASSA_ATHAR_DATASET } from '../../live-game-sessions/domain/qassa-athar-dataset';
+import { QassaAtharContentDataset } from '../../live-game-sessions/domain/qassa-athar-content';
 import {
   QASSA_ATHAR_MODE_KEY,
+  qassaAtharPresentedContentItemIds,
   qassaAtharResult,
 } from '../../live-game-sessions/domain/qassa-athar-gameplay.plugin';
 import {
@@ -15,6 +16,7 @@ import {
   StartQassaAtharGameplay,
 } from '../../live-game-sessions/application/start-qassa-athar-gameplay.use-case';
 import { QASSA_ATHAR_ROUND_COUNT } from '../../live-game-sessions/domain/qassa-athar-clues';
+import { QassaAtharCatalogService } from '../../world-content/application/qassa-athar-catalog.service';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { MatchDomainError } from '../domain/match.errors';
 import {
@@ -28,17 +30,21 @@ import {
   MatchChallengeLaunchRequirements,
   MatchChallengeLauncher,
 } from './challenge-launcher.registry';
+import { ContentExposureService } from './content-exposure.service';
 
 /**
  * «خمّن المخفي» on a Match board.
  *
- * It asks for **no content**: the animals are a reviewed list in code, so
- * nothing is drawn, reserved or spent from the account's content. The
- * challenge's own 3/2/1 points stay inside it; the Match is told the winner,
- * or nobody when the three rounds end level.
+ * The animals are content (D-138): one published item per animal, in its
+ * Scope. The Match binds no fixed deck (`contentItemCount: 0`) because the
+ * game needs the World's **whole** list — every animal can be guessed — while
+ * only the three hidden ones come from the Scopes this World occurrence was
+ * set up with (D-136). The launcher reads that list here, prefers hidden
+ * animals this account has not met yet, and reports the hidden ones as
+ * presented so the account's history spends them.
  *
- * The hidden animals come only from the Scopes this World occurrence was set
- * up with; the launcher reads those Scopes here and hands their slugs on.
+ * The challenge's own 3/2/1 points stay inside it; the Match is told the
+ * winner, or nobody when the three rounds end level.
  */
 @Injectable()
 export class QassaAtharChallengeLauncher
@@ -65,7 +71,33 @@ export class QassaAtharChallengeLauncher
     @Inject(MATCH_REPOSITORY)
     private readonly matches: MatchRepository,
     private readonly scopes: ScopeRepository,
+    private readonly catalog: QassaAtharCatalogService,
+    private readonly exposures: ContentExposureService,
   ) {}
+
+  /** Animal ids of the hidden pool this account has not been asked yet. */
+  private async unseenAnimalIds(
+    context: MatchChallengeLaunchContext,
+    catalog: QassaAtharContentDataset,
+    scopeSlugs: readonly string[],
+  ): Promise<string[]> {
+    const chosen = new Set(scopeSlugs);
+    const byItem = new Map(
+      catalog.dataset.animals
+        .filter((animal) => chosen.has(animal.scopeId))
+        .map((animal) => [catalog.contentItemIdByAnimalId[animal.id], animal.id]),
+    );
+    const selectable = await this.exposures.selectable(
+      {
+        ownerAccountId: context.actorId,
+        challengeTypeKey: QASSA_ATHAR_MODE_KEY,
+        matchId: context.matchId,
+      },
+      [...byItem.keys()],
+      new Date(),
+    );
+    return selectable.map((id) => byItem.get(id)!);
+  }
 
   /** Slugs of the Scopes chosen for this occurrence of the World. */
   private async chosenScopeSlugs(
@@ -92,7 +124,7 @@ export class QassaAtharChallengeLauncher
     if (context.contentItemIds.length) {
       throw new MatchDomainError(
         'QASSA_ATHAR_TAKES_NO_LAUNCH_CONTENT',
-        'خمّن المخفي plays from its own animal list and accepts no content items',
+        'خمّن المخفي reads its whole published animal list and binds no deck',
       );
     }
     if (!context.startingTeamId) {
@@ -101,9 +133,10 @@ export class QassaAtharChallengeLauncher
         'خمّن المخفي needs the team that picked the tile',
       );
     }
-    // No approved animal list, no game: refused before the Match commits to
-    // the launch rather than failing halfway through it.
-    if (validateQassaAtharDataset(QASSA_ATHAR_DATASET).length) {
+    // Too few published animals, no game: refused before the Match commits
+    // to the launch rather than failing halfway through it.
+    const { dataset } = await this.catalog.load({ worldId: context.worldId });
+    if (validateQassaAtharDataset(dataset).length) {
       throw new MatchDomainError(
         'QASSA_ATHAR_DATASET_NOT_READY',
         'The خمّن المخفي animal list is not ready to play',
@@ -111,7 +144,7 @@ export class QassaAtharChallengeLauncher
     }
     // One hidden animal per round, each from a chosen Scope and none twice.
     const pool = qassaAtharHiddenPool(
-      QASSA_ATHAR_DATASET,
+      dataset,
       await this.chosenScopeSlugs(context),
     );
     if (pool.length < QASSA_ATHAR_ROUND_COUNT) {
@@ -125,13 +158,21 @@ export class QassaAtharChallengeLauncher
   async launch(
     context: MatchChallengeLaunchContext,
   ): Promise<{ runtimeId: string }> {
+    const catalog = await this.catalog.load({ worldId: context.worldId });
+    const hiddenScopeIds = await this.chosenScopeSlugs(context);
     await this.startQassaAthar.execute({
       sessionId: context.sessionId,
       actorId: context.actorId,
       worldId: context.worldId,
       slotKey: context.slotKey,
       startingTeamId: context.startingTeamId,
-      hiddenScopeIds: await this.chosenScopeSlugs(context),
+      hiddenScopeIds,
+      catalog,
+      unseenAnimalIds: await this.unseenAnimalIds(
+        context,
+        catalog,
+        hiddenScopeIds,
+      ),
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {
@@ -143,9 +184,16 @@ export class QassaAtharChallengeLauncher
     return { runtimeId: runtime.id };
   }
 
-  /** Nothing is ever presented from the content catalog. */
-  presentedContentItemIds(): string[] {
-    return [];
+  /** The hidden animal of every round opened so far. */
+  presentedContentItemIds(input: {
+    runtime: GameplayRuntimeState;
+    orderedContentItemIds: readonly string[];
+  }): string[] {
+    const runtime = input.runtime;
+    if (!runtime.runtimeState) return [];
+    // Not shown until the shared screen has the table up.
+    if (!runtime.presentationActivatedAt) return [];
+    return qassaAtharPresentedContentItemIds(runtime.runtimeState);
   }
 
   detectTerminal(runtime: GameplayRuntimeState): boolean {

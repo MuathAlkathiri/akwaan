@@ -46,12 +46,12 @@ import {
 } from './world-content.types';
 import {
   QASSA_ATHAR_MAX_GUESSES,
+  QassaAtharDataset,
   computeQassaAtharFeedback,
   findQassaAtharAnimal,
   qassaAtharPointsForGuess,
   summarizeQassaAtharClues,
 } from '../../live-game-sessions/domain/qassa-athar-clues';
-import { QASSA_ATHAR_DATASET } from '../../live-game-sessions/domain/qassa-athar-dataset';
 
 /**
  * The educational scenario a mechanic demonstrates, and the rules that decide
@@ -1867,12 +1867,13 @@ export type QassaAtharTutorialDerived = Pick<
  * The rows come from the same `computeQassaAtharFeedback` the match scores
  * with, and the clues from the same summary, over the rows before the winning
  * guess — what the room had to go on when it found the animal. Assumes a
- * scenario `validateQassaAtharTutorialScenario` has passed.
+ * scenario `validateQassaAtharTutorialScenario` has passed against the same
+ * `dataset` — the published animal list (D-138), read by the caller.
  */
 export function deriveQassaAtharTutorial(
   input: QassaAtharTutorialScenarioInput,
+  dataset: QassaAtharDataset,
 ): QassaAtharTutorialDerived {
-  const dataset = QASSA_ATHAR_DATASET;
   const hiddenId = input.hiddenAnimalId.trim();
   const hidden = findQassaAtharAnimal(dataset, hiddenId);
   if (!hidden) throw new Error('خمّن المخفي tutorial names an unknown animal');
@@ -1916,10 +1917,18 @@ export function deriveQassaAtharTutorial(
 
 export function validateQassaAtharTutorialScenario(
   input: QassaAtharTutorialScenarioInput,
+  dataset: QassaAtharDataset | undefined,
 ): WorldContentIssue[] {
   const issues: WorldContentIssue[] = [];
   const add = (code: string, message: string) => issues.push({ code, message });
-  const dataset = QASSA_ATHAR_DATASET;
+  if (!dataset) {
+    return [
+      {
+        code: 'TUTORIAL_QASSA_ATHAR_LIST_UNAVAILABLE',
+        message: 'قائمة الحيوانات المنشورة غير متاحة.',
+      },
+    ];
+  }
   const known = (id: unknown) =>
     typeof id === 'string' &&
     findQassaAtharAnimal(dataset, id.trim()) !== undefined;
@@ -2011,9 +2020,16 @@ export function tutorialKind(
   return 'ryo';
 }
 
+/** What a scenario is checked against beyond its own fields. */
+export interface TutorialScenarioContext {
+  /** «خمّن المخفي»: the published animal list (D-138). */
+  qassaAtharDataset?: QassaAtharDataset;
+}
+
 export function validateMechanicTutorialScenario(
   mechanicKey: string,
   input: TutorialScenarioInput,
+  context: TutorialScenarioContext = {},
 ): WorldContentIssue[] {
   const kind = tutorialKind(input);
   const expected = mechanicKey === 'read-your-opponent' ? 'ryo' : mechanicKey;
@@ -2077,6 +2093,7 @@ export function validateMechanicTutorialScenario(
   if (kind === 'qassa-athar') {
     return validateQassaAtharTutorialScenario(
       input as QassaAtharTutorialScenarioInput,
+      context.qassaAtharDataset,
     );
   }
   return validateTutorialScenario(input as RyoTutorialScenarioInput);

@@ -48,9 +48,10 @@ export type QassaAtharTutorialDraft = Pick<
 >;
 
 /**
- * The editor's starting draft. The ids are the server animal list's own
- * (`qassa-athar-animals.json`); there is no endpoint listing them, so the
- * editor takes ids as text and starts from this known-good set.
+ * The editor's starting draft. The ids are `mechanicPayload.animalId` of the
+ * published animals (D-138); there is no endpoint listing them, so the editor
+ * takes ids as text and starts from this known-good set. The server refuses a
+ * draft naming an animal that is not published.
  */
 export const SAMPLE_QASSA_ATHAR_TUTORIAL_DRAFT: QassaAtharTutorialDraft = {
   kind: "qassa-athar",

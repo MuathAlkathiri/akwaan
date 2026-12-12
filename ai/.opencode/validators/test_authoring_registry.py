@@ -54,6 +54,11 @@ class CanonicalAuthoringRegistryTests(unittest.TestCase):
         self.assertEqual(mechanics["distributed-information"]["status"], "RETAINED_INACTIVE")
         self.assertIn("rakkibha", mechanics["distributed-information"]["aliases"])
         self.assertEqual(mechanics["one-clue"]["status"], "LEGACY")
+        # «خمّن المخفي» is engine-authored since D-138 (2026-12-12): one animal
+        # per Content Item, bound to Animals.
+        self.assertEqual(mechanics["qassa-athar"]["status"], "AUTHORABLE")
+        self.assertEqual(mechanics["qassa-athar"]["boundWorld"], "animals")
+        self.assertEqual(mechanics["qassa-athar"]["category"], "SIGNATURE")
 
     def test_active_audit_and_readme_use_canonical_manifest(self) -> None:
         audit = (AI_ROOT / ".opencode" / "validators" / "audit_active_architecture.py").read_text(

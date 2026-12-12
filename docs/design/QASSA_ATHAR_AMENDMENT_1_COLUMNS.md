@@ -4,6 +4,12 @@ Date: 2026-12-11. Status: **approved by Muath in chat** (the decisions in §1).
 Read this before building on `qassa-athar-clues.ts` / `qassa-athar-dataset.ts` any further.
 Where `QASSA_ATHAR_CHALLENGE.md` says "five fixed columns" or "size band", this file wins.
 
+> **2026-12-12 (D-138):** the animals are no longer a file in code. Each animal is one published
+> Content Item in its Scope (`mechanicPayload` = `{variant: 'qassa-athar-animal', animalId, values}`),
+> authored by the Content Engine and approved in review. The columns stay as below but are now the
+> mechanic's contract in `backend/src/modules/live-game-sessions/domain/qassa-athar-columns.ts`: a column
+> change is a release, not a data edit. Decision 1 below is superseded on that point only.
+
 ## Why
 
 Drawing a full Savanna round showed a hole in the approved design. With the five fixed

@@ -1,4 +1,5 @@
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import { qassaAtharPayloadProblems } from '../../live-game-sessions/domain/qassa-athar-content';
 import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
   BadRequestException,
@@ -4230,9 +4231,17 @@ export class ContentEngineReviewService {
         // لا تحرقها: the batch card shows the dish whole — name, picture and
         // the eight cards with the five marked — so it is judged there.
         'la-tahriqha',
+        // خمّن المخفي: the batch card shows the animal's record — names, one
+        // value per column and its source — so it is judged there.
+        'qassa-athar',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
+    if (
+      job?.mechanicKey === 'qassa-athar' &&
+      qassaAtharPayloadProblems(candidate.draft?.mechanicPayload).length
+    )
+      reasons.push('سجل الحيوان ناقص: قيمة واحدة لكل عمود من قائمته.');
     if (
       job?.mechanicKey === 'la-tahriqha' &&
       validateLaTahriqhaPayload(
@@ -4243,7 +4252,8 @@ export class ContentEngineReviewService {
     if (
       job?.mechanicKey === 'bomb' ||
       job?.mechanicKey === 'combo' ||
-      job?.mechanicKey === 'first-note'
+      job?.mechanicKey === 'first-note' ||
+      job?.mechanicKey === 'qassa-athar'
     ) {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;

@@ -7,7 +7,9 @@
 > `data/marine-data-myths.json`, the listed `readings` in
 > `data/marine-data-stats.json`). «الشبيه» (`animal-lookalike`) and «قلّد
 > الحيوان» (`animal-voice-mimic`) are declared paused. «خمّن المخفي»
-> (`qassa-athar`) plays from code and has no family here.
+> (`qassa-athar`) is authored by the Content Engine since D-138: its one
+> family `qassa-athar-animals` proposes new animals, one published Content
+> Item each.
 
 ## Identity / Boundaries
 «البحر»: حيوانات البحر اللي يعرفها أغلب السعوديين من أول نظرة، ولكل واحد اسم عربي شائع
@@ -85,8 +87,8 @@ The families for القنبلة، اقرأ خصمك and مين أقرب: the pic
 `ANGLES.md` version 2 §1.1 and §1.2 as written; the banks from §2.2 and §3.2
 with each `dataId` replaced by Data's `readings` (`correct`, `expectedSplit`
 and `dataReadings` dropped); the bank families' own fields from the prose of
-§2.2 and §3.2. «خمّن المخفي» is rated `DO_NOT_FORCE` everywhere because it
-draws no family. The two picture families declare `subjectPresentation`.
+§2.2 and §3.2. «خمّن المخفي» is rated `DO_NOT_FORCE` on these; its own
+family `qassa-athar-animals` (last) is for it alone. The two picture families declare `subjectPresentation`.
 
 ```akwaan-families
 {
@@ -1148,6 +1150,25 @@ draws no family. The two picture families declare `subjectPresentation`.
       ],
       "status": "paused",
       "pausedReason": "موقوفة بقرار المنسّق مثل wild: ما فيه مقاطع مسموعة ومؤكدة"
+    },
+    {
+      "familyKey": "qassa-athar-animals",
+      "name": "حيوان جديد لخمّن المخفي",
+      "description": "كل عنصر حيوان واحد جديد لقائمة «خمّن المخفي» في هالسكوب، مو سؤال (D-138). البحر: حيوانات البحر ومياهه، من الأسماك والثدييات البحرية واللافقاريات، يعرفها الناس من البحر والسوق والوثائقيات (مثل الحوت والهامور والأخطبوط). الحيوان معروف عند أغلب السعوديين والخليجيين من أول ما ينذكر اسمه، وما هو منشور في العالم بأي اسم من أسمائه في أي سكوب. له قيمة واحدة واضحة لكل عمود من أعمدة الجدول (الفئة، الأكل، البيئة، الوزن، الأرجل) من القوائم المغلقة في `qassa-athar-columns.ts`، وأي حيوان ما له قيمة واحدة واضحة في عمود ينترك وما يُستثنى. ما فيه عمود قارة. الوزن بالكيلو لبالغ نموذجي من مصدر واحد مسمّى ومقرّب، مو رقم قياسي. لكل قيمة رابط https يذكرها. الأسماء البديلة أسماء يكتبها لاعب صح (اسم لهجي، اختصار شائع، الاسم الإنجليزي)، أبدًا مو اسم حيوان ثاني ولا اسم فصيلة أوسع. ممنوع حيوانين بنفس القيم في كل الأعمدة.",
+      "playerSolve": "يخمّن اللاعبين الحيوان المخفي من اللي يطابقه كل تخمين في كل عمود.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active"
     }
   ]
 }

@@ -26,7 +26,6 @@
     "api:validate": "ts-node -r tsconfig-paths/register scripts/validate-openapi.ts",
     "api:offline-check": "node scripts/check-openapi-offline.mjs",
     "api:check": "npm run api:offline-check && npm run api:validate",
-    "check:qassa-athar": "ts-node --transpile-only -r tsconfig-paths/register src/scripts/check-qassa-athar-animals.ts",
     "migrate:world-content": "ts-node -r tsconfig-paths/register src/scripts/migrate-world-content.ts",
     "migrate:world-content:dist": "node dist/scripts/migrate-world-content.js",
     "migrate:generic-board-slots": "ts-node -r tsconfig-paths/register src/scripts/migrate-generic-world-board-slots.ts",
