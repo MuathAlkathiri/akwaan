@@ -224,7 +224,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         "marhala",
         "read-your-opponent"
       ],
-      "pausedReason": "دفعة staging 6b130b55 (2026-12-04): الموديل اخترع أسماء الهجمات (Lightning Strike، Wind Vortex، Frost Nova…) ولم تُوجد أيقونة واحدة. تعود بعد قائمة موثّقة لأسماء Runic Attacks الحقيقية لكل جزء مع أيقوناتها (Data)."
+      "pausedReason": "دفعة staging 6b130b55 (2026-12-04): الموديل اخترع أسماء الهجمات (Lightning Strike، Wind Vortex، Frost Nova…) ولم تُوجد أيقونة واحدة. 2026-12-12: الأسماء الحقيقية موثّقة في content-sources/video-games/god-of-war/runic-attacks.json (2018: 31، Ragnarök: 28، مع السلاح لكل هجمة)، لكن لا أيقونة نظيفة لأي هجمة في مصدر يصل له المحرك (لقطات Fandom فقط، وFandom يرفض خوادم المحرك)، فزاوية الأيقونة تبقى موقوفة. تعود بأيقونات مرفوعة أو بزاوية نصية تصمّمها Families."
     },
     {
       "familyKey": "hidden-boss",
@@ -253,6 +253,17 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها",
           "status": "paused",
           "pausedReason": "صفر صور في دفعة staging 6b12f9e8: ساحات القتال الخالية لا تُوجد عبر Brave. تعود مع صور مرفوعة."
+        },
+        {
+          "key": "which-game",
+          "name": "في أي جزء؟",
+          "brief": "اسم زعيم مكتوب بلا صورة؛ السؤال «قتال <الزعيم> في أي جزء؟» والخيارات أربعة أجزاء. الحقبة اليونانية فقط (God of War إلى Ascension، سبعة أجزاء): الزعماء الإسكندنافيين ما يعطون إلا خيارين قريبين (2018 وRagnarök). زعيم انقاتل في أكثر من جزء (Zeus في II وIII) مستبعد. الزعماء من قائمة الزعماء لكل جزء في ويكي السلسلة، لا من الذاكرة (D-006).",
+          "evidenceType": "none",
+          "pausedFor": [
+            "bomb"
+          ],
+          "status": "paused",
+          "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. بيت ثاني لهذي العائلة في المرحلة (D-114)، وتحتاج قائمة زعماء موثّقة لكل جزء."
         }
       ],
       "status": "active",
@@ -266,9 +277,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
     {
       "familyKey": "required-weapon",
       "name": "وش السلاح المطلوب؟",
-      "description": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها؛ صورة تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة",
-      "playerSolve": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها",
-      "modality": "image",
+      "description": "سؤال مكتوب يصف عائقًا أو تفاعلًا بيئيًا من جزء محدد (شوك Helheim، الـSoundstone الأخضر، الشقوق الذهبية، الـOnyx…) لا يتجاوزه إلا سلاح أو أداة واحدة؛ تحديدها من أربعة خيارات من الجزء نفسه. المحرك يسحب السؤال وخياراته من bank فقط، وكل زوج عائق→أداة موثّق في content-sources/video-games/god-of-war/required-weapon.json. ممنوع أي زوج من الذاكرة.",
+      "playerSolve": "وصف عائق من جزء محدد؛ تحديد السلاح أو الأداة الوحيدة اللي تتجاوزه",
+      "modality": "text",
       "mechanicFit": {
         "marhala": "EXCELLENT",
         "read-your-opponent": "EXCELLENT",
@@ -276,27 +287,480 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "match"
+        "multiple_choice"
       ],
       "variants": [
         {
           "key": "obstacle",
           "name": "العائق",
-          "brief": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها"
+          "brief": "وصف عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها"
         },
         {
           "key": "environment",
           "name": "التفاعل البيئي",
-          "brief": "صورة تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة"
+          "brief": "وصف تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة"
         }
       ],
       "status": "active",
-      "evidenceType": "image",
-      "imageAcquisition": "retrieve",
-      "capacity": 10,
+      "evidenceType": "none",
+      "capacity": 14,
       "pausedFor": [
         "marhala",
         "bomb"
+      ],
+      "bank": [
+        {
+          "key": "gow2018-hels-bramble",
+          "variant": "obstacle",
+          "brief": "God of War (2018): شوك Helheim (Hel's Bramble) ما يزول إلا بحرقه بـBlades of Chaos",
+          "subject": [
+            "Hel's Bramble",
+            "Bramble",
+            "شوك"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Hel's_Bramble",
+              "quote": "The only safe way through it is to light it on fire with the Blades of Chaos."
+            },
+            {
+              "source": "Gamer Guides",
+              "url": "https://www.gamerguides.com/god-of-war-2018/guide/quests/the-journey/the-sickness",
+              "quote": "Attack them with the Blades of Chaos to set them alight and continue your trek across the bridge."
+            }
+          ],
+          "prompt": "في God of War (2018)، شوك أسود من Helheim سادّ الطريق. وش اللي يزيله؟",
+          "options": [
+            "Blades of Chaos",
+            "Leviathan Axe",
+            "Light Arrows",
+            "Shock Arrows"
+          ],
+          "reasons": [
+            "الفأس سلاح كريتوس الأساسي طول اللعبة، فهو أول ما يخطر.",
+            "سهام Atreus الضوئية تفتح أشياء كثير في نفس اللعبة.",
+            "سهام الصدمة تفجّر عوائق ثانية في نفس اللعبة."
+          ]
+        },
+        {
+          "key": "gow2018-light-crystal",
+          "variant": "environment",
+          "brief": "God of War (2018): الـLight Crystal تشتغل لما يصيبها Atreus بـLight Arrows",
+          "subject": [
+            "Light Crystal",
+            "كريستالة",
+            "كريستال"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Light_Crystals",
+              "quote": "They are activated when struck by Light Arrows, shot by Atreus."
+            },
+            {
+              "source": "Gamer Guides",
+              "url": "https://gamerguides.com/god-of-war-2018/guide/quests/the-journey/inside-the-mountain",
+              "quote": "Shoot the nearby Light Crystal to give yourself some light"
+            }
+          ],
+          "prompt": "في God of War (2018)، كريستالة زرقاء على قاعدة وجنبها جسر ناقص أو غرفة مظلمة. وش اللي يشغّلها؟",
+          "options": [
+            "Light Arrows",
+            "Shock Arrows",
+            "Leviathan Axe",
+            "Blades of Chaos"
+          ],
+          "reasons": [
+            "سهام الصدمة سهام Atreus الثانية، وتشبهها بالضبط.",
+            "رمي الفأس على الأشياء حل أغلب ألغاز اللعبة.",
+            "السيوف تولّع وتشغّل أشياء، فتغري."
+          ]
+        },
+        {
+          "key": "ragnarok-green-soundstone",
+          "variant": "obstacle",
+          "brief": "God of War Ragnarök: الـSoundstone (التوهّج الأخضر) ما ينكسر إلا بـSonic Arrows",
+          "subject": [
+            "Soundstone",
+            "الأخضر",
+            "حديد"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar",
+              "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+              "quote": "piles of metal with a green glow around it, obstructing your way. This green material is called soundstone ... the Sonic bow and arrows, which destroy any green soundstone you can aim at."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-destroy-green-blockades/zf1054e",
+              "quote": "Kratos' standard attacks can't destroy them."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Talon_Bow",
+              "quote": "Skjálfa: The sonic elemental arrow shots that implodes on objects infused with soundstone"
+            }
+          ],
+          "prompt": "في God of War Ragnarök، كومة حديد يلفّها توهّج أخضر سادّة الطريق، وضربات كريتوس ما تأثر فيها. وش اللي يكسرها؟",
+          "options": [
+            "Sonic Arrows",
+            "Sigil Arrows",
+            "Draupnir Spear",
+            "Leviathan Axe"
+          ],
+          "reasons": [
+            "سهام Sigil سهام ثانية لـAtreus في نفس اللعبة.",
+            "الرمح يفجّر عوائق ثانية في نفس اللعبة.",
+            "الفأس أول سلاح يجرّبه أي لاعب."
+          ]
+        },
+        {
+          "key": "ragnarok-yellow-cracks",
+          "variant": "obstacle",
+          "brief": "God of War Ragnarök: الشقوق الذهبية تنفجر برمي Draupnir Spear فيها ثم تفجيره",
+          "subject": [
+            "cracks",
+            "شقوق",
+            "صخرة"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar",
+              "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+              "quote": "they need a weapon called the Draupnir Spear ... you can break any object with these glowing gold cracks on it by throwing the spear at it and then pressing Triangle to detonate the spear"
+            },
+            {
+              "source": "Game Rant",
+              "url": "https://gamerant.com/god-war-ragnarok-blades-axe-spear-weapons-puzzles-good/",
+              "quote": "collapse rock faces through cracks with yellow light emanating out from them"
+            }
+          ],
+          "prompt": "في God of War Ragnarök، صخرة فيها شقوق يطلع منها ضوء ذهبي، والضرب ما ينفع فيها. وش اللي يفجّرها؟",
+          "options": [
+            "Draupnir Spear",
+            "Leviathan Axe",
+            "Blades of Chaos",
+            "Sonic Arrows"
+          ],
+          "reasons": [
+            "الفأس يُرمى على كل شي في السلسلة.",
+            "السيوف عندها هجمات نارية تفجّر.",
+            "Sonic Arrows تكسر عوائق ثانية في نفس اللعبة."
+          ]
+        },
+        {
+          "key": "ragnarok-wind-hole",
+          "variant": "obstacle",
+          "brief": "God of War Ragnarök: فتحات الهوا في الجدران تحتاج Draupnir Spear، والفأس والسيوف ما تنفع",
+          "subject": [
+            "wind hole",
+            "فتحة",
+            "هوا"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar",
+              "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+              "quote": "Wind holes are small openings with a swirling wind vortex coming out of them you'll find in walls and, again, need the Draupnir Spear."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/what-to-do-with-holes-with-air/z2105c9",
+              "quote": "When trying to use the axe or the blades on them, your companions will remind you that you don't have the necessary equipment yet."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، فتحة صغيرة في الجدار يطلع منها دوّامة هوا، وبعيدة عن متناولك. وش اللي ينحط فيها؟",
+          "options": [
+            "Draupnir Spear",
+            "Leviathan Axe",
+            "Blades of Chaos",
+            "Sigil Arrows"
+          ],
+          "reasons": [
+            "الفأس ينغرس في الجدران في ألغاز كثيرة.",
+            "السيوف تتعلّق بنقاط في الجدران.",
+            "سهام Sigil تنغرس في أشياء."
+          ]
+        },
+        {
+          "key": "ragnarok-blue-bramble",
+          "variant": "obstacle",
+          "brief": "God of War Ragnarök: الكروم الزرقاء تنحرق بـBlades of Chaos",
+          "subject": [
+            "bramble",
+            "كروم",
+            "الأزرق"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar",
+              "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+              "quote": "Red vines are very similar to the blue ones you can burn away with the Blades of Chaos"
+            },
+            {
+              "source": "Game Rant",
+              "url": "https://gamerant.com/god-war-ragnarok-blades-axe-spear-weapons-puzzles-good/",
+              "quote": "players need to simply aim and hurl the blades at them to burn it away"
+            }
+          ],
+          "prompt": "في God of War Ragnarök، كروم سميكة فيها ورد أزرق سادّة صندوق، والفأس ما يقطعها. وش اللي يشيلها؟",
+          "options": [
+            "Blades of Chaos",
+            "Leviathan Axe",
+            "Draupnir Spear",
+            "Sonic Arrows"
+          ],
+          "reasons": [
+            "الفأس أول سلاح يجرّبه أي لاعب.",
+            "الرمح يفجّر عوائق ثانية في نفس اللعبة.",
+            "Sonic Arrows تكسر عوائق ثانية في نفس اللعبة."
+          ]
+        },
+        {
+          "key": "ragnarok-red-vines",
+          "variant": "obstacle",
+          "brief": "God of War Ragnarök: الكروم الحمراء: Sigil Arrow عليها أول، ثم هجمة Blades of Chaos تولّع الختم (لذلك Blades of Chaos ليست بين الخيارات)",
+          "subject": [
+            "red vines",
+            "كروم",
+            "الحمراء"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar",
+              "url": "https://www.gamesradar.com/god-of-war-ragnarok-special-equipment",
+              "quote": "shoot them with a Runic arrow so that they start glowing, then hit them with a heavy ranged attack from your Blades. That will ignite them and burn them away."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-destroy-red-heavy-vines/z01058b",
+              "quote": "Look at vines and order your companion to shoot a sigil arrow ... Use the Blades of Chaos to set fire to the sigil"
+            }
+          ],
+          "prompt": "في God of War Ragnarök، كروم حمراء سميكة في Vanaheim ما تتأثر بأسلحة كريتوس. وش لازم يصيبها أول؟",
+          "options": [
+            "Sigil Arrows",
+            "Sonic Arrows",
+            "Draupnir Spear",
+            "Leviathan Axe"
+          ],
+          "reasons": [
+            "Sonic Arrows سهام Atreus الثانية وتكسر عوائق.",
+            "الرمح يفجّر عوائق ثانية في نفس اللعبة.",
+            "الفأس أول سلاح يجرّبه أي لاعب."
+          ]
+        },
+        {
+          "key": "ragnarok-red-connections",
+          "variant": "obstacle",
+          "brief": "God of War Ragnarök: الخيوط الحمراء في Alfheim تنقطع برمية Leviathan Axe وحدة",
+          "subject": [
+            "red connections",
+            "خيوط",
+            "الحمراء"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/how-to-stop-red-connections/z01056d",
+              "quote": "You have to use Leviathan to interrupt connections. Throw the axe to destroy them."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، في Alfheim خيوط حمراء متوهّجة بين عُقد تسدّ ممر، وترجع تنمو إذا قطعت بعضها بس. وش اللي يقطعها كلها؟",
+          "options": [
+            "Leviathan Axe",
+            "Blades of Chaos",
+            "Draupnir Spear",
+            "Sonic Arrows"
+          ],
+          "reasons": [
+            "السيوف تقطع وتولّع، فتغري.",
+            "الرمح يُرمى ويفجّر.",
+            "Sonic Arrows تكسر عوائق ثانية في نفس اللعبة."
+          ]
+        },
+        {
+          "key": "ragnarok-frozen-gear",
+          "variant": "environment",
+          "brief": "God of War Ragnarök: ترس الآلة يتجمّد برمي Leviathan Axe عليه",
+          "subject": [
+            "gear",
+            "ترس"
+          ],
+          "readings": [
+            {
+              "source": "Game Rant",
+              "url": "https://gamerant.com/god-war-ragnarok-blades-axe-spear-weapons-puzzles-good/",
+              "quote": "large mechanisms have a gear that can be frozen in place"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/exploration/z4100c0",
+              "quote": "you can use the Leviathan Axe to freeze certain objects"
+            }
+          ],
+          "prompt": "في God of War Ragnarök، ترس كبير يدور في آلة، والطريق ما يشتغل إلا إذا تجمّد الترس بمكانه. وش اللي يجمّده؟",
+          "options": [
+            "Leviathan Axe",
+            "Blades of Chaos",
+            "Sonic Arrows",
+            "Sigil Arrows"
+          ],
+          "reasons": [
+            "السيوف تُرمى على الآلات في ألغاز ثانية.",
+            "Sonic Arrows تكسر أشياء معدنية.",
+            "سهام Sigil تنغرس في أشياء."
+          ]
+        },
+        {
+          "key": "gow3-onyx",
+          "variant": "obstacle",
+          "brief": "God of War III: الـNemean Cestus السلاح الوحيد اللي يكسر الـOnyx",
+          "subject": [
+            "Onyx",
+            "صخر"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Nemean_Cestus",
+              "quote": "The Nemean Cestus was the only weapon that was able to destroy Onyx, a type of rock that frequently appeared in God of War III, in the form of shields, walls, and armor."
+            }
+          ],
+          "prompt": "في God of War III، صخر أسود (Onyx) يغطي جدران ودروع، والسيوف ما تأثر فيه. وش السلاح الوحيد اللي يكسره؟",
+          "options": [
+            "Nemean Cestus",
+            "Blades of Exile",
+            "Claws of Hades",
+            "Nemesis Whip"
+          ],
+          "reasons": [
+            "Blades of Exile سلاح كريتوس الأساسي في الجزء.",
+            "Claws of Hades سلاح ثاني في نفس الجزء.",
+            "Nemesis Whip سلاح ثاني في نفس الجزء."
+          ]
+        },
+        {
+          "key": "gow3-dry-brambles",
+          "variant": "obstacle",
+          "brief": "God of War III: الـBow of Apollo الأداة الوحيدة اللي تحرق الشوك اليابس",
+          "subject": [
+            "brambles",
+            "شوك"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Bow_of_Apollo",
+              "quote": "It was the only item which allowed Kratos to directly burn dry brambles."
+            }
+          ],
+          "prompt": "في God of War III، شوك يابس سادّ الطريق في العالم السفلي. وش الأداة الوحيدة اللي تحرقه؟",
+          "options": [
+            "Bow of Apollo",
+            "Blades of Exile",
+            "Nemean Cestus",
+            "Head of Helios"
+          ],
+          "reasons": [
+            "السيوف فيها نار في السلسلة.",
+            "القفازات تكسر عوائق ثانية في نفس الجزء.",
+            "رأس Helios يطلع ضوء، فيحسبه اللاعب يحرق."
+          ]
+        },
+        {
+          "key": "gow3-bootprint-wall",
+          "variant": "environment",
+          "brief": "God of War III: الجدران اللي عليها آثار أقدام ذهبية يُركض عليها بـBoots of Hermes",
+          "subject": [
+            "bootprints",
+            "جدار",
+            "أقدام"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Boots_of_Hermes",
+              "quote": "giving him the ability to run along the sides of walls. Those walls were always marked with shining and golden bootprints."
+            }
+          ],
+          "prompt": "في God of War III، جدار عليه آثار أقدام ذهبية لامعة. وش اللي يخليك تركض عليه؟",
+          "options": [
+            "Boots of Hermes",
+            "Icarus Wings",
+            "Head of Helios",
+            "Golden Fleece"
+          ],
+          "reasons": [
+            "الأجنحة أداة حركة ثانية في نفس الجزء.",
+            "رأس Helios يكشف أسرار في الجدران.",
+            "الـFleece أداة دفاع من الجزء نفسه."
+          ]
+        },
+        {
+          "key": "gow3-invisible-siren",
+          "variant": "obstacle",
+          "brief": "God of War III: الـHead of Helios يكشف اختفاء الـSiren Seductress",
+          "subject": [
+            "Siren",
+            "مختفية"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Head_of_Helios",
+              "quote": "It was also used to remove the invisibility of Siren Seductress"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Head_of_Helios",
+              "quote": "Solar Beam - Hold the head of Helios to reveal hidden secrets"
+            }
+          ],
+          "prompt": "في God of War III، عدوة (Siren) مختفية ما تقدر تصيبها. وش اللي يكشفها؟",
+          "options": [
+            "Head of Helios",
+            "Bow of Apollo",
+            "Boots of Hermes",
+            "Claws of Hades"
+          ],
+          "reasons": [
+            "القوس سلاح بعيد المدى في نفس الجزء.",
+            "الجزمة تعطي سرعة في نفس الجزء.",
+            "Claws of Hades تسحب الأرواح في نفس الجزء."
+          ]
+        },
+        {
+          "key": "gow2005-pandora-underwater",
+          "variant": "environment",
+          "brief": "God of War (2005): الـPoseidon's Trident خلّى كريتوس يغوص ويتنفّس في معبد Pandora",
+          "subject": [
+            "Pandora",
+            "الماي",
+            "تحت الماي"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Poseidon's_Trident",
+              "quote": "With it, Kratos could dive underwater, swim, and breathe infinitely. The Trident was essential to traverse the rest of Pandora's Temple."
+            }
+          ],
+          "prompt": "في God of War (2005)، ممرات معبد Pandora غرقانة بالماي. وش اللي خلّى كريتوس يغوص ويتنفّس تحت الماي؟",
+          "options": [
+            "Poseidon's Trident",
+            "Poseidon's Rage",
+            "Medusa's Gaze",
+            "Zeus' Fury"
+          ],
+          "reasons": [
+            "اسم Poseidon فيه، وهي قوة من نفس الجزء.",
+            "قوة Medusa من نفس الجزء.",
+            "قوة Zeus من نفس الجزء."
+          ]
+        }
       ]
     },
     {
@@ -363,6 +827,48 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       ],
       "capacity": 30,
       "imageAcquisition": "retrieve"
+    },
+    {
+      "familyKey": "which-entry",
+      "name": "أي جزء هذا؟",
+      "description": "لقطة من داخل إله الحرب تبيّن واجهة اللعب (HUD) أو شاشة الخسارة كما ترسمها اللعبة؛ تحديد الجزء. الجواب والخيارات من بنك أجزاء السلسلة، والمشتتات أجزاء حقيقية ثانية. الأجزاء اللي شاشتها تميّزها فقط: God of War III، وGod of War (2018)، وأجزاء الحقبة اليونانية اللي تتفرق بلقطة (يحددها Data). مستبعد: God of War (2018) مع Ragnarök في سؤال واحد (نفس الواجهة)، وأجزاء PSP مع أجزاء PS2 إذا ما تفرقت. في المرحلة الدرجة تحدد قرب الخيارات: السهل يوناني ضد إسكندنافي. نفس سؤال hidden-boss/which-game بصورة بدل اسم زعيم: المالك يختار واحد منهم للمرحلة، مو الاثنين.",
+      "playerSolve": "اللاعب يقرأ الشاشة (مكان الصحة والرادار والذخيرة، أو شكل شاشة الخسارة) ويعرف الجزء اللي قضى فيه ساعات. السؤال ثابت «أي جزء هذا؟»، والخيارات أسماء الأجزاء الرسمية بالإنجليزي (D-124). الصورة لقطة مختارة مثبّتة على صف البنك، لا من البحث: ممنوع شعار أو عنوان أو علامة مائية أو نص يسمّي الجزء. كل صف يحمل ادّعاءً مكتوبًا بما تعرضه الصورة ويُراجع قبل الاعتماد (D-116). جزءان بشاشة شبه متطابقة ما يجتمعان في سؤال واحد، والجزء اللي شاشته ما تتميّز ما يدخل البنك. قاعدة الاختيار: اللي يحسم الجواب لازم يكون الواجهة أو جيل الرسوم، بلا شخصية ولا زعيم ولا مكان مشهور في اللقطة (وإلا صار السؤال «مين هذي الشخصية»).",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "hud",
+          "name": "الواجهة",
+          "brief": "لقطة لعب عادية تظهر فيها واجهة الجزء (صحة، رادار، ذخيرة) بلا قائمة ولا نص يسمّيه."
+        },
+        {
+          "key": "game-over",
+          "name": "شاشة الخسارة",
+          "brief": "شاشة الخسارة أو الموت كما ترسمها اللعبة؛ الكلمة المكتوبة عليها مسموحة إذا ما تسمّي الجزء.",
+          "status": "paused",
+          "pausedReason": "شاشة الخسارة متشابهة بين الأجزاء (WASTED في GTA، YOU ARE DEAD في RE Engine)، فاللي يفرّقها يصير الشخصية أو العدو في الخلفية لا الشاشة. ناقد 2026-12-12: مرفوضة."
+        },
+        {
+          "key": "main-menu",
+          "name": "القائمة الرئيسية",
+          "brief": "القائمة الرئيسية بلا شعار.",
+          "status": "paused",
+          "pausedReason": "القوائم الرئيسية تكتب اسم اللعبة أو شعارها غالبًا، والقص يخرّب اللقطة. تُفتح فقط لجزء قائمته بلا شعار، بصف بنك مثبّت."
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "مقترح المالك 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج بنك أجزاء بصورة مختارة لكل صف، وحقل صورة على صف البنك (تعديل محرك صغير، غير مبني).",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "capacity": 6
     }
   ]
 }

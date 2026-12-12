@@ -76,6 +76,12 @@ export const MECHANIC_ANSWER_MODES = {
   // family of it is composed — here from an approved dish record — so the
   // model writes nothing (`domain/la-tahriqha-dishes.ts`).
   'la-tahriqha': 'la_tahriqha',
+  // خمّن المخفي: one animal per item (D-138). The model proposes the animal's
+  // record — name, names a player may type, one value per column and a source
+  // for each; the prompt is the name and the answer is matched by text, so it
+  // shares الكومبو's answer mode and none of its contract
+  // (`domain/qassa-athar-authoring.ts`).
+  'qassa-athar': 'match',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -113,6 +119,7 @@ const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
     'first-note': 'first-note-v3',
     marhala: 'marhala-v6',
     'moving-xo': 'moving-xo-v3',
+    'qassa-athar': 'qassa-athar-v1',
   };
 
 /** The prompt/schema revision a mechanic is generated with, if it can be. */

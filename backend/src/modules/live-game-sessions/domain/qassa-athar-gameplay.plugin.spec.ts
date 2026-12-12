@@ -1,10 +1,13 @@
 import { GameplayModeState } from './gameplay-mode.plugin';
 import { QassaAtharDataset } from './qassa-athar-clues';
+import { serializeQassaAtharDataset } from './qassa-athar-content';
 import {
   QASSA_ATHAR_COMMANDS,
   QASSA_ATHAR_TURN_SECONDS,
+  QASSA_ATHAR_GAMEPLAY_PLUGIN,
   QassaAtharRow,
   createQassaAtharPlugin,
+  qassaAtharPresentedContentItemIds,
   qassaAtharNextStarter,
   qassaAtharResult,
 } from './qassa-athar-gameplay.plugin';
@@ -792,5 +795,83 @@ describe('خمّن المخفي — commands', () => {
     expect(code(() => run('place-moving-xo-mark', {}, start()))).toBe(
       'UNKNOWN_QASSA_ATHAR_COMMAND',
     );
+  });
+});
+
+describe('خمّن المخفي — the list frozen at launch (D-138)', () => {
+  const snapshotStart = (plugin = QASSA_ATHAR_GAMEPLAY_PLUGIN) =>
+    plugin.createInitialRuntimeState({
+      sessionId: 's',
+      runtimeId: 'r',
+      activeTeamId: A,
+      now: NOW,
+      eligibleParticipants: ROSTER,
+      initialState: {
+        teamIdsJson: JSON.stringify([A, B]),
+        secretIdsJson: JSON.stringify(SECRETS),
+        secretContentItemIdsJson: JSON.stringify(['i1', 'i2', 'i3']),
+        datasetJson: serializeQassaAtharDataset(DATASET),
+      } as unknown as GameplayModeState,
+    } as never);
+
+  it('plays the list the runtime carries, with no list in code', () => {
+    const state = snapshotStart();
+    expect(field<string>(state, 'datasetJson')).toBe(
+      serializeQassaAtharDataset(DATASET),
+    );
+    const next = QASSA_ATHAR_GAMEPLAY_PLUGIN.handleCommand(
+      { sessionId: 's', runtimeId: 'r', activeTeamId: A, now: NOW } as never,
+      {
+        type: QASSA_ATHAR_COMMANDS.guess,
+        payload: { animalId: 'camel' } as never,
+        runtimeState: state,
+        roundState: {} as GameplayModeState,
+      },
+    ).runtimeState;
+    expect(field<string>(next, 'phase')).toBe('won');
+  });
+
+  it('refuses a runtime that carries no list', () => {
+    expect(
+      code(() =>
+        QASSA_ATHAR_GAMEPLAY_PLUGIN.createInitialRuntimeState({
+          sessionId: 's',
+          runtimeId: 'r',
+          activeTeamId: A,
+          now: NOW,
+          initialState: {
+            teamIdsJson: JSON.stringify([A, B]),
+            secretIdsJson: JSON.stringify(SECRETS),
+          } as unknown as GameplayModeState,
+        } as never),
+      ),
+    ).toBe('INVALID_QASSA_ATHAR_RUNTIME_STATE');
+  });
+
+  it('projects neither the frozen list nor the hidden items', () => {
+    const state = snapshotStart();
+    for (const projection of [
+      QASSA_ATHAR_GAMEPLAY_PLUGIN.projectRuntimeState(state),
+      QASSA_ATHAR_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
+        participantId: 'a1',
+        teamId: A,
+      } as never),
+    ]) {
+      const text = JSON.stringify(projection);
+      expect(text).not.toContain('datasetJson');
+      expect(text).not.toContain('secretContentItemIdsJson');
+      expect(text).not.toContain('"i1"');
+    }
+  });
+
+  it('counts the hidden item of each opened round as presented', () => {
+    const state = snapshotStart();
+    expect(qassaAtharPresentedContentItemIds(state)).toEqual(['i1']);
+    expect(
+      qassaAtharPresentedContentItemIds({
+        ...state,
+        phase: 'completed',
+      } as GameplayModeState),
+    ).toEqual(['i1', 'i2', 'i3']);
   });
 });

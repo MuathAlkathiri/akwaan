@@ -8,10 +8,9 @@ import {
   familyModalityOf,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
-import {
-  AuthoringContextService,
-  AuthoringContextUnavailableError,
-} from './authoring-context.service';
+import { qassaAtharPayloadProblems } from '../../live-game-sessions/domain/qassa-athar-content';
+import { QASSA_ATHAR_FAMILY_KEY } from '../domain/qassa-athar-authoring';
+import { AuthoringContextService } from './authoring-context.service';
 import {
   CANONICAL_SCOPE_ALIASES,
   CANONICAL_WORLD_ALIASES,
@@ -23,7 +22,8 @@ import {
  *
  * The owner replaced the savanna with it on 2026-12-11: well-known animals
  * with one common Arabic name. This pins what `wild` can do today: the World
- * resolves for the Shared Core, its Signature «خمّن المخفي» draws no family,
+ * resolves for the Shared Core and for its Signature «خمّن المخفي», which
+ * draws only its own family (D-138: the engine proposes animals),
  * the families of ANGLES v1 stand at the status their data allows, and the
  * catalog's banks match the files Data handed on
  * (`docs/content/scopes/animals/wild/data/`, DATA.md version 1) with the
@@ -36,10 +36,12 @@ const KNOWLEDGE = resolve(
   'ai/.opencode/skills/worlds/animals/scopes/wild/KNOWLEDGE.md',
 );
 const DATA = resolve(ROOT, 'docs/content/scopes/animals/wild/data');
-const ANIMALS_FILE = resolve(
-  ROOT,
-  'backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json',
-);
+/**
+ * The wild animals as Data handed them on. Since D-138 the played list is
+ * published Content Items (moved by `qassa-athar-legacy-v4`); this file is the
+ * reviewed source those items were written from.
+ */
+const ANIMALS_FILE = resolve(DATA, 'wild-game-list.json');
 const describeIf = existsSync(MANIFEST) ? describe : describe.skip;
 
 const SHARED_CORE = ['read-your-opponent', 'closest', 'bomb'] as const;
@@ -84,7 +86,10 @@ describeIf('Animals World registration', () => {
       JSON.parse(readFileSync(ANIMALS_FILE, 'utf8')) as {
         animals: ListAnimal[];
       }
-    ).animals;
+    ).animals.map((a) =>
+      // Published as `gazelle` (coordinator ruling).
+      a.id === 'dorcas-gazelle' ? { ...a, id: 'gazelle' } : a,
+    );
   const data = <T>(file: string): T =>
     JSON.parse(readFileSync(resolve(DATA, file), 'utf8')) as T;
 
@@ -132,23 +137,51 @@ describeIf('Animals World registration', () => {
   });
 
   /**
-   * «خمّن المخفي» (D-136) plays from code and the reviewed animal list; the
-   * engine generates nothing for it.
+   * «خمّن المخفي» (D-138): every animal is one Content Item the engine
+   * proposes through the Scope's one family for it; no other family is
+   * drawn for it, and that family is drawn for nothing else.
    */
-  it('never authors the Signature', () => {
-    expect(manifest.mechanics['qassa-athar']).toBeUndefined();
-    expect(() =>
-      service.resolve(
-        { mechanicKey: 'qassa-athar', worldKey: 'animals', scopeKey: 'wild' },
-        { quiet: true },
-      ),
-    ).toThrow(AuthoringContextUnavailableError);
+  it('authors the Signature through its own family only', () => {
+    expect(manifest.mechanics['qassa-athar']).toMatchObject({
+      category: 'SIGNATURE',
+      boundWorld: 'animals',
+      status: 'AUTHORABLE',
+    });
+    const context = service.resolve(
+      { mechanicKey: 'qassa-athar', worldKey: 'animals', scopeKey: 'wild' },
+      { quiet: true },
+    );
+    expect(context.scopeKey).toBe('wild');
     for (const f of wild().families) {
       expect([f.familyKey, f.mechanicFit?.['qassa-athar']]).toEqual([
         f.familyKey,
-        'DO_NOT_FORCE',
+        f.familyKey === QASSA_ATHAR_FAMILY_KEY ? 'EXCELLENT' : 'DO_NOT_FORCE',
       ]);
     }
+    for (const mechanicKey of SHARED_CORE)
+      expect(family(QASSA_ATHAR_FAMILY_KEY)?.mechanicFit?.[mechanicKey]).toBe(
+        'DO_NOT_FORCE',
+      );
+    expect(family(QASSA_ATHAR_FAMILY_KEY)).toMatchObject({
+      status: 'active',
+      answerModes: ['match'],
+    });
+  });
+
+  it('plans every slot of a qassa-athar batch on its own family', () => {
+    const slots = allocateCreativeSlots({
+      worldKey: 'animals',
+      scopeKey: 'wild',
+      mechanicKey: 'qassa-athar',
+      count: 5,
+      difficultyQuotas: { medium: 5 },
+      catalog: wild(),
+      seed: 'animals-wild-qassa-athar',
+    }).slots;
+    expect(slots).toHaveLength(5);
+    expect(new Set(slots.map((slot) => slot.familyKey))).toEqual(
+      new Set([QASSA_ATHAR_FAMILY_KEY]),
+    );
   });
 
   /**
@@ -167,6 +200,7 @@ describeIf('Animals World registration', () => {
       'animal-stat-estimate': 'active',
       'animal-lookalike': 'paused',
       'animal-voice-mimic': 'paused',
+      'qassa-athar-animals': 'active',
     });
     for (const f of wild().families.filter((x) => x.status === 'paused'))
       expect(f.pausedReason).toBeTruthy();
@@ -187,21 +221,18 @@ describeIf('Animals World registration', () => {
   });
 
   describe('the «خمّن المخفي» list', () => {
-    it('holds the eighteen wild animals Data listed, the gazelle as `gazelle`', () => {
-      const handed = data<{ animals: ListAnimal[] }>('wild-game-list.json')
-        .animals.map((a) =>
-          a.id === 'dorcas-gazelle' ? { ...a, id: 'gazelle' } : a,
-        )
-        .map(({ id, nameAr, scopeId, values, aliasesAr }) => ({
-          id,
-          nameAr,
-          scopeId,
-          values,
-          aliasesAr,
-        }));
+    it('holds eighteen wild animals, each a payload the game accepts', () => {
       const listed = list().filter((a) => a.scopeId === 'wild');
-      expect(listed).toEqual(handed);
       expect(listed).toHaveLength(18);
+      for (const animal of listed)
+        expect([
+          animal.id,
+          qassaAtharPayloadProblems({
+            variant: 'qassa-athar-animal',
+            animalId: animal.id,
+            values: animal.values,
+          }),
+        ]).toEqual([animal.id, []]);
     });
 
     it('applies the coordinator rulings', () => {

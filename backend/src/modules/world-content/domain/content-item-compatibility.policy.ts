@@ -25,6 +25,7 @@ import {
   ODD_PIECE_SLUG,
   EKSHIFNI_SLUG,
   LA_TAHRIQHA_SLUG,
+  QASSA_ATHAR_SLUG,
   ONE_CLUE_VALUES,
   LAQATHA_SLUG,
   MOVING_XO_SLUG,
@@ -77,6 +78,7 @@ import {
   validateEkshifniPayload,
 } from './ekshifni-content.policy';
 import { validateLaTahriqhaPayload } from './la-tahriqha-content.policy';
+import { qassaAtharPayloadProblems } from '../../live-game-sessions/domain/qassa-athar-content';
 
 /**
  * Fields the legacy question model carried that have no place in the new domain
@@ -151,6 +153,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.validateOddPiecePayload(input.item, referenced));
     blockers.push(...this.validateEkshifniPayload(input.item, referenced));
     blockers.push(...this.validateLaTahriqhaPayload(input.item, referenced));
+    blockers.push(...this.validateQassaAtharPayload(input.item, referenced));
     blockers.push(...this.validateMovingXoContent(input, referenced));
     warnings.push(...this.reuseWarnings(input.item, referenced));
 
@@ -333,6 +336,24 @@ export class ContentItemCompatibilityPolicy {
     return validateLaTahriqhaPayload(
       item.mechanicPayload as Partial<LaTahriqhaPayload>,
     );
+  }
+
+  /**
+   * «خمّن المخفي»: one animal, one value per column (D-136, D-138). The checks
+   * that need the rest of the World (twins, shared names) run when the item is
+   * published, in `ContentItemService`.
+   */
+  private validateQassaAtharPayload(
+    item: ContentItemView,
+    challengeTypes: ChallengeTypeView[],
+  ): WorldContentIssue[] {
+    if (!challengeTypes.some((type) => type.slug === QASSA_ATHAR_SLUG))
+      return [];
+    return qassaAtharPayloadProblems(item.mechanicPayload).map((problem) => ({
+      code: 'QASSA_ATHAR_PAYLOAD_INVALID',
+      message: problem.message,
+      details: { field: problem.path },
+    }));
   }
 
   private validateOneCluePayload(

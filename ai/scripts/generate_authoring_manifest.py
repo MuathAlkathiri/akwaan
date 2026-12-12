@@ -61,6 +61,9 @@ manifest = {
         # Food Signature (roadmap §16.10). The Content Engine composes it from
         # verified dish records (content-sources/food/<scope>/dishes.json).
         "la-tahriqha": {"category": "SIGNATURE", "boundWorld": "food", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/la-tahriqha/SKILL.md"},
+        # Animals Signature «خمّن المخفي» (D-136). Since D-138 (2026-12-12) each
+        # animal is one Content Item the engine proposes and review approves.
+        "qassa-athar": {"category": "SIGNATURE", "boundWorld": "animals", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/qassa-athar/SKILL.md"},
         
         "one-clue": {"category": "SHARED", "status": "LEGACY", "profile": "ai/.opencode/skills/challenge-types/one-clue/SKILL.md"},
         "guess-your-teammate": {"category": "SHARED", "status": "LEGACY", "profile": "ai/.opencode/skills/challenge-types/guess-your-teammate/SKILL.md"},

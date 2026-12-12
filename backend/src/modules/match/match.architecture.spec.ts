@@ -305,7 +305,7 @@ describe('Match module architecture', () => {
       // list is playable and reads the mechanic's verdict to report a result.
       'live-game-sessions/application/start-qassa-athar-gameplay.use-case',
       'live-game-sessions/domain/qassa-athar-clues',
-      'live-game-sessions/domain/qassa-athar-dataset',
+      'live-game-sessions/domain/qassa-athar-content',
       'live-game-sessions/domain/qassa-athar-gameplay.plugin',
       'live-game-sessions/application/start-bomb-from-content.use-case',
       'live-game-sessions/domain/team-action-assignment',

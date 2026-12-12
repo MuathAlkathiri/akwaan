@@ -88,6 +88,12 @@
       "status": "AUTHORABLE",
       "profile": "ai/.opencode/skills/challenge-types/la-tahriqha/SKILL.md"
     },
+    "qassa-athar": {
+      "category": "SIGNATURE",
+      "boundWorld": "animals",
+      "status": "AUTHORABLE",
+      "profile": "ai/.opencode/skills/challenge-types/qassa-athar/SKILL.md"
+    },
     "one-clue": {
       "category": "SHARED",
       "status": "LEGACY",
