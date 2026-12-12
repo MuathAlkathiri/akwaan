@@ -1,1893 +1,1893 @@
 {
- "dataset": "killstreak-costs",
- "scope": "video-games/call-of-duty",
- "generated": "2026-12-12",
- "note": "Kill costs for the question 'In <Entry>, without Hardline, which Killstreak needs N kills?'. Usable entries: MW2 (2009) and Black Ops (2010), each cost verified by Call of Duty Wiki (Fandom, via MediaWiki API) plus one independent guide (hXcHector for MW2; SegmentNext for BO; Engadget pre-release list supports BO only). CoD4 and World at War withheld (3 streaks). MW3 (2011) withheld (pointstreaks). Pairs with equal cost exist in both usable entries, so each question omits the same-cost partner (field omittedSameCost). Arabic reasons are short Gulf colloquial drafts; cost numbers are the load-bearing part. Names are as shown by the sources; in-game spelling not independently confirmed for AC130/AC-130 and Blackbird.",
- "hardline": {
-  "Modern Warfare 2 (2009)": {
-   "effect": "Each killstreak needs 1 less kill (UAV 3->2, Care Package 4->3, Predator 5->4 ...). Pro version only affects deathstreaks.",
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Hardline",
-     "quote": "Hardline is a perk in Call of Duty: Modern Warfare 2 that allows the player to gain their killstreak rewards with one less kill.",
-     "read": "2026-12-12"
+  "dataset": "killstreak-costs",
+  "scope": "video-games/call-of-duty",
+  "generated": "2026-12-12",
+  "note": "Kill costs for the question 'In <Entry>, without Hardline, which Killstreak needs N kills?'. Usable entries: MW2 (2009) and Black Ops (2010), each cost verified by Call of Duty Wiki (Fandom, via MediaWiki API) plus one independent guide (hXcHector for MW2; SegmentNext for BO; Engadget pre-release list supports BO only). CoD4 and World at War withheld (3 streaks). MW3 (2011) withheld (pointstreaks). Pairs with equal cost exist in both usable entries, so each question omits the same-cost partner (field omittedSameCost). Arabic reasons are short Gulf colloquial drafts; cost numbers are the load-bearing part. Names are as shown by the sources; in-game spelling not independently confirmed for AC130/AC-130 and Blackbird.",
+  "hardline": {
+    "Modern Warfare 2 (2009)": {
+      "effect": "Each killstreak needs 1 less kill (UAV 3->2, Care Package 4->3, Predator 5->4 ...). Pro version only affects deathstreaks.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Hardline",
+          "quote": "Hardline is a perk in Call of Duty: Modern Warfare 2 that allows the player to gain their killstreak rewards with one less kill.",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Kotaku (MW2 perk list)",
+          "url": "https://kotaku.com/and-here-are-the-modern-warfare-2-multiplayer-perks-5394755",
+          "quote": "Hardline (Tier 2) Standard: Killstreaks rewards require 1 less kill. Pro: Deathstreaks require 1 less death",
+          "read": "2026-12-12"
+        }
+      ]
     },
-    {
-     "source": "Kotaku (MW2 perk list)",
-     "url": "https://kotaku.com/and-here-are-the-modern-warfare-2-multiplayer-perks-5394755",
-     "quote": "Hardline (Tier 2) Standard: Killstreaks rewards require 1 less kill. Pro: Deathstreaks require 1 less death",
-     "read": "2026-12-12"
+    "Black Ops (2010)": {
+      "effect": "Reduces all killstreak requirements by 1. Pro: re-roll Care Package contents once (a patch of 2010-12-14 limited the re-roll to the Care Package alone; no effect on kill costs).",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Hardline",
+          "quote": "Hardline reduces all killstreak requirements by one.",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "hXcHector (Black Ops perks)",
+          "url": "https://www.hxchector.com/call-of-duty-black-ops-walkthrough/perks",
+          "quote": "Hardline ... Standard: Earn killstreak rewards with one less kill.",
+          "read": "2026-12-12"
+        }
+      ]
+    },
+    "Modern Warfare 3 (2011)": {
+      "effect": "Each POINTstreak needs 1 less point (all packages, even MOAB). Entry withheld.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Hardline",
+          "quote": "Hardline makes each pointstreak require one less point. This applies to all three strike packages and all of the point streak rewards, even the M.O.A.B.",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "GamesRadar+",
+          "url": "https://gamesradar.com/call-duty-modern-warfare-3-multiplayer-weapons-perks-poinstreaks-guide/2",
+          "quote": "Killstreaks require one less kill. This works for all Pointsreaks and Deathstreaks in the game.",
+          "read": "2026-12-12"
+        }
+      ]
+    },
+    "Call of Duty 4: Modern Warfare": {
+      "effect": "No Hardline perk in the game (Fandom's Hardline page lists MW2, BO, MW3 ... but not CoD4).",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Hardline",
+          "quote": "Hardline is a Tier 2 Perk featured in Call of Duty: Modern Warfare 2, Call of Duty: Modern Warfare 3, ... a Tier 1 perk in Call of Duty: Black Ops ...",
+          "read": "2026-12-12"
+        }
+      ]
+    },
+    "World at War": {
+      "effect": "No Hardline perk in the game (not in Fandom's Hardline game list). Single source, absence-of-evidence only.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Hardline",
+          "quote": "(same page; World at War not listed)",
+          "read": "2026-12-12"
+        }
+      ]
     }
-   ]
   },
-  "Black Ops (2010)": {
-   "effect": "Reduces all killstreak requirements by 1. Pro: re-roll Care Package contents once (a patch of 2010-12-14 limited the re-roll to the Care Package alone; no effect on kill costs).",
-   "sources": [
+  "streaks": [
     {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Hardline",
-     "quote": "Hardline reduces all killstreak requirements by one.",
-     "read": "2026-12-12"
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "UAV",
+      "nameVariants": [],
+      "kills": 3,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 3 | Killstreak Reward: UAV | Deploys a UAV to scan the map and reveal enemy locations.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/UAV_Recon",
+          "quote": "can be used when the player obtains three kills (two with Hardline)",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "UAV / 3 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
     },
     {
-     "source": "hXcHector (Black Ops perks)",
-     "url": "https://www.hxchector.com/call-of-duty-black-ops-walkthrough/perks",
-     "quote": "Hardline ... Standard: Earn killstreak rewards with one less kill.",
-     "read": "2026-12-12"
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Care Package",
+      "nameVariants": [],
+      "kills": 4,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 4 | Killstreak Reward: Care Package | Player must throw a red smoke grenade to mark the location of an air drop package containing a random killstreak or ammo.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Care Package / 4 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Counter-UAV",
+      "nameVariants": [],
+      "kills": 4,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 4 | Killstreak Reward: Counter-UAV | Deploys a UAV that disables the enemies' radar and renders hostile UAVs useless.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Counter-UAV / 4 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Sentry Gun",
+      "nameVariants": [],
+      "kills": 5,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 5 | Killstreak Reward: Sentry Gun | Player must throw a red smoke grenade to mark the location of an air drop package containing an M134 Minigun configured as an automatic M5 sentry gun.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Sentry Gun / 5 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Predator Missile",
+      "nameVariants": [],
+      "kills": 5,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 5 | Killstreak Reward: Predator Missile | Fires a single controllable AGM Hellfire from a Predator Drone.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Predator_Missile",
+          "quote": "The Predator Missile is acquired after a five killstreak (or four with Hardline).",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Predator Missile / 5 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Precision Airstrike",
+      "nameVariants": [],
+      "kills": 6,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 6 | Killstreak Reward: Precision Airstrike | Initiates an airstrike on a targeted area much like the Airstrike in Call of Duty 4.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Precision Airstrike / 6 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording). The wiki page Precision_Airstrike redirects to the shared 'Airstrike' page whose 'five-kill' text is the CoD4 Airstrike, not this streak."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Harrier Strike",
+      "nameVariants": [
+        "Harrier Airstrike (hXcHector care-package list)"
+      ],
+      "kills": 7,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 7 | Killstreak Reward: Harrier Strike | Deploys a small airstrike from two AV-8B Harrier IIs followed by one that will hover over the designated area and attack enemies with its under-mounted turret.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Harrier_Strike",
+          "quote": "The Harrier Strike is available after seven kills in a row are attained (six, with Hardline).",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Harrier Strike / 7 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Attack Helicopter",
+      "nameVariants": [],
+      "kills": 7,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 7 | Killstreak Reward: Attack Helicopter | Deploys an Mi-24 Hind or AH-1 Cobra attack helicopter armed with a single machine gun that flies around the map and attacks enemy players.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Attack_Helicopter",
+          "quote": "appears in Call of Duty: Modern Warfare 2 as a seven killstreak reward (six with Hardline)",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Attack Helicopter / 7 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Emergency Airdrop",
+      "nameVariants": [],
+      "kills": 8,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 8 | Killstreak Reward: Emergency Airdrop | Deploys a C-130 cargo plane that drops four Care Packages.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Emergency_Airdrop",
+          "quote": "requires a killstreak of eight (seven if Hardline is used) instead of four.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Emergency Airdrop / 8 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Pave Low",
+      "nameVariants": [],
+      "kills": 9,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 9 | Killstreak Reward: Pave Low | Deploys a Pave Low armed with two Miniguns.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Pave_Low",
+          "quote": "It is almost identical to the Pave Low kill streak in Call of Duty: Modern Warfare 2 in terms of function, except for the fact that its kill requirement has been raised by 3. [page states MW3 cost as 12-point; 12-3 = 9]",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Pave Low / 9 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording). Patch note on wiki Pave Low page (Stimulus Package patch): Pave Lows now count toward the user's killstreak - this changes what counts toward streaks, not the 9 cost."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Stealth Bomber",
+      "nameVariants": [
+        "Stealth Airstrike (hXcHector care-package list)"
+      ],
+      "kills": 9,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 9 | Killstreak Reward: Stealth Bomber | Deploys a B2 Spirit that is invisible to the enemy's radar.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Stealth Bomber / 9 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Chopper Gunner",
+      "nameVariants": [],
+      "kills": 11,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 11 | Killstreak Reward: Chopper Gunner | Deploys an AH-64 Apache or Mi-28 Havoc attack helicopter, armed with a 25mm cannon, controlled by the player on the ground.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Chopper Gunner / 11 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "AC130",
+      "nameVariants": [
+        "AC-130",
+        "AC-130 (killstreak)"
+      ],
+      "kills": 11,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 11 | Killstreak Reward: AC130 | Deploys a Lockheed AC130 gunship controlled by the player on the ground.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/AC-130_(killstreak)",
+          "quote": "It takes 11 kills to obtain or 10 with Hardline.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "AC-130 / 11 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording).",
+      "nameNote": "Wiki table shows 'AC130'; hXcHector and the wiki page title use 'AC-130'. In-game spelling not independently confirmed - coordinator to pick one."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "EMP",
+      "nameVariants": [],
+      "kills": 15,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 15 | Killstreak Reward: EMP | Deploys an electromagnetic pulse that destroys enemy killstreaks and disables enemies' HUDs, mini-map and electronic attachments, such as Holographic Sight.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "EMP / 15 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Tactical Nuke",
+      "nameVariants": [],
+      "kills": 25,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 25 | Killstreak Reward: Tactical Nuke | }.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
+        },
+        {
+          "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
+          "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
+          "quote": "Nuke / 25 Kills to Activate",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording).",
+      "excludeFromAnswers": true,
+      "flag": "Owner rule: too well known, never an answer. Recorded only."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Spy Plane",
+      "nameVariants": [],
+      "kills": 3,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 3 | Killstreak Reward: Spy Plane | Displays enemy positions on mini-map, updating every 3–4 seconds for 45 seconds.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Spy Plane - Kills required: 3",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "3 Kills - Spy Plane",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "RC-XD",
+      "nameVariants": [],
+      "kills": 3,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 3 | Killstreak Reward: RC-XD | A remote-controlled car strapped with explosives.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "RC-XD - Kills required: 3",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "3 Kills - RC-XD",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Counter-Spy Plane",
+      "nameVariants": [
+        "Counter Spy Plane (Engadget, SegmentNext)"
+      ],
+      "kills": 4,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 4 | Killstreak Reward: Counter-Spy Plane | Jams enemy radar when used.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Counter-Spy_Plane",
+          "quote": "appears in Call of Duty: Black Ops as a 4 killstreak.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Counter-Spy Plane - Kills required: 4",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "4 Kills - Counter-Spy Plane",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "SAM Turret",
+      "nameVariants": [],
+      "kills": 4,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 4 | Killstreak Reward: SAM Turret | Airdrop a SAM (Surface-to-Air Missile) Turret.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "SAM Turret - Kills required: 4",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "4 Kills - SAM Turret",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Care Package",
+      "nameVariants": [],
+      "kills": 5,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 5 | Killstreak Reward: Care Package | Airdrop a random killstreak reward, ammunition, a Death Machine or a Grim Reaper.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Care_Package",
+          "quote": "It now requires a five killstreak (four with Hardline) to obtain",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Care Package - Kills required: 5",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "5 Kills - Care Package",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Napalm Strike",
+      "nameVariants": [],
+      "kills": 5,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 5 | Killstreak Reward: Napalm Strike | Drops napalm on a designated area of the map.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Napalm_Strike",
+          "quote": "The Napalm Strike is a 5-killstreak (4 with Hardline) air-strike type reward",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Napalm Strike - Kills required: 5",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "5 Kills - Napalm Strike",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Sentry Gun",
+      "nameVariants": [],
+      "kills": 6,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 6 | Killstreak Reward: Sentry Gun | Airdrop a placeable Sentry Gun that shoots at enemies when it detects them.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Sentry_Gun",
+          "quote": "It requires 6 Kills, unlike 5 in Call of Duty: Modern Warfare 2.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Sentry Gun - Kills required: 6",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "6 Kills - Sentry Gun",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Mortar Team",
+      "nameVariants": [],
+      "kills": 6,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 6 | Killstreak Reward: Mortar Team | Targets three locations to bombard with Mortar Strikes.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Mortar Team - Kills required: 6",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "6 Kills - Mortar Team",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Attack Helicopter",
+      "nameVariants": [],
+      "kills": 7,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 7 | Killstreak Reward: Attack Helicopter | Call in a AH-1 Cobra attack helicopter that can be destroyed; however, it possesses a set of flares.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Attack Helicopter - Kills required: 7",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "7 Kills - Attack Helicopter",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Valkyrie Rockets",
+      "nameVariants": [],
+      "kills": 7,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 7 | Killstreak Reward: Valkyrie Rockets | A surface-to-air missile launcher with two controllable missiles.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Valkyrie_Rockets",
+          "quote": "is a seven-killstreak (six with Hardline) reward in Call of Duty: Black Ops.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Valkyrie Rockets - Kills required: 7",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "7 Kills - Valkyrie Rockets",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
+      "platformCaveat": "Wiki (Black Ops page, Alternate Versions > Nintendo Wii): 'The Valkyrie Rockets, Chopper Gunner, and Gunship killstreaks are all missing due to RAM limitations.' Cost is not different, the streak is absent on Wii. Single source for the Wii claim. Coordinator decides."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Blackbird",
+      "nameVariants": [
+        "Blackbird",
+        "SR-71"
+      ],
+      "kills": 8,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 8 | Killstreak Reward: Blackbird | Call in an SR-71 Blackbird which shows enemies and the directions in which they are facing.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Blackbird - Kills required: 8",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "8 Kills - Blackbird",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
+      "nameNote": "Wiki table shows 'Blackbird'; the wiki page is 'SR-71 Blackbird'; SegmentNext shows 'Blackbird'. Recommend display name 'Blackbird' (shown by two sources)."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Rolling Thunder",
+      "nameVariants": [],
+      "kills": 8,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 8 | Killstreak Reward: Rolling Thunder | Call in a B-52 Carpet Bomber which bombards an ordered area.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Rolling_Thunder",
+          "quote": "Rolling Thunder is an 8-killstreak (7 with Hardline) air-strike type reward",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Rolling Thunder - Kills required: 8",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "8 Kills - \"Rolling Thunder\"",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Chopper Gunner",
+      "nameVariants": [
+        "Chopper Gun (SegmentNext heading only)"
+      ],
+      "kills": 9,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 9 | Killstreak Reward: Chopper Gunner | Be the door gunner of a Huey as it makes circles around the map.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Chopper_Gunner",
+          "quote": "it only requires a killstreak of 9 (8 with the Hardline perk).",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Chopper Gun - Kills required: 9",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "9 Kills - Chopper Gunner",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
+      "platformCaveat": "Wiki (Black Ops page, Alternate Versions > Nintendo Wii): 'The Valkyrie Rockets, Chopper Gunner, and Gunship killstreaks are all missing due to RAM limitations.' Cost is not different, the streak is absent on Wii. Single source for the Wii claim. Coordinator decides."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Attack Dogs",
+      "nameVariants": [],
+      "kills": 11,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 11 | Killstreak Reward: Attack Dogs | Call in a pack of vicious attack dogs that hunt down enemy players and kill them in one hit.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Attack_Dogs",
+          "quote": "Attack Dogs make a return in Call of Duty: Black Ops, and have been upgraded to an 11-killstreak reward in multiplayer.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Attack Dogs - Kills required: 11",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "11 Kills - Attack Dogs",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
+    },
+    {
+      "entry": "Black Ops (2010)",
+      "name": "Gunship",
+      "nameVariants": [],
+      "kills": 11,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Kills Required: 11 | Killstreak Reward: Gunship | }.",
+          "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Gunship_(Black_Ops)",
+          "quote": "is awarded upon achieving an 11 killstreak, or a 10 killstreak while using Hardline.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
+          "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
+          "quote": "Gunship - Kills required: 11",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
+          "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
+          "quote": "11 Kills - Gunship",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
+      "platformCaveat": "Wiki (Black Ops page, Alternate Versions > Nintendo Wii): 'The Valkyrie Rockets, Chopper Gunner, and Gunship killstreaks are all missing due to RAM limitations.' Cost is not different, the streak is absent on Wii. Single source for the Wii claim. Coordinator decides."
+    },
+    {
+      "entry": "Call of Duty 4: Modern Warfare",
+      "name": "UAV / Radar",
+      "kills": 3,
+      "usableForQuestions": false,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Call of Duty 4: Modern Warfare & Modern Warfare Remastered table: Kills Required 3 - Radar (UAV Recon)",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Wikipedia - Call of Duty 4: Modern Warfare",
+          "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
+          "quote": "A three-kill streak allows the player to call in a UAV reconnaissance scan, a five-kill streak an airstrike, and a seven-kill streak an attack helicopter.",
+          "read": "2026-12-12 (wikitext)"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
+          "quote": "The 3 kill streak was the UAV ... The 5 kill streak was an airstrike, and finally the 7 kill streak was a chopper.",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "Entry withheld: only three streaks."
+    },
+    {
+      "entry": "Call of Duty 4: Modern Warfare",
+      "name": "Airstrike",
+      "kills": 5,
+      "usableForQuestions": false,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Call of Duty 4: Modern Warfare & Modern Warfare Remastered table: Kills Required 5 - Airstrike",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Wikipedia - Call of Duty 4: Modern Warfare",
+          "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
+          "quote": "A three-kill streak allows the player to call in a UAV reconnaissance scan, a five-kill streak an airstrike, and a seven-kill streak an attack helicopter.",
+          "read": "2026-12-12 (wikitext)"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
+          "quote": "The 3 kill streak was the UAV ... The 5 kill streak was an airstrike, and finally the 7 kill streak was a chopper.",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "Entry withheld: only three streaks."
+    },
+    {
+      "entry": "Call of Duty 4: Modern Warfare",
+      "name": "Helicopter",
+      "kills": 7,
+      "usableForQuestions": false,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Killstreak",
+          "quote": "Call of Duty 4: Modern Warfare & Modern Warfare Remastered table: Kills Required 7 - Helicopter",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Wikipedia - Call of Duty 4: Modern Warfare",
+          "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
+          "quote": "A three-kill streak allows the player to call in a UAV reconnaissance scan, a five-kill streak an airstrike, and a seven-kill streak an attack helicopter.",
+          "read": "2026-12-12 (wikitext)"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
+          "quote": "The 3 kill streak was the UAV ... The 5 kill streak was an airstrike, and finally the 7 kill streak was a chopper.",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "Entry withheld: only three streaks."
+    },
+    {
+      "entry": "World at War",
+      "name": "Recon Plane",
+      "kills": 3,
+      "usableForQuestions": false,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_World_at_War",
+          "quote": "Recon Plane (3 kills): This functions the same as Radar from Call of Duty 4",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "PlayStation Universe (2008)",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-kill-streaks-revealed",
+          "quote": "Recon Plane (3 Kills)",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
+          "quote": "The 3 kill streak was called 'Recon Plane' ... the 5 kill streak was the Artillery ... the 7 streak was the Dogs.",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "Entry withheld: only three streaks."
+    },
+    {
+      "entry": "World at War",
+      "name": "Artillery",
+      "kills": 5,
+      "usableForQuestions": false,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_World_at_War",
+          "quote": "Artillery (5 kills): Called in via radio, this is used to target an area of the map to be bombarded by artillery shells.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "PlayStation Universe (2008)",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-kill-streaks-revealed",
+          "quote": "Artillery Strike (5 Kills)",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
+          "quote": "The 3 kill streak was called 'Recon Plane' ... the 5 kill streak was the Artillery ... the 7 streak was the Dogs.",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "Entry withheld: only three streaks."
+    },
+    {
+      "entry": "World at War",
+      "name": "Attack Dogs",
+      "kills": 7,
+      "usableForQuestions": false,
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom)",
+          "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_World_at_War",
+          "quote": "Dogs (7 kills): When called in, multiple dogs will enter the map for 60 seconds and attack enemy players.",
+          "read": "2026-12-12 via MediaWiki API"
+        },
+        {
+          "source": "PlayStation Universe (2008)",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-kill-streaks-revealed",
+          "quote": "Unleash the Dogs (7 Kills)",
+          "read": "2026-12-12"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
+          "quote": "The 3 kill streak was called 'Recon Plane' ... the 5 kill streak was the Artillery ... the 7 streak was the Dogs.",
+          "read": "2026-12-12"
+        }
+      ],
+      "confidence": "verified",
+      "stable": true,
+      "stabilityNote": "Entry withheld: only three streaks."
     }
-   ]
-  },
-  "Modern Warfare 3 (2011)": {
-   "effect": "Each POINTstreak needs 1 less point (all packages, even MOAB). Entry withheld.",
-   "sources": [
+  ],
+  "questions": [
     {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Hardline",
-     "quote": "Hardline makes each pointstreak require one less point. This applies to all three strike packages and all of the point streak rewards, even the M.O.A.B.",
-     "read": "2026-12-12"
+      "key": "mw2-uav-3",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 3,
+      "answer": "UAV",
+      "distractors": [
+        "Care Package",
+        "Predator Missile",
+        "Precision Airstrike"
+      ],
+      "distractorKills": [
+        4,
+        5,
+        6
+      ],
+      "reasons": [
+        "الصندوق يبي 4 قتلات، درجة وحدة فوقه",
+        "صاروخ يتحكم فيه، يبي 5 قتلات",
+        "ضربة جوية تبي 6 قتلات"
+      ],
+      "omittedSameCost": [],
+      "note": "Review 2026-12-12: «Counter-UAV» replaced by «Care Package», one name inside the other (the engine refuses nested options)."
     },
     {
-     "source": "GamesRadar+",
-     "url": "https://gamesradar.com/call-duty-modern-warfare-3-multiplayer-weapons-perks-poinstreaks-guide/2",
-     "quote": "Killstreaks require one less kill. This works for all Pointsreaks and Deathstreaks in the game.",
-     "read": "2026-12-12"
+      "key": "mw2-care-package-4",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 4,
+      "answer": "Care Package",
+      "distractors": [
+        "UAV",
+        "Sentry Gun",
+        "Emergency Airdrop"
+      ],
+      "distractorKills": [
+        3,
+        5,
+        8
+      ],
+      "reasons": [
+        "الأسهل، يبي 3 قتلات بس",
+        "صندوق مثله بس يبي 5 قتلات",
+        "إسقاط جوي بأربع صناديق، يبي 8 قتلات"
+      ],
+      "omittedSameCost": [
+        "Counter-UAV"
+      ],
+      "note": "Counter-UAV (4) left out of options. Cross-entry: Care Package is 5 in Black Ops."
+    },
+    {
+      "key": "mw2-counter-uav-4",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 4,
+      "answer": "Counter-UAV",
+      "distractors": [
+        "Sentry Gun",
+        "Predator Missile",
+        "EMP"
+      ],
+      "distractorKills": [
+        5,
+        5,
+        15
+      ],
+      "reasons": [
+        "السنتري يبي 5 قتلات، قريب من الرقم",
+        "صاروخ موجه يبي 5 قتلات",
+        "يعطّل الإلكترونيات، بس يبي 15 قتلة"
+      ],
+      "omittedSameCost": [
+        "Care Package"
+      ],
+      "note": "Care Package (4) left out of options. Review 2026-12-12: «UAV» replaced by «Sentry Gun», one name inside the other (the engine refuses nested options)."
+    },
+    {
+      "key": "mw2-sentry-gun-5",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 5,
+      "answer": "Sentry Gun",
+      "distractors": [
+        "Care Package",
+        "Precision Airstrike",
+        "Emergency Airdrop"
+      ],
+      "distractorKills": [
+        4,
+        6,
+        8
+      ],
+      "reasons": [
+        "صندوق عادي يبي 4 قتلات",
+        "ضربة جوية تبي 6 قتلات",
+        "أربع صناديق دفعة، يبي 8 قتلات"
+      ],
+      "omittedSameCost": [
+        "Predator Missile"
+      ],
+      "note": "Predator Missile (5) left out. Cross-entry trap: Sentry Gun is 6 in Black Ops."
+    },
+    {
+      "key": "mw2-predator-missile-5",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 5,
+      "answer": "Predator Missile",
+      "distractors": [
+        "Counter-UAV",
+        "Precision Airstrike",
+        "Harrier Strike"
+      ],
+      "distractorKills": [
+        4,
+        6,
+        7
+      ],
+      "reasons": [
+        "يشوّش الرادار، يبي 4 قتلات",
+        "ضربة جوية تبي 6 قتلات",
+        "طيارة الهارير تبي 7 قتلات"
+      ],
+      "omittedSameCost": [
+        "Sentry Gun"
+      ],
+      "note": "Sentry Gun (5) left out."
+    },
+    {
+      "key": "mw2-precision-airstrike-6",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 6,
+      "answer": "Precision Airstrike",
+      "distractors": [
+        "Predator Missile",
+        "Harrier Strike",
+        "Stealth Bomber"
+      ],
+      "distractorKills": [
+        5,
+        7,
+        9
+      ],
+      "reasons": [
+        "صاروخ بس يبي 5 قتلات",
+        "هارير تبي 7 قتلات",
+        "قاذفة شبح تبي 9 قتلات"
+      ],
+      "omittedSameCost": [],
+      "note": ""
+    },
+    {
+      "key": "mw2-harrier-strike-7",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 7,
+      "answer": "Harrier Strike",
+      "distractors": [
+        "Precision Airstrike",
+        "Emergency Airdrop",
+        "Stealth Bomber"
+      ],
+      "distractorKills": [
+        6,
+        8,
+        9
+      ],
+      "reasons": [
+        "الضربة الدقيقة تبي 6 قتلات",
+        "إسقاط الطوارئ يبي 8 قتلات",
+        "قاذفة شبح تبي 9 قتلات"
+      ],
+      "omittedSameCost": [
+        "Attack Helicopter"
+      ],
+      "note": "Attack Helicopter (7) left out."
+    },
+    {
+      "key": "mw2-attack-helicopter-7",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 7,
+      "answer": "Attack Helicopter",
+      "distractors": [
+        "Emergency Airdrop",
+        "Pave Low",
+        "Chopper Gunner"
+      ],
+      "distractorKills": [
+        8,
+        9,
+        11
+      ],
+      "reasons": [
+        "إسقاط الطوارئ يبي 8 قتلات",
+        "هيلكوبتر أقوى، يبي 9 قتلات",
+        "تتحكم فيها بنفسك، تبي 11 قتلة"
+      ],
+      "omittedSameCost": [
+        "Harrier Strike"
+      ],
+      "note": "Harrier Strike (7) left out. Same cost (7) in Black Ops."
+    },
+    {
+      "key": "mw2-emergency-airdrop-8",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 8,
+      "answer": "Emergency Airdrop",
+      "distractors": [
+        "Care Package",
+        "Harrier Strike",
+        "Pave Low"
+      ],
+      "distractorKills": [
+        4,
+        7,
+        9
+      ],
+      "reasons": [
+        "الصندوق الواحد يبي 4 قتلات",
+        "هارير تبي 7 قتلات",
+        "باف لو تبي 9 قتلات"
+      ],
+      "omittedSameCost": [],
+      "note": ""
+    },
+    {
+      "key": "mw2-pave-low-9",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 9,
+      "answer": "Pave Low",
+      "distractors": [
+        "Attack Helicopter",
+        "Emergency Airdrop",
+        "Chopper Gunner"
+      ],
+      "distractorKills": [
+        7,
+        8,
+        11
+      ],
+      "reasons": [
+        "الهيلكوبتر الصغيرة تبي 7 قتلات",
+        "إسقاط الطوارئ يبي 8 قتلات",
+        "تشانر قنر تبي 11 قتلة"
+      ],
+      "omittedSameCost": [
+        "Stealth Bomber"
+      ],
+      "note": "Stealth Bomber (9) left out. Cross-entry trap: Pave Low is 12 points in MW3 (not usable entry)."
+    },
+    {
+      "key": "mw2-stealth-bomber-9",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 9,
+      "answer": "Stealth Bomber",
+      "distractors": [
+        "Precision Airstrike",
+        "Harrier Strike",
+        "AC130"
+      ],
+      "distractorKills": [
+        6,
+        7,
+        11
+      ],
+      "reasons": [
+        "ضربة جوية بس تبي 6 قتلات",
+        "هارير تبي 7 قتلات",
+        "غنشب الـ AC130 يبي 11 قتلة"
+      ],
+      "omittedSameCost": [
+        "Pave Low"
+      ],
+      "note": "Pave Low (9) left out."
+    },
+    {
+      "key": "mw2-chopper-gunner-11",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 11,
+      "answer": "Chopper Gunner",
+      "distractors": [
+        "Attack Helicopter",
+        "Pave Low",
+        "EMP"
+      ],
+      "distractorKills": [
+        7,
+        9,
+        15
+      ],
+      "reasons": [
+        "الهيلكوبتر العادية تبي 7 قتلات",
+        "باف لو تبي 9 قتلات",
+        "الإي إم بي يبي 15 قتلة"
+      ],
+      "omittedSameCost": [
+        "AC130"
+      ],
+      "note": "AC130 (11) left out. Cross-entry trap: Chopper Gunner is 9 in Black Ops."
+    },
+    {
+      "key": "mw2-ac130-11",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 11,
+      "answer": "AC130",
+      "distractors": [
+        "Harrier Strike",
+        "Stealth Bomber",
+        "EMP"
+      ],
+      "distractorKills": [
+        7,
+        9,
+        15
+      ],
+      "reasons": [
+        "هارير تبي 7 قتلات",
+        "قاذفة الشبح تبي 9 قتلات",
+        "الإي إم بي يبي 15 قتلة"
+      ],
+      "omittedSameCost": [
+        "Chopper Gunner"
+      ],
+      "note": "Chopper Gunner (11) left out. Spelling AC130 vs AC-130 unresolved."
+    },
+    {
+      "key": "mw2-emp-15",
+      "entry": "Modern Warfare 2 (2009)",
+      "kills": 15,
+      "answer": "EMP",
+      "distractors": [
+        "Counter-UAV",
+        "Chopper Gunner",
+        "AC130"
+      ],
+      "distractorKills": [
+        4,
+        11,
+        11
+      ],
+      "reasons": [
+        "يعمي الرادار، بس يبي 4 قتلات",
+        "تشانر قنر يبي 11 قتلة",
+        "الـ AC130 يبي 11 قتلة"
+      ],
+      "omittedSameCost": [],
+      "note": ""
+    },
+    {
+      "key": "bo-spy-plane-3",
+      "entry": "Black Ops (2010)",
+      "kills": 3,
+      "answer": "Spy Plane",
+      "distractors": [
+        "SAM Turret",
+        "Care Package",
+        "Blackbird"
+      ],
+      "distractorKills": [
+        4,
+        5,
+        8
+      ],
+      "reasons": [
+        "الـSAM يبي 4 قتلات، درجة وحدة فوقه",
+        "الصندوق يبي 5 قتلات",
+        "النسخة المطوّرة تبي 8 قتلات"
+      ],
+      "omittedSameCost": [
+        "RC-XD"
+      ],
+      "note": "RC-XD (3) left out. Review 2026-12-12: «Counter-Spy Plane» replaced by «SAM Turret», one name inside the other (the engine refuses nested options)."
+    },
+    {
+      "key": "bo-rc-xd-3",
+      "entry": "Black Ops (2010)",
+      "kills": 3,
+      "answer": "RC-XD",
+      "distractors": [
+        "SAM Turret",
+        "Mortar Team",
+        "Valkyrie Rockets"
+      ],
+      "distractorKills": [
+        4,
+        6,
+        7
+      ],
+      "reasons": [
+        "مضاد الطيران يبي 4 قتلات",
+        "المورتر يبي 6 قتلات",
+        "صواريخ فالكيري تبي 7 قتلات"
+      ],
+      "omittedSameCost": [
+        "Spy Plane"
+      ],
+      "note": "Spy Plane (3) left out."
+    },
+    {
+      "key": "bo-counter-spy-plane-4",
+      "entry": "Black Ops (2010)",
+      "kills": 4,
+      "answer": "Counter-Spy Plane",
+      "distractors": [
+        "RC-XD",
+        "Care Package",
+        "Blackbird"
+      ],
+      "distractorKills": [
+        3,
+        5,
+        8
+      ],
+      "reasons": [
+        "الـRC-XD يبي 3 قتلات، أول درجة في السلّم",
+        "الصندوق يبي 5 قتلات",
+        "بلاك بيرد يبي 8 قتلات"
+      ],
+      "omittedSameCost": [
+        "SAM Turret"
+      ],
+      "note": "SAM Turret (4) left out. Review 2026-12-12: «Spy Plane» replaced by «RC-XD», one name inside the other (the engine refuses nested options)."
+    },
+    {
+      "key": "bo-sam-turret-4",
+      "entry": "Black Ops (2010)",
+      "kills": 4,
+      "answer": "SAM Turret",
+      "distractors": [
+        "RC-XD",
+        "Sentry Gun",
+        "Valkyrie Rockets"
+      ],
+      "distractorKills": [
+        3,
+        6,
+        7
+      ],
+      "reasons": [
+        "السيارة تبي 3 قتلات",
+        "السنتري تبي 6 قتلات",
+        "فالكيري تبي 7 قتلات"
+      ],
+      "omittedSameCost": [
+        "Counter-Spy Plane"
+      ],
+      "note": "Counter-Spy Plane (4) left out."
+    },
+    {
+      "key": "bo-care-package-5",
+      "entry": "Black Ops (2010)",
+      "kills": 5,
+      "answer": "Care Package",
+      "distractors": [
+        "SAM Turret",
+        "Sentry Gun",
+        "Rolling Thunder"
+      ],
+      "distractorKills": [
+        4,
+        6,
+        8
+      ],
+      "reasons": [
+        "ترس مضاد الطيران يبي 4 قتلات",
+        "السنتري يبي 6 قتلات",
+        "رولينق ثندر يبي 8 قتلات"
+      ],
+      "omittedSameCost": [
+        "Napalm Strike"
+      ],
+      "note": "Napalm Strike (5) left out. Cross-entry trap: Care Package is 4 in MW2."
+    },
+    {
+      "key": "bo-napalm-strike-5",
+      "entry": "Black Ops (2010)",
+      "kills": 5,
+      "answer": "Napalm Strike",
+      "distractors": [
+        "Counter-Spy Plane",
+        "Mortar Team",
+        "Rolling Thunder"
+      ],
+      "distractorKills": [
+        4,
+        6,
+        8
+      ],
+      "reasons": [
+        "تشويش الرادار يبي 4 قتلات",
+        "المورتر يبي 6 قتلات",
+        "القاذفة تبي 8 قتلات"
+      ],
+      "omittedSameCost": [
+        "Care Package"
+      ],
+      "note": "Care Package (5) left out."
+    },
+    {
+      "key": "bo-sentry-gun-6",
+      "entry": "Black Ops (2010)",
+      "kills": 6,
+      "answer": "Sentry Gun",
+      "distractors": [
+        "SAM Turret",
+        "Care Package",
+        "Attack Helicopter"
+      ],
+      "distractorKills": [
+        4,
+        5,
+        7
+      ],
+      "reasons": [
+        "الصاروخ الأرضي يبي 4 قتلات",
+        "الصندوق يبي 5 قتلات",
+        "هيلكوبتر كوبرا تبي 7 قتلات"
+      ],
+      "omittedSameCost": [
+        "Mortar Team"
+      ],
+      "note": "Mortar Team (6) left out. Cross-entry trap: Sentry Gun is 5 in MW2."
+    },
+    {
+      "key": "bo-mortar-team-6",
+      "entry": "Black Ops (2010)",
+      "kills": 6,
+      "answer": "Mortar Team",
+      "distractors": [
+        "Napalm Strike",
+        "Valkyrie Rockets",
+        "Rolling Thunder"
+      ],
+      "distractorKills": [
+        5,
+        7,
+        8
+      ],
+      "reasons": [
+        "نابالم يبي 5 قتلات",
+        "فالكيري تبي 7 قتلات",
+        "رولينق ثندر يبي 8 قتلات"
+      ],
+      "omittedSameCost": [
+        "Sentry Gun"
+      ],
+      "note": "Sentry Gun (6) left out."
+    },
+    {
+      "key": "bo-attack-helicopter-7",
+      "entry": "Black Ops (2010)",
+      "kills": 7,
+      "answer": "Attack Helicopter",
+      "distractors": [
+        "Mortar Team",
+        "Chopper Gunner",
+        "Gunship"
+      ],
+      "distractorKills": [
+        6,
+        9,
+        11
+      ],
+      "reasons": [
+        "المورتر يبي 6 قتلات",
+        "تشانر قنر يبي 9 قتلات",
+        "الغنشب يبي 11 قتلة"
+      ],
+      "omittedSameCost": [
+        "Valkyrie Rockets"
+      ],
+      "note": "Valkyrie Rockets (7) left out. Same cost (7) in MW2."
+    },
+    {
+      "key": "bo-valkyrie-rockets-7",
+      "entry": "Black Ops (2010)",
+      "kills": 7,
+      "answer": "Valkyrie Rockets",
+      "distractors": [
+        "Mortar Team",
+        "Rolling Thunder",
+        "Chopper Gunner"
+      ],
+      "distractorKills": [
+        6,
+        8,
+        9
+      ],
+      "reasons": [
+        "المورتر يبي 6 قتلات",
+        "القاذفة تبي 8 قتلات",
+        "تشانر قنر يبي 9 قتلات"
+      ],
+      "omittedSameCost": [
+        "Attack Helicopter"
+      ],
+      "note": "Attack Helicopter (7) left out. Wii caveat applies to the answer."
+    },
+    {
+      "key": "bo-blackbird-8",
+      "entry": "Black Ops (2010)",
+      "kills": 8,
+      "answer": "Blackbird",
+      "distractors": [
+        "Spy Plane",
+        "Attack Helicopter",
+        "Chopper Gunner"
+      ],
+      "distractorKills": [
+        3,
+        7,
+        9
+      ],
+      "reasons": [
+        "الطيارة العادية تبي 3 قتلات",
+        "الكوبرا تبي 7 قتلات",
+        "تشانر قنر يبي 9 قتلات"
+      ],
+      "omittedSameCost": [
+        "Rolling Thunder"
+      ],
+      "note": "Rolling Thunder (8) left out."
+    },
+    {
+      "key": "bo-rolling-thunder-8",
+      "entry": "Black Ops (2010)",
+      "kills": 8,
+      "answer": "Rolling Thunder",
+      "distractors": [
+        "Napalm Strike",
+        "Mortar Team",
+        "Gunship"
+      ],
+      "distractorKills": [
+        5,
+        6,
+        11
+      ],
+      "reasons": [
+        "نابالم يبي 5 قتلات",
+        "المورتر يبي 6 قتلات",
+        "الغنشب يبي 11 قتلة"
+      ],
+      "omittedSameCost": [
+        "Blackbird"
+      ],
+      "note": "Blackbird (8) left out."
+    },
+    {
+      "key": "bo-chopper-gunner-9",
+      "entry": "Black Ops (2010)",
+      "kills": 9,
+      "answer": "Chopper Gunner",
+      "distractors": [
+        "Attack Helicopter",
+        "Rolling Thunder",
+        "Gunship"
+      ],
+      "distractorKills": [
+        7,
+        8,
+        11
+      ],
+      "reasons": [
+        "الكوبرا تبي 7 قتلات",
+        "القاذفة تبي 8 قتلات",
+        "الغنشب يبي 11 قتلة"
+      ],
+      "omittedSameCost": [],
+      "note": "Unique cost 9, nothing omitted. Cross-entry trap: Chopper Gunner is 11 in MW2. Wii caveat applies to the answer."
+    },
+    {
+      "key": "bo-attack-dogs-11",
+      "entry": "Black Ops (2010)",
+      "kills": 11,
+      "answer": "Attack Dogs",
+      "distractors": [
+        "Attack Helicopter",
+        "Rolling Thunder",
+        "Chopper Gunner"
+      ],
+      "distractorKills": [
+        7,
+        8,
+        9
+      ],
+      "reasons": [
+        "الكوبرا تبي 7 قتلات",
+        "القاذفة تبي 8 قتلات",
+        "تشانر قنر يبي 9 قتلات"
+      ],
+      "omittedSameCost": [
+        "Gunship"
+      ],
+      "note": "Gunship (11) left out. Cross-entry trap: Dogs are 7 kills in World at War."
+    },
+    {
+      "key": "bo-gunship-11",
+      "entry": "Black Ops (2010)",
+      "kills": 11,
+      "answer": "Gunship",
+      "distractors": [
+        "Attack Helicopter",
+        "Blackbird",
+        "Chopper Gunner"
+      ],
+      "distractorKills": [
+        7,
+        8,
+        9
+      ],
+      "reasons": [
+        "الكوبرا تبي 7 قتلات",
+        "بلاك بيرد يبي 8 قتلات",
+        "تشانر قنر يبي 9 قتلات"
+      ],
+      "omittedSameCost": [
+        "Attack Dogs"
+      ],
+      "note": "Attack Dogs (11) left out. Wii caveat applies to the answer."
     }
-   ]
-  },
-  "Call of Duty 4: Modern Warfare": {
-   "effect": "No Hardline perk in the game (Fandom's Hardline page lists MW2, BO, MW3 ... but not CoD4).",
-   "sources": [
+  ],
+  "withheld": [
     {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Hardline",
-     "quote": "Hardline is a Tier 2 Perk featured in Call of Duty: Modern Warfare 2, Call of Duty: Modern Warfare 3, ... a Tier 1 perk in Call of Duty: Black Ops ...",
-     "read": "2026-12-12"
+      "entry": "Call of Duty 4: Modern Warfare",
+      "name": "(whole entry)",
+      "why": "Only three killstreaks (Radar/UAV 3, Airstrike 5, Helicopter 7). Verified by Fandom + Wikipedia + Charlie INTEL. A four-option question needs four streaks of the same entry."
+    },
+    {
+      "entry": "World at War",
+      "name": "(whole entry)",
+      "why": "Only three killstreaks (Recon Plane 3, Artillery 5, Attack Dogs 7). Verified by Fandom + PlayStation Universe + Charlie INTEL."
+    },
+    {
+      "entry": "Modern Warfare 3 (2011)",
+      "name": "(whole entry)",
+      "why": "Pointstreaks, not kill streaks: wiki Strike Chain page says rewards 'are awarded to players for accumulating a certain number of points', points are gained 'also for shooting down air support, and completing objectives'; Support package does not reset on death (Game Informer 2011: 'All of your kills during a round count towards your next killstreak, and you won't lose any progress if you catch a bullet to the head'; GamesRadar+: 'Pointstreaks DO NOT reset when you die'; Charlie INTEL: 'The Support strike never reset itself'); costs also differ per package. 'N kills in a row' would be false. Not banked."
+    },
+    {
+      "entry": "Modern Warfare 2 (2009)",
+      "name": "Tactical Nuke",
+      "why": "Cost 25 verified (Fandom + hXcHector) but excluded from answers by owner rule (too well known). Also not used as a distractor (too easy to eliminate)."
     }
-   ]
-  },
-  "World at War": {
-   "effect": "No Hardline perk in the game (not in Fandom's Hardline game list). Single source, absence-of-evidence only.",
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Hardline",
-     "quote": "(same page; World at War not listed)",
-     "read": "2026-12-12"
-    }
-   ]
-  }
- },
- "streaks": [
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "UAV",
-   "nameVariants": [],
-   "kills": 3,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 3 | Killstreak Reward: UAV | Deploys a UAV to scan the map and reveal enemy locations.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/UAV_Recon",
-     "quote": "can be used when the player obtains three kills (two with Hardline)",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "UAV / 3 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Care Package",
-   "nameVariants": [],
-   "kills": 4,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 4 | Killstreak Reward: Care Package | Player must throw a red smoke grenade to mark the location of an air drop package containing a random killstreak or ammo.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Care Package / 4 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Counter-UAV",
-   "nameVariants": [],
-   "kills": 4,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 4 | Killstreak Reward: Counter-UAV | Deploys a UAV that disables the enemies' radar and renders hostile UAVs useless.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Counter-UAV / 4 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Sentry Gun",
-   "nameVariants": [],
-   "kills": 5,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 5 | Killstreak Reward: Sentry Gun | Player must throw a red smoke grenade to mark the location of an air drop package containing an M134 Minigun configured as an automatic M5 sentry gun.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Sentry Gun / 5 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Predator Missile",
-   "nameVariants": [],
-   "kills": 5,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 5 | Killstreak Reward: Predator Missile | Fires a single controllable AGM Hellfire from a Predator Drone.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Predator_Missile",
-     "quote": "The Predator Missile is acquired after a five killstreak (or four with Hardline).",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Predator Missile / 5 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Precision Airstrike",
-   "nameVariants": [],
-   "kills": 6,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 6 | Killstreak Reward: Precision Airstrike | Initiates an airstrike on a targeted area much like the Airstrike in Call of Duty 4.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Precision Airstrike / 6 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording). The wiki page Precision_Airstrike redirects to the shared 'Airstrike' page whose 'five-kill' text is the CoD4 Airstrike, not this streak."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Harrier Strike",
-   "nameVariants": [
-    "Harrier Airstrike (hXcHector care-package list)"
-   ],
-   "kills": 7,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 7 | Killstreak Reward: Harrier Strike | Deploys a small airstrike from two AV-8B Harrier IIs followed by one that will hover over the designated area and attack enemies with its under-mounted turret.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Harrier_Strike",
-     "quote": "The Harrier Strike is available after seven kills in a row are attained (six, with Hardline).",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Harrier Strike / 7 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Attack Helicopter",
-   "nameVariants": [],
-   "kills": 7,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 7 | Killstreak Reward: Attack Helicopter | Deploys an Mi-24 Hind or AH-1 Cobra attack helicopter armed with a single machine gun that flies around the map and attacks enemy players.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Attack_Helicopter",
-     "quote": "appears in Call of Duty: Modern Warfare 2 as a seven killstreak reward (six with Hardline)",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Attack Helicopter / 7 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Emergency Airdrop",
-   "nameVariants": [],
-   "kills": 8,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 8 | Killstreak Reward: Emergency Airdrop | Deploys a C-130 cargo plane that drops four Care Packages.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Emergency_Airdrop",
-     "quote": "requires a killstreak of eight (seven if Hardline is used) instead of four.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Emergency Airdrop / 8 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Pave Low",
-   "nameVariants": [],
-   "kills": 9,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 9 | Killstreak Reward: Pave Low | Deploys a Pave Low armed with two Miniguns.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Pave_Low",
-     "quote": "It is almost identical to the Pave Low kill streak in Call of Duty: Modern Warfare 2 in terms of function, except for the fact that its kill requirement has been raised by 3. [page states MW3 cost as 12-point; 12-3 = 9]",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Pave Low / 9 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording). Patch note on wiki Pave Low page (Stimulus Package patch): Pave Lows now count toward the user's killstreak - this changes what counts toward streaks, not the 9 cost."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Stealth Bomber",
-   "nameVariants": [
-    "Stealth Airstrike (hXcHector care-package list)"
-   ],
-   "kills": 9,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 9 | Killstreak Reward: Stealth Bomber | Deploys a B2 Spirit that is invisible to the enemy's radar.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Stealth Bomber / 9 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Chopper Gunner",
-   "nameVariants": [],
-   "kills": 11,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 11 | Killstreak Reward: Chopper Gunner | Deploys an AH-64 Apache or Mi-28 Havoc attack helicopter, armed with a 25mm cannon, controlled by the player on the ground.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Chopper Gunner / 11 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "AC130",
-   "nameVariants": [
-    "AC-130",
-    "AC-130 (killstreak)"
-   ],
-   "kills": 11,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 11 | Killstreak Reward: AC130 | Deploys a Lockheed AC130 gunship controlled by the player on the ground.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/AC-130_(killstreak)",
-     "quote": "It takes 11 kills to obtain or 10 with Hardline.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "AC-130 / 11 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording).",
-   "nameNote": "Wiki table shows 'AC130'; hXcHector and the wiki page title use 'AC-130'. In-game spelling not independently confirmed - coordinator to pick one."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "EMP",
-   "nameVariants": [],
-   "kills": 15,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 15 | Killstreak Reward: EMP | Deploys an electromagnetic pulse that destroys enemy killstreaks and disables enemies' HUDs, mini-map and electronic attachments, such as Holographic Sight.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "EMP / 15 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording)."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Tactical Nuke",
-   "nameVariants": [],
-   "kills": 25,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 25 | Killstreak Reward: Tactical Nuke | }.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Modern Warfare 2)"
-    },
-    {
-     "source": "hXcHector (Call of Duty: Modern Warfare 2 Guide, page 6)",
-     "url": "https://www.hxchector.com/call-of-duty-modern-warfare-2-guide/6",
-     "quote": "Nuke / 25 Kills to Activate",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No Fandom streak page nor guide records a change to this cost across patches, modes or Hardcore; only Hardline lowers it by 1 (excluded by the question wording).",
-   "excludeFromAnswers": true,
-   "flag": "Owner rule: too well known, never an answer. Recorded only."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Spy Plane",
-   "nameVariants": [],
-   "kills": 3,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 3 | Killstreak Reward: Spy Plane | Displays enemy positions on mini-map, updating every 3–4 seconds for 45 seconds.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Spy Plane - Kills required: 3",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "3 Kills - Spy Plane",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "RC-XD",
-   "nameVariants": [],
-   "kills": 3,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 3 | Killstreak Reward: RC-XD | A remote-controlled car strapped with explosives.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "RC-XD - Kills required: 3",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "3 Kills - RC-XD",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Counter-Spy Plane",
-   "nameVariants": [
-    "Counter Spy Plane (Engadget, SegmentNext)"
-   ],
-   "kills": 4,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 4 | Killstreak Reward: Counter-Spy Plane | Jams enemy radar when used.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Counter-Spy_Plane",
-     "quote": "appears in Call of Duty: Black Ops as a 4 killstreak.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Counter-Spy Plane - Kills required: 4",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "4 Kills - Counter-Spy Plane",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "SAM Turret",
-   "nameVariants": [],
-   "kills": 4,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 4 | Killstreak Reward: SAM Turret | Airdrop a SAM (Surface-to-Air Missile) Turret.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "SAM Turret - Kills required: 4",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "4 Kills - SAM Turret",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Care Package",
-   "nameVariants": [],
-   "kills": 5,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 5 | Killstreak Reward: Care Package | Airdrop a random killstreak reward, ammunition, a Death Machine or a Grim Reaper.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Care_Package",
-     "quote": "It now requires a five killstreak (four with Hardline) to obtain",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Care Package - Kills required: 5",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "5 Kills - Care Package",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Napalm Strike",
-   "nameVariants": [],
-   "kills": 5,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 5 | Killstreak Reward: Napalm Strike | Drops napalm on a designated area of the map.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Napalm_Strike",
-     "quote": "The Napalm Strike is a 5-killstreak (4 with Hardline) air-strike type reward",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Napalm Strike - Kills required: 5",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "5 Kills - Napalm Strike",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Sentry Gun",
-   "nameVariants": [],
-   "kills": 6,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 6 | Killstreak Reward: Sentry Gun | Airdrop a placeable Sentry Gun that shoots at enemies when it detects them.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Sentry_Gun",
-     "quote": "It requires 6 Kills, unlike 5 in Call of Duty: Modern Warfare 2.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Sentry Gun - Kills required: 6",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "6 Kills - Sentry Gun",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Mortar Team",
-   "nameVariants": [],
-   "kills": 6,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 6 | Killstreak Reward: Mortar Team | Targets three locations to bombard with Mortar Strikes.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Mortar Team - Kills required: 6",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "6 Kills - Mortar Team",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Attack Helicopter",
-   "nameVariants": [],
-   "kills": 7,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 7 | Killstreak Reward: Attack Helicopter | Call in a AH-1 Cobra attack helicopter that can be destroyed; however, it possesses a set of flares.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Attack Helicopter - Kills required: 7",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "7 Kills - Attack Helicopter",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Valkyrie Rockets",
-   "nameVariants": [],
-   "kills": 7,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 7 | Killstreak Reward: Valkyrie Rockets | A surface-to-air missile launcher with two controllable missiles.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Valkyrie_Rockets",
-     "quote": "is a seven-killstreak (six with Hardline) reward in Call of Duty: Black Ops.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Valkyrie Rockets - Kills required: 7",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "7 Kills - Valkyrie Rockets",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
-   "platformCaveat": "Wiki (Black Ops page, Alternate Versions > Nintendo Wii): 'The Valkyrie Rockets, Chopper Gunner, and Gunship killstreaks are all missing due to RAM limitations.' Cost is not different, the streak is absent on Wii. Single source for the Wii claim. Coordinator decides."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Blackbird",
-   "nameVariants": [
-    "Blackbird",
-    "SR-71"
-   ],
-   "kills": 8,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 8 | Killstreak Reward: Blackbird | Call in an SR-71 Blackbird which shows enemies and the directions in which they are facing.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Blackbird - Kills required: 8",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "8 Kills - Blackbird",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
-   "nameNote": "Wiki table shows 'Blackbird'; the wiki page is 'SR-71 Blackbird'; SegmentNext shows 'Blackbird'. Recommend display name 'Blackbird' (shown by two sources)."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Rolling Thunder",
-   "nameVariants": [],
-   "kills": 8,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 8 | Killstreak Reward: Rolling Thunder | Call in a B-52 Carpet Bomber which bombards an ordered area.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Rolling_Thunder",
-     "quote": "Rolling Thunder is an 8-killstreak (7 with Hardline) air-strike type reward",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Rolling Thunder - Kills required: 8",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "8 Kills - \"Rolling Thunder\"",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Chopper Gunner",
-   "nameVariants": [
-    "Chopper Gun (SegmentNext heading only)"
-   ],
-   "kills": 9,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 9 | Killstreak Reward: Chopper Gunner | Be the door gunner of a Huey as it makes circles around the map.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Chopper_Gunner",
-     "quote": "it only requires a killstreak of 9 (8 with the Hardline perk).",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Chopper Gun - Kills required: 9",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "9 Kills - Chopper Gunner",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
-   "platformCaveat": "Wiki (Black Ops page, Alternate Versions > Nintendo Wii): 'The Valkyrie Rockets, Chopper Gunner, and Gunship killstreaks are all missing due to RAM limitations.' Cost is not different, the streak is absent on Wii. Single source for the Wii claim. Coordinator decides."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Attack Dogs",
-   "nameVariants": [],
-   "kills": 11,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 11 | Killstreak Reward: Attack Dogs | Call in a pack of vicious attack dogs that hunt down enemy players and kill them in one hit.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Attack_Dogs",
-     "quote": "Attack Dogs make a return in Call of Duty: Black Ops, and have been upgraded to an 11-killstreak reward in multiplayer.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Attack Dogs - Kills required: 11",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "11 Kills - Attack Dogs",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2."
-  },
-  {
-   "entry": "Black Ops (2010)",
-   "name": "Gunship",
-   "nameVariants": [],
-   "kills": 11,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Kills Required: 11 | Killstreak Reward: Gunship | }.",
-     "read": "2026-12-12 via MediaWiki API (page Killstreak, section Call of Duty: Black Ops)"
-    },
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Gunship_(Black_Ops)",
-     "quote": "is awarded upon achieving an 11 killstreak, or a 10 killstreak while using Hardline.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "SegmentNext - Call of Duty: Black Ops Killstreaks Guide (published 2019-11-04)",
-     "url": "https://segmentnext.com/call-of-duty-black-ops-killstreaks-walkthrough",
-     "quote": "Gunship - Kills required: 11",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Engadget (pre-release preview, in-progress build, 2010-09-02) - supporting only",
-     "url": "https://www.engadget.com/2010/09/02/call-of-duty-black-ops-killstreak-bonuses/",
-     "quote": "11 Kills - Gunship",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "No source records a cost change across patches or Hardcore; only Hardline lowers it by 1. Black Ops kills made by killstreak rewards do not count toward the next streak (wiki + SegmentNext), unlike MW2.",
-   "platformCaveat": "Wiki (Black Ops page, Alternate Versions > Nintendo Wii): 'The Valkyrie Rockets, Chopper Gunner, and Gunship killstreaks are all missing due to RAM limitations.' Cost is not different, the streak is absent on Wii. Single source for the Wii claim. Coordinator decides."
-  },
-  {
-   "entry": "Call of Duty 4: Modern Warfare",
-   "name": "UAV / Radar",
-   "kills": 3,
-   "usableForQuestions": false,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Call of Duty 4: Modern Warfare & Modern Warfare Remastered table: Kills Required 3 - Radar (UAV Recon)",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Wikipedia - Call of Duty 4: Modern Warfare",
-     "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
-     "quote": "A three-kill streak allows the player to call in a UAV reconnaissance scan, a five-kill streak an airstrike, and a seven-kill streak an attack helicopter.",
-     "read": "2026-12-12 (wikitext)"
-    },
-    {
-     "source": "Charlie INTEL",
-     "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
-     "quote": "The 3 kill streak was the UAV ... The 5 kill streak was an airstrike, and finally the 7 kill streak was a chopper.",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "Entry withheld: only three streaks."
-  },
-  {
-   "entry": "Call of Duty 4: Modern Warfare",
-   "name": "Airstrike",
-   "kills": 5,
-   "usableForQuestions": false,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Call of Duty 4: Modern Warfare & Modern Warfare Remastered table: Kills Required 5 - Airstrike",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Wikipedia - Call of Duty 4: Modern Warfare",
-     "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
-     "quote": "A three-kill streak allows the player to call in a UAV reconnaissance scan, a five-kill streak an airstrike, and a seven-kill streak an attack helicopter.",
-     "read": "2026-12-12 (wikitext)"
-    },
-    {
-     "source": "Charlie INTEL",
-     "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
-     "quote": "The 3 kill streak was the UAV ... The 5 kill streak was an airstrike, and finally the 7 kill streak was a chopper.",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "Entry withheld: only three streaks."
-  },
-  {
-   "entry": "Call of Duty 4: Modern Warfare",
-   "name": "Helicopter",
-   "kills": 7,
-   "usableForQuestions": false,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Killstreak",
-     "quote": "Call of Duty 4: Modern Warfare & Modern Warfare Remastered table: Kills Required 7 - Helicopter",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Wikipedia - Call of Duty 4: Modern Warfare",
-     "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
-     "quote": "A three-kill streak allows the player to call in a UAV reconnaissance scan, a five-kill streak an airstrike, and a seven-kill streak an attack helicopter.",
-     "read": "2026-12-12 (wikitext)"
-    },
-    {
-     "source": "Charlie INTEL",
-     "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
-     "quote": "The 3 kill streak was the UAV ... The 5 kill streak was an airstrike, and finally the 7 kill streak was a chopper.",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "Entry withheld: only three streaks."
-  },
-  {
-   "entry": "World at War",
-   "name": "Recon Plane",
-   "kills": 3,
-   "usableForQuestions": false,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_World_at_War",
-     "quote": "Recon Plane (3 kills): This functions the same as Radar from Call of Duty 4",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "PlayStation Universe (2008)",
-     "url": "https://www.psu.com/news/call-of-duty-world-at-war-kill-streaks-revealed",
-     "quote": "Recon Plane (3 Kills)",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Charlie INTEL",
-     "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
-     "quote": "The 3 kill streak was called 'Recon Plane' ... the 5 kill streak was the Artillery ... the 7 streak was the Dogs.",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "Entry withheld: only three streaks."
-  },
-  {
-   "entry": "World at War",
-   "name": "Artillery",
-   "kills": 5,
-   "usableForQuestions": false,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_World_at_War",
-     "quote": "Artillery (5 kills): Called in via radio, this is used to target an area of the map to be bombarded by artillery shells.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "PlayStation Universe (2008)",
-     "url": "https://www.psu.com/news/call-of-duty-world-at-war-kill-streaks-revealed",
-     "quote": "Artillery Strike (5 Kills)",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Charlie INTEL",
-     "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
-     "quote": "The 3 kill streak was called 'Recon Plane' ... the 5 kill streak was the Artillery ... the 7 streak was the Dogs.",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "Entry withheld: only three streaks."
-  },
-  {
-   "entry": "World at War",
-   "name": "Attack Dogs",
-   "kills": 7,
-   "usableForQuestions": false,
-   "sources": [
-    {
-     "source": "Call of Duty Wiki (Fandom)",
-     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_World_at_War",
-     "quote": "Dogs (7 kills): When called in, multiple dogs will enter the map for 60 seconds and attack enemy players.",
-     "read": "2026-12-12 via MediaWiki API"
-    },
-    {
-     "source": "PlayStation Universe (2008)",
-     "url": "https://www.psu.com/news/call-of-duty-world-at-war-kill-streaks-revealed",
-     "quote": "Unleash the Dogs (7 Kills)",
-     "read": "2026-12-12"
-    },
-    {
-     "source": "Charlie INTEL",
-     "url": "https://www.charlieintel.com/news/how-call-of-duty-killstreaks-have-changed-16981/",
-     "quote": "The 3 kill streak was called 'Recon Plane' ... the 5 kill streak was the Artillery ... the 7 streak was the Dogs.",
-     "read": "2026-12-12"
-    }
-   ],
-   "confidence": "verified",
-   "stable": true,
-   "stabilityNote": "Entry withheld: only three streaks."
-  }
- ],
- "questions": [
-  {
-   "key": "mw2-uav-3",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 3,
-   "answer": "UAV",
-   "distractors": [
-    "Counter-UAV",
-    "Predator Missile",
-    "Precision Airstrike"
-   ],
-   "distractorKills": [
-    4,
-    5,
-    6
-   ],
-   "reasons": [
-    "يشبه اليو إيه في بس يبي 4 قتلات",
-    "صاروخ يتحكم فيه، يبي 5 قتلات",
-    "ضربة جوية تبي 6 قتلات"
-   ],
-   "omittedSameCost": [],
-   "note": ""
-  },
-  {
-   "key": "mw2-care-package-4",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 4,
-   "answer": "Care Package",
-   "distractors": [
-    "UAV",
-    "Sentry Gun",
-    "Emergency Airdrop"
-   ],
-   "distractorKills": [
-    3,
-    5,
-    8
-   ],
-   "reasons": [
-    "الأسهل، يبي 3 قتلات بس",
-    "صندوق مثله بس يبي 5 قتلات",
-    "إسقاط جوي بأربع صناديق، يبي 8 قتلات"
-   ],
-   "omittedSameCost": [
-    "Counter-UAV"
-   ],
-   "note": "Counter-UAV (4) left out of options. Cross-entry: Care Package is 5 in Black Ops."
-  },
-  {
-   "key": "mw2-counter-uav-4",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 4,
-   "answer": "Counter-UAV",
-   "distractors": [
-    "UAV",
-    "Predator Missile",
-    "EMP"
-   ],
-   "distractorKills": [
-    3,
-    5,
-    15
-   ],
-   "reasons": [
-    "الرادار العادي يبي 3 قتلات",
-    "صاروخ موجه يبي 5 قتلات",
-    "يعطّل الإلكترونيات، بس يبي 15 قتلة"
-   ],
-   "omittedSameCost": [
-    "Care Package"
-   ],
-   "note": "Care Package (4) left out of options."
-  },
-  {
-   "key": "mw2-sentry-gun-5",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 5,
-   "answer": "Sentry Gun",
-   "distractors": [
-    "Care Package",
-    "Precision Airstrike",
-    "Emergency Airdrop"
-   ],
-   "distractorKills": [
-    4,
-    6,
-    8
-   ],
-   "reasons": [
-    "صندوق عادي يبي 4 قتلات",
-    "ضربة جوية تبي 6 قتلات",
-    "أربع صناديق دفعة، يبي 8 قتلات"
-   ],
-   "omittedSameCost": [
-    "Predator Missile"
-   ],
-   "note": "Predator Missile (5) left out. Cross-entry trap: Sentry Gun is 6 in Black Ops."
-  },
-  {
-   "key": "mw2-predator-missile-5",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 5,
-   "answer": "Predator Missile",
-   "distractors": [
-    "Counter-UAV",
-    "Precision Airstrike",
-    "Harrier Strike"
-   ],
-   "distractorKills": [
-    4,
-    6,
-    7
-   ],
-   "reasons": [
-    "يشوّش الرادار، يبي 4 قتلات",
-    "ضربة جوية تبي 6 قتلات",
-    "طيارة الهارير تبي 7 قتلات"
-   ],
-   "omittedSameCost": [
-    "Sentry Gun"
-   ],
-   "note": "Sentry Gun (5) left out."
-  },
-  {
-   "key": "mw2-precision-airstrike-6",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 6,
-   "answer": "Precision Airstrike",
-   "distractors": [
-    "Predator Missile",
-    "Harrier Strike",
-    "Stealth Bomber"
-   ],
-   "distractorKills": [
-    5,
-    7,
-    9
-   ],
-   "reasons": [
-    "صاروخ بس يبي 5 قتلات",
-    "هارير تبي 7 قتلات",
-    "قاذفة شبح تبي 9 قتلات"
-   ],
-   "omittedSameCost": [],
-   "note": ""
-  },
-  {
-   "key": "mw2-harrier-strike-7",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 7,
-   "answer": "Harrier Strike",
-   "distractors": [
-    "Precision Airstrike",
-    "Emergency Airdrop",
-    "Stealth Bomber"
-   ],
-   "distractorKills": [
-    6,
-    8,
-    9
-   ],
-   "reasons": [
-    "الضربة الدقيقة تبي 6 قتلات",
-    "إسقاط الطوارئ يبي 8 قتلات",
-    "قاذفة شبح تبي 9 قتلات"
-   ],
-   "omittedSameCost": [
-    "Attack Helicopter"
-   ],
-   "note": "Attack Helicopter (7) left out."
-  },
-  {
-   "key": "mw2-attack-helicopter-7",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 7,
-   "answer": "Attack Helicopter",
-   "distractors": [
-    "Emergency Airdrop",
-    "Pave Low",
-    "Chopper Gunner"
-   ],
-   "distractorKills": [
-    8,
-    9,
-    11
-   ],
-   "reasons": [
-    "إسقاط الطوارئ يبي 8 قتلات",
-    "هيلكوبتر أقوى، يبي 9 قتلات",
-    "تتحكم فيها بنفسك، تبي 11 قتلة"
-   ],
-   "omittedSameCost": [
-    "Harrier Strike"
-   ],
-   "note": "Harrier Strike (7) left out. Same cost (7) in Black Ops."
-  },
-  {
-   "key": "mw2-emergency-airdrop-8",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 8,
-   "answer": "Emergency Airdrop",
-   "distractors": [
-    "Care Package",
-    "Harrier Strike",
-    "Pave Low"
-   ],
-   "distractorKills": [
-    4,
-    7,
-    9
-   ],
-   "reasons": [
-    "الصندوق الواحد يبي 4 قتلات",
-    "هارير تبي 7 قتلات",
-    "باف لو تبي 9 قتلات"
-   ],
-   "omittedSameCost": [],
-   "note": ""
-  },
-  {
-   "key": "mw2-pave-low-9",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 9,
-   "answer": "Pave Low",
-   "distractors": [
-    "Attack Helicopter",
-    "Emergency Airdrop",
-    "Chopper Gunner"
-   ],
-   "distractorKills": [
-    7,
-    8,
-    11
-   ],
-   "reasons": [
-    "الهيلكوبتر الصغيرة تبي 7 قتلات",
-    "إسقاط الطوارئ يبي 8 قتلات",
-    "تشانر قنر تبي 11 قتلة"
-   ],
-   "omittedSameCost": [
-    "Stealth Bomber"
-   ],
-   "note": "Stealth Bomber (9) left out. Cross-entry trap: Pave Low is 12 points in MW3 (not usable entry)."
-  },
-  {
-   "key": "mw2-stealth-bomber-9",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 9,
-   "answer": "Stealth Bomber",
-   "distractors": [
-    "Precision Airstrike",
-    "Harrier Strike",
-    "AC130"
-   ],
-   "distractorKills": [
-    6,
-    7,
-    11
-   ],
-   "reasons": [
-    "ضربة جوية بس تبي 6 قتلات",
-    "هارير تبي 7 قتلات",
-    "غنشب الـ AC130 يبي 11 قتلة"
-   ],
-   "omittedSameCost": [
-    "Pave Low"
-   ],
-   "note": "Pave Low (9) left out."
-  },
-  {
-   "key": "mw2-chopper-gunner-11",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 11,
-   "answer": "Chopper Gunner",
-   "distractors": [
-    "Attack Helicopter",
-    "Pave Low",
-    "EMP"
-   ],
-   "distractorKills": [
-    7,
-    9,
-    15
-   ],
-   "reasons": [
-    "الهيلكوبتر العادية تبي 7 قتلات",
-    "باف لو تبي 9 قتلات",
-    "الإي إم بي يبي 15 قتلة"
-   ],
-   "omittedSameCost": [
-    "AC130"
-   ],
-   "note": "AC130 (11) left out. Cross-entry trap: Chopper Gunner is 9 in Black Ops."
-  },
-  {
-   "key": "mw2-ac130-11",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 11,
-   "answer": "AC130",
-   "distractors": [
-    "Harrier Strike",
-    "Stealth Bomber",
-    "EMP"
-   ],
-   "distractorKills": [
-    7,
-    9,
-    15
-   ],
-   "reasons": [
-    "هارير تبي 7 قتلات",
-    "قاذفة الشبح تبي 9 قتلات",
-    "الإي إم بي يبي 15 قتلة"
-   ],
-   "omittedSameCost": [
-    "Chopper Gunner"
-   ],
-   "note": "Chopper Gunner (11) left out. Spelling AC130 vs AC-130 unresolved."
-  },
-  {
-   "key": "mw2-emp-15",
-   "entry": "Modern Warfare 2 (2009)",
-   "kills": 15,
-   "answer": "EMP",
-   "distractors": [
-    "Counter-UAV",
-    "Chopper Gunner",
-    "AC130"
-   ],
-   "distractorKills": [
-    4,
-    11,
-    11
-   ],
-   "reasons": [
-    "يعمي الرادار، بس يبي 4 قتلات",
-    "تشانر قنر يبي 11 قتلة",
-    "الـ AC130 يبي 11 قتلة"
-   ],
-   "omittedSameCost": [],
-   "note": ""
-  },
-  {
-   "key": "bo-spy-plane-3",
-   "entry": "Black Ops (2010)",
-   "kills": 3,
-   "answer": "Spy Plane",
-   "distractors": [
-    "Counter-Spy Plane",
-    "Care Package",
-    "Blackbird"
-   ],
-   "distractorKills": [
-    4,
-    5,
-    8
-   ],
-   "reasons": [
-    "يشوّش رادارهم، يبي 4 قتلات",
-    "الصندوق يبي 5 قتلات",
-    "النسخة المطوّرة تبي 8 قتلات"
-   ],
-   "omittedSameCost": [
-    "RC-XD"
-   ],
-   "note": "RC-XD (3) left out."
-  },
-  {
-   "key": "bo-rc-xd-3",
-   "entry": "Black Ops (2010)",
-   "kills": 3,
-   "answer": "RC-XD",
-   "distractors": [
-    "SAM Turret",
-    "Mortar Team",
-    "Valkyrie Rockets"
-   ],
-   "distractorKills": [
-    4,
-    6,
-    7
-   ],
-   "reasons": [
-    "مضاد الطيران يبي 4 قتلات",
-    "المورتر يبي 6 قتلات",
-    "صواريخ فالكيري تبي 7 قتلات"
-   ],
-   "omittedSameCost": [
-    "Spy Plane"
-   ],
-   "note": "Spy Plane (3) left out."
-  },
-  {
-   "key": "bo-counter-spy-plane-4",
-   "entry": "Black Ops (2010)",
-   "kills": 4,
-   "answer": "Counter-Spy Plane",
-   "distractors": [
-    "Spy Plane",
-    "Care Package",
-    "Blackbird"
-   ],
-   "distractorKills": [
-    3,
-    5,
-    8
-   ],
-   "reasons": [
-    "الطيارة العادية تبي 3 قتلات",
-    "الصندوق يبي 5 قتلات",
-    "بلاك بيرد يبي 8 قتلات"
-   ],
-   "omittedSameCost": [
-    "SAM Turret"
-   ],
-   "note": "SAM Turret (4) left out."
-  },
-  {
-   "key": "bo-sam-turret-4",
-   "entry": "Black Ops (2010)",
-   "kills": 4,
-   "answer": "SAM Turret",
-   "distractors": [
-    "RC-XD",
-    "Sentry Gun",
-    "Valkyrie Rockets"
-   ],
-   "distractorKills": [
-    3,
-    6,
-    7
-   ],
-   "reasons": [
-    "السيارة تبي 3 قتلات",
-    "السنتري تبي 6 قتلات",
-    "فالكيري تبي 7 قتلات"
-   ],
-   "omittedSameCost": [
-    "Counter-Spy Plane"
-   ],
-   "note": "Counter-Spy Plane (4) left out."
-  },
-  {
-   "key": "bo-care-package-5",
-   "entry": "Black Ops (2010)",
-   "kills": 5,
-   "answer": "Care Package",
-   "distractors": [
-    "SAM Turret",
-    "Sentry Gun",
-    "Rolling Thunder"
-   ],
-   "distractorKills": [
-    4,
-    6,
-    8
-   ],
-   "reasons": [
-    "ترس مضاد الطيران يبي 4 قتلات",
-    "السنتري يبي 6 قتلات",
-    "رولينق ثندر يبي 8 قتلات"
-   ],
-   "omittedSameCost": [
-    "Napalm Strike"
-   ],
-   "note": "Napalm Strike (5) left out. Cross-entry trap: Care Package is 4 in MW2."
-  },
-  {
-   "key": "bo-napalm-strike-5",
-   "entry": "Black Ops (2010)",
-   "kills": 5,
-   "answer": "Napalm Strike",
-   "distractors": [
-    "Counter-Spy Plane",
-    "Mortar Team",
-    "Rolling Thunder"
-   ],
-   "distractorKills": [
-    4,
-    6,
-    8
-   ],
-   "reasons": [
-    "تشويش الرادار يبي 4 قتلات",
-    "المورتر يبي 6 قتلات",
-    "القاذفة تبي 8 قتلات"
-   ],
-   "omittedSameCost": [
-    "Care Package"
-   ],
-   "note": "Care Package (5) left out."
-  },
-  {
-   "key": "bo-sentry-gun-6",
-   "entry": "Black Ops (2010)",
-   "kills": 6,
-   "answer": "Sentry Gun",
-   "distractors": [
-    "SAM Turret",
-    "Care Package",
-    "Attack Helicopter"
-   ],
-   "distractorKills": [
-    4,
-    5,
-    7
-   ],
-   "reasons": [
-    "الصاروخ الأرضي يبي 4 قتلات",
-    "الصندوق يبي 5 قتلات",
-    "هيلكوبتر كوبرا تبي 7 قتلات"
-   ],
-   "omittedSameCost": [
-    "Mortar Team"
-   ],
-   "note": "Mortar Team (6) left out. Cross-entry trap: Sentry Gun is 5 in MW2."
-  },
-  {
-   "key": "bo-mortar-team-6",
-   "entry": "Black Ops (2010)",
-   "kills": 6,
-   "answer": "Mortar Team",
-   "distractors": [
-    "Napalm Strike",
-    "Valkyrie Rockets",
-    "Rolling Thunder"
-   ],
-   "distractorKills": [
-    5,
-    7,
-    8
-   ],
-   "reasons": [
-    "نابالم يبي 5 قتلات",
-    "فالكيري تبي 7 قتلات",
-    "رولينق ثندر يبي 8 قتلات"
-   ],
-   "omittedSameCost": [
-    "Sentry Gun"
-   ],
-   "note": "Sentry Gun (6) left out."
-  },
-  {
-   "key": "bo-attack-helicopter-7",
-   "entry": "Black Ops (2010)",
-   "kills": 7,
-   "answer": "Attack Helicopter",
-   "distractors": [
-    "Mortar Team",
-    "Chopper Gunner",
-    "Gunship"
-   ],
-   "distractorKills": [
-    6,
-    9,
-    11
-   ],
-   "reasons": [
-    "المورتر يبي 6 قتلات",
-    "تشانر قنر يبي 9 قتلات",
-    "الغنشب يبي 11 قتلة"
-   ],
-   "omittedSameCost": [
-    "Valkyrie Rockets"
-   ],
-   "note": "Valkyrie Rockets (7) left out. Same cost (7) in MW2."
-  },
-  {
-   "key": "bo-valkyrie-rockets-7",
-   "entry": "Black Ops (2010)",
-   "kills": 7,
-   "answer": "Valkyrie Rockets",
-   "distractors": [
-    "Mortar Team",
-    "Rolling Thunder",
-    "Chopper Gunner"
-   ],
-   "distractorKills": [
-    6,
-    8,
-    9
-   ],
-   "reasons": [
-    "المورتر يبي 6 قتلات",
-    "القاذفة تبي 8 قتلات",
-    "تشانر قنر يبي 9 قتلات"
-   ],
-   "omittedSameCost": [
-    "Attack Helicopter"
-   ],
-   "note": "Attack Helicopter (7) left out. Wii caveat applies to the answer."
-  },
-  {
-   "key": "bo-blackbird-8",
-   "entry": "Black Ops (2010)",
-   "kills": 8,
-   "answer": "Blackbird",
-   "distractors": [
-    "Spy Plane",
-    "Attack Helicopter",
-    "Chopper Gunner"
-   ],
-   "distractorKills": [
-    3,
-    7,
-    9
-   ],
-   "reasons": [
-    "الطيارة العادية تبي 3 قتلات",
-    "الكوبرا تبي 7 قتلات",
-    "تشانر قنر يبي 9 قتلات"
-   ],
-   "omittedSameCost": [
-    "Rolling Thunder"
-   ],
-   "note": "Rolling Thunder (8) left out."
-  },
-  {
-   "key": "bo-rolling-thunder-8",
-   "entry": "Black Ops (2010)",
-   "kills": 8,
-   "answer": "Rolling Thunder",
-   "distractors": [
-    "Napalm Strike",
-    "Mortar Team",
-    "Gunship"
-   ],
-   "distractorKills": [
-    5,
-    6,
-    11
-   ],
-   "reasons": [
-    "نابالم يبي 5 قتلات",
-    "المورتر يبي 6 قتلات",
-    "الغنشب يبي 11 قتلة"
-   ],
-   "omittedSameCost": [
-    "Blackbird"
-   ],
-   "note": "Blackbird (8) left out."
-  },
-  {
-   "key": "bo-chopper-gunner-9",
-   "entry": "Black Ops (2010)",
-   "kills": 9,
-   "answer": "Chopper Gunner",
-   "distractors": [
-    "Attack Helicopter",
-    "Rolling Thunder",
-    "Gunship"
-   ],
-   "distractorKills": [
-    7,
-    8,
-    11
-   ],
-   "reasons": [
-    "الكوبرا تبي 7 قتلات",
-    "القاذفة تبي 8 قتلات",
-    "الغنشب يبي 11 قتلة"
-   ],
-   "omittedSameCost": [],
-   "note": "Unique cost 9, nothing omitted. Cross-entry trap: Chopper Gunner is 11 in MW2. Wii caveat applies to the answer."
-  },
-  {
-   "key": "bo-attack-dogs-11",
-   "entry": "Black Ops (2010)",
-   "kills": 11,
-   "answer": "Attack Dogs",
-   "distractors": [
-    "Attack Helicopter",
-    "Rolling Thunder",
-    "Chopper Gunner"
-   ],
-   "distractorKills": [
-    7,
-    8,
-    9
-   ],
-   "reasons": [
-    "الكوبرا تبي 7 قتلات",
-    "القاذفة تبي 8 قتلات",
-    "تشانر قنر يبي 9 قتلات"
-   ],
-   "omittedSameCost": [
-    "Gunship"
-   ],
-   "note": "Gunship (11) left out. Cross-entry trap: Dogs are 7 kills in World at War."
-  },
-  {
-   "key": "bo-gunship-11",
-   "entry": "Black Ops (2010)",
-   "kills": 11,
-   "answer": "Gunship",
-   "distractors": [
-    "Attack Helicopter",
-    "Blackbird",
-    "Chopper Gunner"
-   ],
-   "distractorKills": [
-    7,
-    8,
-    9
-   ],
-   "reasons": [
-    "الكوبرا تبي 7 قتلات",
-    "بلاك بيرد يبي 8 قتلات",
-    "تشانر قنر يبي 9 قتلات"
-   ],
-   "omittedSameCost": [
-    "Attack Dogs"
-   ],
-   "note": "Attack Dogs (11) left out. Wii caveat applies to the answer."
-  }
- ],
- "withheld": [
-  {
-   "entry": "Call of Duty 4: Modern Warfare",
-   "name": "(whole entry)",
-   "why": "Only three killstreaks (Radar/UAV 3, Airstrike 5, Helicopter 7). Verified by Fandom + Wikipedia + Charlie INTEL. A four-option question needs four streaks of the same entry."
-  },
-  {
-   "entry": "World at War",
-   "name": "(whole entry)",
-   "why": "Only three killstreaks (Recon Plane 3, Artillery 5, Attack Dogs 7). Verified by Fandom + PlayStation Universe + Charlie INTEL."
-  },
-  {
-   "entry": "Modern Warfare 3 (2011)",
-   "name": "(whole entry)",
-   "why": "Pointstreaks, not kill streaks: wiki Strike Chain page says rewards 'are awarded to players for accumulating a certain number of points', points are gained 'also for shooting down air support, and completing objectives'; Support package does not reset on death (Game Informer 2011: 'All of your kills during a round count towards your next killstreak, and you won't lose any progress if you catch a bullet to the head'; GamesRadar+: 'Pointstreaks DO NOT reset when you die'; Charlie INTEL: 'The Support strike never reset itself'); costs also differ per package. 'N kills in a row' would be false. Not banked."
-  },
-  {
-   "entry": "Modern Warfare 2 (2009)",
-   "name": "Tactical Nuke",
-   "why": "Cost 25 verified (Fandom + hXcHector) but excluded from answers by owner rule (too well known). Also not used as a distractor (too easy to eliminate)."
-  }
- ]
+  ]
 }

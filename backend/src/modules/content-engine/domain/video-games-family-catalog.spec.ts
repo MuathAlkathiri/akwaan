@@ -1072,6 +1072,9 @@ describe('approved Video Games family catalogs', () => {
             difficultyQuotas: { medium: 12 },
             catalog,
             coverage: {
+              worldKey: 'video-games',
+              scopeKey: scope,
+              totals: { humanApproved: 60, operationalApproved: 60 },
               families: {
                 [familyKey]: {
                   humanApprovedCount: 60,
