@@ -15,7 +15,7 @@
   YouTube views/subscribers; obscure non-mainstream recordings; unverified
   attributions.
 - `excludedChallengeTypeIds`: []
-- Pattern exclusions: verbatim lyrics longer than four words.
+- Pattern exclusions: verbatim lyrics longer than four words, except القنبلة's «الكلمة الناقصة» (`lyric-missing-word`), which may show one line of the song of up to six words, the blank included: a single line that never runs into the next, exactly one blank, and the blank is never a word of the song's title (D-141). «اسم الأغنية أو الفنان» (`lyric-to-song`) keeps four.
 - Safety: keep answer-family diversity — no single munshid may dominate a
   pool. Balance current (2024–2026) and established modern hits. Arabic names
   with verified romanized aliases.

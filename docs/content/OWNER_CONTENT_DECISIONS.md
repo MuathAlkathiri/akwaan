@@ -5,7 +5,7 @@ through `decisions.py`, which returns only the entries that apply to a request. 
 whole file into a prompt.
 
 - **Snapshot:** ledger v2 · 2026-12-04 · repo commit 9dbe324b (`feat/new-identity`)
-- **2026-12-13 additions:** D-140 (القنبلة: السؤال اللي ما له صورة سؤاله القصير في prompt.ar ويظهر عنوانًا عاديًا، والمحرك يرسم محتواه (سطر الأغنية بمربع ؟ الأصفر، أو كلماتها، أو تفاصيل سؤال اللعبة) صورةً للعنصر في قالب البطاقة النصية؛ توضيح، وD-020 وD-021 باقيين بدون تغيير).
+- **2026-12-13 additions:** D-140 (القنبلة: السؤال اللي ما له صورة سؤاله القصير في prompt.ar ويظهر عنوانًا عاديًا، والمحرك يرسم محتواه (سطر الأغنية بمربع ؟ الأصفر، أو كلماتها، أو تفاصيل سؤال اللعبة) صورةً للعنصر في قالب البطاقة النصية؛ توضيح، وD-020 وD-021 باقيين بدون تغيير). D-141 (الأغاني، القنبلة: «الكلمة الناقصة» تعرض سطرًا واحدًا من الأغنية حتى 6 كلمات مع الفراغ، و«اسم الأغنية أو الفنان» تبقى على 4 كلمات؛ يعدّل حد الكلمات المكتوب في WORLD.md وملفات SCOPE.md).
 - **2026-12-12 additions:** D-138 (خمّن المخفي: الحيوانات محتوى منشور، المحرك يقترح والمراجعة توافق؛ الأعمدة عقد في الكود).
 - **2026-12-11 additions:** D-137 (وصفات Resident Evil يرسمها المحرك: مكوّن ناقص أو ناتج مخفي). D-135 (قصّ الأثر: القواعد الأولى، حلّ محلها D-136 في نفس اليوم) وD-136 (الأعمدة من الداتا، الوزن رقم، رفض التطابق، المخفي من السكوبات المختارة).
 - **2026-12-05 additions:** D-126…D-128 (Minecraft: صياغة القيمرز، شبكة Crafting بخانة ناقصة، موب بدروب واحد).
@@ -378,6 +378,17 @@ whole file into a prompt.
 - enforced: engine. A slot whose family or variant declares `evidenceType: "none"` is marked `Text card: NO PHOTO` in the brief and returns two texts: the short question in `prompt` and the content in `cardText`, stored as `mechanicPayload.bombTextCard.text` (`BOMB_TEXT_CARD_TEXT_REQUIRED` when it is missing). The parser does not ask it for an `imageSubject` (`BOMB_IMAGE_SUBJECT_REQUIRED` and the screen's `BOMB_IMAGE_SUBJECT_MISSING` are skipped for that slot only) and gives it no fetch `mediaIntent`. `BOMB_PROMPT_TOO_LONG` applies to `prompt.ar` as for every Bomb item; the card text has its own limit of 160 characters and one missing word (`BOMB_TEXT_CARD_TOO_LONG`, `BOMB_TEXT_CARD_TOO_MANY_BLANKS`), and may not show an accepted answer (`BOMB_TEXT_CARD_ANSWER_LEAK`). The composer (`ComposedVisualService.drawBombTextCard`) draws the card text in the template and stores the PNG in the ordinary `item-image` slot, rights CLEARED; the screen's `COMPOSED_VISUAL_MISSING` blocks a text card whose drawing failed; `MEDIA_NOT_READY` and the human media approval apply as to any Bomb picture. The game shows the item exactly as a photo item: the prompt as the heading, the card as the picture.
 - decision: A Bomb question with no photo has its short question in prompt.ar, shown as the normal heading like every Bomb question, and the engine draws the content (a lyric line with the missing word as a yellow dashed box with ؟, the words of a song, or a game question's detail) as the item's picture in the owner's text-card template. The picture is stored and shown like any other Bomb picture; D-020, D-021 and every other picture rule apply. Song-lyric rights are the owner's responsibility.
 - rationale: the owner wants every Bomb question on a picture, asked the same way as every other question; a drawn card keeps D-020, and the Scope badge already says where the question is from, so the card carries no label of its own.
+
+### D-141 · Music Bomb text card: a missing-word line may run to 6 words; song/artist stays at 4
+- date: 2026-12-13
+- provenance: chat with the owner 2026-12-13 [stated]: he approved the recommendation with «اعتمد»
+- applies: world=music; scope=*; mechanic=bomb; family=lyric-missing-word,lyric-to-song
+- type: hard-rule
+- status: active
+- supersedes: none; changes the written lyric cap («Verbatim lyrics longer than 4 words are strictly forbidden») in the Music `WORLD.md` and the lyric line of each Music `SCOPE.md` except zaman-al-tayyibin, which stays open
+- enforced: catalog prose (`WORLD.md`, `SCOPE.md`, the two families in each Scope's `KNOWLEDGE.md`) + human; on the card text (`mechanicPayload.bombTextCard.text`) the engine checks one blank (`BOMB_TEXT_CARD_TOO_MANY_BLANKS`), 160 characters (`BOMB_TEXT_CARD_TOO_LONG`) and no accepted answer shown (`BOMB_TEXT_CARD_ANSWER_LEAK`), not the word count, the single-line condition or the title-word rule
+- decision: In «الكلمة الناقصة» (`lyric-missing-word`) the card may show one line of the song of up to 6 words, the blank included, on three conditions: a single line that never runs into the next line of the song, exactly one blank, and the blank is never a word of the song's title. «اسم الأغنية أو الفنان» (`lyric-to-song`) keeps the cap of 4 words shown. Every other Music lyric use keeps 4 words.
+- rationale: 4 words cut most lyric lines short; a whole short line is what the player hears in their head. Design in `docs/content/scopes/music/BOMB_TEXT_CARD_ANGLES.md`.
 
 ---
 

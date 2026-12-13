@@ -43,7 +43,7 @@ remakes and covers, anything about the show's plot (Anime World).
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي عوائل سكوب **سبيستون (`music.spacetoon`)** كما اعتمدها المالك في البوابة 1 (2026-12-11). أول عائلة «الشارة من أول نغمة»، والعوائل النصية تنضاف بعدها. من أول نغمة هنا من قائمة الشارات المثبّتة (`first-note-themes.data.ts`): النموذج يختار الشارة ونوع التلميح بس، والمحرك يكتب السؤال «وش الكرتون؟» والإجابات والتلميح. التسجيل يختاره المراجع من يوتيوب (الشارة الأصلية فقط)، وحقوقه استرشادية وليست مُخلاة (D-012).
+الكتلة أدناه هي عوائل سكوب **سبيستون (`music.spacetoon`)** كما اعتمدها المالك في البوابة 1 (2026-12-11). أول عائلة «الشارة من أول نغمة»، والعوائل النصية تنضاف بعدها. من أول نغمة هنا من قائمة الشارات المثبّتة (`first-note-themes.data.ts`): النموذج يختار الشارة ونوع التلميح بس، والمحرك يكتب السؤال «وش الكرتون؟» والإجابات والتلميح. التسجيل يختاره المراجع من يوتيوب (الشارة الأصلية فقط)، وحقوقه استرشادية وليست مُخلاة (D-012). وعائلتا القنبلة «الكلمة الناقصة» (`lyric-missing-word`) و«اسم الأغنية» (`lyric-to-song`) بطاقة نصية يرسمها المحرك صورةً للعنصر (D-140): السؤال القصير في `prompt` عنوان، والكلمات في `cardText`، وحد الكلمات في D-141. نصوصهما من البنك بس، وكل سطر متحقق من مصدرين (اعتمدها المالك في البوابة 1، 2026-12-13؛ التصميم في `docs/content/scopes/music/BOMB_TEXT_CARD_ANGLES.md`).
 
 ```akwaan-families
 {
@@ -87,6 +87,196 @@ remakes and covers, anything about the show's plot (Anime World).
         }
       ],
       "capacity": 27
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من شارة كرتون في سبيستون وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الكرتون أو الشارة حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الكرتون أو الشارة. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "slam-dunk-mustaheel",
+          "variant": "missing-word",
+          "brief": "«سلام دانك» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «فليس هنالك ____». والجواب «مستحيل». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سلام دانك",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/38992177",
+              "quote": "فليس هنالك مستحيل"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=47522",
+              "quote": "فليس هنالك مستحيل"
+            }
+          ],
+          "accepted": [
+            "مستحيل"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "babar-yakheef",
+          "variant": "missing-word",
+          "brief": "«بابار» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «ليس هنالك ما ____». والجواب «يخيف». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بابار",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/38012686",
+              "quote": "ليس هنالك ما يخيف"
+            },
+            {
+              "source": "nomorelyrics.net",
+              "url": "https://nomorelyrics.net/ar/5618-lyric.html",
+              "quote": "برفق قال لنا ليس هنالك ما يخيف"
+            }
+          ],
+          "accepted": [
+            "يخيف"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 2
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الكرتون من الشارة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من شارة كرتون في سبيستون، واللاعب يكتب اسم الكرتون. السؤال `prompt` هو «وش اسم الكرتون؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها اسم الكرتون ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-cartoon",
+          "name": "وش اسم الكرتون",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الكرتون؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "remy-fikra",
+          "variant": "name-the-cartoon",
+          "brief": "«دروب ريمي» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «مررتِ بخاطري فكرة». والجواب «دروب ريمي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "دروب ريمي",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/67082791",
+              "quote": "مررتِ بخاطري فكرة"
+            },
+            {
+              "source": "nomorelyrics.net",
+              "url": "https://nomorelyrics.net/ar/5633-lyric.html",
+              "quote": "مررت بخاطري فكرة"
+            }
+          ],
+          "accepted": [
+            "دروب ريمي",
+            "ريمي",
+            "Remi"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mowgli-qanoon",
+          "variant": "name-the-cartoon",
+          "brief": "«ماوكلي» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «في الغابة قانون يسري». والجواب «ماوكلي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ماوكلي",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "nomorelyrics.net",
+              "url": "https://nomorelyrics.net/ar/5651-lyric.html",
+              "quote": "في الغابة قانون يسري"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=47593",
+              "quote": "في الغابة قانون يسري"
+            }
+          ],
+          "accepted": [
+            "ماوكلي",
+            "موكلي",
+            "Mowgli"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ocean-luluati",
+          "variant": "name-the-cartoon",
+          "brief": "«أسرار المحيط» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «لؤلؤتي تريد أن نبحر». والجواب «أسرار المحيط». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أسرار المحيط",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/37078537",
+              "quote": "لؤلؤتي تريد أن نبحر"
+            },
+            {
+              "source": "nomorelyrics.net",
+              "url": "https://nomorelyrics.net/ar/5604-lyric.html",
+              "quote": "لؤلؤتي تريد ان نبحر"
+            }
+          ],
+          "accepted": [
+            "أسرار المحيط",
+            "اسرار المحيط"
+          ],
+          "difficulty": "hard"
+        }
+      ],
+      "capacity": 3
     }
   ]
 }

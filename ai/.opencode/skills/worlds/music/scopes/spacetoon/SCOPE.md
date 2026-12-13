@@ -15,7 +15,7 @@
   answer is a cartoon's name. The first version asks only the owner's list;
   the engine does not name themes of its own (owner, 2026-12-11).
 - Included: naming the cartoon from its Arabic theme (من أول نغمة); later,
-  theme-to-cartoon from a lyric, lyric completion within four words, the voice
+  theme-to-cartoon from a lyric, lyric completion within four words (six for the Bomb's missing word, D-141), the voice
   of a theme, singing a theme (voice mimicry), the original show's year, and a
   frame of the Arabic opening sequence with the Arabic logo removed (owner:
   that frame is Music, deferred).
@@ -34,7 +34,11 @@
   the World, not per Scope; this Scope has no share of its own (owner,
   2026-12-11).
 - Pattern exclusions: verbatim lyrics longer than four words (shown text and
-  answer together); a show with two or more Arabic themes is asked with one
+  answer together), except القنبلة's «الكلمة الناقصة» (`lyric-missing-word`),
+  which may show one line of a theme of up to six words, the blank included:
+  a single line that never runs into the next, exactly one blank, and the
+  blank is never a word of the cartoon's or the theme's name (D-141);
+  «اسم الأغنية أو الفنان» keeps four shown words; a show with two or more Arabic themes is asked with one
   pinned version only.
 - Safety: a performer is named (as a clue or an answer) only when two
   independent sources credit the VOICE of that theme; the composer is not the

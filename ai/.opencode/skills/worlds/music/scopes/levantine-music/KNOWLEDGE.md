@@ -49,7 +49,7 @@ deterministic and safe for flagship material.
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **الأغاني الشامية (`music.levantine-music`)**. أعمدتها الأربعة هي لوح عالم الأغاني (§3.1): توقيع العالم «من أول نغمة» (`first-note`، يدوي — المحرك ما يولّده) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. القنبلة صورة حقيقية فقط والصوت ممنوع فيها (§25.4)، والسؤال في كل عائلة قنبلة هو `prompt` الـ variant حرفيًا. مقاطع «تقليد الصوت» يجيبها المحرك من معاينة الأغنية الرسمية في iTunes (`audioSource: song-preview`)، وحقوقها استرشادية وليست مُخلاة (D-012).
+الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **الأغاني الشامية (`music.levantine-music`)**. أعمدتها الأربعة هي لوح عالم الأغاني (§3.1): توقيع العالم «من أول نغمة» (`first-note`، يدوي — المحرك ما يولّده) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. القنبلة صورة حقيقية أو بطاقة يرسمها المحرك، والصوت ممنوع فيها (§25.4)، والسؤال في كل عائلة قنبلة هو `prompt` الـ variant حرفيًا. مقاطع «تقليد الصوت» يجيبها المحرك من معاينة الأغنية الرسمية في iTunes (`audioSource: song-preview`)، وحقوقها استرشادية وليست مُخلاة (D-012). وعائلتا القنبلة «الكلمة الناقصة» (`lyric-missing-word`) و«اسم الأغنية» (`lyric-to-song`) بطاقة نصية يرسمها المحرك صورةً للعنصر (D-140): السؤال القصير في `prompt` عنوان، والكلمات في `cardText`، وحد الكلمات في D-141. نصوصهما من البنك بس، وكل سطر متحقق من مصدرين (اعتمدها المالك في البوابة 1، 2026-12-13؛ التصميم في `docs/content/scopes/music/BOMB_TEXT_CARD_ANGLES.md`).
 
 ```akwaan-families
 {
@@ -509,6 +509,146 @@ deterministic and safe for flagship material.
         }
       ],
       "capacity": 100
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من أغنية شامية وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الأغنية حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الأغنية. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "nassam-biladi",
+          "variant": "missing-word",
+          "brief": "«نسّم علينا الهوا» (فيروز). نص البطاقة (cardText) حرفيًا: «خذني على ____». والجواب «بلادي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "نسّم علينا الهوا",
+            "فيروز"
+          ],
+          "readings": [
+            {
+              "source": "Karafun",
+              "url": "https://www.karafun.com/karaoke/fairuz/nassam-alayna-el-hawa/",
+              "quote": "خذني على بلادي"
+            },
+            {
+              "source": "e3arabi.com",
+              "url": "https://e3arabi.com/%D9%81%D9%86%D9%88%D9%86-%D9%88%D8%AA%D8%B3%D9%84%D9%8A%D8%A9/%D9%86%D8%B3%D9%91%D9%8E%D9%85-%D8%B9%D9%84%D9%8A%D9%86%D8%A7-%D8%A7%D9%84%D9%87%D9%88%D9%89/",
+              "quote": "خِدني عَلى بلادي"
+            }
+          ],
+          "accepted": [
+            "بلادي"
+          ],
+          "difficulty": "easy"
+        }
+      ],
+      "capacity": 1
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الأغنية أو الفنان",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من أغنية شامية، واللاعب يكتب اسم الأغنية. السؤال `prompt` هو «وش اسم الأغنية؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها اسم الأغنية ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "nassam-wadi",
+          "variant": "name-the-song",
+          "brief": "«نسّم علينا الهوا» (فيروز). نص البطاقة (cardText) حرفيًا: «من مفرق الوادي». والجواب «نسم علينا الهوا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "نسّم علينا الهوا",
+            "فيروز"
+          ],
+          "readings": [
+            {
+              "source": "Karafun",
+              "url": "https://www.karafun.com/karaoke/fairuz/nassam-alayna-el-hawa/",
+              "quote": "من مفرق الوادي"
+            },
+            {
+              "source": "e3arabi.com",
+              "url": "https://e3arabi.com/%D9%81%D9%86%D9%88%D9%86-%D9%88%D8%AA%D8%B3%D9%84%D9%8A%D8%A9/%D9%86%D8%B3%D9%91%D9%8E%D9%85-%D8%B9%D9%84%D9%8A%D9%86%D8%A7-%D8%A7%D9%84%D9%87%D9%88%D9%89/",
+              "quote": "مِن مَفرَق الوادي"
+            }
+          ],
+          "accepted": [
+            "نسم علينا الهوا",
+            "نسم علينا الهوى",
+            "نسّم علينا الهوا"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ah-w-noss-kida",
+          "variant": "name-the-song",
+          "brief": "«آه ونص» (نانسي عجرم). نص البطاقة (cardText) حرفيًا: «مافيش حاجة تيجي كده». والجواب «آه ونص». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "آه ونص",
+            "نانسي عجرم"
+          ],
+          "readings": [
+            {
+              "source": "Karafun",
+              "url": "https://www.karafun.com/karaoke/nancy-ajram/ah-w-noss/",
+              "quote": "مافيش حاجة تيجي كده"
+            },
+            {
+              "source": "lyricstranslate.com",
+              "url": "https://lyricstranslate.com/en/Nancy-Ajram-Ah-W-Noss-lyrics.html",
+              "quote": "مافيش حاجة تيجي كده"
+            }
+          ],
+          "accepted": [
+            "آه ونص",
+            "اه ونص",
+            "آه و نص",
+            "Ah W Noss"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 2
     }
   ]
 }

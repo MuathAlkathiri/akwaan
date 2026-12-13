@@ -65,7 +65,10 @@ This World supplies presentation context only.
   - `FAST_ATTRIBUTE` (Artist nationality, primary instrument)
   - `BEFORE_AFTER` (Classic album release sequence)
 - **Archetypes to Limit**:
-  - Long lyrics: Verbatim lyrics longer than 4 words are strictly forbidden.
+  - Long lyrics: Verbatim lyrics longer than 4 words are strictly forbidden, with one exception (D-141):
+    القنبلة's «الكلمة الناقصة» (`lyric-missing-word`) may show one line of the song of up to 6 words, the
+    blank included: a single line that never runs into the next line of the song, exactly one blank, and
+    the blank is never a word of the song's title. «اسم الأغنية أو الفنان» (`lyric-to-song`) keeps 4 words.
   - Volatile streaming numbers: Views, follower counts, and monthly Spotify listeners are forbidden.
   - Studio engineer / secondary producer trivia.
 - **Content Dimensions to Rotate Through**:
