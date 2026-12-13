@@ -112,12 +112,214 @@ time-sensitive fact. Arabic transliterations must match common usage
           "brief": "اسم الفنان في السؤال والخيارات أربعة ألقاب، ثلاثة منها لفنانين آخرين من السكوب"
         }
       ],
-      "capacity": 40
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "intl-nick-queen-of-pop",
+          "variant": "nickname-to-artist",
+          "prompt": "مين الفنان المعروف بلقب «ملكة البوب»؟",
+          "brief": "تُعرف المغنية الأمريكية مادونا عالميًا بلقب «ملكة البوب» (Queen of Pop) منذ ثمانينيات القرن العشرين.",
+          "subject": [
+            "مادونا",
+            "Madonna",
+            "ملكة البوب"
+          ],
+          "options": [
+            "مادونا",
+            "بيونسيه",
+            "ليدي غاغا",
+            "تايلور سويفت"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Honorific_nicknames_in_popular_music",
+              "quote": "Madonna, dubbed the Queen of Pop, has been closely associated with the royal title since the 1980s."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-nick-queen-bey",
+          "variant": "nickname-to-artist",
+          "prompt": "مين الفنان المعروف بلقب «Queen Bey»؟",
+          "brief": "تُلقّب المغنية الأمريكية بيونسيه بلقب «Queen Bey» في الإعلام وبين جمهورها حول العالم.",
+          "subject": [
+            "بيونسيه",
+            "Beyoncé",
+            "Queen Bey"
+          ],
+          "options": [
+            "بيونسيه",
+            "ريهانا",
+            "أديل",
+            "شاكيرا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Beyonc%C3%A9",
+              "quote": "Beyoncé is widely known by the honorific nickname Queen Bey."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-nick-princess-of-pop",
+          "variant": "nickname-to-artist",
+          "prompt": "مين الفنان المعروف بلقب «أميرة البوب»؟",
+          "brief": "تُعرف المغنية الأمريكية بريتني سبيرز في الثقافة الشعبية والإعلام بلقب «أميرة البوب» (Princess of Pop).",
+          "subject": [
+            "بريتني سبيرز",
+            "Britney Spears",
+            "أميرة البوب"
+          ],
+          "options": [
+            "بريتني سبيرز",
+            "تايلور سويفت",
+            "دوا ليبا",
+            "بيلي إيليش"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Britney_Spears",
+              "quote": "Britney Jean Spears is frequently referred to in media and pop culture as the Princess of Pop."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-nick-mother-monster",
+          "variant": "nickname-to-artist",
+          "prompt": "مين الفنان المعروف بلقب «Mother Monster»؟",
+          "brief": "تُلقّب المغنية الأمريكية ليدي غاغا بلقب «Mother Monster» من قِبل جمهورها المعروف باسم «Little Monsters».",
+          "subject": [
+            "ليدي غاغا",
+            "Lady Gaga",
+            "Mother Monster"
+          ],
+          "options": [
+            "ليدي غاغا",
+            "لانا ديل راي",
+            "سيا",
+            "مادونا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Lady_Gaga",
+              "quote": "Mother Monster is a well-known nickname for American singer Lady Gaga, who refers to her fan base as Little Monsters."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-nick-queen-of-latin-pop",
+          "variant": "nickname-to-artist",
+          "prompt": "مين الفنان المعروف بلقب «ملكة اللاتين بوب»؟",
+          "brief": "تُلقّب المغنية الكولومبية شاكيرا عالميًا بلقب «ملكة اللاتين بوب» (Queen of Latin Music) لدورها الكبير في نشر الموسيقى اللاتينية عالميًا.",
+          "subject": [
+            "شاكيرا",
+            "Shakira",
+            "ملكة اللاتين بوب"
+          ],
+          "options": [
+            "شاكيرا",
+            "ريهانا",
+            "مادونا",
+            "دوا ليبا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Shakira",
+              "quote": "Referred to as the Queen of Latin Music, Shakira has had a significant impact on the musical landscape of Latin America and globally."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-nick-slim-shady",
+          "variant": "nickname-to-artist",
+          "prompt": "مين الفنان المعروف بلقب «Slim Shady»؟",
+          "brief": "«Slim Shady» هو اللقب والشخصية الفنية الأشهر لمغني الراب الأمريكي إيمينيم منذ ألبومه «The Slim Shady LP».",
+          "subject": [
+            "إيمينيم",
+            "Eminem",
+            "Slim Shady"
+          ],
+          "options": [
+            "إيمينيم",
+            "دريك",
+            "ذا ويكند",
+            "برونو مارس"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Eminem",
+              "quote": "Slim Shady is Eminem's famous alter ego, introduced on his Slim Shady EP (1997) and featured on The Slim Shady LP (1999)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-nick-michael-jackson-king-of-pop",
+          "variant": "artist-to-nickname",
+          "prompt": "أي لقب يُعرف به مايكل جاكسون؟",
+          "brief": "يُعرف الفنان الأمريكي الراحل مايكل جاكسون عالميًا بلقب «ملك البوب» (King of Pop) لتأثيره التاريخي في الموسيقى والاستعراض.",
+          "subject": [
+            "مايكل جاكسون",
+            "Michael Jackson",
+            "ملك البوب"
+          ],
+          "options": [
+            "ملك البوب",
+            "Slim Shady",
+            "Starboy",
+            "Mother Monster"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Michael_Jackson",
+              "quote": "Michael Jackson, dubbed the King of Pop, is regarded as one of the most significant cultural figures of the 20th century."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-nick-the-weeknd-starboy",
+          "variant": "artist-to-nickname",
+          "prompt": "أي لقب يُعرف به ذا ويكند؟",
+          "brief": "يشتهر المغني الكندي ذا ويكند بلقب وشخصية «Starboy» التي ارتبطت بألبومه وأغنيته الشهيرة عام 2016.",
+          "subject": [
+            "ذا ويكند",
+            "The Weeknd",
+            "Starboy"
+          ],
+          "options": [
+            "Starboy",
+            "Slim Shady",
+            "Queen Bey",
+            "Mother Monster"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Starboy_(album)",
+              "quote": "Starboy is the third studio album and signature persona era by Canadian singer-songwriter the Weeknd, released in November 2016."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "song-artist",
       "name": "صاحب الأغنية",
-      "description": "أغنية مشهورة من الأغاني الأجنبية، واللاعب يختار مين غنّاها من 4 فنانين (مثل «Thriller» لمايكل جاكسون). الأغنية لازم تكون منسوبة لفنان واحد بلا خلاف؛ الأغاني المعادة أو اللي غنّاها أكثر من فنان ما تنسأل. الفنانون في السكوب: مايكل جاكسون، مادونا، ليدي غاغا، أديل، ذا ويكند، إد شيران، تايلور سويفت، فرقة كوين، البيتلز، كولدبلاي.",
+      "description": "أغنية عالمية مشهورة أو ترند معروفة عند الجمهور السعودي (ذا ويكند، بيلي إيليش، برونو مارس، أديل، إيمينيم، ريهانا، إد شيران، تايلور سويفت، دريك، جاستن بيبر، دوا ليبا، ليدي غاغا، لانا ديل راي، سابرينا كاربنتر، بنسون بون، هاري ستايلز، كولدبلاي، سيا، إيماجن دراغونز، مايكل جاكسون)، واللاعب يختار مين غنّاها أو الدويتو من 4 خيارات. كل الأسئلة من البنك المتحقق.",
       "playerSolve": "تذكّر صوت الأغنية ومين يغنيها، أو استبعد الفنانين اللي ما يشبه أسلوبهم.",
       "modality": "text",
       "evidenceType": "none",
@@ -149,7 +351,1104 @@ time-sensitive fact. Arabic transliterations must match common usage
           "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
         }
       ],
-      "capacity": 150
+      "capacity": 45,
+      "bank": [
+        {
+          "key": "intl-blinding-lights",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Blinding Lights»؟",
+          "brief": "أغنية Blinding Lights من أبرز نجاحات ذا ويكند العالمية من ألبوم After Hours.",
+          "subject": [
+            "Blinding Lights",
+            "The Weeknd"
+          ],
+          "options": [
+            "ذا ويكند",
+            "برونو مارس",
+            "دريك",
+            "جاستن بيبر"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Blinding_Lights",
+              "quote": "\"Blinding Lights\" is a song by Canadian singer-songwriter the Weeknd from his fourth studio album, After Hours (2020)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-espresso",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Espresso»؟",
+          "brief": "أغنية Espresso من ألبوم Short n' Sweet وحققت انتشاراً عالمياً لسابرينا كاربنتر عام 2024.",
+          "subject": [
+            "Espresso",
+            "Sabrina Carpenter"
+          ],
+          "options": [
+            "سابرينا كاربنتر",
+            "دوا ليبا",
+            "أريانا غراندي",
+            "تايلور سويفت"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Espresso_(song)",
+              "quote": "\"Espresso\" is a song by American singer Sabrina Carpenter from her sixth studio album, Short n' Sweet (2024)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-beautiful-things",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Beautiful Things»؟",
+          "brief": "أغنية Beautiful Things كانت الانطلاقة العالمية الأبرز لبنسون بون عام 2024.",
+          "subject": [
+            "Beautiful Things",
+            "Benson Boone"
+          ],
+          "options": [
+            "بنسون بون",
+            "هاري ستايلز",
+            "إد شيران",
+            "جاستن بيبر"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Beautiful_Things_(Benson_Boone_song)",
+              "quote": "\"Beautiful Things\" is a song by American singer-songwriter Benson Boone, released on January 19, 2024, as the lead single from Fireworks & Rollerblades."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-birds-of-a-feather",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Birds of a Feather»؟",
+          "brief": "أغنية Birds of a Feather من ألبوم Hit Me Hard and Soft لبيلي إيليش عام 2024.",
+          "subject": [
+            "Birds of a Feather",
+            "Billie Eilish"
+          ],
+          "options": [
+            "بيلي إيليش",
+            "لانا ديل راي",
+            "سابرينا كاربنتر",
+            "مايلي سايرس"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Birds_of_a_Feather_(Billie_Eilish_song)",
+              "quote": "\"Birds of a Feather\" is a song by American singer-songwriter Billie Eilish from her third studio album, Hit Me Hard and Soft (2024)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-bad-guy",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Bad Guy»؟",
+          "brief": "أغنية Bad Guy من أشهر أغاني بيلي إيليش وتصدرت القوائم العالمية عام 2019.",
+          "subject": [
+            "Bad Guy",
+            "Billie Eilish"
+          ],
+          "options": [
+            "بيلي إيليش",
+            "دوا ليبا",
+            "أريانا غراندي",
+            "سيا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Bad_Guy_(Billie_Eilish_song)",
+              "quote": "Bad Guy is a song recorded by American singer Billie Eilish."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-shape-of-you",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Shape of You»؟",
+          "brief": "أغنية Shape of You من أنجح أغاني البوب لإد شيران على مستوى العالم.",
+          "subject": [
+            "Shape of You",
+            "Ed Sheeran"
+          ],
+          "options": [
+            "إد شيران",
+            "جاستن بيبر",
+            "برونو مارس",
+            "هاري ستايلز"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Shape_of_You",
+              "quote": "Shape of You is a song by English singer-songwriter Ed Sheeran."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-rolling-in-the-deep",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Rolling in the Deep»؟",
+          "brief": "أغنية Rolling in the Deep من ألبوم 21 لأديل وفازت بجوائز غرامي كبرى.",
+          "subject": [
+            "Rolling in the Deep",
+            "Adele"
+          ],
+          "options": [
+            "أديل",
+            "ريهانا",
+            "سيا",
+            "ليدي غاغا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Rolling_in_the_Deep",
+              "quote": "\"Rolling in the Deep\" is a song by English singer-songwriter Adele, released as the lead single from her second studio album, 21 (2011)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-skyfall",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Skyfall»؟",
+          "brief": "أغنية Skyfall قدّمتها أديل لفيلم جيمس بوند الذي يحمل الاسم نفسه.",
+          "subject": [
+            "Skyfall",
+            "Adele"
+          ],
+          "options": [
+            "أديل",
+            "بيلي إيليش",
+            "لانا ديل راي",
+            "شاكيرا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Skyfall_(song)",
+              "quote": "Skyfall is a song recorded by English singer-songwriter Adele for the James Bond film Skyfall."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-lose-yourself",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Lose Yourself»؟",
+          "brief": "أغنية Lose Yourself من أشهر أعمال إيمينيم وفازت بالأوسكار عن فيلم 8 Mile.",
+          "subject": [
+            "Lose Yourself",
+            "Eminem"
+          ],
+          "options": [
+            "إيمينيم",
+            "دريك",
+            "ترافيس سكوت",
+            "بوست مالون"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Lose_Yourself",
+              "quote": "\"Lose Yourself\" is a song by American rapper Eminem, released as the lead single from the soundtrack of his 2002 film 8 Mile."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-diamonds",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Diamonds»؟",
+          "brief": "أغنية Diamonds من أبرز أغاني ريهانا التي تصدرت القوائم العالمية.",
+          "subject": [
+            "Diamonds",
+            "Rihanna"
+          ],
+          "options": [
+            "ريهانا",
+            "سيا",
+            "أديل",
+            "ليدي غاغا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Diamonds_(Rihanna_song)",
+              "quote": "Diamonds is a song recorded by Barbadian singer Rihanna."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-levitating",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Levitating»؟",
+          "brief": "أغنية Levitating من أشهر أغاني البوب الراقص لدوا ليبا.",
+          "subject": [
+            "Levitating",
+            "Dua Lipa"
+          ],
+          "options": [
+            "دوا ليبا",
+            "أريانا غراندي",
+            "سابرينا كاربنتر",
+            "مايلي سايرس"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Levitating_(song)",
+              "quote": "Levitating is a song by English and Albanian singer Dua Lipa."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-flowers",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Flowers»؟",
+          "brief": "أغنية Flowers حققت نجاحاً عالمياً ضخماً لمايلي سايرس وتصدرت القوائم.",
+          "subject": [
+            "Flowers",
+            "Miley Cyrus"
+          ],
+          "options": [
+            "مايلي سايرس",
+            "تايلور سويفت",
+            "دوا ليبا",
+            "أديل"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Flowers_(Miley_Cyrus_song)",
+              "quote": "Flowers is a song by American singer Miley Cyrus."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-as-it-was",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «As It Was»؟",
+          "brief": "أغنية As It Was من أشهر أغاني هاري ستايلز وتصدرت القوائم لأسابيع طويلة.",
+          "subject": [
+            "As It Was",
+            "Harry Styles"
+          ],
+          "options": [
+            "هاري ستايلز",
+            "بنسون بون",
+            "إد شيران",
+            "ذا ويكند"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/As_It_Was",
+              "quote": "As It Was is a song by English singer Harry Styles."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-believer",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Believer»؟",
+          "brief": "أغنية Believer من أشهر أغاني فرقة إيماجن دراغونز عالمياً.",
+          "subject": [
+            "Believer",
+            "Imagine Dragons"
+          ],
+          "options": [
+            "إيماجن دراغونز",
+            "كولدبلاي",
+            "غلاس أنيملز",
+            "ذا نيبرهود"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Believer_(Imagine_Dragons_song)",
+              "quote": "Believer is a song by American pop rock band Imagine Dragons."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-chandelier",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Chandelier»؟",
+          "brief": "أغنية Chandelier تُعد الأشهر في مسيرة المغنية الأسترالية سيا.",
+          "subject": [
+            "Chandelier",
+            "Sia"
+          ],
+          "options": [
+            "سيا",
+            "أديل",
+            "ريهانا",
+            "لانا ديل راي"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Chandelier_(song)",
+              "quote": "Chandelier is a song by Australian singer-songwriter Sia."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-heat-waves",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Heat Waves»؟",
+          "brief": "أغنية Heat Waves حققت انتشاراً واسعاً لفرقة غلاس أنيملز وتصدرت القوائم.",
+          "subject": [
+            "Heat Waves",
+            "Glass Animals"
+          ],
+          "options": [
+            "غلاس أنيملز",
+            "ذا نيبرهود",
+            "إيماجن دراغونز",
+            "كولدبلاي"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Heat_Waves",
+              "quote": "Heat Waves is a song by English group Glass Animals."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "intl-sweater-weather",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Sweater Weather»؟",
+          "brief": "أغنية Sweater Weather هي العمل الأشهر لفرقة ذا نيبرهود.",
+          "subject": [
+            "Sweater Weather",
+            "The Neighbourhood"
+          ],
+          "options": [
+            "ذا نيبرهود",
+            "غلاس أنيملز",
+            "كولدبلاي",
+            "إيماجن دراغونز"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Sweater_Weather",
+              "quote": "Sweater Weather is a song by American alternative rock band the Neighbourhood."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "intl-anti-hero",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Anti-Hero»؟",
+          "brief": "أغنية Anti-Hero من أنجح أغاني تايلور سويفت وتصدرت قوائم البوب العالمية.",
+          "subject": [
+            "Anti-Hero",
+            "Taylor Swift"
+          ],
+          "options": [
+            "تايلور سويفت",
+            "سابرينا كاربنتر",
+            "أريانا غراندي",
+            "بيلي إيليش"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Anti-Hero_(song)",
+              "quote": "Anti-Hero is a song by American singer-songwriter Taylor Swift."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-bad-romance",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Bad Romance»؟",
+          "brief": "أغنية Bad Romance من أشهر كلاسيكيات البوب التي قدّمتها ليدي غاغا.",
+          "subject": [
+            "Bad Romance",
+            "Lady Gaga"
+          ],
+          "options": [
+            "ليدي غاغا",
+            "شاكيرا",
+            "ريهانا",
+            "مايلي سايرس"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Bad_Romance",
+              "quote": "Bad Romance is a song by American singer Lady Gaga."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-locked-out-of-heaven",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Locked Out of Heaven»؟",
+          "brief": "أغنية Locked Out of Heaven من أبرز الأغاني التي قدّمها برونو مارس.",
+          "subject": [
+            "Locked Out of Heaven",
+            "Bruno Mars"
+          ],
+          "options": [
+            "برونو مارس",
+            "ذا ويكند",
+            "جاستن بيبر",
+            "إد شيران"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Locked_Out_of_Heaven",
+              "quote": "Locked Out of Heaven is a song by American singer-songwriter Bruno Mars."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-summertime-sadness",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Summertime Sadness»؟",
+          "brief": "أغنية Summertime Sadness من أكثر أغاني لانا ديل راي شهرة وانتشاراً.",
+          "subject": [
+            "Summertime Sadness",
+            "Lana Del Rey"
+          ],
+          "options": [
+            "لانا ديل راي",
+            "بيلي إيليش",
+            "أديل",
+            "تايلور سويفت"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Summertime_Sadness",
+              "quote": "Summertime Sadness is a song by American singer-songwriter Lana Del Rey."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-billie-jean",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «Billie Jean»؟",
+          "brief": "أغنية Billie Jean من أشهر أيقونات البوب العالمية لمايكل جاكسون.",
+          "subject": [
+            "Billie Jean",
+            "Michael Jackson"
+          ],
+          "options": [
+            "مايكل جاكسون",
+            "برونو مارس",
+            "ذا ويكند",
+            "إد شيران"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Billie_Jean",
+              "quote": "Billie Jean is a song by American singer Michael Jackson."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-duet-die-with-a-smile",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى برونو مارس أغنية «Die With a Smile»؟",
+          "brief": "دويتو Die With a Smile جمع برونو مارس وليدي غاغا وتصدر القوائم العالمية.",
+          "subject": [
+            "Die With a Smile",
+            "Lady Gaga"
+          ],
+          "options": [
+            "ليدي غاغا",
+            "أديل",
+            "أريانا غراندي",
+            "ريهانا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Die_with_a_Smile",
+              "quote": "Die with a Smile is a song by American singers Lady Gaga and Bruno Mars."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-duet-apt",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى برونو مارس أغنية «APT.»؟",
+          "brief": "أغنية APT. كانت تعاوناً عالمياً شهيراً بين روزي وبرونو مارس.",
+          "subject": [
+            "APT.",
+            "Rosé"
+          ],
+          "options": [
+            "روزي",
+            "دوا ليبا",
+            "سابرينا كاربنتر",
+            "تايلور سويفت"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/APT._(song)",
+              "quote": "APT. is a song by New Zealand and South Korean singer Rosé and American singer-songwriter Bruno Mars."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-duet-love-the-way-you-lie",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى إيمينيم أغنية «Love the Way You Lie»؟",
+          "brief": "دويتو Love the Way You Lie جمع إيمينيم وريهانا وحقق نجاحاً عالمياً هائلاً.",
+          "subject": [
+            "Love the Way You Lie",
+            "Rihanna"
+          ],
+          "options": [
+            "ريهانا",
+            "أديل",
+            "شاكيرا",
+            "سيا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Love_the_Way_You_Lie",
+              "quote": "Love the Way You Lie is a song by American rapper Eminem featuring Barbadian singer Rihanna."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-duet-shallow",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى برادلي كوبر أغنية «Shallow»؟",
+          "brief": "أغنية Shallow من فيلم A Star Is Born جمعت برادلي كوبر وليدي غاغا.",
+          "subject": [
+            "Shallow",
+            "Lady Gaga"
+          ],
+          "options": [
+            "ليدي غاغا",
+            "أديل",
+            "لانا ديل راي",
+            "مايلي سايرس"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Shallow_(Lady_Gaga_and_Bradley_Cooper_song)",
+              "quote": "Shallow is a song performed by American singer Lady Gaga and American actor and filmmaker Bradley Cooper."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-duet-senorita",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى شون مينديز أغنية «Señorita»؟",
+          "brief": "أغنية Señorita كانت دويتو شهيراً جمع شون مينديز وكاميلا كابيو.",
+          "subject": [
+            "Señorita",
+            "Camila Cabello"
+          ],
+          "options": [
+            "كاميلا كابيو",
+            "دوا ليبا",
+            "أريانا غراندي",
+            "شاكيرا"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Se%C3%B1orita_(Shawn_Mendes_and_Camila_Cabello_song)",
+              "quote": "Señorita is a song by Canadian singer Shawn Mendes and Cuban-born American singer Camila Cabello."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-duet-stay",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى ذا كيد لاروي أغنية «Stay»؟",
+          "brief": "أغنية Stay جمعت ذا كيد لاروي وجاستن بيبر وتصدرت قوائم الاستماع العالمية.",
+          "subject": [
+            "Stay",
+            "Justin Bieber"
+          ],
+          "options": [
+            "جاستن بيبر",
+            "ذا ويكند",
+            "إد شيران",
+            "بوست مالون"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Stay_(The_Kid_Laroi_and_Justin_Bieber_song)",
+              "quote": "Stay is a song by Australian rapper and singer the Kid Laroi and Canadian singer Justin Bieber."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-duet-see-you-again",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى ويز خليفة أغنية «See You Again»؟",
+          "brief": "أغنية See You Again من فيلم Furious 7 جمعت ويز خليفة وتشارلي بوث.",
+          "subject": [
+            "See You Again",
+            "Charlie Puth"
+          ],
+          "options": [
+            "تشارلي بوث",
+            "برونو مارس",
+            "إد شيران",
+            "جاستن بيبر"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/See_You_Again_(Wiz_Khalifa_song)",
+              "quote": "See You Again is a song by American rapper Wiz Khalifa featuring American singer Charlie Puth."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-duet-sunflower",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى بوست مالون أغنية «Sunflower»؟",
+          "brief": "أغنية Sunflower من فيلم Spider-Man: Into the Spider-Verse جمعت بوست مالون وسواي لي.",
+          "subject": [
+            "Sunflower",
+            "Swae Lee"
+          ],
+          "options": [
+            "سواي لي",
+            "ترافيس سكوت",
+            "دريك",
+            "إيمينيم"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Sunflower_(Post_Malone_and_Swae_Lee_song)",
+              "quote": "Sunflower is a song by American rapper and singer Post Malone and American rapper and singer Swae Lee."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "intl-ats-the-weeknd-blinding-lights",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ ذا ويكند؟",
+          "brief": "أغنية «Blinding Lights» للمغني الكندي ذا ويكند، صدرت عام 2019 ضمن ألبومه الرابع «After Hours» وتصدّرت القوائم العالمية.",
+          "subject": [
+            "ذا ويكند",
+            "The Weeknd",
+            "Blinding Lights"
+          ],
+          "options": [
+            "Blinding Lights",
+            "Shape of You",
+            "As It Was",
+            "God's Plan"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Blinding_Lights",
+              "quote": "Blinding Lights is a song by Canadian singer-songwriter the Weeknd, released on November 29, 2019, from his fourth studio album After Hours."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-billie-eilish-bad-guy",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ بيلي إيليش؟",
+          "brief": "أغنية «Bad Guy» للمغنية الأمريكية بيلي إيليش، صدرت عام 2019 ضمن ألبومها الأول وفازت بجائزتي غرامي لأغنية وتسجيل العام.",
+          "subject": [
+            "بيلي إيليش",
+            "Billie Eilish",
+            "Bad Guy"
+          ],
+          "options": [
+            "Bad Guy",
+            "Espresso",
+            "New Rules",
+            "Blank Space"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Bad_Guy_(Billie_Eilish_song)",
+              "quote": "Bad Guy is a song recorded by American singer Billie Eilish, released on March 29, 2019, from her debut studio album When We All Fall Asleep, Where Do We Go?."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-bruno-mars-just-the-way-you-are",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ برونو مارس؟",
+          "brief": "أغنية «Just the Way You Are» أول أغنية منفردة للمغني الأمريكي برونو مارس، صدرت عام 2010 ضمن ألبوم «Doo-Wops & Hooligans».",
+          "subject": [
+            "برونو مارس",
+            "Bruno Mars",
+            "Just the Way You Are"
+          ],
+          "options": [
+            "Just the Way You Are",
+            "Blinding Lights",
+            "Sorry",
+            "Viva la Vida"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Just_the_Way_You_Are_(Bruno_Mars_song)",
+              "quote": "Just the Way You Are is the debut solo single by American singer-songwriter Bruno Mars, released on July 20, 2010, from Doo-Wops & Hooligans."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-adele-rolling-in-the-deep",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ أديل؟",
+          "brief": "أغنية «Rolling in the Deep» للمغنية البريطانية أديل، صدرت عام 2010 كالأغنية الرئيسية من ألبومها الشهير «21».",
+          "subject": [
+            "أديل",
+            "Adele",
+            "Rolling in the Deep"
+          ],
+          "options": [
+            "Rolling in the Deep",
+            "Diamonds",
+            "Summertime Sadness",
+            "Blank Space"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Rolling_in_the_Deep",
+              "quote": "Rolling in the Deep is the lead single and opening track from English singer-songwriter Adele's second studio album, 21, released on November 29, 2010."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-eminem-lose-yourself",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ إيمينيم؟",
+          "brief": "أغنية «Lose Yourself» لمغني الراب الأمريكي إيمينيم من فيلم «8 Mile» عام 2002، وهي أول أغنية راب تفوز بجائزة الأوسكار لأفضل أغنية أصلية.",
+          "subject": [
+            "إيمينيم",
+            "Eminem",
+            "Lose Yourself"
+          ],
+          "options": [
+            "Lose Yourself",
+            "God's Plan",
+            "Viva la Vida",
+            "Blinding Lights"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Lose_Yourself",
+              "quote": "Lose Yourself is a song by American rapper Eminem from the soundtrack to the 2002 film 8 Mile, winning the Academy Award for Best Original Song."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-rihanna-diamonds",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ ريهانا؟",
+          "brief": "أغنية «Diamonds» للمغنية ريهانا، صدرت عام 2012 كالأغنية الرئيسية لألبومها السابع «Unapologetic» وتصدّرت القوائم في أكثر من 20 دولة.",
+          "subject": [
+            "ريهانا",
+            "Rihanna",
+            "Diamonds"
+          ],
+          "options": [
+            "Diamonds",
+            "Rolling in the Deep",
+            "Bad Guy",
+            "New Rules"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Diamonds_(Rihanna_song)",
+              "quote": "Diamonds is a song recorded by Barbadian singer Rihanna for her seventh studio album, Unapologetic, released on September 26, 2012."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-ed-sheeran-shape-of-you",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ إد شيران؟",
+          "brief": "أغنية «Shape of You» للمغني البريطاني إد شيران، صدرت عام 2017 ضمن ألبوم «÷» وأصبحت من أكثر الأغاني استماعًا في تاريخ سبوتيفاي.",
+          "subject": [
+            "إد شيران",
+            "Ed Sheeran",
+            "Shape of You"
+          ],
+          "options": [
+            "Shape of You",
+            "Just the Way You Are",
+            "As It Was",
+            "Sorry"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Shape_of_You",
+              "quote": "Shape of You is a song by English singer-songwriter Ed Sheeran, released on 6 January 2017 from his third studio album Divide."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-taylor-swift-blank-space",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ تايلور سويفت؟",
+          "brief": "أغنية «Blank Space» للمغنية الأمريكية تايلور سويفت، صدرت عام 2014 ضمن ألبوم «1989» وتصدّرت قائمة بيلبورد هوت 100.",
+          "subject": [
+            "تايلور سويفت",
+            "Taylor Swift",
+            "Blank Space"
+          ],
+          "options": [
+            "Blank Space",
+            "Espresso",
+            "Diamonds",
+            "Summertime Sadness"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Blank_Space",
+              "quote": "Blank Space is a song by American singer-songwriter Taylor Swift, released as the second single from her fifth studio album 1989 in November 2014."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-drake-gods-plan",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ دريك؟",
+          "brief": "أغنية «God's Plan» لمغني الراب الكندي دريك، صدرت عام 2018 وفازت بجائزة غرامي لأفضل أغنية راب.",
+          "subject": [
+            "دريك",
+            "Drake",
+            "God's Plan"
+          ],
+          "options": [
+            "God's Plan",
+            "Lose Yourself",
+            "Blinding Lights",
+            "Sorry"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/God%27s_Plan_(song)",
+              "quote": "God's Plan is a song recorded by Canadian rapper Drake, released on January 19, 2018, and winner of Best Rap Song at the 61st Grammy Awards."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-ats-justin-bieber-sorry",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ جاستن بيبر؟",
+          "brief": "أغنية «Sorry» للمغني الكندي جاستن بيبر، صدرت عام 2015 ضمن ألبوم «Purpose» وتصدّرت قوائم الأغاني في 13 دولة.",
+          "subject": [
+            "جاستن بيبر",
+            "Justin Bieber",
+            "Sorry"
+          ],
+          "options": [
+            "Sorry",
+            "Shape of You",
+            "As It Was",
+            "Just the Way You Are"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Sorry_(Justin_Bieber_song)",
+              "quote": "Sorry is a song recorded by Canadian singer Justin Bieber for his fourth studio album Purpose, released on October 23, 2015."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-ats-dua-lipa-new-rules",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ دوا ليبا؟",
+          "brief": "أغنية «New Rules» للمغنية البريطانية دوا ليبا، صدرت عام 2017 ضمن ألبومها الأول وكانت انطلاقتها العالمية الكبرى.",
+          "subject": [
+            "دوا ليبا",
+            "Dua Lipa",
+            "New Rules"
+          ],
+          "options": [
+            "New Rules",
+            "Bad Guy",
+            "Espresso",
+            "Diamonds"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/New_Rules",
+              "quote": "New Rules is a song by English singer Dua Lipa from her eponymous debut studio album."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-ats-coldplay-viva-la-vida",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ كولدبلاي؟",
+          "brief": "أغنية «Viva la Vida» لفرقة الروك البريطانية كولدبلاي، صدرت عام 2008 وفازت بجائزة غرامي لأغنية العام 2009.",
+          "subject": [
+            "كولدبلاي",
+            "Coldplay",
+            "Viva la Vida"
+          ],
+          "options": [
+            "Viva la Vida",
+            "Rolling in the Deep",
+            "Lose Yourself",
+            "As It Was"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Viva_la_Vida",
+              "quote": "Viva la Vida is a song by British rock band Coldplay, released on May 25, 2008, winning the Grammy Award for Song of the Year in 2009."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-ats-lana-del-rey-summertime-sadness",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ لانا ديل راي؟",
+          "brief": "أغنية «Summertime Sadness» للمغنية الأمريكية لانا ديل راي، صدرت عام 2012 ضمن ألبوم «Born to Die» وتُعد من أشهر أغانيها.",
+          "subject": [
+            "لانا ديل راي",
+            "Lana Del Rey",
+            "Summertime Sadness"
+          ],
+          "options": [
+            "Summertime Sadness",
+            "Blank Space",
+            "Bad Guy",
+            "Rolling in the Deep"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Summertime_Sadness",
+              "quote": "Summertime Sadness is a song by American singer-songwriter Lana Del Rey from her second studio album Born to Die, released on June 22, 2012."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-ats-sabrina-carpenter-espresso",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ سابرينا كاربنتر؟",
+          "brief": "أغنية «Espresso» للمغنية الأمريكية سابرينا كاربنتر، صدرت في أبريل 2024 ضمن ألبوم «Short n' Sweet» وتصدّرت القوائم العالمية.",
+          "subject": [
+            "سابرينا كاربنتر",
+            "Sabrina Carpenter",
+            "Espresso"
+          ],
+          "options": [
+            "Espresso",
+            "New Rules",
+            "Blank Space",
+            "Bad Guy"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Espresso_(song)",
+              "quote": "Espresso is a song by American singer Sabrina Carpenter from her sixth studio album Short n' Sweet, released on April 11, 2024."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-ats-harry-styles-as-it-was",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ هاري ستايلز؟",
+          "brief": "أغنية «As It Was» للمغني البريطاني هاري ستايلز، صدرت عام 2022 ضمن ألبوم «Harry's House» وتصدّرت قائمة بيلبورد هوت 100 لـ 15 أسبوعًا.",
+          "subject": [
+            "هاري ستايلز",
+            "Harry Styles",
+            "As It Was"
+          ],
+          "options": [
+            "As It Was",
+            "Shape of You",
+            "Blinding Lights",
+            "Viva la Vida"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/As_It_Was",
+              "quote": "As It Was is a song by English singer-songwriter Harry Styles, released on 1 April 2022 as the lead single from Harry's House."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -181,7 +1480,729 @@ time-sensitive fact. Arabic transliterations must match common usage
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 120
+      "capacity": 30,
+      "bank": [
+        {
+          "key": "intl-tc-the-weeknd-blinding-lights",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ذا ويكند (The Weeknd): «Blinding ...»",
+          "brief": "«Blinding Lights» هي أشهر أغاني ذا ويكند من ألبوم After Hours (2020) وحققت أرقاماً قياسية تاريخية في الاستماع العالمي.",
+          "subject": [
+            "Blinding Lights",
+            "The Weeknd"
+          ],
+          "options": [
+            "Lights",
+            "Nights",
+            "Dreams",
+            "Shadows"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Blinding_Lights",
+              "quote": "\"Blinding Lights\" is a song by the Canadian singer-songwriter the Weeknd, released as the second single from his fourth studio album, After Hours."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-benson-boone-beautiful-things",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية بنسون بون (Benson Boone): «Beautiful ...»",
+          "brief": "«Beautiful Things» أغنية بنسون بون التي صدرت عام 2024 وتصدرت قائمة Billboard Global 200 وحققت انتشاراً واسعاً على تيك توك ومنصات الاستماع.",
+          "subject": [
+            "Beautiful Things",
+            "Benson Boone"
+          ],
+          "options": [
+            "Things",
+            "Days",
+            "Minds",
+            "Scars"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Beautiful_Things_(Benson_Boone_song)",
+              "quote": "\"Beautiful Things\" is a song by American singer-songwriter Benson Boone, released on January 19, 2024, as the lead single from his debut studio album, Fireworks & Rollerblades."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-ed-sheeran-shape-of-you",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية إد شيران (Ed Sheeran): «Shape of ...»",
+          "brief": "«Shape of You» من أشهر أغاني إد شيران الصادرة عام 2017 ضمن ألبوم Divide، وحصدت جائزة غرامي لأفضل أداء بوب منفرد.",
+          "subject": [
+            "Shape of You",
+            "Ed Sheeran"
+          ],
+          "options": [
+            "You",
+            "Us",
+            "Home",
+            "Time"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Shape_of_You",
+              "quote": "\"Shape of You\" is a song by English singer-songwriter Ed Sheeran, released on 6 January 2017 from his third studio album, Divide."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-adele-rolling-in-the-deep",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أديل (Adele): «Rolling in the ...»",
+          "brief": "«Rolling in the Deep» هي الأغنية الافتتاحية لألبوم أديل الشهير 21، وفازت بجائزتي غرامي لتسجيل العام وأغنية العام.",
+          "subject": [
+            "Rolling in the Deep",
+            "Adele"
+          ],
+          "options": [
+            "Deep",
+            "Dark",
+            "Rain",
+            "Storm"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Rolling_in_the_Deep",
+              "quote": "\"Rolling in the Deep\" is a song by English singer-songwriter Adele, released as the lead single from her second studio album, 21."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-eminem-lose-yourself",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية إيمينيم (Eminem): «Lose ...»",
+          "brief": "«Lose Yourself» هي أشهر أغاني الراب لإيمينيم من فيلم 8 Mile (2002)، وهي أول أغنية راب تفوز بجائزة الأوسكار لأفضل أغنية أصلية.",
+          "subject": [
+            "Lose Yourself",
+            "Eminem"
+          ],
+          "options": [
+            "Yourself",
+            "Focus",
+            "Ground",
+            "Balance"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Lose_Yourself",
+              "quote": "\"Lose Yourself\" is a song by American rapper Eminem from the soundtrack to the 2002 motion picture 8 Mile."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-billie-eilish-birds-of-a-feather",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية بيلي إيليش (Billie Eilish): «Birds of a ...»",
+          "brief": "«Birds of a Feather» من أبرز أغاني بيلي إيليش عام 2024 من ألبوم Hit Me Hard and Soft، وتصدرت قوائم الاستماع العالمية.",
+          "subject": [
+            "Birds of a Feather",
+            "Billie Eilish"
+          ],
+          "options": [
+            "Feather",
+            "Season",
+            "Kingdom",
+            "Shadow"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Birds_of_a_Feather_(Billie_Eilish_song)",
+              "quote": "\"Birds of a Feather\" is a song by American singer-songwriter Billie Eilish from her third studio album, Hit Me Hard and Soft (2024)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-harry-styles-watermelon-sugar",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية هاري ستايلز (Harry Styles): «Watermelon ...»",
+          "brief": "«Watermelon Sugar» أغنية هاري ستايلز من ألبوم Fine Line، وحصلت على جائزة غرامي لأفضل أداء بوب منفرد عام 2021.",
+          "subject": [
+            "Watermelon Sugar",
+            "Harry Styles"
+          ],
+          "options": [
+            "Sugar",
+            "Summer",
+            "Honey",
+            "Sunset"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Watermelon_Sugar",
+              "quote": "\"Watermelon Sugar\" is a song by English singer-songwriter Harry Styles from his second studio album, Fine Line (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-the-neighbourhood-sweater-weather",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية فرقة The Neighbourhood: «Sweater ...»",
+          "brief": "«Sweater Weather» هي أشهر أغاني فرقة The Neighbourhood، صدرت عام 2012 وشهدت عودة انتشار ضخمة على تيك توك وسبوتيفاي.",
+          "subject": [
+            "Sweater Weather",
+            "The Neighbourhood"
+          ],
+          "options": [
+            "Weather",
+            "Season",
+            "Morning",
+            "Winter"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Sweater_Weather",
+              "quote": "\"Sweater Weather\" is a song by American alternative rock band the Neighbourhood, included as the lead single on their debut studio album, I Love You."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-tc-lana-del-rey-summertime-sadness",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية لانا ديل راي (Lana Del Rey): «Summertime ...»",
+          "brief": "«Summertime Sadness» من أشهر أغاني لانا ديل راي من ألبوم Born to Die (2012) وحققت انتشاراً عالمياً واسعاً.",
+          "subject": [
+            "Summertime Sadness",
+            "Lana Del Rey"
+          ],
+          "options": [
+            "Sadness",
+            "Silence",
+            "Madness",
+            "Memories"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Summertime_Sadness",
+              "quote": "\"Summertime Sadness\" is a song by American singer-songwriter Lana Del Rey for her second studio album, Born to Die (2012)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-glass-animals-heat-waves",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية فرقة Glass Animals: «Heat ...»",
+          "brief": "«Heat Waves» أغنية فرقة Glass Animals التي تحولت لظاهرة عالمية على تيك توك وتصدرت قائمة Billboard Hot 100 عام 2022.",
+          "subject": [
+            "Heat Waves",
+            "Glass Animals"
+          ],
+          "options": [
+            "Waves",
+            "Fires",
+            "Storms",
+            "Sparks"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Heat_Waves",
+              "quote": "\"Heat Waves\" is a song by English rock band Glass Animals, released as a single from their third studio album, Dreamland (2020)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-tc-mark-ronson-bruno-mars-uptown-funk",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية مارك رونسون وبرونو مارس (Mark Ronson & Bruno Mars): «Uptown ...»",
+          "brief": "«Uptown Funk» تعاون شهير بين مارك رونسون وبرونو مارس عام 2014، وفازت بجائزة غرامي لتسجيل العام.",
+          "subject": [
+            "Uptown Funk",
+            "Mark Ronson & Bruno Mars"
+          ],
+          "options": [
+            "Funk",
+            "Groove",
+            "Vibe",
+            "Beat"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Uptown_Funk",
+              "quote": "\"Uptown Funk\" is a song recorded by British record producer Mark Ronson and American singer Bruno Mars, released on November 10, 2014."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-bruno-mars-locked-out-of-heaven",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية برونو مارس (Bruno Mars): «Locked Out of ...»",
+          "brief": "«Locked Out of Heaven» هي الأغنية الرئيسية لألبوم برونو مارس Unorthodox Jukebox (2012) وتصدرت قائمة Billboard Hot 100 لستة أسابيع.",
+          "subject": [
+            "Locked Out of Heaven",
+            "Bruno Mars"
+          ],
+          "options": [
+            "Heaven",
+            "Paradise",
+            "Forever",
+            "Tonight"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Locked_Out_of_Heaven",
+              "quote": "\"Locked Out of Heaven\" is a song by American singer-songwriter Bruno Mars, released as the lead single from his second studio album, Unorthodox Jukebox (2012)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-tc-taylor-swift-cruel-summer",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية تايلور سويفت (Taylor Swift): «Cruel ...»",
+          "brief": "«Cruel Summer» من ألبوم Lover (2019) لتايلور سويفت، وتصدرت قائمة Billboard Hot 100 عام 2023 بعد انتشارها الكبير في جولة The Eras Tour.",
+          "subject": [
+            "Cruel Summer",
+            "Taylor Swift"
+          ],
+          "options": [
+            "Summer",
+            "Winter",
+            "Autumn",
+            "Spring"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Cruel_Summer_(Taylor_Swift_song)",
+              "quote": "\"Cruel Summer\" is a song by the American singer-songwriter Taylor Swift from her seventh studio album, Lover (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-lady-gaga-bad-romance",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ليدي غاغا (Lady Gaga): «Bad ...»",
+          "brief": "«Bad Romance» من أشهر أغاني ليدي غاغا وأكثرها تأثيراً، صدرت ضمن The Fame Monster (2009) وفازت بجائزتي غرامي.",
+          "subject": [
+            "Bad Romance",
+            "Lady Gaga"
+          ],
+          "options": [
+            "Romance",
+            "Habit",
+            "Desire",
+            "Memory"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Bad_Romance",
+              "quote": "\"Bad Romance\" is a song by American singer Lady Gaga, released as the lead single from her third extended play, The Fame Monster (2009)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-drake-gods-plan",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية دريك (Drake): «God's ...»",
+          "brief": "«God's Plan» أغنية دريك الصادرة عام 2018 ضمن ألبوم Scorpion، وتصدرت قائمة Billboard Hot 100 لـ11 أسبوعاً متتالياً.",
+          "subject": [
+            "God's Plan",
+            "Drake"
+          ],
+          "options": [
+            "Plan",
+            "Will",
+            "Path",
+            "Grace"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/God%27s_Plan_(song)",
+              "quote": "\"God's Plan\" is a song recorded by Canadian rapper Drake, released on January 19, 2018, and included on his fifth studio album, Scorpion."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-onerepublic-counting-stars",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية فرقة OneRepublic: «Counting ...»",
+          "brief": "«Counting Stars» من أشهر أغاني فرقة OneRepublic من ألبوم Native (2013)، وحققت مليارات المشاهدات على يوتيوب.",
+          "subject": [
+            "Counting Stars",
+            "OneRepublic"
+          ],
+          "options": [
+            "Stars",
+            "Days",
+            "Hours",
+            "Miles"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Counting_Stars",
+              "quote": "\"Counting Stars\" is a song by American pop rock band OneRepublic from their third studio album, Native (2013)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-tc-tones-and-i-dance-monkey",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية تونز آند آي (Tones and I): «Dance ...»",
+          "brief": "«Dance Monkey» أغنية الفنانة الأسترالية تونز آند آي الصادرة عام 2019، وتصدرت القوائم في أكثر من 30 دولة حول العالم.",
+          "subject": [
+            "Dance Monkey",
+            "Tones and I"
+          ],
+          "options": [
+            "Monkey",
+            "Floor",
+            "Party",
+            "Rhythm"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Dance_Monkey",
+              "quote": "\"Dance Monkey\" is a song by Australian singer-songwriter Tones and I, released on 10 May 2019 as the second single from her debut EP, The Kids Are Coming."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-lady-gaga-bruno-mars-die-with-a-smile",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ليدي غاغا وبرونو مارس (Lady Gaga & Bruno Mars): «Die With a ...»",
+          "brief": "«Die With a Smile» دويتو غنائي بين ليدي غاغا وبرونو مارس صدر عام 2024 وحقق انتشاراً عالمياً ضخماً في صدارة القوائم.",
+          "subject": [
+            "Die With a Smile",
+            "Lady Gaga & Bruno Mars"
+          ],
+          "options": [
+            "Smile",
+            "Spark",
+            "Tear",
+            "Song"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Die_with_a_Smile",
+              "quote": "\"Die with a Smile\" is a song by American singer-songwriters Lady Gaga and Bruno Mars, released on August 16, 2024."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-adele-someone-like-you",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية أديل (Adele): «... Like You»",
+          "brief": "«Someone Like You» من أشهر أغاني البالاد لأديل من ألبوم 21 (2011)، وتصدرت القوائم العالمية وفازت بجائزة غرامي.",
+          "subject": [
+            "Someone Like You",
+            "Adele"
+          ],
+          "options": [
+            "Someone",
+            "Nobody",
+            "Anyone",
+            "Nothing"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Someone_like_You_(Adele_song)",
+              "quote": "\"Someone like You\" is a song recorded by English singer-songwriter Adele for her second studio album, 21 (2011)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-billie-eilish-bad-guy",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية بيلي إيليش (Billie Eilish): «... Guy»",
+          "brief": "«Bad Guy» هي الأغنية التي أطلقت شهرة بيلي إيليش العالمية عام 2019، وفازت بجائزتي غرامي لتسجيل العام وأغنية العام.",
+          "subject": [
+            "Bad Guy",
+            "Billie Eilish"
+          ],
+          "options": [
+            "Bad",
+            "Shy",
+            "Cold",
+            "Wild"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Bad_Guy_(Billie_Eilish_song)",
+              "quote": "\"Bad Guy\" is a song recorded by American singer-songwriter Billie Eilish from her debut studio album, When We All Fall Asleep, Where Do We Go? (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-taylor-swift-love-story",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية تايلور سويفت (Taylor Swift): «... Story»",
+          "brief": "«Love Story» من أشهر أغاني تايلور سويفت المستوحاة من روميو وجولييت، صدرت في ألبوم Fearless وأُعيد تسجيلها عام 2021.",
+          "subject": [
+            "Love Story",
+            "Taylor Swift"
+          ],
+          "options": [
+            "Love",
+            "True",
+            "Last",
+            "Wild"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Love_Story_(Taylor_Swift_song)",
+              "quote": "\"Love Story\" is a song written and recorded by American singer-songwriter Taylor Swift, released as the lead single from her second studio album, Fearless."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-coldplay-viva-la-vida",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية فرقة كولدبلاي (Coldplay): «... La Vida»",
+          "brief": "«Viva La Vida» من أبرز أغاني فرقة كولدبلاي، تصدرت القوائم في بريطانيا وأمريكا وفازت بجائزة غرامي لأغنية العام 2009.",
+          "subject": [
+            "Viva La Vida",
+            "Coldplay"
+          ],
+          "options": [
+            "Viva",
+            "Baila",
+            "Canta",
+            "Mira"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Viva_la_Vida",
+              "quote": "\"Viva la Vida\" is a song by the British rock band Coldplay, written by all members of the band for their fourth studio album, Viva la Vida or Death and All His Friends."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-tc-lady-gaga-poker-face",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية ليدي غاغا (Lady Gaga): «... Face»",
+          "brief": "«Poker Face» من ألبوم The Fame لليدي غاغا، وتصدرت قوائم الأغاني في أكثر من 20 دولة حول العالم.",
+          "subject": [
+            "Poker Face",
+            "Lady Gaga"
+          ],
+          "options": [
+            "Poker",
+            "Silver",
+            "Broken",
+            "Hidden"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Poker_Face_(song)",
+              "quote": "\"Poker Face\" is a song by American singer Lady Gaga from her debut studio album, The Fame (2008)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-harry-styles-as-it-was",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية هاري ستايلز (Harry Styles): «... It Was»",
+          "brief": "«As It Was» أغنية هاري ستايلز من ألبوم Harry's House (2022)، وكانت أكثر أغنية مبيعاً واستماعاً عالمياً في عام 2022.",
+          "subject": [
+            "As It Was",
+            "Harry Styles"
+          ],
+          "options": [
+            "As",
+            "How",
+            "When",
+            "Once"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/As_It_Was",
+              "quote": "\"As It Was\" is a song by English singer-songwriter Harry Styles, released on 1 April 2022 as the lead single from his third studio album, Harry's House."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "intl-tc-wiz-khalifa-charlie-puth-see-you-again",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية ويز خليفة وتشارلي بوث (Wiz Khalifa & Charlie Puth): «... You Again»",
+          "brief": "«See You Again» أغنية فيلم Furious 7 تكريماً للممثل بول ووكر، وتُعد من أكثر الأغاني مشاهدة في تاريخ يوتيوب.",
+          "subject": [
+            "See You Again",
+            "Wiz Khalifa & Charlie Puth"
+          ],
+          "options": [
+            "See",
+            "Meet",
+            "Find",
+            "Hold"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/See_You_Again_(Wiz_Khalifa_song)",
+              "quote": "\"See You Again\" is a song by American rapper Wiz Khalifa featuring American singer Charlie Puth, commissioned for the soundtrack of the 2015 film Furious 7."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-lil-nas-x-old-town-road",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية ليل ناس إكس (Lil Nas X): «... Town Road»",
+          "brief": "«Old Town Road» أغنية ليل ناس إكس التي حطمت الرقم القياسي في صدارة Billboard Hot 100 لـ19 أسبوعاً متتالياً عام 2019.",
+          "subject": [
+            "Old Town Road",
+            "Lil Nas X"
+          ],
+          "options": [
+            "Old",
+            "Long",
+            "Back",
+            "West"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Old_Town_Road",
+              "quote": "\"Old Town Road\" is a song by American rapper and singer Lil Nas X, which became a viral hit and topped the US Billboard Hot 100 for 19 consecutive weeks."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-michael-jackson-billie-jean",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية مايكل جاكسون (Michael Jackson): «... Jean»",
+          "brief": "«Billie Jean» من أعظم كلاسيكيات مايكل جاكسون في ألبوم Thriller، وارتبطت بأول عرض لحركة مشية القمر (Moonwalk).",
+          "subject": [
+            "Billie Jean",
+            "Michael Jackson"
+          ],
+          "options": [
+            "Billie",
+            "Johnny",
+            "Bonnie",
+            "Charlie"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Billie_Jean",
+              "quote": "\"Billie Jean\" is a song by American singer Michael Jackson, released on January 2, 1983, as the second single from his sixth studio album, Thriller."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-michael-jackson-smooth-criminal",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية مايكل جاكسون (Michael Jackson): «... Criminal»",
+          "brief": "«Smooth Criminal» من أبرز أغاني مايكل جاكسون في ألبوم Bad، واشتهرت بحركة الميلان المضاد للجاذبية وعبارة Annie, are you OK?.",
+          "subject": [
+            "Smooth Criminal",
+            "Michael Jackson"
+          ],
+          "options": [
+            "Smooth",
+            "Silent",
+            "Clever",
+            "Gentle"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Smooth_Criminal",
+              "quote": "\"Smooth Criminal\" is a song by American singer Michael Jackson from his seventh studio album, Bad (1987)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-queen-bohemian-rhapsody",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية فرقة كوين (Queen): «... Rhapsody»",
+          "brief": "«Bohemian Rhapsody» هي الأغنية الأيقونية لفرقة كوين من تأليف فريدي ميركوري عام 1975، وتُعد من أعظم أغاني الروك في التاريخ.",
+          "subject": [
+            "Bohemian Rhapsody",
+            "Queen"
+          ],
+          "options": [
+            "Bohemian",
+            "Midnight",
+            "Royal",
+            "Golden"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+              "quote": "\"Bohemian Rhapsody\" is a song by the British rock band Queen, written by Freddie Mercury for the band's 1975 studio album A Night at the Opera."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "intl-tc-the-weeknd-save-your-tears",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية ذا ويكند (The Weeknd): «... Your Tears»",
+          "brief": "«Save Your Tears» من ألبوم After Hours لذا ويكند، وتصدرت قائمة Billboard Hot 100 وكانت الأغنية الأكثر مبيعاً عالمياً عام 2021.",
+          "subject": [
+            "Save Your Tears",
+            "The Weeknd"
+          ],
+          "options": [
+            "Save",
+            "Hide",
+            "Wipe",
+            "Keep"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Save_Your_Tears",
+              "quote": "\"Save Your Tears\" is a song by Canadian singer-songwriter the Weeknd from his fourth studio album, After Hours (2020)."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "release-year",
