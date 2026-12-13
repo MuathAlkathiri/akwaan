@@ -16,7 +16,6 @@
 /** Template colours, exactly as the owner's design gives them. */
 const INK = '#1B173B';
 const CARD = '#FEFDFB';
-const CHIP = '#B49EE0';
 const PANEL = '#F6F3FC';
 const BLANK = '#F6E3B4';
 const ASK = '#4A5468';
@@ -29,8 +28,6 @@ export const TEXT_CARD_BLANK = /_{3,}/g;
 /** Longest text the template lays out (the owner's last tier). */
 export const TEXT_CARD_MAX_LENGTH = 160;
 
-export const TEXT_CARD_CHIP_LYRIC = 'كلمات أغنية';
-export const TEXT_CARD_CHIP_QUESTION = 'سؤال لعبة';
 export const TEXT_CARD_ASK_LYRIC = 'وش الكلمة الناقصة؟';
 
 /** The card's own width in CSS pixels (the template's TV preview). */
@@ -44,25 +41,21 @@ const RADIUS = 24;
 const FRAME_PAD = 22;
 const SHADOW_X = 6;
 const SHADOW_Y = 7;
-const OVERHANG = 24;
 const GAP = 18;
 const PANEL_BORDER = 2;
 const PANEL_RADIUS = 16;
-const PANEL_PAD_TOP = 70;
+// The template's 70 made room for the chip over the card's edge; with the
+// chip gone (owner, 2026-12-13: the Scope badge already says where the
+// question is from) the text sits evenly in its panel.
+const PANEL_PAD_TOP = 44;
 const PANEL_PAD_X = 40;
 const PANEL_PAD_BOTTOM = 44;
 const LINE_HEIGHT = 1.6;
-const CHIP_TOP = -20;
-const CHIP_RIGHT = 28;
-const CHIP_HEIGHT = 42;
-const CHIP_PAD_X = 18;
-const CHIP_SIZE = 22;
-const CHIP_RADIUS = 12;
 const ASK_SIZE = 30;
 const ASK_LINE_HEIGHT = 1.5;
 const ASK_PAD_TOP = 2;
 const ASK_PAD_BOTTOM = 4;
-/** Room around the card for the shadow and the rotated chip. */
+/** Room around the card for its shadow. */
 const MARGIN = 6;
 
 /** Width the panel leaves for the text. */
@@ -86,7 +79,6 @@ export interface TextCardContent {
   after: string;
   /** Length the template sizes the text by. */
   length: number;
-  chip: string;
   /** The line under the panel; absent for a question. */
   ask?: string;
 }
@@ -138,7 +130,6 @@ export function readTextCard(prompt: string): TextCardContent {
         before,
         after,
         length,
-        chip: TEXT_CARD_CHIP_LYRIC,
         ask: TEXT_CARD_ASK_LYRIC,
       }
     : {
@@ -146,7 +137,6 @@ export function readTextCard(prompt: string): TextCardContent {
         before: text,
         after: '',
         length,
-        chip: TEXT_CARD_CHIP_QUESTION,
       };
 }
 
@@ -166,7 +156,6 @@ export function textCardRuns(content: TextCardContent): TextCardRun[] {
     // The space between two words, read as the difference of a pair.
     { text: 'ـ ـ', size, weight: 800 },
     { text: 'ـ', size, weight: 800 },
-    { text: content.chip, size: CHIP_SIZE, weight: 800 },
   ];
   const seen = new Set<string>();
   return runs.filter((run) => {
@@ -323,7 +312,7 @@ export function textCardSvg(
   const lineBox = size * LINE_HEIGHT;
 
   const cardX = MARGIN;
-  const cardY = MARGIN + OVERHANG;
+  const cardY = MARGIN;
   const innerX = cardX + BORDER + FRAME_PAD;
   const innerWidth = TEXT_CARD_WIDTH - 2 * (BORDER + FRAME_PAD);
   const panelY = cardY + BORDER + FRAME_PAD;
@@ -407,30 +396,6 @@ export function textCardSvg(
     );
   }
 
-  // The chip, over the card's top edge, tilted as in the template.
-  const chipText = measure({
-    text: content.chip,
-    size: CHIP_SIZE,
-    weight: 800,
-  });
-  const chipWidth = chipText + 2 * CHIP_PAD_X + 2 * BORDER;
-  const chipRight = cardX + TEXT_CARD_WIDTH - BORDER - CHIP_RIGHT;
-  const chipTop = cardY + BORDER + CHIP_TOP;
-  const chipCx = chipRight - chipWidth / 2;
-  const chipCy = chipTop + CHIP_HEIGHT / 2;
-  parts.push(
-    `<g transform="rotate(-3 ${r(chipCx)} ${r(chipCy)})">`,
-    `<rect x="${r(chipRight - chipWidth + BORDER / 2)}" y="${r(chipTop + BORDER / 2)}" width="${r(chipWidth - BORDER)}" height="${CHIP_HEIGHT - BORDER}" rx="${CHIP_RADIUS}" fill="${CHIP}" stroke="${INK}" stroke-width="${BORDER}"/>`,
-    textAt(
-      content.chip,
-      chipCx,
-      baselineIn(chipTop, CHIP_HEIGHT, CHIP_SIZE),
-      CHIP_SIZE,
-      800,
-    ),
-    '</g>',
-  );
-
   const scaledWidth = Math.round(width * TEXT_CARD_SCALE);
   const scaledHeight = Math.round(height * TEXT_CARD_SCALE);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${scaledWidth}" height="${scaledHeight}" viewBox="0 0 ${r(width)} ${r(height)}">${parts.join('')}</svg>`;
@@ -442,7 +407,7 @@ export function textCardSvg(
     svg,
     width: scaledWidth,
     height: scaledHeight,
-    altText: `${content.chip}: ${spoken}`,
+    altText: spoken,
     size,
     lines: lines.length,
   };

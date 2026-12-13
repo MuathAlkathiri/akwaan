@@ -6,8 +6,6 @@ import {
   textCardSvg,
   TextCardError,
   TEXT_CARD_ASK_LYRIC,
-  TEXT_CARD_CHIP_LYRIC,
-  TEXT_CARD_CHIP_QUESTION,
   TEXT_CARD_MAX_LENGTH,
   TEXT_CARD_TEXT_WIDTH,
   TextCardRun,
@@ -15,8 +13,8 @@ import {
 import { TEXT_CARD_SAMPLES } from './bomb-text-card.fixtures';
 
 /**
- * The Bomb text card (D-140), as the owner's template draws it: a chip, the
- * text in a panel, and for a song lyric the missing word as a yellow dashed
+ * The Bomb text card (D-140), as the owner's template draws it: the text in
+ * a panel, with no chip (the Scope badge already names the question's Scope), and for a song lyric the missing word as a yellow dashed
  * box with ؟ and the line «وش الكلمة الناقصة؟» under the panel.
  */
 describe('the Bomb text card drawing (D-140)', () => {
@@ -44,7 +42,6 @@ describe('the Bomb text card drawing (D-140)', () => {
       before: 'أنا وأخي',
       after: 'في الطريق',
       length: 'أنا وأخي'.length + 'في الطريق'.length + 4,
-      chip: TEXT_CARD_CHIP_LYRIC,
       ask: TEXT_CARD_ASK_LYRIC,
     });
     // Three underscores or more are the box; the missing word may open or
@@ -62,7 +59,6 @@ describe('the Bomb text card drawing (D-140)', () => {
   it('reads a text with no box as a question, with no ask line', () => {
     const card = readTextCard('وش اسم سلاح كريتوس الأول؟');
     expect(card.kind).toBe('question');
-    expect(card.chip).toBe(TEXT_CARD_CHIP_QUESTION);
     expect(card.ask).toBeUndefined();
     expect(card.after).toBe('');
   });
@@ -95,14 +91,9 @@ describe('the Bomb text card drawing (D-140)', () => {
     }
   });
 
-  it('asks the renderer for every word, the space and the chip, once each', () => {
+  it('asks the renderer for every word and the space, once each', () => {
     const runs = textCardRuns(readTextCard('يا يا ____ يا'));
-    expect(runs.map((run) => run.text)).toEqual([
-      'يا',
-      'ـ ـ',
-      'ـ',
-      TEXT_CARD_CHIP_LYRIC,
-    ]);
+    expect(runs.map((run) => run.text)).toEqual(['يا', 'ـ ـ', 'ـ']);
     expect(runs[0]).toEqual({ text: 'يا', size: 64, weight: 800 });
   });
 
@@ -130,15 +121,15 @@ describe('the Bomb text card drawing (D-140)', () => {
     expect(drawing.svg).toContain('fill="#F6E3B4"');
     expect(drawing.svg).toContain('>؟</text>');
     expect(drawing.svg).toContain(`>${TEXT_CARD_ASK_LYRIC}</text>`);
-    expect(drawing.svg).toContain(`>${TEXT_CARD_CHIP_LYRIC}</text>`);
     expect(drawing.svg).toContain('>أنا وأخي</text>');
     expect(drawing.svg).toContain('>في الطريق</text>');
-    expect(drawing.svg).toContain('rotate(-3 ');
+    // No chip: nothing tilted, no purple, and no label text.
+    expect(drawing.svg).not.toContain('rotate(');
+    expect(drawing.svg).not.toContain('#B49EE0');
+    expect(drawing.svg).not.toContain('كلمات أغنية');
     expect(drawing.size).toBe(64);
     expect(drawing.lines).toBe(1);
-    expect(drawing.altText).toBe(
-      `${TEXT_CARD_CHIP_LYRIC}: أنا وأخي … في الطريق`,
-    );
+    expect(drawing.altText).toBe('أنا وأخي … في الطريق');
   });
 
   it('draws a question with no box and no ask line', () => {
@@ -148,8 +139,29 @@ describe('the Bomb text card drawing (D-140)', () => {
     );
     expect(drawing.svg).not.toContain('stroke-dasharray');
     expect(drawing.svg).not.toContain(TEXT_CARD_ASK_LYRIC);
-    expect(drawing.svg).toContain(`>${TEXT_CARD_CHIP_QUESTION}</text>`);
+    expect(drawing.svg).not.toContain('سؤال لعبة');
+    expect(drawing.svg).not.toContain('rotate(');
+    expect(drawing.altText).toBe('وش اسم سلاح كريتوس الأول؟');
     expect(drawing.svg).toContain('>وش اسم سلاح كريتوس الأول؟</text>');
+  });
+
+  it('sits the text evenly in its panel, with no room left for a chip', () => {
+    const drawing = textCardSvg(
+      readTextCard('وش اسم سلاح كريتوس الأول؟'),
+      measure,
+    );
+    // The card starts at the margin (6, plus half its border): nothing
+    // overhangs its top edge.
+    expect(drawing.svg).toMatch(/<rect x="[\d.]+" y="7\.5"[^>]*fill="#FEFDFB"/);
+    // The panel holds the lines with the same padding above and below.
+    const panel = drawing.svg.match(
+      /<rect x="[\d.]+" y="([\d.]+)" width="[\d.]+" height="([\d.]+)"[^>]*fill="#F6F3FC"/,
+    )!;
+    const top = Number(panel[1]) - 1;
+    const height = Number(panel[2]) + 2;
+    const lineBox = drawing.size * 1.6;
+    expect(height).toBeCloseTo(2 * 2 + 44 + drawing.lines * lineBox + 44, 1);
+    expect(top).toBeCloseTo(6 + 3 + 22, 1);
   });
 
   it('grows with its lines, at twice the template’s size', () => {
