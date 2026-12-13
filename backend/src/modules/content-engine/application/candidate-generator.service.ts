@@ -56,8 +56,10 @@ import {
 } from '../domain/qassa-athar-authoring';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
+import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
 import {
   FIRST_NOTE_AUDIO_SLOT,
+  bombTextCardText,
   isBombTextCard,
 } from '../domain/media-requirements';
 import {
@@ -949,6 +951,7 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'imageAltText',
           'imageParts',
           'imageAssemblyInstruction',
+          'cardText',
           'prompt',
           'acceptedAnswers',
           'factualClaims',
@@ -999,6 +1002,10 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
           imageParts: IMAGE_INTENT_SCHEMA_PROPERTIES.imageParts,
           imageAssemblyInstruction:
             IMAGE_INTENT_SCHEMA_PROPERTIES.imageAssemblyInstruction,
+          cardText: {
+            type: 'string',
+            description: `ONLY for a slot marked \`Text card: NO PHOTO\`: the content the engine draws as the picture, up to ${TEXT_CARD_MAX_LENGTH} characters — a lyric line with its missing word written as ____ (four underscores, once), the words of a song, or the detail of a game question. Never the short question itself, which goes in \`prompt\`, and never the answer. Empty string for every other slot.`,
+          },
           prompt: {
             type: 'string',
             description: `Arabic question text, under ${BOMB_MAX_PROMPT_LENGTH} characters, read in one glance. It must not contain the answer, any accepted spelling of it, or a word that gives it away.`,
@@ -1026,7 +1033,7 @@ export const BOMB_TASK_GUIDANCE = [
   '## BOMB TASK',
   'القنبلة is a recognition race against a running clock. A player glances, knows, types. Anything that needs working out belongs to another mechanic.',
   'EVERY item is about ONE final authentic picture. Decide the picture first, then write the question for it. A slot marked Picture: UPLOAD REQUIRED uses an original game image or a flattened board of its assigned original parts supplied by a reviewer; other slots use a real photograph.',
-  'TEXT CARD (D-140): a slot marked `Text card: NO PHOTO` has no photograph. The engine draws the text you write in `prompt` as the item\'s picture, so write the whole question there: for song lyrics, the lyric line with the missing word written as ____ (four underscores, once); otherwise the question itself. Name no picture for it: leave `imageSubject`, `imageSubjectAr`, `imageAltText` and `imageAssemblyInstruction` as empty strings, `imageMustNotShow` and `imageParts` as empty arrays, and set `imageKind` to "other". Every other rule here applies to it unchanged.',
+  `TEXT CARD (D-140): a slot marked \`Text card: NO PHOTO\` has no photograph. The engine draws \`cardText\` as the item's picture, and \`prompt\` is the short question shown above it, exactly like a photo item's. Put the content in \`cardText\` (up to ${TEXT_CARD_MAX_LENGTH} characters): for song lyrics, the lyric line with the missing word written as ____ (four underscores, once); for a song's words, the words; for a game question, its detail. Put only the short ask in \`prompt\`: «وش الكلمة الناقصة؟», «وش اسم الأغنية؟», «مين المغني؟», «وش اسم الكرتون؟», or the game question's short ask. Neither may contain the answer. Name no photograph for it: leave \`imageSubject\`, \`imageSubjectAr\`, \`imageAltText\` and \`imageAssemblyInstruction\` as empty strings, \`imageMustNotShow\` and \`imageParts\` as empty arrays, and set \`imageKind\` to "other". Every other slot leaves \`cardText\` as an empty string. Every other rule here applies to it unchanged.`,
   'The picture always shows the subject; what changes is what you ask about it. Choose the `angle` before the wording, and only an angle this picture can carry. identify — name what the picture shows ("مين هذا اللاعب؟", "وش اسم هذا الملعب؟"). name-part — the prompt gives part of the name and asks for the rest ("وش الاسم الأول لمودريتش؟"). origin — where it is from; for a person this is the COUNTRY ("من أي بلد هذا اللاعب؟"), for a crest the country or city of the club ("من أي بلد هذا النادي؟"). home — for a place only, what is based there or where it stands ("وش النادي صاحب هذا الملعب؟", "في أي مدينة هذا الملعب؟"). known-for — the title, award, role or event it is famous for, with the moment named ("وش الجائزة اللي فاز فيها هذا اللاعب سنة 2018؟"). opponent — who it faced at a named event ("ضد مين سجل هذا اللاعب في نهائي 2014؟"). succession — who came right before or after it in the same role ("مين المدرب اللي جا بعده في مانشستر يونايتد؟"). affiliation and moved — what it belongs to, or where it came from and went next ("وش الشركة اللي تصنع هذي السيارة؟") — ONLY when the picture is NOT a person.',
   'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM. A photograph of a player or a manager shows a kit and a badge: either it spells the answer out, or it shows a different club and makes the item look wrong. So for `imageKind` of "person" the only questions are their NAME, a PART of their name, and the COUNTRY they come from. Not their club, not their former club, not their next club, not their national team. This is not a preference: such an item is rejected before a human sees it.',
   'known-for, opponent, succession and moved ask the player to recall rather than recognise, so they are the slow ones (and moved is only for a picture that is not a person). Use at most ceil(N / 3) of them in a batch of N, and only where the fact is one a follower of this Scope actually remembers: a famous transfer, a final everyone watched, a succession people argued about.',
@@ -3207,30 +3214,20 @@ export class CandidateGeneratorService {
           };
         }
       }
-      // A Bomb text card: the engine draws the text it wrote as the item's
-      // picture, stored and governed like any composed Bomb picture (D-140).
+      // A Bomb text card: the engine draws the card's content as the item's
+      // picture, stored and governed like any composed Bomb picture; the
+      // prompt stays the short question above it (D-140).
       if (bombTextCards.has(ordinal)) {
         const card = this.composedVisuals
           ? await this.composedVisuals.drawBombTextCard(
-              String((draft.prompt as { ar?: unknown } | undefined)?.ar ?? ''),
+              bombTextCardText(draft),
               {
                 mechanicKey: input.context.mechanicKey,
                 scopeKey: input.context.scopeKey,
               },
             )
           : { failureReason: 'COMPOSED_VISUAL_NOT_CONFIGURED' as const };
-        // Marked on the item, so the game shows the drawn card without the
-        // same text again as a heading over it.
-        if (card.media) {
-          draft = {
-            ...draft,
-            media: card.media,
-            mechanicPayload: {
-              ...((draft.mechanicPayload as Record<string, unknown>) ?? {}),
-              bombTextCard: true,
-            },
-          };
-        }
+        if (card.media) draft = { ...draft, media: card.media };
         authoring = {
           ...(authoring ?? {}),
           bombTextCard: {
@@ -3810,6 +3807,7 @@ export class CandidateGeneratorService {
       imageAltText?: unknown;
       imageParts?: unknown;
       imageAssemblyInstruction?: unknown;
+      cardText?: unknown;
       prompt?: unknown;
       acceptedAnswers?: unknown;
       factualClaims?: unknown;
@@ -3833,6 +3831,14 @@ export class CandidateGeneratorService {
       throw new CandidateParseError(
         'BOMB_IMAGE_SUBJECT_REQUIRED',
         'every Bomb candidate must name the real subject its picture shows',
+      );
+    }
+    // A text card's content, drawn as its picture; `prompt` is its short ask.
+    const cardText = textCard ? text(value.cardText) : undefined;
+    if (textCard && !cardText) {
+      throw new CandidateParseError(
+        'BOMB_TEXT_CARD_TEXT_REQUIRED',
+        'a text-card slot must give the content the engine draws in cardText',
       );
     }
     const seen = new Set<string>();
@@ -3897,6 +3903,11 @@ export class CandidateGeneratorService {
       draft: {
         prompt: { ar: typeof value.prompt === 'string' ? value.prompt : '' },
         answerPayload: { mode: 'match', acceptedAnswers },
+        // The card's content travels with the item, so the stored question
+        // keeps what its picture says (D-140).
+        ...(cardText
+          ? { mechanicPayload: { bombTextCard: { text: cardText } } }
+          : {}),
       },
       authoring: {
         ...(text(value.concept) ? { concept: text(value.concept) } : {}),

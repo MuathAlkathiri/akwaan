@@ -10,9 +10,10 @@ import { BOMB_SLUG } from '../../world-content/domain/world-content.constants';
 
 /**
  * A Bomb batch with a text-card slot, end to end through the generator
- * (D-140): the engine draws the text the model wrote in `prompt` as the
- * item's picture, in the owner's template, and stores it in the ordinary
- * `item-image` slot. The photo slot beside it is untouched.
+ * (D-140): the engine draws the content the model wrote in `cardText` as
+ * the item's picture, in the owner's template, and stores it in the
+ * ordinary `item-image` slot; `prompt` stays the short question shown above
+ * it. The photo slot beside it is untouched.
  */
 describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
   const config = {
@@ -76,6 +77,7 @@ describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
     concept: 'The first weapon of the saga.',
     angle: 'identify',
     timeAnchor: '',
+    cardText: 'سلاحه الأول في الجزء الأول، سلسلتين نار مربوطة بذراعيه',
     prompt: 'وش اسم سلاح كريتوس الأول؟',
     acceptedAnswers: ['سيوف الفوضى', 'Blades of Chaos'],
     factualClaims: ['سيوف الفوضى هي سلاح كريتوس في الجزء الأول.'],
@@ -176,22 +178,25 @@ describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
       authoring: Record<string, unknown>;
       mediaPlan?: Array<Record<string, unknown>>;
     };
-    // The engine's text stays the prompt; the drawing is the picture.
+    // The short question stays the prompt; the content is the picture.
     expect(card.draft.prompt).toEqual({ ar: textCard.prompt });
     expect(card.draft.media).toEqual({
       type: 'image',
       assets: [
         {
           url: '/uploads/text-card.png',
-          altText: textCard.prompt,
+          altText: textCard.cardText,
         },
       ],
     });
-    // Marked for the game, which shows the card without the prompt over it.
-    expect(card.draft.mechanicPayload).toEqual({ bombTextCard: true });
+    // The content travels with the item.
+    expect(card.draft.mechanicPayload).toEqual({
+      bombTextCard: { text: textCard.cardText },
+    });
     expect(card.authoring.bombTextCard).toEqual({
       kind: 'question',
-      size: 64,
+      // Sized by the card's own text (41 to 80 characters), not the prompt.
+      size: 52,
       lines: expect.any(Number),
     });
     expect(card.authoring.composedVisual).toEqual(
@@ -228,14 +233,17 @@ describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
 
   it('marks a text card it could not draw, so the screen holds it', async () => {
     const { stored } = await run([
-      { ...textCard, prompt: 'أ ____ ب ____ ج' },
+      { ...textCard, cardText: 'أ ____ ب ____ ج' },
       photo,
     ]);
     const card = stored[0] as {
       draft: Record<string, unknown>;
       authoring: Record<string, unknown>;
     };
-    expect(card.draft).not.toHaveProperty('mechanicPayload');
+    // The content stays on the item for a reviewer; no picture was made.
+    expect(card.draft.mechanicPayload).toEqual({
+      bombTextCard: { text: 'أ ____ ب ____ ج' },
+    });
     expect(card.draft).not.toHaveProperty('media');
     expect(card.authoring.composedVisual).toEqual(
       expect.objectContaining({

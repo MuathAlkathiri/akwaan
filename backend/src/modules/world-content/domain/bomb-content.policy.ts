@@ -43,8 +43,6 @@ export interface BombAuthoredItem {
     type?: string;
     assets?: Array<{ url?: string; altText?: string }>;
   };
-  /** `bombTextCard: true` marks a picture the engine drew from the prompt (D-140). */
-  mechanicPayload?: { bombTextCard?: unknown };
   answerPayload?: {
     mode?: string;
     acceptedAnswers?: string[];
@@ -56,11 +54,6 @@ export interface BombRuntimeMedia {
   type: 'none' | 'image' | 'audio';
   url?: string;
   altText?: string;
-  /**
-   * The picture is the question drawn as a card (D-140): the game shows it
-   * without the prompt as a heading, which would repeat the card.
-   */
-  textCard?: true;
 }
 
 export interface BombRuntimeItem {
@@ -109,9 +102,6 @@ function mediaOf(
         type: 'image',
         url,
         altText: asset?.altText?.trim() ?? '',
-        ...(item.mechanicPayload?.bombTextCard === true
-          ? { textCard: true as const }
-          : {}),
       },
     };
   }

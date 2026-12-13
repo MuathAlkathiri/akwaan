@@ -5,7 +5,6 @@ import {
   textCardRuns,
   textCardSvg,
   TextCardError,
-  TEXT_CARD_ASK_LYRIC,
   TEXT_CARD_MAX_LENGTH,
   TEXT_CARD_TEXT_WIDTH,
   TextCardRun,
@@ -42,7 +41,6 @@ describe('the Bomb text card drawing (D-140)', () => {
       before: 'أنا وأخي',
       after: 'في الطريق',
       length: 'أنا وأخي'.length + 'في الطريق'.length + 4,
-      ask: TEXT_CARD_ASK_LYRIC,
     });
     // Three underscores or more are the box; the missing word may open or
     // close the line.
@@ -56,10 +54,10 @@ describe('the Bomb text card drawing (D-140)', () => {
     });
   });
 
-  it('reads a text with no box as a question, with no ask line', () => {
+  it('reads a text with no box as plain content', () => {
     const card = readTextCard('وش اسم سلاح كريتوس الأول؟');
     expect(card.kind).toBe('question');
-    expect(card.ask).toBeUndefined();
+    expect(card).not.toHaveProperty('ask');
     expect(card.after).toBe('');
   });
 
@@ -112,7 +110,7 @@ describe('the Bomb text card drawing (D-140)', () => {
     expect(balanceLines([], 5, 40)).toEqual([]);
   });
 
-  it('draws a lyric with its box, its ؟ and its ask line', () => {
+  it('draws a lyric with its box and its ؟, and no ask line: the prompt asks', () => {
     const drawing = textCardSvg(
       readTextCard('أنا وأخي ____ في الطريق'),
       measure,
@@ -120,7 +118,7 @@ describe('the Bomb text card drawing (D-140)', () => {
     expect(drawing.svg).toContain('stroke-dasharray');
     expect(drawing.svg).toContain('fill="#F6E3B4"');
     expect(drawing.svg).toContain('>؟</text>');
-    expect(drawing.svg).toContain(`>${TEXT_CARD_ASK_LYRIC}</text>`);
+    expect(drawing.svg).not.toContain('وش الكلمة الناقصة');
     expect(drawing.svg).toContain('>أنا وأخي</text>');
     expect(drawing.svg).toContain('>في الطريق</text>');
     // No chip: nothing tilted, no purple, and no label text.
@@ -138,7 +136,7 @@ describe('the Bomb text card drawing (D-140)', () => {
       measure,
     );
     expect(drawing.svg).not.toContain('stroke-dasharray');
-    expect(drawing.svg).not.toContain(TEXT_CARD_ASK_LYRIC);
+    expect(drawing.svg).not.toContain('وش الكلمة الناقصة');
     expect(drawing.svg).not.toContain('سؤال لعبة');
     expect(drawing.svg).not.toContain('rotate(');
     expect(drawing.altText).toBe('وش اسم سلاح كريتوس الأول؟');
