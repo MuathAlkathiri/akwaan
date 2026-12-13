@@ -94,7 +94,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
 
   it('is a mechanic the engine can author, in the match answer mode', () => {
     expect(generatorAnswerModeFor(BOMB_SLUG)).toBe('match');
-    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v6');
+    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v7');
   });
 
   describe('prompt and schema', () => {
@@ -730,8 +730,9 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
   });
 
   /**
-   * D-140: a Bomb question with no photo is written once in `prompt.ar`, and
-   * the engine draws it as the item's picture (the text card). Only a slot
+   * D-140: a Bomb question with no photo has its short question in
+   * `prompt.ar`, shown as the heading like every Bomb question, and the
+   * engine draws its content (`cardText`) as the item's picture. Only a slot
    * whose family or variant declared `evidenceType: "none"` is one; the drawn
    * card fills the ordinary `item-image` slot, so every picture rule holds.
    */
@@ -747,7 +748,8 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       imageAssemblyInstruction: '',
       angle: 'identify',
       timeAnchor: '',
-      prompt: 'أحلام، كرة، ملعب، أبطال: أي كرتون؟',
+      cardText: 'أحلام، كرة، ملعب، أبطال',
+      prompt: 'وش اسم الكرتون؟',
       acceptedAnswers: ['الكابتن ماجد', 'Captain Majed'],
       factualClaims: ['هذي الكلمات من شارة الكابتن ماجد.'],
     };
@@ -768,7 +770,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
     });
     const drawnPicture = {
       type: 'image',
-      assets: [{ url: '/uploads/text-card.png', altText: textCard.prompt }],
+      assets: [{ url: '/uploads/text-card.png', altText: textCard.cardText }],
     };
     const parseBatch = (
       items: Record<string, unknown>[],
@@ -799,7 +801,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       } as never);
       const stored = await service.storePicture(
         Buffer.from('png'),
-        textCard.prompt,
+        textCard.cardText,
         { mechanicKey: BOMB_SLUG, scopeKey: 'spacetoon' },
       );
       return stored.governed!;
@@ -817,13 +819,16 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         .findings.map((finding) => finding.code);
     };
 
-    it('parses a text-card slot with its text in prompt.ar and no photo to fetch', () => {
+    it('parses a text-card slot: the short question in prompt.ar, the content on the item', () => {
       const [candidate] = parseBatch([textCard], new Set([0]));
       expect(candidate.draft).toEqual({
-        prompt: { ar: textCard.prompt },
+        prompt: { ar: 'وش اسم الكرتون؟' },
         answerPayload: {
           mode: 'match',
           acceptedAnswers: ['الكابتن ماجد', 'Captain Majed'],
+        },
+        mechanicPayload: {
+          bombTextCard: { text: 'أحلام، كرة، ملعب، أبطال' },
         },
       });
       // No fetch: the engine draws the picture, nothing is searched for.
@@ -842,6 +847,25 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
           new Set([0]),
         ),
       ).toThrow(/BOMB_IMAGE_SUBJECT_REQUIRED/);
+    });
+
+    it('refuses a text-card slot with no content to draw', () => {
+      expect(() =>
+        parseBatch([{ ...textCard, cardText: '  ' }], new Set([0])),
+      ).toThrow(/BOMB_TEXT_CARD_TEXT_REQUIRED/);
+      expect(() =>
+        parseBatch(
+          [{ ...textCard, cardText: undefined } as Record<string, unknown>],
+          new Set([0]),
+        ),
+      ).toThrow(/BOMB_TEXT_CARD_TEXT_REQUIRED/);
+    });
+
+    it('ignores card text on a photo slot', () => {
+      const [pictured] = parseBatch([{ ...recognition, cardText: 'نص' }]);
+      const [alone] = parse();
+      expect(pictured).toEqual(alone);
+      expect(pictured.draft).not.toHaveProperty('mechanicPayload');
     });
 
     it('parses a pictured slot beside a text card exactly as before', () => {
@@ -964,10 +988,86 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       ).toContain('BOMB_PROMPT_TOO_LONG');
     });
 
-    it('tells the model a text-card slot is drawn from its prompt', () => {
+    it('gives the card text its own limit, and keeps the prompt to its own', () => {
+      const [candidate] = parseBatch([textCard], new Set([0]));
+      const withCard = (text: string) => ({
+        ...candidate.draft,
+        media: drawnPicture,
+        mechanicPayload: { bombTextCard: { text } },
+      });
+      const authoring = drawnAuthoring(candidate.authoring);
+      // A card far longer than any prompt may be is fine within 160.
+      const long = 'كلمة '.repeat(30).trim();
+      expect([...long].length).toBeGreaterThan(BOMB_MAX_PROMPT_LENGTH);
+      const fine = screen(withCard(long), authoring);
+      expect(fine).not.toContain('BOMB_TEXT_CARD_TOO_LONG');
+      expect(fine).not.toContain('BOMB_PROMPT_TOO_LONG');
+      expect(screen(withCard('ك'.repeat(161)), authoring)).toContain(
+        'BOMB_TEXT_CARD_TOO_LONG',
+      );
+      expect(screen(withCard('أ ____ ب ____ ج'), authoring)).toContain(
+        'BOMB_TEXT_CARD_TOO_MANY_BLANKS',
+      );
+      expect(screen(withCard(''), authoring)).toContain(
+        'BOMB_TEXT_CARD_TEXT_REQUIRED',
+      );
+    });
+
+    it('refuses a card that shows the answer', () => {
+      const [candidate] = parseBatch([textCard], new Set([0]));
+      const codes = screen(
+        {
+          ...candidate.draft,
+          media: drawnPicture,
+          mechanicPayload: {
+            bombTextCard: { text: 'أحلام وكرة مع الكابتن ماجد' },
+          },
+        },
+        drawnAuthoring(candidate.authoring),
+      );
+      expect(codes).toContain('BOMB_TEXT_CARD_ANSWER_LEAK');
+      expect(
+        screen(
+          { ...candidate.draft, media: drawnPicture },
+          drawnAuthoring(candidate.authoring),
+        ),
+      ).not.toContain('BOMB_TEXT_CARD_ANSWER_LEAK');
+    });
+
+    it('screens a photo item with no card checks at all', () => {
+      const [pictured] = parse();
+      const codes = screen(
+        {
+          ...pictured.draft,
+          media: { type: 'image', assets: [{ url: '/uploads/w.webp' }] },
+        },
+        pictured.authoring as Record<string, unknown>,
+      );
+      expect(codes.filter((code) => code.startsWith('BOMB_TEXT_CARD'))).toEqual(
+        [],
+      );
+    });
+
+    it('tells the model a text-card slot has a short prompt and a card text', () => {
       expect(BOMB_TASK_GUIDANCE).toContain('Text card: NO PHOTO');
       expect(BOMB_TASK_GUIDANCE).toContain('D-140');
       expect(BOMB_TASK_GUIDANCE).toContain('____');
+      expect(BOMB_TASK_GUIDANCE).toContain('`cardText`');
+      expect(BOMB_TASK_GUIDANCE).toContain('«وش الكلمة الناقصة؟»');
+      const item = (
+        BOMB_CANDIDATE_SCHEMA as {
+          properties: {
+            candidates: {
+              items: {
+                required: string[];
+                properties: Record<string, unknown>;
+              };
+            };
+          };
+        }
+      ).properties.candidates.items;
+      expect(item.required).toContain('cardText');
+      expect(item.properties).toHaveProperty('cardText');
       // The picture rule itself is still there for every other slot.
       expect(BOMB_TASK_GUIDANCE).toContain(
         'EVERY item is about ONE final authentic picture.',
@@ -1009,7 +1109,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         targetCount: 10,
       });
       expect(spec.answerMode).toBe('match');
-      expect(spec.promptVersion).toBe('bomb-v6');
+      expect(spec.promptVersion).toBe('bomb-v7');
       expect(spec.difficulty).toBeNull();
       expect(isGenerationSpecificationComplete(spec)).toBe(true);
     });

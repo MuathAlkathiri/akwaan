@@ -237,8 +237,6 @@ export interface GameplayRuntimeSnapshot {
       type: "none" | "image" | "audio";
       url?: string;
       altText?: string;
-      /** The picture is the question drawn as a card (D-140). */
-      textCard?: boolean;
     };
     image?: { url: string; altText?: string };
   };

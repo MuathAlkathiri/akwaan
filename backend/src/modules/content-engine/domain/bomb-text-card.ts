@@ -3,10 +3,12 @@
  * the engine as the item's picture, in the owner's template «قالب القنبلة
  * النصي» (2026-12-13).
  *
- * The text is the one the engine wrote in `prompt.ar`. Song lyrics carry the
- * missing word as `____`, drawn as a yellow dashed box with «؟» and the ask
- * line «وش الكلمة الناقصة؟» under the panel; any other text is drawn as the
- * question itself. The drawn card is an ordinary Bomb picture (D-021).
+ * The card holds the content only: the text the engine wrote in
+ * `mechanicPayload.bombTextCard.text`. A lyric carries its missing word as
+ * `____`, drawn as a yellow dashed box with «؟»; any other text (the words of
+ * a song, a game question's detail) is drawn as it is. The short question is
+ * `prompt.ar`, shown above the picture like every Bomb question's (owner,
+ * 2026-12-13). The drawn card is an ordinary Bomb picture (D-021).
  *
  * Pure: everything here is arithmetic and markup. How wide a word is depends
  * on the font the renderer finds, so the caller measures and passes the
@@ -18,7 +20,6 @@ const INK = '#1B173B';
 const CARD = '#FEFDFB';
 const PANEL = '#F6F3FC';
 const BLANK = '#F6E3B4';
-const ASK = '#4A5468';
 
 export const TEXT_CARD_FONT = 'Noto Kufi Arabic';
 
@@ -27,8 +28,6 @@ export const TEXT_CARD_BLANK = /_{3,}/g;
 
 /** Longest text the template lays out (the owner's last tier). */
 export const TEXT_CARD_MAX_LENGTH = 160;
-
-export const TEXT_CARD_ASK_LYRIC = 'وش الكلمة الناقصة؟';
 
 /** The card's own width in CSS pixels (the template's TV preview). */
 export const TEXT_CARD_WIDTH = 824;
@@ -41,7 +40,6 @@ const RADIUS = 24;
 const FRAME_PAD = 22;
 const SHADOW_X = 6;
 const SHADOW_Y = 7;
-const GAP = 18;
 const PANEL_BORDER = 2;
 const PANEL_RADIUS = 16;
 // The template's 70 made room for the chip over the card's edge; with the
@@ -51,10 +49,6 @@ const PANEL_PAD_TOP = 44;
 const PANEL_PAD_X = 40;
 const PANEL_PAD_BOTTOM = 44;
 const LINE_HEIGHT = 1.6;
-const ASK_SIZE = 30;
-const ASK_LINE_HEIGHT = 1.5;
-const ASK_PAD_TOP = 2;
-const ASK_PAD_BOTTOM = 4;
 /** Room around the card for its shadow. */
 const MARGIN = 6;
 
@@ -73,14 +67,12 @@ export function textCardFontSize(length: number): number {
 
 export interface TextCardContent {
   kind: 'lyric' | 'question';
-  /** The words before the missing word, or the whole question. */
+  /** The words before the missing word, or the whole text. */
   before: string;
   /** The words after the missing word; empty for a question. */
   after: string;
   /** Length the template sizes the text by. */
   length: number;
-  /** The line under the panel; absent for a question. */
-  ask?: string;
 }
 
 export class TextCardError extends Error {
@@ -130,7 +122,6 @@ export function readTextCard(prompt: string): TextCardContent {
         before,
         after,
         length,
-        ask: TEXT_CARD_ASK_LYRIC,
       }
     : {
         kind: 'question',
@@ -321,9 +312,7 @@ export function textCardSvg(
     PANEL_PAD_TOP +
     lines.length * lineBox +
     PANEL_PAD_BOTTOM;
-  const askBox = ASK_PAD_TOP + ASK_SIZE * ASK_LINE_HEIGHT + ASK_PAD_BOTTOM;
-  const cardHeight =
-    2 * (BORDER + FRAME_PAD) + panelHeight + (content.ask ? GAP + askBox : 0);
+  const cardHeight = 2 * (BORDER + FRAME_PAD) + panelHeight;
   const width = MARGIN + TEXT_CARD_WIDTH + SHADOW_X + MARGIN;
   const height = cardY + cardHeight + SHADOW_Y + MARGIN;
   const centre = innerX + innerWidth / 2;
@@ -380,21 +369,6 @@ export function textCardSvg(
     }
     flush();
   });
-
-  // The ask line under the panel.
-  if (content.ask) {
-    const top = panelY + panelHeight + GAP + ASK_PAD_TOP;
-    parts.push(
-      textAt(
-        content.ask,
-        centre,
-        baselineIn(top, ASK_SIZE * ASK_LINE_HEIGHT, ASK_SIZE),
-        ASK_SIZE,
-        700,
-        ASK,
-      ),
-    );
-  }
 
   const scaledWidth = Math.round(width * TEXT_CARD_SCALE);
   const scaledHeight = Math.round(height * TEXT_CARD_SCALE);
