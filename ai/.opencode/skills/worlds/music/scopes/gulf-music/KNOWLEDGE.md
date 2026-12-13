@@ -490,8 +490,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "اهواه",
-            "أهواه"
+            "اهواه"
           ],
           "difficulty": "easy"
         },
@@ -621,8 +620,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "هتان",
-            "الهتان"
+            "هتان"
           ],
           "difficulty": "medium"
         },
@@ -702,9 +700,7 @@ must match established usage.
           ],
           "accepted": [
             "أحتاجك أنا",
-            "احتاجك انا",
-            "والله أحتاجك أنا",
-            "والله احتاجك انا"
+            "والله أحتاجك أنا"
           ],
           "difficulty": "medium"
         },
@@ -729,8 +725,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "الشوق جابك",
-            "شوق جابك"
+            "الشوق جابك"
           ],
           "difficulty": "medium"
         }

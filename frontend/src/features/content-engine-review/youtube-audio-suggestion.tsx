@@ -30,8 +30,40 @@ export const parseStartSeconds = (raw: string): number | undefined => {
   return undefined;
 };
 
-const clock = (seconds: number): string =>
+export const START_TIME_PRESETS = [0, 15, 30, 45, 60] as const;
+
+export const clock = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
+
+export const initialStartInput = (
+  defaultStartSeconds?: number,
+  waitingStart?: number,
+): string => {
+  if (
+    waitingStart === undefined &&
+    typeof defaultStartSeconds === "number" &&
+    Number.isFinite(defaultStartSeconds) &&
+    defaultStartSeconds >= 0
+  ) {
+    return clock(defaultStartSeconds);
+  }
+  return "";
+};
+
+export const buildYoutubeEmbedUrl = (
+  videoId: string,
+  startSeconds?: number,
+): string => {
+  const params = new URLSearchParams({ autoplay: "1" });
+  if (
+    typeof startSeconds === "number" &&
+    Number.isFinite(startSeconds) &&
+    startSeconds >= 0
+  ) {
+    params.set("start", String(Math.floor(startSeconds)));
+  }
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+};
 
 /**
  * One YouTube result offered to an audio slot. The reviewer listens in
@@ -43,6 +75,7 @@ export function YoutubeAudioSuggestion({
   disabled,
   waiting,
   waitingStart,
+  defaultStartSeconds,
   onChoose,
 }: {
   suggestion: CandidateMediaSuggestion;
@@ -51,13 +84,34 @@ export function YoutubeAudioSuggestion({
   waiting: boolean;
   /** The start recorded with that choice, if the reviewer gave one. */
   waitingStart?: number;
+  /** Optional default start time in seconds (used when `waitingStart` is unset). */
+  defaultStartSeconds?: number;
   onChoose: (startSeconds?: number) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const [start, setStart] = useState("");
+  const [start, setStart] = useState(() =>
+    initialStartInput(defaultStartSeconds, waitingStart),
+  );
+  const [embedStart, setEmbedStart] = useState<number | undefined>(() =>
+    waitingStart === undefined ? defaultStartSeconds : undefined,
+  );
+  const [embedNonce, setEmbedNonce] = useState(0);
   const id = videoIdOf(suggestion.downloadUrl);
   const startSeconds = parseStartSeconds(start);
   const unread = start.trim() !== "" && startSeconds === undefined;
+
+  const handleOpenPlayer = () => {
+    setEmbedStart(startSeconds);
+    setOpen(true);
+  };
+
+  const handlePresetClick = (presetSeconds: number) => {
+    setStart(clock(presetSeconds));
+    if (open) {
+      setEmbedStart(presetSeconds);
+      setEmbedNonce((nonce) => nonce + 1);
+    }
+  };
 
   return (
     <li
@@ -74,8 +128,9 @@ export function YoutubeAudioSuggestion({
       </p>
       {open && id ? (
         <iframe
+          key={`${id}-${embedStart ?? "auto"}-${embedNonce}`}
           title={suggestion.title}
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
+          src={buildYoutubeEmbedUrl(id, embedStart)}
           allow="autoplay; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"
           className="aspect-video w-full max-w-sm rounded"
@@ -87,7 +142,7 @@ export function YoutubeAudioSuggestion({
             type="button"
             size="sm"
             variant="outline"
-            onClick={() => setOpen(true)}
+            onClick={handleOpenPlayer}
           >
             اسمع
           </Button>
@@ -109,6 +164,33 @@ export function YoutubeAudioSuggestion({
             <span className="text-destructive">اكتبها 95 أو 1:35</span>
           ) : null}
         </label>
+        <div
+          className="flex flex-wrap items-center gap-1"
+          role="group"
+          aria-label="بدايات سريعة"
+          data-testid="media-youtube-start-presets"
+        >
+          {START_TIME_PRESETS.map((presetSeconds) => {
+            const active = startSeconds === presetSeconds;
+            return (
+              <button
+                key={presetSeconds}
+                type="button"
+                disabled={disabled}
+                aria-pressed={active}
+                onClick={() => handlePresetClick(presetSeconds)}
+                dir="ltr"
+                className={`rounded border px-1.5 py-0.5 text-caption transition-colors disabled:opacity-50 ${
+                  active
+                    ? "border-primary bg-primary/10 font-medium text-foreground"
+                    : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {clock(presetSeconds)}
+              </button>
+            );
+          })}
+        </div>
         <Button
           type="button"
           size="sm"

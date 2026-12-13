@@ -97,6 +97,7 @@ import {
   splitPictureIdentityClaims,
   withPictureSettledClaims,
 } from '../domain/picture-identity-claims';
+import { verifyBankDirectCandidate } from '../domain/family-bank';
 
 /** The candidate statuses the review queue lists, and so must be planned. */
 const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
@@ -778,6 +779,11 @@ export class ContentEngineOrchestratorService {
           (await this.songLengths?.verify(row)) ??
           (await this.fcCards?.verify(row)) ??
           this.dishRecords().verify(row) ??
+          verifyBankDirectCandidate({
+            authoring: row.authoring,
+            factualClaims: row.factualClaims,
+            families: context.canonicalFamilies?.families,
+          }) ??
           withPictureSettledClaims(
             await this.facts.verify(claims.web, {
               jobId: job.jobId,
@@ -1002,6 +1008,11 @@ export class ContentEngineOrchestratorService {
     // would reject valid items before media enrichment runs.
     if (
       (row.authoring as { composedVisual?: unknown } | null)?.composedVisual
+    ) {
+      return false;
+    }
+    if (
+      (row.authoring as { bankDirect?: unknown } | null)?.bankDirect === true
     ) {
       return false;
     }

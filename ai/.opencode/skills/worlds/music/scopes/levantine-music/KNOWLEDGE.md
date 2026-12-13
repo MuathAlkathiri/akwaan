@@ -609,8 +609,7 @@ deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "أسيبك",
-            "اسيبك"
+            "أسيبك"
           ],
           "difficulty": "easy"
         },
@@ -635,8 +634,7 @@ deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "الكرامة",
-            "الكرامه"
+            "الكرامة"
           ],
           "difficulty": "medium"
         },
@@ -717,8 +715,7 @@ deterministic and safe for flagship material.
           ],
           "accepted": [
             "نسم علينا الهوا",
-            "نسم علينا الهوى",
-            "نسّم علينا الهوا"
+            "نسم علينا الهوى"
           ],
           "difficulty": "medium"
         },
@@ -744,7 +741,6 @@ deterministic and safe for flagship material.
           ],
           "accepted": [
             "آه ونص",
-            "اه ونص",
             "آه و نص",
             "Ah W Noss"
           ],
@@ -798,9 +794,7 @@ deterministic and safe for flagship material.
           ],
           "accepted": [
             "أجمل إحساس",
-            "اجمل احساس",
             "أجمل إحساس في الكون",
-            "اجمل احساس في الكون",
             "Agmal Ehsas"
           ],
           "difficulty": "easy"
@@ -855,7 +849,6 @@ deterministic and safe for flagship material.
           ],
           "accepted": [
             "البنت القوية",
-            "البنت القويه",
             "هالبنت القوية",
             "El Bint El Awiye"
           ],

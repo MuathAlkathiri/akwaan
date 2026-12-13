@@ -839,3 +839,193 @@ describe('the fact stage and a retrieved picture', () => {
     expect(verify.mock.calls[0][0]).toHaveLength(2);
   });
 });
+
+describe('Bank-Direct fast path in orchestrator (fact-check and judge bypass)', () => {
+  it('skips web fact-check and paid quality judge for bankDirect candidates while keeping screen, compatibility, and review handoff', async () => {
+    const bankDirectRow = {
+      _id: 'cand-bank-direct-1',
+      jobId: 'job-1',
+      candidateId: 'cand-bd-1',
+      status: 'generated',
+      draft: {
+        prompt: { ar: 'وش الكلمة الناقصة؟' },
+        answerPayload: { mode: 'match', acceptedAnswers: ['مستحيل'] },
+        mechanicPayload: { bombTextCard: { text: 'فليس هنالك ____' } },
+      },
+      authoring: {
+        bankDirect: true,
+        familyBankEntry: 'slam-dunk-mustaheel',
+        assignedSlot: {
+          familyKey: 'lyric-missing-word',
+          evidenceType: 'none',
+        },
+      },
+      factualClaims: [
+        'kalimat.anghami.com (https://kalimat.anghami.com/lyrics/38992177): «فليس هنالك مستحيل»',
+        'aghanilyrics.com (https://aghanilyrics.com/songlyrics.php?lyrics=47522): «فليس هنالك مستحيل»',
+      ],
+      factVerification: null,
+      compatibilityEvaluation: null,
+      qualityEvaluation: null,
+    };
+    const normalRow = {
+      _id: 'cand-normal-1',
+      jobId: 'job-1',
+      candidateId: 'cand-n-1',
+      status: 'generated',
+      draft: {
+        prompt: { ar: 'سؤال عادي؟' },
+        answerPayload: { mode: 'match', acceptedAnswers: ['جواب'] },
+      },
+      authoring: {
+        assignedSlot: { familyKey: 'other-family', evidenceType: 'none' },
+      },
+      factualClaims: ['A model-authored claim.'],
+      factVerification: null,
+      compatibilityEvaluation: null,
+      qualityEvaluation: null,
+    };
+    const rowsById = new Map<string, Record<string, unknown>>([
+      [bankDirectRow._id, { ...bankDirectRow }],
+      [normalRow._id, { ...normalRow }],
+    ]);
+    const updateOne = jest.fn(
+      (
+        filter: { _id: string },
+        update: { $set: Record<string, unknown> },
+      ) => {
+        const current = rowsById.get(filter._id);
+        if (current) Object.assign(current, update.$set);
+        return { exec: async () => ({ matchedCount: 1 }) };
+      },
+    );
+    const verify = jest.fn(async (claims: string[]) => ({
+      state: 'SUPPORTED' as const,
+      claims: claims.map((claim) => ({
+        claim,
+        state: 'SUPPORTED' as const,
+        evidence: [],
+        attempts: 1,
+        reason: 'ok',
+      })),
+      automaticAdvance: true,
+    }));
+    const screen = jest.fn(() => ({ passed: true, findings: [] }));
+    const evaluate = jest.fn(() => ({ preDraft: { blockers: [] } }));
+    const judge = jest.fn(async () => ({
+      scores: {},
+      reasons: {},
+      difficulty: 'medium',
+      recommendation: 'PASS',
+      rejectionFeedback: [],
+    }));
+    const checkpoint = jest.fn(async () => undefined);
+    const awaitReview = jest.fn(async () => undefined);
+    const ctx = {
+      ...context([]),
+      mechanicKey: 'bomb',
+      worldKey: 'music',
+      scopeKey: 'spacetoon',
+      canonicalFamilies: {
+        families: [
+          {
+            familyKey: 'lyric-missing-word',
+            bank: [
+              {
+                key: 'slam-dunk-mustaheel',
+                brief:
+                  '«سلام دانك» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «فليس هنالك ____».',
+                readings: [
+                  {
+                    source: 'kalimat.anghami.com',
+                    url: 'https://kalimat.anghami.com/lyrics/38992177',
+                    quote: 'فليس هنالك مستحيل',
+                  },
+                  {
+                    source: 'aghanilyrics.com',
+                    url: 'https://aghanilyrics.com/songlyrics.php?lyrics=47522',
+                    quote: 'فليس هنالك مستحيل',
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    };
+    const service = new ContentEngineOrchestratorService(
+      {
+        find: () => ({
+          sort: () => ({
+            lean: () => ({
+              exec: async () =>
+                [...rowsById.values()].map((row) => ({ ...row })),
+            }),
+          }),
+        }),
+        updateOne,
+      } as never,
+      {
+        checkpoint,
+        awaitReview,
+        releaseForRetry: jest.fn(async () => undefined),
+        renew: jest.fn(async () => undefined),
+        isCancellationRequested: async () => false,
+        holdsLease: async () => true,
+      } as never,
+      {
+        hasLedgerEntry: async () => false,
+        reservationIds: async () => [],
+      } as never,
+      { resolve: () => ctx } as never,
+      { generate: jest.fn() } as never,
+      { ...completeInventory, beginBatch: jest.fn(), screen } as never,
+      { verify } as never,
+      { evaluate } as never,
+      { judge } as never,
+    );
+
+    await service.run({
+      ...job,
+      mechanicKey: 'bomb',
+      worldKey: 'music',
+      scopeKey: 'spacetoon',
+      targetCount: 2,
+    } as never);
+
+    // Screen and compatibility ran for BOTH candidates.
+    expect(screen).toHaveBeenCalledTimes(2);
+    expect(evaluate).toHaveBeenCalledTimes(2);
+
+    // Web fact-check ran ONLY for the normal candidate, never for bankDirect.
+    expect(verify).toHaveBeenCalledTimes(1);
+    expect(verify.mock.calls[0][0]).toEqual(['A model-authored claim.']);
+
+    // Paid quality judge ran ONLY for the normal candidate, never for bankDirect.
+    expect(judge).toHaveBeenCalledTimes(1);
+    expect(judge).toHaveBeenCalledWith(
+      expect.objectContaining({ candidateId: 'cand-n-1' }),
+    );
+
+    // bankDirect candidate received SUPPORTED factVerification from bank readings
+    // and transitioned to awaiting_review with all checkpoints intact.
+    const bd = rowsById.get(bankDirectRow._id) as {
+      status: string;
+      factVerification: {
+        state: string;
+        automaticAdvance: boolean;
+        claims: Array<{ reason: string }>;
+      };
+      qualityEvaluation: unknown;
+    };
+    expect(bd.factVerification.state).toBe('SUPPORTED');
+    expect(bd.factVerification.automaticAdvance).toBe(true);
+    expect(bd.factVerification.claims.map((c) => c.reason)).toEqual([
+      'FAMILY_BANK_SOURCED_READINGS',
+      'FAMILY_BANK_SOURCED_READINGS',
+    ]);
+    expect(bd.qualityEvaluation).toBeNull();
+    expect(bd.status).toBe('awaiting_review');
+    expect(awaitReview).toHaveBeenCalledTimes(1);
+  });
+});

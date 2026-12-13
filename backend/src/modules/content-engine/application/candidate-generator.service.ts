@@ -95,6 +95,7 @@ import {
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import {
   applyFamilyBankEntry,
+  bankEntryCardText,
   familyBankBrief,
   familyBankClaims,
   familyBankEntityId,
@@ -2181,6 +2182,8 @@ export interface CandidateAuthoring {
   answerBasis?: 'reasoning' | 'knowledge-anchored';
   playerReasoningStrategy?: string;
   domainDescription?: string;
+  /** Bank-Direct fast path: constructed deterministically from a catalog bank entry without an LLM call. */
+  bankDirect?: boolean;
   /** The model's own claim that correctValue = min + stepsFromMin * step. */
   stepsFromMin?: number;
   assignedSlot?: {
@@ -2572,6 +2575,31 @@ export class CandidateGeneratorService {
         `no unused bank entry fits slot(s) ${bank.unplanned.join(', ')} — the family's bank holds no entry for the template, or the batch asks for more than it holds`,
       );
     }
+    // Bank-Direct fast path: when every slot in a Bomb text-card batch is
+    // backed by a fully specified catalog bank entry (fixed variantPrompt,
+    // explicit cardText, accepted answers, >= 2 sourced readings, and subject),
+    // the engine constructs the candidates deterministically without calling
+    // the LLM or reserving/settling budget. Mixed batches stay on the LLM path.
+    const bankDirectBombTextCards =
+      !fullyComposed &&
+      input.context.mechanicKey === BOMB_SLUG &&
+      count > 0 &&
+      fcSlots.length === count &&
+      fcSlots.every((slot, ordinal) => {
+        if (slot?.evidenceType !== 'none') return false;
+        if (isComposedFamily(slot.familyKey)) return false;
+        if (!slot.variantPrompt?.trim()) return false;
+        const banked = bank.plans.get(ordinal);
+        if (!banked) return false;
+        const { entry } = banked;
+        return (
+          Boolean(bankEntryCardText(entry)) &&
+          (entry.accepted?.length ?? 0) > 0 &&
+          (entry.readings?.length ?? 0) >= 2 &&
+          (entry.subject?.length ?? 0) > 0
+        );
+      });
+    const skipModel = fullyComposed || bankDirectBombTextCards;
     // «كم مدة الأغنية؟»: the engine picks the store track and its duration
     // is the answer, before the model is asked; the question is the
     // engine's too, so the model's slot is a placeholder.
@@ -2852,7 +2880,7 @@ export class CandidateGeneratorService {
       spec !== undefined
         ? spec.reasoningEffort
         : resolveReasoningEffort(this.config);
-    if (!fullyComposed) {
+    if (!skipModel) {
       await this.budget.reserve({
         reservationId,
         jobId: input.jobId,
@@ -2900,7 +2928,7 @@ export class CandidateGeneratorService {
     let providerUsage:
       | { promptTokens?: number; completionTokens?: number; totalTokens?: number }
       | undefined;
-    if (!fullyComposed) {
+    if (!skipModel) {
       try {
         const result = await provider.generateText({
           model,
@@ -3000,7 +3028,31 @@ export class CandidateGeneratorService {
     );
     const parsed: ParsedCandidate[] = fullyComposed
       ? Array.from({ length: count }, () => ({ draft: {}, factualClaims: [] }))
-      : this.parse(raw, count, answerMode, {
+      : bankDirectBombTextCards
+        ? fcSlots.map((slot, ordinal) => {
+            const entry = bank.plans.get(ordinal)!.entry;
+            const cardText = bankEntryCardText(entry)!;
+            const slotPrompt = slot.variantPrompt!.trim();
+            return {
+              factualClaims: familyBankClaims(entry),
+              draft: {
+                prompt: { ar: slotPrompt },
+                answerPayload: {
+                  mode: 'match',
+                  acceptedAnswers: [...entry.accepted!],
+                },
+                mechanicPayload: {
+                  bombTextCard: { text: cardText },
+                },
+              },
+              authoring: {
+                concept: `«${entry.subject![0]}» — ${entry.brief}`,
+                angle: 'identify',
+                bankDirect: true,
+              },
+            };
+          })
+        : this.parse(raw, count, answerMode, {
           requireSlotIdentity: hasCreativeSlots,
           mechanicKey: input.context.mechanicKey,
           songCatalog,

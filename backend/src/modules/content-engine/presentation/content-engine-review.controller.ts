@@ -27,6 +27,7 @@ import {
   UploadedCandidateMediaFile,
 } from '../application/candidate-media-review.service';
 import {
+  BulkApproveAndPublishDto,
   CandidateApprovalDto,
   CandidateAssessmentDto,
   CandidateEditDto,
@@ -103,6 +104,16 @@ export class ContentEngineReviewController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return envelope(await this.review.assess(candidateId, dto, user));
+  }
+
+  @Post('candidates/bulk-approve-and-publish')
+  async bulkApproveAndPublish(
+    @Body() dto: BulkApproveAndPublishDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(
+      await this.review.bulkApproveAndPublish(dto, user, this.media),
+    );
   }
 
   @Post('candidates/:candidateId/approve')
