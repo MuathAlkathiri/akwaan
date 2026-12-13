@@ -120,6 +120,36 @@ export const createCanonicalDraft = (
 export const publishCandidateReady = (candidateId: string, expectedRevision: number) =>
   unwrap<ContentItem>(apiClient.post(`/admin/content-engine/candidates/${candidateId}/publish-ready`, { expectedRevision }));
 
+export interface BulkApproveAndPublishItem {
+  candidateId: string;
+  expectedRevision: number;
+  mediaReviewRevision?: number;
+  approveComposerMedia?: boolean;
+}
+
+export interface BulkApproveAndPublishItemResult {
+  candidateId: string;
+  status: "approved" | "failed";
+  contentItemId?: string;
+  errorCode?: string;
+  errorMessage?: string;
+}
+
+export interface BulkApproveAndPublishResponse {
+  results: BulkApproveAndPublishItemResult[];
+  approvedCount: number;
+  failedCount: number;
+}
+
+export const bulkApproveAndPublishCandidates = (
+  candidates: BulkApproveAndPublishItem[],
+) =>
+  unwrap<BulkApproveAndPublishResponse>(
+    apiClient.post("/admin/content-engine/candidates/bulk-approve-and-publish", {
+      candidates,
+    }),
+  );
+
 /** A batch request: the authorable combination plus how many candidates. */
 export type RyoRequestedDifficulty =
   "mixed" | "easy" | "medium" | "relatively_difficult";

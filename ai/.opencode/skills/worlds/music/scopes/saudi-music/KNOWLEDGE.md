@@ -492,8 +492,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "مشتاقة",
-            "مشتاقه"
+            "مشتاقة"
           ],
           "difficulty": "easy"
         },
@@ -593,8 +592,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "الرعشة",
-            "الرعشه"
+            "الرعشة"
           ],
           "difficulty": "medium"
         }
@@ -675,8 +673,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "المسافر",
-            "مسافر"
+            "المسافر"
           ],
           "difficulty": "medium"
         },
@@ -701,9 +698,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "الأماكن",
-            "الاماكن",
-            "اماكن"
+            "الأماكن"
           ],
           "difficulty": "hard"
         },
@@ -754,8 +749,7 @@ must match established usage.
             }
           ],
           "accepted": [
-            "مذهلة",
-            "مذهله"
+            "مذهلة"
           ],
           "difficulty": "easy"
         },

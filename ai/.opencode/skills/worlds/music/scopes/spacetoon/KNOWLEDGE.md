@@ -370,8 +370,7 @@ remakes and covers, anything about the show's plot (Anime World).
             }
           ],
           "accepted": [
-            "أسرار المحيط",
-            "اسرار المحيط"
+            "أسرار المحيط"
           ],
           "difficulty": "hard"
         },
@@ -397,7 +396,6 @@ remakes and covers, anything about the show's plot (Anime World).
           ],
           "accepted": [
             "الكابتن ماجد",
-            "كابتن ماجد",
             "Captain Majid",
             "Captain Tsubasa"
           ],
@@ -425,9 +423,6 @@ remakes and covers, anything about the show's plot (Anime World).
           ],
           "accepted": [
             "الحديقة السرية",
-            "الحديقه السريه",
-            "الحديقة السريه",
-            "الحديقه السرية",
             "The Secret Garden"
           ],
           "difficulty": "medium"
@@ -485,6 +480,128 @@ remakes and covers, anything about the show's plot (Anime World).
         }
       ],
       "capacity": 7
+    },
+    {
+      "familyKey": "release-year",
+      "name": "سنة نزول الكرتون الأصلي",
+      "description": "سنة العرض الأول للأنمي أو الكرتون الأصلي (الياباني/العالمي) المرتبط بشارة من قائمة سبيستون المثبّتة، على مسطرة سنوات. السنة لازم تكون سنة العرض الأصلي المتفق عليها وموثّقة من مصدرين، لا سنة الدبلجة العربية ولا سنة رفع المقطع.",
+      "playerSolve": "ثبّت حقبة الكرتون من أسلوب رسمه وجيله، وبعدها قرّب السنة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "show-original-year",
+          "name": "سنة الأنمي أو الكرتون الأصلي",
+          "brief": "سنة العرض الأصلي لكرتون من قائمة شارات سبيستون المثبّتة"
+        }
+      ],
+      "capacity": 26
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "غنّ الشارة",
+      "description": "مقطع شهير من شارة سبيستون الأصلية (مطلع الشارة أو اللازمة أو نداء مميز)، مدته 3–8 ثوانٍ، ويقلّد اللاعبون نفس البارت بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للحن والنبرة والكلمات (0–100%). الشارة الأصلية المذاعة فقط — بلا كوفر ولا بيانو ولا ريمكس.",
+      "playerSolve": "اسمع مطلع الشارة أو لازمتها وغنّها بنفس اللحن والنبرة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "iconic-hook",
+          "name": "اللازمة المشهورة",
+          "brief": "اللازمة اللي يرددها الكل من شارة سبيستون الأصلية، بنوع speech ومدة 3–8 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "song-intro",
+          "name": "مطلع الشارة",
+          "brief": "أول جملة مغنّاة في شارة سبيستون الأصلية، بنوع speech ومدة 3–8 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "vocal-signature",
+          "name": "نداء أو صيحة مميزة",
+          "brief": "نداء أو صيحة قصيرة تميّز الشارة، بنوع sound-effect ومدة 3–7 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 26
+    },
+    {
+      "familyKey": "lyric-to-show",
+      "name": "من أي شارة؟",
+      "description": "جملة أيقونية قصيرة (4 كلمات أو أقل) من شارة كرتون من قائمة سبيستون المثبّتة، بلا ذكر اسم الكرتون، واللاعب يختار اسم الكرتون من 4 خيارات بنفس المزاج والحقبة. يُمنع تكرار نفس الجملة المستخدمة في بطاقات القنبلة (D-007)، وتُستبعد أغاني القناة (يا طيبة، أنا وأخي، أنا وأختي).",
+      "playerSolve": "اسمع الجملة في راسك بلحن الشارة، وميّز الكرتون بين أربع شارات بنفس المزاج.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "quote-to-cartoon",
+          "name": "من شارة أي كرتون؟",
+          "brief": "جملة من 4 كلمات أو أقل من شارة سبيستون (بدون اسم الكرتون) و4 خيارات بنفس المزاج"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "lyric-completion",
+      "name": "كمّل الشارة",
+      "description": "بداية جملة مشهورة من شارة سبيستون، ويختار اللاعب التكملة الصحيحة من 4 خيارات تركب على اللحن والوزن. شرط المالك الصارم (2026-12-13): التكملة (الجواب وكل خيار مشتّت) لازم تكون كلمة واحدة فقط، ومجموع المعروض والتكملة لا يتعدى 4 كلمات. يُمنع تكرار نفس السطر المستخدم في القنبلة (D-007)، والشارة من قائمة سبيستون المثبّتة فقط.",
+      "playerSolve": "كمّل اللحن في راسك واختر الكلمة الوحيدة الصحيحة من أربع كلمات تركب على الوزن.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "one-word-completion",
+          "name": "كمّل الشارة بكلمة واحدة",
+          "brief": "مقطع قصير من الشارة وتكملته كلمة واحدة فقط في كل خيار (المعروض + التكملة ≤ 4 كلمات)"
+        }
+      ],
+      "capacity": 40
     }
   ]
 }

@@ -1,6 +1,7 @@
 import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
+  ArrayMinSize,
   IsArray,
   IsBoolean,
   IsIn,
@@ -179,6 +180,35 @@ export class CandidateRejectionDto {
 
 export class CreateCandidateDraftDto {
   @IsInt() @Min(0) expectedRevision!: number;
+}
+
+export class BulkApproveAndPublishItemDto {
+  @Transform(trimString)
+  @IsString()
+  @IsNotEmpty()
+  candidateId!: string;
+
+  @IsInt()
+  @Min(0)
+  expectedRevision!: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  mediaReviewRevision?: number;
+
+  @IsOptional()
+  @IsBoolean()
+  approveComposerMedia?: boolean;
+}
+
+export class BulkApproveAndPublishDto {
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(50)
+  @ValidateNested({ each: true })
+  @Type(() => BulkApproveAndPublishItemDto)
+  candidates!: BulkApproveAndPublishItemDto[];
 }
 
 /**

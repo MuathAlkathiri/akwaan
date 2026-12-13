@@ -461,8 +461,7 @@ associations are deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "ممكنة",
-            "ممكنه"
+            "ممكنة"
           ],
           "difficulty": "easy"
         },
@@ -512,8 +511,7 @@ associations are deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "بتكلمني",
-            "بتكلمنى"
+            "بتكلمني"
           ],
           "difficulty": "easy"
         },
@@ -595,7 +593,6 @@ associations are deterministic and safe for flagship material.
           "accepted": [
             "تملي معاك",
             "تملي معك",
-            "تملى معاك",
             "Tamally Maak"
           ],
           "difficulty": "medium"
@@ -675,7 +672,6 @@ associations are deterministic and safe for flagship material.
           ],
           "accepted": [
             "سيدي وصالك",
-            "سيدى وصالك",
             "Sidi Wesalak"
           ],
           "difficulty": "medium"
@@ -702,7 +698,6 @@ associations are deterministic and safe for flagship material.
           ],
           "accepted": [
             "داري يا قلبي",
-            "دارى يا قلبى",
             "Dari Ya Alby",
             "Dari Ya Qalbi"
           ],

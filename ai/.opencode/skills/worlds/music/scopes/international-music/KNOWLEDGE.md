@@ -582,8 +582,7 @@ time-sensitive fact. Arabic transliterations must match common usage
           ],
           "accepted": [
             "all",
-            "أول",
-            "اول"
+            "أول"
           ],
           "difficulty": "easy"
         },
@@ -724,8 +723,7 @@ time-sensitive fact. Arabic transliterations must match common usage
           ],
           "accepted": [
             "Shake It Off",
-            "شيك إت أوف",
-            "شيك ات اوف"
+            "شيك إت أوف"
           ],
           "difficulty": "easy"
         },
@@ -752,8 +750,7 @@ time-sensitive fact. Arabic transliterations must match common usage
           ],
           "accepted": [
             "Espresso",
-            "إسبريسو",
-            "اسبريسو"
+            "إسبريسو"
           ],
           "difficulty": "easy"
         },

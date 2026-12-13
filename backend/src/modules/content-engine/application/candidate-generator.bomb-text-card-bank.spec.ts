@@ -117,10 +117,18 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
     };
   };
 
-  async function run(concept?: (entry: FamilyBankEntry) => string) {
+  async function run(options?: {
+    concept?: (entry: FamilyBankEntry) => string;
+    contextOverride?: ResolvedAuthoringContext;
+    slotsOverride?: typeof slots;
+  }) {
+    const activeContext = options?.contextOverride ?? context;
+    const activeSlots = options?.slotsOverride ?? slots;
     const updateOne = jest.fn(() => ({
       exec: async () => ({ matchedCount: 1 }),
     }));
+    const reserve = jest.fn(async () => ({ reservedMicros: 1000 }));
+    const settle = jest.fn(async () => ({ actualMicros: 800 }));
     const generateText = jest.fn(async (request: unknown) => {
       // The brief names the entry drawn for each slot, in slot order.
       const brief = JSON.stringify(request);
@@ -133,7 +141,7 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
         return {
           slotIndex,
           ...draft,
-          ...(concept ? { concept: concept(hit.entry) } : {}),
+          ...(options?.concept ? { concept: options.concept(hit.entry) } : {}),
         };
       });
       return {
@@ -155,10 +163,7 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
     const generator = new CandidateGeneratorService(
       { updateOne } as never,
       { holdsLease: async () => true } as never,
-      {
-        reserve: jest.fn(async () => ({ reservedMicros: 1000 })),
-        settle: jest.fn(async () => ({ actualMicros: 800 })),
-      } as never,
+      { reserve, settle } as never,
       config,
       { generateText } as never,
       new ComposedVisualService(new SvgRasterizer(), { ingestBytes } as never),
@@ -167,16 +172,16 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
       jobId: '6b1ee54083296ae0accb546',
       leaseEpoch: 1,
       attempt: 1,
-      context,
-      count: slots.length,
+      context: activeContext,
+      count: activeSlots.length,
       generationPlan: {
         ...new GenerationPlannerService().plan({
           worldKey: 'music',
           scopeKey: 'spacetoon',
           mechanicKey: BOMB_SLUG,
-          count: slots.length,
+          count: activeSlots.length,
         }),
-        slots,
+        slots: activeSlots,
       } as never,
     } as never);
     const stored = (
@@ -220,7 +225,7 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
         }),
       };
     });
-    return { stored, screened };
+    return { stored, screened, generateText, reserve, settle, ingestBytes };
   }
 
   const blockers = (result: {
@@ -239,10 +244,16 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
     for (const { variant } of planned) expect(variant.prompt).toBeTruthy();
   });
 
-  it('keeps every entry on its subject, and the screen blocks none of them', async () => {
-    const { stored, screened } = await run();
+  it('runs Bank-Direct with 0 LLM calls and 0 budget reservations, draws every PNG card, and passes the screen with 0 blockers', async () => {
+    const { stored, screened, generateText, reserve, settle, ingestBytes } =
+      await run();
+    expect(generateText).not.toHaveBeenCalled();
+    expect(reserve).not.toHaveBeenCalled();
+    expect(settle).not.toHaveBeenCalled();
+    expect(ingestBytes).toHaveBeenCalledTimes(planned.length);
     expect(stored).toHaveLength(planned.length);
     for (const { row, result } of screened) {
+      expect(row.authoring.bankDirect).toBe(true);
       expect(row.authoring.familyBankSubject).toEqual({ status: 'matched' });
       // The drawn card still waits for a person to approve it, like any
       // Bomb picture, but that is readiness, after the screen.
@@ -250,12 +261,41 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
       expect(row.draft.mechanicPayload).toEqual({
         bombTextCard: { text: expect.any(String) },
       });
+      expect(row.draft.media).toBeDefined();
     }
   }, 60000);
 
-  it('still refuses a draft whose concept is about another cartoon', async () => {
-    const { screened } = await run(() => 'بطاقة نصية من شارة «ساندي بل»');
-    for (const { result } of screened)
+  it('keeps non-bank-direct batches on the LLM path and still refuses an off-subject concept', async () => {
+    // Strip the literal cardText marker from briefs so the batch does NOT
+    // qualify for Bank-Direct and must run through the LLM path as before.
+    const llmFamilies = families.map((family) =>
+      family.bank
+        ? {
+            ...family,
+            bank: family.bank.map((entry) => ({
+              ...entry,
+              brief: entry.brief.replace(
+                /نص البطاقة\s*\(cardText\)\s*حرفيًا:\s*«[^»]+»\.?/,
+                '',
+              ),
+            })),
+          }
+        : family,
+    );
+    const llmContext = {
+      ...context,
+      canonicalFamilies: { families: llmFamilies },
+    } as unknown as ResolvedAuthoringContext;
+    const { screened, generateText, reserve, settle } = await run({
+      concept: () => 'بطاقة نصية من شارة «ساندي بل»',
+      contextOverride: llmContext,
+    });
+    expect(generateText).toHaveBeenCalledTimes(1);
+    expect(reserve).toHaveBeenCalledTimes(1);
+    expect(settle).toHaveBeenCalledTimes(1);
+    for (const { row, result } of screened) {
+      expect(row.authoring.bankDirect).toBeUndefined();
       expect(blockers(result)).toContain('FAMILY_BANK_OFF_SUBJECT');
+    }
   }, 60000);
 });

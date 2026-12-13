@@ -425,8 +425,7 @@ credits, chart and view counts, anything about an artist's death.
             }
           ],
           "accepted": [
-            "أنا",
-            "انا"
+            "أنا"
           ],
           "difficulty": "easy"
         },
@@ -476,8 +475,7 @@ credits, chart and view counts, anything about an artist's death.
             }
           ],
           "accepted": [
-            "الهوى",
-            "الهوي"
+            "الهوى"
           ],
           "difficulty": "easy"
         },
@@ -583,9 +581,7 @@ credits, chart and view counts, anything about an artist's death.
           ],
           "accepted": [
             "قالوا ترى",
-            "قالو ترى",
-            "قالوا تري",
-            "قالو تري"
+            "قالو ترى"
           ],
           "difficulty": "medium"
         },
@@ -610,8 +606,7 @@ credits, chart and view counts, anything about an artist's death.
             }
           ],
           "accepted": [
-            "تقوى الهجر",
-            "تقوي الهجر"
+            "تقوى الهجر"
           ],
           "difficulty": "easy"
         },

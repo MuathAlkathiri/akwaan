@@ -525,6 +525,9 @@ function MediaSlotCard({
   const imageSuggestions = (slot?.suggestions ?? []).filter(
     (suggestion) => suggestion.mediaType !== "audio",
   );
+  const scopeKey =
+    candidate.job?.scopeKey ?? candidate.canonicalTarget?.scopeKey;
+  const defaultYoutubeStartSeconds = scopeKey === "spacetoon" ? 0 : undefined;
 
   return (
     <article
@@ -722,6 +725,7 @@ function MediaSlotCard({
                     slot?.pendingFetch?.downloadUrl === suggestion.downloadUrl
                   }
                   waitingStart={slot?.pendingFetch?.startSeconds}
+                  defaultStartSeconds={defaultYoutubeStartSeconds}
                   onChoose={(startSeconds) =>
                     mutation.mutate({
                       kind: "audioSuggestion",

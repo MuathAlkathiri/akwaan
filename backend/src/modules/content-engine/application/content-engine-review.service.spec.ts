@@ -1,4 +1,5 @@
 import { BadRequestException, ConflictException } from '@nestjs/common';
+import { CandidateMediaReviewService } from './candidate-media-review.service';
 import { ContentEngineReviewService } from './content-engine-review.service';
 
 const chain = <T>(value: T) => {
@@ -2074,5 +2075,458 @@ describe('«مو مكرر»: quick approval that acknowledges an overlap', () =>
         actor,
       ),
     ).rejects.toThrow('Detailed review is required');
+  });
+});
+
+describe('ContentEngineReviewService.bulkApproveAndPublish', () => {
+  const URL_COMPOSER =
+    '/uploads/world-content/content-items/composer-cleared.png';
+  const URL_WIKI = '/uploads/world-content/content-items/wiki-photo.png';
+
+  const makeHarness = (
+    initialCandidates: Array<Record<string, unknown>>,
+    jobMap: Record<string, Record<string, unknown>>,
+  ) => {
+    const store = new Map<string, Record<string, unknown>>(
+      initialCandidates.map((c) => [String(c.candidateId), structuredClone(c)]),
+    );
+    const candidates = {
+      findOne: jest.fn((filter: { candidateId?: string }) =>
+        chain(filter?.candidateId ? (store.get(filter.candidateId) ?? null) : null),
+      ),
+      findOneAndUpdate: jest.fn(),
+      updateOne: jest.fn(
+        (
+          filter: { candidateId?: string; mediaReviewRevision?: number },
+          update: {
+            $set?: Record<string, unknown>;
+            $push?: { mediaEvents?: unknown };
+          },
+        ) => {
+          const doc = filter.candidateId ? store.get(filter.candidateId) : null;
+          if (!doc) return chain({ matchedCount: 0, modifiedCount: 0 });
+          if (
+            filter.mediaReviewRevision !== undefined &&
+            (doc.mediaReviewRevision ?? 0) !== filter.mediaReviewRevision
+          ) {
+            return chain({ matchedCount: 0, modifiedCount: 0 });
+          }
+          if (update.$set) Object.assign(doc, update.$set);
+          if (update.$push?.mediaEvents) {
+            const events = Array.isArray(doc.mediaEvents) ? doc.mediaEvents : [];
+            events.push(update.$push.mediaEvents);
+            doc.mediaEvents = events;
+          }
+          return chain({ matchedCount: 1, modifiedCount: 1 });
+        },
+      ),
+      find: jest.fn(() => chain([])),
+    };
+    const jobs = {
+      findById: jest.fn((id: string) => chain(jobMap[id] ?? null)),
+    };
+    const publications = { findOne: jest.fn(() => chain(null)) };
+    const screen = {
+      beginBatch: jest.fn(),
+      screen: jest.fn(() => ({ passed: true, findings: [] })),
+      createSession: jest.fn(() => ({})),
+      loadHistoricalScope: jest.fn(async () => ({ status: 'COMPLETE' })),
+    };
+    const compatibility = {
+      evaluate: jest.fn(() => ({
+        status: 'COMPATIBLE',
+        preDraft: { readiness: 'ready', blockers: [], warnings: [] },
+        usedCanonicalReferences: true,
+        deferredChecks: [],
+      })),
+    };
+    const contentItems = { create: jest.fn(), update: jest.fn(), findOne: jest.fn() };
+    const worlds = {
+      findBySlug: jest.fn(async () => ({ _id: 'world-id', status: 'active' })),
+    };
+    const scopes = {
+      findBySlugInWorld: jest.fn(async (_worldId: string, slug: string) => ({
+        _id: `scope-${slug}`,
+        worldId: 'world-id',
+        name: slug,
+        slug,
+        status: 'active',
+        excludedChallengeTypeIds: [],
+      })),
+    };
+    const challengeTypes = {
+      findBySlug: jest.fn(async (slug: string) => ({
+        _id: `challenge-${slug}`,
+        name: slug,
+        slug,
+        family: slug,
+        itemStructure: 'discrete-triple',
+        answerMode: 'multiple_choice',
+        defaultPresentation: { inputType: 'multiple-choice' },
+        scoringRuleId: 'standard',
+        status: 'active',
+      })),
+    };
+    const mongoSession = {
+      withTransaction: async (fn: () => Promise<void>) => fn(),
+      endSession: async () => undefined,
+    };
+    const connection = {
+      startSession: jest.fn(async () => mongoSession),
+      model: jest.fn(() => ({
+        updateOne: jest.fn(() => chain({ matchedCount: 1 })),
+        find: jest.fn(() => chain([])),
+        findById: jest.fn(() => chain(null)),
+      })),
+    };
+
+    const service = new ContentEngineReviewService(
+      candidates as never,
+      jobs as never,
+      { find: jest.fn(() => chain([])) } as never,
+      publications as never,
+      connection as never,
+      screen as never,
+      compatibility as never,
+      contentItems as never,
+      worlds as never,
+      scopes as never,
+      challengeTypes as never,
+    );
+
+    const mediaReview = new CandidateMediaReviewService(
+      candidates as never,
+      jobs as never,
+      {} as never,
+      service,
+    );
+
+    return { service, mediaReview, store };
+  };
+
+  it('approves and publishes multiple candidates, auto-approving CLEARED akwaan-composer media via CandidateMediaReviewService', async () => {
+    const { service, mediaReview, store } = makeHarness(
+      [
+        candidate({
+          candidateId: 'cand-text',
+          jobId: 'job-text',
+          reviewRevision: 1,
+          mediaPlan: [],
+          mediaReviewRevision: 0,
+        }),
+        candidate({
+          candidateId: 'cand-composer',
+          jobId: 'job-media',
+          reviewRevision: 1,
+          mediaReviewRevision: 1,
+          mediaEvents: [],
+          draft: {
+            prompt: { ar: 'من هذا؟' },
+            media: { type: 'image', assets: [{ url: URL_COMPOSER }] },
+            answerPayload: {
+              mode: 'multiple_choice',
+              options: [
+                { id: 'a', label: { ar: 'أ' } },
+                { id: 'b', label: { ar: 'ب' } },
+              ],
+              correctOptionId: 'a',
+            },
+          },
+          mediaPlan: [
+            {
+              slotKey: 'subject-image',
+              purpose: 'gameplay',
+              required: true,
+              status: 'resolved',
+              asset: { url: URL_COMPOSER, mimetype: 'image/png' },
+              provenance: {
+                acquisition: 'generate',
+                provider: 'akwaan-composer',
+              },
+              rights: { status: 'CLEARED', source: 'provider' },
+              review: null,
+              rightsAcknowledgement: null,
+            },
+          ],
+        }),
+      ],
+      {
+        'job-text': {
+          _id: 'job-text',
+          mechanicKey: 'read-your-opponent',
+          worldKey: 'world',
+          scopeKey: 'scope',
+          status: 'awaiting_review',
+        },
+        'job-media': {
+          _id: 'job-media',
+          mechanicKey: 'ekshifni',
+          worldKey: 'world',
+          scopeKey: 'arab-media-stars',
+          status: 'awaiting_review',
+        },
+      },
+    );
+
+    const recordReviewSpy = jest.spyOn(mediaReview, 'recordReview');
+    const approveSpy = jest
+      .spyOn(service, 'approve')
+      .mockImplementation(async (candidateId, dto) => {
+        const doc = store.get(candidateId)!;
+        // Enforce that any governed slot is already media-approved before approve succeeds.
+        const slots = (doc.mediaPlan ?? []) as Array<{
+          required?: boolean;
+          review?: { status?: string } | null;
+        }>;
+        if (slots.some((s) => s.required && s.review?.status !== 'approved')) {
+          throw new ConflictException({
+            code: 'MEDIA_REVIEW_REQUIRED',
+            message: 'Required gameplay media needs a human media approval.',
+          });
+        }
+        doc.reviewStatus = 'approved';
+        doc.reviewRevision = dto.expectedRevision + 1;
+        return {
+          candidateId,
+          reviewRevision: doc.reviewRevision as number,
+          publishedContentItemId: null,
+        } as never;
+      });
+    const createDraftSpy = jest
+      .spyOn(service, 'createDraft')
+      .mockImplementation(async (candidateId, expectedRevision) => {
+        const doc = store.get(candidateId)!;
+        const contentItemId = `item-${candidateId}`;
+        doc.publishedContentItemId = contentItemId;
+        doc.reviewRevision = expectedRevision + 1;
+        return {
+          contentItemId,
+          status: 'draft',
+          alreadyCreated: false,
+        } as never;
+      });
+    const publishReadySpy = jest
+      .spyOn(service, 'publishReady')
+      .mockImplementation(async (candidateId, expectedRevision) => {
+        const doc = store.get(candidateId)!;
+        doc.reviewRevision = expectedRevision + 1;
+        return {
+          id: doc.publishedContentItemId,
+          status: 'ready',
+        } as never;
+      });
+
+    const result = await service.bulkApproveAndPublish(
+      {
+        candidates: [
+          { candidateId: 'cand-text', expectedRevision: 1 },
+          {
+            candidateId: 'cand-composer',
+            expectedRevision: 1,
+            mediaReviewRevision: 1,
+          },
+        ],
+      },
+      actor,
+      mediaReview,
+    );
+
+    expect(result).toEqual({
+      approvedCount: 2,
+      failedCount: 0,
+      results: [
+        {
+          candidateId: 'cand-text',
+          status: 'approved',
+          contentItemId: 'item-cand-text',
+        },
+        {
+          candidateId: 'cand-composer',
+          status: 'approved',
+          contentItemId: 'item-cand-composer',
+        },
+      ],
+    });
+    expect(recordReviewSpy).toHaveBeenCalledTimes(1);
+    expect(recordReviewSpy).toHaveBeenCalledWith(
+      'cand-composer',
+      'subject-image',
+      { expectedMediaReviewRevision: 1, status: 'approved' },
+      actor,
+    );
+    const updatedComposer = store.get('cand-composer')!;
+    expect(updatedComposer.mediaReviewRevision).toBe(2);
+    expect(
+      (updatedComposer.mediaPlan as Array<{ review?: { status?: string } }>)[0]
+        .review?.status,
+    ).toBe('approved');
+    expect(updatedComposer.mediaEvents).toEqual([
+      expect.objectContaining({ action: 'media_reviewed' }),
+    ]);
+    expect(approveSpy).toHaveBeenCalledWith(
+      'cand-composer',
+      {
+        expectedRevision: 1,
+        assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+        readyPublicationAuthorized: true,
+      },
+      actor,
+    );
+    expect(createDraftSpy).toHaveBeenCalledWith('cand-composer', 2, actor);
+    expect(publishReadySpy).toHaveBeenCalledWith('cand-composer', 3, actor);
+  });
+
+  it('isolates failures for stale revisions and unapproved non-composer media while succeeding for other candidates', async () => {
+    const { service, mediaReview, store } = makeHarness(
+      [
+        candidate({
+          candidateId: 'cand-stale',
+          jobId: 'job-text',
+          reviewRevision: 5,
+          mediaPlan: [],
+        }),
+        candidate({
+          candidateId: 'cand-non-composer',
+          jobId: 'job-media',
+          reviewRevision: 1,
+          mediaReviewRevision: 1,
+          draft: {
+            prompt: { ar: 'من هذا؟' },
+            media: { type: 'image', assets: [{ url: URL_WIKI }] },
+            answerPayload: {
+              mode: 'multiple_choice',
+              options: [
+                { id: 'a', label: { ar: 'أ' } },
+                { id: 'b', label: { ar: 'ب' } },
+              ],
+              correctOptionId: 'a',
+            },
+          },
+          mediaPlan: [
+            {
+              slotKey: 'subject-image',
+              purpose: 'gameplay',
+              required: true,
+              status: 'resolved',
+              asset: { url: URL_WIKI, mimetype: 'image/png' },
+              provenance: {
+                acquisition: 'retrieve',
+                provider: 'wikimedia-commons',
+              },
+              rights: { status: 'CLEARED', source: 'media-rights' },
+              review: null,
+              rightsAcknowledgement: null,
+            },
+          ],
+        }),
+        candidate({
+          candidateId: 'cand-ok',
+          jobId: 'job-text',
+          reviewRevision: 2,
+          mediaPlan: [],
+        }),
+      ],
+      {
+        'job-text': {
+          _id: 'job-text',
+          mechanicKey: 'read-your-opponent',
+          worldKey: 'world',
+          scopeKey: 'scope',
+          status: 'awaiting_review',
+        },
+        'job-media': {
+          _id: 'job-media',
+          mechanicKey: 'ekshifni',
+          worldKey: 'world',
+          scopeKey: 'arab-media-stars',
+          status: 'awaiting_review',
+        },
+      },
+    );
+
+    const recordReviewSpy = jest.spyOn(mediaReview, 'recordReview');
+    jest
+      .spyOn(service, 'approve')
+      .mockImplementation(async (candidateId, dto) => {
+        const doc = store.get(candidateId)!;
+        const slots = (doc.mediaPlan ?? []) as Array<{
+          required?: boolean;
+          review?: { status?: string } | null;
+        }>;
+        if (slots.some((s) => s.required && s.review?.status !== 'approved')) {
+          throw new ConflictException({
+            code: 'MEDIA_REVIEW_REQUIRED',
+            message: 'Required gameplay media needs a human media approval.',
+          });
+        }
+        doc.reviewStatus = 'approved';
+        doc.reviewRevision = dto.expectedRevision + 1;
+        return {
+          candidateId,
+          reviewRevision: doc.reviewRevision as number,
+          publishedContentItemId: null,
+        } as never;
+      });
+    jest
+      .spyOn(service, 'createDraft')
+      .mockImplementation(async (candidateId, expectedRevision) => {
+        const doc = store.get(candidateId)!;
+        const contentItemId = `item-${candidateId}`;
+        doc.publishedContentItemId = contentItemId;
+        doc.reviewRevision = expectedRevision + 1;
+        return {
+          contentItemId,
+          status: 'draft',
+          alreadyCreated: false,
+        } as never;
+      });
+    jest
+      .spyOn(service, 'publishReady')
+      .mockImplementation(async (candidateId, expectedRevision) => {
+        const doc = store.get(candidateId)!;
+        doc.reviewRevision = expectedRevision + 1;
+        return {
+          id: doc.publishedContentItemId,
+          status: 'ready',
+        } as never;
+      });
+
+    const result = await service.bulkApproveAndPublish(
+      {
+        candidates: [
+          { candidateId: 'cand-stale', expectedRevision: 1 },
+          {
+            candidateId: 'cand-non-composer',
+            expectedRevision: 1,
+            mediaReviewRevision: 1,
+          },
+          { candidateId: 'cand-ok', expectedRevision: 2 },
+        ],
+      },
+      actor,
+      mediaReview,
+    );
+
+    expect(recordReviewSpy).not.toHaveBeenCalled();
+    expect(result.approvedCount).toBe(1);
+    expect(result.failedCount).toBe(2);
+    expect(result.results).toEqual([
+      expect.objectContaining({
+        candidateId: 'cand-stale',
+        status: 'failed',
+        errorCode: 'ConflictException',
+        errorMessage: 'Candidate changed; reload before reviewing',
+      }),
+      expect.objectContaining({
+        candidateId: 'cand-non-composer',
+        status: 'failed',
+        errorCode: 'MEDIA_REVIEW_REQUIRED',
+      }),
+      {
+        candidateId: 'cand-ok',
+        status: 'approved',
+        contentItemId: 'item-cand-ok',
+      },
+    ]);
   });
 });
