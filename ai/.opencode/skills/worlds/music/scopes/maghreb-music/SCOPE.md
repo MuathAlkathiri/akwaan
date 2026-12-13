@@ -15,7 +15,7 @@
   obscure local tracks unfamiliar to broader Arab players; songs with
   contested attribution.
 - `excludedChallengeTypeIds`: []
-- Pattern exclusions: verbatim lyrics longer than four words.
+- Pattern exclusions: verbatim lyrics longer than four words, except القنبلة's «الكلمة الناقصة» (`lyric-missing-word`), which may show one line of the song of up to six words, the blank included: a single line that never runs into the next, exactly one blank, and the blank is never a word of the song's title (D-141). «اسم الأغنية أو الفنان» (`lyric-to-song`) keeps four.
 - Safety: keep country and artist diversity across Morocco, Algeria, and
   Tunisia — no single artist may dominate a pool. Balance current (2024–2026),
   modern, and classic Raï/pop eras. Arabic artist names with verified

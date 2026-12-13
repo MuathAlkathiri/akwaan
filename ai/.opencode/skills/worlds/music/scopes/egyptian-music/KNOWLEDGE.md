@@ -45,7 +45,7 @@ associations are deterministic and safe for flagship material.
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **الأغاني المصرية (`music.egyptian-music`)**. أعمدتها الأربعة هي لوح عالم الأغاني (§3.1): توقيع العالم «من أول نغمة» (`first-note`، يدوي — المحرك ما يولّده) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. القنبلة صورة حقيقية فقط والصوت ممنوع فيها (§25.4)، والسؤال في كل عائلة قنبلة هو `prompt` الـ variant حرفيًا. اختار المالك هذه العوائل يوم 2026-12-08. مقاطع «تقليد الصوت» يجيبها المحرك من معاينة الأغنية الرسمية في iTunes (`audioSource: song-preview`)، وحقوقها استرشادية وليست مُخلاة (D-012).
+الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **الأغاني المصرية (`music.egyptian-music`)**. أعمدتها الأربعة هي لوح عالم الأغاني (§3.1): توقيع العالم «من أول نغمة» (`first-note`، يدوي — المحرك ما يولّده) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. القنبلة صورة حقيقية أو بطاقة يرسمها المحرك، والصوت ممنوع فيها (§25.4)، والسؤال في كل عائلة قنبلة هو `prompt` الـ variant حرفيًا. اختار المالك هذه العوائل يوم 2026-12-08. مقاطع «تقليد الصوت» يجيبها المحرك من معاينة الأغنية الرسمية في iTunes (`audioSource: song-preview`)، وحقوقها استرشادية وليست مُخلاة (D-012). وعائلتا القنبلة «الكلمة الناقصة» (`lyric-missing-word`) و«اسم الأغنية» (`lyric-to-song`) بطاقة نصية يرسمها المحرك صورةً للعنصر (D-140): السؤال القصير في `prompt` عنوان، والكلمات في `cardText`، وحد الكلمات في D-141. نصوصهما من البنك بس، وكل سطر متحقق من مصدرين (اعتمدها المالك في البوابة 1، 2026-12-13؛ التصميم في `docs/content/scopes/music/BOMB_TEXT_CARD_ANGLES.md`).
 
 ```akwaan-families
 {
@@ -386,6 +386,146 @@ associations are deterministic and safe for flagship material.
         }
       ],
       "capacity": 100
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من أغنية مصرية وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الأغنية حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الأغنية. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "tamly-maak-tendahlak",
+          "variant": "missing-word",
+          "brief": "«تملي معاك» (عمرو دياب). نص البطاقة (cardText) حرفيًا: «تملي عنيا ____». والجواب «تندهلك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تملي معاك",
+            "عمرو دياب"
+          ],
+          "readings": [
+            {
+              "source": "Karafun",
+              "url": "https://www.karafun.com/karaoke/amr-diab/tamly-maak/",
+              "quote": "تملي عينيا تندهلك"
+            },
+            {
+              "source": "lyricstranslate.com",
+              "url": "https://lyricstranslate.com/en/Amr-Diab-Tamally-Maak-lyrics.html",
+              "quote": "تملي عنيا تندهلك"
+            }
+          ],
+          "accepted": [
+            "تندهلك",
+            "تندهالك"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 1
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الأغنية أو الفنان",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من أغنية مصرية، واللاعب يكتب اسم الأغنية. السؤال `prompt` هو «وش اسم الأغنية؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها اسم الأغنية ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "tamly-maak-kon",
+          "variant": "name-the-song",
+          "brief": "«تملي معاك» (عمرو دياب). نص البطاقة (cardText) حرفيًا: «ولو حواليا كل الكون». والجواب «تملي معاك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تملي معاك",
+            "عمرو دياب"
+          ],
+          "readings": [
+            {
+              "source": "Karafun",
+              "url": "https://www.karafun.com/karaoke/amr-diab/tamly-maak/",
+              "quote": "ولو حوليا كل الكون"
+            },
+            {
+              "source": "lyricstranslate.com",
+              "url": "https://lyricstranslate.com/en/Amr-Diab-Tamally-Maak-lyrics.html",
+              "quote": "ولو حواليا كل الكون"
+            }
+          ],
+          "accepted": [
+            "تملي معاك",
+            "تملي معك",
+            "تملى معاك",
+            "Tamally Maak"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "nour-el-ain-khayali",
+          "variant": "name-the-song",
+          "brief": "«نور العين» (عمرو دياب). نص البطاقة (cardText) حرفيًا: «يا ساكن خيالي». والجواب «نور العين». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "نور العين",
+            "عمرو دياب"
+          ],
+          "readings": [
+            {
+              "source": "Karafun",
+              "url": "https://www.karafun.com/karaoke/amr-diab/nour-el-ain/",
+              "quote": "يا ساكن خيالي"
+            },
+            {
+              "source": "lyricstranslate.com",
+              "url": "https://lyricstranslate.com/en/amr-diab-%D9%86%D9%88%D8%B1-%D8%A7%D9%84%D8%B9%D9%8A%D9%86-nour-el-ein-lyrics.html",
+              "quote": "يا ساكن خيالي"
+            }
+          ],
+          "accepted": [
+            "نور العين",
+            "Nour El Ain"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 2
     }
   ]
 }

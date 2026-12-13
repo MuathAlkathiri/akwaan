@@ -43,9 +43,12 @@ import {
 } from '../domain/candidate-media-intent';
 import {
   BOMB_IMAGE_SLOT,
+  bombTextCardText,
   expectsGameplayPicture,
   familyModalityOf,
+  isBombTextCard,
 } from '../domain/media-requirements';
+import { readTextCard, TextCardError } from '../domain/bomb-text-card';
 import {
   ScreenFinding,
   EngineCandidateDocument,
@@ -1372,7 +1375,12 @@ export class DeterministicScreenService {
     if (payload.mode === 'match') {
       findings.push(
         ...(screenOptions?.mechanicKey === BOMB_SLUG
-          ? this.screenBomb(prompt, payload.acceptedAnswers, authoring)
+          ? this.screenBomb(
+              prompt,
+              payload.acceptedAnswers,
+              authoring,
+              bombTextCardText(draft),
+            )
           : screenOptions?.mechanicKey === MARHALA_SLUG
             ? // D-123: المرحلة is answered by choosing, never by typing.
               [
@@ -2104,10 +2112,55 @@ export class DeterministicScreenService {
    * the right picture is a person's. This only notices when a candidate cannot
    * be searched for, so the reviewer knows the image must be supplied by hand.
    */
+  /**
+   * A Bomb text card's content (D-140), drawn as its picture: it has its own
+   * limit (the card's 160 characters, one missing word), and it may not
+   * show the answer, which the prompt's leak check cannot see.
+   */
+  private bombTextCardFindings(
+    cardText: string,
+    rawAnswers: unknown,
+  ): ScreenFinding[] {
+    if (!cardText.trim()) {
+      return [
+        blocking(
+          'BOMB_TEXT_CARD_TEXT_REQUIRED',
+          'a text card needs the content its picture shows',
+        ),
+      ];
+    }
+    try {
+      readTextCard(cardText);
+    } catch (error) {
+      if (!(error instanceof TextCardError)) throw error;
+      return [blocking(error.code, error.message)];
+    }
+    // Word by word, so a leading «ال» on any word folds the same way.
+    const words = (value: string) =>
+      value
+        .split(/[\s،,.؟?!:؛;«»"'()\-]+/)
+        .map((word) => normalizeAnswer(word))
+        .filter(Boolean)
+        .join(' ');
+    const card = ` ${words(cardText.replace(/_{3,}/g, ' '))} `;
+    const leaked = (Array.isArray(rawAnswers) ? rawAnswers : [])
+      .map((answer) => words(String(answer ?? '')))
+      .find((answer) => answer && card.includes(` ${answer} `));
+    return leaked
+      ? [
+          blocking(
+            'BOMB_TEXT_CARD_ANSWER_LEAK',
+            `the card shows the answer «${leaked}»`,
+          ),
+        ]
+      : [];
+  }
+
   private screenBomb(
     prompt: string,
     rawAnswers: unknown,
     authoring?: Record<string, unknown> | null,
+    cardText = '',
   ): ScreenFinding[] {
     const findings = this.screenMatchAnswers(prompt, rawAnswers);
 
@@ -2140,7 +2193,12 @@ export class DeterministicScreenService {
       );
     }
     const intent = mediaIntentOf(authoring, BOMB_IMAGE_SLOT);
-    if (!intent) {
+    // A text card (D-140) names no picture: the engine draws its text.
+    const textCard = isBombTextCard({
+      mechanicKey: BOMB_SLUG,
+      familyModality: familyModalityOf(authoring),
+    });
+    if (!intent && !textCard) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',
@@ -2148,6 +2206,8 @@ export class DeterministicScreenService {
         ),
       );
     }
+    if (textCard)
+      findings.push(...this.bombTextCardFindings(cardText, rawAnswers));
 
     // What the item set out to ask, checked before how it was worded: the
     // angle and the picture's kind are both declared, so a person asked for a
@@ -3629,8 +3689,12 @@ export class DeterministicScreenService {
     // the question is about it.
     // So is a Minecraft crafting grid (D-127), and any recipe the recipe
     // compositor draws.
+    // And a Bomb text card, whose text the engine draws (D-140).
     const fcDrawn = Boolean(
-      authoring?.fcCard || authoring?.craftingGrid || authoring?.recipeImage,
+      authoring?.fcCard ||
+      authoring?.craftingGrid ||
+      authoring?.recipeImage ||
+      authoring?.bombTextCard,
     );
     if (family && !composedFamilyDraws(family) && !fcDrawn) return [];
     if (!composed && !isComposedFamily(family)) {

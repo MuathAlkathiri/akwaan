@@ -328,6 +328,30 @@ export function familyImageAcquisitionOf(
 }
 
 /**
+ * القنبلة's text card (D-140): a Bomb slot whose family or variant declares
+ * `evidenceType: "none"` is one text in `prompt.ar` that the engine draws as
+ * the item's picture. It still has its required `item-image` slot (D-020):
+ * the drawing fills it, and no photograph is searched for. Only that explicit
+ * declaration counts. The Bomb only — no other mechanic reads this.
+ */
+/**
+ * The content a Bomb text card draws (D-140), stored on the item as
+ * `mechanicPayload.bombTextCard.text`; empty when it is not a text card.
+ */
+export function bombTextCardText(draft: { mechanicPayload?: unknown }): string {
+  const card = (draft.mechanicPayload as { bombTextCard?: unknown } | undefined)
+    ?.bombTextCard as { text?: unknown } | undefined;
+  return typeof card?.text === 'string' ? card.text : '';
+}
+
+export function isBombTextCard(target: {
+  mechanicKey?: string | null;
+  familyModality?: string | null;
+}): boolean {
+  return target.mechanicKey === BOMB_SLUG && target.familyModality === 'none';
+}
+
+/**
  * Whether this question is going to carry a picture a player looks at.
  *
  * Asked by anything that runs BEFORE the picture is attached. Media is found
