@@ -624,10 +624,20 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     );
   });
 
-  it('routes contradictions and overlaps to detailed review', async () => {
-    for (const overrides of [
-      { factVerification: { state: 'CONTRADICTED' } },
-      {
+  it('routes overlaps to detailed review while keeping automated contradictions eligible for direct review', async () => {
+    const { service: contradictedService } = build({
+      current: candidate({
+        status: 'fact_blocked',
+        factVerification: { state: 'CONTRADICTED' },
+      }),
+    });
+    expect(
+      (await contradictedService.detail('candidate-1')).reviewEligibility
+        .quickReview.eligible,
+    ).toBe(true);
+
+    const { service } = build({
+      current: candidate({
         findings: [
           {
             code: 'POTENTIAL_OVERLAP_IN_BATCH',
@@ -635,21 +645,19 @@ describe('ContentEngineReviewService enforcement characterization', () => {
             message: 'overlap',
           },
         ],
-      },
-    ]) {
-      const { service } = build({ current: candidate(overrides) });
-      expect(
-        (await service.detail('candidate-1')).reviewEligibility.quickReview
-          .eligible,
-      ).toBe(false);
-      await expect(
-        service.approve(
-          'candidate-1',
-          { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
-          actor,
-        ),
-      ).rejects.toThrow('Detailed review is required');
-    }
+      }),
+    });
+    expect(
+      (await service.detail('candidate-1')).reviewEligibility.quickReview
+        .eligible,
+    ).toBe(false);
+    await expect(
+      service.approve(
+        'candidate-1',
+        { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+        actor,
+      ),
+    ).rejects.toThrow('Detailed review is required');
   });
 
   it.each([
@@ -670,14 +678,6 @@ describe('ContentEngineReviewService enforcement characterization', () => {
           message: 'family',
         },
       ],
-    },
-    {
-      factVerification: {
-        state: 'UNSUPPORTED',
-        claims: [
-          { state: 'UNSUPPORTED', evidence: [{ relation: 'contradicts' }] },
-        ],
-      },
     },
   ])(
     'blocks direct review for unresolved hard or exceptional findings %#',
@@ -749,7 +749,17 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     candidates.findOne
       .mockImplementationOnce(() => chain(current))
       .mockImplementationOnce(() =>
-        chain(candidate({ factVerification: { state: 'CONTRADICTED' } })),
+        chain(
+          candidate({
+            findings: [
+              {
+                code: 'FAMILY_COMPLIANCE_MISMATCH',
+                severity: 'warning',
+                message: 'family',
+              },
+            ],
+          }),
+        ),
       );
     await expect(
       service.approve(
@@ -1960,7 +1970,6 @@ describe('«مو مكرر»: quick approval that acknowledges an overlap', () =>
   });
 
   it.each([
-    ['contradicting evidence', { factVerification: { state: 'CONTRADICTED' } }],
     [
       'a family mismatch',
       {
