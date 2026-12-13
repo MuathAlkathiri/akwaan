@@ -547,13 +547,21 @@ export interface FamilyBankSubjectStamp {
 
 /**
  * Whether the model wrote about the entry's subject: its own concept, and
- * its own question where the entry fixes none, must each name the subject.
- * A missing concept is not a wrong one: the fixed text alone is enough.
- * `undefined` for an entry that names no subject (nothing to compare).
+ * its own question where neither the entry nor the slot's template fixes
+ * one, must each name the subject. A missing concept is not a wrong one: the
+ * fixed text alone is enough. `undefined` for an entry that names no subject
+ * (nothing to compare).
+ *
+ * `fixedPrompt` is the question the slot's template fixed (the variant's
+ * `prompt`), which the screen already holds the item to
+ * (`FIXED_PROMPT_NOT_USED`). Such a question is not the model's, and for a
+ * Bomb text card it must not name the subject: «وش اسم الكرتون؟» asks for
+ * the very name the subject is (D-140; spacetoon, prod 2026-12-13).
  */
 export function familyBankSubjectCheck(
   entry: FamilyBankEntry,
   written: { concept?: unknown; prompt?: unknown },
+  fixedPrompt?: string,
 ): FamilyBankSubjectStamp | undefined {
   if (!entry.subject?.length) return undefined;
   const names = entry.subject.map(normalizeAnswer).filter(Boolean);
@@ -577,13 +585,14 @@ export function familyBankSubjectCheck(
   // text is then what decides, and an entry that fixes its question text
   // fixes the subject with it (the concept is the entry's brief either way).
   const conceptOk = concept ? mentions(concept) : true;
-  const promptOk =
-    entry.prompt !== undefined || (Boolean(promptText) && mentions(promptText));
+  const promptFixed =
+    entry.prompt !== undefined || Boolean(fixedPrompt?.trim());
+  const promptOk = promptFixed || (Boolean(promptText) && mentions(promptText));
   if (conceptOk && promptOk) return { status: 'matched' };
   return {
     status: 'off-subject',
     ...(concept ? { modelConcept: concept.slice(0, 300) } : {}),
-    ...(!entry.prompt && promptText
+    ...(!promptFixed && promptText
       ? { modelPrompt: promptText.slice(0, 300) }
       : {}),
   };
