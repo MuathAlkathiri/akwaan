@@ -1,9 +1,11 @@
 import {
   TEXT_CARD_FONT,
   TextCardContent,
+  TextCardDirection,
   TextCardDrawing,
   TextCardRun,
   runKey,
+  textCardDirection,
   textCardRuns,
   textCardSvg,
 } from '../domain/bomb-text-card';
@@ -49,6 +51,7 @@ const escapeXml = (value: string): string =>
 export async function measureTextRuns(
   runs: readonly TextCardRun[],
   toPng: SvgToPng,
+  direction: TextCardDirection = 'rtl',
 ): Promise<Map<string, number>> {
   const rowHeight = (run: TextCardRun) => Math.ceil(run.size * 2.4);
   const width = Math.ceil(
@@ -64,7 +67,7 @@ export async function measureTextRuns(
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * MEASURE_SCALE}" height="${height * MEASURE_SCALE}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="#FFFFFF"/>${rows
     .map(
       ({ run, top, height: h }) =>
-        `<text x="${width / 2}" y="${top + h * 0.62}" text-anchor="middle" direction="rtl" font-family="${TEXT_CARD_FONT}" font-weight="${run.weight}" font-size="${run.size}" fill="#000000">${escapeXml(run.text)}</text>`,
+        `<text x="${width / 2}" y="${top + h * 0.62}" text-anchor="middle" direction="${direction}" font-family="${TEXT_CARD_FONT}" font-weight="${run.weight}" font-size="${run.size}" fill="#000000">${escapeXml(run.text)}</text>`,
     )
     .join('')}</svg>`;
   const png = await toPng(svg);
@@ -99,7 +102,11 @@ export async function renderTextCard(
   content: TextCardContent,
   toPng: SvgToPng,
 ): Promise<{ png: Buffer; drawing: TextCardDrawing }> {
-  const widths = await measureTextRuns(textCardRuns(content), toPng);
+  const widths = await measureTextRuns(
+    textCardRuns(content),
+    toPng,
+    textCardDirection(content),
+  );
   const drawing = textCardSvg(content, (run) => {
     const width = widths.get(runKey(run));
     // Every run the layout asks for was listed by `textCardRuns`.

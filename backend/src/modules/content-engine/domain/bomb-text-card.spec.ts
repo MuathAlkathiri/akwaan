@@ -1,6 +1,7 @@
 import {
   balanceLines,
   readTextCard,
+  textCardDirection,
   textCardFontSize,
   textCardRuns,
   textCardSvg,
@@ -184,5 +185,43 @@ describe('the Bomb text card drawing (D-140)', () => {
     const drawing = textCardSvg(readTextCard('Tom & Jerry <3 "x"؟'), measure);
     expect(drawing.svg).toContain('Tom &amp; Jerry &lt;3 &quot;x&quot;؟');
     expect(drawing.svg).not.toContain('<3');
+  });
+
+  it('lays out Latin-only lyrics left-to-right with ? in the blank box', () => {
+    const english = readTextCard('Is this the ____ life');
+    expect(textCardDirection(english)).toBe('ltr');
+    const drawing = textCardSvg(english, measure);
+    expect(drawing.svg).toContain('direction="ltr"');
+    expect(drawing.svg).toContain('>?<'.replace('<', '</text>'));
+    expect(drawing.svg).not.toContain('>؟</text>');
+    const xOf = (label: string) => {
+      const m = drawing.svg.match(
+        new RegExp(`<text x="([\\d.]+)"[^>]*>${label}</text>`),
+      );
+      return m ? Number(m[1]) : NaN;
+    };
+    const beforeX = xOf('Is this the');
+    const blankX = xOf('\\?');
+    const afterX = xOf('life');
+    expect(beforeX).toBeLessThan(blankX);
+    expect(blankX).toBeLessThan(afterX);
+
+    const french = readTextCard('Sans un regard, reine de ____');
+    expect(textCardDirection(french)).toBe('ltr');
+    const frenchDrawing = textCardSvg(french, measure);
+    expect(frenchDrawing.svg).toContain('direction="ltr"');
+
+    // Arabic lines stay right-to-left: before sits to the right of the blank, after to its left.
+    const arabic = readTextCard('أنا وأخي ____ في الطريق');
+    expect(textCardDirection(arabic)).toBe('rtl');
+    const arDrawing = textCardSvg(arabic, measure);
+    const arX = (label: string) => {
+      const m = arDrawing.svg.match(
+        new RegExp(`<text x="([\\d.]+)"[^>]*>${label}</text>`),
+      );
+      return m ? Number(m[1]) : NaN;
+    };
+    expect(arX('أنا وأخي')).toBeGreaterThan(arX('؟'));
+    expect(arX('؟')).toBeGreaterThan(arX('في الطريق'));
   });
 });

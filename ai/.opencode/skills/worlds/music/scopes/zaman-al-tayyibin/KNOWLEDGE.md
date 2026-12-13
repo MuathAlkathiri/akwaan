@@ -45,7 +45,7 @@ credits, chart and view counts, anything about an artist's death.
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي عوائل سكوب **زمن الطيبين (`music.zaman-al-tayyibin`)** كما اعتمدها المالك في البوابة 1 (2026-12-10). من أول نغمة هنا من قائمة أغاني مثبّتة (`first-note-songs.data.ts`)، لا من أشهر أغاني الفنان في المتجر. القنبلة صورة حقيقية فقط والسؤال اسم الفنان، والصوت ممنوع فيها (§25.4). مقاطع الصوت من معاينة المتجر (`audioSource: song-preview`)، وحقوقها استرشادية وليست مُخلاة (D-012).
+الكتلة أدناه هي عوائل سكوب **زمن الطيبين (`music.zaman-al-tayyibin`)** كما اعتمدها المالك في البوابة 1 (2026-12-10). من أول نغمة هنا من قائمة أغاني مثبّتة (`first-note-songs.data.ts`)، لا من أشهر أغاني الفنان في المتجر. القنبلة صورة حقيقية أو بطاقة نصية يرسمها المحرك (D-140 / D-141)، والصوت ممنوع فيها (§25.4). مقاطع الصوت من معاينة المتجر (`audioSource: song-preview`)، وحقوقها استرشادية وليست مُخلاة (D-012).
 
 ```akwaan-families
 {
@@ -376,6 +376,325 @@ credits, chart and view counts, anything about an artist's death.
         }
       ],
       "capacity": 60
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من أغنية من زمن الطيبين وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الأغنية حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الأغنية. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "maqadir-ana",
+          "variant": "missing-word",
+          "brief": "«مقادير» (طلال مداح). نص البطاقة (cardText) حرفيًا: «مقادير وش ذنبي ____». والجواب «أنا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مقادير",
+            "طلال مداح"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%82%D8%A7%D8%AF%D9%8A%D8%B1_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "مقادير وش ذنبي أنا"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/6/6lal-mda7/m8adyr.html?arabic=%D9%85%D9%82%D8%A7%D8%AF%D9%8A%D8%B1",
+              "quote": "مقادير وش ذنبي أنا"
+            }
+          ],
+          "accepted": [
+            "أنا",
+            "انا"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "abaatadher-ozr",
+          "variant": "missing-word",
+          "brief": "«أبعتذر» (محمد عبده). نص البطاقة (cardText) حرفيًا: «ما للهوى عندي ____». والجواب «عذر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أبعتذر",
+            "محمد عبده"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/m/m7md-3bdh/ab3tzar.html?arabic=%D8%A7%D8%A8%D8%B9%D8%AA%D8%B0%D8%B1",
+              "quote": "ما للهوى عندي عذر"
+            },
+            {
+              "source": "osa.sa",
+              "url": "https://osa.sa/lyrics/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A3%D8%A8%D8%B9%D8%AA%D8%B0%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D9%87/",
+              "quote": "ما للهوى عندي عذر"
+            }
+          ],
+          "accepted": [
+            "عذر"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "al-atlal-al-hawa",
+          "variant": "missing-word",
+          "brief": "«الأطلال» (أم كلثوم). نص البطاقة (cardText) حرفيًا: «يا فؤادي لا تسل أين ____». والجواب «الهوى». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الأطلال",
+            "أم كلثوم"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/a/am-klthom/ala6lal.html",
+              "quote": "يا فؤادي لا تسل أين الهوىٰ"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%B5%D9%8A%D8%AF%D8%A9_%D8%A7%D9%84%D8%A3%D8%B7%D9%84%D8%A7%D9%84",
+              "quote": "يا فؤادي لا تسل أين الهوى"
+            }
+          ],
+          "accepted": [
+            "الهوى",
+            "الهوي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gana-el-hawa-yekhalasna",
+          "variant": "missing-word",
+          "brief": "«جانا الهوى» (عبدالحليم حافظ). نص البطاقة (cardText) حرفيًا: «واللي شبكنا ____». والجواب «يخلصنا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "جانا الهوى",
+            "عبدالحليم حافظ"
+          ],
+          "readings": [
+            {
+              "source": "arz.wikipedia.org",
+              "url": "https://arz.wikipedia.org/wiki/%D8%AC%D8%A7%D9%86%D8%A7_%D8%A7%D9%84%D9%87%D9%88%D9%89_(%D8%A7%D8%BA%D9%86%D9%8A%D9%87)",
+              "quote": "واللي شبكنا يخلصنا"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/3/3bdal7lym-7afzh/jana-alhoa.html?arabic=%D8%AC%D8%A7%D9%86%D8%A7%20%D8%A7%D9%84%D9%87%D9%88%D9%89",
+              "quote": "واللي شبكنا يخلصنا"
+            }
+          ],
+          "accepted": [
+            "يخلصنا"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "batwanes-beek-maaya",
+          "variant": "missing-word",
+          "brief": "«بتونس بيك» (وردة الجزائرية). نص البطاقة (cardText) حرفيًا: «بتونس بيك وأنت ____». والجواب «معايا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بتونس بيك",
+            "وردة الجزائرية"
+          ],
+          "readings": [
+            {
+              "source": "arz.wikipedia.org",
+              "url": "https://arz.wikipedia.org/wiki/%D8%A8%D8%AA%D9%88%D9%86%D8%B3_%D8%A8%D9%8A%D9%83",
+              "quote": "بتونس بيك وأنت معايا"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/o/ordt-aljzairyt/btons-byk.html?arabic=%D8%A8%D8%AA%D9%88%D9%86%D8%B3%20%D8%A8%D9%8A%D9%83",
+              "quote": "بتونس بيك وانت معايا"
+            }
+          ],
+          "accepted": [
+            "معايا"
+          ],
+          "difficulty": "easy"
+        }
+      ],
+      "capacity": 5
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الأغنية أو الفنان",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من أغنية من زمن الطيبين، واللاعب يكتب الاسم. السؤال `prompt` هو «وش اسم الأغنية؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها الاسم ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "qalu-tara-qamar-binjum",
+          "variant": "name-the-song",
+          "brief": "«قالوا ترى» (عبادي الجوهر). نص البطاقة (cardText) حرفيًا: «ما أبدل قمر بنجوم». والجواب «قالوا ترى». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "قالوا ترى",
+            "عبادي الجوهر"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/3/3bady-aljohr/8alo-tra.html?arabic=%D9%82%D8%A7%D9%84%D9%88%20%D8%AA%D8%B1%D9%89",
+              "quote": "ما أبدل قمر بنجوم"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=21449&ar=%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D9%82%D8%A7%D9%84%D9%88%D8%AA%D8%B1%D9%89-%D8%B9%D8%A8%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1",
+              "quote": "ما أبدل قمر بنجوم"
+            }
+          ],
+          "accepted": [
+            "قالوا ترى",
+            "قالو ترى",
+            "قالوا تري",
+            "قالو تري"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "taqwa-al-hajr-wesh-li-baqa",
+          "variant": "name-the-song",
+          "brief": "«تقوى الهجر» (خالد عبدالرحمن). نص البطاقة (cardText) حرفيًا: «وش لي بقى عندك». والجواب «تقوى الهجر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تقوى الهجر",
+            "خالد عبدالرحمن"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/5/5ald-3bdalr7mn/t8oa-alhjr.html?arabic=%D8%AA%D9%82%D9%88%D9%89%20%D8%A7%D9%84%D9%87%D8%AC%D8%B1",
+              "quote": "وش لي بقى عندك تدورلي عذر"
+            },
+            {
+              "source": "wneen.com",
+              "url": "https://www.wneen.com/lyrics/3754",
+              "quote": "وش لي بقى عندك تدورلي عذر"
+            }
+          ],
+          "accepted": [
+            "تقوى الهجر",
+            "تقوي الهجر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-alaina-markab-hawana",
+          "variant": "name-the-song",
+          "brief": "«ما علينا» (أبو بكر سالم). نص البطاقة (cardText) حرفيًا: «يا مركب هوانا». والجواب «ما علينا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ما علينا",
+            "أبو بكر سالم"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/33674465",
+              "quote": "ما يهزك ريح يا مركب هوانا"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=R_MPwI2V5dU",
+              "quote": "ما يهزك ريح يا مركب هوانا"
+            }
+          ],
+          "accepted": [
+            "ما علينا",
+            "ماعلينا"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ya-musafir-wahdak-tabad-anni",
+          "variant": "name-the-song",
+          "brief": "«يا مسافر وحدك» (محمد عبدالوهاب). نص البطاقة (cardText) حرفيًا: «ليه تبعد عني وتشغلني». والجواب «يا مسافر وحدك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا مسافر وحدك",
+            "محمد عبدالوهاب"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/m/m7md-3bdalohab/ya-msafr-o7dk.html?arabic=%D9%8A%D8%A7%20%D9%85%D8%B3%D8%A7%D9%81%D8%B1%20%D9%88%D8%AD%D8%AF%D9%83",
+              "quote": "ليه تبعد عني وتشغلني"
+            },
+            {
+              "source": "arz.wikipedia.org",
+              "url": "https://arz.wikipedia.org/wiki/%D9%8A%D8%A7_%D9%85%D8%B3%D8%A7%D9%81%D8%B1_%D9%88%D8%AD%D8%AF%D9%83",
+              "quote": "ليه تبعد عني وتشغلني"
+            }
+          ],
+          "accepted": [
+            "يا مسافر وحدك",
+            "يامسافر وحدك",
+            "مسافر وحدك"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "uyun-al-qalb-sahrana",
+          "variant": "name-the-song",
+          "brief": "«عيون القلب» (نجاة الصغيرة). نص البطاقة (cardText) حرفيًا: «سهرانة مابتنامش». والجواب «عيون القلب». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عيون القلب",
+            "نجاة الصغيرة"
+          ],
+          "readings": [
+            {
+              "source": "arz.wikipedia.org",
+              "url": "https://arz.wikipedia.org/wiki/%D8%B9%D9%8A%D9%88%D9%86_%D8%A7%D9%84%D9%82%D9%84%D8%A8",
+              "quote": "عيون القلب سهرانه مابتنامش"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/n/njat-al9ghyrh/3yon-al8lb.html?arabic=%D8%B9%D9%8A%D9%88%D9%86%20%D8%A7%D9%84%D9%82%D9%84%D8%A8",
+              "quote": "عيون القلب سهرانة مابتنامش"
+            }
+          ],
+          "accepted": [
+            "عيون القلب"
+          ],
+          "difficulty": "easy"
+        }
+      ],
+      "capacity": 5
     }
   ]
 }

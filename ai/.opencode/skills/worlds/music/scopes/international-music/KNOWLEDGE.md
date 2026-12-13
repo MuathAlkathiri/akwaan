@@ -449,6 +449,343 @@ time-sensitive fact. Arabic transliterations must match common usage
         }
       ],
       "capacity": 100
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من أغنية عالمية وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الأغنية حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الأغنية. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "bohemian-rhapsody-life",
+          "variant": "missing-word",
+          "brief": "«Bohemian Rhapsody» (Queen). نص البطاقة (cardText) حرفيًا: «Is this the real ____». والجواب «life». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Bohemian Rhapsody",
+            "Queen",
+            "كوين"
+          ],
+          "readings": [
+            {
+              "source": "loveisbooksandmusic.co.za",
+              "url": "https://www.loveisbooksandmusic.co.za/lyrics_queen_bohemianrhapsody.htm",
+              "quote": "Is this the real life?"
+            },
+            {
+              "source": "letras.mus.br",
+              "url": "https://www.letras.mus.br/queen-paul-rodgers/1637274/",
+              "quote": "Is this the real life?"
+            }
+          ],
+          "accepted": [
+            "life",
+            "لايف"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "imagine-dreamer",
+          "variant": "missing-word",
+          "brief": "«Imagine» (John Lennon). نص البطاقة (cardText) حرفيًا: «You may say I'm a ____». والجواب «dreamer». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Imagine",
+            "John Lennon",
+            "جون لينون"
+          ],
+          "readings": [
+            {
+              "source": "johnlennon.it",
+              "url": "https://www.johnlennon.it/john-lennon-imagine-eng.htm",
+              "quote": "You may say I'm a dreamer"
+            },
+            {
+              "source": "allmusicals.com",
+              "url": "https://www.allmusicals.com/lyrics/lennon/imagine.htm",
+              "quote": "You may say I'm a dreamer"
+            }
+          ],
+          "accepted": [
+            "dreamer",
+            "دريمر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "billie-jean-son",
+          "variant": "missing-word",
+          "brief": "«Billie Jean» (Michael Jackson). نص البطاقة (cardText) حرفيًا: «The kid is not my ____». والجواب «son». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Billie Jean",
+            "Michael Jackson",
+            "مايكل جاكسون"
+          ],
+          "readings": [
+            {
+              "source": "letras.mus.br",
+              "url": "https://www.letras.mus.br/michael-jackson/63736/",
+              "quote": "But the kid is not my son"
+            },
+            {
+              "source": "lyricsmode.com",
+              "url": "https://www.lyricsmode.com/lyrics/m/michael_jackson/billie_jean.html",
+              "quote": "But the kid is not my son"
+            }
+          ],
+          "accepted": [
+            "son",
+            "صن",
+            "سن"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "rolling-in-the-deep-all",
+          "variant": "missing-word",
+          "brief": "«Rolling in the Deep» (Adele). نص البطاقة (cardText) حرفيًا: «We could have had it ____». والجواب «all». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Rolling in the Deep",
+            "Adele",
+            "أديل"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=AIYpdjQVidc",
+              "quote": "We could have had it all"
+            },
+            {
+              "source": "lyricsear.ch",
+              "url": "https://lyricsear.ch/lyrics/adele/rolling-in-the-deep",
+              "quote": "We could have had it all"
+            }
+          ],
+          "accepted": [
+            "all",
+            "أول",
+            "اول"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "viva-la-vida-world",
+          "variant": "missing-word",
+          "brief": "«Viva La Vida» (Coldplay). نص البطاقة (cardText) حرفيًا: «I used to rule the ____». والجواب «world». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Viva La Vida",
+            "Coldplay",
+            "كولدبلاي"
+          ],
+          "readings": [
+            {
+              "source": "scribd.com",
+              "url": "https://www.scribd.com/document/723876037/Coldplay-viva-la-vida-lyrics",
+              "quote": "I used to rule the world"
+            },
+            {
+              "source": "letras.mus.br",
+              "url": "https://www.letras.mus.br/coldplay/1253930/",
+              "quote": "I used to rule the world"
+            }
+          ],
+          "accepted": [
+            "world",
+            "وورلد",
+            "ورلد"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 5
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الأغنية أو الفنان",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من أغنية عالمية، واللاعب يكتب الاسم. السؤال `prompt` هو «وش اسم الأغنية؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها الاسم ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "hotel-california-lovely-place",
+          "variant": "name-the-song",
+          "brief": "«Hotel California» (Eagles). نص البطاقة (cardText) حرفيًا: «Such a lovely place». والجواب «Hotel California». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Hotel California",
+            "Eagles",
+            "إيغلز"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=8Ea83jemnXI",
+              "quote": "Such a lovely place (Such a lovely place)"
+            },
+            {
+              "source": "letras.mus.br",
+              "url": "https://www.letras.mus.br/the-eagles/63266/",
+              "quote": "Such a lovely place"
+            }
+          ],
+          "accepted": [
+            "Hotel California",
+            "هوتيل كاليفورنيا",
+            "فندق كاليفورنيا"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "hey-jude-sad-song",
+          "variant": "name-the-song",
+          "brief": "«Hey Jude» (The Beatles). نص البطاقة (cardText) حرفيًا: «Take a sad song». والجواب «Hey Jude». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Hey Jude",
+            "The Beatles",
+            "البيتلز"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=E5nFPKQ1d4I",
+              "quote": "Take a sad song and make it better"
+            },
+            {
+              "source": "tabs.ultimate-guitar.com",
+              "url": "https://tabs.ultimate-guitar.com/tab/the-beatles/hey-jude-chords-1061739",
+              "quote": "Take a sad song and make it better"
+            }
+          ],
+          "accepted": [
+            "Hey Jude",
+            "هي جود",
+            "هاي جود"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "shake-it-off-haters",
+          "variant": "name-the-song",
+          "brief": "«Shake It Off» (Taylor Swift). نص البطاقة (cardText) حرفيًا: «Haters gonna hate». والجواب «Shake It Off». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Shake It Off",
+            "Taylor Swift",
+            "تايلور سويفت"
+          ],
+          "readings": [
+            {
+              "source": "stlyrics.org",
+              "url": "https://stlyrics.org/lyrics/taylorswifttheerastour/shakeitoff.htm",
+              "quote": "And the haters gonna hate, hate, hate, hate, hate"
+            },
+            {
+              "source": "letras.mus.br",
+              "url": "https://www.letras.mus.br/taylor-swift/shake-it-off/",
+              "quote": "And the haters gonna hate, hate, hate, hate, hate"
+            }
+          ],
+          "accepted": [
+            "Shake It Off",
+            "شيك إت أوف",
+            "شيك ات اوف"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "espresso-working-late",
+          "variant": "name-the-song",
+          "brief": "«Espresso» (Sabrina Carpenter). نص البطاقة (cardText) حرفيًا: «I'm working late». والجواب «Espresso». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Espresso",
+            "Sabrina Carpenter",
+            "سابرينا كاربنتر"
+          ],
+          "readings": [
+            {
+              "source": "letras.mus.br",
+              "url": "https://www.letras.mus.br/sabrina-carpenter/espresso/",
+              "quote": "I'm working late 'cause I'm a singer"
+            },
+            {
+              "source": "vagalume.com.br",
+              "url": "https://www.vagalume.com.br/sabrina-carpenter/espresso.html",
+              "quote": "I'm working late 'cause I'm a singer"
+            }
+          ],
+          "accepted": [
+            "Espresso",
+            "إسبريسو",
+            "اسبريسو"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "thriller-close-to-midnight",
+          "variant": "name-the-song",
+          "brief": "«Thriller» (Michael Jackson). نص البطاقة (cardText) حرفيًا: «It's close to midnight». والجواب «Thriller». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Thriller",
+            "Michael Jackson",
+            "مايكل جاكسون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=DRMZ5ydfFN0",
+              "quote": "It's close to midnight"
+            },
+            {
+              "source": "letras.mus.br",
+              "url": "https://www.letras.mus.br/michael-jackson/295689/",
+              "quote": "It's close to midnight"
+            }
+          ],
+          "accepted": [
+            "Thriller",
+            "ثريلر"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 5
     }
   ]
 }
