@@ -230,6 +230,68 @@ describe('the bank entry owns the concept and the claims (round 3)', () => {
     ).toEqual({ status: 'matched' });
   });
 
+  /**
+   * Prod, spacetoon, 2026-12-13: every Bomb text card was refused. The
+   * question «وش اسم الكرتون؟» is fixed on the family's variant, not on the
+   * entry, and it may not name the subject: the subject is the answer.
+   */
+  describe('a question the slot template fixes (Bomb text card, D-140)', () => {
+    const mowgli: FamilyBankEntry = {
+      key: 'mowgli-qanoon',
+      variant: 'name-the-cartoon',
+      brief: '«ماوكلي» (شارة سبيستون). نص البطاقة: «في الغابة قانون يسري».',
+      subject: ['ماوكلي', 'شارة سبيستون'],
+      accepted: ['ماوكلي', 'موكلي', 'Mowgli'],
+    };
+    const fixed = 'وش اسم الكرتون؟';
+
+    it('passes the prod draft: the concept names the subject, the question is the template’s', () => {
+      expect(
+        familyBankSubjectCheck(
+          mowgli,
+          {
+            concept: 'بطاقة نصية من شارة «ماوكلي»: كلمات مشهورة من الشارة',
+            prompt: { ar: fixed },
+          },
+          fixed,
+        ),
+      ).toEqual({ status: 'matched' });
+    });
+
+    it('still refuses a concept about another cartoon', () => {
+      expect(
+        familyBankSubjectCheck(
+          mowgli,
+          {
+            concept: 'بطاقة نصية من شارة «سلام دانك»',
+            prompt: { ar: fixed },
+          },
+          fixed,
+        ),
+      ).toEqual({
+        status: 'off-subject',
+        modelConcept: 'بطاقة نصية من شارة «سلام دانك»',
+      });
+    });
+
+    it('was refused before, and still is with no fixed question', () => {
+      expect(
+        familyBankSubjectCheck(mowgli, {
+          concept: 'بطاقة نصية من شارة «ماوكلي»',
+          prompt: { ar: fixed },
+        }),
+      ).toMatchObject({ status: 'off-subject', modelPrompt: fixed });
+      // A blank fixed question fixes nothing.
+      expect(
+        familyBankSubjectCheck(
+          mowgli,
+          { concept: 'بطاقة نصية من شارة «ماوكلي»', prompt: { ar: fixed } },
+          '  ',
+        ),
+      ).toMatchObject({ status: 'off-subject' });
+    });
+  });
+
   it('passes a draft with no concept when the entry fixes the question text', () => {
     for (const concept of [undefined, '', '   '])
       expect(
