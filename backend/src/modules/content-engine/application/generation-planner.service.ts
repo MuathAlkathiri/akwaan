@@ -433,7 +433,7 @@ export class GenerationPlannerService {
                     mechanicKey: plan.mechanicKey,
                     familyModality: s.evidenceType,
                   })
-                ? ' | Text card: NO PICTURE'
+                ? ' | Text card: NO PHOTO'
                 : ''
         }`,
     );

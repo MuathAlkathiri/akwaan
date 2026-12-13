@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { DeterministicScreenService } from './deterministic-screen.service';
+import { ComposedVisualService } from './composed-visual.service';
 import {
   BOMB_ANGLES,
   BOMB_CANDIDATE_SCHEMA,
@@ -729,9 +730,10 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
   });
 
   /**
-   * D-140: a Bomb question may be one text in `prompt.ar`, drawn in the text
-   * card, with no picture. Only a slot whose family or variant declared
-   * `evidenceType: "none"` is one; every pictured item keeps D-020.
+   * D-140: a Bomb question with no photo is written once in `prompt.ar`, and
+   * the engine draws it as the item's picture (the text card). Only a slot
+   * whose family or variant declared `evidenceType: "none"` is one; the drawn
+   * card fills the ordinary `item-image` slot, so every picture rule holds.
    */
   describe('the text card (D-140)', () => {
     const textCard = {
@@ -749,14 +751,25 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       acceptedAnswers: ['الكابتن ماجد', 'Captain Majed'],
       factualClaims: ['هذي الكلمات من شارة الكابتن ماجد.'],
     };
-    const textCardAuthoring = (authoring: unknown) => ({
+    const drawnAuthoring = (authoring: unknown, failureReason?: string) => ({
       ...(authoring as Record<string, unknown>),
       assignedSlot: {
         slotIndex: 0,
         familyKey: 'four-words',
         evidenceType: 'none',
       },
+      bombTextCard: { kind: 'question', size: 64, lines: 1 },
+      composedVisual: {
+        familyKey: 'four-words',
+        variant: 'bomb-text-card',
+        variantKey: 'bomb-text-card',
+        ...(failureReason ? { failureReason } : {}),
+      },
     });
+    const drawnPicture = {
+      type: 'image',
+      assets: [{ url: '/uploads/text-card.png', altText: textCard.prompt }],
+    };
     const parseBatch = (
       items: Record<string, unknown>[],
       bombTextCardOrdinals?: ReadonlySet<number>,
@@ -770,8 +783,41 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
           ...(bombTextCardOrdinals ? { bombTextCardOrdinals } : {}),
         },
       );
+    const governedPlan = async () => {
+      const service = new ComposedVisualService(undefined, {
+        ingestBytes: jest.fn(async () => ({
+          status: 'resolved',
+          asset: {
+            url: '/uploads/text-card.png',
+            mimetype: 'image/png',
+            width: 1648,
+            height: 760,
+            sha256: 'a',
+          },
+          provenance: { acquisition: 'generate' },
+        })),
+      } as never);
+      const stored = await service.storePicture(
+        Buffer.from('png'),
+        textCard.prompt,
+        { mechanicKey: BOMB_SLUG, scopeKey: 'spacetoon' },
+      );
+      return stored.governed!;
+    };
+    const screen = (
+      draft: Record<string, unknown>,
+      authoring: Record<string, unknown>,
+    ) => {
+      const screened = new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService);
+      screened.beginBatch();
+      return screened
+        .screen(draft, authoring, { mechanicKey: BOMB_SLUG })
+        .findings.map((finding) => finding.code);
+    };
 
-    it('parses a text-card slot with no picture, its text in prompt.ar', () => {
+    it('parses a text-card slot with its text in prompt.ar and no photo to fetch', () => {
       const [candidate] = parseBatch([textCard], new Set([0]));
       expect(candidate.draft).toEqual({
         prompt: { ar: textCard.prompt },
@@ -780,7 +826,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
           acceptedAnswers: ['الكابتن ماجد', 'Captain Majed'],
         },
       });
-      expect(candidate.draft).not.toHaveProperty('media');
+      // No fetch: the engine draws the picture, nothing is searched for.
       expect(candidate.authoring).not.toHaveProperty('mediaIntent');
       expect(mediaIntentOf(candidate.authoring, BOMB_IMAGE_SLOT)).toBeNull();
     });
@@ -816,15 +862,8 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       ).toThrow(/BOMB_ACCEPTED_ANSWERS_INVALID/);
     });
 
-    it('asks a text card for no picture, and every other Bomb item for one', () => {
-      expect(
-        resolveMediaRequirements({
-          mechanicKey: BOMB_SLUG,
-          scopeKey: 'spacetoon',
-          familyModality: 'none',
-        }),
-      ).toEqual([]);
-      for (const familyModality of [undefined, 'image', 'text']) {
+    it('asks a text card for its picture like every other Bomb item', () => {
+      for (const familyModality of [undefined, 'image', 'text', 'none']) {
         expect(
           resolveMediaRequirements({
             mechanicKey: BOMB_SLUG,
@@ -833,94 +872,102 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
           }).map((slot) => [slot.slotKey, slot.required]),
         ).toEqual([[BOMB_IMAGE_SLOT, true]]);
       }
-      // عالم الألغاز draws its own pictures; a text card there needs none either.
-      expect(
-        resolveMediaRequirements({
-          mechanicKey: BOMB_SLUG,
-          scopeKey: 'numbers-estimation',
-          familyModality: 'none',
-        }),
-      ).toEqual([]);
     });
 
-    it('lets a text card through the readiness gate, and holds a pictureless item back', () => {
+    it('is held without its drawing, and drawn waits only for picture approval', async () => {
       const [candidate] = parseBatch([textCard], new Set([0]));
-      const ready = evaluateCandidateMedia({
+      const familyModality = familyModalityOf(
+        drawnAuthoring(candidate.authoring),
+      );
+      expect(familyModality).toBe('none');
+      const held = evaluateCandidateMedia({
         mechanicKey: BOMB_SLUG,
         scopeKey: 'spacetoon',
-        familyModality: familyModalityOf(
-          textCardAuthoring(candidate.authoring),
-        ),
+        familyModality,
         draft: candidate.draft,
         mediaPlan: [],
         mediaReviewRevision: 0,
       });
-      expect(ready.ready).toBe(true);
-      expect(ready.blockers).toEqual([]);
-
-      const [pictured] = parse();
-      const held = evaluateCandidateMedia({
-        mechanicKey: BOMB_SLUG,
-        scopeKey: 'premier-league',
-        familyModality: familyModalityOf(pictured.authoring),
-        draft: pictured.draft,
-        mediaPlan: [],
-        mediaReviewRevision: 0,
-      });
       expect(held.ready).toBe(false);
+      expect(held.blockers.map((b) => b.code)).not.toEqual([
+        'MEDIA_REVIEW_REQUIRED',
+      ]);
+
+      // Drawn, it waits only for the person who approves every Bomb
+      // picture (D-021), as a composed board does.
+      const governed = await governedPlan();
+      const drawn = evaluateCandidateMedia({
+        mechanicKey: BOMB_SLUG,
+        scopeKey: 'spacetoon',
+        familyModality,
+        draft: { ...candidate.draft, media: drawnPicture },
+        mediaPlan: governed.mediaPlan,
+        mediaReviewRevision: governed.mediaReviewRevision || 1,
+      });
+      expect(drawn.blockers.map((b) => b.code)).toEqual([
+        'MEDIA_REVIEW_REQUIRED',
+      ]);
     });
 
-    it('plans no picture search for a text card', () => {
+    it('leaves the drawn picture alone when the media plan is built', async () => {
+      const governed = await governedPlan();
       const outcome = planCandidateMedia({
         mechanicKey: BOMB_SLUG,
         scopeKey: 'spacetoon',
         familyModality: 'none',
+        mediaPlan: governed.mediaPlan,
         flags: {
           enrichment: true,
           imageGeneration: false,
           wigoloDiscovery: false,
         },
       });
-      expect(outcome.governed).toBe(false);
+      expect(outcome.governed).toBe(true);
       expect(outcome.planned).toEqual([]);
+      expect(outcome.settled).toEqual([BOMB_IMAGE_SLOT]);
     });
 
-    it('does not warn that a text card names no picture', () => {
+    it('blocks a text card whose picture was not drawn', () => {
       const [candidate] = parseBatch([textCard], new Set([0]));
-      const screened = new DeterministicScreenService({
-        get: () => undefined,
-      } as unknown as ConfigService);
-      screened.beginBatch();
-      const codes = screened
-        .screen(candidate.draft, textCardAuthoring(candidate.authoring), {
-          mechanicKey: BOMB_SLUG,
-        })
-        .findings.map((finding) => finding.code);
+      expect(
+        screen(candidate.draft, drawnAuthoring(candidate.authoring)),
+      ).toContain('COMPOSED_VISUAL_MISSING');
+      expect(
+        screen(
+          { ...candidate.draft, media: drawnPicture },
+          drawnAuthoring(candidate.authoring, 'BOMB_TEXT_CARD_TOO_LONG'),
+        ),
+      ).toContain('COMPOSED_VISUAL_MISSING');
+    });
+
+    it('passes a drawn text card without asking it to name a photo', () => {
+      const [candidate] = parseBatch([textCard], new Set([0]));
+      const codes = screen(
+        { ...candidate.draft, media: drawnPicture },
+        drawnAuthoring(candidate.authoring),
+      );
+      expect(codes).not.toContain('COMPOSED_VISUAL_MISSING');
       expect(codes).not.toContain('BOMB_IMAGE_SUBJECT_MISSING');
     });
 
     it('still holds a text card to the prompt length', () => {
       const [candidate] = parseBatch([textCard], new Set([0]));
-      const screened = new DeterministicScreenService({
-        get: () => undefined,
-      } as unknown as ConfigService);
-      screened.beginBatch();
-      const codes = screened
-        .screen(
+      expect(
+        screen(
           {
             ...candidate.draft,
+            media: drawnPicture,
             prompt: { ar: 'ك'.repeat(BOMB_MAX_PROMPT_LENGTH) },
           },
-          textCardAuthoring(candidate.authoring),
-          { mechanicKey: BOMB_SLUG },
-        )
-        .findings.map((finding) => finding.code);
-      expect(codes).toContain('BOMB_PROMPT_TOO_LONG');
+          drawnAuthoring(candidate.authoring),
+        ),
+      ).toContain('BOMB_PROMPT_TOO_LONG');
     });
 
-    it('tells the model what a text-card slot leaves empty', () => {
-      expect(BOMB_TASK_GUIDANCE).toContain('Text card: NO PICTURE');
+    it('tells the model a text-card slot is drawn from its prompt', () => {
+      expect(BOMB_TASK_GUIDANCE).toContain('Text card: NO PHOTO');
       expect(BOMB_TASK_GUIDANCE).toContain('D-140');
+      expect(BOMB_TASK_GUIDANCE).toContain('____');
       // The picture rule itself is still there for every other slot.
       expect(BOMB_TASK_GUIDANCE).toContain(
         'EVERY item is about ONE final authentic picture.',

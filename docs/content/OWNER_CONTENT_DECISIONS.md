@@ -5,7 +5,7 @@ through `decisions.py`, which returns only the entries that apply to a request. 
 whole file into a prompt.
 
 - **Snapshot:** ledger v2 · 2026-12-04 · repo commit 9dbe324b (`feat/new-identity`)
-- **2026-12-13 additions:** D-140 (القنبلة: سؤال نصي بلا صورة مسموح لما يُكتب في البطاقة النصية؛ استثناء ضيق من D-020 وD-021، وD-020 يبقى active).
+- **2026-12-13 additions:** D-140 (القنبلة: السؤال اللي ما له صورة يكتبه المحرك في prompt.ar ويرسمه صورةً للعنصر في قالب البطاقة النصية؛ توضيح، وD-020 وD-021 باقيين بدون تغيير).
 - **2026-12-12 additions:** D-138 (خمّن المخفي: الحيوانات محتوى منشور، المحرك يقترح والمراجعة توافق؛ الأعمدة عقد في الكود).
 - **2026-12-11 additions:** D-137 (وصفات Resident Evil يرسمها المحرك: مكوّن ناقص أو ناتج مخفي). D-135 (قصّ الأثر: القواعد الأولى، حلّ محلها D-136 في نفس اليوم) وD-136 (الأعمدة من الداتا، الوزن رقم، رفض التطابق، المخفي من السكوبات المختارة).
 - **2026-12-05 additions:** D-126…D-128 (Minecraft: صياغة القيمرز، شبكة Crafting بخانة ناقصة، موب بدروب واحد).
@@ -368,16 +368,16 @@ whole file into a prompt.
 - decision: Turn «اللحظة المشهورة» into a question with one written answer; the moment stays as the photo's source.
 - rationale: Bomb contract.
 
-### D-140 · Bomb: a text-only question is allowed when it is drawn in the text card
+### D-140 · Bomb: a text question is drawn by the engine as its picture (the text card)
 - date: 2026-12-13
 - provenance: chat with the owner 2026-12-13 [stated]; design in claude/akwaan-bomb-text-card-handoff.md
 - applies: world=*; scope=*; mechanic=bomb; family=*
-- type: exception
+- type: clarification
 - status: active
-- supersedes: none (narrows D-020 and D-021 for text-card items only)
-- enforced: none yet. The screen `BOMB_IMAGE_SUBJECT_REQUIRED` and the engine media requirement still reject a text-only item; the implementation must skip them for a text-card item only.
-- decision: A Bomb question may carry no picture when the engine writes it as one text, shown in the text card on the shared screen and the phone (song lyrics with the missing word as `____`, or a question about something in a game). A Bomb question with a picture keeps D-020, D-021 and every other picture rule exactly as before. Song-lyric rights are the owner's responsibility.
-- rationale: D-020 was set before the text card was thought of; the owner agreed to amend it once the card existed.
+- supersedes: none; D-020 and D-021 unchanged: the drawn card is the item's picture (D-021)
+- enforced: engine. A slot whose family or variant declares `evidenceType: "none"` is marked `Text card: NO PHOTO` in the brief; the parser does not ask it for an `imageSubject` (`BOMB_IMAGE_SUBJECT_REQUIRED` and the screen's `BOMB_IMAGE_SUBJECT_MISSING` are skipped for that slot only) and gives it no fetch `mediaIntent`; the composer (`ComposedVisualService.drawBombTextCard`) draws `prompt.ar` in the template and stores the PNG in the ordinary `item-image` slot, rights CLEARED; the screen's `COMPOSED_VISUAL_MISSING` blocks a text card whose drawing failed; `MEDIA_NOT_READY` and the human media approval apply as to any Bomb picture.
+- decision: A Bomb question with no photo is written once in prompt.ar, and the engine draws it as the item's picture in the owner's text-card template: a chip, the text, and for song lyrics the missing word as a yellow dashed box with ؟. The picture is stored and shown like any other Bomb picture; D-020, D-021 and every other picture rule apply. Song-lyric rights are the owner's responsibility.
+- rationale: the owner wants every Bomb question on a picture; a drawn card keeps D-020.
 
 ---
 

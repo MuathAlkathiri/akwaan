@@ -352,7 +352,7 @@ describe('GenerationPlannerService', () => {
 
     it('marks a Bomb slot whose family declares no evidence as a text card', () => {
       const formatted = planner.formatPlanForPrompt(bombPlan('none'));
-      expect(formatted).toContain('| Text card: NO PICTURE');
+      expect(formatted).toContain('| Text card: NO PHOTO');
       expect(formatted).not.toContain('Picture: REQUIRED');
     });
 

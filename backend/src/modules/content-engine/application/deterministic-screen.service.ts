@@ -2141,7 +2141,7 @@ export class DeterministicScreenService {
       );
     }
     const intent = mediaIntentOf(authoring, BOMB_IMAGE_SLOT);
-    // A text card (D-140) has no picture, so naming none is not a gap.
+    // A text card (D-140) names no picture: the engine draws its text.
     const textCard = isBombTextCard({
       mechanicKey: BOMB_SLUG,
       familyModality: familyModalityOf(authoring),
@@ -3635,8 +3635,12 @@ export class DeterministicScreenService {
     // the question is about it.
     // So is a Minecraft crafting grid (D-127), and any recipe the recipe
     // compositor draws.
+    // And a Bomb text card, whose text the engine draws (D-140).
     const fcDrawn = Boolean(
-      authoring?.fcCard || authoring?.craftingGrid || authoring?.recipeImage,
+      authoring?.fcCard ||
+        authoring?.craftingGrid ||
+        authoring?.recipeImage ||
+        authoring?.bombTextCard,
     );
     if (family && !composedFamilyDraws(family) && !fcDrawn) return [];
     if (!composed && !isComposedFamily(family)) {
