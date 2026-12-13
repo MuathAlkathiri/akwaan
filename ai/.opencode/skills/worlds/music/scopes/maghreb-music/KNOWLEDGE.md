@@ -635,7 +635,7 @@ for flagship material.
             },
             {
               "source": "lyricmusicarabic.blogspot.com",
-              "url": "http://lyricmusicarabic.blogspot.com/2010/07/lyric-ya-rayah-rachid-taha.html",
+              "url": "https://lyricmusicarabic.blogspot.com/2010/07/lyric-ya-rayah-rachid-taha.html",
               "quote": "يا رايح وين مسافر تروح تعيا وتولي"
             }
           ],
@@ -776,7 +776,7 @@ for flagship material.
             },
             {
               "source": "arabicmusictranslation.com",
-              "url": "http://www.arabicmusictranslation.com/2013/12/cheb-khaled-aisha-aicha.html",
+              "url": "https://www.arabicmusictranslation.com/2013/12/cheb-khaled-aisha-aicha.html",
               "quote": "Elle a dit : Garde tes trésors"
             }
           ],
