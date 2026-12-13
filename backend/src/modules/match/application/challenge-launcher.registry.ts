@@ -110,6 +110,13 @@ export interface MatchChallengeLaunchRequirements {
   maxMatchingItems?: {
     predicate(item: MatchSelectableContentItem): boolean;
     max: number;
+    /**
+     * Optional soft floor: when set (<= max), draw up to this many matching
+     * items first (preferring fresh over reserve) before filling the remaining
+     * slots normally. If fewer matching items exist in the pool, draws whatever
+     * is available without failing.
+     */
+    preferAtLeast?: number;
   };
 
   /**
