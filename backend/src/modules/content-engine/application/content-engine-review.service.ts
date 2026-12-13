@@ -4596,27 +4596,11 @@ export class ContentEngineReviewService {
       !(options.overlapAside && acknowledgeableOnly)
     )
       reasons.push('التكرار أو التقاطع يتطلب مراجعة تفصيلية.');
-    const fact = candidate.factVerification as {
-      state?: string;
-      claims?: Array<{
-        state?: string;
-        evidence?: Array<{ relation?: string }>;
-      }>;
-    } | null;
-    const human = candidate.humanAssessment as { factualState?: string } | null;
-    if (human?.factualState && human.factualState !== 'SUPPORTED')
-      reasons.push('التقييم البشري السابق يتطلب مراجعة تفصيلية.');
-    if (
-      candidate.status === 'fact_blocked' ||
-      fact?.state === 'CONTRADICTED' ||
-      human?.factualState === 'CONTRADICTED' ||
-      fact?.claims?.some(
-        (c) =>
-          c.state === 'CONTRADICTED' ||
-          c.evidence?.some((e) => e.relation === 'contradicts'),
-      )
-    )
-      reasons.push('توجد أدلة متناقضة تتطلب مراجعة تفصيلية.');
+    // Owner (2026-12-14): automated web-search contradictions (`CONTRADICTED` /
+    // `fact_blocked`) never force the legacy 10-field Human Assessment &
+    // Decision form — the reviewer looking at the question and its approved
+    // photo is the authority and may approve in one click (`HUMAN_DIRECT_REVIEW`,
+    // with `contradictionOverridden` still recorded in the approval audit).
     if (
       !options.mediaAside &&
       !failedOddPiece &&
