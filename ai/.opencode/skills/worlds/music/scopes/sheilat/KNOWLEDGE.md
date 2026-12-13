@@ -373,6 +373,321 @@ associations are deterministic and safe for flagship material.
         }
       ],
       "capacity": 100
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من شيلة وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الأغنية حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الأغنية. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "tamoon-lilkaf",
+          "variant": "missing-word",
+          "brief": "«تمون» (نادر الشراري). نص البطاقة (cardText) حرفيًا: «خذ راحتك من كافها ____». والجواب «للكاف». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تمون",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=UKRcJ19LW0A",
+              "quote": "خذ راحتك من كافها للكاف"
+            },
+            {
+              "source": "kalimataghani.com",
+              "url": "https://www.kalimataghani.com/%D8%A7%D9%84%D9%85%D8%B7%D8%B1%D8%A8%D9%8A%D9%86/%D9%86/%D9%86%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%B1%D9%8A/%D8%AA%D9%85%D9%88%D9%86",
+              "quote": "خذ راحتك من كافها للكاف"
+            }
+          ],
+          "accepted": [
+            "للكاف",
+            "الكاف"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "hatha-al-saudi-altawheed",
+          "variant": "missing-word",
+          "brief": "«هذا السعودي فوق فوق» (فهد بن فصلا). نص البطاقة (cardText) حرفيًا: «يا بيرق ____ فوق». والجواب «التوحيد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هذا السعودي فوق فوق",
+            "فهد بن فصلا"
+          ],
+          "readings": [
+            {
+              "source": "words0.com",
+              "url": "https://www.words0.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%B4%D9%8A%D9%84%D8%A9-%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%81%D9%88%D9%82-%D9%81%D9%88%D9%82-%D9%81%D9%87%D8%AF-%D8%A8%D9%86-%D9%81/",
+              "quote": "يا بيرق التوحيد فوق"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/53762076",
+              "quote": "يا بيرق التوحيد فوق"
+            }
+          ],
+          "accepted": [
+            "التوحيد"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "al-dunya-dawwarah-khab",
+          "variant": "missing-word",
+          "brief": "«الدنيا دوارة» (بدر العزي). نص البطاقة (cardText) حرفيًا: «فيهم ظني قد ____». والجواب «خاب». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الدنيا دوارة",
+            "بدر العزي"
+          ],
+          "readings": [
+            {
+              "source": "almtktk.com",
+              "url": "https://www.almtktk.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%B4%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D8%A7-%D8%AF%D9%88%D8%A7%D8%B1%D8%A9-%D8%A8%D8%AF%D8%B1-%D8%A7%D9%84%D8%B9%D8%B2/",
+              "quote": "فيهم ظني قد خاب"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/108538783",
+              "quote": "فيهم ظني قد خاب"
+            }
+          ],
+          "accepted": [
+            "خاب"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "inhiyar-bab",
+          "variant": "missing-word",
+          "brief": "«انهيار» (محمد بن غرمان). نص البطاقة (cardText) حرفيًا: «فتحت للدمع ألف ____». والجواب «باب». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "انهيار",
+            "محمد بن غرمان"
+          ],
+          "readings": [
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=43955&ar=%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%BA%D8%B1%D9%85%D8%A7%D9%86",
+              "quote": "فتحت للدمع ألف باب"
+            },
+            {
+              "source": "lyrics-arabic.com",
+              "url": "https://www.lyrics-arabic.com/2021/11/lyrics-inhiyar-mohammed-bin-grman.html",
+              "quote": "فتحت للدمع ألف باب"
+            }
+          ],
+          "accepted": [
+            "باب"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "jamalak-ghair-ghammazatain",
+          "variant": "missing-word",
+          "brief": "«جمالك غير» (عبدالله آل فروان). نص البطاقة (cardText) حرفيًا: «طول عنق ولا ابتسم ____». والجواب «غمازتين». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "جمالك غير",
+            "عبدالله آل فروان"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=EEaNazpTrAM",
+              "quote": "طول عنق ولا ابتسم غمازتين"
+            },
+            {
+              "source": "shazam.com",
+              "url": "https://www.shazam.com/es-es/song/1874680374/%D8%AC%D9%85%D8%A7%D9%84%D9%83-%D8%BA%D9%8A%D8%B1?tab=lyrics",
+              "quote": "طول عنق ولا ابتسم غمازتين، غمازتين"
+            }
+          ],
+          "accepted": [
+            "غمازتين"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 5
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الشيلة أو المنشد",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من شيلة، واللاعب يكتب الاسم. السؤال `prompt` هو «وش اسم الشيلة؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها الاسم ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الشيلة",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الشيلة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "al-nafsiya-ghab",
+          "variant": "name-the-song",
+          "brief": "«النفسية» (غريب آل مخلص). نص البطاقة (cardText) حرفيًا: «غاب وجفى ثم اختفى». والجواب «النفسية». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "النفسية",
+            "غريب آل مخلص"
+          ],
+          "readings": [
+            {
+              "source": "elteeta.com",
+              "url": "https://elteeta.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D9%87-%D8%BA%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84-%D9%85%D8%AE%D9%84%D8%B5/",
+              "quote": "غاب و جفى ثمّ اختفى وين الوفى يومي وفيت"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=58420&ar=%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D9%87-%D8%BA%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84-%D9%85%D8%AE%D9%84%D8%B5",
+              "quote": "غاب و جفى ثمّ اختفى"
+            }
+          ],
+          "accepted": [
+            "النفسية",
+            "النفسيه"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "hatha-al-saudi-king",
+          "variant": "name-the-song",
+          "brief": "«هذا السعودي فوق فوق» (فهد بن فصلا). نص البطاقة (cardText) حرفيًا: «في ظل كنق المملكة». والجواب «هذا السعودي فوق فوق». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هذا السعودي فوق فوق",
+            "فهد بن فصلا"
+          ],
+          "readings": [
+            {
+              "source": "words0.com",
+              "url": "https://www.words0.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%B4%D9%8A%D9%84%D8%A9-%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%81%D9%88%D9%82-%D9%81%D9%88%D9%82-%D9%81%D9%87%D8%AF-%D8%A8%D9%86-%D9%81/",
+              "quote": "في ظل كنق المملكة"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/53762076",
+              "quote": "في ظل كنق المملكة"
+            }
+          ],
+          "accepted": [
+            "هذا السعودي فوق فوق",
+            "هذا السعودي فوق"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "allah-la-ywaffiqhom-ahramooni",
+          "variant": "name-the-song",
+          "brief": "«الله لا يوفقهم» (نادر الشراري). نص البطاقة (cardText) حرفيًا: «اللي احرموني منه». والجواب «الله لا يوفقهم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الله لا يوفقهم",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=42851&ar=%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%84%D9%87-%D9%84%D8%A7-%D9%8A%D9%88%D9%81%D9%82%D9%87%D9%85-%D8%A7%D9%84%D9%84%D9%8A-%D8%A7%D8%AD%D8%B1%D9%85%D9%88%D9%86%D9%8A-%D9%85%D9%86%D9%87-%D9%86%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%B1%D9%8A",
+              "quote": "الله لايوفقهم.. اللي احرموني منه"
+            },
+            {
+              "source": "starmakerstudios.com",
+              "url": "https://www.starmakerstudios.com/ar/song/ndr-lshrry-llh-l-ywfqhm-lyrics/611752105029990539",
+              "quote": "الله لايوفقهم اللي احرموني منه"
+            }
+          ],
+          "accepted": [
+            "الله لا يوفقهم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "al-dunya-dawwarah-ashab",
+          "variant": "name-the-song",
+          "brief": "«الدنيا دوارة» (بدر العزي). نص البطاقة (cardText) حرفيًا: «منصدم من أصحاب». والجواب «الدنيا دوارة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الدنيا دوارة",
+            "بدر العزي"
+          ],
+          "readings": [
+            {
+              "source": "almtktk.com",
+              "url": "https://www.almtktk.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%B4%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D8%A7-%D8%AF%D9%88%D8%A7%D8%B1%D8%A9-%D8%A8%D8%AF%D8%B1-%D8%A7%D9%84%D8%B9%D8%B2/",
+              "quote": "منصدم من اصحاب"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/108538783",
+              "quote": "منصدم من اصحاب"
+            }
+          ],
+          "accepted": [
+            "الدنيا دوارة",
+            "الدنيا دواره"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "inhiyar-qataat-qalbi",
+          "variant": "name-the-song",
+          "brief": "«انهيار» (محمد بن غرمان). نص البطاقة (cardText) حرفيًا: «قطعت قلبي بالغياب». والجواب «انهيار». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "انهيار",
+            "محمد بن غرمان"
+          ],
+          "readings": [
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=43955&ar=%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%BA%D8%B1%D9%85%D8%A7%D9%86",
+              "quote": "قطعت قلبي بالغياب"
+            },
+            {
+              "source": "lyrics-arabic.com",
+              "url": "https://www.lyrics-arabic.com/2021/11/lyrics-inhiyar-mohammed-bin-grman.html",
+              "quote": "قطعت قلبي بالغياب"
+            }
+          ],
+          "accepted": [
+            "انهيار",
+            "إنهيار"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 5
     }
   ]
 }

@@ -439,9 +439,111 @@ associations are deterministic and safe for flagship material.
             "تندهالك"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "ali-sotak-momkena",
+          "variant": "missing-word",
+          "brief": "«علي صوتك بالغنا» (محمد منير). نص البطاقة (cardText) حرفيًا: «لسه الأغاني ____». والجواب «ممكنة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "علي صوتك بالغنا",
+            "محمد منير"
+          ],
+          "readings": [
+            {
+              "source": "arz.wikipedia.org",
+              "url": "https://arz.wikipedia.org/wiki/%D8%B9%D9%84%D9%89_%D8%B5%D9%88%D8%AA%D9%83_%D8%A8%D8%A7%D9%84%D8%BA%D9%86%D8%A7_%D9%84%D8%B3%D9%87_%D8%A7%D9%84%D8%A3%D8%BA%D8%A7%D9%86%D9%89_%D9%85%D9%85%D9%83%D9%86%D9%87",
+              "quote": "لسه الأغانى ممكنه"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=21722&ar=%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%B9%D9%84%D9%8A-%D8%B5%D9%88%D8%AA%D9%83-%D8%A8%D8%A7%D9%84%D8%BA%D9%86%D8%A7-%D9%85%D8%AD%D9%85%D8%AF-%D9%85%D9%86%D9%8A%D8%B1",
+              "quote": "لسه الأغاني ممكنة"
+            }
+          ],
+          "accepted": [
+            "ممكنة",
+            "ممكنه"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mashaer-mosafer",
+          "variant": "missing-word",
+          "brief": "«مشاعر» (شيرين عبدالوهاب). نص البطاقة (cardText) حرفيًا: «مشاعر تشاور تودع ____». والجواب «مسافر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مشاعر",
+            "شيرين عبدالوهاب"
+          ],
+          "readings": [
+            {
+              "source": "kalemat.app",
+              "url": "https://kalemat.app/lyrics/%D9%85%D8%B4%D8%A7%D8%B9%D8%B1-%D8%B4%D9%8A%D8%B1%D9%8A%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8/",
+              "quote": "مشاعر.. تشاور تودع مسافر"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/2767776",
+              "quote": "مشاعر.. تشاور تودع مسافر"
+            }
+          ],
+          "accepted": [
+            "مسافر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "oum-ouaf-betkalemni",
+          "variant": "missing-word",
+          "brief": "«قوم أقف» (بهاء سلطان). نص البطاقة (cardText) حرفيًا: «قوم أقف وإنت ____». والجواب «بتكلمني». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "قوم أقف",
+            "بهاء سلطان"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/117260",
+              "quote": "قوم أقف وإنت بتكلمني"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=zAfkdH-nocw",
+              "quote": "قوم أقف وانت بتكلمني"
+            }
+          ],
+          "accepted": [
+            "بتكلمني",
+            "بتكلمنى"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "osad-einy-boad",
+          "variant": "missing-word",
+          "brief": "«قصاد عيني» (عمرو دياب). نص البطاقة (cardText) حرفيًا: «بينا معاد لو إحنا ____». والجواب «بعاد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "قصاد عيني",
+            "عمرو دياب"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=K6gFu4f-Qes",
+              "quote": "وبينا معاد لو إحنا بعاد"
+            },
+            {
+              "source": "letras.com",
+              "url": "https://www.letras.com/amr-diab/597717/",
+              "quote": "وبيننا معاد لو إحنا بعاد"
+            }
+          ],
+          "accepted": [
+            "بعاد"
+          ],
+          "difficulty": "medium"
         }
       ],
-      "capacity": 1
+      "capacity": 5
     },
     {
       "familyKey": "lyric-to-song",
@@ -523,9 +625,118 @@ associations are deterministic and safe for flagship material.
             "Nour El Ain"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "ma-balash-tegheeb",
+          "variant": "name-the-song",
+          "brief": "«ما بلاش» (محمد حماقي). نص البطاقة (cardText) حرفيًا: «تغيب عنا تاني». والجواب «ما بلاش». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ما بلاش",
+            "محمد حماقي"
+          ],
+          "readings": [
+            {
+              "source": "lyrtran.com",
+              "url": "https://www.lyrtran.com/Ma-balaash--id-15558",
+              "quote": "مابلاش تغيب عنا تاني"
+            },
+            {
+              "source": "aghanylyrics.com",
+              "url": "https://aghanylyrics.com/m/%D8%A3%D8%BA%D9%86%D9%8A%D8%A9-%D9%85%D8%A7-%D8%A8%D9%84%D8%A7%D8%B4",
+              "quote": "مابلاش تغيب عنا تاني"
+            }
+          ],
+          "accepted": [
+            "ما بلاش",
+            "مابلاش",
+            "Ma Balash"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sidi-wesalak-hanini",
+          "variant": "name-the-song",
+          "brief": "«سيدي وصالك» (أنغام). نص البطاقة (cardText) حرفيًا: «زاد عليا حنيني». والجواب «سيدي وصالك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سيدي وصالك",
+            "أنغام"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/102825",
+              "quote": "زاد عليا حنيني"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=I1bSXT1Xh5c",
+              "quote": "سيدي وصالك زاد عليّ حنيني"
+            }
+          ],
+          "accepted": [
+            "سيدي وصالك",
+            "سيدى وصالك",
+            "Sidi Wesalak"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "dari-ya-alby-makshouf",
+          "variant": "name-the-song",
+          "brief": "«داري يا قلبي» (حمزة نمرة). نص البطاقة (cardText) حرفيًا: «قصاد الناس حزننا مكشوف». والجواب «داري يا قلبي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "داري يا قلبي",
+            "حمزة نمرة"
+          ],
+          "readings": [
+            {
+              "source": "arabicmusiclibrary.com",
+              "url": "https://arabicmusiclibrary.com/ar/product/dari-ya-aalbi/",
+              "quote": "قصاد الناس حزننا مكشوف"
+            },
+            {
+              "source": "kalimataghani.com",
+              "url": "https://www.kalimataghani.com/%D8%A7%D9%84%D9%85%D8%B7%D8%B1%D8%A8%D9%8A%D9%86/%D8%AD/%D8%AD%D9%85%D8%B2%D8%A9-%D9%86%D9%85%D8%B1%D8%A9/%D8%AF%D8%A7%D8%B1%D9%8A-%D9%8A%D8%A7-%D9%82%D9%84%D8%A8%D9%8A",
+              "quote": "قصاد الناس حزننا مكشوف"
+            }
+          ],
+          "accepted": [
+            "داري يا قلبي",
+            "دارى يا قلبى",
+            "Dari Ya Alby",
+            "Dari Ya Qalbi"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eesh-beshouak-zoak",
+          "variant": "name-the-song",
+          "brief": "«عيش بشوقك» (تامر حسني). نص البطاقة (cardText) حرفيًا: «ودماغك إملاها على ذوقك». والجواب «عيش بشوقك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عيش بشوقك",
+            "تامر حسني"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/t/tamr-7sny/3ysh-bsho8k.html?arabic=%D8%B9%D9%8A%D8%B4%20%D8%A8%D8%B4%D9%88%D9%82%D9%83",
+              "quote": "وبشوقك عيش بشوقك.. ودماغك إملاها على ذوقك"
+            },
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%AA%D8%A7%D9%85%D8%B1-%D8%AD%D8%B3%D9%86%D9%89-%D8%B9%D9%8A%D8%B4-%D8%A8%D8%B4%D9%88%D9%82%D9%83-%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9-%D8%A8%D8%AC%D9%88%D8%AF%D8%A9-%D8%B9%D8%A7%D9%84%D9%8A%D8%A9-karaoke-lyrics/21100027_21100027/arrangement",
+              "quote": "وبشوقك عيش بشوقك.. ودماغك إملاها على ذوقك"
+            }
+          ],
+          "accepted": [
+            "عيش بشوقك",
+            "Eish Beshoak",
+            "Eesh Beshouak"
+          ],
+          "difficulty": "medium"
         }
       ],
-      "capacity": 2
+      "capacity": 6
     }
   ]
 }

@@ -496,9 +496,110 @@ must match established usage.
             "مشتاقه"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "ya-tayyib-al-qalb-missing",
+          "variant": "missing-word",
+          "brief": "«يا طيب القلب» (عبدالمجيد عبدالله). نص البطاقة (cardText) حرفيًا: «يا طيب القلب ____». والجواب «وينك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا طيب القلب",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "l2tl.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnq9BG64nCJ8vWKUCnZrjVz9pY6h8mpvWWuhfLzA_f7jXtDnSJTATvAEU-ifxwBSnU9pDxI6s_R3ruDopreZ5kWoAZQtLStOiT1SG-LAGn-D55OAtSMw==",
+              "quote": "يا طيب القلب وينك .. حرام تهجر ضنينك"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXm9EmXfahMjyc80om5TXn9eGdBu07pebyNObcLqIeyly2nzUbs7BvFhe6q27m2T9JC4bCcPhgJMYCd1148MbrZakmJktxHZsWJWBt88DteHvw-X3Apf_uuHkLThyXWdSN4b8Q_IXhAOK0Z0oF272nvURR5QN0ipv51FNJ6_Kl_7kqZlrPfUo5Gh3En5pXa32ETqvZ_9EK5O5RO7SLDjp0R_1PEASGn223Qhd7AYTMhGKwMziquscQOd-goW2fg_G7qAqY0Cxe",
+              "quote": "يا طيب القلب وينك .. حرام تهجر ضنينك"
+            }
+          ],
+          "accepted": [
+            "وينك"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mashkalni-missing",
+          "variant": "missing-word",
+          "brief": "«مشكلني» (راشد الماجد). نص البطاقة (cardText) حرفيًا: «مشكلني حبك يا روح ____». والجواب «الروح». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مشكلني",
+            "راشد الماجد"
+          ],
+          "readings": [
+            {
+              "source": "ghanny.net",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHprbL-22WDK0PTLucfcKUuc5C1US7zfg14TWIO8lUiIO4TUpNMRH-TnUZO7ouZ0OT1XX8hHXecD13W9r2DOC2fNbKK5Y6awarWy3qxO2s-A-yueYt3JdqjLHeyuyTTMDfXecguAulqrjyNyYiRwtgAyviwQDb0mp-XNnqV",
+              "quote": "مشكلني حبك يا روح الروح مشكلني"
+            },
+            {
+              "source": "anghami.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdt1cVy1jtCqzqbhrBtCa00snSAdwbtrojdM1TLXpt1lhJYLXpwogcVjpsP-cXC_36sYc_gcIYDvOkcSjh2AG8gTLn2zFCMuO33kci28ULDzIkj4ZCaNQqcn0=",
+              "quote": "مشكلني حبك يا روح الروح مشكلني"
+            }
+          ],
+          "accepted": [
+            "الروح"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "muntaha-al-riqqa-missing",
+          "variant": "missing-word",
+          "brief": "«منتهى الرقة» (رابح صقر). نص البطاقة (cardText) حرفيًا: «في منتهى الرقة وفي منتهى ____». والجواب «الذوق». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "منتهى الرقة",
+            "رابح صقر"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9ccS0nIR9p5e4wmBxP4Fq3yprMfrhmLPtvN49hXeEvrtuo7XYbb7kQpueud6O1KcaM8Dq4xHAka-3o5qHpOajBDpUSKG6i9OfC8aFUKLQ6PUMUj_346-q7BymhKGu8tYv",
+              "quote": "في منتهى الرقة وفي منتهى الذوق"
+            },
+            {
+              "source": "kamalaljeresi.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZqhIJzfhhpbct8a1IQQpcjXmp3YnaRV_uxSDcdqlvTLoj05-OBtXGPOWQeEniziivZjMGLf_Qt-MQ3CHqkyrF_Ga8dc67_UGl0Ek31vS_gEb86i55SZHPw0fHNjpsByeyHC_PyWzpT8ErOxRo5IxCZ_ZdujcIU41HoIAOmWV1TcSihu0j8xLSTdyXeBo1xG9BDr11c1SxUmgVMZ-nQo22v4wopsco_5v0a_0srElMnFJoj3kKcGJoD4Zn",
+              "quote": "في منتهى الرقة وفي منتهى الذوق .. حبيبتي في كل حاجة عجيبة"
+            }
+          ],
+          "accepted": [
+            "الذوق"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lak-wahsha-missing",
+          "variant": "missing-word",
+          "brief": "«لك وحشة» (طلال سلامة). نص البطاقة (cardText) حرفيًا: «من نظرات عيونك تصيبني ____». والجواب «الرعشة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "لك وحشة",
+            "طلال سلامة"
+          ],
+          "readings": [
+            {
+              "source": "kalimatna.net",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGdIbuHAZDfeiJ-gjoLGJ8cwsj4O2FtgpbC66tm1XTqZyK2ImPGYgXGcp4wUY87C4CwhS_JwXGNgsD9hCqkvDVdocnmBOUEsBEmVkhSMfXrU2cHlja96QD7AKOzpM6ueZDdN6kxy5JtwamVCV_nUMvMdvG9_K8I44=",
+              "quote": "ومن نظرات عيونك تصيبني الرعشة"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOAKQRMpGpLeYaxBQuaK2a54KXhRj0KGJ7w29uA0UM0fpqwd1TZHkZAChp_BDTCfk01dmuQQ2JnuL4awWk9tZKh3KmA3fSYagO-mVOwYvnGUKElYQl1jbHHkmKox0DdJuefVjtQVL4ZsP-n-Yvm4K8H_Qj_5hO5He1oY-7lLIlIN6mj7t0byOIl5rJI-cWRFj7dZzB72uAfWa04qwdXeMd",
+              "quote": "ومن نظرات عيونك تصيبني الرعشه"
+            }
+          ],
+          "accepted": [
+            "الرعشة",
+            "الرعشه"
+          ],
+          "difficulty": "medium"
         }
       ],
-      "capacity": 2
+      "capacity": 6
     },
     {
       "familyKey": "lyric-to-song",
@@ -605,9 +706,111 @@ must match established usage.
             "اماكن"
           ],
           "difficulty": "hard"
+        },
+        {
+          "key": "ya-baadahum-kullahum-song",
+          "variant": "name-the-song",
+          "brief": "«يا بعدهم كلهم» (عبدالمجيد عبدالله). نص البطاقة (cardText) حرفيًا: «عطني من دنياك حبك». والجواب «يا بعدهم كلهم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا بعدهم كلهم",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEw6GRKMZA4INiUjgHyykoJROJ1Cj0rtxxNPLuZ3GNm_rEP8mlwLIgDMb15zNGabxZYKDOZjITTZq9EANeX6A0uqaLj_j5YGX6dLBWb31lvSzLVMZGJfe4DE9VfHApuHov-QPVud2hBWp04C0G_Nc0MoopWcFK55lHznwNyubyZHPfFkfiTLCDDSLOMKYeLXrO1gq8qRXDvv-3HrhXwhgQk2u2_Gb55xkdSuEk_Jio=",
+              "quote": "عطني من دنياك حبك .. واترك الباقي لهم"
+            },
+            {
+              "source": "anghami.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGK2xBMrLTuZEHISLTOTyuHw4kvVldYJdPEjeIp51T7EG5fLshARJ7vRFKt9ZCJJwOTBV6bCnrsZE2So162VkAukM4f6o94Dq8JAVyl1VoiZ-pOBYYt1ujbWxvdWS8YNSc1",
+              "quote": "عطني من دنياك حبك .. واترك الباقي لهم"
+            }
+          ],
+          "accepted": [
+            "يا بعدهم كلهم",
+            "يابعدهم كلهم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mudhhila-song",
+          "variant": "name-the-song",
+          "brief": "«مذهلة» (محمد عبده). نص البطاقة (cardText) حرفيًا: «ماهي بس قصة حسن». والجواب «مذهلة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مذهلة",
+            "محمد عبده"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1G4bdT1VM4os0kt6X6aE81JstrqybxTx9he1wmVTB1DdTTdFCwpWwXvrEeuLF5BmYhZ4YFxwzMrWVSpZmyEBJOPhSfE2TuuhadgZHFgZoFTrFKHRguutLFTEQkHoAoKiJU3OjtAjiXcJZzcCeYGA=",
+              "quote": "ماهي بس قصة حسن .. رغم ان الحسن فيها بحد ذاته .. مشكلة"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5bGurIV08vd4aswNecYvXCZqqtTKunTIpousA1XyQEOA4vU3_34PBGKn8wyYhXGICCqf51QNDEO12-8hS6HNhNkmZkdUl9P0VezG5R5fZs244ORqFP758noIpHOSHMc8=",
+              "quote": "ماهي بس قصة حسن ... رغم ان الحسن فيها بحد ذاته .. مشكلة"
+            }
+          ],
+          "accepted": [
+            "مذهلة",
+            "مذهله"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bint-al-noor-song",
+          "variant": "name-the-song",
+          "brief": "«بنت النور» (محمد عبده). نص البطاقة (cardText) حرفيًا: «عقد من الوله منثور». والجواب «بنت النور». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بنت النور",
+            "محمد عبده"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0h50Vjv3L1D9CObZcK3fvvJ211TK2yO1956RSsRr4wMPZE2wZNF7ZeAlVOEUudwaajAyjT0yuwgxepsUyTJvqUaVYWoUmonvRjdnRi1sT9pBqLFclJzgNngn0_QE12z_UUtEHcEcAzvkC8jYNYE22SBiG4BEU4QqPS2B7JFiewTy8SKj-OM_cg9A7rElxdXT0qkyWofNYw8jYhojFYtgGAkny9-zjBy_OFXtKCQ==",
+              "quote": "يا بنت النور يا عقد من الوله منثور"
+            },
+            {
+              "source": "wikipedia.org",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-6WqecZt0UMare0CgJKdSqpoj1IS87-WWzl958-iG_DTN-VGnHC6n_j8hKSC9_u_YVfjdaiyuKEK5Z4WJnD3qeFYrQz5wX_cxVkked5E5iM_ezrl7cKYqO49MV1xIPlQznpTq8B99LaXuP0j4PNEzA0ytW2W_Uq8d69QXXI2FRrHdYHmQCcUUj5pjIXMmKUsshavjkETAK0leeCpOOyDp9fawSgsG",
+              "quote": "يا بنت النور يا عقدٍ من الوله منثور"
+            }
+          ],
+          "accepted": [
+            "بنت النور"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "saqi-al-atash-song",
+          "variant": "name-the-song",
+          "brief": "«ساقي العطش» (عايض). نص البطاقة (cardText) حرفيًا: «شفني من الأحزان ذابل». والجواب «ساقي العطش». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ساقي العطش",
+            "عايض"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE2e-MmiDt6NImzf83KRcnDS7K49UKJiE7KrgK7YIOaC14EEPmMU-UbSIKg0pWUtWV3Nharj9SOsIY2hrRP9wPg5-nrUeIxtT6Z3eF5IPBGq1MZLV2ovR6WTDXinmJ2VtXjSlTBXXk7K1J3KM9NboU4tGf4jR1RMW7350AvwwZM9eXdyWUxPLNS_6Pq_O06s6qObexR3pf3B-CK94DY3foSY3hFnWolG6Lze1C7oF93chIxCwdtqbRuUwPW3OpA-pLh39u8i-GJVdNr-oEIOA==",
+              "quote": "يرضيك يا ساقي العطش / شفني من الأحزان ذابل"
+            },
+            {
+              "source": "wneen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFcqges5wbxrk0rbzs2aM45hL29CQ2Pjz3FXk3h85id2fnzdjzNsFOtlWNunaGtBYAv0I04xMPRN6KQiSJzoHVaLVJsRYuXC4agjwK4HAQ6ZoBlXca2FA==",
+              "quote": "يرضيك يا ساقي العطش / شفني من الاحزان ذابل"
+            }
+          ],
+          "accepted": [
+            "ساقي العطش"
+          ],
+          "difficulty": "medium"
         }
       ],
-      "capacity": 3
+      "capacity": 7
     }
   ]
 }

@@ -561,9 +561,112 @@ deterministic and safe for flagship material.
             "بلادي"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "saalouny-el-nas-hawa",
+          "variant": "missing-word",
+          "brief": "«سألوني الناس» (فيروز). نص البطاقة (cardText) حرفيًا: «كتبوا المكاتيب وأخدها ____». والجواب «الهوا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سألوني الناس",
+            "فيروز"
+          ],
+          "readings": [
+            {
+              "source": "fairouziyat.com",
+              "url": "https://fairouziyat.com/lyrics/%D9%81%D9%8A%D8%B1%D9%88%D8%B2/%D8%B3%D8%A3%D9%84%D9%88%D9%86%D9%8A%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3.html",
+              "quote": "كتبوا المكاتيب وأخدها الهوا"
+            },
+            {
+              "source": "play.anghami.com",
+              "url": "https://play.anghami.com/song/1147635448",
+              "quote": "كتبوا المكاتيب وأخدها الهوا"
+            }
+          ],
+          "accepted": [
+            "الهوا",
+            "الهوى"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "akhasmak-ah-aseebak",
+          "variant": "missing-word",
+          "brief": "«أخاصمك آه» (نانسي عجرم). نص البطاقة (cardText) حرفيًا: «أخاصمك آه ____ لا». والجواب «أسيبك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أخاصمك آه",
+            "نانسي عجرم"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/n/nansy-3jrm/a5a9mk-ah.html?arabic=%D8%A7%D8%AE%D8%A7%D8%B5%D9%85%D9%83%20%D8%A7%D9%87",
+              "quote": "أخاصمك آه.. أسيبك لا"
+            },
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D9%86%D8%A7%D9%86%D8%B3%D9%8A-%D8%B9%D8%AC%D8%B1%D9%85-%D8%A7%D8%AE%D8%A7%D8%B5%D9%85%D9%83-%D8%A7%D9%87-%D8%AC%D9%88%D8%AF%D8%A9-%D8%B9%D8%A7%D9%84%D9%8A%D8%A9-karaoke-lyrics/20072387_20072387/arrangement",
+              "quote": "أخاصمك آه.. أسيبك لا"
+            }
+          ],
+          "accepted": [
+            "أسيبك",
+            "اسيبك"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "majbour-karama",
+          "variant": "missing-word",
+          "brief": "«مجبور» (ناصيف زيتون). نص البطاقة (cardText) حرفيًا: «لما تبقى القسوة نوع من ____». والجواب «الكرامة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مجبور",
+            "ناصيف زيتون"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D9%86%D8%A7%D8%B5%D9%8A%D9%81-%D8%B2%D9%8A%D8%AA%D9%88%D9%86-%D9%85%D8%AC%D8%A8%D9%88%D8%B1-karaoke-lyrics/3818428_3818428/arrangement",
+              "quote": "لما تبقى القسوة نوع من الكرامة"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=CHOWuxzUuSw",
+              "quote": "لما تبقى القسوة نوع من الكرامة"
+            }
+          ],
+          "accepted": [
+            "الكرامة",
+            "الكرامه"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "nassini-el-donia-alam",
+          "variant": "missing-word",
+          "brief": "«نسيني الدنيا» (راغب علامة). نص البطاقة (cardText) حرفيًا: «نسيني الدنيا نسيني ____». والجواب «العالم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "نسيني الدنيا",
+            "راغب علامة"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/103447",
+              "quote": "نسيني الدنيا نسيني العالم"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/r/raghb-3lamt/nsyny-aldnya.html?arabic=%D9%86%D8%B3%D9%8A%D9%86%D9%8A%20%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D8%A7",
+              "quote": "نسيني الدنيا نسيني العالم"
+            }
+          ],
+          "accepted": [
+            "العالم"
+          ],
+          "difficulty": "easy"
         }
       ],
-      "capacity": 1
+      "capacity": 5
     },
     {
       "familyKey": "lyric-to-song",
@@ -646,9 +749,120 @@ deterministic and safe for flagship material.
             "Ah W Noss"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "kalam-el-nas-yeadem",
+          "variant": "name-the-song",
+          "brief": "«كلام الناس» (جورج وسوف). نص البطاقة (cardText) حرفيًا: «لا بيقدم ولا يأخر». والجواب «كلام الناس». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "كلام الناس",
+            "جورج وسوف"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/j/jorj-osof/klam-alnas.html?arabic=%D9%83%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3",
+              "quote": "كلام النّاس لا بيقدّم ولا يأخّر"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/105873",
+              "quote": "كلام النّاس لا بيقدّم ولا يأخّر"
+            }
+          ],
+          "accepted": [
+            "كلام الناس",
+            "Kalam El Nas"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "agmal-ehsas-begnoun",
+          "variant": "name-the-song",
+          "brief": "«أجمل إحساس» (إليسا). نص البطاقة (cardText) حرفيًا: «إنك تعشق بجنون». والجواب «أجمل إحساس». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أجمل إحساس",
+            "إليسا"
+          ],
+          "readings": [
+            {
+              "source": "wneen.com",
+              "url": "https://www.wneen.com/lyrics/13505",
+              "quote": "إنك تعشق بجنون"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AC%D9%85%D9%84_%D8%A5%D8%AD%D8%B3%D8%A7%D8%B3_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "إنك تعشق بجنون"
+            }
+          ],
+          "accepted": [
+            "أجمل إحساس",
+            "اجمل احساس",
+            "أجمل إحساس في الكون",
+            "اجمل احساس في الكون",
+            "Agmal Ehsas"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ya-leil-w-yal-ein-qamar",
+          "variant": "name-the-song",
+          "brief": "«يا ليل ويالعين» (الشامي). نص البطاقة (cardText) حرفيًا: «ضي القمر عودي». والجواب «يا ليل ويالعين». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا ليل ويالعين",
+            "الشامي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=-D9ZrP58iXY",
+              "quote": "يا ضي القمر عودي"
+            },
+            {
+              "source": "lyrics-arabic.com",
+              "url": "https://www.lyrics-arabic.com/2023/09/lyrics-ya-leil-w-yal-ein-al-shami.html",
+              "quote": "يا ضي القمر عودي"
+            }
+          ],
+          "accepted": [
+            "يا ليل ويالعين",
+            "يا ليل ويا العين",
+            "يا ليل والعين",
+            "Ya Leil W Yal Ein"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "el-bint-el-awiye-sokkar",
+          "variant": "name-the-song",
+          "brief": "«البنت القوية» (وائل كفوري). نص البطاقة (cardText) حرفيًا: «سكر على مربى». والجواب «البنت القوية». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "البنت القوية",
+            "وائل كفوري"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=QqiqISFT15w",
+              "quote": "يا ويلي من حبّا .. سكّر على مربّى"
+            },
+            {
+              "source": "lyrics.lyricfind.com",
+              "url": "https://lyrics.lyricfind.com/lyrics/wael-kfoury-el-bint-el-awiye",
+              "quote": "يا ويلي من حبّها، سكّر على مربّى"
+            }
+          ],
+          "accepted": [
+            "البنت القوية",
+            "البنت القويه",
+            "هالبنت القوية",
+            "El Bint El Awiye"
+          ],
+          "difficulty": "medium"
         }
       ],
-      "capacity": 2
+      "capacity": 6
     }
   ]
 }

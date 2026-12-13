@@ -438,6 +438,320 @@ associations are deterministic and safe for flagship material.
         }
       ],
       "capacity": 100
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من أغنية عراقية وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الأغنية حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الأغنية. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "ahebah-kollish-yermish",
+          "variant": "missing-word",
+          "brief": "«أحبه كلش» (وليد الشامي). نص البطاقة (cardText) حرفيًا: «عيني عليه مساهره بس قلبي ____». والجواب «يرمش». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أحبه كلش",
+            "وليد الشامي"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/4404268",
+              "quote": "عيني عليه مساهره بس قلبي يرمش"
+            },
+            {
+              "source": "kalemat.app",
+              "url": "https://kalemat.app/lyrics/%D8%A7%D8%AD%D8%A8%D9%87-%D9%83%D9%84%D8%B4-%D9%88%D9%84%D9%8A%D8%AF-%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A/",
+              "quote": "عيني عليه مساهره بس قلبي يرمش"
+            }
+          ],
+          "accepted": [
+            "يرمش"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zeedini-eshqan-junooni",
+          "variant": "missing-word",
+          "brief": "«زيديني عشقاً» (كاظم الساهر). نص البطاقة (cardText) حرفيًا: «يا أحلى نوبات ____». والجواب «جنوني». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "زيديني عشقاً",
+            "كاظم الساهر"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/104668",
+              "quote": "زِيديني عشْقاً زيديني.. يا أحلى نوبات جنوني زيديني"
+            },
+            {
+              "source": "aghanylyrics.com",
+              "url": "https://aghanylyrics.com/m/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A3%D8%BA%D9%86%D9%8A%D8%A9-%D8%B2%D9%8A%D8%AF%D9%8A%D9%86%D9%8A-%D8%B9%D8%B4%D9%82%D8%A7",
+              "quote": "زيديني عشقاً زيديني يا أحلى نوبات جنوني"
+            }
+          ],
+          "accepted": [
+            "جنوني"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sir-al-hayah-bilmay",
+          "variant": "missing-word",
+          "brief": "«سر الحياة» (أصيل هميم). نص البطاقة (cardText) حرفيًا: «سر الحياة مو ____». والجواب «بالماي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سر الحياة",
+            "أصيل هميم"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/67610310",
+              "quote": "سر الحياة مو بالماي.. لا سر حياتي عيونك"
+            },
+            {
+              "source": "bekhtsar.com",
+              "url": "https://bekhtsar.com/877",
+              "quote": "سر الحياة مو بالماي.. لا سر حياتي عيونك"
+            }
+          ],
+          "accepted": [
+            "بالماي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "taal-intiqam",
+          "variant": "missing-word",
+          "brief": "«تعال» (محمود التركي، علي جاسم، مصطفى العبدالله). نص البطاقة (cardText) حرفيًا: «أريد أحضنك حضنة مال ____». والجواب «انتقام». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تعال",
+            "محمود التركي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%B9%D8%A7%D9%84_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "اريد احضنك حضنه مال انتقام"
+            },
+            {
+              "source": "kalimataghani.com",
+              "url": "https://www.kalimataghani.com/%D8%A7%D9%84%D9%85%D8%B7%D8%B1%D8%A8%D9%8A%D9%86/%D9%85/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A/%D8%AA%D8%B9%D8%A7%D9%84-%D8%A3%D8%B4%D8%A8%D8%B9%D9%83-%D8%AD%D8%A8",
+              "quote": "أريد أحضنك حضنة مال انتقام"
+            }
+          ],
+          "accepted": [
+            "انتقام",
+            "إنتقام"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ahibbini-kalshama",
+          "variant": "missing-word",
+          "brief": "«أحبيني بلا عقد» (كاظم الساهر). نص البطاقة (cardText) حرفيًا: «وذوبي في فمي ____». والجواب «كالشمع». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أحبيني بلا عقد",
+            "كاظم الساهر"
+          ],
+          "readings": [
+            {
+              "source": "kalemat.app",
+              "url": "https://kalemat.app/lyrics/%D8%A3%D8%AD%D8%A8%D9%8A%D9%86%D9%8A-%D8%A8%D9%84%D8%A7-%D8%B9%D9%82%D8%AF-%D9%83%D8%A7%D8%B8%D9%85-%D8%A7%D9%84%D8%B3%D8%A7%D9%87%D8%B1/",
+              "quote": "وذوبي في فمي كالشمع وانعجني بأجزائي"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/k/kazhm-alsahr/a7byny-bla-38d.html?arabic=%D8%A7%D8%AD%D8%A8%D9%8A%D9%86%D9%8A%20%D8%A8%D9%84%D8%A7%20%D8%B9%D9%82%D8%AF",
+              "quote": "وذوبي في فمي كالشمع وانعجني بأجزائي"
+            }
+          ],
+          "accepted": [
+            "كالشمع"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 5
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الأغنية أو الفنان",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من أغنية عراقية، واللاعب يكتب الاسم. السؤال `prompt` هو «وش اسم الأغنية؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها الاسم ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "qalb-qalb-yomeen",
+          "variant": "name-the-song",
+          "brief": "«قلب قلب» (محمد السالم). نص البطاقة (cardText) حرفيًا: «غايب عليا يومين». والجواب «قلب قلب». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "قلب قلب",
+            "محمد السالم"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/847815",
+              "quote": "قلب قلب وين وين.. غايب عليا يومين"
+            },
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/_tas_maryam_sol-%D9%82%D9%84%D8%A8-%D9%82%D9%84%D8%A8-%D9%88%D9%8A%D9%86-%D9%88%D9%8A%D9%86-karaoke-lyrics/399371701_183469/arrangement",
+              "quote": "قلب قلب وين وين غايب عليا يومين"
+            }
+          ],
+          "accepted": [
+            "قلب قلب"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eshg-mot-al-nafas",
+          "variant": "name-the-song",
+          "brief": "«عشك موت» (سيف نبيل). نص البطاقة (cardText) حرفيًا: «غير انت النفس مالي». والجواب «عشك موت». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عشك موت",
+            "سيف نبيل"
+          ],
+          "readings": [
+            {
+              "source": "kalemat.app",
+              "url": "https://kalemat.app/lyrics/?q=29918",
+              "quote": "غير انت النفس مالي"
+            },
+            {
+              "source": "xn--mgbaj2hebh.com",
+              "url": "https://xn--mgbaj2hebh.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%B9%D8%B4%D9%82-%D9%85%D9%88%D8%AA-%D8%B3%D9%8A%D9%81-%D9%86%D8%A8%D9%8A%D9%84/",
+              "quote": "غير انت النفس مالي"
+            }
+          ],
+          "accepted": [
+            "عشك موت",
+            "عشق موت",
+            "عشگ موت"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "waad-minni-ysamihni",
+          "variant": "name-the-song",
+          "brief": "«وعد مني» (رحمة رياض). نص البطاقة (cardText) حرفيًا: «اريد الله يسامحني». والجواب «وعد مني». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "وعد مني",
+            "رحمة رياض"
+          ],
+          "readings": [
+            {
+              "source": "words0.com",
+              "url": "https://www.words0.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D9%88%D8%B9%D8%AF-%D9%85%D9%86%D9%8A-%D8%B1%D8%AD%D9%85%D9%87-%D8%B1%D9%8A%D8%A7%D8%B6/",
+              "quote": "اريد الله يسامحني لان اذيت نفسي هواي"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/40485110",
+              "quote": "اريد الله يسامحني لان اذيت نفسي هواي"
+            }
+          ],
+          "accepted": [
+            "وعد مني"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "shloma-al-helu",
+          "variant": "name-the-song",
+          "brief": "«شعلومة» (حاتم العراقي). نص البطاقة (cardText) حرفيًا: «وينه الحلو من يومه». والجواب «شعلومة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "شعلومة",
+            "حاتم العراقي"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/116412",
+              "quote": "شعلومه.. وينه الحلو من يومه"
+            },
+            {
+              "source": "kalimatna.net",
+              "url": "https://kalimatna.net/songs/%D8%B4%D8%B9%D9%84%D9%88%D9%85%D9%87/",
+              "quote": "شعلومه.. وينه الحلو من يومه"
+            }
+          ],
+          "accepted": [
+            "شعلومة",
+            "شعلومه"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ha-habibi-ahissak",
+          "variant": "name-the-song",
+          "brief": "«ها حبيبي» (كاظم الساهر). نص البطاقة (cardText) حرفيًا: «مو على بعضك أحسك». والجواب «ها حبيبي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ها حبيبي",
+            "كاظم الساهر"
+          ],
+          "readings": [
+            {
+              "source": "kalimatna.net",
+              "url": "https://kalimatna.net/songs/%D9%87%D8%A7-%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A/",
+              "quote": "ها حبيبي.. مو على بعضك أحسك"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/k/kazhm-alsahr/ha-7byby.html?arabic=%D9%87%D8%A7%20%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A",
+              "quote": "ها حبيبي مو على بعضك أحسك"
+            }
+          ],
+          "accepted": [
+            "ها حبيبي"
+          ],
+          "difficulty": "easy"
+        }
+      ],
+      "capacity": 5
     }
   ]
 }

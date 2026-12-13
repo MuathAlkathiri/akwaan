@@ -505,6 +505,348 @@ for flagship material.
       ],
       "capacity": 100,
       "pausedReason": "pool too thin to be fair: Data verified two artists only (DYSTINCT, Warda), below FIRST_NOTE_MIN_RECENT_ARTISTS; every length would be one singer's"
+    },
+    {
+      "familyKey": "lyric-missing-word",
+      "name": "الكلمة الناقصة",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): سطر مشهور من أغنية مغاربية وكلمة وحدة منه مخفية، واللاعب يكتبها. السؤال `prompt` هو «وش الكلمة الناقصة؟» ويطلع عنوان مثل كل أسئلة القنبلة، والسطر في `cardText` والكلمة المخفية مكتوبة ____ مرة وحدة، والبطاقة ما فيها غير السطر. الحد (D-141): سطر واحد من الأغنية حتى 6 كلمات مع الفراغ، ما يدخل في السطر اللي بعده. الكلمة المخفية كلمة وحدة ما لها بديل يركب على المعنى والقافية والوزن، وما تكون أبدًا من اسم الأغنية. النص من البنك بس، حرفيًا: ممنوع سطر من الذاكرة. والإجابات المقبولة الكلمة كما تنغنّى وكتاباتها (ة/ه، ى/ي، الهمزات)، بلا مرادفات.",
+      "playerSolve": "اسمع السطر في راسك، والكلمة الناقصة تطلع لحالها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "missing-word",
+          "name": "الكلمة الناقصة",
+          "brief": "سطر واحد من البنك، والكلمة المخفية ____",
+          "prompt": "وش الكلمة الناقصة؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "cest-la-vie-danser",
+          "variant": "missing-word",
+          "brief": "«C'est la vie» (الشاب خالد). نص البطاقة (cardText) حرفيًا: «On va s'aimer, on va ____». والجواب «danser». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "C'est la vie",
+            "سي لا في",
+            "الشاب خالد",
+            "Khaled"
+          ],
+          "readings": [
+            {
+              "source": "paroles.net",
+              "url": "https://www.paroles.net/khaled/paroles-c-est-la-vie",
+              "quote": "On va s'aimer on va danser"
+            },
+            {
+              "source": "scribd.com",
+              "url": "https://fr.scribd.com/document/860405614/C-est-la-vie-by-KHALED-lyrics",
+              "quote": "On va s'aimer on va danser"
+            }
+          ],
+          "accepted": [
+            "danser",
+            "دانسي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ya-lili-yemma",
+          "variant": "missing-word",
+          "brief": "«يا ليلي» (بلطي وحمودة). نص البطاقة (cardText) حرفيًا: «واش باش نشكيلك ____». والجواب «يما». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا ليلي",
+            "يا ليلي ويا ليلة",
+            "بلطي",
+            "Balti"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%8A%D8%A7_%D9%84%D9%8A%D9%84%D9%8A_%D9%88%D9%8A%D8%A7_%D9%84%D9%8A%D9%84%D8%A9_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "واش باش نشكيلك يمّا"
+            },
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%A8%D9%84%D8%B7%D9%8A-%D8%AD%D9%85%D9%88%D8%AF%D8%A9-balti-hamouda-%D9%8A%D8%A7-%D9%84%D9%8A%D9%84%D9%8A-%D9%8A%D8%A7-%D9%84%D9%8A%D9%84%D8%A7-ya-lili-ya-lila-karaoke-lyrics/6935643_6935643/arrangement",
+              "quote": "واش باش نشكيلك يمّا"
+            }
+          ],
+          "accepted": [
+            "يما",
+            "يمّا",
+            "ياما"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "enty-bared",
+          "variant": "missing-word",
+          "brief": "«إنتي» (سعد لمجرد). نص البطاقة (cardText) حرفيًا: «إنتي باغية واحد يكون دمه ____». والجواب «بارد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "إنتي",
+            "إنتي باغية واحد",
+            "سعد لمجرد",
+            "Saad Lamjarred"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A5%D9%86%D8%AA%D9%8A_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "إنتي باغية واحد.. يكون دمُه بارد"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/88645166",
+              "quote": "إنتي باغية واحد يكون دمه بارد"
+            }
+          ],
+          "accepted": [
+            "بارد"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ya-rayah-musafer",
+          "variant": "missing-word",
+          "brief": "«يا رايح» (رشيد طه). نص البطاقة (cardText) حرفيًا: «يا رايح وين ____». والجواب «مسافر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا رايح",
+            "رشيد طه",
+            "دحمان الحراشي",
+            "Rachid Taha"
+          ],
+          "readings": [
+            {
+              "source": "arz.wikipedia.org",
+              "url": "https://arz.wikipedia.org/wiki/%D9%8A%D8%A7%D8%B1%D8%A7%D9%8A%D8%AD_(%D8%A7%D8%BA%D9%86%D9%8A%D9%87)",
+              "quote": "يا رايح وين مسافر تروح تعيا وتولي"
+            },
+            {
+              "source": "lyricmusicarabic.blogspot.com",
+              "url": "http://lyricmusicarabic.blogspot.com/2010/07/lyric-ya-rayah-rachid-taha.html",
+              "quote": "يا رايح وين مسافر تروح تعيا وتولي"
+            }
+          ],
+          "accepted": [
+            "مسافر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "andou-ezine-hamam",
+          "variant": "missing-word",
+          "brief": "«عندو الزين» (أسماء لمنور). نص البطاقة (cardText) حرفيًا: «عندو ____ دايرو في دارو». والجواب «لحمام». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عندو الزين",
+            "أسماء لمنور",
+            "Asma Lmnawar"
+          ],
+          "readings": [
+            {
+              "source": "kalimataghani.com",
+              "url": "https://www.kalimataghani.com/%D8%A7%D9%84%D9%85%D8%B7%D8%B1%D8%A8%D9%8A%D9%86/%D8%A3/%D8%A3%D8%B3%D9%85%D8%A7-%D9%84%D9%85%D9%86%D9%88%D8%B1/%D8%B9%D9%86%D8%AF%D9%88-%D8%A7%D9%84%D8%B2%D9%8A%D9%86",
+              "quote": "عندو الزين، عندو لحمام دايرو في دارو"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/22540259",
+              "quote": "عندو الزين عندو لحمام دايرو في دارو"
+            }
+          ],
+          "accepted": [
+            "لحمام",
+            "الحمام"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 5
+    },
+    {
+      "familyKey": "lyric-to-song",
+      "name": "اسم الأغنية أو الفنان",
+      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل مشهورة من أغنية مغاربية، واللاعب يكتب الاسم. السؤال `prompt` هو «وش اسم الأغنية؟» ويطلع عنوان، والكلمات في `cardText` بلا علامات تنصيص ولا سؤال، والبطاقة ما فيها غيرها. الحد (D-141): 4 كلمات معروضة، وما فيها الاسم ولا أي إجابة مقبولة. النص من البنك بس، حرفيًا: ممنوع كلمات من الذاكرة. والإجابات المقبولة الاسم كما يكتبه الجمهور وكتاباته المنتشرة والاسم اللاتيني لو معروف (D-102، D-124).",
+      "playerSolve": "الكلمات تجيب اللحن، واللحن يجيب الاسم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "كلمات من البنك، والجواب الاسم",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "lm3allem-naskut",
+          "variant": "name-the-song",
+          "brief": "«لمعلم» (سعد لمجرد). نص البطاقة (cardText) حرفيًا: «نسكت وإنت موجود». والجواب «لمعلم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "لمعلم",
+            "سعد لمجرد",
+            "Saad Lamjarred"
+          ],
+          "readings": [
+            {
+              "source": "osa.sa",
+              "url": "https://osa.sa/lyrics/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D9%84%D9%85%D8%B9%D9%84%D9%85-%D8%B3%D8%B9%D8%AF-%D9%84%D9%85%D8%AC%D8%B1%D8%AF/",
+              "quote": "نسكت وإنت موجود ما نرضى نتكلم"
+            },
+            {
+              "source": "ghanny.net",
+              "url": "https://ghanny.net/ar/karaoke/sing/180/lyric/lmaallem-saad-lamjarred",
+              "quote": "نسكت وانت موجود ما نرضى نتكلم"
+            }
+          ],
+          "accepted": [
+            "لمعلم",
+            "المعلم",
+            "معلم",
+            "Lm3allem",
+            "Lmaallem"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sidi-mansour-baba",
+          "variant": "name-the-song",
+          "brief": "«سيدي منصور» (صابر الرباعي). نص البطاقة (cardText) حرفيًا: «الله الله يا بابا». والجواب «سيدي منصور». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سيدي منصور",
+            "صابر الرباعي",
+            "Saber Rebai"
+          ],
+          "readings": [
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://aghanilyrics.com/songlyrics.php?lyrics=4777&ar=%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%B3%D9%8A%D8%AF%D9%8A-%D9%85%D9%86%D8%B5%D9%88%D8%B1-%D8%B5%D8%A7%D8%A8%D8%B1-%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B9%D9%8A",
+              "quote": "الله الله يا بابا و السلام عليك يا بابا"
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/1991638",
+              "quote": "الله، الله يا بابا والسلام عليك يا بابا"
+            }
+          ],
+          "accepted": [
+            "سيدي منصور",
+            "Sidi Mansour"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "aicha-tresors",
+          "variant": "name-the-song",
+          "brief": "«Aïcha / عائشة» (الشاب خالد). نص البطاقة (cardText) حرفيًا: «Garde tes trésors». والجواب «عائشة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عائشة",
+            "Aïcha",
+            "الشاب خالد",
+            "Khaled"
+          ],
+          "readings": [
+            {
+              "source": "paroles.net",
+              "url": "https://www.paroles.net/khaled/paroles-aicha",
+              "quote": "Elle a dit : 'Garde tes trésors,"
+            },
+            {
+              "source": "arabicmusictranslation.com",
+              "url": "http://www.arabicmusictranslation.com/2013/12/cheb-khaled-aisha-aicha.html",
+              "quote": "Elle a dit : Garde tes trésors"
+            }
+          ],
+          "accepted": [
+            "عائشة",
+            "عيشة",
+            "Aïcha",
+            "Aicha",
+            "Aisha"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "baheb-fi-gharamak-ramadi",
+          "variant": "name-the-song",
+          "brief": "«بحب في غرامك» (لطيفة). نص البطاقة (cardText) حرفيًا: «لكن مش رمادي». والجواب «بحب في غرامك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بحب في غرامك",
+            "لطيفة",
+            "Latifa"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/l/l6yft/b7b-fy-ghramk.html?arabic=%D8%A8%D8%AD%D8%A8%20%D9%81%D9%8A%20%D8%BA%D8%B1%D8%A7%D9%85%D9%83",
+              "quote": "كلام مش بيحود.. يا أبيض يا أسود.. لكن مش رمادي"
+            },
+            {
+              "source": "wneen.com",
+              "url": "https://www.wneen.com/lyrics/10032",
+              "quote": "يا أبيض يا أسود.. لكن مش رمادي"
+            }
+          ],
+          "accepted": [
+            "بحب في غرامك",
+            "باحب في غرامك",
+            "بحب ف غرامك"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "al-awal-ayesh-hayati",
+          "variant": "name-the-song",
+          "brief": "«الأول» (حاتم عمور). نص البطاقة (cardText) حرفيًا: «عايش حياتي راضي بذاتي». والجواب «الأول». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الأول",
+            "حاتم عمور",
+            "Hatim Ammor"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/1070209376",
+              "quote": "عايش حياتي راضي بذاتي"
+            },
+            {
+              "source": "wneen.com",
+              "url": "https://www.wneen.com/lyrics/11775",
+              "quote": "عايش حياتي راضي بذاتي"
+            }
+          ],
+          "accepted": [
+            "الأول",
+            "الاول",
+            "Al Awal"
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "capacity": 5
     }
   ]
 }

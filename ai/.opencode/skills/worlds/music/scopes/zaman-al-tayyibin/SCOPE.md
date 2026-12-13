@@ -29,8 +29,9 @@
   streaming/views/followers/chart totals; record-label and producer trivia.
 - Never asked (owner, 2026-12-10): when an artist died, how old an artist was
   at death, an artist's age at all, or the circumstances of a death. القنبلة
-  here is only an era photograph asked «مين هذا الفنان؟» — never «من أي
-  دولة؟».
+  here is an era photograph asked «مين هذا الفنان؟» (never «من أي دولة؟») or
+  the two lyric text-card families (`lyric-missing-word` and `lyric-to-song`,
+  D-140 / D-141, approved by owner 2026-12-13).
 - Overlap with the country Scopes: an artist may live both here and in a
   country Scope. A song lives in one Scope only. Every song on this Scope's
   pinned song list is reserved here for every family, and the country Scopes
@@ -39,7 +40,11 @@
   example «صوت الأرض» → طلال مداح in saudi-music) is not asked again here
   (D-007).
 - `excludedChallengeTypeIds`: []
-- Pattern exclusions: verbatim lyrics longer than four words.
+- Pattern exclusions: verbatim lyrics longer than four words, except القنبلة's
+  «الكلمة الناقصة» (`lyric-missing-word`), which may show one line of the song
+  of up to six words, the blank included: a single line that never runs into
+  the next, exactly one blank, and the blank is never a word of the song's
+  title (D-141). «اسم الأغنية أو الفنان» (`lyric-to-song`) keeps four.
 - Safety: no artist more than once per batch and no single artist dominating a
   pool; mirror the owner's list across countries rather than forcing an equal
   split; respectful wording for deceased artists. Arabic artist names with
