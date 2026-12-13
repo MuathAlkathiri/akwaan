@@ -1041,6 +1041,24 @@ describe('maxMatchingItems — Closest voice-mimic cap (D-129)', () => {
     }).result;
     expect(selected.sort()).toEqual(['num-1', 'num-2', 'num-3']);
   });
+
+  it('guarantees 1 voice-mimic item whenever at least one ready voice-mimic item exists in a large numeric pool', async () => {
+    const pool: FakeItem[] = [
+      voiceItem('voice-only', 's2'),
+      ...Array.from({ length: 30 }, (_, i) =>
+        numericClosestItem(`num-${i}`, `s${i % 4}`),
+      ),
+    ];
+
+    for (let seed = 0; seed < 20; seed += 1) {
+      const selected = await select(pool, {
+        matchId: `match-prefer-voice-${seed}`,
+        requirements: closestLauncher.launchRequirements,
+      }).result;
+      expect(selected).toHaveLength(3);
+      expect(selected.filter((id) => id === 'voice-only')).toHaveLength(1);
+    }
+  });
 });
 
 /**

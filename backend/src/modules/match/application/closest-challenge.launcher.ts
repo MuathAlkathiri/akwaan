@@ -42,6 +42,10 @@ export class ClosestChallengeLauncher
       predicate: (item: MatchSelectableContentItem) =>
         item.closestSliderMode === 'voice-mimic',
       max: CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE,
+      // Owner (2026-12-13): include 1 voice-mimic question in every Closest
+      // challenge whose selected Scopes have a ready one; remove when no longer
+      // desired.
+      preferAtLeast: CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE,
     },
   };
 

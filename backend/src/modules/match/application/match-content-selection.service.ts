@@ -352,8 +352,45 @@ export class MatchContentSelector {
         );
       const fresh = tier(false);
       const reserve = tier(true);
+      const targetPreferred =
+        cap?.preferAtLeast && cap.preferAtLeast > 0
+          ? Math.min(cap.preferAtLeast, maxMatching, required)
+          : 0;
+      const takePreferredFrom = (
+        buckets: Map<string, MatchSelectableContentItem[]>,
+      ): void => {
+        if (!cap || targetPreferred <= 0) return;
+        for (const scopeId of scopes) {
+          if (matchedCount >= targetPreferred || selected.length >= required) {
+            break;
+          }
+          const bucket = buckets.get(scopeId);
+          if (!bucket?.length) continue;
+          const idx = bucket.findIndex(
+            (candidate) => cap.predicate(candidate) && !clashes(candidate),
+          );
+          if (idx === -1) continue;
+          const [item] = bucket.splice(idx, 1);
+          matchedCount += 1;
+          if (guard) {
+            const keys = guard.keysOf(item);
+            for (const key of keys) drawnKeys.add(key);
+            if (guard.guards(item))
+              for (const key of keys) guardedKeys.add(key);
+          }
+          selected.push(item.id);
+        }
+      };
+      if (targetPreferred > 0) {
+        takePreferredFrom(fresh);
+        if (matchedCount < targetPreferred) takePreferredFrom(reserve);
+      }
       roundRobin(fresh);
       roundRobin(reserve);
+      if (targetPreferred > 0 && matchedCount > 0) {
+        const ordered = shuffle(selected, random);
+        selected.splice(0, selected.length, ...ordered);
+      }
     }
     if (selected.length !== required) {
       throw new MatchDomainError(
