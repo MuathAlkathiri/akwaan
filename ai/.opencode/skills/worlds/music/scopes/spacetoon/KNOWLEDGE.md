@@ -164,9 +164,109 @@ remakes and covers, anything about the show's plot (Anime World).
             "يخيف"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "hunter-x-hunter-aynah",
+          "variant": "missing-word",
+          "brief": "«القناص» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «قد لمعت ____». والجواب «عيناه». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "القناص",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%B1%D8%B4%D8%A7-%D8%B1%D8%B2%D9%82-%D8%B4%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B5-hd-karaoke-lyrics/151611914_2603783/arrangement",
+              "quote": "قد لمعت عيناه"
+            },
+            {
+              "source": "aghanylyrics.com",
+              "url": "https://aghanylyrics.com/m/%D8%A3%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B5",
+              "quote": "قد لمعت عيناه"
+            }
+          ],
+          "accepted": [
+            "عيناه"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "conan-al-mihan",
+          "variant": "missing-word",
+          "brief": "«المحقق كونان» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «لا يخشى ____». والجواب «المحن». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "المحقق كونان",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "scribd.com",
+              "url": "https://fr.scribd.com/document/657867597/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%85%D8%AD%D9%82%D9%82-%D9%83%D9%88%D9%86%D8%A7%D9%86",
+              "quote": "لا يخشى المحن"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=pVxsFeLHJWM",
+              "quote": "لا يخشى المحن"
+            }
+          ],
+          "accepted": [
+            "المحن"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ahd-al-asdiqa-amal",
+          "variant": "missing-word",
+          "brief": "«عهد الأصدقاء» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «حلمنا نهار نهارنا ____». والجواب «عمل». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عهد الأصدقاء",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/45294185",
+              "quote": "حلمنا نهار نهارنا عمل"
+            },
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%B7%D8%A7%D8%B1%D9%82-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D8%B7%D8%B1%D9%82%D8%A7%D9%86-%D8%B9%D9%87%D8%AF-%D8%A7%D9%84%D8%A3%D8%B5%D8%AF%D9%82%D8%A7%D8%A1-%D8%A3%D9%88%D8%B1%D9%83%D8%B3%D8%AA%D8%B1%D8%A7-karaoke-lyrics/12024627_12024627/arrangement",
+              "quote": "حلمنا نهار.. نهارنا عمل"
+            }
+          ],
+          "accepted": [
+            "عمل"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "digimon-waqaana",
+          "variant": "missing-word",
+          "brief": "«أبطال الديجيتال» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «في فخ غريب ____». والجواب «وقعنا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أبطال الديجيتال",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89_%D8%A3%D8%A8%D8%B7%D8%A7%D9%84_%D8%A7%D9%84%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84_(%D8%A7%D9%84%D8%AC%D8%B2%D8%A1_%D8%A7%D9%84%D8%A3%D9%88%D9%84)",
+              "quote": "في فخٍ غريب وقعنا"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=-DH8UAlS5io",
+              "quote": "في فخ غريب وقعنا"
+            }
+          ],
+          "accepted": [
+            "وقعنا"
+          ],
+          "difficulty": "easy"
         }
       ],
-      "capacity": 2
+      "capacity": 6
     },
     {
       "familyKey": "lyric-to-song",
@@ -274,9 +374,117 @@ remakes and covers, anything about the show's plot (Anime World).
             "اسرار المحيط"
           ],
           "difficulty": "hard"
+        },
+        {
+          "key": "captain-majid-jadid",
+          "variant": "name-the-cartoon",
+          "brief": "«الكابتن ماجد» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «عاد إليكم من جديد». والجواب «الكابتن ماجد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الكابتن ماجد",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/3azifala7zan-%D8%B9%D8%A7%D8%B2%D9%81-%D8%A7%D9%84%D8%A7%D8%AD%D8%B2%D8%A7%D9%86-%D9%83%D8%A7%D8%A8%D8%AA%D9%86-%D9%85%D8%A7%D8%AC%D8%AF-%D8%A7%D9%84%D8%AC%D8%B2%D8%A1-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D8%B9%D8%A7%D8%B2%D9%81-%D8%A7%D9%84%D8%A7%D8%AD%D8%B2%D8%A7%D9%86-karaoke-lyrics/4968613_1064373/arrangement",
+              "quote": "عاد إليكم من جديد"
+            },
+            {
+              "source": "play.anghami.com",
+              "url": "https://play.anghami.com/song/66577921",
+              "quote": "عاد إليكم من جديد"
+            }
+          ],
+          "accepted": [
+            "الكابتن ماجد",
+            "كابتن ماجد",
+            "Captain Majid",
+            "Captain Tsubasa"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "secret-garden-khadraa",
+          "variant": "name-the-cartoon",
+          "brief": "«الحديقة السرية» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «يرجعني خضراء اللون». والجواب «الحديقة السرية». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الحديقة السرية",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%A7%D9%84%D8%B9%D8%A7%D8%B2%D9%81-%D8%AD%D8%B3%D9%8A%D9%86-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%A9-karaoke-lyrics/4219138_4219138/arrangement",
+              "quote": "يرجعني خضراء اللون"
+            },
+            {
+              "source": "play.anghami.com",
+              "url": "https://play.anghami.com/song/66584417",
+              "quote": "يرجعني خضراء اللون أعشاشاً للأطيار"
+            }
+          ],
+          "accepted": [
+            "الحديقة السرية",
+            "الحديقه السريه",
+            "الحديقة السريه",
+            "الحديقه السرية",
+            "The Secret Garden"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "hazeem-al-raad-al-zalim",
+          "variant": "name-the-cartoon",
+          "brief": "«هزيم الرعد» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «ما عاش الظالم يسبيك». والجواب «هزيم الرعد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هزيم الرعد",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "wattpad.com",
+              "url": "https://www.wattpad.com/486141376-%D9%A1%D9%A9-%D9%87%D8%B2%D9%8A%D9%85-%D8%A7%D9%84%D8%B1%D8%B9%D8%AF",
+              "quote": "ما عاشَ الظالمُ يسْبيكِ وفينا نفسٌ يَعدْ"
+            },
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D9%87%D8%B2%D9%8A%D9%85-%D8%A7%D9%84%D8%B1%D8%B9%D8%AF-karaoke-lyrics/4255528_4255528/arrangement",
+              "quote": "ما عاش الظالم يسبيك.. وفينا نفس يعد"
+            }
+          ],
+          "accepted": [
+            "هزيم الرعد"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sabiq-wa-lahiq-al-muna",
+          "variant": "name-the-cartoon",
+          "brief": "«سابق ولاحق» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «بالإصرار حققنا المنى». والجواب «سابق ولاحق». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سابق ولاحق",
+            "شارة سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%B3%D8%A7%D8%A8%D9%82-%D9%88%D9%84%D8%A7%D8%AD%D9%82-%D8%B3%D8%A7%D8%A8%D9%82-%D9%88%D9%84%D8%A7%D8%AD%D9%82-karaoke-lyrics/776430426_896027/arrangement",
+              "quote": "بالإصرار حققنا المنى"
+            },
+            {
+              "source": "play.anghami.com",
+              "url": "https://play.anghami.com/song/67082937",
+              "quote": "بالإصرار حققنا المنى"
+            }
+          ],
+          "accepted": [
+            "سابق ولاحق",
+            "سابق و لاحق"
+          ],
+          "difficulty": "medium"
         }
       ],
-      "capacity": 3
+      "capacity": 7
     }
   ]
 }

@@ -468,9 +468,110 @@ must match established usage.
             "عطش"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "illi-nasak-insah-missing",
+          "variant": "missing-word",
+          "brief": "«اللي نساك انساه» (عبدالله الرويشد). نص البطاقة (cardText) حرفيًا: «اللي نساك انساه واللي هواك ____». والجواب «اهواه». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "اللي نساك انساه",
+            "عبدالله الرويشد"
+          ],
+          "readings": [
+            {
+              "source": "wneen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9r9NQlH3KBgVmfRAm8WYtLCxKCoaIXvqoxmG5uqZrF0N98Elo7cB1-Lz5ggV3ZQdoYJ3vy8FaQqRfNyyAXITXdcuIsppekBkGWcB1FYm0NnleAwZrMzI=",
+              "quote": "اللي نساك انساه .. واللي هواك اهواه"
+            },
+            {
+              "source": "kalimataghani.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1JG_p7CmfS4k_ABYbienbvLZ7hklo2pA9l4iTNYIBzJC0XgDJZKYDFiA3qRFebO66nkVfml8pYlIbTp2OUl__S7CfvWHVDWIC25iesRa4guHeRR6Ey7GS740wJ8C0nuoetqqb4-0YMeLkI3kgE1ynPVZ2oXSk4tLlr066UDWrfYsv4uz8hEByD7gU9bn2LYs-uwmdaeHXrkEI40SDD4M_qTY9eIECzCyomJc3urQCi7_gN1OSJWzdjXvB1wSnjj-iaWQN_Tn5z8JnQhz4VjspmYFy5BcAcvR2tD6RKrXdonIHpPbWbXiHEpzm69Do2RJ0E3f3ccWTXkrO_sctaMJ-aF94QRukdc6QKg==",
+              "quote": "اللي نساك انساه .. واللي هواك اهواه"
+            }
+          ],
+          "accepted": [
+            "اهواه",
+            "أهواه"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-arwaak-missing",
+          "variant": "missing-word",
+          "brief": "«ما أروعك» (نبيل شعيل). نص البطاقة (cardText) حرفيًا: «ما أروعك أعجب وأغرب من ____». والجواب «الخيال». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ما أروعك",
+            "نبيل شعيل"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyy7wLVmoBdv-r0Hiwc4UZmqpdZHHecHtsYLetmQJl5mkeDyWUGPDz855EJIsNJyp2D9CZl8fCNzwds8P3L7ffmfYW3wUrFN7ZjunJwscBNXBjAF-5R_Gi3bY5SaEQhhamgp1MWtjrjSgKOpZ64jkcwh4ylyjGVmJh1a1UqYRDOO1aGA2LaqPZX2l2qgcKk6kh7ewQw51fAuxlGjwEd6hlDJP2NPxfcA==",
+              "quote": "ما أروعك.. أعجب وأغرب من الخيال"
+            },
+            {
+              "source": "youtube.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIwaDSHHHWVAlbAWWezcD2l7EVTRq6QmEQ_AMEJyXsZRzJyXy8Tba8kQDUFiJ-g5cLmgGj-onunreVbeVtkjnowwbHdPVmdrzns6L6utm-TyM_FK6J4ehaC15pDBFCl3Qd",
+              "quote": "ما أروعك.. أعجب وأغرب من الخيال"
+            }
+          ],
+          "accepted": [
+            "الخيال"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tanadik-missing",
+          "variant": "missing-word",
+          "brief": "«تناديك» (ماجد المهندس). نص البطاقة (cardText) حرفيًا: «ترى كل هالدنيا ____». والجواب «تساهيل». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تناديك",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "arriyadiyah.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMW7xvlPhg5m9pRxdAUiJaPodIlh1EpoY3ycTzDsasdCaS4ZLKYhOxMBRdYaFM_UPj8ZiFhRm3O5Y4A5OUPOoZytaulRb4TDybpGFxidW0bDKbX9EpfYmXrR8cwzr2Ag4bWfis2J1B0MYcphom2ciGAxtcqk1q7Xju",
+              "quote": "ترى كل هالدنيا تساهيل .. ما دام إننا بنعيش مرة"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERlF0tMM__2IOEi66SliHAFuwjhXC-TCSQIfZiWRGBdTJySvKpMCWI4GlJQuJClKt3Kc1xNsd54rlT-cq4ae5I4sUyV1sqH2tx4MqZvD3vrt3VO3EDHMZAP_fk3KVgoE4WsrUlBi0IV_HAxNU8qZFiq_92N0C1FyuPKX3GdIy5CUFypRJAgWtagV4M1KbC9tCFWEhkI2L7Soqu_ePdBg==",
+              "quote": "ترى كل هالدنيا تساهيل .. مادام اننا بنعيش مرّه"
+            }
+          ],
+          "accepted": [
+            "تساهيل"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "al-shaki-missing",
+          "variant": "missing-word",
+          "brief": "«الشاكي» (حسين الجسمي). نص البطاقة (cardText) حرفيًا: «أنا الشاكي أنا الباكي أنا ____». والجواب «الحساس». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الشاكي",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEq7Jh2bFvP7XIb_yOev6jLUtQ-EmYpHVfrT9ljSIpT-tHZqbXqAhVeL7ii8xNOb-8N-aj3wO6KVaiMRPqUfnAJp_H_HMNwgNbs0GK4Z4ZSMrqwETThrl36z1aXwfdGxBn6",
+              "quote": "أنا الشاكي، أنا الباكي، أنا الحساس"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGpfKPq4eHlJuRxEcfKH90kenUsH4z5ykMDmLmGKgtNKrLAjPK81M7YkGtJZwSyc-pfKgrdLXjCLaimtaX4OdMj-x5wmnrQ34xE3KIOmz3eEClUOA4tdW5pbUL4LMpSglLEbG_Db5g2wT5hXJKc1AIL_VouH9KFrPqO9wKqd-DXWmtRbETYOYW72RjQJ0IcGX-0AKCEh6ZY-WofBMno",
+              "quote": "انا الشاكي انا الباكي انا الحساس"
+            }
+          ],
+          "accepted": [
+            "الحساس"
+          ],
+          "difficulty": "easy"
         }
       ],
-      "capacity": 1
+      "capacity": 5
     },
     {
       "familyKey": "lyric-to-song",
@@ -524,9 +625,117 @@ must match established usage.
             "الهتان"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "wallah-ma-yeswa-song",
+          "variant": "name-the-song",
+          "brief": "«والله ما يسوى» (حسين الجسمي). نص البطاقة (cardText) حرفيًا: «أعيش الدنيا دونك». والجواب «والله ما يسوى». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "والله ما يسوى",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJOijzg1T01eeffaZDsdvRhpXvZfyOqYHZcJ2HOXDm6BdYUtdMHBEtARTwEcPtpkTFKNUr0XQsJwT6pHRuq51V4yvWp1UWQPLTq7PftMwu4duw_xx9ABi3teH5tkXcsUpx",
+              "quote": "والله ما يسوى .. أعيش الدنيا دونك"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaYsRMpLnmB-j_agZUyegUFXEZwkh1ZsfiWDcrrQUijCgRICGFspNCO_OzRCx2EHNTliEABwofVv-GNFMIUONz9KSdlK4dVe8F2scSlD-al2T-x0ukc_FQLYXY4HDmekj3VmEmtfpgab3PteQPNcG74K4IowtqGNtzN_d4NeUv8PVMHhjiUlc3UcJcbnRp1lZ_eLrUo3Cz7tlBrfqsCn0AovHgYZiVFFPfzltgXcHDWbCfIIEa1M93MmPVSHKyF8mZpB9oRQVrl7uKaBxokkedic0WV7I8XFTEgotPVRGTIoEnE-7sI7jGZ7dhAOUoHnKtaeHQsPmhPPOkhjoP2uJOJBiWRRqQREt0Xet9MUE8SA==",
+              "quote": "والله ما يسوى أعيش الدنيا دونك"
+            }
+          ],
+          "accepted": [
+            "والله ما يسوى",
+            "ما يسوى",
+            "والله مايسوى",
+            "مايسوى"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ya-hilukum-song",
+          "variant": "name-the-song",
+          "brief": "«يا حلوكم» (فرقة ميامي). نص البطاقة (cardText) حرفيًا: «انتوا ربعي وانتوا ناسي». والجواب «يا حلوكم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا حلوكم",
+            "فرقة ميامي"
+          ],
+          "readings": [
+            {
+              "source": "wneen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeFDUMRw79v4hU9WJcjnHnP9Oi1IXCLzkaSRun9yb3qAcWgj7FIE6hPjO3_XnXobmYCRkDDo71TtWYzZQOmpqnmWcyxFi7SG2lGAUWavu0-QkqUeqjCoSE",
+              "quote": "على عيني وعلى راسي / انتوا ربعي وانتوا ناسي"
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH6i-JvKOKwAA53UGJ0DmKx4BIkAz7pKEZD-kPWWedTa0aLPtzaCgPdMgvm2Pt-JPFyUnmWgdzJVBEP6RhRmdk8mRm3RrPoPrM1L_zmACqXBKkJT71iu8R-9SzqLHDVzlkf2Hej-VnVM6_sQigzxv4m7NBmQzPK3AE0vEb4sXDApakbjKeZvEDIyE2HApMhuVLLa1bZmPDJAk91NbggEfmzYlgd",
+              "quote": "على عيني وعلى راسي.. انتوا ربعي وانتوا ناسي"
+            }
+          ],
+          "accepted": [
+            "يا حلوكم",
+            "ياحلوكم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ahtajak-ana-song",
+          "variant": "name-the-song",
+          "brief": "«أحتاجك أنا» (أحلام). نص البطاقة (cardText) حرفيًا: «تختلط عندي الوجوه». والجواب «أحتاجك أنا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أحتاجك أنا",
+            "أحلام"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZQsie1A1saliVOlYXCVhm_utTPQ1PZJ4hFBikDPi2r_u0PPaGgKV2GwTUS46wSvfSEOMBTORhgjM11kVQU-xMJ1WewZ4vT4YlXhQEkPPWfUd6kfg3goNwEQ7CfGyso1j0",
+              "quote": "تختلط عندي الوجوه.. العدو يصبح صديق"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4bxoVcM71daQERdMi4mBhpWQhzOFK8f6YoIcRsz6jd92FmsejHAc2aeP9D_rx2I-AOhPr3jjQbwd0hwmvPrDOOgntlupcIs4Wh-tQFfUES8ZHBiNlJ3T5caZFSzIsFsBw5uVzfd7HTvDb4-dsiG4xfqs_cRxMP6Tw8lj5uang2oBPQhO9k6IXjSQN-MN7h3BDBQDzXtZZIEpnbBd0o2sPrGPeNQiyDRuEfECt_FUk6i-YBn-5QxJXicLAIGGsc9d50pmtRRYDFybQC_5w1eBaP-YzZ46oU5sKFsOF2RgVxNYEBKxbmCddmhNu4gyeb0jRC6fzZmquKF4ZlsRbWjtZ_nY=",
+              "quote": "تختلط عندي الوجوه .. العدو يصبح صديق"
+            }
+          ],
+          "accepted": [
+            "أحتاجك أنا",
+            "احتاجك انا",
+            "والله أحتاجك أنا",
+            "والله احتاجك انا"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "al-shawq-jabak-song",
+          "variant": "name-the-song",
+          "brief": "«الشوق جابك» (نوال الكويتية). نص البطاقة (cardText) حرفيًا: «عمري الغايب هلا بك». والجواب «الشوق جابك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الشوق جابك",
+            "نوال الكويتية"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGjQc5fUzv2wr0a5YwDLG2jTgKk9-X1ZSRuII8oXAJlK2tSmURDKwD1t98g6uuH107DadQId-yN1mcs-tuiJrsGqqFHfCf-ZER21edaPQZXCiOZj2ybmimycp5xeO6tG3W",
+              "quote": "غبت عني والشوق جابك.. عمري الغايب هلا بك"
+            },
+            {
+              "source": "wneen.com",
+              "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvipEFhDb80S2DsKlywVyRUUEo9furEMhHZ4EFyiAuTHH1qbGrEV1wHOqh3KjG8abSvQh3BUt7VqFeOeQJL2Dxuf5OQZyJkVrt0Cb7caiCS_8OL4nzQvE=",
+              "quote": "غبت عني و الشوق جابك.. عمري الغايب هلابك"
+            }
+          ],
+          "accepted": [
+            "الشوق جابك",
+            "شوق جابك"
+          ],
+          "difficulty": "medium"
         }
       ],
-      "capacity": 1
+      "capacity": 5
     }
   ]
 }

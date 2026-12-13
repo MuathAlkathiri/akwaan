@@ -239,6 +239,26 @@ const escapeXml = (value: string): string =>
 
 const r = (value: number): number => Math.round(value * 100) / 100;
 
+export type TextCardDirection = 'rtl' | 'ltr';
+
+const ARABIC_CHAR =
+  /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const LATIN_CHAR = /[A-Za-z\u00C0-\u024F]/;
+
+/**
+ * Picks the line direction from the card's own script: any Arabic letter keeps
+ * the card right-to-left; Latin-only lines (English, French) lay out left-to-right
+ * so a blank box sits between the words before it (left) and after it (right).
+ */
+export function textCardDirection(
+  content: Pick<TextCardContent, 'before' | 'after'>,
+): TextCardDirection {
+  const text = `${content.before} ${content.after}`;
+  if (ARABIC_CHAR.test(text)) return 'rtl';
+  if (LATIN_CHAR.test(text)) return 'ltr';
+  return 'rtl';
+}
+
 /** A text run centred on (cx, baseline). */
 const textAt = (
   text: string,
@@ -247,8 +267,9 @@ const textAt = (
   size: number,
   weight: number,
   fill = INK,
+  direction: TextCardDirection = 'rtl',
 ): string =>
-  `<text x="${r(cx)}" y="${r(baseline)}" text-anchor="middle" direction="rtl" font-family="${TEXT_CARD_FONT}" font-weight="${weight}" font-size="${size}" fill="${fill}">${escapeXml(text)}</text>`;
+  `<text x="${r(cx)}" y="${r(baseline)}" text-anchor="middle" direction="${direction}" font-family="${TEXT_CARD_FONT}" font-weight="${weight}" font-size="${size}" fill="${fill}">${escapeXml(text)}</text>`;
 
 /**
  * Where a glyph's baseline sits in a line box of the given height: the
@@ -325,43 +346,53 @@ export function textCardSvg(
     `<rect x="${innerX + PANEL_BORDER / 2}" y="${panelY + PANEL_BORDER / 2}" width="${innerWidth - PANEL_BORDER}" height="${r(panelHeight - PANEL_BORDER)}" rx="${PANEL_RADIUS - PANEL_BORDER / 2}" fill="${PANEL}" stroke="${INK}" stroke-width="${PANEL_BORDER}"/>`,
   );
 
-  // The text, line by line, right to left inside each line.
+  // The text, line by line, in the card's own script direction.
+  const direction = textCardDirection(content);
+  const rtl = direction === 'rtl';
+  const blankMark = rtl ? '؟' : '?';
   const textTop = panelY + PANEL_BORDER + PANEL_PAD_TOP;
   lines.forEach((line, index) => {
     const top = textTop + index * lineBox;
     const baseline = baselineIn(top, lineBox, size);
-    let right = centre + line.width / 2;
+    let cursor = rtl ? centre + line.width / 2 : centre - line.width / 2;
     // Consecutive words are drawn as one run, so the shaper joins them as
     // it would in a sentence; only the box splits a line.
     let run: string[] = [];
     let runWidth = 0;
     const flush = () => {
       if (!run.length) return;
+      const cx = rtl ? cursor - runWidth / 2 : cursor + runWidth / 2;
       parts.push(
-        textAt(run.join(' '), right - runWidth / 2, baseline, size, 800),
+        textAt(run.join(' '), cx, baseline, size, 800, INK, direction),
       );
-      right -= runWidth + space;
+      cursor = rtl ? cursor - (runWidth + space) : cursor + (runWidth + space);
       run = [];
       runWidth = 0;
     };
     for (const token of line.tokens) {
       if ('blank' in token) {
         flush();
-        const boxX = right - blankMargin - blankWidth;
+        const boxX = rtl
+          ? cursor - blankMargin - blankWidth
+          : cursor + blankMargin;
         const boxHeight = size * 1.2;
         const boxY = top + (lineBox - boxHeight) / 2;
         const stroke = Math.max(2, 0.06 * size);
         parts.push(
           `<rect x="${r(boxX + stroke / 2)}" y="${r(boxY + stroke / 2)}" width="${r(blankWidth - stroke)}" height="${r(boxHeight - stroke)}" rx="${r(0.3 * size)}" fill="${BLANK}" stroke="${INK}" stroke-width="${r(stroke)}" stroke-dasharray="${r(stroke * 3)} ${r(stroke * 2)}"/>`,
           textAt(
-            '؟',
+            blankMark,
             boxX + blankWidth / 2,
             baselineIn(boxY, boxHeight, size),
             size,
             900,
+            INK,
+            direction,
           ),
         );
-        right -= token.width + space;
+        cursor = rtl
+          ? cursor - (token.width + space)
+          : cursor + (token.width + space);
       } else {
         runWidth += (run.length ? space : 0) + token.width;
         run.push(token.word);
