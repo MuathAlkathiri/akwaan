@@ -190,8 +190,6 @@ export class StartBombGameplayFromContent {
         status: item.status,
         prompt: item.prompt as BombAuthoredItem['prompt'],
         media: item.media as BombAuthoredItem['media'],
-        mechanicPayload:
-          item.mechanicPayload as BombAuthoredItem['mechanicPayload'],
         answerPayload: item.answerPayload as BombAuthoredItem['answerPayload'],
       };
     });

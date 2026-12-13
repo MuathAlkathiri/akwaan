@@ -334,6 +334,16 @@ export function familyImageAcquisitionOf(
  * the drawing fills it, and no photograph is searched for. Only that explicit
  * declaration counts. The Bomb only — no other mechanic reads this.
  */
+/**
+ * The content a Bomb text card draws (D-140), stored on the item as
+ * `mechanicPayload.bombTextCard.text`; empty when it is not a text card.
+ */
+export function bombTextCardText(draft: { mechanicPayload?: unknown }): string {
+  const card = (draft.mechanicPayload as { bombTextCard?: unknown } | undefined)
+    ?.bombTextCard as { text?: unknown } | undefined;
+  return typeof card?.text === 'string' ? card.text : '';
+}
+
 export function isBombTextCard(target: {
   mechanicKey?: string | null;
   familyModality?: string | null;
