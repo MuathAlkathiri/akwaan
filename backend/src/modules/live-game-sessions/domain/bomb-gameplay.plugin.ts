@@ -97,6 +97,8 @@ interface BombRuntimeQuestion {
       type: 'none' | 'image' | 'audio';
       url?: string;
       altText?: string;
+      /** A picture the engine drew from the prompt (D-140). */
+      textCard?: boolean;
     };
     mediaType?: string;
     mediaUrl?: string;
@@ -317,6 +319,8 @@ function validateRound(state: GameplayModeState): GameplayModeState {
     mediaUrl,
     imageUrl,
     altText,
+    // Only present when set, so every other round state is unchanged.
+    ...(state.mediaTextCard === true ? { mediaTextCard: true } : {}),
     answersJson: state.answersJson,
   };
 }
@@ -352,8 +356,16 @@ function initialRound(context: GameplayPluginContext): GameplayModeState {
     mediaUrl,
     imageUrl: item.imageUrl ?? (mediaType === 'image' ? mediaUrl : ''),
     altText,
+    ...(item.media?.textCard === true ? { mediaTextCard: true } : {}),
     answersJson: JSON.stringify(item.acceptedAnswers),
   });
+}
+
+/** The round without the previous item's text-card mark. */
+function withoutTextCard(round: GameplayModeState): GameplayModeState {
+  return Object.fromEntries(
+    Object.entries(round).filter(([key]) => key !== 'mediaTextCard'),
+  );
 }
 
 function advance(
@@ -373,7 +385,7 @@ function advance(
         questionIndex: (Number(runtime.questionIndex) + 1) % list.length,
       }),
       roundState: validateRound({
-        ...round,
+        ...withoutTextCard(round),
         phase: 'completed',
         itemIndex: Number(round.itemCount),
         mediaType: 'none',
@@ -392,7 +404,7 @@ function advance(
   return {
     runtimeState: runtime,
     roundState: validateRound({
-      ...round,
+      ...withoutTextCard(round),
       itemIndex: nextIndex,
       // The prompt travels with the item, so advancing changes the question
       // being asked and not just the picture.
@@ -401,6 +413,7 @@ function advance(
       mediaUrl,
       imageUrl: item.imageUrl ?? (mediaType === 'image' ? mediaUrl : ''),
       altText,
+      ...(item.media?.textCard === true ? { mediaTextCard: true } : {}),
       answersJson: JSON.stringify(item.acceptedAnswers),
     }),
   };
@@ -857,6 +870,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       mediaUrl: valid.mediaUrl,
       imageUrl: valid.imageUrl,
       altText: valid.altText,
+      ...(valid.mediaTextCard ? { mediaTextCard: true } : {}),
     };
   },
 };

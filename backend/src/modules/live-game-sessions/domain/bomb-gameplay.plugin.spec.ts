@@ -503,4 +503,82 @@ describe('Bomb gameplay rules', () => {
       });
     });
   });
+
+  /**
+   * D-140: the mark that a picture is the question drawn as a card travels
+   * with its item, and only with its item.
+   */
+  describe('the text card mark', () => {
+    const cardItems = [
+      {
+        prompt: 'وش اسم سلاح كريتوس الأول؟',
+        media: {
+          type: 'image' as const,
+          url: '/uploads/card.png',
+          altText: 'سؤال لعبة: وش اسم سلاح كريتوس الأول؟',
+          textCard: true,
+        },
+        acceptedAnswers: ['سيوف الفوضى'],
+      },
+      {
+        prompt: 'من هذا؟',
+        media: { type: 'image' as const, url: '/uploads/b.webp', altText: 'b' },
+        acceptedAnswers: ['رونالدو'],
+      },
+    ];
+    const cardRuntime = {
+      phase: 'ready',
+      questionIndex: 0,
+      questionsJson: JSON.stringify([
+        { id: 'q1', prompt: cardItems[0].prompt, items: cardItems },
+      ]),
+    };
+
+    it('puts the mark in the round and its projection', () => {
+      const initial = BOMB_GAMEPLAY_PLUGIN.createInitialRoundState!({
+        runtimeState: cardRuntime,
+      } as never);
+      expect(initial).toMatchObject({
+        mediaType: 'image',
+        mediaUrl: '/uploads/card.png',
+        mediaTextCard: true,
+        prompt: cardItems[0].prompt,
+      });
+      expect(BOMB_GAMEPLAY_PLUGIN.projectRoundState!(initial)).toMatchObject({
+        mediaTextCard: true,
+        prompt: cardItems[0].prompt,
+        altText: cardItems[0].media.altText,
+      });
+    });
+
+    it('drops the mark when the next item is a photo', () => {
+      const initial = BOMB_GAMEPLAY_PLUGIN.createInitialRoundState!({
+        runtimeState: cardRuntime,
+      } as never);
+      const next = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+        {} as never,
+        {
+          type: 'submit-answer',
+          payload: { answer: 'سيوف الفوضى' },
+          runtimeState: cardRuntime,
+          roundState: initial,
+        } as never,
+      );
+      expect(next.roundState).toMatchObject({ itemIndex: 1 });
+      expect(next.roundState).not.toHaveProperty('mediaTextCard');
+      expect(
+        BOMB_GAMEPLAY_PLUGIN.projectRoundState!(next.roundState!),
+      ).not.toHaveProperty('mediaTextCard');
+    });
+
+    it('leaves a round with no text card exactly as it was', () => {
+      const plain = BOMB_GAMEPLAY_PLUGIN.createInitialRoundState!({
+        runtimeState,
+      } as never);
+      expect(plain).not.toHaveProperty('mediaTextCard');
+      expect(
+        Object.keys(BOMB_GAMEPLAY_PLUGIN.projectRoundState!(plain)),
+      ).not.toContain('mediaTextCard');
+    });
+  });
 });
