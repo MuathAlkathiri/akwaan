@@ -578,8 +578,7 @@ associations are deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "النفسية",
-            "النفسيه"
+            "النفسية"
           ],
           "difficulty": "easy"
         },
@@ -655,8 +654,7 @@ associations are deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "الدنيا دوارة",
-            "الدنيا دواره"
+            "الدنيا دوارة"
           ],
           "difficulty": "medium"
         },
@@ -681,8 +679,7 @@ associations are deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "انهيار",
-            "إنهيار"
+            "انهيار"
           ],
           "difficulty": "medium"
         }

@@ -4,6 +4,7 @@ import type { LaTahriqhaPayload } from '../../world-content/domain/world-content
 import {
   BadRequestException,
   ConflictException,
+  HttpException,
   Injectable,
   NotFoundException,
   Optional,
@@ -47,12 +48,14 @@ import {
   AuthoringContextUnavailableError,
 } from './authoring-context.service';
 import {
+  BulkApproveAndPublishDto,
   CandidateApprovalDto,
   CandidateAssessmentDto,
   CandidateEditDto,
   CandidateRejectionDto,
   ReviewCandidateQueryDto,
 } from '../presentation/content-engine-review.dto';
+import type { CandidateMediaReviewService } from './candidate-media-review.service';
 import {
   resolveCanonicalWorld,
   resolveCanonicalScope,
@@ -100,6 +103,27 @@ import { MediaRightsService } from '../../media-rights/application/media-rights.
 import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
 
 class ApprovalCasMiss extends Error {}
+
+const COMPOSER_MEDIA_PROVIDER = 'akwaan-composer';
+
+export type BulkApproveAndPublishItemResult =
+  | {
+      candidateId: string;
+      status: 'approved';
+      contentItemId: string;
+    }
+  | {
+      candidateId: string;
+      status: 'failed';
+      errorCode: string;
+      errorMessage: string;
+    };
+
+export interface BulkApproveAndPublishResult {
+  results: BulkApproveAndPublishItemResult[];
+  approvedCount: number;
+  failedCount: number;
+}
 
 const IMMUTABLE_DRAFT_TARGET_KEYS = [
   'worldId',
@@ -2554,6 +2578,166 @@ export class ContentEngineReviewService {
     } finally {
       await session.endSession();
     }
+  }
+
+  async bulkApproveAndPublish(
+    dto: BulkApproveAndPublishDto,
+    actor: AuthenticatedUser,
+    mediaReview?: Pick<CandidateMediaReviewService, 'recordReview'>,
+  ): Promise<BulkApproveAndPublishResult> {
+    const results: BulkApproveAndPublishItemResult[] = [];
+    let approvedCount = 0;
+    let failedCount = 0;
+
+    for (const item of dto.candidates) {
+      try {
+        const current = await this.requireCandidate(item.candidateId);
+        if ((current.reviewRevision ?? 0) !== item.expectedRevision) {
+          await this.throwCas(item.candidateId, item.expectedRevision);
+        }
+
+        if (item.approveComposerMedia !== false) {
+          const [hydrated] = await this.withLiveMediaRights([current]);
+          const slots = (hydrated.mediaPlan ??
+            []) as unknown as CandidateMediaSlot[];
+          const composerPendingSlots = slots.filter(
+            (slot) =>
+              slot.status === 'resolved' &&
+              Boolean(slot.asset?.url?.trim()) &&
+              slot.provenance?.provider === COMPOSER_MEDIA_PROVIDER &&
+              slot.rights?.status === 'CLEARED' &&
+              slot.visualCheck?.status !== 'leaks' &&
+              (!slot.review || slot.review.status === 'pending'),
+          );
+          if (composerPendingSlots.length > 0) {
+            if (!mediaReview) {
+              throw new ServiceUnavailableException({
+                code: 'MEDIA_REVIEW_SERVICE_UNAVAILABLE',
+                message:
+                  'Media review service is unavailable for composer media approval',
+              });
+            }
+            let mediaRevision =
+              item.mediaReviewRevision ?? current.mediaReviewRevision ?? 0;
+            for (const slot of composerPendingSlots) {
+              const reviewed = await mediaReview.recordReview(
+                item.candidateId,
+                slot.slotKey,
+                {
+                  expectedMediaReviewRevision: mediaRevision,
+                  status: 'approved',
+                },
+                actor,
+              );
+              mediaRevision = reviewed.mediaReviewRevision ?? mediaRevision + 1;
+            }
+          }
+        }
+
+        const approved = await this.approve(
+          item.candidateId,
+          {
+            expectedRevision: item.expectedRevision,
+            assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+            readyPublicationAuthorized: true,
+          },
+          actor,
+        );
+
+        if (!approved.publishedContentItemId) {
+          await this.createDraft(
+            item.candidateId,
+            approved.reviewRevision,
+            actor,
+          );
+        }
+
+        const postDraft = await this.requireCandidate(item.candidateId);
+        const published = await this.publishReady(
+          item.candidateId,
+          postDraft.reviewRevision,
+          actor,
+        );
+
+        const publishedRecord = published as unknown as {
+          id?: string;
+          _id?: unknown;
+        } | null;
+        const contentItemId = String(
+          publishedRecord?.id ??
+            publishedRecord?._id ??
+            postDraft.publishedContentItemId ??
+            '',
+        );
+
+        results.push({
+          candidateId: item.candidateId,
+          status: 'approved',
+          contentItemId,
+        });
+        approvedCount += 1;
+      } catch (error) {
+        const { errorCode, errorMessage } = this.extractBulkError(error);
+        results.push({
+          candidateId: item.candidateId,
+          status: 'failed',
+          errorCode,
+          errorMessage,
+        });
+        failedCount += 1;
+      }
+    }
+
+    return { results, approvedCount, failedCount };
+  }
+
+  private extractBulkError(error: unknown): {
+    errorCode: string;
+    errorMessage: string;
+  } {
+    if (error instanceof HttpException) {
+      const response = error.getResponse();
+      if (typeof response === 'string') {
+        return { errorCode: error.name, errorMessage: response };
+      }
+      if (response && typeof response === 'object') {
+        const body = response as {
+          code?: unknown;
+          message?: unknown;
+          reasons?: unknown;
+          error?: unknown;
+        };
+        const errorCode =
+          typeof body.code === 'string' && body.code.trim()
+            ? body.code
+            : typeof body.error === 'string' && body.error.trim()
+              ? body.error
+              : error.name;
+        const reasons = Array.isArray(body.reasons)
+          ? body.reasons.filter(
+              (r): r is string => typeof r === 'string' && Boolean(r.trim()),
+            )
+          : [];
+        const message = Array.isArray(body.message)
+          ? body.message
+              .filter((m): m is string => typeof m === 'string')
+              .join('، ')
+          : typeof body.message === 'string' && body.message.trim()
+            ? body.message
+            : error.message;
+        return {
+          errorCode,
+          errorMessage: reasons.length ? reasons.join('، ') : message,
+        };
+      }
+    }
+    if (error instanceof Error) {
+      return {
+        errorCode: error.name || 'UNKNOWN_ERROR',
+        errorMessage: error.message,
+      };
+    }
+    return { errorCode: 'UNKNOWN_ERROR', errorMessage: String(error) };
   }
 
   private async canonicalDto(candidate: EngineCandidateDocument) {

@@ -585,7 +585,6 @@ for flagship material.
           ],
           "accepted": [
             "يما",
-            "يمّا",
             "ياما"
           ],
           "difficulty": "easy"
@@ -725,7 +724,6 @@ for flagship material.
           "accepted": [
             "لمعلم",
             "المعلم",
-            "معلم",
             "Lm3allem",
             "Lmaallem"
           ],
@@ -784,7 +782,6 @@ for flagship material.
             "عائشة",
             "عيشة",
             "Aïcha",
-            "Aicha",
             "Aisha"
           ],
           "difficulty": "medium"
@@ -840,7 +837,6 @@ for flagship material.
           ],
           "accepted": [
             "الأول",
-            "الاول",
             "Al Awal"
           ],
           "difficulty": "medium"

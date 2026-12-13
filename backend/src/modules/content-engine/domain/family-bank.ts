@@ -1,5 +1,10 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
+import type {
+  ClaimVerificationResult,
+  FactVerificationResult,
+} from './fact-verification.types';
 
 /**
  * A family's fixed items, carried by the Scope's catalog (`"bank"` on the
@@ -61,6 +66,11 @@ export interface FamilyBankEntry {
   readings?: FamilyBankReading[];
   /** The question, word for word, when its wording is not the model's. */
   prompt?: string;
+  /**
+   * القنبلة text card (D-140): the card's exact text, when authored explicitly
+   * instead of embedded in `brief`. Non-empty, at most 160 characters.
+   */
+  cardText?: string;
   /** Multiple choice: the options, the correct one first. */
   options?: string[];
   /**
@@ -180,6 +190,15 @@ export function parseFamilyBank(
       };
     if (value.prompt !== undefined && !text(value.prompt))
       return { error: `${at} (${key}) has an empty prompt` };
+    let cardText: string | undefined;
+    if (value.cardText !== undefined) {
+      const parsedCardText = text(value.cardText);
+      if (!parsedCardText || parsedCardText.length > TEXT_CARD_MAX_LENGTH)
+        return {
+          error: `${at} (${key}) needs a non-empty cardText of at most ${TEXT_CARD_MAX_LENGTH} characters`,
+        };
+      cardText = parsedCardText;
+    }
     let subject: string[] | undefined;
     if (value.subject !== undefined) {
       const names = Array.isArray(value.subject) ? value.subject.map(text) : [];
@@ -227,6 +246,7 @@ export function parseFamilyBank(
       ...(subject ? { subject } : {}),
       ...(readings ? { readings } : {}),
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
+      ...(cardText ? { cardText } : {}),
     };
 
     if (value.options !== undefined) {
@@ -533,6 +553,117 @@ export function familyBankClaims(entry: FamilyBankEntry): string[] {
     (reading) =>
       `${reading.source}${reading.url ? ` (${reading.url})` : ''}: «${reading.quote}»`,
   );
+}
+
+const BRIEF_CARD_TEXT = /نص البطاقة\s*\(cardText\)\s*حرفيًا:\s*«([^»]+)»/;
+
+/**
+ * The card text of a Bomb text-card bank entry: `entry.cardText` when given,
+ * otherwise extracted from `entry.brief` via `نص البطاقة (cardText) حرفيًا: «...»`.
+ * Returns `undefined` when missing, empty, or longer than `TEXT_CARD_MAX_LENGTH`.
+ */
+export function bankEntryCardText(entry: FamilyBankEntry): string | undefined {
+  const explicit = text(entry.cardText);
+  if (explicit) {
+    return explicit.length <= TEXT_CARD_MAX_LENGTH ? explicit : undefined;
+  }
+  const match = entry.brief.match(BRIEF_CARD_TEXT);
+  const extracted = match ? text(match[1]) : undefined;
+  if (!extracted || extracted.length > TEXT_CARD_MAX_LENGTH) return undefined;
+  return extracted;
+}
+
+const BANK_CLAIM_FORMAT = /^([^:(]+?)(?:\s*\((https?:\/\/[^)]+)\))?:\s*«(.+)»$/s;
+
+/**
+ * Fact verification for a candidate produced by the deterministic Bank-Direct
+ * fast path (`authoring.bankDirect === true`): its claims come directly from
+ * the catalog bank entry's sourced `readings` (>= 2), so no web lookup is
+ * needed. Returns `null` for any other candidate or when fewer than 2 sourced
+ * readings/claims are available.
+ */
+export function verifyBankDirectCandidate(input: {
+  authoring?: unknown;
+  factualClaims?: readonly string[] | null;
+  families?: ReadonlyArray<{
+    familyKey: string;
+    bank?: readonly FamilyBankEntry[];
+  }>;
+}): FactVerificationResult | null {
+  const authoring = input.authoring as {
+    bankDirect?: unknown;
+    familyBankEntry?: unknown;
+    assignedSlot?: { familyKey?: unknown };
+  } | null;
+  if (authoring?.bankDirect !== true) return null;
+
+  const familyKey = text(authoring.assignedSlot?.familyKey);
+  const entryKey = text(authoring.familyBankEntry);
+  if (familyKey && entryKey && input.families?.length) {
+    const entry = input.families
+      .find((family) => family.familyKey === familyKey)
+      ?.bank?.find((candidate) => candidate.key === entryKey);
+    if (entry?.readings && entry.readings.length >= 2) {
+      const claims: ClaimVerificationResult[] = entry.readings.map(
+        (reading, index) => ({
+          claim: `${reading.source}${reading.url ? ` (${reading.url})` : ''}: «${reading.quote}»`,
+          state: 'SUPPORTED',
+          evidence: [
+            {
+              sourceId: `family-bank:${familyKey}:${entry.key}:${index}`,
+              sourceName: reading.source,
+              url: reading.url ?? '',
+              excerpt: reading.quote,
+              retrievedAt: '',
+              relation: 'supports',
+            },
+          ],
+          attempts: 0,
+          reason: 'FAMILY_BANK_SOURCED_READINGS',
+        }),
+      );
+      return {
+        state: 'SUPPORTED',
+        claims,
+        automaticAdvance: true,
+      };
+    }
+  }
+
+  const rawClaims = (input.factualClaims ?? [])
+    .map((claim) => text(claim))
+    .filter((claim): claim is string => Boolean(claim));
+  if (rawClaims.length >= 2) {
+    const claims: ClaimVerificationResult[] = rawClaims.map((claim, index) => {
+      const parsed = claim.match(BANK_CLAIM_FORMAT);
+      const sourceName = parsed ? parsed[1].trim() : 'family-bank';
+      const url = parsed?.[2]?.trim() ?? '';
+      const excerpt = parsed ? parsed[3].trim() : claim;
+      return {
+        claim,
+        state: 'SUPPORTED',
+        evidence: [
+          {
+            sourceId: `family-bank:${familyKey ?? 'bank'}:${entryKey ?? 'entry'}:${index}`,
+            sourceName,
+            url,
+            excerpt,
+            retrievedAt: '',
+            relation: 'supports',
+          },
+        ],
+        attempts: 0,
+        reason: 'FAMILY_BANK_SOURCED_READINGS',
+      };
+    });
+    return {
+      state: 'SUPPORTED',
+      claims,
+      automaticAdvance: true,
+    };
+  }
+
+  return null;
 }
 
 export const FAMILY_BANK_OFF_SUBJECT = 'FAMILY_BANK_OFF_SUBJECT';

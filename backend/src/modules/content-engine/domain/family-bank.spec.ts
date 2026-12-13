@@ -1,5 +1,6 @@
 import {
   applyFamilyBankEntry,
+  bankEntryCardText,
   familyBankBrief,
   familyBankClaims,
   familyBankLibraryNames,
@@ -9,6 +10,7 @@ import {
   parseFamilyBank,
   planFamilyBank,
   remapDistractorRationale,
+  verifyBankDirectCandidate,
   type FamilyBankEntry,
 } from './family-bank';
 
@@ -812,5 +814,146 @@ describe('familyBankLibraryNames', () => {
       names: [],
       aliases: [],
     });
+  });
+});
+
+describe('cardText and bankEntryCardText', () => {
+  const MATCH = { answerModes: ['match'], variantKeys: ['missing-word'] };
+
+  it('validates optional cardText in parseFamilyBank (non-empty and <= 160 chars)', () => {
+    const valid = {
+      key: 'slam-dunk-mustaheel',
+      variant: 'missing-word',
+      brief: '«سلام دانك» (شارة سبيستون).',
+      cardText: '  فليس هنالك ____  ',
+      accepted: ['مستحيل'],
+    };
+    expect(parseFamilyBank([valid], MATCH)).toEqual({
+      entries: [{ ...valid, cardText: 'فليس هنالك ____' }],
+    });
+    expect(
+      parseFamilyBank([{ ...valid, cardText: '   ' }], MATCH),
+    ).toEqual({
+      error: expect.stringContaining('cardText'),
+    });
+    expect(
+      parseFamilyBank([{ ...valid, cardText: 'أ'.repeat(161) }], MATCH),
+    ).toEqual({
+      error: expect.stringContaining('cardText'),
+    });
+  });
+
+  it('returns explicit cardText when given, or extracts it from brief', () => {
+    const fromBrief: FamilyBankEntry = {
+      key: 'slam-dunk-mustaheel',
+      brief:
+        '«سلام دانك» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «فليس هنالك ____». والجواب «مستحيل».',
+    };
+    expect(bankEntryCardText(fromBrief)).toBe('فليس هنالك ____');
+
+    expect(
+      bankEntryCardText({ ...fromBrief, cardText: '  قد لمعت ____  ' }),
+    ).toBe('قد لمعت ____');
+
+    expect(
+      bankEntryCardText({
+        key: 'plain',
+        brief: '«سلام دانك» (شارة سبيستون). بلا نص بطاقة.',
+      }),
+    ).toBeUndefined();
+
+    expect(
+      bankEntryCardText({
+        key: 'too-long',
+        brief: `نص البطاقة (cardText) حرفيًا: «${'أ'.repeat(161)}».`,
+      }),
+    ).toBeUndefined();
+  });
+});
+
+describe('verifyBankDirectCandidate', () => {
+  const entry: FamilyBankEntry = {
+    key: 'slam-dunk-mustaheel',
+    brief: '«سلام دانك» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «فليس هنالك ____».',
+    readings: [
+      {
+        source: 'kalimat.anghami.com',
+        url: 'https://kalimat.anghami.com/lyrics/38992177',
+        quote: 'فليس هنالك مستحيل',
+      },
+      {
+        source: 'aghanilyrics.com',
+        url: 'https://aghanilyrics.com/songlyrics.php?lyrics=47522',
+        quote: 'فليس هنالك مستحيل',
+      },
+    ],
+  };
+
+  it('grounds bankDirect candidates from catalog readings with SUPPORTED state', () => {
+    const result = verifyBankDirectCandidate({
+      authoring: {
+        bankDirect: true,
+        familyBankEntry: 'slam-dunk-mustaheel',
+        assignedSlot: { familyKey: 'lyric-missing-word' },
+      },
+      factualClaims: familyBankClaims(entry),
+      families: [{ familyKey: 'lyric-missing-word', bank: [entry] }],
+    });
+    expect(result).toEqual({
+      state: 'SUPPORTED',
+      automaticAdvance: true,
+      claims: [
+        {
+          claim:
+            'kalimat.anghami.com (https://kalimat.anghami.com/lyrics/38992177): «فليس هنالك مستحيل»',
+          state: 'SUPPORTED',
+          evidence: [
+            {
+              sourceId: 'family-bank:lyric-missing-word:slam-dunk-mustaheel:0',
+              sourceName: 'kalimat.anghami.com',
+              url: 'https://kalimat.anghami.com/lyrics/38992177',
+              excerpt: 'فليس هنالك مستحيل',
+              retrievedAt: '',
+              relation: 'supports',
+            },
+          ],
+          attempts: 0,
+          reason: 'FAMILY_BANK_SOURCED_READINGS',
+        },
+        {
+          claim:
+            'aghanilyrics.com (https://aghanilyrics.com/songlyrics.php?lyrics=47522): «فليس هنالك مستحيل»',
+          state: 'SUPPORTED',
+          evidence: [
+            {
+              sourceId: 'family-bank:lyric-missing-word:slam-dunk-mustaheel:1',
+              sourceName: 'aghanilyrics.com',
+              url: 'https://aghanilyrics.com/songlyrics.php?lyrics=47522',
+              excerpt: 'فليس هنالك مستحيل',
+              retrievedAt: '',
+              relation: 'supports',
+            },
+          ],
+          attempts: 0,
+          reason: 'FAMILY_BANK_SOURCED_READINGS',
+        },
+      ],
+    });
+  });
+
+  it('returns null for non-bankDirect candidates or fewer than 2 readings/claims', () => {
+    expect(
+      verifyBankDirectCandidate({
+        authoring: { familyBankEntry: 'slam-dunk-mustaheel' },
+        factualClaims: familyBankClaims(entry),
+        families: [{ familyKey: 'lyric-missing-word', bank: [entry] }],
+      }),
+    ).toBeNull();
+    expect(
+      verifyBankDirectCandidate({
+        authoring: { bankDirect: true },
+        factualClaims: ['only one claim'],
+      }),
+    ).toBeNull();
   });
 });

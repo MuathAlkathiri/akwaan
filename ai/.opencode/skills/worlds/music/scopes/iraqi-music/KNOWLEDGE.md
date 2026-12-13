@@ -562,8 +562,7 @@ associations are deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "انتقام",
-            "إنتقام"
+            "انتقام"
           ],
           "difficulty": "easy"
         },
@@ -720,8 +719,7 @@ associations are deterministic and safe for flagship material.
             }
           ],
           "accepted": [
-            "شعلومة",
-            "شعلومه"
+            "شعلومة"
           ],
           "difficulty": "medium"
         },

@@ -275,26 +275,21 @@ const canGoInOneClick = (candidate: ReviewCandidate): boolean => {
   return Boolean(quick?.eligible || quick?.eligibleWithMediaSteps);
 };
 
-async function approveAndPublish(candidate: ReviewCandidate): Promise<void> {
-  let mediaRevision = candidate.mediaReviewRevision ?? 0;
-  for (const step of candidate.reviewEligibility?.quickReview?.mediaSteps ?? []) {
-    if (!step.review) continue;
-    const reviewed = await api.reviewCandidateMedia(candidate.candidateId, step.slotKey, {
-      expectedMediaReviewRevision: mediaRevision,
-      status: "approved",
-    });
-    mediaRevision = reviewed.mediaReviewRevision ?? mediaRevision + 1;
-  }
-  const approved = await api.approveCandidate(candidate.candidateId, {
-    expectedRevision: candidate.reviewRevision,
-    assessmentBasis: "HUMAN_DIRECT_REVIEW",
-    readyPublicationAuthorized: true,
-  });
-  if (!approved.publishedContentItemId)
-    await api.createCanonicalDraft(approved.candidateId, approved.reviewRevision);
-  const fresh = await api.getCandidate(approved.candidateId);
-  await api.publishCandidateReady(fresh.candidateId, fresh.reviewRevision);
-}
+const isComposerClearedSlot = (
+  candidate: ReviewCandidate,
+  slotKey: string,
+): boolean => {
+  const slot = (candidate.mediaPlan ?? []).find((entry) => entry.slotKey === slotKey);
+  return Boolean(
+    slot &&
+      slot.status === "resolved" &&
+      slot.asset?.url?.trim() &&
+      slot.provenance?.provider === "akwaan-composer" &&
+      slot.rights?.status === "CLEARED",
+  );
+};
+
+const BULK_APPROVE_CHUNK_SIZE = 50;
 
 const messageOf = (error: unknown): string => {
   const data = (error as { response?: { data?: { message?: string; reasons?: string[] } } })?.response?.data;
@@ -366,28 +361,95 @@ export function BatchQuickReview({
 
   const runAll = async () => {
     const done: Record<string, { outcome: Outcome; note?: string }> = {};
-    for (const candidate of [...ready, ...marked]) {
+
+    if (ready.length > 0) {
+      const bulkItems: api.BulkApproveAndPublishItem[] = [];
+      for (const candidate of ready) {
+        const nonComposerMediaSteps = (
+          candidate.reviewEligibility?.quickReview?.mediaSteps ?? []
+        ).filter(
+          (step) =>
+            step.review && !isComposerClearedSlot(candidate, step.slotKey),
+        );
+        let mediaRevision = candidate.mediaReviewRevision ?? 0;
+        if (nonComposerMediaSteps.length > 0) {
+          setRunning(candidate.candidateId);
+          let mediaFailed = false;
+          for (const step of nonComposerMediaSteps) {
+            try {
+              const reviewed = await api.reviewCandidateMedia(
+                candidate.candidateId,
+                step.slotKey,
+                {
+                  expectedMediaReviewRevision: mediaRevision,
+                  status: "approved",
+                },
+              );
+              mediaRevision = reviewed.mediaReviewRevision ?? mediaRevision + 1;
+            } catch (error) {
+              done[candidate.candidateId] = {
+                outcome: "failed",
+                note: messageOf(error),
+              };
+              setOutcomes((current) => ({ ...current, ...done }));
+              mediaFailed = true;
+              break;
+            }
+          }
+          if (mediaFailed) continue;
+        }
+        bulkItems.push({
+          candidateId: candidate.candidateId,
+          expectedRevision: candidate.reviewRevision,
+          mediaReviewRevision: mediaRevision,
+          approveComposerMedia: true,
+        });
+      }
+
+      for (let i = 0; i < bulkItems.length; i += BULK_APPROVE_CHUNK_SIZE) {
+        const chunk = bulkItems.slice(i, i + BULK_APPROVE_CHUNK_SIZE);
+        setRunning(chunk[0].candidateId);
+        try {
+          const response = await api.bulkApproveAndPublishCandidates(chunk);
+          for (const result of response.results) {
+            if (result.status === "approved") {
+              done[result.candidateId] = { outcome: "approved" };
+            } else {
+              done[result.candidateId] = {
+                outcome: "failed",
+                note:
+                  result.errorMessage || result.errorCode || "تعذر التنفيذ",
+              };
+            }
+          }
+        } catch (error) {
+          const note = messageOf(error);
+          for (const item of chunk) {
+            done[item.candidateId] = { outcome: "failed", note };
+          }
+        }
+        setOutcomes((current) => ({ ...current, ...done }));
+      }
+    }
+
+    for (const candidate of marked) {
       setRunning(candidate.candidateId);
       try {
-        if (rejected.has(candidate.candidateId)) {
-          await api.rejectCandidate(
-            candidate.candidateId,
-            rejectionBody(
-              candidate.reviewRevision,
-              rejected.get(candidate.candidateId) ?? REASONS[0][0],
-              details.get(candidate.candidateId),
-            ),
-          );
-          done[candidate.candidateId] = { outcome: "rejected" };
-        } else {
-          await approveAndPublish(candidate);
-          done[candidate.candidateId] = { outcome: "approved" };
-        }
+        await api.rejectCandidate(
+          candidate.candidateId,
+          rejectionBody(
+            candidate.reviewRevision,
+            rejected.get(candidate.candidateId) ?? REASONS[0][0],
+            details.get(candidate.candidateId),
+          ),
+        );
+        done[candidate.candidateId] = { outcome: "rejected" };
       } catch (error) {
         done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
       }
       setOutcomes((current) => ({ ...current, ...done }));
     }
+
     setRunning(null);
     setRejected(new Map());
     setDetails(new Map());
