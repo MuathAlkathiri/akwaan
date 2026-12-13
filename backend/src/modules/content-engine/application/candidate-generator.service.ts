@@ -3272,10 +3272,19 @@ export class CandidateGeneratorService {
         // The item is the entry's, not the model's: a draft about another
         // subject is refused by the screen, never written over (round 3:
         // a gorilla question saved with a hyena concept and hyena claims).
-        bankSubject = familyBankSubjectCheck(banked.entry, {
-          concept: (authoring as { concept?: unknown } | undefined)?.concept,
-          prompt: written.prompt,
-        });
+        // A question the slot's template fixed is not the model's to word,
+        // so only the concept is held to the subject (the same sentence the
+        // screen holds the item to, below).
+        bankSubject = familyBankSubjectCheck(
+          banked.entry,
+          {
+            concept: (authoring as { concept?: unknown } | undefined)?.concept,
+            prompt: written.prompt,
+          },
+          fcPlan?.fixedPrompt ??
+            picturePlan?.record.prompt ??
+            assignedSlot?.variantPrompt,
+        );
         // The concept is the entry's brief and the claims the fact check
         // reads are the sources' own words, never the model's paraphrase
         // («commonly cited as about 62 km/h»).
