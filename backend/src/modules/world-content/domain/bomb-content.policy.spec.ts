@@ -239,4 +239,35 @@ describe('Bomb authored content', () => {
       ]);
     });
   });
+
+  /** D-140: a picture the engine drew from the prompt is marked for the game. */
+  describe('the text card mark', () => {
+    it('marks the picture of a text card', () => {
+      const items = list(BOMB_MIN_ITEMS);
+      items[0] = item(1, { mechanicPayload: { bombTextCard: true } });
+      const [first, second] = buildBombRuntimeItems(items);
+      expect(first.media).toEqual({
+        type: 'image',
+        url: '/uploads/bomb/1.webp',
+        altText: 'صورة 1',
+        textCard: true,
+      });
+      // The prompt stays, and the picture's alt text with it.
+      expect(first.prompt).toBe('سؤال 1');
+      expect(first.altText).toBe('صورة 1');
+      expect(second.media).not.toHaveProperty('textCard');
+    });
+
+    it('marks nothing without a picture, or with anything but true', () => {
+      const items = list(BOMB_MIN_ITEMS);
+      items[0] = item(1, {
+        media: { type: ContentMediaType.NONE },
+        mechanicPayload: { bombTextCard: true },
+      });
+      items[1] = item(2, { mechanicPayload: { bombTextCard: 'yes' } });
+      const [first, second] = buildBombRuntimeItems(items);
+      expect(first.media).toEqual({ type: 'none' });
+      expect(second.media).not.toHaveProperty('textCard');
+    });
+  });
 });

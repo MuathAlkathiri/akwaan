@@ -45,6 +45,7 @@ import {
   BOMB_IMAGE_SLOT,
   expectsGameplayPicture,
   familyModalityOf,
+  isBombTextCard,
 } from '../domain/media-requirements';
 import {
   ScreenFinding,
@@ -2140,7 +2141,12 @@ export class DeterministicScreenService {
       );
     }
     const intent = mediaIntentOf(authoring, BOMB_IMAGE_SLOT);
-    if (!intent) {
+    // A text card (D-140) names no picture: the engine draws its text.
+    const textCard = isBombTextCard({
+      mechanicKey: BOMB_SLUG,
+      familyModality: familyModalityOf(authoring),
+    });
+    if (!intent && !textCard) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',
@@ -3629,8 +3635,12 @@ export class DeterministicScreenService {
     // the question is about it.
     // So is a Minecraft crafting grid (D-127), and any recipe the recipe
     // compositor draws.
+    // And a Bomb text card, whose text the engine draws (D-140).
     const fcDrawn = Boolean(
-      authoring?.fcCard || authoring?.craftingGrid || authoring?.recipeImage,
+      authoring?.fcCard ||
+      authoring?.craftingGrid ||
+      authoring?.recipeImage ||
+      authoring?.bombTextCard,
     );
     if (family && !composedFamilyDraws(family) && !fcDrawn) return [];
     if (!composed && !isComposedFamily(family)) {

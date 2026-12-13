@@ -665,6 +665,15 @@ export function BombGameplayPanel({
     (round.modeState.imageUrl as string) ||
     "";
 
+  // The picture is the question itself, drawn as a card by the engine
+  // (D-140): the prompt as a heading over it would say it twice. Its text
+  // stays the picture's alt text.
+  const textCard =
+    mediaType === "image" &&
+    Boolean(rawMediaUrl) &&
+    (runtime.currentItem?.media?.textCard === true ||
+      round.modeState.mediaTextCard === true);
+
   const altText =
     runtime.currentItem?.media?.altText?.trim() ||
     runtime.currentItem?.image?.altText?.trim() ||
@@ -783,12 +792,14 @@ export function BombGameplayPanel({
               className="h-[min(170px,20dvh)] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
             />
           )}
-          <p
-            data-testid="bomb-phone-prompt"
-            className="shrink-0 text-center font-display text-h3 font-extrabold leading-prose"
-          >
-            {prompt}
-          </p>
+          {!textCard && (
+            <p
+              data-testid="bomb-phone-prompt"
+              className="shrink-0 text-center font-display text-h3 font-extrabold leading-prose"
+            >
+              {prompt}
+            </p>
+          )}
 
           {resolvingExpiration ? (
             <p
@@ -1017,15 +1028,17 @@ export function BombGameplayPanel({
               )}
             >
               {phase === "presenting" ? (
-                <h1
-                  data-testid="bomb-stage-prompt"
-                  className={cn(
-                    "font-display text-h2 font-extrabold leading-ui",
-                    !withPicture && "lg:text-h2 lg:leading-ui",
-                  )}
-                >
-                  <BidiText>{prompt}</BidiText>
-                </h1>
+                textCard ? null : (
+                  <h1
+                    data-testid="bomb-stage-prompt"
+                    className={cn(
+                      "font-display text-h2 font-extrabold leading-ui",
+                      !withPicture && "lg:text-h2 lg:leading-ui",
+                    )}
+                  >
+                    <BidiText>{prompt}</BidiText>
+                  </h1>
+                )
               ) : (
                 <p className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-h3 font-bold text-brand-plum">
                   خلص هذا السؤال. نجهّز اللي بعده…

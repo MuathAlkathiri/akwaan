@@ -406,6 +406,9 @@ export class GameplayRuntimeSnapshotMapper {
               projectedRound.altText
                 ? { altText: projectedRound.altText }
                 : {}),
+              ...(projectedRound.mediaTextCard === true
+                ? { textCard: true as const }
+                : {}),
             },
             image: {
               url: String(projectedRound.imageUrl ?? ''),

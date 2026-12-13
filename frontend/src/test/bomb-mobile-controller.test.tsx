@@ -189,6 +189,84 @@ const withImage = (actions = ACTOR_ACTIONS) =>
     { mediaType: "image", mediaUrl: IMAGE },
   );
 
+/**
+ * D-140: a text card is the question drawn as the picture, so its prompt is
+ * not shown again as a heading over it. Every other item keeps its prompt.
+ */
+describe("a text card is shown without its prompt over it", () => {
+  const CARD = "/uploads/text-card.png";
+  const ALT = `سؤال لعبة: ${PROMPT}`;
+  const textCard = (
+    flag: { onItem?: boolean; onRound?: boolean },
+    actions = ACTOR_ACTIONS,
+  ) =>
+    runtimeOf(
+      {
+        currentItem: {
+          index: 1,
+          totalItems: 10,
+          media: {
+            type: "image",
+            url: CARD,
+            altText: ALT,
+            ...(flag.onItem ? { textCard: true } : {}),
+          },
+        },
+      },
+      actions,
+      {
+        mediaType: "image",
+        mediaUrl: CARD,
+        ...(flag.onRound ? { mediaTextCard: true } : {}),
+      },
+    );
+
+  it("drops the prompt under the picture on the holder's phone", () => {
+    renderPhone(textCard({ onItem: true }));
+    expect(screen.getByTestId("bomb-phone-image")).toHaveAttribute("alt", ALT);
+    expect(screen.queryByTestId("bomb-phone-prompt")).toBeNull();
+  });
+
+  it("drops the heading over the picture on the shared screen", () => {
+    renderHost(textCard({ onItem: true }, []));
+    expect(screen.queryByTestId("bomb-stage-prompt")).toBeNull();
+    expect(screen.getByAltText(ALT)).toBeInTheDocument();
+    expect(screen.getByTestId("bomb-stage-clock")).toBeInTheDocument();
+  });
+
+  it("reads the mark from the round state too", () => {
+    renderHost(textCard({ onRound: true }, []));
+    expect(screen.queryByTestId("bomb-stage-prompt")).toBeNull();
+  });
+
+  it("keeps the prompt on both surfaces for a pictured item", () => {
+    renderPhone(withImage());
+    expect(screen.getByTestId("bomb-phone-prompt")).toHaveTextContent(PROMPT);
+  });
+
+  it("keeps the heading on the shared screen for a pictured item", () => {
+    renderHost(withImage([]));
+    expect(screen.getByTestId("bomb-stage-prompt")).toHaveTextContent(PROMPT);
+  });
+
+  it("keeps the prompt when the mark has no picture to stand for it", () => {
+    renderPhone(
+      runtimeOf(
+        {
+          currentItem: {
+            index: 1,
+            totalItems: 10,
+            media: { type: "none", textCard: true },
+          },
+        },
+        ACTOR_ACTIONS,
+        { mediaTextCard: true },
+      ),
+    );
+    expect(screen.getByTestId("bomb-phone-prompt")).toHaveTextContent(PROMPT);
+  });
+});
+
 describe("the acting phone", () => {
   it("gets the concise question text near the keyboard", () => {
     renderPhone();

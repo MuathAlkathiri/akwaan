@@ -11,6 +11,7 @@ import {
   ScopeDiversityConstraint,
   RecentSlotUsage,
 } from '../domain/creative-plan.types';
+import { isBombTextCard } from '../domain/media-requirements';
 import { allocateCreativeSlots } from '../domain/creative-slot-allocator';
 import { ScopeHistoricalCoverageReport } from '../domain/historical-coverage.types';
 import { AuthoringContextService } from './authoring-context.service';
@@ -427,7 +428,13 @@ export class GenerationPlannerService {
               : ' | Picture: REQUIRED'
             : (s.evidenceType ?? s.familyModality) === 'audio'
               ? ' | Audio: REQUIRED'
-              : ''
+              : // القنبلة's text card (D-140): the question is the text itself.
+                isBombTextCard({
+                    mechanicKey: plan.mechanicKey,
+                    familyModality: s.evidenceType,
+                  })
+                ? ' | Text card: NO PHOTO'
+                : ''
         }`,
     );
 

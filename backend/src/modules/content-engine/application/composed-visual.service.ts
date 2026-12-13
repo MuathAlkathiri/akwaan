@@ -40,6 +40,8 @@ import { COMPOSED_ENTITY_PREFIX } from '../domain/content-identity.policy';
 import { resolveMediaRequirements } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { SvgRasterizer } from '../infrastructure/svg-rasterizer';
+import { renderTextCard } from '../infrastructure/text-card-renderer';
+import { TextCardError, readTextCard } from '../domain/bomb-text-card';
 import { DifferenceSceneService } from './difference-scene.service';
 import {
   ComposedDishItem,
@@ -379,6 +381,59 @@ export class ComposedVisualService {
       },
     );
     return { media, governed };
+  }
+
+  /**
+   * القنبلة's text card (D-140): draws the text the engine wrote in
+   * `prompt.ar` in the owner's template and stores it as the item's Bomb
+   * picture, in the `item-image` slot like any composed Bomb picture.
+   *
+   * Never throws: a text the template cannot hold, or a drawing that failed,
+   * comes back as `failureReason`, and the screen blocks that one item.
+   */
+  async drawBombTextCard(
+    prompt: string,
+    target: { mechanicKey: string; scopeKey: string },
+  ): Promise<{
+    media?: Record<string, unknown>;
+    governed?: { mediaPlan: CandidateMediaSlot[]; mediaReviewRevision: number };
+    failureReason?: string;
+    kind?: 'lyric' | 'question';
+    size?: number;
+    lines?: number;
+  }> {
+    let content;
+    try {
+      content = readTextCard(prompt);
+    } catch (error) {
+      if (error instanceof TextCardError) return { failureReason: error.code };
+      throw error;
+    }
+    if (!this.rasterizer) {
+      return {
+        failureReason: 'COMPOSED_VISUAL_NOT_CONFIGURED',
+        kind: content.kind,
+      };
+    }
+    try {
+      const { png, drawing } = await renderTextCard(content, (svg) =>
+        this.rasterizer!.toPng(svg),
+      );
+      const stored = await this.storePicture(png, drawing.altText, target);
+      return {
+        ...stored,
+        kind: content.kind,
+        size: drawing.size,
+        lines: drawing.lines,
+      };
+    } catch (error) {
+      return {
+        failureReason:
+          (error as { code?: string })?.code ??
+          `BOMB_TEXT_CARD_FAILED: ${(error as Error).message}`,
+        kind: content.kind,
+      };
+    }
   }
 
   async compose(
