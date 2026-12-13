@@ -152,7 +152,1124 @@ must match established usage.
           "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
         }
       ],
-      "capacity": 150
+      "capacity": 45,
+      "bank": [
+        {
+          "key": "al-amaken",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «الأماكن»؟",
+          "brief": "غنّى محمد عبده أغنية «الأماكن» عام 2005 من كلمات منصور الشادي وألحان ناصر الصالح.",
+          "subject": [
+            "الأماكن",
+            "محمد عبده"
+          ],
+          "options": [
+            "محمد عبده",
+            "عبدالمجيد عبدالله",
+            "راشد الماجد",
+            "عبادي الجوهر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%83%D9%86_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "أغنية الأماكن من غناء الفنان السعودي محمد عبده، إنتاج عام 2005، كلمات منصور الشادي وألحان ناصر الصالح."
+            },
+            {
+              "source": "osa.sa",
+              "url": "https://osa.sa/lyrics/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D9%83%D9%86-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D9%87/",
+              "quote": "كلمات أغنية الأماكن — محمد عبده."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mothhela",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مذهلة»؟",
+          "brief": "غنّى محمد عبده أغنية «مذهلة» من كلمات الأمير عبدالرحمن بن مساعد وألحان صادق الشاعر.",
+          "subject": [
+            "مذهلة",
+            "محمد عبده"
+          ],
+          "options": [
+            "محمد عبده",
+            "عبادي الجوهر",
+            "رابح صقر",
+            "طلال سلامة"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/m/m7md-3bdh/mzahlh.html",
+              "quote": "مُذهلة .. ماهي بس قصة حسن — محمد عبده."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bint-al-noor",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «بنت النور»؟",
+          "brief": "أغنية «بنت النور» من أشهر أغاني فنان العرب محمد عبده.",
+          "subject": [
+            "بنت النور",
+            "محمد عبده"
+          ],
+          "options": [
+            "محمد عبده",
+            "راشد الماجد",
+            "خالد عبدالرحمن",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%86%D8%AA_%D8%A7%D9%84%D9%86%D9%88%D8%B1_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "أغنية بنت النور لفنان العرب محمد عبده."
+            },
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/m/m7md-3bdh/bnt-alnor.html?arabic=%D8%A8%D9%86%D8%AA%20%D8%A7%D9%84%D9%86%D9%88%D8%B1",
+              "quote": "أنا عيوني على سورك يا بنت النور — محمد عبده."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ya-tayeb-al-qalb",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «يا طيب القلب»؟",
+          "brief": "غنّى عبدالمجيد عبدالله أغنية «يا طيب القلب» من كلمات سالم الخالدي وألحان ممدوح سيف.",
+          "subject": [
+            "يا طيب القلب",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "عبدالمجيد عبدالله",
+            "راشد الماجد",
+            "رابح صقر",
+            "محمد عبده"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/3525097",
+              "quote": "يا طيب القلب وينك .. حرام تهجر ضنينك — عبدالمجيد عبدالله."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ya-baadhom-kollohom",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «يا بعدهم كلهم»؟",
+          "brief": "غنّى عبدالمجيد عبدالله أغنية «يا بعدهم كلهم» من كلمات سامي الجمعان وألحان صالح الشهري.",
+          "subject": [
+            "يا بعدهم كلهم",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "عبدالمجيد عبدالله",
+            "راشد الفارس",
+            "أصيل أبو بكر",
+            "طلال سلامة"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D9%8A%D8%A7-%D8%A8%D8%B9%D8%AF%D9%87%D9%85-%D9%83%D9%84%D9%87%D9%85-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D8%A7%D8%A8%D8%B9%D8%AF%D9%87%D9%85-karaoke-lyrics/231094601_2047776/arrangement",
+              "quote": "يا بعدهم كلهم .. يا سراجي بينهم — عبدالمجيد عبدالله."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "raheeb",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «رهيب»؟",
+          "brief": "غنّى عبدالمجيد عبدالله أغنية «رهيب» من كلمات سالم الخالدي وألحان صالح الشهري.",
+          "subject": [
+            "رهيب",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "عبدالمجيد عبدالله",
+            "رابح صقر",
+            "راشد الماجد",
+            "جواد العلي"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/3/3bdalmjyd-3bdallh/rhyb.html?arabic=%D8%B1%D9%87%D9%8A%D8%A8",
+              "quote": "الله ما أكبر غلاك .. ينبض بحبك فؤادي — عبدالمجيد عبدالله."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "al-musafer",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «المسافر»؟",
+          "brief": "أغنية «المسافر» (لا تلوّح للمسافر) من أبرز كلاسيكيات راشد الماجد.",
+          "subject": [
+            "المسافر",
+            "راشد الماجد"
+          ],
+          "options": [
+            "راشد الماجد",
+            "محمد عبده",
+            "عبدالمجيد عبدالله",
+            "خالد عبدالرحمن"
+          ],
+          "readings": [
+            {
+              "source": "osa.sa",
+              "url": "https://osa.sa/lyrics/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%B1%D8%A7%D8%B4%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF/",
+              "quote": "لا تلوح للمسافر المسافر راح — راشد الماجد."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "moshkelni",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مشكلني»؟",
+          "brief": "غنّى راشد الماجد أغنية «مشكلني» التي اشتهرت بمقطعها الإيقاعي «مشكلني حبك يا روح الروح».",
+          "subject": [
+            "مشكلني",
+            "راشد الماجد"
+          ],
+          "options": [
+            "راشد الماجد",
+            "رابح صقر",
+            "عبدالمجيد عبدالله",
+            "عايض"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%B1%D8%A7%D8%B4%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF-mashkalni-hubbik-%D9%85%D8%B4%D9%83%D9%84%D9%86%D9%8A-%D8%AD%D8%A8%D9%83-whie_ziyad-karaoke-lyrics/10390936_10390936/arrangement",
+              "quote": "مشكلني حبك يا روح الروح مشكلني — راشد الماجد."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "al-hal-al-saab",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «الحل الصعب»؟",
+          "brief": "غنّى راشد الماجد أغنية «الحل الصعب» من كلمات الأمير بدر بن عبدالمحسن وألحان عبدالرب إدريس.",
+          "subject": [
+            "الحل الصعب",
+            "راشد الماجد"
+          ],
+          "options": [
+            "راشد الماجد",
+            "عبادي الجوهر",
+            "راشد الفارس",
+            "أصيل أبو بكر"
+          ],
+          "readings": [
+            {
+              "source": "al-jazirah.com",
+              "url": "https://www.al-jazirah.com/2005/20050723/at4.htm",
+              "quote": "أغنية الحل الصعب لراشد الماجد من كلمات الأمير بدر بن عبدالمحسن وألحان د. عبدالرب إدريس."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "muntaha-al-riqqa",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «منتهى الرقة»؟",
+          "brief": "غنّى رابح صقر أغنية «منتهى الرقة» من كلمات منصور الشادي وألحان سهم.",
+          "subject": [
+            "منتهى الرقة",
+            "رابح صقر"
+          ],
+          "options": [
+            "رابح صقر",
+            "عبدالمجيد عبدالله",
+            "راشد الماجد",
+            "راشد الفارس"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/r/rab7-98r/mntha-alr8h.html?arabic=%D9%85%D9%86%D8%AA%D9%87%D9%89%20%D8%A7%D9%84%D8%B1%D9%82%D9%87",
+              "quote": "في منتهى الرقة وفي منتهى الذوق — رابح صقر، كلمات منصور الشادي وألحان سهم."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "maghroora",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مغرورة»؟",
+          "brief": "أغنية «مغرورة» من أشهر أغاني رابح صقر بمطلعها «وجهها مثل البدر نوره».",
+          "subject": [
+            "مغرورة",
+            "رابح صقر"
+          ],
+          "options": [
+            "رابح صقر",
+            "راشد الماجد",
+            "جواد العلي",
+            "عايض"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/r/rab7-98r/mghrort.html?arabic=%D9%85%D8%BA%D8%B1%D9%88%D8%B1%D8%A9",
+              "quote": "كلمات أغنية مغرورة للفنان رابح صقر."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "saqa-allah",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «سقى الله»؟",
+          "brief": "غنّى رابح صقر أغنية «سقى الله» بمطلعها «سقى الله زمان راح ولا ظنتي بيعود».",
+          "subject": [
+            "سقى الله",
+            "رابح صقر"
+          ],
+          "options": [
+            "رابح صقر",
+            "خالد عبدالرحمن",
+            "محمد عبده",
+            "طلال سلامة"
+          ],
+          "readings": [
+            {
+              "source": "kalemat.app",
+              "url": "https://kalemat.app/lyrics/%D8%B3%D9%82%D9%89-%D8%A7%D9%84%D9%84%D9%87-%D8%B1%D8%A7%D8%A8%D8%AD-%D8%B5%D9%82%D8%B1/",
+              "quote": "سقى الله زمان راح ولا ظنتي بيعود — رابح صقر."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "azzah",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «عزاه»؟",
+          "brief": "غنّى راشد الفارس أغنية «عزاه» من كلمات العالية وألحان سهم.",
+          "subject": [
+            "عزاه",
+            "راشد الفارس"
+          ],
+          "options": [
+            "راشد الفارس",
+            "عبدالمجيد عبدالله",
+            "رابح صقر",
+            "عايض"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/r/rashd-alfars/3zah.html?arabic=%D8%B9%D8%B2%D8%A7%D9%87",
+              "quote": "أغنية عزاه للفنان راشد الفارس، كلمات العالية وألحان سهم."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "hazzi-helw",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «حظي حلو»؟",
+          "brief": "غنّى راشد الفارس أغنية «حظي حلو» من كلمات أحمد علوي وألحان أحمد الهرمي.",
+          "subject": [
+            "حظي حلو",
+            "راشد الفارس"
+          ],
+          "options": [
+            "راشد الفارس",
+            "راشد الماجد",
+            "أصيل أبو بكر",
+            "جواد العلي"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/r/rashd-alfars/7zhy-7lo.html?arabic=%D8%AD%D8%B8%D9%8A%20%D8%AD%D9%84%D9%88",
+              "quote": "أغنية حظي حلو للفنان راشد الفارس، كلمات أحمد علوي وألحان أحمد الهرمي."
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/18036237",
+              "quote": "حظي حلو لأني هويتك — راشد الفارس."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "al-ata",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «العطا»؟",
+          "brief": "أغنية «العطا» (العطا ما تبادلنا العطا) من كلمات وألحان وغناء خالد عبدالرحمن.",
+          "subject": [
+            "العطا",
+            "خالد عبدالرحمن"
+          ],
+          "options": [
+            "خالد عبدالرحمن",
+            "عبادي الجوهر",
+            "رابح صقر",
+            "طلال سلامة"
+          ],
+          "readings": [
+            {
+              "source": "e3arabi.com",
+              "url": "https://e3arabi.com/%D9%81%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D8%A9/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A3%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%B7%D8%A7/",
+              "quote": "العطا .. ما تبادلنا العطا — خالد عبدالرحمن."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "oyounak-akher-amali",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «عيونك آخر آمالي»؟",
+          "brief": "أغنية «عيونك» (عيونك آخر آمالي) من أشهر روائع عبادي الجوهر، كلمات الأمير عبدالرحمن بن مساعد وألحان عبادي الجوهر.",
+          "subject": [
+            "عيونك آخر آمالي",
+            "عبادي الجوهر"
+          ],
+          "options": [
+            "عبادي الجوهر",
+            "محمد عبده",
+            "خالد عبدالرحمن",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/109735",
+              "quote": "عيونك آخر آمالي وليلي أطول من اليم — عبادي الجوهر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tadreen-wa-adri-benaftareq",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «تدرين وأدري بنفترق»؟",
+          "brief": "غنّى عبادي الجوهر أغنية «تدرين وأدري بنفترق» (بنفترق) من كلمات الأمير عبدالرحمن بن مساعد.",
+          "subject": [
+            "تدرين وأدري بنفترق",
+            "عبادي الجوهر"
+          ],
+          "options": [
+            "عبادي الجوهر",
+            "طلال سلامة",
+            "محمد عبده",
+            "راشد الفارس"
+          ],
+          "readings": [
+            {
+              "source": "osa.sa",
+              "url": "https://osa.sa/lyrics/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A8%D9%86%D9%81%D8%AA%D8%B1%D9%82-%D8%B9%D8%A8%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1/",
+              "quote": "كلمات أغنية تدرين وأدري بنفترق — عبادي الجوهر."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "lak-wahsha",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «لك وحشة»؟",
+          "brief": "غنّى طلال سلامة أغنية «لك وحشة» من كلمات الناصر وألحان يعقوب الخبيزي.",
+          "subject": [
+            "لك وحشة",
+            "طلال سلامة"
+          ],
+          "options": [
+            "طلال سلامة",
+            "أصيل أبو بكر",
+            "عبادي الجوهر",
+            "راشد الماجد"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/6/6lal-slamh/lk-o7shh.html?arabic=%D9%84%D9%83%20%D9%88%D8%AD%D8%B4%D9%87",
+              "quote": "أغنية لك وحشة للفنان طلال سلامة، كلمات الناصر وألحان يعقوب الخبيزي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "saqi-al-atash",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ساقي العطش»؟",
+          "brief": "غنّى عايض أغنية «ساقي العطش» من كلمات يم وألحان حمد القطان.",
+          "subject": [
+            "ساقي العطش",
+            "عايض"
+          ],
+          "options": [
+            "عايض",
+            "راشد الفارس",
+            "جواد العلي",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/3/3aydh-yosf/sa8y-al36sh.html?arabic=%D8%B3%D8%A7%D9%82%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B7%D8%B4",
+              "quote": "أغنية ساقي العطش للفنان عايض يوسف، كلمات يم وألحان حمد القطان."
+            },
+            {
+              "source": "kalemat.app",
+              "url": "https://kalemat.app/lyrics/%D8%B3%D8%A7%D9%82%D9%8A-%D8%A7%D9%84%D8%B9%D8%B7%D8%B4-%D8%B9%D8%A7%D9%8A%D8%B6/",
+              "quote": "يرضيك يا ساقي العطش — عايض."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "bil-mawt-ja",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «بالموت جا»؟",
+          "brief": "أغنية «بالموت جا» (إنتا حب بالموت جا) من أبرز أغاني الفنان السعودي عايض.",
+          "subject": [
+            "بالموت جا",
+            "عايض"
+          ],
+          "options": [
+            "عايض",
+            "رابح صقر",
+            "راشد الفارس",
+            "أصيل أبو بكر"
+          ],
+          "readings": [
+            {
+              "source": "lyricsongation.com",
+              "url": "https://www.lyricsongation.com/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%B9%D8%A7%D9%8A%D8%B6-%D9%8A%D9%88%D8%B3%D9%81-%D8%A7%D9%84%D9%82%D8%B1%D9%86%D9%8A-%D8%A8%D8%A7%D9%84%D9%85%D9%88%D8%AA-%D8%AC%D8%A7",
+              "quote": "إنتا حب بالموت جا.. يعني لا تشره علي — عايض يوسف."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "al-khabar-nafs-al-khabar",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «الخبر نفس الخبر»؟",
+          "brief": "غنّى أصيل أبو بكر أغنية «الخبر» (الخبر نفس الخبر) من كلمات علي الصومالي وألحان نواف عبدالله.",
+          "subject": [
+            "الخبر نفس الخبر",
+            "أصيل أبو بكر"
+          ],
+          "options": [
+            "أصيل أبو بكر",
+            "طلال سلامة",
+            "عبادي الجوهر",
+            "خالد عبدالرحمن"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/109986",
+              "quote": "الخبر نفس الخبر.. ما طرى علمٍ جديد — أصيل أبو بكر."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "al-maaroof",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «المعروف»؟",
+          "brief": "أغنية «المعروف» (لا هذا جزا المعروف) من ألحان وغناء جواد العلي وكلمات فيصل الشعلان.",
+          "subject": [
+            "المعروف",
+            "جواد العلي"
+          ],
+          "options": [
+            "جواد العلي",
+            "عايض",
+            "راشد الفارس",
+            "رابح صقر"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/106521",
+              "quote": "لا هذا جزا المعروف ولا هذا جزا طيبي — جواد العلي."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "duet-gharqan",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى راشد الماجد أغنية «غرقان» (تغرق الغرقان أكثر)؟",
+          "brief": "دويتو «غرقان» جمع راشد الماجد وحسين الجسمي من كلمات الشيخ محمد بن سلطان آل نهيان وألحان وليد الشامي.",
+          "subject": [
+            "غرقان",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "حسين الجسمي",
+            "ماجد المهندس",
+            "عبدالمجيد عبدالله",
+            "رابح صقر"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/r/rashd-almajd/ghr8an.html?arabic=%D8%BA%D8%B1%D9%82%D8%A7%D9%86",
+              "quote": "أغنية غرقان (تغرق الغرقان أكثر) للفنان راشد الماجد والفنان حسين الجسمي."
+            },
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/757541",
+              "quote": "غرقان — راشد الماجد وحسين الجسمي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "duet-law-kan-bekhatri",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى راشد الماجد أغنية «لو كان بخاطري»؟",
+          "brief": "دويتو «لو كان بخاطري» جمع راشد الماجد وآمال ماهر من كلمات واحد وألحان عمرو مصطفى.",
+          "subject": [
+            "لو كان بخاطري",
+            "آمال ماهر"
+          ],
+          "options": [
+            "آمال ماهر",
+            "أنغام",
+            "شيرين عبدالوهاب",
+            "أصالة"
+          ],
+          "readings": [
+            {
+              "source": "firstlyrics.blogspot.com",
+              "url": "https://firstlyrics.blogspot.com/2017/01/law-kan-be5atry-song-amal-maher-rashed-almajid.html",
+              "quote": "دويتو لو كان بخاطري للفنان راشد الماجد والفنانة آمال ماهر، كلمات واحد وألحان عمرو مصطفى."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "duet-al-mawed-al-dayea",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى راشد الماجد أغنية «الموعد الضايع»؟",
+          "brief": "دويتو «الموعد الضايع» جمع راشد الماجد ويارا من كلمات ساري وألحان أحمد الهرمي.",
+          "subject": [
+            "الموعد الضايع",
+            "يارا"
+          ],
+          "options": [
+            "يارا",
+            "إليسا",
+            "نانسي عجرم",
+            "آمال ماهر"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D8%B1%D8%A7%D8%B4%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF-%D9%8A%D8%A7%D8%B1%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF-%D8%A7%D9%84%D8%B6%D8%A7%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%B5%D9%84%D9%8A%D8%A9-_sm1_-karaoke-lyrics/13421347_13421347/arrangement",
+              "quote": "الموعد الضايع للفنان راشد الماجد والفنانة يارا، كلمات ساري وألحان أحمد الهرمي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "duet-marrat-sana",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى محمد عبده أغنية «مرت سنة»؟",
+          "brief": "دويتو «مرت سنة» جمع فنان العرب محمد عبده وعبدالمجيد عبدالله من كلمات فزّاع وألحان فايز السعيد.",
+          "subject": [
+            "مرت سنة",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "عبدالمجيد عبدالله",
+            "راشد الماجد",
+            "رابح صقر",
+            "عبادي الجوهر"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/m/m7md-3bdh/mrt-snh--doyto-.html?arabic=%D9%85%D8%B1%D8%AA%20%D8%B3%D9%86%D9%87%20(%D8%AF%D9%88%D9%8A%D8%AA%D9%88)",
+              "quote": "مرت سنة دويتو الفنان محمد عبده والفنان عبدالمجيد عبدالله، كلمات فزاع وألحان فايز السعيد."
+            },
+            {
+              "source": "music.apple.com",
+              "url": "https://music.apple.com/sa/song/marat-sana/968276753?l=ar",
+              "quote": "Marat Sana — محمد عبده وعبدالمجيد عبدالله."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "duet-tafarreqna-al-seneen",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى محمد عبده أغنية «تفرقنا السنين»؟",
+          "brief": "دويتو «تفرقنا السنين» جمع فنان العرب محمد عبده وأصالة من كلمات فزّاع وألحان فايز السعيد.",
+          "subject": [
+            "تفرقنا السنين",
+            "أصالة"
+          ],
+          "options": [
+            "أصالة",
+            "أحلام",
+            "نوال الكويتية",
+            "أنغام"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=LH_DsF-qZ58",
+              "quote": "دويتو تفرقنا السنين — محمد عبده وأصالة، كلمات فزاع وألحان فايز السعيد."
+            },
+            {
+              "source": "smule.com",
+              "url": "https://www.smule.com/song/%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D9%87-%D8%A3%D8%B5%D8%A7%D9%84%D8%A9-%D8%AA%D9%81%D8%B1%D9%82%D9%86%D8%A7-%D8%A7%D9%84%D8%B3%D9%86%D9%8A%D9%86-%D8%AC%D9%88%D8%AF%D8%A9-%D8%B9%D8%A7%D9%84%D9%8A%D8%A9-karaoke-lyrics/19813920_19813920/arrangement",
+              "quote": "تفرقنا السنين ونجتمع والجرح نفس الجرح — محمد عبده وأصالة."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "ats-abdulmajeed-ya-tayyib-alqalb",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ عبدالمجيد عبدالله؟",
+          "brief": "أغنية «يا طيب القلب» من أشهر أعمال عبدالمجيد عبدالله، صدرت عام 1998 في ألبوم يحمل الاسم نفسه.",
+          "subject": [
+            "يا طيب القلب",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "يا طيب القلب",
+            "شرطان الذهب",
+            "تحملتك",
+            "ساقي العطش"
+          ],
+          "readings": [
+            {
+              "source": "osa.sa",
+              "url": "https://osa.sa/albums/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87/%D8%B7%D9%8A%D8%A8-%D8%A7%D9%84%D9%82%D9%84%D8%A8/",
+              "quote": "أغنية يا طيب القلب للفنان عبدالمجيد عبدالله، صدرت ضمن ألبوم يا طيب القلب عام 1998."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ats-abdulmajeed-raheeb",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ عبدالمجيد عبدالله؟",
+          "brief": "أغنية «رهيب» من أبرز علامات مسيرة عبدالمجيد عبدالله، صدرت ضمن ألبوم رهيب عام 1995.",
+          "subject": [
+            "رهيب",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "رهيب",
+            "المسافر",
+            "غرام أطفال",
+            "مذهلة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87",
+              "quote": "أصدر عبدالمجيد عبدالله ألبوم وأغنية رهيب عام 1995 وحققت نجاحاً جماهيرياً واسعاً."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-abdulmajeed-insan-akthar",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ عبدالمجيد عبدالله؟",
+          "brief": "أغنية «إنسان أكثر» هي الأغنية الرئيسية لألبوم عبدالمجيد عبدالله الشهير الصادر عام 2007.",
+          "subject": [
+            "إنسان أكثر",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "إنسان أكثر",
+            "الحل الصعب",
+            "ناوي",
+            "الهوى الغايب"
+          ],
+          "readings": [
+            {
+              "source": "discogs.com",
+              "url": "https://www.discogs.com/release/9897352-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87-%D8%A5%D9%86%D8%B3%D8%A7%D9%86-%D8%A3%D9%83%D8%AB%D8%B1-2007",
+              "quote": "ألبوم إنسان أكثر للفنان عبدالمجيد عبدالله الصادر عام 2007."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-rashed-almajed-shartan-aldhahab",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ راشد الماجد؟",
+          "brief": "أغنية «شرطان الذهب» من أشهر أغاني راشد الماجد، صدرت عام 1994 من كلمات السامر وألحان صالح الشهري.",
+          "subject": [
+            "شرطان الذهب",
+            "راشد الماجد"
+          ],
+          "options": [
+            "شرطان الذهب",
+            "يا طيب القلب",
+            "أنت ملك",
+            "لها ساري"
+          ],
+          "readings": [
+            {
+              "source": "osa.sa",
+              "url": "https://osa.sa/albums/%D8%B1%D8%A7%D8%B4%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF/%D8%B4%D8%B1%D8%B7%D8%A7%D9%86-%D8%A7%D9%84%D8%B0%D9%87%D8%A8/",
+              "quote": "ألبوم شرطان الذهب للفنان راشد الماجد عام 1994 ويضم الأغنية الرئيسية شرطان الذهب."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ats-rashed-almajed-almusafir",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ راشد الماجد؟",
+          "brief": "أغنية «المسافر» من أخلد أعمال راشد الماجد، صدرت عام 1996 من كلمات بدر بن عبدالمحسن وألحان عبدالرب إدريس.",
+          "subject": [
+            "المسافر",
+            "راشد الماجد"
+          ],
+          "options": [
+            "المسافر",
+            "رهيب",
+            "الأماكن",
+            "عيونك آخر آمالي"
+          ],
+          "readings": [
+            {
+              "source": "billboardarabia.com",
+              "url": "https://www.billboardarabia.com/artist-details/%D8%B1%D8%A7%D8%B4%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF",
+              "quote": "المسافر واحدة من أشهر أغاني راشد الماجد، صدرت عام 1996 من كلمات الأمير بدر بن عبدالمحسن وألحان عبدالرب إدريس."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ats-rashed-almajed-alhal-alsaab",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ راشد الماجد؟",
+          "brief": "أغنية «الحل الصعب» عنوان ألبوم راشد الماجد الصادر عام 2005، وهي من كلمات بدر بن عبدالمحسن وألحان عبدالرب إدريس.",
+          "subject": [
+            "الحل الصعب",
+            "راشد الماجد"
+          ],
+          "options": [
+            "الحل الصعب",
+            "إنسان أكثر",
+            "تحملتك",
+            "عزاه"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AD%D9%84_%D8%A7%D9%84%D8%B5%D8%B9%D8%A8_(%D8%A7%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "الحل الصعب ألبوم غنائي للفنان راشد الماجد صدر عام 2005 وحمل عنوان الأغنية الرئيسية الحل الصعب."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-rabeh-saqer-tahammaltak",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ رابح صقر؟",
+          "brief": "أغنية «تحملتك» أغنية منفردة شهيرة لرابح صقر صدرت عام 2006 من كلمات منصور الشادي وألحان سهم.",
+          "subject": [
+            "تحملتك",
+            "رابح صقر"
+          ],
+          "options": [
+            "تحملتك",
+            "شرطان الذهب",
+            "إنسان أكثر",
+            "ناوي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%A8%D8%AD_%D8%B5%D9%82%D8%B1",
+              "quote": "أغنية تحملتك من أشهر الأغاني المنفردة للفنان السعودي رابح صقر."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-rabeh-saqer-gharam-atfal",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ رابح صقر؟",
+          "brief": "أغنية «غرام أطفال» من أشهر أغاني رابح صقر، صدرت ضمن ألبوم إحساس رابح عام 2008 من ألحانه.",
+          "subject": [
+            "غرام أطفال",
+            "رابح صقر"
+          ],
+          "options": [
+            "غرام أطفال",
+            "يا طيب القلب",
+            "الحل الصعب",
+            "لماح"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%A8%D8%AD_%D8%B5%D9%82%D8%B1",
+              "quote": "غرام أطفال من أشهر أغاني رابح صقر ضمن ألبوم إحساس رابح 2008 من كلمات أحمد الجوفي وألحان رابح صقر."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-rabeh-saqer-anta-malik",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ رابح صقر؟",
+          "brief": "أغنية «أنت ملك» أغنية وطنية شهيرة طرحها رابح صقر عام 2016 من كلمات واحد وألحان ياسر بو علي.",
+          "subject": [
+            "أنت ملك",
+            "رابح صقر"
+          ],
+          "options": [
+            "أنت ملك",
+            "المسافر",
+            "مذهلة",
+            "ساقي العطش"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=4OFwtHwfbYw",
+              "quote": "أغنية أنت ملك للفنان رابح صقر الصادرة عام 2016 من كلمات واحد وألحان ياسر بو علي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ats-mohammed-abdu-alamaken",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ محمد عبده؟",
+          "brief": "أغنية «الأماكن» من أشهر أغاني محمد عبده بعد عام 2000، صدرت عام 2005 من كلمات منصور الشادي وألحان ناصر الصالح.",
+          "subject": [
+            "الأماكن",
+            "محمد عبده"
+          ],
+          "options": [
+            "الأماكن",
+            "يا طيب القلب",
+            "المسافر",
+            "عيونك آخر آمالي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%83%D9%86_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "الأماكن أغنية شهيرة لفنان العرب محمد عبده صدرت عام 2005 من كلمات منصور الشادي وألحان ناصر الصالح."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ats-mohammed-abdu-mudhhila",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ محمد عبده؟",
+          "brief": "أغنية «مذهلة» من أبرز روائع محمد عبده بعد عام 2000، صدرت عام 2003 من كلمات عبدالرحمن بن مساعد وألحان صادق الشاعر.",
+          "subject": [
+            "مذهلة",
+            "محمد عبده"
+          ],
+          "options": [
+            "مذهلة",
+            "رهيب",
+            "غرام أطفال",
+            "عزاه"
+          ],
+          "readings": [
+            {
+              "source": "saudipedia.com",
+              "url": "https://saudipedia.com/%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D9%87",
+              "quote": "مذهلة من أبرز روائع محمد عبده، صدرت عام 2003 من كلمات الأمير عبدالرحمن بن مساعد وألحان صادق الشاعر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ats-mohammed-abdu-alhawa-alghayeb",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ محمد عبده؟",
+          "brief": "أغنية «الهوى الغايب» هي الأغنية الرئيسية لألبوم محمد عبده الصادر عام 2008، من كلمات خالد الفيصل وألحان محمد عبده.",
+          "subject": [
+            "الهوى الغايب",
+            "محمد عبده"
+          ],
+          "options": [
+            "الهوى الغايب",
+            "إنسان أكثر",
+            "لها ساري",
+            "ناوي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%87%D9%88%D9%89_%D8%A7%D9%84%D8%BA%D8%A7%D9%8A%D8%A8_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "الهوى الغايب ألبوم غنائي للفنان محمد عبده صدر عام 2008 وتصدرته أغنية الهوى الغايب من كلمات خالد الفيصل."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "ats-ayedh-saqi-alatash",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ عايض؟",
+          "brief": "أغنية «ساقي العطش» من أشهر أعمال عايض يوسف، صدرت عام 2015 من كلمات يم وألحان حمد القطان.",
+          "subject": [
+            "ساقي العطش",
+            "عايض"
+          ],
+          "options": [
+            "ساقي العطش",
+            "أنت ملك",
+            "عزاه",
+            "الحل الصعب"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/3/3aydh-yosf/sa8y-al36sh.html?arabic=%D8%B3%D8%A7%D9%82%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B7%D8%B4",
+              "quote": "أغنية ساقي العطش غناء عايض يوسف، كلمات يم وألحان حمد القطان."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ats-ayedh-lammah",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ عايض؟",
+          "brief": "أغنية «لماح» من أبرز إصدارات عايض الحديثة، صدرت عام 2024 وحققت انتشاراً واسعاً على المنصات الموسيقية.",
+          "subject": [
+            "لماح",
+            "عايض"
+          ],
+          "options": [
+            "لماح",
+            "تحملتك",
+            "ناوي",
+            "إنسان أكثر"
+          ],
+          "readings": [
+            {
+              "source": "billboardarabia.com",
+              "url": "https://www.billboardarabia.com/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89/%D8%AE%D9%84%D9%8A%D8%AC%D9%8A/%D8%B9%D8%A7%D9%8A%D8%B6-%D9%8A%D8%B9%D9%8A%D8%B4-%D9%82%D8%B5%D8%A9-%D8%AD%D8%A8-%D9%85%D9%86-%D8%B7%D8%B1%D9%81-%D9%88%D8%A7%D8%AD%D8%AF-%D9%81%D9%8A-%D8%A3%D8%AD%D8%AF%D8%AB-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA%D9%87-%D9%84%D9%85%D8%A7%D8%AD-1848",
+              "quote": "عايض يعيش قصة حب من طرف واحد في أحدث إصداراته لماح."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-talal-salama-laha-sari",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ طلال سلامة؟",
+          "brief": "أغنية «لها ساري» من أشهر أعمال طلال سلامة الطربية، صدرت عام 1994 من كلمات محمد حسين وألحان عبدالرب إدريس.",
+          "subject": [
+            "لها ساري",
+            "طلال سلامة"
+          ],
+          "options": [
+            "لها ساري",
+            "شرطان الذهب",
+            "رهيب",
+            "الهوى الغايب"
+          ],
+          "readings": [
+            {
+              "source": "music.apple.com",
+              "url": "https://music.apple.com/ae/album/laha-sari/1894663035?l=ar",
+              "quote": "لها ساري من أشهر ألبومات وأغاني الفنان السعودي طلال سلامة الصادرة عام 1994."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "ats-rashed-alfares-azzah",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ راشد الفارس؟",
+          "brief": "أغنية «عزاه» من أبرز أغاني راشد الفارس، اشتهرت بمطلعها «عزاه يا قلبي من الهم عزاه».",
+          "subject": [
+            "عزاه",
+            "راشد الفارس"
+          ],
+          "options": [
+            "عزاه",
+            "ساقي العطش",
+            "غرام أطفال",
+            "يا طيب القلب"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "url": "https://fnanen.com/klmat/alaghany/r/rashd-alfars/3zah.html?arabic=%D8%B9%D8%B2%D8%A7%D9%87",
+              "quote": "أغنية عزاه غناء راشد الفارس: عزاه يا قلبي من الهم عزاه."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-rashed-alfares-nawi",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ راشد الفارس؟",
+          "brief": "أغنية «ناوي» هي الأغنية الرئيسية لألبوم راشد الفارس «ناوي» الصادر عام 2016 من إنتاج روتانا.",
+          "subject": [
+            "ناوي",
+            "راشد الفارس"
+          ],
+          "options": [
+            "ناوي",
+            "لماح",
+            "تحملتك",
+            "الحل الصعب"
+          ],
+          "readings": [
+            {
+              "source": "music.apple.com",
+              "url": "https://music.apple.com/dz/song/nawi/1169551301?l=ar",
+              "quote": "أغنية ناوي للفنان راشد الفارس من ألبوم ناوي الصادر عام 2016."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ats-abadi-aljohar-uyunak-akher-amali",
+          "variant": "artist-to-song",
+          "prompt": "أي أغنية من هذي الأغاني لـ عبادي الجوهر؟",
+          "brief": "أغنية «عيونك آخر آمالي» من أشهر روائع عبادي الجوهر، من كلمات عبدالرحمن بن مساعد وألحان عبادي الجوهر.",
+          "subject": [
+            "عيونك آخر آمالي",
+            "عبادي الجوهر"
+          ],
+          "options": [
+            "عيونك آخر آمالي",
+            "الأماكن",
+            "لها ساري",
+            "المسافر"
+          ],
+          "readings": [
+            {
+              "source": "kalimat.anghami.com",
+              "url": "https://kalimat.anghami.com/lyrics/109735",
+              "quote": "عيونك آخر آمالي للفنان عبادي الجوهر، من كلمات الأمير عبدالرحمن بن مساعد وألحان عبادي الجوهر."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -184,7 +1301,849 @@ must match established usage.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 120
+      "capacity": 35,
+      "bank": [
+        {
+          "key": "tc-abdulmajeed-ya-tayyib-alqalb",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبدالمجيد عبدالله: «يا طيب ...»",
+          "brief": "أغنية «يا طيب القلب» من أشهر كلاسيكيات عبدالمجيد عبدالله وألبومه الشهير الذي حمل الاسم نفسه.",
+          "subject": [
+            "يا طيب القلب",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "القلب",
+            "الروح",
+            "العين",
+            "الوصل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87",
+              "quote": "أغنية «يا طيب القلب» من أبرز أغاني وألبومات الفنان عبد المجيد عبد الله."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-abdulmajeed-insan-akthar",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبدالمجيد عبدالله: «إنسان ...»",
+          "brief": "«إنسان أكثر» من أشهر أغاني عبدالمجيد عبدالله العاطفية التي ارتبطت بمرحلة نضجه الفني.",
+          "subject": [
+            "إنسان أكثر",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "أكثر",
+            "عادي",
+            "ثاني",
+            "صادق"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87",
+              "quote": "وردت أغنية «إنسان أكثر» ضمن أشهر أعمال عبد المجيد عبد الله في صفحته الموثقة."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-rashed-almajed-alhal-alsaab",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية راشد الماجد: «الحل ...»",
+          "brief": "«الحل الصعب» هي الأغنية الرئيسية لألبوم راشد الماجد الشهير الصادر عام 2005.",
+          "subject": [
+            "الحل الصعب",
+            "راشد الماجد"
+          ],
+          "options": [
+            "الصعب",
+            "الأخير",
+            "السهل",
+            "البعيد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF",
+              "quote": "2005: ألبوم «الحل الصعب» ضمن قائمة ألبومات وأعمال راشد الماجد الرسمية."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-rashed-almajed-shurtan-aldhahab",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية راشد الماجد: «شرطان ...»",
+          "brief": "«شرطان الذهب» من أبرز أعمال راشد الماجد في التسعينيات، وحمل ألبومه لعام 1994 الاسم نفسه.",
+          "subject": [
+            "شرطان الذهب",
+            "راشد الماجد"
+          ],
+          "options": [
+            "الذهب",
+            "الفضة",
+            "الغلا",
+            "السهر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF",
+              "quote": "في عامي 1994 و1995 قدّم راشد الماجد ألبوم «شرطان الذهب» وألبوم «أغلى حبيبة»."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-mohammed-abdu-majmuat-insan",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية محمد عبده: «مجموعة ...»",
+          "brief": "«مجموعة إنسان» من أشهر روائع فنان العرب محمد عبده، من كلمات الأمير خالد الفيصل وألحان محمد عبده.",
+          "subject": [
+            "مجموعة إنسان",
+            "محمد عبده"
+          ],
+          "options": [
+            "إنسان",
+            "أحزان",
+            "أشواق",
+            "أوهام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D8%A8%D8%AF%D9%87_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "«مجموعة إنسان» من أبرز أغاني محمد عبده في الألفية من ألحانه."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-mohammed-abdu-fawq-ham-alsuhub",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية محمد عبده: «فوق هام ...»",
+          "brief": "«فوق هام السحب» من أشهر الأغاني الوطنية السعودية لفنان العرب محمد عبده، كتبها الأمير بدر بن عبدالمحسن.",
+          "subject": [
+            "فوق هام السحب",
+            "محمد عبده"
+          ],
+          "options": [
+            "السحب",
+            "القمم",
+            "الجبال",
+            "النجوم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D8%A8%D8%AF%D9%87_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "من أغانيه الوطنية البارزة: «فوق هام السحب»."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-rabeh-saqer-muntaha-alriqqa",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية رابح صقر: «منتهى ...»",
+          "brief": "«منتهى الرقة» من أبرز أغاني رابح صقر الرومانسية في ألبومه الشهير عام 2008.",
+          "subject": [
+            "منتهى الرقة",
+            "رابح صقر"
+          ],
+          "options": [
+            "الرقة",
+            "الروعة",
+            "الحيرة",
+            "القسوة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%A8%D8%AD_%D8%B5%D9%82%D8%B1",
+              "quote": "من أغاني هذا الألبوم: «إحساس»، «منتهى الرقة»، «غرام أطفال»."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-rabeh-saqer-khali-mashair",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية رابح صقر: «خالي ...»",
+          "brief": "«خالي مشاعر» من أشهر أغاني وألبومات رابح صقر في التسعينيات، من كلمات الأمير سعد بن سعود.",
+          "subject": [
+            "خالي مشاعر",
+            "رابح صقر"
+          ],
+          "options": [
+            "مشاعر",
+            "عواطف",
+            "مواقف",
+            "سوالف"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%A8%D8%AD_%D8%B5%D9%82%D8%B1",
+              "quote": "كان الألبوم بعنوان «خالي مشاعر» من كلمات الأمير سعد بن سعود."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-ayed-istirahat-muharib",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عايض: «استراحة ...»",
+          "brief": "«استراحة محارب» أغنية شهيرة للفنان السعودي عايض صدرت عام 2018 من كلمات العالية وألحان ياسر بوعلي.",
+          "subject": [
+            "استراحة محارب",
+            "عايض"
+          ],
+          "options": [
+            "محارب",
+            "مسافر",
+            "مغامر",
+            "مفارق"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=bgWZkif_CY8",
+              "quote": "عايض - استراحة محارب (2018) من كلمات العالية وألحان ياسر بوعلي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-ayed-kul-alkhata",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عايض: «كل ...»",
+          "brief": "«كل الخطا» الأغنية الرئيسية لألبوم عايض الصادر عام 2022 من كلمات شموخ العقلا وألحان ياسر بوعلي.",
+          "subject": [
+            "كل الخطا",
+            "عايض"
+          ],
+          "options": [
+            "الخطا",
+            "الجفا",
+            "العنا",
+            "الوفا"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=iB_8fQURvt0",
+              "quote": "عايض - كل الخطا، الأغنية الرئيسية من ألبوم «كل الخطا» (2022)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-rashed-alfares-raei-allitham",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية راشد الفارس: «راعي ...»",
+          "brief": "«راعي اللثام» من أشهر أغاني ألبوم «البداية» لراشد الفارس عام 1997، من كلمات أسير الشوق وألحان صالح الشهري.",
+          "subject": [
+            "راعي اللثام",
+            "راشد الفارس"
+          ],
+          "options": [
+            "اللثام",
+            "الهوى",
+            "الغرام",
+            "الملام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D8%B3",
+              "quote": "راعي اللثام — كلمات: أسير الشوق، ألحان: صالح الشهري (ألبوم البداية 1997)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-rashed-alfares-aljuruh-qisas",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية راشد الفارس: «الجروح ...»",
+          "brief": "«الجروح قصاص» من الأغاني البارزة في ألبوم «البداية» لراشد الفارس عام 1997، من كلمات السامر وألحان صالح الشهري.",
+          "subject": [
+            "الجروح قصاص",
+            "راشد الفارس"
+          ],
+          "options": [
+            "قصاص",
+            "عتاب",
+            "وداع",
+            "عذاب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D8%B3",
+              "quote": "الجروح قصاص — كلمات: السامر، ألحان: صالح الشهري (ألبوم البداية 1997)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-talal-salama-qadart-taghib",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية طلال سلامة: «قدرت ...»",
+          "brief": "«قدرت تغيب» من أشهر أغاني وألبومات طلال سلامة، صدرت عام 1997 من إنتاج شركة الخيول.",
+          "subject": [
+            "قدرت تغيب",
+            "طلال سلامة"
+          ],
+          "options": [
+            "تغيب",
+            "تنسى",
+            "تقسى",
+            "تروح"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B7%D9%84%D8%A7%D9%84_%D8%B3%D9%84%D8%A7%D9%85%D8%A9",
+              "quote": "ألبوم وأغنية «قدرت تغيب» (1997) إنتاج شركة الخيول."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-talal-salama-lak-wahsha",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية طلال سلامة: «لك ...»",
+          "brief": "«لك وحشة» من أبرز أغاني طلال سلامة، حملت عنوان ألبومه الصادر عام 2004 من كلمات الناصر وألحان يعقوب الخبيزي.",
+          "subject": [
+            "لك وحشة",
+            "طلال سلامة"
+          ],
+          "options": [
+            "وحشة",
+            "ذكرى",
+            "هيبة",
+            "طلة"
+          ],
+          "readings": [
+            {
+              "source": "music.apple.com",
+              "url": "https://music.apple.com/eg/album/lak-wahsha/1792604106?l=ar",
+              "quote": "ألبوم وأغنية «لك وحشة» للفنان طلال سلامة (2004)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-abadi-aljohar-oyounak-akhir-amali",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبادي الجوهر: «عيونك آخر ...»",
+          "brief": "«عيونك آخر آمالي» من أشهر روائع عبادي الجوهر الطربية، من كلمات وألحان الأمير عبدالرحمن بن مساعد.",
+          "subject": [
+            "عيونك آخر آمالي",
+            "عبادي الجوهر"
+          ],
+          "options": [
+            "آمالي",
+            "أحلامي",
+            "أيامي",
+            "أوطاني"
+          ],
+          "readings": [
+            {
+              "source": "sayidaty.net",
+              "url": "https://www.sayidaty.net/node/1353771/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8/%D9%87%D8%B0%D9%87-%D8%A7%D9%84%D8%A3%D8%BA%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A-%D8%B7%D9%84%D8%A8-%D8%B9%D8%A8%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%AC%D9%85%D9%87%D9%88%D8%B1-%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%AA%D9%87-%D8%BA%D9%86%D8%A7%D8%A1%D9%87%D8%A7",
+              "quote": "أغنية «عيونك آخر آمالي» من أبرز وأشهر أعمال الفنان عبادي الجوهر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-abadi-aljohar-kafak-ghurur",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبادي الجوهر: «كفاك ...»",
+          "brief": "«كفاك غرور» من أعمال وألبومات عبادي الجوهر الكلاسيكية المعروفة في التسعينيات.",
+          "subject": [
+            "كفاك غرور",
+            "عبادي الجوهر"
+          ],
+          "options": [
+            "غرور",
+            "عناد",
+            "جحود",
+            "صدود"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1",
+              "quote": "أدرج ألبوم «كفاك غرور» ضمن قائمة ألبومات عبادي الجوهر الرسمية."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-khalid-abdulrahman-baqaya-juruh",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية خالد عبدالرحمن: «بقايا ...»",
+          "brief": "«بقايا جروح» من أشهر ألبومات وأغاني خالد عبدالرحمن المبكرة التي صدرت عام 1989.",
+          "subject": [
+            "بقايا جروح",
+            "خالد عبدالرحمن"
+          ],
+          "options": [
+            "جروح",
+            "دموع",
+            "هموم",
+            "ظنون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AE%D8%A7%D9%84%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86",
+              "quote": "تتوالى أعماله الناجحة من «بقايا جروح» 1989 و«إفراق» 1990."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-khalid-abdulrahman-qalbak-kabir",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية خالد عبدالرحمن: «قلبك ...»",
+          "brief": "«قلبك كبير» من أبرز ألبومات وأغاني خالد عبدالرحمن، قدّمه بنمط العود والإيقاع عام 1420هـ.",
+          "subject": [
+            "قلبك كبير",
+            "خالد عبدالرحمن"
+          ],
+          "options": [
+            "كبير",
+            "حنين",
+            "رحيم",
+            "عنيد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AE%D8%A7%D9%84%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86",
+              "quote": "في مطلع 1420هـ قدم ألبوم «قلبك كبير» وهو منفذ عود وإيقاع فقط."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-aseel-abubakr-wahid-min-alnas",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أصيل أبو بكر: «واحد من ...»",
+          "brief": "«واحد من الناس» من أشهر أغاني أصيل أبو بكر وحملت عنوان ألبومه الصادر عام 1996 من إنتاج شركة النظائر.",
+          "subject": [
+            "واحد من الناس",
+            "أصيل أبو بكر"
+          ],
+          "options": [
+            "الناس",
+            "العالم",
+            "أهلي",
+            "ربعي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D9%8A%D9%84_%D8%A3%D8%A8%D9%88_%D8%A8%D9%83%D8%B1",
+              "quote": "ألبوم «واحد من الناس» إنتاج شركة النظائر (1996)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-dalia-mubarak-qalabt-altawila",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية داليا مبارك: «قلبت ...»",
+          "brief": "«قلبت الطاولة» أول أغنية أطلقتها داليا مبارك عام 2014 وحققت لها انتشاراً واسعاً على يوتيوب والخليج.",
+          "subject": [
+            "قلبت الطاولة",
+            "داليا مبارك"
+          ],
+          "options": [
+            "الطاولة",
+            "الصفحة",
+            "الموازين",
+            "الدنيا"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AF%D8%A7%D9%84%D9%8A%D8%A7_%D9%85%D8%A8%D8%A7%D8%B1%D9%83",
+              "quote": "عام 2014 أطلقت أول أغانيها «قلبت الطاولة»، وحققت أكثر من 9 ملايين مشاهدة عبر يوتيوب."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-abdulmajeed-tatanaffasak-dunyay",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية عبدالمجيد عبدالله: «... دنياي»",
+          "brief": "«تتنفسك دنياي» من أبرز أغاني عبدالمجيد عبدالله الحديثة، صدرت عام 2022 وحققت انتشاراً جماهيرياً كبيراً.",
+          "subject": [
+            "تتنفسك دنياي",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "تتنفسك",
+            "تتمناك",
+            "تشتاقلك",
+            "تحتاجلك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87",
+              "quote": "2022: «تتنفسك دنياي» ضمن قائمة أغاني عبد المجيد عبد الله."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-abdulmajeed-khalas-hananak",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية عبدالمجيد عبدالله: «... حنانك»",
+          "brief": "«خلص حنانك» من أشهر أغاني عبدالمجيد عبدالله التي صدرت عام 2009.",
+          "subject": [
+            "خلص حنانك",
+            "عبدالمجيد عبدالله"
+          ],
+          "options": [
+            "خلص",
+            "غاب",
+            "ضاع",
+            "مات"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87",
+              "quote": "2009: «خلص حنانك» ضمن أعمال عبد المجيد عبد الله الموثقة."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-rashed-almajed-noor-eini",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية راشد الماجد: «... عيني»",
+          "brief": "«نور عيني» من أشهر أغاني راشد الماجد وحملت عنوان ألبومه الصادر عام 2009.",
+          "subject": [
+            "نور عيني",
+            "راشد الماجد"
+          ],
+          "options": [
+            "نور",
+            "شوف",
+            "دمع",
+            "قرة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF",
+              "quote": "2009: ألبوم «نور عيني» ضمن ديسكوغرافيا راشد الماجد."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-rashed-almajed-aghla-habiba",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية راشد الماجد: «... حبيبة»",
+          "brief": "«أغلى حبيبة» عنوان ألبوم راشد الماجد الشهير لعام 1995 وإحدى أبرز أغانيه الكلاسيكية.",
+          "subject": [
+            "أغلى حبيبة",
+            "راشد الماجد"
+          ],
+          "options": [
+            "أغلى",
+            "أحلى",
+            "أول",
+            "أوفى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF",
+              "quote": "في عامي 1994 و1995 أطلق ألبوم «شرطان الذهب» و«أغلى حبيبة»."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-mohammed-abdu-shabih-alrih",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية محمد عبده: «... الريح»",
+          "brief": "«شبيه الريح» من أبرز روائع فنان العرب محمد عبده، كتبها الأمير عبدالرحمن بن مساعد ولحنها صادق الشاعر.",
+          "subject": [
+            "شبيه الريح",
+            "محمد عبده"
+          ],
+          "options": [
+            "شبيه",
+            "نسيم",
+            "هبوب",
+            "غريب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D8%A8%D8%AF%D9%87_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "تعاون مع الأمير عبد الرحمن بن مساعد في «شبيه الريح» ومساء الخير ومذهلة والبرواز."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-mohammed-abdu-bint-alnoor",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية محمد عبده: «... النور»",
+          "brief": "«بنت النور» من أشهر أغاني محمد عبده الطربية، من ألحان ناصر الصالح وكلمات فيصل بن تركي.",
+          "subject": [
+            "بنت النور",
+            "محمد عبده"
+          ],
+          "options": [
+            "بنت",
+            "وجه",
+            "شمس",
+            "فجر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D8%A8%D8%AF%D9%87_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "تعاون محمد عبده مع الملحن ناصر الصالح في «بنت النور» و«الأماكن» و«اعترفلك»."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-rabeh-saqer-gharam-atfal",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية رابح صقر: «... أطفال»",
+          "brief": "«غرام أطفال» من أشهر أغاني رابح صقر في ألبومه لعام 2008 إلى جانب «إحساس» و«منتهى الرقة».",
+          "subject": [
+            "غرام أطفال",
+            "رابح صقر"
+          ],
+          "options": [
+            "غرام",
+            "كلام",
+            "حكاية",
+            "براءة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%A8%D8%AD_%D8%B5%D9%82%D8%B1",
+              "quote": "من أغاني هذا الألبوم: «إحساس»، «منتهى الرقة»، «غرام أطفال»."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-ayed-saddait-mutaammid",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية عايض: «... متعمد»",
+          "brief": "«صديت متعمد» أغنية للفنان السعودي عايض من كلمات سعود النايف وألحان فيصل المحمد.",
+          "subject": [
+            "صديت متعمد",
+            "عايض"
+          ],
+          "options": [
+            "صديت",
+            "رحلت",
+            "بعدت",
+            "قسيت"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "url": "https://www.youtube.com/watch?v=Vf1t7Vy3cog",
+              "quote": "عايض - صديت متعمد، كلمات سعود النايف وألحان فيصل المحمد."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "tc-rashed-alfares-ras-mali",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية راشد الفارس: «... مالي»",
+          "brief": "«راس مالي» أغنية وألبوم راشد الفارس الشهير الصادر عام 1998 من كلمات أسير الشوق وإشراف ناصر الصالح.",
+          "subject": [
+            "راس مالي",
+            "راشد الفارس"
+          ],
+          "options": [
+            "راس",
+            "أصل",
+            "عز",
+            "كل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D8%B3",
+              "quote": "ألبوم «راس مالي» 1998 بإشراف الموسيقار ناصر الصالح."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-talal-salama-shamaat-alhub",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية طلال سلامة: «... الحب»",
+          "brief": "«شمعة الحب» من أشهر أغاني وألبومات طلال سلامة، صدرت عام 1996 من إنتاج شركة الخيول.",
+          "subject": [
+            "شمعة الحب",
+            "طلال سلامة"
+          ],
+          "options": [
+            "شمعة",
+            "قصة",
+            "دمعة",
+            "كلمة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B7%D9%84%D8%A7%D9%84_%D8%B3%D9%84%D8%A7%D9%85%D8%A9",
+              "quote": "«شمعة الحب» (1996) من إنتاج شركة الخيول."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-abadi-aljohar-aljarh-arham",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية عبادي الجوهر: «... أرحم»",
+          "brief": "«الجرح أرحم» من أشهر ألبومات وأغاني عبادي الجوهر التي عاد بها بقوة إلى الساحة الغنائية.",
+          "subject": [
+            "الجرح أرحم",
+            "عبادي الجوهر"
+          ],
+          "options": [
+            "الجرح",
+            "الهجر",
+            "البعد",
+            "الصمت"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1",
+              "quote": "عاد عبادي الجوهر وبقوة بألبوم «الجرح أرحم»."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-khalid-abdulrahman-aqd-waswar",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية خالد عبدالرحمن: «... وسوار»",
+          "brief": "«عقد وسوار» من أشهر ألبومات وأغاني خالد عبدالرحمن الصادرة عام 1416هـ بمشاركة الشاعر بدر بن عبدالمحسن.",
+          "subject": [
+            "عقد وسوار",
+            "خالد عبدالرحمن"
+          ],
+          "options": [
+            "عقد",
+            "خاتم",
+            "تاج",
+            "ورد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AE%D8%A7%D9%84%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86",
+              "quote": "في عام 1416هـ قدم خالد ألبوم «عقد وسوار» وتعاون فيه مع الشاعر بدر بن عبد المحسن."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "tc-aseel-abubakr-dakhalat-bahrak",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية أصيل أبو بكر: «... بحرك»",
+          "brief": "«دخلت بحرك» هو أول ألبومات أصيل أبو بكر الشهيرة عام 1992 وحمل عنوان إحدى أبرز أغانيه.",
+          "subject": [
+            "دخلت بحرك",
+            "أصيل أبو بكر"
+          ],
+          "options": [
+            "دخلت",
+            "نزلت",
+            "عبرت",
+            "وصلت"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D9%8A%D9%84_%D8%A3%D8%A8%D9%88_%D8%A8%D9%83%D8%B1",
+              "quote": "صدر أول ألبوماته عام 1992 بعنوان «دخلت بحرك» وحقق نجاحاً لافتاً."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-dalia-mubarak-hubbak-sarab",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية داليا مبارك: «... سراب»",
+          "brief": "«حبك سراب» من الأغاني المعروفة في أرشيف الفنانة السعودية داليا مبارك.",
+          "subject": [
+            "حبك سراب",
+            "داليا مبارك"
+          ],
+          "options": [
+            "حبك",
+            "وعدك",
+            "دربك",
+            "حلمك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AF%D8%A7%D9%84%D9%8A%D8%A7_%D9%85%D8%A8%D8%A7%D8%B1%D9%83",
+              "quote": "وردت أغنية «حبك سراب» ضمن قائمة أغاني داليا مبارك الموثقة."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-dalia-mubarak-omri-iktamal",
+          "variant": "complete-first-word",
+          "prompt": "كمّل عنوان أغنية داليا مبارك: «... اكتمل»",
+          "brief": "«عمري اكتمل» من الأغاني البارزة في قائمة أعمال الفنانة السعودية داليا مبارك.",
+          "subject": [
+            "عمري اكتمل",
+            "داليا مبارك"
+          ],
+          "options": [
+            "عمري",
+            "حلمي",
+            "فرحي",
+            "سعدي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AF%D8%A7%D9%84%D9%8A%D8%A7_%D9%85%D8%A8%D8%A7%D8%B1%D9%83",
+              "quote": "أدرجت أغنية «عمري اكتمل» ضمن قائمة أغاني داليا مبارك."
+            }
+          ],
+          "difficulty": "hard"
+        }
+      ]
     },
     {
       "familyKey": "release-year",
