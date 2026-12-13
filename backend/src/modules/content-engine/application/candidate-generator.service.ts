@@ -3219,7 +3219,18 @@ export class CandidateGeneratorService {
               },
             )
           : { failureReason: 'COMPOSED_VISUAL_NOT_CONFIGURED' as const };
-        if (card.media) draft = { ...draft, media: card.media };
+        // Marked on the item, so the game shows the drawn card without the
+        // same text again as a heading over it.
+        if (card.media) {
+          draft = {
+            ...draft,
+            media: card.media,
+            mechanicPayload: {
+              ...((draft.mechanicPayload as Record<string, unknown>) ?? {}),
+              bombTextCard: true,
+            },
+          };
+        }
         authoring = {
           ...(authoring ?? {}),
           bombTextCard: {

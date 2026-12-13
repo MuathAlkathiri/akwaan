@@ -3638,9 +3638,9 @@ export class DeterministicScreenService {
     // And a Bomb text card, whose text the engine draws (D-140).
     const fcDrawn = Boolean(
       authoring?.fcCard ||
-        authoring?.craftingGrid ||
-        authoring?.recipeImage ||
-        authoring?.bombTextCard,
+      authoring?.craftingGrid ||
+      authoring?.recipeImage ||
+      authoring?.bombTextCard,
     );
     if (family && !composedFamilyDraws(family) && !fcDrawn) return [];
     if (!composed && !isComposedFamily(family)) {

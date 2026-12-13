@@ -187,6 +187,8 @@ describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
         },
       ],
     });
+    // Marked for the game, which shows the card without the prompt over it.
+    expect(card.draft.mechanicPayload).toEqual({ bombTextCard: true });
     expect(card.authoring.bombTextCard).toEqual({
       kind: 'question',
       size: 64,
@@ -217,6 +219,7 @@ describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
       authoring: Record<string, unknown>;
     };
     expect(pictured.draft).not.toHaveProperty('media');
+    expect(pictured.draft).not.toHaveProperty('mechanicPayload');
     expect(pictured.authoring).not.toHaveProperty('bombTextCard');
     expect(mediaIntentOf(pictured.authoring, BOMB_IMAGE_SLOT)).toEqual(
       expect.objectContaining({ subject: 'Leviathan Axe' }),
@@ -232,6 +235,7 @@ describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
       draft: Record<string, unknown>;
       authoring: Record<string, unknown>;
     };
+    expect(card.draft).not.toHaveProperty('mechanicPayload');
     expect(card.draft).not.toHaveProperty('media');
     expect(card.authoring.composedVisual).toEqual(
       expect.objectContaining({

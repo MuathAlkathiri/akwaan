@@ -410,7 +410,10 @@ export class ComposedVisualService {
       throw error;
     }
     if (!this.rasterizer) {
-      return { failureReason: 'COMPOSED_VISUAL_NOT_CONFIGURED', kind: content.kind };
+      return {
+        failureReason: 'COMPOSED_VISUAL_NOT_CONFIGURED',
+        kind: content.kind,
+      };
     }
     try {
       const { png, drawing } = await renderTextCard(content, (svg) =>
