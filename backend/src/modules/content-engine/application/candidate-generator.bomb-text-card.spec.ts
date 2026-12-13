@@ -183,7 +183,7 @@ describe('CandidateGeneratorService — the Bomb text card (D-140)', () => {
       assets: [
         {
           url: '/uploads/text-card.png',
-          altText: `سؤال لعبة: ${textCard.prompt}`,
+          altText: textCard.prompt,
         },
       ],
     });
