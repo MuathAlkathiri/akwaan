@@ -328,6 +328,20 @@ export function familyImageAcquisitionOf(
 }
 
 /**
+ * القنبلة's text card (D-140): a Bomb slot whose family or variant declares
+ * `evidenceType: "none"` is one text in `prompt.ar`, drawn in the text card,
+ * with no picture. Only that explicit declaration counts: a slot with no
+ * evidence type, or a family `modality` such as "text", keeps the picture
+ * D-020 asks for. The Bomb only — no other mechanic reads this.
+ */
+export function isBombTextCard(target: {
+  mechanicKey?: string | null;
+  familyModality?: string | null;
+}): boolean {
+  return target.mechanicKey === BOMB_SLUG && target.familyModality === 'none';
+}
+
+/**
  * Whether this question is going to carry a picture a player looks at.
  *
  * Asked by anything that runs BEFORE the picture is attached. Media is found
@@ -388,6 +402,11 @@ export function resolveMediaRequirements(
       seen.add(slot.slotKey);
       slots.push(slot);
     }
+  }
+  // A Bomb text card has no picture to wait for (D-140). Every other Bomb
+  // item keeps its required `item-image` slot exactly as before.
+  if (isBombTextCard(target)) {
+    return slots.filter((slot) => slot.slotKey !== BOMB_IMAGE_SLOT);
   }
   // The mechanic gets the first word. It declared a gameplay picture already,
   // so the family needs nothing added — and a second slot would ask a

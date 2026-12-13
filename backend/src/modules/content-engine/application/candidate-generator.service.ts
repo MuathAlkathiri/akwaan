@@ -56,7 +56,10 @@ import {
 } from '../domain/qassa-athar-authoring';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
-import { FIRST_NOTE_AUDIO_SLOT } from '../domain/media-requirements';
+import {
+  FIRST_NOTE_AUDIO_SLOT,
+  isBombTextCard,
+} from '../domain/media-requirements';
 import {
   BOMB_IMAGE_KINDS,
   BombImageKind,
@@ -1023,6 +1026,7 @@ export const BOMB_TASK_GUIDANCE = [
   '## BOMB TASK',
   'القنبلة is a recognition race against a running clock. A player glances, knows, types. Anything that needs working out belongs to another mechanic.',
   'EVERY item is about ONE final authentic picture. Decide the picture first, then write the question for it. A slot marked Picture: UPLOAD REQUIRED uses an original game image or a flattened board of its assigned original parts supplied by a reviewer; other slots use a real photograph.',
+  'TEXT CARD EXCEPTION (D-140): a slot marked `Text card: NO PICTURE` has no picture. Its whole question is the text in `prompt`, shown on a text card, so the picture rules below do not apply to it: leave `imageSubject`, `imageSubjectAr`, `imageAltText` and `imageAssemblyInstruction` as empty strings, `imageMustNotShow` and `imageParts` as empty arrays, and set `imageKind` to "other". Every other rule here applies to it unchanged.',
   'The picture always shows the subject; what changes is what you ask about it. Choose the `angle` before the wording, and only an angle this picture can carry. identify — name what the picture shows ("مين هذا اللاعب؟", "وش اسم هذا الملعب؟"). name-part — the prompt gives part of the name and asks for the rest ("وش الاسم الأول لمودريتش؟"). origin — where it is from; for a person this is the COUNTRY ("من أي بلد هذا اللاعب؟"), for a crest the country or city of the club ("من أي بلد هذا النادي؟"). home — for a place only, what is based there or where it stands ("وش النادي صاحب هذا الملعب؟", "في أي مدينة هذا الملعب؟"). known-for — the title, award, role or event it is famous for, with the moment named ("وش الجائزة اللي فاز فيها هذا اللاعب سنة 2018؟"). opponent — who it faced at a named event ("ضد مين سجل هذا اللاعب في نهائي 2014؟"). succession — who came right before or after it in the same role ("مين المدرب اللي جا بعده في مانشستر يونايتد؟"). affiliation and moved — what it belongs to, or where it came from and went next ("وش الشركة اللي تصنع هذي السيارة؟") — ONLY when the picture is NOT a person.',
   'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM. A photograph of a player or a manager shows a kit and a badge: either it spells the answer out, or it shows a different club and makes the item look wrong. So for `imageKind` of "person" the only questions are their NAME, a PART of their name, and the COUNTRY they come from. Not their club, not their former club, not their next club, not their national team. This is not a preference: such an item is rejected before a human sees it.',
   'known-for, opponent, succession and moved ask the player to recall rather than recognise, so they are the slow ones (and moved is only for a picture that is not a person). Use at most ceil(N / 3) of them in a batch of N, and only where the fact is one a follower of this Scope actually remembers: a famous transfer, a final everyone watched, a succession people argued about.',
@@ -3002,6 +3006,21 @@ export class CandidateGeneratorService {
             ...recipeSlots.plans.keys(),
             ...songLength.plans.keys(),
           ]),
+          // القنبلة text cards (D-140): the slot's family or variant declared
+          // `evidenceType: "none"`, so its question names no picture.
+          bombTextCardOrdinals: new Set(
+            plannedSlots
+              .slice(0, count)
+              .map((slot, ordinal) =>
+                isBombTextCard({
+                  mechanicKey: input.context.mechanicKey,
+                  familyModality: slot?.evidenceType,
+                })
+                  ? ordinal
+                  : -1,
+              )
+              .filter((ordinal) => ordinal >= 0),
+          ),
           providerDiagnostics,
           providerUsage,
         });
@@ -3725,8 +3744,12 @@ export class CandidateGeneratorService {
    * The draft carries no `media` yet. The image is found, reviewed and written
    * into the draft by the media stage; until then the canonical media contract
    * holds the candidate back, which is the point.
+   *
+   * A text-card slot (D-140) is the one exception: its question is one text in
+   * `prompt.ar`, so it names no picture and carries no media intent. Every
+   * other rule here holds for it unchanged.
    */
-  private parseBomb(item: unknown): ParsedCandidate {
+  private parseBomb(item: unknown, textCard = false): ParsedCandidate {
     const value = item as {
       concept?: unknown;
       imageSubject?: unknown;
@@ -3755,7 +3778,7 @@ export class CandidateGeneratorService {
       );
     }
     const subject = text(value.imageSubject);
-    if (!subject) {
+    if (!subject && !textCard) {
       throw new CandidateParseError(
         'BOMB_IMAGE_SUBJECT_REQUIRED',
         'every Bomb candidate must name the real subject its picture shows',
@@ -3789,31 +3812,35 @@ export class CandidateGeneratorService {
     )
       .map((entry) => text(entry))
       .filter((entry): entry is string => Boolean(entry));
-    const mediaIntent: CandidateMediaIntent = {
-      slotKey: 'item-image',
-      subject,
-      ...(text(value.imageSubjectAr)
-        ? { subjectAr: text(value.imageSubjectAr) }
-        : {}),
-      // An unknown kind is not worth losing the item over; it only tunes search.
-      kind: (BOMB_IMAGE_KINDS as readonly string[]).includes(kind ?? '')
-        ? (kind as BombImageKind)
-        : 'other',
-      mustNotShow,
-      ...(text(value.imageAltText)
-        ? { altText: text(value.imageAltText) }
-        : {}),
-      ...(Array.isArray(value.imageParts)
-        ? {
-            parts: value.imageParts
-              .map((part) => text(part))
-              .filter((part): part is string => Boolean(part)),
-          }
-        : {}),
-      ...(text(value.imageAssemblyInstruction)
-        ? { assemblyInstruction: text(value.imageAssemblyInstruction) }
-        : {}),
-    };
+    // A text card has no picture to search for, so it gets no intent at all.
+    const mediaIntent: CandidateMediaIntent | undefined =
+      textCard || !subject
+        ? undefined
+        : {
+            slotKey: 'item-image',
+            subject,
+            ...(text(value.imageSubjectAr)
+              ? { subjectAr: text(value.imageSubjectAr) }
+              : {}),
+            // An unknown kind is not worth losing the item over; it only tunes search.
+            kind: (BOMB_IMAGE_KINDS as readonly string[]).includes(kind ?? '')
+              ? (kind as BombImageKind)
+              : 'other',
+            mustNotShow,
+            ...(text(value.imageAltText)
+              ? { altText: text(value.imageAltText) }
+              : {}),
+            ...(Array.isArray(value.imageParts)
+              ? {
+                  parts: value.imageParts
+                    .map((part) => text(part))
+                    .filter((part): part is string => Boolean(part)),
+                }
+              : {}),
+            ...(text(value.imageAssemblyInstruction)
+              ? { assemblyInstruction: text(value.imageAssemblyInstruction) }
+              : {}),
+          };
     return {
       factualClaims,
       draft: {
@@ -3830,7 +3857,7 @@ export class CandidateGeneratorService {
         ...(text(value.timeAnchor)
           ? { timeAnchor: text(value.timeAnchor) }
           : {}),
-        mediaIntent,
+        ...(mediaIntent ? { mediaIntent } : {}),
       },
     };
   }
@@ -5036,6 +5063,12 @@ export class CandidateGeneratorService {
       composedOrdinals?: ReadonlySet<number>;
       /** Of those, the slots whose raw model item is kept for the engine. */
       rawOrdinals?: ReadonlySet<number>;
+      /**
+       * القنبلة: the slots that are text cards (D-140), whose question is one
+       * text in `prompt.ar` with no picture. Absent means none, so every Bomb
+       * item is held to its picture exactly as before.
+       */
+      bombTextCardOrdinals?: ReadonlySet<number>;
       /** من أول نغمة: the catalog the batch's songs were picked from. */
       songCatalog?: FirstNoteSongCatalog | null;
       /** من أول نغمة: the model named the songs itself. */
@@ -5281,7 +5314,11 @@ export class CandidateGeneratorService {
       const pickedSongIds = new Set<string>();
       const parseOne =
         options?.mechanicKey === BOMB_SLUG
-          ? (item: unknown) => this.parseBomb(item)
+          ? (item: unknown, ordinal: number) =>
+              this.parseBomb(
+                item,
+                options?.bombTextCardOrdinals?.has(ordinal) ?? false,
+              )
           : options?.mechanicKey === QASSA_ATHAR_SLUG
             ? (item: unknown) => this.parseQassaAthar(item)
           : options?.mechanicKey === FIRST_NOTE_SLUG
@@ -5321,7 +5358,9 @@ export class CandidateGeneratorService {
         );
       }
       return orderedCandidates.map((item, ordinal) =>
-        composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
+        composedOrdinals?.has(ordinal)
+          ? discarded(item, ordinal)
+          : parseOne(item, ordinal),
       );
     }
     if (answerMode === 'odd_piece') {

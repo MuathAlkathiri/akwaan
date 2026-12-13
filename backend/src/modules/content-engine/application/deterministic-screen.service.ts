@@ -45,6 +45,7 @@ import {
   BOMB_IMAGE_SLOT,
   expectsGameplayPicture,
   familyModalityOf,
+  isBombTextCard,
 } from '../domain/media-requirements';
 import {
   ScreenFinding,
@@ -2140,7 +2141,12 @@ export class DeterministicScreenService {
       );
     }
     const intent = mediaIntentOf(authoring, BOMB_IMAGE_SLOT);
-    if (!intent) {
+    // A text card (D-140) has no picture, so naming none is not a gap.
+    const textCard = isBombTextCard({
+      mechanicKey: BOMB_SLUG,
+      familyModality: familyModalityOf(authoring),
+    });
+    if (!intent && !textCard) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',

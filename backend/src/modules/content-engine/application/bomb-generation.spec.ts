@@ -13,8 +13,10 @@ import {
 import { ContentItemCompatibilityPolicy } from '../../world-content/domain/content-item-compatibility.policy';
 import {
   BOMB_IMAGE_SLOT,
+  familyModalityOf,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
+import { evaluateCandidateMedia } from '../domain/candidate-media-plan';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
 import { mediaIntentOf } from '../domain/candidate-media-intent';
 import { adaptSchemaForOpenAiStrict } from '../infrastructure/openrouter-ai.provider';
@@ -91,7 +93,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
 
   it('is a mechanic the engine can author, in the match answer mode', () => {
     expect(generatorAnswerModeFor(BOMB_SLUG)).toBe('match');
-    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v5');
+    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v6');
   });
 
   describe('prompt and schema', () => {
@@ -726,6 +728,206 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
     });
   });
 
+  /**
+   * D-140: a Bomb question may be one text in `prompt.ar`, drawn in the text
+   * card, with no picture. Only a slot whose family or variant declared
+   * `evidenceType: "none"` is one; every pictured item keeps D-020.
+   */
+  describe('the text card (D-140)', () => {
+    const textCard = {
+      concept: 'Four words every Spacetoon child sang.',
+      imageSubject: '',
+      imageSubjectAr: '',
+      imageKind: 'other',
+      imageMustNotShow: [],
+      imageAltText: '',
+      imageParts: [],
+      imageAssemblyInstruction: '',
+      angle: 'identify',
+      timeAnchor: '',
+      prompt: 'أحلام، كرة، ملعب، أبطال: أي كرتون؟',
+      acceptedAnswers: ['الكابتن ماجد', 'Captain Majed'],
+      factualClaims: ['هذي الكلمات من شارة الكابتن ماجد.'],
+    };
+    const textCardAuthoring = (authoring: unknown) => ({
+      ...(authoring as Record<string, unknown>),
+      assignedSlot: {
+        slotIndex: 0,
+        familyKey: 'four-words',
+        evidenceType: 'none',
+      },
+    });
+    const parseBatch = (
+      items: Record<string, unknown>[],
+      bombTextCardOrdinals?: ReadonlySet<number>,
+    ) =>
+      generator().parse(
+        JSON.stringify({ candidates: items }),
+        items.length,
+        'match',
+        {
+          mechanicKey: BOMB_SLUG,
+          ...(bombTextCardOrdinals ? { bombTextCardOrdinals } : {}),
+        },
+      );
+
+    it('parses a text-card slot with no picture, its text in prompt.ar', () => {
+      const [candidate] = parseBatch([textCard], new Set([0]));
+      expect(candidate.draft).toEqual({
+        prompt: { ar: textCard.prompt },
+        answerPayload: {
+          mode: 'match',
+          acceptedAnswers: ['الكابتن ماجد', 'Captain Majed'],
+        },
+      });
+      expect(candidate.draft).not.toHaveProperty('media');
+      expect(candidate.authoring).not.toHaveProperty('mediaIntent');
+      expect(mediaIntentOf(candidate.authoring, BOMB_IMAGE_SLOT)).toBeNull();
+    });
+
+    it('still refuses a pictured slot that names no picture', () => {
+      expect(() => parseBatch([textCard])).toThrow(
+        /BOMB_IMAGE_SUBJECT_REQUIRED/,
+      );
+      // The text card of one slot never excuses the next.
+      expect(() =>
+        parseBatch(
+          [textCard, { ...recognition, imageSubject: '' }],
+          new Set([0]),
+        ),
+      ).toThrow(/BOMB_IMAGE_SUBJECT_REQUIRED/);
+    });
+
+    it('parses a pictured slot beside a text card exactly as before', () => {
+      const [, pictured] = parseBatch([textCard, recognition], new Set([0]));
+      const [alone] = parse();
+      expect(pictured).toEqual(alone);
+      expect(mediaIntentOf(pictured.authoring, BOMB_IMAGE_SLOT)).toEqual(
+        expect.objectContaining({ subject: 'Arsène Wenger' }),
+      );
+    });
+
+    it('keeps every other contract on a text card', () => {
+      expect(() =>
+        parseBatch([{ ...textCard, factualClaims: [] }], new Set([0])),
+      ).toThrow(/CANDIDATE_FACTUAL_CLAIMS_REQUIRED/);
+      expect(() =>
+        parseBatch([{ ...textCard, acceptedAnswers: [] }], new Set([0])),
+      ).toThrow(/BOMB_ACCEPTED_ANSWERS_INVALID/);
+    });
+
+    it('asks a text card for no picture, and every other Bomb item for one', () => {
+      expect(
+        resolveMediaRequirements({
+          mechanicKey: BOMB_SLUG,
+          scopeKey: 'spacetoon',
+          familyModality: 'none',
+        }),
+      ).toEqual([]);
+      for (const familyModality of [undefined, 'image', 'text']) {
+        expect(
+          resolveMediaRequirements({
+            mechanicKey: BOMB_SLUG,
+            scopeKey: 'spacetoon',
+            familyModality,
+          }).map((slot) => [slot.slotKey, slot.required]),
+        ).toEqual([[BOMB_IMAGE_SLOT, true]]);
+      }
+      // عالم الألغاز draws its own pictures; a text card there needs none either.
+      expect(
+        resolveMediaRequirements({
+          mechanicKey: BOMB_SLUG,
+          scopeKey: 'numbers-estimation',
+          familyModality: 'none',
+        }),
+      ).toEqual([]);
+    });
+
+    it('lets a text card through the readiness gate, and holds a pictureless item back', () => {
+      const [candidate] = parseBatch([textCard], new Set([0]));
+      const ready = evaluateCandidateMedia({
+        mechanicKey: BOMB_SLUG,
+        scopeKey: 'spacetoon',
+        familyModality: familyModalityOf(
+          textCardAuthoring(candidate.authoring),
+        ),
+        draft: candidate.draft,
+        mediaPlan: [],
+        mediaReviewRevision: 0,
+      });
+      expect(ready.ready).toBe(true);
+      expect(ready.blockers).toEqual([]);
+
+      const [pictured] = parse();
+      const held = evaluateCandidateMedia({
+        mechanicKey: BOMB_SLUG,
+        scopeKey: 'premier-league',
+        familyModality: familyModalityOf(pictured.authoring),
+        draft: pictured.draft,
+        mediaPlan: [],
+        mediaReviewRevision: 0,
+      });
+      expect(held.ready).toBe(false);
+    });
+
+    it('plans no picture search for a text card', () => {
+      const outcome = planCandidateMedia({
+        mechanicKey: BOMB_SLUG,
+        scopeKey: 'spacetoon',
+        familyModality: 'none',
+        flags: {
+          enrichment: true,
+          imageGeneration: false,
+          wigoloDiscovery: false,
+        },
+      });
+      expect(outcome.governed).toBe(false);
+      expect(outcome.planned).toEqual([]);
+    });
+
+    it('does not warn that a text card names no picture', () => {
+      const [candidate] = parseBatch([textCard], new Set([0]));
+      const screened = new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService);
+      screened.beginBatch();
+      const codes = screened
+        .screen(candidate.draft, textCardAuthoring(candidate.authoring), {
+          mechanicKey: BOMB_SLUG,
+        })
+        .findings.map((finding) => finding.code);
+      expect(codes).not.toContain('BOMB_IMAGE_SUBJECT_MISSING');
+    });
+
+    it('still holds a text card to the prompt length', () => {
+      const [candidate] = parseBatch([textCard], new Set([0]));
+      const screened = new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService);
+      screened.beginBatch();
+      const codes = screened
+        .screen(
+          {
+            ...candidate.draft,
+            prompt: { ar: 'ك'.repeat(BOMB_MAX_PROMPT_LENGTH) },
+          },
+          textCardAuthoring(candidate.authoring),
+          { mechanicKey: BOMB_SLUG },
+        )
+        .findings.map((finding) => finding.code);
+      expect(codes).toContain('BOMB_PROMPT_TOO_LONG');
+    });
+
+    it('tells the model what a text-card slot leaves empty', () => {
+      expect(BOMB_TASK_GUIDANCE).toContain('Text card: NO PICTURE');
+      expect(BOMB_TASK_GUIDANCE).toContain('D-140');
+      // The picture rule itself is still there for every other slot.
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'EVERY item is about ONE final authentic picture.',
+      );
+    });
+  });
+
   describe('the pipeline can reach the mechanic', () => {
     const config = () =>
       ({
@@ -760,7 +962,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         targetCount: 10,
       });
       expect(spec.answerMode).toBe('match');
-      expect(spec.promptVersion).toBe('bomb-v5');
+      expect(spec.promptVersion).toBe('bomb-v6');
       expect(spec.difficulty).toBeNull();
       expect(isGenerationSpecificationComplete(spec)).toBe(true);
     });

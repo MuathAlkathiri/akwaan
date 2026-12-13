@@ -321,6 +321,53 @@ describe('GenerationPlannerService', () => {
     expect(formatted).not.toContain('asks about a real photograph');
   });
 
+  describe('القنبلة text card (D-140)', () => {
+    const bombPlan = (evidenceType: 'none' | 'image', mechanicKey = 'bomb') =>
+      planner.plan({
+        worldKey: 'test-world',
+        scopeKey: 'test-scope',
+        mechanicKey,
+        count: 1,
+        catalog: {
+          version: 1,
+          worldKey: 'test-world',
+          scopeKey: 'test-scope',
+          digest: `bomb-${evidenceType}-${mechanicKey}`,
+          structuredSources: ['test/KNOWLEDGE.md'],
+          families: [
+            {
+              familyKey: 'four-words',
+              name: 'أربع كلمات',
+              description: 'Four words from a theme; name the work.',
+              scopeKey: 'test-scope',
+              worldKey: 'test-world',
+              evidenceType,
+              mechanicFit: { [mechanicKey]: 'EXCELLENT' },
+              source: 'test/KNOWLEDGE.md',
+            },
+          ],
+        },
+        seed: `bomb-${evidenceType}-${mechanicKey}`,
+      });
+
+    it('marks a Bomb slot whose family declares no evidence as a text card', () => {
+      const formatted = planner.formatPlanForPrompt(bombPlan('none'));
+      expect(formatted).toContain('| Text card: NO PICTURE');
+      expect(formatted).not.toContain('Picture: REQUIRED');
+    });
+
+    it('leaves a pictured Bomb slot exactly as it was', () => {
+      const formatted = planner.formatPlanForPrompt(bombPlan('image'));
+      expect(formatted).toContain('| Picture: REQUIRED');
+      expect(formatted).not.toContain('Text card');
+    });
+
+    it('marks no text card for any other mechanic', () => {
+      const formatted = planner.formatPlanForPrompt(bombPlan('none', 'combo'));
+      expect(formatted).not.toContain('Text card');
+    });
+  });
+
   describe('Slice 3B: Canonical Catalog & Historical Coverage Integration (planWithResolvedContext)', () => {
     const createMockCoverage = (
       humanCounts: Record<string, number>,
