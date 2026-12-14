@@ -105,6 +105,16 @@ const pin = (over: Partial<FirstNotePinnedSong> = {}): FirstNotePinnedSong => ({
   ...over,
 });
 
+/**
+ * The pinned registry as it stood before 2026-12-14, when only زمن الطيبين
+ * pinned its songs. Every Scope with chosen artists now pins as well, so the
+ * artist catalog (tiers, years, second store ids) is reached through a Scope
+ * with no pins of its own — stated here, not inherited from the real data.
+ */
+const ARTIST_PATH_PINS = {
+  'zaman-al-tayyibin': FIRST_NOTE_SONG_REGISTRY['zaman-al-tayyibin'],
+};
+
 describe('زمن الطيبين: the Scope catalog', () => {
   const catalog = catalogOf('zaman-al-tayyibin');
   const keys = catalog.families.map((family) => family.familyKey);
@@ -367,6 +377,7 @@ describe('a song lives in one Scope', () => {
     const service = new FirstNoteSongCatalogService(store, {
       sleep: async () => undefined,
       random: () => 0,
+      pinnedSongs: ARTIST_PATH_PINS,
     });
     const catalog = await service.build({
       scopeKey: 'saudi-music',
@@ -427,6 +438,7 @@ describe('classics in a country Music Scope: about one in a hundred', () => {
     const service = new FirstNoteSongCatalogService(store, {
       sleep: async () => undefined,
       random: () => 0,
+      pinnedSongs: ARTIST_PATH_PINS,
     });
     const catalog = await service.build({
       scopeKey: 'saudi-music',

@@ -19,8 +19,10 @@ import {
   songTitleKey,
   type FirstNotePinnedSong,
   type FirstNoteSongFame,
+  type FirstNoteSongRegistry,
   type FirstNoteSongScope,
 } from '../domain/first-note-songs';
+import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import type {
   ArtistSong,
   ItunesSongPreviewDiscoveryProvider,
@@ -53,6 +55,12 @@ export interface FirstNoteSongCatalogOptions {
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
   random?: () => number;
+  /**
+   * The pinned songs to read; absent, the real registry. Since 2026-12-14
+   * every Scope with chosen artists also pins its songs, so the artist path
+   * is reached only through a Scope with no pins — which a test states here.
+   */
+  pinnedSongs?: FirstNoteSongRegistry;
 }
 
 /** Songs offered per artist: the store ranks them, so the first are the known ones. */
@@ -83,6 +91,7 @@ export class FirstNoteSongCatalogService {
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly now: () => number;
   private readonly random: () => number;
+  private readonly pinnedSongs: FirstNoteSongRegistry;
 
   constructor(
     private readonly store: Pick<
@@ -94,6 +103,7 @@ export class FirstNoteSongCatalogService {
       >,
     options: FirstNoteSongCatalogOptions = {},
   ) {
+    this.pinnedSongs = options.pinnedSongs ?? FIRST_NOTE_SONG_REGISTRY;
     this.spacingMs = options.spacingMs ?? 3_200;
     this.cacheTtlMs = options.cacheTtlMs ?? 6 * 60 * 60 * 1000;
     this.sleep =
@@ -106,7 +116,7 @@ export class FirstNoteSongCatalogService {
   /** Whether the Scope has chosen artists, or pinned songs, at all. */
   covers(scopeKey: string): boolean {
     return (
-      firstNoteSongsOf(scopeKey) !== null ||
+      firstNoteSongsOf(scopeKey, this.pinnedSongs) !== null ||
       firstNoteArtistsOf(scopeKey) !== null
     );
   }
@@ -122,7 +132,7 @@ export class FirstNoteSongCatalogService {
     variantKeys: readonly (string | undefined)[];
     usedEntityIds?: readonly string[];
   }): Promise<FirstNoteSongCatalog | null> {
-    const pinned = firstNoteSongsOf(input.scopeKey);
+    const pinned = firstNoteSongsOf(input.scopeKey, this.pinnedSongs);
     if (pinned) return this.buildFromPins(input, pinned);
     const registry = firstNoteArtistsOf(input.scopeKey);
     if (!registry) return null;
@@ -222,6 +232,7 @@ export class FirstNoteSongCatalogService {
                 trackName: track.trackName,
               },
               input.scopeKey,
+              this.pinnedSongs,
             ) === null,
         )
         .slice(0, SONGS_PER_ARTIST);

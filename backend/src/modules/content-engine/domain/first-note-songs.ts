@@ -159,6 +159,16 @@ const KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * Run by the spec over the shipped registry, so a Data fill that breaks a
  * rule fails the build instead of a batch.
  */
+/**
+ * Scopes whose songs players know by their own, non-Arabic title: «الأغاني
+ * الأجنبية» says «Blinding Lights» and «Hello», never a transliteration. Their
+ * `titleAr` is still required, as the title players type; it need not be
+ * written in Arabic letters.
+ */
+const LATIN_TITLE_SCOPES: ReadonlySet<string> = new Set([
+  'international-music',
+]);
+
 export function validateFirstNoteSongRegistry(
   registry: FirstNoteSongRegistry,
 ): string[] {
@@ -190,7 +200,9 @@ export function validateFirstNoteSongRegistry(
         issues.push(`${at}: artist nameAr must be Arabic`);
       if (!song.artist.itunesName.trim())
         issues.push(`${at}: artist itunesName is empty`);
-      if (!ARABIC.test(song.titleAr))
+      if (LATIN_TITLE_SCOPES.has(scopeKey)) {
+        if (!song.titleAr?.trim()) issues.push(`${at}: titleAr is empty`);
+      } else if (!ARABIC.test(song.titleAr))
         issues.push(`${at}: titleAr must be Arabic`);
       if (!song.titleStore.trim()) issues.push(`${at}: titleStore is empty`);
       if (!(FIRST_NOTE_SONG_FAMES as readonly string[]).includes(song.fame))
