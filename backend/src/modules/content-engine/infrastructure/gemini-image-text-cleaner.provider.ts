@@ -1,0 +1,548 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import {
+  MediaProviderError,
+  sanitizeProviderErrorText,
+} from '../domain/media-acquisition.ports';
+
+export const GEMINI_IMAGE_CLEAN_PROVIDER = 'gemini-image-clean';
+
+const DEFAULT_GEMINI_API_BASE_URL =
+  'https://generativelanguage.googleapis.com/v1beta';
+const DEFAULT_OPENROUTER_API_URL =
+  'https://openrouter.ai/api/v1/chat/completions';
+const DEFAULT_GEMINI_IMAGE_CLEAN_MODEL = 'gemini-2.5-flash-image';
+const DEFAULT_OPENROUTER_IMAGE_CLEAN_MODEL = 'google/gemini-2.5-flash-image';
+const DEFAULT_GEMINI_IMAGE_CLEAN_TIMEOUT_MS = 90_000;
+const DEFAULT_GEMINI_IMAGE_CLEAN_MAX_PER_JOB = 20;
+
+const DISABLED_FLAG_VALUES = new Set(['0', 'false', 'off', 'no']);
+
+export type GeminiImageCleanTransport = 'google' | 'openrouter';
+
+export interface GeminiImageTextCleanInput {
+  imageBytes: Buffer;
+  mimetype: string;
+  subject: string;
+  subjectAr?: string;
+  gameTitle?: string;
+  forbiddenTerms: readonly string[];
+  leakedEvidence?: string;
+}
+
+export interface GeminiImageTextCleanResult {
+  imageBytes: Buffer;
+  mimetype: string;
+  provider: typeof GEMINI_IMAGE_CLEAN_PROVIDER;
+  model: string;
+}
+
+interface GeminiInlineData {
+  mimeType?: string;
+  mime_type?: string;
+  data?: string;
+}
+
+interface GeminiResponsePart {
+  text?: string;
+  inlineData?: GeminiInlineData;
+  inline_data?: GeminiInlineData;
+}
+
+interface GeminiGenerateContentResponse {
+  candidates?: Array<{
+    content?: {
+      parts?: GeminiResponsePart[];
+    };
+    finishReason?: string;
+  }>;
+  error?: {
+    code?: number;
+    message?: string;
+    status?: string;
+  };
+}
+
+interface OpenRouterImageEntry {
+  url?: string;
+  image_url?: { url?: string };
+  b64_json?: string;
+  data?: string;
+  mime_type?: string;
+  mimetype?: string;
+}
+
+interface OpenRouterContentPart {
+  type?: string;
+  text?: string;
+  image_url?: { url?: string };
+  inline_data?: { data?: string; mime_type?: string };
+}
+
+interface OpenRouterChatResponse {
+  choices?: Array<{
+    message?: {
+      images?: Array<string | OpenRouterImageEntry>;
+      content?: string | OpenRouterContentPart[] | null;
+    };
+  }>;
+}
+
+function parseDataUri(
+  value: string,
+): { bytes: Buffer; mimetype: string } | null {
+  const match =
+    /^data:(image\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)$/i.exec(
+      value.trim(),
+    );
+  if (!match) return null;
+  const mimetype = match[1].toLowerCase();
+  const bytes = Buffer.from(match[2].replace(/\s+/g, ''), 'base64');
+  if (bytes.length === 0) return null;
+  return { bytes, mimetype };
+}
+
+function extractInlineDataUriFromText(
+  text: string,
+): { bytes: Buffer; mimetype: string } | null {
+  const match =
+    /data:(image\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/i.exec(text);
+  if (!match) return null;
+  const mimetype = match[1].toLowerCase();
+  const bytes = Buffer.from(match[2], 'base64');
+  if (bytes.length === 0) return null;
+  return { bytes, mimetype };
+}
+
+function sniffImageMimetype(bytes: Buffer, fallback = 'image/png'): string {
+  if (
+    bytes.length >= 4 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  ) {
+    return 'image/png';
+  }
+  if (
+    bytes.length >= 3 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff
+  ) {
+    return 'image/jpeg';
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    bytes.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return 'image/webp';
+  }
+  return fallback;
+}
+
+export function buildGeminiTextCleanPrompt(
+  input: Pick<
+    GeminiImageTextCleanInput,
+    'subject' | 'subjectAr' | 'gameTitle' | 'forbiddenTerms' | 'leakedEvidence'
+  >,
+): string {
+  const uniqueForbidden = [
+    ...new Set(
+      [
+        ...input.forbiddenTerms,
+        input.gameTitle ?? '',
+        input.subject,
+        input.subjectAr ?? '',
+      ]
+        .map((term) => term.trim())
+        .filter(Boolean),
+    ),
+  ].slice(0, 12);
+
+  const lines: string[] = [
+    'Edit this image to remove ALL visible text, titles, logos, brand names, watermarks, labels, captions, and name overlays.',
+    'Keep the EXACT same image: preserve the subject, packaging/artwork colors, characters, scene, framing, camera angle, lighting, textures, and art style identically.',
+    'Seamlessly reconstruct and fill the background/surface behind every removed word, title, or logo so the image looks completely natural and untouched.',
+  ];
+
+  if (input.gameTitle?.trim()) {
+    lines.push(
+      `This image is from "${input.gameTitle.trim()}". Remove the game title, franchise logo, and any HUD/menu/map text.`,
+    );
+  }
+
+  if (uniqueForbidden.length > 0) {
+    lines.push(
+      `Pay special attention to removing any occurrence or logo of: ${uniqueForbidden.join(', ')}.`,
+    );
+  }
+
+  if (input.leakedEvidence?.trim()) {
+    lines.push(
+      `Previously detected leaking text/logo to erase completely: ${input.leakedEvidence.trim()}.`,
+    );
+  }
+
+  lines.push(
+    'STRICT RULES:',
+    '- Output must contain ZERO readable text, ZERO letters, ZERO words, ZERO numbers, ZERO brand logos, and ZERO watermarks.',
+    '- Do NOT add any new text, borders, blur boxes, black censor bars, or stickers — cleanly reconstruct the underlying surface instead.',
+    '- Do NOT alter, redraw, or replace the main subject.',
+  );
+
+  return lines.join('\n');
+}
+
+/**
+ * Direct Google Gemini Image API ("Nano Banana") provider dedicated strictly
+ * to removing leaked text/titles/brand logos from already-retrieved images.
+ *
+ * Uses its own isolated API key (`ENGINE_GEMINI_IMAGE_CLEAN_API_KEY`) so the
+ * owner's image-editing budget is never spent on LLM text generation or vision
+ * checks.
+ */
+@Injectable()
+export class GeminiImageTextCleanerProvider {
+  private readonly logger = new Logger(GeminiImageTextCleanerProvider.name);
+
+  constructor(
+    private readonly config: ConfigService,
+    private readonly fetchFn: typeof fetch = fetch,
+  ) {}
+
+  private getApiKey(): string {
+    return (
+      this.config.get<string>('ENGINE_GEMINI_IMAGE_CLEAN_API_KEY')?.trim() || ''
+    );
+  }
+
+  get transport(): GeminiImageCleanTransport {
+    const raw = this.config
+      .get<string>('ENGINE_GEMINI_IMAGE_CLEAN_PROVIDER')
+      ?.trim()
+      .toLowerCase();
+    if (raw === 'openrouter' || raw === 'google') return raw;
+    return this.getApiKey().startsWith('sk-or-') ? 'openrouter' : 'google';
+  }
+
+  get modelName(): string {
+    const explicit = this.config
+      .get<string>('ENGINE_GEMINI_IMAGE_CLEAN_MODEL')
+      ?.trim();
+    if (explicit) return explicit;
+    return this.transport === 'openrouter'
+      ? DEFAULT_OPENROUTER_IMAGE_CLEAN_MODEL
+      : DEFAULT_GEMINI_IMAGE_CLEAN_MODEL;
+  }
+
+  private getBaseUrl(): string {
+    const raw = this.config
+      .get<string>('ENGINE_GEMINI_IMAGE_CLEAN_API_BASE_URL')
+      ?.trim();
+    if (this.transport === 'openrouter') {
+      return (raw || DEFAULT_OPENROUTER_API_URL).replace(/\/+$/, '');
+    }
+    return (raw || DEFAULT_GEMINI_API_BASE_URL).replace(/\/+$/, '');
+  }
+
+  private getTimeoutMs(): number {
+    const raw = this.config.get<string>('ENGINE_GEMINI_IMAGE_CLEAN_TIMEOUT_MS');
+    const parsed = raw !== undefined ? Number(raw) : NaN;
+    return Number.isFinite(parsed) && parsed > 0
+      ? parsed
+      : DEFAULT_GEMINI_IMAGE_CLEAN_TIMEOUT_MS;
+  }
+
+  /** Hard cap on Gemini image edits per generation job to protect budget. */
+  get maxPerJob(): number {
+    const raw = this.config.get<string>(
+      'ENGINE_GEMINI_IMAGE_CLEAN_MAX_PER_JOB',
+    );
+    const parsed = raw !== undefined ? Number(raw) : NaN;
+    if (Number.isFinite(parsed) && parsed >= 0) {
+      return Math.floor(parsed);
+    }
+    return DEFAULT_GEMINI_IMAGE_CLEAN_MAX_PER_JOB;
+  }
+
+  isEnabled(): boolean {
+    if (!this.getApiKey()) return false;
+    const rawFlag = this.config
+      .get<string>('ENGINE_GEMINI_IMAGE_CLEAN_ENABLED')
+      ?.trim()
+      .toLowerCase();
+    if (rawFlag && DISABLED_FLAG_VALUES.has(rawFlag)) return false;
+    return this.maxPerJob > 0;
+  }
+
+  async cleanLeakedText(
+    input: GeminiImageTextCleanInput,
+  ): Promise<GeminiImageTextCleanResult> {
+    const apiKey = this.getApiKey();
+    const model = this.modelName;
+
+    if (!apiKey) {
+      throw new MediaProviderError(
+        'GEMINI_IMAGE_CLEAN_NOT_CONFIGURED',
+        'ENGINE_GEMINI_IMAGE_CLEAN_API_KEY must be configured',
+      );
+    }
+
+    if (!input.imageBytes || input.imageBytes.length === 0) {
+      throw new MediaProviderError(
+        'GEMINI_IMAGE_CLEAN_INVALID_INPUT',
+        'imageBytes must be non-empty',
+      );
+    }
+
+    const transport = this.transport;
+    const prompt = buildGeminiTextCleanPrompt(input);
+    const inputMime =
+      input.mimetype?.trim() ||
+      sniffImageMimetype(input.imageBytes, 'image/jpeg');
+    const base64Input = input.imageBytes.toString('base64');
+
+    const endpoint =
+      transport === 'openrouter'
+        ? this.getBaseUrl()
+        : `${this.getBaseUrl()}/models/${encodeURIComponent(model)}:generateContent`;
+
+    const headers: Record<string, string> =
+      transport === 'openrouter'
+        ? {
+            'content-type': 'application/json',
+            authorization: `Bearer ${apiKey}`,
+          }
+        : {
+            'content-type': 'application/json',
+            'x-goog-api-key': apiKey,
+          };
+
+    const requestBody =
+      transport === 'openrouter'
+        ? {
+            model,
+            modalities: ['image', 'text'],
+            messages: [
+              {
+                role: 'user',
+                content: [
+                  { type: 'text', text: prompt },
+                  {
+                    type: 'image_url',
+                    image_url: {
+                      url: `data:${inputMime};base64,${base64Input}`,
+                    },
+                  },
+                ],
+              },
+            ],
+          }
+        : {
+            contents: [
+              {
+                parts: [
+                  { text: prompt },
+                  {
+                    inline_data: {
+                      mime_type: inputMime,
+                      data: base64Input,
+                    },
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              responseModalities: ['IMAGE'],
+            },
+          };
+
+    const timeoutMs = this.getTimeoutMs();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    let response: Response;
+    try {
+      response = await this.fetchFn(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(requestBody),
+        signal: controller.signal,
+      });
+    } catch (error) {
+      const isAbort =
+        error instanceof Error &&
+        (error.name === 'AbortError' ||
+          error.message.toLowerCase().includes('abort'));
+      const sanitizedReason = sanitizeProviderErrorText(
+        error instanceof Error ? error.message : String(error),
+        { maxLen: 300, secrets: [apiKey] },
+      );
+      this.logger.warn({
+        event: 'engine_gemini_image_clean_request_failed',
+        provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+        model,
+        isAbort,
+        reason: sanitizedReason,
+      });
+      throw new MediaProviderError(
+        isAbort ? 'GEMINI_IMAGE_CLEAN_TIMEOUT' : 'GEMINI_IMAGE_CLEAN_NETWORK',
+        `Gemini image text cleaning failed: ${sanitizedReason}`,
+        error,
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      const sanitizedBody = sanitizeProviderErrorText(body, {
+        maxLen: 300,
+        secrets: [apiKey],
+      });
+      this.logger.warn({
+        event: 'engine_gemini_image_clean_http_error',
+        provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+        model,
+        status: response.status,
+        body: sanitizedBody,
+      });
+      throw new MediaProviderError(
+        'GEMINI_IMAGE_CLEAN_HTTP_ERROR',
+        `Gemini image text cleaning responded ${response.status}: ${sanitizedBody}`,
+      );
+    }
+
+    let payload: GeminiGenerateContentResponse & OpenRouterChatResponse;
+    try {
+      payload = (await response.json()) as GeminiGenerateContentResponse &
+        OpenRouterChatResponse;
+    } catch (error) {
+      throw new MediaProviderError(
+        'GEMINI_IMAGE_CLEAN_INVALID_RESPONSE',
+        'Gemini image text cleaning returned invalid JSON',
+        error,
+      );
+    }
+
+    if (transport === 'openrouter') {
+      const extracted = this.extractOpenRouterImage(payload);
+      if (extracted) {
+        return {
+          imageBytes: extracted.bytes,
+          mimetype: extracted.mimetype,
+          provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+          model,
+        };
+      }
+      this.logger.warn({
+        event: 'engine_gemini_image_clean_empty_response',
+        provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+        transport,
+        model,
+      });
+      throw new MediaProviderError(
+        'GEMINI_IMAGE_CLEAN_EMPTY_RESPONSE',
+        'Gemini image text cleaning returned no image (openrouter)',
+      );
+    }
+
+    const parts = payload.candidates?.[0]?.content?.parts ?? [];
+    for (const part of parts) {
+      const inline = part.inlineData ?? part.inline_data;
+      if (typeof inline?.data === 'string' && inline.data.trim().length > 0) {
+        const bytes = Buffer.from(inline.data.trim(), 'base64');
+        if (bytes.length > 0) {
+          const mimetype =
+            inline.mimeType ?? inline.mime_type ?? sniffImageMimetype(bytes);
+          return {
+            imageBytes: bytes,
+            mimetype,
+            provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+            model,
+          };
+        }
+      }
+    }
+
+    const finishReason = payload.candidates?.[0]?.finishReason;
+    this.logger.warn({
+      event: 'engine_gemini_image_clean_empty_response',
+      provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+      model,
+      ...(finishReason ? { finishReason } : {}),
+    });
+    throw new MediaProviderError(
+      'GEMINI_IMAGE_CLEAN_EMPTY_RESPONSE',
+      `Gemini image text cleaning returned no image${finishReason ? ` (${finishReason})` : ''}`,
+    );
+  }
+
+  private extractOpenRouterImage(
+    payload: OpenRouterChatResponse,
+  ): { bytes: Buffer; mimetype: string } | null {
+    const message = payload.choices?.[0]?.message;
+    if (Array.isArray(message?.images)) {
+      for (const entry of message.images) {
+        if (typeof entry === 'string') {
+          const parsed = parseDataUri(entry);
+          if (parsed) return parsed;
+          continue;
+        }
+        const url = entry.image_url?.url ?? entry.url;
+        if (typeof url === 'string') {
+          const parsed = parseDataUri(url);
+          if (parsed) {
+            return {
+              bytes: parsed.bytes,
+              mimetype: entry.mime_type ?? entry.mimetype ?? parsed.mimetype,
+            };
+          }
+        }
+        const b64 = entry.b64_json ?? entry.data;
+        if (typeof b64 === 'string' && b64.trim().length > 0) {
+          const parsed = parseDataUri(b64);
+          if (parsed) return parsed;
+          const bytes = Buffer.from(b64.trim(), 'base64');
+          if (bytes.length > 0) {
+            return {
+              bytes,
+              mimetype:
+                entry.mime_type ?? entry.mimetype ?? sniffImageMimetype(bytes),
+            };
+          }
+        }
+      }
+    }
+
+    if (typeof message?.content === 'string') {
+      const inline = extractInlineDataUriFromText(message.content);
+      if (inline) return inline;
+    } else if (Array.isArray(message?.content)) {
+      for (const part of message.content) {
+        if (typeof part.image_url?.url === 'string') {
+          const parsed = parseDataUri(part.image_url.url);
+          if (parsed) return parsed;
+        }
+        if (part.inline_data?.data) {
+          const bytes = Buffer.from(part.inline_data.data, 'base64');
+          if (bytes.length > 0) {
+            return {
+              bytes,
+              mimetype:
+                part.inline_data.mime_type || sniffImageMimetype(bytes),
+            };
+          }
+        }
+        if (typeof part.text === 'string') {
+          const inline = extractInlineDataUriFromText(part.text);
+          if (inline) return inline;
+        }
+      }
+    }
+
+    return null;
+  }
+}
