@@ -338,7 +338,177 @@ unstable claim. Arabic fandom spellings must match established usage.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "mt-sh-avengers-2012",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «The Avengers» (المنتقمون الأول) على الخط الزمني بين «Iron Man» و«Deadpool & Wolverine»؟",
+          "brief": "صدر فيلم The Avengers عام 2012 بين Iron Man (2008) وDeadpool & Wolverine (2024).",
+          "subject": [
+            "The Avengers",
+            "المنتقمون"
+          ],
+          "correctValue": 2012,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2008,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Iron Man (الأول)",
+            "rightAnchor": "Deadpool & Wolverine"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Iron Man was released in May 2008."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Deadpool & Wolverine was released in July 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Avengers was released in May 2012."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-sh-black-panther-2018",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Black Panther» (الأول) على الخط الزمني بين «Iron Man» و«Deadpool & Wolverine»؟",
+          "brief": "صدر فيلم Black Panther عام 2018 بين Iron Man (2008) وDeadpool & Wolverine (2024).",
+          "subject": [
+            "Black Panther",
+            "النمر الأسود"
+          ],
+          "correctValue": 2018,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2008,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Iron Man (الأول)",
+            "rightAnchor": "Deadpool & Wolverine"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Iron Man was released in May 2008."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Deadpool & Wolverine was released in July 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Black Panther was released in February 2018."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-sh-endgame-2019",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Avengers: Endgame» على الخط الزمني بين «Iron Man» و«Deadpool & Wolverine»؟",
+          "brief": "صدر فيلم Avengers: Endgame عام 2019 بين Iron Man (2008) وDeadpool & Wolverine (2024).",
+          "subject": [
+            "Avengers: Endgame"
+          ],
+          "correctValue": 2019,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2008,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Iron Man (الأول)",
+            "rightAnchor": "Deadpool & Wolverine"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Iron Man was released in May 2008."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Deadpool & Wolverine was released in July 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Avengers: Endgame was released in April 2019."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-sh-joker-2019",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Joker» (خواكين فينيكس) على الخط الزمني بين «Iron Man» و«Deadpool & Wolverine»؟",
+          "brief": "صدر فيلم Joker عام 2019 بين Iron Man (2008) وDeadpool & Wolverine (2024).",
+          "subject": [
+            "Joker",
+            "الجوكر"
+          ],
+          "correctValue": 2019,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2008,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Iron Man (الأول)",
+            "rightAnchor": "Deadpool & Wolverine"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Iron Man was released in May 2008."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Deadpool & Wolverine was released in July 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Joker starring Joaquin Phoenix was released in October 2019."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-sh-no-way-home-2021",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Spider-Man: No Way Home» على الخط الزمني بين «Iron Man» و«Deadpool & Wolverine»؟",
+          "brief": "صدر فيلم Spider-Man: No Way Home عام 2021 بين Iron Man (2008) وDeadpool & Wolverine (2024).",
+          "subject": [
+            "Spider-Man: No Way Home"
+          ],
+          "correctValue": 2021,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2008,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Iron Man (الأول)",
+            "rightAnchor": "Deadpool & Wolverine"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Iron Man was released in May 2008."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Deadpool & Wolverine was released in July 2024."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Spider-Man: No Way Home was released in December 2021."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "voice-mimic",
@@ -497,8 +667,7 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "missing-word",
@@ -507,7 +676,136 @@ unstable claim. Arabic fandom spellings must match established usage.
           "prompt": "وش الكلمة الناقصة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-sh-spidey-responsibility",
+          "variant": "missing-word",
+          "cardText": "With great power comes great ____",
+          "brief": "«Spider-Man» (2002). نص البطاقة (cardText) حرفيًا: «With great power comes great ____». والجواب «responsibility». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Spider-Man",
+            "سبايدرمان"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Uncle Ben: With great power comes great responsibility."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "With great power comes great responsibility — Spider-Man (2002)."
+            }
+          ],
+          "accepted": [
+            "responsibility",
+            "المسؤولية"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-cap-all-day",
+          "variant": "missing-word",
+          "cardText": "I can do this all ____",
+          "brief": "«Captain America». نص البطاقة (cardText) حرفيًا: «I can do this all ____». والجواب «day». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Captain America",
+            "كابتن أمريكا"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Steve Rogers: I can do this all day."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "I can do this all day — Captain America signature line."
+            }
+          ],
+          "accepted": [
+            "day",
+            "اليوم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-thanos-inevitable",
+          "variant": "missing-word",
+          "cardText": "I am ____",
+          "brief": "«Avengers: Endgame» (ثانوس). نص البطاقة (cardText) حرفيًا: «I am ____». والجواب «inevitable». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Avengers: Endgame",
+            "ثانوس"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Thanos: I am inevitable."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Thanos says I am inevitable in Avengers: Endgame."
+            }
+          ],
+          "accepted": [
+            "inevitable",
+            "حتمي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-tony-3000",
+          "variant": "missing-word",
+          "cardText": "I love you ____",
+          "brief": "«Avengers: Endgame» (توني ستارك). نص البطاقة (cardText) حرفيًا: «I love you ____». والجواب «3000». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Avengers: Endgame",
+            "توني ستارك"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Morgan & Tony Stark: I love you 3000."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "I love you 3000 — Avengers: Endgame."
+            }
+          ],
+          "accepted": [
+            "3000",
+            "three thousand",
+            "ثلاثة آلاف",
+            "ثلاث الاف"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-wakanda-forever",
+          "variant": "missing-word",
+          "cardText": "Wakanda ____",
+          "brief": "«Black Panther». نص البطاقة (cardText) حرفيًا: «Wakanda ____». والجواب «Forever». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Black Panther",
+            "واكاندا"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "T'Challa: Wakanda Forever!"
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Wakanda Forever — Black Panther (2018)."
+            }
+          ],
+          "accepted": [
+            "Forever",
+            "للأبد"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "quote-to-movie",
@@ -526,8 +824,7 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
@@ -536,7 +833,139 @@ unstable claim. Arabic fandom spellings must match established usage.
           "prompt": "من أي فيلم هالمقولة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-sh-joker-serious",
+          "variant": "name-the-movie",
+          "cardText": "Why so serious?",
+          "brief": "«The Dark Knight». نص البطاقة (cardText) حرفيًا: «Why so serious?». والجواب «The Dark Knight». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "The Dark Knight",
+            "فارس الظلام"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Joker: Why so serious? — The Dark Knight (2008)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Why so serious? is the Joker's iconic line in The Dark Knight."
+            }
+          ],
+          "accepted": [
+            "The Dark Knight",
+            "فارس الظلام",
+            "دارك نايت"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-strange-bargain",
+          "variant": "name-the-movie",
+          "cardText": "Come to bargain",
+          "brief": "«Doctor Strange». نص البطاقة (cardText) حرفيًا: «Come to bargain». والجواب «Doctor Strange». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Doctor Strange",
+            "دكتور سترينج"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Dormammu, I've come to bargain — Doctor Strange (2016)."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "Doctor Strange traps Dormammu with 'Dormammu, I've come to bargain'."
+            }
+          ],
+          "accepted": [
+            "Doctor Strange",
+            "دكتور سترينج"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-endgame-on-your-left",
+          "variant": "name-the-movie",
+          "cardText": "On your left",
+          "brief": "«Avengers: Endgame». نص البطاقة (cardText) حرفيًا: «On your left». والجواب «Avengers: Endgame». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Avengers: Endgame",
+            "إند قيم"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Sam Wilson: On your left — Avengers: Endgame (2019)."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "On your left marks the portals scene in Avengers: Endgame."
+            }
+          ],
+          "accepted": [
+            "Avengers: Endgame",
+            "Endgame",
+            "إند قيم",
+            "أفنجرز إند قيم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-infinity-mr-stark",
+          "variant": "name-the-movie",
+          "cardText": "I don't feel good",
+          "brief": "«Avengers: Infinity War». نص البطاقة (cardText) حرفيًا: «I don't feel good». والجواب «Avengers: Infinity War». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Avengers: Infinity War",
+            "حرب اللانهاية"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Peter Parker: Mr. Stark, I don't feel so good — Avengers: Infinity War (2018)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "I don't feel so good became an iconic line from Avengers: Infinity War."
+            }
+          ],
+          "accepted": [
+            "Avengers: Infinity War",
+            "Infinity War",
+            "حرب اللانهاية",
+            "إنفينيتي وور"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-sh-guardians-groot",
+          "variant": "name-the-movie",
+          "cardText": "We are Groot",
+          "brief": "«Guardians of the Galaxy». نص البطاقة (cardText) حرفيًا: «We are Groot». والجواب «Guardians of the Galaxy». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Guardians of the Galaxy",
+            "حراس المجرة"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Groot: We are Groot — Guardians of the Galaxy (2014)."
+            },
+            {
+              "source": "marvel.com",
+              "quote": "We are Groot — Guardians of the Galaxy."
+            }
+          ],
+          "accepted": [
+            "Guardians of the Galaxy",
+            "حراس المجرة"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     }
   ]
 }

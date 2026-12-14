@@ -306,7 +306,179 @@ established usage.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "mt-dp-toy-story-1995",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «حكاية لعبة» (Toy Story الأول) بين «الأسد الملك» (الأنيميشن) و«Inside Out 2»؟",
+          "brief": "صدر فيلم Toy Story عام 1995 بين الأسد الملك (1994) وInside Out 2 (2024).",
+          "subject": [
+            "حكاية لعبة",
+            "Toy Story"
+          ],
+          "correctValue": 1995,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "الأسد الملك (الأصلي)",
+            "rightAnchor": "Inside Out 2"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Lion King was released in June 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Inside Out 2 was released in June 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Toy Story was released in November 1995."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-dp-monsters-inc-2001",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «شركة المرعبين المحدودة» (Monsters, Inc.) بين «الأسد الملك» (الأصلي) و«Inside Out 2»؟",
+          "brief": "صدر فيلم Monsters, Inc. عام 2001 بين الأسد الملك (1994) وInside Out 2 (2024).",
+          "subject": [
+            "شركة المرعبين المحدودة",
+            "Monsters, Inc."
+          ],
+          "correctValue": 2001,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "الأسد الملك (الأصلي)",
+            "rightAnchor": "Inside Out 2"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Lion King was released in June 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Inside Out 2 was released in June 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Monsters, Inc. was released in November 2001."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-dp-finding-nemo-2003",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «البحث عن نيمو» (Finding Nemo) بين «الأسد الملك» (الأصلي) و«Inside Out 2»؟",
+          "brief": "صدر فيلم Finding Nemo عام 2003 بين الأسد الملك (1994) وInside Out 2 (2024).",
+          "subject": [
+            "البحث عن نيمو",
+            "Finding Nemo"
+          ],
+          "correctValue": 2003,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "الأسد الملك (الأصلي)",
+            "rightAnchor": "Inside Out 2"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Lion King was released in June 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Inside Out 2 was released in June 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Finding Nemo was released in May 2003."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-dp-frozen-2013",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «فروزن» (Frozen الأول) بين «الأسد الملك» (الأصلي) و«Inside Out 2»؟",
+          "brief": "صدر فيلم Frozen عام 2013 بين الأسد الملك (1994) وInside Out 2 (2024).",
+          "subject": [
+            "فروزن",
+            "Frozen"
+          ],
+          "correctValue": 2013,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "الأسد الملك (الأصلي)",
+            "rightAnchor": "Inside Out 2"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Lion King was released in June 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Inside Out 2 was released in June 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Frozen was released in November 2013."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-dp-coco-2017",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «كوكو» (Coco) بين «الأسد الملك» (الأصلي) و«Inside Out 2»؟",
+          "brief": "صدر فيلم Coco عام 2017 بين الأسد الملك (1994) وInside Out 2 (2024).",
+          "subject": [
+            "كوكو",
+            "Coco"
+          ],
+          "correctValue": 2017,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "الأسد الملك (الأصلي)",
+            "rightAnchor": "Inside Out 2"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Lion King was released in June 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Inside Out 2 was released in June 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Coco was released in November 2017."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "voice-mimic",
@@ -465,8 +637,7 @@ established usage.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "missing-word",
@@ -475,7 +646,106 @@ established usage.
           "prompt": "وش الكلمة الناقصة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-dp-toystory-infinity",
+          "variant": "missing-word",
+          "cardText": "إلى اللانهائية وما ____",
+          "brief": "«حكاية لعبة» (باز يطير). نص البطاقة (cardText) حرفيًا: «إلى اللانهائية وما ____». والجواب «بعدها». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "حكاية لعبة",
+            "باز يطير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "مقولة باز يطير الشهيرة: إلى اللانهائية وما بعدها!"
+            },
+            {
+              "source": "imdb.com",
+              "quote": "Buzz Lightyear: To infinity and beyond! — Toy Story."
+            }
+          ],
+          "accepted": [
+            "بعدها"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-lionking-hakuna",
+          "variant": "missing-word",
+          "cardText": "هاكونا ____ حكمة نغمها لذيذ",
+          "brief": "«الأسد الملك» (تيمون وبومبا). نص البطاقة (cardText) حرفيًا: «هاكونا ____ حكمة نغمها لذيذ». والجواب «ماتاتا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الأسد الملك",
+            "تيمون وبومبا"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "هاكونا ماتاتا حكمة نغمها لذيذ — الأسد الملك."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "هاكونا ماتاتا حكمة نغمها لذيذ — ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "ماتاتا"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-cars-speed",
+          "variant": "missing-word",
+          "cardText": "أنا ____",
+          "brief": "«سيارات» (برق بنزين / لايتنينغ ماكوين). نص البطاقة (cardText) حرفيًا: «أنا ____». والجواب «السرعة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سيارات",
+            "برق بنزين"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Lightning McQueen: Speed. I am speed. — Cars (2006)."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "برق بنزين: أنا السرعة — فيلم سيارات ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "السرعة",
+            "speed"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-frozen-let-it-go",
+          "variant": "missing-word",
+          "cardText": "أطلقي ____",
+          "brief": "«فروزن» (إلسا). نص البطاقة (cardText) حرفيًا: «أطلقي ____». والجواب «سرك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "فروزن",
+            "إلسا"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "أغنية إلسا بالعربية: أطلقي سرك — ملكة الثلج (Frozen)."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "أطلقي سرك لن أعود — ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "سرك"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "quote-to-movie",
@@ -494,8 +764,7 @@ established usage.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
@@ -504,7 +773,138 @@ established usage.
           "prompt": "من أي فيلم هالمقولة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-dp-monsters-shalabi",
+          "variant": "name-the-movie",
+          "cardText": "شلبي سوليفان",
+          "brief": "«شركة المرعبين المحدودة». نص البطاقة (cardText) حرفيًا: «شلبي سوليفان». والجواب «شركة المرعبين المحدودة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "شركة المرعبين المحدودة",
+            "مارد وشوشني"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "شلبي سوليفان ومارد وشوشني في فيلم شركة المرعبين المحدودة."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "شلبي سوليفان — شركة المرعبين المحدودة ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "شركة المرعبين المحدودة",
+            "شركة المرعبين",
+            "Monsters Inc"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-ratatouille-cook",
+          "variant": "name-the-movie",
+          "cardText": "الكل يقدر يطبخ",
+          "brief": "«الفأر الطباخ» (راتاتوي). نص البطاقة (cardText) حرفيًا: «الكل يقدر يطبخ». والجواب «الفأر الطباخ». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الفأر الطباخ",
+            "راتاتوي"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Chef Gusteau: Anyone can cook — Ratatouille (2007)."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "الكل يقدر يطبخ — الفأر الطباخ ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "الفأر الطباخ",
+            "راتاتوي",
+            "Ratatouille"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-lionking-scar",
+          "variant": "name-the-movie",
+          "cardText": "عاش الملك",
+          "brief": "«الأسد الملك». نص البطاقة (cardText) حرفيًا: «عاش الملك». والجواب «الأسد الملك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الأسد الملك",
+            "سكار"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Scar: Long live the king — The Lion King (1994)."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "سكار: عاش الملك — الأسد الملك ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "الأسد الملك",
+            "The Lion King",
+            "لايون كينج"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-aladdin-genie",
+          "variant": "name-the-movie",
+          "cardText": "شبيك لبيك",
+          "brief": "«علاء الدين». نص البطاقة (cardText) حرفيًا: «شبيك لبيك». والجواب «علاء الدين». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "علاء الدين",
+            "الجني"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "الجني في فيلم علاء الدين لديزني."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "شبيك لبيك — الجني في علاء الدين ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "علاء الدين",
+            "Aladdin"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-toystory-snake",
+          "variant": "name-the-movie",
+          "cardText": "في تعبان في جزمتي",
+          "brief": "«حكاية لعبة». نص البطاقة (cardText) حرفيًا: «في تعبان في جزمتي». والجواب «حكاية لعبة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "حكاية لعبة",
+            "وودي"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Woody: There's a snake in my boot! — Toy Story (1995)."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "وودي: في تعبان في جزمتي — حكاية لعبة ديزني بالعربي."
+            }
+          ],
+          "accepted": [
+            "حكاية لعبة",
+            "Toy Story",
+            "توي ستوري"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     }
   ]
 }

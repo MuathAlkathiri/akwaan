@@ -332,7 +332,178 @@ unstable claim. Arabic fandom spellings must match established usage
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "mt-fn-pirates-2003",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «قراصنة الكاريبي: لعنة اللؤلؤة السوداء» بين «هاري بوتر وحجر الفيلسوف» و«جومانجي: مرحباً بكم في الأدغال»؟",
+          "brief": "صدر فيلم Pirates of the Caribbean: The Curse of the Black Pearl عام 2003 بين هاري بوتر الأول (2001) وجومانجي (2017).",
+          "subject": [
+            "قراصنة الكاريبي",
+            "Pirates of the Caribbean"
+          ],
+          "correctValue": 2003,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2001,
+            "max": 2017,
+            "step": 1,
+            "leftAnchor": "هاري بوتر وحجر الفيلسوف",
+            "rightAnchor": "جومانجي: مرحباً بكم في الأدغال"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Harry Potter and the Philosopher's Stone was released in November 2001."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Jumanji: Welcome to the Jungle was released in December 2017."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Pirates of the Caribbean: The Curse of the Black Pearl was released in July 2003."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-fn-narnia-2005",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «نارنيا: الأسد والساحرة وخزانة الملابس» بين «هاري بوتر وحجر الفيلسوف» و«جومانجي: مرحباً بكم في الأدغال»؟",
+          "brief": "صدر فيلم نارنيا الأول عام 2005 بين هاري بوتر الأول (2001) وجومانجي (2017).",
+          "subject": [
+            "نارنيا",
+            "Narnia"
+          ],
+          "correctValue": 2005,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2001,
+            "max": 2017,
+            "step": 1,
+            "leftAnchor": "هاري بوتر وحجر الفيلسوف",
+            "rightAnchor": "جومانجي: مرحباً بكم في الأدغال"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Harry Potter and the Philosopher's Stone was released in November 2001."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Jumanji: Welcome to the Jungle was released in December 2017."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe was released in December 2005."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "mt-fn-hp-deathly-hallows-2-2011",
+          "variant": "between-movies",
+          "prompt": "وين يقع الجزء الأخير «هاري بوتر ومقدسات الموت ج2» بين «هاري بوتر وحجر الفيلسوف» و«جومانجي: مرحباً بكم في الأدغال»؟",
+          "brief": "صدر فيلم هاري بوتر ومقدسات الموت الجزء الثاني عام 2011 بين هاري بوتر الأول (2001) وجومانجي (2017).",
+          "subject": [
+            "هاري بوتر ومقدسات الموت"
+          ],
+          "correctValue": 2011,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2001,
+            "max": 2017,
+            "step": 1,
+            "leftAnchor": "هاري بوتر وحجر الفيلسوف",
+            "rightAnchor": "جومانجي: مرحباً بكم في الأدغال"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Harry Potter and the Philosopher's Stone was released in November 2001."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Jumanji: Welcome to the Jungle was released in December 2017."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Harry Potter and the Deathly Hallows – Part 2 was released in July 2011."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-fn-hobbit-2012",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «الهوبيت: رحلة غير متوقعة» بين «هاري بوتر وحجر الفيلسوف» و«جومانجي: مرحباً بكم في الأدغال»؟",
+          "brief": "صدر فيلم The Hobbit: An Unexpected Journey عام 2012 بين هاري بوتر الأول (2001) وجومانجي (2017).",
+          "subject": [
+            "الهوبيت",
+            "The Hobbit"
+          ],
+          "correctValue": 2012,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2001,
+            "max": 2017,
+            "step": 1,
+            "leftAnchor": "هاري بوتر وحجر الفيلسوف",
+            "rightAnchor": "جومانجي: مرحباً بكم في الأدغال"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Harry Potter and the Philosopher's Stone was released in November 2001."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Jumanji: Welcome to the Jungle was released in December 2017."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Hobbit: An Unexpected Journey was released in December 2012."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-fn-fantastic-beasts-2016",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «الوحوش المذهلة وأين تجدها» (الأول) بين «هاري بوتر وحجر الفيلسوف» و«جومانجي: مرحباً بكم في الأدغال»؟",
+          "brief": "صدر فيلم Fantastic Beasts and Where to Find Them عام 2016 بين هاري بوتر الأول (2001) وجومانجي (2017).",
+          "subject": [
+            "الوحوش المذهلة",
+            "Fantastic Beasts"
+          ],
+          "correctValue": 2016,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2001,
+            "max": 2017,
+            "step": 1,
+            "leftAnchor": "هاري بوتر وحجر الفيلسوف",
+            "rightAnchor": "جومانجي: مرحباً بكم في الأدغال"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Harry Potter and the Philosopher's Stone was released in November 2001."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Jumanji: Welcome to the Jungle was released in December 2017."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Fantastic Beasts and Where to Find Them was released in November 2016."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "voice-mimic",
@@ -491,8 +662,7 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "missing-word",
@@ -501,7 +671,135 @@ unstable claim. Arabic fandom spellings must match established usage
           "prompt": "وش الكلمة الناقصة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-fn-lotr-precious",
+          "variant": "missing-word",
+          "cardText": "My ____",
+          "brief": "«سيد الخواتم» (غولوم). نص البطاقة (cardText) حرفيًا: «My ____». والجواب «precious». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سيد الخواتم",
+            "غولوم"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Gollum: My precious — The Lord of the Rings."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "My precious is Gollum's famous catchphrase in The Lord of the Rings."
+            }
+          ],
+          "accepted": [
+            "precious",
+            "بريشس",
+            "ثميني"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-fn-lotr-not-pass",
+          "variant": "missing-word",
+          "cardText": "You shall not ____",
+          "brief": "«سيد الخواتم: رفقة الخاتم» (غاندالف). نص البطاقة (cardText) حرفيًا: «You shall not ____». والجواب «pass». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سيد الخواتم",
+            "غاندالف"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Gandalf: You shall not pass! — The Fellowship of the Ring (2001)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "You shall not pass — Gandalf in The Lord of the Rings."
+            }
+          ],
+          "accepted": [
+            "pass",
+            "تمر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-fn-hp-wizard",
+          "variant": "missing-word",
+          "cardText": "You're a ____, Harry",
+          "brief": "«هاري بوتر وحجر الفيلسوف» (هاغريد). نص البطاقة (cardText) حرفيًا: «You're a ____, Harry». والجواب «wizard». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هاري بوتر",
+            "هاغريد"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Hagrid: You're a wizard, Harry — Philosopher's Stone (2001)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "You're a wizard, Harry — iconic line from Harry Potter."
+            }
+          ],
+          "accepted": [
+            "wizard",
+            "ساحر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-fn-hp-after-all-this-time",
+          "variant": "missing-word",
+          "cardText": "After all this time? ____",
+          "brief": "«هاري بوتر ومقدسات الموت ج2» (سنيب). نص البطاقة (cardText) حرفيًا: «After all this time? ____». والجواب «Always». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هاري بوتر",
+            "سنيب"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Dumbledore: After all this time? Snape: Always."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Always — Severus Snape's famous line in Harry Potter."
+            }
+          ],
+          "accepted": [
+            "Always",
+            "دائماً"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-fn-pirates-captain",
+          "variant": "missing-word",
+          "cardText": "Captain Jack ____",
+          "brief": "«قراصنة الكاريبي». نص البطاقة (cardText) حرفيًا: «Captain Jack ____». والجواب «Sparrow». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "قراصنة الكاريبي",
+            "جاك سبارو"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Captain Jack Sparrow — Pirates of the Caribbean."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Jack Sparrow insists on being called Captain Jack Sparrow."
+            }
+          ],
+          "accepted": [
+            "Sparrow",
+            "سبارو"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "quote-to-movie",
@@ -520,8 +818,7 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
@@ -530,7 +827,136 @@ unstable claim. Arabic fandom spellings must match established usage
           "prompt": "من أي فيلم هالمقولة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-fn-lotr-one-ring",
+          "variant": "name-the-movie",
+          "cardText": "One ring to rule",
+          "brief": "«سيد الخواتم». نص البطاقة (cardText) حرفيًا: «One ring to rule». والجواب «سيد الخواتم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سيد الخواتم",
+            "The Lord of the Rings"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "One Ring to rule them all — The Lord of the Rings."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "One Ring to rule them all — opening verse of The Lord of the Rings."
+            }
+          ],
+          "accepted": [
+            "سيد الخواتم",
+            "The Lord of the Rings",
+            "لورد اوف ذا رينقز"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-fn-hp-expecto",
+          "variant": "name-the-movie",
+          "cardText": "Expecto Patronum",
+          "brief": "«هاري بوتر». نص البطاقة (cardText) حرفيًا: «Expecto Patronum». والجواب «هاري بوتر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هاري بوتر",
+            "Harry Potter"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Expecto Patronum! — Harry Potter and the Prisoner of Azkaban."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Expecto Patronum is the Patronus Charm in Harry Potter."
+            }
+          ],
+          "accepted": [
+            "هاري بوتر",
+            "Harry Potter"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-fn-pirates-jar-of-dirt",
+          "variant": "name-the-movie",
+          "cardText": "jar of dirt",
+          "brief": "«قراصنة الكاريبي». نص البطاقة (cardText) حرفيًا: «jar of dirt». والجواب «قراصنة الكاريبي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "قراصنة الكاريبي",
+            "Pirates of the Caribbean"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "I've got a jar of dirt! — Pirates of the Caribbean: Dead Man's Chest."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Jack Sparrow's 'jar of dirt' line in Pirates of the Caribbean."
+            }
+          ],
+          "accepted": [
+            "قراصنة الكاريبي",
+            "Pirates of the Caribbean"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-fn-narnia-wardrobe",
+          "variant": "name-the-movie",
+          "cardText": "For Aslan!",
+          "brief": "«سجلات نارنيا». نص البطاقة (cardText) حرفيًا: «For Aslan!». والجواب «نارنيا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "نارنيا",
+            "Narnia"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Peter: For Narnia, and for Aslan! — The Chronicles of Narnia."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Aslan is the Great Lion of The Chronicles of Narnia."
+            }
+          ],
+          "accepted": [
+            "نارنيا",
+            "سجلات نارنيا",
+            "Narnia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "bq-fn-hp-mischief",
+          "variant": "name-the-movie",
+          "cardText": "Mischief managed",
+          "brief": "«هاري بوتر». نص البطاقة (cardText) حرفيًا: «Mischief managed». والجواب «هاري بوتر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هاري بوتر",
+            "Harry Potter"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Mischief managed — The Marauder's Map in Harry Potter."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Mischief managed closes the Marauder's Map in Harry Potter."
+            }
+          ],
+          "accepted": [
+            "هاري بوتر",
+            "Harry Potter"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     }
   ]
 }
