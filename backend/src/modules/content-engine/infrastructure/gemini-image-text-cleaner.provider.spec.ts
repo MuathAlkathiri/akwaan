@@ -219,3 +219,25 @@ describe('GeminiImageTextCleanerProvider', () => {
     }
   });
 });
+
+describe('GEMINI_IMAGE_TEXT_CLEANER_PROVIDER, through the real injector', () => {
+  it('resolves with only ConfigService, as the module registers it', async () => {
+    // Listed as a plain class it failed the whole app at boot: Nest cannot
+    // inject the constructor's `fetch` (2026-12-14).
+    const { Test } = await import('@nestjs/testing');
+    const { ConfigService } = await import('@nestjs/config');
+    const {
+      GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,
+      GeminiImageTextCleanerProvider,
+    } = await import('./gemini-image-text-cleaner.provider');
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        { provide: ConfigService, useValue: { get: () => undefined } },
+        GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,
+      ],
+    }).compile();
+    expect(moduleRef.get(GeminiImageTextCleanerProvider)).toBeInstanceOf(
+      GeminiImageTextCleanerProvider,
+    );
+  });
+});

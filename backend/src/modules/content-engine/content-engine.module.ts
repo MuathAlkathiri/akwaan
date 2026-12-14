@@ -62,7 +62,7 @@ import { EngineImageIngestionService } from './infrastructure/engine-image-inges
 import { WikimediaMediaDiscoveryProvider } from './infrastructure/wikimedia-media-discovery.provider';
 import { CloudPartSegmentationProvider } from './infrastructure/cloud-part-segmentation.provider';
 import { CloudImageEditingProvider } from './infrastructure/cloud-image-editing.provider';
-import { GeminiImageTextCleanerProvider } from './infrastructure/gemini-image-text-cleaner.provider';
+import { GEMINI_IMAGE_TEXT_CLEANER_PROVIDER } from './infrastructure/gemini-image-text-cleaner.provider';
 import {
   ENGINE_IMAGE_EDITING_PROVIDER,
   ENGINE_IMAGE_SEGMENTATION_PROVIDER,
@@ -510,7 +510,7 @@ import {
     MediaAudioCheckService,
     MediaLibraryService,
     CandidateMediaEnrichmentService,
-    GeminiImageTextCleanerProvider,
+    GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,
   ],
   exports: [
     EnginePricingService,
