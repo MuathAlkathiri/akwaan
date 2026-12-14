@@ -271,7 +271,9 @@ export function qassaAtharFactualClaims(
     const label = labelOf(column.key, value);
     switch (column.key) {
       case 'class':
-        return `${name} من ال${label} (${String(value)})`;
+        // Not «من ال…»: a player-facing label may be a phrase («بدون عظم»,
+        // «عناكب وعقارب») that takes no article.
+        return `تصنيف ${name}: ${label} (${String(value)})`;
       case 'diet':
         return `${name} حيوان ${label} (${String(value)})`;
       case 'habitat':

@@ -1,6 +1,10 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useBombVoiceInput } from "@/features/live-game-session/hooks/use-bomb-voice-input";
+import {
+  isSpokenSkip,
+  useBombVoiceInput,
+  VOICE_SKIP_COOLDOWN_MS,
+} from "@/features/live-game-session/hooks/use-bomb-voice-input";
 
 /**
  * What القنبلة does with a recognised sentence.
@@ -26,6 +30,15 @@ class FakeRecognition {
   start() {}
   stop() {}
   abort() {}
+  said: Array<{ isFinal: boolean; length: 1; 0: { transcript: string } }> = [];
+  /** A new sentence on the same open engine, after the ones already heard. */
+  say(transcript: string) {
+    this.said.push({ isFinal: true, length: 1, 0: { transcript } });
+    this.onresult?.({
+      resultIndex: this.said.length - 1,
+      results: { ...this.said, length: this.said.length },
+    });
+  }
   emit(transcript: string, isFinal: boolean) {
     this.onresult?.({
       resultIndex: 0,
@@ -182,5 +195,77 @@ describe("a reading still being spoken", () => {
     expect(onReading).not.toHaveBeenCalled();
     // A half-heard "تخطي" does not skip either: only the finished word does.
     expect(onSkip).not.toHaveBeenCalled();
+  });
+});
+
+describe("a spoken skip", () => {
+  it.each([
+    "تخطي",
+    "تخطى",
+    "تجاوز",
+    "عدي",
+    "عدى",
+    "سكيب",
+    "سكيپ",
+    "سكب",
+    "باس",
+    "skip",
+    "Skip",
+    "PASS",
+    "اللي بعده",
+    "الي بعده",
+    "غيره",
+    "سكيب سكيب",
+    "سكيب سكيب سكيب",
+    "ياخي سكيب",
+    "يلا تخطى",
+    "سكيب!",
+  ])("skips on «%s»", (text) => {
+    expect(isSpokenSkip(text)).toBe(true);
+    const { onAnswer, onSkip } = setup();
+    speak(text);
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    // Beside something that could be the answer.
+    "عدي الدوسري",
+    "ميسي سكيب",
+    // Buried in the room's own talk.
+    "قال لي سكيب بس انا عارفها",
+    "لا تسوي سكيب يا رجال",
+    "ياخي ياخي سكيب",
+    // A phrase is the whole utterance, or nothing.
+    "اللي بعده ميسي",
+    "بعده",
+  ])("treats «%s» as an answer, not a skip", (text) => {
+    expect(isSpokenSkip(text)).toBe(false);
+    const { onAnswer, onSkip } = setup();
+    speak(text);
+    expect(onSkip).not.toHaveBeenCalled();
+    expect(onAnswer).toHaveBeenCalledWith(text, []);
+  });
+
+  it("does not skip twice for one request, however it is repeated", () => {
+    const { onAnswer, onSkip } = setup();
+    act(() => FakeRecognition.latest().say("سكيب"));
+    act(() => FakeRecognition.latest().say("سكيب"));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_COOLDOWN_MS - 100));
+    act(() => FakeRecognition.latest().say("تخطي"));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    // A repeat inside the cooldown is not an answer either.
+    expect(onAnswer).not.toHaveBeenCalled();
+    act(() => void vi.advanceTimersByTime(200));
+    act(() => FakeRecognition.latest().say("سكيب"));
+    expect(onSkip).toHaveBeenCalledTimes(2);
+  });
+
+  it("never skips from a reading still being spoken, and never offers it", () => {
+    const { onReading, onSkip } = setup();
+    act(() => FakeRecognition.latest().emit("سكيب", false));
+    act(() => FakeRecognition.latest().emit("ياخي سكيب", false));
+    expect(onSkip).not.toHaveBeenCalled();
+    expect(onReading).not.toHaveBeenCalled();
   });
 });

@@ -61,10 +61,10 @@ describe("a خمّن المخفي candidate on the batch screen", () => {
     ).toHaveTextContent("ثدييات");
     expect(
       within(card).getByTestId("batch-card-animal-diet"),
-    ).toHaveTextContent("لاحم");
+    ).toHaveTextContent("ياكل لحم");
     expect(
       within(card).getByTestId("batch-card-animal-habitat"),
-    ).toHaveTextContent("سافانا");
+    ).toHaveTextContent("سهول أفريقيا");
     expect(
       within(card).getByTestId("batch-card-animal-weightKg"),
     ).toHaveTextContent("190 كجم");

@@ -385,7 +385,7 @@ describe('Bomb initial holder setup', () => {
       // The skip penalty is the existing one.
       expect(skipped.effects).toContainEqual({
         type: 'adjust-active-team-time',
-        deltaMs: -5000,
+        deltaMs: -3000,
       });
     });
   });

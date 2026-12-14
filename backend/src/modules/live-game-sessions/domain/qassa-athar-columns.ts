@@ -31,9 +31,9 @@ export const QASSA_ATHAR_COLUMNS: readonly QassaAtharColumnDef[] = [
       { id: 'amphibian', labelAr: 'برمائيات' },
       { id: 'fish', labelAr: 'أسماك' },
       { id: 'insect', labelAr: 'حشرات' },
-      { id: 'arachnid', labelAr: 'عنكبوتيات' },
+      { id: 'arachnid', labelAr: 'عناكب وعقارب' },
       // Octopus, jellyfish and starfish of «البحر» (owner, 2026-12-12).
-      { id: 'invertebrate', labelAr: 'لافقاريات' },
+      { id: 'invertebrate', labelAr: 'بدون عظم' },
     ],
   },
   {
@@ -41,9 +41,9 @@ export const QASSA_ATHAR_COLUMNS: readonly QassaAtharColumnDef[] = [
     labelAr: 'الأكل',
     kind: 'categorical',
     vocabulary: [
-      { id: 'carnivore', labelAr: 'لاحم' },
-      { id: 'herbivore', labelAr: 'عاشب' },
-      { id: 'omnivore', labelAr: 'قارت' },
+      { id: 'carnivore', labelAr: 'ياكل لحم' },
+      { id: 'herbivore', labelAr: 'ياكل نبات' },
+      { id: 'omnivore', labelAr: 'ياكل لحم ونبات' },
     ],
   },
   {
@@ -51,13 +51,13 @@ export const QASSA_ATHAR_COLUMNS: readonly QassaAtharColumnDef[] = [
     labelAr: 'البيئة',
     kind: 'categorical',
     vocabulary: [
-      { id: 'savanna', labelAr: 'سافانا' },
+      { id: 'savanna', labelAr: 'سهول أفريقيا' },
       { id: 'desert', labelAr: 'صحراء' },
       { id: 'forest', labelAr: 'غابة' },
       { id: 'mountains', labelAr: 'جبال' },
-      { id: 'polar', labelAr: 'قطبي' },
+      { id: 'polar', labelAr: 'مناطق ثلجية' },
       { id: 'sea', labelAr: 'بحر' },
-      { id: 'freshwater', labelAr: 'مياه عذبة' },
+      { id: 'freshwater', labelAr: 'أنهار وبحيرات' },
     ],
   },
   { key: 'weightKg', labelAr: 'الوزن', kind: 'numeric', unit: 'kg' },

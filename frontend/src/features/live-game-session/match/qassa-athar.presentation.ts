@@ -205,7 +205,7 @@ const columnOf = (
 /**
  * One chip of «اللي عرفناه لين الحين», in words.
  *
- * The chip states its verdict in text — «مو لاحم», «الوزن أكثر من الحصان» —
+ * The chip states its verdict in text — «ما ياكل لحم», «الوزن أكثر من الحصان» —
  * because its colour may never be the only thing carrying it. A number is
  * named by its column, since «4» alone says nothing; a bound is named by the
  * guess that set it, which a team remembers better than a figure.
@@ -221,7 +221,18 @@ export function qassaAtharClueText(
       ? `${header}: ${clue.labelAr}`
       : clue.labelAr;
   }
-  if (!("animalNameAr" in clue)) return `مو ${clue.labelAr}`;
+  if (!("animalNameAr" in clue)) {
+    // «بدون عظم» ruled out is an animal with bones: «له عظم», never the
+    // double negative «مو بدون عظم».
+    if (clue.column === "class" && clue.value === "invertebrate") {
+      return "له عظم";
+    }
+    // «ما ياكل لحم» — a diet label is a verb phrase, and Arabic negates a verb
+    // with «ما»; «مو» is for the noun labels («مو طيور», «مو سهول أفريقيا»).
+    return clue.column === "diet"
+      ? `ما ${clue.labelAr}`
+      : `مو ${clue.labelAr}`;
+  }
   const direction = clue.kind === "above" ? "أكثر" : "أقل";
   return `${header} ${direction} من ${clue.animalNameAr}`.trim();
 }

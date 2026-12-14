@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
+import { countdownThresholdsForWindow } from "../match/components/countdown-urgency";
 import { ChallengeFrame } from "../match/components/challenge-frame";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
@@ -20,6 +21,13 @@ import {
   type LaqathaClueView,
 } from "../match/laqatha.presentation";
 import { getMediaUrl } from "@/lib/api/media-url";
+
+/**
+ * Both القطها windows — each clue and the claimer's answer — run ten seconds
+ * (LAQATHA_REVEAL_SECONDS / LAQATHA_CLAIM_SECONDS on the server). The default
+ * thresholds would paint a ten-second window amber from its first frame.
+ */
+const LAQATHA_COUNTDOWN_THRESHOLDS = countdownThresholdsForWindow(10);
 
 function ClueCard({ clue }: { clue: LaqathaClueView }) {
   return (
@@ -152,11 +160,32 @@ export function LaqathaGameplayPanel({
       aside={
         remainingMs !== undefined &&
         (view.phase === "revealing" || view.phase === "claiming") ? (
-          <ChallengeCountdown
-            remainingMs={remainingMs}
-            // Countdown cues never talk over an audio clue.
-            sound={!view.clues.some((clue) => clue.modality === "audio")}
-          />
+          <div
+            className="flex flex-col items-center gap-1"
+            data-testid="laqatha-timer"
+            data-phase={view.phase}
+          >
+            {/* Which clock is running: the clue clock pauses on a claim and the
+                claimer's own answer clock starts, so the two must never look
+                alike. */}
+            <span
+              className={cn(
+                "rounded-full px-3 py-0.5 text-small font-black",
+                view.phase === "claiming"
+                  ? "border-2 border-brand-navy bg-brand-gold text-brand-navy"
+                  : "text-muted-foreground",
+              )}
+              data-testid="laqatha-timer-label"
+            >
+              {view.phase === "claiming" ? "وقت الإجابة" : "الدليل التالي"}
+            </span>
+            <ChallengeCountdown
+              remainingMs={remainingMs}
+              thresholds={LAQATHA_COUNTDOWN_THRESHOLDS}
+              // Countdown cues never talk over an audio clue.
+              sound={!view.clues.some((clue) => clue.modality === "audio")}
+            />
+          </div>
         ) : null
       }
       className={

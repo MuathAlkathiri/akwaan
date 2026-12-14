@@ -25,7 +25,7 @@ export interface LiveGameModeRules {
 }
 
 /** Product-owned Bomb budget, reused by standalone and Unified Match launch. */
-export const BOMB_TEAM_CLOCK_MS = 30_000;
+export const BOMB_TEAM_CLOCK_MS = 45_000;
 
 export const CORE_TIMED_TURNS_MODE: LiveGameModeRules = {
   key: 'core-timed-turns',
