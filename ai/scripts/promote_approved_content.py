@@ -677,6 +677,12 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     ),
     "zaman-al-tayyibin": ("zaman-al-tayyibin", "زمن الطيبين", "زمن الطيّبين"),
     "spacetoon": ("spacetoon", "سبيستون", "سبيس تون"),
+    # Movies — mirrored in authoring-target-aliases.ts; the old keys of the
+    # two widened Scopes still resolve.
+    "superheroes": ("superheroes", "marvel", "أبطال خارقين", "ابطال خارقين"),
+    "fantasy": ("fantasy", "harry-potter", "فانتازيا وسحر", "فانتازيا و سحر"),
+    "disney-pixar": ("disney-pixar", "ديزني وبيكسار", "ديزني و بيكسار"),
+    "movies-mix": ("movies-mix", "أفلام عالمية", "افلام عالمية"),
     # Food — PROVISIONAL keys and names (2026-12-10) until the Families role's
     # ANGLES.md lands; mirrored in authoring-target-aliases.ts.
     "saudi-gulf-dishes": ("saudi-gulf-dishes", "أكلات سعودية وخليجية"),

@@ -96,6 +96,13 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
     'اغاني مغاربية',
   ],
   'zaman-al-tayyibin': ['zaman-al-tayyibin', 'زمن الطيبين', 'زمن الطيّبين'],
+  // Movies — the four production Scopes (live since 2026-12-11). Marvel and
+  // Harry Potter were widened by the owner into «أبطال خارقين» and «فانتازيا
+  // وسحر»; their old keys still resolve.
+  superheroes: ['superheroes', 'marvel', 'أبطال خارقين', 'ابطال خارقين'],
+  fantasy: ['fantasy', 'harry-potter', 'فانتازيا وسحر', 'فانتازيا و سحر'],
+  'disney-pixar': ['disney-pixar', 'ديزني وبيكسار', 'ديزني و بيكسار'],
+  'movies-mix': ['movies-mix', 'أفلام عالمية', 'افلام عالمية'],
   // Spacetoon — Arabic cartoon themes, Gate 1 (owner, 2026-12-11). No runtime
   // Scope exists yet; it is expected to be created with the canonical slug.
   spacetoon: ['spacetoon', 'سبيستون', 'سبيس تون'],

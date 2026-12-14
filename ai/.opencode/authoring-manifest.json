@@ -216,9 +216,9 @@
       "profile": "ai/.opencode/skills/worlds/movies/WORLD.md",
       "scopes": [
         "disney-pixar",
-        "harry-potter",
-        "marvel",
-        "movies-mix"
+        "fantasy",
+        "movies-mix",
+        "superheroes"
       ]
     },
     "music": {
@@ -581,23 +581,23 @@
       "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/disney-pixar/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/disney-pixar/EXEMPLARS.md"
     },
-    "movies/harry-potter": {
+    "movies/fantasy": {
       "world": "movies",
-      "scopePath": "ai/.opencode/skills/worlds/movies/scopes/harry-potter/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/harry-potter/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/harry-potter/EXEMPLARS.md"
-    },
-    "movies/marvel": {
-      "world": "movies",
-      "scopePath": "ai/.opencode/skills/worlds/movies/scopes/marvel/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/marvel/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/marvel/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/movies/scopes/fantasy/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/fantasy/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/fantasy/EXEMPLARS.md"
     },
     "movies/movies-mix": {
       "world": "movies",
       "scopePath": "ai/.opencode/skills/worlds/movies/scopes/movies-mix/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/movies-mix/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/movies-mix/EXEMPLARS.md"
+    },
+    "movies/superheroes": {
+      "world": "movies",
+      "scopePath": "ai/.opencode/skills/worlds/movies/scopes/superheroes/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/superheroes/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/superheroes/EXEMPLARS.md"
     },
     "music/egyptian-music": {
       "world": "music",
