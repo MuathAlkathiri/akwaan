@@ -2219,7 +2219,213 @@ must match established usage.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-sa-ya-tayyib-1998",
+          "prompt": "وين تقع أغنية «يا طيب القلب» (عبدالمجيد عبدالله) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «يا طيب القلب» لعبدالمجيد عبدالله عام 1998 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "يا طيب القلب",
+            "عبدالمجيد عبدالله"
+          ],
+          "correctValue": 1998,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض في يوليو 2024."
+            },
+            {
+              "source": "osa.sa",
+              "quote": "صدرت أغنية «يا طيب القلب» لعبدالمجيد عبدالله عام 1998."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-bent-alnoor-2000",
+          "prompt": "وين تقع أغنية «بنت النور» (محمد عبده) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «بنت النور» لمحمد عبده عام 2000 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "بنت النور",
+            "محمد عبده"
+          ],
+          "correctValue": 2000,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "discogs.com",
+              "quote": "صدرت أغنية «بنت النور» لمحمد عبده عام 2000."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-moshkilni-2002",
+          "prompt": "وين تقع أغنية «مشكلني» (راشد الماجد) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «مشكلني» لراشد الماجد عام 2002 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "مشكلني",
+            "راشد الماجد"
+          ],
+          "correctValue": 2002,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «مشكلني» لراشد الماجد عام 2002."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-alamaken-2005",
+          "prompt": "وين تقع أغنية «الأماكن» (محمد عبده) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «الأماكن» لمحمد عبده عام 2005 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "الأماكن",
+            "محمد عبده"
+          ],
+          "correctValue": 2005,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «الأماكن» لمحمد عبده عام 2005."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-saqi-alatash-2015",
+          "prompt": "وين تقع أغنية «ساقي العطش» (عايض) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «ساقي العطش» لعايض عام 2015 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "ساقي العطش",
+            "عايض"
+          ],
+          "correctValue": 2015,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "anghami.com",
+              "quote": "صدرت أغنية «ساقي العطش» لعايض في نوفمبر 2015."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-tatanafasak-2022",
+          "prompt": "وين تقع أغنية «تتنفسك دنياي» (عبدالمجيد عبدالله) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «تتنفسك دنياي» لعبدالمجيد عبدالله عام 2022 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "تتنفسك دنياي",
+            "عبدالمجيد عبدالله"
+          ],
+          "correctValue": 2022,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «تتنفسك دنياي» لعبدالمجيد عبدالله عام 2022."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "artist-age-career",

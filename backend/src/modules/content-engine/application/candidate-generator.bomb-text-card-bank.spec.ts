@@ -37,11 +37,17 @@ describe('CandidateGeneratorService — spacetoon Bomb text-card bank, end to en
   }) as unknown as Array<{
     familyKey: string;
     evidenceType?: string;
+    answerModes?: string[];
     variants?: Array<{ key: string; prompt?: string }>;
     bank?: FamilyBankEntry[];
   }>;
+  // A Bomb text card is a text family answered by typing (match). A text
+  // «مين أقرب» bank («وين تقع على الخط؟») is not one.
   const cardFamilies = families.filter(
-    (family) => family.evidenceType === 'none' && family.bank?.length,
+    (family) =>
+      family.evidenceType === 'none' &&
+      family.answerModes?.includes('match') &&
+      family.bank?.length,
   );
 
   const context = {

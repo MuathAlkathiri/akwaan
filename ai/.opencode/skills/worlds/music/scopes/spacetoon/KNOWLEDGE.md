@@ -543,7 +543,111 @@ remakes and covers, anything about the show's plot (Anime World).
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-sp-digimon-2001",
+          "prompt": "وين يقع أول عرض لـ «أبطال الديجيتال (ج1)» على سبيستون بين انطلاقة «المحقق كونان» ودبلجة «القناص (النسخة الحديثة)» على سبيستون غو؟",
+          "brief": "بدأ عرض «أبطال الديجيتال (ج1)» على سبيستون عام 2001 بين المحقق كونان (2000) ودبلجة القناص 2011 (2021).",
+          "subject": [
+            "أبطال الديجيتال",
+            "سبيستون"
+          ],
+          "correctValue": 2001,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2000,
+            "max": 2021,
+            "step": 1,
+            "leftAnchor": "بداية المحقق كونان على سبيستون",
+            "rightAnchor": "دبلجة القناص 2011 على سبيستون غو"
+          },
+          "readings": [
+            {
+              "source": "detectiveconanworld.com",
+              "quote": "انطلق عرض المحقق كونان على قناة سبيستون لأول مرة في مارس 2000."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرضت دبلجة القناص (نسخة 2011) عبر سبيستون وتطبيق سبيستون غو عام 2021."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "بدأ عرض أبطال الديجيتال الجزء الأول على سبيستون عام 2001."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sp-hazeem-2001",
+          "prompt": "وين يقع أول عرض لـ «هزيم الرعد» على سبيستون بين انطلاقة «المحقق كونان» ودبلجة «القناص 2011» على سبيستون غو؟",
+          "brief": "بدأ عرض «هزيم الرعد» على سبيستون عام 2001 بين المحقق كونان (2000) ودبلجة القناص 2011 (2021).",
+          "subject": [
+            "هزيم الرعد",
+            "سبيستون"
+          ],
+          "correctValue": 2001,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2000,
+            "max": 2021,
+            "step": 1,
+            "leftAnchor": "بداية المحقق كونان على سبيستون",
+            "rightAnchor": "دبلجة القناص 2011 على سبيستون غو"
+          },
+          "readings": [
+            {
+              "source": "detectiveconanworld.com",
+              "quote": "انطلق عرض المحقق كونان على قناة سبيستون لأول مرة في مارس 2000."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرضت دبلجة القناص (نسخة 2011) عبر سبيستون غو عام 2021."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرض هزيم الرعد لأول مرة على سبيستون عام 2001."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sp-hxh-classic-2005",
+          "prompt": "وين يقع أول عرض لـ «القناص (النسخة الكلاسيكية)» على سبيستون بين انطلاقة «المحقق كونان» ودبلجة «القناص 2011» على سبيستون غو؟",
+          "brief": "بدأ عرض النسخة الكلاسيكية من «القناص» على سبيستون عام 2005 بين المحقق كونان (2000) ودبلجة القناص 2011 (2021).",
+          "subject": [
+            "القناص",
+            "سبيستون"
+          ],
+          "correctValue": 2005,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2000,
+            "max": 2021,
+            "step": 1,
+            "leftAnchor": "بداية المحقق كونان على سبيستون",
+            "rightAnchor": "دبلجة القناص 2011 على سبيستون غو"
+          },
+          "readings": [
+            {
+              "source": "detectiveconanworld.com",
+              "quote": "انطلق عرض المحقق كونان على قناة سبيستون لأول مرة في مارس 2000."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرضت دبلجة القناص (نسخة 2011) عبر سبيستون غو عام 2021."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "بدأت دبلجة وعرض النسخة الكلاسيكية من القناص على سبيستون عام 2005."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "character-colour-recall",

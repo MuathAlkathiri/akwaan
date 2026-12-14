@@ -124,7 +124,610 @@ deterministic and safe for flagship material.
           "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "bank": [
+        {
+          "key": "lv-fayrouz-nassam-alaina",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «نسم علينا الهوى»؟",
+          "brief": "«نسم علينا الهوى» من أشهر روائع السيدة فيروز والأخوين رحباني.",
+          "subject": [
+            "نسم علينا الهوى",
+            "فيروز"
+          ],
+          "options": [
+            "فيروز",
+            "إليسا",
+            "نانسي عجرم",
+            "أصالة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%B1%D9%88%D8%B2_(%D9%85%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«نسم علينا الهوى» من أشهر أغاني فيروز."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-fayrouz-baktub-ismak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «بكتب اسمك يا حبيبي»؟",
+          "brief": "«بكتب اسمك يا حبيبي» من كلاسيكيات السيدة فيروز الخالدة.",
+          "subject": [
+            "بكتب اسمك يا حبيبي",
+            "فيروز"
+          ],
+          "options": [
+            "فيروز",
+            "نجوى كرم",
+            "نانسي عجرم",
+            "أصالة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%B1%D9%88%D8%B2_(%D9%85%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«بكتب اسمك يا حبيبي» من أبرز أغاني فيروز."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-fayrouz-kifak-inta",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «كيفك إنت»؟",
+          "brief": "«كيفك إنت» أغنية شهيرة لفيروز من كلمات وألحان زياد الرحباني.",
+          "subject": [
+            "كيفك إنت",
+            "فيروز"
+          ],
+          "options": [
+            "فيروز",
+            "إليسا",
+            "أصالة",
+            "نانسي عجرم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%83%D9%8A%D9%81%D9%83_%D8%A5%D9%86%D8%AA",
+              "quote": "«كيفك إنت» ألبوم وأغنية لفيروز (1991)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-wassouf-kalam-elnas",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «كلام الناس»؟",
+          "brief": "«كلام الناس» من أشهر أغاني سلطان الطرب جورج وسوف، صدرت عام 1994.",
+          "subject": [
+            "كلام الناس",
+            "جورج وسوف"
+          ],
+          "options": [
+            "جورج وسوف",
+            "وائل كفوري",
+            "ناصيف زيتون",
+            "ملحم زين"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC_%D9%88%D8%B3%D9%88%D9%81",
+              "quote": "«كلام الناس» ألبوم وأغنية لجورج وسوف (1994)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-wassouf-khesirt-kol-elnas",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «خسرت كل الناس»؟",
+          "brief": "«خسرت كل الناس» من أبرز أغاني جورج وسوف الشهيرة.",
+          "subject": [
+            "خسرت كل الناس",
+            "جورج وسوف"
+          ],
+          "options": [
+            "جورج وسوف",
+            "وائل كفوري",
+            "فضل شاكر",
+            "ناصيف زيتون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC_%D9%88%D8%B3%D9%88%D9%81",
+              "quote": "«خسرت كل الناس» من أشهر أغاني جورج وسوف."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-wassouf-elhawa-sultan",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «الهوى سلطان»؟",
+          "brief": "«الهوى سلطان» من كلاسيكيات جورج وسوف الخالدة.",
+          "subject": [
+            "الهوى سلطان",
+            "جورج وسوف"
+          ],
+          "options": [
+            "جورج وسوف",
+            "ملحم زين",
+            "وائل كفوري",
+            "عاصي الحلاني"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC_%D9%88%D8%B3%D9%88%D9%81",
+              "quote": "«الهوى سلطان» من أشهر أغاني جورج وسوف."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-nancy-ah-w-noss",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «آه ونص»؟",
+          "brief": "«آه ونص» من أشهر أغاني نانسي عجرم، صدرت عام 2004.",
+          "subject": [
+            "آه ونص",
+            "نانسي عجرم"
+          ],
+          "options": [
+            "نانسي عجرم",
+            "إليسا",
+            "نجوى كرم",
+            "أصالة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A2%D9%87_%D9%88%D9%86%D8%B5",
+              "quote": "ألبوم وأغنية «آه ونص» لنانسي عجرم عام 2004."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-nancy-akhasmak-ah",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «أخاصمك آه»؟",
+          "brief": "«أخاصمك آه» الأغنية التي صنعت شهرة نانسي عجرم العربية عام 2003.",
+          "subject": [
+            "أخاصمك آه",
+            "نانسي عجرم"
+          ],
+          "options": [
+            "نانسي عجرم",
+            "إليسا",
+            "أصالة",
+            "نجوى كرم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D9%86%D8%B3%D9%8A_%D8%B9%D8%AC%D8%B1%D9%85",
+              "quote": "«أخاصمك آه» من ألبوم «يا سلام» لنانسي عجرم (2003)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-elissa-awakher-elsheta",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «أواخر الشتا»؟",
+          "brief": "«أواخر الشتا» من أشهر أغاني إليسا العاطفية، صدرت ضمن ألبوم «أيامي بيك».",
+          "subject": [
+            "أواخر الشتا",
+            "إليسا"
+          ],
+          "options": [
+            "إليسا",
+            "نانسي عجرم",
+            "أصالة",
+            "نجوى كرم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%8A%D8%A7%D9%85%D9%8A_%D8%A8%D9%8A%D9%83",
+              "quote": "أغنية «أواخر الشتا» لإليسا من ألبوم «أيامي بيك»."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-elissa-ajmal-ehsas",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «أجمل إحساس»؟",
+          "brief": "«أجمل إحساس» من أبرز كلاسيكيات إليسا الرومانسية.",
+          "subject": [
+            "أجمل إحساس",
+            "إليسا"
+          ],
+          "options": [
+            "إليسا",
+            "نانسي عجرم",
+            "فيروز",
+            "أصالة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A5%D9%84%D9%8A%D8%B3%D8%A7",
+              "quote": "«أجمل إحساس» من أشهر أغاني إليسا."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-elissa-men-awel-deqiqa",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّت إليسا دويتو «من أول دقيقة»؟",
+          "brief": "دويتو «من أول دقيقة» جمع إليسا مع سعد لمجرد عام 2022 وحقق انتشاراً قياسياً.",
+          "subject": [
+            "من أول دقيقة",
+            "إليسا",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "سعد لمجرد",
+            "وائل كفوري",
+            "ناصيف زيتون",
+            "فضل شاكر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A5%D9%84%D9%8A%D8%B3%D8%A7",
+              "quote": "قدّمت إليسا دويتو «من أول دقيقة» مع سعد لمجرد عام 2022."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-assala-shokran",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «شكراً»؟",
+          "brief": "«شكراً» من أنجح أغاني أصالة نصري الحديثة عام 2022.",
+          "subject": [
+            "شكراً",
+            "أصالة"
+          ],
+          "options": [
+            "أصالة",
+            "إليسا",
+            "نانسي عجرم",
+            "نجوى كرم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D8%A7%D9%84%D8%A9_%D9%86%D8%B5%D8%B1%D9%8A",
+              "quote": "أغنية «شكراً» من أبرز أعمال أصالة الحديثة."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "lv-assala-aktar",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «أكثر»؟",
+          "brief": "«أكثر» من أشهر أغاني أصالة الرومانسية في ألبوم «حياتي».",
+          "subject": [
+            "أكثر",
+            "أصالة"
+          ],
+          "options": [
+            "أصالة",
+            "إليسا",
+            "نانسي عجرم",
+            "فيروز"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D8%A7%D9%84%D8%A9_%D9%86%D8%B5%D8%B1%D9%8A",
+              "quote": "«أكثر» من أشهر أغاني أصالة نصري."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-wael-elbent-elqawiya",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «البنت القوية»؟",
+          "brief": "«البنت القوية» أغنية ترند لبنانية لوائل كفوري صدرت عام 2021.",
+          "subject": [
+            "البنت القوية",
+            "وائل كفوري"
+          ],
+          "options": [
+            "وائل كفوري",
+            "ناصيف زيتون",
+            "جورج وسوف",
+            "الشامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D8%A7%D8%A6%D9%84_%D9%83%D9%81%D9%88%D8%B1%D9%8A",
+              "quote": "أطلق وائل كفوري أغنية «البنت القوية» عام 2021."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-wael-kolna-menjar",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «كلنا مننجر»؟",
+          "brief": "«كلنا مننجر» أغنية شهيرة لوائل كفوري (شارة مسلسل داون تاون 2021).",
+          "subject": [
+            "كلنا مننجر",
+            "وائل كفوري"
+          ],
+          "options": [
+            "وائل كفوري",
+            "ناصيف زيتون",
+            "سيلاوي",
+            "الأخرس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D8%A7%D8%A6%D9%84_%D9%83%D9%81%D9%88%D8%B1%D9%8A",
+              "quote": "«كلنا مننجر» لوائل كفوري (2021)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-nassif-majbour",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مجبور» (شارة مسلسل الهيبة)؟",
+          "brief": "«مجبور» أغنية ناصيف زيتون الشهيرة التي كانت شارة مسلسل «الهيبة» عام 2017.",
+          "subject": [
+            "مجبور",
+            "ناصيف زيتون"
+          ],
+          "options": [
+            "ناصيف زيتون",
+            "وائل كفوري",
+            "جورج وسوف",
+            "الأخرس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86",
+              "quote": "غنّى ناصيف زيتون شارة مسلسل الهيبة «مجبور» عام 2017."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-nassif-mesh-am-tezbat",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مش عم تضبط معي»؟",
+          "brief": "«مش عم تضبط معي» من أشهر أغاني ناصيف زيتون.",
+          "subject": [
+            "مش عم تضبط معي",
+            "ناصيف زيتون"
+          ],
+          "options": [
+            "ناصيف زيتون",
+            "وائل كفوري",
+            "الشامي",
+            "سيلاوي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86",
+              "quote": "«مش عم تضبط معي» من أبرز أغاني ناصيف زيتون."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-saintlevant-deira",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ديرة» (Deira)؟",
+          "brief": "«ديرة» أغنية شهيرة أطلقها الفنان الفلسطيني سانت ليفانت (Saint Levant) عام 2024.",
+          "subject": [
+            "ديرة",
+            "سانت ليفانت"
+          ],
+          "options": [
+            "سانت ليفانت",
+            "الأخرس",
+            "سيلاوي",
+            "الشامي"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Saint_Levant",
+              "quote": "Saint Levant released Deira in 2024."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-saintlevant-kalamantina",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «كلمنتينا»؟",
+          "brief": "«كلمنتينا» من أشهر أغاني سانت ليفانت (Saint Levant) التي انتشرت عربياً وعالمياً.",
+          "subject": [
+            "كلمنتينا",
+            "سانت ليفانت"
+          ],
+          "options": [
+            "سانت ليفانت",
+            "الشامي",
+            "سيلاوي",
+            "الأخرس"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Saint_Levant",
+              "quote": "Kalamantina is one of Saint Levant's notable Arabic-fusion singles."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-siilawy-ashanak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «عشانك»؟",
+          "brief": "«عشانك» أغنية ترند شهيرة للفنان الأردني سيلاوي.",
+          "subject": [
+            "عشانك",
+            "سيلاوي"
+          ],
+          "options": [
+            "سيلاوي",
+            "الأخرس",
+            "الشامي",
+            "ناصيف زيتون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%84%D8%A7%D9%88%D9%8A",
+              "quote": "اشتهر سيلاوي بأغنية «عشانك» التي حققت انتشاراً عربياً واسعاً."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-siilawy-qodam-elkol",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «قدام الكل»؟",
+          "brief": "«قدام الكل» من أبرز أغاني الفنان الأردني سيلاوي.",
+          "subject": [
+            "قدام الكل",
+            "سيلاوي"
+          ],
+          "options": [
+            "سيلاوي",
+            "الأخرس",
+            "سانت ليفانت",
+            "الشامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%84%D8%A7%D9%88%D9%8A",
+              "quote": "«قدام الكل» من أشهر أغاني سيلاوي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "lv-alakhras-la-akher-nafas",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «لآخر نفس»؟",
+          "brief": "«لآخر نفس» أغنية شهيرة للفنان الأردني الأخرس.",
+          "subject": [
+            "لآخر نفس",
+            "الأخرس"
+          ],
+          "options": [
+            "الأخرس",
+            "سيلاوي",
+            "سانت ليفانت",
+            "ناصيف زيتون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D8%AE%D8%B1%D8%B3_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "«لآخر نفس» من أبرز أغاني الفنان الأخرس."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "lv-alshami-sabran",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «صبراً»؟",
+          "brief": "«صبراً» أغنية ترند شهيرة للفنان السوري الشامي صدرت عام 2024.",
+          "subject": [
+            "صبراً",
+            "الشامي"
+          ],
+          "options": [
+            "الشامي",
+            "سيلاوي",
+            "الأخرس",
+            "ناصيف زيتون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "طرح الشامي أغنية «صبراً» عام 2024 وحققت انتشاراً كبيراً."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-melhem-alawah",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «علواه»؟",
+          "brief": "«علواه» من أشهر أغاني الفنان اللبناني ملحم زين.",
+          "subject": [
+            "علواه",
+            "ملحم زين"
+          ],
+          "options": [
+            "ملحم زين",
+            "وائل كفوري",
+            "جورج وسوف",
+            "ناصيف زيتون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D8%AD%D9%85_%D8%B2%D9%8A%D9%86",
+              "quote": "«علواه» من أبرز أغاني ملحم زين."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "lv-artist-to-song-nancy",
+          "variant": "artist-to-song",
+          "prompt": "أي وحدة من هالأغاني غنّتها نانسي عجرم؟",
+          "brief": "«يا طبطب ودلع» من أشهر أغاني نانسي عجرم، بينما «أواخر الشتا» لإليسا و«أكثر» لأصالة و«نسم علينا الهوى» لفيروز.",
+          "subject": [
+            "يا طبطب ودلع",
+            "نانسي عجرم"
+          ],
+          "options": [
+            "يا طبطب ودلع",
+            "أواخر الشتا",
+            "أكثر",
+            "نسم علينا الهوى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D9%86%D8%B3%D9%8A_%D8%B9%D8%AC%D8%B1%D9%85",
+              "quote": "أغنية وألبوم «يا طبطب ودلع» لنانسي عجرم (2006)."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -156,7 +759,369 @@ deterministic and safe for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "bank": [
+        {
+          "key": "tc-lv-fayrouz-nassam",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية فيروز: «نسم علينا ...»",
+          "brief": "«نسم علينا الهوى» من أشهر أغاني فيروز.",
+          "subject": [
+            "نسم علينا الهوى",
+            "فيروز"
+          ],
+          "options": [
+            "الهوى",
+            "الشتا",
+            "القمر",
+            "الندى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%B1%D9%88%D8%B2_(%D9%85%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«نسم علينا الهوى» لفيروز."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-fayrouz-kifak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية فيروز: «كيفك ...»",
+          "brief": "«كيفك إنت» من أشهر أغاني فيروز.",
+          "subject": [
+            "كيفك إنت",
+            "فيروز"
+          ],
+          "options": [
+            "إنت",
+            "اليوم",
+            "هلق",
+            "بعدي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%83%D9%8A%D9%81%D9%83_%D8%A5%D9%86%D8%AA",
+              "quote": "«كيفك إنت» لفيروز (1991)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-wassouf-kalam-elnas",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية جورج وسوف: «كلام ...»",
+          "brief": "«كلام الناس» أشهر أغاني جورج وسوف (1994).",
+          "subject": [
+            "كلام الناس",
+            "جورج وسوف"
+          ],
+          "options": [
+            "الناس",
+            "الحب",
+            "الليل",
+            "القلب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC_%D9%88%D8%B3%D9%88%D9%81",
+              "quote": "«كلام الناس» لجورج وسوف (1994)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-wassouf-elhawa-sultan",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية جورج وسوف: «الهوى ...»",
+          "brief": "«الهوى سلطان» من كلاسيكيات جورج وسوف.",
+          "subject": [
+            "الهوى سلطان",
+            "جورج وسوف"
+          ],
+          "options": [
+            "سلطان",
+            "غدار",
+            "حيران",
+            "سهران"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC_%D9%88%D8%B3%D9%88%D9%81",
+              "quote": "«الهوى سلطان» لجورج وسوف."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-wassouf-khesirt-kol",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية جورج وسوف: «خسرت كل ...»",
+          "brief": "«خسرت كل الناس» من أبرز أغاني جورج وسوف.",
+          "subject": [
+            "خسرت كل الناس",
+            "جورج وسوف"
+          ],
+          "options": [
+            "الناس",
+            "شي",
+            "الحب",
+            "الخلان"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC_%D9%88%D8%B3%D9%88%D9%81",
+              "quote": "«خسرت كل الناس» لجورج وسوف."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-nancy-ah-w-noss",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية نانسي عجرم: «آه ...»",
+          "brief": "«آه ونص» أغنية نانسي عجرم (2004).",
+          "subject": [
+            "آه ونص",
+            "نانسي عجرم"
+          ],
+          "options": [
+            "ونص",
+            "وبس",
+            "يا قلبي",
+            "يا سلام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A2%D9%87_%D9%88%D9%86%D8%B5",
+              "quote": "«آه ونص» لنانسي عجرم (2004)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-elissa-awakher-elsheta",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية إليسا: «أواخر ...»",
+          "brief": "«أواخر الشتا» من أشهر أغاني إليسا.",
+          "subject": [
+            "أواخر الشتا",
+            "إليسا"
+          ],
+          "options": [
+            "الشتا",
+            "السنة",
+            "الليل",
+            "الصيف"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%8A%D8%A7%D9%85%D9%8A_%D8%A8%D9%8A%D9%83",
+              "quote": "«أواخر الشتا» لإليسا."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-elissa-ajmal-ehsas",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية إليسا: «أجمل ...»",
+          "brief": "«أجمل إحساس» من أبرز أغاني إليسا.",
+          "subject": [
+            "أجمل إحساس",
+            "إليسا"
+          ],
+          "options": [
+            "إحساس",
+            "أيام",
+            "لحظة",
+            "غرام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A5%D9%84%D9%8A%D8%B3%D8%A7",
+              "quote": "«أجمل إحساس» لإليسا."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-elissa-men-awel-deqiqa",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان دويتو إليسا وسعد لمجرد: «من أول ...»",
+          "brief": "«من أول دقيقة» دويتو إليسا وسعد لمجرد (2022).",
+          "subject": [
+            "من أول دقيقة",
+            "إليسا"
+          ],
+          "options": [
+            "دقيقة",
+            "نظرة",
+            "لحظة",
+            "كلمة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A5%D9%84%D9%8A%D8%B3%D8%A7",
+              "quote": "«من أول دقيقة» لإليسا وسعد لمجرد (2022)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-wael-elbent-elqawiya",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية وائل كفوري: «البنت ...»",
+          "brief": "«البنت القوية» أغنية وائل كفوري (2021).",
+          "subject": [
+            "البنت القوية",
+            "وائل كفوري"
+          ],
+          "options": [
+            "القوية",
+            "الحلوة",
+            "العنيدة",
+            "الغريبة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D8%A7%D8%A6%D9%84_%D9%83%D9%81%D9%88%D8%B1%D9%8A",
+              "quote": "«البنت القوية» لوائل كفوري (2021)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-wael-kolna-menjar",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية وائل كفوري: «كلنا ...»",
+          "brief": "«كلنا مننجر» أغنية وائل كفوري (2021).",
+          "subject": [
+            "كلنا مننجر",
+            "وائل كفوري"
+          ],
+          "options": [
+            "مننجر",
+            "منشتاق",
+            "مننسى",
+            "منحلم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D8%A7%D8%A6%D9%84_%D9%83%D9%81%D9%88%D8%B1%D9%8A",
+              "quote": "«كلنا مننجر» لوائل كفوري (2021)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-nassif-mesh-am-tezbat",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ناصيف زيتون: «مش عم تضبط ...»",
+          "brief": "«مش عم تضبط معي» من أشهر أغاني ناصيف زيتون.",
+          "subject": [
+            "مش عم تضبط معي",
+            "ناصيف زيتون"
+          ],
+          "options": [
+            "معي",
+            "حالي",
+            "وقتي",
+            "معك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86",
+              "quote": "«مش عم تضبط معي» لناصيف زيتون."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-siilawy-qodam-elkol",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سيلاوي: «قدام ...»",
+          "brief": "«قدام الكل» من أبرز أغاني سيلاوي.",
+          "subject": [
+            "قدام الكل",
+            "سيلاوي"
+          ],
+          "options": [
+            "الكل",
+            "الناس",
+            "عيني",
+            "العالم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%84%D8%A7%D9%88%D9%8A",
+              "quote": "«قدام الكل» لسيلاوي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-alakhras-la-akher-nafas",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية الأخرس: «لآخر ...»",
+          "brief": "«لآخر نفس» أغنية الأخرس الشهيرة.",
+          "subject": [
+            "لآخر نفس",
+            "الأخرس"
+          ],
+          "options": [
+            "نفس",
+            "يوم",
+            "لحظة",
+            "العمر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D8%AE%D8%B1%D8%B3_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "«لآخر نفس» للأخرس."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-lv-alshami-ya-leil",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية الشامي: «يا ليل ويا ...»",
+          "brief": "«يا ليل ويالعين» أغنية الشامي الشهيرة (2023).",
+          "subject": [
+            "يا ليل ويالعين",
+            "الشامي"
+          ],
+          "options": [
+            "العين",
+            "القلب",
+            "الروح",
+            "الشوق"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "«يا ليل ويالعين» للشامي (2023)."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "artist-origin",
@@ -296,7 +1261,111 @@ deterministic and safe for flagship material.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-lv-ah-w-noss-2004",
+          "prompt": "وين تقع أغنية «آه ونص» (نانسي عجرم) بين «كلام الناس» (جورج وسوف) و«ديرة» (سانت ليفانت)؟",
+          "brief": "صدرت أغنية «آه ونص» لنانسي عجرم عام 2004 بين «كلام الناس» (1994) و«ديرة» (2024).",
+          "subject": [
+            "آه ونص",
+            "نانسي عجرم"
+          ],
+          "correctValue": 2004,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "كلام الناس — جورج وسوف",
+            "rightAnchor": "ديرة — سانت ليفانت"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «كلام الناس» لجورج وسوف عام 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «ديرة» لسانت ليفانت عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «آه ونص» لنانسي عجرم عام 2004."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-lv-majbour-2017",
+          "prompt": "وين تقع أغنية «مجبور» (ناصيف زيتون) بين «كلام الناس» (جورج وسوف) و«ديرة» (سانت ليفانت)؟",
+          "brief": "صدرت أغنية «مجبور» لناصيف زيتون عام 2017 بين «كلام الناس» (1994) و«ديرة» (2024).",
+          "subject": [
+            "مجبور",
+            "ناصيف زيتون"
+          ],
+          "correctValue": 2017,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "كلام الناس — جورج وسوف",
+            "rightAnchor": "ديرة — سانت ليفانت"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «كلام الناس» لجورج وسوف عام 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «ديرة» لسانت ليفانت عام 2024."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «مجبور» لناصيف زيتون (شارة الهيبة) عام 2017."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-lv-elbent-elqawiya-2021",
+          "prompt": "وين تقع أغنية «البنت القوية» (وائل كفوري) بين «كلام الناس» (جورج وسوف) و«ديرة» (سانت ليفانت)؟",
+          "brief": "صدرت أغنية «البنت القوية» لوائل كفوري عام 2021 بين «كلام الناس» (1994) و«ديرة» (2024).",
+          "subject": [
+            "البنت القوية",
+            "وائل كفوري"
+          ],
+          "correctValue": 2021,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1994,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "كلام الناس — جورج وسوف",
+            "rightAnchor": "ديرة — سانت ليفانت"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «كلام الناس» لجورج وسوف عام 1994."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «ديرة» لسانت ليفانت عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «البنت القوية» لوائل كفوري عام 2021."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "artist-age-career",
