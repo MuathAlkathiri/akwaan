@@ -177,11 +177,17 @@ const familiesOf = (readings = READINGS) =>
     { worldKey: 'music', scopeKey: SCOPE },
   );
 
-const contextOf = (families: unknown[]) =>
-  ({
-    mechanicKey: 'closest',
+const contextOf = (
+  families: unknown[],
+  target: { worldKey: string; scopeKey: string } = {
     worldKey: 'music',
     scopeKey: SCOPE,
+  },
+) =>
+  ({
+    mechanicKey: 'closest',
+    worldKey: target.worldKey,
+    scopeKey: target.scopeKey,
     global: 'G',
     mechanic: 'M',
     world: 'W',
@@ -291,9 +297,12 @@ async function run(input: {
   slots: SlotSpec[];
   families?: unknown[];
   existingEntityIds?: string[];
+  /** Absent: music / saudi-music. */
+  target?: { worldKey: string; scopeKey: string };
 }) {
+  const target = input.target ?? { worldKey: 'music', scopeKey: SCOPE };
   const families = input.families ?? familiesOf();
-  const context = contextOf(families);
+  const context = contextOf(families, target);
   const updateOne = jest.fn(() => ({
     exec: async () => ({ matchedCount: 1 }),
   }));
@@ -337,8 +346,8 @@ async function run(input: {
     existingEntityIds: input.existingEntityIds,
     generationPlan: {
       ...new GenerationPlannerService().plan({
-        worldKey: 'music',
-        scopeKey: SCOPE,
+        worldKey: target.worldKey,
+        scopeKey: target.scopeKey,
         mechanicKey: 'closest',
         count: slots.length,
       }),
@@ -379,8 +388,8 @@ async function run(input: {
         },
         {
           candidateId: `c${index}`,
-          scopeKey: SCOPE,
-          worldKey: 'music',
+          scopeKey: target.scopeKey,
+          worldKey: target.worldKey,
           mechanicKey: 'closest',
         },
       )
@@ -707,4 +716,65 @@ describe('a slot moved to the template of the entry it drew', () => {
       'song-b-on-the-line': 'artist-career',
     });
   }, 60000);
+});
+
+/**
+ * The Movies Scopes' «وين يقع على الخط؟» banks (2026-12-14), as the catalogs
+ * carry them: every entry written by the engine with no model call, passing
+ * the screen with no blocker, in its own Scope.
+ */
+describe('the Movies movie-timeline banks, end to end', () => {
+  const MOVIE_TIMELINE: SlotSpec = {
+    familyKey: 'movie-timeline',
+    variantKey: 'between-movies',
+    closestSliderMode: 'between-anchors',
+    evidenceType: 'none',
+    familyModality: 'text',
+  };
+
+  it.each(['superheroes', 'fantasy', 'disney-pixar', 'movies-mix'])(
+    'writes every entry of %s with 0 LLM calls and 0 blockers',
+    async (scope) => {
+      const families = parseFamilyBlock(
+        readFileSync(
+          resolve(
+            __dirname,
+            `../../../../../ai/.opencode/skills/worlds/movies/scopes/${scope}/KNOWLEDGE.md`,
+          ),
+          'utf8',
+        ),
+        'KNOWLEDGE.md',
+        { worldKey: 'movies', scopeKey: scope },
+      ) as unknown as Array<{
+        familyKey: string;
+        bank?: Array<{ key: string }>;
+      }>;
+      const bank = families.find(
+        (family) => family.familyKey === 'movie-timeline',
+      )!.bank!;
+      expect(bank.length).toBeGreaterThanOrEqual(5);
+      const { stored, blockers, generateText, reserve } = await run({
+        slots: bank.map(() => MOVIE_TIMELINE),
+        families,
+        target: { worldKey: 'movies', scopeKey: scope },
+      });
+      expect(generateText).not.toHaveBeenCalled();
+      expect(reserve).not.toHaveBeenCalled();
+      expect(stored).toHaveLength(bank.length);
+      expect(blockers).toEqual(bank.map(() => []));
+      expect(
+        new Set(stored.map((row) => row.authoring.familyBankEntry)).size,
+      ).toBe(bank.length);
+      for (const row of stored) {
+        expect(row.authoring.bankDirect).toBe(true);
+        expect(row.draft.mechanicPayload.closestSlider.mode).toBe(
+          'between-anchors',
+        );
+        expect(row.draft.prompt.ar).not.toContain(
+          String(row.draft.answerPayload.correctValue),
+        );
+      }
+    },
+    60000,
+  );
 });
