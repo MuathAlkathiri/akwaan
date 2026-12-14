@@ -1,19 +1,22 @@
-# Scope: Movies Mix
+# Scope: World Cinema («أفلام عالمية»)
 
 - `scopeId`: `movies.movies-mix`
 - `worldId`: `movies`
-- Boundary: Controlled incubation pool of globally recognizable movies and
-  franchises across action, horror, comedy, sci-fi, thriller, adventure, and
-  major standalone films — including major franchises that do not yet have
-  dedicated scopes (e.g. Jurassic Park, Star Wars, The Matrix, The Lord of the
-  Rings, James Bond, Terminator, Back to the Future, Jaws, Inception,
-  The Godfather, Titanic, Avatar, Pirates of the Caribbean).
-- Included: famous movies, characters, props, scenes, worlds, and concepts that
-  are culturally recognizable.
-- Excluded: niche deep-cut lore from a single film; anything requiring
-  franchise-specific insider knowledge to answer; random trivia dumps.
+- Player-facing name: «أفلام عالمية».
+- Boundary: iconic Hollywood and world cinema outside the three other Movies
+  Scopes — the films of Nolan (outside The Dark Knight trilogy), Tarantino,
+  Scorsese and Spielberg; The Matrix, Titanic, The Godfather, Avatar,
+  Gladiator, Jurassic Park, Fast & Furious, John Wick, Mission: Impossible,
+  Fight Club, Forrest Gump, The Shawshank Redemption, Parasite, Dune, Star
+  Wars, Top Gun, Home Alone.
+- Included: characters, actors, directors, props, vehicles, scenes, lines,
+  aliases and code names, Academy Award wins.
+- Excluded: superheroes (`superheroes`), fantasy and magic franchises such as
+  The Lord of the Rings and Pirates of the Caribbean (`fantasy`), Disney and
+  Pixar animation (`disney-pixar`). Box-office gross and running time are
+  never asked.
+- One Scope per film: a film listed in this Scope's KNOWLEDGE.md is never
+  asked in another Movies Scope.
 - `excludedChallengeTypeIds`: []
-- Pattern exclusions: cross-film comparisons without a named film.
-- Safety: each item must name or clearly imply its film/franchise in the
-  prompt; avoid spoilers and late-film twists. Arabic names with verified
-  romanized aliases.
+- Safety: no spoilers — no endings, twists or late deaths in a question or
+  clue.
