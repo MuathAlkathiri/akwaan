@@ -153,10 +153,10 @@ describe.each(MUSIC_SCOPES)('a «مين أقرب» batch in %s', (scope) => {
     }
   });
 
-  // A batch can still ask for more «وين تقع على الخط؟» slots than a small bank
-  // holds (levantine and spacetoon hold 3); that is the bank's size, not a
-  // template with no entries, and it is refused before any spend.
-  it('refuses a slot only when the batch asks for more entries than the bank holds', () => {
+  // A batch never asks a bank for more entries than it holds
+  // (`familyBankRoom`): even levantine and spacetoon, whose «وين تقع على
+  // الخط؟» banks hold 3, fill every slot.
+  it('fills every banked slot of a 10-slot batch, whatever the seed', () => {
     for (const seed of SEEDS) {
       const slots =
         new GenerationPlannerService().plan({
@@ -173,23 +173,7 @@ describe.each(MUSIC_SCOPES)('a «مين أقرب» batch in %s', (scope) => {
         seed,
         used: new Set(),
       });
-      const held = new Map<string, number>(
-        catalog.families.map((family) => [
-          family.familyKey,
-          family.bank?.length ?? 0,
-        ]),
-      );
-      const asked = new Map<string, number>();
-      for (const slot of slots)
-        asked.set(slot.familyKey, (asked.get(slot.familyKey) ?? 0) + 1);
-      for (const ordinal of bank.unplanned) {
-        const familyKey = slots[ordinal].familyKey;
-        expect([
-          seed,
-          familyKey,
-          asked.get(familyKey)! > held.get(familyKey)!,
-        ]).toEqual([seed, familyKey, true]);
-      }
+      expect([seed, bank.unplanned]).toEqual([seed, []]);
     }
   });
 });
