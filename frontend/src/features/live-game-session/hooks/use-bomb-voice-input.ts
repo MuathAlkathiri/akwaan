@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import type { LiveSessionConnectionState } from "../model";
 import { useVoiceInput, type VoiceInputState } from "./use-voice-input";
 
@@ -11,23 +11,55 @@ import { useVoiceInput, type VoiceInputState } from "./use-voice-input";
  * — belongs to `useVoiceInput` and is shared. What stays here is the only part
  * that is Bomb's: a spoken "تخطي" is a command rather than an answer, and a
  * recognised answer submits immediately, because Bomb is played against a
- * 30-second clock and a confirmation tap would cost the team real time.
+ * 45-second clock and a confirmation tap would cost the team real time.
  *
  * That auto-submit policy is deliberately *not* in the shared hook. المرحلة uses
  * the same speech capability to fill a field the player then edits, which is the
  * right trade for a mechanic where a misheard word would waste a whole turn.
  */
 
-/** Spoken words that mean "skip", not "this is my answer". */
-const SKIP_WORDS = new Set(["تخطي", "تجاوز", "عدي"]);
+/**
+ * Spoken words that mean "skip", not "this is my answer", in their normalised
+ * spelling (see `normalizeSpokenWord`): «تخطى» and «عدى» arrive as «تخطي» and
+ * «عدي», «سكيپ» as «سكيب».
+ */
+const SKIP_WORDS = new Set([
+  "تخطي",
+  "تجاوز",
+  "عدي",
+  "سكيب",
+  "سكب",
+  "باس",
+  "غيره",
+  "skip",
+  "pass",
+]);
 
-function normalizeVoiceCommand(value: string): string {
-  return value
-    .normalize("NFKC")
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "")
-    .trim();
-}
+/** Two-word ways to say "skip", matched only as the whole utterance. */
+const SKIP_PHRASES = new Set(["اللي بعده", "الي بعده"]);
+
+/**
+ * What a player says around «سكيب» when they mean only «سكيب»: «ياخي سكيب»,
+ * «يلا تخطي». Nothing here can be the name the bomb is asking for.
+ */
+const SKIP_LEAD_INS = new Set([
+  "يا",
+  "ياخي",
+  "يخي",
+  "اخي",
+  "يلا",
+  "يالله",
+  "يله",
+  "خلاص",
+  "طيب",
+  "اوكي",
+  "ok",
+  "okay",
+  "لا",
+]);
+
+/** How long after a spoken skip another one is ignored. */
+export const VOICE_SKIP_COOLDOWN_MS = 1_500;
 
 /**
  * Sounds a player makes while finding the name, and nothing else. A reading
@@ -73,16 +105,46 @@ function normalizeSpokenWord(value: string): string {
     .normalize("NFKC")
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
+    .replace(/پ/g, "ب")
     .toLowerCase();
+}
+
+/** Normalised first: a diacritic is not a letter, and would split the word. */
+function spokenWords(transcript: string): string[] {
+  return normalizeSpokenWord(transcript)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+/**
+ * True when the whole utterance is a request to skip: «سكيب», «تخطى», «سكيب
+ * سكيب», «ياخي سكيب», «اللي بعده».
+ *
+ * Short on purpose. In a loud majlis the engine also hears the room, and a
+ * skip costs the team three seconds and the item: «سكيب» inside someone else's
+ * long sentence, or beside a word that could be the answer («عدي الدوسري»), is
+ * never a skip. One or two words where every word is a skip word or a lead-in,
+ * at least one of them a skip word; a skip word said three times over is the
+ * same request.
+ */
+export function isSpokenSkip(transcript: string): boolean {
+  const words = spokenWords(transcript);
+  if (words.length === 0) return false;
+  if (SKIP_PHRASES.has(words.join(" "))) return true;
+  const skips = words.filter((word) => SKIP_WORDS.has(word)).length;
+  if (skips === 0) return false;
+  if (skips === words.length) return words.length <= 3;
+  return (
+    words.length <= 2 &&
+    words.every((word) => SKIP_WORDS.has(word) || SKIP_LEAD_INS.has(word))
+  );
 }
 
 /** True when everything heard was hesitation: nothing for the server to judge. */
 export function isOnlyHesitation(transcript: string): boolean {
-  const words = transcript
-    .split(/[^\p{L}\p{N}]+/u)
-    .map(normalizeSpokenWord)
-    .filter(Boolean);
+  const words = spokenWords(transcript);
   return words.length > 0 && words.every((word) => HESITATION_WORDS.has(word));
 }
 
@@ -109,12 +171,23 @@ export function useBombVoiceInput({
    */
   onReading?: (reading: string) => void;
 }) {
+  // When the last spoken skip went out. Engines repeat a final, and a player
+  // says «سكيب سكيب» as two sentences: without this, one request would throw
+  // away two items and six seconds.
+  const lastSkipAtRef = useRef(Number.NEGATIVE_INFINITY);
+
   const onFinalTranscript = useCallback(
     (finalTranscript: string, alternatives: string[]) => {
-      // Only the top reading can skip. A runner-up that happens to sound like
-      // "تخطي" would throw the item away and cost the team five seconds, which
-      // is a bad trade for a guess the engine itself ranked second.
-      if (SKIP_WORDS.has(normalizeVoiceCommand(finalTranscript))) {
+      // Only the top reading of a final can skip. A runner-up that happens to
+      // sound like "تخطي" would throw the item away and cost the team three
+      // seconds, which is a bad trade for a guess the engine itself ranked
+      // second; and an interim reading is never a skip, only a final.
+      if (isSpokenSkip(finalTranscript)) {
+        const now = Date.now();
+        // Inside the cooldown it is the same request again: not a skip, and
+        // not an answer either.
+        if (now - lastSkipAtRef.current < VOICE_SKIP_COOLDOWN_MS) return;
+        lastSkipAtRef.current = now;
         onSkip();
         return;
       }
@@ -127,8 +200,9 @@ export function useBombVoiceInput({
 
   const onInterimTranscript = useCallback(
     (reading: string) => {
-      // "تخطي" half-heard is a command on its way, not a guess at the name.
-      if (SKIP_WORDS.has(normalizeVoiceCommand(reading))) return;
+      // "تخطي" half-heard is a command on its way, not a guess at the name. It
+      // never skips from here: only a final reading does.
+      if (isSpokenSkip(reading)) return;
       if (isOnlyHesitation(reading)) return;
       onReading?.(reading);
     },

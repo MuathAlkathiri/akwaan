@@ -199,5 +199,40 @@ describe('spoken answer matching', () => {
       expect(pool(['كريستيانو'], ['كرستيانو'], ['كريستيانو'])).toBeUndefined();
       expect(pool(['بورشه'], ['Porsche'], ['بورشه'])).toBeUndefined();
     });
+
+    it('takes a short name through the slips a Gulf room and a recogniser make', () => {
+      // ض/ظ and ث/ت are one sound in Gulf speech; a recogniser drops ع and
+      // hears ح as ه. Each is one slip, and fits a three-letter name.
+      expect(hit(['تور'], ['ثور'])).toBe(0);
+      expect(hit(['الظبع'], ['الضبع'])).toBe(0);
+      expect(hit(['همد'], ['حمد'])).toBe(0);
+      expect(hit(['هوت'], ['حوت'])).toBe(0);
+      expect(hit(['فحد'], ['فهد'])).toBe(0);
+      expect(hit(['امر'], ['عمر'])).toBe(0);
+      expect(hit(['هذا تور'], ['ثور'])).toBe(0);
+      // A four-letter name already allowed any one slip; it still does.
+      expect(hit(['ظاري'], ['ضاري'])).toBe(0);
+      expect(hit(['ميثي'], ['ميسي'])).toBe(0);
+      expect(hit(['كطر'], ['قطر'])).toBe(0);
+    });
+
+    it('still refuses a short name that is a different word', () => {
+      expect(hit(['فين'], ['فيل'])).toBeUndefined();
+      expect(hit(['اسط'], ['أسد'])).toBeUndefined();
+      expect(hit(['نور'], ['ثور'])).toBeUndefined();
+      // Two letters leave no room for any slip.
+      expect(hit(['ضب'], ['دب'])).toBeUndefined();
+      // Two slips in three letters is another word.
+      expect(hit(['تحر'], ['ثهر'])).toBeUndefined();
+    });
+
+    it('lets a pool answer refuse a homophone slip toward it', () => {
+      // «تور» is one slip from «ثور», but it is exactly «تور», another item.
+      expect(pool(['تور'], ['ثور'], ['تور'])).toBeUndefined();
+      expect(pool(['همد'], ['حمد'], ['همد'])).toBeUndefined();
+      expect(pool(['ظب'], ['ضب'], ['دب'])).toBeUndefined();
+      // A pool answer further away blocks nothing.
+      expect(pool(['تور'], ['ثور'], ['نور', 'نمر'])).toBe(0);
+    });
   });
 });

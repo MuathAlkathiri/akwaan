@@ -236,9 +236,10 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
         'سباق تعرّف على الأفلام: خمسة أدلة متدرجة، وأول فريق يحجز الإجابة يجاوب.',
       defaultPresentation: {
         inputType: 'phone-text',
-        // The clue cadence. The claim window (5s) is a fixed product rule and
-        // lives in code, not here; this is the visible reveal rhythm.
-        timerSeconds: 3,
+        // The clue cadence (10s per clue). The claim window (10s, the
+        // LAQATHA_CLAIM_SECONDS rule) lives in code, not here; this is the
+        // visible reveal rhythm.
+        timerSeconds: 10,
         soundPack: null,
         revealStyle: null,
       },
