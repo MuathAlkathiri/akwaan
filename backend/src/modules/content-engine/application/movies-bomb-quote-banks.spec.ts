@@ -53,13 +53,13 @@ describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope
     })),
   );
 
-  it('holds both quote families with at least four entries each', () => {
+  it('holds both quote families with at least five entries each', () => {
     expect(cardFamilies.map((family) => family.familyKey).sort()).toEqual([
       'quote-missing-word',
       'quote-to-movie',
     ]);
     for (const family of cardFamilies)
-      expect([family.familyKey, family.bank!.length >= 4]).toEqual([
+      expect([family.familyKey, family.bank!.length >= 5]).toEqual([
         family.familyKey,
         true,
       ]);

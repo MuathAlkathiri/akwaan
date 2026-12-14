@@ -25,9 +25,10 @@ const clip = (
 });
 
 describe('the pinned «تقليد الصوت» registry', () => {
-  it('ships the owner’s list valid, in nine Scopes, all from YouTube', () => {
+  it('ships the owner’s lists valid, Music and Movies, all from YouTube', () => {
     expect(validatePinnedVoiceMimicClips(VOICE_MIMIC_CLIPS)).toEqual([]);
-    expect(VOICE_MIMIC_CLIPS).toHaveLength(31);
+    // 31 Music clips, then 18 Movies clips (2026-12-14).
+    expect(VOICE_MIMIC_CLIPS).toHaveLength(49);
     const perScope = (scope: string) =>
       pinnedVoiceMimicClipsForScope(scope).length;
     expect({
@@ -41,6 +42,10 @@ describe('the pinned «تقليد الصوت» registry', () => {
       'levantine-music': perScope('levantine-music'),
       sheilat: perScope('sheilat'),
       'zaman-al-tayyibin': perScope('zaman-al-tayyibin'),
+      superheroes: perScope('superheroes'),
+      fantasy: perScope('fantasy'),
+      'disney-pixar': perScope('disney-pixar'),
+      'movies-mix': perScope('movies-mix'),
     }).toEqual({
       'saudi-music': 4,
       'gulf-music': 4,
@@ -53,6 +58,10 @@ describe('the pinned «تقليد الصوت» registry', () => {
       sheilat: 2,
       // No clip yet: its voice-mimic slots stay the model's.
       'zaman-al-tayyibin': 0,
+      superheroes: 4,
+      fantasy: 4,
+      'disney-pixar': 5,
+      'movies-mix': 5,
     });
     for (const clip of VOICE_MIMIC_CLIPS) {
       expect([clip.key, Object.keys(clip.source)]).toEqual([
@@ -117,7 +126,7 @@ describe('the pinned «تقليد الصوت» registry', () => {
       { maxRecordSeconds: 9 },
       'maxRecordSeconds',
     ],
-    ['a Scope outside Music', { scopeKey: 'naruto' }, 'scopeKey'],
+    ['a Scope outside Music and Movies', { scopeKey: 'naruto' }, 'scopeKey'],
     [
       'an empty transcript',
       { referenceTranscript: ' ' },

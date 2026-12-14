@@ -744,6 +744,30 @@ established usage.
             "سرك"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "bq-dp-nemo-just-keep",
+          "variant": "missing-word",
+          "cardText": "Just keep ____",
+          "brief": "«البحث عن نيمو» (دوري). نص البطاقة (cardText) حرفيًا: «Just keep ____». والجواب «swimming». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "البحث عن نيمو",
+            "دوري"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Dory: Just keep swimming — Finding Nemo (2003)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Dory's catchphrase in Finding Nemo is 'Just keep swimming'."
+            }
+          ],
+          "accepted": [
+            "swimming"
+          ],
+          "difficulty": "easy"
         }
       ]
     },
