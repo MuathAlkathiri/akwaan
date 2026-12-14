@@ -409,7 +409,10 @@ describe('planFamilyBank', () => {
     expect([...plans.keys()]).toEqual([1]);
   });
 
-  it('still refuses a template with no entry on the bank’s own challenge, or one paused', () => {
+  // Before 2026-12-14 both slots were refused. A slot is still never written
+  // from nothing, but it now draws an entry of another open template of its
+  // family and moves to that template; only an empty bank refuses.
+  it('moves a slot on a paused or bankless template to the banked one, while an entry is left', () => {
     const shared = [
       {
         familyKey: 'stats',
@@ -422,7 +425,7 @@ describe('planFamilyBank', () => {
         bank: [{ key: 'g1', variant: 'gestation', brief: 'g1' }],
       },
     ];
-    const { unplanned } = planFamilyBank({
+    const { plans, unplanned } = planFamilyBank({
       families: shared,
       slots: [
         { familyKey: 'stats', variantKey: 'weight' },
@@ -430,7 +433,12 @@ describe('planFamilyBank', () => {
       ],
       seed: 'job',
     });
-    expect(unplanned).toEqual([0, 1]);
+    expect(plans.get(0)).toEqual({
+      familyKey: 'stats',
+      entry: { key: 'g1', variant: 'gestation', brief: 'g1' },
+      variantKey: 'gestation',
+    });
+    expect(unplanned).toEqual([1]);
   });
 
   it('prefers an entry the library does not hold yet', () => {
@@ -1163,5 +1171,118 @@ describe('«مين أقرب» bank sliders with two named ends (Music, 2026-12-1
     };
     expect(closestBankDirectReadings(plain.slider!)).toBe(1);
     expect(isClosestBankDirectEntry(plain)).toBe(true);
+  });
+});
+
+describe('planFamilyBank: another template of the family before FAMILY_BANK_EXHAUSTED (2026-12-14)', () => {
+  const entry = (key: string, variant?: string): FamilyBankEntry =>
+    ({ key, brief: key, ...(variant ? { variant } : {}) }) as FamilyBankEntry;
+  const family = (
+    bank: FamilyBankEntry[],
+    variants: Array<{ key: string; status?: string; pausedFor?: string[] }> = [
+      { key: 'a' },
+      { key: 'b' },
+    ],
+  ) => ({ familyKey: 'fam', bank, variants });
+  const slot = (variantKey?: string) => ({
+    familyKey: 'fam',
+    ...(variantKey ? { variantKey } : {}),
+  });
+  const plan = (
+    f: ReturnType<typeof family>,
+    slots: Array<ReturnType<typeof slot>>,
+    used: string[] = [],
+  ) =>
+    planFamilyBank({
+      families: [f],
+      slots,
+      seed: 'job',
+      used: new Set(used.map((key) => `family-bank:fam:${key}`)),
+      mechanicKey: 'bomb',
+    });
+
+  it('draws the slot’s own template while it has an entry, and keeps the template', () => {
+    const result = plan(family([entry('a1', 'a'), entry('b1', 'b')]), [
+      slot('a'),
+    ]);
+    expect(result.plans.get(0)).toEqual({
+      familyKey: 'fam',
+      entry: entry('a1', 'a'),
+    });
+    expect(result.unplanned).toEqual([]);
+  });
+
+  it('counts an entry written for no template as the slot’s own', () => {
+    const result = plan(family([entry('any'), entry('b1', 'b')]), [slot('a')]);
+    expect(result.plans.get(0)?.entry.key).toBe('any');
+    expect(result.plans.get(0)?.variantKey).toBeUndefined();
+  });
+
+  it('moves a slot to another template when its own has nothing left, and says which', () => {
+    const result = plan(
+      family([entry('a1', 'a'), entry('b1', 'b'), entry('b2', 'b')]),
+      [slot('a'), slot('a'), slot('a')],
+    );
+    expect(result.unplanned).toEqual([]);
+    const drawn = [0, 1, 2].map((ordinal) => result.plans.get(ordinal)!);
+    expect(new Set(drawn.map((p) => p.entry.key))).toEqual(
+      new Set(['a1', 'b1', 'b2']),
+    );
+    for (const p of drawn) {
+      expect(p.variantKey).toBe(p.entry.variant === 'a' ? undefined : 'b');
+    }
+  });
+
+  it('refuses only when no entry is left for any open template', () => {
+    const result = plan(family([entry('a1', 'a'), entry('b1', 'b')]), [
+      slot('a'),
+      slot('a'),
+      slot('a'),
+    ]);
+    expect(result.plans.size).toBe(2);
+    expect(result.unplanned).toEqual([2]);
+  });
+
+  it('never draws an entry of a template paused, or closed to the challenge', () => {
+    const paused = plan(
+      family(
+        [entry('a1', 'a'), entry('b1', 'b')],
+        [{ key: 'a' }, { key: 'b', status: 'paused' }],
+      ),
+      [slot('a'), slot('a')],
+    );
+    expect(paused.plans.get(0)?.entry.key).toBe('a1');
+    expect(paused.unplanned).toEqual([1]);
+    const closed = plan(
+      family(
+        [entry('a1', 'a'), entry('b1', 'b')],
+        [{ key: 'a' }, { key: 'b', pausedFor: ['bomb'] }],
+      ),
+      [slot('a'), slot('a')],
+    );
+    expect(closed.unplanned).toEqual([1]);
+  });
+
+  it('prefers another template’s fresh entry to repeating one the library holds', () => {
+    const result = plan(
+      family([entry('a1', 'a'), entry('b1', 'b')]),
+      [slot('a')],
+      ['a1'],
+    );
+    expect(result.plans.get(0)).toEqual({
+      familyKey: 'fam',
+      entry: entry('b1', 'b'),
+      variantKey: 'b',
+    });
+  });
+
+  it('still reuses a library entry rather than refuse, when nothing fresh is left', () => {
+    const result = plan(
+      family([entry('a1', 'a'), entry('b1', 'b')]),
+      [slot('a')],
+      ['a1', 'b1'],
+    );
+    expect(result.plans.get(0)?.entry.key).toBe('a1');
+    expect(result.unplanned).toEqual([]);
   });
 });

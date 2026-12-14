@@ -2850,6 +2850,128 @@ time-sensitive fact. Arabic transliterations must match common usage
             "ورلد"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "int-smile-ending",
+          "variant": "missing-word",
+          "cardText": "If the world was ____",
+          "brief": "«Die With A Smile» (Lady Gaga & Bruno Mars). نص البطاقة (cardText) حرفيًا: «If the world was ____». والجواب «ending». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Die With A Smile",
+            "Lady Gaga",
+            "Bruno Mars"
+          ],
+          "readings": [
+            {
+              "source": "karaoketexty.cz",
+              "quote": "If the world was ending, I'd wanna be next to you"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "If the world was ending — Lady Gaga & Bruno Mars"
+            }
+          ],
+          "accepted": [
+            "ending"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-birds-together",
+          "variant": "missing-word",
+          "cardText": "we should stick ____",
+          "brief": "«Birds of a Feather» (Billie Eilish). نص البطاقة (cardText) حرفيًا: «we should stick ____». والجواب «together». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Birds of a Feather",
+            "Billie Eilish"
+          ],
+          "readings": [
+            {
+              "source": "zolex.dk",
+              "quote": "Birds of a feather, we should stick together"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "Birds of a feather, we should stick together — Billie Eilish"
+            }
+          ],
+          "accepted": [
+            "together"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-espresso-nintendo",
+          "variant": "missing-word",
+          "cardText": "Switch it up like ____",
+          "brief": "«Espresso» (Sabrina Carpenter). نص البطاقة (cardText) حرفيًا: «Switch it up like ____». والجواب «Nintendo». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Espresso",
+            "Sabrina Carpenter"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "Switch it up like Nintendo"
+            },
+            {
+              "source": "genius.com",
+              "quote": "Switch it up like Nintendo — Sabrina Carpenter (Espresso)"
+            }
+          ],
+          "accepted": [
+            "Nintendo",
+            "نينتندو"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-bohemian-fantasy",
+          "variant": "missing-word",
+          "cardText": "Is this just ____",
+          "brief": "«Bohemian Rhapsody» (Queen). نص البطاقة (cardText) حرفيًا: «Is this just ____». والجواب «fantasy». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Bohemian Rhapsody",
+            "Queen"
+          ],
+          "readings": [
+            {
+              "source": "songfacts.com",
+              "quote": "Is this the real life? Is this just fantasy?"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "Is this just fantasy — Queen (Bohemian Rhapsody)"
+            }
+          ],
+          "accepted": [
+            "fantasy"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-eminem-spaghetti",
+          "variant": "missing-word",
+          "cardText": "knees weak, arms are ____",
+          "brief": "«Lose Yourself» (Eminem). نص البطاقة (cardText) حرفيًا: «knees weak, arms are ____». والجواب «heavy». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Lose Yourself",
+            "Eminem"
+          ],
+          "readings": [
+            {
+              "source": "genius.com",
+              "quote": "His palms are sweaty, knees weak, arms are heavy"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "knees weak, arms are heavy — Eminem (Lose Yourself)"
+            }
+          ],
+          "accepted": [
+            "heavy"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -3017,6 +3139,132 @@ time-sensitive fact. Arabic transliterations must match common usage
             "ثريلر"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "int-adele-california",
+          "variant": "name-the-song",
+          "cardText": "can you hear me?",
+          "brief": "«Hello» (Adele). نص البطاقة (cardText) حرفيًا: «can you hear me?». والجواب «Hello». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Hello",
+            "Adele"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "Hello, can you hear me? I'm in California dreaming"
+            },
+            {
+              "source": "genius.com",
+              "quote": "Hello, can you hear me? — Adele"
+            }
+          ],
+          "accepted": [
+            "Hello",
+            "هيلو",
+            "هلو"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-sheeran-bar",
+          "variant": "name-the-song",
+          "cardText": "find a lover",
+          "brief": "«Shape of You» (Ed Sheeran). نص البطاقة (cardText) حرفيًا: «find a lover». والجواب «Shape of You». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Shape of You",
+            "Ed Sheeran"
+          ],
+          "readings": [
+            {
+              "source": "ultimate-guitar.com",
+              "quote": "The club isn't the best place to find a lover"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "The club isn't the best place to find a lover — Ed Sheeran"
+            }
+          ],
+          "accepted": [
+            "Shape of You",
+            "شيب اوف يو"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-benson-please-stay",
+          "variant": "name-the-song",
+          "cardText": "Please stay, I need",
+          "brief": "«Beautiful Things» (Benson Boone). نص البطاقة (cardText) حرفيًا: «Please stay, I need». والجواب «Beautiful Things». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Beautiful Things",
+            "Benson Boone"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "Please stay, I want you, I need you, oh, God"
+            },
+            {
+              "source": "genius.com",
+              "quote": "I want you, I need you, oh God — Benson Boone (Beautiful Things)"
+            }
+          ],
+          "accepted": [
+            "Beautiful Things",
+            "بيوتيفول ثينقز"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-weeknd-drowning",
+          "variant": "name-the-song",
+          "cardText": "drowning in the night",
+          "brief": "«Blinding Lights» (The Weeknd). نص البطاقة (cardText) حرفيًا: «drowning in the night». والجواب «Blinding Lights». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Blinding Lights",
+            "The Weeknd"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "I said, ooh, I'm drowning in the night"
+            },
+            {
+              "source": "genius.com",
+              "quote": "I'm drowning in the night — The Weeknd (Blinding Lights)"
+            }
+          ],
+          "accepted": [
+            "Blinding Lights",
+            "بلايندنق لايتس"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "int-billie-bloody-nose",
+          "variant": "name-the-song",
+          "cardText": "White shirt, now red",
+          "brief": "«bad guy» (Billie Eilish). نص البطاقة (cardText) حرفيًا: «White shirt, now red». والجواب «bad guy». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "bad guy",
+            "Billie Eilish"
+          ],
+          "readings": [
+            {
+              "source": "genius.com",
+              "quote": "White shirt, now red, my bloody nose"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "White shirt, now red, my bloody nose — Billie Eilish (bad guy)"
+            }
+          ],
+          "accepted": [
+            "bad guy",
+            "باد قاي"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5

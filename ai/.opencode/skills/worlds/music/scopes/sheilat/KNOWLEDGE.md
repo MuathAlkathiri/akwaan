@@ -1629,6 +1629,126 @@ associations are deterministic and safe for flagship material.
             "غمازتين"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "sh-fahad-saudi-tawheed",
+          "variant": "missing-word",
+          "cardText": "يا بيرق التوحيد فوق ____ والبروق",
+          "brief": "«هذا السعودي فوق فوق» (فهد بن فصلا). نص البطاقة (cardText) حرفيًا: «يا بيرق التوحيد فوق ____ والبروق». والجواب «العلالي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هذا السعودي فوق فوق",
+            "فهد بن فصلا"
+          ],
+          "readings": [
+            {
+              "source": "aghanilyrics.com",
+              "quote": "يا بيرق التوحيد فوق .. فوق العلالي والبروق"
+            },
+            {
+              "source": "words0.com",
+              "quote": "فوق العلالي والبروق — فهد بن فصلا"
+            }
+          ],
+          "accepted": [
+            "العلالي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-nader-allah-sahr",
+          "variant": "missing-word",
+          "cardText": "سهران ويا جروحي والشوق طلع ____",
+          "brief": "«الله لا يوفقهم» (نادر الشراري). نص البطاقة (cardText) حرفيًا: «سهران ويا جروحي والشوق طلع ____». والجواب «روحي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الله لا يوفقهم",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "aghanilyrics.com",
+              "quote": "سهران ويا جروحي والشوق طلع روحي"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "سهران ويا جروحي والشوق طلع روحي — نادر الشراري"
+            }
+          ],
+          "accepted": [
+            "روحي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-gharib-kheiba-mawt",
+          "variant": "missing-word",
+          "cardText": "موقف وداعه شبيه ____",
+          "brief": "«خيبة» (غريب آل مخلص). نص البطاقة (cardText) حرفيًا: «موقف وداعه شبيه ____». والجواب «الموت». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "خيبة",
+            "غريب آل مخلص"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "دمعي يفضفض وانا مكبوت.. موقف وداعه شبيه الموت"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "موقف وداعه شبيه الموت — غريب آل مخلص (خيبة)"
+            }
+          ],
+          "accepted": [
+            "الموت"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-bader-taaban-salamah",
+          "variant": "missing-word",
+          "cardText": "درب السلامة لو نويت ____",
+          "brief": "«تعبان» (بدر العزي). نص البطاقة (cardText) حرفيًا: «درب السلامة لو نويت ____». والجواب «تروح». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تعبان",
+            "بدر العزي"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "درب السلامة لو نويت تروح .. درب السلامة يا أغلى من الروح"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "درب السلامة لو نويت تروح — بدر العزي (تعبان)"
+            }
+          ],
+          "accepted": [
+            "تروح"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-majed-adaj-fannan",
+          "variant": "missing-word",
+          "cardText": "مياس خصره جلطة مرسوم بريشة ____",
+          "brief": "«أدعج عيون» (ماجد الرسلاني). نص البطاقة (cardText) حرفيًا: «مياس خصره جلطة مرسوم بريشة ____». والجواب «فنان». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أدعج عيون",
+            "ماجد الرسلاني"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "مياس خصره جلطة مرسوم بريشة فنان"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "مرسوم بريشة فنان — ماجد الرسلاني (أدعج عيون)"
+            }
+          ],
+          "accepted": [
+            "فنان"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -1785,6 +1905,129 @@ associations are deterministic and safe for flagship material.
             "انهيار"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "sh-fahad-tamnouh-beit",
+          "variant": "name-the-song",
+          "cardText": "أمر من قدام بيته",
+          "brief": "«طمنوه» (فهد بن فصلا). نص البطاقة (cardText) حرفيًا: «أمر من قدام بيته». والجواب «طمنوه». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "طمنوه",
+            "فهد بن فصلا"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "يدري اني كل يوم امر من قدام بيته"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "أمر من قدام بيته — فهد بن فصلا (طمنوه)"
+            }
+          ],
+          "accepted": [
+            "طمنوه",
+            "تمنوه"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-gharib-minak-tab",
+          "variant": "name-the-song",
+          "cardText": "يا طب جروحي كلها",
+          "brief": "«منك مجروح» (غريب آل مخلص). نص البطاقة (cardText) حرفيًا: «يا طب جروحي كلها». والجواب «منك مجروح». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "منك مجروح",
+            "غريب آل مخلص"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "انت اللي بشوفك أهنى يا طب جروحي كلها"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "يا طب جروحي كلها — غريب آل مخلص (منك مجروح)"
+            }
+          ],
+          "accepted": [
+            "منك مجروح"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-bader-intahaina-khaira",
+          "variant": "name-the-song",
+          "cardText": "والنهاية صعبة ومرة",
+          "brief": "«انتهينا» (بدر العزي). نص البطاقة (cardText) حرفيًا: «والنهاية صعبة ومرة». والجواب «انتهينا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "انتهينا",
+            "بدر العزي"
+          ],
+          "readings": [
+            {
+              "source": "words0.com",
+              "quote": "انتهينا يالله الخيره والنهاية صعبة ومرة"
+            },
+            {
+              "source": "aghanilyrics.com",
+              "quote": "والنهاية صعبة ومرة — بدر العزي (انتهينا)"
+            }
+          ],
+          "accepted": [
+            "انتهينا",
+            "كلامي انتهى"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-majed-zeinak-malak",
+          "variant": "name-the-song",
+          "cardText": "والقلب دار ولعت نار",
+          "brief": "«زينك دمار» (ماجد الرسلاني). نص البطاقة (cardText) حرفيًا: «والقلب دار ولعت نار». والجواب «زينك دمار». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "زينك دمار",
+            "ماجد الرسلاني"
+          ],
+          "readings": [
+            {
+              "source": "almofiid.com",
+              "quote": "زينك دمار.. والقلب دار.. ولعت نار بروحي"
+            },
+            {
+              "source": "lyrics-arabic.com",
+              "quote": "والقلب دار ولعت نار — ماجد الرسلاني (زينك دمار)"
+            }
+          ],
+          "accepted": [
+            "زينك دمار"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-fahad-saudi-ammar",
+          "variant": "name-the-song",
+          "cardText": "عمار يا داري عمار",
+          "brief": "«هذا السعودي فوق فوق» (فهد بن فصلا). نص البطاقة (cardText) حرفيًا: «عمار يا داري عمار». والجواب «هذا السعودي فوق فوق». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هذا السعودي فوق فوق",
+            "فهد بن فصلا"
+          ],
+          "readings": [
+            {
+              "source": "elteeta.com",
+              "quote": "عمار يا داري عمار .. طفرة ونهضة وازدهار"
+            },
+            {
+              "source": "words0.com",
+              "quote": "عمار يا داري عمار — فهد بن فصلا (هذا السعودي فوق فوق)"
+            }
+          ],
+          "accepted": [
+            "هذا السعودي فوق فوق",
+            "هذا السعودي"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
