@@ -22,6 +22,7 @@ import {
   formatFirstNoteSongCatalog,
   type FirstNoteSongCatalog,
 } from './first-note-song-catalog.service';
+import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 
 /**
  * من أول نغمة from the song catalog (owner, 2026-12-08): the engine lists the
@@ -60,10 +61,21 @@ const catalogService = (
 ) => {
   const fake = store(songs);
   const service = new FirstNoteSongCatalogService(fake, {
+    pinnedSongs: ARTIST_PATH_PINS,
     sleep: async () => undefined,
     random: options.random ?? (() => 0),
   });
   return { service, fake };
+};
+
+/**
+ * The pinned registry as it stood before 2026-12-14, when only زمن الطيبين
+ * pinned its songs. Every Scope with chosen artists now pins as well, so the
+ * artist catalog (tiers, years, second store ids) is reached through a Scope
+ * with no pins of its own — stated here, not inherited from the real data.
+ */
+const ARTIST_PATH_PINS = {
+  'zaman-al-tayyibin': FIRST_NOTE_SONG_REGISTRY['zaman-al-tayyibin'],
 };
 
 describe('من أول نغمة artist registry', () => {
@@ -199,6 +211,7 @@ describe('من أول نغمة song catalog', () => {
       }),
     };
     const service = new FirstNoteSongCatalogService(fake, {
+      pinnedSongs: ARTIST_PATH_PINS,
       sleep: async () => undefined,
     });
     const catalog = await service.build({
@@ -752,6 +765,7 @@ describe('من أول نغمة song catalog: thin pools and second store ids', (
       }),
     };
     const service = new FirstNoteSongCatalogService(fake, {
+      pinnedSongs: ARTIST_PATH_PINS,
       sleep: async () => undefined,
       random: () => 0,
     });

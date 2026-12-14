@@ -1,5 +1,4 @@
 import {
-  FIRST_NOTE_SONG_FAMES,
   decadeLabelAr,
   firstNoteSongFameOfVariant,
   songTitleKey,
@@ -33,9 +32,36 @@ const titlesOf = (pin: FirstNotePinnedSong): string[] => [
 ];
 
 /**
- * Whether the unused pins can fill the batch, fame by fame. A slot with no
- * fame takes any pin.
+ * How many of a batch's slots these pins can fill, fame by fame: a slot of
+ * one fame takes a pin of that fame, a slot with no fame takes any pin left.
+ * A singer may fill two slots (owner, 2026-12-15): a batch tops up the
+ * Scope's stock, it is not one round of play, so the pins run out before
+ * the model names a song. One song still fills one slot only.
  */
+export function pinnedSlotsCovered(
+  pins: readonly Pick<FirstNotePinnedSong, 'fame'>[],
+  slotFames: readonly (FirstNoteSongFame | null)[],
+): number {
+  const left = new Map<FirstNoteSongFame, number>();
+  for (const pin of pins) left.set(pin.fame, (left.get(pin.fame) ?? 0) + 1);
+  let filled = 0;
+  let untiered = 0;
+  for (const fame of slotFames) {
+    if (!fame) {
+      untiered += 1;
+      continue;
+    }
+    const free = left.get(fame) ?? 0;
+    if (!free) continue;
+    left.set(fame, free - 1);
+    filled += 1;
+  }
+  let rest = 0;
+  for (const free of left.values()) rest += free;
+  return filled + Math.min(untiered, rest);
+}
+
+/** Whether the unused pins can fill the whole batch, fame by fame. */
 export function pinsCoverBatch(
   scope: FirstNoteSongScope,
   input: {
@@ -48,19 +74,10 @@ export function pinsCoverBatch(
   const free = scope.songs.filter(
     (song) => !used.has(pinnedEntityId(song.trackId)),
   );
-  // One song per singer in a batch, so a singer counts once.
-  const singers = (songs: readonly FirstNotePinnedSong[]) =>
-    new Set(songs.map((song) => song.artist.artistId)).size;
-  for (const fame of FIRST_NOTE_SONG_FAMES) {
-    let wanted = 0;
-    for (let ordinal = 0; ordinal < input.count; ordinal += 1) {
-      if (firstNoteSongFameOfVariant(input.variantKeys[ordinal]) === fame)
-        wanted += 1;
-    }
-    if (singers(free.filter((song) => song.fame === fame)) < wanted)
-      return false;
-  }
-  return singers(free) >= input.count;
+  const fames = Array.from({ length: input.count }, (_, ordinal) =>
+    firstNoteSongFameOfVariant(input.variantKeys[ordinal]),
+  );
+  return pinnedSlotsCovered(free, fames) >= input.count;
 }
 
 /**
@@ -202,7 +219,16 @@ export function openSongGuidance(input: {
   singers: readonly string[];
   used: readonly string[];
   spares?: number;
+  /**
+   * The unused pins this batch must spend before the model names a song
+   * (owner, 2026-12-15): too few to fill it, but asked first.
+   */
+  pinned?: readonly Pick<
+    FirstNotePinnedSong,
+    'titleAr' | 'alternates' | 'artist' | 'fame' | 'countryAr'
+  >[];
 }): string {
+  const pinned = input.pinned ?? [];
   // The used list went last, after the singers this Scope had asked, and the
   // model named «يا مسافر وحدك» from it anyway: the singers line steers it to
   // each singer's best-known song, which is the one already asked. The list
@@ -211,6 +237,15 @@ export function openSongGuidance(input: {
     '## FIRST NOTE TASK',
     `من أول نغمة is an auction. Both teams see one clue, then bid on how few seconds of the song they need to name it (${input.maxBidSeconds} at most). The winner hears exactly that many seconds and types the title.`,
     'Each item is ONE real, released song that belongs to this Scope. You write no question: you choose the song, its clue and its accepted answers. A person then picks the recording and where the clip starts.',
+    pinned.length
+      ? [
+          `PINNED SONGS FIRST (${pinned.length}): these songs of this Scope are verified and not yet asked. Spend every one of them before you name a song of your own: a slot takes a pinned song of its fame while one is left. Take one song per singer from this list first; a second song of a singer only once every singer here has one. Copy the title into songTitleAr and the singer into artistAr exactly as written here. Only the slots left once the whole list is spent take songs you name yourself.`,
+          ...pinned.map(
+            (pin) =>
+              `- ${[pin.titleAr, ...(pin.alternates ?? [])].join(' / ')} — ${pin.artist.nameAr} | ${pin.fame.toUpperCase()} | ${pin.countryAr}`,
+          ),
+        ].join('\n')
+      : '',
     input.used.length
       ? `ALREADY ASKED (${input.used.length}): every song this Scope has used is taken, under any spelling or other name; a song from this list is thrown away and its slot is lost. A singer named here is still welcome, with a different song.\n${input.used.map((label) => `- ${label}`).join('\n')}`
       : '',
@@ -223,7 +258,9 @@ export function openSongGuidance(input: {
       ? `Singers this Scope has asked so far, as a guide to its voice (others of the same kind are welcome). Their famous songs are mostly in ALREADY ASKED: choose another of their songs, or another singer: ${input.singers.join('، ')}.`
       : '',
     "Clues: artist (the singer's Arabic name) or other (the colour and country of the song, e.g. «طرب كويتي», «طرب حضرمي»). Where a slot asks for an era clue, give an other clue: the decade of a song you name cannot be checked, so it is never shown. Never a year or a decade, never an album, never a word of the title or a lyric, never a label like «الفنان:».",
-    'One song per singer in the batch, spares included.',
+    pinned.length
+      ? 'Among the songs you name yourself, spares included, one song per singer, and never a singer of the PINNED SONGS list.'
+      : 'One song per singer in the batch, spares included.',
     'The answer is the song title, typed. Add only other names fans really use for it.',
     input.spares
       ? `SPARES: also return ${input.spares} spare songs in spares, by singers not used in candidates or in each other, under the same rules, each with its fame (icon or known), at least one of each. A slot whose song cannot be used takes a spare of its fame.`

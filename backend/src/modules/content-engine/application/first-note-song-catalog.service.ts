@@ -19,8 +19,10 @@ import {
   songTitleKey,
   type FirstNotePinnedSong,
   type FirstNoteSongFame,
+  type FirstNoteSongRegistry,
   type FirstNoteSongScope,
 } from '../domain/first-note-songs';
+import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import type {
   ArtistSong,
   ItunesSongPreviewDiscoveryProvider,
@@ -53,6 +55,12 @@ export interface FirstNoteSongCatalogOptions {
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
   random?: () => number;
+  /**
+   * The pinned songs to read; absent, the real registry. Since 2026-12-14
+   * every Scope with chosen artists also pins its songs, so the artist path
+   * is reached only through a Scope with no pins — which a test states here.
+   */
+  pinnedSongs?: FirstNoteSongRegistry;
 }
 
 /** Songs offered per artist: the store ranks them, so the first are the known ones. */
@@ -83,6 +91,7 @@ export class FirstNoteSongCatalogService {
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly now: () => number;
   private readonly random: () => number;
+  private readonly pinnedSongs: FirstNoteSongRegistry;
 
   constructor(
     private readonly store: Pick<
@@ -94,6 +103,7 @@ export class FirstNoteSongCatalogService {
       >,
     options: FirstNoteSongCatalogOptions = {},
   ) {
+    this.pinnedSongs = options.pinnedSongs ?? FIRST_NOTE_SONG_REGISTRY;
     this.spacingMs = options.spacingMs ?? 3_200;
     this.cacheTtlMs = options.cacheTtlMs ?? 6 * 60 * 60 * 1000;
     this.sleep =
@@ -106,7 +116,7 @@ export class FirstNoteSongCatalogService {
   /** Whether the Scope has chosen artists, or pinned songs, at all. */
   covers(scopeKey: string): boolean {
     return (
-      firstNoteSongsOf(scopeKey) !== null ||
+      firstNoteSongsOf(scopeKey, this.pinnedSongs) !== null ||
       firstNoteArtistsOf(scopeKey) !== null
     );
   }
@@ -122,7 +132,7 @@ export class FirstNoteSongCatalogService {
     variantKeys: readonly (string | undefined)[];
     usedEntityIds?: readonly string[];
   }): Promise<FirstNoteSongCatalog | null> {
-    const pinned = firstNoteSongsOf(input.scopeKey);
+    const pinned = firstNoteSongsOf(input.scopeKey, this.pinnedSongs);
     if (pinned) return this.buildFromPins(input, pinned);
     const registry = firstNoteArtistsOf(input.scopeKey);
     if (!registry) return null;
@@ -222,6 +232,7 @@ export class FirstNoteSongCatalogService {
                 trackName: track.trackName,
               },
               input.scopeKey,
+              this.pinnedSongs,
             ) === null,
         )
         .slice(0, SONGS_PER_ARTIST);
@@ -269,10 +280,13 @@ export class FirstNoteSongCatalogService {
       const want = needed[fame] ?? 0;
       if (!want) continue;
       chosen.push(
-        ...this.shuffle(
-          scope.songs.filter(
-            (song) =>
-              song.fame === fame && !used.has(firstNoteEntityId(song.trackId)),
+        ...singersFirst(
+          this.shuffle(
+            scope.songs.filter(
+              (song) =>
+                song.fame === fame &&
+                !used.has(firstNoteEntityId(song.trackId)),
+            ),
           ),
         ).slice(0, want + PINNED_SPARE_PER_FAME),
       );
@@ -440,6 +454,29 @@ export class FirstNoteSongCatalogService {
   }
 }
 
+/**
+ * Pins in the order a batch spends them (owner, 2026-12-15): one song of each
+ * singer, then each singer's second, and so on. A singer repeats only once
+ * every singer has a song, and no song twice.
+ */
+export function singersFirst<T extends Pick<FirstNotePinnedSong, 'artist'>>(
+  songs: readonly T[],
+): T[] {
+  const bySinger = new Map<number, T[]>();
+  for (const song of songs) {
+    const list = bySinger.get(song.artist.artistId) ?? [];
+    list.push(song);
+    bySinger.set(song.artist.artistId, list);
+  }
+  const ordered: T[] = [];
+  for (let round = 0; ordered.length < songs.length; round += 1) {
+    for (const list of bySinger.values()) {
+      if (list[round]) ordered.push(list[round]);
+    }
+  }
+  return ordered;
+}
+
 /** The catalog as the model reads it, grouped by tier. */
 export function formatFirstNoteSongCatalog(
   catalog: FirstNoteSongCatalog | null | undefined,
@@ -489,7 +526,7 @@ export function formatFirstNoteSongCatalog(
 function formatPinnedSongCatalog(catalog: FirstNoteSongCatalog): string {
   const lines: string[] = [
     '## SONG CATALOG (id | singer | title | country | era)',
-    "Every song comes from this list: put its id in songId. Never a song that is not listed, never one id twice, never two songs by one singer in the batch. Pick from the fame the slot's Direction names. The title is given: copy it into songTitleAr and add other names fans use to acceptedAnswers.",
+    "Every song comes from this list: put its id in songId. Never a song that is not listed, never one id twice. One song per singer first: a second song of a singer only once every singer listed for the slot's fame has one in the batch. Pick from the fame the slot's Direction names. The title is given: copy it into songTitleAr and add other names fans use to acceptedAnswers.",
     'Clues here: artist (the engine writes the singer), era (only for a song whose era is listed; the engine writes the decade), other (the country and colour of the song, e.g. «طرب كويتي»). Never the year, never an album.',
   ];
   for (const fame of FIRST_NOTE_SONG_FAMES) {

@@ -140,7 +140,7 @@ import {
   openSongGuidance,
   openSongPin,
   openSongSlotFames,
-  pinsCoverBatch,
+  pinnedSlotsCovered,
   usedSongLabels,
 } from '../domain/first-note-open-songs';
 import { EngineBudgetService } from './engine-budget.service';
@@ -1372,7 +1372,7 @@ export const FIRST_NOTE_PINNED_TASK_GUIDANCE = [
   'Each item is ONE song from the SONG CATALOG below, named by its id. These are classics a person pinned to one recording; the engine cuts a clip of the singer that does not sing the title.',
   "Each slot names its fame in its Direction (ICON or KNOWN); choose from that fame's list. ICON: a song today's 20–35 year-olds know even if they never lived it. KNOWN: a song those raised on it with their parents know.",
   'Clues: artist (the engine writes the singer), era (only where the catalog lists one; the engine writes the decade), other (the colour and country of the song, e.g. «طرب كويتي», «طرب حضرمي»). Never a year, never an album, never a word of the title or a lyric, never a label like «الفنان:».',
-  'One song per singer in the batch.',
+  'One song per singer first; a singer twice only once every singer of that fame in the catalog has a song in the batch. Never one song twice.',
   'The answer is the song title; the catalog gives it. Add only other names fans really use for it.',
 ].join('\n');
 /** Steps a slider may fall back to, roundest first. */
@@ -2045,6 +2045,9 @@ export function composeGenerationPrompt(
                     options.openSongs.usedEntityIds,
                   ),
                   spares: OPEN_SONG_SPARES,
+                  pinned: (options.openSongs.pins ?? []).map(
+                    (song) => song.pinned!,
+                  ),
                 })
               : options?.songCatalog?.songs.length
                 ? [
@@ -2187,6 +2190,12 @@ export interface CandidateAuthoring {
    * this reason and a spare took its place.
    */
   spareFor?: string;
+  /**
+   * من أول نغمة, a pinned Scope: this slot's own song (a song the model named,
+   * or one held back) gave way to an unused pin, which the engine wrote
+   * itself; the reason it gave way.
+   */
+  pinFor?: string;
   /** For `colour-hue` Closest items: visible part whose hex hue is measured from the retrieved picture. */
   colourTargetPart?: string;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
@@ -2294,6 +2303,12 @@ export interface OpenSongsBatch {
   usedEntityIds: readonly string[];
   /** The fame each slot asks for; a spare of the same fame replaces it. */
   slotFames?: readonly (FirstNoteSongFame | null)[];
+  /**
+   * The Scope's unused pins, read from the store, when they are too few for
+   * the batch (owner, 2026-12-15): they fill their slots first and the model
+   * names songs only for the slots left.
+   */
+  pins?: FirstNoteSongCatalog['songs'];
 }
 /** A من أول نغمة batch over a theme list; see `parseFirstNoteTheme`. */
 export interface ThemeBatch {
@@ -2795,6 +2810,12 @@ export class CandidateGeneratorService {
     // rather than letting the model name songs from memory.
     let songCatalog: FirstNoteSongCatalog | null = null;
     let openSongs: OpenSongsBatch | null = null;
+    const firstNoteSlotFames = openSongSlotFames(
+      Array.from(
+        { length: count },
+        (_, ordinal) => plannedSlots[ordinal]?.variantKey,
+      ),
+    );
     let themes: ThemeBatch | null = null;
     // A theme Scope («سبيستون») asks its own closed list: no store, no
     // model-named songs. A list too short for the batch fails here, before
@@ -2838,30 +2859,29 @@ export class CandidateGeneratorService {
           .map((slot) => slot?.variantKey),
         usedEntityIds: input.existingEntityIds,
       });
-      // A pinned Scope whose unused pins cannot fill this batch: the model
-      // names the songs and the reviewer picks each recording on YouTube.
-      // Before 2026-12-11 such a batch came back short and failed whole
-      // (CANDIDATE_COUNT_INVALID, three songs for five slots).
+      // A pinned Scope whose unused pins cannot fill this batch: the pins
+      // still fill the slots they can, and only the slots left go to songs
+      // the model names, whose recording the reviewer picks on YouTube
+      // (partial fill, owner 2026-12-15; until then such a batch went
+      // wholly to the model's songs, and a Scope of seven singers never
+      // spent its pins in a batch of ten). Before 2026-12-11 such a batch
+      // came back short and failed whole (CANDIDATE_COUNT_INVALID).
       const pinned = firstNoteSongsOf(input.context.scopeKey);
+      const pins = songCatalog?.songs.filter((song) => song.pinned) ?? [];
       if (
         pinned &&
-        (!songCatalog ||
-          !pinsCoverBatch(pinned, {
-            count,
-            variantKeys: plannedSlots
-              .slice(0, count)
-              .map((slot) => slot?.variantKey),
-            usedEntityIds: input.existingEntityIds,
-          }))
+        pinnedSlotsCovered(
+          pins.map((song) => song.pinned!),
+          firstNoteSlotFames,
+        ) < count
       ) {
         songCatalog = null;
         openSongs = {
           scopeKey: input.context.scopeKey,
           scope: pinned,
           usedEntityIds: input.existingEntityIds ?? [],
-          slotFames: openSongSlotFames(
-            plannedSlots.slice(0, count).map((slot) => slot?.variantKey),
-          ),
+          slotFames: firstNoteSlotFames,
+          ...(pins.length ? { pins } : {}),
         };
       } else if (!songCatalog) {
         throw new CandidateParseError(
@@ -3170,6 +3190,7 @@ export class CandidateGeneratorService {
                 songCatalog,
                 openSongs,
                 themes,
+                firstNoteSlotFames,
                 // The slots the engine draws. Their model output is discarded a few
                 // lines below, so holding it to the mechanic's contract can only
                 // throw away the rest of a paid batch.
@@ -4139,6 +4160,27 @@ export class CandidateGeneratorService {
       (artist): artist is string => Boolean(artist),
     );
     const entityId = openSongEntityId(open.scopeKey, open.scope, { titles });
+    // One of the batch's unused pins, named by its title: it keeps its
+    // verified recording and is written as the pinned path writes it. A
+    // singer may give two pins; the singers of the pins are closed to the
+    // songs the model names.
+    const pin = open.pins?.find(
+      (entry) => firstNoteEntityId(entry.track.trackId) === entityId,
+    );
+    if (
+      pin &&
+      !open.usedEntityIds.includes(entityId) &&
+      !picked.has(entityId)
+    ) {
+      picked.add(entityId);
+      picked.add(`artist:${normalizeAnswer(pin.artist.nameAr)}`);
+      return this.firstNoteFromPin(
+        pin,
+        item as { concept?: unknown; clueKind?: unknown },
+        parsed.factualClaims,
+        answers,
+      );
+    }
     const singer = `artist:${normalizeAnswer(artists[0] ?? '')}`;
     const authoring = (parsed.authoring ?? {}) as CandidateAuthoring & {
       releaseYear?: number;
@@ -4272,10 +4314,118 @@ export class CandidateGeneratorService {
         return;
       }
     });
-    return results.map((result) => {
+    const settled = open.pins?.length
+      ? this.pinsFirst(results, open.pins, open.slotFames, isComposed)
+      : results;
+    return settled.map((result) => {
       if (result instanceof CandidateParseError) throw result;
       return result;
     });
+  }
+  /**
+   * من أول نغمة, a pinned Scope (owner, 2026-12-15): a batch spends its
+   * unused pins in this order. First one pin of each singer, then a second
+   * pin of a singer, and only once every pin is spent a song the model
+   * named. The model is told so; this holds it to it. A slot whose song was
+   * held back, or that the model gave a song of its own while a pin of its
+   * fame is left, takes that pin; then a singer's second pin gives way to a
+   * pin of a singer the batch does not have yet. A pin the engine places
+   * is written from the registry, its clue the singer.
+   */
+  private pinsFirst(
+    results: (ParsedCandidate | CandidateParseError)[],
+    pins: FirstNoteSongCatalog['songs'],
+    slotFames: readonly (FirstNoteSongFame | null)[] | undefined,
+    isComposed: (ordinal: number) => boolean,
+  ): (ParsedCandidate | CandidateParseError)[] {
+    const out = [...results];
+    const pinOf = (result: ParsedCandidate | CandidateParseError) =>
+      result instanceof CandidateParseError ||
+      result.authoring?.songCatalogMiss ||
+      !result.authoring?.pinnedSong
+        ? undefined
+        : pins.find(
+            (song) => song.pinned!.key === result.authoring!.pinnedSong,
+          );
+    const spent = new Set<string>();
+    const singers = new Map<number, number>();
+    const count = (artistId: number, by: number) =>
+      singers.set(artistId, (singers.get(artistId) ?? 0) + by);
+    for (const result of out) {
+      const song = pinOf(result);
+      if (!song) continue;
+      spent.add(song.pinned!.key);
+      count(song.artist.artistId, 1);
+    }
+    const fits = (song: (typeof pins)[number], ordinal: number) =>
+      !slotFames?.[ordinal] || slotFames[ordinal] === song.pinned!.fame;
+    const nextPin = (ordinal: number, newSingerOnly: boolean) => {
+      const free = pins.filter(
+        (song) => !spent.has(song.pinned!.key) && fits(song, ordinal),
+      );
+      return (
+        free.find((song) => !singers.get(song.artist.artistId)) ??
+        (newSingerOnly ? undefined : free[0])
+      );
+    };
+    const place = (
+      ordinal: number,
+      song: (typeof pins)[number],
+      reason: string,
+    ) => {
+      spent.add(song.pinned!.key);
+      count(song.artist.artistId, 1);
+      const placed = this.firstNoteFromPin(
+        song,
+        { clueKind: 'artist' },
+        [`«${song.pinned!.titleAr}» من غناء ${song.artist.nameAr}`],
+        [],
+      );
+      out[ordinal] = {
+        ...placed,
+        authoring: { ...placed.authoring, pinFor: reason },
+      };
+      this.logger.log(
+        `FIRST_NOTE_PIN_FIRST: slot ${ordinal} took pin ${song.pinned!.key} in place of ${reason}`,
+      );
+    };
+    // A pin the store could not read, named by the model, is still a pin.
+    const registryPin = (result: ParsedCandidate | CandidateParseError) =>
+      !(result instanceof CandidateParseError) &&
+      !result.authoring?.songCatalogMiss &&
+      String(
+        (result.draft.metadata as { entityId?: unknown } | undefined)
+          ?.entityId ?? '',
+      ).startsWith('itunes:track:');
+    // A held-back slot, or a song of the model's own, while a pin is left.
+    out.forEach((result, ordinal) => {
+      if (isComposed(ordinal) || pinOf(result) || registryPin(result)) return;
+      const song = nextPin(ordinal, false);
+      if (!song) return;
+      const reason =
+        result instanceof CandidateParseError
+          ? result.message
+          : (result.authoring?.songCatalogMiss ?? 'a song the model named');
+      place(ordinal, song, reason);
+    });
+    // A singer's second pin, while a singer the batch lacks has one.
+    const seen = new Set<number>();
+    out.forEach((result, ordinal) => {
+      if (isComposed(ordinal)) return;
+      const song = pinOf(result);
+      if (!song) return;
+      if (!seen.has(song.artist.artistId)) {
+        seen.add(song.artist.artistId);
+        return;
+      }
+      const fresh = nextPin(ordinal, true);
+      if (!fresh) return;
+      count(song.artist.artistId, -1);
+      spent.delete(song.pinned!.key);
+      place(ordinal, fresh, `${song.pinned!.key} (singer twice)`);
+      seen.add(fresh.artist.artistId);
+    });
+    return out;
   }
   /**
    * من أول نغمة: one song. The prompt is fixed — the player always names the
@@ -4583,21 +4733,15 @@ export class CandidateGeneratorService {
       );
     }
     acceptedAnswers.splice(COMBO_MAX_ACCEPTED_ANSWERS);
-    // A pinned catalog (زمن الطيبين) also holds a batch to one song per
-    // singer: the Scope is few voices, and three طلال مداح in one challenge
-    // is one question asked three times.
-    const singer = song?.pinned ? `artist:${song.artist.artistId}` : '';
+    // A pinned catalog may ask a singer twice once every singer has a song
+    // (owner, 2026-12-15): `pinsFirst` swaps a second song of a singer for
+    // an unused singer's pin where one is left.
     const miss = !song
       ? songId || '(none)'
       : picked.has(songId)
         ? `${songId} (twice)`
-        : singer && picked.has(singer)
-          ? `${songId} (singer twice)`
-          : '';
-    if (song && !miss) {
-      picked.add(songId);
-      if (singer) picked.add(singer);
-    }
+        : '';
+    if (song && !miss) picked.add(songId);
     if (!song || miss) {
       const clue = withoutClueLabel(text(value.contextualClue)) ?? '';
       return {
@@ -5413,6 +5557,8 @@ export class CandidateGeneratorService {
       songCatalog?: FirstNoteSongCatalog | null;
       /** من أول نغمة: the model named the songs itself. */
       openSongs?: OpenSongsBatch | null;
+      /** من أول نغمة: the fame each slot asks for, for a pinned catalog. */
+      firstNoteSlotFames?: readonly (FirstNoteSongFame | null)[];
       /** من أول نغمة: the Scope's closed theme list. */
       themes?: ThemeBatch | null;
       providerDiagnostics?: Record<string, unknown>;
@@ -5683,6 +5829,39 @@ export class CandidateGeneratorService {
                       )
                     : this.parseFirstNote(item)
             : (item: unknown) => this.parseCombo(item);
+      const pinnedCatalog = options?.songCatalog?.songs.some(
+        (song) => song.pinned,
+      )
+        ? options.songCatalog
+        : null;
+      if (
+        options?.mechanicKey === FIRST_NOTE_SLUG &&
+        !options.themes &&
+        pinnedCatalog
+      ) {
+        const isComposed = (ordinal: number) =>
+          composedOrdinals?.has(ordinal) ?? false;
+        const results = orderedCandidates.map(
+          (item, ordinal): ParsedCandidate | CandidateParseError => {
+            if (isComposed(ordinal)) return discarded(item, ordinal);
+            try {
+              return parseOne(item, ordinal);
+            } catch (error) {
+              if (error instanceof CandidateParseError) return error;
+              throw error;
+            }
+          },
+        );
+        return this.pinsFirst(
+          results,
+          pinnedCatalog.songs.filter((song) => song.pinned),
+          options.firstNoteSlotFames,
+          isComposed,
+        ).map((result) => {
+          if (result instanceof CandidateParseError) throw result;
+          return result;
+        });
+      }
       if (
         options?.mechanicKey === FIRST_NOTE_SLUG &&
         options.openSongs &&
