@@ -263,6 +263,122 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     });
   });
 
+  describe('quick review of an أفضل 5 item (one tap, owner 2026-12-14)', () => {
+    const top5Job = {
+      _id: 'job-top5',
+      mechanicKey: 'top-5',
+      worldKey: 'football',
+      scopeKey: 'saudi-league',
+      status: 'awaiting_review',
+    };
+    const entries = Array.from({ length: 10 }, (_, index) => ({
+      id: `e${index + 1}`,
+      label: `نادي ${index + 1}`,
+      rank: index < 5 ? index + 1 : null,
+    }));
+    const top5Item = (payload: Record<string, unknown> = {}) =>
+      candidate({
+        humanAssessment: null,
+        factVerification: null,
+        qualityEvaluation: null,
+        draft: {
+          prompt: { ar: 'أفضل 5 أندية من حيث فارق الأهداف في الدوري السعودي' },
+          answerPayload: { mode: 'top_5' },
+          mechanicPayload: {
+            variant: 'keep-or-give',
+            title: 'أفضل 5 أندية من حيث فارق الأهداف',
+            instruction: 'احتفظ أو دسّها',
+            rankingBasis: 'فارق الأهداف',
+            sourceLabel: 'الدوري السعودي',
+            sourceUrl: 'https://example.test/table',
+            asOfDate: '2023-06-01',
+            entries,
+            ...payload,
+          },
+        },
+      });
+    const quickOf = async (item: Record<string, unknown>) =>
+      (
+        await build({ current: item, jobOverride: top5Job }).service.detail(
+          'candidate-1',
+        )
+      ).reviewEligibility.quickReview;
+
+    it('is eligible for 1-click batch approval when the card is whole', async () => {
+      const quick = await quickOf(top5Item());
+      expect(quick.reasons).toEqual([]);
+      expect(quick.eligible).toBe(true);
+    });
+
+    it('approves in one tap (HUMAN_DIRECT_REVIEW) a whole card, and refuses a broken one', async () => {
+      const whole = build({ current: top5Item(), jobOverride: top5Job });
+      jest
+        .spyOn(whole.service as never, 'canonicalDto' as never)
+        .mockResolvedValue({} as never);
+      await whole.service.approve(
+        'candidate-1',
+        { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+        actor,
+      );
+      expect(whole.candidates.findOneAndUpdate).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({
+          $set: expect.objectContaining({
+            reviewDecision: expect.objectContaining({
+              assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+            }),
+          }),
+        }),
+        expect.anything(),
+      );
+
+      const broken = build({
+        current: top5Item({ entries: entries.slice(0, 9) }),
+        jobOverride: top5Job,
+      });
+      await expect(
+        broken.service.approve(
+          'candidate-1',
+          { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+          actor,
+        ),
+      ).rejects.toThrow();
+      expect(broken.candidates.findOneAndUpdate).not.toHaveBeenCalled();
+    });
+
+    it('is no longer held for a detailed review just for being أفضل 5', async () => {
+      const quick = await quickOf(top5Item());
+      expect(quick.reasons).not.toContain('تتطلب الميكانيكية مراجعة تفصيلية.');
+    });
+
+    it.each([
+      ['nine entries', { entries: entries.slice(0, 9) }],
+      [
+        'a rank given twice',
+        {
+          entries: entries.map((entry, index) =>
+            index === 5 ? { ...entry, rank: 1 } : entry,
+          ),
+        },
+      ],
+      [
+        'two entries that read the same',
+        {
+          entries: entries.map((entry, index) =>
+            index === 9 ? { ...entry, label: 'نادي 1' } : entry,
+          ),
+        },
+      ],
+      ['no ranking basis', { rankingBasis: ' ' }],
+    ])('still blocks a card with %s', async (_label, payload) => {
+      const quick = await quickOf(top5Item(payload));
+      expect(quick.eligible).toBe(false);
+      expect(quick.reasons).toContain(
+        'بطاقات أفضل 5 غير مكتملة: عشر، خمس مرتبة من 1 إلى 5 وخمس فخ.',
+      );
+    });
+  });
+
   describe('quick review of a الكومبو item', () => {
     const comboJob = {
       _id: 'job-combo',
