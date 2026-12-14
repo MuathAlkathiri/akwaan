@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, type Provider } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   MediaProviderError,
@@ -546,3 +546,19 @@ export class GeminiImageTextCleanerProvider {
     return null;
   }
 }
+
+/**
+ * How the module registers the cleaner. Its constructor takes a `fetch` for
+ * tests, which Nest cannot inject: listed as a plain class it failed the
+ * whole app at boot («can't resolve dependencies of the
+ * GeminiImageTextCleanerProvider (ConfigService, ?)»), and Render kept the
+ * previous release on both services (2026-12-14). Built by a factory, as the
+ * other cloud providers are, Nest supplies only the config.
+ */
+export const GEMINI_IMAGE_TEXT_CLEANER_PROVIDER: Provider = {
+  provide: GeminiImageTextCleanerProvider,
+  inject: [ConfigService],
+  useFactory: (config: ConfigService) =>
+    new GeminiImageTextCleanerProvider(config),
+};
+
