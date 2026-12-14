@@ -540,7 +540,9 @@ remakes and covers, anything about the show's plot (Anime World).
           "key": "artist-career",
           "name": "في مسيرة الفنان",
           "brief": "موضع شارة في مسيرة فنان معروف، بين أول شارة اشتهر فيها وآخر شارة مشهورة له",
-          "closestSliderMode": "between-anchors"
+          "closestSliderMode": "between-anchors",
+          "status": "paused",
+          "pausedReason": "موقوف 2026-12-14: بنك «وين تقع على الخط؟» ما فيه مداخل لهالقالب، فكل دفعة تسحبه تنرفض بـ FAMILY_BANK_EXHAUSTED. يرجع لما ينكتب له بنك."
         }
       ],
       "capacity": 100,

@@ -1,6 +1,8 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { resolveCanonicalFamilies } from '../domain/canonical-families';
+import { planFamilyBank } from '../domain/family-bank';
+import { GenerationPlannerService } from './generation-planner.service';
 import type { CanonicalFamilyCatalog } from '../domain/canonical-family.types';
 
 /**
@@ -109,5 +111,69 @@ describe.each(MUSIC_SCOPES)('Music «مين أقرب» lineup in %s', (scope) =>
       answerModes: ['closest'],
       mechanicFit: { closest: 'EXCELLENT' },
     });
+  });
+});
+
+/**
+ * Prod job 6b2010b3cf7ad7e9a80b8029 (iraqi-music, 2026-12-14) was refused
+ * with FAMILY_BANK_EXHAUSTED: the planner gave two «وين تقع على الخط؟» slots
+ * the «في مسيرة الفنان» template, and the bank holds no entry for it. The
+ * template is paused until it has a bank; no closest batch may be refused
+ * for it again.
+ */
+describe.each(MUSIC_SCOPES)('a «مين أقرب» batch in %s', (scope) => {
+  const catalog = catalogOf(scope);
+  const SEEDS = [
+    '6b2010b3cf7ad7e9a80b8029',
+    ...Array.from({ length: 24 }, (_, index) => `seed-${index}`),
+  ];
+
+  it('never draws the bankless «في مسيرة الفنان» template', () => {
+    const line = catalog.families.find(
+      (family) => family.familyKey === 'era-timeline',
+    )!;
+    const career = line.variants?.find((v) => v.key === 'artist-career');
+    if (career) expect(career.status).toBe('paused');
+    for (const seed of SEEDS) {
+      const slots =
+        new GenerationPlannerService().plan({
+          worldKey: 'music',
+          scopeKey: scope,
+          mechanicKey: 'closest',
+          count: 10,
+          catalog,
+          seed,
+        }).slots ?? [];
+      expect(
+        slots
+          .filter((slot) => slot.familyKey === 'era-timeline')
+          .map((slot) => slot.variantKey)
+          .filter((key) => key !== 'between-songs'),
+      ).toEqual([]);
+    }
+  });
+
+  // A batch never asks a bank for more entries than it holds
+  // (`familyBankRoom`): even levantine and spacetoon, whose «وين تقع على
+  // الخط؟» banks hold 3, fill every slot.
+  it('fills every banked slot of a 10-slot batch, whatever the seed', () => {
+    for (const seed of SEEDS) {
+      const slots =
+        new GenerationPlannerService().plan({
+          worldKey: 'music',
+          scopeKey: scope,
+          mechanicKey: 'closest',
+          count: 10,
+          catalog,
+          seed,
+        }).slots ?? [];
+      const bank = planFamilyBank({
+        families: catalog.families as never,
+        slots,
+        seed,
+        used: new Set(),
+      });
+      expect([seed, bank.unplanned]).toEqual([seed, []]);
+    }
   });
 });
