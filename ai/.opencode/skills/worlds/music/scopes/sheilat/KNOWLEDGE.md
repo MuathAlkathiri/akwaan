@@ -86,7 +86,584 @@ associations are deterministic and safe for flagship material.
           "brief": "دويتو مشهور: الشيلة وأحد المنشدين في السؤال، والخيارات أربعة منشدين"
         }
       ],
-      "capacity": 160
+      "capacity": 160,
+      "bank": [
+        {
+          "key": "sh-fahad-hatha-alsaudi",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «هذا السعودي فوق فوق»؟",
+          "brief": "«هذا السعودي فوق فوق» من أشهر الشيلات الوطنية التي أنشدها فهد بن فصلا عام 2018.",
+          "subject": [
+            "هذا السعودي فوق فوق",
+            "فهد بن فصلا"
+          ],
+          "options": [
+            "فهد بن فصلا",
+            "غريب آل مخلص",
+            "بدر العزي",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «هذا السعودي فوق فوق» أداء المنشد فهد بن فصلا (2018)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-fahad-tamnouh",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «تمنّوه»؟",
+          "brief": "«تمنّوه» من أشهر شيلات فهد بن فصلا.",
+          "subject": [
+            "تمنوه",
+            "فهد بن فصلا"
+          ],
+          "options": [
+            "فهد بن فصلا",
+            "عبدالله آل مخلص",
+            "فلاح المسردي",
+            "بندر بن عوير"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «تمنّوه» أداء فهد بن فصلا."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-fahad-qous-alghala",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «ليتني ما شفتك»؟",
+          "brief": "«ليتني ما شفتك» من أبرز شيلات فهد بن فصلا العاطفية.",
+          "subject": [
+            "ليتني ما شفتك",
+            "فهد بن فصلا"
+          ],
+          "options": [
+            "فهد بن فصلا",
+            "بدر العزي",
+            "محمد بن غرمان",
+            "ماجد الرسلاني"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «ليتني ما شفتك» أداء فهد بن فصلا."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-nader-allah-la-yuwaffiqhum",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «الله لا يوفقهم»؟",
+          "brief": "«الله لا يوفقهم» شيلة ترند كاسحة أنشدها نادر الشراري عام 2021.",
+          "subject": [
+            "الله لا يوفقهم",
+            "نادر الشراري"
+          ],
+          "options": [
+            "نادر الشراري",
+            "غريب آل مخلص",
+            "بدر العزي",
+            "فهد بن فصلا"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "شيلة «الله لا يوفقهم» أداء المنشد نادر الشراري (أكتوبر 2021)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-nader-talibk-w-artajik",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «طالبك وأرتجيك»؟",
+          "brief": "«طالبك وأرتجيك» من أشهر شيلات المنشد نادر الشراري.",
+          "subject": [
+            "طالبك وأرتجيك",
+            "نادر الشراري"
+          ],
+          "options": [
+            "نادر الشراري",
+            "عبدالله آل مخلص",
+            "ماجد الرسلاني",
+            "فلاح المسردي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «طالبك وأرتجيك» أداء نادر الشراري."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-nader-tamoun",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «تمون»؟",
+          "brief": "«تمون» من أبرز الشيلات الحديثة للمنشد نادر الشراري.",
+          "subject": [
+            "تمون",
+            "نادر الشراري"
+          ],
+          "options": [
+            "نادر الشراري",
+            "بدر العزي",
+            "غريب آل مخلص",
+            "محمد بن غرمان"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «تمون» أداء نادر الشراري."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-gharib-kheiba",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «خيبة»؟",
+          "brief": "«خيبة» شيلة شهيرة أنشدها غريب آل مخلص عام 2021 وتصدّرت القوائم.",
+          "subject": [
+            "خيبة",
+            "غريب آل مخلص"
+          ],
+          "options": [
+            "غريب آل مخلص",
+            "بدر العزي",
+            "نادر الشراري",
+            "فهد بن فصلا"
+          ],
+          "readings": [
+            {
+              "source": "billboardarabia.com",
+              "quote": "شيلة «خيبة» للمنشد غريب آل مخلص (2021)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-gharib-minak-majrouh",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «منك مجروح»؟",
+          "brief": "«منك مجروح» من أشهر شيلات غريب آل مخلص.",
+          "subject": [
+            "منك مجروح",
+            "غريب آل مخلص"
+          ],
+          "options": [
+            "غريب آل مخلص",
+            "عبدالله آل مخلص",
+            "بدر العزي",
+            "بندر بن عوير"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «منك مجروح» أداء غريب آل مخلص."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-gharib-al-hob-balwa",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «الحب بلوى»؟",
+          "brief": "«الحب بلوى» من أبرز الشيلات العاطفية للمنشد غريب آل مخلص.",
+          "subject": [
+            "الحب بلوى",
+            "غريب آل مخلص"
+          ],
+          "options": [
+            "غريب آل مخلص",
+            "نادر الشراري",
+            "فلاح المسردي",
+            "مهنا العتيبي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «الحب بلوى» أداء غريب آل مخلص."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-bader-alezzi-kalami-intaha",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «كلامي انتهى»؟",
+          "brief": "«كلامي انتهى» من أشهر شيلات المنشد بدر العزي.",
+          "subject": [
+            "كلامي انتهى",
+            "بدر العزي"
+          ],
+          "options": [
+            "بدر العزي",
+            "غريب آل مخلص",
+            "عبدالله آل مخلص",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «كلامي انتهى» أداء المنشد بدر العزي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-bader-alezzi-taaban",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «تعبان»؟",
+          "brief": "«تعبان» شيلة شهيرة أنشدها بدر العزي وحققت انتشاراً كبيراً.",
+          "subject": [
+            "تعبان",
+            "بدر العزي"
+          ],
+          "options": [
+            "بدر العزي",
+            "غريب آل مخلص",
+            "فهد بن فصلا",
+            "ماجد الرسلاني"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «تعبان» أداء بدر العزي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-bader-alezzi-dunya-dawara",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «دنيا دوارة»؟",
+          "brief": "«دنيا دوارة» من أبرز شيلات بدر العزي الشهيرة.",
+          "subject": [
+            "دنيا دوارة",
+            "بدر العزي"
+          ],
+          "options": [
+            "بدر العزي",
+            "نادر الشراري",
+            "محمد بن غرمان",
+            "عبدالكريم الحربي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «دنيا دوارة» أداء بدر العزي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-abdullah-almukhlis-ashkurak",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «أشكرك على جمالك»؟",
+          "brief": "«أشكرك على جمالك» من أشهر شيلات المنشد عبدالله آل مخلص.",
+          "subject": [
+            "أشكرك على جمالك",
+            "عبدالله آل مخلص"
+          ],
+          "options": [
+            "عبدالله آل مخلص",
+            "غريب آل مخلص",
+            "بدر العزي",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «أشكرك على جمالك» أداء عبدالله آل مخلص."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-abdullah-almukhlis-ghaltatk",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «غلطتك وهوية»؟",
+          "brief": "«غلطتك وهوية» من أبرز شيلات عبدالله آل مخلص.",
+          "subject": [
+            "غلطتك وهوية",
+            "عبدالله آل مخلص"
+          ],
+          "options": [
+            "عبدالله آل مخلص",
+            "بدر العزي",
+            "فهد بن فصلا",
+            "ماجد الرسلاني"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «غلطتك وهوية» أداء عبدالله آل مخلص."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "sh-majed-adaj-oyoun",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «أدعج عيون»؟",
+          "brief": "«أدعج عيون» من أشهر الشيلات الحماسية للمنشد ماجد الرسلاني.",
+          "subject": [
+            "أدعج عيون",
+            "ماجد الرسلاني"
+          ],
+          "options": [
+            "ماجد الرسلاني",
+            "فهد بن فصلا",
+            "فلاح المسردي",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «أدعج عيون» أداء ماجد الرسلاني."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-majed-zeinak-damar",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «زينك دمار»؟",
+          "brief": "«زينك دمار» شيلة شهيرة للمنشد ماجد الرسلاني.",
+          "subject": [
+            "زينك دمار",
+            "ماجد الرسلاني"
+          ],
+          "options": [
+            "ماجد الرسلاني",
+            "بدر العزي",
+            "غريب آل مخلص",
+            "محمد بن غرمان"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «زينك دمار» أداء ماجد الرسلاني."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-falah-sareit-leil-alhawa",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «سريت ليل الهوى»؟",
+          "brief": "«سريت ليل الهوى» من أشهر شيلات فلاح المسردي (2018).",
+          "subject": [
+            "سريت ليل الهوى",
+            "فلاح المسردي"
+          ],
+          "options": [
+            "فلاح المسردي",
+            "فهد بن فصلا",
+            "مهنا العتيبي",
+            "بندر بن عوير"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «سريت ليل الهوى» أداء فلاح المسردي (2018)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-falah-ya-sari",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «يا ساري سرى الليل»؟",
+          "brief": "«يا ساري سرى الليل» من أبرز شيلات المنشد فلاح المسردي.",
+          "subject": [
+            "يا ساري سرى الليل",
+            "فلاح المسردي"
+          ],
+          "options": [
+            "فلاح المسردي",
+            "شبل الدواسر",
+            "ماجد الرسلاني",
+            "غريب آل مخلص"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «يا ساري سرى الليل» أداء فلاح المسردي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-bader-alshuaifani-zalzala",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «زلزلة»؟",
+          "brief": "«زلزلة» شيلة حماسية شهيرة أنشدها بدر الشعيفاني عام 2017.",
+          "subject": [
+            "زلزلة",
+            "بدر الشعيفاني"
+          ],
+          "options": [
+            "بدر الشعيفاني",
+            "شبل الدواسر",
+            "فهد بن فصلا",
+            "مهنا العتيبي"
+          ],
+          "readings": [
+            {
+              "source": "ma3azef.com",
+              "quote": "شيلة «زلزلة» أداء بدر الشعيفاني (2017)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-muhanna-ya-hajousi",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «يا هجوسي»؟",
+          "brief": "«يا هجوسي» من أشهر شيلات المنشد مهنا العتيبي.",
+          "subject": [
+            "يا هجوسي",
+            "مهنا العتيبي"
+          ],
+          "options": [
+            "مهنا العتيبي",
+            "فلاح المسردي",
+            "بندر بن عوير",
+            "شبل الدواسر"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «يا هجوسي» أداء مهنا العتيبي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-ghorman-ya-aneed",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «يا عنيد»؟",
+          "brief": "«يا عنيد» من أبرز شيلات المنشد محمد بن غرمان.",
+          "subject": [
+            "يا عنيد",
+            "محمد بن غرمان"
+          ],
+          "options": [
+            "محمد بن غرمان",
+            "غريب آل مخلص",
+            "بدر العزي",
+            "نادر الشراري"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «يا عنيد» أداء محمد بن غرمان."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-bandar-la-tgheeb",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «لا تغيب»؟",
+          "brief": "«لا تغيب» من أبرز شيلات المنشد بندر بن عوير.",
+          "subject": [
+            "لا تغيب",
+            "بندر بن عوير"
+          ],
+          "options": [
+            "بندر بن عوير",
+            "فلاح المسردي",
+            "مهنا العتيبي",
+            "عبدالكريم الحربي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «لا تغيب» أداء بندر بن عوير."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sh-abdulkarim-alharbi-la-tashki",
+          "variant": "song-to-artist",
+          "prompt": "مين أنشد شيلة «لا تشكي»؟",
+          "brief": "«لا تشكي» من أبرز شيلات المنشد عبدالكريم الحربي.",
+          "subject": [
+            "لا تشكي",
+            "عبدالكريم الحربي"
+          ],
+          "options": [
+            "عبدالكريم الحربي",
+            "محمد بن غرمان",
+            "بدر العزي",
+            "فلاح المسردي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «لا تشكي» أداء عبدالكريم الحربي."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "sh-duet-gharib-abdullah-minak",
+          "variant": "duet-partner",
+          "prompt": "مع مين يشتهر غريب آل مخلص بأداء شيلات دويتو متكررة؟",
+          "brief": "اشتهر غريب آل مخلص بعدد من الدويتوهات الناجحة مع شقيقه المنشد عبدالله آل مخلص.",
+          "subject": [
+            "غريب آل مخلص",
+            "عبدالله آل مخلص"
+          ],
+          "options": [
+            "عبدالله آل مخلص",
+            "فهد بن فصلا",
+            "مهنا العتيبي",
+            "فلاح المسردي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "قدّم غريب آل مخلص وعبدالله آل مخلص عدة شيلات مشتركة شهيرة."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sh-artist-to-song-nader",
+          "variant": "artist-to-song",
+          "prompt": "أي وحدة من هالشيلات أنشدها نادر الشراري؟",
+          "brief": "«الله لا يوفقهم» لنادر الشراري، بينما «هذا السعودي فوق فوق» لفهد بن فصلا و«خيبة» لغريب آل مخلص و«أدعج عيون» لماجد الرسلاني.",
+          "subject": [
+            "الله لا يوفقهم",
+            "نادر الشراري"
+          ],
+          "options": [
+            "الله لا يوفقهم",
+            "هذا السعودي فوق فوق",
+            "خيبة",
+            "أدعج عيون"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "شيلة «الله لا يوفقهم» لنادر الشراري (2021)."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -118,7 +695,354 @@ associations are deterministic and safe for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 130
+      "capacity": 130,
+      "bank": [
+        {
+          "key": "tc-sh-fahad-hatha-alsaudi",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة فهد بن فصلا: «هذا السعودي ...»",
+          "brief": "«هذا السعودي فوق فوق» من أشهر شيلات فهد بن فصلا (2018).",
+          "subject": [
+            "هذا السعودي فوق فوق",
+            "فهد بن فصلا"
+          ],
+          "options": [
+            "فوق فوق",
+            "راسه فوق",
+            "عزّه فوق",
+            "دايم فوق"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «هذا السعودي فوق فوق» لفهد بن فصلا (2018)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-nader-allah-la",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة نادر الشراري: «الله لا ...»",
+          "brief": "«الله لا يوفقهم» شيلة نادر الشراري الشهيرة (2021).",
+          "subject": [
+            "الله لا يوفقهم",
+            "نادر الشراري"
+          ],
+          "options": [
+            "يوفقهم",
+            "يسامحهم",
+            "يهنيهم",
+            "يعوضهم"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "شيلة «الله لا يوفقهم» لنادر الشراري (2021)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-nader-talibk",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة نادر الشراري: «طالبك ...»",
+          "brief": "«طالبك وأرتجيك» من أشهر شيلات نادر الشراري.",
+          "subject": [
+            "طالبك وأرتجيك",
+            "نادر الشراري"
+          ],
+          "options": [
+            "وأرتجيك",
+            "وأناديك",
+            "وأشتكيك",
+            "وأحتريك"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «طالبك وأرتجيك» لنادر الشراري."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-gharib-minak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة غريب آل مخلص: «منك ...»",
+          "brief": "«منك مجروح» من أشهر شيلات غريب آل مخلص.",
+          "subject": [
+            "منك مجروح",
+            "غريب آل مخلص"
+          ],
+          "options": [
+            "مجروح",
+            "مظلوم",
+            "موجوع",
+            "مقهور"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «منك مجروح» لغريب آل مخلص."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-gharib-alhob",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة غريب آل مخلص: «الحب ...»",
+          "brief": "«الحب بلوى» من أبرز شيلات غريب آل مخلص.",
+          "subject": [
+            "الحب بلوى",
+            "غريب آل مخلص"
+          ],
+          "options": [
+            "بلوى",
+            "قصة",
+            "سلوى",
+            "غلوة"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «الحب بلوى» لغريب آل مخلص."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-bader-kalami",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة بدر العزي: «كلامي ...»",
+          "brief": "«كلامي انتهى» من أشهر شيلات بدر العزي.",
+          "subject": [
+            "كلامي انتهى",
+            "بدر العزي"
+          ],
+          "options": [
+            "انتهى",
+            "انكسر",
+            "ابتدى",
+            "انمحى"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «كلامي انتهى» لبدر العزي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-bader-dunya",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة بدر العزي: «دنيا ...»",
+          "brief": "«دنيا دوارة» من أبرز شيلات بدر العزي.",
+          "subject": [
+            "دنيا دوارة",
+            "بدر العزي"
+          ],
+          "options": [
+            "دوارة",
+            "غدارة",
+            "محتارة",
+            "جبارة"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «دنيا دوارة» لبدر العزي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-majed-adaj",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة ماجد الرسلاني: «أدعج ...»",
+          "brief": "«أدعج عيون» من أشهر شيلات ماجد الرسلاني.",
+          "subject": [
+            "أدعج عيون",
+            "ماجد الرسلاني"
+          ],
+          "options": [
+            "عيون",
+            "رموش",
+            "خدود",
+            "جفون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «أدعج عيون» لماجد الرسلاني."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-majed-zeinak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة ماجد الرسلاني: «زينك ...»",
+          "brief": "«زينك دمار» من أشهر شيلات ماجد الرسلاني.",
+          "subject": [
+            "زينك دمار",
+            "ماجد الرسلاني"
+          ],
+          "options": [
+            "دمار",
+            "خطار",
+            "شرار",
+            "جبار"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «زينك دمار» لماجد الرسلاني."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-falah-sareit",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة فلاح المسردي: «سريت ليل ...»",
+          "brief": "«سريت ليل الهوى» من أشهر شيلات فلاح المسردي (2018).",
+          "subject": [
+            "سريت ليل الهوى",
+            "فلاح المسردي"
+          ],
+          "options": [
+            "الهوى",
+            "السهر",
+            "العنا",
+            "الشتا"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «سريت ليل الهوى» لفلاح المسردي (2018)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-falah-ya-sari",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة فلاح المسردي: «يا ساري سرى ...»",
+          "brief": "«يا ساري سرى الليل» من أبرز شيلات فلاح المسردي.",
+          "subject": [
+            "يا ساري سرى الليل",
+            "فلاح المسردي"
+          ],
+          "options": [
+            "الليل",
+            "الغيم",
+            "الشوق",
+            "البرق"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «يا ساري سرى الليل» لفلاح المسردي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-abdullah-ashkurak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة عبدالله آل مخلص: «أشكرك على ...»",
+          "brief": "«أشكرك على جمالك» من أشهر شيلات عبدالله آل مخلص.",
+          "subject": [
+            "أشكرك على جمالك",
+            "عبدالله آل مخلص"
+          ],
+          "options": [
+            "جمالك",
+            "وصالك",
+            "سؤالك",
+            "دلالك"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «أشكرك على جمالك» لعبدالله آل مخلص."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-sh-muhanna-ya-hajousi",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة مهنا العتيبي: «يا ...»",
+          "brief": "«يا هجوسي» من أشهر شيلات مهنا العتيبي.",
+          "subject": [
+            "يا هجوسي",
+            "مهنا العتيبي"
+          ],
+          "options": [
+            "هجوسي",
+            "ضلوعي",
+            "دموعي",
+            "عيوني"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «يا هجوسي» لمهنا العتيبي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-sh-fahad-leitani",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة فهد بن فصلا: «ليتني ما ...»",
+          "brief": "«ليتني ما شفتك» من أبرز شيلات فهد بن فصلا.",
+          "subject": [
+            "ليتني ما شفتك",
+            "فهد بن فصلا"
+          ],
+          "options": [
+            "شفتك",
+            "عرفتك",
+            "خسرتك",
+            "نسيتك"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «ليتني ما شفتك» لفهد بن فصلا."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-sh-ghorman-ya-aneed",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان شيلة محمد بن غرمان: «يا ...»",
+          "brief": "«يا عنيد» من أبرز شيلات محمد بن غرمان.",
+          "subject": [
+            "يا عنيد",
+            "محمد بن غرمان"
+          ],
+          "options": [
+            "عنيد",
+            "بعيد",
+            "وحيد",
+            "سعيد"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "شيلة «يا عنيد» لمحمد بن غرمان."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "odd-song-out",
@@ -241,7 +1165,145 @@ associations are deterministic and safe for flagship material.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-sh-hatha-alsaudi-2018",
+          "prompt": "وين تقع شيلة «هذا السعودي فوق فوق» (فهد بن فصلا) بين «زلزلة» (بدر الشعيفاني) و«مزيون يبن الناس» (بدر العزي)؟",
+          "brief": "صدرت شيلة «هذا السعودي فوق فوق» لفهد بن فصلا عام 2018 بين «زلزلة» (2017) و«مزيون يبن الناس» (2022).",
+          "subject": [
+            "هذا السعودي فوق فوق",
+            "فهد بن فصلا"
+          ],
+          "correctValue": 2018,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2017,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "زلزلة — بدر الشعيفاني",
+            "rightAnchor": "مزيون يبن الناس — بدر العزي"
+          },
+          "readings": [
+            {
+              "source": "ma3azef.com",
+              "quote": "صدرت شيلة «زلزلة» لبدر الشعيفاني عام 2017."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت شيلة «مزيون يبن الناس» لبدر العزي عام 2022."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت شيلة «هذا السعودي فوق فوق» لفهد بن فصلا في سبتمبر 2018."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sh-sareit-leil-2018",
+          "prompt": "وين تقع شيلة «سريت ليل الهوى» (فلاح المسردي) بين «زلزلة» (بدر الشعيفاني) و«مزيون يبن الناس» (بدر العزي)؟",
+          "brief": "صدرت شيلة «سريت ليل الهوى» لفلاح المسردي عام 2018 بين «زلزلة» (2017) و«مزيون يبن الناس» (2022).",
+          "subject": [
+            "سريت ليل الهوى",
+            "فلاح المسردي"
+          ],
+          "correctValue": 2018,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2017,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "زلزلة — بدر الشعيفاني",
+            "rightAnchor": "مزيون يبن الناس — بدر العزي"
+          },
+          "readings": [
+            {
+              "source": "ma3azef.com",
+              "quote": "صدرت شيلة «زلزلة» لبدر الشعيفاني عام 2017."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت شيلة «مزيون يبن الناس» لبدر العزي عام 2022."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت شيلة «سريت ليل الهوى» لفلاح المسردي عام 2018."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sh-allah-la-yuwaffiqhum-2021",
+          "prompt": "وين تقع شيلة «الله لا يوفقهم» (نادر الشراري) بين «زلزلة» (بدر الشعيفاني) و«مزيون يبن الناس» (بدر العزي)؟",
+          "brief": "صدرت شيلة «الله لا يوفقهم» لنادر الشراري عام 2021 بين «زلزلة» (2017) و«مزيون يبن الناس» (2022).",
+          "subject": [
+            "الله لا يوفقهم",
+            "نادر الشراري"
+          ],
+          "correctValue": 2021,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2017,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "زلزلة — بدر الشعيفاني",
+            "rightAnchor": "مزيون يبن الناس — بدر العزي"
+          },
+          "readings": [
+            {
+              "source": "ma3azef.com",
+              "quote": "صدرت شيلة «زلزلة» لبدر الشعيفاني عام 2017."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت شيلة «مزيون يبن الناس» لبدر العزي عام 2022."
+            },
+            {
+              "source": "anghami.com",
+              "quote": "صدرت شيلة «الله لا يوفقهم» لنادر الشراري في أكتوبر 2021."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sh-kheiba-2021",
+          "prompt": "وين تقع شيلة «خيبة» (غريب آل مخلص) بين «زلزلة» (بدر الشعيفاني) و«مزيون يبن الناس» (بدر العزي)؟",
+          "brief": "صدرت شيلة «خيبة» لغريب آل مخلص عام 2021 بين «زلزلة» (2017) و«مزيون يبن الناس» (2022).",
+          "subject": [
+            "خيبة",
+            "غريب آل مخلص"
+          ],
+          "correctValue": 2021,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2017,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "زلزلة — بدر الشعيفاني",
+            "rightAnchor": "مزيون يبن الناس — بدر العزي"
+          },
+          "readings": [
+            {
+              "source": "ma3azef.com",
+              "quote": "صدرت شيلة «زلزلة» لبدر الشعيفاني عام 2017."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت شيلة «مزيون يبن الناس» لبدر العزي عام 2022."
+            },
+            {
+              "source": "billboardarabia.com",
+              "quote": "صدرت شيلة «خيبة» لغريب آل مخلص عام 2021."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "years-apart",

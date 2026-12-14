@@ -2278,7 +2278,145 @@ time-sensitive fact. Arabic transliterations must match common usage
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-int-billie-jean-1983",
+          "prompt": "وين تقع أغنية «Billie Jean» (مايكل جاكسون) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Billie Jean لمايكل جاكسون عام 1983 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Billie Jean",
+            "Michael Jackson"
+          ],
+          "correctValue": 1983,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Michael Jackson released Billie Jean as a single in 1983."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-int-rolling-in-the-deep-2010",
+          "prompt": "وين تقع أغنية «Rolling in the Deep» (أديل) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Rolling in the Deep لأديل عام 2010 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Rolling in the Deep",
+            "Adele"
+          ],
+          "correctValue": 2010,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Adele released Rolling in the Deep in November 2010."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-int-despacito-2017",
+          "prompt": "وين تقع أغنية «Despacito» (لويس فونسي) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Despacito للويس فونسي عام 2017 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Despacito",
+            "Luis Fonsi"
+          ],
+          "correctValue": 2017,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Luis Fonsi released Despacito in January 2017."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-int-blinding-lights-2019",
+          "prompt": "وين تقع أغنية «Blinding Lights» (ذا ويكند) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Blinding Lights لذا ويكند عام 2019 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Blinding Lights",
+            "The Weeknd"
+          ],
+          "correctValue": 2019,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Weeknd released Blinding Lights in November 2019."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "character-colour-recall",

@@ -86,7 +86,15 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   'levantine-music': ['levantine-music', 'أغاني شامية', 'اغاني شامية'],
   'iraqi-music': ['iraqi-music', 'أغاني عراقية', 'اغاني عراقية'],
   sheilat: ['sheilat', 'شيلات', 'الشيلات'],
-  'maghreb-music': ['maghreb-music', 'أغاني مغاربية', 'اغاني مغاربية'],
+  // Player-facing name «أغاني مغربية» since 2026-12-14; the old name still
+  // resolves, so a runtime Scope not yet renamed keeps matching.
+  'maghreb-music': [
+    'maghreb-music',
+    'أغاني مغربية',
+    'اغاني مغربية',
+    'أغاني مغاربية',
+    'اغاني مغاربية',
+  ],
   'zaman-al-tayyibin': ['zaman-al-tayyibin', 'زمن الطيبين', 'زمن الطيّبين'],
   // Spacetoon — Arabic cartoon themes, Gate 1 (owner, 2026-12-11). No runtime
   // Scope exists yet; it is expected to be created with the canonical slug.

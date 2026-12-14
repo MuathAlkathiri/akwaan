@@ -187,7 +187,145 @@ credits, chart and view counts, anything about an artist's death.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-zt-enta-omri-1964",
+          "prompt": "وين تقع أغنية «أنت عمري» (أم كلثوم) بين «جبار» (عبدالحليم حافظ) و«بتونس بيك» (وردة)؟",
+          "brief": "صدرت أغنية «أنت عمري» لأم كلثوم عام 1964 بين «جبار» (1963) و«بتونس بيك» (1992).",
+          "subject": [
+            "أنت عمري",
+            "أم كلثوم"
+          ],
+          "correctValue": 1964,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1963,
+            "max": 1992,
+            "step": 1,
+            "leftAnchor": "جبار — عبدالحليم حافظ",
+            "rightAnchor": "بتونس بيك — وردة"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «جبار» لعبدالحليم حافظ عام 1963."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بتونس بيك» لوردة الجزائرية عام 1992."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "غُنيت «أنت عمري» لأم كلثوم لأول مرة في فبراير 1964."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-zt-al-atlal-1966",
+          "prompt": "وين تقع قصيدة «الأطلال» (أم كلثوم) بين «جبار» (عبدالحليم حافظ) و«بتونس بيك» (وردة)؟",
+          "brief": "صدرت قصيدة «الأطلال» لأم كلثوم عام 1966 بين «جبار» (1963) و«بتونس بيك» (1992).",
+          "subject": [
+            "الأطلال",
+            "أم كلثوم"
+          ],
+          "correctValue": 1966,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1963,
+            "max": 1992,
+            "step": 1,
+            "leftAnchor": "جبار — عبدالحليم حافظ",
+            "rightAnchor": "بتونس بيك — وردة"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «جبار» لعبدالحليم حافظ عام 1963."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بتونس بيك» لوردة الجزائرية عام 1992."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "غُنيت «الأطلال» لأم كلثوم لأول مرة في مايو 1966."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-zt-zay-elhawa-1970",
+          "prompt": "وين تقع أغنية «زي الهوى» (عبدالحليم حافظ) بين «جبار» (عبدالحليم حافظ) و«بتونس بيك» (وردة)؟",
+          "brief": "صدرت أغنية «زي الهوى» لعبدالحليم حافظ عام 1970 بين «جبار» (1963) و«بتونس بيك» (1992).",
+          "subject": [
+            "زي الهوى",
+            "عبدالحليم حافظ"
+          ],
+          "correctValue": 1970,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1963,
+            "max": 1992,
+            "step": 1,
+            "leftAnchor": "جبار — عبدالحليم حافظ",
+            "rightAnchor": "بتونس بيك — وردة"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «جبار» لعبدالحليم حافظ عام 1963."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بتونس بيك» لوردة الجزائرية عام 1992."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "قُدمت أغنية «زي الهوى» لعبدالحليم حافظ عام 1970."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-zt-maqadeer-1973",
+          "prompt": "وين تقع أغنية «مقادير» (طلال مداح) بين «جبار» (عبدالحليم حافظ) و«بتونس بيك» (وردة)؟",
+          "brief": "صدرت أغنية «مقادير» لطلال مداح عام 1973 بين «جبار» (1963) و«بتونس بيك» (1992).",
+          "subject": [
+            "مقادير",
+            "طلال مداح"
+          ],
+          "correctValue": 1973,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1963,
+            "max": 1992,
+            "step": 1,
+            "leftAnchor": "جبار — عبدالحليم حافظ",
+            "rightAnchor": "بتونس بيك — وردة"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «جبار» لعبدالحليم حافظ عام 1963."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بتونس بيك» لوردة الجزائرية عام 1992."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «مقادير» لطلال مداح عام 1973."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "song-length",
@@ -290,7 +428,561 @@ credits, chart and view counts, anything about an artist's death.
           "brief": "اسم المطرب في السؤال والخيارات أربع أغاني، ثلاث منها لزملاء من نفس الجيل"
         }
       ],
-      "capacity": 50
+      "capacity": 50,
+      "bank": [
+        {
+          "key": "zt-omkalthoum-enta-omri",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «أنت عمري»؟",
+          "brief": "«أنت عمري» من أشهر روائع أم كلثوم وأول لقاء فني لها مع محمد عبدالوهاب عام 1964.",
+          "subject": [
+            "أنت عمري",
+            "أم كلثوم"
+          ],
+          "options": [
+            "أم كلثوم",
+            "وردة الجزائرية",
+            "فيروز",
+            "فايزة أحمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%86%D8%AA_%D8%B9%D9%85%D8%B1%D9%8A_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«أنت عمري» أغنية لأم كلثوم من ألحان محمد عبدالوهاب (فبراير 1964)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-omkalthoum-al-atlal",
+          "variant": "cross-country",
+          "prompt": "مين غنّت قصيدة «الأطلال»؟",
+          "brief": "«الأطلال» من أعظم قصائد أم كلثوم من شعر إبراهيم ناجي وألحان رياض السنباطي (1966).",
+          "subject": [
+            "الأطلال",
+            "أم كلثوم"
+          ],
+          "options": [
+            "أم كلثوم",
+            "نجاة الصغيرة",
+            "وردة الجزائرية",
+            "شادية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D8%B7%D9%84%D8%A7%D9%84_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«الأطلال» قصيدة غنّتها أم كلثوم لأول مرة في مايو 1966."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-omkalthoum-sirat-alhob",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «سيرة الحب»؟",
+          "brief": "«سيرة الحب» من روائع أم كلثوم من ألحان بليغ حمدي (1964).",
+          "subject": [
+            "سيرة الحب",
+            "أم كلثوم"
+          ],
+          "options": [
+            "أم كلثوم",
+            "وردة الجزائرية",
+            "فايزة أحمد",
+            "نجاة الصغيرة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D8%AD%D8%A8",
+              "quote": "«سيرة الحب» أغنية أم كلثوم من ألحان بليغ حمدي (1964)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-halim-jabbar",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «جبار»؟",
+          "brief": "«جبار» من أشهر أغاني عبدالحليم حافظ من ألحان محمد الموجي.",
+          "subject": [
+            "جبار",
+            "عبدالحليم حافظ"
+          ],
+          "options": [
+            "عبدالحليم حافظ",
+            "فريد الأطرش",
+            "صباح فخري",
+            "طلال مداح"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85_%D8%AD%D8%A7%D9%81%D8%B8",
+              "quote": "«جبار» من أشهر أغاني العندليب عبدالحليم حافظ."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-halim-zay-elhawa",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «زي الهوى»؟",
+          "brief": "«زي الهوى» من روائع عبدالحليم حافظ من ألحان بليغ حمدي (1970).",
+          "subject": [
+            "زي الهوى",
+            "عبدالحليم حافظ"
+          ],
+          "options": [
+            "عبدالحليم حافظ",
+            "فريد الأطرش",
+            "محمد عبدالوهاب",
+            "هاني شاكر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B2%D9%8A_%D8%A7%D9%84%D9%87%D9%88%D9%89_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«زي الهوى» غنّاها عبدالحليم حافظ عام 1970."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-halim-qariat-elfinjan",
+          "variant": "cross-country",
+          "prompt": "مين غنّى قصيدة «قارئة الفنجان»؟",
+          "brief": "«قارئة الفنجان» آخر روائع عبدالحليم حافظ من شعر نزار قباني وألحان محمد الموجي (1976).",
+          "subject": [
+            "قارئة الفنجان",
+            "عبدالحليم حافظ"
+          ],
+          "options": [
+            "عبدالحليم حافظ",
+            "فريد الأطرش",
+            "ناظم الغزالي",
+            "صباح فخري"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%B1%D8%A6%D8%A9_%D8%A7%D9%84%D9%81%D9%86%D8%AC%D8%A7%D9%86_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«قارئة الفنجان» أغنية عبدالحليم حافظ (1976)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-halim-sawah",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «سواح»؟",
+          "brief": "«سواح» من أشهر أغاني عبدالحليم حافظ من ألحان بليغ حمدي (1966).",
+          "subject": [
+            "سواح",
+            "عبدالحليم حافظ"
+          ],
+          "options": [
+            "عبدالحليم حافظ",
+            "فريد الأطرش",
+            "أبو بكر سالم",
+            "طلال مداح"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%88%D8%A7%D8%AD_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«سواح» أغنية عبدالحليم حافظ من ألحان بليغ حمدي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-farid-ya-zahra",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «يا زهرة في خيالي»؟",
+          "brief": "«يا زهرة في خيالي» من أشهر أغاني الموسيقار فريد الأطرش.",
+          "subject": [
+            "يا زهرة في خيالي",
+            "فريد الأطرش"
+          ],
+          "options": [
+            "فريد الأطرش",
+            "عبدالحليم حافظ",
+            "محمد عبدالوهاب",
+            "صباح فخري"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%8A%D8%AF_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4",
+              "quote": "«يا زهرة في خيالي» من روائع فريد الأطرش."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-farid-alrabi",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «الربيع»؟",
+          "brief": "«الربيع» من أعظم أغاني فريد الأطرش الطربية (1949).",
+          "subject": [
+            "الربيع",
+            "فريد الأطرش"
+          ],
+          "options": [
+            "فريد الأطرش",
+            "عبدالحليم حافظ",
+            "ناظم الغزالي",
+            "محمد عبدالوهاب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%8A%D8%AF_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4",
+              "quote": "«الربيع» من أشهر ألحان وغناء فريد الأطرش."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-warda-batwanes-beek",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «بتونس بيك»؟",
+          "brief": "«بتونس بيك» من أشهر أغاني وردة الجزائرية من ألحان صلاح الشرنوبي (1992).",
+          "subject": [
+            "بتونس بيك",
+            "وردة الجزائرية"
+          ],
+          "options": [
+            "وردة الجزائرية",
+            "أم كلثوم",
+            "ميادة الحناوي",
+            "شادية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%AA%D9%88%D9%86%D8%B3_%D8%A8%D9%8A%D9%83",
+              "quote": "«بتونس بيك» أغنية وردة الجزائرية صدرت عام 1992."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-warda-fi-youm-w-leila",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «في يوم وليلة»؟",
+          "brief": "«في يوم وليلة» من أشهر روائع وردة الجزائرية من ألحان محمد عبدالوهاب (1978).",
+          "subject": [
+            "في يوم وليلة",
+            "وردة الجزائرية"
+          ],
+          "options": [
+            "وردة الجزائرية",
+            "أم كلثوم",
+            "نجاة الصغيرة",
+            "فايزة أحمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D8%B1%D8%AF%D8%A9_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A%D8%A9",
+              "quote": "«في يوم وليلة» لوردة الجزائرية من ألحان محمد عبدالوهاب."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-talal-maqadeer",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «مقادير»؟",
+          "brief": "«مقادير» من أشهر كلاسيكيات صوت الأرض طلال مداح (1973).",
+          "subject": [
+            "مقادير",
+            "طلال مداح"
+          ],
+          "options": [
+            "طلال مداح",
+            "أبو بكر سالم",
+            "عبدالكريم عبدالقادر",
+            "عوض الدوخي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B7%D9%84%D8%A7%D9%84_%D9%85%D8%AF%D8%A7%D8%AD",
+              "quote": "«مقادير» من أشهر أغاني طلال مداح (1973)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-talal-zaman-alsamt",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «زمان الصمت»؟",
+          "brief": "«زمان الصمت» من روائع طلال مداح الخالدة.",
+          "subject": [
+            "زمان الصمت",
+            "طلال مداح"
+          ],
+          "options": [
+            "طلال مداح",
+            "أبو بكر سالم",
+            "عبدالحليم حافظ",
+            "عبدالكريم عبدالقادر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B7%D9%84%D8%A7%D9%84_%D9%85%D8%AF%D8%A7%D8%AD",
+              "quote": "«زمان الصمت» من أشهر كلاسيكيات طلال مداح."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-abubakr-sir-hobbi",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «سر حبي»؟",
+          "brief": "«سر حبي» من أشهر روائع الفنان الكبير أبو بكر سالم بالفقيه.",
+          "subject": [
+            "سر حبي",
+            "أبو بكر سالم"
+          ],
+          "options": [
+            "أبو بكر سالم",
+            "طلال مداح",
+            "عبدالكريم عبدالقادر",
+            "عوض الدوخي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88_%D8%A8%D9%83%D8%B1_%D8%B3%D8%A7%D9%84%D9%85",
+              "quote": "«سر حبي» من أشهر أغاني أبو بكر سالم."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-abubakr-ya-zariin",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «يا زارعين العنب»؟",
+          "brief": "«يا زارعين العنب» من كلاسيكيات أبو بكر سالم الشهيرة.",
+          "subject": [
+            "يا زارعين العنب",
+            "أبو بكر سالم"
+          ],
+          "options": [
+            "أبو بكر سالم",
+            "طلال مداح",
+            "صباح فخري",
+            "ناظم الغزالي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88_%D8%A8%D9%83%D8%B1_%D8%B3%D8%A7%D9%84%D9%85",
+              "quote": "«يا زارعين العنب» من أشهر أغاني أبو بكر سالم."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-najet-oyoun-alqalb",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «عيون القلب»؟",
+          "brief": "«عيون القلب» من أشهر أغاني نجاة الصغيرة من ألحان محمد الموجي.",
+          "subject": [
+            "عيون القلب",
+            "نجاة الصغيرة"
+          ],
+          "options": [
+            "نجاة الصغيرة",
+            "وردة الجزائرية",
+            "فايزة أحمد",
+            "شادية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%AC%D8%A7%D8%A9_%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9",
+              "quote": "«عيون القلب» من أشهر أغاني نجاة الصغيرة."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-faiza-set-alhabayeb",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «ست الحبايب»؟",
+          "brief": "«ست الحبايب» أشهر أغنية عربية عن الأم، غنّتها فايزة أحمد من ألحان محمد عبدالوهاب.",
+          "subject": [
+            "ست الحبايب",
+            "فايزة أحمد"
+          ],
+          "options": [
+            "فايزة أحمد",
+            "شادية",
+            "نجاة الصغيرة",
+            "وردة الجزائرية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%AA_%D8%A7%D9%84%D8%AD%D8%A8%D8%A7%D9%8A%D8%A8",
+              "quote": "«ست الحبايب» غناء فايزة أحمد وألحان محمد عبدالوهاب."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-shadia-ya-habibti-ya-masr",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «يا حبيبتي يا مصر»؟",
+          "brief": "«يا حبيبتي يا مصر» من أشهر الأغاني الوطنية التي غنّتها شادية من ألحان بليغ حمدي.",
+          "subject": [
+            "يا حبيبتي يا مصر",
+            "شادية"
+          ],
+          "options": [
+            "شادية",
+            "فايزة أحمد",
+            "نجاة الصغيرة",
+            "أم كلثوم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D8%AF%D9%8A%D8%A9",
+              "quote": "«يا حبيبتي يا مصر» غنّتها الفنانة شادية."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-mayada-ana-baashaqak",
+          "variant": "cross-country",
+          "prompt": "مين غنّت أغنية «أنا بعشقك»؟",
+          "brief": "«أنا بعشقك» من أشهر أغاني ميادة الحناوي من ألحان بليغ حمدي.",
+          "subject": [
+            "أنا بعشقك",
+            "ميادة الحناوي"
+          ],
+          "options": [
+            "ميادة الحناوي",
+            "وردة الجزائرية",
+            "فايزة أحمد",
+            "نجاة الصغيرة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%A7%D8%AF%D8%A9_%D8%A7%D9%84%D8%AD%D9%86%D8%A7%D9%88%D9%8A",
+              "quote": "«أنا بعشقك» من أشهر أغاني ميادة الحناوي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-abdulkarim-ghareeb",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «غريب»؟",
+          "brief": "«غريب» من أشهر كلاسيكيات الصوت الجريح عبدالكريم عبدالقادر.",
+          "subject": [
+            "غريب",
+            "عبدالكريم عبدالقادر"
+          ],
+          "options": [
+            "عبدالكريم عبدالقادر",
+            "طلال مداح",
+            "أبو بكر سالم",
+            "عوض الدوخي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B1",
+              "quote": "«غريب» من أشهر أغاني الفنان الكويتي عبدالكريم عبدالقادر."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "zt-abdulkarim-mahal-altayeb",
+          "variant": "cross-country",
+          "prompt": "مين غنّى أغنية «محال»؟",
+          "brief": "«محال» من كلاسيكيات عبدالكريم عبدالقادر الخليجية.",
+          "subject": [
+            "محال",
+            "عبدالكريم عبدالقادر"
+          ],
+          "options": [
+            "عبدالكريم عبدالقادر",
+            "طلال مداح",
+            "أبو بكر سالم",
+            "ناظم الغزالي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B1",
+              "quote": "«محال» من أبرز كلاسيكيات عبدالكريم عبدالقادر."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "zt-awad-aldoukhi-sawti-alsari",
+          "variant": "cross-country",
+          "prompt": "مين غنّى الأغنية الكويتية الكلاسيكية «صوت السهارى»؟",
+          "brief": "«صوت السهارى» من أشهر كلاسيكيات الفنان الكويتي الراحل عوض الدوخي.",
+          "subject": [
+            "صوت السهارى",
+            "عوض الدوخي"
+          ],
+          "options": [
+            "عوض الدوخي",
+            "عبدالكريم عبدالقادر",
+            "أبو بكر سالم",
+            "طلال مداح"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%88%D8%B6_%D8%A7%D9%84%D8%AF%D9%88%D8%AE%D9%8A",
+              "quote": "«صوت السهارى» من أشهر أغاني عوض الدوخي."
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "key": "zt-artist-to-song-omkalthoum",
+          "variant": "artist-to-song",
+          "prompt": "أي وحدة من هالأغاني غنّتها أم كلثوم؟",
+          "brief": "«فات الميعاد» من روائع أم كلثوم، بينما «بتونس بيك» لوردة و«عيون القلب» لنجاة الصغيرة و«ست الحبايب» لفايزة أحمد.",
+          "subject": [
+            "فات الميعاد",
+            "أم كلثوم"
+          ],
+          "options": [
+            "فات الميعاد",
+            "بتونس بيك",
+            "عيون القلب",
+            "ست الحبايب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%8A%D8%B9%D8%A7%D8%AF",
+              "quote": "«فات الميعاد» أغنية أم كلثوم من ألحان بليغ حمدي (1967)."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -327,7 +1019,369 @@ credits, chart and view counts, anything about an artist's death.
           "brief": "عنوان من 4 كلمات أو أكثر ناقص كلمة من وسطه"
         }
       ],
-      "capacity": 40
+      "capacity": 40,
+      "bank": [
+        {
+          "key": "tc-zt-omkalthoum-enta-omri",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أم كلثوم: «أنت ...»",
+          "brief": "«أنت عمري» أشهر أغاني أم كلثوم (1964).",
+          "subject": [
+            "أنت عمري",
+            "أم كلثوم"
+          ],
+          "options": [
+            "عمري",
+            "قلبي",
+            "روحي",
+            "حبي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%86%D8%AA_%D8%B9%D9%85%D8%B1%D9%8A_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«أنت عمري» لأم كلثوم (1964)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-omkalthoum-fat-almiad",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أم كلثوم: «فات ...»",
+          "brief": "«فات الميعاد» من روائع أم كلثوم (1967).",
+          "subject": [
+            "فات الميعاد",
+            "أم كلثوم"
+          ],
+          "options": [
+            "الميعاد",
+            "الزمان",
+            "الأوان",
+            "القطار"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%8A%D8%B9%D8%A7%D8%AF",
+              "quote": "«فات الميعاد» لأم كلثوم (1967)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-omkalthoum-sirat",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أم كلثوم: «سيرة ...»",
+          "brief": "«سيرة الحب» من روائع أم كلثوم (1964).",
+          "subject": [
+            "سيرة الحب",
+            "أم كلثوم"
+          ],
+          "options": [
+            "الحب",
+            "الشوق",
+            "العمر",
+            "الليل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D8%AD%D8%A8",
+              "quote": "«سيرة الحب» لأم كلثوم (1964)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-halim-zay-elhawa",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبدالحليم حافظ: «زي ...»",
+          "brief": "«زي الهوى» من روائع عبدالحليم حافظ (1970).",
+          "subject": [
+            "زي الهوى",
+            "عبدالحليم حافظ"
+          ],
+          "options": [
+            "الهوى",
+            "القمر",
+            "المطر",
+            "الندى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B2%D9%8A_%D8%A7%D9%84%D9%87%D9%88%D9%89_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«زي الهوى» لعبدالحليم حافظ (1970)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-halim-qariat",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان قصيدة عبدالحليم حافظ: «قارئة ...»",
+          "brief": "«قارئة الفنجان» من أشهر أغاني عبدالحليم حافظ (1976).",
+          "subject": [
+            "قارئة الفنجان",
+            "عبدالحليم حافظ"
+          ],
+          "options": [
+            "الفنجان",
+            "الكف",
+            "الطالع",
+            "العيون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%B1%D8%A6%D8%A9_%D8%A7%D9%84%D9%81%D9%86%D8%AC%D8%A7%D9%86_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«قارئة الفنجان» لعبدالحليم حافظ (1976)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-warda-batwanes",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية وردة: «بتونس ...»",
+          "brief": "«بتونس بيك» من أشهر أغاني وردة الجزائرية (1992).",
+          "subject": [
+            "بتونس بيك",
+            "وردة الجزائرية"
+          ],
+          "options": [
+            "بيك",
+            "فيك",
+            "معاك",
+            "عشانك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%AA%D9%88%D9%86%D8%B3_%D8%A8%D9%8A%D9%83",
+              "quote": "«بتونس بيك» لوردة الجزائرية (1992)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-warda-fi-youm",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية وردة: «في يوم ...»",
+          "brief": "«في يوم وليلة» من روائع وردة الجزائرية.",
+          "subject": [
+            "في يوم وليلة",
+            "وردة الجزائرية"
+          ],
+          "options": [
+            "وليلة",
+            "وساعة",
+            "وعام",
+            "ولحظة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D8%B1%D8%AF%D8%A9_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A%D8%A9",
+              "quote": "«في يوم وليلة» لوردة الجزائرية."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-talal-zaman",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية طلال مداح: «زمان ...»",
+          "brief": "«زمان الصمت» من روائع طلال مداح.",
+          "subject": [
+            "زمان الصمت",
+            "طلال مداح"
+          ],
+          "options": [
+            "الصمت",
+            "الوصل",
+            "الشوق",
+            "الحب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B7%D9%84%D8%A7%D9%84_%D9%85%D8%AF%D8%A7%D8%AD",
+              "quote": "«زمان الصمت» لطلال مداح."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-abubakr-sir-hobbi",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أبو بكر سالم: «سر ...»",
+          "brief": "«سر حبي» من أشهر كلاسيكيات أبو بكر سالم.",
+          "subject": [
+            "سر حبي",
+            "أبو بكر سالم"
+          ],
+          "options": [
+            "حبي",
+            "قلبي",
+            "شوقي",
+            "عمري"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88_%D8%A8%D9%83%D8%B1_%D8%B3%D8%A7%D9%84%D9%85",
+              "quote": "«سر حبي» لأبو بكر سالم."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-abubakr-ya-zariin",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أبو بكر سالم: «يا زارعين ...»",
+          "brief": "«يا زارعين العنب» من كلاسيكيات أبو بكر سالم.",
+          "subject": [
+            "يا زارعين العنب",
+            "أبو بكر سالم"
+          ],
+          "options": [
+            "العنب",
+            "الورد",
+            "النخل",
+            "الرمان"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88_%D8%A8%D9%83%D8%B1_%D8%B3%D8%A7%D9%84%D9%85",
+              "quote": "«يا زارعين العنب» لأبو بكر سالم."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-faiza-set",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية فايزة أحمد: «ست ...»",
+          "brief": "«ست الحبايب» أشهر أغنية عن الأم بصوت فايزة أحمد.",
+          "subject": [
+            "ست الحبايب",
+            "فايزة أحمد"
+          ],
+          "options": [
+            "الحبايب",
+            "القلوب",
+            "الدنيا",
+            "الكلام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%AA_%D8%A7%D9%84%D8%AD%D8%A8%D8%A7%D9%8A%D8%A8",
+              "quote": "«ست الحبايب» لفايزة أحمد."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-najet-oyoun",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية نجاة الصغيرة: «عيون ...»",
+          "brief": "«عيون القلب» من أشهر أغاني نجاة الصغيرة.",
+          "subject": [
+            "عيون القلب",
+            "نجاة الصغيرة"
+          ],
+          "options": [
+            "القلب",
+            "الليل",
+            "الشوق",
+            "القمر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%AC%D8%A7%D8%A9_%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9",
+              "quote": "«عيون القلب» لنجاة الصغيرة."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-farid-ya-zahra",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية فريد الأطرش: «يا زهرة في ...»",
+          "brief": "«يا زهرة في خيالي» من روائع فريد الأطرش.",
+          "subject": [
+            "يا زهرة في خيالي",
+            "فريد الأطرش"
+          ],
+          "options": [
+            "خيالي",
+            "بستاني",
+            "زماني",
+            "أحلامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%8A%D8%AF_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4",
+              "quote": "«يا زهرة في خيالي» لفريد الأطرش."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-mayada-ana",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ميادة الحناوي: «أنا ...»",
+          "brief": "«أنا بعشقك» من أشهر أغاني ميادة الحناوي.",
+          "subject": [
+            "أنا بعشقك",
+            "ميادة الحناوي"
+          ],
+          "options": [
+            "بعشقك",
+            "بحبك",
+            "بشتاقلك",
+            "فداك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%A7%D8%AF%D8%A9_%D8%A7%D9%84%D8%AD%D9%86%D8%A7%D9%88%D9%8A",
+              "quote": "«أنا بعشقك» لميادة الحناوي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-zt-awad-sawt",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عوض الدوخي: «صوت ...»",
+          "brief": "«صوت السهارى» من أشهر كلاسيكيات عوض الدوخي.",
+          "subject": [
+            "صوت السهارى",
+            "عوض الدوخي"
+          ],
+          "options": [
+            "السهارى",
+            "الليالي",
+            "البحارة",
+            "المنارة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%88%D8%B6_%D8%A7%D9%84%D8%AF%D9%88%D8%AE%D9%8A",
+              "quote": "«صوت السهارى» لعوض الدوخي."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "artist-origin",

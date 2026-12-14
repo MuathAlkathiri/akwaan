@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
 import type { ConfigService } from '@nestjs/config';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import { ResolvedAuthoringContext } from './authoring-context.service';
@@ -568,4 +570,68 @@ describe('«تقليد الصوت» from the pinned registry', () => {
     expect(generateText).toHaveBeenCalledTimes(1);
     expect(stored[0].authoring.pinnedVoiceMimicClip).toBeUndefined();
   }, 60000);
+});
+
+/**
+ * The Music Scopes' own «وين تقع على الخط؟» banks (2026-12-14), as the
+ * catalogs carry them: every entry is written by the engine with no model
+ * call and passes the screen with no blocker.
+ */
+describe('the Music era-timeline banks, end to end', () => {
+  const SCOPES = [
+    'saudi-music',
+    'gulf-music',
+    'egyptian-music',
+    'levantine-music',
+    'iraqi-music',
+    'maghreb-music',
+    'sheilat',
+    'zaman-al-tayyibin',
+    'international-music',
+    'spacetoon',
+  ];
+
+  it.each(SCOPES)(
+    'writes every entry of %s with 0 LLM calls and 0 blockers',
+    async (scope) => {
+      const families = parseFamilyBlock(
+        readFileSync(
+          resolve(
+            __dirname,
+            `../../../../../ai/.opencode/skills/worlds/music/scopes/${scope}/KNOWLEDGE.md`,
+          ),
+          'utf8',
+        ),
+        'KNOWLEDGE.md',
+        { worldKey: 'music', scopeKey: scope },
+      ) as unknown as Array<{
+        familyKey: string;
+        bank?: Array<{ key: string; prompt: string; correctValue: number }>;
+      }>;
+      const bank = families.find(
+        (family) => family.familyKey === 'era-timeline',
+      )!.bank!;
+      expect(bank.length).toBeGreaterThanOrEqual(3);
+      const { stored, blockers, generateText, reserve } = await run({
+        slots: bank.map(() => TIMELINE),
+        families,
+      });
+      expect(generateText).not.toHaveBeenCalled();
+      expect(reserve).not.toHaveBeenCalled();
+      expect(stored).toHaveLength(bank.length);
+      expect(blockers).toEqual(bank.map(() => []));
+      // Each slot drew a different entry, and nothing on the line is a year.
+      expect(
+        new Set(stored.map((row) => row.authoring.familyBankEntry)).size,
+      ).toBe(bank.length);
+      for (const row of stored) {
+        expect(row.authoring.bankDirect).toBe(true);
+        expect(row.draft.mechanicPayload.closestSlider.unit).toBeUndefined();
+        expect(row.draft.prompt.ar).not.toContain(
+          String(row.draft.answerPayload.correctValue),
+        );
+      }
+    },
+    60000,
+  );
 });
