@@ -667,7 +667,14 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "levantine-music": ("levantine-music", "أغاني شامية", "اغاني شامية"),
     "iraqi-music": ("iraqi-music", "أغاني عراقية", "اغاني عراقية"),
     "sheilat": ("sheilat", "شيلات", "الشيلات"),
-    "maghreb-music": ("maghreb-music", "أغاني مغاربية", "اغاني مغاربية"),
+    # «أغاني مغربية» since 2026-12-14; the old name still resolves.
+    "maghreb-music": (
+        "maghreb-music",
+        "أغاني مغربية",
+        "اغاني مغربية",
+        "أغاني مغاربية",
+        "اغاني مغاربية",
+    ),
     "zaman-al-tayyibin": ("zaman-al-tayyibin", "زمن الطيبين", "زمن الطيّبين"),
     "spacetoon": ("spacetoon", "سبيستون", "سبيس تون"),
     # Food — PROVISIONAL keys and names (2026-12-10) until the Families role's

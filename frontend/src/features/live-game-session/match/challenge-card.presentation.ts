@@ -46,7 +46,7 @@ export const CHALLENGE_CARD_CAPTIONS: Record<
   },
   bomb: {
     play: "جاوبوا صح وارموها عليهم",
-    answer: "التخطّي ياكل 5 ثواني",
+    answer: "التخطّي ياكل 3 ثواني",
     win: "تخلص ساعتكم وهي معكم؟ خسرتوا",
   },
   closest: {
@@ -110,7 +110,7 @@ export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
   },
   bomb: {
     play: "القنبلة بيدكم؟ جاوبوا صح وارموها عليهم",
-    answer: "لاعب من كل فريق، والتخطّي ياكل من وقتكم 5 ثواني",
+    answer: "لاعب من كل فريق، والتخطّي ياكل من وقتكم 3 ثواني",
     win: "اللي تخلص ساعته والقنبلة عنده يخسر",
   },
   closest: {

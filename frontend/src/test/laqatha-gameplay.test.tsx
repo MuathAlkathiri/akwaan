@@ -80,6 +80,37 @@ describe("القطها", () => {
     expect(screen.getByText("الفيلم 1 من 3")).toBeInTheDocument();
   });
 
+  it("labels the clue clock and the claimer's answer clock differently", () => {
+    const { rerender } = render(
+      <LaqathaGameplayPanel runtime={runtime(state())} actor="shared-screen" />,
+    );
+    expect(screen.getByTestId("laqatha-timer-label")).toHaveTextContent(
+      "الدليل التالي",
+    );
+    expect(screen.getByTestId("laqatha-timer")).toHaveAttribute(
+      "data-phase",
+      "revealing",
+    );
+    rerender(
+      <LaqathaGameplayPanel
+        runtime={runtime(
+          state({
+            phase: "claiming",
+            claimOwnerTeamId: "team-a",
+            deadlineAt: "2026-01-01T00:00:20Z",
+          }),
+        )}
+        actor="shared-screen"
+      />,
+    );
+    expect(screen.getByTestId("laqatha-timer-label")).toHaveTextContent(
+      "وقت الإجابة",
+    );
+    expect(screen.getByTestId("laqatha-timer-label").className).toContain(
+      "bg-brand-gold",
+    );
+  });
+
   it("renders image and audio clues without a library", () => {
     const modeState = state({
       revealedClueCount: 3,

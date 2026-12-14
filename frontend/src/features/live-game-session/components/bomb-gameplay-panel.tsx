@@ -1142,7 +1142,7 @@ export function BombGameplayPanel({
                   onClick={skip}
                 >
                   <SkipForward className="size-4" aria-hidden />
-                  تخطّي (-5 ثوان)
+                  تخطّي (-3 ثوان)
                 </Button>
               </form>
             </div>

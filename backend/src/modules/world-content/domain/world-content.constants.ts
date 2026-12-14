@@ -253,10 +253,10 @@ export const LAQATHA_SLUG = 'laqatha';
 export const LAQATHA_ITEM_COUNT = 3;
 /** Reward per revealed clue, hardest (5) to easiest (1). */
 export const LAQATHA_VALUES = [5, 4, 3, 2, 1] as const;
-/** A new clue becomes available every three seconds. */
-export const LAQATHA_REVEAL_SECONDS = 3;
-/** A team that claims gets five seconds to submit the movie title. */
-export const LAQATHA_CLAIM_SECONDS = 5;
+/** A new clue becomes available every ten seconds. */
+export const LAQATHA_REVEAL_SECONDS = 10;
+/** A team that claims gets ten seconds to submit the movie title. */
+export const LAQATHA_CLAIM_SECONDS = 10;
 
 /**
  * Celebrities Signature: اكشفني.

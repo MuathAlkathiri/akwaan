@@ -1,7 +1,7 @@
 # Scope Knowledge Profile: maghreb-music
 
 ## Identity / Boundaries
-Maghreb music as players across the Arab world know it: «أغاني مغاربية» —
+Maghreb music as players across the Arab world know it: «أغاني مغربية» —
 covering Morocco, Algeria, and Tunisia. See SCOPE.md for the boundary.
 
 ## Strong Content Territories
@@ -119,7 +119,610 @@ for flagship material.
           "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
         }
       ],
-      "capacity": 140
+      "capacity": 140,
+      "bank": [
+        {
+          "key": "ma-saad-lm3allem",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «لمعلم»؟",
+          "brief": "«لمعلم» أغنية مغربية شهيرة أطلقها سعد لمجرد عام 2015 وحققت رقماً قياسياً عربياً.",
+          "subject": [
+            "لمعلم",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "سعد لمجرد",
+            "حاتم عمور",
+            "زهير بهاوي",
+            "الدوزي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%84%D9%85%D8%B9%D9%84%D9%85_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "أغنية «لمعلم» للفنان المغربي سعد لمجرد صدرت عام 2015."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-saad-enty",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أنتي باغية واحد»؟",
+          "brief": "«أنتي باغية واحد» من أشهر أغاني سعد لمجرد التي أطلقت نجوميته عام 2014.",
+          "subject": [
+            "أنتي باغية واحد",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "سعد لمجرد",
+            "زهير بهاوي",
+            "أمينوكس",
+            "حاتم عمور"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "طرح سعد لمجرد أغنية «أنتي باغية واحد» عام 2014."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-saad-ghaltana",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «غلطانة»؟",
+          "brief": "«غلطانة» من أبرز أغاني سعد لمجرد التي صدرت عام 2016.",
+          "subject": [
+            "غلطانة",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "سعد لمجرد",
+            "الدوزي",
+            "نعمان بلعياشي",
+            "زهير بهاوي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "أغنية «غلطانة» لسعد لمجرد صدرت عام 2016."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-saad-casablanca",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «كازابلانكا»؟",
+          "brief": "«كازابلانكا» أغنية مغربية شهيرة غنّاها سعد لمجرد عام 2018.",
+          "subject": [
+            "كازابلانكا",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "سعد لمجرد",
+            "ديستينكت",
+            "حاتم عمور",
+            "أمينوكس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "طرح سعد لمجرد أغنية «كازابلانكا» عام 2018."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-saad-ensay",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى سعد لمجرد دويتو «إنساي»؟",
+          "brief": "دويتو «إنساي» جمع سعد لمجرد مع الفنان المصري محمد رمضان عام 2019.",
+          "subject": [
+            "إنساي",
+            "سعد لمجرد",
+            "محمد رمضان"
+          ],
+          "options": [
+            "محمد رمضان",
+            "حاتم عمور",
+            "زهير بهاوي",
+            "ديستينكت"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "قدّم سعد لمجرد دويتو «إنساي» بمشاركة محمد رمضان عام 2019."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-dystinct-ghazali",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «غزالة» (Ghazali)؟",
+          "brief": "«غزالة» أغنية مغربية ترند أطلقها الفنان المغربي البلجيكي ديستينكت (DYSTINCT) عام 2022.",
+          "subject": [
+            "غزالة",
+            "ديستينكت"
+          ],
+          "options": [
+            "ديستينكت",
+            "إلغراندي طوطو",
+            "سعد لمجرد",
+            "زهير بهاوي"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Dystinct",
+              "quote": "DYSTINCT released the hit single Ghazali in 2022."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-dystinct-tek-tek",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «تيك تيك» (Tek Tek)؟",
+          "brief": "«تيك تيك» أغنية مغربية حديثة لديستينكت (DYSTINCT) حققت انتشاراً واسعاً.",
+          "subject": [
+            "تيك تيك",
+            "ديستينكت"
+          ],
+          "options": [
+            "ديستينكت",
+            "أمينوكس",
+            "الدوزي",
+            "حاتم عمور"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Dystinct",
+              "quote": "Tek Tek is one of DYSTINCT's popular tracks."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-zouhair-decapotable",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ديكابوطابل»؟",
+          "brief": "«ديكابوطابل» من أشهر أغاني الفنان المغربي زهير بهاوي التي صدرت عام 2018.",
+          "subject": [
+            "ديكابوطابل",
+            "زهير بهاوي"
+          ],
+          "options": [
+            "زهير بهاوي",
+            "سعد لمجرد",
+            "حاتم عمور",
+            "نعمان بلعياشي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B2%D9%87%D9%8A%D8%B1_%D8%A8%D9%87%D8%A7%D9%88%D9%8A",
+              "quote": "حققت أغنية «ديكابوطابل» لزهير بهاوي انتشاراً واسعاً عام 2018."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-zouhair-hasta-luego",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «هاستا لويغو»؟",
+          "brief": "«هاستا لويغو» أغنية مغربية شهيرة غنّاها زهير بهاوي.",
+          "subject": [
+            "هاستا لويغو",
+            "زهير بهاوي"
+          ],
+          "options": [
+            "زهير بهاوي",
+            "أمينوكس",
+            "سعد لمجرد",
+            "الدوزي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B2%D9%87%D9%8A%D8%B1_%D8%A8%D9%87%D8%A7%D9%88%D9%8A",
+              "quote": "«هاستا لويغو» من أشهر أغاني زهير بهاوي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-hatim-bela-onwan",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «بلا عنوان»؟",
+          "brief": "«بلا عنوان» من أشهر أغاني الفنان المغربي حاتم عمور.",
+          "subject": [
+            "بلا عنوان",
+            "حاتم عمور"
+          ],
+          "options": [
+            "حاتم عمور",
+            "زهير بهاوي",
+            "الدوزي",
+            "سعد لمجرد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AA%D9%85_%D8%B9%D9%85%D9%88%D8%B1",
+              "quote": "«بلا عنوان» ألبوم وأغنية للفنان المغربي حاتم عمور."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-hatim-mchiti-fiha",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مشيتي فيها»؟",
+          "brief": "«مشيتي فيها» أغنية مغربية شهيرة غنّاها حاتم عمور.",
+          "subject": [
+            "مشيتي فيها",
+            "حاتم عمور"
+          ],
+          "options": [
+            "حاتم عمور",
+            "سعد لمجرد",
+            "أمينوكس",
+            "نعمان بلعياشي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AA%D9%85_%D8%B9%D9%85%D9%88%D8%B1",
+              "quote": "«مشيتي فيها» من أشهر أعمال حاتم عمور."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-douzi-mazal-mazal",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مازال مازال»؟",
+          "brief": "«مازال مازال» من أبرز أغاني الفنان المغربي الدوزي.",
+          "subject": [
+            "مازال مازال",
+            "الدوزي"
+          ],
+          "options": [
+            "الدوزي",
+            "حاتم عمور",
+            "زهير بهاوي",
+            "سعد لمجرد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AF%D9%88%D8%B2%D9%8A",
+              "quote": "«مازال مازال» من أشهر أغاني الفنان المغربي عبدالحفيظ الدوزي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-douzi-el-amar",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «العيون عينيا»؟",
+          "brief": "«العيون عينيا» من الأغاني المغربية الشهيرة التي قدّمها الدوزي.",
+          "subject": [
+            "العيون عينيا",
+            "الدوزي"
+          ],
+          "options": [
+            "الدوزي",
+            "أمينوكس",
+            "سعد لمجرد",
+            "نعمان بلعياشي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AF%D9%88%D8%B2%D9%8A",
+              "quote": "«العيون عينيا» من أبرز أعمال الدوزي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-asmaa-ando-elzein",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «عندو الزين»؟",
+          "brief": "«عندو الزين» أغنية مغربية شهيرة غنّتها أسماء لمنور وحققت انتشاراً واسعاً عام 2017.",
+          "subject": [
+            "عندو الزين",
+            "أسماء لمنور"
+          ],
+          "options": [
+            "أسماء لمنور",
+            "سميرة سعيد",
+            "منال بنشليخة",
+            "سلمى رشيد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1_%D9%84%D9%85%D9%86%D9%88%D8%B1",
+              "quote": "أطلقت أسماء لمنور أغنية «عندو الزين» عام 2017."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-asmaa-sayed-elgharam",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت دويتو «سيد الغرام» مع أصالة؟",
+          "brief": "دويتو «سيد الغرام» جمع الفنانة المغربية أسماء لمنور مع أصالة عام 2022.",
+          "subject": [
+            "سيد الغرام",
+            "أسماء لمنور"
+          ],
+          "options": [
+            "أسماء لمنور",
+            "سميرة سعيد",
+            "منال بنشليخة",
+            "دنيا بطمة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1_%D9%84%D9%85%D9%86%D9%88%D8%B1",
+              "quote": "قدّمت أسماء لمنور دويتو «سيد الغرام» المغربي مع أصالة عام 2022."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-samira-youm-wara-youm",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «يوم ورا يوم»؟",
+          "brief": "«يوم ورا يوم» من أشهر أغاني الفنانة المغربية سميرة سعيد (بمشاركة الشاب مامي عام 2002).",
+          "subject": [
+            "يوم ورا يوم",
+            "سميرة سعيد"
+          ],
+          "options": [
+            "سميرة سعيد",
+            "أسماء لمنور",
+            "سلمى رشيد",
+            "منال بنشليخة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%8A%D9%88%D9%85_%D9%88%D8%B1%D8%A7_%D9%8A%D9%88%D9%85_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "ألبوم وأغنية «يوم ورا يوم» لسميرة سعيد (2002)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-samira-mahasalsh-haga",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «محصلش حاجة»؟",
+          "brief": "«محصلش حاجة» من أبرز أغاني سميرة سعيد الحديثة عام 2015.",
+          "subject": [
+            "محصلش حاجة",
+            "سميرة سعيد"
+          ],
+          "options": [
+            "سميرة سعيد",
+            "أسماء لمنور",
+            "دنيا بطمة",
+            "سلمى رشيد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%85%D9%8A%D8%B1%D8%A9_%D8%B3%D8%B9%D9%8A%D8%AF",
+              "quote": "«محصلش حاجة» من ألبوم «عايزة أعيش» لسميرة سعيد (2015)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-manal-taj",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «تاج» (Taj)؟",
+          "brief": "«تاج» أغنية بوب/راب مغربية شهيرة غنّتها منال بنشليخة.",
+          "subject": [
+            "تاج",
+            "منال بنشليخة"
+          ],
+          "options": [
+            "منال بنشليخة",
+            "أسماء لمنور",
+            "سلمى رشيد",
+            "سميرة سعيد"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Manal_(singer)",
+              "quote": "Taj is one of Moroccan singer Manal Benchlikha's biggest hits."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-manal-niya",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «نية» (Niya)؟",
+          "brief": "«نية» من أشهر أغاني الفنانة المغربية منال بنشليخة.",
+          "subject": [
+            "نية",
+            "منال بنشليخة"
+          ],
+          "options": [
+            "منال بنشليخة",
+            "سميرة سعيد",
+            "أسماء لمنور",
+            "دنيا بطمة"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Manal_(singer)",
+              "quote": "Niya is a hit song by Moroccan singer Manal."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-elgrandetoto-mghayer",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مغيّر» (Mghayer)؟",
+          "brief": "«مغيّر» أغنية راب مغربية شهيرة للفنان إلغراندي طوطو (ElGrandeToto).",
+          "subject": [
+            "مغيّر",
+            "إلغراندي طوطو"
+          ],
+          "options": [
+            "إلغراندي طوطو",
+            "ديستينكت",
+            "أمينوكس",
+            "زهير بهاوي"
+          ],
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/ElGrandeToto",
+              "quote": "Mghayer is one of Moroccan rapper ElGrandeToto's most streamed songs."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-aminux-ana-wiyak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أنا وياك»؟",
+          "brief": "«أنا وياك» من أبرز أغاني الفنان المغربي أمينوكس.",
+          "subject": [
+            "أنا وياك",
+            "أمينوكس"
+          ],
+          "options": [
+            "أمينوكس",
+            "حاتم عمور",
+            "الدوزي",
+            "نعمان بلعياشي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%85%D9%8A%D9%86%D9%88%D9%83%D8%B3",
+              "quote": "«أنا وياك» من أشهر أغاني الفنان المغربي أمينوكس."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-nouamane-madamti",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مدامتي»؟",
+          "brief": "«مدامتي» أغنية مغربية شهيرة غنّاها نعمان بلعياشي.",
+          "subject": [
+            "مدامتي",
+            "نعمان بلعياشي"
+          ],
+          "options": [
+            "نعمان بلعياشي",
+            "زهير بهاوي",
+            "حاتم عمور",
+            "الدوزي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%B9%D9%85%D8%A7%D9%86_%D8%A8%D9%84%D8%B9%D9%8A%D8%A7%D8%B4%D9%8A",
+              "quote": "«مدامتي» من أبرز أغاني الفنان المغربي نعمان بلعياشي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-salma-maghribi",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «همسة حب»؟",
+          "brief": "«همسة حب» من أبرز أغاني الفنانة المغربية سلمى رشيد.",
+          "subject": [
+            "همسة حب",
+            "سلمى رشيد"
+          ],
+          "options": [
+            "سلمى رشيد",
+            "أسماء لمنور",
+            "منال بنشليخة",
+            "سميرة سعيد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%84%D9%85%D9%89_%D8%B1%D8%B4%D9%8A%D8%AF",
+              "quote": "«همسة حب» من أشهر أغاني المغربية سلمى رشيد."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-artist-to-song-saad",
+          "variant": "artist-to-song",
+          "prompt": "أي وحدة من هالأغاني غنّاها سعد لمجرد؟",
+          "brief": "«عدى الكلام» أغنية لسعد لمجرد (2020)، بينما «ديكابوطابل» لزهير بهاوي و«عندو الزين» لأسماء لمنور و«غزالة» لديستينكت.",
+          "subject": [
+            "عدى الكلام",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "عدى الكلام",
+            "ديكابوطابل",
+            "عندو الزين",
+            "غزالة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "طرح سعد لمجرد أغنية «عدى الكلام» عام 2020."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-abdelhadi-ya-bent-elnas",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى الأغنية المغربية الكلاسيكية «يا بنت الناس»؟",
+          "brief": "«يا بنت الناس» من أشهر كلاسيكيات الفنان المغربي الكبير عبدالهادي بلخياط.",
+          "subject": [
+            "يا بنت الناس",
+            "عبدالهادي بلخياط"
+          ],
+          "options": [
+            "عبدالهادي بلخياط",
+            "سعد لمجرد",
+            "حاتم عمور",
+            "الدوزي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A_%D8%A8%D9%84%D8%AE%D9%8A%D8%A7%D8%B7",
+              "quote": "«يا بنت الناس» من أشهر أغاني عبدالهادي بلخياط."
+            }
+          ],
+          "difficulty": "hard"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -151,7 +754,369 @@ for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "tc-ma-saad-enty-baghya",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سعد لمجرد: «أنتي باغية ...»",
+          "brief": "«أنتي باغية واحد» من أشهر أغاني سعد لمجرد (2014).",
+          "subject": [
+            "أنتي باغية واحد",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "واحد",
+            "زوين",
+            "قلبي",
+            "تاني"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "«أنتي باغية واحد» لسعد لمجرد (2014)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-saad-adda-elkalam",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سعد لمجرد: «عدى ...»",
+          "brief": "«عدى الكلام» أغنية سعد لمجرد الشهيرة عام 2020.",
+          "subject": [
+            "عدى الكلام",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "الكلام",
+            "الزمان",
+            "النهار",
+            "الهوى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "«عدى الكلام» لسعد لمجرد (2020)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-asmaa-ando-elzein",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أسماء لمنور: «عندو ...»",
+          "brief": "«عندو الزين» من أشهر أغاني أسماء لمنور (2017).",
+          "subject": [
+            "عندو الزين",
+            "أسماء لمنور"
+          ],
+          "options": [
+            "الزين",
+            "الخير",
+            "القلب",
+            "الحق"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1_%D9%84%D9%85%D9%86%D9%88%D8%B1",
+              "quote": "«عندو الزين» لأسماء لمنور (2017)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-asmaa-sayed-elgharam",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أسماء لمنور وأصالة: «سيد ...»",
+          "brief": "«سيد الغرام» دويتو مغربي لأسماء لمنور وأصالة (2022).",
+          "subject": [
+            "سيد الغرام",
+            "أسماء لمنور"
+          ],
+          "options": [
+            "الغرام",
+            "الكلام",
+            "القلوب",
+            "الهوى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1_%D9%84%D9%85%D9%86%D9%88%D8%B1",
+              "quote": "«سيد الغرام» لأسماء لمنور وأصالة (2022)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-hatim-bela-onwan",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية حاتم عمور: «بلا ...»",
+          "brief": "«بلا عنوان» من أبرز أغاني حاتم عمور.",
+          "subject": [
+            "بلا عنوان",
+            "حاتم عمور"
+          ],
+          "options": [
+            "عنوان",
+            "كلام",
+            "وداع",
+            "رجوع"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AA%D9%85_%D8%B9%D9%85%D9%88%D8%B1",
+              "quote": "«بلا عنوان» لحاتم عمور."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-hatim-mchiti-fiha",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية حاتم عمور: «مشيتي ...»",
+          "brief": "«مشيتي فيها» من أشهر أغاني حاتم عمور.",
+          "subject": [
+            "مشيتي فيها",
+            "حاتم عمور"
+          ],
+          "options": [
+            "فيها",
+            "عني",
+            "بعيد",
+            "وحدك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AA%D9%85_%D8%B9%D9%85%D9%88%D8%B1",
+              "quote": "«مشيتي فيها» لحاتم عمور."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-samira-youm-wara",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سميرة سعيد: «يوم ورا ...»",
+          "brief": "«يوم ورا يوم» أشهر أغاني سميرة سعيد (2002).",
+          "subject": [
+            "يوم ورا يوم",
+            "سميرة سعيد"
+          ],
+          "options": [
+            "يوم",
+            "ليل",
+            "عام",
+            "شوق"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%8A%D9%88%D9%85_%D9%88%D8%B1%D8%A7_%D9%8A%D9%88%D9%85_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "«يوم ورا يوم» لسميرة سعيد (2002)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-samira-mahasalsh",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سميرة سعيد: «محصلش ...»",
+          "brief": "«محصلش حاجة» أغنية سميرة سعيد (2015).",
+          "subject": [
+            "محصلش حاجة",
+            "سميرة سعيد"
+          ],
+          "options": [
+            "حاجة",
+            "شي",
+            "فراق",
+            "كلام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%85%D9%8A%D8%B1%D8%A9_%D8%B3%D8%B9%D9%8A%D8%AF",
+              "quote": "«محصلش حاجة» لسميرة سعيد (2015)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-zouhair-hasta",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية زهير بهاوي: «هاستا ...»",
+          "brief": "«هاستا لويغو» من أشهر أغاني زهير بهاوي.",
+          "subject": [
+            "هاستا لويغو",
+            "زهير بهاوي"
+          ],
+          "options": [
+            "لويغو",
+            "فيستا",
+            "سييمبري",
+            "بونيتا"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B2%D9%87%D9%8A%D8%B1_%D8%A8%D9%87%D8%A7%D9%88%D9%8A",
+              "quote": "«هاستا لويغو» لزهير بهاوي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-douzi-mazal",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية الدوزي: «مازال ...»",
+          "brief": "«مازال مازال» من أشهر أغاني الدوزي.",
+          "subject": [
+            "مازال مازال",
+            "الدوزي"
+          ],
+          "options": [
+            "مازال",
+            "هنا",
+            "معاي",
+            "قريب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AF%D9%88%D8%B2%D9%8A",
+              "quote": "«مازال مازال» للدوزي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-aminux-ana-wiyak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أمينوكس: «أنا ...»",
+          "brief": "«أنا وياك» من أبرز أغاني أمينوكس.",
+          "subject": [
+            "أنا وياك",
+            "أمينوكس"
+          ],
+          "options": [
+            "وياك",
+            "بلاك",
+            "معاك",
+            "حداك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%85%D9%8A%D9%86%D9%88%D9%83%D8%B3",
+              "quote": "«أنا وياك» لأمينوكس."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-ma-abdelhadi-ya-bent",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبدالهادي بلخياط: «يا بنت ...»",
+          "brief": "«يا بنت الناس» من كلاسيكيات عبدالهادي بلخياط.",
+          "subject": [
+            "يا بنت الناس",
+            "عبدالهادي بلخياط"
+          ],
+          "options": [
+            "الناس",
+            "الدار",
+            "بلادي",
+            "الخير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A_%D8%A8%D9%84%D8%AE%D9%8A%D8%A7%D8%B7",
+              "quote": "«يا بنت الناس» لعبدالهادي بلخياط."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-ma-saad-mal-hbibi",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سعد لمجرد: «مال حبيبي ...»",
+          "brief": "«مال حبيبي مالو» من أشهر أغاني سعد لمجرد.",
+          "subject": [
+            "مال حبيبي مالو",
+            "سعد لمجرد"
+          ],
+          "options": [
+            "مالو",
+            "غاب",
+            "زعلان",
+            "تغير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D9%84%D9%85%D8%AC%D8%B1%D8%AF",
+              "quote": "«مال حبيبي مالو» لسعد لمجرد."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-ma-salma-hamsat-hob",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سلمى رشيد: «همسة ...»",
+          "brief": "«همسة حب» من أشهر أغاني سلمى رشيد.",
+          "subject": [
+            "همسة حب",
+            "سلمى رشيد"
+          ],
+          "options": [
+            "حب",
+            "شوق",
+            "قلب",
+            "ليل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%84%D9%85%D9%89_%D8%B1%D8%B4%D9%8A%D8%AF",
+              "quote": "«همسة حب» لسلمى رشيد."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-ma-douzi-aloyoun",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية الدوزي: «العيون ...»",
+          "brief": "«العيون عينيا» من الأغاني المغربية الشهيرة للدوزي.",
+          "subject": [
+            "العيون عينيا",
+            "الدوزي"
+          ],
+          "options": [
+            "عينيا",
+            "السود",
+            "الكبار",
+            "الغالية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AF%D9%88%D8%B2%D9%8A",
+              "quote": "«العيون عينيا» للدوزي."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "artist-origin",
@@ -239,20 +1204,199 @@ for flagship material.
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 130
+      "capacity": 130,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني المغاربية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors",
+          "status": "paused",
+          "pausedReason": "موقوف 2026-12-14: بنك «وين تقع على الخط؟» ما فيه مداخل لهالقالب، فكل دفعة تسحبه تنرفض بـ FAMILY_BANK_EXHAUSTED. يرجع لما ينكتب له بنك."
+        }
+      ],
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-ma-aicha-1996",
+          "prompt": "وين تقع أغنية «عائشة» (الشاب خالد) بين «ديدي» (الشاب خالد) و«غزالة» (ديستينكت)؟",
+          "brief": "صدرت أغنية «عائشة» للشاب خالد عام 1996 بين «ديدي» (1992) و«غزالة» (2022).",
+          "subject": [
+            "عائشة",
+            "الشاب خالد"
+          ],
+          "correctValue": 1996,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1992,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "ديدي — الشاب خالد",
+            "rightAnchor": "غزالة — ديستينكت"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «ديدي» للشاب خالد عام 1992."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «غزالة» لديستينكت عام 2022."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «عائشة» للشاب خالد عام 1996."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-ma-desert-rose-1999",
+          "prompt": "وين تقع أغنية «Desert Rose» (ستينغ والشاب مامي) بين «ديدي» (الشاب خالد) و«غزالة» (ديستينكت)؟",
+          "brief": "صدرت أغنية «Desert Rose» عام 1999 بين «ديدي» (1992) و«غزالة» (2022).",
+          "subject": [
+            "Desert Rose",
+            "الشاب مامي"
+          ],
+          "correctValue": 1999,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1992,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "ديدي — الشاب خالد",
+            "rightAnchor": "غزالة — ديستينكت"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «ديدي» للشاب خالد عام 1992."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «غزالة» لديستينكت عام 2022."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «Desert Rose» لستينغ والشاب مامي عام 1999."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-ma-lm3allem-2015",
+          "prompt": "وين تقع أغنية «لمعلم» (سعد لمجرد) بين «ديدي» (الشاب خالد) و«غزالة» (ديستينكت)؟",
+          "brief": "صدرت أغنية «لمعلم» لسعد لمجرد عام 2015 بين «ديدي» (1992) و«غزالة» (2022).",
+          "subject": [
+            "لمعلم",
+            "سعد لمجرد"
+          ],
+          "correctValue": 2015,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1992,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "ديدي — الشاب خالد",
+            "rightAnchor": "غزالة — ديستينكت"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «ديدي» للشاب خالد عام 1992."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «غزالة» لديستينكت عام 2022."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «لمعلم» لسعد لمجرد عام 2015."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-ma-ya-lili-2017",
+          "prompt": "وين تقع أغنية «يا ليلي» (بلطي وحمودة) بين «ديدي» (الشاب خالد) و«غزالة» (ديستينكت)؟",
+          "brief": "صدرت أغنية «يا ليلي» لبلطي وحمودة عام 2017 بين «ديدي» (1992) و«غزالة» (2022).",
+          "subject": [
+            "يا ليلي",
+            "بلطي"
+          ],
+          "correctValue": 2017,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1992,
+            "max": 2022,
+            "step": 1,
+            "leftAnchor": "ديدي — الشاب خالد",
+            "rightAnchor": "غزالة — ديستينكت"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «ديدي» للشاب خالد عام 1992."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "صدرت أغنية «غزالة» لديستينكت عام 2022."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «يا ليلي» لبلطي عام 2017."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "artist-age-career",
@@ -271,7 +1415,8 @@ for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -308,7 +1453,8 @@ for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "between-two-songs",

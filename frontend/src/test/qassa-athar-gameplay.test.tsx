@@ -50,13 +50,13 @@ const guess = (
     {
       column: "diet",
       value: "carnivore",
-      labelAr: "لاحم",
+      labelAr: "ياكل لحم",
       verdict: "mismatch",
     },
     {
       column: "habitat",
       value: "savanna",
-      labelAr: "سافانا",
+      labelAr: "سهول أفريقيا",
       verdict: "mismatch",
     },
     {
@@ -86,7 +86,7 @@ const ANIMALS = [
 
 const CLUES = [
   { column: "class", kind: "confirmed", value: "mammal", labelAr: "ثدييات" },
-  { column: "habitat", kind: "excluded", value: "savanna", labelAr: "سافانا" },
+  { column: "habitat", kind: "excluded", value: "savanna", labelAr: "سهول أفريقيا" },
   {
     column: "weightKg",
     kind: "above",
@@ -366,7 +366,7 @@ describe("the خمّن المخفي table on the shared screen", () => {
             {
               column: "diet",
               value: "herbivore",
-              labelAr: "عاشب",
+              labelAr: "ياكل نبات",
               verdict: "match",
             },
             {
@@ -439,7 +439,7 @@ describe("the phone the decision sits with", () => {
     renderPhone(deciderState());
     const summary = screen.getByTestId("qassa-athar-summary");
     expect(summary).toHaveTextContent("ثدييات");
-    expect(summary).toHaveTextContent("مو سافانا");
+    expect(summary).toHaveTextContent("مو سهول أفريقيا");
     expect(summary).toHaveTextContent("الوزن أكثر من الأسد");
   });
 
@@ -545,7 +545,54 @@ describe("reading the projected state", () => {
 describe("the helpers", () => {
   it("words each kind of clue", () => {
     expect(qassaAtharClueText(CLUES[0] as never, COLUMNS)).toBe("ثدييات");
-    expect(qassaAtharClueText(CLUES[1] as never, COLUMNS)).toBe("مو سافانا");
+    expect(qassaAtharClueText(CLUES[1] as never, COLUMNS)).toBe("مو سهول أفريقيا");
+    // A diet label is a verb phrase: it is negated with «ما», not «مو».
+    for (const [value, labelAr] of [
+      ["carnivore", "ياكل لحم"],
+      ["herbivore", "ياكل نبات"],
+      ["omnivore", "ياكل لحم ونبات"],
+    ]) {
+      expect(
+        qassaAtharClueText(
+          { column: "diet", kind: "excluded", value, labelAr } as never,
+          COLUMNS,
+        ),
+      ).toBe(`ما ${labelAr}`);
+    }
+    expect(
+      qassaAtharClueText(
+        {
+          column: "class",
+          kind: "excluded",
+          value: "invertebrate",
+          labelAr: "بدون عظم",
+        } as never,
+        COLUMNS,
+      ),
+    ).toBe("له عظم");
+    // Any other class ruled out keeps «مو».
+    expect(
+      qassaAtharClueText(
+        {
+          column: "class",
+          kind: "excluded",
+          value: "bird",
+          labelAr: "طيور",
+        } as never,
+        COLUMNS,
+      ),
+    ).toBe("مو طيور");
+    expect(
+      qassaAtharClueText(
+        {
+          column: "diet",
+          kind: "confirmed",
+          value: "herbivore",
+          labelAr: "ياكل نبات",
+        } as never,
+        COLUMNS,
+      ),
+    ).toBe("ياكل نبات");
     expect(qassaAtharClueText(CLUES[2] as never, COLUMNS)).toBe(
       "الوزن أكثر من الأسد",
     );

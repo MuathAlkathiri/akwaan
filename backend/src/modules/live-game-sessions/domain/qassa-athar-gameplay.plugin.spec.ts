@@ -38,8 +38,8 @@ const DATASET: QassaAtharDataset = {
       labelAr: 'الأكل',
       kind: 'categorical',
       vocabulary: [
-        { id: 'carnivore', labelAr: 'لاحم' },
-        { id: 'herbivore', labelAr: 'عاشب' },
+        { id: 'carnivore', labelAr: 'ياكل لحم' },
+        { id: 'herbivore', labelAr: 'ياكل نبات' },
       ],
     },
     {
@@ -47,7 +47,7 @@ const DATASET: QassaAtharDataset = {
       labelAr: 'البيئة',
       kind: 'categorical',
       vocabulary: [
-        { id: 'savanna', labelAr: 'سافانا' },
+        { id: 'savanna', labelAr: 'سهول أفريقيا' },
         { id: 'desert', labelAr: 'صحراء' },
         { id: 'sea', labelAr: 'بحر' },
         { id: 'mountains', labelAr: 'جبال' },
@@ -764,7 +764,7 @@ describe('خمّن المخفي — the hidden animal never leaks', () => {
         expect.objectContaining({
           column: 'habitat',
           kind: 'excluded',
-          labelAr: 'سافانا',
+          labelAr: 'سهول أفريقيا',
         }),
       ]),
     );

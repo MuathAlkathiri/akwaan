@@ -536,6 +536,8 @@ export class CandidateMediaReviewService {
             title: fetch.title,
             song: intent?.subjectAr || intent?.subject || null,
             startSeconds: fetch.startSeconds ?? null,
+            // A pinned clip's exact length; null, the server's default.
+            durationSeconds: fetch.durationSeconds ?? null,
             chosenAt: fetch.chosenAt,
             expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
           };
@@ -594,14 +596,37 @@ export class CandidateMediaReviewService {
     }
     const startSeconds =
       chosenStart === undefined ? undefined : chosenStart - sectionStartSeconds;
+    // A pinned «تقليد الصوت» clip (voice-mimic-clips.data.ts) carries its own
+    // length: the window a person timed is cut exactly as it is.
+    const pinnedSeconds =
+      slot?.pendingFetch?.downloadUrl === sourceUrl &&
+      startSeconds !== undefined
+        ? slot.pendingFetch.durationSeconds
+        : undefined;
     let cut: Awaited<ReturnType<typeof cutSongOpening>> | null = null;
     try {
       // The recording is used as it came: re-encoding minutes of sound to
       // cut fifteen seconds timed out on this host (staging, 2026-12-11).
       const sourceSeconds = await this.trimmer.durationSeconds(bytes);
-      // A window that ends before the chosen start: the video is shorter.
-      // Cutting would quietly hand back an earlier part instead.
-      if (!(sectionStartSeconds > 0 && startSeconds! >= sourceSeconds)) {
+      if (pinnedSeconds !== undefined) {
+        // Nothing is listened for and nothing is moved: a window that does
+        // not fit inside the recording is the wrong recording.
+        if (startSeconds! + pinnedSeconds <= sourceSeconds) {
+          cut = {
+            status: 'cut',
+            clip: await this.trimmer.cutMp3(bytes, {
+              startSeconds: startSeconds!,
+              durationSeconds: pinnedSeconds,
+            }),
+            startSeconds: startSeconds!,
+            seconds: pinnedSeconds,
+          };
+        }
+      } else if (
+        // A window that ends before the chosen start: the video is shorter.
+        // Cutting would quietly hand back an earlier part instead.
+        !(sectionStartSeconds > 0 && startSeconds! >= sourceSeconds)
+      ) {
         cut = await cutSongOpening(
           { trimmer: this.trimmer, audioCheck: this.audioCheck },
           {

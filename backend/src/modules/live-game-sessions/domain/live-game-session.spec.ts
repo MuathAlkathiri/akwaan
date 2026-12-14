@@ -104,7 +104,7 @@ describe('LiveGameSession', () => {
     expect(state.turnHistory).toHaveLength(2);
   });
 
-  it('allocates one 30-second Bomb clock per team and preserves it across returns', () => {
+  it('allocates one 45-second Bomb clock per team and preserves it across returns', () => {
     const session = create();
     for (const [index, team] of session.serialize().teams.entries()) {
       const player = session.enrollParticipant({
@@ -122,7 +122,7 @@ describe('LiveGameSession', () => {
     session.allocateChallengeTeamClocks(BOMB_TEAM_CLOCK_MS, now);
     expect(
       session.serialize().teams.map((team) => team.clock.allocatedMs),
-    ).toEqual([30_000, 30_000, 30_000]);
+    ).toEqual([45_000, 45_000, 45_000]);
 
     const [first, second] = session.serialize().teams;
     session.startTurn(first.id, 'bomb-start', now);
@@ -130,16 +130,16 @@ describe('LiveGameSession', () => {
     session.switchTurn(first.id, 'correct', new Date(now.getTime() + 7_000));
     const returned = session.serialize();
     expect(returned.teams[0].clock).toMatchObject({
-      allocatedMs: 30_000,
+      allocatedMs: 45_000,
       consumedMs: 4_000,
       running: true,
     });
     expect(returned.teams[1].clock).toMatchObject({
-      allocatedMs: 30_000,
+      allocatedMs: 45_000,
       consumedMs: 3_000,
       running: false,
     });
-    expect(30_000 - returned.teams[0].clock.consumedMs - 2_000).toBe(24_000);
+    expect(45_000 - returned.teams[0].clock.consumedMs - 2_000).toBe(39_000);
   });
 
   describe('lobby captain', () => {
@@ -302,7 +302,7 @@ describe('LiveGameSession', () => {
       session.allocateChallengeTeamClocks(BOMB_TEAM_CLOCK_MS, returned);
       expect(
         session.serialize().teams.map((team) => team.clock.allocatedMs),
-      ).toEqual([30_000, 30_000, 30_000]);
+      ).toEqual([45_000, 45_000, 45_000]);
       // A fresh budget, not the time the previous challenge burned.
       expect(
         session.serialize().teams.every((team) => team.clock.consumedMs === 0),
@@ -315,7 +315,7 @@ describe('LiveGameSession', () => {
       const session = started();
       expect(session.releaseChallengeTurn('challenge-ended', now)).toBe(false);
       session.allocateChallengeTeamClocks(BOMB_TEAM_CLOCK_MS, now);
-      expect(session.serialize().teams[0].clock.allocatedMs).toBe(30_000);
+      expect(session.serialize().teams[0].clock.allocatedMs).toBe(45_000);
     });
 
     it('is idempotent when the same board return is replayed', () => {

@@ -4,11 +4,14 @@ import {
   audioIntentOf,
   gameSoundYoutubeQuery,
   CandidateMediaIntent,
+  CandidatePinnedAudioClip,
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
 import {
+  CandidateMediaPendingFetch,
   CandidateMediaSlot,
   CandidateMediaSuggestion,
+  MEDIA_AWAITING_LOCAL_FETCH,
   MediaVisualCheck,
   replaceMediaSlotAsset,
 } from '../domain/candidate-media-plan';
@@ -345,6 +348,21 @@ export class CandidateMediaEnrichmentService {
           revision,
         );
         if (!offered) continue;
+        // A pinned YouTube clip: the source and window are already chosen, so
+        // the slot goes straight to the owner's fetch tool, as if a reviewer
+        // had picked it with its start second.
+        if (offered.pendingFetch) {
+          plan[index] = {
+            ...slot,
+            suggestions: offered.suggestions,
+            pendingFetch: offered.pendingFetch,
+            failureReason: offered.failureReason,
+            failureDetail: null,
+          };
+          touched = true;
+          unresolved.push(requirement.slotKey);
+          continue;
+        }
         if (offered.attached) {
           plan = offered.attached.mediaPlan;
           revision = offered.attached.mediaReviewRevision;
@@ -1100,9 +1118,22 @@ export class CandidateMediaEnrichmentService {
       mediaReviewRevision: number;
       assetUrl: string;
     };
+    pendingFetch?: CandidateMediaPendingFetch;
   } | null> {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
+    // A pinned «تقليد الصوت» clip: a person chose the recording and the
+    // second. Nothing is searched and nothing is located, by ear or by model.
+    if (intent.pinnedClip) {
+      return this.offerPinnedClip(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+        intent.pinnedClip,
+      );
+    }
     if (intent.songPreview && intent.skipStore) {
       // A song the model named for a Scope of classics: the store's top
       // result is not trusted, so only the reviewer's YouTube pick counts.
@@ -1145,6 +1176,133 @@ export class CandidateMediaEnrichmentService {
     return {
       suggestions: [...(found?.suggestions ?? []), ...videos],
       failureReason: 'AUDIO_PICK_REQUIRED',
+    };
+  }
+
+  /**
+   * A pinned clip (`voice-mimic-clips.data.ts`), cut at its own window.
+   *
+   * A YouTube source cannot be fetched by this host, so the slot is handed to
+   * the owner's fetch tool with the video and the exact window already
+   * chosen; the server cuts that window when the recording arrives. A store
+   * source is the track's own preview, cut here at the window. When both are
+   * pinned, YouTube wins: the window was timed on the full recording.
+   * Failing either way, the slot waits for a reviewer: never a search.
+   */
+  private async offerPinnedClip(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+    pinned: CandidatePinnedAudioClip,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+    pendingFetch?: CandidateMediaPendingFetch;
+  }> {
+    const title = intent.subjectAr || intent.subject;
+    if (pinned.youtubeVideoId) {
+      const url = youtubeWatchUrl(pinned.youtubeVideoId);
+      return {
+        // The upload route takes only a recording the slot proposed.
+        suggestions: [
+          {
+            provider: YOUTUBE_AUDIO_PROVIDER,
+            title,
+            downloadUrl: url,
+            pageUrl: url,
+            width: 0,
+            height: 0,
+            licenceNote: YOUTUBE_LICENCE_NOTE,
+            mediaType: 'audio' as const,
+          },
+        ],
+        failureReason: MEDIA_AWAITING_LOCAL_FETCH,
+        pendingFetch: {
+          provider: YOUTUBE_AUDIO_PROVIDER,
+          downloadUrl: url,
+          title,
+          startSeconds: pinned.startSeconds,
+          durationSeconds: pinned.durationSeconds,
+          chosenBy: `pinned-voice-mimic:${pinned.key}`,
+          chosenAt: new Date().toISOString(),
+        },
+      };
+    }
+    const none = (failureReason: string) => ({
+      suggestions: [],
+      failureReason,
+    });
+    if (
+      !pinned.itunesTrackId ||
+      !this.songPreviews ||
+      !this.trimmer?.isAvailable() ||
+      !this.audioIngestion
+    ) {
+      return none('SONG_AUDIO_UNAVAILABLE');
+    }
+    let track:
+      | Awaited<
+          ReturnType<ItunesSongPreviewDiscoveryProvider['lookupTracks']>
+        >[number]
+      | undefined;
+    try {
+      [track] = await this.songPreviews.lookupTracks([pinned.itunesTrackId]);
+    } catch (error) {
+      this.logger.warn(
+        `pinned track lookup failed (${pinned.key}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return none('AUDIO_SEARCH_FAILED');
+    }
+    if (!track?.previewUrl) return none('AUDIO_NOT_FOUND');
+    const clipTitle = `${track.trackName} — ${track.artistName}`;
+    let clip: Buffer;
+    try {
+      const preview = await this.trimmer.toMp3(
+        await this.songPreviews.fetchPreviewBytes(track.previewUrl),
+      );
+      clip = await this.trimmer.cutMp3(preview, {
+        startSeconds: pinned.startSeconds,
+        durationSeconds: pinned.durationSeconds,
+      });
+    } catch (error) {
+      this.logger.warn(
+        `pinned clip cut failed (${pinned.key}, ${clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return none('PINNED_CLIP_CUT_FAILED');
+    }
+    const ingested = await this.audioIngestion.ingestBytes(clip);
+    if (ingested.status !== 'resolved') return none(ingested.failureReason);
+    const next = replaceMediaSlotAsset(
+      { mediaPlan: plan, mediaReviewRevision: revision },
+      {
+        requirement,
+        expectedMediaReviewRevision: revision,
+        asset: ingested.asset,
+        provenance: {
+          ...ingested.provenance,
+          acquisition: 'retrieve',
+          provider: ITUNES_SONG_PREVIEW_PROVIDER,
+          sourceUrl: track.trackViewUrl,
+          licenceNote: `${ITUNES_PREVIEW_LICENCE_NOTE} · ${clipTitle} · pinned ${pinned.key} · ${pinned.startSeconds}s +${pinned.durationSeconds}s`,
+        },
+        rights: ingested.rights,
+      },
+    );
+    return {
+      suggestions: [],
+      failureReason: '',
+      attached: {
+        mediaPlan: next.mediaPlan,
+        mediaReviewRevision: next.mediaReviewRevision,
+        assetUrl: ingested.asset.url,
+      },
     };
   }
 

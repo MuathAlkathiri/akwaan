@@ -61,13 +61,13 @@ export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
           {
             column: "diet",
             value: "carnivore",
-            labelAr: "لاحم",
+            labelAr: "ياكل لحم",
             verdict: "mismatch",
           },
           {
             column: "habitat",
             value: "savanna",
-            labelAr: "سافانا",
+            labelAr: "سهول أفريقيا",
             verdict: "mismatch",
           },
           {
@@ -96,13 +96,13 @@ export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
           {
             column: "diet",
             value: "herbivore",
-            labelAr: "عاشب",
+            labelAr: "ياكل نبات",
             verdict: "match",
           },
           {
             column: "habitat",
             value: "savanna",
-            labelAr: "سافانا",
+            labelAr: "سهول أفريقيا",
             verdict: "mismatch",
           },
           {
@@ -131,7 +131,7 @@ export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
           {
             column: "diet",
             value: "herbivore",
-            labelAr: "عاشب",
+            labelAr: "ياكل نبات",
             verdict: "match",
           },
           {
@@ -166,7 +166,7 @@ export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
           {
             column: "diet",
             value: "herbivore",
-            labelAr: "عاشب",
+            labelAr: "ياكل نبات",
             verdict: "match",
           },
           {
@@ -196,7 +196,7 @@ export const SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO: QassaAtharTutorialScenario =
         column: "diet",
         kind: "confirmed",
         value: "herbivore",
-        labelAr: "عاشب",
+        labelAr: "ياكل نبات",
       },
       {
         column: "habitat",

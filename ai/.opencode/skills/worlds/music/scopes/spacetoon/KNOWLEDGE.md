@@ -503,10 +503,188 @@ remakes and covers, anything about the show's plot (Anime World).
         {
           "key": "show-original-year",
           "name": "سنة الأنمي أو الكرتون الأصلي",
-          "brief": "سنة العرض الأصلي لكرتون من قائمة شارات سبيستون المثبّتة"
+          "brief": "سنة العرض الأصلي لكرتون من قائمة شارات سبيستون المثبّتة",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 26
+      "capacity": 26,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع شارة مشهورة من سبيستون على خط زمني بين شارتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع شارة [X] بين [شارة قديمة أيقونية] و[شارة حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وشارة المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين شارتين",
+          "brief": "موضع شارة مشهورة بين شارة قديمة أيقونية وشارة حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع شارة في مسيرة فنان معروف، بين أول شارة اشتهر فيها وآخر شارة مشهورة له",
+          "closestSliderMode": "between-anchors",
+          "status": "paused",
+          "pausedReason": "موقوف 2026-12-14: بنك «وين تقع على الخط؟» ما فيه مداخل لهالقالب، فكل دفعة تسحبه تنرفض بـ FAMILY_BANK_EXHAUSTED. يرجع لما ينكتب له بنك."
+        }
+      ],
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-sp-digimon-2001",
+          "prompt": "وين يقع أول عرض لـ «أبطال الديجيتال (ج1)» على سبيستون بين انطلاقة «المحقق كونان» ودبلجة «القناص (النسخة الحديثة)» على سبيستون غو؟",
+          "brief": "بدأ عرض «أبطال الديجيتال (ج1)» على سبيستون عام 2001 بين المحقق كونان (2000) ودبلجة القناص 2011 (2021).",
+          "subject": [
+            "أبطال الديجيتال",
+            "سبيستون"
+          ],
+          "correctValue": 2001,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2000,
+            "max": 2021,
+            "step": 1,
+            "leftAnchor": "بداية المحقق كونان على سبيستون",
+            "rightAnchor": "دبلجة القناص 2011 على سبيستون غو"
+          },
+          "readings": [
+            {
+              "source": "detectiveconanworld.com",
+              "quote": "انطلق عرض المحقق كونان على قناة سبيستون لأول مرة في مارس 2000."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرضت دبلجة القناص (نسخة 2011) عبر سبيستون وتطبيق سبيستون غو عام 2021."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "بدأ عرض أبطال الديجيتال الجزء الأول على سبيستون عام 2001."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sp-hazeem-2001",
+          "prompt": "وين يقع أول عرض لـ «هزيم الرعد» على سبيستون بين انطلاقة «المحقق كونان» ودبلجة «القناص 2011» على سبيستون غو؟",
+          "brief": "بدأ عرض «هزيم الرعد» على سبيستون عام 2001 بين المحقق كونان (2000) ودبلجة القناص 2011 (2021).",
+          "subject": [
+            "هزيم الرعد",
+            "سبيستون"
+          ],
+          "correctValue": 2001,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2000,
+            "max": 2021,
+            "step": 1,
+            "leftAnchor": "بداية المحقق كونان على سبيستون",
+            "rightAnchor": "دبلجة القناص 2011 على سبيستون غو"
+          },
+          "readings": [
+            {
+              "source": "detectiveconanworld.com",
+              "quote": "انطلق عرض المحقق كونان على قناة سبيستون لأول مرة في مارس 2000."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرضت دبلجة القناص (نسخة 2011) عبر سبيستون غو عام 2021."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرض هزيم الرعد لأول مرة على سبيستون عام 2001."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sp-hxh-classic-2005",
+          "prompt": "وين يقع أول عرض لـ «القناص (النسخة الكلاسيكية)» على سبيستون بين انطلاقة «المحقق كونان» ودبلجة «القناص 2011» على سبيستون غو؟",
+          "brief": "بدأ عرض النسخة الكلاسيكية من «القناص» على سبيستون عام 2005 بين المحقق كونان (2000) ودبلجة القناص 2011 (2021).",
+          "subject": [
+            "القناص",
+            "سبيستون"
+          ],
+          "correctValue": 2005,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2000,
+            "max": 2021,
+            "step": 1,
+            "leftAnchor": "بداية المحقق كونان على سبيستون",
+            "rightAnchor": "دبلجة القناص 2011 على سبيستون غو"
+          },
+          "readings": [
+            {
+              "source": "detectiveconanworld.com",
+              "quote": "انطلق عرض المحقق كونان على قناة سبيستون لأول مرة في مارس 2000."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "عُرضت دبلجة القناص (نسخة 2011) عبر سبيستون غو عام 2021."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "بدأت دبلجة وعرض النسخة الكلاسيكية من القناص على سبيستون عام 2005."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة أصلية فيها القطعة المطلوبة بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. الصورة: شخصية كرتون أيقونية من مسلسلات سبيستون، أو شعار المسلسل كما ظهر في الشارة. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-outfit",
+          "name": "لون الشخصية",
+          "brief": "لون ملابس أو شعر شخصية سبيستون أيقونية (ممنوع الأبيض والأسود)",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "show-logo",
+          "name": "لون الشعار",
+          "brief": "لون مميز في شعار مسلسل سبيستون كما ظهر في الشارة",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 80
     },
     {
       "familyKey": "voice-mimic",

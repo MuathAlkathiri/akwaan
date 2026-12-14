@@ -2,7 +2,8 @@
 
 - `scopeId`: `music.maghreb-music`
 - `worldId`: `music`
-- Player-facing name: «أغاني مغاربية».
+- Player-facing name: «أغاني مغربية» (owner, 2026-12-14; the slug stays
+  `maghreb-music`).
 - Boundary: Recognizable Moroccan, Algerian, and Tunisian music — Raï,
   Maghreb pop, chaabi-pop, and mainstream Maghreb hits known across the Arab
   world (سعد لمجرد, الشاب خالد, الشاب مامي, صابر الرباعي, لطيفة, بلطي, زهير

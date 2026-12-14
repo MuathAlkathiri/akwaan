@@ -726,9 +726,9 @@ export function sceneProjection(
       name: teamNames[i],
       active: true,
       clock: {
-        allocatedMs: 30000,
+        allocatedMs: 45000,
         consumedMs: 0,
-        remainingMs: 30000,
+        remainingMs: 45000,
         running: false,
         expired: false,
       },

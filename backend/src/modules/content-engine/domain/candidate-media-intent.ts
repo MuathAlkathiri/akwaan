@@ -20,6 +20,10 @@ export const BOMB_IMAGE_KINDS = [
 
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
+import {
+  PINNED_CLIP_MAX_SECONDS,
+  PINNED_CLIP_MIN_SECONDS,
+} from './voice-mimic-clips.data';
 import type {
   CatalogAudioSource,
   CatalogPictureSubject,
@@ -276,6 +280,59 @@ export interface CandidateAudioIntent {
   youtubeSearch?: boolean;
   /** The game as players know it («Call of Duty»), added to the search. */
   gameTitle?: string;
+  /**
+   * «تقليد الصوت» from the pinned registry (`voice-mimic-clips.data.ts`): the
+   * one recording and the exact window a person chose. Enrichment searches
+   * nothing and locates nothing: it cuts this window from this source.
+   */
+  pinnedClip?: CandidatePinnedAudioClip;
+}
+
+/** A pinned clip's source and window, as the intent carries it. */
+export interface CandidatePinnedAudioClip {
+  /** The registry key (`PinnedVoiceMimicClip.key`). */
+  key: string;
+  youtubeVideoId?: string;
+  itunesTrackId?: number;
+  startSeconds: number;
+  durationSeconds: number;
+}
+
+function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const clip = raw as Record<string, unknown>;
+  const key = typeof clip.key === 'string' ? clip.key.trim() : '';
+  const youtubeVideoId =
+    typeof clip.youtubeVideoId === 'string' &&
+    /^[A-Za-z0-9_-]{11}$/.test(clip.youtubeVideoId)
+      ? clip.youtubeVideoId
+      : undefined;
+  const itunesTrackId =
+    typeof clip.itunesTrackId === 'number' &&
+    Number.isInteger(clip.itunesTrackId) &&
+    clip.itunesTrackId > 0
+      ? clip.itunesTrackId
+      : undefined;
+  const { startSeconds, durationSeconds } = clip;
+  if (
+    !key ||
+    (!youtubeVideoId && !itunesTrackId) ||
+    typeof startSeconds !== 'number' ||
+    !Number.isFinite(startSeconds) ||
+    startSeconds < 0 ||
+    typeof durationSeconds !== 'number' ||
+    !Number.isFinite(durationSeconds) ||
+    durationSeconds < PINNED_CLIP_MIN_SECONDS ||
+    durationSeconds > PINNED_CLIP_MAX_SECONDS
+  )
+    return null;
+  return {
+    key,
+    ...(youtubeVideoId ? { youtubeVideoId } : {}),
+    ...(itunesTrackId ? { itunesTrackId } : {}),
+    startSeconds,
+    durationSeconds,
+  };
 }
 
 /** One store track, as the من أول نغمة song catalog recorded it. */
@@ -332,6 +389,7 @@ export function audioIntentOf(
     typeof intent.sourceContext === 'string' ? intent.sourceContext.trim() : '';
   if (!subject || !cue || !sourceContext) return null;
   const songTrack = songTrackOf(intent.songTrack);
+  const pinnedClip = pinnedClipOf(intent.pinnedClip);
   return {
     slotKey,
     subject,
@@ -360,6 +418,7 @@ export function audioIntentOf(
     ...(typeof intent.gameTitle === 'string' && intent.gameTitle.trim()
       ? { gameTitle: intent.gameTitle.trim() }
       : {}),
+    ...(pinnedClip ? { pinnedClip } : {}),
     ...(Array.isArray(intent.avoidSungTitles) &&
     intent.avoidSungTitles.some(
       (title) => typeof title === 'string' && title.trim(),

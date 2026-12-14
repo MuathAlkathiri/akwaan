@@ -150,7 +150,610 @@ must match established usage.
           "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "bank": [
+        {
+          "key": "gf-jassmi-bilbunt-alareed",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «بالبنط العريض»؟",
+          "brief": "«بالبنط العريض» أغنية شهيرة أطلقها حسين الجسمي عام 2020 وتصدّرت القوائم العربية.",
+          "subject": [
+            "بالبنط العريض",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "حسين الجسمي",
+            "ماجد المهندس",
+            "نبيل شعيل",
+            "عبدالله الرويشد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A",
+              "quote": "طرح حسين الجسمي أغنية «بالبنط العريض» عام 2020 وحققت انتشاراً عربياً واسعاً."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-jassmi-wallah-ma-yeswa",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «والله ما يسوى»؟",
+          "brief": "«والله ما يسوى» من أشهر أغاني حسين الجسمي الخليجية، صدرت عام 2004.",
+          "subject": [
+            "والله ما يسوى",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "حسين الجسمي",
+            "ميحد حمد",
+            "نبيل شعيل",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A",
+              "quote": "أغنية «والله ما يسوى» من ألبوم حسين الجسمي 2004."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-jassmi-sitta-alsobh",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ستة الصبح»؟",
+          "brief": "«ستة الصبح» من أبرز أغاني حسين الجسمي، صدرت ضمن ألبوم الجسمي 2010.",
+          "subject": [
+            "ستة الصبح",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "حسين الجسمي",
+            "عبدالله الرويشد",
+            "بدر الشعيبي",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A",
+              "quote": "«ستة الصبح» أغنية شهيرة لحسين الجسمي (2009/2010)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-jassmi-bushret-kheir",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «بشرة خير»؟",
+          "brief": "«بشرة خير» أغنية شهيرة غنّاها حسين الجسمي عام 2014 من ألحان عمرو مصطفى.",
+          "subject": [
+            "بشرة خير",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "حسين الجسمي",
+            "نبيل شعيل",
+            "فرقة ميامي",
+            "ميحد حمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B4%D8%B1%D8%A9_%D8%AE%D9%8A%D8%B1",
+              "quote": "«بشرة خير» أغنية للفنان الإماراتي حسين الجسمي صدرت عام 2014."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-jassmi-dalaa-witdalaa",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «دلع واتدلع»؟",
+          "brief": "«دلع واتدلع» من أحدث الأغاني الترند التي أطلقها حسين الجسمي عام 2022.",
+          "subject": [
+            "دلع واتدلع",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "حسين الجسمي",
+            "ماجد المهندس",
+            "بدر الشعيبي",
+            "نبيل شعيل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A",
+              "quote": "طرح حسين الجسمي أغنية «دلع واتدلع» عام 2022."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-nabeel-ma-arwaak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ما أروعك»؟",
+          "brief": "«ما أروعك» من أشهر كلاسيكيات الفنان الكويتي نبيل شعيل، صدرت عام 1998.",
+          "subject": [
+            "ما أروعك",
+            "نبيل شعيل"
+          ],
+          "options": [
+            "نبيل شعيل",
+            "عبدالله الرويشد",
+            "حسين الجسمي",
+            "ميحد حمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A8%D9%8A%D9%84_%D8%B4%D8%B9%D9%8A%D9%84",
+              "quote": "«ما أروعك» من أشهر أغاني الفنان الكويتي نبيل شعيل (1998)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-nabeel-ya-shams",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «يا شمس»؟",
+          "brief": "«يا شمس» من أبرز الأغاني الخليجية الكلاسيكية لنبيل شعيل.",
+          "subject": [
+            "يا شمس",
+            "نبيل شعيل"
+          ],
+          "options": [
+            "نبيل شعيل",
+            "عبدالله الرويشد",
+            "ماجد المهندس",
+            "فرقة ميامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A8%D9%8A%D9%84_%D8%B4%D8%B9%D9%8A%D9%84",
+              "quote": "أغنية «يا شمس» من كلاسيكيات نبيل شعيل."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "gf-ruwaished-limni-beshouq",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «لمني بشوق»؟",
+          "brief": "«لمني بشوق» من أشهر أغاني عبدالله الرويشد، صدرت في ألبوم يحمل نفس الاسم عام 1996.",
+          "subject": [
+            "لمني بشوق",
+            "عبدالله الرويشد"
+          ],
+          "options": [
+            "عبدالله الرويشد",
+            "نبيل شعيل",
+            "ميحد حمد",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B1%D9%88%D9%8A%D8%B4%D8%AF",
+              "quote": "ألبوم وأغنية «لمني بشوق» لعبدالله الرويشد عام 1996."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-ruwaished-dunya-alwalah",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «دنيا الوله»؟",
+          "brief": "«دنيا الوله» من كلاسيكيات عبدالله الرويشد الشهيرة عام 1999.",
+          "subject": [
+            "دنيا الوله",
+            "عبدالله الرويشد"
+          ],
+          "options": [
+            "عبدالله الرويشد",
+            "نبيل شعيل",
+            "ماجد المهندس",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B1%D9%88%D9%8A%D8%B4%D8%AF",
+              "quote": "«دنيا الوله» من أبرز أغاني عبدالله الرويشد (1999)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-ruwaished-mafi-ahad-murtah",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ما في أحد مرتاح»؟",
+          "brief": "«ما في أحد مرتاح» من أشهر أغاني عبدالله الرويشد الخليجية.",
+          "subject": [
+            "ما في أحد مرتاح",
+            "عبدالله الرويشد"
+          ],
+          "options": [
+            "عبدالله الرويشد",
+            "نبيل شعيل",
+            "حسين الجسمي",
+            "ميحد حمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B1%D9%88%D9%8A%D8%B4%D8%AF",
+              "quote": "«ما في أحد مرتاح» من أشهر أعمال عبدالله الرويشد."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "gf-nawal-alshouq-jabak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «الشوق جابك»؟",
+          "brief": "«الشوق جابك» من أبرز أغاني نوال الكويتية العاطفية.",
+          "subject": [
+            "الشوق جابك",
+            "نوال الكويتية"
+          ],
+          "options": [
+            "نوال الكويتية",
+            "أحلام",
+            "بلقيس",
+            "هند البحرينية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%A7%D9%84_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A%D8%A9",
+              "quote": "«الشوق جابك» من أشهر أغاني نوال الكويتية."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-nawal-al-quloob-alsahiya",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «القلوب الساهية»؟",
+          "brief": "«القلوب الساهية» من كلاسيكيات نوال الكويتية الشهيرة.",
+          "subject": [
+            "القلوب الساهية",
+            "نوال الكويتية"
+          ],
+          "options": [
+            "نوال الكويتية",
+            "أحلام",
+            "بلقيس",
+            "شما حمدان"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%A7%D9%84_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A%D8%A9",
+              "quote": "أغنية «القلوب الساهية» من أبرز كلاسيكيات نوال الكويتية."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "gf-ahlam-tedri-leish",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «تدري ليش أزعل عليك»؟",
+          "brief": "«تدري ليش أزعل عليك» من أشهر أغاني أحلام، صدرت عام 1996 في ألبوم «مع السلامة».",
+          "subject": [
+            "تدري ليش أزعل عليك",
+            "أحلام"
+          ],
+          "options": [
+            "أحلام",
+            "نوال الكويتية",
+            "بلقيس",
+            "هند البحرينية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%84%D8%A7%D9%85_%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D8%B3%D9%8A",
+              "quote": "أغنية «تدري ليش أزعل عليك» لأحلام من ألبوم «مع السلامة» (1996)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-majid-tanadeek",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «تناديك»؟",
+          "brief": "«تناديك» من أشهر الأغاني الرومانسية التي غنّاها ماجد المهندس عام 2016.",
+          "subject": [
+            "تناديك",
+            "ماجد المهندس"
+          ],
+          "options": [
+            "ماجد المهندس",
+            "حسين الجسمي",
+            "عبدالله الرويشد",
+            "نبيل شعيل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3",
+              "quote": "أطلق ماجد المهندس أغنية «تناديك» عام 2016."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-majid-beina-edaya",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «بين إيديا»؟",
+          "brief": "«بين إيديا» من أشهر أغاني ماجد المهندس العاطفية.",
+          "subject": [
+            "بين إيديا",
+            "ماجد المهندس"
+          ],
+          "options": [
+            "ماجد المهندس",
+            "حسين الجسمي",
+            "نبيل شعيل",
+            "ميحد حمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3",
+              "quote": "أغنية «بين إيديا» من أبرز أعمال ماجد المهندس."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-majid-ahibbak-mawt",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أحبك موت»؟",
+          "brief": "«أحبك موت» أغنية شهيرة غنّاها ماجد المهندس عام 2011.",
+          "subject": [
+            "أحبك موت",
+            "ماجد المهندس"
+          ],
+          "options": [
+            "ماجد المهندس",
+            "عبدالله الرويشد",
+            "حسين الجسمي",
+            "بدر الشعيبي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3",
+              "quote": "صدرت أغنية «أحبك موت» لماجد المهندس في يونيو 2011."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-majid-atshan",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «عطشان»؟",
+          "brief": "«عطشان» أغنية شهيرة لماجد المهندس حققت انتشاراً كبيراً.",
+          "subject": [
+            "عطشان",
+            "ماجد المهندس"
+          ],
+          "options": [
+            "ماجد المهندس",
+            "حسين الجسمي",
+            "نبيل شعيل",
+            "عيضة المنهالي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3",
+              "quote": "«عطشان» من الأغاني المنفردة الناجحة لماجد المهندس."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-miami-ya-halwa",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «بستانس»؟",
+          "brief": "«بستانس» من أشهر الأغاني الشبابية الإيقاعية لفرقة ميامي الكويتية.",
+          "subject": [
+            "بستانس",
+            "فرقة ميامي"
+          ],
+          "options": [
+            "فرقة ميامي",
+            "نبيل شعيل",
+            "بدر الشعيبي",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%82%D8%A9_%D9%85%D9%8A%D8%A7%D9%85%D9%8A",
+              "quote": "أغنية «بستانس» من أشهر أغاني فرقة ميامي الكويتية."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-miami-ashoofkom",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «صبوحة خطبها نصيب»؟",
+          "brief": "«صبوحة خطبها نصيب» من أشهر الأعمال التي اشتُهرت بها فرقة ميامي الكويتية.",
+          "subject": [
+            "صبوحة خطبها نصيب",
+            "فرقة ميامي"
+          ],
+          "options": [
+            "فرقة ميامي",
+            "عبدالله الرويشد",
+            "نبيل شعيل",
+            "ميحد حمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%82%D8%A9_%D9%85%D9%8A%D8%A7%D9%85%D9%8A",
+              "quote": "اشتُهرت فرقة ميامي الكويتية بأغنية «صبوحة خطبها نصيب»."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-mehad-tal-leili",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «طال ليلي»؟",
+          "brief": "«طال ليلي» من أشهر الأغاني الإماراتية الكلاسيكية للفنان ميحد حمد.",
+          "subject": [
+            "طال ليلي",
+            "ميحد حمد"
+          ],
+          "options": [
+            "ميحد حمد",
+            "حسين الجسمي",
+            "عبدالله الرويشد",
+            "عيضة المنهالي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%AD%D8%AF_%D8%AD%D9%85%D8%AF",
+              "quote": "«طال ليلي» من أبرز أغاني الفنان الإماراتي ميحد حمد."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "gf-bader-bravo-aleik",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «برافو عليك»؟",
+          "brief": "«برافو عليك» أغنية ترند خليجية أطلقها بدر الشعيبي عام 2020 وحققت انتشاراً كبيراً.",
+          "subject": [
+            "برافو عليك",
+            "بدر الشعيبي"
+          ],
+          "options": [
+            "بدر الشعيبي",
+            "حسين الجسمي",
+            "فرقة ميامي",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%AF%D8%B1_%D8%A7%D9%84%D8%B4%D8%B9%D9%8A%D8%A8%D9%8A",
+              "quote": "أغنية «برافو عليك» للفنان الكويتي بدر الشعيبي (2020)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-balqees-majnoon",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «مجنون»؟",
+          "brief": "«مجنون» من أشهر الأغاني الخليجية التي غنّتها الفنانة بلقيس.",
+          "subject": [
+            "مجنون",
+            "بلقيس"
+          ],
+          "options": [
+            "بلقيس",
+            "نوال الكويتية",
+            "أحلام",
+            "شما حمدان"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%84%D9%82%D9%8A%D8%B3_(%D9%85%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«مجنون» من أبرز أغاني بلقيس التي حققت شهرة واسعة."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-eida-mahma-jara",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «مهما جرى»؟",
+          "brief": "«مهما جرى» من أشهر أغاني الفنان الإماراتي عيضة المنهالي.",
+          "subject": [
+            "مهما جرى",
+            "عيضة المنهالي"
+          ],
+          "options": [
+            "عيضة المنهالي",
+            "ميحد حمد",
+            "حسين الجسمي",
+            "نبيل شعيل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%8A%D8%B6%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%A7%D9%84%D9%8A",
+              "quote": "«مهما جرى» من أشهر أعمال عيضة المنهالي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "gf-duet-nawal-ruwaished-ahawel",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّت نوال الكويتية دويتو «أحاول»؟",
+          "brief": "دويتو «أحاول» جمع نوال الكويتية مع الفنان فضل شاكر وحقق نجاحاً عربياً ضخماً.",
+          "subject": [
+            "أحاول",
+            "نوال الكويتية",
+            "فضل شاكر"
+          ],
+          "options": [
+            "فضل شاكر",
+            "عبدالله الرويشد",
+            "نبيل شعيل",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%A7%D9%84_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A%D8%A9",
+              "quote": "قدّمت نوال الكويتية دويتو «أحاول» مع فضل شاكر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-artist-to-song-nabeel",
+          "variant": "artist-to-song",
+          "prompt": "أي وحدة من هالأغاني غنّاها نبيل شعيل؟",
+          "brief": "«منساك» من أشهر أغاني نبيل شعيل، بينما «دنيا الوله» لعبدالله الرويشد و«بشرة خير» لحسين الجسمي و«تناديك» لماجد المهندس.",
+          "subject": [
+            "منساك",
+            "نبيل شعيل"
+          ],
+          "options": [
+            "منساك",
+            "دنيا الوله",
+            "بشرة خير",
+            "تناديك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A8%D9%8A%D9%84_%D8%B4%D8%B9%D9%8A%D9%84",
+              "quote": "«منساك» من أبرز أغاني نبيل شعيل."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -182,7 +785,369 @@ must match established usage.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "bank": [
+        {
+          "key": "tc-gf-jassmi-bilbunt",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية حسين الجسمي: «بالبنط ...»",
+          "brief": "«بالبنط العريض» من أنجح أغاني حسين الجسمي عام 2020.",
+          "subject": [
+            "بالبنط العريض",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "العريض",
+            "الكبير",
+            "الواضح",
+            "الجميل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A",
+              "quote": "أغنية «بالبنط العريض» لحسين الجسمي (2020)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-jassmi-bushret",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية حسين الجسمي: «بشرة ...»",
+          "brief": "«بشرة خير» أغنية شهيرة لحسين الجسمي (2014).",
+          "subject": [
+            "بشرة خير",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "خير",
+            "فرح",
+            "سعد",
+            "نور"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B4%D8%B1%D8%A9_%D8%AE%D9%8A%D8%B1",
+              "quote": "«بشرة خير» أغنية حسين الجسمي (2014)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-jassmi-sitta",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية حسين الجسمي: «ستة ...»",
+          "brief": "«ستة الصبح» من أشهر أغاني حسين الجسمي.",
+          "subject": [
+            "ستة الصبح",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "الصبح",
+            "الفجر",
+            "المسا",
+            "الظهر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A",
+              "quote": "أغنية «ستة الصبح» لحسين الجسمي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-jassmi-wallah-ma-yeswa",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية حسين الجسمي: «والله ما ...»",
+          "brief": "«والله ما يسوى» من أشهر أغاني حسين الجسمي (2004).",
+          "subject": [
+            "والله ما يسوى",
+            "حسين الجسمي"
+          ],
+          "options": [
+            "يسوى",
+            "أقوى",
+            "أنسى",
+            "يهون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%AC%D8%B3%D9%85%D9%8A",
+              "quote": "«والله ما يسوى» من ألبوم حسين الجسمي 2004."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-ruwaished-dunya-alwalah",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبدالله الرويشد: «دنيا ...»",
+          "brief": "«دنيا الوله» من أشهر أغاني عبدالله الرويشد (1999).",
+          "subject": [
+            "دنيا الوله",
+            "عبدالله الرويشد"
+          ],
+          "options": [
+            "الوله",
+            "الشوق",
+            "الغرام",
+            "الهوى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B1%D9%88%D9%8A%D8%B4%D8%AF",
+              "quote": "«دنيا الوله» لعبدالله الرويشد (1999)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-ruwaished-limni-beshouq",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عبدالله الرويشد: «لمني ...»",
+          "brief": "«لمني بشوق» من كلاسيكيات عبدالله الرويشد (1996).",
+          "subject": [
+            "لمني بشوق",
+            "عبدالله الرويشد"
+          ],
+          "options": [
+            "بشوق",
+            "بحب",
+            "برفق",
+            "بدفا"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B1%D9%88%D9%8A%D8%B4%D8%AF",
+              "quote": "«لمني بشوق» لعبدالله الرويشد (1996)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-nabeel-ma-arwaak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية نبيل شعيل: «ما ...»",
+          "brief": "«ما أروعك» من أشهر أغاني نبيل شعيل (1998).",
+          "subject": [
+            "ما أروعك",
+            "نبيل شعيل"
+          ],
+          "options": [
+            "أروعك",
+            "أجملك",
+            "أحلاك",
+            "أغلاك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%A8%D9%8A%D9%84_%D8%B4%D8%B9%D9%8A%D9%84",
+              "quote": "«ما أروعك» أغنية نبيل شعيل (1998)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-nawal-alshouq-jabak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية نوال الكويتية: «الشوق ...»",
+          "brief": "«الشوق جابك» من أبرز أغاني نوال الكويتية.",
+          "subject": [
+            "الشوق جابك",
+            "نوال الكويتية"
+          ],
+          "options": [
+            "جابك",
+            "ناداك",
+            "وداك",
+            "زارك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%A7%D9%84_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A%D8%A9",
+              "quote": "«الشوق جابك» من أشهر أغاني نوال الكويتية."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-nawal-alquloob-alsahiya",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية نوال الكويتية: «القلوب ...»",
+          "brief": "«القلوب الساهية» من كلاسيكيات نوال الكويتية.",
+          "subject": [
+            "القلوب الساهية",
+            "نوال الكويتية"
+          ],
+          "options": [
+            "الساهية",
+            "الصافية",
+            "الحانية",
+            "الغالية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%A7%D9%84_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A%D8%A9",
+              "quote": "«القلوب الساهية» لنوال الكويتية."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-gf-ahlam-tedri-leish",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أحلام: «تدري ليش أزعل ...»",
+          "brief": "«تدري ليش أزعل عليك» من أشهر أغاني أحلام (1996).",
+          "subject": [
+            "تدري ليش أزعل عليك",
+            "أحلام"
+          ],
+          "options": [
+            "عليك",
+            "معاك",
+            "منك",
+            "وياك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%84%D8%A7%D9%85_%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D8%B3%D9%8A",
+              "quote": "«تدري ليش أزعل عليك» من ألبوم أحلام (1996)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-majid-beina-edaya",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ماجد المهندس: «بين ...»",
+          "brief": "«بين إيديا» من أشهر أغاني ماجد المهندس.",
+          "subject": [
+            "بين إيديا",
+            "ماجد المهندس"
+          ],
+          "options": [
+            "إيديا",
+            "عينيا",
+            "ضلوعي",
+            "أحضاني"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3",
+              "quote": "«بين إيديا» لماجد المهندس."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-majid-ahibbak-mawt",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ماجد المهندس: «أحبك ...»",
+          "brief": "«أحبك موت» من أنجح أغاني ماجد المهندس (2011).",
+          "subject": [
+            "أحبك موت",
+            "ماجد المهندس"
+          ],
+          "options": [
+            "موت",
+            "حيل",
+            "دوم",
+            "جد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%AC%D8%AF_%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3",
+              "quote": "«أحبك موت» لماجد المهندس (2011)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-bader-bravo-aleik",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية بدر الشعيبي: «برافو ...»",
+          "brief": "«برافو عليك» أغنية بدر الشعيبي الشهيرة (2020).",
+          "subject": [
+            "برافو عليك",
+            "بدر الشعيبي"
+          ],
+          "options": [
+            "عليك",
+            "والله",
+            "يا بطل",
+            "لك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%AF%D8%B1_%D8%A7%D9%84%D8%B4%D8%B9%D9%8A%D8%A8%D9%8A",
+              "quote": "«برافو عليك» لبدر الشعيبي (2020)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-gf-mehad-tal-leili",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية ميحد حمد: «طال ...»",
+          "brief": "«طال ليلي» من كلاسيكيات ميحد حمد الإماراتية.",
+          "subject": [
+            "طال ليلي",
+            "ميحد حمد"
+          ],
+          "options": [
+            "ليلي",
+            "صبري",
+            "بعدك",
+            "غيابك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%AD%D8%AF_%D8%AD%D9%85%D8%AF",
+              "quote": "«طال ليلي» لميحد حمد."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-gf-eida-mahma-jara",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عيضة المنهالي: «مهما ...»",
+          "brief": "«مهما جرى» من أبرز أغاني عيضة المنهالي.",
+          "subject": [
+            "مهما جرى",
+            "عيضة المنهالي"
+          ],
+          "options": [
+            "جرى",
+            "صار",
+            "حصل",
+            "مضى"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%8A%D8%B6%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%A7%D9%84%D9%8A",
+              "quote": "«مهما جرى» لعيضة المنهالي."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "release-year",
@@ -206,20 +1171,233 @@ must match established usage.
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني الخليجية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors",
+          "status": "paused",
+          "pausedReason": "موقوف 2026-12-14: بنك «وين تقع على الخط؟» ما فيه مداخل لهالقالب، فكل دفعة تسحبه تنرفض بـ FAMILY_BANK_EXHAUSTED. يرجع لما ينكتب له بنك."
+        }
+      ],
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-gf-ma-arwaak-1998",
+          "prompt": "وين تقع أغنية «ما أروعك» (نبيل شعيل) بين «لمني بشوق» (عبدالله الرويشد) و«بالبنط العريض» (حسين الجسمي)؟",
+          "brief": "صدرت أغنية «ما أروعك» لنبيل شعيل عام 1998 بين «لمني بشوق» (1996) و«بالبنط العريض» (2020).",
+          "subject": [
+            "ما أروعك",
+            "نبيل شعيل"
+          ],
+          "correctValue": 1998,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2020,
+            "step": 1,
+            "leftAnchor": "لمني بشوق — عبدالله الرويشد",
+            "rightAnchor": "بالبنط العريض — حسين الجسمي"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمني بشوق» لعبدالله الرويشد عام 1996."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بالبنط العريض» لحسين الجسمي عام 2020."
+            },
+            {
+              "source": "arabiapop.com",
+              "quote": "صدرت أغنية «ما أروعك» لنبيل شعيل عام 1998."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-gf-dunya-alwalah-1999",
+          "prompt": "وين تقع أغنية «دنيا الوله» (عبدالله الرويشد) بين «لمني بشوق» (عبدالله الرويشد) و«بالبنط العريض» (حسين الجسمي)؟",
+          "brief": "صدرت أغنية «دنيا الوله» لعبدالله الرويشد عام 1999 بين «لمني بشوق» (1996) و«بالبنط العريض» (2020).",
+          "subject": [
+            "دنيا الوله",
+            "عبدالله الرويشد"
+          ],
+          "correctValue": 1999,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2020,
+            "step": 1,
+            "leftAnchor": "لمني بشوق — عبدالله الرويشد",
+            "rightAnchor": "بالبنط العريض — حسين الجسمي"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمني بشوق» لعبدالله الرويشد عام 1996."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بالبنط العريض» لحسين الجسمي عام 2020."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «دنيا الوله» لعبدالله الرويشد عام 1999."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-gf-wallah-ma-yeswa-2004",
+          "prompt": "وين تقع أغنية «والله ما يسوى» (حسين الجسمي) بين «لمني بشوق» (عبدالله الرويشد) و«بالبنط العريض» (حسين الجسمي)؟",
+          "brief": "صدرت أغنية «والله ما يسوى» لحسين الجسمي عام 2004 بين «لمني بشوق» (1996) و«بالبنط العريض» (2020).",
+          "subject": [
+            "والله ما يسوى",
+            "حسين الجسمي"
+          ],
+          "correctValue": 2004,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2020,
+            "step": 1,
+            "leftAnchor": "لمني بشوق — عبدالله الرويشد",
+            "rightAnchor": "بالبنط العريض — حسين الجسمي"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمني بشوق» لعبدالله الرويشد عام 1996."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بالبنط العريض» لحسين الجسمي عام 2020."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «والله ما يسوى» لحسين الجسمي عام 2004."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-gf-ahibbak-mawt-2011",
+          "prompt": "وين تقع أغنية «أحبك موت» (ماجد المهندس) بين «لمني بشوق» (عبدالله الرويشد) و«بالبنط العريض» (حسين الجسمي)؟",
+          "brief": "صدرت أغنية «أحبك موت» لماجد المهندس عام 2011 بين «لمني بشوق» (1996) و«بالبنط العريض» (2020).",
+          "subject": [
+            "أحبك موت",
+            "ماجد المهندس"
+          ],
+          "correctValue": 2011,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2020,
+            "step": 1,
+            "leftAnchor": "لمني بشوق — عبدالله الرويشد",
+            "rightAnchor": "بالبنط العريض — حسين الجسمي"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمني بشوق» لعبدالله الرويشد عام 1996."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بالبنط العريض» لحسين الجسمي عام 2020."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «أحبك موت» لماجد المهندس في يونيو 2011."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-gf-bushret-kheir-2014",
+          "prompt": "وين تقع أغنية «بشرة خير» (حسين الجسمي) بين «لمني بشوق» (عبدالله الرويشد) و«بالبنط العريض» (حسين الجسمي)؟",
+          "brief": "صدرت أغنية «بشرة خير» لحسين الجسمي عام 2014 بين «لمني بشوق» (1996) و«بالبنط العريض» (2020).",
+          "subject": [
+            "بشرة خير",
+            "حسين الجسمي"
+          ],
+          "correctValue": 2014,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2020,
+            "step": 1,
+            "leftAnchor": "لمني بشوق — عبدالله الرويشد",
+            "rightAnchor": "بالبنط العريض — حسين الجسمي"
+          },
+          "readings": [
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمني بشوق» لعبدالله الرويشد عام 1996."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بالبنط العريض» لحسين الجسمي عام 2020."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «بشرة خير» لحسين الجسمي عام 2014."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "artist-age-career",
@@ -238,7 +1416,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -406,7 +1585,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

@@ -171,10 +171,10 @@ describe('القطها fair-start + clue progression', () => {
     ) as GameplayModeState;
     expect(activated.phase).toBe('revealing');
     expect(activated.revealedClueCount).toBe(1);
-    expect(activated.deadlineAt).toBe('2026-01-01T00:00:13.000Z');
+    expect(activated.deadlineAt).toBe('2026-01-01T00:00:20.000Z');
   });
 
-  it('reveals the next clue every 3 seconds and drops the reward 5→4→3', () => {
+  it('reveals the next clue every 10 seconds and drops the reward 5→4→3', () => {
     let state = revealing(1, '2026-01-01T00:00:03.000Z');
     expect(project(state).currentReward).toBe(5);
     state = run(
@@ -185,14 +185,14 @@ describe('القطها fair-start + clue progression', () => {
       new Date('2026-01-01T00:00:03Z'),
     ).runtimeState;
     expect(state.revealedClueCount).toBe(2);
-    expect(state.deadlineAt).toBe('2026-01-01T00:00:06.000Z');
+    expect(state.deadlineAt).toBe('2026-01-01T00:00:13.000Z');
     expect(project(state).currentReward).toBe(4);
     state = run(
       state,
       'expire-laqatha-phase',
       'p1',
       {},
-      new Date('2026-01-01T00:00:06Z'),
+      new Date('2026-01-01T00:00:13Z'),
     ).runtimeState;
     expect(state.revealedClueCount).toBe(3);
     expect(project(state).currentReward).toBe(3);
@@ -240,8 +240,8 @@ describe('القطها claim race + answer window', () => {
     expect(claimed.frozenReward).toBe(4);
     // 5000 - 3700 = 1300ms remained to the next clue; frozen exactly.
     expect(claimed.revealRemainingMs).toBe(1300);
-    // 5-second answer window from the claim instant.
-    expect(claimed.deadlineAt).toBe('2026-01-01T00:00:08.700Z');
+    // 10-second answer window from the claim instant.
+    expect(claimed.deadlineAt).toBe('2026-01-01T00:00:13.700Z');
   });
 
   it('closes the race to a second claimant (CAS-guarded first-claim-wins)', () => {
@@ -296,13 +296,13 @@ describe('القطها claim race + answer window', () => {
     expect(resumed.phase).toBe('revealing');
     expect(JSON.parse(String(resumed.failedTeamIdsJson))).toEqual(['t1']);
     // Resumes with the SAME 1300ms that remained, from the resume instant — not a
-    // fresh 3s, and not skipped forward by the 5-second typing window.
+    // fresh 10s, and not skipped forward by the 10-second typing window.
     expect(resumed.deadlineAt).toBe('2026-01-01T00:00:05.500Z');
     // The opponent may now claim; the failed team may not.
     expect(project(resumed).currentReward).toBe(4);
   });
 
-  it('treats a 5-second answer-window timeout exactly like a wrong answer', () => {
+  it('treats a 10-second answer-window timeout exactly like a wrong answer', () => {
     const claimed = run(
       revealing(2, '2026-01-01T00:00:05.000Z'),
       'claim-laqatha',
@@ -315,7 +315,7 @@ describe('القطها claim race + answer window', () => {
       'expire-laqatha-phase',
       'p1',
       {},
-      new Date('2026-01-01T00:00:08.700Z'),
+      new Date('2026-01-01T00:00:13.700Z'),
     ).runtimeState;
     expect(timedOut.phase).toBe('revealing');
     expect(JSON.parse(String(timedOut.failedTeamIdsJson))).toEqual(['t1']);

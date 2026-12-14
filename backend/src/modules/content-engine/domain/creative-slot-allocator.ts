@@ -617,10 +617,18 @@ export function allocateCreativeSlots(
     // 10 inside the batch). The per-template default is only an estimate of
     // saturation — one numeric template can carry twenty different answers —
     // so it stays a soft limit, as before.
-    const room =
+    //
+    // A family whose items are a bank (`family-bank.ts`) has exactly as many
+    // as the bank holds for its open templates: a batch that asks for more is
+    // refused with FAMILY_BANK_EXHAUSTED before any spend (Music, levantine
+    // «وين تقع على الخط؟», 3 entries: about half of all 10-slot batches,
+    // 2026-12-14). So a batch never asks a bank for more than it holds.
+    const room = Math.min(
       fam.capacity !== undefined
         ? Math.max(0, fam.capacity - humanApprovedCount)
-        : Number.POSITIVE_INFINITY;
+        : Number.POSITIVE_INFINITY,
+      familyBankRoom(fam, input.mechanicKey),
+    );
     if (!input.scopeConstraints?.exactFamilyDistribution) {
       maxAllowedSlots = Math.min(maxAllowedSlots, room);
     }
@@ -933,6 +941,32 @@ export function allocateCreativeSlots(
  * `capacity`, or by a fixed number per template it names. A family that
  * declares neither is drawn as it always was.
  */
+/**
+ * How many slots of one batch a banked family can fill for `mechanicKey`: its
+ * entries for the templates open to that mechanic. Infinity for a family with
+ * no bank, and for one with an open template no entry is written for — that
+ * template is the family's other home (D-114), written by the model, so the
+ * bank does not bound it.
+ */
+export function familyBankRoom(
+  family: Pick<CanonicalFamily, 'bank' | 'variants'>,
+  mechanicKey: string,
+): number {
+  const bank = family.bank ?? [];
+  if (!bank.length) return Number.POSITIVE_INFINITY;
+  const open = (family.variants ?? []).filter(
+    (variant) => !isVariantPausedFor(variant, mechanicKey),
+  );
+  if (!open.length) return bank.length;
+  const serves = (key: string) =>
+    bank.some((entry) => !entry.variant || entry.variant === key);
+  if (!open.every((variant) => serves(variant.key)))
+    return Number.POSITIVE_INFINITY;
+  const openKeys = new Set(open.map((variant) => variant.key));
+  return bank.filter((entry) => !entry.variant || openKeys.has(entry.variant))
+    .length;
+}
+
 export function familyCapacity(
   family: Pick<CanonicalFamily, 'capacity' | 'variants'> &
     Partial<
