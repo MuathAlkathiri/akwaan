@@ -1,3 +1,4 @@
+import { top5PayloadProblems } from '../../live-game-sessions/domain/top5-content';
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
 import { qassaAtharPayloadProblems } from '../../live-game-sessions/domain/qassa-athar-content';
 import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
@@ -4418,6 +4419,10 @@ export class ContentEngineReviewService {
         // خمّن المخفي: the batch card shows the animal's record — names, one
         // value per column and its source — so it is judged there.
         'qassa-athar',
+        // أفضل 5: the batch card shows the title, the ranking basis and
+        // source, and all ten entries with the five ranks and five traps
+        // (owner, 2026-12-14: one tap, not a detailed review per card).
+        'top-5',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
@@ -4426,6 +4431,13 @@ export class ContentEngineReviewService {
       qassaAtharPayloadProblems(candidate.draft?.mechanicPayload).length
     )
       reasons.push('سجل الحيوان ناقص: قيمة واحدة لكل عمود من قائمته.');
+    if (
+      job?.mechanicKey === 'top-5' &&
+      top5PayloadProblems(candidate.draft?.mechanicPayload).length
+    )
+      reasons.push(
+        'بطاقات أفضل 5 غير مكتملة: عشر، خمس مرتبة من 1 إلى 5 وخمس فخ.',
+      );
     if (
       job?.mechanicKey === 'la-tahriqha' &&
       validateLaTahriqhaPayload(

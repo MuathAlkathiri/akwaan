@@ -126,6 +126,48 @@ function firstNoteClueOf(candidate: ReviewCandidate): string | null {
   return `${payload?.clueLabel?.ar ?? "التلميح"}: ${clue}`;
 }
 
+/**
+ * أفضل 5: the card as the reviewer judges it — what is ranked and by what
+ * source, the five ranked entries in order and the five traps.
+ */
+type Top5View = {
+  rankingBasis: string;
+  sourceLabel: string;
+  sourceUrl: string | null;
+  asOfDate?: string;
+  ranked: Array<{ id: string; label: string; rank: number }>;
+  traps: Array<{ id: string; label: string }>;
+};
+
+function top5CardOf(candidate: ReviewCandidate): Top5View | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | {
+        variant?: string;
+        rankingBasis?: string;
+        sourceLabel?: string;
+        sourceUrl?: string;
+        asOfDate?: string;
+        entries?: Array<{ id?: string; label?: string; rank?: number | null }>;
+      }
+    | undefined;
+  if (payload?.variant !== "keep-or-give" || !Array.isArray(payload.entries)) return null;
+  const entries = payload.entries.map((entry, index) => ({
+    id: entry.id ?? `entry-${index}`,
+    label: entry.label?.trim() || "—",
+    rank: typeof entry.rank === "number" ? entry.rank : null,
+  }));
+  return {
+    rankingBasis: payload.rankingBasis?.trim() || "—",
+    sourceLabel: payload.sourceLabel?.trim() || "—",
+    sourceUrl: payload.sourceUrl && /^https:\/\//.test(payload.sourceUrl) ? payload.sourceUrl : null,
+    asOfDate: payload.asOfDate?.trim() || undefined,
+    ranked: entries
+      .filter((entry): entry is { id: string; label: string; rank: number } => entry.rank !== null)
+      .sort((a, b) => a.rank - b.rank),
+    traps: entries.filter((entry) => entry.rank === null).map(({ id, label }) => ({ id, label })),
+  };
+}
+
 /** لا تحرقها: the dish as the reviewer judges it — name, picture, eight cards. */
 type DishView = {
   dishName: string;
@@ -242,6 +284,8 @@ function answerOf(candidate: ReviewCandidate): string {
     const correct = dish.cards.filter((card) => card.correct).length;
     return `${correct} صحيحة · ${dish.cards.length - correct} فخ`;
   }
+  const top5 = top5CardOf(candidate);
+  if (top5) return `${top5.ranked.length} مرتبة · ${top5.traps.length} فخ`;
   if (payload.acceptedAnswers?.length) return payload.acceptedAnswers.join(" · ");
   if (payload.options?.length) {
     const right = payload.options.find((option) => option.id === payload.correctOptionId);
@@ -789,6 +833,58 @@ export function BatchQuickReview({
                             <X className="size-3.5 shrink-0" aria-label="فخ" />
                           )}
                           <span>{card.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
+              {(() => {
+                const top5 = top5CardOf(candidate);
+                if (!top5) return null;
+                // أفضل 5: the whole card — the ranking and its source, the
+                // five in their order, and the five traps — so one look is
+                // enough to approve it.
+                return (
+                  <div className="space-y-2" data-testid="batch-card-top5">
+                    <p className="text-small text-muted-foreground" data-testid="batch-card-top5-basis">
+                      الترتيب حسب {top5.rankingBasis} ·{" "}
+                      {top5.sourceUrl ? (
+                        <a
+                          href={top5.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="underline"
+                          data-testid="batch-card-top5-source"
+                        >
+                          {top5.sourceLabel}
+                        </a>
+                      ) : (
+                        <span data-testid="batch-card-top5-source">{top5.sourceLabel}</span>
+                      )}
+                      {top5.asOfDate && <span> ({top5.asOfDate})</span>}
+                    </p>
+                    <ol className="space-y-1" data-testid="batch-card-top5-ranked">
+                      {top5.ranked.map((entry) => (
+                        <li
+                          key={entry.id}
+                          data-testid={`batch-card-top5-rank-${entry.rank}`}
+                          className="flex items-center gap-2 rounded border border-brand-navy bg-muted px-2 py-1 text-small font-semibold"
+                        >
+                          <span className="akwaan-numeral w-4 shrink-0 text-center">{entry.rank}</span>
+                          <span>{entry.label}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <ul className="grid grid-cols-2 gap-1" data-testid="batch-card-top5-traps">
+                      {top5.traps.map((entry) => (
+                        <li
+                          key={entry.id}
+                          data-testid="batch-card-top5-trap"
+                          className="flex items-center gap-1 rounded border border-dashed px-2 py-1 text-small text-muted-foreground"
+                        >
+                          <X className="size-3.5 shrink-0" aria-label="فخ" />
+                          <span>{entry.label}</span>
                         </li>
                       ))}
                     </ul>
