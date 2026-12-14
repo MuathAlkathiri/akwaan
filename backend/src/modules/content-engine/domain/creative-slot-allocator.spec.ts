@@ -4,6 +4,7 @@ import {
   calculateContinuousSaturationWeight,
   computeExplorationCount,
   familyApprovedCount,
+  familyBankRoom,
   familyCapacity,
   RECALL_ONLY_FAMILY_SHARE,
 } from './creative-slot-allocator';
@@ -1303,5 +1304,63 @@ describe('CreativeSlotAllocator · a family-wide recipe', () => {
     expect(result.slots.length).toBe(3);
     for (const slot of result.slots)
       expect(slot.recipeImage).toEqual(recipeImage);
+  });
+});
+
+describe('familyBankRoom: a batch never asks a bank for more than it holds', () => {
+  const entry = (key: string, variant?: string) =>
+    ({ key, brief: key, ...(variant ? { variant } : {}) }) as never;
+  const variant = (key: string, over: Record<string, unknown> = {}) =>
+    ({ key, name: key, brief: key, ...over }) as never;
+
+  it('is unbounded for a family with no bank', () => {
+    expect(familyBankRoom({ variants: [variant('a')] }, 'closest')).toBe(
+      Number.POSITIVE_INFINITY,
+    );
+  });
+
+  it('counts the entries of the templates open to the mechanic', () => {
+    // «وين تقع على الخط؟» after 2026-12-14: «في مسيرة الفنان» paused, three
+    // entries for «بين أغنيتين».
+    expect(
+      familyBankRoom(
+        {
+          variants: [
+            variant('between-songs'),
+            variant('artist-career', { status: 'paused' }),
+          ],
+          bank: [
+            entry('a', 'between-songs'),
+            entry('b', 'between-songs'),
+            entry('c', 'between-songs'),
+          ],
+        },
+        'closest',
+      ),
+    ).toBe(3);
+  });
+
+  it('counts an entry written for any template, and ignores a closed one', () => {
+    expect(
+      familyBankRoom(
+        {
+          variants: [variant('x'), variant('y', { pausedFor: ['closest'] })],
+          bank: [entry('a'), entry('b', 'x'), entry('c', 'y')],
+        },
+        'closest',
+      ),
+    ).toBe(2);
+  });
+
+  it('leaves a family with a bankless open template unbounded: that template is the model’s (D-114)', () => {
+    expect(
+      familyBankRoom(
+        {
+          variants: [variant('which-part'), variant('portrait')],
+          bank: [entry('a', 'which-part')],
+        },
+        'bomb',
+      ),
+    ).toBe(Number.POSITIVE_INFINITY);
   });
 });
