@@ -109,6 +109,7 @@ import {
   planFamilyBank,
   remapDistractorRationale,
 } from '../domain/family-bank';
+import { slotTemplateFields } from '../domain/creative-slot-allocator';
 import {
   pinnedVoiceMimicClipsForScope,
   pinnedVoiceMimicEntityId,
@@ -2580,7 +2581,39 @@ export class CandidateGeneratorService {
       slots: fcSlots,
       seed: input.jobId,
       used: new Set(input.existingEntityIds ?? []),
+      mechanicKey: input.context.mechanicKey,
     });
+    // A slot whose own template had no entry left drew one of another
+    // template of its family: it is written in that template now — its fixed
+    // question, slider and picture settings — exactly as the allocator would
+    // have written it there, so the screen holds the item to the right one.
+    for (const [ordinal, banked] of bank.plans) {
+      if (!banked.variantKey) continue;
+      const slot = fcSlots[ordinal];
+      const family = input.context.canonicalFamilies?.families?.find(
+        (candidate) => candidate.familyKey === banked.familyKey,
+      );
+      const variant = family?.variants?.find(
+        (candidate) => candidate.key === banked.variantKey,
+      );
+      if (!slot || !family || !variant) continue;
+      const fields = slotTemplateFields({
+        family,
+        variant,
+        mechanicKey: input.context.mechanicKey,
+        mode: slot.mode,
+      });
+      // Settings the old template set and the new one does not are dropped.
+      delete slot.evidenceType;
+      delete slot.imageAcquisition;
+      delete slot.imagePartCount;
+      delete slot.recipeImage;
+      delete slot.closestSliderMode;
+      delete slot.variantPrompt;
+      Object.assign(slot, fields.evidence, fields.template, {
+        creativeAngle: fields.creativeAngle,
+      });
+    }
     if (bank.unplanned.length) {
       throw new CandidateParseError(
         'FAMILY_BANK_EXHAUSTED',

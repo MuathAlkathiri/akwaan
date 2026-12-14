@@ -1807,6 +1807,128 @@ associations are deterministic and safe for flagship material.
             "كالشمع"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "iq-ashiq-majnoon-tuzlim",
+          "variant": "missing-word",
+          "cardText": "ميت إذا عني تغيب الدنيا ____",
+          "brief": "«عاشق مجنون» (محمود التركي). نص البطاقة (cardText) حرفيًا: «ميت إذا عني تغيب الدنيا ____». والجواب «تظلم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عاشق مجنون",
+            "محمود التركي"
+          ],
+          "readings": [
+            {
+              "source": "lyricfind.com",
+              "quote": "ميت إذا عني تغيب.. الدنيا تظلم"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "ميت إذا عني تغيب الدنيا تظلم — محمود التركي"
+            }
+          ],
+          "accepted": [
+            "تظلم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-hasid-rohi-rizq",
+          "variant": "missing-word",
+          "cardText": "الحب مثل ____ مرات",
+          "brief": "«حاسد روحي» (محمود التركي). نص البطاقة (cardText) حرفيًا: «الحب مثل ____ مرات». والجواب «الرزق». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "حاسد روحي",
+            "محمود التركي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "الحب مثل الرزق مرات.. وأحس بيك الله رازقني"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "الحب مثل الرزق مرات — محمود التركي (حاسد روحي)"
+            }
+          ],
+          "accepted": [
+            "الرزق"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-momken-ilaji",
+          "variant": "missing-word",
+          "cardText": "صار لي صوتك ____",
+          "brief": "«ممكن» (سيف نبيل وبلقيس). نص البطاقة (cardText) حرفيًا: «صار لي صوتك ____». والجواب «علاجي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ممكن",
+            "سيف نبيل",
+            "بلقيس"
+          ],
+          "readings": [
+            {
+              "source": "sandid.info",
+              "quote": "يمك أنا أضبط مزاجي.. صار لي صوتك علاجي"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صار لي صوتك علاجي — سيف نبيل وبلقيس (ممكن)"
+            }
+          ],
+          "accepted": [
+            "علاجي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-ghalay-daway",
+          "variant": "missing-word",
+          "cardText": "جرحي و____ أنت",
+          "brief": "«غلاي أنت» (سيف نبيل). نص البطاقة (cardText) حرفيًا: «جرحي و____ أنت». والجواب «دواي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "غلاي أنت",
+            "سيف نبيل"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "عمري وغلاي أنت.. جرحي ودواي أنت"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "جرحي ودواي أنت — سيف نبيل (غلاي أنت)"
+            }
+          ],
+          "accepted": [
+            "دواي",
+            "دوائي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-alkawkab-wardiya",
+          "variant": "missing-word",
+          "cardText": "نخلي الدنيا ____",
+          "brief": "«الكوكب» (رحمة رياض). نص البطاقة (cardText) حرفيًا: «نخلي الدنيا ____». والجواب «وردية». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الكوكب",
+            "رحمة رياض"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "وابد منجيب طاري افراگ نخلي الدنيا وردية"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "نخلي الدنيا وردية — رحمة رياض (الكوكب)"
+            }
+          ],
+          "accepted": [
+            "وردية"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -1964,6 +2086,128 @@ associations are deterministic and safe for flagship material.
             "ها حبيبي"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "iq-leila-wara-ahlam",
+          "variant": "name-the-song",
+          "cardText": "أفرش عيني وتنام",
+          "brief": "«ليلة ورا ليلة» (سيف نبيل). نص البطاقة (cardText) حرفيًا: «أفرش عيني وتنام». والجواب «ليلة ورا ليلة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ليلة ورا ليلة",
+            "سيف نبيل"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "ما تتكرر بالأحلام.. أفرش عيني وتنام"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "أفرش عيني وتنام — سيف نبيل (ليلة ورا ليلة)"
+            }
+          ],
+          "accepted": [
+            "ليلة ورا ليلة"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-asaad-maraya",
+          "variant": "name-the-song",
+          "cardText": "تحتاج المرايه بشنو",
+          "brief": "«أصعد للكمر» (رحمة رياض). نص البطاقة (cardText) حرفيًا: «تحتاج المرايه بشنو». والجواب «أصعد للكمر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أصعد للكمر",
+            "رحمة رياض"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "وانت من گد ما حلو تحتاج المرايه بشنو"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "تحتاج المرايه بشنو — رحمة رياض (أصعد للكمر)"
+            }
+          ],
+          "accepted": [
+            "أصعد للكمر",
+            "اصعد للقمر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-elmafrood-khan",
+          "variant": "name-the-song",
+          "cardText": "الوعدني بوعده خان",
+          "brief": "«المفروض» (أصيل هميم). نص البطاقة (cardText) حرفيًا: «الوعدني بوعده خان». والجواب «المفروض». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "المفروض",
+            "أصيل هميم"
+          ],
+          "readings": [
+            {
+              "source": "lyricsongation.com",
+              "quote": "تعبي هان.. كلشي بان.. الوعدني بوعده خان"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "الوعدني بوعده خان — أصيل هميم (المفروض)"
+            }
+          ],
+          "accepted": [
+            "المفروض"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-allah-yisahelak-farga",
+          "variant": "name-the-song",
+          "cardText": "لو ناوي على الفرقه",
+          "brief": "«الله يسهلك» (علي صابر). نص البطاقة (cardText) حرفيًا: «لو ناوي على الفرقه». والجواب «الله يسهلك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الله يسهلك",
+            "علي صابر"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "لو ناوي على الفرقه.. الله يسهلك"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "لو ناوي على الفرقه — علي صابر (الله يسهلك)"
+            }
+          ],
+          "accepted": [
+            "الله يسهلك"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-yadak-taj",
+          "variant": "name-the-song",
+          "cardText": "حبك سوالف ليل",
+          "brief": "«يدك بالراس» (نور الزين). نص البطاقة (cardText) حرفيًا: «حبك سوالف ليل». والجواب «يدك بالراس». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يدك بالراس",
+            "نور الزين"
+          ],
+          "readings": [
+            {
+              "source": "smule.com",
+              "quote": "حبك سوالف ليل.. وشفاك طعم الهيل"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "حبك سوالف ليل — نور الزين (يدك بالراس)"
+            }
+          ],
+          "accepted": [
+            "يدك بالراس",
+            "حبك يدك بالراس"
+          ],
+          "difficulty": "medium"
         }
       ],
       "capacity": 5

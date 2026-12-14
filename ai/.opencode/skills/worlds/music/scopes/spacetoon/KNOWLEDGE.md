@@ -264,6 +264,127 @@ remakes and covers, anything about the show's plot (Anime World).
             "وقعنا"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "sp-hazeem-waad",
+          "variant": "missing-word",
+          "cardText": "أبرقي أرعدي أبطالاً وعدوك أنبل ____",
+          "brief": "«هزيم الرعد» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «أبرقي أرعدي أبطالاً وعدوك أنبل ____». والجواب «وعد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هزيم الرعد",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "أبرقي أرعدي أبطالاً وعدوك أنبل وعد"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "أبرقي أرعدي أبطالاً وعدوك أنبل وعد — هزيم الرعد"
+            }
+          ],
+          "accepted": [
+            "وعد"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sp-ana-wa-akhi-alam",
+          "variant": "missing-word",
+          "cardText": "لن نستسلم لـ ____",
+          "brief": "«أنا وأخي» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «لن نستسلم لـ ____». والجواب «للآلام». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أنا وأخي",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "لن نستسلم للآلام .. لن نستسلم للآلام"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "لن نستسلم للآلام — شارة أنا وأخي"
+            }
+          ],
+          "accepted": [
+            "الآلام",
+            "للآلام"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sp-remy-afdal",
+          "variant": "missing-word",
+          "cardText": "نسيت الحزن شوقاً للغد ____",
+          "brief": "«ريمي» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «نسيت الحزن شوقاً للغد ____». والجواب «الأفضل». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ريمي",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "quora.com",
+              "quote": "نسيت الحزن شوقاً للغد الأفضل"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "نسيت الحزن شوقاً للغد الأفضل — دروب ريمي"
+            }
+          ],
+          "accepted": [
+            "الأفضل"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sp-dragonball-hajar",
+          "variant": "missing-word",
+          "cardText": "رسمت الحروف بعمق ____",
+          "brief": "«دراغون بول» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «رسمت الحروف بعمق ____». والجواب «الحجر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "دراغون بول",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "رأيت الحقيقة خلف البصر .. رسمت الحروف بعمق الحجر"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "رسمت الحروف بعمق الحجر — دراغون بول"
+            }
+          ],
+          "accepted": [
+            "الحجر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sp-sabiq-muakkad",
+          "variant": "missing-word",
+          "cardText": "سابق لا تتردد لاحق الفوز ____",
+          "brief": "«سابق ولاحق» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «سابق لا تتردد لاحق الفوز ____». والجواب «مؤكد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سابق ولاحق",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "سابق لا تتردد .. لاحق الفوز مؤكد"
+            },
+            {
+              "source": "smule.com",
+              "quote": "سابق لا تتردد لاحق الفوز مؤكد — سابق ولاحق"
+            }
+          ],
+          "accepted": [
+            "مؤكد"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 6
@@ -477,6 +598,78 @@ remakes and covers, anything about the show's plot (Anime World).
             "سابق و لاحق"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "sp-hazeem-suyouf",
+          "variant": "name-the-cartoon",
+          "cardText": "بسيوف أقوى من نار",
+          "brief": "«هزيم الرعد» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «بسيوف أقوى من نار». والجواب «هزيم الرعد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هزيم الرعد",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "بسيوف أقوى من نار عرفت كيف الرد"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "بسيوف أقوى من نار — شارة هزيم الرعد"
+            }
+          ],
+          "accepted": [
+            "هزيم الرعد"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sp-ana-wa-akhi-yadak",
+          "variant": "name-the-cartoon",
+          "cardText": "لا تنس أخاك",
+          "brief": "«أنا وأخي» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «لا تنس أخاك». والجواب «أنا وأخي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أنا وأخي",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "لا تنس أخاك .. ترعاه يداك"
+            },
+            {
+              "source": "smule.com",
+              "quote": "لا تنس أخاك — شارة أنا وأخي"
+            }
+          ],
+          "accepted": [
+            "أنا وأخي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sp-abtal-alkura-jadid",
+          "variant": "name-the-cartoon",
+          "cardText": "هيا قفوا من جديد",
+          "brief": "«أبطال الكرة» (شارة سبيستون). نص البطاقة (cardText) حرفيًا: «هيا قفوا من جديد». والجواب «أبطال الكرة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أبطال الكرة",
+            "سبيستون"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "هيا هيا قفوا من جديد .. هيا قولوا النصر نريد"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "هيا قفوا من جديد — أبطال الكرة"
+            }
+          ],
+          "accepted": [
+            "أبطال الكرة"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 7

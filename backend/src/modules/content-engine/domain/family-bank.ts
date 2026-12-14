@@ -466,6 +466,12 @@ export function parseFamilyBank(
 export interface FamilyBankPlan {
   familyKey: string;
   entry: FamilyBankEntry;
+  /**
+   * The template the slot moves to: the drawn entry's, when no entry was left
+   * for the slot's own. The caller re-templates the slot (`slotTemplateFields`)
+   * so its question and settings are the entry's.
+   */
+  variantKey?: string;
 }
 
 const pick = <T>(items: readonly T[], seed: string): T =>
@@ -534,6 +540,8 @@ export function planFamilyBank(input: {
   seed: string;
   /** `familyKey:entryKey` of entries already in the library. */
   used?: ReadonlySet<string>;
+  /** The batch's challenge: an entry of a template closed to it is never drawn. */
+  mechanicKey?: string;
 }): { plans: Map<number, FamilyBankPlan>; unplanned: number[] } {
   const plans = new Map<number, FamilyBankPlan>();
   const unplanned: number[] = [];
@@ -552,14 +560,35 @@ export function planFamilyBank(input: {
     // المرحلة, and its portrait keeps the bomb's picture search.
     if (!family.bank.some(serves) && isOtherHome(family, slot?.variantKey))
       return;
-    const fits = family.bank.filter(
-      (entry) => !taken.has(entry.key) && serves(entry),
-    );
-    const fresh = fits.filter(
-      (entry) =>
-        !input.used?.has(familyBankEntityId(family.familyKey, entry.key)),
-    );
-    const unseen = fresh.length ? fresh : fits;
+    // A template the batch may draw an entry of: declared, not paused, and
+    // open to this challenge.
+    const open = (variantKey?: string) =>
+      !variantKey ||
+      Boolean(
+        family.variants?.some(
+          (variant) =>
+            variant.key === variantKey &&
+            variant.status !== 'paused' &&
+            !(
+              input.mechanicKey &&
+              variant.pausedFor?.includes(input.mechanicKey)
+            ),
+        ),
+      );
+    const free = family.bank.filter((entry) => !taken.has(entry.key));
+    const fresh = (entry: FamilyBankEntry) =>
+      !input.used?.has(familyBankEntityId(family.familyKey, entry.key));
+    const own = free.filter(serves);
+    const other = free.filter((entry) => !serves(entry) && open(entry.variant));
+    // The slot's own template first. When it has nothing left, another open
+    // template of the family before giving up (a small template rotated more
+    // often than it holds: FAMILY_BANK_EXHAUSTED, 2026-12-14). An entry the
+    // library does not hold yet comes before one it does, in either: a
+    // reused entry is a duplicate of a published item.
+    const unseen =
+      [own.filter(fresh), other.filter(fresh), own, other].find(
+        (group) => group.length > 0,
+      ) ?? [];
     // Two entries about one animal (two rhino facts) are not drawn into one
     // batch while an entry about another is left.
     const otherSubject = unseen.filter(
@@ -572,6 +601,7 @@ export function planFamilyBank(input: {
       (entry) => entry.difficulty && entry.difficulty === slot?.difficulty,
     );
     const pool = level.length ? level : spread;
+    // Only a bank with no entry left for any open template refuses the slot.
     if (!pool.length) {
       unplanned.push(ordinal);
       return;
@@ -579,7 +609,11 @@ export function planFamilyBank(input: {
     const entry = pick(pool, `${input.seed}:${ordinal}`);
     taken.add(entry.key);
     if (entry.subject?.length) subjects.add(entry.subject[0]);
-    plans.set(ordinal, { familyKey: family.familyKey, entry });
+    plans.set(ordinal, {
+      familyKey: family.familyKey,
+      entry,
+      ...(entry.variant && !serves(entry) ? { variantKey: entry.variant } : {}),
+    });
   });
   return { plans, unplanned };
 }

@@ -1815,6 +1815,129 @@ for flagship material.
             "الحمام"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "ma-saad-ghaltana-nadmana",
+          "variant": "missing-word",
+          "cardText": "غلطانة جيتني ____",
+          "brief": "«غلطانة» (سعد لمجرد). نص البطاقة (cardText) حرفيًا: «غلطانة جيتني ____». والجواب «ندمانة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "غلطانة",
+            "سعد لمجرد"
+          ],
+          "readings": [
+            {
+              "source": "azlyrics.com",
+              "quote": "غلطانة.. جيتني ندمانة.. قلتلي ريحني هالمرة سامحني"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "غلطانة جيتني ندمانة — سعد لمجرد"
+            }
+          ],
+          "accepted": [
+            "ندمانة"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-saad-adda-salam",
+          "variant": "missing-word",
+          "cardText": "ادفع العمر الجاي بس وتردي ____",
+          "brief": "«عدى الكلام» (سعد لمجرد). نص البطاقة (cardText) حرفيًا: «ادفع العمر الجاي بس وتردي ____». والجواب «السلام». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عدى الكلام",
+            "سعد لمجرد"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "ادفع العمر اللي جاي بس وتردي السلام"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "ادفع العمر اللي جاي بس وتردي السلام — سعد لمجرد"
+            }
+          ],
+          "accepted": [
+            "السلام"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-saad-ensay-moallem",
+          "variant": "missing-word",
+          "cardText": "بتلعبي على مين الأسطورة و____",
+          "brief": "«إنساي» (سعد لمجرد ومحمد رمضان). نص البطاقة (cardText) حرفيًا: «بتلعبي على مين الأسطورة و____». والجواب «المعلم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "إنساي",
+            "سعد لمجرد"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "بتلعبي على مين؟ الأسطورة والمعلم"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "بتلعبي على مين الأسطورة والمعلم — سعد لمجرد ومحمد رمضان"
+            }
+          ],
+          "accepted": [
+            "المعلم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-zouhair-decapotable-portable",
+          "variant": "missing-word",
+          "cardText": "ف حديدة Décapotable شفتك هازة ____",
+          "brief": "«ديكابوطابل» (زهير بهاوي). نص البطاقة (cardText) حرفيًا: «ف حديدة Décapotable شفتك هازة ____». والجواب «Portable». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ديكابوطابل",
+            "زهير بهاوي"
+          ],
+          "readings": [
+            {
+              "source": "elteeta.com",
+              "quote": "فـ حديدة Décapotable.. شفتك هازة Portable"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "شفتك هازة Portable — زهير بهاوي"
+            }
+          ],
+          "accepted": [
+            "Portable",
+            "بورطابل",
+            "بورتابل"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-douzi-mazal-mouhal",
+          "variant": "missing-word",
+          "cardText": "عشقك في البال ننساك ____",
+          "brief": "«مازال مازال» (الدوزي). نص البطاقة (cardText) حرفيًا: «عشقك في البال ننساك ____». والجواب «موحال». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مازال مازال",
+            "الدوزي"
+          ],
+          "readings": [
+            {
+              "source": "sandid.info",
+              "quote": "مازال مازال.. عشقك في البال، ننساك موحال"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "عشقك في البال ننساك موحال — الدوزي"
+            }
+          ],
+          "accepted": [
+            "موحال",
+            "محال"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -1986,6 +2109,128 @@ for flagship material.
             "Al Awal"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "ma-dystinct-ghazali-nari",
+          "variant": "name-the-song",
+          "cardText": "قلبي هزاه الما",
+          "brief": "«غزالة» (ديستينكت). نص البطاقة (cardText) حرفيًا: «قلبي هزاه الما». والجواب «غزالة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "غزالة",
+            "ديستينكت"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "ناري ناري وغزالي.. قلبي هزاه الما"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "قلبي هزاه الما — ديستينكت (غزالة)"
+            }
+          ],
+          "accepted": [
+            "غزالة",
+            "غزالي",
+            "Ghazali"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-asmaa-sayed-shamaa",
+          "variant": "name-the-song",
+          "cardText": "را الحب دمعة",
+          "brief": "«سيد الغرام» (أسماء لمنور وأصالة). نص البطاقة (cardText) حرفيًا: «را الحب دمعة». والجواب «سيد الغرام». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سيد الغرام",
+            "أسماء لمنور"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "عنداك تنساي يا عيوني.. را الحب دمعة"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "را الحب دمعة — أسماء لمنور وأصالة (سيد الغرام)"
+            }
+          ],
+          "accepted": [
+            "سيد الغرام"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-samira-youm-taazib",
+          "variant": "name-the-song",
+          "cardText": "كفاية في الفراق تعذيب",
+          "brief": "«يوم ورا يوم» (سميرة سعيد). نص البطاقة (cardText) حرفيًا: «كفاية في الفراق تعذيب». والجواب «يوم ورا يوم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يوم ورا يوم",
+            "سميرة سعيد"
+          ],
+          "readings": [
+            {
+              "source": "lyricsongation.com",
+              "quote": "كفاية في الفراق تعذيب لقينا الحب من جديد"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "كفاية في الفراق تعذيب — سميرة سعيد (يوم ورا يوم)"
+            }
+          ],
+          "accepted": [
+            "يوم ورا يوم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "ma-hatim-bela-onwan-habali",
+          "variant": "name-the-song",
+          "cardText": "يا ميمتي زاد هبالي",
+          "brief": "«بلا عنوان» (حاتم عمور). نص البطاقة (cardText) حرفيًا: «يا ميمتي زاد هبالي». والجواب «بلا عنوان». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بلا عنوان",
+            "حاتم عمور"
+          ],
+          "readings": [
+            {
+              "source": "lyricsongation.com",
+              "quote": "جيت نحيدو من بالي.. يا ميمتي زاد هبالي"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "يا ميمتي زاد هبالي — حاتم عمور (بلا عنوان)"
+            }
+          ],
+          "accepted": [
+            "بلا عنوان"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "ma-saad-ensay-bye",
+          "variant": "name-the-song",
+          "cardText": "سلام مش هسلم",
+          "brief": "«إنساي» (سعد لمجرد ومحمد رمضان). نص البطاقة (cardText) حرفيًا: «سلام مش هسلم». والجواب «إنساي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "إنساي",
+            "سعد لمجرد"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "سلام مش هسلم، كلام مش هتكلم"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "سلام مش هسلم — سعد لمجرد ومحمد رمضان (إنساي)"
+            }
+          ],
+          "accepted": [
+            "إنساي"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
