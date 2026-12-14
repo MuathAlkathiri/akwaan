@@ -2226,20 +2226,232 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني الأجنبية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-int-billie-jean-1983",
+          "prompt": "وين تقع أغنية «Billie Jean» (مايكل جاكسون) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Billie Jean لمايكل جاكسون عام 1983 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Billie Jean",
+            "Michael Jackson"
+          ],
+          "correctValue": 1983,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Michael Jackson released Billie Jean as a single in 1983."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-int-rolling-in-the-deep-2010",
+          "prompt": "وين تقع أغنية «Rolling in the Deep» (أديل) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Rolling in the Deep لأديل عام 2010 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Rolling in the Deep",
+            "Adele"
+          ],
+          "correctValue": 2010,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Adele released Rolling in the Deep in November 2010."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-int-despacito-2017",
+          "prompt": "وين تقع أغنية «Despacito» (لويس فونسي) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Despacito للويس فونسي عام 2017 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Despacito",
+            "Luis Fonsi"
+          ],
+          "correctValue": 2017,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Luis Fonsi released Despacito in January 2017."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-int-blinding-lights-2019",
+          "prompt": "وين تقع أغنية «Blinding Lights» (ذا ويكند) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "brief": "صدرت أغنية Blinding Lights لذا ويكند عام 2019 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
+          "subject": [
+            "Blinding Lights",
+            "The Weeknd"
+          ],
+          "correctValue": 2019,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1975,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "Bohemian Rhapsody — Queen",
+            "rightAnchor": "Die With A Smile — Bruno Mars & Lady Gaga"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Queen released Bohemian Rhapsody in 1975."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Lady Gaga and Bruno Mars released Die With A Smile in 2024."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Weeknd released Blinding Lights in November 2019."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة أصلية فيها القطعة المطلوبة بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. الصورة: غلاف ألبوم عالمي أيقوني بلون صارخ، أو إطلالة مشهورة لفنان عالمي (فستان أو بدلة في كليب أو حفلة يعرفها الكل). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون خلفية هذا الغلاف». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "album-cover",
+          "name": "لون الغلاف",
+          "brief": "اللون الصارخ الأساسي في غلاف ألبوم عالمي أيقوني (ممنوع الأبيض والأسود)",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "iconic-outfit",
+          "name": "لون الإطلالة",
+          "brief": "لون فستان أو بدلة فنان عالمي في كليب أو حفلة مشهورة",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 80
     },
     {
       "familyKey": "artist-age-career",
@@ -2258,7 +2470,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -2460,7 +2673,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

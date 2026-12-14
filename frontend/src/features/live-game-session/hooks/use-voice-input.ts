@@ -116,6 +116,15 @@ const EMPTY_END_MS = 1_000;
  * mic, so one bad moment cannot silence the rest of a turn.
  */
 const MAX_REFUSALS_AFTER_HEARING = 3;
+/**
+ * Engine errors in a row («network», «audio-capture», «aborted», a start that
+ * throws) a whole-turn listener rides out on its own, a little later each time,
+ * before it stops asking for this item. A microphone another app holds, or a
+ * phone with no network, fails at once on every start: without a cap it would be
+ * asked four times a second for the whole turn. The cap resets with the next
+ * picture or turn, with anything heard, and with a tap on the mic.
+ */
+const MAX_TRANSIENT_ERRORS = 5;
 
 /**
  * Which speech engine is behind `SpeechRecognition`. They differ in ways the
@@ -182,7 +191,7 @@ export function useVoiceInput({
    * utterance and every silence, until the player mutes it.
    *
    * Off by default. المرحلة asks for one sentence at a time and the player edits
-   * it; القنبلة is a 30-second scramble where a second tap to speak again is a
+   * it; القنبلة is a 45-second scramble where a second tap to speak again is a
    * second the team does not have.
    */
   autoListen?: boolean;
@@ -232,6 +241,9 @@ export function useVoiceInput({
   // browser, not the player.
   const heardBeforeRef = useRef(false);
   const refusalsRef = useRef(0);
+  // Engine errors in a row, other than refusals and no-speech; see
+  // MAX_TRANSIENT_ERRORS.
+  const transientErrorsRef = useRef(0);
   // Engines in a row that ended at once without hearing anything.
   const emptyEndsRef = useRef(0);
   const enginesRef = useRef(0);
@@ -239,8 +251,17 @@ export function useVoiceInput({
   const metaRef = useRef<VoiceAttemptMeta>();
   const enabledRef = useRef(enabled);
   const connectionRef = useRef(connection);
+  const stateRef = useRef(state);
+  const mutedRef = useRef(muted);
   enabledRef.current = enabled;
   connectionRef.current = connection;
+  stateRef.current = state;
+  mutedRef.current = muted;
+  // A whole-turn listener that has met too many engine errors in a row for this
+  // item: it stays in `error`, and waits for the next item or a tap.
+  const gaveUp = () =>
+    autoListenRef.current &&
+    transientErrorsRef.current >= MAX_TRANSIENT_ERRORS;
 
   useEffect(() => {
     callbackRef.current = onFinalTranscript;
@@ -295,15 +316,23 @@ export function useVoiceInput({
       stop(connection === "connected" ? "idle" : "reconnecting");
     } else if (connection !== "connected") {
       stop(connection === "error" ? "error" : "reconnecting");
-    } else if (state === "reconnecting" || state === "error") {
+    } else if (
+      state === "reconnecting" ||
+      // An engine error clears itself so the mic can try again, unless this
+      // item has already used up its tries (see MAX_TRANSIENT_ERRORS).
+      (state === "error" && !gaveUp())
+    ) {
       setState("idle");
     }
+    // `gaveUp` reads refs only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connection, enabled, state, stop]);
 
   useEffect(() => {
     // A new picture is a fresh start for everything that counts failures.
     refusalsRef.current = 0;
     emptyEndsRef.current = 0;
+    transientErrorsRef.current = 0;
     errorsRef.current = [];
     const engine = engineRef.current;
     if (
@@ -390,6 +419,7 @@ export function useVoiceInput({
       heardBeforeRef.current = true;
       refusalsRef.current = 0;
       emptyEndsRef.current = 0;
+      transientErrorsRef.current = 0;
       sentenceStartedAt ??= Date.now();
     };
     const forgetSentence = () => {
@@ -525,6 +555,9 @@ export function useVoiceInput({
       } else if (refused) {
         setState("permission-denied");
       } else {
+        // «network», «audio-capture», «aborted»…: worth another try, but not
+        // forever. See MAX_TRANSIENT_ERRORS.
+        transientErrorsRef.current += 1;
         setState("error");
       }
     };
@@ -568,6 +601,10 @@ export function useVoiceInput({
       recognition.start();
     } catch {
       recognitionRef.current = undefined;
+      if (engineRef.current?.recognition === recognition) {
+        engineRef.current = undefined;
+      }
+      transientErrorsRef.current += 1;
       setState("error");
     }
   }, [connection, enabled, lang, stop]);
@@ -580,10 +617,17 @@ export function useVoiceInput({
   const toggleMute = useCallback(() => {
     // A tap on the mic is the player asking for it: every count of past
     // failures starts again, including a refusal that had been believed.
+    const retry = !mutedRef.current && gaveUp();
     refusalsRef.current = 0;
     emptyEndsRef.current = 0;
+    transientErrorsRef.current = 0;
     stop("idle");
+    // A mic that gave up after engine errors is not listening, so muting it
+    // would mean nothing: the tap asks it to try again, and listening resumes.
+    if (retry) return;
     setMuted((current) => !current);
+    // `gaveUp` reads refs only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stop]);
 
   /**
@@ -597,8 +641,10 @@ export function useVoiceInput({
    */
   useEffect(() => {
     if (!autoListen || muted || !enabled || connection !== "connected") return;
-    // Deliberately not after `permission-denied`, `unsupported` or `error`:
-    // retrying those is how a page starts asking every quarter second.
+    // Deliberately not after `permission-denied` or `unsupported`: retrying
+    // those is how a page starts asking every quarter second. An engine
+    // `error` comes back here as `idle` (see the connection effect above), and
+    // is counted in `struggles`, until MAX_TRANSIENT_ERRORS leaves it `error`.
     if (state !== "idle" && state !== "no-speech") return;
     // Through a ref, deliberately. This effect arms a timer, and القنبلة's panel
     // re-renders on every clock tick: if the restart depended on `start`'s
@@ -606,7 +652,8 @@ export function useVoiceInput({
     // re-arm the timer faster than it could fire, and the mic would never open.
     // A struggling engine is asked again a little later each time: a refused
     // start, or one that ends the moment it begins, at full speed is a loop.
-    const struggles = refusalsRef.current + emptyEndsRef.current;
+    const struggles =
+      refusalsRef.current + emptyEndsRef.current + transientErrorsRef.current;
     const delay = quickRestartRef.current
       ? AFTER_ANSWER_RESTART_MS
       : Math.min(

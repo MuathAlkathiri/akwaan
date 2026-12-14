@@ -1,6 +1,9 @@
 import {
   applyFamilyBankEntry,
   bankEntryCardText,
+  closestBankDirectReadings,
+  familyBankClosestSlider,
+  isClosestBankDirectEntry,
   familyBankBrief,
   familyBankClaims,
   familyBankLibraryNames,
@@ -955,5 +958,210 @@ describe('verifyBankDirectCandidate', () => {
         factualClaims: ['only one claim'],
       }),
     ).toBeNull();
+  });
+});
+
+describe('«مين أقرب» bank sliders with two named ends (Music, 2026-12-14)', () => {
+  const TIMELINE = { answerModes: ['closest'], variantKeys: ['between-songs'] };
+  const reading = (quote: string) => ({
+    source: 'Wikipedia',
+    url: 'https://ar.wikipedia.org/wiki/x',
+    quote,
+  });
+  const readings = [
+    reading('الأماكن نزلت 2000'),
+    reading('مقادير نزلت 1981'),
+    reading('أغنية ثالثة نزلت 2019'),
+  ];
+  const between = {
+    key: 'al-amaken-on-the-line',
+    brief: 'موضع «الأماكن» بين «مقادير» و«أغنية حديثة»',
+    prompt: 'وين تقع «الأماكن» بين «مقادير» و«أغنية حديثة»؟',
+    correctValue: 19,
+    slider: {
+      mode: 'between-anchors',
+      min: 0,
+      max: 38,
+      step: 1,
+      leftAnchor: 'مقادير',
+      rightAnchor: 'أغنية حديثة',
+    },
+    readings,
+  };
+  const references = {
+    key: 'al-amaken-year',
+    brief: 'سنة «الأماكن» بين مرجعين',
+    prompt: 'متى نزلت «الأماكن»؟',
+    correctValue: 2000,
+    slider: {
+      mode: 'numeric-references',
+      min: 1981,
+      max: 2019,
+      step: 1,
+      unit: 'سنة',
+      leftAnchor: 'مقادير',
+      rightAnchor: 'أغنية حديثة',
+    },
+    readings,
+  };
+  const parsed = (raw: unknown) => parseFamilyBank([raw], TIMELINE);
+
+  it('keeps a numeric-range entry written before the modes exactly as it was', () => {
+    const plain = {
+      key: 'plain',
+      brief: 'رقم',
+      correctValue: 5,
+      slider: { min: 0, max: 10, step: 1, unit: 'كم' },
+      readings: [reading('5')],
+    };
+    expect(parsed(plain)).toEqual({
+      entries: [
+        {
+          key: 'plain',
+          brief: 'رقم',
+          readings: [reading('5')],
+          correctValue: 5,
+          slider: { min: 0, max: 10, step: 1, unit: 'كم' },
+        },
+      ],
+    });
+  });
+
+  it('reads a between-anchors line, off its middle, with no unit', () => {
+    const off = { ...between, correctValue: 6 };
+    expect(parsed(off)).toEqual({
+      entries: [
+        expect.objectContaining({
+          correctValue: 6,
+          slider: {
+            mode: 'between-anchors',
+            min: 0,
+            max: 38,
+            step: 1,
+            leftAnchor: 'مقادير',
+            rightAnchor: 'أغنية حديثة',
+          },
+        }),
+      ],
+    });
+    // A mark left in the middle of a bare line would win.
+    expect(parsed(between)).toEqual({
+      error: expect.stringContaining('middle fifth'),
+    });
+    expect(parsed({ ...off, slider: { ...off.slider, unit: 'سنة' } })).toEqual({
+      error: expect.stringContaining('takes no unit'),
+    });
+  });
+
+  it('reads a numeric-references slider whose target sits strictly between its references', () => {
+    expect(parsed(references)).toEqual({
+      entries: [
+        expect.objectContaining({
+          slider: expect.objectContaining({
+            mode: 'numeric-references',
+            unit: 'سنة',
+            leftAnchor: 'مقادير',
+            rightAnchor: 'أغنية حديثة',
+          }),
+        }),
+      ],
+    });
+    expect(parsed({ ...references, correctValue: 1981 })).toEqual({
+      error: expect.stringContaining('strictly between'),
+    });
+    expect(
+      parsed({
+        ...references,
+        slider: { ...references.slider, unit: undefined },
+      }),
+    ).toEqual({ error: expect.stringContaining('{min, max, step, unit}') });
+  });
+
+  it.each([
+    ['a missing end', { rightAnchor: undefined }],
+    ['an empty end', { leftAnchor: '  ' }],
+    ['the same label twice', { rightAnchor: 'مقادير' }],
+    ['an end longer than 80 characters', { leftAnchor: 'س'.repeat(81) }],
+  ])('refuses an anchored slider with %s', (_label, change) => {
+    for (const entry of [{ ...between, correctValue: 6 }, references]) {
+      expect(
+        parsed({ ...entry, slider: { ...entry.slider, ...change } }),
+      ).toEqual({
+        error: expect.stringContaining('leftAnchor and rightAnchor'),
+      });
+    }
+  });
+
+  it('refuses an unknown mode, and named ends on a bare numeric slider', () => {
+    expect(
+      parsed({ ...references, slider: { ...references.slider, mode: 'x' } }),
+    ).toEqual({ error: expect.stringContaining('slider mode') });
+    expect(
+      parsed({
+        ...references,
+        slider: { ...references.slider, mode: undefined },
+      }),
+    ).toEqual({ error: expect.stringContaining('names its ends') });
+  });
+
+  it('stores each slider the way the screen and the runtime read it', () => {
+    const [line] = (
+      parsed({ ...between, correctValue: 6 }) as {
+        entries: FamilyBankEntry[];
+      }
+    ).entries;
+    const [refs] = (parsed(references) as { entries: FamilyBankEntry[] })
+      .entries;
+    expect(familyBankClosestSlider(line.slider!)).toEqual({
+      mode: 'between-anchors',
+      min: 0,
+      max: 38,
+      step: 1,
+      leftAnchor: 'مقادير',
+      rightAnchor: 'أغنية حديثة',
+    });
+    // A reference slider is a numeric line carrying its two named ends.
+    expect(
+      applyFamilyBankEntry({ prompt: { ar: 'x' } }, refs, 'seed')
+        .mechanicPayload,
+    ).toEqual({
+      closestSlider: {
+        mode: 'numeric-range',
+        min: 1981,
+        max: 2019,
+        step: 1,
+        unit: 'سنة',
+        leftAnchor: 'مقادير',
+        rightAnchor: 'أغنية حديثة',
+      },
+    });
+    expect(familyBankBrief(line)).toContain('Write no number');
+    expect(familyBankBrief(refs)).toContain('«مقادير» (1981)');
+  });
+
+  it('is Bank-Direct only with the question, the number and enough readings', () => {
+    const [line] = (
+      parsed({ ...between, correctValue: 6 }) as {
+        entries: FamilyBankEntry[];
+      }
+    ).entries;
+    expect(closestBankDirectReadings(line.slider!)).toBe(3);
+    expect(isClosestBankDirectEntry(line)).toBe(true);
+    expect(
+      isClosestBankDirectEntry({ ...line, readings: readings.slice(0, 2) }),
+    ).toBe(false);
+    expect(isClosestBankDirectEntry({ ...line, prompt: undefined })).toBe(
+      false,
+    );
+    const plain: FamilyBankEntry = {
+      key: 'plain',
+      brief: 'رقم',
+      prompt: 'كم؟ رقم',
+      correctValue: 5,
+      slider: { min: 0, max: 10, step: 1, unit: 'كم' },
+      readings: [reading('5')],
+    };
+    expect(closestBankDirectReadings(plain.slider!)).toBe(1);
+    expect(isClosestBankDirectEntry(plain)).toBe(true);
   });
 });

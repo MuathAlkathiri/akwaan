@@ -113,8 +113,8 @@ describe('خمّن المخفي authoring (D-138)', () => {
     const claims = qassaAtharFactualClaims(p, qassaAtharPayloadOf(p));
     expect(claims).toHaveLength(QASSA_ATHAR_COLUMNS.length);
     expect(claims).toEqual([
-      'الوشق (Eurasian lynx) من الثدييات (mammal)',
-      'الوشق (Eurasian lynx) حيوان لاحم (carnivore)',
+      'تصنيف الوشق (Eurasian lynx): ثدييات (mammal)',
+      'الوشق (Eurasian lynx) حيوان ياكل لحم (carnivore)',
       'البيئة الرئيسية التي يعيش فيها الوشق (Eurasian lynx): غابة (forest)',
       'وزن الوشق (Eurasian lynx) البالغ النموذجي حوالي 22 كجم',
       'عدد أرجل الوشق (Eurasian lynx) البالغ 4',

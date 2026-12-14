@@ -342,13 +342,24 @@ function soundsInside(
  * «جيرية» — and what it bends is the vowels, the ending and a handful of
  * consonant pairs it cannot tell apart. Those cost half a difference; any other
  * letter costs a whole one, and the allowance grows with the length of the name.
+ *
+ * Some pairs are one sound in the room before they are two letters on the
+ * page: Gulf speech says ض as ظ and ث as ت, and a recogniser drops the ع («عمر»
+ * → «امر») and hears ح as ه. At full cost those turned every three-letter name
+ * with one of them («ثور», «حمد», «حوت», «عمر», «ضبع») wrong on a single
+ * slip; at half cost the slip fits a three-letter allowance, and a pool's other
+ * answers still refuse any stretch of speech as near to them.
  */
 const WEAK_LETTERS = new Set([...'اويهaeiouy']);
 const SWAPPED_LETTERS = [
   'تط',
+  'تث',
   'سصث',
   'دضذ',
   'زظذ',
+  'ضظ',
+  'حه',
+  'عا',
   'كق',
   'قغج',
   'bp',

@@ -119,7 +119,610 @@ associations are deterministic and safe for flagship material.
           "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "bank": [
+        {
+          "key": "iq-kazem-zidini-ishqan",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «زيديني عشقاً»؟",
+          "brief": "أغنية «زيديني عشقاً» من أشهر قصائد نزار قباني التي لحّنها وغنّاها كاظم الساهر في ألبوم «مدرسة الحب» عام 1997.",
+          "subject": [
+            "زيديني عشقاً",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "كاظم الساهر",
+            "حاتم العراقي",
+            "حسام الرسام",
+            "وليد الشامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D8%AD%D8%A8_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "ألبوم «مدرسة الحب» لكاظم الساهر (1997) يضم أغنية «زيديني عشقاً» من كلمات نزار قباني."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-kazem-ana-wa-layla",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى قصيدة «أنا وليلى»؟",
+          "brief": "«أنا وليلى» من أشهر قصائد كاظم الساهر الغنائية، كتبها حسن المرواني وصدرت في ألبوم «أنا وليلى» عام 1998.",
+          "subject": [
+            "أنا وليلى",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "كاظم الساهر",
+            "علي صابر",
+            "حاتم العراقي",
+            "سيف نبيل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%86%D8%A7_%D9%88%D9%84%D9%8A%D9%84%D9%89_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "أغنية «أنا وليلى» غناء وألحان كاظم الساهر وكلمات حسن المرواني (1998)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-kazem-ha-habibi",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ها حبيبي»؟",
+          "brief": "«ها حبيبي» من أبرز أغاني كاظم الساهر الشهيرة في منتصف التسعينيات من كلمات كريم العراقي.",
+          "subject": [
+            "ها حبيبي",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "كاظم الساهر",
+            "حسام الرسام",
+            "نور الزين",
+            "محمد السالم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B8%D9%85_%D8%A7%D9%84%D8%B3%D8%A7%D9%87%D8%B1",
+              "quote": "أغنية «ها حبيبي» من غناء كاظم الساهر وكلمات الشاعر كريم العراقي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-kazem-ahibini-bila-oqad",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أحبيني بلا عقد»؟",
+          "brief": "«أحبيني بلا عقد» من قصائد نزار قباني التي غنّاها كاظم الساهر في ألبوم «حافية القدمين» عام 2003.",
+          "subject": [
+            "أحبيني بلا عقد",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "كاظم الساهر",
+            "وليد الشامي",
+            "محمود التركي",
+            "حاتم العراقي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D9%81%D9%8A%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85%D9%8A%D9%86_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "أغنية «أحبيني بلا عقد» ضمن ألبوم «حافية القدمين» لكاظم الساهر عام 2003."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-kazem-qoli-ahibak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «قولي أحبك»؟",
+          "brief": "«قولي أحبك» من أشهر أغاني كاظم الساهر الرومانسية من كلمات نزار قباني.",
+          "subject": [
+            "قولي أحبك",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "كاظم الساهر",
+            "سيف نبيل",
+            "علي صابر",
+            "حسام الرسام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B8%D9%85_%D8%A7%D9%84%D8%B3%D8%A7%D9%87%D8%B1",
+              "quote": "قصيدة «قولي أحبك» من كلمات نزار قباني وغناء وألحان كاظم الساهر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-saif-ishq-mawt",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «عشق موت»؟",
+          "brief": "«عشق موت» من أشهر الأغاني العراقية الحديثة التي طرحها سيف نبيل عام 2018 وحققت انتشاراً واسعاً.",
+          "subject": [
+            "عشق موت",
+            "سيف نبيل"
+          ],
+          "options": [
+            "سيف نبيل",
+            "محمود التركي",
+            "نور الزين",
+            "محمد السالم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%81_%D9%86%D8%A8%D9%8A%D9%84",
+              "quote": "أصدر الفنان العراقي سيف نبيل أغنية «عشق موت» عام 2018."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-saif-ghalay-inta",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «غلاي أنت»؟",
+          "brief": "«غلاي أنت» أغنية عراقية شهيرة غنّاها سيف نبيل وحققت مئات الملايين من المشاهدات.",
+          "subject": [
+            "غلاي أنت",
+            "سيف نبيل"
+          ],
+          "options": [
+            "سيف نبيل",
+            "علي صابر",
+            "محمود التركي",
+            "وليد الشامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%81_%D9%86%D8%A8%D9%8A%D9%84",
+              "quote": "أغنية «غلاي أنت» من أبرز أعمال سيف نبيل الغنائية."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-saif-qalb-thani",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «قلب ثاني»؟",
+          "brief": "«قلب ثاني» من أبرز أغاني سيف نبيل الرومانسية الشهيرة.",
+          "subject": [
+            "قلب ثاني",
+            "سيف نبيل"
+          ],
+          "options": [
+            "سيف نبيل",
+            "حسام الرسام",
+            "نور الزين",
+            "حاتم العراقي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%81_%D9%86%D8%A8%D9%8A%D9%84",
+              "quote": "«قلب ثاني» من الأغاني المنفردة الشهيرة للفنان العراقي سيف نبيل."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-saif-balqees-momken",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى سيف نبيل دويتو «ممكن»؟",
+          "brief": "دويتو «ممكن» جمع الفنان العراقي سيف نبيل مع الفنانة بلقيس وصدر عام 2021.",
+          "subject": [
+            "ممكن",
+            "سيف نبيل",
+            "بلقيس"
+          ],
+          "options": [
+            "بلقيس",
+            "رحمة رياض",
+            "أصيل هميم",
+            "شذى حسون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%81_%D9%86%D8%A8%D9%8A%D9%84",
+              "quote": "قدّم سيف نبيل دويتو «ممكن» بمشاركة الفنانة بلقيس في مايو 2021."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-mahmoud-ashiq-majnoon",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «عاشق مجنون»؟",
+          "brief": "«عاشق مجنون» أغنية عراقية تصدّرت الترند العربي عام 2023 من غناء محمود التركي.",
+          "subject": [
+            "عاشق مجنون",
+            "محمود التركي"
+          ],
+          "options": [
+            "محمود التركي",
+            "سيف نبيل",
+            "نور الزين",
+            "محمد السالم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A",
+              "quote": "طرح محمود التركي أغنية «عاشق مجنون» في أبريل 2023 وحققت انتشاراً واسعاً."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-mahmoud-hasid-rohi",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «حاسد روحي»؟",
+          "brief": "«حاسد روحي» من أشهر أغاني محمود التركي التي انتشرت عربياً بقوة.",
+          "subject": [
+            "حاسد روحي",
+            "محمود التركي"
+          ],
+          "options": [
+            "محمود التركي",
+            "علي صابر",
+            "سيف نبيل",
+            "وليد الشامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A",
+              "quote": "أغنية «حاسد روحي» من أبرز أغاني الفنان العراقي محمود التركي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-rahma-waed-minni",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «وعد مني»؟",
+          "brief": "«وعد مني» أغنية عراقية شهيرة أصدرتها رحمة رياض عام 2018 وحققت نجاحاً كبيراً.",
+          "subject": [
+            "وعد مني",
+            "رحمة رياض"
+          ],
+          "options": [
+            "رحمة رياض",
+            "أصيل هميم",
+            "شذى حسون",
+            "دموع تحسين"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%AD%D9%85%D8%A9_%D8%B1%D9%8A%D8%A7%D8%B6",
+              "quote": "أطلقت رحمة رياض أغنية «وعد مني» في أغسطس 2018 وحققت انتشاراً واسعاً."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-rahma-alkawkab",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «الكوكب»؟",
+          "brief": "«الكوكب» أغنية عراقية حديثة غنّتها رحمة رياض وتصدّرت القوائم العربية.",
+          "subject": [
+            "الكوكب",
+            "رحمة رياض"
+          ],
+          "options": [
+            "رحمة رياض",
+            "أصيل هميم",
+            "شذى حسون",
+            "داليا مبارك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%AD%D9%85%D8%A9_%D8%B1%D9%8A%D8%A7%D8%B6",
+              "quote": "طرحت رحمة رياض أغنية «الكوكب» عام 2021."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-aseel-sir-alhayat",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «سر الحياة»؟",
+          "brief": "«سر الحياة» أغنية عراقية شهيرة غنّتها أصيل هميم عام 2019 وحققت انتشاراً كاسحاً.",
+          "subject": [
+            "سر الحياة",
+            "أصيل هميم"
+          ],
+          "options": [
+            "أصيل هميم",
+            "رحمة رياض",
+            "شذى حسون",
+            "بلقيس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D9%8A%D9%84_%D9%87%D9%85%D9%8A%D9%85",
+              "quote": "أصدرت الفنانة العراقية أصيل هميم أغنية «سر الحياة» عام 2019."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-aseel-elmafrood",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «المفروض»؟",
+          "brief": "«المفروض» من أشهر الأغاني العراقية التي غنّتها أصيل هميم.",
+          "subject": [
+            "المفروض",
+            "أصيل هميم"
+          ],
+          "options": [
+            "أصيل هميم",
+            "رحمة رياض",
+            "دموع تحسين",
+            "شذى حسون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D9%8A%D9%84_%D9%87%D9%85%D9%8A%D9%85",
+              "quote": "أغنية «المفروض» من أبرز الأعمال المنفردة للفنانة أصيل هميم."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-alisaber-almaqool",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «المعقول»؟",
+          "brief": "«المعقول» من أشهر الأغاني العراقية التي غنّاها الفنان علي صابر.",
+          "subject": [
+            "المعقول",
+            "علي صابر"
+          ],
+          "options": [
+            "علي صابر",
+            "نور الزين",
+            "حسام الرسام",
+            "حاتم العراقي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%8A_%D8%B5%D8%A7%D8%A8%D8%B1",
+              "quote": "قدّم الفنان العراقي علي صابر أغنية «المعقول» التي حققت شهرة واسعة."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-alisaber-allah-yisahelak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «الله يسهلك»؟",
+          "brief": "«الله يسهلك» من أنجح الأغاني العراقية العاطفية للفنان علي صابر.",
+          "subject": [
+            "الله يسهلك",
+            "علي صابر"
+          ],
+          "options": [
+            "علي صابر",
+            "سيف نبيل",
+            "محمود التركي",
+            "نور الزين"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%8A_%D8%B5%D8%A7%D8%A8%D8%B1",
+              "quote": "أغنية «الله يسهلك» من أبرز أغاني علي صابر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-hatem-shlouma",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «شعلومه»؟",
+          "brief": "«شعلومه» من أشهر الأغاني العراقية للفنان حاتم العراقي.",
+          "subject": [
+            "شعلومه",
+            "حاتم العراقي"
+          ],
+          "options": [
+            "حاتم العراقي",
+            "كاظم الساهر",
+            "حسام الرسام",
+            "وليد الشامي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AA%D9%85_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A",
+              "quote": "أغنية «شعلومه» من أشهر أعمال الفنان حاتم العراقي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-hatem-ya-teir",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «يا طير يا مسافر له»؟",
+          "brief": "«يا طير يا مسافر له» من كلاسيكيات حاتم العراقي الشهيرة.",
+          "subject": [
+            "يا طير يا مسافر له",
+            "حاتم العراقي"
+          ],
+          "options": [
+            "حاتم العراقي",
+            "حسام الرسام",
+            "كاظم الساهر",
+            "علي صابر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AA%D9%85_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A",
+              "quote": "أغنية «يا طير يا مسافر له» من أشهر أغاني حاتم العراقي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-waleed-ahibbah-kalsh",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أحبه كلش»؟",
+          "brief": "«أحبه كلش» أغنية شهيرة غنّاها وليد الشامي وحققت انتشاراً واسعاً في الخليج والعراق.",
+          "subject": [
+            "أحبه كلش",
+            "وليد الشامي"
+          ],
+          "options": [
+            "وليد الشامي",
+            "حاتم العراقي",
+            "سيف نبيل",
+            "محمد السالم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D9%84%D9%8A%D8%AF_%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A",
+              "quote": "«أحبه كلش» من أشهر أغاني الفنان العراقي وليد الشامي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-waleed-hala-hala",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «هلا هلا»؟",
+          "brief": "«هلا هلا» من أبرز أغاني وليد الشامي الإيقاعية الشهيرة.",
+          "subject": [
+            "هلا هلا",
+            "وليد الشامي"
+          ],
+          "options": [
+            "وليد الشامي",
+            "نور الزين",
+            "حسام الرسام",
+            "علي صابر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D9%84%D9%8A%D8%AF_%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A",
+              "quote": "أغنية «هلا هلا» من أعمال وليد الشامي."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-mohammed-salem-qalb-qalb",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «قلب قلب»؟",
+          "brief": "«قلب قلب» أغنية عراقية شهيرة أطلقها محمد السالم وحققت انتشاراً واسعاً.",
+          "subject": [
+            "قلب قلب",
+            "محمد السالم"
+          ],
+          "options": [
+            "محمد السالم",
+            "نور الزين",
+            "سيف نبيل",
+            "محمود التركي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B3%D8%A7%D9%84%D9%85_(%D9%85%D8%BA%D9%86%D9%8A)",
+              "quote": "اشتهر محمد السالم بأغنية «قلب قلب»."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "iq-noor-alzein-yadak-bilras",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «يدك بالراس»؟",
+          "brief": "«يدك بالراس» أغنية عراقية شعبية شهيرة غنّاها نور الزين.",
+          "subject": [
+            "يدك بالراس",
+            "نور الزين"
+          ],
+          "options": [
+            "نور الزين",
+            "محمد السالم",
+            "محمود التركي",
+            "حسام الرسام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%B2%D9%8A%D9%86",
+              "quote": "«يدك بالراس» من أشهر أغاني الفنان العراقي نور الزين."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-hossam-min-zaalak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «من زعلك»؟",
+          "brief": "«من زعلك» من أشهر الأغاني العراقية للفنان حسام الرسام.",
+          "subject": [
+            "من زعلك",
+            "حسام الرسام"
+          ],
+          "options": [
+            "حسام الرسام",
+            "حاتم العراقي",
+            "علي صابر",
+            "كاظم الساهر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D8%A7%D9%85_%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%85",
+              "quote": "أغنية «من زعلك» من أبرز أعمال الفنان العراقي حسام الرسام."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "iq-artist-to-song-rahma",
+          "variant": "artist-to-song",
+          "prompt": "أي وحدة من هالأغاني غنّتها رحمة رياض؟",
+          "brief": "«أصعد للكمر» من أبرز أغاني رحمة رياض، بينما «سر الحياة» لأصيل هميم و«عشق موت» لسيف نبيل و«عاشق مجنون» لمحمود التركي.",
+          "subject": [
+            "أصعد للكمر",
+            "رحمة رياض"
+          ],
+          "options": [
+            "أصعد للكمر",
+            "سر الحياة",
+            "عشق موت",
+            "عاشق مجنون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%AD%D9%85%D8%A9_%D8%B1%D9%8A%D8%A7%D8%B6",
+              "quote": "قدّمت رحمة رياض أغنية «أصعد للكمر» عام 2022."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -151,7 +754,369 @@ associations are deterministic and safe for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "bank": [
+        {
+          "key": "tc-iq-kazem-zidini",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية كاظم الساهر: «زيديني ...»",
+          "brief": "«زيديني عشقاً» من أشهر أغاني كاظم الساهر من شعر نزار قباني.",
+          "subject": [
+            "زيديني عشقاً",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "عشقاً",
+            "شوقاً",
+            "قرباً",
+            "حباً"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D8%AD%D8%A8_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "أغنية «زيديني عشقاً» ضمن ألبوم «مدرسة الحب» لكاظم الساهر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-kazem-madrasat",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية كاظم الساهر: «مدرسة ...»",
+          "brief": "«مدرسة الحب» عنوان ألبوم وأغنية شهيرة لكاظم الساهر عام 1997.",
+          "subject": [
+            "مدرسة الحب",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "الحب",
+            "العشق",
+            "الشوق",
+            "الغرام"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D8%AD%D8%A8_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "«مدرسة الحب» ألبوم وأغنية لكاظم الساهر من شعر نزار قباني."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-kazem-hafiyat",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية كاظم الساهر: «حافية ...»",
+          "brief": "«حافية القدمين» من أشهر أغاني وألبومات كاظم الساهر (2003).",
+          "subject": [
+            "حافية القدمين",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "القدمين",
+            "الكفين",
+            "العينين",
+            "الشفتين"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D9%81%D9%8A%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85%D9%8A%D9%86_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "«حافية القدمين» ألبوم وأغنية لكاظم الساهر صدرت عام 2003."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-kazem-koll-ama-akbar",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية كاظم الساهر: «كل عام وأنتِ ...»",
+          "brief": "«كل عام وأنتِ حبيبتي» من أشهر قصائد نزار قباني بصوت كاظم الساهر.",
+          "subject": [
+            "كل عام وأنتِ حبيبتي",
+            "كاظم الساهر"
+          ],
+          "options": [
+            "حبيبتي",
+            "أميرتي",
+            "عشيقتي",
+            "ملهمتي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B8%D9%85_%D8%A7%D9%84%D8%B3%D8%A7%D9%87%D8%B1",
+              "quote": "أغنية «كل عام وأنتِ حبيبتي» من كلمات نزار قباني وغناء كاظم الساهر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-saif-ishq-mawt",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سيف نبيل: «عشق ...»",
+          "brief": "«عشق موت» من أشهر أغاني سيف نبيل التي صدرت عام 2018.",
+          "subject": [
+            "عشق موت",
+            "سيف نبيل"
+          ],
+          "options": [
+            "موت",
+            "عمر",
+            "روح",
+            "ليل"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%81_%D9%86%D8%A8%D9%8A%D9%84",
+              "quote": "«عشق موت» أغنية شهيرة لسيف نبيل (2018)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-saif-leila-wara-leila",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية سيف نبيل: «ليلة ورا ...»",
+          "brief": "«ليلة ورا ليلة» من الأغاني الشهيرة لسيف نبيل.",
+          "subject": [
+            "ليلة ورا ليلة",
+            "سيف نبيل"
+          ],
+          "options": [
+            "ليلة",
+            "سهرة",
+            "دمعة",
+            "قصة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D9%81_%D9%86%D8%A8%D9%8A%D9%84",
+              "quote": "أغنية «ليلة ورا ليلة» للفنان سيف نبيل."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-mahmoud-ashiq-majnoon",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية محمود التركي: «عاشق ...»",
+          "brief": "«عاشق مجنون» أغنية محمود التركي الشهيرة لعام 2023.",
+          "subject": [
+            "عاشق مجنون",
+            "محمود التركي"
+          ],
+          "options": [
+            "مجنون",
+            "ولهان",
+            "حيران",
+            "سهران"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A",
+              "quote": "«عاشق مجنون» أغنية لمحمود التركي صدرت عام 2023."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-mahmoud-hasid-rohi",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية محمود التركي: «حاسد ...»",
+          "brief": "«حاسد روحي» من أبرز أغاني محمود التركي.",
+          "subject": [
+            "حاسد روحي",
+            "محمود التركي"
+          ],
+          "options": [
+            "روحي",
+            "قلبي",
+            "عيني",
+            "وقتي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A",
+              "quote": "«حاسد روحي» أغنية شهيرة للفنان العراقي محمود التركي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-aseel-sir-alhayat",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أصيل هميم: «سر ...»",
+          "brief": "«سر الحياة» أشهر أغاني أصيل هميم عام 2019.",
+          "subject": [
+            "سر الحياة",
+            "أصيل هميم"
+          ],
+          "options": [
+            "الحياة",
+            "السعادة",
+            "المحبة",
+            "العيون"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D9%8A%D9%84_%D9%87%D9%85%D9%8A%D9%85",
+              "quote": "أغنية «سر الحياة» للفنانة أصيل هميم (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-rahma-waed-minni",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية رحمة رياض: «وعد ...»",
+          "brief": "«وعد مني» من أنجح أغاني رحمة رياض (2018).",
+          "subject": [
+            "وعد مني",
+            "رحمة رياض"
+          ],
+          "options": [
+            "مني",
+            "لقلبك",
+            "علينا",
+            "عمر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%AD%D9%85%D8%A9_%D8%B1%D9%8A%D8%A7%D8%B6",
+              "quote": "«وعد مني» أغنية رحمة رياض الصادرة عام 2018."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-rahma-asaad-lilgamar",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية رحمة رياض: «أصعد ...»",
+          "brief": "«أصعد للكمر» أغنية عراقية شهيرة غنّتها رحمة رياض عام 2022.",
+          "subject": [
+            "أصعد للكمر",
+            "رحمة رياض"
+          ],
+          "options": [
+            "للكمر",
+            "للغيم",
+            "للنجم",
+            "للسما"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%AD%D9%85%D8%A9_%D8%B1%D9%8A%D8%A7%D8%B6",
+              "quote": "أغنية «أصعد للكمر» لرحمة رياض (2022)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-iq-waleed-ahibbah-kalsh",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية وليد الشامي: «أحبه ...»",
+          "brief": "«أحبه كلش» من أبرز أغاني وليد الشامي الشهيرة.",
+          "subject": [
+            "أحبه كلش",
+            "وليد الشامي"
+          ],
+          "options": [
+            "كلش",
+            "واجد",
+            "حيل",
+            "كثير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D9%84%D9%8A%D8%AF_%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A",
+              "quote": "«أحبه كلش» أغنية للفنان العراقي وليد الشامي."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-alisaber-allah-yisahelak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية علي صابر: «الله ...»",
+          "brief": "«الله يسهلك» من أشهر أغاني علي صابر.",
+          "subject": [
+            "الله يسهلك",
+            "علي صابر"
+          ],
+          "options": [
+            "يسهلك",
+            "يصبرك",
+            "يعوضك",
+            "يوفقك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%8A_%D8%B5%D8%A7%D8%A8%D8%B1",
+              "quote": "«الله يسهلك» أغنية شهيرة لعلي صابر."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-iq-noor-yadak-bilras",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية نور الزين: «يدك ...»",
+          "brief": "«يدك بالراس» من أبرز أغاني نور الزين الشعبية.",
+          "subject": [
+            "يدك بالراس",
+            "نور الزين"
+          ],
+          "options": [
+            "بالراس",
+            "بالقلب",
+            "بالبال",
+            "بالروح"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%B2%D9%8A%D9%86",
+              "quote": "«يدك بالراس» أغنية لنور الزين."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "tc-iq-hatem-ya-teir",
+          "variant": "complete-first-word",
+          "prompt": "كمّل بداية أغنية حاتم العراقي: «... يا مسافر له»",
+          "brief": "«يا طير يا مسافر له» من أشهر أغاني حاتم العراقي.",
+          "subject": [
+            "يا طير يا مسافر له",
+            "حاتم العراقي"
+          ],
+          "options": [
+            "يا طير",
+            "يا شوق",
+            "يا ليل",
+            "يا غيم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AA%D9%85_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A",
+              "quote": "«يا طير يا مسافر له» من كلاسيكيات حاتم العراقي."
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "familyKey": "which-came-first",
@@ -207,20 +1172,267 @@ associations are deterministic and safe for flagship material.
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 140
+      "capacity": 140,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني العراقية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-iq-taal-2018",
+          "prompt": "وين تقع أغنية «تعال» (علي جاسم ومحمود التركي) على الخط الزمني بين «زيديني عشقاً» (كاظم الساهر) و«عاشق مجنون» (محمود التركي)؟",
+          "brief": "صدرت أغنية «تعال» لعلي جاسم ومحمود التركي عام 2018 بين «زيديني عشقاً» (1997) و«عاشق مجنون» (2023).",
+          "subject": [
+            "تعال",
+            "محمود التركي",
+            "علي جاسم"
+          ],
+          "correctValue": 2018,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1997,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "زيديني عشقاً — كاظم الساهر",
+            "rightAnchor": "عاشق مجنون — محمود التركي"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «زيديني عشقاً» لكاظم الساهر في ألبوم مدرسة الحب عام 1997."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «عاشق مجنون» لمحمود التركي في أبريل 2023."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «تعال» لعلي جاسم ومحمود التركي ومصطفى العبدالله عام 2018."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-iq-waed-minni-2018",
+          "prompt": "وين تقع أغنية «وعد مني» (رحمة رياض) على الخط الزمني بين «زيديني عشقاً» (كاظم الساهر) و«عاشق مجنون» (محمود التركي)؟",
+          "brief": "صدرت أغنية «وعد مني» لرحمة رياض عام 2018 بين «زيديني عشقاً» (1997) و«عاشق مجنون» (2023).",
+          "subject": [
+            "وعد مني",
+            "رحمة رياض"
+          ],
+          "correctValue": 2018,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1997,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "زيديني عشقاً — كاظم الساهر",
+            "rightAnchor": "عاشق مجنون — محمود التركي"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «زيديني عشقاً» لكاظم الساهر عام 1997."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «عاشق مجنون» لمحمود التركي عام 2023."
+            },
+            {
+              "source": "marefa.org",
+              "quote": "صدرت أغنية «وعد مني» لرحمة رياض في أغسطس 2018."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-iq-ishq-mawt-2018",
+          "prompt": "وين تقع أغنية «عشق موت» (سيف نبيل) على الخط الزمني بين «زيديني عشقاً» (كاظم الساهر) و«عاشق مجنون» (محمود التركي)؟",
+          "brief": "صدرت أغنية «عشق موت» لسيف نبيل عام 2018 بين «زيديني عشقاً» (1997) و«عاشق مجنون» (2023).",
+          "subject": [
+            "عشق موت",
+            "سيف نبيل"
+          ],
+          "correctValue": 2018,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1997,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "زيديني عشقاً — كاظم الساهر",
+            "rightAnchor": "عاشق مجنون — محمود التركي"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «زيديني عشقاً» لكاظم الساهر عام 1997."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «عاشق مجنون» لمحمود التركي عام 2023."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «عشق موت» لسيف نبيل عام 2018."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-iq-sir-alhayat-2019",
+          "prompt": "وين تقع أغنية «سر الحياة» (أصيل هميم) على الخط الزمني بين «زيديني عشقاً» (كاظم الساهر) و«عاشق مجنون» (محمود التركي)؟",
+          "brief": "صدرت أغنية «سر الحياة» لأصيل هميم عام 2019 بين «زيديني عشقاً» (1997) و«عاشق مجنون» (2023).",
+          "subject": [
+            "سر الحياة",
+            "أصيل هميم"
+          ],
+          "correctValue": 2019,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1997,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "زيديني عشقاً — كاظم الساهر",
+            "rightAnchor": "عاشق مجنون — محمود التركي"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «زيديني عشقاً» لكاظم الساهر عام 1997."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «عاشق مجنون» لمحمود التركي عام 2023."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «سر الحياة» لأصيل هميم في يونيو 2019."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-iq-momken-2021",
+          "prompt": "وين يقع دويتو «ممكن» (سيف نبيل وبلقيس) على الخط الزمني بين «زيديني عشقاً» (كاظم الساهر) و«عاشق مجنون» (محمود التركي)؟",
+          "brief": "صدر دويتو «ممكن» لسيف نبيل وبلقيس عام 2021 بين «زيديني عشقاً» (1997) و«عاشق مجنون» (2023).",
+          "subject": [
+            "ممكن",
+            "سيف نبيل",
+            "بلقيس"
+          ],
+          "correctValue": 2021,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1997,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "زيديني عشقاً — كاظم الساهر",
+            "rightAnchor": "عاشق مجنون — محمود التركي"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «زيديني عشقاً» لكاظم الساهر عام 1997."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «عاشق مجنون» لمحمود التركي عام 2023."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدر دويتو «ممكن» لسيف نبيل وبلقيس في مايو 2021."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-iq-hafiyat-2003",
+          "prompt": "وين تقع أغنية «حافية القدمين» (كاظم الساهر) على الخط الزمني بين «زيديني عشقاً» (كاظم الساهر) و«عاشق مجنون» (محمود التركي)؟",
+          "brief": "صدرت أغنية «حافية القدمين» لكاظم الساهر عام 2003 بين «زيديني عشقاً» (1997) و«عاشق مجنون» (2023).",
+          "subject": [
+            "حافية القدمين",
+            "كاظم الساهر"
+          ],
+          "correctValue": 2003,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1997,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "زيديني عشقاً — كاظم الساهر",
+            "rightAnchor": "عاشق مجنون — محمود التركي"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «زيديني عشقاً» لكاظم الساهر عام 1997."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «عاشق مجنون» لمحمود التركي عام 2023."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدر ألبوم وأغنية «حافية القدمين» لكاظم الساهر عام 2003."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "artist-age-career",
@@ -239,7 +1451,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -276,7 +1489,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "between-two-songs",
@@ -428,7 +1642,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

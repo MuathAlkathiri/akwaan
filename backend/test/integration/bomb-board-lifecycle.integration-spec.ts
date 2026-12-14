@@ -638,7 +638,7 @@ describe('Bomb board lifecycle integration', () => {
   /**
    * Leave the active team almost out of clock, without expiring it.
    *
-   * Enough budget that no deadline is due yet, and less than the five seconds a
+   * Enough budget that no deadline is due yet, and less than the three seconds a
    * skip costs — so the next skip is the thing that empties it.
    */
   const leaveActiveClockAlmostSpent = async (
@@ -699,7 +699,7 @@ describe('Bomb board lifecycle integration', () => {
       (
         launchedSession.state.teams as Array<{ clock: { allocatedMs: number } }>
       ).map((team) => team.clock.allocatedMs),
-    ).toEqual([30_000, 30_000]);
+    ).toEqual([45_000, 45_000]);
     expect(launchedRuntime.state.presentationActivatedAt ?? null).toBeNull();
     expect(launchedSession.state.activeTeamId).toBeUndefined();
     expect(
@@ -1040,7 +1040,7 @@ describe('Bomb board lifecycle integration', () => {
     expect((await rawSession(sessionId))!.state.activeTeamId).toBe(beforeTeam);
   }, 180_000);
 
-  it('8–9: skip advances, costs exactly 5000ms, and keeps the same team', async () => {
+  it('8–9: skip advances, costs exactly 3000ms, and keeps the same team', async () => {
     const { sessionId, participants } = await startSession();
     await bombRunning(sessionId);
 
@@ -1088,13 +1088,13 @@ describe('Bomb board lifecycle integration', () => {
     // TeamClock.adjust first persists naturally elapsed wall time, resets
     // startedAt to the command instant, then applies the mechanic adjustment.
     // Subtracting that independently persisted elapsed interval proves the
-    // penalty itself is exactly 5000ms without pretending Mongo/HTTP took 0ms.
+    // penalty itself is exactly 3000ms without pretending Mongo/HTTP took 0ms.
     const persistedElapsedMs =
       new Date(clockAfter.startedAt).getTime() -
       new Date(clockBefore.startedAt).getTime();
     expect(
       clockAfter.consumedMs - clockBefore.consumedMs - persistedElapsedMs,
-    ).toBe(5_000);
+    ).toBe(3_000);
     expect(after.state.activeTeamId).toBe(activeTeamId);
   }, 180_000);
 
@@ -1188,7 +1188,7 @@ describe('Bomb board lifecycle integration', () => {
   }, 240_000);
 
   it('a skip that empties the clock ends the challenge, not the whole match', async () => {
-    // The historical defect. Skip costs the active team five seconds, and when
+    // The historical defect. Skip costs the active team three seconds, and when
     // that penalty emptied their clock the effect handler called
     // `session.finish()` — finishing the entire LiveGameSession from inside one
     // board position, with eleven other positions still unplayed. A board
@@ -1196,7 +1196,7 @@ describe('Bomb board lifecycle integration', () => {
     const { sessionId, teamIds, participants } = await startSession();
     await bombRunning(sessionId);
 
-    const loserId = await leaveActiveClockAlmostSpent(sessionId, 4_000);
+    const loserId = await leaveActiveClockAlmostSpent(sessionId, 2_000);
     const expectedWinner = teamIds.find((id) => id !== loserId)!;
 
     await command(

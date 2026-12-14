@@ -75,7 +75,7 @@ describe('Bomb gameplay rules', () => {
     const skipped = run('skip');
     expect(skipped.effects).toContainEqual({
       type: 'adjust-active-team-time',
-      deltaMs: -5000,
+      deltaMs: -3000,
     });
     expect(bombTerminalSummary(skipped.runtimeState)).toEqual([]);
     expect(
@@ -175,7 +175,7 @@ describe('Bomb gameplay rules', () => {
   });
 
   describe('skipping', () => {
-    it('advances and takes five seconds off the active clock', () => {
+    it('advances and takes three seconds off the active clock', () => {
       const result = run('skip');
 
       expect(result.eventType).toBe('bomb-item-skipped');
@@ -191,7 +191,7 @@ describe('Bomb gameplay rules', () => {
       ]);
       expect(result.effects).toContainEqual({
         type: 'adjust-active-team-time',
-        deltaMs: -5_000,
+        deltaMs: -3_000,
       });
     });
 
@@ -344,7 +344,7 @@ describe('Bomb gameplay rules', () => {
         { type: 'emit-runtime-event', eventType: 'bomb-answer-incorrect' },
       ]);
       expect(runAt('skip').effects).toEqual([
-        { type: 'adjust-active-team-time', deltaMs: -5_000 },
+        { type: 'adjust-active-team-time', deltaMs: -3_000 },
         { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
       ]);
       expect(runAt('expire-team').effects).toEqual([
@@ -491,7 +491,7 @@ describe('Bomb gameplay rules', () => {
       expect(result.effects).toContainEqual(
         expect.objectContaining({
           type: 'adjust-active-team-time',
-          deltaMs: -5_000,
+          deltaMs: -3_000,
         }),
       );
       expect(result.roundState).toMatchObject({

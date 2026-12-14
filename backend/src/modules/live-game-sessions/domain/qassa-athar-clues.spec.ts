@@ -34,8 +34,8 @@ const dataset: QassaAtharDataset = {
       labelAr: 'الأكل',
       kind: 'categorical',
       vocabulary: [
-        { id: 'carnivore', labelAr: 'لاحم' },
-        { id: 'herbivore', labelAr: 'عاشب' },
+        { id: 'carnivore', labelAr: 'ياكل لحم' },
+        { id: 'herbivore', labelAr: 'ياكل نبات' },
       ],
     },
     {
@@ -43,7 +43,7 @@ const dataset: QassaAtharDataset = {
       labelAr: 'البيئة',
       kind: 'categorical',
       vocabulary: [
-        { id: 'savanna', labelAr: 'سافانا' },
+        { id: 'savanna', labelAr: 'سهول أفريقيا' },
         { id: 'desert', labelAr: 'صحراء' },
         { id: 'mountains', labelAr: 'جبال' },
         { id: 'plains', labelAr: 'سهول' },
@@ -144,8 +144,8 @@ describe('خمّن المخفي feedback row', () => {
     );
     expect(cells.map((cell) => cell.labelAr)).toEqual([
       'ثدييات',
-      'لاحم',
-      'سافانا',
+      'ياكل لحم',
+      'سهول أفريقيا',
       '190 كجم',
       '4',
     ]);
@@ -273,9 +273,9 @@ describe('خمّن المخفي clue summary', () => {
       clues.map((clue) => [clue.column, clue.kind, clue.labelAr] as const),
     ).toEqual([
       ['class', 'confirmed', 'ثدييات'],
-      ['diet', 'confirmed', 'عاشب'],
+      ['diet', 'confirmed', 'ياكل نبات'],
       ['legs', 'confirmed', '4'],
-      ['habitat', 'excluded', 'سافانا'],
+      ['habitat', 'excluded', 'سهول أفريقيا'],
       ['habitat', 'excluded', 'جبال'],
       ['habitat', 'excluded', 'سهول'],
       ['weightKg', 'above', '500 كجم'],
@@ -292,13 +292,13 @@ describe('خمّن المخفي clue summary', () => {
       answered('a-lion', 'a-camel'),
       answered('a-horse', 'a-camel'),
     ]);
-    // «لاحم» was ruled out by the lion, then «عاشب» was confirmed by the horse.
+    // «ياكل لحم» was ruled out by the lion, then «ياكل نبات» was confirmed by the horse.
     expect(clues.filter((clue) => clue.column === 'diet')).toEqual([
       {
         column: 'diet',
         kind: 'confirmed',
         value: 'herbivore',
-        labelAr: 'عاشب',
+        labelAr: 'ياكل نبات',
       },
     ]);
   });
@@ -522,7 +522,7 @@ describe('خمّن المخفي list validation', () => {
             ...column,
             vocabulary: [
               ...(column.vocabulary ?? []),
-              { id: 'meat', labelAr: 'لاحم' },
+              { id: 'meat', labelAr: 'ياكل لحم' },
             ],
           }
         : column,

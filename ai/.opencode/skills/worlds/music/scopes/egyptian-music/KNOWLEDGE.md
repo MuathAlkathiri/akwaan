@@ -120,7 +120,610 @@ associations are deterministic and safe for flagship material.
           "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "bank": [
+        {
+          "key": "eg-amr-noor-elein",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «نور العين»؟",
+          "brief": "«نور العين» من أشهر أغاني عمرو دياب العالمية التي صدرت عام 1996.",
+          "subject": [
+            "نور العين",
+            "عمرو دياب"
+          ],
+          "options": [
+            "عمرو دياب",
+            "محمد حماقي",
+            "تامر حسني",
+            "محمد منير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%B9%D9%8A%D9%86_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "أغنية «نور العين» من غناء عمرو دياب وصدرت عام 1996."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-amr-tamally-maak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «تملي معاك»؟",
+          "brief": "«تملي معاك» من أنجح أغاني عمرو دياب، صدرت عام 2000.",
+          "subject": [
+            "تملي معاك",
+            "عمرو دياب"
+          ],
+          "options": [
+            "عمرو دياب",
+            "تامر حسني",
+            "محمد حماقي",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%85%D9%84%D9%8A_%D9%85%D8%B9%D8%A7%D9%83",
+              "quote": "أغنية وألبوم «تملي معاك» لعمرو دياب صدرت عام 2000."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-amr-leily-nahari",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «ليلي نهاري»؟",
+          "brief": "«ليلي نهاري» أغنية شهيرة لعمرو دياب صدرت عام 2004.",
+          "subject": [
+            "ليلي نهاري",
+            "عمرو دياب"
+          ],
+          "options": [
+            "عمرو دياب",
+            "محمد حماقي",
+            "تامر حسني",
+            "محمد منير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%84%D9%8A%D9%84%D9%8A_%D9%86%D9%87%D8%A7%D8%B1%D9%8A_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "ألبوم وأغنية «ليلي نهاري» لعمرو دياب عام 2004."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-amr-inta-el-haz",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أنت الحظ»؟",
+          "brief": "«أنت الحظ» من أبرز أغاني عمرو دياب الحديثة التي تصدّرت الترند عام 2021.",
+          "subject": [
+            "أنت الحظ",
+            "عمرو دياب"
+          ],
+          "options": [
+            "عمرو دياب",
+            "تامر حسني",
+            "محمد حماقي",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%85%D8%B1%D9%88_%D8%AF%D9%8A%D8%A7%D8%A8",
+              "quote": "طرح عمرو دياب أغنية «أنت الحظ» عام 2021."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-sherine-ah-ya-leil",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «آه يا ليل»؟",
+          "brief": "«آه يا ليل» الأغنية التي أطلقت شهرة شيرين عبدالوهاب عام 2002.",
+          "subject": [
+            "آه يا ليل",
+            "شيرين عبدالوهاب"
+          ],
+          "options": [
+            "شيرين عبدالوهاب",
+            "أنغام",
+            "آمال ماهر",
+            "روبي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D9%8A%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8",
+              "quote": "انطلقت شهرة شيرين عبدالوهاب بأغنية «آه يا ليل» عام 2002."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-sherine-mashaer",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «مشاعر»؟",
+          "brief": "«مشاعر» من أشهر أغاني شيرين عبدالوهاب وكانت تتر مسلسل «حكاية حياة» عام 2013.",
+          "subject": [
+            "مشاعر",
+            "شيرين عبدالوهاب"
+          ],
+          "options": [
+            "شيرين عبدالوهاب",
+            "أنغام",
+            "آمال ماهر",
+            "مي فاروق"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D9%8A%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8",
+              "quote": "غنّت شيرين عبدالوهاب «مشاعر» عام 2013."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-sherine-keda-ya-albi",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «كده يا قلبي»؟",
+          "brief": "«كده يا قلبي» من أبرز الأغاني العاطفية لشيرين عبدالوهاب.",
+          "subject": [
+            "كده يا قلبي",
+            "شيرين عبدالوهاب"
+          ],
+          "options": [
+            "شيرين عبدالوهاب",
+            "أنغام",
+            "آمال ماهر",
+            "روبي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D9%8A%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8",
+              "quote": "أغنية «كده يا قلبي» من أشهر أغاني شيرين عبدالوهاب."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-angham-sidi-wesalak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «سيدي وصالك»؟",
+          "brief": "«سيدي وصالك» من أشهر أغاني الفنانة المصرية أنغام، صدرت عام 2001.",
+          "subject": [
+            "سيدي وصالك",
+            "أنغام"
+          ],
+          "options": [
+            "أنغام",
+            "شيرين عبدالوهاب",
+            "آمال ماهر",
+            "سميرة سعيد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%86%D8%BA%D8%A7%D9%85",
+              "quote": "«سيدي وصالك» من أبرز أغاني وألبومات أنغام (2001)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-angham-hala-khassa",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «حالة خاصة جداً»؟",
+          "brief": "«حالة خاصة جداً» أغنية شهيرة لأنغام صدرت عام 2019 في ألبوم يحمل نفس الاسم.",
+          "subject": [
+            "حالة خاصة جداً",
+            "أنغام"
+          ],
+          "options": [
+            "أنغام",
+            "شيرين عبدالوهاب",
+            "آمال ماهر",
+            "روبي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%86%D8%BA%D8%A7%D9%85",
+              "quote": "ألبوم وأغنية «حالة خاصة جداً» لأنغام (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-tamer-kol-mara",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «كل مرة»؟",
+          "brief": "«كل مرة» من أشهر أغاني تامر حسني التي ارتبطت بفيلم «سيد العاطفي».",
+          "subject": [
+            "كل مرة",
+            "تامر حسني"
+          ],
+          "options": [
+            "تامر حسني",
+            "عمرو دياب",
+            "محمد حماقي",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B1_%D8%AD%D8%B3%D9%86%D9%8A",
+              "quote": "«كل مرة» من أشهر أغاني تامر حسني."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-tamer-eish-beshooak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «عيش بشوقك»؟",
+          "brief": "«عيش بشوقك» أغنية وألبوم شهير لتامر حسني صدر عام 2018.",
+          "subject": [
+            "عيش بشوقك",
+            "تامر حسني"
+          ],
+          "options": [
+            "تامر حسني",
+            "محمد حماقي",
+            "عمرو دياب",
+            "محمد منير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B1_%D8%AD%D8%B3%D9%86%D9%8A",
+              "quote": "ألبوم وأغنية «عيش بشوقك» لتامر حسني (2018)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-tamer-helw-elmakan",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «حلو المكان»؟",
+          "brief": "«حلو المكان» أغنية شهيرة لتامر حسني من فيلم «الفلوس» عام 2019.",
+          "subject": [
+            "حلو المكان",
+            "تامر حسني"
+          ],
+          "options": [
+            "تامر حسني",
+            "أحمد سعد",
+            "محمد حماقي",
+            "عمرو دياب"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B1_%D8%AD%D8%B3%D9%86%D9%8A",
+              "quote": "غنّى تامر حسني «حلو المكان» لفيلم الفلوس (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-hamaki-ahla-haga-feeki",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أحلى حاجة فيكي»؟",
+          "brief": "«أحلى حاجة فيكي» من أشهر أغاني محمد حماقي التي حققت انتشاراً واسعاً عام 2006.",
+          "subject": [
+            "أحلى حاجة فيكي",
+            "محمد حماقي"
+          ],
+          "options": [
+            "محمد حماقي",
+            "تامر حسني",
+            "عمرو دياب",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D9%85%D8%A7%D9%82%D9%8A",
+              "quote": "«أحلى حاجة فيكي» من أبرز أغاني محمد حماقي (2006)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-hamaki-ya-sattar",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «يا ستار»؟",
+          "brief": "«يا ستار» أغنية شهيرة لمحمد حماقي صدرت عام 2019 في ألبوم «كل يوم من ده».",
+          "subject": [
+            "يا ستار",
+            "محمد حماقي"
+          ],
+          "options": [
+            "محمد حماقي",
+            "عمرو دياب",
+            "تامر حسني",
+            "بهاء سلطان"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D9%85%D8%A7%D9%82%D9%8A",
+              "quote": "أغنية «يا ستار» لمحمد حماقي من ألبوم «كل يوم من ده» (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-hamaki-adrenaline",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أدرينالين»؟",
+          "brief": "«أدرينالين» أغنية ترند صيفية لمحمد حماقي صدرت عام 2022.",
+          "subject": [
+            "أدرينالين",
+            "محمد حماقي"
+          ],
+          "options": [
+            "محمد حماقي",
+            "تامر حسني",
+            "ويجز",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D9%85%D8%A7%D9%82%D9%8A",
+              "quote": "طرح محمد حماقي أغنية «أدرينالين» عام 2022."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-mounir-el-leila-ya-samra",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «الليلة يا سمرا»؟",
+          "brief": "«الليلة يا سمرا» من أشهر أغاني الكينج محمد منير.",
+          "subject": [
+            "الليلة يا سمرا",
+            "محمد منير"
+          ],
+          "options": [
+            "محمد منير",
+            "عمرو دياب",
+            "عبدالحليم حافظ",
+            "بهاء سلطان"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D9%85%D9%86%D9%8A%D8%B1",
+              "quote": "«الليلة يا سمرا» من كلاسيكيات محمد منير الشهيرة."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-mounir-shababeek",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «شبابيك»؟",
+          "brief": "«شبابيك» من أشهر كلاسيكيات محمد منير في مطلع الثمانينيات.",
+          "subject": [
+            "شبابيك",
+            "محمد منير"
+          ],
+          "options": [
+            "محمد منير",
+            "محمد عبدالوهاب",
+            "عمرو دياب",
+            "محمد حماقي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D9%85%D9%86%D9%8A%D8%B1",
+              "quote": "ألبوم وأغنية «شبابيك» لمحمد منير (1981)."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "eg-ahmed-saad-eh-elyoum",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «إيه اليوم الحلو ده»؟",
+          "brief": "«إيه اليوم الحلو ده» أغنية ترند مصرية شهيرة غنّاها أحمد سعد عام 2022.",
+          "subject": [
+            "إيه اليوم الحلو ده",
+            "أحمد سعد"
+          ],
+          "options": [
+            "أحمد سعد",
+            "تامر حسني",
+            "بهاء سلطان",
+            "محمد حماقي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%B3%D8%B9%D8%AF",
+              "quote": "طرح أحمد سعد أغنية «إيه اليوم الحلو ده» عام 2022."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-ahmed-saad-wasa-wasa",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «وسّع وسّع»؟",
+          "brief": "«وسّع وسّع» أغنية شعبية ترند أطلقها أحمد سعد عام 2022.",
+          "subject": [
+            "وسّع وسّع",
+            "أحمد سعد"
+          ],
+          "options": [
+            "أحمد سعد",
+            "ويجز",
+            "تامر حسني",
+            "بهاء سلطان"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%B3%D8%B9%D8%AF",
+              "quote": "أغنية «وسّع وسّع» لأحمد سعد (2022)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-wegz-elbakht",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «البخت»؟",
+          "brief": "«البخت» أغنية راب مصرية تصدّرت الترند العربي عام 2022 من غناء ويجز.",
+          "subject": [
+            "البخت",
+            "ويجز"
+          ],
+          "options": [
+            "ويجز",
+            "توليت",
+            "مروان بابلو",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%88%D9%8A%D8%AC%D8%B2",
+              "quote": "أطلق مغني الراب المصري ويجز أغنية «البخت» عام 2022."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-tul8te-habibi-leih",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «حبيبي ليه»؟",
+          "brief": "«حبيبي ليه» أغنية مصرية تصدّرت الترند عام 2024 للمغني المقنّع توليت.",
+          "subject": [
+            "حبيبي ليه",
+            "توليت"
+          ],
+          "options": [
+            "توليت",
+            "ويجز",
+            "عمرو دياب",
+            "محمد حماقي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D9%84%D9%8A%D8%AA",
+              "quote": "تصدّر توليت القوائم بأغنية «حبيبي ليه» عام 2024."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-bahaa-taala-adalaak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «تعالى أدلعك»؟",
+          "brief": "«تعالى أدلعك» أغنية شهيرة لبهاء سلطان صدرت عام 2021 وحققت انتشاراً كبيراً.",
+          "subject": [
+            "تعالى أدلعك",
+            "بهاء سلطان"
+          ],
+          "options": [
+            "بهاء سلطان",
+            "أحمد سعد",
+            "تامر حسني",
+            "محمد منير"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%87%D8%A7%D8%A1_%D8%B3%D9%84%D8%B7%D8%A7%D9%86",
+              "quote": "طرح بهاء سلطان أغنية «تعالى أدلعك» عام 2021."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-duet-abu-yousra-3daqqat",
+          "variant": "duet-partner",
+          "prompt": "مع مين غنّى «أبو» أغنية «3 دقات»؟",
+          "brief": "أغنية «3 دقات» الشهيرة عام 2017 جمعت المغني «أبو» مع الفنانة يسرا.",
+          "subject": [
+            "3 دقات",
+            "أبو",
+            "يسرا"
+          ],
+          "options": [
+            "يسرا",
+            "شيرين عبدالوهاب",
+            "أنغام",
+            "روبي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/3_%D8%AF%D9%82%D8%A7%D8%AA",
+              "quote": "أغنية «3 دقات» غناء أبو بمشاركة الفنانة يسرا (2017)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-omkalthoum-alf-leila",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّت أغنية «ألف ليلة وليلة»؟",
+          "brief": "«ألف ليلة وليلة» من أشهر روائع أم كلثوم من ألحان بليغ حمدي عام 1969.",
+          "subject": [
+            "ألف ليلة وليلة",
+            "أم كلثوم"
+          ],
+          "options": [
+            "أم كلثوم",
+            "أنغام",
+            "شيرين عبدالوهاب",
+            "وردة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%84%D9%81_%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D9%84%D9%8A%D9%84%D8%A9_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«ألف ليلة وليلة» أغنية لأم كلثوم من ألحان بليغ حمدي (1969)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-halim-ahwak",
+          "variant": "song-to-artist",
+          "prompt": "مين غنّى أغنية «أهواك»؟",
+          "brief": "«أهواك» من أشهر أغاني العندليب عبدالحليم حافظ من ألحان محمد عبدالوهاب.",
+          "subject": [
+            "أهواك",
+            "عبدالحليم حافظ"
+          ],
+          "options": [
+            "عبدالحليم حافظ",
+            "محمد منير",
+            "عمرو دياب",
+            "تامر حسني"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%87%D9%88%D8%A7%D9%83_(%D8%A3%D8%BA%D9%86%D9%8A%D8%A9)",
+              "quote": "«أهواك» أغنية شهيرة لعبدالحليم حافظ من ألحان محمد عبدالوهاب."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "title-completion",
@@ -152,7 +755,369 @@ associations are deterministic and safe for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "bank": [
+        {
+          "key": "tc-eg-amr-tamally",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عمرو دياب: «تملي ...»",
+          "brief": "«تملي معاك» أشهر أغاني عمرو دياب عام 2000.",
+          "subject": [
+            "تملي معاك",
+            "عمرو دياب"
+          ],
+          "options": [
+            "معاك",
+            "وياك",
+            "هواك",
+            "فداك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%85%D9%84%D9%8A_%D9%85%D8%B9%D8%A7%D9%83",
+              "quote": "«تملي معاك» لعمرو دياب (2000)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-amr-noor-elein",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عمرو دياب: «نور ...»",
+          "brief": "«نور العين» أغنية عمرو دياب العالمية عام 1996.",
+          "subject": [
+            "نور العين",
+            "عمرو دياب"
+          ],
+          "options": [
+            "العين",
+            "القلب",
+            "القمر",
+            "الدنيا"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%B9%D9%8A%D9%86_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "«نور العين» لعمرو دياب (1996)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-amr-leily-nahari",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية عمرو دياب: «ليلي ...»",
+          "brief": "«ليلي نهاري» ألبوم وأغنية عمرو دياب عام 2004.",
+          "subject": [
+            "ليلي نهاري",
+            "عمرو دياب"
+          ],
+          "options": [
+            "نهاري",
+            "سهراني",
+            "حيراني",
+            "طوالي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%84%D9%8A%D9%84%D9%8A_%D9%86%D9%87%D8%A7%D8%B1%D9%8A_(%D8%A3%D9%84%D8%A8%D9%88%D9%85)",
+              "quote": "«ليلي نهاري» لعمرو دياب (2004)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-sherine-ah-ya-leil",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية شيرين: «آه يا ...»",
+          "brief": "«آه يا ليل» أشهر أغاني شيرين عبدالوهاب (2002).",
+          "subject": [
+            "آه يا ليل",
+            "شيرين عبدالوهاب"
+          ],
+          "options": [
+            "ليل",
+            "قلب",
+            "عين",
+            "شوق"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D9%8A%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8",
+              "quote": "«آه يا ليل» لشيرين عبدالوهاب (2002)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-sherine-keda-ya-albi",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية شيرين: «كده يا ...»",
+          "brief": "«كده يا قلبي» من أبرز أغاني شيرين عبدالوهاب.",
+          "subject": [
+            "كده يا قلبي",
+            "شيرين عبدالوهاب"
+          ],
+          "options": [
+            "قلبي",
+            "عمري",
+            "روحي",
+            "عيني"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D9%8A%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8",
+              "quote": "«كده يا قلبي» لشيرين عبدالوهاب."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-angham-sidi-wesalak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أنغام: «سيدي ...»",
+          "brief": "«سيدي وصالك» من أشهر أغاني أنغام (2001).",
+          "subject": [
+            "سيدي وصالك",
+            "أنغام"
+          ],
+          "options": [
+            "وصالك",
+            "غرامك",
+            "حنانك",
+            "جمالك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D9%86%D8%BA%D8%A7%D9%85",
+              "quote": "«سيدي وصالك» لأنغام (2001)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-tamer-eish-beshooak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية تامر حسني: «عيش ...»",
+          "brief": "«عيش بشوقك» أغنية وألبوم لتامر حسني (2018).",
+          "subject": [
+            "عيش بشوقك",
+            "تامر حسني"
+          ],
+          "options": [
+            "بشوقك",
+            "بحلمك",
+            "بيومك",
+            "بعمرك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B1_%D8%AD%D8%B3%D9%86%D9%8A",
+              "quote": "«عيش بشوقك» لتامر حسني (2018)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-tamer-helw-elmakan",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية تامر حسني: «حلو ...»",
+          "brief": "«حلو المكان» أغنية تامر حسني (2019).",
+          "subject": [
+            "حلو المكان",
+            "تامر حسني"
+          ],
+          "options": [
+            "المكان",
+            "الكلام",
+            "الزمان",
+            "السهر"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B1_%D8%AD%D8%B3%D9%86%D9%8A",
+              "quote": "«حلو المكان» لتامر حسني (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-hamaki-ahla-haga",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية محمد حماقي: «أحلى حاجة ...»",
+          "brief": "«أحلى حاجة فيكي» أغنية محمد حماقي الشهيرة (2006).",
+          "subject": [
+            "أحلى حاجة فيكي",
+            "محمد حماقي"
+          ],
+          "options": [
+            "فيكي",
+            "عندك",
+            "بيكي",
+            "معاكي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D9%85%D8%A7%D9%82%D9%8A",
+              "quote": "«أحلى حاجة فيكي» لمحمد حماقي (2006)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-hamaki-ya-sattar",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية محمد حماقي: «يا ...»",
+          "brief": "«يا ستار» من أبرز أغاني محمد حماقي عام 2019.",
+          "subject": [
+            "يا ستار",
+            "محمد حماقي"
+          ],
+          "options": [
+            "ستار",
+            "جبار",
+            "غدار",
+            "محتار"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D9%85%D8%A7%D9%82%D9%8A",
+              "quote": "«يا ستار» لمحمد حماقي (2019)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-mounir-elleila-ya-samra",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية محمد منير: «الليلة يا ...»",
+          "brief": "«الليلة يا سمرا» من أشهر أغاني محمد منير.",
+          "subject": [
+            "الليلة يا سمرا",
+            "محمد منير"
+          ],
+          "options": [
+            "سمرا",
+            "قمرة",
+            "حلوة",
+            "نجمة"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D9%85%D9%86%D9%8A%D8%B1",
+              "quote": "«الليلة يا سمرا» لمحمد منير."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-saad-eh-elyoum",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أحمد سعد: «إيه اليوم الحلو ...»",
+          "brief": "«إيه اليوم الحلو ده» أغنية أحمد سعد الشهيرة (2022).",
+          "subject": [
+            "إيه اليوم الحلو ده",
+            "أحمد سعد"
+          ],
+          "options": [
+            "ده",
+            "بس",
+            "كده",
+            "يا ناس"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%B3%D8%B9%D8%AF",
+              "quote": "«إيه اليوم الحلو ده» لأحمد سعد (2022)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-bahaa-taala-adalaak",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية بهاء سلطان: «تعالى ...»",
+          "brief": "«تعالى أدلعك» أغنية بهاء سلطان الشهيرة (2021).",
+          "subject": [
+            "تعالى أدلعك",
+            "بهاء سلطان"
+          ],
+          "options": [
+            "أدلعك",
+            "أصالحك",
+            "أفرحك",
+            "أسمعك"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%87%D8%A7%D8%A1_%D8%B3%D9%84%D8%B7%D8%A7%D9%86",
+              "quote": "«تعالى أدلعك» لبهاء سلطان (2021)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-tul8te-habibi-leih",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية توليت: «حبيبي ...»",
+          "brief": "«حبيبي ليه» من أنجح أغاني توليت عام 2024.",
+          "subject": [
+            "حبيبي ليه",
+            "توليت"
+          ],
+          "options": [
+            "ليه",
+            "فين",
+            "إزاي",
+            "مين"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D9%84%D9%8A%D8%AA",
+              "quote": "«حبيبي ليه» لتوليت (2024)."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "tc-eg-abu-3-daqqat",
+          "variant": "complete-last-word",
+          "prompt": "كمّل عنوان أغنية أبو ويسرا: «3 ...»",
+          "brief": "«3 دقات» أغنية أبو ويسرا الشهيرة عام 2017.",
+          "subject": [
+            "3 دقات",
+            "أبو"
+          ],
+          "options": [
+            "دقات",
+            "كلمات",
+            "ليالي",
+            "خطوات"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/3_%D8%AF%D9%82%D8%A7%D8%AA",
+              "quote": "«3 دقات» لأبو ويسرا (2017)."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "release-year",
@@ -176,20 +1141,231 @@ associations are deterministic and safe for flagship material.
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني المصرية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-eg-tamally-maak-2000",
+          "prompt": "وين تقع أغنية «تملي معاك» (عمرو دياب) بين «نور العين» (عمرو دياب) و«حبيبي ليه» (توليت)؟",
+          "brief": "صدرت أغنية «تملي معاك» لعمرو دياب عام 2000 بين «نور العين» (1996) و«حبيبي ليه» (2024).",
+          "subject": [
+            "تملي معاك",
+            "عمرو دياب"
+          ],
+          "correctValue": 2000,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "نور العين — عمرو دياب",
+            "rightAnchor": "حبيبي ليه — توليت"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «نور العين» لعمرو دياب عام 1996."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «حبيبي ليه» لتوليت عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «تملي معاك» لعمرو دياب عام 2000."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-eg-ah-ya-leil-2002",
+          "prompt": "وين تقع أغنية «آه يا ليل» (شيرين) بين «نور العين» (عمرو دياب) و«حبيبي ليه» (توليت)؟",
+          "brief": "صدرت أغنية «آه يا ليل» لشيرين عام 2002 بين «نور العين» (1996) و«حبيبي ليه» (2024).",
+          "subject": [
+            "آه يا ليل",
+            "شيرين"
+          ],
+          "correctValue": 2002,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "نور العين — عمرو دياب",
+            "rightAnchor": "حبيبي ليه — توليت"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «نور العين» لعمرو دياب عام 1996."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «حبيبي ليه» لتوليت عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «آه يا ليل» لشيرين عبدالوهاب عام 2002."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-eg-3daqqat-2017",
+          "prompt": "وين تقع أغنية «3 دقات» (أبو ويسرا) بين «نور العين» (عمرو دياب) و«حبيبي ليه» (توليت)؟",
+          "brief": "صدرت أغنية «3 دقات» لأبو ويسرا عام 2017 بين «نور العين» (1996) و«حبيبي ليه» (2024).",
+          "subject": [
+            "3 دقات",
+            "أبو"
+          ],
+          "correctValue": 2017,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "نور العين — عمرو دياب",
+            "rightAnchor": "حبيبي ليه — توليت"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «نور العين» لعمرو دياب عام 1996."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «حبيبي ليه» لتوليت عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «3 دقات» لأبو ويسرا عام 2017."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-eg-elbakht-2022",
+          "prompt": "وين تقع أغنية «البخت» (ويجز) بين «نور العين» (عمرو دياب) و«حبيبي ليه» (توليت)؟",
+          "brief": "صدرت أغنية «البخت» لويجز عام 2022 بين «نور العين» (1996) و«حبيبي ليه» (2024).",
+          "subject": [
+            "البخت",
+            "ويجز"
+          ],
+          "correctValue": 2022,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "نور العين — عمرو دياب",
+            "rightAnchor": "حبيبي ليه — توليت"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «نور العين» لعمرو دياب عام 1996."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «حبيبي ليه» لتوليت عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «البخت» لويجز عام 2022."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-eg-eh-elyoum-2022",
+          "prompt": "وين تقع أغنية «إيه اليوم الحلو ده» (أحمد سعد) بين «نور العين» (عمرو دياب) و«حبيبي ليه» (توليت)؟",
+          "brief": "صدرت أغنية «إيه اليوم الحلو ده» لأحمد سعد عام 2022 بين «نور العين» (1996) و«حبيبي ليه» (2024).",
+          "subject": [
+            "إيه اليوم الحلو ده",
+            "أحمد سعد"
+          ],
+          "correctValue": 2022,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1996,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "نور العين — عمرو دياب",
+            "rightAnchor": "حبيبي ليه — توليت"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «نور العين» لعمرو دياب عام 1996."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «حبيبي ليه» لتوليت عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «إيه اليوم الحلو ده» لأحمد سعد عام 2022."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "artist-age-career",
@@ -208,7 +1384,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -376,7 +1553,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

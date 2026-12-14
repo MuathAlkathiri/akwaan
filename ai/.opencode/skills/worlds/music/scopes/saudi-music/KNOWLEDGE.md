@@ -2167,20 +2167,265 @@ must match established usage.
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني السعودية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "et-sa-ya-tayyib-1998",
+          "prompt": "وين تقع أغنية «يا طيب القلب» (عبدالمجيد عبدالله) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «يا طيب القلب» لعبدالمجيد عبدالله عام 1998 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "يا طيب القلب",
+            "عبدالمجيد عبدالله"
+          ],
+          "correctValue": 1998,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض في يوليو 2024."
+            },
+            {
+              "source": "osa.sa",
+              "quote": "صدرت أغنية «يا طيب القلب» لعبدالمجيد عبدالله عام 1998."
+            }
+          ],
+          "difficulty": "medium",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-bent-alnoor-2000",
+          "prompt": "وين تقع أغنية «بنت النور» (محمد عبده) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «بنت النور» لمحمد عبده عام 2000 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "بنت النور",
+            "محمد عبده"
+          ],
+          "correctValue": 2000,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "discogs.com",
+              "quote": "صدرت أغنية «بنت النور» لمحمد عبده عام 2000."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-moshkilni-2002",
+          "prompt": "وين تقع أغنية «مشكلني» (راشد الماجد) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «مشكلني» لراشد الماجد عام 2002 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "مشكلني",
+            "راشد الماجد"
+          ],
+          "correctValue": 2002,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «مشكلني» لراشد الماجد عام 2002."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-alamaken-2005",
+          "prompt": "وين تقع أغنية «الأماكن» (محمد عبده) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «الأماكن» لمحمد عبده عام 2005 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "الأماكن",
+            "محمد عبده"
+          ],
+          "correctValue": 2005,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "صدرت أغنية «الأماكن» لمحمد عبده عام 2005."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-saqi-alatash-2015",
+          "prompt": "وين تقع أغنية «ساقي العطش» (عايض) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «ساقي العطش» لعايض عام 2015 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "ساقي العطش",
+            "عايض"
+          ],
+          "correctValue": 2015,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "anghami.com",
+              "quote": "صدرت أغنية «ساقي العطش» لعايض في نوفمبر 2015."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        },
+        {
+          "key": "et-sa-tatanafasak-2022",
+          "prompt": "وين تقع أغنية «تتنفسك دنياي» (عبدالمجيد عبدالله) بين «رهيب» (عبدالمجيد عبدالله) و«لمّاح» (عايض)؟",
+          "brief": "صدرت أغنية «تتنفسك دنياي» لعبدالمجيد عبدالله عام 2022 بين «رهيب» (1995) و«لمّاح» (2024).",
+          "subject": [
+            "تتنفسك دنياي",
+            "عبدالمجيد عبدالله"
+          ],
+          "correctValue": 2022,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1995,
+            "max": 2024,
+            "step": 1,
+            "leftAnchor": "رهيب — عبدالمجيد عبدالله",
+            "rightAnchor": "لمّاح — عايض"
+          },
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «رهيب» لعبدالمجيد عبدالله عام 1995."
+            },
+            {
+              "source": "apple.com",
+              "quote": "صدرت أغنية «لمّاح» لعايض عام 2024."
+            },
+            {
+              "source": "youtube.com",
+              "quote": "صدرت أغنية «تتنفسك دنياي» لعبدالمجيد عبدالله عام 2022."
+            }
+          ],
+          "difficulty": "easy",
+          "variant": "between-songs"
+        }
+      ]
     },
     {
       "familyKey": "artist-age-career",
@@ -2199,7 +2444,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -2367,7 +2613,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

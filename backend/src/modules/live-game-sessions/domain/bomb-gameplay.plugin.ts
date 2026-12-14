@@ -704,7 +704,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         eventType: 'bomb-item-skipped',
         eventPayload: { itemIndex: next.roundState.itemIndex },
         effects: [
-          { type: 'adjust-active-team-time', deltaMs: -5_000 },
+          { type: 'adjust-active-team-time', deltaMs: -3_000 },
           { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
         ],
       };

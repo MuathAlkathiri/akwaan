@@ -53,21 +53,21 @@ const row = (
 const ROWS: QassaAtharRowView[] = [
   row(1, "الأسد", [
     ["ثدييات", "match"],
-    ["لاحم", "mismatch"],
-    ["سافانا", "mismatch"],
+    ["ياكل لحم", "mismatch"],
+    ["سهول أفريقيا", "mismatch"],
     ["190 كجم", "higher"],
     ["4", "match"],
   ]),
   row(2, "النسر", [
     ["طيور", "mismatch"],
-    ["لاحم", "mismatch"],
+    ["ياكل لحم", "mismatch"],
     ["جبال", "mismatch"],
     ["5 كجم", "higher"],
     ["2", "higher"],
   ]),
   row(3, "الحصان", [
     ["ثدييات", "match"],
-    ["عاشب", "match"],
+    ["ياكل نبات", "match"],
     ["سهول", "mismatch"],
     ["500 كجم", "higher"],
     ["4", "match"],
@@ -75,21 +75,21 @@ const ROWS: QassaAtharRowView[] = [
   { kind: "timeout", guessNumber: 4, teamId: B },
   row(5, "الفيل", [
     ["ثدييات", "match"],
-    ["عاشب", "match"],
-    ["سافانا", "mismatch"],
+    ["ياكل نبات", "match"],
+    ["سهول أفريقيا", "mismatch"],
     ["5.4 طن", "lower"],
     ["4", "match"],
   ]),
   row(6, "وحيد القرن", [
     ["ثدييات", "match"],
-    ["عاشب", "match"],
-    ["سافانا", "mismatch"],
+    ["ياكل نبات", "match"],
+    ["سهول أفريقيا", "mismatch"],
     ["2.3 طن", "lower"],
     ["4", "match"],
   ]),
   row(7, "الأخطبوط", [
     ["رخويات", "mismatch"],
-    ["لاحم", "mismatch"],
+    ["ياكل لحم", "mismatch"],
     ["بحر", "mismatch"],
     ["5 كجم", "higher"],
     ["8", "lower"],
@@ -99,7 +99,7 @@ const ROWS: QassaAtharRowView[] = [
     "الجمل",
     [
       ["ثدييات", "match"],
-      ["عاشب", "match"],
+      ["ياكل نبات", "match"],
       ["صحراء", "match"],
       ["600 كجم", "match"],
       ["4", "match"],
@@ -158,7 +158,7 @@ function stateFor(surface: string, rowCount: number, phase: string) {
       ? {
           answerCells: [
             cell("class", "ثدييات", "match"),
-            cell("diet", "عاشب", "match"),
+            cell("diet", "ياكل نبات", "match"),
             cell("habitat", "صحراء", "match"),
             cell("weightKg", "600 كجم", "match"),
             cell("legs", "4", "match"),
@@ -200,14 +200,14 @@ function stateFor(surface: string, rowCount: number, phase: string) {
               column: "diet",
               kind: "confirmed",
               value: "herbivore",
-              labelAr: "عاشب",
+              labelAr: "ياكل نبات",
             },
             { column: "legs", kind: "confirmed", value: 4, labelAr: "4" },
             {
               column: "habitat",
               kind: "excluded",
               value: "savanna",
-              labelAr: "سافانا",
+              labelAr: "سهول أفريقيا",
             },
             {
               column: "habitat",

@@ -371,6 +371,88 @@ describe("a refused microphone does not stay dead", () => {
   });
 });
 
+describe("an engine error mid-turn", () => {
+  const failOnce = (error: string) => {
+    act(() => FakeRecognition.latest().fail(error));
+    act(() => FakeRecognition.latest().onend?.());
+  };
+
+  it.each(["network", "audio-capture", "aborted"])(
+    "recovers by itself after «%s»",
+    (error) => {
+      const { result } = setup();
+      failOnce(error);
+      act(() => void vi.advanceTimersByTime(RESTART));
+      expect(FakeRecognition.instances).toHaveLength(2);
+      expect(result.current.state).toBe("listening");
+    },
+  );
+
+  it("asks again a little later each time, then stops asking for this picture", () => {
+    const { result } = setup();
+    // A microphone another app holds fails on every start.
+    for (let round = 0; round < 10; round += 1) {
+      failOnce("audio-capture");
+      act(() => void vi.advanceTimersByTime(2_000));
+    }
+    // 250 → 500 → 1000 → 2000 ms, then it gives up: five engines in twenty
+    // seconds, not eighty.
+    expect(FakeRecognition.instances).toHaveLength(5);
+    expect(result.current.state).toBe("error");
+    act(() => void vi.advanceTimersByTime(30_000));
+    expect(FakeRecognition.instances).toHaveLength(5);
+  });
+
+  it("starts counting again once it hears the player", () => {
+    const { result } = setup();
+    for (let round = 0; round < 4; round += 1) {
+      failOnce("network");
+      act(() => void vi.advanceTimersByTime(2_000));
+    }
+    act(() =>
+      FakeRecognition.latest().results([{ transcript: "ميسي", isFinal: false }]),
+    );
+    for (let round = 0; round < 4; round += 1) {
+      failOnce("network");
+      act(() => void vi.advanceTimersByTime(2_000));
+    }
+    expect(result.current.state).not.toBe("error");
+  });
+
+  it("tries again on the next picture, and on a tap that does not mute", () => {
+    const { result, rerender } = setup();
+    for (let round = 0; round < 5; round += 1) {
+      failOnce("network");
+      act(() => void vi.advanceTimersByTime(2_000));
+    }
+    expect(result.current.state).toBe("error");
+
+    rerender({ lifecycleKey: "item-2" });
+    act(() => void vi.advanceTimersByTime(RESTART));
+    expect(FakeRecognition.instances).toHaveLength(6);
+
+    for (let round = 0; round < 5; round += 1) {
+      failOnce("network");
+      act(() => void vi.advanceTimersByTime(2_000));
+    }
+    expect(result.current.state).toBe("error");
+    const before = FakeRecognition.instances.length;
+    // One tap, and the mic is back: it was not listening, so nothing to mute.
+    act(() => result.current.toggleMute());
+    expect(result.current.muted).toBe(false);
+    act(() => void vi.advanceTimersByTime(RESTART));
+    expect(FakeRecognition.instances).toHaveLength(before + 1);
+  });
+
+  it("never retries a microphone that was never allowed", () => {
+    const { result } = setup();
+    failOnce("not-allowed");
+    act(() => void vi.advanceTimersByTime(10_000));
+    expect(result.current.state).toBe("permission-denied");
+    expect(FakeRecognition.instances).toHaveLength(1);
+  });
+});
+
 describe("what differs by device", () => {
   it("tells the three engines apart", () => {
     expect(voiceEngineKind(DESKTOP, 0)).toBe("desktop");

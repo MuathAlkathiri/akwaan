@@ -462,3 +462,199 @@ describe('CandidateMediaEnrichmentService — audio slots (D-130)', () => {
     });
   });
 });
+
+/**
+ * «تقليد الصوت» from the pinned registry (voice-mimic-clips.data.ts): the
+ * recording and the window were chosen by a person who listened. Nothing is
+ * searched and nothing is located, by ear or by model.
+ */
+describe('CandidateMediaEnrichmentService — a pinned voice-mimic clip', () => {
+  const pinnedAuthoring = (pinnedClip: Record<string, unknown>) => ({
+    assignedSlot: { familyKey: 'voice-mimic', evidenceType: 'audio' },
+    audioIntent: {
+      slotKey: 'item-audio',
+      subject: 'فنان تجريبي',
+      subjectAr: 'فنان تجريبي',
+      cue: 'the pinned sound-effect moment «آآآه» (12.5s +3s)',
+      sourceContext: 'pinned voice-mimic clip test-aah',
+      // A Music Scope's intent also says song-preview; the pin comes first.
+      songPreview: true,
+      pinnedClip,
+    },
+  });
+
+  const buildPinned = () => {
+    const songPreviews = {
+      searchSongs: jest.fn(),
+      lookupTracks: jest.fn(async () => [
+        {
+          trackId: 841088461,
+          artistId: 1,
+          trackName: 'Test Song',
+          artistName: 'Test Artist',
+          previewUrl: 'https://audio-ssl.itunes.apple.com/preview.m4a',
+          trackViewUrl: 'https://music.apple.com/song/841088461',
+        },
+      ]),
+      fetchPreviewBytes: jest.fn(async () => Buffer.from('preview')),
+    };
+    const trimmer = {
+      isAvailable: () => true,
+      toMp3: jest.fn(async () => Buffer.from('preview-mp3')),
+      cutMp3: jest.fn(async () => validMp3Buffer()),
+    };
+    const audioCheck = {
+      isAvailable: () => true,
+      check: jest.fn(),
+      locateSongPart: jest.fn(),
+    };
+    const audioIngestion = {
+      ingestBytes: jest.fn(async () => ({
+        status: 'resolved',
+        asset: {
+          url: '/uploads/pinned.mp3',
+          mimetype: 'audio/mpeg',
+          sha256: 'a',
+          byteSize: 5004,
+        },
+        provenance: { acquisition: 'retrieve' },
+        rights: { status: 'advisory' },
+      })),
+    };
+    const youtube = { search: jest.fn() };
+    const fandom = { searchAudioOnWiki: jest.fn(), fetchAudioBytes: jest.fn() };
+    const discover = jest.fn();
+    const service = new CandidateMediaEnrichmentService(
+      { discover, isAvailable: () => false, hasFallback: () => false } as never,
+      { ingestRemote: jest.fn() } as never,
+      undefined,
+      undefined,
+      fandom as never,
+      undefined,
+      audioCheck as never,
+      audioIngestion as never,
+      songPreviews as never,
+      trimmer as never,
+      youtube as never,
+    );
+    return {
+      service,
+      songPreviews,
+      trimmer,
+      audioCheck,
+      audioIngestion,
+      youtube,
+      fandom,
+      discover,
+    };
+  };
+
+  const enrichPinned = (
+    service: CandidateMediaEnrichmentService,
+    pinnedClip: Record<string, unknown>,
+  ) =>
+    service.enrich({
+      mechanicKey: 'closest',
+      scopeKey: 'saudi-music',
+      authoring: pinnedAuthoring(pinnedClip),
+      mediaPlan: [audioSlot()],
+    });
+
+  const nothingSearched = (deps: ReturnType<typeof buildPinned>) => {
+    expect(deps.songPreviews.searchSongs).not.toHaveBeenCalled();
+    expect(deps.youtube.search).not.toHaveBeenCalled();
+    expect(deps.fandom.searchAudioOnWiki).not.toHaveBeenCalled();
+    expect(deps.discover).not.toHaveBeenCalled();
+    expect(deps.audioCheck.locateSongPart).not.toHaveBeenCalled();
+  };
+
+  it('cuts a store clip at its exact window from the pinned track, and attaches it', async () => {
+    const deps = buildPinned();
+    const outcome = await enrichPinned(deps.service, {
+      key: 'test-aah',
+      itunesTrackId: 841088461,
+      startSeconds: 12.5,
+      durationSeconds: 3,
+    });
+    nothingSearched(deps);
+    expect(deps.songPreviews.lookupTracks).toHaveBeenCalledWith([841088461]);
+    expect(deps.songPreviews.fetchPreviewBytes).toHaveBeenCalledWith(
+      'https://audio-ssl.itunes.apple.com/preview.m4a',
+    );
+    expect(deps.trimmer.cutMp3).toHaveBeenCalledWith(
+      Buffer.from('preview-mp3'),
+      { startSeconds: 12.5, durationSeconds: 3 },
+    );
+    expect(outcome.resolved).toEqual(['item-audio']);
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.asset?.url).toBe('/uploads/pinned.mp3');
+    expect(slot.provenance?.licenceNote).toContain('pinned test-aah');
+    expect(slot.provenance?.licenceNote).toContain('12.5s +3s');
+    expect(outcome.set['draft.media']).toEqual({
+      type: 'audio',
+      assets: [{ url: '/uploads/pinned.mp3' }],
+    });
+  });
+
+  it('hands a YouTube clip straight to the fetch tool with its window, as a reviewer’s pick would', async () => {
+    const deps = buildPinned();
+    const outcome = await enrichPinned(deps.service, {
+      key: 'test-aah',
+      youtubeVideoId: 'AAAAAAAAAAA',
+      itunesTrackId: 841088461,
+      startSeconds: 12.5,
+      durationSeconds: 3,
+    });
+    nothingSearched(deps);
+    // YouTube wins when both are pinned: the window was timed on it.
+    expect(deps.songPreviews.lookupTracks).not.toHaveBeenCalled();
+    expect(deps.trimmer.cutMp3).not.toHaveBeenCalled();
+    expect(outcome.resolved).toEqual([]);
+    expect(outcome.unresolved).toEqual(['item-audio']);
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.asset).toBeUndefined();
+    expect(slot.failureReason).toBe('AWAITING_LOCAL_FETCH');
+    expect(slot.pendingFetch).toEqual({
+      provider: expect.any(String),
+      downloadUrl: 'https://www.youtube.com/watch?v=AAAAAAAAAAA',
+      title: 'فنان تجريبي',
+      startSeconds: 12.5,
+      durationSeconds: 3,
+      chosenBy: 'pinned-voice-mimic:test-aah',
+      chosenAt: expect.any(String),
+    });
+    // The upload route takes only a recording the slot proposed.
+    expect(slot.suggestions?.map((s) => s.downloadUrl)).toEqual([
+      'https://www.youtube.com/watch?v=AAAAAAAAAAA',
+    ]);
+  });
+
+  it('leaves a store clip it cannot cut for the reviewer, never a search', async () => {
+    const deps = buildPinned();
+    deps.trimmer.cutMp3.mockRejectedValueOnce(new Error('silent'));
+    const outcome = await enrichPinned(deps.service, {
+      key: 'test-aah',
+      itunesTrackId: 841088461,
+      startSeconds: 40,
+      durationSeconds: 3,
+    });
+    nothingSearched(deps);
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.asset).toBeUndefined();
+    expect(slot.failureReason).toBe('PINNED_CLIP_CUT_FAILED');
+  });
+
+  it('ignores a pinned window longer than 4 seconds, and the slot takes the usual path', async () => {
+    const deps = buildPinned();
+    deps.songPreviews.searchSongs.mockResolvedValue([] as never);
+    deps.youtube.search.mockResolvedValue([] as never);
+    await enrichPinned(deps.service, {
+      key: 'test-aah',
+      itunesTrackId: 841088461,
+      startSeconds: 0,
+      durationSeconds: 9,
+    });
+    expect(deps.songPreviews.lookupTracks).not.toHaveBeenCalled();
+    expect(deps.songPreviews.searchSongs).toHaveBeenCalled();
+  });
+});
