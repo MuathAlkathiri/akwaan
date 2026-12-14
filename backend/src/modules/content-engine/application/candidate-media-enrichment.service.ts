@@ -64,6 +64,7 @@ import {
   cutSongOpening,
   TRIMMED_MP3_BITS_PER_SECOND,
 } from './song-opening-cutter';
+import { GeminiImageTextCleanerProvider } from '../infrastructure/gemini-image-text-cleaner.provider';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
@@ -242,6 +243,9 @@ export interface MediaEnrichmentOutcome {
 export class CandidateMediaEnrichmentService {
   private readonly logger = new Logger(CandidateMediaEnrichmentService.name);
 
+  /** Bounded per-job counter enforcing `ENGINE_GEMINI_IMAGE_CLEAN_MAX_PER_JOB`. */
+  private readonly geminiCleanCountsByJob = new Map<string, number>();
+
   /** Replaced in tests; production waits for real. */
   pause: (ms: number) => Promise<void> = (ms) =>
     new Promise((done) => setTimeout(done, ms));
@@ -259,7 +263,27 @@ export class CandidateMediaEnrichmentService {
     private readonly songPreviews?: ItunesSongPreviewDiscoveryProvider,
     @Optional() private readonly trimmer?: AudioTrimmerService,
     @Optional() private readonly youtube?: YoutubeSongSearchProvider,
+    @Optional()
+    private readonly imageTextCleaner?: GeminiImageTextCleanerProvider,
   ) {}
+
+  private canUseGeminiClean(jobId: string | undefined): boolean {
+    if (!this.imageTextCleaner?.isEnabled()) return false;
+    const cap = this.imageTextCleaner.maxPerJob;
+    if (cap <= 0) return false;
+    const key = jobId ?? '__no_job__';
+    return (this.geminiCleanCountsByJob.get(key) ?? 0) < cap;
+  }
+
+  private recordGeminiClean(jobId: string | undefined): void {
+    const key = jobId ?? '__no_job__';
+    const next = (this.geminiCleanCountsByJob.get(key) ?? 0) + 1;
+    this.geminiCleanCountsByJob.set(key, next);
+    if (this.geminiCleanCountsByJob.size > 200) {
+      const oldest = this.geminiCleanCountsByJob.keys().next().value;
+      if (oldest !== undefined) this.geminiCleanCountsByJob.delete(oldest);
+    }
+  }
 
   /** False when no discovery provider is switched on. */
   isAvailable(): boolean {
@@ -859,6 +883,166 @@ export class CandidateMediaEnrichmentService {
         const fallback = [...others, ...(await askWeb())];
         await tryAttach(fallback, true, () => [...pool, ...fallback]);
       }
+
+      // Last-resort fallback: if no clean image was found anywhere, take the
+      // best on-subject candidate that failed ONLY because text/title/logo was
+      // visible (`leaks`), send it to Gemini Image Clean (isolated budget key),
+      // and re-verify the edited image with the existing visual check.
+      if (
+        attached === null &&
+        !storageFailed &&
+        !colourTargetPart &&
+        this.canUseGeminiClean(input.check?.jobId)
+      ) {
+        const allCandidates: DiscoveredMedia[] = [];
+        const seenUrls = new Set<string>();
+        for (const candidate of [...pool, ...others, ...(webFound ?? [])]) {
+          const urlKey = shown(candidate);
+          if (seenUrls.has(urlKey)) continue;
+          seenUrls.add(urlKey);
+          allCandidates.push(candidate);
+        }
+        const leakingMedia = allCandidates.find(
+          (candidate) => looks.get(shown(candidate))?.status === 'leaks',
+        );
+        if (leakingMedia && this.imageTextCleaner) {
+          const leakingSeen = looks.get(shown(leakingMedia));
+          try {
+            if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
+            downloads += 1;
+            const originalIngested = await this.ingestion.ingestRemote({
+              url: leakingMedia.downloadUrl,
+              provenance: {
+                provider: leakingMedia.provider,
+                licenceNote: licenceNoteOf(leakingMedia),
+              },
+            });
+            const originalSizeOk =
+              originalIngested.status === 'resolved' &&
+              (!strict ||
+                photoLargeEnough(
+                  leakingMedia.provider,
+                  originalIngested.asset.width,
+                  originalIngested.asset.height,
+                ));
+            if (originalIngested.status === 'resolved' && originalSizeOk) {
+              const originalStored = await this.ingestion.readStoredBytes(
+                originalIngested.asset.url,
+              );
+              if (originalStored && originalStored.bytes.length > 0) {
+                this.recordGeminiClean(input.check?.jobId);
+                const cleaned = await this.imageTextCleaner.cleanLeakedText({
+                  imageBytes: originalStored.bytes,
+                  mimetype: originalStored.mimetype,
+                  subject: intent.subject,
+                  subjectAr: intent.subjectAr,
+                  gameTitle: inGame?.title,
+                  forbiddenTerms: [
+                    ...intent.mustNotShow,
+                    ...(input.check?.acceptedAnswers ?? []),
+                  ],
+                  leakedEvidence: leakingSeen?.evidence,
+                });
+                const cleanedIngested = await this.ingestion.ingestBytes({
+                  bytes: cleaned.imageBytes,
+                  acquisition: 'edit',
+                  provenance: {
+                    provider: cleaned.provider,
+                    model: cleaned.model,
+                    sourceUrl: leakingMedia.originalUrl,
+                    licenceNote: licenceNoteOf(leakingMedia),
+                  },
+                });
+                if (cleanedIngested.status === 'resolved') {
+                  const visionUrl = /^https:\/\//i.test(
+                    cleanedIngested.asset.url,
+                  )
+                    ? cleanedIngested.asset.url
+                    : `data:${cleaned.mimetype};base64,${cleaned.imageBytes.toString('base64')}`;
+                  const cleanedSeen = await lookAt(
+                    visionUrl,
+                    false,
+                    leakingMedia.title,
+                  );
+                  const cleanedVerified = this.visual?.isAvailable()
+                    ? cleanedSeen?.status === 'clear'
+                    : true;
+                  if (cleanedVerified) {
+                    const next = replaceMediaSlotAsset(
+                      { mediaPlan: plan, mediaReviewRevision: revision },
+                      {
+                        requirement,
+                        expectedMediaReviewRevision: revision,
+                        asset: cleanedIngested.asset,
+                        provenance: cleanedIngested.provenance,
+                        rights: cleanedIngested.rights,
+                      },
+                    );
+                    const suggestions = await suggest(
+                      allCandidates.filter((other) => other !== leakingMedia),
+                    );
+                    plan = next.mediaPlan.map((entry) =>
+                      entry.slotKey === requirement.slotKey
+                        ? {
+                            ...entry,
+                            suggestions,
+                            ...(cleanedSeen
+                              ? { visualCheck: cleanedSeen }
+                              : {}),
+                          }
+                        : entry,
+                    );
+                    revision = next.mediaReviewRevision;
+                    set[`draft.${requirement.targetPath}`] = {
+                      type: requirement.mediaType,
+                      assets: [
+                        {
+                          url: cleanedIngested.asset.url,
+                          ...(intent.altText
+                            ? { altText: intent.altText.slice(0, 200) }
+                            : {}),
+                        },
+                      ],
+                    };
+                    attached = leakingMedia;
+                    touched = true;
+                    resolved.push(requirement.slotKey);
+                    this.logger.log({
+                      event: 'engine_gemini_image_clean_attached',
+                      jobId: input.check?.jobId,
+                      candidateId: input.check?.candidateId,
+                      subject: intent.subject,
+                      model: cleaned.model,
+                    });
+                  } else {
+                    lastFailure =
+                      cleanedSeen?.status === 'leaks'
+                        ? 'MEDIA_ANSWER_VISIBLE'
+                        : 'MEDIA_SUBJECT_NOT_SHOWN';
+                    this.logger.warn({
+                      event: 'engine_gemini_image_clean_rejected',
+                      jobId: input.check?.jobId,
+                      candidateId: input.check?.candidateId,
+                      subject: intent.subject,
+                      status: cleanedSeen?.status ?? 'unchecked',
+                      evidence: cleanedSeen?.evidence,
+                    });
+                  }
+                }
+              }
+            }
+          } catch (error) {
+            this.logger.warn({
+              event: 'engine_gemini_image_clean_failed',
+              jobId: input.check?.jobId,
+              candidateId: input.check?.candidateId,
+              subject: intent.subject,
+              reason: error instanceof Error ? error.message : String(error),
+            });
+          }
+        }
+      }
+
       if (attached === null) {
         if (guessed) {
           await offer(
