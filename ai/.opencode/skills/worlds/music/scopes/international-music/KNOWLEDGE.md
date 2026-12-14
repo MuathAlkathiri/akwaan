@@ -2226,20 +2226,94 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني الأجنبية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة أصلية فيها القطعة المطلوبة بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. الصورة: غلاف ألبوم عالمي أيقوني بلون صارخ، أو إطلالة مشهورة لفنان عالمي (فستان أو بدلة في كليب أو حفلة يعرفها الكل). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون خلفية هذا الغلاف». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "album-cover",
+          "name": "لون الغلاف",
+          "brief": "اللون الصارخ الأساسي في غلاف ألبوم عالمي أيقوني (ممنوع الأبيض والأسود)",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "iconic-outfit",
+          "name": "لون الإطلالة",
+          "brief": "لون فستان أو بدلة فنان عالمي في كليب أو حفلة مشهورة",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 80
     },
     {
       "familyKey": "artist-age-career",
@@ -2258,7 +2332,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -2460,7 +2535,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

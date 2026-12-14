@@ -176,20 +176,59 @@ associations are deterministic and safe for flagship material.
         {
           "key": "song-year",
           "name": "سنة الأغنية",
-          "brief": "سنة نزول أغنية مشهورة"
+          "brief": "سنة نزول أغنية مشهورة",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "album-year",
           "name": "سنة الألبوم",
-          "brief": "سنة نزول ألبوم مشهور"
+          "brief": "سنة نزول ألبوم مشهور",
+          "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
           "name": "بداية الفنان",
-          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
+          "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "closestSliderMode": "numeric-references"
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من الأغاني المصرية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "artist-career",
+          "name": "في مسيرة الفنان",
+          "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100
     },
     {
       "familyKey": "artist-age-career",
@@ -208,7 +247,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: رقم جاف قليل المتعة. «مين أقرب» في الأغاني صار «وين تقع على الخط؟» وسنة النزول بين مرجعين مسمّيين.",
       "variants": [
         {
           "key": "age-at-hit",
@@ -376,7 +416,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

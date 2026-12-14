@@ -24,12 +24,42 @@ import type {
  *
  * Opt-in: a family without a bank is generated exactly as before.
  */
+/**
+ * The «مين أقرب» sliders a bank entry can fix (the catalog's
+ * `closestSliderMode` values that carry a number).
+ *
+ * - `numeric-range` (the default when `mode` is absent): a bare number line.
+ * - `numeric-references`: the same number line, its two ends named after two
+ *   real references whose values are `min` and `max`; the target falls
+ *   strictly between them. Stored as a `numeric-range` slider with anchors,
+ *   which is how the runtime and the screen read it.
+ * - `between-anchors`: a bare position line with a label at each end and no
+ *   number anywhere, so no unit; the target is kept off its middle fifth.
+ */
+export const FAMILY_BANK_SLIDER_MODES = [
+  'numeric-range',
+  'numeric-references',
+  'between-anchors',
+] as const;
+export type FamilyBankSliderMode = (typeof FAMILY_BANK_SLIDER_MODES)[number];
+
 export interface FamilyBankSlider {
+  /** Absent: `numeric-range`, as every bank written before the modes. */
+  mode?: FamilyBankSliderMode;
   min: number;
   max: number;
   step: number;
-  unit: string;
+  /** Required on a numeric slider; a `between-anchors` line shows none. */
+  unit?: string;
+  /** `numeric-references` / `between-anchors`: the label at `min`. */
+  leftAnchor?: string;
+  /** `numeric-references` / `between-anchors`: the label at `max`. */
+  rightAnchor?: string;
 }
+
+/** A slider whose two ends carry labels. */
+export const isAnchoredBankSlider = (slider: FamilyBankSlider): boolean =>
+  slider.mode === 'numeric-references' || slider.mode === 'between-anchors';
 
 /** One source's own words for the entry's fact, as Data recorded them. */
 export interface FamilyBankReading {
@@ -107,6 +137,15 @@ const MAX_UNIT_LENGTH = 40;
 /** `COMBO_MAX_ACCEPTED_ANSWERS` and the Bomb contract's 1–10 aliases. */
 const MAX_ACCEPTED = 10;
 const MAX_ACCEPTED_LENGTH = 120;
+/** The screen's limit on an anchor label (`CLOSEST_SLIDER_ANCHORS_INVALID`). */
+const MAX_ANCHOR_LENGTH = 80;
+/**
+ * Half-width of the centre band a `between-anchors` target may not fall in,
+ * as a share of the line. The screen's `CLOSEST_ANCHOR_CENTRE_BAND`, kept here
+ * because the domain does not reach into the application layer: an entry the
+ * screen would block is a catalog error, refused when the catalog is read.
+ */
+const ANCHOR_CENTRE_BAND = 0.1;
 
 const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -319,7 +358,19 @@ export function parseFamilyBank(
         return {
           error: `${at} (${key}) has a number on a family that is not closest`,
         };
-      const slider = value.slider as Partial<FamilyBankSlider> | undefined;
+      const slider = value.slider as
+        | (Partial<Omit<FamilyBankSlider, 'mode'>> & { mode?: unknown })
+        | undefined;
+      if (
+        slider?.mode !== undefined &&
+        !FAMILY_BANK_SLIDER_MODES.includes(slider.mode as FamilyBankSliderMode)
+      )
+        return {
+          error: `${at} (${key}) has a slider mode other than ${FAMILY_BANK_SLIDER_MODES.join(', ')}`,
+        };
+      const mode = slider?.mode as FamilyBankSliderMode | undefined;
+      const anchored =
+        mode === 'numeric-references' || mode === 'between-anchors';
       const unit = text(slider?.unit);
       if (
         !finite(value.correctValue) ||
@@ -328,18 +379,50 @@ export function parseFamilyBank(
         !finite(slider.max) ||
         !finite(slider.step) ||
         slider.step <= 0 ||
-        slider.min >= slider.max ||
-        !unit ||
-        unit.length > MAX_UNIT_LENGTH
+        slider.min >= slider.max
       )
         return {
           error: `${at} (${key}) needs a correctValue and a slider {min, max, step, unit}`,
         };
+      // A position line shows no number at all; every other slider does.
+      if (mode === 'between-anchors') {
+        if (slider.unit !== undefined)
+          return {
+            error: `${at} (${key}): a between-anchors slider shows no number, so it takes no unit`,
+          };
+      } else if (!unit || unit.length > MAX_UNIT_LENGTH) {
+        return {
+          error: `${at} (${key}) needs a correctValue and a slider {min, max, step, unit}`,
+        };
+      }
+      const leftAnchor = text(slider.leftAnchor);
+      const rightAnchor = text(slider.rightAnchor);
+      if (anchored) {
+        if (
+          !leftAnchor ||
+          !rightAnchor ||
+          leftAnchor === rightAnchor ||
+          leftAnchor.length > MAX_ANCHOR_LENGTH ||
+          rightAnchor.length > MAX_ANCHOR_LENGTH
+        )
+          return {
+            error: `${at} (${key}): a ${mode} slider needs two distinct leftAnchor and rightAnchor labels of at most ${MAX_ANCHOR_LENGTH} characters`,
+          };
+      } else if (
+        slider.leftAnchor !== undefined ||
+        slider.rightAnchor !== undefined
+      ) {
+        return {
+          error: `${at} (${key}): only a numeric-references or between-anchors slider names its ends`,
+        };
+      }
       const checked: FamilyBankSlider = {
+        ...(mode ? { mode } : {}),
         min: slider.min,
         max: slider.max,
         step: slider.step,
-        unit,
+        ...(unit && mode !== 'between-anchors' ? { unit } : {}),
+        ...(anchored ? { leftAnchor, rightAnchor } : {}),
       };
       if (
         value.correctValue < checked.min ||
@@ -348,6 +431,23 @@ export function parseFamilyBank(
       )
         return {
           error: `${at} (${key}): ${value.correctValue} is not on its slider`,
+        };
+      // The two references are the ends; the answer is a third thing.
+      if (
+        mode === 'numeric-references' &&
+        !(checked.min < value.correctValue && value.correctValue < checked.max)
+      )
+        return {
+          error: `${at} (${key}): ${value.correctValue} must fall strictly between its two references`,
+        };
+      // A mark left in the middle of a bare line must not win.
+      if (
+        mode === 'between-anchors' &&
+        Math.abs(value.correctValue - (checked.min + checked.max) / 2) <=
+          (checked.max - checked.min) * ANCHOR_CENTRE_BAND
+      )
+        return {
+          error: `${at} (${key}): ${value.correctValue} sits in the middle fifth of its line`,
         };
       // The number is checked against what the sources say, never against a
       // sentence the model wrote about it.
@@ -536,7 +636,11 @@ export function familyBankBrief(entry: FamilyBankEntry): string {
           .join('، ')}. Return them as acceptedAnswers, the first one the answer.`
       : '',
     entry.slider && entry.correctValue !== undefined
-      ? `The answer is ${entry.correctValue} ${entry.slider.unit}; the engine writes it and the slider (${entry.slider.min} to ${entry.slider.max}, step ${entry.slider.step}).`
+      ? entry.slider.mode === 'between-anchors'
+        ? `The answer is position ${entry.correctValue} on a bare line from «${entry.slider.leftAnchor}» (${entry.slider.min}) to «${entry.slider.rightAnchor}» (${entry.slider.max}); the engine writes it and the line. Write no number in the question.`
+        : entry.slider.mode === 'numeric-references'
+          ? `The answer is ${entry.correctValue} ${entry.slider.unit}, between the references «${entry.slider.leftAnchor}» (${entry.slider.min}) and «${entry.slider.rightAnchor}» (${entry.slider.max}); the engine writes it and the slider (step ${entry.slider.step}).`
+          : `The answer is ${entry.correctValue} ${entry.slider.unit}; the engine writes it and the slider (${entry.slider.min} to ${entry.slider.max}, step ${entry.slider.step}).`
       : '',
   ]
     .filter(Boolean)
@@ -853,15 +957,70 @@ export function applyFamilyBankEntry(
       answerPayload: { mode: 'closest', correctValue: entry.correctValue },
       mechanicPayload: {
         ...payload,
-        closestSlider: {
-          mode: 'numeric-range',
-          min: entry.slider.min,
-          max: entry.slider.max,
-          step: entry.slider.step,
-          unit: entry.slider.unit,
-        },
+        closestSlider: familyBankClosestSlider(entry.slider),
       },
     };
   }
   return next;
+}
+
+/**
+ * The stored `closestSlider` for a bank slider, in the shape the screen and
+ * the runtime read: a position line keeps its own mode and shows no unit; a
+ * reference slider is a numeric line carrying its two named ends.
+ */
+export function familyBankClosestSlider(
+  slider: FamilyBankSlider,
+): Record<string, unknown> {
+  if (slider.mode === 'between-anchors') {
+    return {
+      mode: 'between-anchors',
+      min: slider.min,
+      max: slider.max,
+      step: slider.step,
+      leftAnchor: slider.leftAnchor,
+      rightAnchor: slider.rightAnchor,
+    };
+  }
+  return {
+    mode: 'numeric-range',
+    min: slider.min,
+    max: slider.max,
+    step: slider.step,
+    ...(slider.unit ? { unit: slider.unit } : {}),
+    ...(slider.mode === 'numeric-references'
+      ? { leftAnchor: slider.leftAnchor, rightAnchor: slider.rightAnchor }
+      : {}),
+  };
+}
+
+/** The `closestSliderMode` a bank slider answers, as the catalog names it. */
+export function familyBankSliderMode(
+  slider: FamilyBankSlider,
+): FamilyBankSliderMode {
+  return slider.mode ?? 'numeric-range';
+}
+
+/**
+ * Sourced readings a «مين أقرب» Bank-Direct item needs. A bare number is one
+ * fact; a slider with two named ends is three (each end, and the target), the
+ * same bar the model path holds a reference slider to
+ * (`CLOSEST_REFERENCE_CLAIMS_REQUIRED`).
+ */
+export function closestBankDirectReadings(slider: FamilyBankSlider): number {
+  return isAnchoredBankSlider(slider) ? 3 : 1;
+}
+
+/**
+ * Whether an entry fixes a whole «مين أقرب» item on its own: the question,
+ * the number, the slider and enough sourced readings. Such a slot needs no
+ * model (Bank-Direct).
+ */
+export function isClosestBankDirectEntry(entry: FamilyBankEntry): boolean {
+  return Boolean(
+    text(entry.prompt) &&
+    entry.correctValue !== undefined &&
+    entry.slider &&
+    (entry.readings?.length ?? 0) >= closestBankDirectReadings(entry.slider),
+  );
 }

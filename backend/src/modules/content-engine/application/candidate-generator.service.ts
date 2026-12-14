@@ -96,6 +96,9 @@ import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import {
   applyFamilyBankEntry,
   bankEntryCardText,
+  familyBankSliderMode,
+  isClosestBankDirectEntry,
+  type FamilyBankEntry,
   familyBankBrief,
   familyBankClaims,
   familyBankEntityId,
@@ -106,6 +109,13 @@ import {
   planFamilyBank,
   remapDistractorRationale,
 } from '../domain/family-bank';
+import {
+  pinnedVoiceMimicClipsForScope,
+  pinnedVoiceMimicEntityId,
+  pinnedVoiceMimicSourceUrl,
+  planPinnedVoiceMimicClips,
+  type PinnedVoiceMimicClip,
+} from '../domain/voice-mimic-clips.data';
 import {
   CatalogAnswerStamp,
   catalogAcceptedAnswers,
@@ -2184,6 +2194,8 @@ export interface CandidateAuthoring {
   domainDescription?: string;
   /** Bank-Direct fast path: constructed deterministically from a catalog bank entry without an LLM call. */
   bankDirect?: boolean;
+  /** «تقليد الصوت»: the pinned clip's registry key (voice-mimic-clips.data.ts). */
+  pinnedVoiceMimicClip?: string;
   /** The model's own claim that correctValue = min + stepsFromMin * step. */
   stepsFromMin?: number;
   assignedSlot?: {
@@ -2599,7 +2611,54 @@ export class CandidateGeneratorService {
           (entry.subject?.length ?? 0) > 0
         );
       });
-    const skipModel = fullyComposed || bankDirectBombTextCards;
+    // «مين أقرب» Bank-Direct: every slot of a text batch is a bank entry that
+    // fixes the whole item — the question, the number, the slider (its mode
+    // the slot's own) and the sourced readings that state it. The engine
+    // writes each item from its entry; nobody is asked and nothing is spent.
+    const bankDirectClosest =
+      !fullyComposed &&
+      answerMode === 'closest' &&
+      count > 0 &&
+      fcSlots.length === count &&
+      fcSlots.every((slot, ordinal) => {
+        if (slot?.evidenceType !== 'none') return false;
+        if (isComposedFamily(slot.familyKey)) return false;
+        if (isSongLengthSlot(input.context.mechanicKey, slot.familyKey))
+          return false;
+        const banked = bank.plans.get(ordinal);
+        if (!banked || !isClosestBankDirectEntry(banked.entry)) return false;
+        return (
+          (slot.closestSliderMode ?? 'numeric-range') ===
+          familyBankSliderMode(banked.entry.slider!)
+        );
+      });
+    // «تقليد الصوت» from the Scope's pinned clips (voice-mimic-clips.data.ts):
+    // a voice-mimic slot takes an unused clip a person chose and timed, and
+    // its item is the engine's. A slot the Scope has no clip left for stays
+    // the model's, as every voice-mimic slot was before.
+    const voiceMimicOrdinals =
+      answerMode === 'closest'
+        ? fcSlots
+            .map((slot, ordinal) =>
+              slot?.closestSliderMode === 'voice-mimic' ? ordinal : -1,
+            )
+            .filter((ordinal) => ordinal >= 0)
+        : [];
+    const pinnedVoice = voiceMimicOrdinals.length
+      ? planPinnedVoiceMimicClips({
+          clips: pinnedVoiceMimicClipsForScope(input.context.scopeKey),
+          ordinals: voiceMimicOrdinals,
+          seed: input.jobId,
+          usedEntityIds: input.existingEntityIds,
+        })
+      : { plans: new Map<number, PinnedVoiceMimicClip>(), unplanned: [] };
+    const allPinnedVoice =
+      count > 0 && fcSlots.length === count && pinnedVoice.plans.size === count;
+    const skipModel =
+      fullyComposed ||
+      bankDirectBombTextCards ||
+      bankDirectClosest ||
+      allPinnedVoice;
     // «كم مدة الأغنية؟»: the engine picks the store track and its duration
     // is the answer, before the model is asked; the question is the
     // engine's too, so the model's slot is a placeholder.
@@ -2779,6 +2838,7 @@ export class CandidateGeneratorService {
         recipeSlots.plans.size ||
         pictures.plans.size ||
         songLength.plans.size ||
+        pinnedVoice.plans.size ||
         bank.plans.size) &&
       input.generationPlan?.slots
         ? {
@@ -2788,6 +2848,12 @@ export class CandidateGeneratorService {
                 return {
                   ...slot,
                   creativeAngle: this.songLengths!.brief(),
+                };
+              if (pinnedVoice.plans.has(ordinal))
+                return {
+                  ...slot,
+                  creativeAngle:
+                    'DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.',
                 };
               const picture = pictures.plans.get(ordinal);
               if (picture)
@@ -3026,65 +3092,74 @@ export class CandidateGeneratorService {
         )
         .filter((ordinal) => ordinal >= 0),
     );
-    const parsed: ParsedCandidate[] = fullyComposed
-      ? Array.from({ length: count }, () => ({ draft: {}, factualClaims: [] }))
-      : bankDirectBombTextCards
-        ? fcSlots.map((slot, ordinal) => {
-            const entry = bank.plans.get(ordinal)!.entry;
-            const cardText = bankEntryCardText(entry)!;
-            const slotPrompt = slot.variantPrompt!.trim();
-            return {
-              factualClaims: familyBankClaims(entry),
-              draft: {
-                prompt: { ar: slotPrompt },
-                answerPayload: {
-                  mode: 'match',
-                  acceptedAnswers: [...entry.accepted!],
-                },
-                mechanicPayload: {
-                  bombTextCard: { text: cardText },
-                },
-              },
-              authoring: {
-                concept: `«${entry.subject![0]}» — ${entry.brief}`,
-                angle: 'identify',
-                bankDirect: true,
-              },
-            };
-          })
-        : this.parse(raw, count, answerMode, {
-          requireSlotIdentity: hasCreativeSlots,
-          mechanicKey: input.context.mechanicKey,
-          songCatalog,
-          openSongs,
-          themes,
-          // The slots the engine draws. Their model output is discarded a few
-          // lines below, so holding it to the mechanic's contract can only
-          // throw away the rest of a paid batch.
-          composedOrdinals: new Set(
-            plannedSlots
-              .slice(0, count)
-              .map((slot, ordinal) =>
-                this.composedVisuals && isComposedFamily(slot?.familyKey)
-                  ? ordinal
-                  : -1,
-              )
-              .filter((ordinal) => ordinal >= 0)
-              .concat([...fc.plans.keys()])
-              .concat([...sourced.plans.keys()])
-              .concat([...recipeSlots.plans.keys()])
-              .concat([...songLength.plans.keys()]),
-          ),
-          rawOrdinals: new Set([
-            ...fc.plans.keys(),
-            ...sourced.plans.keys(),
-            ...recipeSlots.plans.keys(),
-            ...songLength.plans.keys(),
-          ]),
-          bombTextCardOrdinals: bombTextCards,
-          providerDiagnostics,
-          providerUsage,
-        });
+    const parsed: ParsedCandidate[] =
+      fullyComposed || allPinnedVoice
+        ? Array.from({ length: count }, () => ({
+            draft: {},
+            factualClaims: [],
+          }))
+        : bankDirectClosest
+          ? fcSlots.map((_slot, ordinal) =>
+              this.bankDirectClosestCandidate(bank.plans.get(ordinal)!.entry),
+            )
+          : bankDirectBombTextCards
+            ? fcSlots.map((slot, ordinal) => {
+                const entry = bank.plans.get(ordinal)!.entry;
+                const cardText = bankEntryCardText(entry)!;
+                const slotPrompt = slot.variantPrompt!.trim();
+                return {
+                  factualClaims: familyBankClaims(entry),
+                  draft: {
+                    prompt: { ar: slotPrompt },
+                    answerPayload: {
+                      mode: 'match',
+                      acceptedAnswers: [...entry.accepted!],
+                    },
+                    mechanicPayload: {
+                      bombTextCard: { text: cardText },
+                    },
+                  },
+                  authoring: {
+                    concept: `«${entry.subject![0]}» — ${entry.brief}`,
+                    angle: 'identify',
+                    bankDirect: true,
+                  },
+                };
+              })
+            : this.parse(raw, count, answerMode, {
+                requireSlotIdentity: hasCreativeSlots,
+                mechanicKey: input.context.mechanicKey,
+                songCatalog,
+                openSongs,
+                themes,
+                // The slots the engine draws. Their model output is discarded a few
+                // lines below, so holding it to the mechanic's contract can only
+                // throw away the rest of a paid batch.
+                composedOrdinals: new Set(
+                  plannedSlots
+                    .slice(0, count)
+                    .map((slot, ordinal) =>
+                      this.composedVisuals && isComposedFamily(slot?.familyKey)
+                        ? ordinal
+                        : -1,
+                    )
+                    .filter((ordinal) => ordinal >= 0)
+                    .concat([...fc.plans.keys()])
+                    .concat([...sourced.plans.keys()])
+                    .concat([...recipeSlots.plans.keys()])
+                    .concat([...songLength.plans.keys()])
+                    .concat([...pinnedVoice.plans.keys()]),
+                ),
+                rawOrdinals: new Set([
+                  ...fc.plans.keys(),
+                  ...sourced.plans.keys(),
+                  ...recipeSlots.plans.keys(),
+                  ...songLength.plans.keys(),
+                ]),
+                bombTextCardOrdinals: bombTextCards,
+                providerDiagnostics,
+                providerUsage,
+              });
     if (songCatalog && this.songCatalogs) {
       await this.withArabicSongNames(parsed, this.songCatalogs);
     }
@@ -3220,6 +3295,13 @@ export class CandidateGeneratorService {
       const lengthPlan = songLength.plans.get(ordinal);
       if (lengthPlan && this.songLengths) {
         const built = await this.songLengths.build(lengthPlan);
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
+      const pinnedClip = pinnedVoice.plans.get(ordinal);
+      if (pinnedClip) {
+        const built = this.pinnedVoiceMimicCandidate(pinnedClip);
         draft = built.draft;
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
@@ -4838,6 +4920,103 @@ export class CandidateGeneratorService {
           editInstruction,
         },
       } as ParsedCandidate['authoring'],
+    };
+  }
+
+  /**
+   * A «مين أقرب» item written from a bank entry alone (Bank-Direct). The
+   * entry is put through the same parser as a model's reply, so a position
+   * line, a reference slider and their claims are held to the same rules;
+   * the entry itself is then written over the draft per slot, as for any
+   * banked slot (`applyFamilyBankEntry`).
+   */
+  private bankDirectClosestCandidate(entry: FamilyBankEntry): ParsedCandidate {
+    const slider = entry.slider!;
+    const built = this.parseClosest({
+      sliderMode: familyBankSliderMode(slider),
+      concept: entry.brief,
+      prompt: entry.prompt,
+      domainDescription: entry.brief,
+      min: slider.min,
+      max: slider.max,
+      step: slider.step,
+      correctValue: entry.correctValue,
+      ...(slider.unit ? { unit: slider.unit } : {}),
+      leftAnchor: slider.leftAnchor ?? '',
+      rightAnchor: slider.rightAnchor ?? '',
+      factualClaims: familyBankClaims(entry),
+    });
+    return {
+      ...built,
+      authoring: { ...(built.authoring ?? {}), bankDirect: true },
+    };
+  }
+
+  /**
+   * «تقليد الصوت» from a pinned clip (voice-mimic-clips.data.ts): the prompt,
+   * the voice and the line are the clip's, and its audio intent carries the
+   * one source and window enrichment cuts, with nothing searched or located.
+   * Its claims name the registry, the source a person listened to, so the
+   * item is not sent to a web search for a clip it cannot hear.
+   */
+  private pinnedVoiceMimicCandidate(
+    clip: PinnedVoiceMimicClip,
+  ): ParsedCandidate {
+    const sourceUrl = pinnedVoiceMimicSourceUrl(clip);
+    const window = `${clip.startSeconds}s +${clip.durationSeconds}s`;
+    const built = this.parseClosest({
+      sliderMode: 'voice-mimic',
+      concept: `«${clip.characterOrSource}» — ${clip.referenceTranscript}`,
+      prompt: clip.promptAr,
+      audioSubject: clip.characterOrSource,
+      audioSubjectAr: clip.characterOrSource,
+      audioCue: `the pinned ${clip.clipKind} moment «${clip.referenceTranscript}» (${window})`,
+      audioSourceContext: `pinned voice-mimic clip ${clip.key}: ${sourceUrl} from ${window}`,
+      voiceClipKind: clip.clipKind,
+      voiceMaxRecordSeconds: clip.maxRecordSeconds,
+      voiceCharacterOrSource: clip.characterOrSource,
+      voiceReferenceTranscript: clip.referenceTranscript,
+      factualClaims: [
+        `سجل مقاطع تقليد الصوت (${sourceUrl}): «${clip.characterOrSource}»`,
+        `سجل مقاطع تقليد الصوت (${sourceUrl}): «${window}: ${clip.referenceTranscript}»`,
+      ],
+    });
+    const authoring = (built.authoring ?? {}) as {
+      audioIntent?: CandidateAudioIntent;
+    };
+    return {
+      ...built,
+      draft: {
+        ...built.draft,
+        metadata: {
+          ...((built.draft.metadata as Record<string, unknown> | undefined) ??
+            {}),
+          entityId: pinnedVoiceMimicEntityId(clip.key),
+        },
+      },
+      authoring: {
+        ...authoring,
+        bankDirect: true,
+        pinnedVoiceMimicClip: clip.key,
+        ...(authoring.audioIntent
+          ? {
+              audioIntent: {
+                ...authoring.audioIntent,
+                pinnedClip: {
+                  key: clip.key,
+                  ...(clip.source.youtubeVideoId
+                    ? { youtubeVideoId: clip.source.youtubeVideoId }
+                    : {}),
+                  ...(clip.source.itunesTrackId
+                    ? { itunesTrackId: clip.source.itunesTrackId }
+                    : {}),
+                  startSeconds: clip.startSeconds,
+                  durationSeconds: clip.durationSeconds,
+                },
+              },
+            }
+          : {}),
+      },
     };
   }
 
