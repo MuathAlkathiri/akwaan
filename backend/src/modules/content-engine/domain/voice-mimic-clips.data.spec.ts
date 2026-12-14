@@ -25,10 +25,41 @@ const clip = (
 });
 
 describe('the pinned «تقليد الصوت» registry', () => {
-  it('ships valid, and empty until the owner’s list is added', () => {
+  it('ships the owner’s list valid, in nine Scopes, all from YouTube', () => {
     expect(validatePinnedVoiceMimicClips(VOICE_MIMIC_CLIPS)).toEqual([]);
-    expect(VOICE_MIMIC_CLIPS).toEqual([]);
-    expect(pinnedVoiceMimicClipsForScope('saudi-music')).toEqual([]);
+    expect(VOICE_MIMIC_CLIPS).toHaveLength(31);
+    const perScope = (scope: string) =>
+      pinnedVoiceMimicClipsForScope(scope).length;
+    expect({
+      'saudi-music': perScope('saudi-music'),
+      'gulf-music': perScope('gulf-music'),
+      'iraqi-music': perScope('iraqi-music'),
+      'egyptian-music': perScope('egyptian-music'),
+      'maghreb-music': perScope('maghreb-music'),
+      spacetoon: perScope('spacetoon'),
+      'international-music': perScope('international-music'),
+      'levantine-music': perScope('levantine-music'),
+      sheilat: perScope('sheilat'),
+      'zaman-al-tayyibin': perScope('zaman-al-tayyibin'),
+    }).toEqual({
+      'saudi-music': 4,
+      'gulf-music': 4,
+      'iraqi-music': 4,
+      'egyptian-music': 4,
+      'maghreb-music': 4,
+      spacetoon: 4,
+      'international-music': 3,
+      'levantine-music': 2,
+      sheilat: 2,
+      // No clip yet: its voice-mimic slots stay the model's.
+      'zaman-al-tayyibin': 0,
+    });
+    for (const clip of VOICE_MIMIC_CLIPS) {
+      expect([clip.key, Object.keys(clip.source)]).toEqual([
+        clip.key,
+        ['youtubeVideoId'],
+      ]);
+    }
   });
 
   it('accepts a 2–4 second moment from YouTube, the store, or both', () => {

@@ -635,3 +635,33 @@ describe('the Music era-timeline banks, end to end', () => {
     60000,
   );
 });
+
+/** The owner's real pinned clips (2026-12-14), not a mocked list. */
+describe('the owner’s pinned «تقليد الصوت» clips, end to end', () => {
+  it('fills a saudi-music voice-mimic batch from its four clips with 0 LLM calls and 0 blockers', async () => {
+    const own = pinnedClips.pinnedVoiceMimicClipsForScope(SCOPE);
+    expect(own).toHaveLength(4);
+    const { stored, blockers, generateText, reserve } = await run({
+      slots: own.map(() => VOICE),
+    });
+    expect(generateText).not.toHaveBeenCalled();
+    expect(reserve).not.toHaveBeenCalled();
+    expect(blockers).toEqual(own.map(() => []));
+    expect(
+      stored.map((row) => row.authoring.pinnedVoiceMimicClip).sort(),
+    ).toEqual(own.map((clip) => clip.key).sort());
+    for (const row of stored) {
+      const clip = own.find(
+        (c) => c.key === row.authoring.pinnedVoiceMimicClip,
+      )!;
+      // The window is the owner's, to the half second.
+      expect(row.authoring.audioIntent.pinnedClip).toEqual({
+        key: clip.key,
+        youtubeVideoId: clip.source.youtubeVideoId,
+        startSeconds: clip.startSeconds,
+        durationSeconds: clip.durationSeconds,
+      });
+      expect(row.draft.prompt).toEqual({ ar: clip.promptAr });
+    }
+  }, 60000);
+});
