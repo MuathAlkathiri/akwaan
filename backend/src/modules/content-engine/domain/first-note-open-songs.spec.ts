@@ -7,6 +7,7 @@ import {
   openSongGuidance,
   openSongPin,
   openSongSlotFames,
+  pinnedSlotsCovered,
   pinsCoverBatch,
   usedSongLabels,
 } from './first-note-open-songs';
@@ -15,7 +16,7 @@ const scope = firstNoteSongsOf('zaman-al-tayyibin')!;
 const pinId = (index: number) => `itunes:track:${scope.songs[index].trackId}`;
 
 describe('من أول نغمة open songs', () => {
-  it('says the pins cover a batch while enough singers are unused', () => {
+  it('says the pins cover a batch while enough pins are unused', () => {
     expect(
       pinsCoverBatch(scope, {
         count: 5,
@@ -48,11 +49,25 @@ describe('من أول نغمة open songs', () => {
     ).toBe(false);
   });
 
-  it('counts a singer once: one song per singer in a batch', () => {
-    const singers = new Set(scope.songs.map((song) => song.artist.artistId));
+  it('counts pins, not singers: a singer may fill two slots', () => {
     expect(
-      pinsCoverBatch(scope, { count: singers.size + 1, variantKeys: [] }),
+      pinsCoverBatch(scope, { count: scope.songs.length, variantKeys: [] }),
+    ).toBe(true);
+    expect(
+      pinsCoverBatch(scope, { count: scope.songs.length + 1, variantKeys: [] }),
     ).toBe(false);
+  });
+
+  it('counts the slots pins can fill, fame by fame', () => {
+    const pins = [
+      { fame: 'icon' as const },
+      { fame: 'icon' as const },
+      { fame: 'known' as const },
+    ];
+    expect(pinnedSlotsCovered(pins, ['icon', 'icon', 'icon'])).toBe(2);
+    expect(pinnedSlotsCovered(pins, ['known', 'known', null])).toBe(2);
+    expect(pinnedSlotsCovered(pins, [null, null, null, null])).toBe(3);
+    expect(pinnedSlotsCovered([], ['icon', null])).toBe(0);
   });
 
   it('gives a pinned song its pin id, however the title is spelt', () => {
