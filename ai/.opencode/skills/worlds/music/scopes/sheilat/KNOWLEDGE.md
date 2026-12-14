@@ -1162,7 +1162,9 @@ associations are deterministic and safe for flagship material.
           "key": "artist-career",
           "name": "في مسيرة الفنان",
           "brief": "موضع أغنية في مسيرة فنان معروف، بين أول أغنية اشتهر فيها وآخر أغنية مشهورة له",
-          "closestSliderMode": "between-anchors"
+          "closestSliderMode": "between-anchors",
+          "status": "paused",
+          "pausedReason": "موقوف 2026-12-14: بنك «وين تقع على الخط؟» ما فيه مداخل لهالقالب، فكل دفعة تسحبه تنرفض بـ FAMILY_BANK_EXHAUSTED. يرجع لما ينكتب له بنك."
         }
       ],
       "capacity": 100,
