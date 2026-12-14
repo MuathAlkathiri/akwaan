@@ -1775,6 +1775,126 @@ deterministic and safe for flagship material.
             "العالم"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "lv-siilawy-ashanak-nujoum",
+          "variant": "missing-word",
+          "cardText": "بس عشانك بنزل ____",
+          "brief": "«عشانك» (سيلاوي). نص البطاقة (cardText) حرفيًا: «بس عشانك بنزل ____». والجواب «النجوم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عشانك",
+            "سيلاوي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "بس عشانك بنزل النجوم بنزلك سما"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "بس عشانك بنزل النجوم — سيلاوي"
+            }
+          ],
+          "accepted": [
+            "النجوم"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-siilawy-qodam-elmawt",
+          "variant": "missing-word",
+          "cardText": "نروح مكان بعيد نصرخ بأعلى ____",
+          "brief": "«قدام الكل» (سيلاوي). نص البطاقة (cardText) حرفيًا: «نروح مكان بعيد نصرخ بأعلى ____». والجواب «صوت». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "قدام الكل",
+            "سيلاوي"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "نروح مكان بعيد نصرخ بأعلى صوت"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "نروح مكان بعيد نصرخ بأعلى صوت — سيلاوي"
+            }
+          ],
+          "accepted": [
+            "صوت"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-elissa-awel-deqiqa-mal",
+          "variant": "missing-word",
+          "cardText": "من أول دقيقة لحبك قلبي ____",
+          "brief": "«من أول دقيقة» (إليسا وسعد لمجرد). نص البطاقة (cardText) حرفيًا: «من أول دقيقة لحبك قلبي ____». والجواب «مال». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "من أول دقيقة",
+            "إليسا"
+          ],
+          "readings": [
+            {
+              "source": "kalimataghani.com",
+              "quote": "دا من أول دقيقة لحبك قلبي مال"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "دا من أول دقيقة لحبك قلبي مال — إليسا وسعد لمجرد"
+            }
+          ],
+          "accepted": [
+            "مال"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-nassif-idman-sheryan",
+          "variant": "missing-word",
+          "cardText": "حبك عاملي ____ ماشي بدم الشريان",
+          "brief": "«مش عم تضبط معي» (ناصيف زيتون). نص البطاقة (cardText) حرفيًا: «حبك عاملي ____ ماشي بدم الشريان». والجواب «إدمان». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مش عم تضبط معي",
+            "ناصيف زيتون"
+          ],
+          "readings": [
+            {
+              "source": "kalemat.app",
+              "quote": "حبك عاملي ادمان ماشي بدم الشريان"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "حبك عاملي إدمان — ناصيف زيتون"
+            }
+          ],
+          "accepted": [
+            "إدمان"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-wassouf-khesirt-alloum",
+          "variant": "missing-word",
+          "cardText": "وعلى شانو استحملت ____",
+          "brief": "«خسرت كل الناس» (جورج وسوف). نص البطاقة (cardText) حرفيًا: «وعلى شانو استحملت ____». والجواب «اللوم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "خسرت كل الناس",
+            "جورج وسوف"
+          ],
+          "readings": [
+            {
+              "source": "tqmagazine.net",
+              "quote": "خسرت كل الناس على شانو .. وعلى شانو استحملت اللوم"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "وعلى شانو استحملت اللوم — جورج وسوف"
+            }
+          ],
+          "accepted": [
+            "اللوم"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -1966,6 +2086,129 @@ deterministic and safe for flagship material.
             "El Bint El Awiye"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "lv-saintlevant-deira-ariha",
+          "variant": "name-the-song",
+          "cardText": "سلملي ع أريحا",
+          "brief": "«ديرة» (سانت ليفانت). نص البطاقة (cardText) حرفيًا: «سلملي ع أريحا». والجواب «ديرة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ديرة",
+            "سانت ليفانت"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "سلملي ع أريحا وسلم ع الديرة"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "سلملي ع أريحا وسلم ع الديرة — سانت ليفانت (ديرة)"
+            }
+          ],
+          "accepted": [
+            "ديرة",
+            "Deira"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-elissa-awakher-bard",
+          "variant": "name-the-song",
+          "cardText": "والناس في عز البرد",
+          "brief": "«أواخر الشتا» (إليسا). نص البطاقة (cardText) حرفيًا: «والناس في عز البرد». والجواب «أواخر الشتا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أواخر الشتا",
+            "إليسا"
+          ],
+          "readings": [
+            {
+              "source": "blogspot.com",
+              "quote": "والناس في عز البرد يجروا يستخبوا"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "والناس في عز البرد يجروا يستخبوا — إليسا (أواخر الشتا)"
+            }
+          ],
+          "accepted": [
+            "أواخر الشتا",
+            "أواخر الشتاء"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-wael-kolna-mamnou",
+          "variant": "name-the-song",
+          "cardText": "كل شيء ممنوع مرغوب",
+          "brief": "«كلنا مننجر» (وائل كفوري). نص البطاقة (cardText) حرفيًا: «كل شيء ممنوع مرغوب». والجواب «كلنا مننجر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "كلنا مننجر",
+            "وائل كفوري"
+          ],
+          "readings": [
+            {
+              "source": "almasryalyoum.com",
+              "quote": "ماشي الدنيا بالمقلوب .. كل شيء ممنوع مرغوب"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "كل شيء ممنوع مرغوب — وائل كفوري (كلنا مننجر)"
+            }
+          ],
+          "accepted": [
+            "كلنا مننجر"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "lv-wassouf-mazloum",
+          "variant": "name-the-song",
+          "cardText": "يا بخت اللي بات",
+          "brief": "«خسرت كل الناس» (جورج وسوف). نص البطاقة (cardText) حرفيًا: «يا بخت اللي بات». والجواب «خسرت كل الناس». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "خسرت كل الناس",
+            "جورج وسوف"
+          ],
+          "readings": [
+            {
+              "source": "tqmagazine.net",
+              "quote": "انا ما ظلمتش ياللي ظالمني .. يا بخت اللي بات مظلوم"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "يا بخت اللي بات مظلوم — جورج وسوف"
+            }
+          ],
+          "accepted": [
+            "خسرت كل الناس",
+            "خسرت كل الناس علشانه"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "lv-elissa-deqiqa-nejma",
+          "variant": "name-the-song",
+          "cardText": "إرسمني في ليلك نجمة",
+          "brief": "«من أول دقيقة» (إليسا وسعد لمجرد). نص البطاقة (cardText) حرفيًا: «إرسمني في ليلك نجمة». والجواب «من أول دقيقة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "من أول دقيقة",
+            "إليسا"
+          ],
+          "readings": [
+            {
+              "source": "kalimataghani.com",
+              "quote": "إرسمني في ليلك نجمة ضيها يلمع في العين"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "إرسمني في ليلك نجمة — إليسا وسعد لمجرد"
+            }
+          ],
+          "accepted": [
+            "من أول دقيقة"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 6

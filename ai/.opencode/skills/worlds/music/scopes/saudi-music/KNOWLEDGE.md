@@ -2803,6 +2803,126 @@ must match established usage.
             "الرعشة"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "sa-lammah-ma-fatahtah",
+          "variant": "missing-word",
+          "cardText": "والله إن قلبي لغيرك ما ____",
+          "brief": "«لمّاح» (عايض). نص البطاقة (cardText) حرفيًا: «والله إن قلبي لغيرك ما ____». والجواب «فتحته». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "لمّاح",
+            "عايض"
+          ],
+          "readings": [
+            {
+              "source": "lyrics-arabic.com",
+              "quote": "والله إن قلبي لغيرك ما فتحته"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "والله إن قلبي لغيرك ما فتحته — عايض (لمّاح)"
+            }
+          ],
+          "accepted": [
+            "فتحته"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sa-halabesh-alreeh",
+          "variant": "missing-word",
+          "cardText": "حي من عاكس اتجاه ____ وجابش",
+          "brief": "«هلا بش» (عبدالمجيد عبدالله). نص البطاقة (cardText) حرفيًا: «حي من عاكس اتجاه ____ وجابش». والجواب «الريح». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "هلا بش",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "هلا بش .. حي من عاكس اتجاه الريح وجابش"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "حي من عاكس اتجاه الريح وجابش — عبدالمجيد عبدالله"
+            }
+          ],
+          "accepted": [
+            "الريح"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sa-raddi-yadi",
+          "variant": "missing-word",
+          "cardText": "بأنك خدشت لي ____",
+          "brief": "«ردي» (عايض). نص البطاقة (cardText) حرفيًا: «بأنك خدشت لي ____». والجواب «يدي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ردي",
+            "عايض"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "ومبروك لك هذا الشرف بأنك خدشت لي يدي"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "بأنك خدشت لي يدي — عايض (ردي)"
+            }
+          ],
+          "accepted": [
+            "يدي"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sa-maghroora-albadr",
+          "variant": "missing-word",
+          "cardText": "وجهها مثل ____ نوره",
+          "brief": "«مغرورة» (رابح صقر). نص البطاقة (cardText) حرفيًا: «وجهها مثل ____ نوره». والجواب «البدر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مغرورة",
+            "رابح صقر"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "quote": "وجهها مثل البدر نوره"
+            },
+            {
+              "source": "konouz.com",
+              "quote": "وجهها مثل البدر نوره — رابح صقر"
+            }
+          ],
+          "accepted": [
+            "البدر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sa-insan-akthar-salah",
+          "variant": "missing-word",
+          "cardText": "هان طعن السيف ولا طعن ____",
+          "brief": "«إنسان أكثر» (عبدالمجيد عبدالله). نص البطاقة (cardText) حرفيًا: «هان طعن السيف ولا طعن ____». والجواب «الكلام». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "إنسان أكثر",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "quote": "هان طعن السيف ولا طعن الكلام"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "هان طعن السيف ولا طعن الكلام — عبدالمجيد عبدالله"
+            }
+          ],
+          "accepted": [
+            "الكلام"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 6
@@ -3010,6 +3130,129 @@ must match established usage.
             "ساقي العطش"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "sa-tatanafasak-taifak",
+          "variant": "name-the-song",
+          "cardText": "خجلان من طيفك",
+          "brief": "«تتنفسك دنياي» (عبدالمجيد عبدالله). نص البطاقة (cardText) حرفيًا: «خجلان من طيفك». والجواب «تتنفسك دنياي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تتنفسك دنياي",
+            "عبدالمجيد عبدالله"
+          ],
+          "readings": [
+            {
+              "source": "wneen.com",
+              "quote": "خجلان من طيفك اللي متعبه وياي"
+            },
+            {
+              "source": "altkia.com",
+              "quote": "خجلان من طيفك اللي متعبه وياي — عبدالمجيد عبدالله"
+            }
+          ],
+          "accepted": [
+            "تتنفسك دنياي"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sa-anta-malik-dar",
+          "variant": "name-the-song",
+          "cardText": "الدار دارك والوطن هلك",
+          "brief": "«أنت ملك» (رابح صقر). نص البطاقة (cardText) حرفيًا: «الدار دارك والوطن هلك». والجواب «أنت ملك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أنت ملك",
+            "رابح صقر"
+          ],
+          "readings": [
+            {
+              "source": "wa7ed.com",
+              "quote": "الدار دارك.. والوطن كله هلك"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "الدار دارك والوطن كله هلك — رابح صقر (أنت ملك)"
+            }
+          ],
+          "accepted": [
+            "أنت ملك"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sa-tenhat-aljarh-qalb",
+          "variant": "name-the-song",
+          "cardText": "القلب سلم لك أمره",
+          "brief": "«تنحط عالجرح» (راشد الماجد). نص البطاقة (cardText) حرفيًا: «القلب سلم لك أمره». والجواب «تنحط عالجرح». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تنحط عالجرح",
+            "راشد الماجد"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "quote": "القلب سلم لك أمره .. في حالتي إنتا أدرى"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "القلب سلم لك أمره — راشد الماجد"
+            }
+          ],
+          "accepted": [
+            "تنحط عالجرح",
+            "تنحط على الجرح",
+            "تنحط عالجرح يبرى"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "sa-tara-haqqi-alam",
+          "variant": "name-the-song",
+          "cardText": "عالم ماكو بي ضحكة",
+          "brief": "«ترا حقي» (داليا مبارك). نص البطاقة (cardText) حرفيًا: «عالم ماكو بي ضحكة». والجواب «ترا حقي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ترا حقي",
+            "داليا مبارك"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "quote": "العالم ينتهي ويصير.. عالم ماكو بي ضحكة"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "عالم ماكو بي ضحكة — داليا مبارك (ترا حقي)"
+            }
+          ],
+          "accepted": [
+            "ترا حقي",
+            "ترى حقي"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "sa-naseitni-allaila",
+          "variant": "name-the-song",
+          "cardText": "علمني الليلة أنساك",
+          "brief": "«نسيتني» (عايض). نص البطاقة (cardText) حرفيًا: «علمني الليلة أنساك». والجواب «نسيتني». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "نسيتني",
+            "عايض"
+          ],
+          "readings": [
+            {
+              "source": "fnanen.com",
+              "quote": "نسيتني.. علمني الليلة أنساك"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "نسيتني علمني الليلة أنساك — عايض"
+            }
+          ],
+          "accepted": [
+            "نسيتني"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 7

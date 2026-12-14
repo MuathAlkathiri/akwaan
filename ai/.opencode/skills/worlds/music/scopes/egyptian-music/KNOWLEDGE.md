@@ -1719,6 +1719,152 @@ associations are deterministic and safe for flagship material.
             "بعاد"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "eg-tul8te-habibi-leih-saal",
+          "variant": "missing-word",
+          "cardText": "وحشاني ليه ما كنتي معايا ____",
+          "brief": "«حبيبي ليه» (توليت). نص البطاقة (cardText) حرفيًا: «وحشاني ليه ما كنتي معايا ____». والجواب «ثواني». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "حبيبي ليه",
+            "توليت"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "وحشاني ليه؟ ما كنتي معايا دي ثواني"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "وحشاني ليه ما كنتي معايا دي ثواني — توليت (حبيبي ليه)"
+            }
+          ],
+          "accepted": [
+            "ثواني",
+            "دي ثواني"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-tul8te-matigi-shams",
+          "variant": "missing-word",
+          "cardText": "حبي زي الشمس وإنتِ ____ بالليل",
+          "brief": "«ما تيجي أعدي عليكي» (توليت). نص البطاقة (cardText) حرفيًا: «حبي زي الشمس وإنتِ ____ بالليل». والجواب «القمر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ما تيجي أعدي عليكي",
+            "توليت"
+          ],
+          "readings": [
+            {
+              "source": "azlyrics.com",
+              "quote": "حبي زي الشمس وإنتِ القمر بالليل"
+            },
+            {
+              "source": "elteeta.com",
+              "quote": "حبي زي الشمس وإنتِ القمر بالليل — توليت"
+            }
+          ],
+          "accepted": [
+            "القمر"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-wegz-elbakht-jiddi",
+          "variant": "missing-word",
+          "cardText": "عيني منها بشكل ____",
+          "brief": "«البخت» (ويجز). نص البطاقة (cardText) حرفيًا: «عيني منها بشكل ____». والجواب «جدي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "البخت",
+            "ويجز"
+          ],
+          "readings": [
+            {
+              "source": "aghanilyrics.com",
+              "quote": "عيني منها بشكل جدي"
+            },
+            {
+              "source": "smule.com",
+              "quote": "عيني منها بشكل جدي — ويجز (البخت)"
+            }
+          ],
+          "accepted": [
+            "جدي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-saad-eh-elyoum-nas",
+          "variant": "missing-word",
+          "cardText": "إيه اليوم الحلو ده وإيه ____",
+          "brief": "«إيه اليوم الحلو ده» (أحمد سعد). نص البطاقة (cardText) حرفيًا: «إيه اليوم الحلو ده وإيه ____». والجواب «الناس الحلوة دي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "إيه اليوم الحلو ده",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "إيه اليوم الحلو ده؟ وإيه الناس الحلوة دي؟"
+            },
+            {
+              "source": "wneen.com",
+              "quote": "إيه اليوم الحلو ده وإيه الناس الحلوة دي — أحمد سعد"
+            }
+          ],
+          "accepted": [
+            "الناس الحلوة دي",
+            "الناس الحلوة"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-hamaki-ya-sattar-nar",
+          "variant": "missing-word",
+          "cardText": "يا ستار قلبي ولع ____",
+          "brief": "«يا ستار» (محمد حماقي). نص البطاقة (cardText) حرفيًا: «يا ستار قلبي ولع ____». والجواب «نار». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "يا ستار",
+            "محمد حماقي"
+          ],
+          "readings": [
+            {
+              "source": "aghanylyrics.com",
+              "quote": "يا ستار قلبي ولع نار ده أنا عيني منك"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "يا ستار قلبي ولع نار — محمد حماقي"
+            }
+          ],
+          "accepted": [
+            "نار"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-tamer-helw-zaman",
+          "variant": "missing-word",
+          "cardText": "حلو المكان يا صحاب ____",
+          "brief": "«حلو المكان» (تامر حسني). نص البطاقة (cardText) حرفيًا: «حلو المكان يا صحاب ____». والجواب «زمان». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "حلو المكان",
+            "تامر حسني"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "حلو المكان .. ياصحاب زمان"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "حلو المكان يا صحاب زمان — تامر حسني"
+            }
+          ],
+          "accepted": [
+            "زمان"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -1909,6 +2055,152 @@ associations are deterministic and safe for flagship material.
             "Eesh Beshouak"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "eg-tul8te-hossini-majanin",
+          "variant": "name-the-song",
+          "cardText": "أفلام زي الأغاني",
+          "brief": "«حسيني» (توليت). نص البطاقة (cardText) حرفيًا: «أفلام زي الأغاني». والجواب «حسيني». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "حسيني",
+            "توليت"
+          ],
+          "readings": [
+            {
+              "source": "altkia.com",
+              "quote": "أفلام زي الأغاني بتملى كل الحياة"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "أفلام زي الأغاني بتملى كل الحياة — توليت (حسيني)"
+            }
+          ],
+          "accepted": [
+            "حسيني"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "eg-saad-wasa-youmein",
+          "variant": "name-the-song",
+          "cardText": "عملته أنا في يومين",
+          "brief": "«وسّع وسّع» (أحمد سعد). نص البطاقة (cardText) حرفيًا: «عملته أنا في يومين». والجواب «وسّع وسّع». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "وسّع وسّع",
+            "أحمد سعد"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "ده اللي عملته في حياتك عملته انا في يومين"
+            },
+            {
+              "source": "lyrics-arabic.com",
+              "quote": "عملته انا في يومين — أحمد سعد (وسّع وسّع)"
+            }
+          ],
+          "accepted": [
+            "وسع وسع"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-abu-3daqqat-arousa",
+          "variant": "name-the-song",
+          "cardText": "كنت فاكرها عروسة البحر",
+          "brief": "«3 دقات» (أبو ويسرا). نص البطاقة (cardText) حرفيًا: «كنت فاكرها عروسة البحر». والجواب «3 دقات». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "3 دقات",
+            "أبو"
+          ],
+          "readings": [
+            {
+              "source": "wneen.com",
+              "quote": "فجأة لقيتها وكنت فاكرها عروسة البحر"
+            },
+            {
+              "source": "words0.com",
+              "quote": "كنت فاكرها عروسة البحر — أبو ويسرا (3 دقات)"
+            }
+          ],
+          "accepted": [
+            "3 دقات",
+            "ثلاث دقات",
+            "تلات دقات"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-sherine-ah-ya-leil-anani",
+          "variant": "name-the-song",
+          "cardText": "إبعد واهجر يا أناني",
+          "brief": "«آه يا ليل» (شيرين). نص البطاقة (cardText) حرفيًا: «إبعد واهجر يا أناني». والجواب «آه يا ليل». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "آه يا ليل",
+            "شيرين"
+          ],
+          "readings": [
+            {
+              "source": "konouz.com",
+              "quote": "إبعد واهجر يا أناني .. وأنا عارفة هترجع تاني"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "إبعد واهجر يا أناني — شيرين (آه يا ليل)"
+            }
+          ],
+          "accepted": [
+            "آه يا ليل"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "eg-sherine-keda-hetta",
+          "variant": "name-the-song",
+          "cardText": "مش فاضلي غير جروح",
+          "brief": "«كده يا قلبي» (شيرين). نص البطاقة (cardText) حرفيًا: «مش فاضلي غير جروح». والجواب «كده يا قلبي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "كده يا قلبي",
+            "شيرين"
+          ],
+          "readings": [
+            {
+              "source": "altkia.com",
+              "quote": "مش فاضلي مني غير حبة جروح"
+            },
+            {
+              "source": "i7lm.com",
+              "quote": "مش فاضلي مني غير حبة جروح — شيرين (كده يا قلبي)"
+            }
+          ],
+          "accepted": [
+            "كده يا قلبي"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "eg-bahaa-taala-khisamna",
+          "variant": "name-the-song",
+          "cardText": "طوّل خصامنا زلزلني",
+          "brief": "«تعالى أدلعك» (بهاء سلطان). نص البطاقة (cardText) حرفيًا: «طوّل خصامنا زلزلني». والجواب «تعالى أدلعك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تعالى أدلعك",
+            "بهاء سلطان"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "ده انت فوق دماغي وحقك عليا طوّل خصامنا زلزلني"
+            },
+            {
+              "source": "altreeq.com",
+              "quote": "طوّل خصامنا زلزلني — بهاء سلطان (تعالى أدلعك)"
+            }
+          ],
+          "accepted": [
+            "تعالى أدلعك"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 6

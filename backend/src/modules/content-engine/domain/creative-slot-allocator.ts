@@ -787,51 +787,12 @@ export function allocateCreativeSlots(
 
     // Keep legacy slots byte-for-byte stable: only an explicit new contract is
     // stamped. The existing familyModality fallback still governs old catalogs.
-    const evidenceType: FamilyEvidenceType | undefined =
-      variant?.evidenceType ?? selectedWf.family.evidenceType;
-    const imageAcquisition =
-      effectiveEvidenceType(selectedWf.family, variant) === 'image'
-        ? (variant?.imageAcquisition ?? selectedWf.family.imageAcquisition)
-        : undefined;
-    const imagePartCount =
-      effectiveEvidenceType(selectedWf.family, variant) === 'image'
-        ? (variant?.imagePartCount ?? selectedWf.family.imagePartCount)
-        : undefined;
-    const closestSliderMode =
-      input.mechanicKey === 'closest'
-        ? (variant?.closestSliderMode ?? selectedWf.family.closestSliderMode)
-        : undefined;
-    const sliderDirective =
-      closestSliderMode === 'numeric-references'
-        ? 'SLIDER: numeric-references. '
-        : closestSliderMode === 'colour-hue'
-          ? 'SLIDER: colour-hue. '
-          : closestSliderMode === 'voice-mimic'
-            ? 'SLIDER: voice-mimic. '
-            : input.mechanicKey === 'closest' &&
-                (closestSliderMode === 'between-anchors' ||
-                  (closestSliderMode === undefined &&
-                    variant &&
-                    selectedWf.family.modality === 'position-estimation'))
-              ? 'SLIDER: between-anchors. '
-              : '';
-
-    const creativeAngle = isComposedFamily(selectedWf.family.familyKey)
-      ? 'DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.'
-      : variant
-        ? variant.prompt
-          ? // A template that carries its question leaves no wording to invent:
-            // the sentence is given, the subject is the only choice, and the
-            // exploration nudge is withheld because there is nothing to stretch.
-            `TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief} THE QUESTION IS FIXED. Write \`prompt\` as exactly «${variant.prompt}», word for word, with nothing added or removed. Your choice is the SUBJECT of the picture and the answer about it, never the wording.`
-          : `${sliderDirective}TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief}${
-              mode === 'exploration'
-                ? ' Stretch it: a framing this template has not had yet.'
-                : ''
-            }`
-        : mode === 'exploitation'
-          ? `${sliderDirective}Core execution: Standard ${input.mechanicKey} interaction pattern emphasizing ${selectedWf.family.name} mechanics.`
-          : `${sliderDirective}Exploratory variation: Cognitive stretch within ${selectedWf.family.name}; introduce novel lateral framing or nuanced challenge.`;
+    const templateFields = slotTemplateFields({
+      family: selectedWf.family,
+      variant,
+      mechanicKey: input.mechanicKey,
+      mode,
+    });
 
     const selectionReason =
       mode === 'exploitation'
@@ -845,23 +806,14 @@ export function allocateCreativeSlots(
       ...(selectedWf.family.modality
         ? { familyModality: selectedWf.family.modality }
         : {}),
-      ...(evidenceType ? { evidenceType } : {}),
-      ...(imageAcquisition ? { imageAcquisition } : {}),
-      ...(imagePartCount ? { imagePartCount } : {}),
-      ...((variant?.recipeImage ?? selectedWf.family.recipeImage)
-        ? {
-            recipeImage: variant?.recipeImage ?? selectedWf.family.recipeImage,
-          }
-        : {}),
-      ...(closestSliderMode ? { closestSliderMode } : {}),
+      ...templateFields.evidence,
       mode,
       difficulty,
       cognitiveTask,
-      creativeAngle,
+      creativeAngle: templateFields.creativeAngle,
       mechanicFit: selectedWf.fitRating,
       selectionReason,
-      ...(variant ? { variantKey: variant.key } : {}),
-      ...(variant?.prompt ? { variantPrompt: variant.prompt } : {}),
+      ...templateFields.template,
     });
   }
 
@@ -941,6 +893,98 @@ export function allocateCreativeSlots(
  * `capacity`, or by a fixed number per template it names. A family that
  * declares neither is drawn as it always was.
  */
+/**
+ * The slot fields a template decides: its evidence and picture settings, its
+ * «مين أقرب» slider, its instructions, its key and its fixed question. The
+ * allocator writes them when it picks a template, and the bank planner writes
+ * them again when a slot is moved to the template of the entry it drew
+ * (`planFamilyBank`), so the two can never disagree.
+ */
+export function slotTemplateFields(input: {
+  family: CanonicalFamily;
+  variant?: FamilyVariant;
+  mechanicKey: string;
+  mode: SlotGenerationMode;
+}): {
+  /** In slot order: evidenceType, imageAcquisition, imagePartCount, recipeImage, closestSliderMode. */
+  evidence: Partial<
+    Pick<
+      GenerationSlot,
+      | 'evidenceType'
+      | 'imageAcquisition'
+      | 'imagePartCount'
+      | 'recipeImage'
+      | 'closestSliderMode'
+    >
+  >;
+  creativeAngle: string;
+  template: Partial<Pick<GenerationSlot, 'variantKey' | 'variantPrompt'>>;
+} {
+  const { family, variant, mechanicKey, mode } = input;
+  const evidenceType: FamilyEvidenceType | undefined =
+    variant?.evidenceType ?? family.evidenceType;
+  const imageAcquisition =
+    effectiveEvidenceType(family, variant) === 'image'
+      ? (variant?.imageAcquisition ?? family.imageAcquisition)
+      : undefined;
+  const imagePartCount =
+    effectiveEvidenceType(family, variant) === 'image'
+      ? (variant?.imagePartCount ?? family.imagePartCount)
+      : undefined;
+  const closestSliderMode =
+    mechanicKey === 'closest'
+      ? (variant?.closestSliderMode ?? family.closestSliderMode)
+      : undefined;
+  const sliderDirective =
+    closestSliderMode === 'numeric-references'
+      ? 'SLIDER: numeric-references. '
+      : closestSliderMode === 'colour-hue'
+        ? 'SLIDER: colour-hue. '
+        : closestSliderMode === 'voice-mimic'
+          ? 'SLIDER: voice-mimic. '
+          : mechanicKey === 'closest' &&
+              (closestSliderMode === 'between-anchors' ||
+                (closestSliderMode === undefined &&
+                  variant &&
+                  family.modality === 'position-estimation'))
+            ? 'SLIDER: between-anchors. '
+            : '';
+
+  const creativeAngle = isComposedFamily(family.familyKey)
+    ? 'DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.'
+    : variant
+      ? variant.prompt
+        ? // A template that carries its question leaves no wording to invent:
+          // the sentence is given, the subject is the only choice, and the
+          // exploration nudge is withheld because there is nothing to stretch.
+          `TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief} THE QUESTION IS FIXED. Write \`prompt\` as exactly «${variant.prompt}», word for word, with nothing added or removed. Your choice is the SUBJECT of the picture and the answer about it, never the wording.`
+        : `${sliderDirective}TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief}${
+            mode === 'exploration'
+              ? ' Stretch it: a framing this template has not had yet.'
+              : ''
+          }`
+      : mode === 'exploitation'
+        ? `${sliderDirective}Core execution: Standard ${mechanicKey} interaction pattern emphasizing ${family.name} mechanics.`
+        : `${sliderDirective}Exploratory variation: Cognitive stretch within ${family.name}; introduce novel lateral framing or nuanced challenge.`;
+
+  return {
+    evidence: {
+      ...(evidenceType ? { evidenceType } : {}),
+      ...(imageAcquisition ? { imageAcquisition } : {}),
+      ...(imagePartCount ? { imagePartCount } : {}),
+      ...((variant?.recipeImage ?? family.recipeImage)
+        ? { recipeImage: variant?.recipeImage ?? family.recipeImage }
+        : {}),
+      ...(closestSliderMode ? { closestSliderMode } : {}),
+    },
+    creativeAngle,
+    template: {
+      ...(variant ? { variantKey: variant.key } : {}),
+      ...(variant?.prompt ? { variantPrompt: variant.prompt } : {}),
+    },
+  };
+}
+
 /**
  * How many slots of one batch a banked family can fill for `mechanicKey`: its
  * entries for the templates open to that mechanic. Infinity for a family with

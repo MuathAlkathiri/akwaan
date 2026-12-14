@@ -1611,6 +1611,128 @@ credits, chart and view counts, anything about an artist's death.
             "معايا"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "zt-omkalthoum-enta-sabaho",
+          "variant": "missing-word",
+          "cardText": "رجعوني عينيك لأيامي اللي ____",
+          "brief": "«أنت عمري» (أم كلثوم). نص البطاقة (cardText) حرفيًا: «رجعوني عينيك لأيامي اللي ____». والجواب «راحوا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أنت عمري",
+            "أم كلثوم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "رجعوني عينيك لأيامي اللي راحوا"
+            },
+            {
+              "source": "xpredo.com",
+              "quote": "رجعوني عينيك لأيامي اللي راحوا — أم كلثوم"
+            }
+          ],
+          "accepted": [
+            "راحوا",
+            "راحو"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-omkalthoum-atlal-khayal",
+          "variant": "missing-word",
+          "cardText": "كان صرحاً من ____ فهوى",
+          "brief": "«الأطلال» (أم كلثوم). نص البطاقة (cardText) حرفيًا: «كان صرحاً من ____ فهوى». والجواب «خيال». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الأطلال",
+            "أم كلثوم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "يا فؤادي لا تسل أين الهوى .. كان صرحاً من خيال فهوى"
+            },
+            {
+              "source": "smule.com",
+              "quote": "كان صرحاً من خيال فهوى — أم كلثوم (الأطلال)"
+            }
+          ],
+          "accepted": [
+            "خيال"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-halim-sawah-bilad",
+          "variant": "missing-word",
+          "cardText": "سواح وماشي في ____ سواح",
+          "brief": "«سواح» (عبدالحليم حافظ). نص البطاقة (cardText) حرفيًا: «سواح وماشي في ____ سواح». والجواب «البلاد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سواح",
+            "عبدالحليم حافظ"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "سواح وماشي في البلاد سواح"
+            },
+            {
+              "source": "kalemat.app",
+              "quote": "سواح وماشي في البلاد سواح — عبدالحليم حافظ"
+            }
+          ],
+          "accepted": [
+            "البلاد"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-warda-batwanes-dunyaya",
+          "variant": "missing-word",
+          "cardText": "وبلاقي في قربك ____",
+          "brief": "«بتونس بيك» (وردة الجزائرية). نص البطاقة (cardText) حرفيًا: «وبلاقي في قربك ____». والجواب «دنيايا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بتونس بيك",
+            "وردة الجزائرية"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "بتونس بيك وبلاقي في قربك دنيايا"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "وبلاقي في قربك دنيايا — وردة (بتونس بيك)"
+            }
+          ],
+          "accepted": [
+            "دنيايا",
+            "دنياي"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-faiza-set-dami",
+          "variant": "missing-word",
+          "cardText": "يا أغلى من روحي و____",
+          "brief": "«ست الحبايب» (فايزة أحمد). نص البطاقة (cardText) حرفيًا: «يا أغلى من روحي و____». والجواب «دمي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ست الحبايب",
+            "فايزة أحمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "ست الحبايب يا حبيبة.. يا أغلى من روحي ودمي"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "يا أغلى من روحي ودمي — فايزة أحمد"
+            }
+          ],
+          "accepted": [
+            "دمي"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -1768,6 +1890,126 @@ credits, chart and view counts, anything about an artist's death.
           ],
           "accepted": [
             "عيون القلب"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-omkalthoum-alf-leila-shams",
+          "variant": "name-the-song",
+          "cardText": "ونقول للشمس تعالي",
+          "brief": "«ألف ليلة وليلة» (أم كلثوم). نص البطاقة (cardText) حرفيًا: «ونقول للشمس تعالي». والجواب «ألف ليلة وليلة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ألف ليلة وليلة",
+            "أم كلثوم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "يلا نعيش في عيون الليل.. ونقول للشمس تعالي"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "ونقول للشمس تعالي — أم كلثوم (ألف ليلة وليلة)"
+            }
+          ],
+          "accepted": [
+            "ألف ليلة وليلة"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-halim-zay-elhawa-kalam",
+          "variant": "name-the-song",
+          "cardText": "وفي عز الكلام سكت",
+          "brief": "«زي الهوى» (عبدالحليم حافظ). نص البطاقة (cardText) حرفيًا: «وفي عز الكلام سكت». والجواب «زي الهوى». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "زي الهوى",
+            "عبدالحليم حافظ"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "وفي عز الكلام سكت الكلام"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "وفي عز الكلام سكت الكلام — عبدالحليم حافظ (زي الهوى)"
+            }
+          ],
+          "accepted": [
+            "زي الهوى"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-omkalthoum-atlal-sokara",
+          "variant": "name-the-song",
+          "cardText": "هل رأى الحب سكارى",
+          "brief": "«الأطلال» (أم كلثوم). نص البطاقة (cardText) حرفيًا: «هل رأى الحب سكارى». والجواب «الأطلال». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "الأطلال",
+            "أم كلثوم"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "هل رأى الحب سكارى مثلنا"
+            },
+            {
+              "source": "smule.com",
+              "quote": "هل رأى الحب سكارى مثلنا — أم كلثوم (الأطلال)"
+            }
+          ],
+          "accepted": [
+            "الأطلال"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-halim-sawah-asmarani",
+          "variant": "name-the-song",
+          "cardText": "طمنوني الأسمراني عامله إيه",
+          "brief": "«سواح» (عبدالحليم حافظ). نص البطاقة (cardText) حرفيًا: «طمنوني الأسمراني عامله إيه». والجواب «سواح». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "سواح",
+            "عبدالحليم حافظ"
+          ],
+          "readings": [
+            {
+              "source": "kalemat.app",
+              "quote": "طمنوني الأسمراني عامله إيه الغربة فيه"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "طمنوني الأسمراني — عبدالحليم حافظ (سواح)"
+            }
+          ],
+          "accepted": [
+            "سواح"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "zt-faiza-set-hanina",
+          "variant": "name-the-song",
+          "cardText": "يا حنينة وكلك طيبة",
+          "brief": "«ست الحبايب» (فايزة أحمد). نص البطاقة (cardText) حرفيًا: «يا حنينة وكلك طيبة». والجواب «ست الحبايب». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ست الحبايب",
+            "فايزة أحمد"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "يا حنينة وكلك طيبة.. يا رب يخليكي يا أمي"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "يا حنينة وكلك طيبة — فايزة أحمد (ست الحبايب)"
+            }
+          ],
+          "accepted": [
+            "ست الحبايب"
           ],
           "difficulty": "easy"
         }

@@ -665,3 +665,46 @@ describe('the owner’s pinned «تقليد الصوت» clips, end to end', () 
     }
   }, 60000);
 });
+
+/**
+ * A slot whose template has no entry left draws one of another template of
+ * its family (2026-12-14), and is written in that template: its slider, its
+ * question and the assigned slot the screen reads.
+ */
+describe('a slot moved to the template of the entry it drew', () => {
+  it('is re-templated, written with 0 LLM calls, and passes the screen', async () => {
+    const twoTemplates = JSON.parse(JSON.stringify(catalog()));
+    const line = twoTemplates.families.find(
+      (f: { familyKey: string }) => f.familyKey === 'era-timeline',
+    );
+    line.variants.push({
+      key: 'artist-career',
+      name: 'في مسيرة الفنان',
+      brief: 'موضع أغنية في مسيرة فنان',
+      closestSliderMode: 'between-anchors',
+    });
+    line.bank[1].variant = 'artist-career';
+    const families = parseFamilyBlock(
+      `\`\`\`akwaan-families\n${JSON.stringify(twoTemplates, null, 2)}\n\`\`\``,
+      'KNOWLEDGE.md',
+      { worldKey: 'music', scopeKey: SCOPE },
+    );
+    // Both slots ask for «بين أغنيتين», which holds one entry.
+    const { stored, blockers, generateText } = await run({
+      slots: [TIMELINE, TIMELINE],
+      families,
+    });
+    expect(generateText).not.toHaveBeenCalled();
+    expect(blockers).toEqual([[], []]);
+    const byEntry = Object.fromEntries(
+      stored.map((row) => [
+        row.authoring.familyBankEntry,
+        row.authoring.assignedSlot.variantKey,
+      ]),
+    );
+    expect(byEntry).toEqual({
+      'song-a-on-the-line': 'between-songs',
+      'song-b-on-the-line': 'artist-career',
+    });
+  }, 60000);
+});

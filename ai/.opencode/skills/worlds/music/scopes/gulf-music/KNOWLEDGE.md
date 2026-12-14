@@ -1748,6 +1748,128 @@ must match established usage.
             "الحساس"
           ],
           "difficulty": "easy"
+        },
+        {
+          "key": "gf-bilbunt-kahraba",
+          "variant": "missing-word",
+          "cardText": "ضحكتك فيها ____",
+          "brief": "«بالبنط العريض» (حسين الجسمي). نص البطاقة (cardText) حرفيًا: «ضحكتك فيها ____». والجواب «كهربا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بالبنط العريض",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "ضحكتك فيها كهربا.. ببقى زي واحد جديد"
+            },
+            {
+              "source": "smule.com",
+              "quote": "ضحكتك فيها كهربا — حسين الجسمي"
+            }
+          ],
+          "accepted": [
+            "كهربا",
+            "كهرباء"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-bravo-alahtimam",
+          "variant": "missing-word",
+          "cardText": "أهم نقاط ضعفي ____",
+          "brief": "«برافو عليك» (بدر الشعيبي). نص البطاقة (cardText) حرفيًا: «أهم نقاط ضعفي ____». والجواب «الاهتمام». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "برافو عليك",
+            "بدر الشعيبي"
+          ],
+          "readings": [
+            {
+              "source": "aghanylyrics.com",
+              "quote": "عرف بأني أهم نقاط ضعفي الاهتمام"
+            },
+            {
+              "source": "elteeta.com",
+              "quote": "عرف بأني أهم نقاط ضعفي الاهتمام — برافو عليك"
+            }
+          ],
+          "accepted": [
+            "الاهتمام"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-atshan-barq",
+          "variant": "missing-word",
+          "cardText": "عطشان يا برق ____",
+          "brief": "«عطشان» (ماجد المهندس). نص البطاقة (cardText) حرفيًا: «عطشان يا برق ____». والجواب «السما». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "عطشان",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "عطشان يا برق السما.. بموت من طول الغياب"
+            },
+            {
+              "source": "smule.com",
+              "quote": "عطشان يا برق السما — ماجد المهندس"
+            }
+          ],
+          "accepted": [
+            "السما",
+            "السماء"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-beina-edaya-jaleed",
+          "variant": "missing-word",
+          "cardText": "ذوب بأحضاني مثل قطعة ____",
+          "brief": "«بين إيديا» (ماجد المهندس). نص البطاقة (cardText) حرفيًا: «ذوب بأحضاني مثل قطعة ____». والجواب «جليد». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بين إيديا",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "بين إيديا وأحس إنك بعيد.. ذوب بأحضاني مثل قطعة جليد"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "ذوب بأحضاني مثل قطعة جليد — ماجد المهندس"
+            }
+          ],
+          "accepted": [
+            "جليد"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-ahibbak-mawt-tafseer",
+          "variant": "missing-word",
+          "cardText": "أحبك موت كلمة مالها ____",
+          "brief": "«أحبك موت» (ماجد المهندس). نص البطاقة (cardText) حرفيًا: «أحبك موت كلمة مالها ____». والجواب «تفسير». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "أحبك موت",
+            "ماجد المهندس"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "أحبك موت كلمة مالها تفسير"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "أحبك موت كلمة مالها تفسير — ماجد المهندس"
+            }
+          ],
+          "accepted": [
+            "تفسير"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5
@@ -1908,6 +2030,129 @@ must match established usage.
             "الشوق جابك"
           ],
           "difficulty": "medium"
+        },
+        {
+          "key": "gf-dalaa-taazim",
+          "variant": "name-the-song",
+          "cardText": "ضربلك مية تعظيم",
+          "brief": "«دلع واتدلع» (حسين الجسمي). نص البطاقة (cardText) حرفيًا: «ضربلك مية تعظيم». والجواب «دلع واتدلع». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "دلع واتدلع",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "من غير ولا سين ولا جيم.. وضربلك 100 تعظيم"
+            },
+            {
+              "source": "altreeq.com",
+              "quote": "وضربلك 100 تعظيم — حسين الجسمي (دلع واتدلع)"
+            }
+          ],
+          "accepted": [
+            "دلع واتدلع",
+            "دلع وتدلع"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "gf-sitta-hetta",
+          "variant": "name-the-song",
+          "cardText": "قلبي بيتكسر مية حتة",
+          "brief": "«ستة الصبح» (حسين الجسمي). نص البطاقة (cardText) حرفيًا: «قلبي بيتكسر مية حتة». والجواب «ستة الصبح». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "ستة الصبح",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "بتعدي في حتة أنا قلبي بيتكسر مية حتة"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "قلبي بيتكسر مية حتة — حسين الجسمي (ستة الصبح)"
+            }
+          ],
+          "accepted": [
+            "ستة الصبح",
+            "6 الصبح"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-bushret-saidi",
+          "variant": "name-the-song",
+          "cardText": "قوم نادي ع الصعيدي",
+          "brief": "«بشرة خير» (حسين الجسمي). نص البطاقة (cardText) حرفيًا: «قوم نادي ع الصعيدي». والجواب «بشرة خير». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "بشرة خير",
+            "حسين الجسمي"
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "quote": "قوم نادي ع الصعيدي.. وابن أخوك البورسعيدي"
+            },
+            {
+              "source": "youtube.com",
+              "quote": "قوم نادي ع الصعيدي — حسين الجسمي (بشرة خير)"
+            }
+          ],
+          "accepted": [
+            "بشرة خير"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "gf-balqees-majnoon-qamar",
+          "variant": "name-the-song",
+          "cardText": "شايف هالبشر تسواهم عندي",
+          "brief": "«مجنون» (بلقيس). نص البطاقة (cardText) حرفيًا: «شايف هالبشر تسواهم عندي». والجواب «مجنون». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "مجنون",
+            "بلقيس"
+          ],
+          "readings": [
+            {
+              "source": "youtube.com",
+              "quote": "حبيبي شايف هالبشر.. تسواهم عندي انا"
+            },
+            {
+              "source": "anghami.com",
+              "quote": "شايف هالبشر تسواهم عندي — بلقيس (مجنون)"
+            }
+          ],
+          "accepted": [
+            "مجنون"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "gf-ahlam-tedri-thawani",
+          "variant": "name-the-song",
+          "cardText": "تكسر الخاطر بدوني",
+          "brief": "«تدري ليش أزعل عليك» (أحلام). نص البطاقة (cardText) حرفيًا: «تكسر الخاطر بدوني». والجواب «تدري ليش أزعل عليك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "تدري ليش أزعل عليك",
+            "أحلام"
+          ],
+          "readings": [
+            {
+              "source": "anghami.com",
+              "quote": "تكسر الخاطر بدوني.. وينكسر قلبي وأجيك"
+            },
+            {
+              "source": "fnanen.com",
+              "quote": "تكسر الخاطر بدوني — أحلام (تدري ليش أزعل عليك)"
+            }
+          ],
+          "accepted": [
+            "تدري ليش أزعل عليك",
+            "تدري ليش"
+          ],
+          "difficulty": "easy"
         }
       ],
       "capacity": 5

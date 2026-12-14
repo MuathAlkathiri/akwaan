@@ -524,15 +524,26 @@ describe('a wild estimate takes its question and number from the bank', () => {
     },
   );
 
-  it('refuses a weight slot before anything is spent: every weight is withheld', async () => {
-    await expect(
-      run({
-        mechanicKey: 'closest',
-        familyKey: 'animal-stat-estimate',
-        variantKey: 'weight',
-        item: estimate(),
-        jobId: 'job-estimate-weight',
-      }),
-    ).rejects.toMatchObject({ code: 'FAMILY_BANK_EXHAUSTED' });
+  // Every weight is withheld (the template is paused). Before 2026-12-14 a
+  // slot forced onto it was refused; now it draws a sourced entry of an open
+  // template and becomes that question. A weight is still never asked.
+  it('never asks a withheld weight: a slot forced onto it moves to an open template', async () => {
+    const stored = await run({
+      mechanicKey: 'closest',
+      familyKey: 'animal-stat-estimate',
+      variantKey: 'weight',
+      item: estimate(),
+      jobId: 'job-estimate-weight',
+    });
+    const entry = wildCatalog()
+      .families.find((f) => f.familyKey === 'animal-stat-estimate')!
+      .bank!.find((e) => e.key === stored.authoring.familyBankEntry)!;
+    expect(['gestation', 'top-speed']).toContain(entry.variant);
+    expect(stored.authoring.assignedSlot.variantKey).toBe(entry.variant);
+    expect(stored.draft.prompt.ar).toBe(entry.prompt);
+    expect(stored.draft.answerPayload).toEqual({
+      mode: 'closest',
+      correctValue: entry.correctValue,
+    });
   });
 });
