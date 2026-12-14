@@ -37,6 +37,8 @@ function makeHarness(options: {
   cleanerEnabled?: boolean;
   cleanerMaxPerJob?: number;
   cleanerFn?: jest.Mock;
+  /** False: no budget service bound. A function: what `reserve` does. */
+  budget?: false | (() => Promise<unknown>);
 }) {
   const discovery = {
     isAvailable: () => true,
@@ -113,6 +115,15 @@ function makeHarness(options: {
     cleanLeakedText,
   } as unknown as GeminiImageTextCleanerProvider;
 
+  const reserve = jest.fn(
+    typeof options.budget === 'function'
+      ? options.budget
+      : async () => ({ reservedMicros: 150000 }),
+  );
+  const settle = jest.fn(async () => ({ actualMicros: 150000 }));
+  const budget =
+    options.budget === false ? undefined : ({ reserve, settle } as never);
+
   const service = new CandidateMediaEnrichmentService(
     discovery,
     ingestion,
@@ -126,10 +137,20 @@ function makeHarness(options: {
     undefined,
     undefined,
     cleaner,
+    budget,
   );
   service.pause = async () => undefined;
 
-  return { service, discovery, ingestion, visual, cleaner, cleanLeakedText };
+  return {
+    service,
+    discovery,
+    ingestion,
+    visual,
+    cleaner,
+    cleanLeakedText,
+    reserve,
+    settle,
+  };
 }
 
 function baseInput(jobId = 'job-1', candidateId = 'cand-1') {
@@ -188,7 +209,11 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
       visualCheck: (url) =>
         url.includes('cleaned.png')
           ? { status: 'clear' }
-          : { status: 'leaks', evidence: 'SNICKERS text printed on wrapper' },
+          : {
+              status: 'leaks',
+              evidence: 'SNICKERS text printed on wrapper',
+              hasReadableText: true,
+            },
     });
 
     const outcome = await h.service.enrich(baseInput());
@@ -221,6 +246,7 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
       visualCheck: () => ({
         status: 'leaks',
         evidence: 'SNICKERS still partially readable',
+        hasReadableText: true,
       }),
     });
 
@@ -250,7 +276,11 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
       visualCheck: (url) =>
         url.includes('cleaned.png')
           ? { status: 'clear' }
-          : { status: 'leaks', evidence: 'Logo visible' },
+          : {
+              status: 'leaks',
+              evidence: 'Logo visible',
+              hasReadableText: true,
+            },
     });
 
     const first = await h.service.enrich(baseInput('job-cap', 'cand-1'));
@@ -259,5 +289,174 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
     expect(first.resolved).toEqual(['item-image']);
     expect(second.resolved).toEqual([]);
     expect(h.cleanLeakedText).toHaveBeenCalledTimes(1);
+  });
+
+  it('reserves the clean against the job before sending it, and settles one image', async () => {
+    const h = makeHarness({
+      candidates: [discovered()],
+      visualCheck: (url) =>
+        url.includes('cleaned.png')
+          ? { status: 'clear' }
+          : { status: 'leaks', evidence: 'SNICKERS', hasReadableText: true },
+    });
+
+    await h.service.enrich(baseInput('job-9', 'cand-9'));
+
+    expect(h.reserve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reservationId: 'job-9:cand-9:item-image:gemini-clean',
+        jobId: 'job-9',
+        stage: 'media_edit',
+        provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+        model: 'gemini-2.5-flash-image',
+        expected: { images: 1 },
+      }),
+    );
+    expect(h.reserve.mock.invocationCallOrder[0]).toBeLessThan(
+      h.cleanLeakedText.mock.invocationCallOrder[0],
+    );
+    expect(h.settle).toHaveBeenCalledWith({
+      reservationId: 'job-9:cand-9:item-image:gemini-clean',
+      imageCount: 1,
+    });
+  });
+
+  it('sends nothing when the budget refuses (no price, or the cap is spent)', async () => {
+    const h = makeHarness({
+      candidates: [discovered()],
+      budget: async () => {
+        throw new Error('PRICING_UNAVAILABLE');
+      },
+      visualCheck: () => ({
+        status: 'leaks',
+        evidence: 'SNICKERS',
+        hasReadableText: true,
+      }),
+    });
+
+    const outcome = await h.service.enrich(baseInput());
+
+    expect(h.reserve).toHaveBeenCalledTimes(1);
+    expect(h.cleanLeakedText).not.toHaveBeenCalled();
+    expect(outcome.resolved).toEqual([]);
+  });
+
+  it('sends nothing without a budget service or a job to charge', async () => {
+    const leak = () => ({
+      status: 'leaks' as const,
+      evidence: 'SNICKERS',
+      hasReadableText: true,
+    });
+    const unbudgeted = makeHarness({
+      candidates: [discovered()],
+      budget: false,
+      visualCheck: leak,
+    });
+    await unbudgeted.service.enrich(baseInput());
+    expect(unbudgeted.cleanLeakedText).not.toHaveBeenCalled();
+
+    const jobless = makeHarness({
+      candidates: [discovered()],
+      visualCheck: leak,
+    });
+    const input = baseInput();
+    await jobless.service.enrich({
+      ...input,
+      check: { ...input.check, jobId: undefined as unknown as string },
+    });
+    expect(jobless.cleanLeakedText).not.toHaveBeenCalled();
+  });
+
+  it('settles a failed clean as billable, since the edit may have run', async () => {
+    const h = makeHarness({
+      candidates: [discovered()],
+      cleanerFn: jest.fn(async () => {
+        throw new Error('socket hang up');
+      }),
+      visualCheck: () => ({
+        status: 'leaks',
+        evidence: 'SNICKERS',
+        hasReadableText: true,
+      }),
+    });
+
+    const outcome = await h.service.enrich(baseInput('job-f', 'cand-f'));
+
+    expect(h.settle).toHaveBeenCalledWith({
+      reservationId: 'job-f:cand-f:item-image:gemini-clean',
+      timedOut: true,
+    });
+    expect(outcome.resolved).toEqual([]);
+  });
+
+  it('never pays to clean a leak that is shown, not written', async () => {
+    // The must-not-show item is in the picture, with no writing: removing
+    // text cannot fix it.
+    const h = makeHarness({
+      candidates: [discovered()],
+      visualCheck: () => ({
+        status: 'leaks',
+        evidence: 'the wrapper itself is the forbidden item',
+        hasReadableText: false,
+      }),
+    });
+
+    await h.service.enrich(baseInput());
+
+    expect(h.reserve).not.toHaveBeenCalled();
+    expect(h.cleanLeakedText).not.toHaveBeenCalled();
+  });
+
+  it('never pays to clean a leaking picture of something else', async () => {
+    const h = makeHarness({
+      candidates: [discovered()],
+      visualCheck: () => ({
+        status: 'leaks',
+        evidence: 'TWIX printed on wrapper',
+        hasReadableText: true,
+        depictsSubject: false,
+      }),
+    });
+
+    await h.service.enrich(baseInput());
+
+    expect(h.reserve).not.toHaveBeenCalled();
+    expect(h.cleanLeakedText).not.toHaveBeenCalled();
+  });
+
+  it('cleans the leaking picture confirmed to show the subject before an unconfirmed one', async () => {
+    const unsure = discovered({
+      downloadUrl: 'https://images.example.com/unsure.jpg',
+      originalUrl: 'https://images.example.com/unsure.jpg',
+      title: 'chocolate bar',
+    });
+    const confirmed = discovered({
+      rank: 2,
+      downloadUrl: 'https://images.example.com/confirmed.jpg',
+      originalUrl: 'https://images.example.com/confirmed.jpg',
+    });
+    const h = makeHarness({
+      candidates: [unsure, confirmed],
+      visualCheck: (url) =>
+        url.includes('cleaned.png')
+          ? { status: 'clear' }
+          : url.includes('confirmed')
+            ? {
+                status: 'leaks',
+                evidence: 'SNICKERS',
+                hasReadableText: true,
+                depictsSubject: true,
+              }
+            : { status: 'leaks', evidence: 'SNICKERS', hasReadableText: true },
+    });
+
+    await h.service.enrich(baseInput());
+
+    expect(h.cleanLeakedText).toHaveBeenCalledTimes(1);
+    expect(h.ingestion.ingestRemote).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        url: 'https://images.example.com/confirmed.jpg',
+      }),
+    );
   });
 });

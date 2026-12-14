@@ -765,7 +765,18 @@ export class MediaVisualCheckService {
           .slice(0, 300);
       if (verdict.leaks) {
         const evidence = evidenceOf([verdict.readableText, verdict.reason]);
-        return { status: 'leaks', ...(evidence ? { evidence } : {}) };
+        return {
+          status: 'leaks',
+          ...(evidence ? { evidence } : {}),
+          // What a text remover needs to know before it is paid: is the
+          // leak written, and is this the subject at all.
+          ...(typeof verdict.readableText === 'string'
+            ? { hasReadableText: verdict.readableText.trim().length > 0 }
+            : {}),
+          ...(typeof verdict.depictsSubject === 'boolean'
+            ? { depictsSubject: verdict.depictsSubject }
+            : {}),
+        };
       }
       if (input.inGameSubject) {
         // Both must be an explicit yes. A missing field is a look that did

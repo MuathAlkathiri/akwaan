@@ -67,7 +67,11 @@ import {
   cutSongOpening,
   TRIMMED_MP3_BITS_PER_SECOND,
 } from './song-opening-cutter';
-import { GeminiImageTextCleanerProvider } from '../infrastructure/gemini-image-text-cleaner.provider';
+import {
+  GEMINI_IMAGE_CLEAN_PROVIDER,
+  GeminiImageTextCleanerProvider,
+} from '../infrastructure/gemini-image-text-cleaner.provider';
+import { EngineBudgetService } from './engine-budget.service';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
@@ -268,7 +272,42 @@ export class CandidateMediaEnrichmentService {
     @Optional() private readonly youtube?: YoutubeSongSearchProvider,
     @Optional()
     private readonly imageTextCleaner?: GeminiImageTextCleanerProvider,
+    @Optional() private readonly budget?: EngineBudgetService,
   ) {}
+
+  /**
+   * One Gemini text-clean, paid through the job's budget like every other
+   * paid call: reserved before (failing closed on a missing price or an
+   * exhausted cap, so nothing is sent), settled after. A failure settles as
+   * billable, since the provider may have run the edit.
+   */
+  private async budgetedGeminiClean<T>(
+    jobId: string,
+    reservationId: string,
+    call: () => Promise<T>,
+  ): Promise<T> {
+    await this.budget!.reserve({
+      reservationId,
+      jobId,
+      stage: 'media_edit',
+      provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+      model: this.imageTextCleaner!.modelName,
+      expected: { images: 1 },
+    });
+    this.recordGeminiClean(jobId);
+    try {
+      const result = await call();
+      await this.budget!.settle({ reservationId, imageCount: 1 }).catch(
+        () => undefined,
+      );
+      return result;
+    } catch (error) {
+      await this.budget!.settle({ reservationId, timedOut: true }).catch(
+        () => undefined,
+      );
+      throw error;
+    }
+  }
 
   private canUseGeminiClean(jobId: string | undefined): boolean {
     if (!this.imageTextCleaner?.isEnabled()) return false;
@@ -906,11 +945,15 @@ export class CandidateMediaEnrichmentService {
       // best on-subject candidate that failed ONLY because text/title/logo was
       // visible (`leaks`), send it to Gemini Image Clean (isolated budget key),
       // and re-verify the edited image with the existing visual check.
+      // Paid, so never without a job to charge it to.
+      const cleanJobId = input.check?.jobId;
       if (
         attached === null &&
         !storageFailed &&
         !colourTargetPart &&
-        this.canUseGeminiClean(input.check?.jobId)
+        cleanJobId &&
+        this.budget &&
+        this.canUseGeminiClean(cleanJobId)
       ) {
         const allCandidates: DiscoveredMedia[] = [];
         const seenUrls = new Set<string>();
@@ -920,9 +963,21 @@ export class CandidateMediaEnrichmentService {
           seenUrls.add(urlKey);
           allCandidates.push(candidate);
         }
-        const leakingMedia = allCandidates.find(
-          (candidate) => looks.get(shown(candidate))?.status === 'leaks',
-        );
+        // Only a picture whose leak is writing (a text remover cannot hide
+        // a thing that is shown) and that is not known to be of something
+        // else. One the look confirmed is the subject comes first.
+        const textLeaks = allCandidates.filter((candidate) => {
+          const seen = looks.get(shown(candidate));
+          return (
+            seen?.status === 'leaks' &&
+            seen.hasReadableText === true &&
+            seen.depictsSubject !== false
+          );
+        });
+        const leakingMedia =
+          textLeaks.find(
+            (candidate) => looks.get(shown(candidate))?.depictsSubject === true,
+          ) ?? textLeaks[0];
         if (leakingMedia && this.imageTextCleaner) {
           const leakingSeen = looks.get(shown(leakingMedia));
           try {
@@ -948,19 +1003,24 @@ export class CandidateMediaEnrichmentService {
                 originalIngested.asset.url,
               );
               if (originalStored && originalStored.bytes.length > 0) {
-                this.recordGeminiClean(input.check?.jobId);
-                const cleaned = await this.imageTextCleaner.cleanLeakedText({
-                  imageBytes: originalStored.bytes,
-                  mimetype: originalStored.mimetype,
-                  subject: intent.subject,
-                  subjectAr: intent.subjectAr,
-                  gameTitle: inGame?.title,
-                  forbiddenTerms: [
-                    ...intent.mustNotShow,
-                    ...(input.check?.acceptedAnswers ?? []),
-                  ],
-                  leakedEvidence: leakingSeen?.evidence,
-                });
+                const cleaner = this.imageTextCleaner;
+                const cleaned = await this.budgetedGeminiClean(
+                  cleanJobId,
+                  `${cleanJobId}:${input.check?.candidateId ?? 'candidate'}:${requirement.slotKey}:gemini-clean`,
+                  () =>
+                    cleaner.cleanLeakedText({
+                      imageBytes: originalStored.bytes,
+                      mimetype: originalStored.mimetype,
+                      subject: intent.subject,
+                      subjectAr: intent.subjectAr,
+                      gameTitle: inGame?.title,
+                      forbiddenTerms: [
+                        ...intent.mustNotShow,
+                        ...(input.check?.acceptedAnswers ?? []),
+                      ],
+                      leakedEvidence: leakingSeen?.evidence,
+                    }),
+                );
                 const cleanedIngested = await this.ingestion.ingestBytes({
                   bytes: cleaned.imageBytes,
                   acquisition: 'edit',

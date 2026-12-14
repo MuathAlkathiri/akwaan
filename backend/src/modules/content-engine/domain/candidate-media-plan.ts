@@ -174,6 +174,18 @@ export interface MediaVisualCheck {
   extractedHex?: string;
   /** Structured verdict from `checkOddPieceOriginal` for Cars Odd Piece originals. */
   oddPieceCheck?: OddPieceOriginalVisualCheckDetails;
+  /**
+   * On a `leaks` verdict: whether the look read any writing in the picture.
+   * False means the leak is something shown, not written, so no text
+   * removal can clear it.
+   */
+  hasReadableText?: boolean;
+  /**
+   * On a `leaks` verdict, when the look was asked: whether the picture shows
+   * the subject at all. A leak is decided before the subject is, so a
+   * leaking picture may be of something else.
+   */
+  depictsSubject?: boolean;
 }
 
 export interface CandidateMediaSlot {
