@@ -180,7 +180,7 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
     }
   });
 
-  it('makes both quote families Bomb text cards, paused until their verified bank', () => {
+  it('makes both quote families Bomb text cards, active on their verified two-source bank', () => {
     const prompts: Record<string, [string, string]> = {
       'quote-missing-word': ['missing-word', 'وش الكلمة الناقصة؟'],
       'quote-to-movie': ['name-the-movie', 'من أي فيلم هالمقولة؟'],
@@ -190,9 +190,16 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
       expect(f).toMatchObject({
         modality: 'text',
         evidenceType: 'none',
-        status: 'paused',
+        status: 'active',
       });
-      expect(f.pausedReason).toMatch(/D-140/);
+      expect(f.pausedReason).toBeUndefined();
+      // D-140: a card's line only ever comes from a bank read in two sources.
+      // disney-pixar «الكلمة الناقصة» holds 4: one line was left out.
+      expect(f.bank!.length).toBeGreaterThanOrEqual(4);
+      for (const entry of f.bank!) {
+        expect([entry.key, entry.variant]).toEqual([entry.key, variant]);
+        expect(entry.readings!.length).toBeGreaterThanOrEqual(2);
+      }
       expect(f.variants).toEqual([
         expect.objectContaining({ key: variant, prompt }),
       ]);
@@ -210,9 +217,18 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
     else expect(alias?.status).toBe('active');
   });
 
-  it('carries no bank entry yet: banks come from verified files', () => {
-    for (const f of catalog.families)
-      expect([f.familyKey, f.bank ?? []]).toEqual([f.familyKey, []]);
+  it('banks only the verified families (2026-12-14): the timeline and the two quote cards', () => {
+    const banked = catalog.families
+      .filter((f) => f.bank?.length)
+      .map((f) => f.familyKey)
+      .sort();
+    expect(banked).toEqual(
+      ['movie-timeline', 'quote-missing-word', 'quote-to-movie'].sort(),
+    );
+    for (const entry of family('movie-timeline').bank!) {
+      expect(entry.slider?.mode).toBe('between-anchors');
+      expect(entry.readings!.length).toBeGreaterThanOrEqual(3);
+    }
   });
 });
 

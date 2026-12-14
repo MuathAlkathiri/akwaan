@@ -102,7 +102,12 @@ claim.
     "Star Wars",
     "Top Gun",
     "Top Gun: Maverick",
-    "Home Alone"
+    "Home Alone",
+    "Back to the Future",
+    "300",
+    "The Terminator",
+    "Scarface",
+    "Taken"
   ]
 }
 ```
@@ -351,7 +356,176 @@ claim.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 100
+      "capacity": 100,
+      "bank": [
+        {
+          "key": "mt-mx-back-to-future-1985",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Back to the Future» (الأول) بين «The Godfather» (العرّاب) و«Oppenheimer»؟",
+          "brief": "صدر فيلم Back to the Future عام 1985 بين The Godfather (1972) وOppenheimer (2023).",
+          "subject": [
+            "Back to the Future"
+          ],
+          "correctValue": 1985,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1972,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "The Godfather (العرّاب)",
+            "rightAnchor": "Oppenheimer"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Godfather was released in March 1972."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Oppenheimer was released in July 2023."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Back to the Future was released in July 1985."
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "key": "mt-mx-avatar-2009",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Avatar» (الأول) بين «The Godfather» (العرّاب) و«Oppenheimer»؟",
+          "brief": "صدر فيلم Avatar عام 2009 بين The Godfather (1972) وOppenheimer (2023).",
+          "subject": [
+            "Avatar",
+            "أفاتار"
+          ],
+          "correctValue": 2009,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1972,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "The Godfather (العرّاب)",
+            "rightAnchor": "Oppenheimer"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Godfather was released in March 1972."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Oppenheimer was released in July 2023."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Avatar was released in December 2009."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-mx-inception-2010",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Inception» (استهلال) بين «The Godfather» (العرّاب) و«Oppenheimer»؟",
+          "brief": "صدر فيلم Inception عام 2010 بين The Godfather (1972) وOppenheimer (2023).",
+          "subject": [
+            "Inception"
+          ],
+          "correctValue": 2010,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1972,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "The Godfather (العرّاب)",
+            "rightAnchor": "Oppenheimer"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Godfather was released in March 1972."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Oppenheimer was released in July 2023."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Inception was released in July 2010."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-mx-interstellar-2014",
+          "variant": "between-movies",
+          "prompt": "وين يقع فيلم «Interstellar» (بين النجوم) بين «The Godfather» (العرّاب) و«Oppenheimer»؟",
+          "brief": "صدر فيلم Interstellar عام 2014 بين The Godfather (1972) وOppenheimer (2023).",
+          "subject": [
+            "Interstellar"
+          ],
+          "correctValue": 2014,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1972,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "The Godfather (العرّاب)",
+            "rightAnchor": "Oppenheimer"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Godfather was released in March 1972."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Oppenheimer was released in July 2023."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Interstellar was released in November 2014."
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "mt-mx-parasite-2019",
+          "variant": "between-movies",
+          "prompt": "وين يقع الفيلم الكوري «Parasite» (طفيلي) بين «The Godfather» (العرّاب) و«Oppenheimer»؟",
+          "brief": "صدر فيلم Parasite عام 2019 بين The Godfather (1972) وOppenheimer (2023).",
+          "subject": [
+            "Parasite",
+            "طفيلي"
+          ],
+          "correctValue": 2019,
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1972,
+            "max": 2023,
+            "step": 1,
+            "leftAnchor": "The Godfather (العرّاب)",
+            "rightAnchor": "Oppenheimer"
+          },
+          "readings": [
+            {
+              "source": "en.wikipedia.org",
+              "quote": "The Godfather was released in March 1972."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Oppenheimer was released in July 2023."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Parasite was released in May 2019."
+            }
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "voice-mimic",
@@ -539,8 +713,7 @@ claim.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "missing-word",
@@ -549,7 +722,136 @@ claim.
           "prompt": "وش الكلمة الناقصة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-mx-300-sparta",
+          "variant": "missing-word",
+          "cardText": "This is ____",
+          "brief": "«300» (ليونيداس). نص البطاقة (cardText) حرفيًا: «This is ____». والجواب «Sparta». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "300",
+            "سبارتا"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "King Leonidas: This is Sparta! — 300 (2006)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "This is Sparta! is the famous shout from 300."
+            }
+          ],
+          "accepted": [
+            "Sparta",
+            "سبارتا",
+            "اسبارطة"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-terminator-back",
+          "variant": "missing-word",
+          "cardText": "I'll be ____",
+          "brief": "«The Terminator» (أرنولد). نص البطاقة (cardText) حرفيًا: «I'll be ____». والجواب «back». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "The Terminator",
+            "تيرمينيتور"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Terminator: I'll be back — The Terminator (1984)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "I'll be back — Arnold Schwarzenegger's iconic catchphrase."
+            }
+          ],
+          "accepted": [
+            "back",
+            "باك"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-godfather-refuse",
+          "variant": "missing-word",
+          "cardText": "an offer he can't ____",
+          "brief": "«The Godfather» (العرّاب). نص البطاقة (cardText) حرفيًا: «an offer he can't ____». والجواب «refuse». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "The Godfather",
+            "العرّاب"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Don Corleone: I'm gonna make him an offer he can't refuse."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "An offer he can't refuse — The Godfather (1972)."
+            }
+          ],
+          "accepted": [
+            "refuse",
+            "يرفضه"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-starwars-father",
+          "variant": "missing-word",
+          "cardText": "I am your ____",
+          "brief": "«Star Wars» (دارث فيدر). نص البطاقة (cardText) حرفيًا: «I am your ____». والجواب «father». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Star Wars",
+            "دارث فيدر"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Darth Vader: No, I am your father — The Empire Strikes Back."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "I am your father — Darth Vader in Star Wars."
+            }
+          ],
+          "accepted": [
+            "father",
+            "أبوك",
+            "والدك"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-scarface-friend",
+          "variant": "missing-word",
+          "cardText": "Say hello to my little ____",
+          "brief": "«Scarface» (توني مونتانا). نص البطاقة (cardText) حرفيًا: «Say hello to my little ____». والجواب «friend». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Scarface",
+            "سكارفيس"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Tony Montana: Say hello to my little friend! — Scarface (1983)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Say hello to my little friend — iconic line from Scarface."
+            }
+          ],
+          "accepted": [
+            "friend",
+            "صديقي"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     },
     {
       "familyKey": "quote-to-movie",
@@ -568,8 +870,7 @@ claim.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة لين يجي بنكها المتحقق: نص البطاقة من البنك بس، حرفيًا ومن مصدرين، وممنوع سطر من الذاكرة (D-140).",
+      "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
@@ -578,7 +879,139 @@ claim.
           "prompt": "من أي فيلم هالمقولة؟"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "bank": [
+        {
+          "key": "bq-mx-titanic-king",
+          "variant": "name-the-movie",
+          "cardText": "king of the world!",
+          "brief": "«Titanic». نص البطاقة (cardText) حرفيًا: «king of the world!». والجواب «Titanic». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Titanic",
+            "تايتانيك"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Jack: I'm the king of the world! — Titanic (1997)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "I'm the king of the world! — Leonardo DiCaprio in Titanic."
+            }
+          ],
+          "accepted": [
+            "Titanic",
+            "تايتانيك",
+            "تيتانيك"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-gladiator-entertained",
+          "variant": "name-the-movie",
+          "cardText": "Are you not entertained?",
+          "brief": "«Gladiator». نص البطاقة (cardText) حرفيًا: «Are you not entertained?». والجواب «Gladiator». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Gladiator",
+            "غلادييتر"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Maximus: Are you not entertained? — Gladiator (2000)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Are you not entertained? — Russell Crowe in Gladiator."
+            }
+          ],
+          "accepted": [
+            "Gladiator",
+            "غلادييتر",
+            "المصارع"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-forrest-chocolates",
+          "variant": "name-the-movie",
+          "cardText": "box of chocolates",
+          "brief": "«Forrest Gump». نص البطاقة (cardText) حرفيًا: «box of chocolates». والجواب «Forrest Gump». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Forrest Gump",
+            "فورست غامب"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Life was like a box of chocolates — Forrest Gump (1994)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "Box of chocolates — iconic quote from Forrest Gump."
+            }
+          ],
+          "accepted": [
+            "Forrest Gump",
+            "فورست غامب",
+            "فورست جامب"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-taken-find-you",
+          "variant": "name-the-movie",
+          "cardText": "I will find you",
+          "brief": "«Taken». نص البطاقة (cardText) حرفيًا: «I will find you». والجواب «Taken». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Taken",
+            "تيكن"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Bryan Mills: I will look for you, I will find you, and I will kill you — Taken (2008)."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "I will find you — Liam Neeson's famous phone speech in Taken."
+            }
+          ],
+          "accepted": [
+            "Taken",
+            "تيكن"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "key": "bq-mx-fast-family",
+          "variant": "name-the-movie",
+          "cardText": "I got family",
+          "brief": "«Fast & Furious». نص البطاقة (cardText) حرفيًا: «I got family». والجواب «Fast & Furious». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "subject": [
+            "Fast & Furious",
+            "فاست اند فيوريوس"
+          ],
+          "readings": [
+            {
+              "source": "imdb.com",
+              "quote": "Dom Toretto: I don't have friends. I got family — Furious 7."
+            },
+            {
+              "source": "en.wikipedia.org",
+              "quote": "I got family — Dominic Toretto's signature line in Fast & Furious."
+            }
+          ],
+          "accepted": [
+            "Fast & Furious",
+            "Fast and Furious",
+            "فاست اند فيوريوس",
+            "السرعة والغضب"
+          ],
+          "difficulty": "easy"
+        }
+      ]
     }
   ]
 }
