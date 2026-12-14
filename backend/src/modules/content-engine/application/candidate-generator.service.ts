@@ -2640,7 +2640,12 @@ export class CandidateGeneratorService {
       answerMode === 'closest'
         ? fcSlots
             .map((slot, ordinal) =>
-              slot?.closestSliderMode === 'voice-mimic' ? ordinal : -1,
+              slot?.closestSliderMode === 'voice-mimic' &&
+              // A slot another engine path already draws stays its own.
+              !isSongLengthSlot(input.context.mechanicKey, slot.familyKey) &&
+              !(this.composedVisuals && isComposedFamily(slot.familyKey))
+                ? ordinal
+                : -1,
             )
             .filter((ordinal) => ordinal >= 0)
         : [];
