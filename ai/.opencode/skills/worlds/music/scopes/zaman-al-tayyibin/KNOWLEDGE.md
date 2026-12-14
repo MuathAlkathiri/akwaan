@@ -138,7 +138,7 @@ credits, chart and view counts, anything about an artist's death.
       "playerSolve": "ثبّت الحقبة من المطرب وأسلوب الأغنية (زمن الأبيض والأسود، الإذاعة، الكاسيت)، وبعدها ضيّق.",
       "modality": "text",
       "evidenceType": "none",
-      "closestSliderMode": "numeric-range",
+      "closestSliderMode": "numeric-references",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -155,10 +155,39 @@ credits, chart and view counts, anything about an artist's death.
           "key": "song-year",
           "name": "سنة الأغنية",
           "brief": "سنة الإصدار الأصلي لأغنية واحدة، من مصدر خارج المتجر، على مسطرة 1940–2000",
-          "closestSliderMode": "numeric-range"
+          "closestSliderMode": "numeric-references"
         }
       ],
       "capacity": 60
+    },
+    {
+      "familyKey": "era-timeline",
+      "name": "وين تقع على الخط؟",
+      "description": "موضع أغنية مشهورة من زمن الطيبين على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "between-songs",
+          "name": "بين أغنيتين",
+          "brief": "موضع أغنية مشهورة بين أغنية قديمة أيقونية وأغنية حديثة أيقونية من السكوب",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 100
     },
     {
       "familyKey": "song-length",

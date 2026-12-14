@@ -208,6 +208,12 @@ export interface CandidateMediaPendingFetch {
   title: string;
   /** Where the reviewer said the clip starts; absent, the server listens for it. */
   startSeconds?: number;
+  /**
+   * A pinned clip's exact length (`voice-mimic-clips.data.ts`): the server
+   * cuts `startSeconds` to `startSeconds + durationSeconds` as it is, and
+   * listens for nothing. Absent, the clip's length is the server's default.
+   */
+  durationSeconds?: number;
   chosenBy: string;
   chosenAt: string;
 }

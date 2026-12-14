@@ -182,6 +182,7 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
         title: 'شارة القناص · Spacetoon',
         song: 'شارة القناص - سبيستون',
         startSeconds: null,
+        durationSeconds: null,
         chosenAt: '2026-12-11T10:00:00.000Z',
         expectedMediaReviewRevision: 1,
       },
@@ -242,6 +243,68 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
       type: 'audio',
       assets: [{ url: URL_MP3 }],
     });
+  });
+
+  it('cuts a pinned clip at its exact window, fractions kept, without listening', async () => {
+    const { service, candidates, trimmer, audioCheck } = build(
+      candidate({
+        failureReason: 'AWAITING_LOCAL_FETCH',
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          startSeconds: 42.5,
+          durationSeconds: 3,
+          chosenBy: 'pinned-voice-mimic:test-aah',
+          chosenAt: '2026-12-14T10:00:00.000Z',
+        },
+      }),
+    );
+    await service.attachUpload(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+      mp3,
+      actor,
+    );
+    expect(audioCheck.locateVocalStart).not.toHaveBeenCalled();
+    // Not the song-opening default length, and the start not floored.
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 42.5,
+      durationSeconds: 3,
+    });
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].provenance.licenceNote).toContain(
+      'from 42.5s, 3s',
+    );
+  });
+
+  it('refuses a pinned window that runs past the end of the recording', async () => {
+    const { service, trimmer } = build(
+      candidate({
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          startSeconds: 118,
+          durationSeconds: 3,
+          chosenBy: 'pinned-voice-mimic:test-aah',
+          chosenAt: '2026-12-14T10:00:00.000Z',
+        },
+      }),
+    );
+    await expect(
+      service.attachUpload(
+        'cand-1',
+        'song-audio',
+        { expectedMediaReviewRevision: 1, derivedFromUrl: WATCH },
+        mp3,
+        actor,
+      ),
+    ).rejects.toMatchObject({
+      response: expect.objectContaining({ code: 'START_BEYOND_RECORDING' }),
+    });
+    expect(trimmer.cutMp3).not.toHaveBeenCalled();
   });
 
   it('starts where the reviewer said, without listening', async () => {
