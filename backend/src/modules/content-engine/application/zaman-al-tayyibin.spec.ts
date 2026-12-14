@@ -614,7 +614,7 @@ describe('زمن الطيبين: من أول نغمة from pinned songs', () => 
     );
   });
 
-  it('holds back a second song by the same singer', () => {
+  it('asks a singer twice only once no other singer is left (owner, 2026-12-15)', () => {
     const catalog = {
       songs: [
         {
@@ -665,7 +665,61 @@ describe('زمن الطيبين: من أول نغمة from pinned songs', () => 
       'match',
       { mechanicKey: 'first-note', songCatalog: catalog },
     );
-    expect(second.authoring?.songCatalogMiss).toBe('S02 (singer twice)');
+    // Only طلال مداح in the catalog: his second song stands.
+    expect(second.authoring?.songCatalogMiss).toBeUndefined();
+    expect(second.authoring?.pinnedSong).toBe('talal-maddah/zaman-al-samt');
+    // With another singer unused, the second song gives way to theirs.
+    const OTHER: FirstNoteArtist = {
+      name: 'Other Singer',
+      nameAr: 'مطرب آخر',
+      itunesName: 'Other Singer',
+      artistId: 777,
+    };
+    const [, swapped] = generator.parse(
+      JSON.stringify({
+        candidates: [
+          {
+            songId: 'S01',
+            clueKind: 'artist',
+            acceptedAnswers: [],
+            factualClaims: ['a'],
+          },
+          {
+            songId: 'S02',
+            clueKind: 'artist',
+            acceptedAnswers: [],
+            factualClaims: ['b'],
+          },
+        ],
+      }),
+      2,
+      'match',
+      {
+        mechanicKey: 'first-note',
+        songCatalog: {
+          songs: [
+            ...catalog.songs,
+            {
+              id: 'S03',
+              tier: 'classic' as const,
+              artist: OTHER,
+              track: storeTrack(3, OTHER.artistId),
+              pinned: pin({
+                key: 'other/song',
+                artist: OTHER,
+                trackId: 3,
+                titleAr: 'أغنية أخرى',
+                titleStore: 'Ughniya Ukhra',
+              }),
+            },
+          ],
+        },
+      },
+    );
+    expect(swapped.authoring).toMatchObject({
+      pinnedSong: 'other/song',
+      pinFor: 'talal-maddah/zaman-al-samt (singer twice)',
+    });
   });
 });
 

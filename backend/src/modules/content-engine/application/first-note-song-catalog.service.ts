@@ -280,10 +280,13 @@ export class FirstNoteSongCatalogService {
       const want = needed[fame] ?? 0;
       if (!want) continue;
       chosen.push(
-        ...this.shuffle(
-          scope.songs.filter(
-            (song) =>
-              song.fame === fame && !used.has(firstNoteEntityId(song.trackId)),
+        ...singersFirst(
+          this.shuffle(
+            scope.songs.filter(
+              (song) =>
+                song.fame === fame &&
+                !used.has(firstNoteEntityId(song.trackId)),
+            ),
           ),
         ).slice(0, want + PINNED_SPARE_PER_FAME),
       );
@@ -451,6 +454,29 @@ export class FirstNoteSongCatalogService {
   }
 }
 
+/**
+ * Pins in the order a batch spends them (owner, 2026-12-15): one song of each
+ * singer, then each singer's second, and so on. A singer repeats only once
+ * every singer has a song, and no song twice.
+ */
+export function singersFirst<T extends Pick<FirstNotePinnedSong, 'artist'>>(
+  songs: readonly T[],
+): T[] {
+  const bySinger = new Map<number, T[]>();
+  for (const song of songs) {
+    const list = bySinger.get(song.artist.artistId) ?? [];
+    list.push(song);
+    bySinger.set(song.artist.artistId, list);
+  }
+  const ordered: T[] = [];
+  for (let round = 0; ordered.length < songs.length; round += 1) {
+    for (const list of bySinger.values()) {
+      if (list[round]) ordered.push(list[round]);
+    }
+  }
+  return ordered;
+}
+
 /** The catalog as the model reads it, grouped by tier. */
 export function formatFirstNoteSongCatalog(
   catalog: FirstNoteSongCatalog | null | undefined,
@@ -500,7 +526,7 @@ export function formatFirstNoteSongCatalog(
 function formatPinnedSongCatalog(catalog: FirstNoteSongCatalog): string {
   const lines: string[] = [
     '## SONG CATALOG (id | singer | title | country | era)',
-    "Every song comes from this list: put its id in songId. Never a song that is not listed, never one id twice, never two songs by one singer in the batch. Pick from the fame the slot's Direction names. The title is given: copy it into songTitleAr and add other names fans use to acceptedAnswers.",
+    "Every song comes from this list: put its id in songId. Never a song that is not listed, never one id twice. One song per singer first: a second song of a singer only once every singer listed for the slot's fame has one in the batch. Pick from the fame the slot's Direction names. The title is given: copy it into songTitleAr and add other names fans use to acceptedAnswers.",
     'Clues here: artist (the engine writes the singer), era (only for a song whose era is listed; the engine writes the decade), other (the country and colour of the song, e.g. «طرب كويتي»). Never the year, never an album.',
   ];
   for (const fame of FIRST_NOTE_SONG_FAMES) {

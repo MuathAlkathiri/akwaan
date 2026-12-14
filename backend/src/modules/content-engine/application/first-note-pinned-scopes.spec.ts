@@ -4,7 +4,11 @@ import {
   firstNoteSongsOf,
   validateFirstNoteSongRegistry,
 } from '../domain/first-note-songs';
-import { pinsCoverBatch } from '../domain/first-note-open-songs';
+import {
+  openSongSlotFames,
+  pinnedSlotsCovered,
+  pinsCoverBatch,
+} from '../domain/first-note-open-songs';
 
 /**
  * من أول نغمة in the seven country Music Scopes pinned on 2026-12-14: each
@@ -151,19 +155,22 @@ describe.each(SCOPES)('من أول نغمة in %s', (scope) => {
       expect(held).not.toContain(entityId(song.track.trackId));
   });
 
-  it('covers a batch from pins while unused singers are enough, then goes to open songs', () => {
+  it('covers a batch from pins while unused pins are enough, then fills the rest with open songs', () => {
     const keys = (n: number) =>
       Array.from({ length: n }, (_, i) => MUSIC_TEMPLATES[i % 4]);
-    // One song per singer in a batch: the singers bound what pins can cover.
+    const pins = pinned.songs.length;
+    // A singer may fill two slots (owner, 2026-12-15): the pins, not the
+    // singers, bound what a batch takes from them.
     expect(
-      pinsCoverBatch(pinned, { count: singers, variantKeys: keys(singers) }),
+      pinsCoverBatch(pinned, { count: pins, variantKeys: keys(pins) }),
     ).toBe(true);
     expect(
-      pinsCoverBatch(pinned, {
-        count: singers + 1,
-        variantKeys: keys(singers + 1),
-      }),
+      pinsCoverBatch(pinned, { count: pins + 1, variantKeys: keys(pins + 1) }),
     ).toBe(false);
+    // One more slot than pins: every pin is spent, and one slot is open.
+    expect(
+      pinnedSlotsCovered(pinned.songs, openSongSlotFames(keys(pins + 1))),
+    ).toBe(pins);
     // Every pin in the library: the batch is the model's (open songs).
     expect(
       pinsCoverBatch(pinned, {
@@ -172,5 +179,25 @@ describe.each(SCOPES)('من أول نغمة in %s', (scope) => {
         usedEntityIds: pinned.songs.map((song) => entityId(song.trackId)),
       }),
     ).toBe(false);
+  });
+
+  it('lists one song of each singer before any singer twice', async () => {
+    const service = new FirstNoteSongCatalogService(storeFor(), {
+      sleep: async () => undefined,
+    });
+    const catalog = await service.build({
+      scopeKey: scope,
+      count: singers + 2,
+      variantKeys: [],
+    });
+    const fame = (song: { pinned?: { fame: string } }) => song.pinned!.fame;
+    for (const famed of ['icon', 'known']) {
+      const artists = catalog!.songs
+        .filter((song) => fame(song) === famed)
+        .map((song) => song.artist.artistId);
+      const distinct = new Set(artists).size;
+      // The first `distinct` songs of a fame are each a different singer.
+      expect(new Set(artists.slice(0, distinct)).size).toBe(distinct);
+    }
   });
 });
