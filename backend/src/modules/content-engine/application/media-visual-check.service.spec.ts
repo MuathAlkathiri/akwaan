@@ -130,6 +130,36 @@ describe('MediaVisualCheckService', () => {
     expect(await service.check(request)).toEqual({
       status: 'leaks',
       evidence: 'CRYSTAL PALACE F.C. — The ribbon spells the club name.',
+      hasReadableText: true,
+    });
+  });
+
+  it('says when a leak has no writing to remove, and when it is not the subject', async () => {
+    // What the Gemini text-clean reads before it is paid for anything.
+    const shown = build({
+      reply: {
+        readableText: '',
+        leaks: true,
+        reason: 'The forbidden trophy itself is in the picture.',
+      },
+    });
+    expect(await shown.service.check(request)).toEqual({
+      status: 'leaks',
+      evidence: 'The forbidden trophy itself is in the picture.',
+      hasReadableText: false,
+    });
+    const elsewhere = build({
+      reply: {
+        readableText: 'TWIX',
+        leaks: true,
+        depictsSubject: false,
+        reason: 'A different bar, labelled.',
+      },
+    });
+    expect(await elsewhere.service.check(request)).toMatchObject({
+      status: 'leaks',
+      hasReadableText: true,
+      depictsSubject: false,
     });
   });
 
