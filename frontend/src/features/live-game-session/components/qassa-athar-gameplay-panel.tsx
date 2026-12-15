@@ -227,9 +227,13 @@ function ClueTable({
         cell.verdict === "match" ? "bg-brand-mint-tint" : "bg-brand-coral-tint",
       )}
     >
+      {/* Wraps rather than truncates: on a narrow stage «190 كجم» used to
+          come out as «19…», which is no clue at all. Two lines fit every
+          row height; a word longer than the cell breaks rather than hides. */}
       <span
+        data-testid="qassa-athar-cell-label"
         className={cn(
-          "truncate font-display font-bold",
+          "line-clamp-2 min-w-0 font-display font-bold leading-[1.1] [overflow-wrap:anywhere]",
           /^[\d.]+$/.test(cell.labelAr) && "akwaan-numeral",
           roomy ? "text-[17px]" : tight ? "text-[14px]" : "text-[16px]",
         )}
@@ -260,7 +264,11 @@ function ClueTable({
       data-rows={rowCount}
       className="grid shrink-0"
       style={{
-        gridTemplateColumns: `220px repeat(${Math.max(view.columns.length, 1)}, minmax(0, 1fr))`,
+        // A value column is never narrower than its widest value: a squeezed
+        // column used to cut «190 كجم» to «19…» without anything overflowing,
+        // so FitStage kept the stage large. Too narrow now overflows instead,
+        // and the whole stage is zoomed down until every value shows.
+        gridTemplateColumns: `220px repeat(${Math.max(view.columns.length, 1)}, minmax(max-content, 1fr))`,
         gap: packed ? 4 : tight ? 5 : 8,
         gridTemplateRows: `${tight ? 32 : 38}px repeat(${Math.max(rowCount, 1)}, ${packed ? 34 : QASSA_ATHAR_ROW_HEIGHT[density]}px)`,
       }}
@@ -314,7 +322,8 @@ function ClueTable({
             )}
           >
             <TeamDot className={dotOf(view.activeTeamId)} />
-            <span className="truncate text-[15px] font-bold text-brand-plum">
+            {/* A long team name wraps under the dot rather than losing «يختارون». */}
+            <span className="line-clamp-2 min-w-0 text-[15px] font-bold leading-[1.15] text-brand-plum">
               {teamName(view.activeTeamId)} يختارون…
             </span>
           </div>
@@ -738,9 +747,13 @@ export function QassaAtharGameplayPanel({
         />
         {preparing}
         {view.phase !== "preparing" && (
+          /* Never clips. A card that hid its overflow shrank on a short
+              screen and cut the table's last rows and numbers off, and
+              FitStage, which only sees overflow that shows, never zoomed it
+              down. Too big now spills, and FitStage shrinks the stage. */
           <main
             className={cn(
-              "flex flex-1 flex-col items-stretch gap-5 rounded-[28px] bg-brand-paper px-4 py-4 lg:min-h-0 lg:flex-row lg:gap-9 lg:overflow-hidden lg:px-8 lg:py-[22px] shadow-[7px_8px_0_hsl(var(--brand-navy))]",
+              "flex flex-1 flex-col items-stretch gap-5 rounded-[28px] bg-brand-paper px-4 py-4 lg:flex-row lg:gap-9 lg:px-8 lg:py-[22px] shadow-[7px_8px_0_hsl(var(--brand-navy))]",
               NAVY,
             )}
           >

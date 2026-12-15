@@ -534,7 +534,7 @@ function AkwaanHero() {
       </div>
 
       <Dialog open={joinOpen} onOpenChange={setJoinOpen}>
-        <DialogContent dir="rtl" className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
+        <DialogContent dir="rtl" className="max-h-[calc(100dvh/var(--host-zoom,1)_-_2rem)] overflow-y-auto sm:max-w-md">
           <DialogHeader className="text-right sm:text-right">
             <DialogTitle className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
               ادخل غرفة المباراة

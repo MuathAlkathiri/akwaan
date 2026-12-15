@@ -36,7 +36,7 @@ export function MovingXoQuestion({
           controls
           playsInline
           src={getMediaUrl(asset.url)}
-          className="mx-auto max-h-[36dvh] w-full max-w-xl rounded-[var(--radius)] border border-border bg-black"
+          className="mx-auto max-h-[calc(36dvh/var(--host-zoom,1))] w-full max-w-xl rounded-[var(--radius)] border border-border bg-black"
           data-testid="moving-xo-question-video"
         />
       )}

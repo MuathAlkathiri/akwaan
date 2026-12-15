@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/auth-provider";
 import { TokenChip } from "@/components/layout/token-chip";
+import { cssZoomOf } from "./host-scale";
 
 /** Worlds are the primary destination; everything else hangs off them. The
  *  public nav mirrors the approved Pencil homepage design. */
@@ -83,7 +84,11 @@ function holdAtTarget(target: HTMLElement) {
       frame = requestAnimationFrame(tick);
       return;
     }
-    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    // The margin is in the page's own px; the rectangle is in screen px, which
+    // differ by the host zoom on a host screen.
+    const margin =
+      (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) *
+      cssZoomOf(target);
     const drift = target.getBoundingClientRect().top - margin;
     // A drift wider than the viewport means we are no longer looking at the same
     // page we aimed at; leave it alone rather than yanking the reader back.
