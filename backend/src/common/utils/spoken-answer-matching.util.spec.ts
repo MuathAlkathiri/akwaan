@@ -235,4 +235,13 @@ describe('spoken answer matching', () => {
       expect(pool(['تور'], ['ثور'], ['نور', 'نمر'])).toBe(0);
     });
   });
+
+  describe('invisible format marks from phone dictation', () => {
+    it('matches Arabic answers prefixed with U+200F (RLM)', () => {
+      expect(hit(['\u200Fالنسر'], ['النسر', 'Eagle'])).toBe(0);
+      expect(hit(['\u200Fالدب'], ['الدب', 'Bear'])).toBe(0);
+      expect(hit(['\u200Fالأسد'], ['الأسد', 'Lion'])).toBe(0);
+      expect(hit(['\u200Fميتسوري'], ['ميتسوري', 'Mitsuri'])).toBe(0);
+    });
+  });
 });

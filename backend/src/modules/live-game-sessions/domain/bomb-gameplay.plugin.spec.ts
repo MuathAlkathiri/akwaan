@@ -503,4 +503,139 @@ describe('Bomb gameplay rules', () => {
       });
     });
   });
+
+  describe('itemIndex guard and invisible format marks', () => {
+    it('strips invisible format characters from heard on an incorrect answer and matches RLM-prefixed answers', () => {
+      const rlmRuntime = {
+        phase: 'ready',
+        questionIndex: 0,
+        questionsJson: JSON.stringify([
+          {
+            id: 'q-rlm',
+            prompt: 'وش هذا الحيوان؟',
+            items: [
+              {
+                prompt: 'وش هذا الحيوان؟',
+                acceptedAnswers: ['النسر', 'Eagle'],
+              },
+              {
+                prompt: 'وش هذا؟',
+                acceptedAnswers: ['الدب', 'Bear'],
+              },
+            ],
+          },
+        ]),
+      };
+      const rlmRound = {
+        phase: 'presenting',
+        questionId: 'q-rlm',
+        prompt: 'وش هذا الحيوان؟',
+        itemIndex: 0,
+        itemCount: 2,
+        mediaType: 'none',
+        mediaUrl: '',
+        imageUrl: '',
+        altText: '',
+        answersJson: JSON.stringify(['النسر', 'Eagle']),
+      };
+
+      const matched = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+        {} as never,
+        {
+          type: 'submit-answer',
+          payload: { answer: '\u200Fالنسر', itemIndex: 0 },
+          runtimeState: rlmRuntime,
+          roundState: rlmRound,
+        } as never,
+      );
+      expect(matched.eventType).toBe('bomb-answer-correct');
+
+      const missed = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+        {} as never,
+        {
+          type: 'submit-answer',
+          payload: { answer: '\u200Fالصقر', itemIndex: 0 },
+          runtimeState: rlmRuntime,
+          roundState: rlmRound,
+        } as never,
+      );
+      expect(missed.eventType).toBe('bomb-answer-incorrect');
+      expect(missed.eventPayload).toMatchObject({ heard: 'الصقر' });
+    });
+
+    it('accepts optional itemIndex on submit-answer and skip validators', () => {
+      const submitDef = BOMB_GAMEPLAY_PLUGIN.command('submit-answer')!;
+      const skipDef = BOMB_GAMEPLAY_PLUGIN.command('skip')!;
+
+      expect(
+        submitDef.validatePayload({ answer: 'ميسي', itemIndex: 0 }),
+      ).toEqual({
+        answer: 'ميسي',
+        itemIndex: 0,
+      });
+      expect(
+        submitDef.validatePayload({ answer: 'ميسي', itemIndex: '2' }),
+      ).toEqual({
+        answer: 'ميسي',
+        itemIndex: 2,
+      });
+      expect(submitDef.validatePayload({ answer: 'ميسي' })).toEqual({
+        answer: 'ميسي',
+      });
+      expect(skipDef.validatePayload({})).toEqual({});
+      expect(skipDef.validatePayload({ itemIndex: 1 })).toEqual({
+        itemIndex: 1,
+      });
+      expect(skipDef.validatePayload({ itemIndex: '3' })).toEqual({
+        itemIndex: 3,
+      });
+
+      expect(() =>
+        submitDef.validatePayload({ answer: 'ميسي', itemIndex: -1 }),
+      ).toThrow(/itemIndex/);
+      expect(() => skipDef.validatePayload({ itemIndex: -1 })).toThrow(
+        /itemIndex/,
+      );
+      expect(() => skipDef.validatePayload({ extra: 1 })).toThrow();
+    });
+
+    it('refuses a stale submit-answer quietly with BOMB_ITEM_MOVED_ON', () => {
+      expect(() =>
+        run(
+          'submit-answer',
+          { answer: 'ميسي', itemIndex: 0 },
+          { itemIndex: 1 },
+        ),
+      ).toThrow(expect.objectContaining({ code: 'BOMB_ITEM_MOVED_ON' }));
+    });
+
+    it('refuses a stale skip quietly with BOMB_ITEM_MOVED_ON', () => {
+      expect(() => run('skip', { itemIndex: 0 }, { itemIndex: 1 })).toThrow(
+        expect.objectContaining({ code: 'BOMB_ITEM_MOVED_ON' }),
+      );
+    });
+
+    it('behaves as before when itemIndex matches or is absent', () => {
+      const answeredWithIndex = run('submit-answer', {
+        answer: 'ميسي',
+        itemIndex: 0,
+      });
+      expect(answeredWithIndex.eventType).toBe('bomb-answer-correct');
+      expect(answeredWithIndex.roundState.itemIndex).toBe(1);
+
+      const skippedWithIndex = run('skip', { itemIndex: 0 });
+      expect(skippedWithIndex.eventType).toBe('bomb-item-skipped');
+      expect(skippedWithIndex.roundState.itemIndex).toBe(1);
+      expect(skippedWithIndex.effects).toContainEqual({
+        type: 'adjust-active-team-time',
+        deltaMs: -3000,
+      });
+
+      const answeredWithoutIndex = run('submit-answer', { answer: 'ميسي' });
+      expect(answeredWithoutIndex.eventType).toBe('bomb-answer-correct');
+
+      const skippedWithoutIndex = run('skip', {});
+      expect(skippedWithoutIndex.eventType).toBe('bomb-item-skipped');
+    });
+  });
 });
