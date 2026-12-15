@@ -780,7 +780,7 @@ export function BombGameplayPanel({
               data-testid="bomb-phone-image"
               // Capped by the screen as well as by 170px: on a 375×667 phone a
               // fixed 170px picture pushed «إرسال» and «تخطي» below the fold.
-              className="h-[min(170px,20dvh)] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
+              className="h-[min(170px,calc(20dvh/var(--host-zoom,1)))] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
             />
           )}
           <p

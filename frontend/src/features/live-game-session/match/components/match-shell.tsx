@@ -154,8 +154,8 @@ export function MatchShell({
     <div
       dir="rtl"
       className={cn(
-        "relative flex min-h-[100dvh] flex-col",
-        fixedScreen && "md:h-[100dvh] md:overflow-hidden",
+        "relative flex min-h-dvh flex-col",
+        fixedScreen && "md:h-dvh md:overflow-hidden",
       )}
       data-testid="match-shell"
     >

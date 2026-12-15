@@ -184,8 +184,11 @@ export function MarhalaScreen({
         <aside
           className={cn(
             // Wide enough that a long question wraps into a few lines rather than
-            // a tall column the board has to stretch beside.
-            "flex w-full flex-none flex-col gap-4 rounded-[28px] bg-brand-lavender p-[22px] lg:w-[clamp(400px,40%,640px)]",
+            // a tall column the board has to stretch beside. Just under half:
+            // at 40% a hard question with four long choices was taller than a
+            // 1080p screen even at FitStage's smallest zoom, and the board
+            // beside it had height to spare.
+            "flex w-full flex-none flex-col gap-3 rounded-[28px] bg-brand-lavender p-[22px] lg:w-[clamp(400px,48%,760px)]",
             STICKER,
           )}
         >
@@ -570,6 +573,15 @@ export function MarhalaQuestionImage({
             "h-full w-full object-contain transition-opacity duration-300",
             state === "loaded" ? "opacity-100" : "opacity-0",
           )}
+          // A picture that finished before React attached `onLoad` (a page
+          // rendered on the server, a cached file) fires no load event left
+          // to hear, and the placeholder stayed up over a loaded picture.
+          ref={(image) => {
+            if (image?.complete && image.naturalWidth > 0)
+              setState((current) =>
+                current === "loading" ? "loaded" : current,
+              );
+          }}
           onLoad={() => setState("loaded")}
           onError={() => setState("unavailable")}
         />

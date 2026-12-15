@@ -152,7 +152,10 @@ export function OneClueGameplayPanel({
           </div>
         ) : null
       }
-      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"}
+      // The whole region on the shared screen: in `max-w-6xl` five long clues
+      // each wrapped to a second line and pushed the way back to the board
+      // below the television's edge, even at the smallest zoom.
+      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full"}
     >
       <div
         className={

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Providers } from "./providers";
 import { Layout } from "@/components/layout";
+import { hostScaleBootScript } from "@/components/layout/host-scale";
 import "./globals.css";
 import {
   SITE_DESCRIPTION,
@@ -108,7 +109,9 @@ export default function RootLayout({
       dir="rtl"
       className={`${displayFont.variable} ${bodyFont.variable}`}
     >
-      <body>
+      {/* The boot script writes the host zoom onto <body> before React does. */}
+      <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: hostScaleBootScript() }} />
         <Providers>
           <Layout>{children}</Layout>
         </Providers>

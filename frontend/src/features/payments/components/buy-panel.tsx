@@ -90,7 +90,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="شراء مباريات"
-      className="w-[min(22rem,calc(100vw-1.5rem))] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-right shadow-[6px_8px_0_hsl(var(--brand-navy))] outline-none"
+      className="w-[min(22rem,calc(100vw/var(--host-zoom,1)_-_1.5rem))] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-right shadow-[6px_8px_0_hsl(var(--brand-navy))] outline-none"
     >
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">

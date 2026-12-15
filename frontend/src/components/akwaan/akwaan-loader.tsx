@@ -36,7 +36,7 @@ export function AkwaanLoader({
       aria-busy="true"
       data-testid="akwaan-loader"
       className={cn(
-        "flex min-h-[45vh] flex-col items-center justify-center",
+        "flex min-h-[calc(45vh/var(--host-zoom,1))] flex-col items-center justify-center",
         className,
       )}
     >

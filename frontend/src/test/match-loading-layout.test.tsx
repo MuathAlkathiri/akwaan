@@ -63,7 +63,9 @@ describe("Match loading composition", () => {
   it("gives the Match shell the viewport to compose against", () => {
     renderHydrating();
     const shell = screen.getByTestId("match-shell");
-    expect(shell.className).toContain("min-h-[100dvh]");
+    // `min-h-dvh` is the viewport height divided by the host zoom
+    // (tailwind.config.ts), so a zoomed television's shell is still one screen.
+    expect(shell.className).toContain("min-h-dvh");
     expect(shell.className).toContain("flex-col");
   });
 

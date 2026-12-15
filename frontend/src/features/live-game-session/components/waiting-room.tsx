@@ -343,7 +343,7 @@ export function WaitingRoom() {
               // A short screen takes the square down rather than pushing the
               // start button off the bottom; the code stays the biggest thing
               // in the room on a tall one.
-              className="grid aspect-square w-full max-w-[clamp(11rem,calc(100dvh-33rem),340px)] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
+              className="grid aspect-square w-full max-w-[clamp(11rem,calc(100dvh/var(--host-zoom,1)_-_33rem),340px)] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
             >
               {joinUrl ? (
                 <ScannableQr value={joinUrl} fluid />
