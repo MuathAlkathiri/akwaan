@@ -53,11 +53,9 @@ export const ENGINE_EVIDENCE_RETRIEVAL_ENABLED =
 
 /**
  * Which search the fact stage retrieves from, once retrieval is on: `wigolo`
- * (the default, as before) or `brave` (the Brave web search, with the key the
- * image search already uses). Measured 2026-12-04 on five Call of Duty claims:
- * Wigolo returned Microsoft DirectX pages, an Apple forum and Google's home
- * page, or nothing; Brave returned the Call of Duty Wiki and IGN pages that
- * decide each claim.
+ * (the default, as before), `serper` (Google search via Serper.dev, with
+ * `ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY`), or `brave` (paused unless
+ * `ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED=true`).
  */
 export const ENGINE_EVIDENCE_RETRIEVAL_PROVIDER =
   'ENGINE_EVIDENCE_RETRIEVAL_PROVIDER';
@@ -114,9 +112,22 @@ export const ENGINE_MEDIA_DISCOVERY_WIKIDATA_ENABLED =
   'ENGINE_MEDIA_DISCOVERY_WIKIDATA_ENABLED';
 
 /**
- * Brave Search API key. Setting it adds general web image search as a last
- * resort: asked only when the licensed sources found nothing trustworthy, and
- * only ever to offer a reviewer images to choose from. Unset means off.
+ * Serper.dev API key (Google Images + Web Search). Setting it adds general web
+ * image search as a fallback tier (and powers `ENGINE_EVIDENCE_RETRIEVAL_PROVIDER=serper`).
+ * Unset means off.
+ */
+export const ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY =
+  'ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY';
+
+/**
+ * Explicit opt-in switch for Brave Search (paused by default in favour of
+ * Serper; kept without deletion so Brave can be re-enabled if needed).
+ */
+export const ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED =
+  'ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED';
+
+/**
+ * Brave Search API key. Only active when `ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED=true`.
  */
 export const ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY =
   'ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY';
