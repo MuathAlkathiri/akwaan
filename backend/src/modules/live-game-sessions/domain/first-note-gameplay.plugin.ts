@@ -163,9 +163,7 @@ function validate(state: GameplayModeState): GameplayModeState {
     !phases.includes(String(state.phase) as FirstNotePhase) ||
     !Number.isInteger(state.currentSongIndex) ||
     Number(state.currentSongIndex) < 0 ||
-    Number(state.currentSongIndex) >= FIRST_NOTE_ITEM_COUNT ||
-    !Number.isFinite(Number(state.answerWindowSeconds)) ||
-    Number(state.answerWindowSeconds) <= 0
+    Number(state.currentSongIndex) >= FIRST_NOTE_ITEM_COUNT
   )
     fail('INVALID_FIRST_NOTE_STATE', 'First Note runtime shape is invalid');
   songs.forEach(validateFirstNoteSong);
@@ -174,10 +172,16 @@ function validate(state: GameplayModeState): GameplayModeState {
   return state;
 }
 
-const answerDeadline = (state: GameplayModeState, now: Date) =>
-  new Date(
-    now.getTime() + Number(state.answerWindowSeconds) * 1000,
-  ).toISOString();
+/*
+ * The answer and the steal have no clock (owner decision 2026-12-15). The
+ * owner answers when ready; a wrong answer opens the steal, and a wrong steal
+ * ends the song with no point. This mechanic keeps no deadline instant at all.
+ *
+ * A runtime started before this change still carries `answerWindowSeconds`,
+ * and may carry an answer instant from its last auction. Both are ignored:
+ * validation no longer reads the window, the projection never sends the
+ * instant to a screen, and the plugin declares no deadline to arm.
+ */
 
 const actorTeam = (context: GameplayPluginContext, teams: string[]) => {
   const participant = context.eligibleParticipants?.find(
@@ -370,7 +374,6 @@ function resolve(
     {
       ...state,
       phase: 'resolved',
-      deadlineAt: null,
       resultsJson: JSON.stringify([...resultsOf(state), result]),
     },
     'first-note-song-resolved',
@@ -414,7 +417,6 @@ function publicState(
         ? firstNoteStealSeconds(valid, String(valid.answerOwnerTeamId))
         : null,
     bidHistoryJson: valid.bidHistoryJson ?? '[]',
-    deadlineAt: valid.deadlineAt ?? null,
     ...(phase === 'auction' || phase === 'answering' || phase === 'steal'
       ? { audioJson: JSON.stringify(safeAudio(song.audio)) }
       : {}),
@@ -540,7 +542,6 @@ function reduceFirstNote(
         phase: 'answering',
         answerOwnerTeamId: state.currentBidTeamId,
         finalBidSeconds: state.currentBidSeconds,
-        deadlineAt: answerDeadline(state, now),
       },
       'first-note-auction-resolved',
     );
@@ -585,31 +586,6 @@ function reduceFirstNote(
           ...state,
           phase: 'steal',
           answerOwnerTeamId: opponent,
-          deadlineAt: answerDeadline(state, now),
-        },
-        'first-note-steal-opened',
-      );
-    }
-    return resolve(state, now, null, true, 0);
-  }
-  if (command.type === 'expire-first-note-answer') {
-    if (
-      (phase !== 'answering' && phase !== 'steal') ||
-      typeof state.deadlineAt !== 'string' ||
-      now.getTime() < Date.parse(state.deadlineAt)
-    )
-      return fail(
-        'FIRST_NOTE_NOT_EXPIRED',
-        'First Note answer window has not expired',
-      );
-    if (phase === 'answering') {
-      const opponent = teams.find((t) => t !== state.answerOwnerTeamId)!;
-      return commandResult(
-        {
-          ...state,
-          phase: 'steal',
-          answerOwnerTeamId: opponent,
-          deadlineAt: answerDeadline(state, now),
         },
         'first-note-steal-opened',
       );
@@ -625,7 +601,6 @@ function reduceFirstNote(
         {
           ...state,
           phase: 'completed',
-          deadlineAt: null,
           resultJson: JSON.stringify(totals(state)),
         },
         'first-note-completed',
@@ -643,7 +618,6 @@ function reduceFirstNote(
         answerOwnerTeamId: null,
         finalBidSeconds: null,
         bidHistoryJson: '[]',
-        deadlineAt: null,
       },
       'first-note-song-prepared',
       true,
@@ -671,12 +645,10 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return undefined;
     }
   },
-  deadline: {
-    source: 'runtime-state',
-    commandType: 'expire-first-note-answer',
-    activePhases: ['answering', 'steal'],
-    requiresPresentationActivation: true,
-  },
+  // No `deadline`: the answer and the steal are open-ended, so nothing is
+  // ever armed — not even for a legacy runtime that still holds an answer
+  // instant. Fair-start comes from `requiredPresentationSurfaces` alone, the
+  // same multi-surface barrier اقرأ خصمك uses.
   requiredPresentationSurfaces: () => [{ capability: 'shared' }],
   createInitialRuntimeState: (c) => validate(c.initialState ?? {}),
   createInitialRoundState: (c) => ({
@@ -711,13 +683,6 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return {
         type,
         authorization: 'controller',
-        allowedRoundStatuses: ['active'],
-        validatePayload: noPayload,
-      };
-    if (type === 'expire-first-note-answer')
-      return {
-        type,
-        authorization: 'internal',
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
       };
