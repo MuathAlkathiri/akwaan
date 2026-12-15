@@ -173,6 +173,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
 {
   "version": 1,
   "scope": "anime.bleach",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-anime",
     "title": "Bleach",
@@ -1476,7 +1477,8 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "imageAcquisition": "retrieve"
     },
     {
       "familyKey": "voice-mimic",

@@ -121,6 +121,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 {
   "version": 1,
   "scope": "anime.naruto",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-anime",
     "title": "Naruto",
@@ -1332,7 +1333,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "imageAcquisition": "retrieve"
     },
     {
       "familyKey": "voice-mimic",

@@ -22,10 +22,13 @@ const ALL_TABLES: readonly RankedTable[] = [...RANKED_TABLES, ...SEASON_TABLES];
  * made the five, not a stranger. That is what makes the choice cost something.
  */
 export const TOP5_FACT_FAMILIES = [
+  'top5-winners',
   'top5-scorers',
+  'top5-ballon-dor',
   'top5-appearances',
   'top5-stadium-size',
   'top5-transfer-fees',
+  'top5-trophies',
   // One completed season of one competition, read off its final table.
   // Approved 2026-11-30.
   'top5-season-points',
