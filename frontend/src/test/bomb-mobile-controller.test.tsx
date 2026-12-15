@@ -268,7 +268,11 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "skip",
-        payload: { itemIndex: 1 },
+        payload: {
+          itemIndex: 1,
+          via: "button",
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -329,7 +333,11 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "skip",
-        payload: { itemIndex: 1 },
+        payload: {
+          itemIndex: 1,
+          via: "voice",
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -1046,7 +1054,11 @@ describe("itemIndex on submit-answer and skip, and heard text on wrong spoken an
       {
         roundId: "round-1",
         commandType: "skip",
-        payload: { itemIndex: 1 },
+        payload: {
+          itemIndex: 1,
+          via: "button",
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );

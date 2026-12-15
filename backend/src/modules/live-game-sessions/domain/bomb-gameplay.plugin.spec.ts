@@ -638,4 +638,92 @@ describe('Bomb gameplay rules', () => {
       expect(skippedWithoutIndex.eventType).toBe('bomb-item-skipped');
     });
   });
+
+  describe('skip via and compact mic evidence in runtime events', () => {
+    it('accepts optional via and clientJson on skip and stores them on bomb-item-skipped', () => {
+      const skipDef = BOMB_GAMEPLAY_PLUGIN.command('skip')!;
+      const clientJson = JSON.stringify({
+        src: 'final',
+        eng: 'ios',
+        cont: false,
+        engines: 2,
+        errors: ['no-speech'],
+        extraSecret: 'drop-me',
+      });
+      expect(
+        skipDef.validatePayload({ itemIndex: 0, via: 'voice', clientJson }),
+      ).toEqual({
+        itemIndex: 0,
+        via: 'voice',
+        clientJson,
+      });
+      expect(() => skipDef.validatePayload({ via: 'telepathy' })).toThrow();
+
+      const skipped = run('skip', { itemIndex: 0, via: 'voice', clientJson });
+      expect(skipped.eventType).toBe('bomb-item-skipped');
+      expect(skipped.eventPayload.via).toBe('voice');
+      expect(JSON.parse(String(skipped.eventPayload.mic))).toEqual({
+        src: 'final',
+        eng: 'ios',
+        cont: false,
+        engines: 2,
+        errors: ['no-speech'],
+      });
+    });
+
+    it('stores compact mic evidence on correct and incorrect answers, drops unknown keys, and caps at 300 chars', () => {
+      const spokenJson = JSON.stringify({
+        src: 'final',
+        eng: 'android',
+        cont: true,
+        hearMs: 420,
+        interims: 3,
+        engines: 1,
+        errors: ['network'],
+        rawAudio: 'never-keep',
+      });
+      const hit = run('submit-answer', {
+        answer: 'ميسي',
+        itemIndex: 0,
+        clientJson: spokenJson,
+      });
+      expect(hit.eventType).toBe('bomb-answer-correct');
+      expect(JSON.parse(String(hit.eventPayload.mic))).toEqual({
+        src: 'final',
+        eng: 'android',
+        cont: true,
+        engines: 1,
+        errors: ['network'],
+      });
+
+      const typedMiss = run('submit-answer', {
+        answer: 'خطأ',
+        itemIndex: 0,
+        clientJson: JSON.stringify({ src: 'typed' }),
+      });
+      expect(typedMiss.eventType).toBe('bomb-answer-incorrect');
+      expect(JSON.parse(String(typedMiss.eventPayload.mic))).toEqual({
+        src: 'typed',
+      });
+      expect(typedMiss.eventPayload).not.toHaveProperty('correctAnswer');
+
+      const hugeErrors = Array.from(
+        { length: 10 },
+        (_, i) => `err-${i}-${'x'.repeat(60)}`,
+      );
+      const capped = run('submit-answer', {
+        answer: 'ميسي',
+        itemIndex: 0,
+        clientJson: JSON.stringify({
+          src: 'final',
+          eng: 'desktop',
+          cont: true,
+          engines: 4,
+          errors: hugeErrors,
+        }),
+      });
+      expect(String(capped.eventPayload.mic).length).toBeLessThanOrEqual(300);
+      expect(() => JSON.parse(String(capped.eventPayload.mic))).not.toThrow();
+    });
+  });
 });

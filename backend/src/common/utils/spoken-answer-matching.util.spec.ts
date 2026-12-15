@@ -243,5 +243,9 @@ describe('spoken answer matching', () => {
       expect(hit(['\u200Fالأسد'], ['الأسد', 'Lion'])).toBe(0);
       expect(hit(['\u200Fميتسوري'], ['ميتسوري', 'Mitsuri'])).toBe(0);
     });
+
+    it('matches a joined multi-word answer (regression guard for rolling window)', () => {
+      expect(hit(['نجم البحر'], ['نجم البحر'])).toBe(0);
+    });
   });
 });
