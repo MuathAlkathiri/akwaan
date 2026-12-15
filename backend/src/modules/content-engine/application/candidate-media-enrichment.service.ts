@@ -1984,7 +1984,13 @@ export class CandidateMediaEnrichmentService {
         subject,
         kind: intent.kind,
         tier: 'fallback',
-        limit: WEB_SUGGESTION_LIMIT,
+        // Fetch extra candidates for `in-anime` because `wikia.nocookie.net`
+        // results (very common in anime searches) are filtered out before
+        // slicing to `WEB_SUGGESTION_LIMIT`.
+        limit:
+          intent.pictureSubject?.realm === 'in-anime'
+            ? WEB_SUGGESTION_LIMIT * 2
+            : WEB_SUGGESTION_LIMIT,
         ...(intent.photographOnly
           ? { minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE }
           : {}),
