@@ -627,21 +627,31 @@ export function BombGameplayPanel({
     [submitAnswer],
   );
 
-  const skipItem = useCallback(() => {
-    if (!canSkip || connection !== "connected" || sendingRef.current) return;
-    sendingRef.current = true;
-    setSending(true);
-    setNotice(undefined);
-    try {
-      gameplayCommand(
-        "gameplay-command",
-        { roundId, commandType: "skip", payload: { itemIndex } },
-        follow("skip"),
+  const skipItem = useCallback(
+    (via: "voice" | "button" = "button") => {
+      if (!canSkip || connection !== "connected" || sendingRef.current) return;
+      sendingRef.current = true;
+      setSending(true);
+      setNotice(undefined);
+      const clientJson = JSON.stringify(
+        via === "voice"
+          ? (voiceMetaRef.current() ?? { src: "final" })
+          : { src: "button" },
       );
-    } catch {
-      release("not-sent");
-    }
-  }, [canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release]);
+      try {
+        gameplayCommand(
+          "gameplay-command",
+          { roundId, commandType: "skip", payload: { itemIndex, via, clientJson } },
+          follow("skip"),
+        );
+      } catch {
+        release("not-sent");
+      }
+    },
+    [canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release],
+  );
+
+  const skipByVoice = useCallback(() => skipItem("voice"), [skipItem]);
 
   // A reading still being spoken is offered to the server, which alone knows
   // whether the answer is in it. A hit passes the bomb at once — without
@@ -677,7 +687,7 @@ export function BombGameplayPanel({
     connection,
     lifecycleKey: `${roundId}:${activeTeamId ?? ""}:${itemIndex}:${phase}`,
     onAnswer: submitSpokenAnswer,
-    onSkip: skipItem,
+    onSkip: skipByVoice,
     onReading: offerReading,
   });
   voiceMetaRef.current = voice.meta ?? (() => undefined);
@@ -689,7 +699,7 @@ export function BombGameplayPanel({
 
   function skip() {
     voice.stop("idle");
-    skipItem();
+    skipItem("button");
   }
 
   if (!round) return null;

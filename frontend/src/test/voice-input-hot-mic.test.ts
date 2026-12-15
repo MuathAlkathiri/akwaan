@@ -151,7 +151,7 @@ describe("the microphone stays open across tries", () => {
 
     expect(onFinalTranscript.mock.calls).toEqual([
       ["جيرية", []],
-      ["جيرايا", []],
+      ["جيرايا", ["جيرية جيرايا"]],
     ]);
     expect(result.current.state).toBe("listening");
     expect(FakeRecognition.instances).toHaveLength(1);
@@ -244,7 +244,7 @@ describe("a reading is reported while it grows", () => {
     expect(onInterimTranscript.mock.calls).toEqual([["جير"], ["جيرايا"]]);
   });
 
-  it("reports only the sentence in progress, not what was already sent", () => {
+  it("includes recent finals inside the 4 s rolling window, and drops older ones", () => {
     const { onInterimTranscript } = setup();
     const engine = FakeRecognition.latest();
     act(() => engine.results([{ transcript: "ناروتو", isFinal: true }]));
@@ -255,8 +255,17 @@ describe("a reading is reported while it grows", () => {
         1,
       ),
     );
+    expect(onInterimTranscript).toHaveBeenLastCalledWith("ناروتو لا جيرايا");
 
-    expect(onInterimTranscript).toHaveBeenLastCalledWith("لا جيرايا");
+    // Once the 4 s window expires, only the new reading is offered.
+    act(() => void vi.advanceTimersByTime(4_100));
+    act(() =>
+      engine.results(
+        [{ transcript: "ناروتو", isFinal: true }, { transcript: "جيرايا" }],
+        1,
+      ),
+    );
+    expect(onInterimTranscript).toHaveBeenLastCalledWith("جيرايا");
   });
 });
 
@@ -534,5 +543,60 @@ describe("what the phone measures about an attempt", () => {
       "جيرة",
       "جيري",
     ]);
+  });
+});
+
+describe("rolling window of recent speech in hot mode", () => {
+  it("joins recent finals with an interim reading and adds the joined window as an alternative on final", () => {
+    const { onFinalTranscript, onInterimTranscript } = setup();
+    const engine = FakeRecognition.latest();
+
+    // First word arrives as its own final.
+    act(() => engine.results([{ transcript: "نجم", isFinal: true }]));
+    expect(onFinalTranscript).toHaveBeenLastCalledWith("نجم", []);
+
+    // Second word starts as an interim: probe is offered «نجم البحر».
+    act(() =>
+      engine.results([
+        { transcript: "نجم", isFinal: true },
+        { transcript: "البحر", isFinal: false },
+      ]),
+    );
+    expect(onInterimTranscript).toHaveBeenLastCalledWith("نجم البحر");
+
+    // Second word finalises: delivered with «نجم البحر» in alternatives.
+    act(() =>
+      engine.results([
+        { transcript: "نجم", isFinal: true },
+        { transcript: "البحر", isFinal: true },
+      ]),
+    );
+    expect(onFinalTranscript).toHaveBeenLastCalledWith("البحر", ["نجم البحر"]);
+  });
+
+  it("resets the rolling window when lifecycleKey changes", () => {
+    const { onFinalTranscript, onInterimTranscript, rerender } = setup();
+    const engine = FakeRecognition.latest();
+
+    act(() => engine.results([{ transcript: "نجم", isFinal: true }]));
+
+    // Picture changes: rolling window must be cleared.
+    rerender({ lifecycleKey: "item-2" });
+
+    act(() =>
+      engine.results([
+        { transcript: "نجم", isFinal: true },
+        { transcript: "الأسد", isFinal: false },
+      ]),
+    );
+    expect(onInterimTranscript).toHaveBeenLastCalledWith("الأسد");
+
+    act(() =>
+      engine.results([
+        { transcript: "نجم", isFinal: true },
+        { transcript: "الأسد", isFinal: true },
+      ]),
+    );
+    expect(onFinalTranscript).toHaveBeenLastCalledWith("الأسد", []);
   });
 });

@@ -88,10 +88,14 @@ const RESET_DELAY_MS = 1_200;
  *
  * Recognition returns its best reading first and then its doubts. In a room
  * where eight people are talking the word the player said is often the second
- * one, so the caller gets the list and lets the server judge it. Three is where
- * the list stops being guesses about this sentence and starts being noise.
+ * one, so the caller gets the list and lets the server judge it.
  */
 const MAX_ALTERNATIVES = 6;
+/** Rolling window of recent finals in hot mode (fixes split multi-word answers). */
+const RECENT_FINALS_WINDOW_MS = 4_000;
+const RECENT_FINALS_MAX = 3;
+/** Backend cap on alternativesJson entries. */
+const MAX_DELIVERED_ALTERNATIVES = 5;
 /** Long enough that a restart is not a busy loop, short enough to feel live. */
 const RESTART_DELAY_MS = 250;
 /** The longest a struggling engine is left alone before the next try. */
@@ -249,6 +253,10 @@ export function useVoiceInput({
   const enginesRef = useRef(0);
   const errorsRef = useRef<string[]>([]);
   const metaRef = useRef<VoiceAttemptMeta>();
+  // Recent finals delivered for the current lifecycleKey (hot mode only), so
+  // split multi-word answers («نجم» then «البحر») are joined for probing and
+  // alternatives. Reset only on lifecycleKey change or engine skip.
+  const recentFinalsRef = useRef<Array<{ text: string; at: number }>>([]);
   const enabledRef = useRef(enabled);
   const connectionRef = useRef(connection);
   const stateRef = useRef(state);
@@ -334,6 +342,7 @@ export function useVoiceInput({
     emptyEndsRef.current = 0;
     transientErrorsRef.current = 0;
     errorsRef.current = [];
+    recentFinalsRef.current = [];
     const engine = engineRef.current;
     if (
       autoListenRef.current &&
@@ -427,6 +436,13 @@ export function useVoiceInput({
       sentenceStartedAt = undefined;
       interims = 0;
     };
+    const pruneRecentFinals = (now: number) => {
+      const fresh = recentFinalsRef.current.filter(
+        (entry) => now - entry.at <= RECENT_FINALS_WINDOW_MS,
+      );
+      recentFinalsRef.current = fresh.slice(-RECENT_FINALS_MAX);
+      return recentFinalsRef.current;
+    };
     const deliver = (
       finalTranscript: string,
       alternatives: string[],
@@ -437,10 +453,33 @@ export function useVoiceInput({
       forgetSentence();
       setTranscript(finalTranscript);
       if (hot) {
+        const now = Date.now();
+        const prior = pruneRecentFinals(now);
+        const updated = [...prior, { text: finalTranscript, at: now }].slice(
+          -RECENT_FINALS_MAX,
+        );
+        recentFinalsRef.current = updated;
+        const joinedWindow = updated.map((entry) => entry.text).join(" ");
+        const deliveredAlternatives = alternatives.slice(
+          0,
+          MAX_DELIVERED_ALTERNATIVES,
+        );
+        if (
+          updated.length > 1 &&
+          joinedWindow !== finalTranscript &&
+          !deliveredAlternatives.includes(joinedWindow)
+        ) {
+          if (deliveredAlternatives.length >= MAX_DELIVERED_ALTERNATIVES) {
+            deliveredAlternatives[deliveredAlternatives.length - 1] =
+              joinedWindow;
+          } else {
+            deliveredAlternatives.push(joinedWindow);
+          }
+        }
         // No confirmation step and no pause: the answer goes now, and the
         // engine goes on listening. Whatever the server makes of it, the
         // player's next word is already being heard.
-        callbackRef.current(finalTranscript, alternatives);
+        callbackRef.current(finalTranscript, deliveredAlternatives);
         return;
       }
       finalHandledRef.current = true;
@@ -466,6 +505,7 @@ export function useVoiceInput({
         recognition,
         skip: () => {
           delivered = seen;
+          recentFinalsRef.current = [];
           forgetSentence();
         },
       };
@@ -528,7 +568,11 @@ export function useVoiceInput({
         setTranscript(reading);
         if (hot) {
           metaRef.current = measure("interim");
-          interimCallbackRef.current?.(reading);
+          const recent = pruneRecentFinals(Date.now());
+          const offered = recent.length
+            ? `${recent.map((entry) => entry.text).join(" ")} ${reading}`
+            : reading;
+          interimCallbackRef.current?.(offered);
         }
       }
     };

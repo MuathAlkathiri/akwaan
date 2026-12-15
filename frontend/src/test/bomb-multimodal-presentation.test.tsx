@@ -244,7 +244,11 @@ describe("Bomb Multimodal Presentation", () => {
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "skip",
-      payload: { itemIndex: 0 },
+      payload: {
+        itemIndex: 0,
+        via: "button",
+        clientJson: expect.any(String),
+      },
     }, expect.anything());
   });
 });
