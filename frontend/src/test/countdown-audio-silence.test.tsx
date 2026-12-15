@@ -291,13 +291,17 @@ describe("unchanged silence elsewhere", () => {
       "utf8",
     );
 
-  it("keeps المرحلة and اقرأ خصمك silent for audio, and من أول نغمة always silent", () => {
+  it("keeps المرحلة and اقرأ خصمك silent for audio, and من أول نغمة without a countdown", () => {
     expect(source("marhala-screen.tsx")).toContain(
       'sound={view.media?.type !== "audio"}',
     );
     expect(source("ryo-gameplay-panel.tsx")).toContain(
       'sound={item.media?.type !== "audio"}',
     );
-    expect(source("first-note-gameplay-panel.tsx")).toContain("sound={false}");
+    // من أول نغمة has no answer clock at all (owner decision 2026-12-15), so
+    // there is no countdown left to silence.
+    expect(source("first-note-gameplay-panel.tsx")).not.toContain(
+      "ChallengeCountdown",
+    );
   });
 });
