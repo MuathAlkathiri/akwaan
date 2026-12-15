@@ -364,15 +364,15 @@
 | # | Family Slug | Arabic Name | Moving XO | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
 | 1 | `missing-number-pattern` | الرقم الناقص في المتتالية | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Typographic Track | Multiple Choice (4 numbers) |
-| 2 | `visual-quantity-estimate` | تقدير الكميات والمجموعات | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Scatter Vector | 1D Continuous Slider / MC |
-| 3 | `proportion-estimate` | تقدير النسبة والامتلاء | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Gauge Vector | 1D Continuous Slider (0–100%) |
-| 4 | `balance-scale-weight` | أوزان كفة الميزان | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D/3D Pan Scale | Multiple Choice (4 numbers) |
+| 2 | `visual-quantity-estimate` | تقدير الكميات والمجموعات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
+| 3 | `proportion-estimate` | تقدير النسبة المظللة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 percentages) |
+| 4 | `balance-scale-weight` | أوزان كفة الميزان | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
 | 5 | `number-relationship-grid` | علاقات الأرقام في الشبكة | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Grid Vector | Multiple Choice (4 numbers) |
-| 6 | `time-angle-intuition` | حدس زوايا عقارب الساعة | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Clock Dial | 1D Angular Slider (0°–180°) |
+| 6 | `time-angle-intuition` | زوايا عقارب الساعة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 angles) |
 | 7 | `between-two-anchors` | التقدير بين نقطتين مرجعيتين | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 1D Vector Track | 1D Slider (Min to Max) |
 | 8 | `relative-magnitude-sort` | المقارنة النسبية بين المقادير | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | 2D Vector Cards | Multiple Choice (4 options) |
 | 9 | `geometric-area-estimate` | تقدير المساحات الهندسية | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Geometry Vector | 1D Continuous Slider (0–100%) |
-| 10 | `structured-subitizing-count` | العد السريع للمجموعات | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | **LIMITED** | 2D Grouped Tokens | Multiple Choice (4 numbers) |
+| 10 | `structured-subitizing-count` | العد السريع للمجموعات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
 | 11 | `ratio-intuition` | حدس النسب الرياضية | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Dual-Color Tokens | 1D Slider / MC |
 | 12 | `ordering-values-span` | مدى الفروق وترتيب القيم | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Data Badges | 1D Slider (Numeric span) |
 | 13 | `occurrence-count` | كم مرة يظهر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -385,7 +385,7 @@
 | 20 | `deceptive-ratio` | النسبة الخادعة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
 | 21 | `age-trap` | فخ العمر | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
 | 22 | `symbol-arithmetic` | حساب بالرموز | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (4 numbers) |
-| 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (3 colours) |
+| 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 colours/numbers) |
 | 24 | `mental-arithmetic` | حساب ذهني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 25 | `sequence-next` | كمّل السلسلة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 26 | `everyday-conversions` | تحويلات يومية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |

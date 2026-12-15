@@ -390,7 +390,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(resolved.canonicalFamilies.version).toBe(1);
       expect(resolved.canonicalFamilies.scopeKey).toBe('wordplay-letters');
       expect(resolved.canonicalFamilies.worldKey).toBe('puzzles');
-      expect(resolved.canonicalFamilies.families).toHaveLength(28);
+      expect(resolved.canonicalFamilies.families).toHaveLength(29);
 
       const keys = resolved.canonicalFamilies.families.map((f) => f.familyKey);
       expect(keys).toEqual([
@@ -417,6 +417,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'shared-letter-completion',
         'substitute-letter',
         'survivor-words',
+        'synonym',
         'word-completion',
         'word-inside-word',
         'word-ladder-mini',
@@ -471,13 +472,14 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         ]);
       });
 
-      it('numbers-estimation: إكس أو المتحرك draws the five logic families', () => {
+      it('numbers-estimation: إكس أو المتحرك draws the six composed visual families (2026-12-16)', () => {
         const expected = [
-          'age-trap',
+          'balance-scale-weight',
           'colour-pattern-position',
-          'deceptive-ratio',
-          'must-be-true',
-          'symbol-arithmetic',
+          'proportion-estimate',
+          'structured-subitizing-count',
+          'time-angle-intuition',
+          'visual-quantity-estimate',
         ];
         expect(drawable('numbers-estimation', 'moving-xo')).toEqual(expected);
       });
@@ -611,6 +613,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'antonym',
           'classic-riddle',
           'proverb-completion',
+          'synonym',
           'word-completion',
         ]);
         for (const [scopeKey, ryo] of [
@@ -639,12 +642,13 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         ]);
       });
 
-      it('القنبلة draws one drawn family in each Scope (2026-11-27)', () => {
+      it('القنبلة draws drawn families in each Scope', () => {
         expect(drawable('numbers-estimation', 'bomb')).toEqual([
           'bomb-number-puzzles',
         ]);
         expect(drawable('wordplay-letters', 'bomb')).toEqual([
           'bomb-first-letters',
+          'plural-form',
         ]);
       });
 
@@ -746,8 +750,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(report.valid).toBe(true);
       expect(report.driftCount).toBe(0);
       expect(report.tablesFound).toBe(2);
-      expect(report.authoritativeFamilyCount).toBe(28);
-      expect(report.catalogFamilyCount).toBe(28);
+      expect(report.authoritativeFamilyCount).toBe(29);
+      expect(report.catalogFamilyCount).toBe(29);
       expect(report.verifiedFields).toEqual([
         'familyKey',
         'membership',
@@ -764,12 +768,12 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'KNOWLEDGE.md',
       );
 
-      expect(scopeExtracted).toHaveLength(28);
-      expect(knowledgeExtracted).toHaveLength(28);
+      expect(scopeExtracted).toHaveLength(29);
+      expect(knowledgeExtracted).toHaveLength(29);
       expect(scopeExtracted[0].familyKey).toBe('plural-form');
       expect(knowledgeExtracted[0].mechanicFit).toEqual({
-        'moving-xo': 'EXCELLENT',
-        'read-your-opponent': 'EXCELLENT',
+        'moving-xo': 'DO_NOT_FORCE',
+        'read-your-opponent': 'DO_NOT_FORCE',
         bomb: 'EXCELLENT',
         closest: 'DO_NOT_FORCE',
       });

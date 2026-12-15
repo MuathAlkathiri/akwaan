@@ -440,7 +440,7 @@
 
 | # | Family Slug | Arabic Name | Moving XO | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
-| 1 | `plural-form` | جمع الكلمات ومفرداتها المألوفة | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Text / Graphic Card | Multiple Choice (4 words) |
+| 1 | `plural-form` | مفرد وجمع الكلمات | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 2 | `anagram-rearrange` | إعادة ترتيب الحروف | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Typographic Vector | Multiple Choice (4 words) |
 | 3 | `add-letter` | إضافة حرف لتوليد كلمة | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 letters) |
 | 4 | `remove-letter` | حذف حرف لتوليد معنى | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 letters) |
@@ -468,6 +468,7 @@
 | 26 | `survivor-words` | كم كلمة نجت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—45) |
 | 27 | `word-paths` | كم طريق للكلمة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—40) |
 | 28 | `column-words` | الأعمدة المتحركة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—24) |
+| 29 | `synonym` | وش مرادفها؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 
 ---
 
@@ -1294,7 +1295,7 @@ The block below is the structured form of the 15 canonical families approved for
       "modality": "synonym-recall",
       "scalability": "HIGH",
       "mechanicFit": {
-        "moving-xo": "EXCELLENT",
+        "moving-xo": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
