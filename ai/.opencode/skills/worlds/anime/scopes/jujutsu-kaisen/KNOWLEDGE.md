@@ -134,6 +134,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 {
   "version": 1,
   "scope": "anime.jujutsu-kaisen",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-anime",
     "title": "Jujutsu Kaisen",
@@ -1442,7 +1443,8 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "imageAcquisition": "retrieve"
     },
     {
       "familyKey": "voice-mimic",
