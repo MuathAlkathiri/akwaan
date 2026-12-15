@@ -12,10 +12,7 @@ import {
   parseTeamActionAssignments,
   serializeTeamActionAssignments,
 } from './team-action-assignment';
-import {
-  ContentMediaType,
-  FIRST_NOTE_ANSWER_SECONDS,
-} from '../../world-content/domain/world-content.constants';
+import { ContentMediaType } from '../../world-content/domain/world-content.constants';
 
 /**
  * Who, on a team, may act in «من أول نغمة».
@@ -82,8 +79,6 @@ const auction = (over: GameplayModeState = {}): GameplayModeState => ({
   finalBidSeconds: null,
   bidHistoryJson: '[]',
   resultsJson: '[]',
-  deadlineAt: null,
-  answerWindowSeconds: FIRST_NOTE_ANSWER_SECONDS,
   teamActionJson: turnsFor({ t1: 'p1', t2: 'p2' }),
   ...over,
 });

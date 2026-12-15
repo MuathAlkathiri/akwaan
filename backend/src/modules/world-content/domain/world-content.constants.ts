@@ -359,8 +359,6 @@ export const FIRST_NOTE_MIN_BID_SECONDS = 1;
  */
 export const FIRST_NOTE_OPENING_MIN_BID_SECONDS = 8;
 export const FIRST_NOTE_MAX_BID_SECONDS = 15;
-/** Configurable implementation/playtest default, not a Product balance rule. */
-export const FIRST_NOTE_ANSWER_SECONDS = 15;
 
 export type ContentPattern =
   | 'generic'
