@@ -14,9 +14,7 @@ import {
   runtimeScopeName,
   scopeHostClass,
 } from "../match/components/scope-tab";
-import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { MobileActionArea } from "../match/components/mobile-action-area";
-import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { cn } from "@/lib/utils";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { FIRST_NOTE_OPENING_MIN_BID } from "../match/first-note.presentation";
@@ -28,6 +26,7 @@ import type { GameplayRuntimeSnapshot } from "../model";
 import type { MatchActor } from "../match/types";
 import {
   FIRST_NOTE_NAME,
+  FIRST_NOTE_OPEN_ANSWER_LABEL,
   readFirstNoteView,
 } from "../match/first-note.presentation";
 
@@ -140,12 +139,9 @@ export function FirstNoteGameplayPanel({
   // the first bid has a floor as well as a ceiling. The server refuses a lower
   // one regardless; offering it here would only invite a rejected tap.
   const min = view.currentBidSeconds == null ? FIRST_NOTE_OPENING_MIN_BID : 1;
-  // The phone shows the clock for the action it is being asked to take. The
-  // deadline is the server's; nothing here counts on its own.
-  const remainingMs = useInteractionDeadline(
-    view.deadlineAt,
-    view.phase === "resolved" || view.phase === "completed",
-  );
+  // The answer and the steal have no clock (owner decision 2026-12-15): the
+  // room is told the time is open instead of being shown a countdown.
+  const openAnswer = view.phase === "answering" || view.phase === "steal";
 
   // Any authoritative move — a new phase, a new song, a competing bid that
   // changed the floor, or the right to act being withdrawn — releases the guard
@@ -428,6 +424,9 @@ export function FirstNoteGameplayPanel({
                       ? `فرصة سرقة وحدة بمزايدتهم: ${secondsLabel(clipSeconds ?? 0)}`
                       : `${team(view.answerOwnerTeamId)} قالوا يعرفونها من ${secondsLabel(view.finalBidSeconds ?? 0)}`}
                   </p>
+                  <span className={CHIP} data-testid="first-note-open-answer">
+                    {FIRST_NOTE_OPEN_ANSWER_LABEL}
+                  </span>
                   {masterUrl && (
                     <audio
                       ref={audioRef}
@@ -491,8 +490,10 @@ export function FirstNoteGameplayPanel({
       compact
       scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
       aside={
-        remainingMs !== undefined ? (
-          <ChallengeCountdown remainingMs={remainingMs} sound={false} />
+        openAnswer ? (
+          <span className={CHIP} data-testid="first-note-open-answer">
+            {FIRST_NOTE_OPEN_ANSWER_LABEL}
+          </span>
         ) : null
       }
       title={view.phase === "completed" ? "نتيجة التحدي" : step}
