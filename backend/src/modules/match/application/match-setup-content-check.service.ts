@@ -1,0 +1,266 @@
+import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { ScopeCompatibilityPolicy } from '../../world-content/domain/scope-compatibility.policy';
+import { ContentItemRepository } from '../../world-content/persistence/content-item.repository';
+import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import { ContentItem } from '../../world-content/schemas/content-item.schema';
+import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
+import { MATCH_SLOT_ORDER } from '../domain/match.constants';
+import {
+  MatchDomainError,
+  MatchScopeContentShortError,
+  ScopeContentShortfall,
+} from '../domain/match.errors';
+import { ContentExposureRepository } from '../persistence/content-exposure.repository';
+import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
+import { MatchContentExhaustedError } from './content-exposure.service';
+import { MatchContentPool } from './match-content-pool.service';
+import { MatchContentSelector } from './match-content-selection.service';
+import { MatchWorldCatalog } from './match-world.catalog';
+
+/** One World's Scopes as this account can still use them. */
+export interface WorldScopeAvailability {
+  worldId: string;
+  /** Scopes with ready questions on this board, every one already seen. */
+  spentScopeIds: string[];
+  /** Scopes with at least one unseen question on this board. */
+  openScopeCount: number;
+}
+
+/**
+ * Stands in for a Match id while no Match exists yet. It only seeds the draw
+ * and names "this Match" for reservations, and no reservation is ever made
+ * under it, so every live reservation of the account still counts.
+ */
+const SETUP_CHECK_MATCH_ID = 'setup-check';
+
+/**
+ * Whether four Scopes can actually play a World's board for this account,
+ * before a Match is made from them.
+ *
+ * The XO bug (prod, 2026-12-14): four Scopes with 20 unseen XO puzzles passed
+ * setup, though XO needs 24, and the board then showed XO as «خلّصتوها ✓». The
+ * fix is to ask the real draw at setup time — the same `MatchContentSelector`
+ * and the same `launchRequirements` a launch uses — so setup can never accept
+ * what a launch would refuse.
+ *
+ * Two questions, both per account:
+ *
+ * - **which Scopes to hide** — a Scope with nothing unseen left for any
+ *   challenge on the World's board. Counted from the catalogue and one
+ *   aggregate over the account's exposures, not drawn, because the World step
+ *   asks it for every World at once.
+ * - **whether four picked Scopes are enough** — every launchable board
+ *   position is drawn for real. A short position names the picked Scope with
+ *   the fewest unseen questions for that challenge.
+ */
+@Injectable()
+export class MatchSetupContentCheck {
+  constructor(
+    private readonly worlds: MatchWorldCatalog,
+    private readonly launchers: ChallengeLauncherRegistry,
+    private readonly selector: MatchContentSelector,
+    private readonly contentPool: MatchContentPool,
+    private readonly items: ContentItemRepository,
+    private readonly scopes: ScopeRepository,
+    private readonly exposures: ContentExposureRepository,
+    @InjectModel(ContentItem.name)
+    private readonly itemModel: Model<ContentItem>,
+  ) {}
+
+  async scopeAvailability(
+    ownerAccountId: string,
+    worldIds: string[],
+  ): Promise<WorldScopeAvailability[]> {
+    const unique = [...new Set(worldIds)];
+    const boards = await this.worlds.launchableBoards(unique);
+    const known = [...boards.keys()];
+    const [exposed, perWorld] = await Promise.all([
+      this.exposures.exposedInWorlds(
+        ownerAccountId,
+        known,
+        this.itemModel.collection.name,
+      ),
+      Promise.all(
+        known.map((worldId) =>
+          Promise.all([
+            this.contentPool.listSelectableScopes(worldId),
+            this.items.readyCountsByScopeAndChallenge(worldId),
+          ]),
+        ),
+      ),
+    ]);
+
+    const answers = new Map<string, WorldScopeAvailability>();
+    known.forEach((worldId, index) => {
+      const board = boards.get(worldId) ?? [];
+      const [scopes, ready] = perWorld[index];
+      const challengeIdBySlug = new Map(
+        board.map((slot) => [slot.challengeTypeSlug, slot.challengeTypeId]),
+      );
+      // Seen, per `scopeId:challengeTypeId`, the key `ready` uses. An item
+      // seen under a mechanic it is no longer compatible with is not counted:
+      // it is not in `ready` for that mechanic either.
+      const seen = new Map<string, number>();
+      for (const row of exposed) {
+        if (row.worldId !== worldId) continue;
+        const challengeTypeId = challengeIdBySlug.get(row.challengeTypeKey);
+        if (!challengeTypeId) continue;
+        if (!row.compatibleChallengeTypeIds.includes(challengeTypeId)) continue;
+        const key = `${row.scopeId}:${challengeTypeId}`;
+        seen.set(key, (seen.get(key) ?? 0) + 1);
+      }
+
+      const spentScopeIds: string[] = [];
+      let openScopeCount = 0;
+      for (const scope of scopes) {
+        const usable = board.filter((slot) =>
+          ScopeCompatibilityPolicy.isChallengeTypeAllowed(
+            { excludedChallengeTypeIds: scope.excludedChallengeTypeIds },
+            slot.challengeTypeId,
+          ),
+        );
+        let total = 0;
+        let unseen = 0;
+        for (const slot of usable) {
+          const key = `${scope.scopeId}:${slot.challengeTypeId}`;
+          const readyHere = ready.get(key) ?? 0;
+          total += readyHere;
+          unseen += Math.max(0, readyHere - (seen.get(key) ?? 0));
+        }
+        if (unseen > 0) openScopeCount += 1;
+        else if (total > 0) spentScopeIds.push(scope.scopeId);
+      }
+      answers.set(worldId, { worldId, spentScopeIds, openScopeCount });
+    });
+
+    // A World that cannot be picked at all has nothing open.
+    return unique.map(
+      (worldId) =>
+        answers.get(worldId) ?? {
+          worldId,
+          spentScopeIds: [],
+          openScopeCount: 0,
+        },
+    );
+  }
+
+  /**
+   * The first board position (in board order) four Scopes cannot fill for
+   * this account, or `undefined` when every position can launch.
+   */
+  async checkOccurrence(input: {
+    ownerAccountId: string;
+    worldId: string;
+    selectedScopeIds: string[];
+    occurrenceIndex?: number;
+    now?: Date;
+  }): Promise<ScopeContentShortfall | undefined> {
+    const boards = await this.worlds.launchableBoards([input.worldId]);
+    const board = [...(boards.get(input.worldId) ?? [])].sort(
+      (left, right) =>
+        MATCH_SLOT_ORDER.indexOf(left.slotKey) -
+        MATCH_SLOT_ORDER.indexOf(right.slotKey),
+    );
+    if (!board.length) return undefined;
+    const now = input.now ?? new Date();
+
+    const results = await Promise.all(
+      board.map(async (slot) => {
+        const launcher = this.launchers.find({
+          challengeTypeSlug: slot.challengeTypeSlug,
+        });
+        if (!launcher) return undefined;
+        const draw = {
+          matchId: SETUP_CHECK_MATCH_ID,
+          occurrenceIndex: input.occurrenceIndex ?? 0,
+          worldId: input.worldId,
+          selectedScopeIds: input.selectedScopeIds,
+          slotKey: slot.slotKey,
+          challengeTypeId: slot.challengeTypeId,
+          requirements: launcher.launchRequirements,
+          usedContentItemIds: [],
+          exposureScope: {
+            ownerAccountId: input.ownerAccountId,
+            challengeTypeKey: slot.challengeTypeSlug,
+            matchId: SETUP_CHECK_MATCH_ID,
+          },
+          now,
+        };
+        try {
+          await this.selector.select(draw);
+          return undefined;
+        } catch (error) {
+          if (!isShortage(error)) throw error;
+          const unseen = await this.selector.unseenByScope(draw);
+          return { slot, unseen };
+        }
+      }),
+    );
+
+    const short = results.find((result) => result !== undefined);
+    if (!short) return undefined;
+    // The picked Scope with the fewest unseen questions for this challenge;
+    // on a tie, the one picked first.
+    let weakest = input.selectedScopeIds[0];
+    for (const scopeId of input.selectedScopeIds) {
+      if ((short.unseen.get(scopeId) ?? 0) < (short.unseen.get(weakest) ?? 0)) {
+        weakest = scopeId;
+      }
+    }
+    const [scope] = await this.scopes.findByIds([weakest]);
+    const scopeName = scope?.name ?? '';
+    return {
+      slotKey: short.slot.slotKey,
+      challengeTypeSlug: short.slot.challengeTypeSlug,
+      challengeName: short.slot.displayName,
+      scopeId: weakest,
+      scopeName,
+      unseen: short.unseen.get(weakest) ?? 0,
+      message: scopeShortMessage(scopeName),
+    };
+  }
+
+  /**
+   * Refuses a Match whose Scopes cannot fill its board. Run at Match creation,
+   * which «قيم جديد بنفس اللاعبين» goes through as well, so a client that
+   * skipped the setup screen's check still cannot make one.
+   */
+  async assertOccurrences(
+    ownerAccountId: string,
+    occurrences: readonly ConfiguredWorldOccurrence[],
+    now?: Date,
+  ): Promise<void> {
+    for (const occurrence of occurrences) {
+      const shortfall = await this.checkOccurrence({
+        ownerAccountId,
+        worldId: occurrence.worldId,
+        selectedScopeIds: occurrence.selectedScopeIds,
+        occurrenceIndex: occurrence.occurrenceIndex,
+        ...(now ? { now } : {}),
+      });
+      if (shortfall) {
+        throw new MatchScopeContentShortError(
+          occurrence.occurrenceIndex,
+          shortfall,
+        );
+      }
+    }
+  }
+}
+
+/**
+ * What the host reads. Always «نطاق …», never «سكوب» (owner, 2026-12-15).
+ */
+export function scopeShortMessage(scopeName: string): string {
+  return `نطاق ${scopeName} ما فيه أسئلة كافية، اختر نطاق ثاني`;
+}
+
+/** A draw that failed for want of questions, the account's or the catalogue's. */
+function isShortage(error: unknown): boolean {
+  if (error instanceof MatchContentExhaustedError) return true;
+  if (!(error instanceof MatchDomainError)) return false;
+  const response = error.getResponse() as { code?: string };
+  return response.code === 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT';
+}

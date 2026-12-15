@@ -12,7 +12,11 @@ import { JourneyError } from "@/features/worlds/components/journey-error";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { playableWorlds } from "@/features/worlds/utils/featured-worlds";
 import type { PlayableWorld } from "@/features/worlds/types";
-import { occurrenceLabel } from "../state/match-setup-draft";
+import {
+  SCOPES_PER_OCCURRENCE,
+  occurrenceLabel,
+} from "../state/match-setup-draft";
+import { useScopeAvailability } from "../api/setup-content-check";
 
 /**
  * Choosing the World of one occurrence.
@@ -22,6 +26,9 @@ import { occurrenceLabel } from "../state/match-setup-draft";
  * separate occurrence with its own Scopes and its own four board positions. The
  * step names which occurrence is being configured so a repeat never looks like a
  * mistake.
+ *
+ * A World this account has fewer than four unused Scopes left in cannot be
+ * picked: four Scopes is what an occurrence is made of.
  */
 export function OccurrenceWorldStep({
   occurrenceIndex,
@@ -37,6 +44,13 @@ export function OccurrenceWorldStep({
 }) {
   const query = usePlayableWorlds();
   const worlds = query.isSuccess ? playableWorlds(query.data) : [];
+  const availability = useScopeAvailability(worlds.map((world) => world.id));
+  // Unknown (still loading, or the read failed) never blocks: Match creation
+  // checks the same thing on the server.
+  const usedUp = (worldId: string) => {
+    const open = availability.data?.get(worldId)?.openScopeCount;
+    return open !== undefined && open < SCOPES_PER_OCCURRENCE;
+  };
 
   return (
     <JourneySection
@@ -68,6 +82,7 @@ export function OccurrenceWorldStep({
                 world={world}
                 selected={world.id === selectedWorldId}
                 repeated={alreadyChosenWorldIds.includes(world.id)}
+                usedUp={usedUp(world.id)}
                 onChoose={onChoose}
               />
             </li>
@@ -86,11 +101,14 @@ function WorldChoiceCard({
   world,
   selected,
   repeated,
+  usedUp = false,
   onChoose,
 }: {
   world: PlayableWorld;
   selected: boolean;
   repeated: boolean;
+  /** Fewer than four unused Scopes left for this account. */
+  usedUp?: boolean;
   onChoose: (worldId: string) => void;
 }) {
   const cover = getMediaUrl(world.banner?.url ?? world.icon?.url);
@@ -99,12 +117,16 @@ function WorldChoiceCard({
       type="button"
       aria-pressed={selected}
       aria-label={world.name}
+      disabled={usedUp}
+      data-used-up={usedUp ? "true" : undefined}
       onClick={() => onChoose(world.id)}
       className={cn(
         "group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border bg-card text-right shadow-[0_10px_30px_rgba(24,16,54,.06)] transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2",
-        selected
-          ? "border-primary/45 ring-2 ring-primary/20"
-          : "border-border hover:-translate-y-0.5 hover:border-primary/25",
+        usedUp
+          ? "cursor-not-allowed border-border opacity-60"
+          : selected
+            ? "border-primary/45 ring-2 ring-primary/20"
+            : "border-border hover:-translate-y-0.5 hover:border-primary/25",
       )}
     >
       {/* The same pending plate the home grid uses. A World waiting for artwork
@@ -145,6 +167,14 @@ function WorldChoiceCard({
             </span>
           )}
         </span>
+        {usedUp && (
+          <span
+            data-testid="world-used-up"
+            className="text-small font-bold text-foreground"
+          >
+            ما بقى فيه 4 نطاقات جديدة لكم.
+          </span>
+        )}
         {world.description && (
           <span className="line-clamp-2 text-small leading-ui text-muted-foreground">
             {world.description}

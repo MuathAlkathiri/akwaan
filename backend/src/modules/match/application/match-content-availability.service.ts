@@ -19,7 +19,8 @@ import { MatchWorldCatalog } from './match-world.catalog';
  *
  * «خلّصتوها ✓» (owner, 2026-12-11): a position whose every question — fresh
  * and «احتياطي» alike — has already been shown to the Match owner's account is
- * not an error. The board shows it as finished, the host cannot pick it, and
+ * not an error. Only zero unseen counts (owner, 2026-12-15): a position with
+ * some unseen questions but fewer than its launch minimum is not finished. The board shows it as finished, the host cannot pick it, and
  * the Match can end without it. No question is ever repeated to make it
  * playable (roadmap §5.5).
  *
@@ -105,32 +106,37 @@ export class MatchContentAvailability {
           challengeTypeSlug: position.challengeTypeSlug,
         });
         if (!launcher) return;
-        try {
-          await this.selector.select({
+        const draw = {
+          matchId: match.id,
+          occurrenceIndex: position.occurrenceIndex,
+          worldId: position.worldId,
+          selectedScopeIds: match.selectedScopeIds(position.occurrenceIndex),
+          slotKey: position.slotKey,
+          challengeTypeId: position.challengeTypeId,
+          requirements: launcher.launchRequirements,
+          usedContentItemIds: match.usedContentItemIds(
+            position.occurrenceIndex,
+          ),
+          exposureScope: {
+            ownerAccountId,
+            challengeTypeKey: position.challengeTypeSlug,
             matchId: match.id,
-            occurrenceIndex: position.occurrenceIndex,
-            worldId: position.worldId,
-            selectedScopeIds: match.selectedScopeIds(position.occurrenceIndex),
-            slotKey: position.slotKey,
-            challengeTypeId: position.challengeTypeId,
-            requirements: launcher.launchRequirements,
-            usedContentItemIds: match.usedContentItemIds(
-              position.occurrenceIndex,
-            ),
-            exposureScope: {
-              ownerAccountId,
-              challengeTypeKey: position.challengeTypeSlug,
-              matchId: match.id,
-            },
-            now,
-          });
+          },
+          now,
+        };
+        try {
+          await this.selector.select(draw);
         } catch (error) {
           // Only this account having seen everything counts. A catalog that
           // never had enough is a content problem the board already reports
           // in its own way, and is not something the players finished.
-          if (error instanceof MatchContentExhaustedError) {
-            spent.add(position.positionKey);
-          }
+          if (!(error instanceof MatchContentExhaustedError)) return;
+          // «خلّصتوها» means nothing unseen is left (owner, 2026-12-15). A
+          // position below its launch minimum — 20 unseen puzzles where XO
+          // needs 24 — is short, not finished, and stays open.
+          const unseen = await this.selector.unseenByScope(draw);
+          const left = [...unseen.values()].reduce((sum, n) => sum + n, 0);
+          if (left === 0) spent.add(position.positionKey);
         }
       }),
     );

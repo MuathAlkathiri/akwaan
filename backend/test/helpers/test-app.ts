@@ -5,10 +5,21 @@ import type { Connection } from 'mongoose';
 import { AllExceptionsFilter } from '../../src/common/filters/http-exception.filter';
 import { configureApiApplication } from '../../src/common/swagger/swagger.config';
 import { requireSafeTestDatabaseUri } from './test-database';
+import { MatchSetupContentCheck } from '../../src/modules/match/application/match-setup-content-check.service';
 
 export async function createIntegrationTestApp(options?: {
   configure?: (builder: TestingModuleBuilder) => TestingModuleBuilder;
   env?: Record<string, string>;
+  /**
+   * Run the content check at Match creation (owner, 2026-12-15): four Scopes
+   * must fill every board position for the account, or creation is refused.
+   *
+   * Off unless a suite asks for it. The lifecycle suites seed content only for
+   * the mechanic they exercise, and several create a Match with deliberately
+   * empty positions to prove a launch is refused — fixtures written before the
+   * rule. The check itself is covered by its own unit and integration tests.
+   */
+  contentCheckAtCreation?: boolean;
 }): Promise<INestApplication> {
   process.env.NODE_ENV = 'test';
   // The `_test` safety guard, and the base every suite starts from. A suite that
@@ -20,7 +31,12 @@ export async function createIntegrationTestApp(options?: {
   Object.assign(process.env, options?.env);
 
   const { AppModule } = await import('../../src/app.module');
-  const builder = Test.createTestingModule({ imports: [AppModule] });
+  const created = Test.createTestingModule({ imports: [AppModule] });
+  const builder = options?.contentCheckAtCreation
+    ? created
+    : created.overrideProvider(MatchSetupContentCheck).useValue({
+        assertOccurrences: () => Promise.resolve(),
+      });
   const moduleRef = await (options?.configure?.(builder) ?? builder).compile();
   const app = moduleRef.createNestApplication();
   configureApiApplication(app);

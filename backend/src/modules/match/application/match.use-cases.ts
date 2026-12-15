@@ -49,6 +49,7 @@ import { LaunchCampaignService } from '../../entitlements/application/launch-cam
 import { allocateSessionClocksForLaunch } from './session-clock-allocation';
 import { releaseSessionTurnForBoardReturn } from './session-turn-release';
 import { UnifiedMatchSetupValidator } from './unified-match-setup.validator';
+import { MatchSetupContentCheck } from './match-setup-content-check.service';
 import {
   assertTeamActionAuthorized,
   assignNextTeamAction,
@@ -112,6 +113,7 @@ export class MatchUseCases {
     // Always provided by DI; absent only in unit tests that build this by hand.
     @Optional() private readonly creationFence?: MatchCreationFence,
     @Optional() private readonly contentAvailability?: MatchContentAvailability,
+    @Optional() private readonly setupContentCheck?: MatchSetupContentCheck,
   ) {}
 
   /**
@@ -149,6 +151,15 @@ export class MatchUseCases {
     // Validated once up front for clean errors, then again inside the fenced
     // transaction so a concurrent Admin deletion cannot slip in between.
     let setup = await this.unifiedSetup.validate(input.occurrences);
+    // Four Scopes that cannot fill every board position for this account are
+    // refused here, before anything is paid for or written — the same draw the
+    // setup screen asks before Continue, so a skipped or stale screen cannot
+    // make a Match whose board is already short (owner, 2026-12-15).
+    await this.setupContentCheck?.assertOccurrences(
+      session.controllerActorId,
+      setup.occurrences,
+      this.clock.now(),
+    );
     let match!: Match;
     const persist = async (transaction?: ClientSession) => {
       if (transaction) {

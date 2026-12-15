@@ -1194,3 +1194,46 @@ describe('subjectGuard — one animal once per bomb', () => {
     }
   });
 });
+
+describe('MatchContentSelector.unseenByScope', () => {
+  it('counts what each picked Scope still has unseen, through the same pool as the draw', async () => {
+    const items = [
+      item('a1', 's0'),
+      item('a2', 's0'),
+      item('b1', 's1'),
+      // Not playable by this mechanic: never counted.
+      item('b2', 's1', { answerPayload: { mode: ChallengeAnswerMode.MATCH } }),
+      item('c1', 's2'),
+    ];
+    const seen = new Set(['a2', 'c1']);
+    const repository = {
+      listPlayableForOccurrence: () => Promise.resolve(items),
+    } as unknown as ContentItemRepository;
+    const service = new MatchContentSelector(
+      repository,
+      {
+        selectable: (_scope: unknown, ids: string[]) =>
+          Promise.resolve(ids.filter((id) => !seen.has(id))),
+      } as unknown as ContentExposureService,
+      {
+        findByIds: (ids: string[]) =>
+          Promise.resolve(ids.map((id) => ({ _id: id, slug: id }))),
+      } as never,
+    );
+
+    const unseen = await service.unseenByScope({
+      worldId: ANIME,
+      selectedScopeIds: POOL_0,
+      challengeTypeId: RYO_TYPE,
+      requirements: RYO_REQUIREMENTS,
+      usedContentItemIds: [],
+      exposureScope: {
+        ownerAccountId: 'account-1',
+        challengeTypeKey: 'read-your-opponent',
+        matchId: MATCH_ID,
+      },
+    });
+
+    expect(Object.fromEntries(unseen)).toEqual({ s0: 1, s1: 1, s2: 0, s3: 0 });
+  });
+});
