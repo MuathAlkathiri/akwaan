@@ -1,6 +1,8 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  ENABLED_GRACE_MS,
+  STOP_SAFETY_TIMEOUT_MS,
   useVoiceInput,
   voiceEngineKind,
 } from "@/features/live-game-session/hooks/use-voice-input";
@@ -598,5 +600,126 @@ describe("rolling window of recent speech in hot mode", () => {
       ]),
     );
     expect(onFinalTranscript).toHaveBeenLastCalledWith("الأسد", []);
+  });
+});
+
+describe("explicit engine lifecycle (Phase 3)", () => {
+  it("never calls start() while a previous engine has not ended (abort → late onend)", () => {
+    const { result } = setup();
+    const first = FakeRecognition.latest();
+    expect(FakeRecognition.instances).toHaveLength(1);
+    expect(first.started).toBe(1);
+
+    // Stop the running engine, then immediately request a restart before `onend`.
+    act(() => result.current.stop("idle"));
+    expect(first.aborted).toBe(1);
+
+    // Even after the restart timer fires, no second engine may start until `onend`.
+    act(() => void vi.advanceTimersByTime(500));
+    expect(FakeRecognition.instances).toHaveLength(1);
+
+    // Now the browser fires late `onend` on the first engine.
+    act(() => first.onend?.());
+    expect(FakeRecognition.instances).toHaveLength(2);
+    expect(FakeRecognition.latest().started).toBe(1);
+  });
+
+  it("releases a stuck engine after the 1500 ms safety timeout when onend never comes", () => {
+    const { result } = setup();
+    const first = FakeRecognition.latest();
+
+    act(() => result.current.stop("idle"));
+    expect(first.aborted).toBe(1);
+
+    // Restart effect requests start at 250 ms, which stays pending while stopping.
+    act(() => void vi.advanceTimersByTime(STOP_SAFETY_TIMEOUT_MS - 1));
+    expect(FakeRecognition.instances).toHaveLength(1);
+
+    // At 1500 ms safety timeout fires and launches the pending start.
+    act(() => void vi.advanceTimersByTime(1));
+    expect(FakeRecognition.instances).toHaveLength(2);
+    expect(FakeRecognition.latest().started).toBe(1);
+  });
+
+  it("rides out an enabled flicker shorter than 600 ms without stopping, and drops results during the flicker", () => {
+    const { onFinalTranscript, onInterimTranscript, rerender } = setup();
+    const engine = FakeRecognition.latest();
+
+    rerender({ enabled: false });
+    act(() => void vi.advanceTimersByTime(ENABLED_GRACE_MS - 100));
+    expect(engine.aborted).toBe(0);
+    expect(FakeRecognition.instances).toHaveLength(1);
+
+    // Speech during the flicker is dropped.
+    act(() => engine.results([{ transcript: "كلام وقت التوقف", isFinal: false }]));
+    act(() => engine.results([{ transcript: "كلام وقت التوقف", isFinal: true }]));
+    expect(onInterimTranscript).not.toHaveBeenCalled();
+    expect(onFinalTranscript).not.toHaveBeenCalled();
+
+    // `enabled` returns before 600 ms: same engine continues, no restart.
+    rerender({ enabled: true });
+    act(() => void vi.advanceTimersByTime(1_000));
+    expect(engine.aborted).toBe(0);
+    expect(FakeRecognition.instances).toHaveLength(1);
+
+    // New speech after recovery is delivered normally.
+    act(() =>
+      engine.results(
+        [
+          { transcript: "كلام وقت التوقف", isFinal: true },
+          { transcript: "طوكيو", isFinal: true },
+        ],
+        1,
+      ),
+    );
+    expect(onFinalTranscript).toHaveBeenCalledWith("طوكيو", []);
+  });
+
+  it("stops after an enabled flicker longer than 600 ms and starts again only after onend", () => {
+    const { rerender } = setup();
+    const first = FakeRecognition.latest();
+
+    rerender({ enabled: false });
+    act(() => void vi.advanceTimersByTime(ENABLED_GRACE_MS - 1));
+    expect(first.aborted).toBe(0);
+
+    act(() => void vi.advanceTimersByTime(1));
+    expect(first.aborted).toBe(1);
+
+    // Enabled returns while `first` is still stopping (no `onend` yet).
+    rerender({ enabled: true });
+    act(() => void vi.advanceTimersByTime(500));
+    expect(FakeRecognition.instances).toHaveLength(1);
+
+    // Once `first` fires `onend`, the second engine starts.
+    act(() => first.onend?.());
+    expect(FakeRecognition.instances).toHaveLength(2);
+  });
+
+  it("stops immediately on a connection drop with no grace", () => {
+    const { rerender } = setup();
+    const engine = FakeRecognition.latest();
+
+    rerender({ connection: "reconnecting" });
+    expect(engine.aborted).toBe(1);
+  });
+
+  it("on iOS, starts the next engine only after onend, never before", () => {
+    useAgent(IPHONE);
+    const { onFinalTranscript } = setup();
+    const first = FakeRecognition.latest();
+    expect(first.continuous).toBe(false);
+
+    act(() => first.results([{ transcript: "النسر", isFinal: true }]));
+    expect(onFinalTranscript).toHaveBeenCalledWith("النسر", []);
+
+    // Even if time passes before `onend`, no second engine starts yet.
+    act(() => void vi.advanceTimersByTime(500));
+    expect(FakeRecognition.instances).toHaveLength(1);
+
+    // After `onend`, the next engine starts within 30 ms.
+    act(() => first.onend?.());
+    act(() => void vi.advanceTimersByTime(30));
+    expect(FakeRecognition.instances).toHaveLength(2);
   });
 });

@@ -257,7 +257,7 @@ const VOICE_MESSAGES: Partial<Record<BombVoiceState, string>> = {
     "لم يتم السماح باستخدام الميكروفون. فعّل الإذن أو استخدم الكتابة.",
   unsupported: "التعرّف الصوتي غير مدعوم في هذا المتصفح. استخدم الكتابة.",
   reconnecting: "جارٍ إعادة الاتصال. سيتاح الميكروفون بعد الاتصال.",
-  error: "ما قدرت أشغّل المايك. جرّب مرة ثانية أو اكتب الإجابة.",
+  error: "المايك وقف — اضغط عشان يرجع",
 };
 
 /** The voice line, which says "sending" only while a send is actually open. */
