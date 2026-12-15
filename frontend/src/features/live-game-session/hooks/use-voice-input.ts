@@ -104,14 +104,22 @@ const MAX_RESTART_DELAY_MS = 2_000;
  * A whole-turn listener keeps ONE engine open across tries (see `start`). When
  * that engine ends by itself after hearing something — a platform that cannot
  * stay open, or the service's own limit — the next one opens this soon after
- * the end. After the end, never on a timer from the answer: a recogniser
- * started while the last one still holds the microphone is refused by the
- * browser (2026-12-08 playtest: a 60 ms timer left القنبلة's mic dead for the
- * rest of the turn).
+ * the real `onend`, never before.
  */
 const AFTER_ANSWER_RESTART_MS = 30;
 /** An engine that ends sooner than this without hearing anything is failing. */
 const EMPTY_END_MS = 1_000;
+/**
+ * If a retired engine never fires `onend`, release the controller back to `off`
+ * after this safety timeout so the microphone cannot stay wedged forever.
+ */
+export const STOP_SAFETY_TIMEOUT_MS = 1_500;
+/**
+ * Grace window for brief `enabled` flickers while connected in hot mode.
+ * Results are dropped during the grace, and if `enabled` returns in time the
+ * same engine continues without tearing down or restarting.
+ */
+export const ENABLED_GRACE_MS = 600;
 /**
  * A permission refusal after this hook has already heard the player is the
  * browser refusing an overlapping start, not the player saying no. It is
@@ -123,10 +131,7 @@ const MAX_REFUSALS_AFTER_HEARING = 3;
 /**
  * Engine errors in a row («network», «audio-capture», «aborted», a start that
  * throws) a whole-turn listener rides out on its own, a little later each time,
- * before it stops asking for this item. A microphone another app holds, or a
- * phone with no network, fails at once on every start: without a cap it would be
- * asked four times a second for the whole turn. The cap resets with the next
- * picture or turn, with anything heard, and with a tap on the mic.
+ * before it stops asking for this item.
  */
 const MAX_TRANSIENT_ERRORS = 5;
 
@@ -154,8 +159,8 @@ export function voiceEngineKind(
 
 /**
  * What was measured about the last reading this hook handed over. Carried to
- * the server's log by the caller so a playtest can be read back per device;
- * it never decides anything.
+ * the server's log and runtime events by the caller so a playtest can be read
+ * back per device; it never decides anything.
  */
 export interface VoiceAttemptMeta {
   /** A final result, the engine ending without one, or a reading in progress. */
@@ -171,6 +176,19 @@ export interface VoiceAttemptMeta {
   engines: number;
   /** Engine errors since the previous hand-over, most recent last. */
   errors: string[];
+}
+
+type EnginePhase = "off" | "starting" | "listening" | "stopping";
+
+interface EngineController {
+  phase: EnginePhase;
+  recognition?: SpeechRecognitionLike;
+  skip?: () => void;
+  retired: boolean;
+  pendingStart: boolean;
+  stopSafetyTimer?: number;
+  graceTimer?: number;
+  inGrace: boolean;
 }
 
 export const DEFAULT_VOICE_LANG = "ar-SA";
@@ -224,21 +242,24 @@ export function useVoiceInput({
   const [state, setState] = useState<VoiceInputState>("idle");
   const [transcript, setTranscript] = useState("");
   const [muted, setMuted] = useState(false);
-  const recognitionRef = useRef<SpeechRecognitionLike>();
-  // The running whole-turn engine, and how to make it forget the sentence in
-  // progress without letting go of the microphone.
-  const engineRef = useRef<{
-    recognition: SpeechRecognitionLike;
-    skip: () => void;
-  }>();
-  // One semantic result per session. Speech engines emit `isFinal` more than
-  // once for the same utterance, and a caller that submitted twice because of it
-  // would be sending two gameplay commands for one sentence.
+
+  // Single engine lifecycle controller: off → starting → listening → stopping → off.
+  // Only one SpeechRecognition instance may ever be active, and a new one never
+  // starts before the previous one has fired `onend` (or hit the 1500 ms safety timeout).
+  const ctrlRef = useRef<EngineController>({
+    phase: "off",
+    retired: false,
+    pendingStart: false,
+    inGrace: false,
+  });
+
+  // One semantic result per session in non-hot mode.
   const finalHandledRef = useRef(false);
   const clearTimerRef = useRef<number>();
   const callbackRef = useRef(onFinalTranscript);
   const interimCallbackRef = useRef(onInterimTranscript);
   const autoListenRef = useRef(autoListen);
+  const langRef = useRef(lang);
   // Set when an answer was just handed over, so the next listen comes at once.
   const quickRestartRef = useRef(false);
   // The microphone has worked in this hook's life: a later refusal is the
@@ -261,12 +282,14 @@ export function useVoiceInput({
   const connectionRef = useRef(connection);
   const stateRef = useRef(state);
   const mutedRef = useRef(muted);
+  const mountedRef = useRef(true);
+
   enabledRef.current = enabled;
   connectionRef.current = connection;
   stateRef.current = state;
   mutedRef.current = muted;
-  // A whole-turn listener that has met too many engine errors in a row for this
-  // item: it stays in `error`, and waits for the next item or a tap.
+  langRef.current = lang;
+
   const gaveUp = () =>
     autoListenRef.current &&
     transientErrorsRef.current >= MAX_TRANSIENT_ERRORS;
@@ -284,89 +307,138 @@ export function useVoiceInput({
   }, [autoListen]);
 
   const clearTimer = useCallback(() => {
-    if (clearTimerRef.current) {
+    if (clearTimerRef.current !== undefined) {
       window.clearTimeout(clearTimerRef.current);
       clearTimerRef.current = undefined;
     }
   }, []);
 
-  const stop = useCallback(
-    (nextState: VoiceInputState = "idle") => {
-      clearTimer();
-      const recognition = recognitionRef.current;
-      recognitionRef.current = undefined;
-      engineRef.current = undefined;
-      if (recognition) {
-        recognition.onresult = null;
-        recognition.onerror = null;
-        recognition.onend = null;
-        recognition.abort();
-      }
-      finalHandledRef.current = false;
-      setTranscript("");
-      setState(nextState);
-    },
-    [clearTimer],
-  );
+  const clearGraceTimer = useCallback(() => {
+    const ctrl = ctrlRef.current;
+    if (ctrl.graceTimer !== undefined) {
+      window.clearTimeout(ctrl.graceTimer);
+      ctrl.graceTimer = undefined;
+    }
+    ctrl.inGrace = false;
+  }, []);
 
-  useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      !window.SpeechRecognition &&
-      !window.webkitSpeechRecognition
-    ) {
-      setState("unsupported");
+  const clearStopSafetyTimer = useCallback(() => {
+    const ctrl = ctrlRef.current;
+    if (ctrl.stopSafetyTimer !== undefined) {
+      window.clearTimeout(ctrl.stopSafetyTimer);
+      ctrl.stopSafetyTimer = undefined;
     }
   }, []);
 
-  useEffect(() => {
-    if (!enabled) {
-      stop(connection === "connected" ? "idle" : "reconnecting");
-    } else if (connection !== "connected") {
-      stop(connection === "error" ? "error" : "reconnecting");
-    } else if (
-      state === "reconnecting" ||
-      // An engine error clears itself so the mic can try again, unless this
-      // item has already used up its tries (see MAX_TRANSIENT_ERRORS).
-      (state === "error" && !gaveUp())
-    ) {
-      setState("idle");
+  // Forward ref so `finishStopping` can launch a remembered `pendingStart`.
+  const launchRef = useRef<() => void>(() => {});
+
+  const canStartNow = useCallback(() => {
+    if (!mountedRef.current) return false;
+    if (!enabledRef.current || connectionRef.current !== "connected") {
+      return false;
     }
-    // `gaveUp` reads refs only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [connection, enabled, state, stop]);
+    if (autoListenRef.current && mutedRef.current) return false;
+    if (gaveUp()) return false;
+    return true;
+  }, []);
 
-  useEffect(() => {
-    // A new picture is a fresh start for everything that counts failures.
-    refusalsRef.current = 0;
-    emptyEndsRef.current = 0;
-    transientErrorsRef.current = 0;
-    errorsRef.current = [];
-    recentFinalsRef.current = [];
-    const engine = engineRef.current;
-    if (
-      autoListenRef.current &&
-      engine &&
-      enabledRef.current &&
-      connectionRef.current === "connected"
-    ) {
-      // Same player, next picture (a skip): the microphone stays open. Only
-      // the sentence in progress is dropped — it was said to the old picture.
-      enginesRef.current = 1;
-      engine.skip();
-      setTranscript("");
-      return;
-    }
-    enginesRef.current = 0;
-    stop(connection === "connected" ? "idle" : "reconnecting");
-    // The key changes when the turn or current item changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lifecycleKey]);
+  const reachOff = useCallback(
+    (recognition?: SpeechRecognitionLike) => {
+      const ctrl = ctrlRef.current;
+      if (recognition && ctrl.recognition && ctrl.recognition !== recognition) {
+        return;
+      }
+      clearStopSafetyTimer();
+      if (ctrl.recognition) {
+        ctrl.recognition.onresult = null;
+        ctrl.recognition.onerror = null;
+        ctrl.recognition.onaudiostart = null;
+        ctrl.recognition.onend = null;
+      }
+      ctrl.phase = "off";
+      ctrl.recognition = undefined;
+      ctrl.skip = undefined;
+      ctrl.retired = false;
+      const shouldStart = ctrl.pendingStart;
+      ctrl.pendingStart = false;
+      if (shouldStart && canStartNow()) {
+        launchRef.current();
+      }
+    },
+    [canStartNow, clearStopSafetyTimer],
+  );
 
-  useEffect(() => () => stop("idle"), [stop]);
+  const armStopSafety = useCallback(
+    (recognition: SpeechRecognitionLike) => {
+      const ctrl = ctrlRef.current;
+      clearStopSafetyTimer();
+      ctrl.stopSafetyTimer = window.setTimeout(() => {
+        ctrl.stopSafetyTimer = undefined;
+        reachOff(recognition);
+      }, STOP_SAFETY_TIMEOUT_MS);
+    },
+    [clearStopSafetyTimer, reachOff],
+  );
 
-  const start = useCallback(() => {
-    if (!enabled || connection !== "connected") return;
+  /**
+   * Retire the active engine (if any) without detaching `onend`.
+   * Only `onend` — or the 1500 ms safety timeout — moves the controller to `off`.
+   */
+  const retireEngine = useCallback(
+    (
+      nextState: VoiceInputState = "idle",
+      { preservePendingStart = false }: { preservePendingStart?: boolean } = {},
+    ) => {
+      clearTimer();
+      clearGraceTimer();
+      finalHandledRef.current = false;
+      const ctrl = ctrlRef.current;
+      if (!preservePendingStart) {
+        ctrl.pendingStart = false;
+      }
+      const recognition = ctrl.recognition;
+      if (
+        recognition &&
+        (ctrl.phase === "starting" || ctrl.phase === "listening")
+      ) {
+        ctrl.phase = "stopping";
+        ctrl.retired = true;
+        ctrl.skip = undefined;
+        // Ignore future results/errors from the retiring engine, but KEEP
+        // `onend` attached so we know when the browser has released the mic.
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onaudiostart = null;
+        recognition.onend = () => {
+          reachOff(recognition);
+        };
+        armStopSafety(recognition);
+        try {
+          recognition.abort();
+        } catch {
+          // If abort throws synchronously, fall back to the safety timeout / onend.
+        }
+      }
+      if (mountedRef.current) {
+        setTranscript("");
+        setState(nextState);
+      }
+    },
+    [armStopSafety, clearGraceTimer, clearTimer, reachOff],
+  );
+
+  const stop = useCallback(
+    (nextState: VoiceInputState = "idle") => {
+      retireEngine(nextState, { preservePendingStart: false });
+    },
+    [retireEngine],
+  );
+
+  const launchEngine = useCallback(() => {
+    const ctrl = ctrlRef.current;
+    if (ctrl.phase !== "off") return;
+    if (!enabledRef.current || connectionRef.current !== "connected") return;
     const Recognition =
       window.SpeechRecognition ?? window.webkitSpeechRecognition;
     if (!Recognition) {
@@ -374,21 +446,21 @@ export function useVoiceInput({
       return;
     }
 
-    stop("idle");
+    clearTimer();
+    clearGraceTimer();
     const recognition = new Recognition();
-    // A whole-turn listener keeps this one engine open for every try of the
-    // turn. Stopping it after each sentence and opening another left the
-    // phone deaf for 0.3–0.7 s — exactly when a player repeats the name
-    // (2026-12-10 diagnosis). Safari's continuous mode is unreliable, so iOS
-    // keeps the sentence-at-a-time engine and reopens at its end.
     const hot = autoListenRef.current;
     const kind = voiceEngineKind();
     const continuous = hot && kind !== "ios";
-    recognition.lang = lang;
+    recognition.lang = langRef.current;
     recognition.continuous = continuous;
     recognition.interimResults = true;
     recognition.maxAlternatives = MAX_ALTERNATIVES;
-    recognitionRef.current = recognition;
+
+    ctrl.phase = "starting";
+    ctrl.recognition = recognition;
+    ctrl.retired = false;
+    ctrl.pendingStart = false;
     finalHandledRef.current = false;
     enginesRef.current += 1;
     setTranscript("");
@@ -410,9 +482,9 @@ export function useVoiceInput({
     // the error showing, not turn a half-heard reading into an answer.
     let failed = false;
     // Whether the microphone had already worked before THIS engine started.
-    // What this engine itself hears does not count: a refusal in the same
-    // session is still the player's word.
     const heardEarlier = heardBeforeRef.current;
+
+    const isStale = () => ctrl.retired || ctrl.recognition !== recognition;
 
     const measure = (src: VoiceAttemptMeta["src"]): VoiceAttemptMeta => ({
       src,
@@ -476,9 +548,6 @@ export function useVoiceInput({
             deliveredAlternatives.push(joinedWindow);
           }
         }
-        // No confirmation step and no pause: the answer goes now, and the
-        // engine goes on listening. Whatever the server makes of it, the
-        // player's next word is already being heard.
         callbackRef.current(finalTranscript, deliveredAlternatives);
         return;
       }
@@ -495,33 +564,35 @@ export function useVoiceInput({
       }, RECOGNISED_DELAY_MS);
     };
     // Chrome on Android marks a reading that is still growing as final, with
-    // confidence 0; the real final carries a confidence. Elsewhere a final is
-    // a final whatever its confidence.
+    // confidence 0; the real final carries a confidence.
     const isFinal = (result: SpeechRecognitionResultLike) =>
       result.isFinal && !(kind === "android" && result[0]?.confidence === 0);
 
     if (hot) {
-      engineRef.current = {
-        recognition,
-        skip: () => {
-          delivered = seen;
-          recentFinalsRef.current = [];
-          forgetSentence();
-        },
+      ctrl.skip = () => {
+        delivered = seen;
+        recentFinalsRef.current = [];
+        forgetSentence();
       };
     }
 
     recognition.onaudiostart = () => {
-      // The microphone opened: whatever was refused before is over.
+      if (isStale()) return;
+      ctrl.phase = "listening";
       refusalsRef.current = 0;
     };
 
     recognition.onresult = (event) => {
+      if (isStale()) return;
       seen = event.results.length;
+      // During the 600 ms enabled-flicker grace window, drop all results:
+      // advance `delivered` so nothing said while disabled leaks once enabled returns.
+      if (ctrl.inGrace) {
+        delivered = seen;
+        forgetSentence();
+        return;
+      }
       if (!hot && finalHandledRef.current) return;
-      // Read from the first result not yet handed over, not from the event's
-      // own index: an engine reports what it is sure of and what it is still
-      // deciding as separate results, and the sentence is all of them.
       const parts: string[] = [];
       for (let index = delivered; index < event.results.length; index += 1) {
         const result = event.results[index];
@@ -535,7 +606,6 @@ export function useVoiceInput({
         const lead = parts.join(" ");
         const withLead = (text: string) => (lead ? `${lead} ${text}` : text);
         const finalTranscript = withLead(value);
-        // The engine's own runners-up for this same sentence.
         const finalAlternatives: string[] = [];
         for (
           let rank = 1;
@@ -543,8 +613,6 @@ export function useVoiceInput({
           rank += 1
         ) {
           const alternative = result[rank]?.transcript?.trim() ?? "";
-          // The engine repeats itself when it is confident; one guess is one
-          // guess however many times it is ranked.
           if (
             alternative &&
             alternative !== value &&
@@ -557,7 +625,14 @@ export function useVoiceInput({
         delivered = index + 1;
         deliver(finalTranscript, finalAlternatives, "final");
         if (!hot) {
-          recognition.stop();
+          ctrl.phase = "stopping";
+          ctrl.retired = true;
+          armStopSafety(recognition);
+          try {
+            recognition.stop();
+          } catch {
+            // Fall back to onend / safety timeout.
+          }
           return;
         }
       }
@@ -578,7 +653,7 @@ export function useVoiceInput({
     };
 
     recognition.onerror = (event) => {
-      recognitionRef.current = undefined;
+      if (isStale()) return;
       finalHandledRef.current = false;
       errorsRef.current = [...errorsRef.current, event.error].slice(-3);
       if (event.error !== "no-speech") failed = true;
@@ -591,72 +666,213 @@ export function useVoiceInput({
         heardEarlier &&
         refusalsRef.current < MAX_REFUSALS_AFTER_HEARING
       ) {
-        // The mic worked a moment ago: this is the browser refusing a start
-        // that overlapped the last engine. Recover like any engine error,
-        // a little later each time.
         refusalsRef.current += 1;
         setState("error");
       } else if (refused) {
         setState("permission-denied");
       } else {
-        // «network», «audio-capture», «aborted»…: worth another try, but not
-        // forever. See MAX_TRANSIENT_ERRORS.
         transientErrorsRef.current += 1;
         setState("error");
       }
+      // Keep the controller in `stopping` until the engine's real `onend`
+      // arrives (or the 1500 ms safety timeout fires), so no new engine can
+      // overlap the dying one. For `no-speech`, keep `retired = false` so
+      // `onend` can still deliver any last interim reading.
+      ctrl.phase = "stopping";
+      if (event.error !== "no-speech") {
+        ctrl.retired = true;
+      }
+      ctrl.skip = undefined;
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onaudiostart = null;
+      armStopSafety(recognition);
     };
 
     recognition.onend = () => {
-      if (recognitionRef.current === recognition) {
-        recognitionRef.current = undefined;
-      }
-      if (engineRef.current?.recognition === recognition) {
-        engineRef.current = undefined;
-      }
-      if (failed) return;
-      if (hot) {
-        if (lastReading) deliver(lastReading, [], "end");
-        if (heardSomething) {
-          // It heard the player and let go: the next engine opens at once.
-          quickRestartRef.current = true;
-          setState("idle");
-          return;
+      const wasRetired = ctrl.retired;
+      if (ctrl.recognition !== recognition) return;
+      if (!wasRetired && !failed) {
+        if (hot) {
+          if (!ctrl.inGrace && lastReading) deliver(lastReading, [], "end");
+          if (heardSomething) {
+            quickRestartRef.current = true;
+            setState("idle");
+          } else {
+            if (Date.now() - startedAt < EMPTY_END_MS) {
+              emptyEndsRef.current += 1;
+            }
+            setState((current) =>
+              current === "listening" ? "no-speech" : current,
+            );
+          }
+        } else {
+          if (!finalHandledRef.current && lastReading) {
+            deliver(lastReading, [], "end");
+          } else if (!finalHandledRef.current) {
+            setState((current) =>
+              current === "listening" ? "no-speech" : current,
+            );
+          }
         }
-        // Ended the moment it started, having heard nothing: something is
-        // wrong with it, and asking again at full speed will not help.
-        if (Date.now() - startedAt < EMPTY_END_MS) emptyEndsRef.current += 1;
-        setState((current) =>
-          current === "listening" ? "no-speech" : current,
-        );
-        return;
       }
-      if (!finalHandledRef.current && lastReading) {
-        deliver(lastReading, [], "end");
-        return;
-      }
-      if (!finalHandledRef.current) {
-        setState((current) =>
-          current === "listening" ? "no-speech" : current,
-        );
-      }
+      reachOff(recognition);
     };
 
     try {
       recognition.start();
-    } catch {
-      recognitionRef.current = undefined;
-      if (engineRef.current?.recognition === recognition) {
-        engineRef.current = undefined;
+      if (ctrl.recognition === recognition && ctrl.phase === "starting") {
+        ctrl.phase = "listening";
       }
+    } catch {
+      errorsRef.current = [...errorsRef.current, "start-threw"].slice(-3);
       transientErrorsRef.current += 1;
+      reachOff(recognition);
       setState("error");
     }
-  }, [connection, enabled, lang, stop]);
+  }, [armStopSafety, clearGraceTimer, clearTimer, reachOff]);
+
+  launchRef.current = launchEngine;
+
+  const start = useCallback(() => {
+    if (!enabledRef.current || connectionRef.current !== "connected") return;
+    const Recognition =
+      window.SpeechRecognition ?? window.webkitSpeechRecognition;
+    if (!Recognition) {
+      setState("unsupported");
+      return;
+    }
+    const ctrl = ctrlRef.current;
+    if (ctrl.phase === "off") {
+      launchEngine();
+      return;
+    }
+    if (ctrl.phase === "stopping") {
+      // Remember the request; `reachOff` will launch immediately once `onend`
+      // (or the safety timeout) releases the previous engine.
+      ctrl.pendingStart = true;
+      return;
+    }
+    // Currently starting or listening: retire cleanly and start once `off`.
+    ctrl.pendingStart = true;
+    retireEngine("idle", { preservePendingStart: true });
+  }, [launchEngine, retireEngine]);
 
   const startRef = useRef(start);
   useEffect(() => {
     startRef.current = start;
   }, [start]);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      !window.SpeechRecognition &&
+      !window.webkitSpeechRecognition
+    ) {
+      setState("unsupported");
+    }
+  }, []);
+
+  // Connection and `enabled` lifecycle with 600 ms grace for brief `enabled`
+  // flickers while connected in hot mode.
+  useEffect(() => {
+    const ctrl = ctrlRef.current;
+    if (connection !== "connected") {
+      // Connection drop: stop immediately, no grace.
+      stop(connection === "error" ? "error" : "reconnecting");
+      return;
+    }
+    if (!enabled) {
+      if (
+        autoListenRef.current &&
+        (ctrl.phase === "starting" || ctrl.phase === "listening")
+      ) {
+        // Brief flicker while connected: drop results during the 600 ms grace
+        // and only stop if `enabled` stays false past the grace.
+        ctrl.inGrace = true;
+        if (ctrl.graceTimer === undefined) {
+          ctrl.graceTimer = window.setTimeout(() => {
+            ctrl.graceTimer = undefined;
+            if (!enabledRef.current) {
+              stop("idle");
+            } else {
+              ctrl.inGrace = false;
+            }
+          }, ENABLED_GRACE_MS);
+        }
+        return;
+      }
+      stop("idle");
+      return;
+    }
+    // `enabled` is true and `connection === "connected"`: cancel any grace timer
+    // and continue with the same engine if it is still open.
+    clearGraceTimer();
+    if (
+      state === "reconnecting" ||
+      (state === "error" && !gaveUp())
+    ) {
+      setState("idle");
+    }
+    // `gaveUp` reads refs only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clearGraceTimer, connection, enabled, state, stop]);
+
+  useEffect(() => {
+    // A new picture is a fresh start for everything that counts failures.
+    refusalsRef.current = 0;
+    emptyEndsRef.current = 0;
+    transientErrorsRef.current = 0;
+    errorsRef.current = [];
+    recentFinalsRef.current = [];
+    const ctrl = ctrlRef.current;
+    if (
+      autoListenRef.current &&
+      (ctrl.phase === "starting" || ctrl.phase === "listening") &&
+      enabledRef.current &&
+      connectionRef.current === "connected"
+    ) {
+      // Same player, next picture (a skip): the microphone stays open. Only
+      // the sentence in progress is dropped — it was said to the old picture.
+      enginesRef.current = 1;
+      ctrl.skip?.();
+      setTranscript("");
+      return;
+    }
+    enginesRef.current = 0;
+    stop(connection === "connected" ? "idle" : "reconnecting");
+    // The key changes when the turn or current item changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lifecycleKey]);
+
+  // Cleanup on unmount: cancel all timers and abort any open engine without
+  // scheduling a post-unmount restart.
+  useEffect(() => {
+    mountedRef.current = true;
+    const ctrl = ctrlRef.current;
+    return () => {
+      mountedRef.current = false;
+      clearTimer();
+      clearGraceTimer();
+      clearStopSafetyTimer();
+      ctrl.pendingStart = false;
+      const rec = ctrl.recognition;
+      ctrl.recognition = undefined;
+      ctrl.skip = undefined;
+      ctrl.phase = "off";
+      if (rec) {
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.onaudiostart = null;
+        rec.onend = null;
+        try {
+          rec.abort();
+        } catch {
+          // Ignore unmount abort errors.
+        }
+      }
+    };
+  }, [clearGraceTimer, clearStopSafetyTimer, clearTimer]);
 
   const toggleMute = useCallback(() => {
     // A tap on the mic is the player asking for it: every count of past
@@ -677,25 +893,12 @@ export function useVoiceInput({
   /**
    * Listening again by itself, for as long as it is this player's turn.
    *
-   * One tap per answer was the real cost of the old shape: the engine stops
-   * after every sentence and every pause, and القنبلة's clock does not. The
-   * fairness this was protecting is structural and still holds — only the phone
-   * holding the bomb is ever `enabled`, so a loud room cannot answer for anyone.
-   * The mic button stays, with the opposite meaning: it mutes.
+   * This effect only *requests* a start; the controller decides *when* — never
+   * starting a new engine before the previous one has reached `off`.
    */
   useEffect(() => {
     if (!autoListen || muted || !enabled || connection !== "connected") return;
-    // Deliberately not after `permission-denied` or `unsupported`: retrying
-    // those is how a page starts asking every quarter second. An engine
-    // `error` comes back here as `idle` (see the connection effect above), and
-    // is counted in `struggles`, until MAX_TRANSIENT_ERRORS leaves it `error`.
     if (state !== "idle" && state !== "no-speech") return;
-    // Through a ref, deliberately. This effect arms a timer, and القنبلة's panel
-    // re-renders on every clock tick: if the restart depended on `start`'s
-    // identity, any future change that made `start` churn would clear and
-    // re-arm the timer faster than it could fire, and the mic would never open.
-    // A struggling engine is asked again a little later each time: a refused
-    // start, or one that ends the moment it begins, at full speed is a loop.
     const struggles =
       refusalsRef.current + emptyEndsRef.current + transientErrorsRef.current;
     const delay = quickRestartRef.current
