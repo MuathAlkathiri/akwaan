@@ -656,22 +656,33 @@ The block below is the structured form of the 15 canonical families approved for
   "families": [
     {
       "familyKey": "plural-form",
-      "name": "جمع الكلمات ومفرداتها المألوفة",
-      "description": "التعرف السريع على صيغة الجمع المألوفة أو المفرد المقابل لكلمات شائعة",
-      "playerSolve": "التعرف السريع على صيغة الجمع المألوفة أو المفرد المقابل لكلمات شائعة",
-      "modality": "morphology-lexical",
+      "name": "مفرد وجمع الكلمات",
+      "description": "بطاقة مرسومة على نفس قالب الكلمات المقلوبة وبدون نقاط: تظهر كلمة عربية والمطلوب كتابة جمعها أو مفردها في القنبلة.",
+      "playerSolve": "قراءة الكلمة في البطاقة وكتابة جمعها أو مفردها الصحيح بسرعة.",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
-        "moving-xo": "EXCELLENT",
-        "read-your-opponent": "EXCELLENT",
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "match"
       ],
-      "status": "paused",
-      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+      "variants": [
+        {
+          "key": "to-plural",
+          "name": "هات الجمع",
+          "brief": "A drawn card showing a singular Arabic word; type its standard plural."
+        },
+        {
+          "key": "to-singular",
+          "name": "هات المفرد",
+          "brief": "A drawn card showing a plural Arabic word; type its standard singular."
+        }
+      ],
+      "capacity": 120
     },
     {
       "familyKey": "anagram-rearrange",
@@ -1274,6 +1285,46 @@ The block below is the structured form of the 15 canonical families approved for
         }
       ],
       "capacity": 50
+    },
+    {
+      "familyKey": "synonym",
+      "name": "وش مرادفها؟",
+      "description": "كلمة عربية فصيحة أو مألوفة والمطلوب مرادفها الصحيح في المعنى بين أربعة خيارات.",
+      "playerSolve": "استحضار المعنى المطابق لكلمة عربية واضحة دون التباس.",
+      "modality": "synonym-recall",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "classical-to-everyday",
+          "name": "فصحى ومعناها",
+          "brief": "A well-known classical Arabic noun matched to its everyday synonym (e.g. اليمّ، المهند، الغيث، الليث)."
+        },
+        {
+          "key": "describing-words",
+          "name": "صفات",
+          "brief": "The exact synonym of a familiar Arabic adjective (e.g. باسل، شحيح، وجيز، فصيح)."
+        },
+        {
+          "key": "feelings-and-states",
+          "name": "مشاعر وأحوال",
+          "brief": "The synonym of an emotion or state word (e.g. وجل، جذل، كمد، شغف)."
+        },
+        {
+          "key": "nature-and-places",
+          "name": "طبيعة وأماكن",
+          "brief": "The synonym of a nature or place word (e.g. الثرى، الروض، الدجى، الوابل)."
+        }
+      ],
+      "capacity": 80
     },
     {
       "familyKey": "picture-initials",

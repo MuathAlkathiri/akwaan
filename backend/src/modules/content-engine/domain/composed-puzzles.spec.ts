@@ -141,6 +141,7 @@ describe('composed puzzles answered by choosing', () => {
       'observation-illusions',
       'spot-the-error',
       'wordplay-letters',
+      'numbers-estimation',
     ].flatMap((scope) => {
       const text = readFileSync(join(skills, scope, 'KNOWLEDGE.md'), 'utf8');
       const block = /```akwaan-families\n([\s\S]*?)\n```/.exec(text)![1];
