@@ -416,6 +416,23 @@ function otherTeam(
   )?.teamId;
 }
 
+function parseOptionalItemIndex(
+  value: unknown,
+  errorCode: string,
+): number | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0) {
+    return value;
+  }
+  if (typeof value === 'string' && /^\d+$/.test(value.trim())) {
+    return Number(value.trim());
+  }
+  throw new LiveSessionDomainError(
+    errorCode,
+    'Bomb itemIndex must be a non-negative integer',
+  );
+}
+
 function emptyPayload(payload: GameplayCommandPayload) {
   if (Object.keys(payload).length) {
     throw new LiveSessionDomainError(
@@ -533,7 +550,8 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               (key) =>
                 key !== 'answer' &&
                 key !== 'alternativesJson' &&
-                key !== 'clientJson',
+                key !== 'clientJson' &&
+                key !== 'itemIndex',
             ) ||
             typeof payload.answer !== 'string' ||
             !payload.answer.trim()
@@ -545,12 +563,17 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           }
           const alternatives = parseVoiceAlternatives(payload.alternativesJson);
           const clientJson = parseClientJson(payload.clientJson);
+          const itemIndex = parseOptionalItemIndex(
+            payload.itemIndex,
+            'INVALID_BOMB_ANSWER',
+          );
           return {
             answer: payload.answer.trim(),
             ...(alternatives.length
               ? { alternativesJson: JSON.stringify(alternatives) }
               : {}),
             ...(clientJson ? { clientJson } : {}),
+            ...(itemIndex !== undefined ? { itemIndex } : {}),
           };
         },
       };
@@ -560,7 +583,20 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         type,
         authorization: 'active-participant',
         allowedRoundStatuses: ['active'],
-        validatePayload: emptyPayload,
+        validatePayload(payload): GameplayCommandPayload {
+          const keys = Object.keys(payload);
+          if (keys.some((key) => key !== 'itemIndex')) {
+            throw new LiveSessionDomainError(
+              'INVALID_GAMEPLAY_COMMAND',
+              'Bomb skip accepts only an optional itemIndex',
+            );
+          }
+          const itemIndex = parseOptionalItemIndex(
+            payload.itemIndex,
+            'INVALID_GAMEPLAY_COMMAND',
+          );
+          return itemIndex !== undefined ? { itemIndex } : {};
+        },
       };
     }
     if (type === 'expire-team') {
@@ -682,6 +718,15 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ],
       };
     }
+    if (
+      command.payload.itemIndex !== undefined &&
+      Number(command.payload.itemIndex) !== Number(round.itemIndex)
+    ) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'This Bomb item is no longer active',
+      );
+    }
     const next = advance(command.runtimeState, round);
     if (command.type === 'skip') {
       return {
@@ -788,7 +833,9 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         : {
             correct,
             itemIndex: round.itemIndex,
-            heard: String(command.payload.answer).slice(0, 120),
+            heard: String(command.payload.answer)
+              .replace(/\p{Cf}/gu, '')
+              .slice(0, 120),
           },
       ...(arrival?.participantId
         ? {

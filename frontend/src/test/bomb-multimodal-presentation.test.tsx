@@ -217,7 +217,11 @@ describe("Bomb Multimodal Presentation", () => {
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "submit-answer",
-      payload: { answer: "إجابة صحيحة", clientJson: expect.any(String) },
+      payload: {
+        answer: "إجابة صحيحة",
+        itemIndex: 0,
+        clientJson: expect.any(String),
+      },
     }, expect.anything());
   });
 
@@ -240,7 +244,7 @@ describe("Bomb Multimodal Presentation", () => {
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "skip",
-      payload: {},
+      payload: { itemIndex: 0 },
     }, expect.anything());
   });
 });

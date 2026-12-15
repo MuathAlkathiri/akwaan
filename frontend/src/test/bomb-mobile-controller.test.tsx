@@ -250,7 +250,11 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -264,7 +268,7 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "skip",
-        payload: {},
+        payload: { itemIndex: 1 },
       },
       expect.anything(),
     );
@@ -307,7 +311,11 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -321,7 +329,7 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "skip",
-        payload: {},
+        payload: { itemIndex: 1 },
       },
       expect.anything(),
     );
@@ -412,7 +420,11 @@ describe("the answer lock opens on this command's own outcome", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -434,7 +446,11 @@ describe("the answer lock opens on this command's own outcome", () => {
     expect(cmd).toHaveBeenLastCalledWith(
       "gameplay-command",
       expect.objectContaining({
-        payload: { answer: "الاتحاد", clientJson: expect.any(String) },
+        payload: {
+          answer: "الاتحاد",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       }),
       expect.anything(),
     );
@@ -929,6 +945,7 @@ describe("a spoken answer carries the engine's other guesses", () => {
         commandType: "submit-answer",
         payload: {
           answer: "طوكيو",
+          itemIndex: 1,
           // The repeat of the answer itself is dropped: it is not a guess.
           alternativesJson: JSON.stringify(["دوكيو"]),
           clientJson: expect.any(String),
@@ -950,7 +967,11 @@ describe("a spoken answer carries the engine's other guesses", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -1008,5 +1029,94 @@ describe("a reading still being spoken is offered to the server", () => {
       expect.objectContaining({ commandType: "submit-answer" }),
       expect.anything(),
     );
+  });
+});
+
+describe("itemIndex on submit-answer and skip, and heard text on wrong spoken answers", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("includes itemIndex in skip payload and shows no notice on BOMB_ITEM_MOVED_ON", () => {
+    const { cmd } = renderPhone();
+    fireEvent.click(screen.getByTestId("bomb-phone-skip"));
+
+    expect(cmd).toHaveBeenCalledWith(
+      "gameplay-command",
+      {
+        roundId: "round-1",
+        commandType: "skip",
+        payload: { itemIndex: 1 },
+      },
+      expect.anything(),
+    );
+
+    const delivery = cmd.mock.calls[0]?.[2] as {
+      onOutcome: (outcome: { status: string; code?: string }) => void;
+    };
+    act(() =>
+      delivery.onOutcome({ status: "rejected", code: "BOMB_ITEM_MOVED_ON" }),
+    );
+    expect(screen.queryByTestId("bomb-phone-answer-notice")).toBeNull();
+  });
+
+  it("shows no notice when submit-answer is rejected with BOMB_ITEM_MOVED_ON", () => {
+    const { cmd } = renderPhone();
+    act(() => voiceMock.onAnswer?.("طوكيو", []));
+
+    const delivery = cmd.mock.calls[0]?.[2] as {
+      onOutcome: (outcome: { status: string; code?: string }) => void;
+    };
+    act(() =>
+      delivery.onOutcome({ status: "rejected", code: "BOMB_ITEM_MOVED_ON" }),
+    );
+    expect(screen.queryByTestId("bomb-phone-answer-notice")).toBeNull();
+  });
+
+  it("shows stripped heard text for 2.5s on a wrong spoken answer, survives interims, and then clears", () => {
+    vi.useFakeTimers();
+    const cmd = vi.fn();
+    const bombProbe = vi.fn();
+    const { rerender } = render(
+      phoneTree(runtimeOf({ revision: 4 }), cmd, {}, { bombProbe }),
+    );
+
+    act(() => voiceMock.onAnswer?.("\u200Fأوساكا", []));
+    const delivery = cmd.mock.calls[0]?.[2] as {
+      onOutcome: (outcome: { status: string; runtimeRevision?: number }) => void;
+    };
+    act(() => delivery.onOutcome({ status: "accepted", runtimeRevision: 5 }));
+
+    rerender(
+      phoneTree(
+        runtimeOf({
+          revision: 5,
+          transitions: [
+            {
+              type: "bomb-answer-incorrect",
+              revision: 5,
+              roundId: "round-1",
+            },
+          ],
+        }),
+        cmd,
+        {},
+        { bombProbe },
+      ),
+    );
+
+    expect(screen.getByTestId("bomb-phone-missed-answer")).toHaveTextContent(
+      "«أوساكا»",
+    );
+
+    // New interim readings do not clear the missed text prematurely.
+    act(() => voiceMock.onReading?.("كيوتو"));
+    expect(screen.getByTestId("bomb-phone-missed-answer")).toHaveTextContent(
+      "«أوساكا»",
+    );
+
+    // Clears after ~2.5s.
+    act(() => void vi.advanceTimersByTime(2_500));
+    expect(screen.queryByTestId("bomb-phone-answer-notice")).toBeNull();
   });
 });

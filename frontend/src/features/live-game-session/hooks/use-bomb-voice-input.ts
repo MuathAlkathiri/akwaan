@@ -102,6 +102,7 @@ const HESITATION_WORDS = new Set([
 
 function normalizeSpokenWord(value: string): string {
   return value
+    .replace(/\p{Cf}/gu, "")
     .normalize("NFKC")
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[أإآ]/g, "ا")

@@ -268,4 +268,15 @@ describe("a spoken skip", () => {
     expect(onSkip).not.toHaveBeenCalled();
     expect(onReading).not.toHaveBeenCalled();
   });
+
+  it("still recognises skip and hesitation words carrying invisible format marks", () => {
+    expect(isSpokenSkip("\u200Fتخطي")).toBe(true);
+    const { onAnswer, onSkip } = setup();
+    act(() => FakeRecognition.latest().say("\u200Fامم"));
+    expect(onAnswer).not.toHaveBeenCalled();
+    expect(onSkip).not.toHaveBeenCalled();
+    act(() => FakeRecognition.latest().say("\u200Fتخطي"));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
 });
