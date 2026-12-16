@@ -29,6 +29,14 @@ const KIND_LABELS: Record<string, string> = {
   other: "غير ذلك",
 };
 
+function usesLabel(uses: number | undefined): string | null {
+  if (uses === undefined) return null;
+  if (uses === 0) return "ما استُخدمت";
+  if (uses === 1) return "في سؤال واحد";
+  if (uses === 2) return "في سؤالين";
+  return uses <= 10 ? `في ${uses} أسئلة` : `في ${uses} سؤال`;
+}
+
 function errorMessage(err: unknown): string {
   const data = (err as { response?: { data?: { code?: string; message?: string } } })?.response
     ?.data;
@@ -100,7 +108,8 @@ function LibraryEntries() {
         <h2 className="text-lead font-bold">مكتبة الصور</h2>
         <p className="text-small text-muted-foreground">
           ارفع صورة الموضوع مرة وحدة، والمحرك يستخدمها تلقائيًا في أي سؤال عنه بدون بحث. مناسبة
-          لشعارات الأندية خصوصًا. يفضّل الشعار اللي ما فيه اسم النادي مكتوب.
+          لشعارات الأندية خصوصًا. يفضّل الشعار اللي ما فيه اسم النادي مكتوب. وكل صورة لقاها المحرك
+          واعتمدت سؤالها تنحفظ هنا لحالها.
         </p>
       </header>
 
@@ -201,6 +210,9 @@ function LibraryEntries() {
                 {entry.name}
               </p>
               <p className="text-caption text-muted-foreground">{KIND_LABELS[entry.kind] ?? entry.kind}</p>
+              <p className="text-caption text-muted-foreground" data-testid="media-library-origin">
+                {[entry.approval ? "من اعتماد" : "رفع", usesLabel(entry.uses)].filter(Boolean).join(" · ")}
+              </p>
               <Button
                 type="button"
                 size="sm"

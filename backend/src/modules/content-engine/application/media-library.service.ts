@@ -4,6 +4,7 @@ import {
   ConflictException,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
   Optional,
   ServiceUnavailableException,
@@ -18,11 +19,21 @@ import {
 } from '../../../infrastructure/media/image-bytes.inspector';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { BOMB_IMAGE_KINDS } from '../domain/candidate-media-intent';
+import { DiscoveredMedia, licenceNoteOf } from '../domain/media-discovery';
+import type {
+  CandidateMediaRights,
+  MediaVisualCheck,
+} from '../domain/candidate-media-plan';
 import {
-  DiscoveredMedia,
-  licenceNoteOf,
-  subjectTokens,
-} from '../domain/media-discovery';
+  ApprovedPicture,
+  approvedRowOf,
+  EngineMediaLibraryApproval,
+  LibraryPictureContext,
+  LibrarySkipReason,
+  pictureFits,
+  refusalOf,
+} from '../domain/library-growth';
+import { libraryKey, namedEntryKeys } from '../domain/library-key';
 import { FACE_SUBJECTS } from '../domain/football/player-faces';
 import {
   compatibleVehicleViews,
@@ -48,8 +59,11 @@ import {
 } from '../infrastructure/engine-image-ingestion.service';
 import { MediaDiscoveryService } from './media-discovery.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
+import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
+import { EngineJobDocument } from '../schemas/engine-job.schema';
 import { EngineMediaLibraryDocument } from '../schemas/engine-media-library.schema';
 
+export { libraryKey, namedEntryKeys };
 export const MEDIA_LIBRARY_PROVIDER = 'media-library';
 export const VEHICLE_PHOTO_IMPORT_PROVIDER = 'owner-import';
 export const VEHICLE_PHOTO_IMPORT_CONCURRENCY = 3;
@@ -64,9 +78,36 @@ export interface MediaLibraryEntryView {
   asset: EngineMediaLibraryDocument['asset'];
   vehicle?: EngineMediaLibraryVehicle;
   provenance?: EngineMediaLibraryProvenance;
+  /** Set on a picture saved from an approved question; absent on an upload. */
+  approval?: EngineMediaLibraryApproval;
+  rights?: CandidateMediaRights;
+  visualCheck?: MediaVisualCheck;
+  /** Questions showing this picture; only on `list`. */
+  uses?: number;
   createdByEmail: string;
   createdAt: string | null;
 }
+
+/** Who is asking for a subject's picture, and for what. */
+export interface LibraryPictureRequest {
+  scopeKey: string;
+  mechanicKey: string;
+  context: LibraryPictureContext;
+  /** The asking question: its own earlier picture is not a use. */
+  candidateId?: string;
+}
+
+/** One question showing a library picture. */
+interface PictureUse {
+  url: string;
+  scopeKey: string;
+  mechanicKey: string;
+}
+
+/** The whole library is listed at once; the panel filters it on the page. */
+const LIST_LIMIT = 5_000;
+/** An Admin's faces: a found action photo is not one a lineup can be drawn with. */
+const OWNER_FACES = { kind: 'person', approval: { $exists: false } } as const;
 
 export interface VehiclePhotoImportSummary {
   imported: number;
@@ -97,24 +138,6 @@ export interface MediaLibrarySuggestion {
 
 /** How many pictures a reviewer is offered for one subject. */
 export const LIBRARY_SUGGESTION_LIMIT = 6;
-
-/** A subject's name as a set of comparable words, order ignored. */
-export function libraryKey(name: string): string {
-  return [...new Set(subjectTokens(name))].sort().join(' ');
-}
-
-/** The keys of a named entry: one per name it answers to. */
-export function namedEntryKeys(
-  name: string,
-  nameAr: string | null | undefined,
-  aliases: readonly string[] | null | undefined,
-): string[] {
-  return [
-    ...new Set(
-      [name, nameAr ?? '', ...(aliases ?? [])].map(libraryKey).filter(Boolean),
-    ),
-  ];
-}
 
 /**
  * The keys of a car photo: its identity, and its make and model with and
@@ -164,10 +187,15 @@ export function storedEntryKeys(row: {
   nameAr?: string | null;
   aliases?: readonly string[] | null;
   vehicle?: Parameters<typeof vehiclePhotoKeys>[1];
+  approval?: { subject?: string } | null;
 }): string[] {
   return row.kind === VEHICLE_PHOTO_KIND
     ? vehiclePhotoKeys(row.name, row.vehicle)
-    : namedEntryKeys(row.name, row.nameAr, row.aliases);
+    : namedEntryKeys(
+        row.approval?.subject ?? row.name,
+        row.nameAr,
+        row.aliases,
+      );
 }
 
 const STORAGE_FAILURES = new Set([
@@ -200,16 +228,124 @@ export class MediaLibraryService {
     @Optional()
     @Inject(MediaVisualCheckService)
     private readonly visualCheck?: MediaVisualCheckService,
+    /** Read for where each picture is already shown. */
+    @Optional()
+    @InjectModel(EngineCandidateDocument.name)
+    private readonly candidates?: Model<EngineCandidateDocument>,
+    @Optional()
+    @InjectModel(EngineJobDocument.name)
+    private readonly jobs?: Model<EngineJobDocument>,
   ) {}
+
+  private readonly logger = new Logger(MediaLibraryService.name);
+
+  /** One save at a time, so two publishes cannot both be a subject's third. */
+  private saving: Promise<unknown> = Promise.resolve();
 
   async list(): Promise<MediaLibraryEntryView[]> {
     const rows = await this.entries
       .find()
       .sort({ kind: 1, name: 1 })
-      .limit(1000)
+      .limit(LIST_LIMIT)
       .lean()
       .exec();
-    return rows.map((row) => this.view(row));
+    const views = rows.map((row) => this.view(row));
+    const counted = views.filter((view) => view.kind !== VEHICLE_PHOTO_KIND);
+    const uses = await this.usesOf(counted.map((view) => view.asset.url));
+    if (!uses) return views;
+    const byUrl = new Map<string, number>();
+    for (const use of uses) byUrl.set(use.url, (byUrl.get(use.url) ?? 0) + 1);
+    for (const view of counted) view.uses = byUrl.get(view.asset.url) ?? 0;
+    return views;
+  }
+
+  /**
+   * Where these pictures are already shown: every question holding one that
+   * was not rejected. Null when it cannot be read.
+   */
+  private async usesOf(
+    urls: readonly string[],
+    exceptCandidateId?: string,
+  ): Promise<PictureUse[] | null> {
+    if (!this.candidates || !this.jobs) return null;
+    if (urls.length === 0) return [];
+    const wanted = new Set(urls);
+    try {
+      const rows = await this.candidates
+        .find({
+          'mediaPlan.asset.url': { $in: [...wanted] },
+          reviewStatus: { $ne: 'rejected' },
+          status: { $nin: ['screened_reject', 'generation_failed'] },
+          ...(exceptCandidateId
+            ? { candidateId: { $ne: exceptCandidateId } }
+            : {}),
+        })
+        .select({ jobId: 1, 'mediaPlan.asset.url': 1 })
+        .lean()
+        .exec();
+      const jobIds = [...new Set(rows.map((row) => row.jobId))].filter((id) =>
+        isValidObjectId(id),
+      );
+      const jobs = await this.jobs
+        .find({ _id: { $in: jobIds } })
+        .select({ scopeKey: 1, mechanicKey: 1 })
+        .lean()
+        .exec();
+      const targets = new Map(jobs.map((job) => [String(job._id), job]));
+      return rows.flatMap((row) => {
+        const shown = new Set(
+          (row.mediaPlan ?? [])
+            .map((slot) => (slot as { asset?: { url?: string } }).asset?.url)
+            .filter((url): url is string => Boolean(url && wanted.has(url))),
+        );
+        const target = targets.get(row.jobId);
+        return [...shown].map((url) => ({
+          url,
+          scopeKey: target?.scopeKey ?? '',
+          mechanicKey: target?.mechanicKey ?? '',
+        }));
+      });
+    } catch (error) {
+      this.logger.warn({
+        event: 'engine_media_library_uses_unreadable',
+        reason: error instanceof Error ? error.message : String(error),
+      });
+      return null;
+    }
+  }
+
+  /**
+   * Keeps the picture of a published question, unless the library holds it or
+   * has enough of its subject. Safe to repeat. Throws only on a database
+   * failure, which the caller logs: it never undoes a publish.
+   */
+  saveApproved(
+    picture: ApprovedPicture,
+    actor: { id: string; email: string },
+  ): Promise<{ saved: true } | { saved: false; reason: LibrarySkipReason }> {
+    const save = async () => {
+      const rows = await this.entries
+        .find({
+          $or: [
+            { 'asset.sha256': picture.asset.sha256 },
+            { kind: picture.kind, keys: { $in: picture.keys } },
+          ],
+        })
+        .lean()
+        .exec();
+      const refused = refusalOf(picture, rows);
+      if (refused) return { saved: false as const, reason: refused };
+      try {
+        await this.entries.create(approvedRowOf(picture, actor));
+      } catch (error) {
+        if ((error as { code?: number })?.code !== 11000) throw error;
+        return { saved: false as const, reason: 'ALREADY_IN_LIBRARY' as const };
+      }
+      return { saved: true as const };
+    };
+    const turn = this.saving.then(save, save);
+    this.saving = turn.catch(() => undefined);
+    return turn;
   }
 
   /**
@@ -220,7 +356,7 @@ export class MediaLibraryService {
    */
   async heldFaceUrls(): Promise<ReadonlyMap<string, string>> {
     const rows = await this.entries
-      .find({ kind: 'person' })
+      .find(OWNER_FACES)
       .select({ keys: 1, asset: 1 })
       .lean()
       .exec();
@@ -262,7 +398,7 @@ export class MediaLibraryService {
     }[];
   }> {
     const rows = await this.entries
-      .find({ kind: 'person' })
+      .find(OWNER_FACES)
       .select({ keys: 1, asset: 1 })
       .lean()
       .exec();
@@ -483,11 +619,12 @@ export class MediaLibraryService {
    * One subject, one picture per kind.
    *
    * A second entry under a name another already answers to would make which
-   * of them is used a matter of luck.
+   * of them is used a matter of luck. A picture saved from an approval does not
+   * stand in the way: the Admin's own upload is asked for first.
    */
   private async refuseClash(kind: string, keys: string[]): Promise<void> {
     const clash = await this.entries
-      .findOne({ kind, keys: { $in: keys } })
+      .findOne({ kind, keys: { $in: keys }, approval: { $exists: false } })
       .lean()
       .exec();
     if (clash) {
@@ -891,38 +1028,77 @@ export class MediaLibraryService {
   }
 
   /**
-   * The library's picture for a subject of this kind, under any of the names
-   * given, or null. Never throws: the library is a shortcut, and a database
-   * hiccup must fall back to searching, not fail the job.
+   * The library's pictures for a subject of this kind, under any of the names
+   * given, best first; empty when it has none this question may use. Never
+   * throws: the library is a shortcut, and a database hiccup must fall back to
+   * searching, not fail the job.
+   *
+   * A picture already shown in this Scope for this challenge is left out, so
+   * the engine searches for a new one. Then: not yet shown in this Scope, the
+   * Admin's own choice, the least shown.
    */
-  async find(
+  async findAll(
     names: ReadonlyArray<string | undefined>,
     kind: string,
-  ): Promise<MediaLibraryEntryView | null> {
+    request: LibraryPictureRequest,
+  ): Promise<MediaLibraryEntryView[]> {
     const keys = [
       ...new Set(
         names.map((name) => (name ? libraryKey(name) : '')).filter(Boolean),
       ),
     ];
-    if (keys.length === 0) return null;
+    if (keys.length === 0) return [];
     try {
-      // The names are in order of preference: the row the earliest name
-      // matches wins, so a short alias never beats a main name that also
+      const rows = (
+        await this.entries
+          .find({ kind, keys: { $in: keys } })
+          .limit(60)
+          .lean()
+          .exec()
+      ).filter(
+        (row) =>
+          !row.approval || pictureFits(row.approval.context, request.context),
+      );
+      if (rows.length === 0) return [];
+      // The names are in order of preference: the rows the earliest name
+      // matches win, so a short alias never beats a main name that also
       // matched (two rows of one kind: «Starfish Island» and «Starfish»).
-      const rows = await this.entries
-        .find({ kind, keys: { $in: keys } })
-        .limit(20)
-        .lean()
-        .exec();
       const rank = (row: { keys?: readonly string[] }) => {
         const own = new Set(row.keys ?? []);
         const at = keys.findIndex((key) => own.has(key));
         return at < 0 ? keys.length : at;
       };
-      const row = [...(rows ?? [])].sort((a, b) => rank(a) - rank(b))[0];
-      return row ? this.view(row) : null;
+      const best = Math.min(...rows.map(rank));
+      const subject = rows
+        .filter((row) => rank(row) === best)
+        .map((row) => this.view(row));
+      const uses =
+        (await this.usesOf(
+          subject.map((entry) => entry.asset.url),
+          request.candidateId,
+        )) ?? [];
+      const order = (entry: MediaLibraryEntryView) => {
+        const own = uses.filter((use) => use.url === entry.asset.url);
+        const inScope = own.filter((use) => use.scopeKey === request.scopeKey);
+        return {
+          spent: inScope.some((use) => use.mechanicKey === request.mechanicKey),
+          inScope: inScope.length,
+          approved: entry.approval ? 1 : 0,
+          total: own.length,
+        };
+      };
+      return subject
+        .map((entry) => ({ entry, at: order(entry) }))
+        .filter(({ at }) => !at.spent)
+        .sort(
+          (a, b) =>
+            a.at.inScope - b.at.inScope ||
+            a.at.approved - b.at.approved ||
+            a.at.total - b.at.total,
+        )
+        .map(({ entry }) => entry);
     } catch {
-      return null;
+      return [];
     }
   }
 
@@ -934,13 +1110,16 @@ export class MediaLibraryService {
   ): MediaLibraryEntryView {
     return {
       id: String(row._id),
-      name: row.name,
+      name: row.approval?.subject ?? row.name,
       nameAr: row.nameAr ?? null,
       aliases: row.aliases ?? [],
       kind: row.kind,
       asset: row.asset,
       ...(row.vehicle ? { vehicle: row.vehicle } : {}),
       ...(row.provenance ? { provenance: row.provenance } : {}),
+      ...(row.approval ? { approval: row.approval } : {}),
+      ...(row.rights ? { rights: row.rights } : {}),
+      ...(row.visualCheck ? { visualCheck: row.visualCheck } : {}),
       createdByEmail: row.createdByEmail,
       createdAt: row.createdAt ? new Date(row.createdAt).toISOString() : null,
     };
