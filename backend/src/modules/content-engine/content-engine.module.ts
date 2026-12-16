@@ -135,6 +135,7 @@ import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
 import { EngineInventoryService } from './application/engine-inventory.service';
+import { LaunchRequirementsReader } from './application/launch-requirements.reader';
 import { EngineAcceptanceService } from './application/engine-acceptance.service';
 import { EngineOverviewReaderService } from './application/engine-overview.reader';
 import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
@@ -305,6 +306,7 @@ import {
     AnswerAliasAdminService,
     EngineJobAdminService,
     EngineInventoryService,
+    LaunchRequirementsReader,
     EngineAcceptanceService,
     { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,

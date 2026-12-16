@@ -1669,7 +1669,7 @@ export class EngineJobAdminService {
       });
 
       // The runtime refuses such a batch before generating; saying so here
-      // keeps fill-all from queueing batches that would only be parked.
+      // keeps the production list from queueing batches that would only be parked.
       const serperCreditsSpent = serperCreditsExhausted(
         this.config.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
       );
