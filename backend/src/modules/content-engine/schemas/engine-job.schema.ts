@@ -85,6 +85,14 @@ export class EngineJobDocument {
   })
   status!: EngineJobStatus;
 
+  /**
+   * The job's place in its admin's queue: the oldest starts first, and none
+   * before this time (a job released for a retry waits a little). Null on a
+   * job from before the queue, which only a press on «شغّل» starts.
+   */
+  @Prop({ type: Date, default: null })
+  queuedAt?: Date | null;
+
   @Prop({ type: String, default: null })
   leaseOwner!: string | null;
 
@@ -154,3 +162,5 @@ EngineJobSchema.index({ requestHash: 1 }, { unique: true });
 /** Drives both "what may I claim" and the expired-lease recovery sweep. */
 EngineJobSchema.index({ status: 1, leaseExpiresAt: 1 });
 EngineJobSchema.index({ worldKey: 1, scopeKey: 1 });
+/** The admin's queue, oldest first, and whether they have a job running. */
+EngineJobSchema.index({ status: 1, createdBy: 1, queuedAt: 1 });

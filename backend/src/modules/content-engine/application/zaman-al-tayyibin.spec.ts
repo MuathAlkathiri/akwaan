@@ -609,6 +609,12 @@ describe('زمن الطيبين: من أول نغمة from pinned songs', () => 
       }),
     );
     expect(makader.authoring?.releaseYear).toBeUndefined();
+    // Every fact is the registry's, so nothing the model claimed is kept.
+    expect(makader.authoring?.factsFromBank).toBe(true);
+    expect(makader.factualClaims).toEqual([
+      expect.stringContaining('مقادير — طلال مداح'),
+    ]);
+    expect(sawah.factualClaims).toHaveLength(2);
     expect(makader.authoring?.audioIntent?.avoidSungTitles).toEqual(
       expect.arrayContaining(['مقادير', 'Makader']),
     );

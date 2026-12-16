@@ -1283,7 +1283,7 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
       }
     });
 
-    it('stops for human reconciliation after an ambiguous judge timeout', async () => {
+    it('hands the questions on unjudged after an ambiguous judge timeout', async () => {
       const { held } = await startJob('phase-1c-quality-timeout');
       await generator.generate({
         jobId: held.jobId,
@@ -1296,7 +1296,14 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
       await orchestrator.run(held);
       const job = await jobs.findById(held.jobId);
       expect(job!.status).toBe('awaiting_review');
-      expect(job!.pipelineStage).toBe('provider_outcome_ambiguous');
+      expect(job!.pipelineStage).not.toBe('provider_outcome_ambiguous');
+      const row = await database
+        .collection('engine_candidates')
+        .findOne({ jobId: held.jobId, status: 'awaiting_review' });
+      expect(row!.qualityEvaluation.error).toBe(
+        'QUALITY_OUTCOME_REQUIRES_RECONCILIATION',
+      );
+      // The money side stays open for reconciliation, as for any timeout.
       const entry = await database
         .collection('engine_cost_ledger')
         .findOne({ jobId: held.jobId, stage: 'quality' });
@@ -1611,7 +1618,7 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
       expect(result.qualityCalls).toBeGreaterThan(0);
     }, 60_000);
 
-    it('skips the judge — and the spend — when nothing supports the claim', async () => {
+    it('judges beside the fact check when nothing supports the claim', async () => {
       const result = await withRetriever(async () => [
         {
           sourceId: 'official:1',
@@ -1623,22 +1630,21 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
         },
       ]);
       expect(result.facts).toBe('UNSUPPORTED');
-      expect(result.judged).toBe(false);
-      expect(result.qualityCalls).toBe(0);
+      expect(result.judged).toBe(true);
+      expect(result.qualityCalls).toBe(1);
     }, 60_000);
 
-    it('skips the judge when retrieval fails outright', async () => {
-      // Retrieval failure is a different fact from "no evidence exists", and
-      // both must stop short of a paid judgement.
+    it('judges beside the fact check when retrieval fails outright', async () => {
+      // The judge does not wait to learn how the search went.
       const result = await withRetriever(async () => {
         throw new Error('retrieval unavailable');
       });
       expect(result.facts).toBe('UNRESOLVED');
-      expect(result.judged).toBe(false);
-      expect(result.qualityCalls).toBe(0);
+      expect(result.judged).toBe(true);
+      expect(result.qualityCalls).toBe(1);
     }, 60_000);
 
-    it('skips the judge when evidence contradicts the claim', async () => {
+    it('judges beside the fact check, and keeps a contradicted claim’s verdict', async () => {
       const result = await withRetriever(async () => [
         {
           sourceId: 'official:1',
@@ -1650,8 +1656,8 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
         },
       ]);
       expect(result.facts).toBe('CONTRADICTED');
-      expect(result.judged).toBe(false);
-      expect(result.qualityCalls).toBe(0);
+      expect(result.judged).toBe(true);
+      expect(result.qualityCalls).toBe(1);
     }, 60_000);
   });
 

@@ -287,7 +287,12 @@ export function JobsHistoryPanel({
           queryKey: ["content-engine-candidates"],
         });
 
-        if (runOutcome.alreadyRunning) {
+        if (latest.status === "queued") {
+          setFeedback({
+            type: "info",
+            message: `الدفعة (${jobId}) بالدور؛ تبدأ لحالها لما تخلص اللي قبلها.`,
+          });
+        } else if (runOutcome.alreadyRunning) {
           setFeedback({
             type: "info",
             message: `الدفعة (${jobId}) قيد التشغيل بالفعل بواسطة مشرف آخر.`,

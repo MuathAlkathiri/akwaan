@@ -11,6 +11,7 @@ import {
 } from '../domain/content-engine.constants';
 import {
   EnginePricingService,
+  ExpectedTokens,
   TokenUsage,
 } from '../domain/engine-pricing.service';
 import {
@@ -21,7 +22,7 @@ import { EngineCostEntryDocument } from '../schemas/engine-cost-entry.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 
 export type ReserveExpected =
-  | { promptTokens: number; maxOutputTokens: number; images?: never }
+  | (ExpectedTokens & { images?: never })
   | { images: number; promptTokens?: never; maxOutputTokens?: never };
 
 export interface ReserveInput {
@@ -208,7 +209,7 @@ export class EngineBudgetService {
     provider: string;
     model: string;
     callsExpected: number;
-    expected: { promptTokens: number; maxOutputTokens: number };
+    expected: ExpectedTokens;
   }): number {
     const per = this.pricing.estimateMicros(
       input.provider,
@@ -342,7 +343,7 @@ export class EngineBudgetService {
         : this.pricing.estimateMicros(
             input.provider,
             input.model,
-            input.expected as { promptTokens: number; maxOutputTokens: number },
+            input.expected as ExpectedTokens,
           );
 
     const batchCap = this.batchCapMicros();

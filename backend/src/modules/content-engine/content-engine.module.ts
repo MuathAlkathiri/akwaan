@@ -134,6 +134,7 @@ import { SongLengthQuestionService } from './application/song-length-question.se
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
+import { EngineJobQueueService } from './application/engine-job-queue.service';
 import { EngineInventoryService } from './application/engine-inventory.service';
 import { LaunchRequirementsReader } from './application/launch-requirements.reader';
 import { EngineAcceptanceService } from './application/engine-acceptance.service';
@@ -174,7 +175,7 @@ import {
  * completes human review. The review service then enters World Content only
  * through ContentItemService, and only to create a draft.
  *
- * No queue, no Redis, no scheduler. At this volume a Mongo-backed job with an
+ * No Redis, no scheduler: the queue is the job collection. At this volume a Mongo-backed job with an
  * atomic claim is the simplest thing that is actually correct across processes.
  *
  * The controller is review-only: it cannot start generation, bind a provider,
@@ -317,6 +318,7 @@ import {
     FactEvidenceAssessorService,
     QualityJudgeService,
     ContentEngineOrchestratorService,
+    EngineJobQueueService,
     // Resumes a run whose server died (a deploy mid-batch).
     EngineLeaseRecoverySweeper,
     ContentEngineReviewService,

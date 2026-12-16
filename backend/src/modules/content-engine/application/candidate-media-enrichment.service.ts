@@ -308,15 +308,25 @@ export class CandidateMediaEnrichmentService {
     reservationId: string,
     call: () => Promise<T>,
   ): Promise<T> {
-    await this.budget!.reserve({
-      reservationId,
-      jobId,
-      stage: 'media_edit',
-      provider: GEMINI_IMAGE_CLEAN_PROVIDER,
-      model: this.imageTextCleaner!.modelName,
-      expected: { images: 1 },
-    });
-    this.recordGeminiClean(jobId);
+    // Asked again and counted before the first wait: questions looking for
+    // their pictures together must not all pass the job's cap.
+    if (!this.canUseGeminiClean(jobId)) {
+      throw new Error('this job has made every picture clean it may');
+    }
+    this.recordGeminiClean(jobId, 1);
+    try {
+      await this.budget!.reserve({
+        reservationId,
+        jobId,
+        stage: 'media_edit',
+        provider: GEMINI_IMAGE_CLEAN_PROVIDER,
+        model: this.imageTextCleaner!.modelName,
+        expected: { images: 1 },
+      });
+    } catch (error) {
+      this.recordGeminiClean(jobId, -1);
+      throw error;
+    }
     try {
       const result = await call();
       await this.budget!.settle({ reservationId, imageCount: 1 }).catch(
@@ -339,9 +349,9 @@ export class CandidateMediaEnrichmentService {
     return (this.geminiCleanCountsByJob.get(key) ?? 0) < cap;
   }
 
-  private recordGeminiClean(jobId: string | undefined): void {
+  private recordGeminiClean(jobId: string | undefined, by: 1 | -1): void {
     const key = jobId ?? '__no_job__';
-    const next = (this.geminiCleanCountsByJob.get(key) ?? 0) + 1;
+    const next = (this.geminiCleanCountsByJob.get(key) ?? 0) + by;
     this.geminiCleanCountsByJob.set(key, next);
     if (this.geminiCleanCountsByJob.size > 200) {
       const oldest = this.geminiCleanCountsByJob.keys().next().value;
