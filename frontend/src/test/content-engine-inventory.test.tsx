@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as api from "@/features/content-engine-review/api";
-import { fillRow, rowIntent } from "@/features/content-engine-review/inventory-fill";
 import { InventoryPanel, rowProgress } from "@/features/content-engine-review/inventory-panel";
 import { budgetUsage, worldNeed } from "@/features/content-engine-review/engine-overview";
 
@@ -24,7 +23,8 @@ const worldSummary = (patch: Partial<api.EngineWorldSummary> = {}): api.EngineWo
   fullCells: 3,
   unreadableCells: 0,
   shortfall: 240,
-  approvedTotal: 360,
+  matchesLeft: 0,
+  readyTotal: 360,
   awaitingReview: 4,
   runningJobs: 1,
   stalledJobs: 0,
@@ -32,107 +32,12 @@ const worldSummary = (patch: Partial<api.EngineWorldSummary> = {}): api.EngineWo
   ...patch,
 });
 
-const target = { worldKey: "anime", scopeKey: "aot", mechanicKey: "ryo" };
-
-const preflight = (overrides: Partial<api.EnginePreflight> = {}) =>
-  ({
-    resolvable: true,
-    submissionReady: true,
-    pricingConfigured: true,
-    withinBatchCap: true,
-    withinMonthlyBudget: true,
-    planDigest: "plan-1",
-    totalEstimatedSar: 0.8,
-    ...overrides,
-  }) as api.EnginePreflight;
-
-const httpError = (status: number, code?: string) =>
-  Object.assign(new Error(`status ${status}`), {
-    response: { status, data: { code, message: code ?? "x" } },
-  });
-
 beforeEach(() => {
   window.sessionStorage.clear();
   window.localStorage.clear();
 });
 afterEach(() => {
   vi.restoreAllMocks();
-});
-
-describe("«عبّي 20»", () => {
-  it("prices the batch, submits the priced plan with one intent, runs it and spends the intent", async () => {
-    const pre = vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
-    const submit = vi.spyOn(api, "submitJob").mockResolvedValue({ jobId: "job-1", created: true, contextHash: "c" });
-    const run = vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-1", alreadyRunning: false });
-    const intent = rowIntent(target);
-
-    const outcome = await fillRow(target, 20, { batchGuidance: "  ركّز  " });
-
-    expect(outcome).toEqual({ kind: "started", jobId: "job-1", alreadyRunning: false });
-    const sent = pre.mock.calls[0][0];
-    expect(sent).toMatchObject({ ...target, targetCount: 20, batchIntentId: intent, batchGuidance: "ركّز" });
-    expect(submit).toHaveBeenCalledWith({ ...sent, planDigest: "plan-1" });
-    expect(run).toHaveBeenCalledWith("job-1");
-    expect(rowIntent(target)).not.toBe(intent);
-  });
-
-  it("submits nothing when the preflight would not allow it, and says why in Arabic", async () => {
-    vi.spyOn(api, "preflightJob").mockResolvedValue(
-      preflight({ submissionReady: false, pricingConfigured: false, blockedCode: "PRICING_NOT_CONFIGURED", blockedReason: "PRICING_NOT_CONFIGURED: no rate" }),
-    );
-    const submit = vi.spyOn(api, "submitJob");
-    const intent = rowIntent(target);
-
-    const outcome = await fillRow(target, 20, {});
-
-    expect(submit).not.toHaveBeenCalled();
-    expect(outcome).toMatchObject({ kind: "blocked", code: "PRICING_NOT_CONFIGURED" });
-    expect(outcome.kind === "blocked" && outcome.sentence).toContain("سعر النموذج غير معروف");
-    expect(rowIntent(target)).toBe(intent);
-  });
-
-  it("over the batch cap is a blocker even without a code", async () => {
-    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight({ withinBatchCap: false }));
-    const submit = vi.spyOn(api, "submitJob");
-    const outcome = await fillRow(target, 20, {});
-    expect(submit).not.toHaveBeenCalled();
-    expect(outcome).toMatchObject({ kind: "blocked", code: "BATCH_CAP_EXCEEDED" });
-  });
-
-  it("keeps the intent when the submit outcome is unknown, so a retry is the same batch", async () => {
-    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
-    const submit = vi.spyOn(api, "submitJob").mockRejectedValueOnce(httpError(502));
-    const first = await fillRow(target, 20, {});
-    expect(first.kind).toBe("unknown");
-
-    submit.mockResolvedValueOnce({ jobId: "job-1", created: false, contextHash: "c" });
-    vi.spyOn(api, "getJobStatus").mockResolvedValue({ jobId: "job-1", status: "queued", cancellationRequested: false } as api.EngineJobStatus);
-    vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-1", alreadyRunning: true });
-    await fillRow(target, 20, {});
-    expect(submit.mock.calls[0][0].batchIntentId).toBe(submit.mock.calls[1][0].batchIntentId);
-  });
-
-  it("prices again once when the plan drifts between preflight and submit", async () => {
-    const pre = vi.spyOn(api, "preflightJob").mockResolvedValueOnce(preflight()).mockResolvedValueOnce(preflight({ planDigest: "plan-2" }));
-    const submit = vi
-      .spyOn(api, "submitJob")
-      .mockRejectedValueOnce(httpError(409, "PREFLIGHT_PLAN_DRIFT"))
-      .mockResolvedValueOnce({ jobId: "job-2", created: true, contextHash: "c" });
-    vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-2", alreadyRunning: false });
-    const outcome = await fillRow(target, 20, {});
-    expect(pre).toHaveBeenCalledTimes(2);
-    expect(submit.mock.calls[1][0].planDigest).toBe("plan-2");
-    expect(outcome).toMatchObject({ kind: "started", jobId: "job-2" });
-  });
-
-  it("does not run a matching batch that already finished", async () => {
-    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
-    vi.spyOn(api, "submitJob").mockResolvedValue({ jobId: "job-old", created: false, contextHash: "c" });
-    vi.spyOn(api, "getJobStatus").mockResolvedValue({ jobId: "job-old", status: "completed", cancellationRequested: false } as api.EngineJobStatus);
-    const run = vi.spyOn(api, "runJob");
-    expect(await fillRow(target, 20, {})).toEqual({ kind: "existing", jobId: "job-old" });
-    expect(run).not.toHaveBeenCalled();
-  });
 });
 
 const job = (overrides: Partial<NonNullable<api.EngineInventoryRow["latestJob"]>> = {}) => ({
@@ -155,8 +60,12 @@ const row = (overrides: Partial<api.EngineInventoryRow> = {}): api.EngineInvento
   scopeName: "هجوم العمالقة",
   mechanicKey: "ryo",
   mechanicName: "اقرأ خصمك",
-  approved: 3,
+  ready: 3,
   unreadableReason: null,
+  need: 30,
+  shortfall: 27,
+  matchesLeft: 0,
+  paused: false,
   awaitingReview: 0,
   latestJob: null,
   ...overrides,
@@ -174,7 +83,7 @@ describe("inventory row progress", () => {
   });
 });
 
-/** The table shows counts; a cell's fill controls open when it is pressed. */
+/** The table shows counts; a cell's details open when it is pressed. */
 async function openCell(id = "anime/aot/ryo") {
   fireEvent.click(await screen.findByTestId(`inventory-cell-${id}`));
   return screen.findByTestId(`inventory-row-${id}`);
@@ -207,7 +116,7 @@ function renderPanel(inventory: api.EngineInventory, onOpenReview = vi.fn()) {
   });
   vi.spyOn(api, "getInventorySummary").mockResolvedValue({
     generatedAt: "2026-12-05T00:00:00Z",
-    target: 60,
+    targetMatches: 5,
     worlds: [
       worldSummary(),
       worldSummary({ worldKey: "football", worldId: "w-fb", worldName: "عالم كرة القدم", emptyCells: 0, belowTarget: 0, fullCells: 8, shortfall: 0, runningJobs: 0, awaitingReview: 0 }),
@@ -222,6 +131,7 @@ function renderPanel(inventory: api.EngineInventory, onOpenReview = vi.fn()) {
 const inventory = (rows: api.EngineInventoryRow[], overrides: Partial<api.EngineInventory> = {}): api.EngineInventory => ({
   worldKey: null,
   generatedAt: "2026-12-05T00:00:00Z",
+  targetMatches: 5,
   stallThresholdMinutes: 15,
   engine: { submissionReady: true, problem: null },
   limits: { minTargetCount: 1, maxTargetCount: 40 },
@@ -254,25 +164,26 @@ describe("engine overview", () => {
     expect(screen.getByTestId("engine-world-football")).toHaveTextContent("كافي");
     expect(await screen.findByTestId("inventory-players-left")).toHaveTextContent("2 لاعب قرب يخلّصه · 1 خلّصه");
     fireEvent.click(screen.getByTestId("engine-world-football"));
-    await waitFor(() => expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "football" }));
+    await waitFor(() => expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "football", matches: 5 }));
     playersLeftState.data = undefined;
   });
 });
 
 describe("inventory screen", () => {
-  it("shows each row's names, its approved count and one fill action", async () => {
-    renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: null, scopeName: null, approved: null, unreadableReason: "TARGET_AMBIGUOUS" })]));
+  it("shows each row's names and what it holds of what it needs, with nothing to generate from here", async () => {
+    renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: null, scopeName: null, ready: null, unreadableReason: "TARGET_AMBIGUOUS" })]));
     const first = await openCell();
     expect(first).toHaveTextContent("هجوم العمالقة · اقرأ خصمك");
     expect(first).toHaveTextContent("عالم الأنمي");
-    expect(within(first).getByTestId("inventory-approved")).toHaveTextContent("3");
-    expect(within(first).getByTestId("inventory-fill")).toHaveTextContent("عبّي 20");
-    expect(within(first).getByTestId("inventory-fill")).not.toHaveTextContent("ر.س");
+    expect(within(first).getByTestId("inventory-ready")).toHaveTextContent("3");
+    expect(within(first).getByTestId("inventory-ready")).toHaveTextContent("جاهز من 30");
+    expect(within(first).queryByRole("button")).toBeNull();
+    expect(screen.queryByText(/عبّي/)).toBeNull();
 
     const unread = await openCell("anime/aot/closest");
     expect(unread).toHaveTextContent("⚠️ بلا اسم معروض · ⚠️ بلا اسم معروض");
-    expect(within(unread).getByTestId("inventory-approved")).toHaveTextContent("تعذّر العد");
-    expect(within(unread).getByTestId("inventory-approved")).not.toHaveTextContent("0");
+    expect(within(unread).getByTestId("inventory-ready")).toHaveTextContent("تعذّر العد");
+    expect(within(unread).getByTestId("inventory-ready")).not.toHaveTextContent("0");
   });
 
   it("says how the cell's batches ended over the last 90 days, and the World's beside the World", async () => {
@@ -285,7 +196,7 @@ describe("inventory screen", () => {
       worlds: [{ worldKey: "anime", ...stats(30, 18) }],
       cells: [{ worldKey: "anime", scopeKey: "aot", mechanicKey: "ryo", ...stats(30, 18) }],
     };
-    renderPanel(inventory([row({ approved: 12 })]));
+    renderPanel(inventory([row({ ready: 12 })]));
     const r = await openCell();
     const line = await within(r).findByTestId("inventory-acceptance");
     expect(line).toHaveTextContent("آخر 90 يوم: تقبل \u206663%\u2069 · من كل 20 تطلع 10 · السؤال المعتمد 0.13 ر.س");
@@ -294,37 +205,36 @@ describe("inventory screen", () => {
   });
 
   it("shows nothing about acceptance while the engine cannot answer", async () => {
-    renderPanel(inventory([row({ approved: 12 })]));
+    renderPanel(inventory([row({ ready: 12 })]));
     const r = await openCell();
     expect(within(r).queryByTestId("inventory-acceptance")).toBeNull();
   });
 
   it("shows an empty row as 0, in Western digits like every count", async () => {
-    renderPanel(inventory([row({ approved: 0 })]));
+    renderPanel(inventory([row({ ready: 0 })]));
     const r = await openCell();
-    expect(within(r).getByTestId("inventory-approved")).toHaveTextContent(/^0معتمد$/);
+    expect(within(r).getByTestId("inventory-ready")).toHaveTextContent(/^0جاهز من 30/);
   });
 
   it("loads one World at a time: the first by name, then the one last chosen", async () => {
     renderPanel(inventory([row()]));
     await screen.findByTestId("inventory-cell-anime/aot/ryo");
-    expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "anime" });
+    expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "anime", matches: 5 });
     const select = screen.getByLabelText("العالم") as HTMLSelectElement;
     expect(Array.from(select.options).map((o) => o.value)).toEqual(["anime", "football"]);
     expect(select).not.toHaveTextContent("كل العوالم");
     fireEvent.change(select, { target: { value: "football" } });
-    await waitFor(() => expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "football" }));
+    await waitFor(() => expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "football", matches: 5 }));
     expect(window.localStorage.getItem("akwaan.inventory.worldKey")).toBe("football");
   });
 
-  it("changes the row in place while a fill runs, and disables a second fill", async () => {
+  it("shows the batch that runs for a cell", async () => {
     renderPanel(inventory([row({ latestJob: job() })]));
     const r = await openCell();
     expect(within(r).getByTestId("inventory-progress")).toHaveTextContent("جارٍ التوليد… 7 من 20");
-    expect(within(r).getByTestId("inventory-fill")).toBeDisabled();
   });
 
-  it("says why a fill failed in Arabic and offers a retry", async () => {
+  it("says why a batch failed in Arabic", async () => {
     renderPanel(
       inventory([
         row({ latestJob: job({ phase: "failed", status: "failed", lastError: { code: "PROVIDER_TIMEOUT", message: "المزوّد ما رد في الوقت.", fix: "أعد المحاولة بعد دقائق.", raw: "Provider timed out" } }) }),
@@ -334,8 +244,6 @@ describe("inventory screen", () => {
     const failure = within(r).getByTestId("inventory-failure");
     expect(failure).toHaveTextContent("المزوّد ما رد في الوقت. أعد المحاولة بعد دقائق.");
     expect(failure).toHaveAttribute("data-blocker-code", "PROVIDER_TIMEOUT");
-    expect(within(r).getByTestId("inventory-fill")).toHaveTextContent("أعد المحاولة");
-    expect(within(r).getByTestId("inventory-fill")).toBeEnabled();
   });
 
   it("resumes a stalled batch that can pick up again", async () => {
@@ -353,22 +261,13 @@ describe("inventory screen", () => {
     expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "aot", jobId: "" });
   });
 
-  it("puts the cost on the button once priced, only when above zero", async () => {
-    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight({ totalEstimatedSar: 0.8 }));
-    renderPanel(inventory([row()]));
-    const fill = within(await openCell()).getByTestId("inventory-fill");
-    fireEvent.focus(fill);
-    await waitFor(() => expect(fill).toHaveTextContent("عبّي 20 — 0.8 ر.س"));
-  });
-
-  it("explains an engine that cannot generate, and blocks every fill", async () => {
+  it("explains an engine that cannot generate", async () => {
     renderPanel(
       inventory([row()], {
         engine: { submissionReady: false, problem: { code: "PRICING_NOT_CONFIGURED", message: "سعر النموذج غير معروف.", fix: "أضف تسعيره في إعدادات الخادم.", raw: "PRICING_NOT_CONFIGURED: x" } },
       }),
     );
     expect(await screen.findByTestId("inventory-engine-problem")).toHaveTextContent("سعر النموذج غير معروف. أضف تسعيره في إعدادات الخادم.");
-    expect(within(await openCell()).getByTestId("inventory-fill")).toBeDisabled();
   });
 });
 
@@ -385,11 +284,11 @@ describe("inventory table", () => {
     const { buildInventoryMatrix } = await import("@/features/content-engine-review/inventory-matrix");
     const model = buildInventoryMatrix(
       [
-        row({ mechanicKey: "combo", mechanicName: "الكومبو", approved: 5 }),
-        row({ mechanicKey: "closest", mechanicName: "مين أقرب", approved: 9, awaitingReview: 4 }),
-        row({ approved: 0, latestJob: job() }),
-        row({ scopeKey: "op", scopeName: "ون بيس", approved: 0 }),
-        row({ scopeKey: "bl", scopeName: "بليتش", approved: null, unreadableReason: "x" }),
+        row({ mechanicKey: "combo", mechanicName: "الكومبو", ready: 5 }),
+        row({ mechanicKey: "closest", mechanicName: "مين أقرب", ready: 9, awaitingReview: 4 }),
+        row({ ready: 0, latestJob: job() }),
+        row({ scopeKey: "op", scopeName: "ون بيس", ready: 0 }),
+        row({ scopeKey: "bl", scopeName: "بليتش", ready: null, unreadableReason: "x" }),
       ],
       opts,
     );
@@ -410,9 +309,9 @@ describe("inventory table", () => {
   it("shows each cell's count and state, a dash where the engine cannot generate, and the World's summary", async () => {
     const onOpenReview = renderPanel(
       inventory([
-        row({ approved: 0, latestJob: job({ phase: "failed", status: "failed" }) }),
-        row({ mechanicKey: "closest", mechanicName: "مين أقرب", approved: 12, awaitingReview: 20 }),
-        row({ scopeKey: "op", scopeName: "ون بيس", approved: 3, latestJob: job() }),
+        row({ ready: 0, latestJob: job({ phase: "failed", status: "failed" }) }),
+        row({ mechanicKey: "closest", mechanicName: "مين أقرب", ready: 12, awaitingReview: 20 }),
+        row({ scopeKey: "op", scopeName: "ون بيس", ready: 3, latestJob: job() }),
       ]),
     );
     const empty = await screen.findByTestId("inventory-cell-anime/aot/ryo");
@@ -429,16 +328,21 @@ describe("inventory table", () => {
     expect(summary).toHaveTextContent("1 خانة فاضية");
     expect(summary).toHaveTextContent("1 يولّد الحين");
     expect(summary).toHaveTextContent("1 فشل");
-    expect(summary).toHaveTextContent("2 خانة تحت 60");
-    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("ناقص · الهدف 60");
+    expect(summary).toHaveTextContent("2 خانة ناقصة");
+    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("ينقصه 27");
     fireEvent.click(within(summary).getByTestId("inventory-summary-review"));
     expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "", jobId: "" });
   });
 
-  it("measures a cell against the target of 60, not just against zero", async () => {
-    const { cellLevel, CELL_TARGET } = await import("@/features/content-engine-review/inventory-matrix");
-    expect(CELL_TARGET).toBe(60);
-    expect([null, 0, 1, 59, 60, 200].map(cellLevel)).toEqual(["unknown", "empty", "short", "short", "enough", "enough"]);
+  it("measures a cell against what it needs, not against a fixed number", async () => {
+    const { cellLevel } = await import("@/features/content-engine-review/inventory-matrix");
+    const levels = [
+      { ready: null, shortfall: 0 },
+      { ready: 0, shortfall: 13 },
+      { ready: 12, shortfall: 1 },
+      { ready: 13, shortfall: 0 },
+    ].map(cellLevel);
+    expect(levels).toEqual(["unknown", "empty", "short", "enough"]);
   });
 
   it("opens one cell at a time and closes it on a second press", async () => {
@@ -453,7 +357,7 @@ describe("inventory table", () => {
 
   it("on a phone shows a tab per challenge with that challenge's Scopes", async () => {
     vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("max-width"), addEventListener: vi.fn(), removeEventListener: vi.fn() }));
-    renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: "مين أقرب", approved: 8 })]));
+    renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: "مين أقرب", ready: 8 })]));
     expect(await screen.findByTestId("inventory-row-anime/aot/ryo")).toBeInTheDocument();
     expect(screen.queryByTestId("inventory-matrix")).toBeNull();
     fireEvent.click(screen.getByTestId("inventory-tab-closest"));

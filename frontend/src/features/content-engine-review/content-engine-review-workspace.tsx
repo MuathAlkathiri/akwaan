@@ -41,6 +41,8 @@ import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
 import { BatchResults } from "./batch-results";
+import { ProductionList } from "./production-list";
+import { useProductionQueue } from "./production-queue";
 import { QUALITY_DETAILS, type RejectMarks, rejectionBody } from "./reject-reasons";
 
 /** Recorded with a rights acknowledgment made as part of a one-click approval. */
@@ -488,6 +490,14 @@ export function ContentEngineReviewWorkspace() {
   const [startedJobIds, setStartedJobIds] = useState<string[]>(
     initial.activeJobId ? [initial.activeJobId] : [],
   );
+  const pinStartedJob = useCallback(
+    (jobId: string) =>
+      setStartedJobIds((current) => (current.includes(jobId) ? current : [jobId, ...current])),
+    [],
+  );
+  // A queued batch may start while a detail page is open, so it only adds its
+  // block to the results: the selection and the filters stay where they are.
+  const productionQueue = useProductionQueue(pinStartedJob);
   // Held here because the cards unmount when a detail page opens.
   const rejectMarks = useState<RejectMarks>(() => new Map());
   /**
@@ -1417,6 +1427,7 @@ export function ContentEngineReviewWorkspace() {
 
       {activeSurface === "generate" && (
         <>
+        <ProductionList queue={productionQueue} />
         <BatchSubmissionPanel
           initialJobId={activeJobId}
           onActiveJobIdChange={setActiveJobId}
@@ -1425,9 +1436,7 @@ export function ContentEngineReviewWorkspace() {
               clearSelectionAndUrlParam();
             }
             setActiveJobId(jobId);
-            setStartedJobIds((current) =>
-              current.includes(jobId) ? current : [jobId, ...current],
-            );
+            pinStartedJob(jobId);
             setFilters((current) => ({ ...current, jobId }));
           }}
           onBatchReady={handleCandidateHandoff}

@@ -10,18 +10,13 @@ const ar = (value: number) => value.toLocaleString("en-US");
 export const cellId = (row: { worldKey: string; scopeKey: string; mechanicKey: string }) =>
   `${row.worldKey}/${row.scopeKey}/${row.mechanicKey}`;
 
-/**
- * Approved questions a cell should hold: three «عبّي ٢٠» batches (owner,
- * 2026-12-04). Below it a cell is «ناقص», not merely non-empty.
- */
-export const CELL_TARGET = 60;
-
 export type CellLevel = "unknown" | "empty" | "short" | "enough";
 
-export function cellLevel(approved: number | null): CellLevel {
-  if (approved === null) return "unknown";
-  if (approved === 0) return "empty";
-  return approved < CELL_TARGET ? "short" : "enough";
+/** Against what the cell needs to serve the target Matches. */
+export function cellLevel(row: Pick<EngineInventoryRow, "ready" | "shortfall">): CellLevel {
+  if (row.ready === null) return "unknown";
+  if (row.ready === 0) return "empty";
+  return row.shortfall > 0 ? "short" : "enough";
 }
 
 export interface MatrixColumn {
@@ -35,7 +30,7 @@ export interface MatrixScope {
   scopeKey: string;
   name: string;
   cells: Map<string, EngineInventoryRow>;
-  /** Approved across the Scope's challenges; null when none could be counted. */
+  /** Ready across the Scope's challenges; null when none could be counted. */
   total: number | null;
 }
 
@@ -80,11 +75,11 @@ export function buildInventoryMatrix(
       total: null,
     };
     scope.cells.set(row.mechanicKey, row);
-    if (row.approved !== null) scope.total = (scope.total ?? 0) + row.approved;
+    if (row.ready !== null) scope.total = (scope.total ?? 0) + row.ready;
     scopes.set(row.scopeKey, scope);
 
-    if (row.approved === 0) summary.empty += 1;
-    if (cellLevel(row.approved) === "short") summary.short += 1;
+    if (row.ready === 0) summary.empty += 1;
+    if (cellLevel(row) === "short") summary.short += 1;
     summary.awaitingReview += row.awaitingReview;
     if (row.latestJob?.phase === "running") summary.running += 1;
     if (row.latestJob?.phase === "failed") summary.failed += 1;
@@ -126,11 +121,11 @@ function CellFace({ row }: { row: EngineInventoryRow }) {
   return (
     <>
       <span className="font-display text-h3 font-black leading-none">
-        {row.approved === null ? "؟" : ar(row.approved)}
+        {row.ready === null ? "؟" : ar(row.ready)}
       </span>
-      {row.approved === null && <span className="text-caption font-bold text-brand-bronze">تعذّر العد</span>}
-      {cellLevel(row.approved) === "short" && (
-        <span className="text-caption font-bold text-brand-bronze">ناقص · الهدف {ar(CELL_TARGET)}</span>
+      {row.ready === null && <span className="text-caption font-bold text-brand-bronze">تعذّر العد</span>}
+      {cellLevel(row) === "short" && (
+        <span className="text-caption font-bold text-brand-bronze">ينقصه {ar(row.shortfall)}</span>
       )}
       {job?.phase === "running" && (
         <AdminStatusChip tone="neutral">
@@ -153,7 +148,7 @@ const cellClass = (row: EngineInventoryRow, selected: boolean) =>
           short: "bg-brand-gold-tint hover:bg-brand-lavender",
           unknown: "bg-brand-wash hover:bg-brand-lavender",
           enough: "bg-white hover:bg-brand-lavender",
-        }[cellLevel(row.approved)]
+        }[cellLevel(row)]
   }`;
 
 export function InventoryMatrix({
@@ -161,7 +156,7 @@ export function InventoryMatrix({
   renderDetail,
 }: {
   model: InventoryMatrixModel;
-  /** The fill controls for one cell: the same row the list used to show. */
+  /** What one cell holds and what its last batch did. */
   renderDetail: (row: EngineInventoryRow) => ReactNode;
 }) {
   const narrow = useIsNarrow();
@@ -287,7 +282,7 @@ export function InventorySummary({
       )}
       {summary.short > 0 && (
         <AdminStatusChip tone="pending">
-          {ar(summary.short)} خانة تحت {ar(CELL_TARGET)}
+          {ar(summary.short)} خانة ناقصة
         </AdminStatusChip>
       )}
       {summary.running > 0 && <AdminStatusChip tone="neutral">{ar(summary.running)} يولّد الحين</AdminStatusChip>}

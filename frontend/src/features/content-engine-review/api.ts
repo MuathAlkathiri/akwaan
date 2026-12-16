@@ -558,9 +558,16 @@ export interface EngineInventoryRow {
   scopeName: string | null;
   mechanicKey: string;
   mechanicName: string | null;
-  /** Approved questions for this mechanic; null only when unreadable. Never shown as 0. */
-  approved: number | null;
+  /** Questions a Match can draw for this challenge now; null only when unreadable. Never shown as 0. */
+  ready: number | null;
   unreadableReason: string | null;
+  /** Questions that serve the target Matches; null when nothing plays this challenge. */
+  need: number | null;
+  shortfall: number;
+  /** Matches `ready` still serves, at most the target; null when unknown. */
+  matchesLeft: number | null;
+  /** No family is open here: the engine will not generate. */
+  paused: boolean;
   awaitingReview: number;
   latestJob: null | {
     jobId: string;
@@ -581,19 +588,23 @@ export interface EngineInventory {
   /** The runtime World's id after alias resolution; null when it has none. */
   worldId?: string | null;
   generatedAt: string;
+  targetMatches: number;
   stallThresholdMinutes: number;
   engine: { submissionReady: boolean; problem: EngineExplanation | null };
   limits: { minTargetCount: number; maxTargetCount: number };
-  /** Thinnest first; unreadable rows last. */
+  /** Most urgent first; unreadable rows last. */
   rows: EngineInventoryRow[];
   unreadable: { worldKey: string; scopeKey: string; reason: string }[];
 }
 
-/** Read-only: approved questions per (Scope, mechanic) and each one's latest batch. */
-export const getInventory = (query: { worldKey?: string } = {}) =>
+/**
+ * Read-only: what each challenge on each World's board holds, what it needs to
+ * serve `matches` Matches, and its latest batch. Every World without `worldKey`.
+ */
+export const getInventory = (query: { worldKey?: string; matches?: number } = {}) =>
   unwrap<EngineInventory>(
     apiClient.get("/admin/content-engine/inventory", {
-      params: query.worldKey ? { worldKey: query.worldKey } : undefined,
+      params: query,
     }),
   );
 
@@ -617,9 +628,11 @@ export interface EngineWorldSummary {
   belowTarget: number;
   fullCells: number;
   unreadableCells: number;
-  /** Approved questions still missing to bring every readable cell to target. */
+  /** Questions still missing across the readable cells. */
   shortfall: number;
-  approvedTotal: number;
+  /** Matches the weakest readable cell still serves; null when none is known. */
+  matchesLeft: number | null;
+  readyTotal: number;
   awaitingReview: number;
   runningJobs: number;
   stalledJobs: number;
@@ -628,14 +641,14 @@ export interface EngineWorldSummary {
 
 export interface EngineInventorySummary {
   generatedAt: string;
-  target: number;
+  targetMatches: number;
   /** Poorest first. */
   worlds: EngineWorldSummary[];
 }
 
-export const getInventorySummary = (target: number) =>
+export const getInventorySummary = (matches: number) =>
   unwrap<EngineInventorySummary>(
-    apiClient.get("/admin/content-engine/inventory/summary", { params: { target } }),
+    apiClient.get("/admin/content-engine/inventory/summary", { params: { matches } }),
   );
 
 export const listScopeFamilies = (query: {
