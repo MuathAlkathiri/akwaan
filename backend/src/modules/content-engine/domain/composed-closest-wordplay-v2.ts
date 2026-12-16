@@ -12,6 +12,7 @@ import {
   shuffled,
 } from './composed-kit';
 import { ClosestSlider, dealt, placeable } from './composed-closest-paths';
+import { withoutDots } from './composed-bomb-more';
 
 /**
  * Clean, TV-legible, 1-second-understood Closest families for
@@ -119,14 +120,50 @@ const SENTENCES: readonly string[] = [
   'كل بداية صعبة لكن النهاية تستحق التعب',
 ];
 
-function splitTwoLines(sentence: string): [string, string] {
-  const words = sentence.split(/\s+/);
-  const mid = Math.ceil(words.length / 2);
-  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+/**
+ * Pick the most dot-ambiguous word in a sentence (preferring words with ب/ت/ث/ن/ي)
+ * so stripping its dots turns the card into a real reading + estimation puzzle.
+ */
+function pickTrickyWordIndex(words: readonly string[]): number {
+  let bestIdx = 0;
+  let bestScore = -1;
+  words.forEach((w, idx) => {
+    const btny = [...w].filter((c) => 'بتثني'.includes(c)).length;
+    const score = btny * 3 + dotsIn(w);
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = idx;
+    }
+  });
+  return bestIdx;
 }
 
-function sentenceCardSvg(sentence: string, badge: string): string {
-  const [line1, line2] = splitTwoLines(sentence);
+function renderSentenceLine(
+  words: readonly string[],
+  startIdx: number,
+  dotlessIdx: number,
+): string {
+  return words
+    .map((w, offset) => {
+      const globalIdx = startIdx + offset;
+      if (globalIdx === dotlessIdx) {
+        return `<tspan fill="${RED}">${withoutDots(w)}</tspan>`;
+      }
+      return w;
+    })
+    .join(' ');
+}
+
+function sentenceCardSvg(
+  sentence: string,
+  badge: string,
+  hideTrickyWordDots = false,
+): string {
+  const words = sentence.split(/\s+/);
+  const mid = Math.ceil(words.length / 2);
+  const dotlessIdx = hideTrickyWordDots ? pickTrickyWordIndex(words) : -1;
+  const line1 = renderSentenceLine(words.slice(0, mid), 0, dotlessIdx);
+  const line2 = renderSentenceLine(words.slice(mid), mid, dotlessIdx);
   return frame(
     `<rect x="90" y="135" width="1020" height="405" rx="36" fill="#FFFFFF" stroke="${INK}" stroke-width="10"/>` +
       `<rect x="355" y="99" width="490" height="72" rx="36" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>` +
@@ -254,14 +291,14 @@ function composeSentenceDotsCount(
       variantKey,
       variant: `${variantKey}:dots-${total}`,
       value: total,
-      prompt: 'كم نقطة (فوق وتحت الحروف) في هالجملة كلها؟',
+      prompt: 'كم نقطة (فوق وتحت الحروف) في هالجملة كلها — مع نقاط الكلمة الحمراء؟',
       slider: { mode: 'numeric-range', min: 0, max: 45, step: 1, unit: 'نقطة' },
       altText: `بطاقة مكتوب عليها الجملة: ${sentence}`,
-      concept: 'Estimate the total number of Arabic letter dots in a short proverb.',
-      strategy: 'Estimate dots per word and multiply by the number of words.',
+      concept: 'Estimate the total number of Arabic letter dots in a short proverb including one dotless tricky word.',
+      strategy: 'Read the red dotless word from context, then estimate the total dots across the whole proverb.',
       domainDescription: 'total dots in the displayed Arabic sentence',
       factualClaim: `The sentence «${sentence}» contains exactly ${total} dots.`,
-      svg: sentenceCardSvg(sentence, 'كم نقطة في الجملة؟'),
+      svg: sentenceCardSvg(sentence, 'كم نقطة في الجملة؟', true),
     };
   }
 
@@ -420,6 +457,7 @@ function composeSentenceDottedRatio(
     svg: sentenceCardSvg(
       sentence,
       askDotless ? 'نسبة الحروف بدون نقاط %' : 'نسبة الحروف المنقوطة %',
+      true,
     ),
   };
 }
