@@ -49,6 +49,7 @@ import { LaunchCampaignService } from '../../entitlements/application/launch-cam
 import { allocateSessionClocksForLaunch } from './session-clock-allocation';
 import { releaseSessionTurnForBoardReturn } from './session-turn-release';
 import { UnifiedMatchSetupValidator } from './unified-match-setup.validator';
+import { MatchSetupContentCheck } from './match-setup-content-check.service';
 import {
   assertTeamActionAuthorized,
   assignNextTeamAction,
@@ -112,6 +113,7 @@ export class MatchUseCases {
     // Always provided by DI; absent only in unit tests that build this by hand.
     @Optional() private readonly creationFence?: MatchCreationFence,
     @Optional() private readonly contentAvailability?: MatchContentAvailability,
+    @Optional() private readonly setupContentCheck?: MatchSetupContentCheck,
   ) {}
 
   /**
@@ -149,6 +151,16 @@ export class MatchUseCases {
     // Validated once up front for clean errors, then again inside the fenced
     // transaction so a concurrent Admin deletion cannot slip in between.
     let setup = await this.unifiedSetup.validate(input.occurrences);
+    // Four Scopes this account has seen too much of are refused here, before
+    // anything is paid for or written — the same draw the setup screen asks
+    // before Continue, so a skipped or stale screen cannot get past it (owner,
+    // 2026-12-15). A position the catalogue cannot fill for anyone is let
+    // through, and the board shows it as «غير متاح» (owner, 2026-12-16).
+    await this.setupContentCheck?.assertOccurrences(
+      session.controllerActorId,
+      setup.occurrences,
+      this.clock.now(),
+    );
     let match!: Match;
     const persist = async (transaction?: ClientSession) => {
       if (transaction) {
@@ -457,10 +469,11 @@ export class MatchUseCases {
       command,
       (match) => this.transitions.continueReason(match),
       async (match, now) => {
-        // «خلّصتوها ✓» positions cannot be played without a repeat, so a board
-        // left with only those ends the Match instead of waiting on them.
-        const spentPositionKeys = this.contentAvailability
-          ? await this.contentAvailability.spentPositionKeys(
+        // «خلّصتوها ✓» positions cannot be played without a repeat, and «غير
+        // متاح» ones have too few questions for anyone, so a board left with
+        // only those ends the Match instead of waiting on them.
+        const contentState = this.contentAvailability
+          ? await this.contentAvailability.positionContentState(
               match,
               command.sessionId,
               now,
@@ -469,7 +482,14 @@ export class MatchUseCases {
         match.continueFromChallengeResult({
           commandId: command.commandId,
           now,
-          ...(spentPositionKeys ? { spentPositionKeys } : {}),
+          ...(contentState
+            ? {
+                unplayablePositionKeys: new Set([
+                  ...contentState.spent,
+                  ...contentState.short,
+                ]),
+              }
+            : {}),
         });
       },
     );

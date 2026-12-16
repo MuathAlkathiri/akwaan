@@ -14,6 +14,17 @@ import {
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
 
+/** What decides one position's candidate pool. */
+type PoolInput = {
+  worldId: string;
+  selectedScopeIds: string[];
+  challengeTypeId: string;
+  requirements: Pick<MatchChallengeLaunchRequirements, 'isPlayableItem'>;
+  usedContentItemIds: string[];
+  exposureScope?: ContentExposureScope;
+  now?: Date;
+};
+
 /**
  * Choosing the content one board position will play.
  *
@@ -65,43 +76,7 @@ export class MatchContentSelector {
     scopeTurn?: ScopeTurn;
   }): Promise<string[]> {
     const required = input.requirements.contentItemCount;
-    const [documents, scopes] = await Promise.all([
-      this.items.listPlayableForOccurrence({
-        worldId: input.worldId,
-        scopeIds: input.selectedScopeIds,
-        challengeTypeId: input.challengeTypeId,
-      }),
-      this.scopes.findByIds(input.selectedScopeIds),
-    ]);
-    const scopeSlugs = new Map(
-      scopes.map((scope) => [String(scope._id), scope.slug]),
-    );
-
-    const used = new Set(input.usedContentItemIds);
-    const eligible = documents
-      .map((document) =>
-        toMatchSelectable(document, scopeSlugs.get(String(document.scopeId))),
-      )
-      .filter((item) => !used.has(item.id))
-      .filter(
-        (item) =>
-          // The mechanic's own payload contract, declared by its launcher, so the
-          // draw can never hand the runtime an item it will refuse.
-          !input.requirements.isPlayableItem ||
-          input.requirements.isPlayableItem(item),
-      );
-    const unseen = new Set(
-      input.exposureScope
-        ? await this.exposures.selectable(
-            input.exposureScope,
-            eligible.map((item) => item.id),
-            input.now ?? new Date(),
-          )
-        : eligible.map((item) => item.id),
-    );
-    const seen = input.exposureScope
-      ? new Set(eligible.map((item) => item.id).filter((id) => !unseen.has(id)))
-      : new Set<string>();
+    const { eligible, seen } = await this.pool(input);
     // Kept separate from `eligible` so a shortage can say *why*: a catalog that
     // never had enough is a different problem from an account that has seen it
     // all, and only the second is a per-account product state.
@@ -149,7 +124,12 @@ export class MatchContentSelector {
           const seenInStratum = eligible.filter(
             (item) => seen.has(item.id) && strata.stratumOf(item) === stratum,
           ).length;
-          if (seenInStratum > 0) {
+          // Same rule as `refuse`: exhaustion only when the account's own
+          // history is what makes it short, never when nobody could fill it.
+          if (
+            seenInStratum > 0 &&
+            bucket.length + seenInStratum >= strata.perStratum
+          ) {
             throw new MatchContentExhaustedError(
               `This account has already seen the remaining stage ${stratum} content for this mechanic: ${bucket.length} unseen of ${strata.perStratum} needed, ${seenInStratum} already seen`,
               {
@@ -225,6 +205,68 @@ export class MatchContentSelector {
       maxMatchingItems: cap,
       subjectGuard: input.requirements.subjectGuard,
     });
+  }
+
+  /**
+   * How many items each of the occurrence's Scopes still has unseen for this
+   * mechanic: the same pool the draw uses — World, Scope, compatibility,
+   * readiness, the mechanic's own payload rules, and this account's history —
+   * counted per Scope instead of drawn. Every selected Scope is answered, an
+   * empty one with 0.
+   */
+  async unseenByScope(input: PoolInput): Promise<Map<string, number>> {
+    const { eligible, seen } = await this.pool(input);
+    const counts = new Map(input.selectedScopeIds.map((id) => [id, 0]));
+    for (const item of eligible) {
+      if (seen.has(item.id)) continue;
+      counts.set(item.scopeId, (counts.get(item.scopeId) ?? 0) + 1);
+    }
+    return counts;
+  }
+
+  /** The candidate pool of one position, and which of it this account has seen. */
+  private async pool(input: PoolInput): Promise<{
+    eligible: MatchSelectableContentItem[];
+    seen: Set<string>;
+  }> {
+    const [documents, scopes] = await Promise.all([
+      this.items.listPlayableForOccurrence({
+        worldId: input.worldId,
+        scopeIds: input.selectedScopeIds,
+        challengeTypeId: input.challengeTypeId,
+      }),
+      this.scopes.findByIds(input.selectedScopeIds),
+    ]);
+    const scopeSlugs = new Map(
+      scopes.map((scope) => [String(scope._id), scope.slug]),
+    );
+
+    const used = new Set(input.usedContentItemIds);
+    const eligible = documents
+      .map((document) =>
+        toMatchSelectable(document, scopeSlugs.get(String(document.scopeId))),
+      )
+      .filter((item) => !used.has(item.id))
+      .filter(
+        (item) =>
+          // The mechanic's own payload contract, declared by its launcher, so the
+          // draw can never hand the runtime an item it will refuse.
+          !input.requirements.isPlayableItem ||
+          input.requirements.isPlayableItem(item),
+      );
+    const unseen = new Set(
+      input.exposureScope
+        ? await this.exposures.selectable(
+            input.exposureScope,
+            eligible.map((item) => item.id),
+            input.now ?? new Date(),
+          )
+        : eligible.map((item) => item.id),
+    );
+    const seen = input.exposureScope
+      ? new Set(eligible.map((item) => item.id).filter((id) => !unseen.has(id)))
+      : new Set<string>();
+    return { eligible, seen };
   }
 
   /**

@@ -67,7 +67,9 @@ export type UnifiedUnavailableReason =
   /** The configured mechanic has no launcher on the server. */
   | "launcher_not_implemented"
   /** The Match holds no usable configuration for this position. */
-  | "invalid_configuration";
+  | "invalid_configuration"
+  /** The catalogue has too few questions for this position, for anyone. */
+  | "content_short";
 
 /** One of the twelve positions of a Match board. */
 export interface UnifiedBoardPosition {

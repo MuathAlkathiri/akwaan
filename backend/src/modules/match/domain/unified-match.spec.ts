@@ -614,7 +614,7 @@ describe('unified preconfigured Match', () => {
         match.continueFromChallengeResult({
           commandId: `continue-${runtimeId}`,
           now: NOW,
-          spentPositionKeys: new Set([SPENT]),
+          unplayablePositionKeys: new Set([SPENT]),
         });
 
         expect(match.stage).toBe(MatchStage.MATCH_COMPLETE);

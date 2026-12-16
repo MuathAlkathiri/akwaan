@@ -79,6 +79,35 @@ export class MatchWorldCatalog {
   }
 
   /**
+   * The open, launchable board positions of several Worlds, read in one pass.
+   *
+   * Only the Worlds a Match may pick are answered; anything else is simply
+   * absent. A retired or unimplemented mechanic is left out, because a setup
+   * check must ask only about positions a launch could actually open.
+   */
+  async launchableBoards(
+    worldIds: string[],
+  ): Promise<Map<string, BoardSlot[]>> {
+    const wanted = new Set(worldIds);
+    const evaluated = await this.readiness.evaluateAllWorlds();
+    const boards = new Map<string, BoardSlot[]>();
+    for (const { world, report } of evaluated) {
+      if (!wanted.has(world.id)) continue;
+      if (world.status !== WorldContentStatus.ACTIVE || !report.boardReady) {
+        continue;
+      }
+      boards.set(
+        world.id,
+        report.board.slots.filter(
+          (slot) =>
+            this.launchabilityFor(slot) === MatchSlotLaunchability.LAUNCHABLE,
+        ),
+      );
+    }
+    return boards;
+  }
+
+  /**
    * The board positions one occurrence of a World will play, in board order.
    * A World must be active and its board valid before a Match may schedule it.
    */
