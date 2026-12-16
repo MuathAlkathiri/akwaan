@@ -299,7 +299,11 @@ function BatchBlock({
             candidates={cards}
             marksState={marksState}
             isChecking={(row) => checksMayFinish && inAutomatedChecks(row)}
-            onChanged={() => client.invalidateQueries({ queryKey: ["content-engine-review"] })}
+            onChanged={() => {
+              // A published question is stock: the production list recounts.
+              void client.invalidateQueries({ queryKey: ["content-engine-inventory"] });
+              return client.invalidateQueries({ queryKey: ["content-engine-review"] });
+            }}
             onOpenDetail={(candidateId) => onOpenDetail(candidateId, job.jobId)}
           />
         )}

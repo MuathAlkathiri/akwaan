@@ -1,15 +1,16 @@
 import { BadRequestException } from '@nestjs/common';
 import { Types } from 'mongoose';
+import { ChallengeLauncherRegistry } from '../../match/application/challenge-launcher.registry';
+import { BombChallengeLauncher } from '../../match/application/bomb-challenge.launcher';
+import { ClosestChallengeLauncher } from '../../match/application/closest-challenge.launcher';
+import { RyoChallengeLauncher } from '../../match/application/ryo-challenge.launcher';
 import {
-  COUNT_CACHE_MS,
-  COUNT_CONCURRENCY,
-  DEFAULT_CELL_TARGET,
   EngineInventoryService,
   summarize,
   STALL_THRESHOLD_MS,
-  humanApprovedByMechanic,
   isStalled,
 } from './engine-inventory.service';
+import { LaunchRequirementsReader } from './launch-requirements.reader';
 import {
   explainEngineReason,
   isSetupProblem,
@@ -22,15 +23,40 @@ const minutesAgo = (minutes: number) =>
 const mechanic = (mechanicKey: string, eligible = true) => ({
   mechanicKey,
   eligible,
+  onBoard: true,
 });
+
+const id = (n: number) => `64b7f0c2a1b2c3d4e5f6${String(n).padStart(4, '0')}`;
+const CHALLENGE_IDS: Record<string, string> = {
+  'read-your-opponent': id(1),
+  closest: id(2),
+  bomb: id(3),
+};
+const SCOPE_IDS: Record<string, string> = {
+  'saudi-league': id(11),
+  'world-cup': id(12),
+  naruto: id(13),
+};
 
 const options = {
   limits: { minTargetCount: 1, maxTargetCount: 40 },
   engine: { submissionReady: true, blockedCode: null, blockedReason: null },
   mechanics: [
-    { mechanicKey: 'read-your-opponent', name: 'اقرأ خصمك' },
-    { mechanicKey: 'closest', name: 'مين أقرب' },
-    { mechanicKey: 'bomb', name: 'القنبلة' },
+    {
+      mechanicKey: 'read-your-opponent',
+      name: 'اقرأ خصمك',
+      runtimeChallengeTypeId: CHALLENGE_IDS['read-your-opponent'],
+    },
+    {
+      mechanicKey: 'closest',
+      name: 'مين أقرب',
+      runtimeChallengeTypeId: CHALLENGE_IDS.closest,
+    },
+    {
+      mechanicKey: 'bomb',
+      name: 'القنبلة',
+      runtimeChallengeTypeId: CHALLENGE_IDS.bomb,
+    },
   ],
   worlds: [
     {
@@ -38,6 +64,7 @@ const options = {
       runtimeWorldId: '64b7f0c2a1b2c3d4e5f6aaaa',
       scopes: [
         {
+          runtimeScopeId: SCOPE_IDS['saudi-league'],
           scopeKey: 'saudi-league',
           name: 'الدوري السعودي',
           mechanics: [
@@ -47,6 +74,7 @@ const options = {
           ],
         },
         {
+          runtimeScopeId: SCOPE_IDS['world-cup'],
           scopeKey: 'world-cup',
           name: 'كأس العالم',
           mechanics: [mechanic('read-your-opponent')],
@@ -58,6 +86,7 @@ const options = {
       runtimeWorldId: null,
       scopes: [
         {
+          runtimeScopeId: SCOPE_IDS.naruto,
           scopeKey: 'naruto',
           name: 'ناروتو',
           mechanics: [mechanic('closest')],
@@ -67,14 +96,36 @@ const options = {
   ],
 };
 
-const family = (byMechanic: Record<string, number>) => ({
-  byMechanic: Object.fromEntries(
-    Object.entries(byMechanic).map(([key, humanApprovedCount]) => [
-      key,
-      { humanApprovedCount },
-    ]),
-  ),
-});
+const ANSWER_MODE: Record<string, string> = {
+  'read-your-opponent': 'multiple_choice',
+  closest: 'closest',
+  bomb: 'match',
+};
+
+/** `count` ready items of one challenge in one Scope, as the model reads them. */
+const readyItems = (
+  scopeKey: string,
+  mechanicKey: string,
+  count: number,
+  mode = ANSWER_MODE[mechanicKey],
+) =>
+  Array.from({ length: count }, (_, i) => ({
+    _id: `${scopeKey}-${mechanicKey}-${mode}-${i}`,
+    worldId: 'w',
+    scopeId: SCOPE_IDS[scopeKey],
+    compatibleChallengeTypeIds: [CHALLENGE_IDS[mechanicKey]],
+    answerPayload: { mode },
+  }));
+
+/** The real launchers, so a need here is the number a Match plays with. */
+const requirements = () => {
+  const registry = new ChallengeLauncherRegistry();
+  const none = null as never;
+  registry.register(new BombChallengeLauncher(registry, none, none));
+  registry.register(new ClosestChallengeLauncher(registry, none, none));
+  registry.register(new RyoChallengeLauncher(registry, none, none));
+  return new LaunchRequirementsReader({ get: () => registry } as never);
+};
 
 const job = (
   id: string,
@@ -101,7 +152,9 @@ const JOB_RUNNING = '64b7f0c2a1b2c3d4e5f60003';
 
 const build = (
   overrides: {
-    coverage?: (input: { worldKey: string; scopeKey: string }) => unknown;
+    ready?: unknown[];
+    families?: (scopeKey: string) => unknown[];
+    options?: unknown;
     latest?: unknown[];
     progress?: unknown[];
     pending?: unknown[];
@@ -130,42 +183,36 @@ const build = (
   };
   const admin = {
     options: jest.fn(async () => ({
-      ...options,
+      ...((overrides.options ?? options) as typeof options),
       engine: { ...options.engine, ...overrides.engine },
     })),
   };
-  const coverage = {
-    getCoverage: jest.fn(
-      async (input: { worldKey: string; scopeKey: string }) =>
-        overrides.coverage?.(input) ?? {
-          families: {},
-          unclassified: family({}),
-        },
-    ),
+  const contentItems = {
+    find: jest.fn(() => ({
+      select: () => ({
+        lean: () => ({ exec: async () => overrides.ready ?? [] }),
+      }),
+    })),
   };
   const service = new EngineInventoryService(
     jobs as never,
     candidates as never,
+    contentItems as never,
+    { findByIds: async () => [] } as never,
     admin as never,
-    coverage as never,
+    {
+      resolveCanonicalFamiliesForScope: ({
+        scopeKey,
+      }: {
+        scopeKey: string;
+      }) => ({
+        families: overrides.families?.(scopeKey) ?? [],
+      }),
+    } as never,
+    requirements(),
   );
-  return { service, coverage, jobs, candidates };
+  return { service, contentItems, jobs, candidates };
 };
-
-describe('humanApprovedByMechanic', () => {
-  it('counts every family under each mechanic, not one family per best-fit mechanic', () => {
-    const counts = humanApprovedByMechanic({
-      families: {
-        'shirt-season': family({ 'read-your-opponent': 4, closest: 2 }),
-        'top-scorer': family({ 'read-your-opponent': 3 }),
-      },
-      unclassified: family({ closest: 1 }),
-    } as never);
-    expect(counts.get('read-your-opponent')).toBe(7);
-    expect(counts.get('closest')).toBe(3);
-    expect(counts.get('bomb')).toBeUndefined();
-  });
-});
 
 describe('isStalled', () => {
   it('flags a queued or leased batch quiet for longer than the threshold', () => {
@@ -223,73 +270,145 @@ describe('explainEngineReason', () => {
 });
 
 describe('EngineInventoryService.inventory', () => {
-  it('returns one row per eligible target, counted per mechanic, thinnest first', async () => {
-    const { service, coverage } = build({
-      coverage: ({ scopeKey }) =>
-        scopeKey === 'saudi-league'
-          ? {
-              families: {
-                a: family({ 'read-your-opponent': 9, closest: 1 }),
-                b: family({ closest: 2 }),
-              },
-              unclassified: family({ 'read-your-opponent': 1 }),
-            }
-          : scopeKey === 'world-cup'
-            ? {
-                families: { a: family({ 'read-your-opponent': 5 }) },
-                unclassified: family({}),
-              }
-            : { families: {}, unclassified: family({}) },
+  it('returns one row per board cell with its need, stock and shortfall', async () => {
+    const { service, contentItems } = build({
+      ready: [
+        ...readyItems('saudi-league', 'read-your-opponent', 10),
+        ...readyItems('saudi-league', 'closest', 2),
+        ...readyItems('world-cup', 'read-your-opponent', 1),
+      ],
     });
     const result = await service.inventory({ now: NOW });
     expect(
-      result.rows.map((row) => [row.scopeKey, row.mechanicKey, row.approved]),
+      result.rows.map((row) => [
+        row.scopeKey,
+        row.mechanicKey,
+        row.ready,
+        row.need,
+        row.shortfall,
+        row.matchesLeft,
+      ]),
     ).toEqual([
-      ['naruto', 'closest', 0],
-      ['saudi-league', 'closest', 3],
-      ['world-cup', 'read-your-opponent', 5],
-      ['saudi-league', 'read-your-opponent', 10],
+      ['naruto', 'closest', 0, 4, 4, 0],
+      ['world-cup', 'read-your-opponent', 1, 4, 3, 1],
+      ['saudi-league', 'closest', 2, 4, 2, 2],
+      ['saudi-league', 'read-your-opponent', 10, 4, 0, 5],
     ]);
-    // The ineligible bomb target is not a row; each Scope is read once.
-    expect(result.rows.some((row) => row.mechanicKey === 'bomb')).toBe(false);
-    expect(coverage.getCoverage).toHaveBeenCalledTimes(3);
-    expect(result.rows[1]).toMatchObject({
+    // The ineligible bomb target is not a row; every Scope is one read.
+    expect(contentItems.find).toHaveBeenCalledTimes(1);
+    expect(result.targetMatches).toBe(5);
+    expect(result.rows[2]).toMatchObject({
       scopeName: 'الدوري السعودي',
       mechanicName: 'مين أقرب',
       awaitingReview: 0,
       latestJob: null,
       unreadableReason: null,
+      paused: false,
     });
+    expect(result.rows[2]).not.toHaveProperty('runtimeScopeId');
     expect(result.limits.maxTargetCount).toBe(40);
-    expect(result).not.toHaveProperty('targetCount');
   });
 
-  it('reports a Scope it cannot count as unreadable, never as zero', async () => {
-    const { service } = build({
-      coverage: ({ scopeKey }) => {
-        if (scopeKey === 'world-cup')
-          throw new Error('Historical coverage items exceed safety limit');
-        return { families: {}, unclassified: family({}) };
-      },
-    });
-    const result = await service.inventory({
+  it('puts the larger shortfall first between cells with the same Matches left', async () => {
+    const withBomb = structuredClone(options);
+    withBomb.worlds[0].scopes[0].mechanics[2].eligible = true;
+    const { service } = build({ options: withBomb });
+    const { rows } = await service.inventory({
       worldKey: 'football',
       now: NOW,
     });
+    expect(rows.map((row) => [row.matchesLeft, row.shortfall])).toEqual([
+      [0, 13],
+      [0, 4],
+      [0, 4],
+      [0, 4],
+    ]);
+    expect(rows[0].mechanicKey).toBe('bomb');
+  });
+
+  it('follows the requested number of Matches', async () => {
+    const { service } = build({
+      ready: readyItems('naruto', 'closest', 4),
+    });
+    const [row] = (
+      await service.inventory({
+        worldKey: 'anime',
+        targetMatches: 10,
+        now: NOW,
+      })
+    ).rows;
+    expect(row).toMatchObject({ need: 8, shortfall: 4, matchesLeft: 5 });
+  });
+
+  it('counts only items the launcher would accept', async () => {
+    const { service } = build({
+      ready: [
+        ...readyItems('naruto', 'closest', 2),
+        ...readyItems('naruto', 'closest', 3, 'match'),
+        ...readyItems('naruto', 'bomb', 6),
+      ],
+    });
+    const [row] = (await service.inventory({ worldKey: 'anime', now: NOW }))
+      .rows;
+    expect(row.ready).toBe(2);
+  });
+
+  it('leaves out a challenge that is not on the World board', async () => {
+    const offBoard = structuredClone(options);
+    offBoard.worlds[1].scopes[0].mechanics[0].onBoard = false;
+    const { service } = build({ options: offBoard });
+    const result = await service.inventory({ worldKey: 'anime', now: NOW });
+    expect(result.rows).toEqual([]);
+  });
+
+  it('marks a cell paused when none of its families is open for the challenge', async () => {
+    const { service } = build({
+      families: (scopeKey) =>
+        ({
+          'saudi-league': [
+            { familyKey: 'a', pausedFor: ['closest'] },
+            { familyKey: 'b', mechanicFit: { closest: 'DO_NOT_FORCE' } },
+          ],
+          'world-cup': [
+            { familyKey: 'a', status: 'paused' },
+            { familyKey: 'b', variants: [{ key: 'v', status: 'paused' }] },
+          ],
+        })[scopeKey] ?? [],
+    });
+    const { rows } = await service.inventory({ now: NOW });
+    expect(
+      Object.fromEntries(
+        rows.map((row) => [`${row.scopeKey}/${row.mechanicKey}`, row.paused]),
+      ),
+    ).toEqual({
+      'saudi-league/closest': true,
+      'saudi-league/read-your-opponent': false,
+      'world-cup/read-your-opponent': true,
+      // No catalog: the planner plans such a Scope without one.
+      'naruto/closest': false,
+    });
+  });
+
+  it('reports a Scope with no runtime record as unreadable, never as zero', async () => {
+    const missing = structuredClone(options);
+    missing.worlds[0].scopes[1].runtimeScopeId = null as never;
+    const { service } = build({ options: missing });
+    const result = await service.inventory({ worldKey: 'football', now: NOW });
     const worldCup = result.rows.find((row) => row.scopeKey === 'world-cup');
     expect(worldCup).toMatchObject({
-      approved: null,
-      unreadableReason: 'Historical coverage items exceed safety limit',
+      ready: null,
+      shortfall: 0,
+      matchesLeft: null,
+      unreadableReason: 'RUNTIME_SCOPE_MISSING',
     });
     expect(result.rows[result.rows.length - 1]).toBe(worldCup);
     expect(result.unreadable).toEqual([
       {
         worldKey: 'football',
         scopeKey: 'world-cup',
-        reason: 'Historical coverage items exceed safety limit',
+        reason: 'RUNTIME_SCOPE_MISSING',
       },
     ]);
-    expect(result.rows.every((row) => row.worldKey === 'football')).toBe(true);
   });
 
   it('refuses an unknown World', async () => {
@@ -437,100 +556,7 @@ describe('EngineInventoryService.inventory', () => {
   });
 });
 
-describe('EngineInventoryService speed', () => {
-  const manyScopes = (count: number) => ({
-    ...options,
-    worlds: [
-      {
-        worldKey: 'football',
-        scopes: Array.from({ length: count }, (_, i) => ({
-          scopeKey: `scope-${i}`,
-          name: null,
-          mechanics: [mechanic('read-your-opponent'), mechanic('closest')],
-        })),
-      },
-    ],
-  });
-
-  const harness = (scopeCount: number) => {
-    let inFlight = 0;
-    let maxInFlight = 0;
-    const getCoverage = jest.fn(async () => {
-      inFlight += 1;
-      maxInFlight = Math.max(maxInFlight, inFlight);
-      await new Promise((resolve) => setTimeout(resolve, 5));
-      inFlight -= 1;
-      return { families: {}, unclassified: family({ closest: 1 }) };
-    });
-    let latest: unknown[] = [];
-    const service = new EngineInventoryService(
-      {
-        aggregate: jest.fn(() => ({
-          exec: async () => latest.map((row) => ({ job: row })),
-        })),
-        find: jest.fn(),
-      } as never,
-      { aggregate: jest.fn(() => ({ exec: async () => [] })) } as never,
-      { options: jest.fn(async () => manyScopes(scopeCount)) } as never,
-      { getCoverage } as never,
-    );
-    return {
-      service,
-      getCoverage,
-      maxInFlight: () => maxInFlight,
-      setLatest: (rows: unknown[]) => (latest = rows),
-    };
-  };
-
-  it('reads Scopes with bounded concurrency, once each', async () => {
-    const h = harness(10);
-    const result = await h.service.inventory({ now: NOW });
-    expect(h.getCoverage).toHaveBeenCalledTimes(10);
-    expect(h.maxInFlight()).toBe(COUNT_CONCURRENCY);
-    expect(result.rows).toHaveLength(20);
-  });
-
-  it('reuses approved counts within the cache window and recounts after it', async () => {
-    const h = harness(3);
-    await h.service.inventory({ now: NOW });
-    await h.service.inventory({
-      now: new Date(NOW.getTime() + COUNT_CACHE_MS - 1),
-    });
-    expect(h.getCoverage).toHaveBeenCalledTimes(3);
-    await h.service.inventory({
-      now: new Date(NOW.getTime() + COUNT_CACHE_MS + 1),
-    });
-    expect(h.getCoverage).toHaveBeenCalledTimes(6);
-  });
-
-  it('shares a count already being taken instead of starting another', async () => {
-    const h = harness(3);
-    await Promise.all([
-      h.service.inventory({ now: NOW }),
-      h.service.inventory({ now: NOW }),
-    ]);
-    expect(h.getCoverage).toHaveBeenCalledTimes(3);
-  });
-
-  it('keeps batch progress live while counts are cached', async () => {
-    const h = harness(1);
-    await h.service.inventory({ now: NOW });
-    h.setLatest([
-      job(JOB_RUNNING, ['football', 'scope-0', 'closest'], {
-        status: 'leased',
-        updatedAt: minutesAgo(1),
-        leaseExpiresAt: new Date(NOW.getTime() + 60_000),
-      }),
-    ]);
-    const later = await h.service.inventory({
-      now: new Date(NOW.getTime() + 1_000),
-    });
-    expect(h.getCoverage).toHaveBeenCalledTimes(1);
-    expect(
-      later.rows.find((r) => r.mechanicKey === 'closest')?.latestJob,
-    ).toMatchObject({ jobId: JOB_RUNNING, phase: 'running' });
-  });
-
+describe('EngineInventoryService reads', () => {
   it('projects only the row fields before grouping the latest jobs', async () => {
     const { service, jobs } = build();
     await service.inventory({ now: NOW });
@@ -553,40 +579,45 @@ describe('summarize', () => {
   const row = (
     worldKey: string,
     scopeKey: string,
-    approved: number | null,
+    ready: number | null,
+    shortfall: number,
+    matchesLeft: number | null,
     extra: Record<string, unknown> = {},
   ) => ({
     worldKey,
     scopeKey,
-    scopeName: null,
-    mechanicKey: `m-${scopeKey}`,
-    mechanicName: null,
-    approved,
-    unreadableReason: approved === null ? 'boom' : null,
+    ready,
+    shortfall,
+    matchesLeft,
     awaitingReview: 0,
     latestJob: null,
     ...extra,
   });
   const latest = (phase: string) => ({ latestJob: { phase } });
+  const read = (rows: unknown[], unreadable: unknown[] = []) =>
+    ({
+      generatedAt: NOW.toISOString(),
+      targetMatches: 5,
+      rows,
+      unreadable,
+    }) as never;
 
-  it('counts each readable cell as empty, below or at the target, and the shortfall', () => {
+  it('counts empty, short and full cells, and takes the weakest as the World', () => {
     const result = summarize(
-      {
-        generatedAt: NOW.toISOString(),
-        rows: [
-          row('football', 'a', 0),
-          row('football', 'b', 59, { awaitingReview: 4, ...latest('running') }),
-          row('football', 'c', 60),
-          row('football', 'd', 200, latest('stalled')),
-        ] as never,
-        unreadable: [],
-      },
+      read([
+        row('football', 'a', 0, 4, 0),
+        row('football', 'b', 12, 1, 4, {
+          awaitingReview: 4,
+          ...latest('running'),
+        }),
+        row('football', 'c', 13, 0, 5),
+        row('football', 'd', 200, 0, 5, latest('stalled')),
+      ]),
       [{ worldKey: 'football', name: 'كرة القدم' }],
-      60,
     );
     expect(result).toEqual({
       generatedAt: NOW.toISOString(),
-      target: 60,
+      targetMatches: 5,
       worlds: [
         {
           worldKey: 'football',
@@ -597,8 +628,9 @@ describe('summarize', () => {
           belowTarget: 1,
           fullCells: 2,
           unreadableCells: 0,
-          shortfall: 60 + 1,
-          approvedTotal: 319,
+          shortfall: 5,
+          matchesLeft: 0,
+          readyTotal: 225,
           awaitingReview: 4,
           runningJobs: 1,
           stalledJobs: 1,
@@ -608,19 +640,17 @@ describe('summarize', () => {
     });
   });
 
-  it('keeps unreadable cells out of empty and below, and counts their Scopes', () => {
+  it('keeps unreadable cells out of the stock, and counts their Scopes', () => {
     const [world] = summarize(
-      {
-        generatedAt: NOW.toISOString(),
-        rows: [
-          row('anime', 'x', null),
-          row('anime', 'x', null),
-          row('anime', 'y', 3),
-        ] as never,
-        unreadable: [{ worldKey: 'anime', scopeKey: 'x', reason: 'boom' }],
-      },
+      read(
+        [
+          row('anime', 'x', null, 0, null),
+          row('anime', 'x', null, 0, null),
+          row('anime', 'y', 3, 1, 4),
+        ],
+        [{ worldKey: 'anime', scopeKey: 'x', reason: 'boom' }],
+      ),
       [{ worldKey: 'anime' }],
-      60,
     ).worlds;
     expect(world).toMatchObject({
       worldName: null,
@@ -628,93 +658,61 @@ describe('summarize', () => {
       unreadableCells: 2,
       emptyCells: 0,
       belowTarget: 1,
-      approvedTotal: 3,
-      shortfall: 57,
+      readyTotal: 3,
+      shortfall: 1,
+      matchesLeft: 4,
       unreadableScopes: 1,
     });
   });
 
   it('lists every World, poorest first, and a World nothing could be counted for last', () => {
     const result = summarize(
-      {
-        generatedAt: NOW.toISOString(),
-        rows: [
-          row('rich', 'a', 100),
-          row('poor', 'a', 0),
-          row('poor', 'b', 10),
-          row('blind', 'a', null),
-          row('middling', 'a', 30),
-        ] as never,
-        unreadable: [{ worldKey: 'blind', scopeKey: 'a', reason: 'boom' }],
-      },
-      [
-        { worldKey: 'blind' },
-        { worldKey: 'rich' },
-        { worldKey: 'idle' },
-        { worldKey: 'middling' },
-        { worldKey: 'poor' },
-      ],
-      60,
+      read([
+        row('rich', 'a', 100, 0, 5),
+        row('poor', 'a', 0, 13, 0),
+        row('poor', 'b', 1, 3, 1),
+        row('blind', 'a', null, 0, null),
+        row('middling', 'a', 2, 2, 2),
+      ]),
+      ['blind', 'rich', 'idle', 'middling', 'poor'].map((worldKey) => ({
+        worldKey,
+      })),
     );
     expect(result.worlds.map((w) => [w.worldKey, w.shortfall])).toEqual([
-      ['poor', 110],
-      ['middling', 30],
+      ['poor', 16],
+      ['middling', 2],
       ['idle', 0],
       ['rich', 0],
       ['blind', 0],
     ]);
-    expect(result.worlds.find((w) => w.worldKey === 'idle')!.cells).toBe(0);
   });
 });
 
 describe('EngineInventoryService.summary', () => {
-  it('summarises every World from one read of options and of each Scope', async () => {
-    const { service, coverage } = build({
-      coverage: ({ scopeKey }) =>
-        scopeKey === 'saudi-league'
-          ? {
-              families: { a: family({ 'read-your-opponent': 70, closest: 5 }) },
-              unclassified: family({}),
-            }
-          : { families: {}, unclassified: family({}) },
+  it('summarises every World against the requested Matches', async () => {
+    const { service } = build({
+      ready: [
+        ...readyItems('saudi-league', 'read-your-opponent', 7),
+        ...readyItems('saudi-league', 'closest', 5),
+      ],
     });
     const result = await service.summary({ now: NOW });
-    expect(result.target).toBe(DEFAULT_CELL_TARGET);
-    expect(result.generatedAt).toBe(NOW.toISOString());
+    expect(result.targetMatches).toBe(5);
     expect(
       result.worlds.map((w) => [
         w.worldKey,
         w.cells,
         w.emptyCells,
-        w.belowTarget,
         w.fullCells,
-        w.approvedTotal,
+        w.shortfall,
+        w.matchesLeft,
       ]),
     ).toEqual([
-      ['football', 3, 1, 1, 1, 75],
-      ['anime', 1, 1, 0, 0, 0],
+      ['anime', 1, 1, 0, 4, 0],
+      ['football', 3, 1, 2, 4, 0],
     ]);
-    expect(coverage.getCoverage).toHaveBeenCalledTimes(3);
-  });
-
-  it('applies the requested target', async () => {
-    const { service } = build({
-      coverage: () => ({
-        families: { a: family({ 'read-your-opponent': 5, closest: 5 }) },
-        unclassified: family({}),
-      }),
-    });
-    const result = await service.summary({ now: NOW, target: 5 });
-    expect(result.target).toBe(5);
-    expect(result.worlds.every((w) => w.belowTarget === 0)).toBe(true);
-    expect(result.worlds.every((w) => w.fullCells === w.cells)).toBe(true);
-  });
-
-  it('shares the per-Scope count cache with the per-World inventory', async () => {
-    const { service, coverage } = build();
-    await service.summary({ now: NOW });
-    await service.inventory({ worldKey: 'football', now: NOW });
-    expect(coverage.getCoverage).toHaveBeenCalledTimes(3);
+    const stricter = await service.summary({ now: NOW, targetMatches: 10 });
+    expect(stricter.worlds.map((w) => w.shortfall)).toEqual([12, 8]);
   });
 });
 

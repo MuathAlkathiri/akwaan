@@ -53,6 +53,8 @@ export class QassaAtharChallengeLauncher
   readonly key = QASSA_ATHAR_MODE_KEY;
   readonly launchRequirements: MatchChallengeLaunchRequirements = {
     contentItemCount: 0,
+    // One hidden animal a round is what an account's history spends.
+    typicalContentItemCount: QASSA_ATHAR_ROUND_COUNT,
     // The guess is sent from a phone; the shared screen has no input.
     requiresPhones: true,
     readiness: {

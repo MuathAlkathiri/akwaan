@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { AdminStatusChip } from "@/components/admin";
@@ -10,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { getEngineBudget, getInventorySummary, type EngineBudget, type EngineFamilyAcceptance, type EngineWorldSummary } from "./api";
 import { acceptanceLine, useAcceptance } from "./acceptance";
 import { MISSING_DISPLAY_NAME, useEngineNames } from "./engine-names";
-import { CELL_TARGET } from "./inventory-matrix";
+import { matchCount, matchesLeftLabel, readProductionSettings } from "./production-plan";
 
 /** Share of the month's cap spent or held, 0..1+. */
 export const budgetUsage = (budget: EngineBudget) =>
@@ -36,9 +37,10 @@ export function EngineOverview({
   onChooseWorld: (worldKey: string) => void;
 }) {
   const budget = useQuery({ queryKey: ["content-engine-budget"], queryFn: getEngineBudget, staleTime: 60_000 });
+  const [{ matches }] = useState(readProductionSettings);
   const summary = useQuery({
-    queryKey: ["content-engine-inventory-summary", CELL_TARGET],
-    queryFn: () => getInventorySummary(CELL_TARGET),
+    queryKey: ["content-engine-inventory-summary", matches],
+    queryFn: () => getInventorySummary(matches),
     staleTime: 60_000,
     refetchOnWindowFocus: false,
   });
@@ -54,7 +56,7 @@ export function EngineOverview({
 
       <details className="rounded-xl border-2 border-brand-navy bg-white" open data-testid="engine-worlds">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-small font-bold [&::-webkit-details-marker]:hidden">
-          <span>كل العوالم · الهدف {CELL_TARGET} سؤال لكل خانة</span>
+          <span>كل العوالم · الهدف {matchCount(matches)} لكل حساب</span>
           <span className="text-caption font-semibold text-brand-slate">الأفقر أول</span>
         </summary>
         {summary.isPending ? (
@@ -83,6 +85,7 @@ export function EngineOverview({
                     <span className="min-w-[8rem] flex-1 font-bold">{world.worldName ?? MISSING_DISPLAY_NAME}</span>
                     <AdminStatusChip tone={need.tone}>{need.label}</AdminStatusChip>
                     <span className="text-caption text-brand-slate">
+                      {world.matchesLeft !== null && `${matchesLeftLabel(world.matchesLeft)} · `}
                       {world.emptyCells} فاضية · {world.belowTarget} ناقصة · {world.fullCells} كافية
                     </span>
                     {world.runningJobs > 0 && <AdminStatusChip tone="neutral">{world.runningJobs} يولّد</AdminStatusChip>}

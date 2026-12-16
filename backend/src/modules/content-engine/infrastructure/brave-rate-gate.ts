@@ -21,8 +21,8 @@ export interface BraveRateGateOptions {
 /**
  * One queue for every request made with one Brave key.
  *
- * The fact search and the image search share the key, and «عبّي الناقص» runs
- * every batch of a World at once. Each client used to space only its own
+ * The fact search and the image search share the key, and several
+ * batches may run at once. Each client used to space only its own
  * calls, and the spacing read its clock before the previous waiter had
  * written it, so concurrent calls left together: on 2026-12-05 the two Call
  * of Duty batches got a 429 for every fact search — 40 questions with no
