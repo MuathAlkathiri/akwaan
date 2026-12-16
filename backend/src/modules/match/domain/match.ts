@@ -1004,8 +1004,8 @@ export class Match {
   continueFromChallengeResult(input: {
     commandId: string;
     now: Date;
-    /** Open positions with nothing unseen left for this account. */
-    spentPositionKeys?: ReadonlySet<string>;
+    /** Open positions with no questions to play: used up, or never enough. */
+    unplayablePositionKeys?: ReadonlySet<string>;
   }): {
     stage: MatchStage;
   } {
@@ -1021,7 +1021,7 @@ export class Match {
     if (
       unifiedMatchBoardPolicy.isComplete(
         this.unifiedBoard(),
-        input.spentPositionKeys,
+        input.unplayablePositionKeys,
       )
     ) {
       this.state.status = MatchStatus.COMPLETED;
