@@ -469,6 +469,10 @@
 | 27 | `word-paths` | كم طريق للكلمة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—40) |
 | 28 | `column-words` | الأعمدة المتحركة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—24) |
 | 29 | `synonym` | وش مرادفها؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 30 | `odd-letter-spot` | وين الحرف المختلف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 31 | `sentence-dots-count` | كم نقطة في الجملة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—55) |
+| 32 | `letter-hunt-board` | كم مرة ظهر الحرف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—30) |
+| 33 | `sentence-dotted-ratio` | نسبة الحروف المنقوطة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0%—100%) |
 
 ---
 
@@ -1091,14 +1095,14 @@ The block below is the structured form of the 15 canonical families approved for
           "brief": "A letter in the standard 28-letter order, between «أ» and «ي»."
         },
         {
-          "key": "gregorian-months",
-          "name": "الشهور الميلادية",
-          "brief": "A Gregorian month in the order of the twelve, between «يناير» and «ديسمبر»."
+          "key": "letter-subset",
+          "name": "بين حرفين",
+          "brief": "A letter placed between two stated Arabic letters (e.g. between «د» and «ق»)."
         },
         {
-          "key": "hijri-months",
-          "name": "الشهور الهجرية",
-          "brief": "A Hijri month in the order of the twelve, between «محرم» and «ذو الحجة»."
+          "key": "keyboard-row",
+          "name": "صف الكيبورد",
+          "brief": "A letter along one familiar Arabic mobile keyboard row, between its first and last key."
         }
       ]
     },
@@ -1423,6 +1427,8 @@ The block below is the structured form of the 15 canonical families approved for
       "answerModes": [
         "closest"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: replaced by clearer TV-legible Closest families.",
       "variants": [
         {
           "key": "same-last",
@@ -1473,6 +1479,8 @@ The block below is the structured form of the 15 canonical families approved for
       "answerModes": [
         "closest"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: replaced by clearer TV-legible Closest families.",
       "variants": [
         {
           "key": "has-not",
@@ -1523,6 +1531,8 @@ The block below is the structured form of the 15 canonical families approved for
       "answerModes": [
         "closest"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: replaced by clearer TV-legible Closest families.",
       "variants": [
         {
           "key": "grid-small",
@@ -1573,6 +1583,8 @@ The block below is the structured form of the 15 canonical families approved for
       "answerModes": [
         "closest"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: replaced by clearer TV-legible Closest families.",
       "variants": [
         {
           "key": "three-columns",
@@ -1606,6 +1618,131 @@ The block below is the structured form of the 15 canonical families approved for
         }
       ],
       "capacity": 200
+    },
+    {
+      "familyKey": "odd-letter-spot",
+      "name": "وين الحرف المختلف؟",
+      "description": "صف واحد بخط ضخم من 18 حرفًا متطابقًا يتوسطها حرف واحد مختلف، واللاعب يضع المؤشر في مكانه بين أول الصف وآخره.",
+      "playerSolve": "المسح البصري السريع لالتقاط الحرف المختلف وتحديد موضعه على المسطرة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "dot-twin",
+          "name": "توأم منقوط",
+          "brief": "17 dotless letters and 1 dotted twin (e.g. ع with one غ)."
+        },
+        {
+          "key": "dotless-twin",
+          "name": "توأم بلا نقطة",
+          "brief": "17 dotted letters and 1 dotless twin (e.g. غ with one ع)."
+        },
+        {
+          "key": "lookalike",
+          "name": "حرف متشابه",
+          "brief": "17 copies of a letter and 1 close lookalike (e.g. ب with one ت)."
+        }
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "sentence-dots-count",
+      "name": "كم نقطة في الجملة؟",
+      "description": "جملة عربية قصيرة ومألوفة مرسومة بخط ضخم، والمطلوب تقدير عدد النقاط فيها أو عدد حروفها بدون مسافات.",
+      "playerSolve": "قراءة سريعة للجملة وتقدير مجموع النقاط أو الحروف دون عدّ بطيء.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "count-dots",
+          "name": "عدّ النقاط",
+          "brief": "Estimate the total number of dots across a big-font Arabic proverb."
+        },
+        {
+          "key": "count-letters",
+          "name": "عدّ الحروف",
+          "brief": "Estimate the total number of Arabic letters (excluding spaces) in a big-font proverb."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "letter-hunt-board",
+      "name": "كم مرة ظهر الحرف؟",
+      "description": "لوحة واضحة فيها 30 حرفًا عربيًا كبيرًا، والمطلوب تقدير عدد مرات ظهور حرف معيّن أو عدد الحروف المنقوطة.",
+      "playerSolve": "تقدير كثافة الحرف المطلوب بالعين من صف أو صفين وتعميمها على اللوحة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "single-letter",
+          "name": "حرف واحد",
+          "brief": "Estimate how many times one target Arabic letter appears on a 30-tile board."
+        },
+        {
+          "key": "dotted-letters",
+          "name": "حروف منقوطة",
+          "brief": "Estimate how many of the 30 large letters carry dots."
+        }
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "sentence-dotted-ratio",
+      "name": "نسبة الحروف المنقوطة",
+      "description": "جملة عربية قصيرة بخط ضخم، والمطلوب تقدير النسبة المئوية للحروف المنقوطة أو غير المنقوطة فيها من 0% إلى 100%.",
+      "playerSolve": "تقدير نسبة الحروف ذات النقاط بصريًا على مقياس مئوي.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "dotted-percent",
+          "name": "نسبة المنقوطة",
+          "brief": "Estimate what percentage of the sentence's letters carry dots."
+        },
+        {
+          "key": "dotless-percent",
+          "name": "نسبة بلا نقاط",
+          "brief": "Estimate what percentage of the sentence's letters have no dots."
+        }
+      ],
+      "capacity": 120
     }
   ]
 }
