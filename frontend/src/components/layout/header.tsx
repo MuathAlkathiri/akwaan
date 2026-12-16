@@ -276,7 +276,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
           {/* Out of the row's flow, so it never moves the nav. Beside the logo
               where there is room; on phones, and where the nav first appears,
               the row is full, so it hangs from the logo's foot instead. */}
-          <LaunchBadge className="absolute start-1 top-[calc(100%-0.5rem)] sm:start-full sm:top-1/2 sm:ms-1 sm:-translate-y-1/2 lg:start-4 lg:top-[calc(100%-0.5rem)] lg:ms-0 lg:translate-y-0 xl:start-full xl:top-1/2 xl:ms-1 xl:-translate-y-1/2" />
+          <LaunchBadge className="absolute start-1 top-[calc(100%-0.25rem)] sm:start-full sm:top-1/2 sm:ms-1 sm:-translate-y-1/2 lg:start-4 lg:top-[calc(100%-0.25rem)] lg:ms-0 lg:translate-y-0 xl:start-full xl:top-1/2 xl:ms-1 xl:-translate-y-1/2" />
         </div>
 
         <nav className="hidden items-center gap-6 lg:flex lg:gap-8 xl:gap-10">
