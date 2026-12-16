@@ -197,7 +197,7 @@ export function ProductionList({ queue }: { queue: ProductionQueue }) {
             onChange={(matches) => change({ matches })}
           />
           <SettingField
-            label="كم سؤال تقريبًا في «ولّد الأهم»؟"
+            label="كم سؤال في «ولّد الأهم»؟"
             setting="topBudget"
             value={settings.topBudget}
             onChange={(topBudget) => change({ topBudget })}
