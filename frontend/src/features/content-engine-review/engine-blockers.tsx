@@ -62,6 +62,50 @@ export function engineBlockerSentence(
   return GENERIC_BLOCKER;
 }
 
+/** The reason a batch that finished normally hands its candidates over with. */
+const NORMAL_HANDOFF_REASON = "PHASE_1C_EVALUATION_COMPLETE";
+
+/**
+ * Why a batch stopped, for the reasons that only a running batch reports. They
+ * reach the job as English log text, sometimes without a leading code.
+ */
+const RUN_PROBLEMS: Array<[RegExp, string]> = [
+  [/^No configured pricing for /, BLOCKER_SENTENCES.PRICING_NOT_CONFIGURED],
+  [/JOB_PROVENANCE_INSUFFICIENT/, "الدفعة قديمة وبياناتها ناقصة — ابدأ دفعة جديدة بدلها."],
+  [/attempt limit reached/i, "انقطعت الدفعة أكثر من مرة ووقفت — ابدأ دفعة جديدة."],
+  [/^PLANNER_FAILURE/, "المحرك ما قدر يوزّع الدفعة على أنواع الأسئلة — قلّل العدد وحاول مرة ثانية."],
+  [/OUTPUT_TOKENS_EXHAUSTED|finish_reason=length/i, "رد النموذج انقطع قبل ما يكتمل — قلّل العدد وحاول مرة ثانية."],
+  [/ambiguous|REQUIRES_RECONCILIATION/i, "ما نعرف إذا المزوّد نفّذ الطلب، فوقفنا عشان ما ندفع مرتين — راجع سجل الدفعات قبل ما تعيد."],
+  [/timed? ?out|timeout|ETIMEDOUT|ECONNRESET|socket hang up/i, "المزوّد تأخر أو انقطع الاتصال — ابدأ دفعة جديدة."],
+  [/parse|schema|JSON/i, "رد النموذج ما جاء بالشكل المطلوب — ابدأ دفعة جديدة."],
+  [/\b(429|5\d\d)\b|rate limit|provider/i, "المزوّد رجّع خطأ — انتظر شوي وابدأ دفعة جديدة."],
+];
+
+/**
+ * One Arabic sentence for why a finished batch did not finish normally, or
+ * null when it did. Never the raw code or the English log text.
+ */
+export function batchProblemSentence(job: {
+  status: string;
+  lastError?: string | null;
+  awaitingReviewReason?: string | null;
+}): string | null {
+  const raw = (
+    job.status === "failed"
+      ? (job.lastError ?? "")
+      : job.status === "awaiting_review"
+        ? (job.awaitingReviewReason ?? "")
+        : ""
+  ).trim();
+  if (job.status === "cancelled") return "الدفعة ملغاة.";
+  if (job.status !== "failed" && (!raw || raw === NORMAL_HANDOFF_REASON)) return null;
+  const code = /^([A-Z][A-Z0-9_]{3,})(?::|\s|$)/.exec(raw)?.[1];
+  if (code && BLOCKER_SENTENCES[code]) return BLOCKER_SENTENCES[code];
+  const known = RUN_PROBLEMS.find(([pattern]) => pattern.test(raw));
+  if (known) return known[1];
+  return ARABIC.test(raw) ? raw : "الدفعة وقفت لسبب تقني — ابدأ دفعة جديدة، والسبب في سجل الدفعات.";
+}
+
 /**
  * The engine's own explanation (inventory, job failures) already speaks Arabic:
  * its message, then its fix when it is a setup problem.
@@ -79,6 +123,7 @@ export function EngineBlocker({
   explanation,
   testId,
   tone = "coral",
+  plain = false,
   children,
 }: {
   code?: string | null;
@@ -86,6 +131,8 @@ export function EngineBlocker({
   explanation?: EngineExplanation | null;
   testId?: string;
   tone?: "coral" | "gold";
+  /** Just the sentence: the caller shows the code in its own technical block. */
+  plain?: boolean;
   children?: React.ReactNode;
 }) {
   const code = explanation?.code ?? codeProp;
@@ -108,7 +155,7 @@ export function EngineBlocker({
         <span>{sentence}</span>
       </p>
       {children}
-      {technical.length > 0 && (
+      {!plain && technical.length > 0 && (
         <details className="mt-2 text-caption">
           <summary className="cursor-pointer font-medium">تفاصيل تقنية</summary>
           <div className="mt-1.5 space-y-1">

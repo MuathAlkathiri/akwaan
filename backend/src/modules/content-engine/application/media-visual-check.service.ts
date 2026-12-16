@@ -763,7 +763,11 @@ export class MediaVisualCheckService {
           .filter(Boolean)
           .join(' — ')
           .slice(0, 300);
-      if (verdict.leaks) {
+      // For `colour-hue` (`colourTargetPart`), the answer is a 0..360° hue on
+      // a colour wheel — character names, subtitles, or anime logos do not
+      // reveal the hue, so skip the text-leak rejection and proceed to subject
+      // + chromatic hex verification.
+      if (verdict.leaks && !input.colourTargetPart) {
         const evidence = evidenceOf([verdict.readableText, verdict.reason]);
         return {
           status: 'leaks',

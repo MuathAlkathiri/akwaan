@@ -565,7 +565,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     // Batch guidance subordinate explanation is displayed
     expect(
       screen.getByTestId("batch-guidance-subordinate-note"),
-    ).toHaveTextContent("المهارات القانونية");
+    ).toHaveTextContent("ما يتجاوز قواعد المكانيكا والنطاق");
 
     const guidanceInput = screen.getByTestId(
       "textarea-batch-guidance",

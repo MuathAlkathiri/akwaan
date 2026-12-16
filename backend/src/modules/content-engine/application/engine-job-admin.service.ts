@@ -97,8 +97,13 @@ import { GenerationJobService } from './generation-job.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
-import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import {
+  ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY,
+  ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY,
+} from '../domain/content-engine.constants';
+import { braveSearchEnabled } from '../domain/engine-media-flags';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
+import { serperCreditsExhausted } from '../infrastructure/serper-http';
 import { SEARCH_CREDITS_EXHAUSTED } from '../domain/search-request-budget';
 import {
   composedSlotCount,
@@ -1665,9 +1670,15 @@ export class EngineJobAdminService {
 
       // The runtime refuses such a batch before generating; saying so here
       // keeps fill-all from queueing batches that would only be parked.
-      const searchCreditsSpent = braveCreditsExhausted(
-        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+      const serperCreditsSpent = serperCreditsExhausted(
+        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
       );
+      const braveCreditsSpent =
+        braveSearchEnabled(this.config) &&
+        braveCreditsExhausted(
+          this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+        );
+      const searchCreditsSpent = serperCreditsSpent || braveCreditsSpent;
       const submissionReady =
         readiness.submissionReady &&
         withinBatchCap &&
@@ -1688,9 +1699,11 @@ export class EngineJobAdminService {
           ? `BATCH_CAP_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds batch cap ${batchCapMicros} micros`
           : !withinMonthlyBudget
             ? `MONTHLY_BUDGET_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds available monthly budget ${budget.availableMicros} micros`
-            : searchCreditsSpent
-              ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
-              : undefined;
+            : serperCreditsSpent
+              ? `${SEARCH_CREDITS_EXHAUSTED}: Serper balance is spent; top it up in the Serper dashboard, then wait up to five minutes`
+              : braveCreditsSpent
+                ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
+                : undefined;
 
       return {
         resolvable: true,

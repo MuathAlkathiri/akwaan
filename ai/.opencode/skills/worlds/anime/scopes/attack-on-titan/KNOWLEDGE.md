@@ -129,6 +129,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 {
   "version": 1,
   "scope": "anime.attack-on-titan",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-anime",
     "title": "Attack on Titan",
@@ -1412,7 +1413,8 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "imageAcquisition": "retrieve"
     },
     {
       "familyKey": "voice-mimic",
