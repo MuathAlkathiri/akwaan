@@ -35,6 +35,12 @@ import {
   isWordClosestFamily,
 } from './composed-closest-words';
 import {
+  WORDPLAY_V2_CLOSEST_VARIANTS,
+  WordplayV2ClosestFamily,
+  composeWordplayV2Closest,
+  isWordplayV2ClosestFamily,
+} from './composed-closest-wordplay-v2';
+import {
   ClosestSlider,
   PATH_CLOSEST_VARIANTS,
   PathClosestFamily,
@@ -54,6 +60,7 @@ export const CLOSEST_VARIANTS = {
   ...OBSERVATION_CLOSEST_VARIANTS,
   ...ERROR_CLOSEST_VARIANTS,
   ...WORD_CLOSEST_VARIANTS,
+  ...WORDPLAY_V2_CLOSEST_VARIANTS,
   'key-door-route': ['key-door', 'star-first'],
   'cube-pile-count': ['square', 'long', 'tall'],
   'length-illusion-ratio': ['arrows', 'rails', 'circles'],
@@ -666,6 +673,12 @@ export function composeClosest(
             seededRandom(`${familyKey}:variant:${seed}`)() * variants.length,
           )
         ];
+  if (isWordplayV2ClosestFamily(familyKey))
+    return composeWordplayV2Closest(
+      familyKey as WordplayV2ClosestFamily,
+      seed,
+      chosen,
+    );
   if (isWordClosestFamily(familyKey))
     return composeWordClosest(familyKey as WordClosestFamily, seed, chosen);
   if (isErrorClosestFamily(familyKey))
