@@ -48,6 +48,25 @@ describe("Media library panel", () => {
     expect(within(card).getByText("شعار نادي أو علامة")).toBeInTheDocument();
   });
 
+  it("says where each picture came from and how many questions show it", async () => {
+    vi.spyOn(api, "listMediaLibrary").mockResolvedValue([
+      entry({ id: "up", uses: 0 }),
+      entry({
+        id: "kept",
+        uses: 3,
+        approval: { subject: "Leicester City F.C.", worldKey: "football", scopeKey: "premier-league" },
+      }),
+      entry({ id: "uncounted" }),
+    ]);
+    renderPanel();
+    const origins = await screen.findAllByTestId("media-library-origin");
+    expect(origins.map((origin) => origin.textContent)).toEqual([
+      "رفع · ما استُخدمت",
+      "من اعتماد · في 3 أسئلة",
+      "رفع",
+    ]);
+  });
+
   it("uploads a picture under the names given, as a crest unless told otherwise", async () => {
     vi.spyOn(api, "listMediaLibrary").mockResolvedValue([]);
     const add = vi.spyOn(api, "addMediaLibraryEntry").mockResolvedValue(entry());

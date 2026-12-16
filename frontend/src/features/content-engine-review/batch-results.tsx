@@ -69,6 +69,26 @@ function progressLine(job: EngineJobStatus): string {
   return `${generating ? "نولّد…" : "نفحص الأسئلة…"} ${made} من ${target}`;
 }
 
+/**
+ * «صور من المكتبة: 9 من 12»: how many of the batch's pictures needed no
+ * search. Pictures the engine draws or edits never would have, so they are
+ * not counted; null when the batch has none that would.
+ */
+export function librarySavingLine(rows: readonly ReviewCandidate[]): string | null {
+  const providers = rows
+    .flatMap((row) => row.mediaPlan ?? [])
+    .filter(
+      (slot) =>
+        slot.asset?.url &&
+        !slot.asset.mimetype?.startsWith("audio/") &&
+        (slot.provenance?.acquisition === "retrieve" || slot.provenance?.provider === "media-library"),
+    )
+    .map((slot) => slot.provenance?.provider);
+  if (!providers.length) return null;
+  const owned = providers.filter((provider) => provider === "media-library").length;
+  return `صور من المكتبة: ${owned} من ${providers.length} (بدون بحث)`;
+}
+
 export interface BatchResultsProps {
   /** Batches started from this page in this tab: always shown. */
   startedJobIds: readonly string[];
@@ -225,6 +245,7 @@ function BatchBlock({
   const problem = phase === "finished" ? batchProblemSentence(job) : null;
   const shortfall =
     phase === "finished" ? shortfallSentence(job.shortfall, names.scope(job.scopeKey, job.worldKey)) : null;
+  const saving = job.mechanicKey === "odd-piece" ? null : librarySavingLine(rows);
   const state =
     phase === "running"
       ? progressLine(job)
@@ -303,6 +324,11 @@ function BatchBlock({
         {!done && published.length + rejected.length + dropped.length > 0 && (
           <p className="text-small text-brand-slate" data-testid="batch-block-decided">
             تم: {decidedLine}
+          </p>
+        )}
+        {saving && (
+          <p className="text-small text-brand-slate" data-testid="batch-block-library">
+            {saving}
           </p>
         )}
         {unpublished.map((row) => (
