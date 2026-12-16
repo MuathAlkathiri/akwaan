@@ -265,6 +265,8 @@ export function WaitingRoom() {
   const startAction = ["begin", "start"].find((action) =>
     snapshot.availableActions.includes(action),
   );
+  // Nobody is being waited for once both sides have somebody.
+  const everySideHasPlayer = teams.every((team) => sideOf(team.id).length > 0);
   const occurrences = snapshot.match?.unified?.occurrences ?? [];
   const countLabel = (count: number) =>
     count === 1 ? "لاعب واحد" : count === 2 ? "لاعبين" : `${count} لاعبين`;
@@ -690,7 +692,9 @@ export function WaitingRoom() {
               onClick={() => startAction && command(startAction, {})}
               className="px-8 sm:min-h-[76px] sm:px-11"
             >
-              نبدأ واللي يتأخر يلحقنا
+              {everySideHasPlayer
+                ? "ابدأ المباراة"
+                : "نبدأ واللي يتأخر يلحقنا"}
             </GoldPill>
           </footer>
         </div>

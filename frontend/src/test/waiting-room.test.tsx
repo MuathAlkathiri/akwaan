@@ -176,9 +176,19 @@ describe("the waiting room", () => {
     mount(BOTH_SIDES);
     const start = screen.getByTestId("waiting-room-start");
     expect(start).not.toBeDisabled();
-    expect(start.textContent).toContain("نبدأ واللي يتأخر يلحقنا");
+    expect(start.textContent).toBe("ابدأ المباراة");
     await userEvent.click(start);
     expect(command).toHaveBeenCalledWith("begin", {});
+  });
+
+  it("keeps waiting for a side whose only player was kicked", () => {
+    mount([
+      BOTH_SIDES[0],
+      { ...BOTH_SIDES[1], presence: "removed" } as never,
+    ]);
+    expect(screen.getByTestId("waiting-room-start").textContent).toBe(
+      "نبدأ واللي يتأخر يلحقنا",
+    );
   });
 
   it("falls back to start for a session the older flow already made ready", async () => {

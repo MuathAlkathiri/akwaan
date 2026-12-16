@@ -17,6 +17,10 @@ export interface TokenAccount {
   campaign?: { open: boolean; endsAt?: string; inviteOnly?: boolean };
   /** Present only while the launch month is running. */
   weekly?: WeeklyAllowance;
+  /** The one Match every account gets for nothing is still there. */
+  firstMatchFree?: boolean;
+  /** Gift codes this account has already used, in capitals. */
+  giftCodesRedeemed?: string[];
 }
 
 /**
@@ -59,9 +63,15 @@ export const useTokenBalance = (enabled: boolean) =>
     select: (account) => account.balance,
   });
 
-/** How many Matches this account could start right now, free ones included. */
+/**
+ * How many Matches this account could start right now, free ones included.
+ *
+ * While there are weekly Matches the free first one is simply one of them, so
+ * it only counts by itself when there are none.
+ */
 export const playableMatches = (account: TokenAccount): number =>
-  account.balance + (account.weekly?.remaining ?? 0);
+  account.balance +
+  (account.weekly?.remaining || (account.firstMatchFree ? 1 : 0));
 
 /**
  * Turns a gift code into Matches.

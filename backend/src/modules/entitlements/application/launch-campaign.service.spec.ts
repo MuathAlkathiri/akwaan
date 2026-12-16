@@ -134,6 +134,43 @@ describe('the first Match is always free', () => {
   });
 });
 
+describe('saying whether the first Match is still free', () => {
+  it('agrees with what starting a Match then gives', async () => {
+    const { service } = campaign();
+    await service.setWeeklyLimit(0, 'admin-1');
+
+    await expect(service.firstMatchFree('new')).resolves.toBe(true);
+    await expect(service.claimFreeMatch('new', 'm1', WEEK_1)).resolves.toBe(
+      true,
+    );
+    await expect(service.firstMatchFree('new')).resolves.toBe(false);
+    await expect(service.claimFreeMatch('new', 'm2', WEEK_1)).resolves.toBe(
+      false,
+    );
+  });
+
+  it('takes nothing by being asked', async () => {
+    const { service, claims } = campaign();
+    await service.firstMatchFree('new');
+    expect(claims).toHaveLength(0);
+  });
+
+  it('is gone once a Match was paid for', async () => {
+    const { service } = campaign({}, [{ entry: { reason: 'match.start' } }]);
+    await expect(service.firstMatchFree('acc')).resolves.toBe(false);
+  });
+
+  it('survives a gift: a balance is not a Match played', async () => {
+    const { service } = campaign({}, [{ entry: { reason: 'gift-code' } }]);
+    await expect(service.firstMatchFree('acc')).resolves.toBe(true);
+  });
+
+  it('is never promised while play is by invitation', async () => {
+    const { service } = campaign({ BETA_INVITE_ONLY: 'true' });
+    await expect(service.firstMatchFree('new')).resolves.toBe(false);
+  });
+});
+
 describe('when the shop may sell', () => {
   it('sells only once somebody has switched it on', () => {
     expect(campaign().service.salesOpen()).toBe(false);

@@ -26,6 +26,11 @@ export interface ShopCatalogue {
    * to start a Match. Absent when the switch is off.
    */
   inviteOnly?: boolean;
+  /**
+   * Free Matches per account per week while the launch runs. Zero means only
+   * the first Match is free. Absent when nothing is free.
+   */
+  weeklyFreeMatches?: number;
 }
 
 export const shopCatalogueQueryKey = ["payments", "packs"] as const;

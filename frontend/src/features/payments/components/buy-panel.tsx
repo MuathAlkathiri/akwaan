@@ -7,7 +7,7 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { Loader2, X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRedeemGiftCode } from "@/features/entitlements/api/token-balance";
-import { spokenMatches } from "@/features/entitlements/components/launch-allowance";
+import { spokenMatches } from "@/features/entitlements/spoken-matches";
 import apiClient from "@/lib/api/client";
 import { getApiErrorMessage } from "@/lib/utils";
 import {
