@@ -34,6 +34,12 @@ describe('wordplay-letters V2 Closest drawn families', () => {
         expect(reading.value).toBeGreaterThanOrEqual(reading.slider.min);
         expect(reading.value).toBeLessThanOrEqual(reading.slider.max);
         expect(reading.prompt.length).toBeGreaterThan(10);
+        if (
+          (familyKey === 'sentence-dots-count' && variantKey === 'count-dots') ||
+          familyKey === 'sentence-dotted-ratio'
+        ) {
+          expect(reading.svg).toContain('<tspan fill="#D8493F">');
+        }
       }
     },
   );

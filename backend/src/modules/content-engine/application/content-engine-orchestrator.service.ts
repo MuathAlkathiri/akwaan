@@ -128,6 +128,10 @@ import {
   withPictureSettledClaims,
 } from '../domain/picture-identity-claims';
 import { verifyBankDirectCandidate } from '../domain/family-bank';
+import {
+  isEngineComposed,
+  verifyComposedVisualCandidate,
+} from '../domain/composed-visual-verification';
 
 /** The candidate statuses the review queue lists, and so must be planned. */
 const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
@@ -1030,6 +1034,7 @@ export class ContentEngineOrchestratorService {
       // FC card question, against the stored card it shows.
       // A لا تحرقها dish is checked card by card against the verified
       // record it was drawn from (`la-tahriqha-dishes.ts`).
+      // An item the engine composed whole is settled by its composer.
       // "The animal pictured is X" is the picture's to settle, not the
       // web's: for a match question on a retrieved picture such a claim is
       // recorded as settled by the vision check and never searched for.
@@ -1041,6 +1046,7 @@ export class ContentEngineOrchestratorService {
         (await this.songLengths?.verify(row)) ??
         (await this.fcCards?.verify(row)) ??
         this.dishRecords().verify(row) ??
+        verifyComposedVisualCandidate(row) ??
         verifyBankDirectCandidate({
           authoring: row.authoring,
           factualClaims: row.factualClaims,
@@ -1359,8 +1365,16 @@ export class ContentEngineOrchestratorService {
       const judgeRejected =
         (row.qualityEvaluation as { recommendation?: unknown } | null)
           ?.recommendation === 'REJECT';
+      // An item the engine composed has its picture already, or never needs
+      // one. Only a dish names a photo to look for (its `mediaIntent`).
+      const composedWhole =
+        isEngineComposed(row.authoring) &&
+        !(row.authoring as { mediaIntent?: unknown }).mediaIntent;
       const mayEnrich =
-        enrich && row.status === 'awaiting_review' && !judgeRejected;
+        enrich &&
+        row.status === 'awaiting_review' &&
+        !judgeRejected &&
+        !composedWhole;
       const target = {
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
