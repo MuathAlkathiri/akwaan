@@ -242,6 +242,16 @@ describe("pre-match setup wizard", () => {
     expect(serverCalls()).toBe(0);
   });
 
+  it("says once, on the first World only, that a big screen is better", async () => {
+    const user = userEvent.setup();
+    render(<MatchSetupWizard />);
+    expect(screen.getByTestId("big-screen-note")).toHaveTextContent(
+      "أكوان أحلى على شاشة كبيرة مشتركة أو لابتوب",
+    );
+    await configureOccurrence(user, "انمي", ANIME_FIRST_FOUR);
+    expect(screen.queryByTestId("big-screen-note")).toBeNull();
+  });
+
   it("opens directly on Scopes when a World comes from the home card", async () => {
     render(<MatchSetupWizard initialWorldId={ANIME} />);
 

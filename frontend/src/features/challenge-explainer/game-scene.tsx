@@ -448,7 +448,7 @@ function Surface({
       <LiveSessionClockContext.Provider value={Date.parse(snapshot.createdAt)}>
         <CountdownSurfaceProvider surface="compact">
           {team ? (
-            <MobileGameplayShell participantId={team}>
+            <MobileGameplayShell participantId={team} turnAlert={false}>
               {panel}
             </MobileGameplayShell>
           ) : (

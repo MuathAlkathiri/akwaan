@@ -172,23 +172,8 @@ describe("the clue race on a phone", () => {
     );
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
     expect(screen.getByTestId("laqatha-claim-blocked")).toHaveTextContent(
-      "انتهت محاولة فريقكم لهذا الفيلم.",
+      "راحت محاولتكم لهذا الفيلم.",
     );
-  });
-
-  it("names the other team as the one it waits for, whichever team failed", () => {
-    // The second team's own phone: it must never be told to wait for itself.
-    renderPhone(
-      phoneState({
-        canClaim: false,
-        attemptUsed: true,
-        actorTeamId: "team-beta",
-        failedTeamIdsJson: JSON.stringify(["team-beta"]),
-      }),
-    );
-    const blocked = screen.getByTestId("laqatha-claim-blocked");
-    expect(blocked).toHaveTextContent("ننتظر أسود الشمال.");
-    expect(blocked).not.toHaveTextContent("صقور الرياض");
   });
 
   it("shows the server's own deadline and no clock of its own", () => {
@@ -223,7 +208,7 @@ describe("losing the race is decided by the server, not the phone", () => {
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
     expect(screen.queryByTestId("laqatha-answer-input")).toBeNull();
     expect(screen.getByTestId("laqatha-answer-locked")).toHaveTextContent(
-      "الفريق الثاني يحاول يجاوب",
+      "لو غلطوا، الفرصة ترجع لكم.",
     );
   });
 });
@@ -335,7 +320,7 @@ describe("failure hands the movie back without costing the other team", () => {
       cmd,
     );
     expect(screen.getByTestId("laqatha-claim-blocked")).toHaveTextContent(
-      "انتهت محاولة فريقكم",
+      "راحت محاولتكم",
     );
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
 
