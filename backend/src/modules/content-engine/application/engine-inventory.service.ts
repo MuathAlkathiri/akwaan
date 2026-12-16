@@ -235,14 +235,18 @@ export function summarize(
 const iso = (value: Date | string | null | undefined): string | null =>
   value ? new Date(value).toISOString() : null;
 
-/** Stalled: queued or leased, and quiet for longer than the threshold. */
+/**
+ * Stalled: queued or leased, and quiet for longer than the threshold. A job in
+ * its admin's queue is waiting for its turn, however long that takes.
+ */
 export function isStalled(
-  job: { status: string },
+  job: { status: string; queuedAt?: Date | null },
   lastProgressAt: Date | null,
   now: Date,
   thresholdMs = STALL_THRESHOLD_MS,
 ): boolean {
   if (job.status !== 'queued' && job.status !== 'leased') return false;
+  if (job.status === 'queued' && job.queuedAt) return false;
   if (!lastProgressAt) return true;
   return now.getTime() - lastProgressAt.getTime() > thresholdMs;
 }
@@ -531,6 +535,7 @@ export class EngineInventoryService {
             awaitingReviewReason: 1,
             lastError: 1,
             leaseExpiresAt: 1,
+            queuedAt: 1,
             createdAt: 1,
             updatedAt: 1,
           },

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,7 +6,7 @@ import * as api from "@/features/content-engine-review/api";
 import { batchIntent, submitProductionBatch } from "@/features/content-engine-review/production-batch";
 import { ProductionList } from "@/features/content-engine-review/production-list";
 import { matchCount, planTop } from "@/features/content-engine-review/production-plan";
-import { useProductionQueue } from "@/features/content-engine-review/production-queue";
+import { useProductionSubmitter } from "@/features/content-engine-review/production-submitter";
 
 const SETTINGS = "akwaan.production.settings";
 const target = { worldKey: "animals", scopeKey: "birds", mechanicKey: "bomb" };
@@ -44,9 +44,6 @@ const row = (overrides: Partial<api.EngineInventoryRow> = {}): api.EngineInvento
   latestJob: null,
   ...overrides,
 });
-
-const status = (jobId: string, value: string) =>
-  ({ jobId, status: value, cancellationRequested: false }) as api.EngineJobStatus;
 
 beforeEach(() => {
   window.sessionStorage.clear();
@@ -135,7 +132,7 @@ describe("match counts", () => {
 });
 
 function Harness({ onSubmitted }: { onSubmitted: (jobId: string) => void }) {
-  return <ProductionList queue={useProductionQueue(onSubmitted)} />;
+  return <ProductionList submitter={useProductionSubmitter(onSubmitted)} />;
 }
 
 function renderList(rows: api.EngineInventoryRow[]) {
@@ -174,26 +171,26 @@ function renderList(rows: api.EngineInventoryRow[]) {
 const lineIds = () => screen.getAllByTestId(/^production-line-/).map((line) => line.dataset.testid?.slice(16));
 const generate = (id: string) => within(screen.getByTestId(`production-line-${id}`)).getByRole("button");
 
-/** A server that records each batch and finishes it when told to. */
+/** A server that records every batch, runs the first and queues the rest. */
 function fakeEngine() {
   vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
-  const finish = new Map<string, () => void>();
-  const done = new Set<string>();
   let next = 0;
-  const submit = vi
-    .spyOn(api, "submitJob")
-    .mockImplementation(async () => ({ jobId: `job-${(next += 1)}`, created: true, contextHash: "c" }));
-  const run = vi.spyOn(api, "runJob").mockImplementation(
-    (jobId) =>
-      new Promise((resolve) => {
-        finish.set(jobId, () => {
-          done.add(jobId);
-          resolve({ jobId, alreadyRunning: false });
-        });
-      }),
-  );
-  vi.spyOn(api, "getJobStatus").mockImplementation(async (jobId) => status(jobId, done.has(jobId) ? "completed" : "leased"));
-  return { submit, run, finish: (jobId: string) => act(async () => finish.get(jobId)!()) };
+  const submit = vi.spyOn(api, "submitJob").mockImplementation(async (sent) => {
+    next += 1;
+    const jobId = `job-${next}`;
+    const status = next === 1 ? "leased" : "queued";
+    const inventory = await api.getInventory({ matches: 5 });
+    vi.mocked(api.getInventory).mockResolvedValue({
+      ...inventory,
+      rows: inventory.rows.map((line) =>
+        line.scopeKey === sent.scopeKey
+          ? { ...line, latestJob: { jobId, status, phase: "running" } as api.EngineInventoryRow["latestJob"] }
+          : line,
+      ),
+    });
+    return { jobId, created: true, contextHash: "c" };
+  });
+  return { submit, run: vi.spyOn(api, "runJob") };
 }
 
 describe("production list", () => {
@@ -227,43 +224,40 @@ describe("production list", () => {
     expect(engine.submit).toHaveBeenCalledWith(
       expect.objectContaining({ worldKey: "animals", scopeKey: "birds", mechanicKey: "xo", targetCount: 25, difficulty: "medium", planDigest: "plan-1" }),
     );
-    expect(engine.run).toHaveBeenCalledWith("job-1");
+    await waitFor(() => expect(generate("animals/birds/xo")).toHaveTextContent("يولّد…"));
     expect(generate("animals/birds/xo")).toBeDisabled();
-    await engine.finish("job-1");
-    await waitFor(() => expect(generate("animals/birds/xo")).toBeEnabled());
+    expect(engine.run).not.toHaveBeenCalled();
   });
 
-  it("«ولّد الأهم» starts about 40 questions, one batch at a time, one per cell", async () => {
+  it("«ولّد الأهم» submits every batch straight away and leaves the turns to the server", async () => {
     const engine = fakeEngine();
-    renderList(["a", "b", "c", "d"].map((scopeKey) => row({ scopeKey, shortfall: 18 })));
+    const { onSubmitted } = renderList(["a", "b", "c", "d"].map((scopeKey) => row({ scopeKey, shortfall: 18 })));
     const top = await screen.findByTestId("production-top");
     await waitFor(() => expect(top).toBeEnabled());
     expect(top).toHaveTextContent("ولّد الأهم (40 سؤال)");
     fireEvent.click(top);
 
-    await waitFor(() => expect(engine.run).toHaveBeenCalledWith("job-1"));
-    expect(engine.submit).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId("production-waiting")).toHaveTextContent("باقي في الدور: 2");
-    await engine.finish("job-1");
-    await waitFor(() => expect(engine.run).toHaveBeenCalledWith("job-2"));
-    await engine.finish("job-2");
-    await waitFor(() => expect(engine.run).toHaveBeenCalledWith("job-3"));
-    await engine.finish("job-3");
-    await waitFor(() => expect(screen.queryByTestId("production-waiting")).toBeNull());
+    await waitFor(() => expect(engine.submit).toHaveBeenCalledTimes(3));
     expect(engine.submit.mock.calls.map(([sent]) => [sent.scopeKey, sent.targetCount])).toEqual([["a", 18], ["b", 18], ["c", 4]]);
+    expect(onSubmitted.mock.calls).toEqual([["job-1"], ["job-2"], ["job-3"]]);
+    // No batch waits in the page, and none is run from it.
+    expect(engine.run).not.toHaveBeenCalled();
+    await waitFor(() => expect(generate("animals/b/bomb")).toHaveTextContent("بالدور"));
+    expect(generate("animals/a/bomb")).toHaveTextContent("يولّد…");
+    expect(generate("animals/c/bomb")).toBeDisabled();
+    expect(generate("animals/d/bomb")).toBeEnabled();
   });
 
-  it("drops the presses that have not started when asked to", async () => {
+  it("sends the rest of the list when one batch is refused", async () => {
     const engine = fakeEngine();
+    vi.mocked(api.preflightJob).mockResolvedValueOnce(preflight({ withinBatchCap: false }));
     renderList(["a", "b"].map((scopeKey) => row({ scopeKey })));
     const top = await screen.findByTestId("production-top");
     await waitFor(() => expect(top).toBeEnabled());
     fireEvent.click(top);
-    await waitFor(() => expect(engine.run).toHaveBeenCalledTimes(1));
-    fireEvent.click(within(screen.getByTestId("production-waiting")).getByRole("button"));
-    await engine.finish("job-1");
-    await waitFor(() => expect(generate("animals/a/bomb")).toBeEnabled());
-    expect(engine.submit).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(engine.submit).toHaveBeenCalledTimes(1));
+    expect(engine.submit.mock.calls[0][0].scopeKey).toBe("b");
+    expect(within(screen.getByTestId("production-line-animals/a/bomb")).getByRole("alert")).not.toBeEmptyDOMElement();
   });
 
   it("says on the line why its batch did not start", async () => {

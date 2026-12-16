@@ -32,6 +32,7 @@ import {
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
   generationMaxOutputTokens,
+  generationModelFor,
   GeneratorAnswerMode,
   generatorAnswerModeFor,
   promptVersionFor,
@@ -1956,12 +1957,125 @@ export function buildRyoDifficultyGuidance(
     'performance and do not override the certainty, clarity or fairness rules.',
   ].join('\n');
 }
+/** The generation prompt and where its repeating parts end. */
+export interface GenerationPromptParts {
+  prompt: string;
+  /** Everything before the batch's own part. */
+  stable: string;
+  cacheablePrefixLengths: number[];
+}
+
+/** Scope knowledge without its family blocks, and those blocks. */
+function splitKnowledgeFamilies(knowledge: string): {
+  prose: string;
+  families: string[];
+} {
+  const families: string[] = [];
+  const prose = knowledge.replace(
+    /```akwaan-families\s*\n[\s\S]*?\n```/g,
+    (block) => {
+      families.push(block);
+      return '';
+    },
+  );
+  return { prose, families };
+}
+
+/** The mechanic's task guidance: what never changes, and what a batch sets. */
+function taskGuidanceOf(
+  context: Pick<ResolvedAuthoringContext, 'mechanicKey' | 'worldKey'>,
+  answerMode: GeneratorAnswerMode,
+  options: BuildPromptOptions | undefined,
+  ryoDifficulty: RyoRequestedDifficulty,
+  fallbackTargetsResolver?: () => RyoDifficultyTargets,
+): { stable: string[]; batch: string[] } {
+  const always = (...stable: Array<string | null | undefined>) => ({
+    stable: stable.filter((text): text is string => Boolean(text)),
+    batch: [],
+  });
+  if (answerMode === 'closest') return always(CLOSEST_TASK_GUIDANCE);
+  if (answerMode === 'odd_piece') {
+    return always(
+      ODD_PIECE_TASK_GUIDANCE,
+      formatVehiclePhotoLibrary(options?.vehiclePhotoLibrary),
+    );
+  }
+  if (answerMode === 'match') {
+    if (context.mechanicKey === BOMB_SLUG) return always(BOMB_TASK_GUIDANCE);
+    if (context.mechanicKey === QASSA_ATHAR_SLUG) {
+      return always(QASSA_ATHAR_TASK_GUIDANCE);
+    }
+    if (context.mechanicKey !== FIRST_NOTE_SLUG) {
+      return always(COMBO_TASK_GUIDANCE);
+    }
+    if (options?.themes) {
+      return {
+        stable: [themeTaskGuidance(FIRST_NOTE_MAX_BID_SECONDS)],
+        batch: [formatThemeBatch(options.themes.entries)],
+      };
+    }
+    if (options?.openSongs) {
+      return {
+        stable: [],
+        batch: [
+          openSongGuidance({
+            maxBidSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+            maxOriginalYear: options.openSongs.scope.maxOriginalYear,
+            singers: [
+              ...new Set(
+                options.openSongs.scope.songs.map((song) => song.artist.nameAr),
+              ),
+            ],
+            used: usedSongLabels(
+              options.openSongs.scope,
+              options.openSongs.usedEntityIds,
+            ),
+            spares: OPEN_SONG_SPARES,
+            pinned: (options.openSongs.pins ?? []).map((song) => song.pinned!),
+          }),
+        ],
+      };
+    }
+    if (options?.songCatalog?.songs.length) {
+      return {
+        stable: [
+          options.songCatalog.songs.some((song) => song.pinned)
+            ? FIRST_NOTE_PINNED_TASK_GUIDANCE
+            : FIRST_NOTE_CATALOG_TASK_GUIDANCE,
+        ],
+        batch: [formatFirstNoteSongCatalog(options.songCatalog)],
+      };
+    }
+    return always(FIRST_NOTE_TASK_GUIDANCE);
+  }
+  if (context.mechanicKey === MOVING_XO_SLUG) {
+    return always(MOVING_XO_TASK_GUIDANCE);
+  }
+  if (context.mechanicKey === MARHALA_SLUG)
+    return always(MARHALA_TASK_GUIDANCE);
+  if (context.worldKey === 'puzzles') return always(PUZZLES_RYO_TASK_GUIDANCE);
+  return {
+    stable: [RYO_TASK_GUIDANCE],
+    batch: [
+      buildRyoDifficultyGuidance(
+        ryoDifficulty,
+        options?.ryoDifficultyTargets,
+        fallbackTargetsResolver,
+      ),
+    ],
+  };
+}
+
 /**
  * Shared canonical prompt composer used by both `CandidateGeneratorService`
  * and `EngineJobAdminService` preflight/submit cost estimation so token
  * estimates and actual execution reservations derive from the exact same text.
+ *
+ * The parts that repeat come first, so a provider can cache them: the
+ * mechanic's, then the cell's, then the batch's own (its families, count,
+ * plan, guidance, avoid list and rejections).
  */
-export function composeGenerationPrompt(
+export function composeGenerationPromptParts(
   context: Pick<
     ResolvedAuthoringContext,
     'mechanicKey' | 'worldKey' | 'scopeKey'
@@ -1985,7 +2099,7 @@ export function composeGenerationPrompt(
   answerMode: GeneratorAnswerMode = 'multiple_choice',
   options?: BuildPromptOptions,
   fallbackTargetsResolver?: () => RyoDifficultyTargets,
-): string {
+): GenerationPromptParts {
   const resolvedDifficulty =
     answerMode === 'closest'
       ? resolveRequestedDifficulty('closest', options?.difficulty)
@@ -2033,28 +2147,39 @@ export function composeGenerationPrompt(
       .map((slot) => slot.familyKey)
       .filter((key): key is string => Boolean(key)),
   );
-  const knowledgeForPrompt =
+  const { prose, families } = splitKnowledgeFamilies(
     assignedFamilyKeys.size > 0
       ? filterKnowledgeToAssignedFamilies(
           context.knowledge ?? '',
           assignedFamilyKeys,
         )
-      : (context.knowledge ?? '');
-  return [
+      : (context.knowledge ?? ''),
+  );
+  const guidance = taskGuidanceOf(
+    context,
+    answerMode,
+    options,
+    (resolvedDifficulty ?? 'mixed') as RyoRequestedDifficulty,
+    fallbackTargetsResolver,
+  );
+  // What every batch of this mechanic shares, whatever its Scope.
+  const mechanic = [
     '# AKWAAN AUTHORING CONTEXT',
     '## 1. GLOBAL GOVERNANCE',
     context.global ?? '',
     `## 2. MECHANIC PROFILE (${context.mechanicKey})`,
     context.mechanic ?? '',
+  ];
+  // What every batch of this World, Scope and mechanic shares.
+  const cell = [
     `## 3. WORLD (${context.worldKey})`,
     context.world ?? '',
     `## 4. SCOPE (${context.scopeKey})`,
     context.scope ?? '',
     '## 5. SCOPE KNOWLEDGE',
-    knowledgeForPrompt,
+    prose,
     ...(context.exemplars ? ['## 6. EXEMPLARS', context.exemplars] : []),
     '## TASK',
-    `Author exactly ${count} candidate items for the mechanic above, inside this Scope.`,
     answerMode === 'odd_piece'
       ? 'Return JSON matching the provided schema. No commentary.'
       : 'Return JSON matching the provided schema. Arabic prompt text. No commentary.',
@@ -2062,70 +2187,25 @@ export function composeGenerationPrompt(
     ...(answerMode === 'odd_piece' || context.mechanicKey === QASSA_ATHAR_SLUG
       ? []
       : ['The correct answer must never appear in the prompt text.']),
+    ...guidance.stable,
+    // Combo only: the names a player can pick from, so the answer is linked to
+    // its library key at authoring time.
+    ...(answerMode === 'match' &&
+    context.mechanicKey !== BOMB_SLUG &&
+    context.mechanicKey !== FIRST_NOTE_SLUG &&
+    context.mechanicKey !== MARHALA_SLUG &&
+    context.mechanicKey !== MOVING_XO_SLUG &&
+    context.mechanicKey !== QASSA_ATHAR_SLUG &&
+    formatAnswerLibrary(options?.answerLibrary)
+      ? [formatAnswerLibrary(options?.answerLibrary) as string]
+      : []),
+  ];
+  const batch = [
+    // The families' descriptions, cut to the ones this batch was given.
+    ...families,
+    `Author exactly ${count} candidate items for the mechanic above, inside this Scope.`,
     formattedPlan,
-    answerMode === 'closest'
-      ? CLOSEST_TASK_GUIDANCE
-      : answerMode === 'match'
-        ? context.mechanicKey === BOMB_SLUG
-          ? BOMB_TASK_GUIDANCE
-          : context.mechanicKey === QASSA_ATHAR_SLUG
-            ? QASSA_ATHAR_TASK_GUIDANCE
-          : context.mechanicKey === FIRST_NOTE_SLUG
-            ? options?.themes
-              ? [
-                  themeTaskGuidance(FIRST_NOTE_MAX_BID_SECONDS),
-                  formatThemeBatch(options.themes.entries),
-                ].join('\n\n')
-              : options?.openSongs
-              ? openSongGuidance({
-                  maxBidSeconds: FIRST_NOTE_MAX_BID_SECONDS,
-                  maxOriginalYear: options.openSongs.scope.maxOriginalYear,
-                  singers: [
-                    ...new Set(
-                      options.openSongs.scope.songs.map(
-                        (song) => song.artist.nameAr,
-                      ),
-                    ),
-                  ],
-                  used: usedSongLabels(
-                    options.openSongs.scope,
-                    options.openSongs.usedEntityIds,
-                  ),
-                  spares: OPEN_SONG_SPARES,
-                  pinned: (options.openSongs.pins ?? []).map(
-                    (song) => song.pinned!,
-                  ),
-                })
-              : options?.songCatalog?.songs.length
-                ? [
-                    options.songCatalog.songs.some((song) => song.pinned)
-                      ? FIRST_NOTE_PINNED_TASK_GUIDANCE
-                      : FIRST_NOTE_CATALOG_TASK_GUIDANCE,
-                    formatFirstNoteSongCatalog(options.songCatalog),
-                  ].join('\n\n')
-                : FIRST_NOTE_TASK_GUIDANCE
-            : COMBO_TASK_GUIDANCE
-        : answerMode === 'odd_piece'
-          ? [
-              ODD_PIECE_TASK_GUIDANCE,
-              formatVehiclePhotoLibrary(options?.vehiclePhotoLibrary),
-            ]
-              .filter(Boolean)
-              .join('\n\n')
-          : context.mechanicKey === MOVING_XO_SLUG
-          ? MOVING_XO_TASK_GUIDANCE
-          : context.mechanicKey === MARHALA_SLUG
-            ? MARHALA_TASK_GUIDANCE
-            : context.worldKey === 'puzzles'
-            ? PUZZLES_RYO_TASK_GUIDANCE
-            : [
-                RYO_TASK_GUIDANCE,
-                buildRyoDifficultyGuidance(
-                  (resolvedDifficulty ?? 'mixed') as RyoRequestedDifficulty,
-                  options?.ryoDifficultyTargets,
-                  fallbackTargetsResolver,
-                ),
-              ].join('\n\n'),
+    ...guidance.batch,
     ...(normalizedGuidance
       ? [
           [
@@ -2149,21 +2229,23 @@ export function composeGenerationPrompt(
         ),
       ),
     ].filter((section): section is string => Boolean(section)),
-    // Combo only: the names a player can pick from, so the answer is linked to
-    // its library key at authoring time.
-    ...(answerMode === 'match' &&
-    context.mechanicKey !== BOMB_SLUG &&
-    context.mechanicKey !== FIRST_NOTE_SLUG &&
-    context.mechanicKey !== MARHALA_SLUG &&
-    context.mechanicKey !== MOVING_XO_SLUG &&
-    context.mechanicKey !== QASSA_ATHAR_SLUG &&
-    formatAnswerLibrary(options?.answerLibrary)
-      ? [formatAnswerLibrary(options?.answerLibrary) as string]
-      : []),
     // Last, deliberately: the instruction a generator is most likely to act
     // on is the one it read most recently.
     ORIGINALITY_GUIDANCE,
-  ].join('\n\n');
+  ];
+  const join = (sections: string[]) => sections.join('\n\n');
+  const stable = `${join([...mechanic, ...cell])}\n\n`;
+  return {
+    prompt: stable + join(batch),
+    stable,
+    cacheablePrefixLengths: [join(mechanic).length + 2, stable.length],
+  };
+}
+/** The prompt alone; see `composeGenerationPromptParts`. */
+export function composeGenerationPrompt(
+  ...input: Parameters<typeof composeGenerationPromptParts>
+): string {
+  return composeGenerationPromptParts(...input).prompt;
 }
 /**
  * Estimates generation prompt tokens from prompt character length for preflight reservations.
@@ -2231,6 +2313,8 @@ export interface CandidateAuthoring {
   fameTier?: string;
   /** من أول نغمة, pinned song: its registry key (`first-note-songs.ts`). */
   pinnedSong?: string;
+  /** The question states only what the pinned registry records. */
+  factsFromBank?: boolean;
   /** من أول نغمة, theme list: the theme's key (`first-note-themes.data.ts`). */
   theme?: string;
   /** A sourced original release year, never the store's. */
@@ -3018,7 +3102,7 @@ export class CandidateGeneratorService {
             }),
           }
         : input.generationPlan;
-    const prompt = this.buildPrompt(input.context, count, answerMode, {
+    const promptOptions: BuildPromptOptions = {
       difficulty: resolvedDifficulty,
       ryoDifficultyTargets: spec?.ryoDifficultyTargets,
       batchGuidance: normalizedGuidance,
@@ -3030,7 +3114,15 @@ export class CandidateGeneratorService {
       songCatalog,
       openSongs,
       themes,
-    });
+    };
+    const { prompt, stable, cacheablePrefixLengths } =
+      composeGenerationPromptParts(
+        input.context,
+        count,
+        answerMode,
+        promptOptions,
+        () => this.ryoDifficultyTargets(),
+      );
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
     // mid-batch would waste the whole paid call, which is the more expensive
@@ -3054,7 +3146,13 @@ export class CandidateGeneratorService {
       this.config.get<string>('ENGINE_PROVIDER_NAME') ??
       'fake';
     const model =
-      spec?.generationModel ??
+      (spec &&
+        generationModelFor(
+          spec,
+          input.context.canonicalFamilies?.families,
+          fcSlots,
+          count,
+        )) ??
       this.config.get<string>('ENGINE_GENERATION_MODEL') ??
       'fake-model';
     const promptVersion = spec?.promptVersion ?? activePromptVersion;
@@ -3080,6 +3178,7 @@ export class CandidateGeneratorService {
         // under-reserving is what lets a bill land above the cap.
         expected: {
           promptTokens: estimateGenerationPromptTokens(prompt),
+          cacheablePromptTokens: estimateGenerationPromptTokens(stable),
           maxOutputTokens: outputTokenBudget,
         },
       });
@@ -3123,6 +3222,7 @@ export class CandidateGeneratorService {
           model,
           promptVersion,
           prompt,
+          cacheablePrefixLengths,
           responseSchema,
           omitTemperature,
           ...(temperature !== undefined ? { temperature } : {}),
@@ -4959,6 +5059,9 @@ export class CandidateGeneratorService {
         : clueKind === 'other'
           ? modelClue!
           : artist.nameAr;
+    // Everything the question states is then the registry's own; only a clue
+    // the model wrote («other») still has a fact to look up.
+    const factsFromBank = clueKind !== 'other';
     const titles = [pin.titleAr, pin.titleStore, ...(pin.alternates ?? [])];
     const audioIntent: CandidateAudioIntent = {
       slotKey: FIRST_NOTE_AUDIO_SLOT,
@@ -4981,7 +5084,16 @@ export class CandidateGeneratorService {
       avoidSungTitles: titles,
     };
     return {
-      factualClaims,
+      factualClaims: factsFromBank
+        ? [
+            `سجل الأغاني المثبتة (${track.trackViewUrl}): «${pin.titleAr} — ${artist.nameAr}»`,
+            ...(clueKind === 'era'
+              ? [
+                  `${pin.originalYear!.source}: «${pin.titleAr} — ${pin.originalYear!.year}»`,
+                ]
+              : []),
+          ]
+        : factualClaims,
       draft: {
         prompt: { ar: FIRST_NOTE_PROMPT_AR },
         answerPayload: { mode: 'match', acceptedAnswers: answers },
@@ -5005,6 +5117,7 @@ export class CandidateGeneratorService {
           : {}),
         fameTier: FIRST_NOTE_SONG_FAME_LABELS[pin.fame],
         pinnedSong: pin.key,
+        ...(factsFromBank ? { factsFromBank: true } : {}),
         audioIntent,
       },
     };

@@ -4,6 +4,11 @@ export interface AiTextGenerationRequest {
   systemInstruction?: string;
   prompt: string;
   /**
+   * Where the parts of `prompt` that repeat from call to call end, ascending.
+   * A provider that can cache a prompt keeps everything up to each one.
+   */
+  cacheablePrefixLengths?: number[];
+  /**
    * Pictures the model should look at alongside the prompt: https or data
    * URLs. `imageDetail` trades reading small text for cost; `low` is a fixed,
    * small charge per image.
@@ -32,8 +37,13 @@ export interface AiTextGenerationResult {
   images?: string[];
   diagnostics?: Record<string, unknown>;
   usage?: {
+    /** Every input token, the cached ones included. */
     promptTokens?: number;
     completionTokens?: number;
     totalTokens?: number;
+    /** Of `promptTokens`: written to the provider's prompt cache. */
+    cacheCreationTokens?: number;
+    /** Of `promptTokens`: read back from it. */
+    cacheReadTokens?: number;
   };
 }

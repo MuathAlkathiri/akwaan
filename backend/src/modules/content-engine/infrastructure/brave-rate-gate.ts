@@ -114,8 +114,18 @@ export async function braveJson(
         `this batch has made its ${budget.max} paid searches`,
       );
     }
-    await gate.acquire();
+    // Counted before the wait, so callers queued together cannot all pass the
+    // limit; given back when the balance ran out while this one waited.
     if (budget) budget.used += 1;
+    await gate.acquire();
+    if (gate.creditsExhausted()) {
+      if (budget) budget.used -= 1;
+      throw new MediaDiscoveryError(
+        'DISCOVERY_CREDITS_EXHAUSTED',
+        'Brave Search balance is spent (402); top it up in the Brave dashboard',
+        402,
+      );
+    }
     try {
       return await discoveryJson(url, 'Brave Search', options, signal);
     } catch (error) {

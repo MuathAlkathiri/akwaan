@@ -531,6 +531,48 @@ function isOtherHome(family: BankFamily, variantKey?: string): boolean {
   );
 }
 
+/** Whether a slot of this family is written from its bank (`planFamilyBank`). */
+function drawsFromBank(
+  family: BankFamily | undefined,
+  variantKey?: string,
+): family is BankFamily & { bank: FamilyBankEntry[] } {
+  if (!family?.bank?.length) return false;
+  const serves = family.bank.some(
+    (entry) => !entry.variant || !variantKey || entry.variant === variantKey,
+  );
+  // A template no entry is written for, on another challenge than every
+  // banked template, is the family's other home (D-114): its slot is
+  // generated as before. God of War `hidden-boss` banks «في أي جزء؟» for
+  // المرحلة, and its portrait keeps the bomb's picture search.
+  return serves || !isOtherHome(family, variantKey);
+}
+
+/**
+ * Whether the bank fixes every one of the batch's questions, so the model only
+ * words them. One creative slot makes the batch creative: it is one call.
+ */
+export function isBankDirectBatch(
+  families: ReadonlyArray<BankFamily> | undefined,
+  slots:
+    | ReadonlyArray<
+        { familyKey?: string | null; variantKey?: string } | undefined
+      >
+    | undefined,
+  count: number,
+): boolean {
+  const batch = slots?.slice(0, count) ?? [];
+  return (
+    count > 0 &&
+    batch.length === count &&
+    batch.every((slot) =>
+      drawsFromBank(
+        families?.find((family) => family.familyKey === slot?.familyKey),
+        slot?.variantKey,
+      ),
+    )
+  );
+}
+
 export function planFamilyBank(input: {
   families: ReadonlyArray<BankFamily>;
   slots: ReadonlyArray<
@@ -551,15 +593,9 @@ export function planFamilyBank(input: {
     const family = input.families.find(
       (candidate) => candidate.familyKey === slot?.familyKey,
     );
-    if (!family?.bank?.length) return;
+    if (!drawsFromBank(family, slot?.variantKey)) return;
     const serves = (entry: FamilyBankEntry) =>
       !entry.variant || !slot?.variantKey || entry.variant === slot.variantKey;
-    // A template no entry is written for, on another challenge than every
-    // banked template, is the family's other home (D-114): its slot is
-    // generated as before. God of War `hidden-boss` banks «في أي جزء؟» for
-    // المرحلة, and its portrait keeps the bomb's picture search.
-    if (!family.bank.some(serves) && isOtherHome(family, slot?.variantKey))
-      return;
     // A template the batch may draw an entry of: declared, not paused, and
     // open to this challenge.
     const open = (variantKey?: string) =>
@@ -713,12 +749,15 @@ export function bankEntryCardText(entry: FamilyBankEntry): string | undefined {
 
 const BANK_CLAIM_FORMAT = /^([^:(]+?)(?:\s*\((https?:\/\/[^)]+)\))?:\s*«(.+)»$/s;
 
+/** Why a question's facts were not searched for: its bank already holds their source. */
+export const FACT_SOURCE_VERIFIED_BANK = 'FACT_SOURCE_VERIFIED_BANK';
+
 /**
- * Fact verification for a candidate produced by the deterministic Bank-Direct
- * fast path (`authoring.bankDirect === true`): its claims come directly from
- * the catalog bank entry's sourced `readings` (>= 2), so no web lookup is
- * needed. Returns `null` for any other candidate or when fewer than 2 sourced
- * readings/claims are available.
+ * Facts settled by the bank the question came from, so nobody searches the web
+ * for them again (owner, 2026-12-16): a family bank entry with sourced
+ * readings, or a clip or song a person pinned (`bankDirect`,
+ * `factsFromBank`). Null for anything else, and for an entry that records no
+ * source, which is checked as before.
  */
 export function verifyBankDirectCandidate(input: {
   authoring?: unknown;
@@ -730,10 +769,11 @@ export function verifyBankDirectCandidate(input: {
 }): FactVerificationResult | null {
   const authoring = input.authoring as {
     bankDirect?: unknown;
+    factsFromBank?: unknown;
     familyBankEntry?: unknown;
     assignedSlot?: { familyKey?: unknown };
   } | null;
-  if (authoring?.bankDirect !== true) return null;
+  if (!authoring) return null;
 
   const familyKey = text(authoring.assignedSlot?.familyKey);
   const entryKey = text(authoring.familyBankEntry);
@@ -741,7 +781,8 @@ export function verifyBankDirectCandidate(input: {
     const entry = input.families
       .find((family) => family.familyKey === familyKey)
       ?.bank?.find((candidate) => candidate.key === entryKey);
-    if (entry?.readings && entry.readings.length >= 2) {
+    const needed = entry?.slider ? closestBankDirectReadings(entry.slider) : 1;
+    if (entry?.readings && entry.readings.length >= needed) {
       const claims: ClaimVerificationResult[] = entry.readings.map(
         (reading, index) => ({
           claim: `${reading.source}${reading.url ? ` (${reading.url})` : ''}: «${reading.quote}»`,
@@ -757,7 +798,7 @@ export function verifyBankDirectCandidate(input: {
             },
           ],
           attempts: 0,
-          reason: 'FAMILY_BANK_SOURCED_READINGS',
+          reason: FACT_SOURCE_VERIFIED_BANK,
         }),
       );
       return {
@@ -768,10 +809,13 @@ export function verifyBankDirectCandidate(input: {
     }
   }
 
+  if (authoring.bankDirect !== true && authoring.factsFromBank !== true) {
+    return null;
+  }
   const rawClaims = (input.factualClaims ?? [])
     .map((claim) => text(claim))
     .filter((claim): claim is string => Boolean(claim));
-  if (rawClaims.length >= 2) {
+  if (rawClaims.length >= (authoring.factsFromBank === true ? 1 : 2)) {
     const claims: ClaimVerificationResult[] = rawClaims.map((claim, index) => {
       const parsed = claim.match(BANK_CLAIM_FORMAT);
       const sourceName = parsed ? parsed[1].trim() : 'family-bank';
@@ -791,7 +835,7 @@ export function verifyBankDirectCandidate(input: {
           },
         ],
         attempts: 0,
-        reason: 'FAMILY_BANK_SOURCED_READINGS',
+        reason: FACT_SOURCE_VERIFIED_BANK,
       };
     });
     return {

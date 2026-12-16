@@ -3,6 +3,7 @@ import { RetrievedFactEvidence } from '../domain/fact-verification.types';
 import {
   ASSESSMENT_MAX_OUTPUT_TOKENS,
   ASSESSMENT_PROMPT_TOKENS,
+  ASSESSMENT_RULES_TOKENS,
   FactEvidenceAssessorService,
   namesTitle,
 } from './fact-evidence-assessor.service';
@@ -425,6 +426,7 @@ describe('FactEvidenceAssessorService', () => {
       expect.objectContaining({
         expected: {
           promptTokens: ASSESSMENT_PROMPT_TOKENS,
+          cacheablePromptTokens: ASSESSMENT_RULES_TOKENS,
           maxOutputTokens: ASSESSMENT_MAX_OUTPUT_TOKENS,
         },
       }),
