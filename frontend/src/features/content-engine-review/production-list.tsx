@@ -21,7 +21,7 @@ import {
   validSetting,
   type ProductionSettings,
 } from "./production-plan";
-import type { LineState, ProductionQueue } from "./production-queue";
+import type { LineState, ProductionSubmitter } from "./production-submitter";
 
 /** Lines shown before «اعرض الباقي». */
 const FIRST_LINES = 10;
@@ -40,7 +40,7 @@ const cellTitle = (row: EngineInventoryRow, names: EngineNames) =>
  * Scope that cannot serve the target Matches yet, most urgent first, with one
  * button. Its batches appear in the results below, like the form's.
  */
-export function ProductionList({ queue }: { queue: ProductionQueue }) {
+export function ProductionList({ submitter }: { submitter: ProductionSubmitter }) {
   const [settings, setSettings] = useState<ProductionSettings>(readProductionSettings);
   const [showAll, setShowAll] = useState(false);
   const options = useQuery<EngineAuthoringOptions>({
@@ -85,10 +85,10 @@ export function ProductionList({ queue }: { queue: ProductionQueue }) {
     };
   };
 
+  const isStarting = (key: string) => submitter.states.get(key)?.kind === "starting";
   const ready = Boolean(data?.engine.submissionReady && options.data);
-  const top = data ? planTop(plan.short, data.limits, settings.topBudget, (key) => queue.states.has(key)) : [];
+  const top = data ? planTop(plan.short, data.limits, settings.topBudget, isStarting) : [];
   const topCount = top.reduce((sum, batch) => sum + batch.count, 0);
-  const waiting = [...queue.states.values()].filter((state) => state.kind === "waiting").length;
 
   const lines = [...plan.short, ...plan.paused];
   const shown = showAll ? lines : lines.slice(0, FIRST_LINES);
@@ -121,7 +121,7 @@ export function ProductionList({ queue }: { queue: ProductionQueue }) {
             variant="primary"
             data-testid="production-top"
             disabled={!ready || !top.length}
-            onClick={() => queue.add(top.map(({ row, count }) => batchFor(row, count)))}
+            onClick={() => submitter.submit(top.map(({ row, count }) => batchFor(row, count)))}
           >
             ولّد الأهم{topCount > 0 && ` (${topCount} سؤال)`}
           </AdminButton>
@@ -145,15 +145,6 @@ export function ProductionList({ queue }: { queue: ProductionQueue }) {
         />
       )}
 
-      {waiting > 0 && (
-        <p className="flex flex-wrap items-center gap-3 text-small" role="status" data-testid="production-waiting">
-          الدفعات تشتغل وحدة ورا الثانية، وخلّ الصفحة مفتوحة. باقي في الدور: {waiting}
-          <AdminButton size="sm" onClick={queue.clearWaiting}>
-            ألغِ اللي في الدور
-          </AdminButton>
-        </p>
-      )}
-
       {lines.length > 0 && (
         <ul className="divide-y divide-brand-mist border-y border-brand-mist">
           {shown.map((row) => (
@@ -161,9 +152,9 @@ export function ProductionList({ queue }: { queue: ProductionQueue }) {
               key={targetKey(row)}
               row={row}
               title={cellTitle(row, names)}
-              state={queue.states.get(targetKey(row))}
+              state={submitter.states.get(targetKey(row))}
               disabled={!ready}
-              onGenerate={() => data && queue.add([batchFor(row, lineCount(row, data.limits))])}
+              onGenerate={() => data && submitter.submit([batchFor(row, lineCount(row, data.limits))])}
             />
           ))}
         </ul>
@@ -221,9 +212,15 @@ function ProductionLine({
   disabled: boolean;
   onGenerate: () => void;
 }) {
-  const running = state?.kind === "running" || row.latestJob?.phase === "running";
+  const running = row.latestJob?.phase === "running";
   const label =
-    state?.kind === "waiting" ? "في الدور" : state?.kind === "starting" ? "يبدأ…" : running ? "يولّد…" : "ولّد";
+    state?.kind === "starting"
+      ? "يبدأ…"
+      : running
+        ? row.latestJob?.status === "queued"
+          ? "بالدور"
+          : "يولّد…"
+        : "ولّد";
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-3" data-testid={`production-line-${targetKey(row)}`}>
       <div className="min-w-0 flex-1 basis-60">

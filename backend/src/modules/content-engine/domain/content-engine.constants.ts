@@ -201,6 +201,9 @@ export const DEFAULT_LEASE_MS = 5 * 60_000;
  */
 export const MAX_JOB_ATTEMPTS = 3;
 
+/** How long a job released for a retry lets the admin's other jobs go first. */
+export const JOB_RETRY_DELAY_MS = 60_000;
+
 /** Durable checkpoints for the Phase 1 pipeline. */
 export const ENGINE_PIPELINE_STAGES = [
   'pending',

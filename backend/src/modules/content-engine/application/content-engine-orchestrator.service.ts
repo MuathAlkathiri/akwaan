@@ -145,7 +145,7 @@ const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
  */
 export const LEASE_HEARTBEAT_MS = Math.floor(DEFAULT_LEASE_MS / 5);
 
-/** Durable, one-job-at-a-time Phase 1c runner. It is not a scheduler or queue. */
+/** Durable, one-job-at-a-time Phase 1c runner. `EngineJobQueueService` decides what runs next. */
 
 @Injectable()
 export class ContentEngineOrchestratorService {
@@ -896,6 +896,15 @@ export class ContentEngineOrchestratorService {
           stage: 'provider_outcome_ambiguous',
           ...(shortfall ? { shortfall } : {}),
         });
+        return;
+      }
+      if (
+        error instanceof BudgetExceededError ||
+        error instanceof PricingUnavailableError
+      ) {
+        // A spent cap or a missing price refuses the next attempt as well, so
+        // the job ends with that reason and the admin's next one starts.
+        await this.jobs.fail(job.jobId, job.leaseEpoch, error.message);
         return;
       }
       await this.jobs.releaseForRetry(

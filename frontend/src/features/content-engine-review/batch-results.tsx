@@ -1,11 +1,11 @@
 "use client";
 
 import { type Dispatch, type SetStateAction, useEffect, useMemo, useState } from "react";
-import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useOptionalAuth } from "@/features/auth/providers/auth-provider";
-import { type EngineJobStatus, getJobStatus, listCandidates, listJobs } from "./api";
+import { type EngineJobStatus, cancelJob, getJobStatus, listCandidates, listJobs } from "./api";
 import { BatchQuickReview } from "./batch-quick-review";
 import { batchProblemSentence, shortfallSentence } from "./engine-blockers";
 import { type EngineNames, useEngineNames } from "./engine-names";
@@ -43,6 +43,8 @@ type BatchPhase = "running" | "stalled" | "finished";
 
 export function batchPhase(job: EngineJobStatus): BatchPhase {
   if (isTerminalJobStatus(job.status)) return "finished";
+  // Waiting its turn is not standing still, however long the turn takes.
+  if (job.queuePosition) return "running";
   const age = sinceLastWrite(job);
   return age !== null && age > STALLED_MS ? "stalled" : "running";
 }
@@ -59,7 +61,8 @@ const rejectedByEngine = (candidate: ReviewCandidate): boolean =>
 
 /** One plain line for a batch at work; never a stage code. */
 function progressLine(job: EngineJobStatus): string {
-  if (job.status === "queued") return "تنتظر دورها…";
+  if (job.queuePosition) return `بالدور (${job.queuePosition})`;
+  if (job.status === "queued") return "تنتظر التشغيل…";
   const made = totalCandidatesCount(job.candidates);
   const target = job.targetCount ?? job.generationSpec?.targetCount ?? 0;
   const generating = job.pipelineStage === "pending" || job.pipelineStage === "context_resolved";
@@ -170,6 +173,14 @@ function BatchBlock({
         : false,
   });
 
+  const cancel = useMutation({
+    mutationFn: () => cancelJob(job.jobId),
+    onSettled: () => {
+      void client.invalidateQueries({ queryKey: ["content-engine-jobs"] });
+      void client.invalidateQueries({ queryKey: ["content-engine-inventory"] });
+    },
+  });
+
   const rows = query.data ?? [];
   const published = rows.filter((row) => row.publishedContentItemId);
   const rejected = rows.filter((row) => !row.publishedContentItemId && row.reviewStatus === "rejected");
@@ -260,6 +271,14 @@ function BatchBlock({
         {shortfall && (
           <p data-testid="batch-block-shortfall" className="text-small font-semibold text-brand-navy">
             {shortfall}
+          </p>
+        )}
+        {phase === "running" && job.queuePosition && (
+          <p className="flex flex-wrap items-center gap-3 text-small text-brand-navy">
+            تبدأ لحالها لما يجي دورها، وتقدر تقفل الصفحة.
+            <Button type="button" size="sm" variant="outline" disabled={cancel.isPending} onClick={() => cancel.mutate()}>
+              ألغها
+            </Button>
           </p>
         )}
         {phase === "stalled" && (

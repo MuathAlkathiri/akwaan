@@ -27,7 +27,7 @@ export const JOB_STATUS_LABELS: Record<
 > = {
   queued: {
     label: "في الانتظار",
-    description: "الدفعة مسجلة وتنتظر أمر التشغيل المباشر لهذه الدفعة تحديداً.",
+    description: "الدفعة مسجلة وتبدأ لحالها لما يجي دورها.",
     badgeClass: "border-brand-gold bg-brand-gold-tint text-brand-bronze",
   },
   leased: {

@@ -120,6 +120,25 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("a batch waiting for its turn", () => {
+  const old = new Date(Date.now() - 60 * 60_000).toISOString();
+
+  it("shows «بالدور» with its place, however long it waits, and can be cancelled", async () => {
+    const waiting = job({ status: "queued", pipelineStage: "pending", queuePosition: 2, candidates: {}, updatedAt: old });
+    openPage([waiting]);
+    const block = await screen.findByTestId(`batch-block-${JOB}`);
+    expect(within(block).getByTestId("batch-block-state")).toHaveTextContent("بالدور (2)");
+    expect(block).toHaveTextContent("تقدر تقفل الصفحة");
+    const cancel = vi.spyOn(api, "cancelJob").mockResolvedValue(true);
+    fireEvent.click(within(block).getByRole("button", { name: "ألغها" }));
+    await waitFor(() => expect(cancel).toHaveBeenCalledWith(JOB));
+  });
+
+  it("still calls a quiet batch with no turn stalled", () => {
+    expect(batchPhase(job({ status: "queued", queuePosition: null, createdAt: old, updatedAt: old }))).toBe("stalled");
+  });
+});
+
 describe("a finished batch on the generator page", () => {
   it("opens on the generator and shows the batch's cards with no status filter", async () => {
     const { listCandidates } = openPage([job()], [candidate("c1"), candidate("c2")]);

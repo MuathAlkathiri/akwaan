@@ -432,6 +432,8 @@ export interface EngineJobStatus {
   mechanicKey?: string;
   targetCount?: number;
   status: EngineLifecycleStatus | string;
+  /** Its place among this admin's waiting batches, 1 being next; null when it is not waiting its turn. */
+  queuePosition?: number | null;
   pipelineStage: string;
   attempts: number;
   cancellationRequested: boolean;

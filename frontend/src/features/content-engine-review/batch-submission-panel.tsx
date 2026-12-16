@@ -612,11 +612,13 @@ export function BatchSubmissionPanel({
         }
       }
       setBusy("run");
-      const runOutcome = await runJob(targetId);
+      // The server has already started it or given it its turn; this only
+      // brings in a batch from before the queue, and answers at once otherwise.
+      await runJob(targetId);
       try {
         const refreshed = await getJobStatus(targetId);
         setJob(refreshed); onJobUpdated?.(refreshed);
-        setInfoMessage(runOutcome.alreadyRunning ? "الدفعة شغالة من قبل؛ تابعها تحت." : "بدأت الدفعة؛ أسئلتها تطلع تحت.");
+        setInfoMessage(refreshed.status === "queued" ? "الدفعة بالدور؛ تبدأ لحالها لما تخلص اللي قبلها، وتقدر تقفل الصفحة." : "بدأت الدفعة؛ أسئلتها تطلع تحت.");
       } catch { setInfoMessage("أُرسل التشغيل، لكن تعذر التحقق من الحالة. راجع سجل الدفعات قبل أي إجراء آخر."); }
       void queryClient.invalidateQueries({ queryKey: ["content-engine-candidates"] });
     } catch (err) {
