@@ -490,6 +490,11 @@ function emptyPayload(payload: GameplayCommandPayload) {
   return {};
 }
 
+/**
+ * What a skip costs the team holding the bomb. The frontend mirrors it once, in
+ * `frontend/src/features/live-game-session/bomb-rules.ts`.
+ */
+export const BOMB_SKIP_PENALTY_SECONDS = 3;
 /** Stable runtime key. Persisted state and tests depend on it. */
 export const BOMB_MODE_KEY = 'bomb';
 
@@ -826,7 +831,10 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           ...(mic ? { mic } : {}),
         },
         effects: [
-          { type: 'adjust-active-team-time', deltaMs: -3_000 },
+          {
+            type: 'adjust-active-team-time',
+            deltaMs: -BOMB_SKIP_PENALTY_SECONDS * 1_000,
+          },
           { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
         ],
       };

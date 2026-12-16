@@ -47,7 +47,10 @@ import type { MatchActor, MatchChallengeResult } from "../types";
  * The host's continue button is the only thing that moves the Match on, and it
  * awards nothing, so pressing it twice is safe.
  */
-/** Mechanics whose recap renders `ChallengeWinnerBanner` directly on the canvas. */
+/**
+ * Mechanics whose recap renders `ChallengeWinnerBanner` directly on the canvas,
+ * and the host's continue button with it.
+ */
 const BANNER_RECAP_KEYS = new Set([
   "read-your-opponent",
   "closest",
@@ -58,10 +61,8 @@ const BANNER_RECAP_KEYS = new Set([
   "first-note",
   "moving-xo",
   "qassa-athar",
+  "top-5",
 ]);
-
-/** Mechanics whose recap lays out its own cards without an outer surface wrapper. */
-const CANVAS_RECAP_KEYS = new Set([...BANNER_RECAP_KEYS, "top-5"]);
 
 export function UnifiedChallengeResultStage({
   actor,
@@ -143,11 +144,9 @@ export function UnifiedChallengeResultStage({
   const isFinalPosition =
     match.unified.board.completedPositionCount >=
     match.unified.board.totalPositionCount;
-  const continueLabel = isFinalPosition ? "إنهاء المباراة" : "العودة إلى الأكوان";
-  const usesCanvasLayout = CANVAS_RECAP_KEYS.has(result.challengeKey);
-  const bannerOwnsContinue =
-    BANNER_RECAP_KEYS.has(result.challengeKey) ||
-    (previewOnly && result.challengeKey === "top-5");
+  const continueLabel = isFinalPosition ? "إنهاء المباراة" : "العودة للوحة";
+  const usesCanvasLayout = BANNER_RECAP_KEYS.has(result.challengeKey);
+  const bannerOwnsContinue = usesCanvasLayout;
   const continueAction: ChallengeResultContinueAction | null = previewOnly
     ? { label: continueLabel, inert: true }
     : actor === "controller"
@@ -168,7 +167,12 @@ export function UnifiedChallengeResultStage({
 
   return (
     <div
-      className="stage-center mx-auto flex w-full max-w-6xl flex-col gap-4"
+      className={cn(
+        "stage-center mx-auto flex w-full flex-col gap-4",
+        // Ten cards in two columns: the whole width of the room's screen, so
+        // each card is one line and the stage does not have to shrink to fit.
+        result.challengeKey === "top-5" ? "max-w-none" : "max-w-6xl",
+      )}
       data-testid="unified-challenge-result"
     >
       <header

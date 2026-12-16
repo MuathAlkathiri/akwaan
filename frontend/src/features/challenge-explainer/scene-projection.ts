@@ -204,7 +204,7 @@ const challengeNames: Record<string, string> = {
   "read-your-opponent": "اقرأ خصمك",
   closest: "مين أقرب",
   bomb: "القنبلة",
-  "top-5": "توب 5",
+  "top-5": "أفضل 5",
   combo: "الكومبو",
   "odd-piece": "القطعة الدخيلة",
   marhala: "المرحلة",

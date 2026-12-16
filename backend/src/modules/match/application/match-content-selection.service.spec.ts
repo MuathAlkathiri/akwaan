@@ -1121,8 +1121,10 @@ describe('subjectGuard — one animal once per bomb', () => {
         matchId: `match-wild-${index}`,
         requirements: bomb,
       }).result;
-      expect(selected).toHaveLength(10);
-      expect(new Set(selected.map(animalOf)).size).toBe(10);
+      // Twelve animals, so twelve pictures: the guard keeps the draw under the
+      // fifteen it would like, and that is not a shortage.
+      expect(selected).toHaveLength(12);
+      expect(new Set(selected.map(animalOf)).size).toBe(12);
     }
   });
 
@@ -1188,9 +1190,66 @@ describe('subjectGuard — one animal once per bomb', () => {
       }).result;
       const plain = await select(pool, {
         matchId,
-        requirements: BOMB_REQUIREMENTS,
+        requirements: {
+          ...BOMB_REQUIREMENTS,
+          preferredContentItemCount: bomb.preferredContentItemCount,
+        },
       }).result;
       expect(guarded).toEqual(plain);
     }
+  });
+});
+
+/**
+ * القنبلة plays 15 when the account has 15 left, and what it has down to 10
+ * (owner, 2026-12-16). An exact count of 15 would have shown «خلّصتوها» on every
+ * board holding 10–14 unseen pictures.
+ */
+describe('preferredContentItemCount — القنبلة draws 15 when it can', () => {
+  const launcher = new BombChallengeLauncher(
+    { register: () => undefined } as never,
+    {} as never,
+    {} as never,
+  );
+  const pictures = (count: number) =>
+    Array.from({ length: count }, (_, index) =>
+      item(`picture-${index}`, POOL_0[index % 4], {
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: [`جواب ${index}`],
+        },
+      }),
+    );
+
+  it.each([
+    [20, 15],
+    [15, 15],
+    [12, 12],
+    [10, 10],
+  ])('%i unseen → %i drawn, and Bomb plays them', async (unseen, drawn) => {
+    const contentItemIds = await select(pictures(unseen), {
+      requirements: launcher.launchRequirements,
+    }).result;
+    expect(new Set(contentItemIds).size).toBe(drawn);
+    await expect(
+      launcher.validateLaunch({ contentItemIds } as never),
+    ).resolves.toBeUndefined();
+  });
+
+  it('9 unseen → refused, as before, against the floor of 10', async () => {
+    await expect(
+      select(pictures(9), { requirements: launcher.launchRequirements }).result,
+    ).rejects.toMatchObject({
+      response: {
+        code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
+        message: expect.stringContaining('needs 10'),
+      },
+    });
+  });
+
+  it('leaves a mechanic that states no preference at its exact count', async () => {
+    expect(
+      await select(pictures(20), { requirements: BOMB_REQUIREMENTS }).result,
+    ).toHaveLength(10);
   });
 });

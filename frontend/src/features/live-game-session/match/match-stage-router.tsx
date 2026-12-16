@@ -179,8 +179,11 @@ export function MatchStageRouter({
       className={cn(
         "mx-auto flex w-full flex-col gap-4",
         // The board and a challenge in play are laid out across the whole
-        // region; a result or the final score reads better in one column.
-        stage === "board" || stage === "challenge"
+        // region; a result or the final score reads better in one column —
+        // except أفضل 5, whose result is two teams' ten cards side by side.
+        stage === "board" ||
+          stage === "challenge" ||
+          snapshot?.match?.challengeResult?.challengeKey === "top-5"
           ? "max-w-[92rem]"
           : "max-w-6xl",
         // Every stage measures itself against the height the shell hands

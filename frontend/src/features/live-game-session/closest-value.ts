@@ -1,6 +1,13 @@
 export const CLOSEST_VOICE_MIMIC_MODE = "voice-mimic" as const;
 export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
-export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+/**
+ * The longest «تقليد الصوت» clip the room hears, and the longest take a player
+ * records (owner, 2026-12-16). Mirrors the backend's constant of this name; an
+ * item authored with a longer recording still plays at this length.
+ */
+export const CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS = 4;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS =
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS;
 
 /** The authored slider of a مين أقرب item, as the server projects it. */
 export interface ClosestSlider {
@@ -15,7 +22,7 @@ export interface ClosestSlider {
   rightAnchor?: string;
   /** `voice-mimic` only: whether the target clip is spoken dialogue or a sound effect. */
   clipKind?: "speech" | "sound-effect";
-  /** `voice-mimic` only: maximum recording length per take in seconds (default 8, 3–10). */
+  /** `voice-mimic` only: maximum recording length per take in seconds (default 4, never more than 4 in play). */
   maxRecordSeconds?: number;
   /** `voice-mimic` only: optional phrase hint shown for speech clips. */
   targetTranscript?: string;

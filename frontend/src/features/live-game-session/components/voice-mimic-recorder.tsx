@@ -16,7 +16,9 @@ import { cn } from "@/lib/utils";
 import {
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS,
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
 } from "../closest-value";
+import { useBoundedAudio } from "../hooks/use-bounded-audio";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { takeToWav } from "./voice-mimic-wav";
 
@@ -67,7 +69,6 @@ const PREFERRED_MIME_TYPES = [
 ] as const;
 
 const MIN_RECORD_SECONDS = 3;
-const MAX_RECORD_SECONDS = 10;
 
 function clampMaxRecordSeconds(value?: number): number {
   if (typeof value !== "number" || !Number.isFinite(value)) {
@@ -75,7 +76,7 @@ function clampMaxRecordSeconds(value?: number): number {
   }
   return Math.max(
     MIN_RECORD_SECONDS,
-    Math.min(MAX_RECORD_SECONDS, Math.round(value)),
+    Math.min(CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS, Math.round(value)),
   );
 }
 
@@ -161,7 +162,12 @@ export function VoiceMimicRecorder({
   const tickIntervalRef = useRef<number | null>(null);
   const maxTimerRef = useRef<number | null>(null);
   const previewUrlRef = useRef<string | null>(null);
-  const referenceAudioRef = useRef<HTMLAudioElement | null>(null);
+  const referenceAudioRef = useBoundedAudio({
+    src: referenceAudioUrl ?? undefined,
+    seconds: CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
+    enabled: !briefShown,
+    autoStart: false,
+  });
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
   const autoSubmitOnStopRef = useRef(false);
   const autoSubmittedRef = useRef(false);
@@ -400,6 +406,7 @@ export function VoiceMimicRecorder({
     stopRecording,
     submitRecordedTake,
     submitting,
+    referenceAudioRef,
   ]);
 
   // Auto-submit when the 20-second round timer reaches 0 while a take is ready
@@ -436,7 +443,7 @@ export function VoiceMimicRecorder({
   const pauseAllAudio = useCallback(() => {
     pauseAudioElement(referenceAudioRef.current);
     pauseAudioElement(previewAudioRef.current);
-  }, [pauseAudioElement]);
+  }, [pauseAudioElement, referenceAudioRef]);
 
   // Cleanup all streams, timers, audio players, and object URLs on unmount.
   useEffect(() => {

@@ -219,7 +219,17 @@ export class MatchContentSelector {
       refuse(minimumUsable, playable.length);
     }
 
-    return this.draw(playable, required, positionKey, input.matchId, {
+    // A mechanic with a range asks for what it prefers and plays what there is.
+    // The floor above is what decided whether it may start at all.
+    const target = Math.max(
+      required,
+      Math.min(
+        input.requirements.preferredContentItemCount ?? required,
+        playableCapacity,
+      ),
+    );
+    return this.draw(playable, target, positionKey, input.matchId, {
+      floor: required,
       selectedScopeIds: input.selectedScopeIds,
       scopeTurn: input.scopeTurn,
       maxMatchingItems: cap,
@@ -239,6 +249,8 @@ export class MatchContentSelector {
     positionKey: string,
     matchId: string,
     rotation?: {
+      /** Fewest items the draw may end with, when it aims higher. */
+      floor?: number;
       selectedScopeIds: string[];
       scopeTurn?: ScopeTurn;
       maxMatchingItems?: MatchChallengeLaunchRequirements['maxMatchingItems'];
@@ -392,10 +404,13 @@ export class MatchContentSelector {
         selected.splice(0, selected.length, ...ordered);
       }
     }
-    if (selected.length !== required) {
+    // The subject guard can leave a draw short of its target even when the pool
+    // is large enough; that is a failure only under the floor.
+    const floor = rotation?.floor ?? required;
+    if (selected.length < floor) {
       throw new MatchDomainError(
         'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
-        `Could only draw ${selected.length} of the ${required} ContentItems this challenge needs`,
+        `Could only draw ${selected.length} of the ${floor} ContentItems this challenge needs`,
       );
     }
     return selected;

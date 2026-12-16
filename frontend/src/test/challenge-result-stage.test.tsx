@@ -5,7 +5,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MatchStageRouter } from "@/features/live-game-session/match/match-stage-router";
 import { MatchShell } from "@/features/live-game-session/match/components/match-shell";
-import { Top5ResultReveal } from "@/features/live-game-session/match/components/top5-result-reveal";
+import {
+  TOP5_REVEAL_STEP_MS,
+  Top5ResultReveal,
+} from "@/features/live-game-session/match/components/top5-result-reveal";
 import type {
   LiveSessionMatchSnapshot,
   MatchActor,
@@ -327,7 +330,7 @@ describe("challenge result is an authoritative Match stage", () => {
   it("moves on only through the host's explicit continue command", async () => {
     renderRouter(match({ challengeResult: top5Result() }));
     const button = screen.getByTestId("challenge-result-continue");
-    expect(button.textContent).toContain("العودة إلى الأكوان");
+    expect(button.textContent).toContain("العودة للوحة");
     await userEvent.click(button);
     expect(mocks.continueFromChallengeResult).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -335,6 +338,29 @@ describe("challenge result is an authoritative Match stage", () => {
         expectedMatchRevision: 12,
       }),
     );
+  });
+
+  it("keeps the host's way on inside أفضل 5's own bars, once, before and after the reveal", async () => {
+    vi.useFakeTimers();
+    try {
+      renderRouter(match({ challengeResult: top5Result() }));
+      // Mid-reveal: the host can still leave, as before.
+      expect(screen.queryByTestId("top5-winner")).toBeNull();
+      expect(screen.getAllByTestId("challenge-result-continue")).toHaveLength(1);
+      for (let step = 0; step < 10; step += 1) {
+        await act(async () => {
+          vi.advanceTimersByTime(TOP5_REVEAL_STEP_MS);
+        });
+      }
+      expect(
+        within(screen.getByTestId("top5-winner")).getByTestId(
+          "challenge-result-continue",
+        ),
+      ).toHaveTextContent("العودة للوحة");
+      expect(screen.getAllByTestId("challenge-result-continue")).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("offers to end the Match instead when the last position is done", () => {
@@ -414,7 +440,7 @@ describe("Top 5 reveal", () => {
       const first = screen.getByTestId("top5-field-trap-3");
       expect(first.dataset.revealed).toBe("true");
       expect(first.dataset.inTop5).toBe("false");
-      expect(first).toHaveTextContent("برا التوب 5");
+      expect(first).toHaveTextContent("برا أفضل 5");
       expect(within(first).queryByTestId("top5-point-badge")).toBeNull();
       expect(count(TEAM_A)).toBe("0");
       // Nothing dealt later has been turned.
@@ -428,7 +454,7 @@ describe("Top 5 reveal", () => {
       });
       const second = screen.getByTestId("top5-field-real-2");
       expect(second.dataset.inTop5).toBe("true");
-      expect(second).toHaveTextContent("من التوب 5");
+      expect(second).toHaveTextContent("من أفضل 5");
       expect(within(second).getByTestId("top5-point-badge")).toBeTruthy();
       expect(count(TEAM_B)).toBe("1");
       expect(screen.queryByTestId("top5-winner")).toBeNull();

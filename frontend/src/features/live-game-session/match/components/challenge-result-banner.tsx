@@ -21,6 +21,30 @@ export const ChallengeResultActionContext =
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
 
 /**
+ * The host's way on, wherever the result screen puts it. Nothing on a phone,
+ * and nothing when the stage draws its own button.
+ */
+export function ChallengeResultContinueButton() {
+  const continueAction = useContext(ChallengeResultActionContext);
+  if (!continueAction) return null;
+  return (
+    <button
+      type="button"
+      disabled={continueAction.disabled}
+      onClick={continueAction.inert ? undefined : continueAction.onClick}
+      data-testid={
+        continueAction.inert
+          ? "challenge-result-continue-preview"
+          : "challenge-result-continue"
+      }
+      className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-7 font-display text-h3 font-extrabold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+    >
+      {continueAction.label}
+    </button>
+  );
+}
+
+/**
  * The gold banner a finished challenge ends on, the same for every challenge:
  * who won it, what each team scored inside it, and — as its own line — the one
  * point that moves the Match.
@@ -48,7 +72,6 @@ export function ChallengeWinnerBanner({
   testIds?: { root?: string; totals?: string; matchPoint?: string };
   className?: string;
 }) {
-  const continueAction = useContext(ChallengeResultActionContext);
   const winnerId = result.winnerTeamId ?? undefined;
   const tied = !winnerId;
   const matchPoint =
@@ -124,21 +147,7 @@ export function ChallengeWinnerBanner({
           )}
         </p>
       </div>
-      {continueAction && (
-        <button
-          type="button"
-          disabled={continueAction.disabled}
-          onClick={continueAction.inert ? undefined : continueAction.onClick}
-          data-testid={
-            continueAction.inert
-              ? "challenge-result-continue-preview"
-              : "challenge-result-continue"
-          }
-          className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-7 font-display text-h3 font-extrabold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-        >
-          {continueAction.label}
-        </button>
-      )}
+      <ChallengeResultContinueButton />
     </section>
   );
 }
