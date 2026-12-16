@@ -6,7 +6,7 @@ import { BatchQuickReview } from "@/features/content-engine-review/batch-quick-r
 import { batchPhase } from "@/features/content-engine-review/batch-results";
 import { BatchSubmissionPanel } from "@/features/content-engine-review/batch-submission-panel";
 import { ContentEngineReviewWorkspace } from "@/features/content-engine-review/content-engine-review-workspace";
-import { batchProblemSentence } from "@/features/content-engine-review/engine-blockers";
+import { batchProblemSentence, shortfallSentence } from "@/features/content-engine-review/engine-blockers";
 import type { ReviewCandidate } from "@/features/content-engine-review/types";
 
 /**
@@ -226,6 +226,24 @@ describe("a finished batch on the generator page", () => {
       expect(line).toBeTruthy();
       expect(line).not.toMatch(/[A-Z]{3,}|attempt|odd/);
     }
+  });
+
+  it("says honestly how many it made and what was missing", async () => {
+    const shortfall = { target: 15, produced: 13, reason: "missing_picture", stoppedBy: null } as const;
+    openPage([job({ shortfall })], [candidate("c1")]);
+    const line = await screen.findByTestId("batch-block-shortfall");
+    await waitFor(() => expect(line).toHaveTextContent("ولّدنا 13 من 15 — صور الطيور ناقصة"));
+    expect(shortfallSentence({ ...shortfall, reason: "duplicate", stoppedBy: "budget" }, "الطيور")).toBe(
+      "ولّدنا 13 من 15 — الباقي مكرر، والميزانية ما تكفي نعوّضها",
+    );
+    expect(shortfallSentence({ ...shortfall, reason: "missing_audio" }, null)).toBe("ولّدنا 13 من 15 — أصوات ناقصة");
+    expect(shortfallSentence(null, "الطيور")).toBeNull();
+  });
+
+  it("says nothing of a shortfall for a batch that made all it was asked", async () => {
+    openPage([job({ shortfall: null })], [candidate("c1")]);
+    await screen.findByTestId("batch-card-c1");
+    expect(screen.queryByTestId("batch-block-shortfall")).toBeNull();
   });
 
   it("hides AI scores, compatibility and overrides in a detail opened from here, not in the full review", async () => {

@@ -96,7 +96,7 @@ const run = async (
     {
       createSession: () => undefined,
       loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-      beginBatch: jest.fn(),
+      beginBatch: jest.fn(), seedBatch: jest.fn(),
       screen: jest.fn(),
     } as never,
     facts as never,

@@ -57,6 +57,7 @@ import {
 } from '../infrastructure/itunes-song-preview.discovery';
 import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
 import {
+  clearYoutubeLead,
   rankYoutubeVideos,
   YOUTUBE_AUDIO_PROVIDER,
   YOUTUBE_LICENCE_NOTE,
@@ -130,6 +131,19 @@ const WEB_SUGGESTION_LIMIT = 6;
 const DEFAULT_PAUSE_MS = 1_000;
 /** Provenance name for a picture the owner pinned to a record. */
 export const PINNED_MEDIA_PROVIDER = 'owner-pinned';
+/** Who chose a clip the engine picked itself because it clearly led. */
+export const ENGINE_CLEAR_LEAD = 'engine:clear-lead';
+
+const withSuggestions = (
+  plan: CandidateMediaSlot[],
+  slotKey: string,
+  suggestions: CandidateMediaSuggestion[],
+): CandidateMediaSlot[] =>
+  suggestions.length
+    ? plan.map((slot) =>
+        slot.slotKey === slotKey ? { ...slot, suggestions } : slot,
+      )
+    : plan;
 
 /**
  * A real-photo family (`photographOnly`) looks at more of what the catalogues
@@ -203,6 +217,12 @@ export interface MediaEnrichmentInput {
    */
   excludeSourceUrls?: readonly string[];
   /**
+   * The second and last try for a slot the first one left empty: everything
+   * the first try looked at (its `tried`). The search asks for twice as many
+   * results and skips those, so the next ones down get their look.
+   */
+  retryAfter?: readonly string[];
+  /**
    * What is needed to look at an image for the answer written on it. Without
    * it (or with the check switched off) images are attached unlooked-at.
    */
@@ -226,6 +246,8 @@ export interface MediaEnrichmentOutcome {
   resolved: string[];
   /** Slots still waiting, with the reason recorded on each. */
   unresolved: string[];
+  /** Every picture or clip this pass looked at, for `retryAfter`. */
+  tried: string[];
 }
 
 /**
@@ -339,6 +361,17 @@ export class CandidateMediaEnrichmentService {
   }
 
   async enrich(input: MediaEnrichmentInput): Promise<MediaEnrichmentOutcome> {
+    const tried = new Set<string>();
+    const outcome = await this.enrichSlots(input, tried);
+    return { ...outcome, tried: [...tried] };
+  }
+
+  private async enrichSlots(
+    input: MediaEnrichmentInput,
+    tried: Set<string>,
+  ): Promise<Omit<MediaEnrichmentOutcome, 'tried'>> {
+    // A second try reaches further down the same lists.
+    const reach = input.retryAfter ? 2 : 1;
     const requirements = resolveMediaRequirements({
       mechanicKey: input.mechanicKey,
       scopeKey: input.scopeKey,
@@ -385,6 +418,7 @@ export class CandidateMediaEnrichmentService {
           requirement,
           plan,
           revision,
+          tried,
         );
         if (!offered) continue;
         // A pinned YouTube clip: the source and window are already chosen, so
@@ -458,7 +492,10 @@ export class CandidateMediaEnrichmentService {
         wait('MEDIA_CLOSE_UP_PART_UNKNOWN');
         continue;
       }
-      const excluded = new Set(input.excludeSourceUrls ?? []);
+      const excluded = new Set([
+        ...(input.excludeSourceUrls ?? []),
+        ...(input.retryAfter ?? []),
+      ]);
       const usable = (media: DiscoveredMedia): boolean =>
         media.provider === PINNED_MEDIA_PROVIDER ||
         (!excluded.has(media.downloadUrl) &&
@@ -548,12 +585,14 @@ export class CandidateMediaEnrichmentService {
       };
       const shown = (media: DiscoveredMedia) =>
         media.previewUrl ?? media.downloadUrl;
-      const look = (media: DiscoveredMedia) =>
-        lookAt(
+      const look = (media: DiscoveredMedia) => {
+        tried.add(media.downloadUrl);
+        return lookAt(
           shown(media),
           media.provider === PINNED_MEDIA_PROVIDER,
           media.title,
         );
+      };
       const suggest = async (
         offered: DiscoveredMedia[],
       ): Promise<CandidateMediaSuggestion[]> => {
@@ -690,7 +729,7 @@ export class CandidateMediaEnrichmentService {
         // cloud datacenter IPs (staging jobs `6b148136`, `6b15437f`, and
         // `6b156238`), so offering Fandom URLs as suggestions produces
         // unselectable 403 thumbnails in the Admin review UI.
-        const rawWebFound = await this.webSearch(intent);
+        const rawWebFound = await this.webSearch(intent, reach);
         const isWikiaHost = (item: DiscoveredMedia): boolean => {
           try {
             return /(?:^|\.)wikia\.nocookie\.net$/i.test(
@@ -739,14 +778,14 @@ export class CandidateMediaEnrichmentService {
             // (animals prod-1: a 600×400 dolphin, a 500 px Pexels page).
             ...(strict
               ? {
-                  limit: PHOTO_DISCOVERY_LIMIT,
+                  limit: PHOTO_DISCOVERY_LIMIT * reach,
                   minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE,
                 }
-              : { limit: ENRICHMENT_DISCOVERY_LIMIT }),
+              : { limit: ENRICHMENT_DISCOVERY_LIMIT * reach }),
           });
           found = result.candidates.filter(usable);
           if (found.length === 0) {
-            const fromWeb = (await this.webSearch(intent)).filter(usable);
+            const fromWeb = (await this.webSearch(intent, reach)).filter(usable);
             webAsked = true;
             found = fromWeb;
             // "Nobody could be asked" and "nothing exists" need different
@@ -800,7 +839,7 @@ export class CandidateMediaEnrichmentService {
       let webFound: DiscoveredMedia[] | null = webAsked ? [] : null;
       const askWeb = async (): Promise<DiscoveredMedia[]> => {
         if (webFound === null)
-          webFound = (await this.webSearch(intent)).filter(usable);
+          webFound = (await this.webSearch(intent, reach)).filter(usable);
         return webFound;
       };
       const pool = guessed ? [...found, ...(await askWeb())] : confident;
@@ -1016,7 +1055,7 @@ export class CandidateMediaEnrichmentService {
                 const cleaner = this.imageTextCleaner;
                 const cleaned = await this.budgetedGeminiClean(
                   cleanJobId,
-                  `${cleanJobId}:${input.check?.candidateId ?? 'candidate'}:${requirement.slotKey}:gemini-clean`,
+                  `${cleanJobId}:${input.check?.candidateId ?? 'candidate'}:${requirement.slotKey}${reach > 1 ? ':retry' : ''}:gemini-clean`,
                   () =>
                     cleaner.cleanLeakedText({
                       imageBytes: originalStored.bytes,
@@ -1180,6 +1219,7 @@ export class CandidateMediaEnrichmentService {
     requirement: ReturnType<typeof resolveMediaRequirements>[number],
     plan: CandidateMediaSlot[],
     revision: number,
+    tried: Set<string>,
   ): Promise<{
     suggestions: CandidateMediaSuggestion[];
     failureReason: string;
@@ -1207,10 +1247,12 @@ export class CandidateMediaEnrichmentService {
     if (intent.songPreview && intent.skipStore) {
       // A song the model named for a Scope of classics: the store's top
       // result is not trusted, so only the reviewer's YouTube pick counts.
-      const suggestions = await this.youtubeSuggestions(intent);
-      return suggestions.length
-        ? { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' }
-        : { suggestions: [], failureReason: 'AUDIO_NOT_FOUND' };
+      return (
+        (await this.youtubeOffer(intent)) ?? {
+          suggestions: [],
+          failureReason: 'AUDIO_NOT_FOUND',
+        }
+      );
     }
     if (intent.songPreview) {
       const offered = await this.offerSongPart(
@@ -1219,15 +1261,13 @@ export class CandidateMediaEnrichmentService {
         plan,
         revision,
         intent,
+        tried,
       );
       if (offered.attached) return offered;
       // The store has no usable recording of this song (a cartoon theme, an
       // old tape, a sheila): YouTube results go to the reviewer, who listens
-      // and picks. Nothing is attached without that choice.
-      const suggestions = await this.youtubeSuggestions(intent);
-      return suggestions.length
-        ? { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' }
-        : offered;
+      // and picks, unless one of them clearly leads.
+      return (await this.youtubeOffer(intent)) ?? offered;
     }
     const found = await this.offerWikiAudio(
       input,
@@ -1235,6 +1275,7 @@ export class CandidateMediaEnrichmentService {
       plan,
       revision,
       intent,
+      tried,
     );
     if (!intent.youtubeSearch || found?.attached) return found;
     // A game Scope that takes its sounds from YouTube (`game-youtube`): the
@@ -1387,6 +1428,7 @@ export class CandidateMediaEnrichmentService {
     plan: CandidateMediaSlot[],
     revision: number,
     intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+    tried: Set<string>,
   ): Promise<{
     suggestions: CandidateMediaSuggestion[];
     failureReason: string;
@@ -1400,9 +1442,10 @@ export class CandidateMediaEnrichmentService {
     if (!fandom && !this.myInstants) return null;
 
     const auditionEnabled = Boolean(this.audioCheck?.isAvailable());
-    const searchLimit = auditionEnabled
-      ? AUDIO_AUDITION_FETCH_LIMIT
-      : AUDIO_SUGGESTION_LIMIT;
+    const heard = new Set(input.retryAfter ?? []);
+    const searchLimit =
+      (auditionEnabled ? AUDIO_AUDITION_FETCH_LIMIT : AUDIO_SUGGESTION_LIMIT) *
+      (input.retryAfter ? 2 : 1);
     let searchFailed = false;
     let clips: AudioClipCandidate[] = [];
 
@@ -1471,6 +1514,7 @@ export class CandidateMediaEnrichmentService {
       }
     }
 
+    clips = clips.filter(({ suggestion }) => !heard.has(suggestion.downloadUrl));
     if (clips.length === 0) {
       return {
         suggestions: [],
@@ -1511,6 +1555,7 @@ export class CandidateMediaEnrichmentService {
         continue;
       }
       checked += 1;
+      tried.add(suggestion.downloadUrl);
       const verdict = await this.audioCheck!.check({
         jobId: input.check?.jobId,
         reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:${createHash('sha256').update(suggestion.downloadUrl).digest('hex').slice(0, 12)}`,
@@ -1532,8 +1577,13 @@ export class CandidateMediaEnrichmentService {
         unchecked.push(suggestion);
         continue;
       }
-      if (this.audioIngestion && mimetype !== 'audio/ogg') {
-        const ingested = await this.audioIngestion.ingestBytes(bytes);
+      // The first clip the model heard and confirmed clearly leads: it is
+      // attached. The store keeps no Ogg, so one is made an MP3 first where
+      // ffmpeg is there; without it the reviewer's browser still converts it.
+      const playable =
+        mimetype === 'audio/ogg' ? await this.oggAsMp3(bytes) : bytes;
+      if (this.audioIngestion && playable) {
+        const ingested = await this.audioIngestion.ingestBytes(playable);
         if (ingested.status === 'resolved') {
           const next = replaceMediaSlotAsset(
             { mediaPlan: plan, mediaReviewRevision: revision },
@@ -1555,7 +1605,15 @@ export class CandidateMediaEnrichmentService {
             suggestions: [],
             failureReason: '',
             attached: {
-              mediaPlan: next.mediaPlan,
+              // The other clips stay on the card, so the owner can change it.
+              mediaPlan: withSuggestions(
+                next.mediaPlan,
+                requirement.slotKey,
+                clips
+                  .map((entry) => entry.suggestion)
+                  .filter((entry) => entry !== suggestion)
+                  .slice(0, AUDIO_SUGGESTION_LIMIT),
+              ),
               mediaReviewRevision: next.mediaReviewRevision,
               assetUrl: ingested.asset.url,
             },
@@ -1589,6 +1647,7 @@ export class CandidateMediaEnrichmentService {
     plan: CandidateMediaSlot[],
     revision: number,
     intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+    tried: Set<string>,
   ): Promise<{
     suggestions: CandidateMediaSuggestion[];
     failureReason: string;
@@ -1639,7 +1698,7 @@ export class CandidateMediaEnrichmentService {
             ? { termAr: intent.subjectAr.replace(/\s+[-–—]\s+/g, ' ') }
             : {}),
         },
-        { limit: SONG_PREVIEW_MAX_CHECKS },
+        { limit: SONG_PREVIEW_MAX_CHECKS * (input.retryAfter ? 2 : 1) },
       );
     } catch (error) {
       this.logger.warn(
@@ -1647,6 +1706,9 @@ export class CandidateMediaEnrichmentService {
       );
       return none('AUDIO_SEARCH_FAILED');
     }
+    const heard = new Set(input.retryAfter ?? []);
+    songs = songs.filter((song) => !heard.has(song.previewUrl));
+    for (const song of songs) tried.add(song.previewUrl);
     if (!songs.length) return none('AUDIO_NOT_FOUND');
     if (opening) {
       return this.attachSongOpening(
@@ -1869,10 +1931,14 @@ export class CandidateMediaEnrichmentService {
    * The song as YouTube lists it, official channels first. Metadata only:
    * this host cannot fetch the sound, so the choice waits for the fetch tool.
    */
-  private async youtubeSuggestions(
+  private async youtubeOffer(
     intent: NonNullable<ReturnType<typeof audioIntentOf>>,
-  ): Promise<CandidateMediaSuggestion[]> {
-    if (!this.youtube) return [];
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    pendingFetch?: CandidateMediaPendingFetch;
+  } | null> {
+    if (!this.youtube) return null;
     // «الأماكن - محمد عبده»: the Arabic title and singer find the original.
     const subject = intent.subjectAr || intent.subject;
     const [, ...artist] = subject.split(/\s+[-–—]\s+/);
@@ -1891,9 +1957,9 @@ export class CandidateMediaEnrichmentService {
       this.logger.warn(
         `youtube search failed (${subject}): ${error instanceof Error ? error.message : String(error)}`,
       );
-      return [];
+      return null;
     }
-    return rankYoutubeVideos(videos, artists)
+    const suggestions = rankYoutubeVideos(videos, artists)
       .slice(0, YOUTUBE_SUGGESTION_LIMIT)
       .map((video) => ({
         provider: YOUTUBE_AUDIO_PROVIDER,
@@ -1906,6 +1972,48 @@ export class CandidateMediaEnrichmentService {
         mediaType: 'audio' as const,
         ...(video.seconds ? { durationSeconds: video.seconds } : {}),
       }));
+    if (!suggestions.length) return null;
+    // Only a clip that is the song's opening can be cut without a person's
+    // second; a sung part inside the song still waits for one.
+    const lead = intent.openingClipSeconds
+      ? clearYoutubeLead(
+          videos,
+          [subject, intent.subject].map((name) => name.split(/\s+[-–—]\s+/)[0]),
+          artists,
+        )
+      : null;
+    const chosen = lead
+      ? suggestions.find(
+          ({ downloadUrl }) => downloadUrl === youtubeWatchUrl(lead.id),
+        )
+      : undefined;
+    if (!chosen) return { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' };
+    // Exactly what the owner's own pick writes (`requestFetch`). The list
+    // stays on the slot, so the card still lets them change it.
+    return {
+      suggestions,
+      failureReason: MEDIA_AWAITING_LOCAL_FETCH,
+      pendingFetch: {
+        provider: chosen.provider,
+        downloadUrl: chosen.downloadUrl,
+        title: chosen.title,
+        chosenBy: ENGINE_CLEAR_LEAD,
+        chosenAt: new Date().toISOString(),
+      },
+    };
+  }
+
+  /** An Ogg clip as MP3, or null where it cannot be converted here. */
+  private async oggAsMp3(bytes: Buffer): Promise<Buffer | null> {
+    if (!this.trimmer?.isAvailable()) return null;
+    try {
+      return await this.trimmer.toMp3(bytes);
+    } catch (error) {
+      this.logger.warn(
+        `ogg clip not converted: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return null;
+    }
   }
 
   /**
@@ -1969,6 +2077,7 @@ export class CandidateMediaEnrichmentService {
    */
   private async webSearch(
     intent: CandidateMediaIntent,
+    reach = 1,
   ): Promise<DiscoveredMedia[]> {
     if (!this.discovery.hasFallback()) return [];
     try {
@@ -1989,8 +2098,8 @@ export class CandidateMediaEnrichmentService {
         // slicing to `WEB_SUGGESTION_LIMIT`.
         limit:
           intent.pictureSubject?.realm === 'in-anime'
-            ? WEB_SUGGESTION_LIMIT * 2
-            : WEB_SUGGESTION_LIMIT,
+            ? WEB_SUGGESTION_LIMIT * 2 * reach
+            : WEB_SUGGESTION_LIMIT * reach,
         ...(intent.photographOnly
           ? { minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE }
           : {}),

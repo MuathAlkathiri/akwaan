@@ -1326,7 +1326,7 @@ describe('CandidateMediaEnrichmentService', () => {
     const { service, discover } = build({});
     const outcome = await service.enrich(input({ mediaPlan: [settled] }));
     expect(discover).not.toHaveBeenCalled();
-    expect(outcome).toEqual({ set: {}, resolved: [], unresolved: [] });
+    expect(outcome).toMatchObject({ set: {}, resolved: [], unresolved: [] });
   });
 
   it('does nothing for a mechanic with no retrievable image slot', async () => {
@@ -1335,7 +1335,7 @@ describe('CandidateMediaEnrichmentService', () => {
       await service.enrich(
         input({ mechanicKey: 'read-your-opponent', mediaPlan: [] }),
       ),
-    ).toEqual({ set: {}, resolved: [], unresolved: [] });
+    ).toMatchObject({ set: {}, resolved: [], unresolved: [] });
     expect(discover).not.toHaveBeenCalled();
   });
 

@@ -5,6 +5,7 @@ import {
   extractContentIdentity,
 } from './content-identity.policy';
 import { ContentIdentityComparison } from './content-identity.types';
+import { applyDuplicateRule } from './duplicate-rule';
 
 /**
  * Overlap acknowledgment contract (R4-A).
@@ -165,6 +166,8 @@ export function compareBatchCandidates(input: {
   referenceAuthoring?: Record<string, unknown> | null;
   scopeKey?: string;
   worldKey?: string;
+  /** The job's challenge: what counts as a repeat depends on it. */
+  mechanicKey?: string;
 }): {
   comparison: ContentIdentityComparison;
   evidence: OverlapEvidence;
@@ -177,19 +180,23 @@ export function compareBatchCandidates(input: {
     input.referenceDraft,
     input.referenceAuthoring,
   );
-  const comparison = compareContentIdentities(
-    identityOf(
-      input.candidateDraft,
-      candidateMetadata,
-      input.scopeKey,
-      input.worldKey,
-    ),
-    identityOf(
-      input.referenceDraft,
-      referenceMetadata,
-      input.scopeKey,
-      input.worldKey,
-    ),
+  const candidateIdentity = identityOf(
+    input.candidateDraft,
+    candidateMetadata,
+    input.scopeKey,
+    input.worldKey,
+  );
+  const referenceIdentity = identityOf(
+    input.referenceDraft,
+    referenceMetadata,
+    input.scopeKey,
+    input.worldKey,
+  );
+  const comparison = applyDuplicateRule(
+    input.mechanicKey,
+    candidateIdentity,
+    referenceIdentity,
+    compareContentIdentities(candidateIdentity, referenceIdentity),
   );
   const evidence = buildOverlapEvidence({
     code: 'POTENTIAL_OVERLAP_IN_BATCH',

@@ -1,4 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import type {
+  JobShortfall,
+  ReplacementRound,
+} from '../domain/replacement-rounds';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
 import {
   ENGINE_PIPELINE_STAGES,
@@ -127,6 +131,18 @@ export class EngineJobDocument {
 
   @Prop({ type: String, default: null })
   awaitingReviewReason!: string | null;
+
+  /**
+   * The replacement rounds this job started, each written before its paid
+   * call, so a job that comes back after a crash resumes the round it was in
+   * instead of starting one more.
+   */
+  @Prop({ type: [Object], default: undefined })
+  replacementRounds?: ReplacementRound[];
+
+  /** How far short of its target the job ended, and why; null when it did not. */
+  @Prop({ type: Object, default: null })
+  shortfall?: JobShortfall | null;
 }
 
 export type EngineJob = HydratedDocument<EngineJobDocument>;
