@@ -27,6 +27,7 @@ import {
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
+import type { FactVerificationResult } from '../domain/fact-verification.types';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import {
   ODD_PIECE_SLUG,
@@ -787,6 +788,7 @@ export class ContentEngineOrchestratorService {
           (await this.songLengths?.verify(row)) ??
           (await this.fcCards?.verify(row)) ??
           this.dishRecords().verify(row) ??
+          verifyComposedVisualCandidate(row) ??
           verifyBankDirectCandidate({
             authoring: row.authoring,
             factualClaims: row.factualClaims,
@@ -1319,6 +1321,47 @@ export class ContentEngineOrchestratorService {
       throw new LeaseLostError(job.jobId, job.leaseEpoch);
     }
   }
+}
+
+/**
+ * Composed-visual items (SVG puzzles, drawn Bomb/Closest cards, recorded tables)
+ * are verified by construction: the same code that drew the picture computed the
+ * answer, so they must never spend web-search (Serper) or LLM-assessor calls.
+ */
+function verifyComposedVisualCandidate(row: {
+  authoring?: Record<string, unknown> | null;
+  factualClaims?: readonly string[] | null;
+}): FactVerificationResult | null {
+  const composed = (
+    row.authoring as {
+      composedVisual?: { familyKey?: string; failureReason?: string };
+    } | null
+  )?.composedVisual;
+  if (!composed || composed.failureReason) return null;
+  const now = new Date().toISOString();
+  const claims = (row.factualClaims ?? [])
+    .filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
+    .map((claim) => ({
+      claim,
+      state: 'SUPPORTED' as const,
+      evidence: [
+        {
+          sourceId: 'akwaan-composer',
+          sourceName: 'Akwaan deterministic composer',
+          url: '',
+          excerpt: claim,
+          retrievedAt: now,
+          relation: 'supports' as const,
+        },
+      ],
+      attempts: 0,
+      reason: 'VERIFIED_BY_COMPOSED_VISUAL',
+    }));
+  return {
+    state: 'SUPPORTED',
+    claims,
+    automaticAdvance: true,
+  };
 }
 
 /** The question as players will read it, for a model that is shown its image. */
