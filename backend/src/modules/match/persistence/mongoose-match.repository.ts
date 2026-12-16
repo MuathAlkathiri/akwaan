@@ -179,6 +179,7 @@ export class MongooseMatchRepository implements MatchRepository {
       status: state.status,
       stage: state.stage,
       stageEnteredAt: state.stageEnteredAt,
+      stageHistory: state.stageHistory,
       revision: state.revision,
       processedCommandIds: state.processedCommandIds,
       teams: state.teams,
@@ -214,6 +215,10 @@ export class MongooseMatchRepository implements MatchRepository {
       status: document.status,
       stage: document.stage,
       stageEnteredAt: new Date(document.stageEnteredAt),
+      stageHistory: document.stageHistory?.map((entry) => ({
+        stage: entry.stage,
+        enteredAt: new Date(entry.enteredAt),
+      })),
       revision: document.revision,
       processedCommandIds: document.processedCommandIds ?? [],
       teams: document.teams,

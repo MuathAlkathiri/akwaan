@@ -215,6 +215,12 @@ export interface MatchChallengeResult {
   completedAt: Date;
 }
 
+/** One stage the Match entered, and when. */
+export interface MatchStageEntry {
+  stage: MatchStage;
+  enteredAt: Date;
+}
+
 export interface MatchState {
   id: string;
   liveSessionId: string;
@@ -223,6 +229,12 @@ export interface MatchState {
   status: MatchStatus;
   stage: MatchStage;
   stageEnteredAt: Date;
+  /**
+   * Every stage entered, oldest first, so the time between stages can be
+   * measured (`ai/scripts/match_stage_times.py`). Never read by gameplay and
+   * never sent to a client. Absent on a Match stored before it existed.
+   */
+  stageHistory?: MatchStageEntry[];
   teams: MatchTeam[];
   /** Exactly one server-owned Double token per team for the whole Match. */
   teamDoubles: MatchTeamDouble[];
@@ -261,6 +273,8 @@ export interface MatchState {
 }
 
 const MAX_PROCESSED_COMMANDS = 200;
+/** Twelve challenges enter about 48 stages; the rest is room for cancelled ones. */
+const MAX_STAGE_HISTORY = 200;
 const NEXT_CHALLENGE_DOUBLE_POSITION = '__next__';
 
 /**
@@ -347,6 +361,7 @@ export class Match {
       status: MatchStatus.ACTIVE,
       stage: MatchStage.BOARD,
       stageEnteredAt: input.now,
+      stageHistory: [{ stage: MatchStage.BOARD, enteredAt: input.now }],
       teams: input.teams.map((team) => ({ ...team })),
       teamDoubles: input.teams.map((team) => ({
         teamId: team.id,
@@ -1181,6 +1196,13 @@ export class Match {
   serialize(): MatchState {
     return {
       ...this.state,
+      ...(this.state.stageHistory
+        ? {
+            stageHistory: this.state.stageHistory.map((entry) => ({
+              ...entry,
+            })),
+          }
+        : {}),
       teams: this.state.teams.map((team) => ({ ...team })),
       teamDoubles: this.state.teamDoubles.map((token) => ({ ...token })),
       selections: this.state.selections.map((selection) => ({ ...selection })),
@@ -1322,6 +1344,13 @@ export class Match {
   }
 
   private enterStage(stage: MatchStage, now: Date): void {
+    // A Match stored before the history existed starts it at the stage it is in.
+    const history = this.state.stageHistory ?? [
+      { stage: this.state.stage, enteredAt: this.state.stageEnteredAt },
+    ];
+    this.state.stageHistory = [...history, { stage, enteredAt: now }].slice(
+      -MAX_STAGE_HISTORY,
+    );
     this.state.stage = stage;
     this.state.stageEnteredAt = now;
   }

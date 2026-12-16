@@ -34,6 +34,14 @@ export class MatchDocument {
   @Prop({ required: true })
   stageEnteredAt!: Date;
 
+  /**
+   * Every stage entered and when, for the stage-times report only. No default:
+   * a Match stored before this existed has none, and an empty list would claim
+   * it had never entered a stage.
+   */
+  @Prop({ type: SchemaTypes.Mixed })
+  stageHistory?: Array<{ stage: string; enteredAt: Date }>;
+
   @Prop({ required: true })
   revision!: number;
 
