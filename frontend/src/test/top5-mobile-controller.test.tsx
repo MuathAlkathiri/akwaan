@@ -197,7 +197,10 @@ describe("the phone is a decision controller", () => {
     expect(screen.queryByTestId("top5-keep")).toBeNull();
     expect(screen.queryByTestId("top5-give")).toBeNull();
     expect(screen.getByTestId("top5-waiting")).toHaveTextContent(
-      "مُعاذ هو صاحب القرار",
+      "عيونكم على التلفزيون",
+    );
+    expect(screen.getByTestId("top5-waiting")).toHaveTextContent(
+      "ناقشوا البطاقة، والقرار عند مُعاذ",
     );
   });
 

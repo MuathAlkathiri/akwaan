@@ -801,10 +801,10 @@ describe("every other phone waits, and waits empty", () => {
   /** A teammate on the active team who is not the active participant. */
   const peer = () => runtimeOf({}, []);
 
-  it("gives an active-team peer a status and nothing else", () => {
+  it("sends an active-team peer to the television and nothing else", () => {
     renderPhone(peer());
     const waiting = screen.getByTestId("bomb-phone-waiting");
-    expect(waiting).toHaveTextContent("مُعاذ يجاوب الآن");
+    expect(waiting).toHaveTextContent("عيونكم على التلفزيون");
     expect(screen.queryByTestId("bomb-phone-answer")).toBeNull();
     expect(screen.queryByTestId("bomb-phone-voice")).toBeNull();
     expect(screen.queryByTestId("bomb-phone-skip")).toBeNull();
@@ -850,7 +850,7 @@ describe("every other phone waits, and waits empty", () => {
       ),
     );
     expect(screen.getByTestId("bomb-phone-waiting")).toHaveTextContent(
-      "الدور على الفريق الآخر",
+      "عيونكم على التلفزيون",
     );
     expect(screen.queryByTestId("bomb-phone-clock")).toBeNull();
   });
@@ -889,7 +889,7 @@ describe("ownership follows the server, never a team comparison", () => {
     expect(screen.queryByTestId("bomb-phone-clock")).toBeNull();
     expect(document.body.textContent).not.toContain(PROMPT);
     expect(screen.getByTestId("bomb-phone-waiting")).toHaveTextContent(
-      "سالم يجاوب الآن",
+      "عيونكم على التلفزيون",
     );
     // Nothing under the shell remounted.
     expect(screen.getByTestId("mobile-shell-main")).toBe(shellNode);

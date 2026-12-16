@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import { Bell, BellOff } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -8,6 +9,12 @@ import { QuestionVerdict } from "../../components/question-verdict";
 import { useLiveSession } from "../../hooks/live-session-context";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchStageKey } from "../types";
+import { phoneCanAct } from "../phone-turn";
+import {
+  usePrimeTurnSound,
+  useTurnAlertPreference,
+  useTurnCue,
+} from "./turn-alert";
 
 /**
  * The frame a player's phone plays the whole Match inside.
@@ -83,14 +90,9 @@ export function mobilePhaseOf(snapshot?: LiveSessionSnapshot): MobilePhase {
   if (stage === "challenge") {
     const gameplay = snapshot?.gameplay;
     if (!gameplay) return "waiting";
-    // The server lists what this phone may do right now. An empty list is its
-    // word that the phone has nothing to press — the other team's turn, or a
-    // teammate holding the decision — so the shell does not claim «دوركم».
-    // Which action, and why, stays the mechanic's business.
-    return Array.isArray(gameplay.availableActions) &&
-      gameplay.availableActions.length === 0
-      ? "waiting"
-      : "action";
+    // Whether there is something to press is read in `phone-turn`, from the
+    // fields each mechanic's own controls already go by.
+    return phoneCanAct(gameplay) ? "action" : "waiting";
   }
   if (stage === "challenge_result" || stage === "match_complete") {
     return "complete";
@@ -107,13 +109,18 @@ const PHASE_LABEL: Record<MobilePhase, string> = {
 
 export function MobileGameplayShell({
   participantId,
+  turnAlert = true,
   children,
 }: {
   participantId?: string;
+  /** Off for a phone that is only drawn, such as the challenge explainer's. */
+  turnAlert?: boolean;
   children: React.ReactNode;
 }) {
   const { snapshot } = useLiveSession();
   const phase = mobilePhaseOf(snapshot);
+  const turns = useTurnCue(turnAlert && snapshot ? phase : undefined);
+  usePrimeTurnSound(turnAlert);
   const contentItemId = snapshot?.gameplay?.currentContentItemId;
   const participant = participantId
     ? snapshot?.participants.find((person) => person.id === participantId)
@@ -153,13 +160,25 @@ export function MobileGameplayShell({
           <div className="sticky top-[env(safe-area-inset-top)] z-20 shrink-0">
             <header
               data-testid="mobile-shell-header"
-              className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 py-2.5"
+              // The team's own colour while this phone has something to press,
+              // plain the rest of the time.
+              className={cn(
+                "flex shrink-0 items-center justify-between gap-2 px-3 py-2.5",
+                phase === "action" && identity
+                  ? cn(identity.solid, "border-x-0 border-t-0 shadow-none")
+                  : "border-b-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))]",
+              )}
             >
               <div className="min-w-0">
-                <p className="truncate text-small font-bold text-brand-slate">
+                <p
+                  className={cn(
+                    "truncate text-small font-bold",
+                    !(phase === "action" && identity) && "text-brand-slate",
+                  )}
+                >
                   {challengeName?.worldName ?? "أكوان"}
                 </p>
-                <p className="truncate font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+                <p className="truncate font-display text-body font-extrabold">
                   {challengeName?.challengeName ?? "المباراة"}
                 </p>
               </div>
@@ -190,9 +209,23 @@ export function MobileGameplayShell({
                   )}
                 />
                 <span className="min-w-0 truncate">أنت مع {team.name}</span>
+                {turnAlert && <TurnAlertSwitch />}
               </div>
             )}
           </div>
+
+          {/* Keyed by the turn, so each one is drawn and fades exactly once. */}
+          {turns > 0 && (
+            <span
+              key={turns}
+              aria-hidden
+              data-testid="mobile-turn-flash"
+              className={cn(
+                "akwaan-turn-flash pointer-events-none fixed inset-0 z-30",
+                identity?.dot ?? "bg-[hsl(var(--brand-gold))]",
+              )}
+            />
+          )}
 
           {/* One fixed position for the Match router. `min-h-0` lets a tall mechanic
           scroll inside this region instead of growing the page, and the region
@@ -228,6 +261,28 @@ export function MobileGameplayShell({
         </div>
       </MobileParticipantContext.Provider>
     </MobileSurfaceContext.Provider>
+  );
+}
+
+/** «تنبيه دوري»: whether this phone sounds and vibrates when its turn comes. */
+function TurnAlertSwitch() {
+  const [enabled, setEnabled] = useTurnAlertPreference();
+  const Icon = enabled ? Bell : BellOff;
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={enabled}
+      data-testid="turn-alert-switch"
+      onClick={() => setEnabled(!enabled)}
+      className={cn(
+        "ms-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] px-3 font-sans text-small font-bold",
+        enabled ? "bg-white" : "bg-transparent text-brand-slate",
+      )}
+    >
+      <Icon className="size-4" aria-hidden />
+      تنبيه دوري
+    </button>
   );
 }
 

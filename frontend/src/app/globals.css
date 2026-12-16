@@ -448,6 +448,16 @@
   100% { transform: translateY(0); }
 }
 
+/* «دورك»: the phone's whole screen in the team's colour, once, then gone. */
+@keyframes akwaan-turn-flash {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes akwaan-shake {
   0%,
   100% {
@@ -478,6 +488,10 @@
 
   .akwaan-shake {
     animation: akwaan-shake var(--motion-base) ease-in-out;
+  }
+
+  .akwaan-turn-flash {
+    animation: akwaan-turn-flash 400ms ease-out both;
   }
 
   .akwaan-hero-logo-in {
@@ -862,7 +876,8 @@
   .animate-reveal-fade {
     animation: reveal-fade 0.3s ease-out both;
   }
-  .animate-reveal-burst {
+  .animate-reveal-burst,
+  .akwaan-turn-flash {
     display: none;
   }
 }

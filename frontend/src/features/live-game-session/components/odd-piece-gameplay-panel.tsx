@@ -48,6 +48,7 @@ import {
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cssZoomOf } from "@/components/layout/host-scale";
 import { WatchOnly } from "./watch-only";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 export function OddPieceGameplayPanel({
   runtime,
@@ -450,6 +451,21 @@ function OddPieceHotspotPhoneController({
   const watchingTap = view.phase === "answering" && view.canAnswer && !mayAct;
   const seconds =
     remainingMs !== undefined ? Math.max(0, Math.ceil(remainingMs / 1000)) : 0;
+  // One attempt per picture. A team that spent it has nothing left to look for
+  // on its own phone; a team that still may claim keeps the picture to zoom.
+  if (
+    view.attemptUsed &&
+    (view.phase === "open" || view.phase === "answering") &&
+    !view.canClaim &&
+    !view.canAnswer
+  ) {
+    return (
+      <WatchTheTv
+        testId="odd-piece-v2-phone-waiting"
+        note="راحت فرصتكم في هالصورة."
+      />
+    );
+  }
   return (
     <ChallengeFrame
       compact

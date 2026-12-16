@@ -21,6 +21,7 @@ import {
   type LaqathaClueView,
 } from "../match/laqatha.presentation";
 import { getMediaUrl } from "@/lib/api/media-url";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 /**
  * Both القطها windows — each clue and the claimer's answer — run ten seconds
@@ -102,15 +103,6 @@ export function LaqathaGameplayPanel({
 
   const teamName = (teamId?: string | null) =>
     snapshot?.teams.find((team) => team.id === teamId)?.name ?? "الفريق";
-  // The team this phone waits for once its own attempt is spent: whichever
-  // team it is not. Never a fixed «الفريق الثاني» — that is the second team's
-  // own name, so a failing second team was told to wait for itself.
-  const opponentName =
-    (view.actorTeamId &&
-      snapshot?.teams.find(
-        (team) => team.id !== view.actorTeamId && team.active !== false,
-      )?.name) ||
-    "الخصم";
   const phone = actor === "participant";
   const live = connection === "connected";
   // Any authoritative move releases the guard: the phase changing, a new movie,
@@ -143,6 +135,24 @@ export function LaqathaGameplayPanel({
     send("submit-laqatha", { answer: answer.trim() });
     setAnswer("");
   };
+
+  const claiming = view.phase === "claiming";
+  if (
+    phone &&
+    ((view.phase === "revealing" && !(view.canClaim && can("claim-laqatha"))) ||
+      (claiming && !(view.canSubmit && can("submit-laqatha"))))
+  ) {
+    return (
+      <WatchTheTv
+        testId={claiming ? "laqatha-answer-locked" : "laqatha-claim-blocked"}
+        {...(view.attemptUsed
+          ? { note: "راحت محاولتكم لهذا الفيلم." }
+          : view.claimOwnerTeamId
+            ? { note: "لو غلطوا، الفرصة ترجع لكم." }
+            : {})}
+      />
+    );
+  }
 
   return (
     <ChallengeFrame
@@ -264,48 +274,35 @@ export function LaqathaGameplayPanel({
             className="flex min-h-0 flex-1 flex-col text-center"
             data-testid="laqatha-claim-cta"
           >
-            {view.canClaim && can("claim-laqatha") ? (
-              <>
-                {/* Not waiting — deciding. The only question here is *when*
+            <>
+              {/* Not waiting — deciding. The only question here is *when*
                     to buzz, and the reward falling with every clue is what
                     makes it a question, so it is what the space holds. */}
-                <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4">
-                  <p className="text-small font-black text-muted-foreground">
-                    الجائزة الآن
-                  </p>
-                  <p className="akwaan-numeral text-display font-black text-foreground">
-                    {view.currentReward ?? "—"}
-                  </p>
-                  <p className="text-small font-bold text-muted-foreground">
-                    تنزل مع كل دليل — تابعوا الأدلة على الشاشة
-                  </p>
-                </div>
-                {/* One dominant action, sized for a thumb that is about to move
+              <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4">
+                <p className="text-small font-black text-muted-foreground">
+                  الجائزة الآن
+                </p>
+                <p className="akwaan-numeral text-display font-black text-foreground">
+                  {view.currentReward ?? "—"}
+                </p>
+                <p className="text-small font-bold text-muted-foreground">
+                  تنزل مع كل دليل — تابعوا الأدلة على الشاشة
+                </p>
+              </div>
+              {/* One dominant action, sized for a thumb that is about to move
                     fast. Nothing else on this screen competes with it. */}
-                <MobileActionArea>
-                  <Button
-                    size="lg"
-                    disabled={!live || Boolean(sending)}
-                    onClick={claim}
-                    data-testid="laqatha-claim"
-                    className="h-20 w-full text-h3 font-black"
-                  >
-                    {sending === "claim" ? "جارٍ حجز الإجابة…" : "جاوب"}
-                  </Button>
-                </MobileActionArea>
-              </>
-            ) : (
-              <p
-                className="flex flex-1 items-center justify-center px-4 font-black text-muted-foreground"
-                data-testid="laqatha-claim-blocked"
-              >
-                {view.attemptUsed
-                  ? `انتهت محاولة فريقكم لهذا الفيلم. ننتظر ${opponentName}.`
-                  : view.claimOwnerTeamId
-                    ? `${teamName(view.claimOwnerTeamId)} حجز الإجابة. لو غلط، الفرصة ترجع لكم.`
-                    : "تابعوا الأدلة على الشاشة."}
-              </p>
-            )}
+              <MobileActionArea>
+                <Button
+                  size="lg"
+                  disabled={!live || Boolean(sending)}
+                  onClick={claim}
+                  data-testid="laqatha-claim"
+                  className="h-20 w-full text-h3 font-black"
+                >
+                  {sending === "claim" ? "جارٍ حجز الإجابة…" : "جاوب"}
+                </Button>
+              </MobileActionArea>
+            </>
           </section>
         )}
 
@@ -314,49 +311,38 @@ export function LaqathaGameplayPanel({
             className="flex min-h-0 flex-1 flex-col text-center"
             data-testid="laqatha-answer"
           >
-            {view.canSubmit && can("submit-laqatha") ? (
-              <div className="flex min-h-0 flex-1 flex-col">
-                <div className="flex flex-1 flex-col justify-center gap-2">
-                  <p className="text-body font-black text-brand-gold">
-                    الإجابة لكم
-                  </p>
-                  {/* Five seconds. The field takes focus immediately and there is
+            <div className="flex min-h-0 flex-1 flex-col">
+              <div className="flex flex-1 flex-col justify-center gap-2">
+                <p className="text-body font-black text-brand-gold">
+                  الإجابة لكم
+                </p>
+                {/* Five seconds. The field takes focus immediately and there is
                       nothing to read first — every element here costs typing time. */}
-                  <Input
-                    autoFocus
-                    autoComplete="off"
-                    value={answer}
-                    onChange={(event) => setAnswer(event.target.value)}
-                    placeholder="اسم الفيلم"
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") submit();
-                    }}
-                    data-testid="laqatha-answer-input"
-                    className="h-16 rounded-[var(--radius)] border-2 text-center text-h3 font-black focus-visible:border-brand-gold"
-                  />
-                </div>
-                <MobileActionArea>
-                  <Button
-                    size="lg"
-                    disabled={!live || Boolean(sending) || !answer.trim()}
-                    onClick={submit}
-                    data-testid="laqatha-answer-submit"
-                    className="h-14 w-full text-body font-black"
-                  >
-                    {sending === "answer" ? "جارٍ الإرسال…" : "إرسال"}
-                  </Button>
-                </MobileActionArea>
+                <Input
+                  autoFocus
+                  autoComplete="off"
+                  value={answer}
+                  onChange={(event) => setAnswer(event.target.value)}
+                  placeholder="اسم الفيلم"
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") submit();
+                  }}
+                  data-testid="laqatha-answer-input"
+                  className="h-16 rounded-[var(--radius)] border-2 text-center text-h3 font-black focus-visible:border-brand-gold"
+                />
               </div>
-            ) : (
-              <p
-                className="flex flex-1 items-center justify-center px-4 font-black text-muted-foreground"
-                data-testid="laqatha-answer-locked"
-              >
-                {view.attemptUsed
-                  ? "انتهت محاولة فريقكم لهذا الفيلم."
-                  : "الفريق الثاني يحاول يجاوب…"}
-              </p>
-            )}
+              <MobileActionArea>
+                <Button
+                  size="lg"
+                  disabled={!live || Boolean(sending) || !answer.trim()}
+                  onClick={submit}
+                  data-testid="laqatha-answer-submit"
+                  className="h-14 w-full text-body font-black"
+                >
+                  {sending === "answer" ? "جارٍ الإرسال…" : "إرسال"}
+                </Button>
+              </MobileActionArea>
+            </div>
           </section>
         )}
 

@@ -44,6 +44,7 @@ import {
   type ComboView,
 } from "../match/combo.presentation";
 import { WatchOnly } from "./watch-only";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 type Sending = "answer" | "cash-out" | "continue" | "force" | undefined;
 
@@ -201,7 +202,6 @@ export function ComboGameplayPanel({
         live={live}
         remainingMs={remainingMs}
         can={can}
-        teamName={teamName}
         submit={submit}
         decide={decide}
         force={force}
@@ -291,14 +291,6 @@ export function ComboGameplayPanel({
               >
                 <BidiText>{comboPromptText(view)}</BidiText>
               </h2>
-              {view.assignedParticipantId && (
-                <p
-                  className="text-lead font-bold text-brand-slate"
-                  data-testid="combo-turn-holder"
-                >
-                  الجوال مع <bdi>{holderName}</bdi>
-                </p>
-              )}
             </div>
 
             {view.isActiveTeam ? (
@@ -660,7 +652,6 @@ function PhoneComboController({
   live,
   remainingMs,
   can,
-  teamName,
   submit,
   decide,
   force,
@@ -681,7 +672,6 @@ function PhoneComboController({
   live: boolean;
   remainingMs?: number;
   can: (action: string) => boolean;
-  teamName: (id: string) => string;
   submit: () => void;
   decide: (decision: "cash-out" | "continue") => void;
   force: () => void;
@@ -698,6 +688,30 @@ function PhoneComboController({
   const holds = view.isActiveTeam && view.isAssignedActor;
   const coaching = view.isActiveTeam && !view.isAssignedActor;
   const running = view.phase !== "completed" && view.phase !== "run-complete";
+  const mayForce = view.canArmComboBreak && can("arm-combo-break");
+
+  // The other team's run is on the television. This phone only speaks up while
+  // it can still force them, or to remind its own team that it did.
+  if (
+    awaitingOpponent &&
+    (view.phase === "question" || (view.phase === "decision" && !reveal)) &&
+    !(view.phase === "question" && mayForce)
+  ) {
+    return (
+      <WatchTheTv
+        testId="combo-phone-opponent-run"
+        {...(view.phase === "question" && view.ownComboBreakArmed
+          ? {
+              note: (
+                <span data-testid="combo-phone-force-sent">
+                  ورّطتوهم. ننتظر إجابتهم…
+                </span>
+              ),
+            }
+          : {})}
+      />
+    );
+  }
 
   return (
     <ChallengeFrame
@@ -816,69 +830,63 @@ function PhoneComboController({
             className="flex min-h-0 flex-1 flex-col"
             data-testid="combo-phone-decision"
           >
-            {holds || coaching ? (
-              <WatchOnly
-                when={coaching}
-                holderName={holderName}
-                testId="combo-phone-coaching"
-              >
-                <>
-                  <div className="flex flex-1 flex-col items-center justify-center gap-2">
-                    <p className="font-display text-h2 font-black">
-                      نوقف ولا نكمل؟
+            <WatchOnly
+              when={coaching}
+              holderName={holderName}
+              testId="combo-phone-coaching"
+            >
+              <>
+                <div className="flex flex-1 flex-col items-center justify-center gap-2">
+                  <p className="font-display text-h2 font-black">
+                    نوقف ولا نكمل؟
+                  </p>
+                  {view.questionNumber < view.questionsPerRun && (
+                    <p className="text-small text-brand-slate">
+                      السؤال الجاي: {view.questionNumber + 1} من{" "}
+                      {view.questionsPerRun}
                     </p>
-                    {view.questionNumber < view.questionsPerRun && (
-                      <p className="text-small text-brand-slate">
-                        السؤال الجاي: {view.questionNumber + 1} من{" "}
-                        {view.questionsPerRun}
-                      </p>
-                    )}
-                  </div>
-                  <MobileActionArea className="gap-3.5">
-                    {(coaching || can("cash-out-combo")) && (
-                      <button
-                        type="button"
-                        disabled={!live || Boolean(sending)}
-                        onClick={() => decide("cash-out")}
-                        className={cn(
-                          PHONE_CHOICE,
-                          "bg-[hsl(var(--brand-gold))]",
-                        )}
-                        data-testid="combo-phone-cash-out"
-                      >
-                        <span className="font-display text-h3 font-black">
-                          {sending === "cash-out" ? "نثبّت…" : "ثبّت"}
-                        </span>
-                        <span className="text-small leading-ui">
-                          خذوا {pointsLabel(comboStreakPoints(view))} وانهوا
-                          جولتكم
-                        </span>
-                      </button>
-                    )}
-                    {(coaching || can("continue-combo")) && (
-                      <button
-                        type="button"
-                        disabled={!live || Boolean(sending)}
-                        onClick={() => decide("continue")}
-                        className={cn(PHONE_CHOICE, "bg-white")}
-                        data-testid="combo-phone-continue"
-                      >
-                        <span className="font-display text-h3 font-black">
-                          {sending === "continue" ? "نكمّل…" : "كمّل"}
-                        </span>
-                        <span className="text-small leading-ui">
-                          الرصيد كله على المحك
-                        </span>
-                      </button>
-                    )}
-                  </MobileActionArea>
-                </>
-              </WatchOnly>
-            ) : (
-              <PhoneWaiting>
-                {teamName(view.activeTeamId)} يقررون الحين…
-              </PhoneWaiting>
-            )}
+                  )}
+                </div>
+                <MobileActionArea className="gap-3.5">
+                  {(coaching || can("cash-out-combo")) && (
+                    <button
+                      type="button"
+                      disabled={!live || Boolean(sending)}
+                      onClick={() => decide("cash-out")}
+                      className={cn(
+                        PHONE_CHOICE,
+                        "bg-[hsl(var(--brand-gold))]",
+                      )}
+                      data-testid="combo-phone-cash-out"
+                    >
+                      <span className="font-display text-h3 font-black">
+                        {sending === "cash-out" ? "نثبّت…" : "ثبّت"}
+                      </span>
+                      <span className="text-small leading-ui">
+                        خذوا {pointsLabel(comboStreakPoints(view))} وانهوا
+                        جولتكم
+                      </span>
+                    </button>
+                  )}
+                  {(coaching || can("continue-combo")) && (
+                    <button
+                      type="button"
+                      disabled={!live || Boolean(sending)}
+                      onClick={() => decide("continue")}
+                      className={cn(PHONE_CHOICE, "bg-white")}
+                      data-testid="combo-phone-continue"
+                    >
+                      <span className="font-display text-h3 font-black">
+                        {sending === "continue" ? "نكمّل…" : "كمّل"}
+                      </span>
+                      <span className="text-small leading-ui">
+                        الرصيد كله على المحك
+                      </span>
+                    </button>
+                  )}
+                </MobileActionArea>
+              </>
+            </WatchOnly>
           </section>
         )}
 
@@ -938,52 +946,34 @@ function PhoneComboController({
             className="flex min-h-0 flex-1 flex-col gap-3.5"
             data-testid="combo-phone-opponent-run"
           >
-            {view.canArmComboBreak && can("arm-combo-break") ? (
-              <>
-                <div className="flex flex-1 flex-col items-center justify-center gap-3">
-                  <span className="inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
-                    عندكم شحنة وحدة
-                  </span>
-                  <p className="font-display text-h2 font-black">
-                    ورّطهم
-                  </p>
-                  <p className="text-body text-brand-slate">
-                    لو جاوبوا هالسؤال صح، ما يقدرون يثبّتون، وينجبرون على سؤال
-                    زيادة: صح <bdi dir="ltr">+2</bdi>، غلط يروح رصيدهم كله. ما
-                    يدرون إلا بعد ما يجاوبون.
-                  </p>
-                </div>
-                <MobileActionArea>
-                  <button
-                    type="button"
-                    disabled={!live || Boolean(sending)}
-                    onClick={force}
-                    className={cn(
-                      NAVY_PILL,
-                      "min-h-[66px] w-full shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                    )}
-                    data-testid="combo-phone-force"
-                  >
-                    {sending === "force" ? "نورّطهم…" : "ورّطهم"}
-                  </button>
-                  <p className="text-small text-brand-slate">
-                    تنصرف الشحنة حتى لو غلطوا من نفسهم.
-                  </p>
-                </MobileActionArea>
-              </>
-            ) : (
-              <PhoneWaiting>
-                {teamName(view.activeTeamId)} يجاوبون الحين…
-              </PhoneWaiting>
-            )}
-            {view.ownComboBreakArmed && (
-              <p
-                className="mt-auto rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-4 font-bold"
-                data-testid="combo-phone-force-sent"
-              >
-                ورّطتوهم. ننتظر إجابتهم…
+            <div className="flex flex-1 flex-col items-center justify-center gap-3">
+              <span className="inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
+                عندكم شحنة وحدة
+              </span>
+              <p className="font-display text-h2 font-black">ورّطهم</p>
+              <p className="text-body text-brand-slate">
+                لو جاوبوا هالسؤال صح، ما يقدرون يثبّتون، وينجبرون على سؤال
+                زيادة: صح <bdi dir="ltr">+2</bdi>، غلط يروح رصيدهم كله. ما يدرون
+                إلا بعد ما يجاوبون.
               </p>
-            )}
+            </div>
+            <MobileActionArea>
+              <button
+                type="button"
+                disabled={!live || Boolean(sending)}
+                onClick={force}
+                className={cn(
+                  NAVY_PILL,
+                  "min-h-[66px] w-full shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+                )}
+                data-testid="combo-phone-force"
+              >
+                {sending === "force" ? "نورّطهم…" : "ورّطهم"}
+              </button>
+              <p className="text-small text-brand-slate">
+                تنصرف الشحنة حتى لو غلطوا من نفسهم.
+              </p>
+            </MobileActionArea>
           </section>
         )}
 
@@ -1020,14 +1010,6 @@ function PhoneComboController({
         )}
       </div>
     </ChallengeFrame>
-  );
-}
-
-function PhoneWaiting({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="flex flex-1 items-center justify-center px-4 text-lead font-bold text-brand-slate">
-      {children}
-    </p>
   );
 }
 

@@ -76,7 +76,9 @@ export type CountdownCue =
   | "answer-correct"
   | "answer-wrong"
   | "answer-celebrate"
-  | "answer-nobody";
+  | "answer-nobody"
+  /** A player's own phone calling them back: something to press (`turn-alert`). */
+  | "your-turn";
 
 /**
  * The cue for one observed step of the countdown, or none.

@@ -2,7 +2,6 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import {
-  Bomb,
   Loader2,
   Mic,
   Pause,
@@ -62,6 +61,7 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 function BombItemImage({ url, altText }: { url: string; altText: string }) {
   const [state, setState] = useState<"loading" | "loaded" | "unavailable">(
@@ -763,33 +763,7 @@ export function BombGameplayPanel({
     // all no clock. The exact remaining time is the acting player's instrument
     // and the room's drama — a teammate reading it off their own screen would be
     // playing a different game from the one on the wall.
-    const waitingForTeammate =
-      Boolean(activeTeamId) &&
-      snapshot?.participants.find(
-        (person) => person.id === round?.activeParticipantId,
-      );
-    return (
-      <section
-        dir="rtl"
-        data-testid="bomb-phone-waiting"
-        className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 text-center"
-      >
-        <span
-          aria-hidden
-          className="grid size-14 place-items-center rounded-full border border-border bg-muted/50"
-        >
-          <Bomb className="size-7 text-muted-foreground" />
-        </span>
-        <p className="text-body font-black text-foreground">
-          {waitingForTeammate
-            ? `${waitingForTeammate.displayName} يجاوب الآن`
-            : "الدور على الفريق الآخر"}
-        </p>
-        <p className="text-small font-bold text-muted-foreground">
-          تابعوا الشاشة.
-        </p>
-      </section>
-    );
+    return <WatchTheTv testId="bomb-phone-waiting" />;
   }
 
   if (phone) {
