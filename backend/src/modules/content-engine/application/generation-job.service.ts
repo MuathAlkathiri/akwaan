@@ -24,6 +24,10 @@ import {
   isValidBatchIntentId,
 } from '../domain/generation-specification';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
+import type {
+  JobShortfall,
+  ReplacementRound,
+} from '../domain/replacement-rounds';
 import type { GenerationPlan } from './generation-planner.service';
 
 export interface SubmitJobInput {
@@ -644,12 +648,34 @@ export class GenerationJobService {
     }
   }
 
+  /** Record the replacement rounds started so far, under the same fence. */
+  async recordReplacementRounds(input: {
+    jobId: string;
+    leaseEpoch: number;
+    rounds: readonly ReplacementRound[];
+  }): Promise<void> {
+    const updated = await this.jobs
+      .updateOne(
+        {
+          _id: input.jobId,
+          leaseEpoch: input.leaseEpoch,
+          status: 'leased',
+        },
+        { $set: { replacementRounds: input.rounds } },
+      )
+      .exec();
+    if (updated.matchedCount !== 1) {
+      throw new LeaseLostError(input.jobId, input.leaseEpoch);
+    }
+  }
+
   /** End the automated slice without claiming approval or ContentItem creation. */
   async awaitReview(input: {
     jobId: string;
     leaseEpoch: number;
     reason: string;
     stage?: EnginePipelineStage;
+    shortfall?: JobShortfall | null;
   }): Promise<void> {
     const stage = input.stage ?? 'awaiting_review';
     const updated = await this.jobs
@@ -664,6 +690,7 @@ export class GenerationJobService {
             status: 'awaiting_review' as EngineJobStatus,
             pipelineStage: stage,
             awaitingReviewReason: input.reason,
+            ...(input.shortfall ? { shortfall: input.shortfall } : {}),
             leaseOwner: null,
             leaseExpiresAt: null,
             [`stageCheckpoints.${stage}`]: {

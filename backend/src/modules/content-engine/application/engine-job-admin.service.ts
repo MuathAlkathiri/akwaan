@@ -2275,6 +2275,8 @@ export class EngineJobAdminService {
       attempts: job.attempts,
       cancellationRequested: job.cancellationRequested,
       awaitingReviewReason: job.awaitingReviewReason ?? null,
+      // «ولّدنا 13 من 15»: how far short the batch ended, and why.
+      shortfall: job.shortfall ?? null,
       lastError: job.lastError ?? null,
       specVersion: job.specVersion ?? job.generationSpec?.specVersion ?? null,
       generationSpec: job.generationSpec

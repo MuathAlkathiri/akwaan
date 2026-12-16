@@ -56,6 +56,9 @@ import {
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import { EngineDraftPublicationDocument } from '../schemas/engine-draft-publication.schema';
 import { ContentItem } from '../../world-content/schemas/content-item.schema';
+import { ChallengeType } from '../../world-content/schemas/challenge-type.schema';
+import { applyDuplicateRule, isOtherChallenge } from '../domain/duplicate-rule';
+import { isOwnerTasteReason, type OwnerRejection } from '../domain/owner-rejections';
 import { ContentItemStatus } from '../../world-content/domain/world-content.constants';
 import { Scope } from '../../world-content/schemas/scope.schema';
 import { World } from '../../world-content/schemas/world.schema';
@@ -139,6 +142,22 @@ export interface HistoricalContentRecord {
    * fixed list (pinned songs) may offer that subject again.
    */
   rejectedWithoutMedia?: boolean;
+  /**
+   * The challenges the item is for: a candidate's job mechanic, or the slugs
+   * of a canonical item's compatible challenge types. Absent when unreadable.
+   */
+  mechanicKeys?: string[];
+  /** The job a candidate record came from; absent on canonical items. */
+  jobId?: string;
+  /** A candidate the owner turned down: never a reason to block another. */
+  ownerRejected?: boolean;
+  /**
+   * A candidate the engine dropped itself (a missing picture, a repeat). The
+   * owner never saw it, so it says nothing about what may be asked next.
+   */
+  engineDropped?: boolean;
+  /** Turned down as «ممل» or «غامض»: a lesson for its family's next batch. */
+  ownerRejection?: OwnerRejection;
 }
 
 /**
@@ -488,6 +507,35 @@ const warning = (code: string, message: string): ScreenFinding => ({
   severity: 'warning',
   message,
 });
+/** A record's challenges, or nothing when none of them could be read. */
+const mechanicsOf = (
+  slugs: ReadonlyArray<string | null | undefined>,
+): Pick<HistoricalContentRecord, 'mechanicKeys'> => {
+  const known = slugs.filter((slug): slug is string => Boolean(slug));
+  return known.length ? { mechanicKeys: known } : {};
+};
+
+/** The owner's «ممل» / «غامض» on a rejected candidate, with its family. */
+const ownerRejectionOf = (candidate: {
+  reviewDecision?: Record<string, unknown> | null;
+  authoring?: unknown;
+  draft?: unknown;
+}): Pick<HistoricalContentRecord, 'ownerRejection'> => {
+  const decision = candidate.reviewDecision;
+  const reason = decision?.explanation;
+  const familyKey = (
+    candidate.authoring as { assignedSlot?: { familyKey?: unknown } } | null
+  )?.assignedSlot?.familyKey;
+  const question = (candidate.draft as { prompt?: { ar?: unknown } } | null)
+    ?.prompt?.ar;
+  return decision?.reasonCode === 'LOW_QUALITY' &&
+    isOwnerTasteReason(reason) &&
+    typeof familyKey === 'string' &&
+    typeof question === 'string'
+    ? { ownerRejection: { familyKey, question, reason } }
+    : {};
+};
+
 /** Attaches R4-A acknowledgment evidence to an overlap finding. */
 export const withOverlapEvidence = (
   finding: ScreenFinding,
@@ -553,6 +601,9 @@ export class DeterministicScreenService {
     private readonly answerAliases?: Model<AnswerAlias>,
     @Optional()
     private readonly qassaAtharCatalog?: QassaAtharCatalogService,
+    @Optional()
+    @InjectModel(ChallengeType.name)
+    private readonly challengeTypes?: Model<ChallengeType>,
   ) {}
 
   /**
@@ -824,6 +875,49 @@ export class DeterministicScreenService {
     }
   }
 
+  /** Slugs of the challenge types these items name; empty when unreadable. */
+  private async challengeSlugs(
+    items: readonly unknown[],
+    mongoSession?: ClientSession,
+  ): Promise<Map<string, string>> {
+    const ids = [
+      ...new Set(
+        items.flatMap((item) =>
+          (
+            (item as { compatibleChallengeTypeIds?: unknown[] })
+              .compatibleChallengeTypeIds ?? []
+          ).map(String),
+        ),
+      ),
+    ];
+    if (!this.challengeTypes || ids.length === 0) return new Map();
+    const types = await useMongoSession(
+      this.challengeTypes.find({ _id: { $in: ids } }),
+      mongoSession,
+    )
+      .select('_id slug')
+      .lean()
+      .exec();
+    return new Map(types.map((type) => [String(type._id), type.slug]));
+  }
+
+  /** The challenge each job was authored for. */
+  private async jobMechanics(
+    jobIds: readonly unknown[],
+    mongoSession?: ClientSession,
+  ): Promise<Map<string, string>> {
+    const ids = [...new Set(jobIds.map(String))];
+    if (!this.jobs || ids.length === 0) return new Map();
+    const jobs = await useMongoSession(
+      this.jobs.find({ _id: { $in: ids } }),
+      mongoSession,
+    )
+      .select('_id mechanicKey')
+      .lean()
+      .exec();
+    return new Map(jobs.map((job) => [String(job._id), job.mechanicKey]));
+  }
+
   /**
    * Bounded read-only retrieval of existing canonical items and approved
    * unpublished candidates for the given Scope.
@@ -954,6 +1048,7 @@ export class DeterministicScreenService {
       }
 
       const records: HistoricalContentRecord[] = [];
+      const challengeSlugs = await this.challengeSlugs(items, mongoSession);
 
       for (const item of items) {
         const draft: Record<string, unknown> = {
@@ -992,6 +1087,12 @@ export class DeterministicScreenService {
           contentHash: contentVersionHash(
             draft,
             candidateIdentityMetadata({ metadata: item.metadata }),
+          ),
+          ...mechanicsOf(
+            (
+              (item as { compatibleChallengeTypeIds?: unknown[] })
+                .compatibleChallengeTypeIds ?? []
+            ).map((id) => challengeSlugs.get(String(id))),
           ),
         });
       }
@@ -1039,6 +1140,10 @@ export class DeterministicScreenService {
           const candidateDocs = isCandidateTruncated
             ? candidatesRaw.slice(0, boundedLimit)
             : candidatesRaw;
+          const approvedJobMechanics = await this.jobMechanics(
+            candidateDocs.map((cand) => cand.jobId),
+            mongoSession,
+          );
 
           for (const cand of candidateDocs) {
             // A. Skip if already published to canonical item
@@ -1073,6 +1178,8 @@ export class DeterministicScreenService {
               draft: candDraft,
               identity,
               contentHash: contentVersionHash(candDraft, candMetadata),
+              jobId: cand.jobId,
+              ...mechanicsOf([approvedJobMechanics.get(String(cand.jobId))]),
             });
             candidateCount += 1;
           }
@@ -1094,12 +1201,15 @@ export class DeterministicScreenService {
           this.jobs.find({ worldKey, scopeKey }),
           mongoSession,
         )
-          .select('_id')
+          .select('_id mechanicKey')
           .sort({ createdAt: -1, _id: -1 })
           .limit(200)
           .lean()
           .exec();
         const scopeJobIds = scopeJobs.map((job) => String(job._id));
+        const settledMechanics = new Map(
+          scopeJobs.map((job) => [String(job._id), job.mechanicKey]),
+        );
 
         const settledRaw = scopeJobIds.length
           ? await useMongoSession(
@@ -1145,6 +1255,14 @@ export class DeterministicScreenService {
               metadata: candMetadata as any,
             }),
             contentHash: contentVersionHash(candDraft, candMetadata),
+            jobId: cand.jobId,
+            ...mechanicsOf([settledMechanics.get(String(cand.jobId))]),
+            ...(cand.reviewStatus === 'rejected'
+              ? { ownerRejected: true, ...ownerRejectionOf(cand) }
+              : cand.status === 'screened_reject' ||
+                  cand.status === 'generation_failed'
+                ? { engineDropped: true }
+                : {}),
           });
         }
       }
@@ -1229,6 +1347,89 @@ export class DeterministicScreenService {
   }
 
   screen(
+    draft: Record<string, unknown>,
+    authoring?: Record<string, unknown> | null,
+    screenOptions?: ScreenOptions,
+  ): ScreenResult {
+    const session = this.getActiveSession(screenOptions);
+    const seen = session.seenBatchCandidates.length;
+    const prompts = new Set(session.seenInBatch.keys());
+    const result = this.screenOne(draft, authoring, screenOptions);
+    // A candidate that was dropped holds no place in the batch: the next one
+    // on its subject is the first that stands, not a repeat of it.
+    if (!result.passed) {
+      session.seenBatchCandidates.length = seen;
+      for (const key of [...session.seenInBatch.keys()])
+        if (!prompts.has(key)) session.seenInBatch.delete(key);
+    }
+    return result;
+  }
+
+  /**
+   * Puts candidates that already stand into the batch comparison, so one
+   * screened later (after a crash, or in a replacement round) is read against
+   * them exactly as if they had been screened in one go.
+   */
+  seedBatch(
+    rows: readonly {
+      candidateId?: string;
+      draft?: Record<string, unknown> | null;
+      authoring?: Record<string, unknown> | null;
+    }[],
+    options: ScreenOptions,
+  ): void {
+    const session = this.getActiveSession(options);
+    for (const row of rows) {
+      if (!row.draft) continue;
+      let metadata: Record<string, unknown>;
+      try {
+        metadata = candidateIdentityMetadata(
+          row.draft,
+          row.authoring,
+        ) as Record<string, unknown>;
+      } catch (error) {
+        if (!(error instanceof CandidateIdentityConflictError)) throw error;
+        continue;
+      }
+      const prompt = ((row.draft.prompt as { ar?: string })?.ar ?? '').trim();
+      const payload = row.draft.answerPayload as
+        | {
+            mode?: string;
+            options?: { id?: string; label?: { ar?: string } }[];
+            correctOptionId?: string;
+          }
+        | undefined;
+      session.seenBatchCandidates.push({
+        candidateId: row.candidateId,
+        contentHash: contentVersionHash(row.draft, metadata),
+        identity: extractContentIdentity({
+          scopeKey: options.scopeKey ?? session.scopeKey,
+          worldKey: options.worldKey ?? session.worldKey,
+          prompt: row.draft.prompt as any,
+          answerPayload: (payload ?? {}) as any,
+          mechanicPayload: row.draft.mechanicPayload as any,
+          media: row.draft.media as any,
+          revealMedia: row.draft.revealMedia as any,
+          metadata: metadata as any,
+        }),
+        correctLabel:
+          payload?.options?.find(
+            (option) => option.id === payload.correctOptionId,
+          )?.label?.ar ?? '',
+        rawPrompt: prompt,
+      });
+      if (payload?.mode === 'closest' && normalizeAnswer(prompt))
+        session.seenInBatch.set(`closest:${normalizeAnswer(prompt)}`, '');
+      const animal = qassaAtharAnimalOfDraft(
+        row.draft,
+        options.scopeKey ?? session.scopeKey ?? '',
+      );
+      if (animal)
+        session.qassaAtharBatch = [...(session.qassaAtharBatch ?? []), animal];
+    }
+  }
+
+  private screenOne(
     draft: Record<string, unknown>,
     authoring?: Record<string, unknown> | null,
     screenOptions?: ScreenOptions,
@@ -1355,6 +1556,9 @@ export class DeterministicScreenService {
     }
     if (payload.mode === 'top_5') {
       findings.push(...this.screenTop5(draft, prompt));
+      findings.push(
+        ...this.screenDeduplication(draft, authoring, screenOptions),
+      );
       findings.push(...this.deferredNotes());
       return {
         passed: !findings.some((finding) => finding.severity === 'blocking'),
@@ -1415,6 +1619,11 @@ export class DeterministicScreenService {
                 )),
       );
       findings.push(...this.screenCatalogAnswer(authoring));
+      // Until Phase B no typed-answer item was ever compared with the library
+      // or the batch: القنبلة repeated a published animal unremarked.
+      findings.push(
+        ...this.screenDeduplication(draft, authoring, screenOptions),
+      );
       findings.push(...this.screenFamilyCompliance(draft, authoring));
       findings.push(...this.deferredNotes());
       return {
@@ -3218,6 +3427,11 @@ export class DeterministicScreenService {
       seenHistIds.add(record.id);
 
       if (options?.candidateId && record.id === options.candidateId) continue;
+      // Another challenge's item is another question, whatever its answer
+      // (owner, 2026-12-16): no finding at all. Nor is one the engine dropped
+      // before anybody saw it.
+      if (isOtherChallenge(options?.mechanicKey, record.mechanicKeys)) continue;
+      if (record.engineDropped) continue;
 
       const recordIdentity =
         record.identity ??
@@ -3232,9 +3446,11 @@ export class DeterministicScreenService {
           metadata: candidateIdentityMetadata(record.draft) as any,
         });
 
-      const comparison = compareContentIdentities(
+      const comparison = applyDuplicateRule(
+        options?.mechanicKey,
         candidateIdentity,
         recordIdentity,
+        compareContentIdentities(candidateIdentity, recordIdentity),
       );
 
       if (comparison.result === 'INCONCLUSIVE') {
@@ -3383,9 +3599,11 @@ export class DeterministicScreenService {
         continue;
       }
 
-      const comparison = compareContentIdentities(
+      const comparison = applyDuplicateRule(
+        options?.mechanicKey,
         candidateIdentity,
         prev.identity,
+        compareContentIdentities(candidateIdentity, prev.identity),
       );
 
       if (comparison.result === 'INCONCLUSIVE') {
@@ -3426,7 +3644,9 @@ export class DeterministicScreenService {
         }
         break;
       } else if (comparison.result === 'POTENTIAL_OVERLAP') {
-        const overlap = warning(
+        // The first of the two stands and this one is dropped: the batch is
+        // refilled, so the owner is never asked to choose between them.
+        const overlap = blocking(
           'POTENTIAL_OVERLAP_IN_BATCH',
           `another candidate in this batch potentially overlaps: ${comparison.explanation}`,
         );
@@ -3541,7 +3761,7 @@ export class DeterministicScreenService {
     const identity = `closest:${normalized}`;
     if (session.seenInBatch.has(identity)) {
       return [
-        warning(
+        blocking(
           'DUPLICATE_PROMPT_IN_BATCH',
           'another candidate in this batch asks the same question',
         ),

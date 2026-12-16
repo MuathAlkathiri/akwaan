@@ -3900,7 +3900,7 @@ export class ContentEngineReviewService {
     candidate: Pick<EngineCandidateDocument, 'jobId' | 'findings'>,
     draft: Record<string, unknown>,
     authoring: Record<string, unknown> | null | undefined,
-    target: { worldKey: string; scopeKey: string },
+    target: { worldKey: string; scopeKey: string; mechanicKey?: string },
     mongoSession?: ClientSession,
   ): Promise<ScreenFinding[]> {
     const findings: ScreenFinding[] = [];
@@ -3953,6 +3953,7 @@ export class ContentEngineReviewService {
           referenceAuthoring: sibling.authoring,
           scopeKey: target.scopeKey,
           worldKey: target.worldKey,
+          mechanicKey: target.mechanicKey,
         });
       } catch (error) {
         if (!(error instanceof CandidateIdentityConflictError)) throw error;
@@ -4005,7 +4006,7 @@ export class ContentEngineReviewService {
     >,
     draft: Record<string, unknown>,
     authoring: Record<string, unknown> | null | undefined,
-    target: { worldKey: string; scopeKey: string },
+    target: { worldKey: string; scopeKey: string; mechanicKey?: string },
     mongoSession?: ClientSession,
   ): Promise<{
     findings: ScreenFinding[];
@@ -4047,6 +4048,7 @@ export class ContentEngineReviewService {
           referenceAuthoring: sibling.authoring,
           scopeKey: target.scopeKey,
           worldKey: target.worldKey,
+          mechanicKey: target.mechanicKey,
         });
       } catch (error) {
         if (!(error instanceof CandidateIdentityConflictError)) throw error;

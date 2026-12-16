@@ -893,7 +893,7 @@ describe('DeterministicScreenService', () => {
       expect(codes(mc(STEM, ['ليل', 'توت', 'شمس', 'قمر'], 2))).toEqual([]);
     });
 
-    it('8. leaves closest duplicate behaviour unchanged', () => {
+    it('8. closest repeats stay prompt-only, and the second is dropped', () => {
       const closestItem = (ar: string) => ({
         prompt: { ar },
         answerPayload: { mode: 'closest', correctValue: 250 },
@@ -901,21 +901,18 @@ describe('DeterministicScreenService', () => {
           closestSlider: { mode: 'numeric-range', min: 0, max: 500, step: 5 },
         },
       });
-      const warn = (ar: string) =>
-        service
-          .screen(closestItem(ar))
-          .findings.filter((f) => f.severity === 'warning')
-          .map((f) => f.code);
-      expect(warn('كم عدد الدرجات؟')).not.toContain(
+      const codes = (ar: string) =>
+        service.screen(closestItem(ar)).findings.map((f) => f.code);
+      expect(codes('كم عدد الدرجات؟')).not.toContain(
         'DUPLICATE_PROMPT_IN_BATCH',
       );
-      // Still prompt-only, still a warning, still not blocking.
-      expect(warn('كم عدد الدرجات؟')).toContain('DUPLICATE_PROMPT_IN_BATCH');
+      const repeat = service.screen(closestItem('كم عدد الدرجات؟'));
+      expect(repeat.passed).toBe(false);
       expect(
-        service
-          .screen(closestItem('كم عدد الدرجات؟'))
-          .findings.filter((f) => f.severity === 'blocking'),
-      ).toEqual([]);
+        repeat.findings
+          .filter((f) => f.severity === 'blocking')
+          .map((f) => f.code),
+      ).toEqual(['DUPLICATE_PROMPT_IN_BATCH']);
     });
 
     it('8b. keeps the two modes in separate identity namespaces', () => {
@@ -1188,11 +1185,17 @@ describe('DeterministicScreenService — closest', () => {
   });
 
   describe('duplicates inside one batch', () => {
-    it('warns the second time the same question appears', () => {
+    it('drops the second of two candidates that ask the same question', () => {
       // The closest path used to return before the multiple-choice duplicate
       // check, so a batch could repeat one question ten times unremarked.
-      expect(warnings(closest())).not.toContain('DUPLICATE_PROMPT_IN_BATCH');
-      expect(warnings(closest())).toContain('DUPLICATE_PROMPT_IN_BATCH');
+      const codes = () => {
+        const { passed, findings } = service.screen(closest());
+        return { passed, codes: findings.map((finding) => finding.code) };
+      };
+      expect(codes().codes).not.toContain('DUPLICATE_PROMPT_IN_BATCH');
+      const second = codes();
+      expect(second.codes).toContain('DUPLICATE_PROMPT_IN_BATCH');
+      expect(second.passed).toBe(false);
     });
 
     it('forgets everything when a new batch begins', () => {
@@ -1832,7 +1835,7 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       );
     });
 
-    it('emits non-blocking warning for ambiguous potential overlap in same batch (POTENTIAL_OVERLAP_IN_BATCH)', () => {
+    it('keeps the first and drops the second on an ambiguous overlap in same batch (POTENTIAL_OVERLAP_IN_BATCH)', () => {
       const cand1 = {
         prompt: { ar: 'من مخترع الهاتف؟' },
         answerPayload: {
@@ -1860,12 +1863,13 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       expect(res1.passed).toBe(true);
 
       const res2 = service.screen(cand2, null, { scopeKey: 'inventions' });
-      expect(res2.passed).toBe(true);
+      // Owner, 2026-12-16: the engine keeps the first of the two.
+      expect(res2.passed).toBe(false);
       const overlapWarning = res2.findings.find(
         (f) => f.code === 'POTENTIAL_OVERLAP_IN_BATCH',
       );
       expect(overlapWarning).toBeDefined();
-      expect(overlapWarning?.severity).toBe('warning');
+      expect(overlapWarning?.severity).toBe('blocking');
     });
 
     it('passes distinct candidates without duplicate findings', () => {

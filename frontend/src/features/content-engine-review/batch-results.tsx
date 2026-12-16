@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useOptionalAuth } from "@/features/auth/providers/auth-provider";
 import { type EngineJobStatus, getJobStatus, listCandidates, listJobs } from "./api";
 import { BatchQuickReview } from "./batch-quick-review";
-import { batchProblemSentence } from "./engine-blockers";
+import { batchProblemSentence, shortfallSentence } from "./engine-blockers";
 import { type EngineNames, useEngineNames } from "./engine-names";
 import { isTerminalJobStatus, totalCandidatesCount } from "./job-status-helpers";
 import type { RejectMarks } from "./reject-reasons";
@@ -212,6 +212,8 @@ function BatchBlock({
     .filter(Boolean)
     .join(" · ");
   const problem = phase === "finished" ? batchProblemSentence(job) : null;
+  const shortfall =
+    phase === "finished" ? shortfallSentence(job.shortfall, names.scope(job.scopeKey, job.worldKey)) : null;
   const state =
     phase === "running"
       ? progressLine(job)
@@ -255,6 +257,11 @@ function BatchBlock({
             {problem}
           </p>
         )}
+        {shortfall && (
+          <p data-testid="batch-block-shortfall" className="text-small font-semibold text-brand-navy">
+            {shortfall}
+          </p>
+        )}
         {phase === "stalled" && (
           <p className="flex flex-wrap items-center gap-3 text-small text-brand-navy">
             الدفعة ما تتحرك من ربع ساعة. شغّلها أو ألغها من سجل الدفعات.
@@ -263,7 +270,7 @@ function BatchBlock({
             </Button>
           </p>
         )}
-        {loaded && !hasCandidates && !problem && (
+        {loaded && !hasCandidates && !problem && !shortfall && (
           <p className="text-small text-brand-navy">الدفعة خلصت بدون أسئلة. ابدأ دفعة جديدة.</p>
         )}
         {query.isError && (

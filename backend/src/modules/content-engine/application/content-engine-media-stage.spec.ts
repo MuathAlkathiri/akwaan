@@ -88,7 +88,7 @@ const build = (
     {
       createSession: () => undefined,
       loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-      beginBatch: jest.fn(),
+      beginBatch: jest.fn(), seedBatch: jest.fn(),
       screen: jest.fn(),
     } as never,
     { verify: jest.fn() } as never,
@@ -396,7 +396,7 @@ describe('a GTA place under القنبلة that reaches review outside the happy
         call[1].$set.mediaPlan?.[0],
       ]),
     );
-    // Still planned, so a person can upload one if they overrule the judge.
+    // Its plan says why it has no picture; having none, it is parked.
     expect(written['judged-out']).toMatchObject({
       status: 'planned',
       failureReason: 'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
@@ -711,12 +711,14 @@ describe('a real-photo animal picture at the end of the media stage', () => {
     const enrich = jest
       .fn()
       .mockResolvedValueOnce(unresolvedPlan('MEDIA_ANSWER_VISIBLE_IN_ALL'))
+      .mockResolvedValueOnce(unresolvedPlan('MEDIA_ANSWER_VISIBLE_IN_ALL'))
       .mockResolvedValueOnce(resolvedPlan('b'));
     const sets = await stage(
       [animal('turtle-1', 'السلحفاة'), animal('turtle-2', 'السلحفاة')],
       enrich,
     );
-    expect(enrich).toHaveBeenCalledTimes(2);
+    // Two looks for the first, one for the second.
+    expect(enrich).toHaveBeenCalledTimes(3);
     expect(sets.get('turtle-1')).toMatchObject({ status: 'screened_reject' });
     expect(sets.get('turtle-2')).not.toHaveProperty('status');
   });
@@ -755,7 +757,25 @@ describe('a real-photo animal picture at the end of the media stage', () => {
     });
   });
 
-  it('parks nothing outside a real-photo family, or when enrichment is off', async () => {
+  it('keeps a question whose second look found its picture', async () => {
+    const enrich = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ...unresolvedPlan('MEDIA_RETRIEVAL_FAILED'),
+        tried: ['https://img.example/1.jpg'],
+      })
+      .mockResolvedValueOnce(resolvedPlan('a'));
+    const sets = await stage([animal('dolphin', 'الدلفين')], enrich);
+    expect(enrich.mock.calls[1][0]).toMatchObject({
+      retryAfter: ['https://img.example/1.jpg'],
+    });
+    expect(sets.get('dolphin')).not.toHaveProperty('status');
+    expect(sets.get('dolphin')!.mediaPlan).toMatchObject([
+      { status: 'resolved' },
+    ]);
+  });
+
+  it('parks a missing picture outside a real-photo family too, but nothing while enrichment is off', async () => {
     const plain = animal('gta', 'Vinewood');
     delete (plain.authoring.mediaIntent as { photographOnly?: boolean })
       .photographOnly;
@@ -768,7 +788,14 @@ describe('a real-photo animal picture at the end of the media stage', () => {
       ],
       jest.fn(async () => unresolvedPlan('MEDIA_DISCOVERY_NO_RESULT')),
     );
-    for (const [, set] of sets) expect(set).not.toHaveProperty('status');
+    // Two questions on one subject are the real-photo rule's business only:
+    // both are parked here for their missing picture.
+    expect(sets.size).toBe(2);
+    for (const [, set] of sets)
+      expect(set).toMatchObject({
+        status: 'screened_reject',
+        failureReason: expect.stringContaining('MEDIA_DISCOVERY_NO_RESULT'),
+      });
 
     const off = await stage([animal('whale', 'الحوت')], jest.fn(), {
       CONTENT_ENGINE_ENABLED: 'true',

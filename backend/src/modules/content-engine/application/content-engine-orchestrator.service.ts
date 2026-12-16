@@ -4,8 +4,10 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
   AmbiguousProviderOutcomeError,
+  BudgetExceededError,
   DEFAULT_LEASE_MS,
   LeaseLostError,
+  PricingUnavailableError,
   PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
   ProviderOutputTokensExhaustedError,
   REVIEWABLE_PIPELINE_STATUSES,
@@ -23,8 +25,12 @@ import { familyModalityOf } from './content-engine-review.service';
 import {
   expectsGameplayPicture,
   familyImageAcquisitionOf,
+  resolveMediaRequirements,
 } from '../domain/media-requirements';
-import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
+import {
+  CandidateMediaEnrichmentService,
+  type MediaEnrichmentInput,
+} from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
@@ -34,7 +40,6 @@ import {
   QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
-import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 import { MediaLibraryService } from './media-library.service';
 import type { VehiclePhotoHostSummary } from '../domain/vehicle-photo';
@@ -51,6 +56,8 @@ import { CandidateCompatibilityService } from './candidate-compatibility.service
 import {
   CandidateGeneratorService,
   CandidateParseError,
+  replacementReservationPrefix,
+  type GenerateInput,
 } from './candidate-generator.service';
 import {
   DeterministicScreenService,
@@ -92,12 +99,30 @@ import {
 import { braveSearchEnabled } from '../domain/engine-media-flags';
 import {
   attachedFilesOf,
-  missingRequiredPicture,
   PICTURE_FILE_REPEATED_IN_BATCH,
   PICTURE_REQUIRED_NOT_FOUND,
   PICTURE_SUBJECT_REPEATED_IN_BATCH,
   realPhotoPictureOf,
 } from '../domain/real-photo-batch';
+import {
+  AUDIO_REQUIRED_NOT_FOUND,
+  isWorthSecondTry,
+  missingRequiredMedia,
+} from '../domain/required-media';
+import {
+  dropReasonOf,
+  isDropped,
+  MAX_REPLACEMENT_ROUNDS,
+  nextReplacementRound,
+  shortfallOf,
+  type JobShortfall,
+  type ReplacementRound,
+  type ReplacementStop,
+} from '../domain/replacement-rounds';
+import { replacementPlan } from './replacement-plan';
+import { avoidLineOf, libraryAvoidList } from '../domain/library-avoid-list';
+import { isOtherChallenge } from '../domain/duplicate-rule';
+import type { OwnerRejection } from '../domain/owner-rejections';
 import {
   splitPictureIdentityClaims,
   withPictureSettledClaims,
@@ -353,6 +378,9 @@ export class ContentEngineOrchestratorService {
   }
 
   private async runPipeline(job: LeasedJob): Promise<void> {
+    // The replacement round under way, for the one failure that still parks
+    // the job with what it has.
+    let replacing: { firstOrdinal: number; target: number } | null = null;
     try {
       if (await this.stopIfCancelled(job)) return;
       const context = this.contexts.resolve(job);
@@ -379,15 +407,7 @@ export class ContentEngineOrchestratorService {
       // A spent search balance would leave every question of the batch
       // without a fact check, a judgement or a picture: refuse before the
       // paid generation rather than after it.
-      const serperSpent = serperCreditsExhausted(
-        this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
-      );
-      const braveSpent =
-        braveSearchEnabled(this.config) &&
-        braveCreditsExhausted(
-          this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
-        );
-      if (!rows.length && (serperSpent || braveSpent)) {
+      if (!rows.length && this.searchCreditsSpent()) {
         await this.jobs.awaitReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
@@ -415,6 +435,7 @@ export class ContentEngineOrchestratorService {
       // the generator is shown the library it must not repeat.
       let existingPrompts: string[] = [];
       let existingEntityIds: string[] = [];
+      let ownerRejections: OwnerRejection[] = [];
       // The Scope's answer-library names, read with the same inventory load,
       // so a Combo candidate can name its answer's key.
       let answerLibrary: AnswerLibraryPromptEntry[] = [];
@@ -435,20 +456,17 @@ export class ContentEngineOrchestratorService {
           // Best effort: a library that cannot be read costs the generator
           // a hint, never the batch.
           try {
-            existingPrompts = (session?.historicalRecords ?? [])
-              .map((record) => {
-                const mode = (
-                  record.draft as { answerPayload?: { mode?: unknown } }
-                )?.answerPayload?.mode;
-                if (mode === 'odd_piece') {
-                  return oddPieceLibrarySignature(record.draft) ?? '';
-                }
-                const prompt = (record.draft as { prompt?: { ar?: unknown } })
-                  ?.prompt?.ar;
-                return typeof prompt === 'string' ? prompt : '';
-              })
-              .filter(Boolean);
-            existingEntityIds = (session?.historicalRecords ?? [])
+            // Only this challenge's: the same subject in another challenge is
+            // another question (`duplicate-rule.ts`).
+            const records = (session?.historicalRecords ?? []).filter(
+              (record) =>
+                !isOtherChallenge(job.mechanicKey, record.mechanicKeys),
+            );
+            existingPrompts = libraryAvoidList(job.mechanicKey, records);
+            ownerRejections = records.flatMap((record) =>
+              record.ownerRejection ? [record.ownerRejection] : [],
+            );
+            existingEntityIds = records
               // A song turned down with no clip attached was rejected for
               // its missing audio, not for itself: it may be asked again
               // (owner, 2026-12-11; five of nineteen pins were lost so).
@@ -492,6 +510,7 @@ export class ContentEngineOrchestratorService {
           } catch {
             existingPrompts = [];
             existingEntityIds = [];
+            ownerRejections = [];
             answerLibrary = [];
           }
         } catch {
@@ -640,7 +659,12 @@ export class ContentEngineOrchestratorService {
         },
       });
 
-      if (!rows.length) {
+      // The slots as planned: the generator fills its own copy in as it goes.
+      const plannedBatch = pinnedPlan ? structuredClone(pinnedPlan) : undefined;
+      const write = async (
+        over: Pick<GenerateInput, 'count' | 'generationPlan'> &
+          Partial<GenerateInput>,
+      ) => {
         // Odd piece: the cars the owner has real photos of, so hosts are
         // picked from them. Best effort — an unreadable library costs a hint.
         let vehiclePhotoLibrary: VehiclePhotoHostSummary[] = [];
@@ -657,10 +681,9 @@ export class ContentEngineOrchestratorService {
           leaseEpoch: job.leaseEpoch,
           attempt: job.attempts,
           context,
-          count: provenance.spec?.targetCount ?? job.targetCount,
-          generationPlan: pinnedPlan ?? undefined,
           existingPrompts,
           existingEntityIds,
+          ...(ownerRejections.length ? { ownerRejections } : {}),
           ...(answerLibrary.length ? { answerLibrary } : {}),
           ...(vehiclePhotoLibrary.length ? { vehiclePhotoLibrary } : {}),
           ...(provenance.spec
@@ -670,6 +693,17 @@ export class ContentEngineOrchestratorService {
                 batchGuidance: provenance.spec.batchGuidance,
               }
             : {}),
+          ...over,
+        });
+      };
+
+      const rounds: ReplacementRound[] = [
+        ...(existingJob?.replacementRounds ?? []),
+      ];
+      if (!rows.length) {
+        await write({
+          count: expectedCount,
+          generationPlan: pinnedPlan ?? undefined,
         });
         rows = await this.rows(job.jobId);
       }
@@ -680,250 +714,119 @@ export class ContentEngineOrchestratorService {
         details: { candidateCount: rows.length },
       });
 
-      if (await this.stopIfCancelled(job)) return;
-      // Screening intentionally sees the untouched historical corpus so
-      // withheld/rejected subjects remain detectable as duplicates. The
-      // generator only receives context.exemplars (the APPROVED-only view).
-      const screenSession = this.screen.createSession?.({
-        worldKey: job.worldKey,
-        scopeKey: job.scopeKey,
-        exemplars: context.historicalExemplars,
-        mechanicProfile: context.mechanic,
-      });
+      const evaluate = (firstOrdinal: number) =>
+        this.evaluateCandidates(job, context, provenance.spec, firstOrdinal);
+      // A recorded round means the first batch was already seen through.
+      if (!rounds.length && !(await evaluate(0))) return;
 
-      await this.screen.loadHistoricalScope?.(
-        {
-          worldKey: job.worldKey,
-          scopeKey: job.scopeKey,
-        },
-        screenSession,
-      );
-      // خمّن المخفي: every animal is screened against the World's published
-      // ones, which no Scope inventory holds.
-      if (job.mechanicKey === QASSA_ATHAR_SLUG) {
-        await this.screen.loadQassaAtharWorld?.(
-          { worldKey: job.worldKey, scopeKey: job.scopeKey },
-          screenSession,
-        );
-      }
-      if (screenSession) {
-        this.screen.beginBatch(context.historicalExemplars, context.mechanic, {
-          scopeKey: job.scopeKey,
-          worldKey: job.worldKey,
-          session: screenSession,
-        });
-      } else {
-        this.screen.beginBatch(context.historicalExemplars, context.mechanic);
-      }
-      for (const row of rows) {
-        const needsScreening =
-          row.status === 'generated' ||
-          (row.status === 'screened_pass' &&
-            hasIncompleteHistoricalVerification(row.findings));
-        if (!needsScreening) continue;
-
-        const assignedFamilyKey = (
-          row.authoring as { assignedSlot?: { familyKey?: string } } | undefined
-        )?.assignedSlot?.familyKey;
-        const compliance = assignedFamilyKey
-          ? evaluateFamilyCompliance({
-              assignedFamilyKey,
-              draft: row.draft ?? {},
-              authoring: row.authoring,
-            })
-          : null;
-        const authoringWithCompliance = compliance
-          ? {
-              ...(row.authoring ?? {}),
-              familyCompliance: compliance,
-            }
-          : row.authoring;
-
-        const result = this.screen.screen(
-          row.draft ?? {},
-          authoringWithCompliance,
-          {
-            candidateId: row.candidateId ?? String(row._id),
-            scopeKey: job.scopeKey,
-            worldKey: job.worldKey,
-            mechanicKey: job.mechanicKey,
-            session: screenSession,
-          },
-        );
-
-        await this.updateCandidate(job, String(row._id), {
-          status: result.passed ? 'screened_pass' : 'screened_reject',
-          findings: result.findings,
-          ...(compliance
-            ? {
-                authoring: authoringWithCompliance,
-              }
-            : {}),
-        });
-      }
-      await this.jobs.checkpoint({
-        jobId: job.jobId,
-        leaseEpoch: job.leaseEpoch,
-        stage: 'screened',
-      });
-
-      rows = await this.rows(job.jobId);
-      for (const row of rows) {
-        if (row.status !== 'screened_pass' || row.factVerification) continue;
-        if (await this.stopIfCancelled(job)) return;
-        // An answer taken from a dataset record is checked against that record,
-        // not searched for again: its two sources are the evidence. So is an
-        // FC card question, against the stored card it shows.
-        // A لا تحرقها dish is checked card by card against the verified
-        // record it was drawn from (`la-tahriqha-dishes.ts`).
-        // "The animal pictured is X" is the picture's to settle, not the
-        // web's: for a match question on a retrieved picture such a claim is
-        // recorded as settled by the vision check and never searched for.
-        const claims = splitPictureIdentityClaims(row, {
-          worldKey: job.worldKey,
-        });
-        const result =
-          this.sourcedNumbers?.verify(row) ??
-          (await this.songLengths?.verify(row)) ??
-          (await this.fcCards?.verify(row)) ??
-          this.dishRecords().verify(row) ??
-          verifyBankDirectCandidate({
-            authoring: row.authoring,
-            factualClaims: row.factualClaims,
-            families: context.canonicalFamilies?.families,
-          }) ??
-          withPictureSettledClaims(
-            await this.facts.verify(claims.web, {
-              jobId: job.jobId,
-              candidateId: row.candidateId ?? String(row._id),
-            }),
-            claims.settled,
-            claims.web.length,
+      // What the engine dropped, it writes again: the same slots, told what
+      // was just dropped, at most twice.
+      let stoppedBy: ReplacementStop | null = null;
+      let resuming = rounds.length > 0;
+      while (!stoppedBy) {
+        rows = await this.rows(job.jobId);
+        if (!resuming) {
+          const next = nextReplacementRound(
+            rows,
+            expectedCount,
+            plannedBatch?.slots,
+            rounds.length + 1,
           );
-        await this.updateCandidate(job, String(row._id), {
-          factVerification: result,
-          ...(result.state === 'CONTRADICTED'
-            ? { status: 'fact_blocked' }
-            : {}),
-        });
-      }
-      await this.jobs.checkpoint({
-        jobId: job.jobId,
-        leaseEpoch: job.leaseEpoch,
-        stage: 'verified',
-      });
-
-      rows = await this.rows(job.jobId);
-      for (const row of rows) {
-        if (row.status === 'screened_reject' || row.compatibilityEvaluation) {
-          continue;
-        }
-        const result = this.compatibility.evaluate({
-          mechanicKey: job.mechanicKey,
-          draft: row.draft ?? {},
-        });
-        await this.updateCandidate(job, String(row._id), {
-          compatibilityEvaluation: result,
-          ...(result.preDraft.blockers.length
-            ? { status: 'screened_reject' }
-            : {}),
-        });
-      }
-      await this.jobs.checkpoint({
-        jobId: job.jobId,
-        leaseEpoch: job.leaseEpoch,
-        stage: 'compatibility_checked',
-      });
-
-      rows = await this.rows(job.jobId);
-      const priorQualityReservations = await this.budget.reservationIds(
-        job.jobId,
-        'quality',
-      );
-      for (const row of rows) {
-        if (!this.mayJudge(row)) continue;
-        if (await this.stopIfCancelled(job)) return;
-        if (
-          priorQualityReservations.some((reservationId) =>
-            reservationId.includes(`:quality:${row.candidateId}:`),
+          // With no batch at all there is nothing to replace.
+          if (
+            !next ||
+            !rows.length ||
+            rounds.length >= MAX_REPLACEMENT_ROUNDS
           )
-        ) {
-          await this.updateCandidate(job, String(row._id), {
-            qualityEvaluation: {
-              error: 'QUALITY_OUTCOME_REQUIRES_RECONCILIATION',
-            },
-            status: 'awaiting_review',
-          });
-          continue;
-        }
-        try {
-          const result = await this.quality.judge({
+            break;
+          if (
+            this.searchCreditsSpent() ||
+            nothingButServiceFailures(rows, rounds.at(-1)?.firstOrdinal ?? 0)
+          ) {
+            stoppedBy = 'service_down';
+            break;
+          }
+          if (await this.stopIfCancelled(job)) return;
+          rounds.push(next);
+          await this.jobs.recordReplacementRounds({
             jobId: job.jobId,
-            candidateId: row.candidateId,
-            attempt: job.attempts,
-            draft: row.draft ?? {},
-            context,
-            ...(provenance.spec ? { generationSpec: provenance.spec } : {}),
-            // The judge runs before `planMedia` attaches the picture, so a
-            // picture question reaches it without one. Told so, it judges the
-            // card as it will be played instead of rejecting it as text-only.
-            media: {
-              picturePlanned:
-                expectsGameplayPicture({
-                  mechanicKey: job.mechanicKey,
-                  scopeKey: job.scopeKey,
-                  familyModality: familyModalityOf(row.authoring),
-                }) && !draftCarriesImage(row.draft),
-            },
+            leaseEpoch: job.leaseEpoch,
+            rounds,
           });
-          await this.updateCandidate(job, String(row._id), {
-            qualityEvaluation: result,
-            status: 'awaiting_review',
-          });
-        } catch (error) {
-          if (error instanceof QualityJudgeParseError) {
-            await this.updateCandidate(job, String(row._id), {
-              qualityEvaluation: { error: error.code },
-              status: 'awaiting_review',
-            });
-            continue;
-          }
-          // The advisory judge ran out of output tokens: settled at its known
-          // cost, deterministic, so this candidate goes to the human unjudged
-          // rather than halting the whole job as ambiguous.
-          if (error instanceof ProviderOutputTokensExhaustedError) {
-            await this.updateCandidate(job, String(row._id), {
-              qualityEvaluation: {
-                error: PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
-                evidence: error.evidence,
-              },
-              status: 'awaiting_review',
-            });
-            continue;
-          }
-          throw error;
         }
+        const round = rounds[rounds.length - 1];
+        const roundRows = () =>
+          rows.filter((row) => row.ordinal >= round.firstOrdinal);
+        replacing = {
+          firstOrdinal: round.firstOrdinal,
+          target: expectedCount,
+        };
+        if (!roundRows().length) {
+          // Paid for before the crash, and nothing came of it: its outcome is
+          // unknown, so the round is spent, never bought twice.
+          const paid =
+            resuming &&
+            (
+              await this.budget.reservationIds(job.jobId, 'generation')
+            ).some((id) =>
+              id.startsWith(
+                replacementReservationPrefix(job.jobId, round.round),
+              ),
+            );
+          if (paid) {
+            stoppedBy = 'generation';
+            break;
+          }
+          stoppedBy = await this.writeReplacements(job, () =>
+            write({
+              count: round.count,
+              generationPlan: plannedBatch
+                ? replacementPlan(plannedBatch, round)
+                : undefined,
+              existingPrompts: [
+                ...new Set([
+                  ...existingPrompts,
+                  ...rows
+                    .map((row) => avoidLineOf(job.mechanicKey, row.draft ?? {}))
+                    .filter(Boolean),
+                ]),
+              ],
+              existingEntityIds: [
+                ...new Set([
+                  ...existingEntityIds,
+                  ...rows.flatMap((row) => entityIdOf(row.draft)),
+                ]),
+              ],
+              replacement: {
+                round: round.round,
+                firstOrdinal: round.firstOrdinal,
+                slotIndexes: round.slotIndexes,
+              },
+            }),
+          );
+          rows = await this.rows(job.jobId);
+          if (!roundRows().length) {
+            stoppedBy ??= 'generation';
+            break;
+          }
+          await this.jobs.checkpoint({
+            jobId: job.jobId,
+            leaseEpoch: job.leaseEpoch,
+            stage: 'generated',
+            details: { candidateCount: rows.length },
+          });
+        }
+        resuming = false;
+        if (!(await evaluate(round.firstOrdinal))) return;
       }
       rows = await this.rows(job.jobId);
-      for (const row of rows) {
-        // Unsupported/unresolved facts and advisory judge rejections are not
-        // automatic rejects; make their required human handoff explicit.
-        if (row.status !== 'screened_pass') continue;
-        await this.updateCandidate(job, String(row._id), {
-          status: 'awaiting_review',
-        });
-      }
-      await this.jobs.checkpoint({
-        jobId: job.jobId,
-        leaseEpoch: job.leaseEpoch,
-        stage: 'judged',
-      });
-      await this.planMedia(job);
+      const shortfall = shortfallOf(rows, expectedCount, stoppedBy);
       // Every surviving candidate still requires authoritative human approval.
       await this.jobs.awaitReview({
         jobId: job.jobId,
         leaseEpoch: job.leaseEpoch,
         reason: 'PHASE_1C_EVALUATION_COMPLETE',
+        ...(shortfall ? { shortfall } : {}),
       });
     } catch (error) {
       if (error instanceof LeaseLostError) throw error;
@@ -972,15 +875,22 @@ export class ContentEngineOrchestratorService {
         // search is spent while a provider outcome is still unsettled. A
         // failure here must not hide the outcome that parked the job.
         try {
-          await this.planMedia(job, { enrich: false });
+          await this.planMedia(job, {
+            enrich: false,
+            firstOrdinal: replacing?.firstOrdinal,
+          });
         } catch (planError) {
           if (planError instanceof LeaseLostError) throw planError;
         }
+        const shortfall: JobShortfall | null = replacing
+          ? shortfallOf(await this.rows(job.jobId), replacing.target, null)
+          : null;
         await this.jobs.awaitReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: error.message,
           stage: 'provider_outcome_ambiguous',
+          ...(shortfall ? { shortfall } : {}),
         });
         return;
       }
@@ -990,6 +900,331 @@ export class ContentEngineOrchestratorService {
         error instanceof Error ? error.message : String(error),
       );
     }
+  }
+
+  /**
+   * Screens, fact checks, judges and finds the media of every candidate from
+   * `firstOrdinal` on. Each step reads the row's own status, so a resumed job
+   * walks past what is done. False when the job was cancelled on the way.
+   */
+  private async evaluateCandidates(
+    job: LeasedJob,
+    context: ReturnType<AuthoringContextService['resolve']>,
+    generationSpec: GenerationSpecification | null,
+    firstOrdinal: number,
+  ): Promise<boolean> {
+    let rows = await this.rows(job.jobId);
+    if (await this.stopIfCancelled(job)) return false;
+    // Screening intentionally sees the untouched historical corpus so
+    // withheld/rejected subjects remain detectable as duplicates. The
+    // generator only receives context.exemplars (the APPROVED-only view).
+    const screenSession = this.screen.createSession?.({
+      worldKey: job.worldKey,
+      scopeKey: job.scopeKey,
+      exemplars: context.historicalExemplars,
+      mechanicProfile: context.mechanic,
+    });
+
+    await this.screen.loadHistoricalScope?.(
+      {
+        worldKey: job.worldKey,
+        scopeKey: job.scopeKey,
+      },
+      screenSession,
+    );
+    // خمّن المخفي: every animal is screened against the World's published
+    // ones, which no Scope inventory holds.
+    if (job.mechanicKey === QASSA_ATHAR_SLUG) {
+      await this.screen.loadQassaAtharWorld?.(
+        { worldKey: job.worldKey, scopeKey: job.scopeKey },
+        screenSession,
+      );
+    }
+    if (screenSession) {
+      this.screen.beginBatch(context.historicalExemplars, context.mechanic, {
+        scopeKey: job.scopeKey,
+        worldKey: job.worldKey,
+        session: screenSession,
+      });
+    } else {
+      this.screen.beginBatch(context.historicalExemplars, context.mechanic);
+    }
+    // The job's own candidates are compared as a batch, never as history.
+    if (screenSession) {
+      screenSession.historicalRecords =
+        screenSession.historicalRecords.filter(
+          (record) => record.jobId !== job.jobId,
+        );
+    }
+    const needsScreening = (row: EngineCandidateDocument) =>
+      row.status === 'generated' ||
+      (row.status === 'screened_pass' &&
+        hasIncompleteHistoricalVerification(row.findings));
+    // The ones already standing, from before a crash or an earlier round,
+    // so a repeat of one is seen.
+    const standing = rows.filter(
+      (row) => !isDropped(row) && !needsScreening(row),
+    );
+    if (standing.length) {
+      this.screen.seedBatch(standing, {
+        scopeKey: job.scopeKey,
+        worldKey: job.worldKey,
+        mechanicKey: job.mechanicKey,
+        session: screenSession,
+      });
+    }
+    for (const row of rows) {
+      if (!needsScreening(row)) continue;
+
+      const assignedFamilyKey = (
+        row.authoring as { assignedSlot?: { familyKey?: string } } | undefined
+      )?.assignedSlot?.familyKey;
+      const compliance = assignedFamilyKey
+        ? evaluateFamilyCompliance({
+            assignedFamilyKey,
+            draft: row.draft ?? {},
+            authoring: row.authoring,
+          })
+        : null;
+      const authoringWithCompliance = compliance
+        ? {
+            ...(row.authoring ?? {}),
+            familyCompliance: compliance,
+          }
+        : row.authoring;
+
+      const result = this.screen.screen(
+        row.draft ?? {},
+        authoringWithCompliance,
+        {
+          candidateId: row.candidateId ?? String(row._id),
+          scopeKey: job.scopeKey,
+          worldKey: job.worldKey,
+          mechanicKey: job.mechanicKey,
+          session: screenSession,
+        },
+      );
+
+      await this.updateCandidate(job, String(row._id), {
+        status: result.passed ? 'screened_pass' : 'screened_reject',
+        findings: result.findings,
+        ...(compliance
+          ? {
+              authoring: authoringWithCompliance,
+            }
+          : {}),
+      });
+    }
+    await this.jobs.checkpoint({
+      jobId: job.jobId,
+      leaseEpoch: job.leaseEpoch,
+      stage: 'screened',
+    });
+
+    rows = await this.rows(job.jobId);
+    for (const row of rows) {
+      if (row.status !== 'screened_pass' || row.factVerification) continue;
+      if (await this.stopIfCancelled(job)) return false;
+      // An answer taken from a dataset record is checked against that record,
+      // not searched for again: its two sources are the evidence. So is an
+      // FC card question, against the stored card it shows.
+      // A لا تحرقها dish is checked card by card against the verified
+      // record it was drawn from (`la-tahriqha-dishes.ts`).
+      // "The animal pictured is X" is the picture's to settle, not the
+      // web's: for a match question on a retrieved picture such a claim is
+      // recorded as settled by the vision check and never searched for.
+      const claims = splitPictureIdentityClaims(row, {
+        worldKey: job.worldKey,
+      });
+      const result =
+        this.sourcedNumbers?.verify(row) ??
+        (await this.songLengths?.verify(row)) ??
+        (await this.fcCards?.verify(row)) ??
+        this.dishRecords().verify(row) ??
+        verifyBankDirectCandidate({
+          authoring: row.authoring,
+          factualClaims: row.factualClaims,
+          families: context.canonicalFamilies?.families,
+        }) ??
+        withPictureSettledClaims(
+          await this.facts.verify(claims.web, {
+            jobId: job.jobId,
+            candidateId: row.candidateId ?? String(row._id),
+          }),
+          claims.settled,
+          claims.web.length,
+        );
+      await this.updateCandidate(job, String(row._id), {
+        factVerification: result,
+        ...(result.state === 'CONTRADICTED'
+          ? { status: 'fact_blocked' }
+          : {}),
+      });
+    }
+    await this.jobs.checkpoint({
+      jobId: job.jobId,
+      leaseEpoch: job.leaseEpoch,
+      stage: 'verified',
+    });
+
+    rows = await this.rows(job.jobId);
+    for (const row of rows) {
+      if (row.status === 'screened_reject' || row.compatibilityEvaluation) {
+        continue;
+      }
+      const result = this.compatibility.evaluate({
+        mechanicKey: job.mechanicKey,
+        draft: row.draft ?? {},
+      });
+      await this.updateCandidate(job, String(row._id), {
+        compatibilityEvaluation: result,
+        ...(result.preDraft.blockers.length
+          ? { status: 'screened_reject' }
+          : {}),
+      });
+    }
+    await this.jobs.checkpoint({
+      jobId: job.jobId,
+      leaseEpoch: job.leaseEpoch,
+      stage: 'compatibility_checked',
+    });
+
+    rows = await this.rows(job.jobId);
+    const priorQualityReservations = await this.budget.reservationIds(
+      job.jobId,
+      'quality',
+    );
+    for (const row of rows) {
+      if (!this.mayJudge(row)) continue;
+      if (await this.stopIfCancelled(job)) return false;
+      if (
+        priorQualityReservations.some((reservationId) =>
+          reservationId.includes(`:quality:${row.candidateId}:`),
+        )
+      ) {
+        await this.updateCandidate(job, String(row._id), {
+          qualityEvaluation: {
+            error: 'QUALITY_OUTCOME_REQUIRES_RECONCILIATION',
+          },
+          status: 'awaiting_review',
+        });
+        continue;
+      }
+      try {
+        const result = await this.quality.judge({
+          jobId: job.jobId,
+          candidateId: row.candidateId,
+          attempt: job.attempts,
+          draft: row.draft ?? {},
+          context,
+          ...(generationSpec ? { generationSpec } : {}),
+          // The judge runs before `planMedia` attaches the picture, so a
+          // picture question reaches it without one. Told so, it judges the
+          // card as it will be played instead of rejecting it as text-only.
+          media: {
+            picturePlanned:
+              expectsGameplayPicture({
+                mechanicKey: job.mechanicKey,
+                scopeKey: job.scopeKey,
+                familyModality: familyModalityOf(row.authoring),
+              }) && !draftCarriesImage(row.draft),
+          },
+        });
+        await this.updateCandidate(job, String(row._id), {
+          qualityEvaluation: result,
+          status: 'awaiting_review',
+        });
+      } catch (error) {
+        // A replacement the budget has no judge for goes to the human
+        // unjudged: the batch before it is whole and must not be held.
+        if (
+          firstOrdinal > 0 &&
+          (error instanceof BudgetExceededError ||
+            error instanceof PricingUnavailableError)
+        ) {
+          await this.updateCandidate(job, String(row._id), {
+            qualityEvaluation: { error: 'QUALITY_BUDGET_UNAVAILABLE' },
+            status: 'awaiting_review',
+          });
+          continue;
+        }
+        if (error instanceof QualityJudgeParseError) {
+          await this.updateCandidate(job, String(row._id), {
+            qualityEvaluation: { error: error.code },
+            status: 'awaiting_review',
+          });
+          continue;
+        }
+        // The advisory judge ran out of output tokens: settled at its known
+        // cost, deterministic, so this candidate goes to the human unjudged
+        // rather than halting the whole job as ambiguous.
+        if (error instanceof ProviderOutputTokensExhaustedError) {
+          await this.updateCandidate(job, String(row._id), {
+            qualityEvaluation: {
+              error: PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
+              evidence: error.evidence,
+            },
+            status: 'awaiting_review',
+          });
+          continue;
+        }
+        throw error;
+      }
+    }
+    rows = await this.rows(job.jobId);
+    for (const row of rows) {
+      // Unsupported/unresolved facts and advisory judge rejections are not
+      // automatic rejects; make their required human handoff explicit.
+      if (row.status !== 'screened_pass') continue;
+      await this.updateCandidate(job, String(row._id), {
+        status: 'awaiting_review',
+      });
+    }
+    await this.jobs.checkpoint({
+      jobId: job.jobId,
+      leaseEpoch: job.leaseEpoch,
+      stage: 'judged',
+    });
+    await this.planMedia(job, { firstOrdinal });
+    return true;
+  }
+
+  /**
+   * One round's paid call. The batch it adds to is already good, so nothing
+   * that goes wrong here may fail the job: it stops the rounds instead, and
+   * the job ends by saying how far it got. Only a lost lease is passed on.
+   */
+  private async writeReplacements(
+    job: LeasedJob,
+    write: () => Promise<void>,
+  ): Promise<ReplacementStop | null> {
+    try {
+      await write();
+      return null;
+    } catch (error) {
+      if (error instanceof LeaseLostError) throw error;
+      this.logger.warn({
+        event: 'engine_replacement_round_stopped',
+        jobId: job.jobId,
+        message: error instanceof Error ? error.message : String(error),
+      });
+      return error instanceof BudgetExceededError ||
+        error instanceof PricingUnavailableError
+        ? 'budget'
+        : 'generation';
+    }
+  }
+
+  private searchCreditsSpent(): boolean {
+    return (
+      serperCreditsExhausted(
+        this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
+      ) ||
+      (braveSearchEnabled(this.config) &&
+        braveCreditsExhausted(
+          this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+        ))
+    );
   }
 
   private async stopIfCancelled(job: LeasedJob): Promise<boolean> {
@@ -1075,7 +1310,10 @@ export class ContentEngineOrchestratorService {
    */
   private async planMedia(
     job: LeasedJob,
-    { enrich = true }: { enrich?: boolean } = {},
+    {
+      enrich = true,
+      firstOrdinal = 0,
+    }: { enrich?: boolean; firstOrdinal?: number } = {},
   ): Promise<void> {
     const flags = resolveEngineMediaFlags(this.config);
     // Real-photo picture questions (`photographOnly`) across the batch:
@@ -1085,9 +1323,28 @@ export class ContentEngineOrchestratorService {
     const sourcesSeen: string[] = [];
     // Only once the engine could have looked: with enrichment off the
     // misconfiguration is what needs fixing, not every question.
-    const holdRealPhotos =
+    const enrichmentLive =
       enrich && flags.enrichment && Boolean(this.mediaEnrichment?.isAvailable());
+    const parksMissingMedia =
+      enrichmentLive ||
+      (enrich &&
+        flags.enrichment &&
+        job.mechanicKey === ODD_PIECE_SLUG &&
+        Boolean(this.oddPieceMedia));
     for (const row of await this.rows(job.jobId)) {
+      // An earlier batch of this job is settled, and only counts: its clips
+      // on their way and its suggestions must not be planned over.
+      if (firstOrdinal > 0 && row.ordinal < firstOrdinal) {
+        const earlier = isDropped(row) ? null : realPhotoPictureOf(row.authoring);
+        if (!earlier) continue;
+        const files = attachedFilesOf(
+          (row.mediaPlan ?? []) as unknown as CandidateMediaSlot[],
+        );
+        if (earlier.subjectKey) subjectsSeen.add(earlier.subjectKey);
+        for (const sha of files.sha256s) filesSeen.add(sha);
+        sourcesSeen.push(...files.sources);
+        continue;
+      }
       // Every status the review queue lists gets its plan. Planning is free,
       // and a reviewable row without one reads "no media record yet" with no
       // way forward: a contradicted fact check (`fact_blocked`) or a job that
@@ -1104,13 +1361,16 @@ export class ContentEngineOrchestratorService {
           ?.recommendation === 'REJECT';
       const mayEnrich =
         enrich && row.status === 'awaiting_review' && !judgeRejected;
-      const outcome = planCandidateMedia({
+      const target = {
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
         // An image family is asked for a picture even where its mechanic
         // declares no slot — اقرأ خصمك and مين أقرب declare none.
         familyModality: familyModalityOf(row.authoring),
         imageAcquisition: familyImageAcquisitionOf(row.authoring),
+      };
+      const outcome = planCandidateMedia({
+        ...target,
         // Stored as Mixed, so Mongoose hands back an index signature. The
         // planner reads it defensively and rewrites only what the registry
         // declares, which is what makes this cast safe rather than hopeful.
@@ -1126,14 +1386,14 @@ export class ContentEngineOrchestratorService {
       const stored = Array.isArray(row.mediaPlan)
         ? (row.mediaPlan as unknown as CandidateMediaSlot[])
         : [];
-      const realPhoto = holdRealPhotos
+      const realPhoto = enrichmentLive
         ? realPhotoPictureOf(row.authoring)
         : null;
       // The same animal twice in one family (animals prod-1: the sea turtle
       // in marine): the later one is parked before a search is spent on it.
       if (realPhoto?.subjectKey) {
         if (subjectsSeen.has(realPhoto.subjectKey)) {
-          await this.parkRealPhoto(
+          await this.parkCandidate(
             job,
             row,
             PICTURE_SUBJECT_REPEATED_IN_BATCH,
@@ -1203,7 +1463,7 @@ export class ContentEngineOrchestratorService {
             };
           } | null
         )?.mechanicPayload?.closestSlider;
-        const enriched = await this.mediaEnrichment.enrich({
+        const request: MediaEnrichmentInput = {
           mechanicKey: job.mechanicKey,
           scopeKey: job.scopeKey,
           authoring: row.authoring ?? null,
@@ -1232,28 +1492,62 @@ export class ContentEngineOrchestratorService {
                 }
               : {}),
           },
-        });
+        };
+        const requirements = resolveMediaRequirements(target);
+        const missingAfter = (set: Record<string, unknown>) =>
+          missingRequiredMedia(
+            (set.mediaPlan ??
+              request.mediaPlan) as readonly CandidateMediaSlot[],
+            requirements,
+          );
+        const enriched = await this.mediaEnrichment.enrich(request);
         Object.assign(changes, enriched.set);
+        // One more look, further down the same results, before the question
+        // is given up on (owner, 2026-12-16).
+        const missing = missingAfter(enriched.set);
+        if (missing && isWorthSecondTry(missing.failureReason)) {
+          const again = await this.mediaEnrichment.enrich({
+            ...request,
+            mediaPlan: (enriched.set.mediaPlan ??
+              request.mediaPlan) as readonly CandidateMediaSlot[],
+            mediaReviewRevision: (enriched.set.mediaReviewRevision ??
+              request.mediaReviewRevision) as number | null,
+            retryAfter: enriched.tried ?? [],
+          });
+          if (!missingAfter(again.set)) Object.assign(changes, again.set);
+        }
+      }
+
+      const finalPlan = (
+        Array.isArray(changes.mediaPlan) ? changes.mediaPlan : stored
+      ) as CandidateMediaSlot[];
+      // A question with no picture or no sound is no question (D-020): it is
+      // parked with the slot's reason instead of reaching a person, whatever
+      // its challenge.
+      const missing = parksMissingMedia
+        ? missingRequiredMedia(finalPlan, resolveMediaRequirements(target))
+        : null;
+      if (missing) {
+        await this.parkCandidate(
+          job,
+          row,
+          missing.mediaType === 'audio'
+            ? AUDIO_REQUIRED_NOT_FOUND
+            : PICTURE_REQUIRED_NOT_FOUND,
+          `no ${missing.mediaType === 'audio' ? 'sound' : 'picture'} for ${missing.slotKey} (${missing.failureReason})`,
+          changes,
+        );
+        continue;
       }
 
       if (realPhoto) {
-        const finalPlan = (
-          Array.isArray(changes.mediaPlan) ? changes.mediaPlan : stored
-        ) as CandidateMediaSlot[];
-        // A picture question with no picture is no question (D-020): it is
-        // parked with the slot's reason instead of reaching a person
-        // (animals prod-1: 9 of 48).
-        const missing = missingRequiredPicture(finalPlan);
         const files = attachedFilesOf(finalPlan);
-        const reused = files.sha256s.find((sha) => filesSeen.has(sha));
-        if (missing || reused) {
-          await this.parkRealPhoto(
+        if (files.sha256s.some((sha) => filesSeen.has(sha))) {
+          await this.parkCandidate(
             job,
             row,
-            missing ? PICTURE_REQUIRED_NOT_FOUND : PICTURE_FILE_REPEATED_IN_BATCH,
-            missing
-              ? `no picture for ${missing.slotKey} (${missing.failureReason})`
-              : 'the same picture file is already attached to another question of the batch',
+            PICTURE_FILE_REPEATED_IN_BATCH,
+            'the same picture file is already attached to another question of the batch',
             changes,
           );
           continue;
@@ -1278,10 +1572,9 @@ export class ContentEngineOrchestratorService {
   }
 
   /**
-   * Takes a real-photo picture question out of the review queue with its
-   * reason, as a blocking finding beside the ones it already had.
+   * Takes a question out of the review queue with its reason, as a blocking finding beside the ones it already had.
    */
-  private async parkRealPhoto(
+  private async parkCandidate(
     job: LeasedJob,
     row: { _id: unknown; findings?: unknown },
     code: string,
@@ -1319,6 +1612,26 @@ export class ContentEngineOrchestratorService {
       throw new LeaseLostError(job.jobId, job.leaseEpoch);
     }
   }
+}
+
+/** Whether the latest batch lost questions, and only to a service being down. */
+function nothingButServiceFailures(
+  rows: readonly EngineCandidateDocument[],
+  firstOrdinal: number,
+): boolean {
+  const dropped = rows.filter(
+    (row) => row.ordinal >= firstOrdinal && isDropped(row),
+  );
+  return (
+    dropped.length > 0 &&
+    dropped.every((row) => dropReasonOf(row) === 'service_down')
+  );
+}
+
+function entityIdOf(draft: unknown): string[] {
+  const entityId = (draft as { metadata?: { entityId?: unknown } } | null)
+    ?.metadata?.entityId;
+  return typeof entityId === 'string' && entityId ? [entityId] : [];
 }
 
 /** The question as players will read it, for a model that is shown its image. */

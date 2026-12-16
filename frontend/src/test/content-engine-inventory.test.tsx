@@ -293,6 +293,25 @@ describe("inventory screen", () => {
     expect(await screen.findByTestId("engine-world-acceptance")).toHaveTextContent("تقبل");
   });
 
+  it("puts a family whose facts were rejected in front of the owner, and no other", async () => {
+    const none: api.EngineAcceptanceStats = {
+      jobs: 0, generated: 0, generationFailed: 0, screenedOut: 0, reachedReview: 0, approved: 0, rejected: 0, pending: 0,
+      spentMicros: 0, acceptanceRate: null, approvedPer20: null, microsPerApproved: null,
+    };
+    const family = (familyKey: string, familyName: string, wrongFacts: number): api.EngineFamilyAcceptance => ({
+      worldKey: "anime", scopeKey: "aot", mechanicKey: "ryo", familyKey, familyName, approved: 4, rejected: 5, wrongFacts, acceptanceRate: null,
+    });
+    acceptanceData = {
+      days: 90, since: "2026-09-05T00:00:00Z", minDecisions: 10, overall: none, worlds: [], cells: [],
+      families: [family("ranks", "الرتب", 3), family("quotes", "العبارات", 0)],
+    };
+    renderPanel(inventory([row({ approved: 12 })]));
+    const list = await screen.findByTestId("engine-families-to-fix");
+    expect(list).toHaveTextContent("الرتب");
+    expect(list).toHaveTextContent("رفضت 3 بسبب «معلومة غلط»");
+    expect(list).not.toHaveTextContent("العبارات");
+  });
+
   it("shows nothing about acceptance while the engine cannot answer", async () => {
     renderPanel(inventory([row({ approved: 12 })]));
     const r = await openCell();

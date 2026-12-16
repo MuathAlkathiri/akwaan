@@ -1772,6 +1772,11 @@ import {
   GenerationPlannerService,
   GenerationPlan,
 } from './generation-planner.service';
+import { isRecognitionMechanic } from '../domain/duplicate-rule';
+import {
+  formatOwnerRejections,
+  type OwnerRejection,
+} from '../domain/owner-rejections';
 export interface GenerateInput {
   jobId: string;
   leaseEpoch: number;
@@ -1793,7 +1798,34 @@ export interface GenerateInput {
    * from a dataset is not asked again in a later batch.
    */
   existingEntityIds?: readonly string[];
+  /** Recent «ممل» / «غامض» rejections; see `formatOwnerRejections`. */
+  ownerRejections?: readonly OwnerRejection[];
+  /**
+   * A replacement round: `count` candidates written after the ones the job
+   * already holds. `generationPlan.slots` are the round's own, in order.
+   */
+  replacement?: {
+    round: number;
+    /** Ordinal of the round's first candidate. */
+    firstOrdinal: number;
+    /** The pinned plan's slot each candidate of the round stands in for. */
+    slotIndexes: readonly number[];
+  };
 }
+/**
+ * The ledger id of a replacement round's one paid call. The round is part of
+ * it, so a job that comes back after a crash can tell which rounds it has
+ * already paid for (`replacementReservationPrefix`).
+ */
+export const replacementReservationPrefix = (
+  jobId: string,
+  round: number,
+): string => `${jobId}:generation:r${round}:`;
+export const replacementReservationId = (
+  jobId: string,
+  round: number,
+  attempt: number,
+): string => `${replacementReservationPrefix(jobId, round)}${attempt}`;
 export const EXISTING_CONTENT_MAX_ITEMS = 80;
 export const EXISTING_CONTENT_MAX_CHARS = 160;
 /**
@@ -1812,6 +1844,8 @@ export const EXISTING_CONTENT_MAX_CHARS = 160;
  */
 export function formatExistingContent(
   prompts: readonly string[] | undefined,
+  /** `subjects`: a recognition challenge, where the answer IS the question. */
+  kind: 'questions' | 'subjects' = 'questions',
 ): string | undefined {
   const seen = new Set<string>();
   const lines: string[] = [];
@@ -1830,11 +1864,23 @@ export function formatExistingContent(
   if (!lines.length) return undefined;
   return [
     '## ALREADY IN THE LIBRARY — DO NOT REPEAT',
-    'These questions already exist in this Scope. A candidate that asks any of',
-    'them again is rejected automatically and wasted — and so is the same',
-    'question with the wording changed, and the same scenario with the same',
-    'numbers. Author NEW items: a different scenario, different numbers and a',
-    'different answer from every line below.',
+    ...(kind === 'subjects'
+      ? [
+          'These answer subjects are already used for this challenge in this',
+          'Scope. The picture or sound IS the question here, so a candidate',
+          'whose answer is any of them — under any spelling, nickname or',
+          'wording — is rejected automatically and wasted. A line that ends in',
+          'a presentation, like (close-up), is used up for that presentation',
+          'only. Choose OTHER subjects:',
+        ]
+      : [
+          'These questions already exist in this Scope for this challenge. A candidate that asks any of',
+          'them again is rejected automatically and wasted — and so is the same',
+          'question with the wording changed, and the same scenario with the same',
+          'numbers. Author NEW items: a different scenario and different numbers',
+          'from every line below. The same answer is fine when the question is',
+          'genuinely another one.',
+        ]),
     ...lines.slice(-EXISTING_CONTENT_MAX_ITEMS).map((line) => `  - ${line}`),
   ].join('\n');
 }
@@ -1868,6 +1914,7 @@ export function formatAnswerLibrary(
 }
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
+  ownerRejections?: readonly OwnerRejection[];
   /** من أول نغمة only: the songs this batch picks from. */
   songCatalog?: FirstNoteSongCatalog | null;
   /**
@@ -2090,9 +2137,18 @@ export function composeGenerationPrompt(
           ].join('\n'),
         ]
       : []),
-    ...(formatExistingContent(options?.existingPrompts)
-      ? [formatExistingContent(options?.existingPrompts) as string]
-      : []),
+    ...[
+      formatExistingContent(
+        options?.existingPrompts,
+        isRecognitionMechanic(context.mechanicKey) ? 'subjects' : 'questions',
+      ),
+      formatOwnerRejections(
+        options?.ownerRejections,
+        new Set(
+          (options?.generationPlan?.slots ?? []).map((slot) => slot.familyKey),
+        ),
+      ),
+    ].filter((section): section is string => Boolean(section)),
     // Combo only: the names a player can pick from, so the answer is linked to
     // its library key at authoring time.
     ...(answerMode === 'match' &&
@@ -2441,9 +2497,15 @@ export class CandidateGeneratorService {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
     const spec = input.generationSpec;
+    const replacement = input.replacement;
+    // What the round's draws are seeded from. A replacement drawn from the
+    // job's own seed would be handed the very items that were just dropped.
+    const seedId = replacement
+      ? `${input.jobId}:r${replacement.round}`
+      : input.jobId;
     const count = spec
       ? validateTargetCount(
-          spec.targetCount,
+          replacement ? input.count : spec.targetCount,
           Math.max(this.maxBatchSize(), spec.targetCount),
         )
       : this.batchSize(input.count);
@@ -2522,7 +2584,7 @@ export class CandidateGeneratorService {
     const fc =
       hasFcSlots && this.fcCards
         ? await this.fcCards.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
             slots: fcSlots,
@@ -2553,7 +2615,7 @@ export class CandidateGeneratorService {
     const sourced =
       hasSourcedSlots && this.sourcedNumbers
         ? this.sourcedNumbers.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
             slots: fcSlots,
@@ -2574,7 +2636,7 @@ export class CandidateGeneratorService {
       unplanned: number[];
     } = this.bombPictures
       ? this.bombPictures.planBatch({
-          jobId: input.jobId,
+          jobId: seedId,
           worldKey: input.context.worldKey ?? '',
           scopeKey: input.context.scopeKey,
           mechanicKey: input.context.mechanicKey,
@@ -2594,7 +2656,7 @@ export class CandidateGeneratorService {
     const bank = planFamilyBank({
       families: input.context.canonicalFamilies?.families ?? [],
       slots: fcSlots,
-      seed: input.jobId,
+      seed: seedId,
       used: new Set(input.existingEntityIds ?? []),
       mechanicKey: input.context.mechanicKey,
     });
@@ -2701,7 +2763,7 @@ export class CandidateGeneratorService {
       ? planPinnedVoiceMimicClips({
           clips: pinnedVoiceMimicClipsForScope(input.context.scopeKey),
           ordinals: voiceMimicOrdinals,
-          seed: input.jobId,
+          seed: seedId,
           usedEntityIds: input.existingEntityIds,
         })
       : { plans: new Map<number, PinnedVoiceMimicClip>(), unplanned: [] };
@@ -2734,7 +2796,7 @@ export class CandidateGeneratorService {
     } =
       songLengthOrdinals.length && this.songLengths
         ? await this.songLengths.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             scopeKey: input.context.scopeKey,
             ordinals: songLengthOrdinals,
             usedEntityIds: input.existingEntityIds,
@@ -2761,7 +2823,7 @@ export class CandidateGeneratorService {
     const recipeSlots =
       hasRecipeSlots && this.recipes
         ? this.recipes.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             slots: fcSlots,
             usedEntityIds: input.existingEntityIds,
             mechanicKey: input.context.mechanicKey,
@@ -2962,6 +3024,7 @@ export class CandidateGeneratorService {
       batchGuidance: normalizedGuidance,
       generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
+      ownerRejections: input.ownerRejections,
       answerLibrary: input.answerLibrary,
       vehiclePhotoLibrary: input.vehiclePhotoLibrary,
       songCatalog,
@@ -2977,13 +3040,15 @@ export class CandidateGeneratorService {
     // Model-named songs come with spares, written in the same reply: their
     // tokens are reserved and sent with the rest.
     const outputTokenBudget =
-      (spec?.maxOutputTokens ??
+      ((replacement ? undefined : spec?.maxOutputTokens) ??
         generationMaxOutputTokens(
           count,
           perCandidateTokens,
           resolveReasoningEffort(this.config),
         )) + (openSongs ? OPEN_SONG_SPARES * perCandidateTokens : 0);
-    const reservationId = `${input.jobId}:generation:${input.attempt}`;
+    const reservationId = replacement
+      ? replacementReservationId(input.jobId, replacement.round, input.attempt)
+      : `${input.jobId}:generation:${input.attempt}`;
     const providerName =
       spec?.provider ??
       this.config.get<string>('ENGINE_PROVIDER_NAME') ??
@@ -3223,8 +3288,10 @@ export class CandidateGeneratorService {
       await this.withArabicSongNames(parsed, this.songCatalogs);
     }
     if (input.context.mechanicKey === MARHALA_SLUG) {
+      // A replacement round fills the bands the dropped questions left, not a
+      // mix of its own; each slot still holds its candidate to its band.
       const quotas =
-        resolvedDifficulty === 'mixed'
+        resolvedDifficulty === 'mixed' && !replacement
           ? new GenerationPlannerService().plan({
               worldKey: input.context.worldKey,
               scopeKey: input.context.scopeKey,
@@ -3287,9 +3354,10 @@ export class CandidateGeneratorService {
     const effectiveContextHash = spec?.contextHash ?? input.context.contextHash;
     for (let ordinal = 0; ordinal < parsed.length; ordinal += 1) {
       let { draft, factualClaims, authoring } = parsed[ordinal];
+      const jobOrdinal = (replacement?.firstOrdinal ?? 0) + ordinal;
       const candidateId = this.candidateId(
         input.jobId,
-        ordinal,
+        jobOrdinal,
         effectiveContextHash,
       );
       const assignedSlot = input.generationPlan?.slots?.[ordinal];
@@ -3302,7 +3370,7 @@ export class CandidateGeneratorService {
       if (this.composedVisuals && isComposedFamily(assignedSlot?.familyKey)) {
         const composed = await this.composedVisuals.compose(
           assignedSlot.familyKey,
-          `${input.jobId}:${ordinal}`,
+          `${seedId}:${ordinal}`,
           {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
@@ -3312,7 +3380,7 @@ export class CandidateGeneratorService {
           // drawn from six lineups are fourteen different boards until the
           // six run out — not five distinct ones and nine repeats.
           {
-            seed: input.jobId,
+            seed: seedId,
             ordinal,
             // A dish already in the library is not drawn again.
             ...(isLaTahriqhaDishFamily(assignedSlot.familyKey)
@@ -3374,7 +3442,7 @@ export class CandidateGeneratorService {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
           },
-          seed: `${input.jobId}:${ordinal}`,
+          seed: `${seedId}:${ordinal}`,
         });
         draft = built.draft;
         factualClaims = built.factualClaims;
@@ -3391,7 +3459,7 @@ export class CandidateGeneratorService {
         const built = await this.fcCards.build({
           plan: fcPlan,
           raw: parsed[ordinal].raw,
-          seed: `${input.jobId}:${ordinal}`,
+          seed: `${seedId}:${ordinal}`,
           target: {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
@@ -3489,7 +3557,7 @@ export class CandidateGeneratorService {
         draft = applyFamilyBankEntry(
           draft,
           banked.entry,
-          `${input.jobId}:${ordinal}`,
+          `${seedId}:${ordinal}`,
         );
         const rationale = (authoring as { distractorRationale?: unknown })
           ?.distractorRationale;
@@ -3575,7 +3643,8 @@ export class CandidateGeneratorService {
         ...(assignedSlot
           ? {
               assignedSlot: {
-                slotIndex: assignedSlot.slotIndex,
+                slotIndex:
+                  replacement?.slotIndexes[ordinal] ?? assignedSlot.slotIndex,
                 familyKey: assignedSlot.familyKey,
                 familyNameAr: assignedSlot.familyNameAr,
                 // Read downstream by the media contract: a family whose
@@ -3743,7 +3812,7 @@ export class CandidateGeneratorService {
       // instead of growing a second batch.
       await this.candidates
         .updateOne(
-          { jobId: input.jobId, ordinal },
+          { jobId: input.jobId, ordinal: jobOrdinal },
           {
             $set: {
               candidateId,
@@ -3774,7 +3843,12 @@ export class CandidateGeneratorService {
           { upsert: true },
         )
         .exec();
-      saved.push({ candidateId, ordinal, draft, factualClaims });
+      saved.push({
+        candidateId,
+        ordinal: jobOrdinal,
+        draft,
+        factualClaims,
+      });
     }
     return saved;
   }

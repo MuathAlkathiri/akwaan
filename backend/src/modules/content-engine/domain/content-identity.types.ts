@@ -109,6 +109,8 @@ export interface MechanicPayloadIdentity {
    * every item of a Scope that has not opted in.
    */
   subjectPresentation?: string;
+  /** A Bomb text card's own words (D-140): the text is the question. */
+  textCard?: string;
   /** Discrete pieces / assembly parts. */
   pieces?: string[];
   /** Authored ingredients (5 correct, 3 traps for La Tahriqha). */
@@ -163,6 +165,11 @@ export type ComparisonReasonCode =
   | 'DISTINCT_SUBJECT_PRESENTATION'
   | 'DISTINCT_FC_CARD'
   | 'SAME_FC_CARD_QUESTION'
+  | 'DISTINCT_TEXT_CARD'
+  | 'SAME_TEXT_CARD'
+  | 'SAME_ANSWER_SUBJECT'
+  | 'SAME_QUESTION_MEANING'
+  | 'SAME_ANSWER_DIFFERENT_QUESTION'
   | 'DISTINCT_COGNITIVE_TASK'
   | 'DISTINCT_FACTUAL_RELATIONSHIP'
   | 'DISTINCT_PUZZLE_PAYLOAD'
