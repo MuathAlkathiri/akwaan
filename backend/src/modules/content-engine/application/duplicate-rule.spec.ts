@@ -76,9 +76,7 @@ const repeats = (
       mechanicKey,
       historicalRecords,
     })
-    .findings.filter((finding) =>
-      /DUPLICATE|OVERLAP|REPEAT/.test(finding.code),
-    )
+    .findings.filter((finding) => /DUPLICATE|OVERLAP|REPEAT/.test(finding.code))
     .map(({ code, severity }) => ({ code, severity }));
 
 describe('the duplicate rule', () => {
@@ -151,9 +149,16 @@ describe('the duplicate rule', () => {
 
     it('odd piece: the same car, whichever part was swapped', () => {
       expect(
-        repeats(oddPiece('Nissan Patrol', 'Ford Raptor', 'grille'), 'odd-piece', [
-          record(oddPiece('Nissan Patrol', 'GMC Yukon', 'wheel'), 'odd-piece'),
-        ]),
+        repeats(
+          oddPiece('Nissan Patrol', 'Ford Raptor', 'grille'),
+          'odd-piece',
+          [
+            record(
+              oddPiece('Nissan Patrol', 'GMC Yukon', 'wheel'),
+              'odd-piece',
+            ),
+          ],
+        ),
       ).toEqual([
         { code: 'DUPLICATE_HISTORICAL_CONTENT', severity: 'blocking' },
       ]);
@@ -199,32 +204,35 @@ describe('the duplicate rule', () => {
   });
 
   describe('questions: the same answer is kept, the same meaning is dropped', () => {
-    it.each(['read-your-opponent', 'marhala', 'moving-xo'])('%s', (mechanic) => {
-      const published = record(
-        ryo('مين يستخدم الراسينغان ضد خصومه؟', 'ناروتو'),
-        mechanic,
-      );
-      expect(
-        repeats(
-          ryo('مين صار الهوكاجي السابع لقرية كونوها؟', 'ناروتو'),
+    it.each(['read-your-opponent', 'marhala', 'moving-xo'])(
+      '%s',
+      (mechanic) => {
+        const published = record(
+          ryo('مين يستخدم الراسينغان ضد خصومه؟', 'ناروتو'),
           mechanic,
-          [published],
-        ),
-      ).toEqual([]);
-      expect(
-        repeats(
-          ryo('مين اللي يستخدم الراسينغان ضد خصومه؟', 'ناروتو', [
-            'غارا',
-            'نيجي',
-            'لي',
-          ]),
-          mechanic,
-          [published],
-        ),
-      ).toEqual([
-        { code: 'DUPLICATE_HISTORICAL_CONTENT', severity: 'blocking' },
-      ]);
-    });
+        );
+        expect(
+          repeats(
+            ryo('مين صار الهوكاجي السابع لقرية كونوها؟', 'ناروتو'),
+            mechanic,
+            [published],
+          ),
+        ).toEqual([]);
+        expect(
+          repeats(
+            ryo('مين اللي يستخدم الراسينغان ضد خصومه؟', 'ناروتو', [
+              'غارا',
+              'نيجي',
+              'لي',
+            ]),
+            mechanic,
+            [published],
+          ),
+        ).toEqual([
+          { code: 'DUPLICATE_HISTORICAL_CONTENT', severity: 'blocking' },
+        ]);
+      },
+    );
 
     it('combo', () => {
       const published = record(

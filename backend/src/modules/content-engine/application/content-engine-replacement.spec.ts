@@ -154,7 +154,10 @@ const world = (options: {
         update: { $set: Record<string, unknown> },
       ) => ({
         exec: async () => {
-          Object.assign(rows.find((row) => row._id === filter._id)!, update.$set);
+          Object.assign(
+            rows.find((row) => row._id === filter._id)!,
+            update.$set,
+          );
           return { matchedCount: 1 };
         },
       }),
@@ -241,10 +244,11 @@ const world = (options: {
     regainLease: () => (epochHeld = true),
     reviewable: () =>
       rows.filter((row) => row.status === 'awaiting_review').map(answerOf),
-    ended: () => jobs.awaitReview.mock.calls.at(-1)?.[0 as never] as unknown as {
-      reason: string;
-      shortfall?: unknown;
-    },
+    ended: () =>
+      jobs.awaitReview.mock.calls.at(-1)?.[0 as never] as unknown as {
+        reason: string;
+        shortfall?: unknown;
+      },
   };
 };
 
@@ -301,7 +305,11 @@ describe('replacement rounds', () => {
 
   it('stops after two rounds and says how far it got, and why', async () => {
     const job = world({
-      batches: [['صقر', 'غ1', 'غ2'], ['غ3', 'غ4'], ['غ5', 'مكرر']],
+      batches: [
+        ['صقر', 'غ1', 'غ2'],
+        ['غ3', 'غ4'],
+        ['غ5', 'مكرر'],
+      ],
       noPicture: ['غ1', 'غ2', 'غ3', 'غ4', 'غ5'],
       repeats: ['مكرر'],
     });
@@ -404,7 +412,10 @@ describe('a replacement round whose server died', () => {
     });
     await job.run(2);
     expect(job.calls).toHaveLength(1);
-    expect(job.calls[0].replacement).toMatchObject({ round: 1, slotIndexes: [1] });
+    expect(job.calls[0].replacement).toMatchObject({
+      round: 1,
+      slotIndexes: [1],
+    });
     expect(job.stored.replacementRounds).toHaveLength(1);
     expect(job.reviewable()).toEqual(['صقر', 'بومة', 'هدهد']);
   });
@@ -440,7 +451,10 @@ describe('a replacement round whose server died', () => {
     await job.run(2);
     expect(job.calls).toHaveLength(1);
     expect(job.calls[0].replacement.round).toBe(2);
-    expect(job.ended().shortfall).toMatchObject({ produced: 2, stoppedBy: null });
+    expect(job.ended().shortfall).toMatchObject({
+      produced: 2,
+      stoppedBy: null,
+    });
   });
 });
 
@@ -454,7 +468,11 @@ describe('recording a round', () => {
       { get: () => undefined } as never,
     );
     await expect(
-      service.recordReplacementRounds({ jobId: 'j', leaseEpoch: 4, rounds: [] }),
+      service.recordReplacementRounds({
+        jobId: 'j',
+        leaseEpoch: 4,
+        rounds: [],
+      }),
     ).rejects.toBeInstanceOf(LeaseLostError);
     expect(updateOne).toHaveBeenCalledWith(
       { _id: 'j', leaseEpoch: 4, status: 'leased' },

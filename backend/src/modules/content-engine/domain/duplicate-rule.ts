@@ -65,8 +65,8 @@ export function isOtherChallenge(
 ): boolean {
   return Boolean(
     mechanicKey &&
-      recordMechanics?.length &&
-      !recordMechanics.includes(mechanicKey),
+    recordMechanics?.length &&
+    !recordMechanics.includes(mechanicKey),
   );
 }
 
@@ -105,9 +105,37 @@ export function sameAnswerSubject(
 /** Words every question carries, which say nothing about what it asks. */
 const ASKING_WORDS = new Set(
   [
-    'مين', 'من', 'ما', 'ماذا', 'وش', 'ايش', 'كم', 'وين', 'اين', 'متى', 'كيف',
-    'هو', 'هي', 'هذا', 'هذي', 'هذه', 'اللي', 'الذي', 'التي', 'اسم', 'في',
-    'على', 'عن', 'الى', 'مع', 'كان', 'كانت', 'هل', 'اي', 'شو', 'ليش',
+    'مين',
+    'من',
+    'ما',
+    'ماذا',
+    'وش',
+    'ايش',
+    'كم',
+    'وين',
+    'اين',
+    'متى',
+    'كيف',
+    'هو',
+    'هي',
+    'هذا',
+    'هذي',
+    'هذه',
+    'اللي',
+    'الذي',
+    'التي',
+    'اسم',
+    'في',
+    'على',
+    'عن',
+    'الى',
+    'مع',
+    'كان',
+    'كانت',
+    'هل',
+    'اي',
+    'شو',
+    'ليش',
   ].map(normalizeAnswer),
 );
 
@@ -165,7 +193,8 @@ export function applyDuplicateRule(
             ...comparison,
             result: 'DISTINCT',
             reasonCode: 'DISTINCT_TEXT_CARD',
-            explanation: 'The text on the card is the question, and it differs.',
+            explanation:
+              'The text on the card is the question, and it differs.',
           };
     }
   }
@@ -198,8 +227,7 @@ export function applyDuplicateRule(
           ...comparison,
           result: 'DUPLICATE',
           reasonCode: 'SAME_QUESTION_MEANING',
-          explanation:
-            'The same answer is asked for in nearly the same words.',
+          explanation: 'The same answer is asked for in nearly the same words.',
         }
       : {
           ...comparison,

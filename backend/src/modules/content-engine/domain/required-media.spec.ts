@@ -1,6 +1,9 @@
 import { planCandidateMedia } from './candidate-media-planning';
 import type { CandidateMediaSlot } from './candidate-media-plan';
-import { MEDIA_REQUIREMENTS, resolveMediaRequirements } from './media-requirements';
+import {
+  MEDIA_REQUIREMENTS,
+  resolveMediaRequirements,
+} from './media-requirements';
 import { isWorthSecondTry, missingRequiredMedia } from './required-media';
 
 const live = {
@@ -25,8 +28,7 @@ describe('a required slot left empty', () => {
   const engineFills = MEDIA_REQUIREMENTS.filter((entry) =>
     entry.slots.some(
       (slot) =>
-        slot.required &&
-        slot.acquisition.some((route) => route === 'retrieve'),
+        slot.required && slot.acquisition.some((route) => route === 'retrieve'),
     ),
   ).map((entry) => entry.mechanicKey);
 
@@ -41,7 +43,9 @@ describe('a required slot left empty', () => {
 
   it.each(engineFills)('parks %s with the slot’s own reason', (mechanicKey) => {
     const reason =
-      mechanicKey === 'first-note' ? 'AUDIO_NOT_FOUND' : 'MEDIA_DISCOVERY_NO_RESULT';
+      mechanicKey === 'first-note'
+        ? 'AUDIO_NOT_FOUND'
+        : 'MEDIA_DISCOVERY_NO_RESULT';
     expect(left({ mechanicKey, scopeKey: 's' }, reason)).toMatchObject({
       mediaType: mechanicKey === 'first-note' ? 'audio' : 'image',
       failureReason: reason,
@@ -89,12 +93,18 @@ describe('a required slot left empty', () => {
   it('asks nothing of a text question or an optional picture', () => {
     expect(left({ mechanicKey: 'closest', scopeKey: 's' })).toBeNull();
     expect(
-      left({ mechanicKey: 'la-tahriqha', scopeKey: 's' }, 'MEDIA_DISCOVERY_NO_RESULT'),
+      left(
+        { mechanicKey: 'la-tahriqha', scopeKey: 's' },
+        'MEDIA_DISCOVERY_NO_RESULT',
+      ),
     ).toBeNull();
   });
 
   it('is settled by a file', () => {
-    const requirements = resolveMediaRequirements({ mechanicKey: 'bomb', scopeKey: 'birds' });
+    const requirements = resolveMediaRequirements({
+      mechanicKey: 'bomb',
+      scopeKey: 'birds',
+    });
     const slot: CandidateMediaSlot = {
       slotKey: 'item-image',
       purpose: 'gameplay',
@@ -108,9 +118,14 @@ describe('a required slot left empty', () => {
 
 describe('the questions that still reach the owner with an empty slot', () => {
   it.each(['AWAITING_LOCAL_FETCH', 'AUDIO_PICK_REQUIRED'])('%s', (reason) => {
-    expect(left({ mechanicKey: 'first-note', scopeKey: 's' }, reason)).toBeNull();
     expect(
-      left({ mechanicKey: 'marhala', scopeKey: 's', familyModality: 'audio' }, reason),
+      left({ mechanicKey: 'first-note', scopeKey: 's' }, reason),
+    ).toBeNull();
+    expect(
+      left(
+        { mechanicKey: 'marhala', scopeKey: 's', familyModality: 'audio' },
+        reason,
+      ),
     ).toBeNull();
   });
 

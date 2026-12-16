@@ -16,9 +16,7 @@ export interface OwnerRejection {
   reason: OwnerTasteReason;
 }
 
-export const isOwnerTasteReason = (
-  value: unknown,
-): value is OwnerTasteReason =>
+export const isOwnerTasteReason = (value: unknown): value is OwnerTasteReason =>
   OWNER_TASTE_REASONS.some((reason) => reason === value);
 
 /**

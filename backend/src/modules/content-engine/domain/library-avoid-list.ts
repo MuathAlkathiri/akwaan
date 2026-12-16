@@ -49,7 +49,8 @@ function promptOf(draft: Record<string, unknown>): string {
 function answerSubjectOf(draft: Record<string, unknown>): string {
   const payload = draft.answerPayload as
     { mode?: unknown; acceptedAnswers?: unknown } | undefined;
-  if (payload?.mode === 'odd_piece') return oddPieceLibrarySignature(draft) ?? '';
+  if (payload?.mode === 'odd_piece')
+    return oddPieceLibrarySignature(draft) ?? '';
   const mechanicPayload = draft.mechanicPayload as
     | {
         subjectPresentation?: unknown;

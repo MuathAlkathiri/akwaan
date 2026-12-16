@@ -57,7 +57,11 @@ describe('what the owner turned down', () => {
     familyKey: string,
     n: number,
     reason: OwnerRejection['reason'] = 'ممل',
-  ): OwnerRejection => ({ familyKey, question: `${familyKey} سؤال ${n}`, reason });
+  ): OwnerRejection => ({
+    familyKey,
+    question: `${familyKey} سؤال ${n}`,
+    reason,
+  });
 
   it('reaches the prompt of its own family and no other', () => {
     const slot = {
@@ -108,6 +112,8 @@ describe('what the owner turned down', () => {
     const lines = section.split('\n').filter((line) => line.startsWith('  - '));
     expect(lines).toHaveLength(8);
     expect(lines[0]).toContain('سؤال 0');
-    expect(formatOwnerRejections([rejected('f', 1)], new Set(['g']))).toBeUndefined();
+    expect(
+      formatOwnerRejections([rejected('f', 1)], new Set(['g'])),
+    ).toBeUndefined();
   });
 });

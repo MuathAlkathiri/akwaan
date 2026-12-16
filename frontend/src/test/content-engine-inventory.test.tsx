@@ -216,7 +216,7 @@ describe("inventory screen", () => {
       days: 90, since: "2026-09-05T00:00:00Z", minDecisions: 10, overall: none, worlds: [], cells: [],
       families: [family("ranks", "الرتب", 3), family("quotes", "العبارات", 0)],
     };
-    renderPanel(inventory([row({ approved: 12 })]));
+    renderPanel(inventory([row()]));
     const list = await screen.findByTestId("engine-families-to-fix");
     expect(list).toHaveTextContent("الرتب");
     expect(list).toHaveTextContent("رفضت 3 بسبب «معلومة غلط»");
