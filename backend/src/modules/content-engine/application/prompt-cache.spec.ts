@@ -356,9 +356,8 @@ describe('the judge and the fact assessor', () => {
       Promise<never>,
       [{ prompt: string; cacheablePrefixLengths: number[] }]
     >(async () => {
-        throw Object.assign(new Error('stop'), { definitelyNotBilled: true });
-      },
-    );
+      throw Object.assign(new Error('stop'), { definitelyNotBilled: true });
+    });
     const budget = {
       reserve: async () => undefined,
       settle: async () => undefined,

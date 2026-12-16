@@ -749,12 +749,15 @@ export function bankEntryCardText(entry: FamilyBankEntry): string | undefined {
 
 const BANK_CLAIM_FORMAT = /^([^:(]+?)(?:\s*\((https?:\/\/[^)]+)\))?:\s*«(.+)»$/s;
 
+/** Why a question's facts were not searched for: its bank already holds their source. */
+export const FACT_SOURCE_VERIFIED_BANK = 'FACT_SOURCE_VERIFIED_BANK';
+
 /**
- * Fact verification for a candidate produced by the deterministic Bank-Direct
- * fast path (`authoring.bankDirect === true`): its claims come directly from
- * the catalog bank entry's sourced `readings` (>= 2), so no web lookup is
- * needed. Returns `null` for any other candidate or when fewer than 2 sourced
- * readings/claims are available.
+ * Facts settled by the bank the question came from, so nobody searches the web
+ * for them again (owner, 2026-12-16): a family bank entry with sourced
+ * readings, or a clip or song a person pinned (`bankDirect`,
+ * `factsFromBank`). Null for anything else, and for an entry that records no
+ * source, which is checked as before.
  */
 export function verifyBankDirectCandidate(input: {
   authoring?: unknown;
@@ -766,10 +769,11 @@ export function verifyBankDirectCandidate(input: {
 }): FactVerificationResult | null {
   const authoring = input.authoring as {
     bankDirect?: unknown;
+    factsFromBank?: unknown;
     familyBankEntry?: unknown;
     assignedSlot?: { familyKey?: unknown };
   } | null;
-  if (authoring?.bankDirect !== true) return null;
+  if (!authoring) return null;
 
   const familyKey = text(authoring.assignedSlot?.familyKey);
   const entryKey = text(authoring.familyBankEntry);
@@ -777,7 +781,8 @@ export function verifyBankDirectCandidate(input: {
     const entry = input.families
       .find((family) => family.familyKey === familyKey)
       ?.bank?.find((candidate) => candidate.key === entryKey);
-    if (entry?.readings && entry.readings.length >= 2) {
+    const needed = entry?.slider ? closestBankDirectReadings(entry.slider) : 1;
+    if (entry?.readings && entry.readings.length >= needed) {
       const claims: ClaimVerificationResult[] = entry.readings.map(
         (reading, index) => ({
           claim: `${reading.source}${reading.url ? ` (${reading.url})` : ''}: «${reading.quote}»`,
@@ -793,7 +798,7 @@ export function verifyBankDirectCandidate(input: {
             },
           ],
           attempts: 0,
-          reason: 'FAMILY_BANK_SOURCED_READINGS',
+          reason: FACT_SOURCE_VERIFIED_BANK,
         }),
       );
       return {
@@ -804,10 +809,13 @@ export function verifyBankDirectCandidate(input: {
     }
   }
 
+  if (authoring.bankDirect !== true && authoring.factsFromBank !== true) {
+    return null;
+  }
   const rawClaims = (input.factualClaims ?? [])
     .map((claim) => text(claim))
     .filter((claim): claim is string => Boolean(claim));
-  if (rawClaims.length >= 2) {
+  if (rawClaims.length >= (authoring.factsFromBank === true ? 1 : 2)) {
     const claims: ClaimVerificationResult[] = rawClaims.map((claim, index) => {
       const parsed = claim.match(BANK_CLAIM_FORMAT);
       const sourceName = parsed ? parsed[1].trim() : 'family-bank';
@@ -827,7 +835,7 @@ export function verifyBankDirectCandidate(input: {
           },
         ],
         attempts: 0,
-        reason: 'FAMILY_BANK_SOURCED_READINGS',
+        reason: FACT_SOURCE_VERIFIED_BANK,
       };
     });
     return {

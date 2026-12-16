@@ -2313,6 +2313,8 @@ export interface CandidateAuthoring {
   fameTier?: string;
   /** من أول نغمة, pinned song: its registry key (`first-note-songs.ts`). */
   pinnedSong?: string;
+  /** The question states only what the pinned registry records. */
+  factsFromBank?: boolean;
   /** من أول نغمة, theme list: the theme's key (`first-note-themes.data.ts`). */
   theme?: string;
   /** A sourced original release year, never the store's. */
@@ -5057,6 +5059,9 @@ export class CandidateGeneratorService {
         : clueKind === 'other'
           ? modelClue!
           : artist.nameAr;
+    // Everything the question states is then the registry's own; only a clue
+    // the model wrote («other») still has a fact to look up.
+    const factsFromBank = clueKind !== 'other';
     const titles = [pin.titleAr, pin.titleStore, ...(pin.alternates ?? [])];
     const audioIntent: CandidateAudioIntent = {
       slotKey: FIRST_NOTE_AUDIO_SLOT,
@@ -5079,7 +5084,16 @@ export class CandidateGeneratorService {
       avoidSungTitles: titles,
     };
     return {
-      factualClaims,
+      factualClaims: factsFromBank
+        ? [
+            `سجل الأغاني المثبتة (${track.trackViewUrl}): «${pin.titleAr} — ${artist.nameAr}»`,
+            ...(clueKind === 'era'
+              ? [
+                  `${pin.originalYear!.source}: «${pin.titleAr} — ${pin.originalYear!.year}»`,
+                ]
+              : []),
+          ]
+        : factualClaims,
       draft: {
         prompt: { ar: FIRST_NOTE_PROMPT_AR },
         answerPayload: { mode: 'match', acceptedAnswers: answers },
@@ -5103,6 +5117,7 @@ export class CandidateGeneratorService {
           : {}),
         fameTier: FIRST_NOTE_SONG_FAME_LABELS[pin.fame],
         pinnedSong: pin.key,
+        ...(factsFromBank ? { factsFromBank: true } : {}),
         audioIntent,
       },
     };

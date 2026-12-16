@@ -90,6 +90,7 @@ import {
   SEARCH_CREDITS_EXHAUSTED,
   searchRequestBudget,
 } from '../domain/search-request-budget';
+import { candidateConcurrency, runPool } from '../domain/run-pool';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { serperCreditsExhausted } from '../infrastructure/serper-http';
 import {
@@ -146,6 +147,8 @@ const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
 export const LEASE_HEARTBEAT_MS = Math.floor(DEFAULT_LEASE_MS / 5);
 
 /** Durable, one-job-at-a-time Phase 1c runner. `EngineJobQueueService` decides what runs next. */
+
+type CandidateRow = EngineCandidateDocument & { _id: unknown };
 
 @Injectable()
 export class ContentEngineOrchestratorService {
@@ -1036,8 +1039,71 @@ export class ContentEngineOrchestratorService {
 
     rows = await this.rows(job.jobId);
     for (const row of rows) {
+      if (row.status === 'screened_reject' || row.compatibilityEvaluation) {
+        continue;
+      }
+      const result = this.compatibility.evaluate({
+        mechanicKey: job.mechanicKey,
+        draft: row.draft ?? {},
+      });
+      await this.updateCandidate(job, String(row._id), {
+        compatibilityEvaluation: result,
+        ...(result.preDraft.blockers.length
+          ? { status: 'screened_reject' }
+          : {}),
+      });
+    }
+
+    // The judge only advises (135 of the 155 it rejected were approved), so
+    // it runs beside the fact check and neither waits for the other.
+    rows = await this.rows(job.jobId);
+    const stages = await Promise.allSettled([
+      this.verifyFacts(job, context, rows),
+      this.judgeCandidates(job, context, generationSpec, rows),
+    ]);
+    for (const stage of stages) {
+      if (stage.status === 'rejected') throw stage.reason;
+    }
+    if (await this.stopIfCancelled(job)) return false;
+    await this.jobs.checkpoint({
+      jobId: job.jobId,
+      leaseEpoch: job.leaseEpoch,
+      stage: 'verified',
+    });
+
+    await this.jobs.checkpoint({
+      jobId: job.jobId,
+      leaseEpoch: job.leaseEpoch,
+      stage: 'compatibility_checked',
+    });
+
+    rows = await this.rows(job.jobId);
+    for (const row of rows) {
+      // Unsupported/unresolved facts and advisory judge rejections are not
+      // automatic rejects; make their required human handoff explicit.
+      if (row.status !== 'screened_pass') continue;
+      await this.updateCandidate(job, String(row._id), {
+        status: 'awaiting_review',
+      });
+    }
+    await this.jobs.checkpoint({
+      jobId: job.jobId,
+      leaseEpoch: job.leaseEpoch,
+      stage: 'judged',
+    });
+    await this.planMedia(job, { firstOrdinal });
+    return true;
+  }
+
+  /** Checks each question's claims. A contradicted one is blocked. */
+  private async verifyFacts(
+    job: LeasedJob,
+    context: ReturnType<AuthoringContextService['resolve']>,
+    rows: CandidateRow[],
+  ): Promise<void> {
+    for (const row of rows) {
       if (row.status !== 'screened_pass' || row.factVerification) continue;
-      if (await this.stopIfCancelled(job)) return false;
+      if (await this.jobs.isCancellationRequested(job.jobId)) return;
       // An answer taken from a dataset record is checked against that record,
       // not searched for again: its two sources are the evidence. So is an
       // FC card question, against the stored card it shows.
@@ -1076,132 +1142,102 @@ export class ContentEngineOrchestratorService {
           : {}),
       });
     }
-    await this.jobs.checkpoint({
-      jobId: job.jobId,
-      leaseEpoch: job.leaseEpoch,
-      stage: 'verified',
-    });
+  }
 
-    rows = await this.rows(job.jobId);
-    for (const row of rows) {
-      if (row.status === 'screened_reject' || row.compatibilityEvaluation) {
-        continue;
-      }
-      const result = this.compatibility.evaluate({
-        mechanicKey: job.mechanicKey,
-        draft: row.draft ?? {},
-      });
-      await this.updateCandidate(job, String(row._id), {
-        compatibilityEvaluation: result,
-        ...(result.preDraft.blockers.length
-          ? { status: 'screened_reject' }
-          : {}),
-      });
-    }
-    await this.jobs.checkpoint({
-      jobId: job.jobId,
-      leaseEpoch: job.leaseEpoch,
-      stage: 'compatibility_checked',
-    });
-
-    rows = await this.rows(job.jobId);
-    const priorQualityReservations = await this.budget.reservationIds(
+  /**
+   * Stores the judge's scores. Whatever goes wrong with a judgement is stored
+   * in its place: the question goes to the person unjudged, and the job goes
+   * on. The status is the fact check's to write, not this method's.
+   */
+  private async judgeCandidates(
+    job: LeasedJob,
+    context: ReturnType<AuthoringContextService['resolve']>,
+    generationSpec: GenerationSpecification | null,
+    rows: CandidateRow[],
+  ): Promise<void> {
+    const priorReservations = await this.budget.reservationIds(
       job.jobId,
       'quality',
     );
-    for (const row of rows) {
-      if (!this.mayJudge(row)) continue;
-      if (await this.stopIfCancelled(job)) return false;
+    const judgeOne = async (row: CandidateRow) => {
+      if (await this.jobs.isCancellationRequested(job.jobId)) return;
+      let evaluation: unknown;
       if (
-        priorQualityReservations.some((reservationId) =>
+        priorReservations.some((reservationId) =>
           reservationId.includes(`:quality:${row.candidateId}:`),
         )
       ) {
-        await this.updateCandidate(job, String(row._id), {
-          qualityEvaluation: {
-            error: 'QUALITY_OUTCOME_REQUIRES_RECONCILIATION',
-          },
-          status: 'awaiting_review',
-        });
-        continue;
-      }
-      try {
-        const result = await this.quality.judge({
-          jobId: job.jobId,
-          candidateId: row.candidateId,
-          attempt: job.attempts,
-          draft: row.draft ?? {},
-          context,
-          ...(generationSpec ? { generationSpec } : {}),
-          // The judge runs before `planMedia` attaches the picture, so a
-          // picture question reaches it without one. Told so, it judges the
-          // card as it will be played instead of rejecting it as text-only.
-          media: {
-            picturePlanned:
-              expectsGameplayPicture({
-                mechanicKey: job.mechanicKey,
-                scopeKey: job.scopeKey,
-                familyModality: familyModalityOf(row.authoring),
-              }) && !draftCarriesImage(row.draft),
-          },
-        });
-        await this.updateCandidate(job, String(row._id), {
-          qualityEvaluation: result,
-          status: 'awaiting_review',
-        });
-      } catch (error) {
-        // A replacement the budget has no judge for goes to the human
-        // unjudged: the batch before it is whole and must not be held.
-        if (
-          firstOrdinal > 0 &&
-          (error instanceof BudgetExceededError ||
-            error instanceof PricingUnavailableError)
-        ) {
-          await this.updateCandidate(job, String(row._id), {
-            qualityEvaluation: { error: 'QUALITY_BUDGET_UNAVAILABLE' },
-            status: 'awaiting_review',
-          });
-          continue;
-        }
-        if (error instanceof QualityJudgeParseError) {
-          await this.updateCandidate(job, String(row._id), {
-            qualityEvaluation: { error: error.code },
-            status: 'awaiting_review',
-          });
-          continue;
-        }
-        // The advisory judge ran out of output tokens: settled at its known
-        // cost, deterministic, so this candidate goes to the human unjudged
-        // rather than halting the whole job as ambiguous.
-        if (error instanceof ProviderOutputTokensExhaustedError) {
-          await this.updateCandidate(job, String(row._id), {
-            qualityEvaluation: {
-              error: PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
-              evidence: error.evidence,
+        evaluation = { error: 'QUALITY_OUTCOME_REQUIRES_RECONCILIATION' };
+      } else {
+        try {
+          evaluation = await this.quality.judge({
+            jobId: job.jobId,
+            candidateId: row.candidateId,
+            attempt: job.attempts,
+            draft: row.draft ?? {},
+            context,
+            ...(generationSpec ? { generationSpec } : {}),
+            // The judge runs before `planMedia` attaches the picture, so a
+            // picture question reaches it without one. Told so, it judges the
+            // card as it will be played instead of rejecting it as text-only.
+            media: {
+              picturePlanned:
+                expectsGameplayPicture({
+                  mechanicKey: job.mechanicKey,
+                  scopeKey: job.scopeKey,
+                  familyModality: familyModalityOf(row.authoring),
+                }) && !draftCarriesImage(row.draft),
             },
-            status: 'awaiting_review',
           });
-          continue;
+        } catch (error) {
+          evaluation = this.judgementFailure(job, row, error);
         }
-        throw error;
       }
-    }
-    rows = await this.rows(job.jobId);
-    for (const row of rows) {
-      // Unsupported/unresolved facts and advisory judge rejections are not
-      // automatic rejects; make their required human handoff explicit.
-      if (row.status !== 'screened_pass') continue;
       await this.updateCandidate(job, String(row._id), {
-        status: 'awaiting_review',
+        qualityEvaluation: evaluation,
       });
+    };
+    const [first, ...rest] = rows.filter((row) => this.mayJudge(row));
+    if (!first) return;
+    // The first judgement writes the prompt cache the others read.
+    await judgeOne(first);
+    await runPool(
+      rest.map((row) => () => judgeOne(row)),
+      candidateConcurrency(this.config),
+    );
+  }
+
+  private judgementFailure(
+    job: LeasedJob,
+    row: EngineCandidateDocument,
+    error: unknown,
+  ): { error: string; evidence?: unknown } {
+    if (error instanceof LeaseLostError) throw error;
+    if (
+      error instanceof BudgetExceededError ||
+      error instanceof PricingUnavailableError
+    ) {
+      return { error: 'QUALITY_BUDGET_UNAVAILABLE' };
     }
-    await this.jobs.checkpoint({
+    if (error instanceof QualityJudgeParseError) return { error: error.code };
+    if (error instanceof ProviderOutputTokensExhaustedError) {
+      return {
+        error: PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
+        evidence: error.evidence,
+      };
+    }
+    this.logger.warn({
+      event: 'engine_quality_judge_failed',
       jobId: job.jobId,
-      leaseEpoch: job.leaseEpoch,
-      stage: 'judged',
+      candidateId: row.candidateId,
+      message: error instanceof Error ? error.message : String(error),
     });
-    await this.planMedia(job, { firstOrdinal });
-    return true;
+    return {
+      error:
+        error instanceof AmbiguousProviderOutcomeError
+          ? 'QUALITY_OUTCOME_REQUIRES_RECONCILIATION'
+          : 'QUALITY_JUDGE_FAILED',
+    };
   }
 
   /**
@@ -1290,17 +1326,16 @@ export class ContentEngineOrchestratorService {
     ) {
       return false;
     }
-    const factState = facts?.state;
-    // UNRESOLVED is judge-eligible because retrieval may be switched off
-    // (roadmap §30: quality judging decoupled from *disabled* retrieval). A
-    // retrieval that failed is a different fact: it stops short of a paid
-    // judgement and goes to human review like any other unjudged candidate.
+    // The fact check runs beside the judge, so on a first run nothing is known
+    // yet. A resumed job does know, and pays for no judgement of a question
+    // its facts already stopped, or whose search failed.
     const retrievalFailed = (facts?.claims ?? []).some(
       (claim) => claim.reason === 'RETRIEVAL_FAILED',
     );
     const isFactStateEligible =
-      factState === 'SUPPORTED' ||
-      (factState === 'UNRESOLVED' && !retrievalFailed);
+      !facts?.state ||
+      facts.state === 'SUPPORTED' ||
+      (facts.state === 'UNRESOLVED' && !retrievalFailed);
     return (
       row.status === 'screened_pass' &&
       isFactStateEligible &&
@@ -1346,44 +1381,35 @@ export class ContentEngineOrchestratorService {
         flags.enrichment &&
         job.mechanicKey === ODD_PIECE_SLUG &&
         Boolean(this.oddPieceMedia));
-    for (const row of await this.rows(job.jobId)) {
+    const planRow = async (row: CandidateRow): Promise<void> => {
       // An earlier batch of this job is settled, and only counts: its clips
       // on their way and its suggestions must not be planned over.
       if (firstOrdinal > 0 && row.ordinal < firstOrdinal) {
         const earlier = isDropped(row) ? null : realPhotoPictureOf(row.authoring);
-        if (!earlier) continue;
+        if (!earlier) return;
         const files = attachedFilesOf(
           (row.mediaPlan ?? []) as unknown as CandidateMediaSlot[],
         );
         if (earlier.subjectKey) subjectsSeen.add(earlier.subjectKey);
         for (const sha of files.sha256s) filesSeen.add(sha);
         sourcesSeen.push(...files.sources);
-        continue;
+        return;
       }
       // Every status the review queue lists gets its plan. Planning is free,
       // and a reviewable row without one reads "no media record yet" with no
       // way forward: a contradicted fact check (`fact_blocked`) or a job that
       // stopped before this stage (`screened_pass`) is still shown, and still
       // needs its picture once a person overrules the block.
-      if (!MEDIA_PLANNABLE_STATUSES.has(String(row.status))) continue;
+      if (!MEDIA_PLANNABLE_STATUSES.has(String(row.status))) return;
       // Discovery costs searches and vision checks, so it stays with the
       // survivors, exactly as before.
-      // A question the judge already recommends rejecting is not worth a
-      // paid search: on 2026-12-05 the searches for questions the owner then
-      // rejected spent the Brave balance. A person can still upload one.
-      const judgeRejected =
-        (row.qualityEvaluation as { recommendation?: unknown } | null)
-          ?.recommendation === 'REJECT';
       // An item the engine composed has its picture already, or never needs
       // one. Only a dish names a photo to look for (its `mediaIntent`).
       const composedWhole =
         isEngineComposed(row.authoring) &&
         !(row.authoring as { mediaIntent?: unknown }).mediaIntent;
       const mayEnrich =
-        enrich &&
-        row.status === 'awaiting_review' &&
-        !judgeRejected &&
-        !composedWhole;
+        enrich && row.status === 'awaiting_review' && !composedWhole;
       const target = {
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
@@ -1405,7 +1431,7 @@ export class ContentEngineOrchestratorService {
       // Ungoverned candidates are left byte-identical: a plan entry is itself
       // what makes a candidate media-governed, so writing one would gate a text
       // question's approval on media nobody requires.
-      if (!outcome.governed) continue;
+      if (!outcome.governed) return;
       const stored = Array.isArray(row.mediaPlan)
         ? (row.mediaPlan as unknown as CandidateMediaSlot[])
         : [];
@@ -1422,7 +1448,7 @@ export class ContentEngineOrchestratorService {
             PICTURE_SUBJECT_REPEATED_IN_BATCH,
             `another question of this family in the batch is already about ${realPhoto.subjectKey.split(':').slice(1).join(':')}`,
           );
-          continue;
+          return;
         }
       }
       const changes: Record<string, unknown> = outcome.mediaPlan
@@ -1560,7 +1586,7 @@ export class ContentEngineOrchestratorService {
           `no ${missing.mediaType === 'audio' ? 'sound' : 'picture'} for ${missing.slotKey} (${missing.failureReason})`,
           changes,
         );
-        continue;
+        return;
       }
 
       if (realPhoto) {
@@ -1573,7 +1599,7 @@ export class ContentEngineOrchestratorService {
             'the same picture file is already attached to another question of the batch',
             changes,
           );
-          continue;
+          return;
         }
         // Counted once it stands: an animal whose first question found no
         // picture still gets its second.
@@ -1582,9 +1608,25 @@ export class ContentEngineOrchestratorService {
         sourcesSeen.push(...files.sources);
       }
 
-      if (Object.keys(changes).length === 0) continue;
+      if (Object.keys(changes).length === 0) return;
       await this.updateCandidate(job, String(row._id), changes);
-    }
+    };
+    const rows = await this.rows(job.jobId);
+    // Real-photo questions share which subjects and files the batch has used,
+    // so they take their turn in order, as one task. The rest are independent.
+    const inOrder = rows.filter((row) => realPhotoPictureOf(row.authoring));
+    const independent = rows.filter(
+      (row) => !realPhotoPictureOf(row.authoring),
+    );
+    await runPool(
+      [
+        async () => {
+          for (const row of inOrder) await planRow(row);
+        },
+        ...independent.map((row) => () => planRow(row)),
+      ],
+      candidateConcurrency(this.config),
+    );
     // A plan-only pass is not the media stage, and must not mark it done.
     if (!enrich) return;
     await this.jobs.checkpoint({

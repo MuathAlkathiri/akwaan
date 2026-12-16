@@ -1021,8 +1021,8 @@ describe('Bank-Direct fast path in orchestrator (fact-check and judge bypass)', 
     expect(bd.factVerification.state).toBe('SUPPORTED');
     expect(bd.factVerification.automaticAdvance).toBe(true);
     expect(bd.factVerification.claims.map((c) => c.reason)).toEqual([
-      'FAMILY_BANK_SOURCED_READINGS',
-      'FAMILY_BANK_SOURCED_READINGS',
+      'FACT_SOURCE_VERIFIED_BANK',
+      'FACT_SOURCE_VERIFIED_BANK',
     ]);
     expect(bd.qualityEvaluation).toBeNull();
     expect(bd.status).toBe('awaiting_review');

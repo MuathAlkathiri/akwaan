@@ -364,7 +364,7 @@ describe('a GTA place under القنبلة that reaches review outside the happy
     expect(written.survivor.slotKey).toBe('item-image');
   });
 
-  it('spends no search on a question the judge recommends rejecting', async () => {
+  it('looks for the picture of a question the judge recommends rejecting', async () => {
     const finder = enrichment();
     const { service, updateOne } = build(
       [
@@ -389,21 +389,15 @@ describe('a GTA place under القنبلة that reaches review outside the happy
       service as unknown as { planMedia: (j: unknown) => Promise<void> }
     ).planMedia(gta());
 
-    expect(finder.enrich).toHaveBeenCalledTimes(1);
-    const written = Object.fromEntries(
-      updateOne.mock.calls.map((call) => [
-        call[0]._id,
-        call[1].$set.mediaPlan?.[0],
-      ]),
+    // The judge only advises: the owner approved 135 of the 155 it rejected.
+    expect(finder.enrich).toHaveBeenCalledTimes(2);
+    const written = new Map(
+      updateOne.mock.calls.map((call) => [call[0]._id, call[1].$set]),
     );
-    // Its plan says why it has no picture; having none, it is parked.
-    expect(written['judged-out']).toMatchObject({
-      status: 'planned',
-      failureReason: 'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
-    });
+    expect(written.get('judged-out')).toEqual(written.get('judged-ok'));
   });
 
-  it('still gets its plan when the quality call is ambiguous and the job parks', async () => {
+  it('goes to the person unjudged when the quality call is ambiguous', async () => {
     const finder = enrichment();
     const judge = jest.fn(async () => {
       throw new AmbiguousProviderOutcomeError(
@@ -429,23 +423,15 @@ describe('a GTA place under القنبلة that reaches review outside the happy
     await service.run(gta() as never);
 
     expect(judge).toHaveBeenCalledTimes(1);
-    expect(awaitReview).toHaveBeenCalledWith(
+    expect(awaitReview).not.toHaveBeenCalledWith(
       expect.objectContaining({ stage: 'provider_outcome_ambiguous' }),
     );
-    const plan = updateOne.mock.calls
-      .map((call) => call[1].$set.mediaPlan)
-      .find(Boolean);
-    expect(plan).toEqual([
+    expect(updateOne.mock.calls.map((call) => call[1].$set)).toContainEqual(
       expect.objectContaining({
-        slotKey: 'item-image',
-        status: 'planned',
-        failureReason: 'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
+        qualityEvaluation: { error: 'QUALITY_OUTCOME_REQUIRES_RECONCILIATION' },
       }),
-    ]);
-    // Plan only: no search while a provider outcome is unsettled, and the
-    // media stage is not marked done.
-    expect(finder.enrich).not.toHaveBeenCalled();
-    expect(checkpoint.mock.calls.map((call) => call[0].stage)).not.toContain(
+    );
+    expect(checkpoint.mock.calls.map((call) => call[0].stage)).toContain(
       'media_enriched',
     );
   });
@@ -665,24 +651,17 @@ describe('a real-photo animal picture at the end of the media stage', () => {
     ]);
   });
 
-  it('parks one the engine did not search for (a judged-out or fact-blocked raven)', async () => {
+  it('parks one the engine did not search for (a fact-blocked hedgehog)', async () => {
     const enrich = jest.fn();
     const sets = await stage(
-      [
-        animal('raven', 'الغراب', {
-          qualityEvaluation: { recommendation: 'REJECT' },
-        }),
-        animal('hedgehog', 'القنفذ', { status: 'fact_blocked' }),
-      ],
+      [animal('hedgehog', 'القنفذ', { status: 'fact_blocked' })],
       enrich,
     );
     expect(enrich).not.toHaveBeenCalled();
-    for (const id of ['raven', 'hedgehog']) {
-      expect(sets.get(id)).toMatchObject({ status: 'screened_reject' });
-      expect(String(sets.get(id)!.failureReason)).toContain(
-        'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
-      );
-    }
+    expect(sets.get('hedgehog')).toMatchObject({ status: 'screened_reject' });
+    expect(String(sets.get('hedgehog')!.failureReason)).toContain(
+      'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
+    );
   });
 
   it('keeps a question whose picture was attached', async () => {
