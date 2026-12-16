@@ -2,7 +2,7 @@ import { AlertTriangle } from "lucide-react";
 
 import { AdminMono } from "@/components/admin";
 
-import type { EngineExplanation } from "./api";
+import type { EngineExplanation, EngineJobShortfall } from "./api";
 
 /**
  * The engine reports why it cannot generate as a code such as
@@ -104,6 +104,28 @@ export function batchProblemSentence(job: {
   const known = RUN_PROBLEMS.find(([pattern]) => pattern.test(raw));
   if (known) return known[1];
   return ARABIC.test(raw) ? raw : "الدفعة وقفت لسبب تقني — ابدأ دفعة جديدة، والسبب في سجل الدفعات.";
+}
+
+/**
+ * «ولّدنا 13 من 15 — صور الطيور ناقصة»: what a batch that ended short made, and
+ * what most of the rest was dropped for. Null when it made all it was asked.
+ */
+export function shortfallSentence(
+  shortfall: EngineJobShortfall | null | undefined,
+  scopeName: string | null,
+): string | null {
+  if (!shortfall) return null;
+  const of = scopeName ? ` ${scopeName}` : "";
+  const reason = {
+    missing_picture: `صور${of} ناقصة`,
+    missing_audio: `أصوات${of} ناقصة`,
+    duplicate: "الباقي مكرر",
+    failed_check: "الباقي ما عدّى الفحص",
+    service_down: "خدمة البحث ما ترد",
+    generation: "النموذج ما كمّل الباقي",
+  }[shortfall.reason];
+  const stop = shortfall.stoppedBy === "budget" ? "، والميزانية ما تكفي نعوّضها" : "";
+  return `ولّدنا ${shortfall.produced} من ${shortfall.target} — ${reason}${stop}`;
 }
 
 /**

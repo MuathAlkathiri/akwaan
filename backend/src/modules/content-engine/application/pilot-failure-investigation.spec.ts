@@ -251,7 +251,7 @@ describe('Track B1 Pilot Failure & Active Lock Investigation Regression Suite', 
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,

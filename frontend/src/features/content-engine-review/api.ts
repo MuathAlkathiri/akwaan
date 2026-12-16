@@ -416,6 +416,15 @@ export type EngineLifecycleStatus =
   | "failed"
   | "cancelled";
 
+export interface EngineJobShortfall {
+  target: number;
+  produced: number;
+  /** What most of the dropped questions were dropped for. */
+  reason: "missing_picture" | "missing_audio" | "duplicate" | "failed_check" | "service_down" | "generation";
+  /** Why it stopped trying, when it was not the two-round limit. */
+  stoppedBy: "budget" | "generation" | "service_down" | null;
+}
+
 export interface EngineJobStatus {
   jobId: string;
   worldKey?: string;
@@ -427,6 +436,8 @@ export interface EngineJobStatus {
   attempts: number;
   cancellationRequested: boolean;
   awaitingReviewReason: string | null;
+  /** How far short of its target the batch ended, and why; null when it did not. */
+  shortfall?: EngineJobShortfall | null;
   lastError: string | null;
   specVersion?: number | null;
   generationSpec?: EngineGenerationSpecification | null;
@@ -845,6 +856,20 @@ export interface EngineAcceptance {
   overall: EngineAcceptanceStats;
   worlds: Array<{ worldKey: string } & EngineAcceptanceStats>;
   cells: Array<{ worldKey: string; scopeKey: string; mechanicKey: string } & EngineAcceptanceStats>;
+  /** Families the owner decided on, most «معلومة غلط» first. */
+  families?: EngineFamilyAcceptance[];
+}
+
+export interface EngineFamilyAcceptance {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+  familyKey: string;
+  familyName: string | null;
+  approved: number;
+  rejected: number;
+  wrongFacts: number;
+  acceptanceRate: number | null;
 }
 
 /** Read-only: the last `days` days of batches, per World and per cell. */
