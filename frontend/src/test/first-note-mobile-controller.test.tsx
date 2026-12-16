@@ -230,7 +230,7 @@ describe("the auction controller", () => {
     expect(screen.queryByTestId("first-note-bid-slider")).toBeNull();
     expect(screen.queryByTestId("first-note-submit-bid")).toBeNull();
     expect(screen.getByTestId("first-note-auction-waiting")).toHaveTextContent(
-      "ننتظر",
+      "عيونكم على التلفزيون",
     );
   });
 
@@ -355,7 +355,7 @@ describe("the auction → answer transition happens in place", () => {
     );
     expect(screen.queryByTestId("first-note-answer-input")).toBeNull();
     expect(screen.getByTestId("first-note-answer-waiting")).toHaveTextContent(
-      "فرصة السرقة مع الخصم",
+      "عيونكم على التلفزيون",
     );
   });
 });
@@ -415,7 +415,7 @@ describe("the answer controller", () => {
     );
     expect(screen.queryByTestId("first-note-answer-input")).toBeNull();
     expect(screen.getByTestId("first-note-answer-waiting")).toHaveTextContent(
-      "ننتظر الفريق اللي يجاوب",
+      "عيونكم على التلفزيون",
     );
   });
 });

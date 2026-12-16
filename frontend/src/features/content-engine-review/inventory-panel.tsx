@@ -7,30 +7,19 @@ import { AdminButton, AdminMono, AdminStatusChip } from "@/components/admin";
 import {
   getAuthoringOptions,
   getInventory,
-  listScopeFamilies,
-  preflightJob,
   runJob,
   type EngineAuthoringOptions,
   type EngineInventory,
   type EngineInventoryRow,
 } from "./api";
-import { EngineBlocker, costSuffix, explanationSentence } from "./engine-blockers";
+import { EngineBlocker, explanationSentence } from "./engine-blockers";
 import { MISSING_DISPLAY_NAME, buildEngineNames } from "./engine-names";
-import {
-  FILL_COUNT,
-  fillRequest,
-  fillRow,
-  preflightBlocker,
-  rowIntent,
-  type FillChoices,
-  type FillTarget,
-} from "./inventory-fill";
 import { acceptanceLine, lossLine, useAcceptance } from "./acceptance";
 import { EngineOverview } from "./engine-overview";
-import { FillAllControl } from "./inventory-fill-all-panel";
+import { matchesLeftLabel, readProductionSettings } from "./production-plan";
 import { InventoryMatrix, InventorySummary, buildInventoryMatrix } from "./inventory-matrix";
 import { playersLeftLabel, usePlayersLeft } from "@/features/dashboard/players-left";
-import { DIFFICULTY_LABELS, extractApiError } from "./job-status-helpers";
+import { extractApiError } from "./job-status-helpers";
 
 const ar = (value: number) => value.toLocaleString("en-US");
 
@@ -69,10 +58,9 @@ export function rowProgress(
 }
 
 /**
- * The inventory: one row per Scope and mechanic, thinnest first, each with a
- * single action. Batches are the engine's business; the row shows only what
- * the owner acts on — how many are approved, a fill in progress, what waits
- * for a decision, and why a fill failed.
+ * The inventory, read only: what each Scope holds for each challenge on the
+ * World's board, what it still needs, and what its last batch did. Generating
+ * starts from the production list on the generator page.
  */
 export function InventoryPanel({
   onOpenReview,
@@ -109,20 +97,20 @@ export function InventoryPanel({
       // Not remembered; the choice still applies.
     }
   };
+  const [{ matches }] = useState(readProductionSettings);
   const inventory = useQuery<EngineInventory>({
-    queryKey: ["content-engine-inventory", worldKey],
-    queryFn: () => getInventory({ worldKey }),
+    queryKey: ["content-engine-inventory", worldKey, matches],
+    queryFn: () => getInventory({ worldKey, matches }),
     enabled: Boolean(worldKey),
     staleTime: 30_000,
     refetchOnWindowFocus: false,
-    // Only a fill in progress moves on its own; an idle list waits for «تحديث».
+    // Only a batch in progress moves on its own; an idle list waits for «تحديث».
     refetchInterval: (query) =>
       query.state.data?.rows.some((row) => row.latestJob?.phase === "running") ? 8000 : false,
   });
 
   const data = inventory.data;
   const matrix = useMemo(() => (data ? buildInventoryMatrix(data.rows, options.data) : null), [data, options.data]);
-  const count = data ? Math.max(data.limits.minTargetCount, Math.min(FILL_COUNT, data.limits.maxTargetCount)) : FILL_COUNT;
 
   return (
     <section className="space-y-4" data-testid="inventory-panel" aria-labelledby="inventory-heading">
@@ -132,7 +120,7 @@ export function InventoryPanel({
             المخزون
           </h2>
           <p className="text-small text-brand-slate">
-            كم سؤال معتمد عندك لكل نطاق وتحدي. اضغط أي خانة عشان تعبّيها.
+            كم سؤال جاهز عندك لكل نطاق وتحدي، وكم ينقصه. التوليد من قائمة الإنتاج في «التوليد».
           </p>
         </div>
         <div className="flex items-end gap-2">
@@ -210,16 +198,6 @@ export function InventoryPanel({
             summary={matrix.summary}
             onOpenReview={() => onOpenReview({ worldKey, scopeKey: "", jobId: "" })}
           />
-          <FillAllControl
-            worldKey={worldKey}
-            worldName={names.world(worldKey) ?? MISSING_DISPLAY_NAME}
-            nameOfWorld={(key) => names.world(key)}
-            rows={data.rows}
-            limits={data.limits}
-            engineReady={data.engine.submissionReady}
-            awaitingReview={matrix.summary.awaitingReview}
-            onOpenReview={() => onOpenReview({ worldKey, scopeKey: "", jobId: "" })}
-          />
           <WorldPlayersLeft worldId={data.worldId ?? null} />
           <InventoryMatrix
             model={matrix}
@@ -227,11 +205,7 @@ export function InventoryPanel({
               <InventoryRow
                 key={rowId(row)}
                 row={row}
-                count={count}
-                engineReady={data.engine.submissionReady}
                 worldName={names.world(row.worldKey)}
-                options={options.data}
-                guidanceLimit={options.data?.limits.maxBatchGuidanceLength ?? 1000}
                 onOpenReview={onOpenReview}
               />
             )}
@@ -265,44 +239,15 @@ type RowState =
 
 function InventoryRow({
   row,
-  count,
-  engineReady,
   worldName,
-  options,
-  guidanceLimit,
   onOpenReview,
 }: {
   row: EngineInventoryRow;
-  count: number;
-  engineReady: boolean;
   worldName: string | null;
-  options: EngineAuthoringOptions | undefined;
-  guidanceLimit: number;
   onOpenReview: (selection: { worldKey: string; scopeKey: string; jobId: string }) => void;
 }) {
   const queryClient = useQueryClient();
-  const target: FillTarget = { worldKey: row.worldKey, scopeKey: row.scopeKey, mechanicKey: row.mechanicKey };
   const [state, setState] = useState<RowState>({ kind: "idle" });
-  const [choices, setChoices] = useState<FillChoices>({});
-  const [choicesOpen, setChoicesOpen] = useState(false);
-  const [cost, setCost] = useState<{ key: string; sar: number } | null>(null);
-
-  const scopeMechanic = useMemo(() => {
-    const scope =
-      options?.worlds.find((w) => w.worldKey === row.worldKey)?.scopes.find((s) => s.scopeKey === row.scopeKey) ??
-      options?.scopes.find((s) => s.worldKey === row.worldKey && s.scopeKey === row.scopeKey);
-    return scope?.mechanics.find((m) => m.mechanicKey === row.mechanicKey) ?? null;
-  }, [options, row.worldKey, row.scopeKey, row.mechanicKey]);
-  const difficulty = choices.difficulty ?? scopeMechanic?.defaultDifficulty ?? undefined;
-  const effective: FillChoices = { ...choices, difficulty: scopeMechanic?.supportsDifficultySelection ? difficulty : undefined };
-  const choicesKey = JSON.stringify([count, effective]);
-
-  const families = useQuery({
-    queryKey: ["content-engine-families", row.worldKey, row.scopeKey, row.mechanicKey],
-    queryFn: () => listScopeFamilies(target),
-    enabled: choicesOpen,
-    staleTime: 5 * 60_000,
-  });
 
   const acceptance = useAcceptance();
   const cellStats = acceptance.data?.cells.find(
@@ -311,7 +256,6 @@ function InventoryRow({
   const kept = acceptanceLine(cellStats);
   const lost = lossLine(cellStats);
   const job = row.latestJob;
-  const running = job?.phase === "running";
   const progress = rowProgress(row);
   const scopeName = row.scopeName ?? MISSING_DISPLAY_NAME;
   const mechanicName = row.mechanicName ?? MISSING_DISPLAY_NAME;
@@ -320,28 +264,6 @@ function InventoryRow({
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: ["content-engine-inventory"] });
     void queryClient.invalidateQueries({ queryKey: ["content-engine-jobs"] });
-  };
-
-  // The cost is read before the click, so the button can say it.
-  const priceIt = async () => {
-    if (!engineReady || running || busy || cost?.key === choicesKey) return;
-    try {
-      const preflight = await preflightJob(fillRequest(target, count, effective, rowIntent(target)));
-      if (!preflightBlocker(preflight) && typeof preflight.totalEstimatedSar === "number")
-        setCost({ key: choicesKey, sar: preflight.totalEstimatedSar });
-    } catch {
-      // The click prices it again and says why if it cannot.
-    }
-  };
-
-  const fill = async () => {
-    if (busy) return;
-    setState({ kind: "busy" });
-    const outcome = await fillRow(target, count, effective);
-    if (outcome.kind === "blocked") setState({ kind: "error", sentence: outcome.sentence, code: outcome.code, raw: outcome.raw });
-    else if (outcome.kind === "unknown") setState({ kind: "error", sentence: outcome.sentence, code: null, raw: null });
-    else setState({ kind: "idle" });
-    refresh();
   };
 
   const resume = async () => {
@@ -356,10 +278,6 @@ function InventoryRow({
     }
     refresh();
   };
-
-  const fillLabel = busy
-    ? "جارٍ البدء…"
-    : `${progress?.tone === "failed" ? "أعد المحاولة" : `عبّي ${ar(count)}`}${cost?.key === choicesKey ? costSuffix(cost.sar) : ""}`;
 
   return (
     <li
@@ -383,17 +301,20 @@ function InventoryRow({
           )}
         </div>
 
-        <div className="text-center" data-testid="inventory-approved">
-          {row.approved === null ? (
+        <div className="text-center" data-testid="inventory-ready">
+          {row.ready === null ? (
             <AdminStatusChip tone="pending" title={row.unreadableReason ?? undefined}>
               تعذّر العد
             </AdminStatusChip>
           ) : (
             <>
               <p className="font-display text-h2 font-black leading-none text-brand-navy">
-                {ar(row.approved)}
+                {ar(row.ready)}
               </p>
-              <p className="mt-1 text-caption text-brand-slate">معتمد</p>
+              <p className="mt-1 text-caption text-brand-slate">جاهز{row.need !== null && ` من ${ar(row.need)}`}</p>
+              {row.matchesLeft !== null && (
+                <p className="text-caption text-brand-slate">{matchesLeftLabel(row.matchesLeft)}</p>
+              )}
             </>
           )}
         </div>
@@ -420,17 +341,6 @@ function InventoryRow({
               كمّل التوليد
             </AdminButton>
           )}
-          <AdminButton
-            size="sm"
-            variant="primary"
-            data-testid="inventory-fill"
-            disabled={!engineReady || running || busy}
-            onPointerEnter={() => void priceIt()}
-            onFocus={() => void priceIt()}
-            onClick={() => void fill()}
-          >
-            {fillLabel}
-          </AdminButton>
         </div>
       </div>
 
@@ -460,84 +370,10 @@ function InventoryRow({
 
       {state.kind === "error" && (
         <div className="mt-3">
-          <EngineBlocker testId="inventory-fill-error" code={state.code} reason={state.raw ?? state.sentence} />
+          <EngineBlocker testId="inventory-resume-error" code={state.code} reason={state.raw ?? state.sentence} />
         </div>
       )}
 
-      <details
-        className="mt-3 text-small text-brand-navy"
-        data-testid="inventory-choices"
-        onToggle={(event) => setChoicesOpen((event.target as HTMLDetailsElement).open)}
-      >
-        <summary className="cursor-pointer text-caption font-bold text-brand-slate">خيارات</summary>
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
-          <label className="flex flex-col gap-1 text-caption font-bold md:col-span-2">
-            توجيه للدفعة (اختياري)
-            <textarea
-              className={FIELD}
-              rows={2}
-              maxLength={guidanceLimit}
-              value={choices.batchGuidance ?? ""}
-              placeholder="مثلاً: ركّز على المواسم الأولى"
-              onChange={(event) => {
-                setCost(null);
-                setChoices((current) => ({ ...current, batchGuidance: event.target.value }));
-              }}
-            />
-          </label>
-          {scopeMechanic?.supportsDifficultySelection && (
-            <label className="flex flex-col gap-1 text-caption font-bold">
-              الصعوبة
-              <select
-                className={`${FIELD} h-10 py-0`}
-                value={difficulty ?? ""}
-                onChange={(event) => {
-                  setCost(null);
-                  setChoices((current) => ({ ...current, difficulty: event.target.value }));
-                }}
-              >
-                {scopeMechanic.supportedDifficulties.map((value) => (
-                  <option key={value} value={value}>
-                    {DIFFICULTY_LABELS[value] ?? value}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          <fieldset className="md:col-span-2">
-            <legend className="text-caption font-bold">العائلات (بلا اختيار: المحرك يوزّع بنفسه)</legend>
-            {families.isLoading && <p className="text-caption text-brand-slate">جارٍ التحميل…</p>}
-            <div className="mt-1 flex flex-wrap gap-2">
-              {families.data?.families.map((family) => {
-                const checked = choices.familyKeys?.includes(family.familyKey) ?? false;
-                return (
-                  <label
-                    key={family.familyKey}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-brand-navy px-3 py-1 text-caption ${checked ? "bg-brand-lavender" : "bg-white"}`}
-                  >
-                    <input
-                      type="checkbox"
-                      className="accent-brand-navy"
-                      checked={checked}
-                      onChange={() => {
-                        setCost(null);
-                        setChoices((current) => {
-                          const keys = new Set(current.familyKeys ?? []);
-                          if (keys.has(family.familyKey)) keys.delete(family.familyKey);
-                          else keys.add(family.familyKey);
-                          return { ...current, familyKeys: [...keys] };
-                        });
-                      }}
-                    />
-                    {family.name}
-                    {family.free && <span className="text-brand-slate">· مجانية</span>}
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
-        </div>
-      </details>
     </li>
   );
 }

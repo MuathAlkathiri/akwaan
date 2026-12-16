@@ -8,8 +8,8 @@ import type { CountdownCue } from "./countdown-urgency";
  *
  * The same technique the classic game's answer feedback uses (an oscillator
  * through a gain envelope), so no asset, CDN or media pipeline is involved. It
- * is the room's instrument only — phones never sound it — and it is *on by
- * default* and remembered per device: a device that never chose counts as on,
+ * is the room's instrument: the one cue a phone sounds is its own «your-turn»,
+ * behind its own switch (`turn-alert.ts`). It is *on by default* and remembered per device: a device that never chose counts as on,
  * the first gesture on the page unlocks audio for it (browsers require one),
  * and an explicit "off" is honoured and never overridden.
  *
@@ -72,6 +72,8 @@ const TONES: Record<CountdownCue, Tone> = {
     seconds: 0.12,
   },
   expired: { wave: "sine", from: 440, to: 220, peak: 0.07, seconds: 0.5 },
+  // Louder than the room's cues: a phone speaker, face up on a sofa.
+  "your-turn": { wave: "sine", from: 660, to: 880, peak: 0.16, seconds: 0.24 },
 };
 
 let context: AudioContext | undefined;
@@ -101,7 +103,8 @@ export function primeCountdownSound(): boolean {
   if (!Context) return false;
   try {
     context ??= new Context();
-    if (context.state === "suspended") {
+    // Not only "suspended": iOS reports "interrupted" after a call.
+    if (context.state !== "running") {
       context.resume().catch(() => {
         // Still locked; the switch stays truthful because nothing will sound.
       });

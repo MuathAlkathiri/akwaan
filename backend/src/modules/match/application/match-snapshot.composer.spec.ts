@@ -19,6 +19,10 @@ import { LiveSessionJoinAccessRepository } from '../../live-game-sessions/domain
 import { MatchRepository } from '../persistence/match.repository';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
+import {
+  MatchContentAvailability,
+  PositionContentState,
+} from './match-content-availability.service';
 import { MatchContentPool } from './match-content-pool.service';
 import { MatchReconciliationService } from './match-reconciliation.service';
 import { MatchSnapshotComposer } from './match-snapshot.composer';
@@ -42,7 +46,10 @@ describe('MatchSnapshotComposer', () => {
           : MatchSlotLaunchability.CONFIGURED_BUT_UNIMPLEMENTED,
     }) as unknown as MatchWorldCatalog;
 
-  const composerFor = (match: Match | null) => {
+  const composerFor = (
+    match: Match | null,
+    contentState?: PositionContentState,
+  ) => {
     const repository: MatchRepository = {
       create: () => Promise.resolve(),
       findById: () => Promise.resolve(match),
@@ -112,6 +119,11 @@ describe('MatchSnapshotComposer', () => {
       {
         findCurrentBySessionId: () => Promise.resolve(null),
       } as unknown as LiveSessionJoinAccessRepository,
+      contentState
+        ? ({
+            positionContentState: () => Promise.resolve(contentState),
+          } as unknown as MatchContentAvailability)
+        : undefined,
     );
   };
 
@@ -252,6 +264,35 @@ describe('MatchSnapshotComposer', () => {
       status: MatchSlotStatus.AVAILABLE,
       challengeName: 'اقرأ خصمك',
     });
+  });
+
+  it('shows a position the catalogue cannot fill as unavailable, without storing it', async () => {
+    const match = unifiedMatch();
+    const value = snapshot();
+    await composerFor(match, {
+      spent: new Set(['1#slot_2']),
+      short: new Set(['0#slot_2']),
+    }).enrich(value, controller);
+
+    const positions = value.match!.unified!.board.positions;
+    const at = (key: string) =>
+      positions.find((position) => position.positionKey === key)!;
+    expect(at('0#slot_2')).toMatchObject({
+      status: MatchSlotStatus.UNAVAILABLE,
+      unavailableReason: 'content_short',
+    });
+    expect(at('0#slot_2')).not.toHaveProperty('contentSpent');
+    // «خلّصتوها» stays its own state, and an untouched position stays open.
+    expect(at('1#slot_2')).toMatchObject({
+      status: MatchSlotStatus.AVAILABLE,
+      contentSpent: true,
+    });
+    expect(at('1#slot_2')).not.toHaveProperty('unavailableReason');
+    expect(at('2#slot_2').status).toBe(MatchSlotStatus.AVAILABLE);
+    // A projection only: the Match itself still holds the position open.
+    expect(
+      match.unifiedBoard().find((p) => p.positionKey === '0#slot_2')?.status,
+    ).toBe(MatchSlotStatus.AVAILABLE);
   });
 
   it('gives Match commands to the controller and none to a participant', async () => {

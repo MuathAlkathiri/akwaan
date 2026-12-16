@@ -695,7 +695,7 @@ describe('Unified Match API integration', () => {
       created.match.unified.occurrences[2].selectedScopeIds,
     );
 
-    // Twelve positions, all available, each keyed by occurrence and slot.
+    // Twelve positions, each keyed by occurrence and slot.
     const positions = created.match.unified.board.positions;
     expect(created.match.unified.board.totalPositionCount).toBe(12);
     expect(positions).toHaveLength(12);
@@ -714,13 +714,21 @@ describe('Unified Match API integration', () => {
       '2#slot_3',
       '2#slot_4',
     ]);
-    expect(
-      positions.every(
-        (position) => position.status === MatchSlotStatus.AVAILABLE,
-      ),
-    ).toBe(true);
+    // These Worlds hold questions for slot_2's mechanic only. The other nine
+    // positions did not block creation; the board says they cannot be played
+    // (owner, 2026-12-16).
+    for (const position of positions) {
+      expect(position).toMatchObject(
+        position.slotKey === WorldChallengeSlotKey.SLOT_2
+          ? { status: MatchSlotStatus.AVAILABLE }
+          : {
+              status: MatchSlotStatus.UNAVAILABLE,
+              unavailableReason: 'content_short',
+            },
+      );
+    }
     // Only the canonical RYO mechanic has a launcher; the rest say so honestly.
-    // Every position is playable, and that is now the only shape a Match can
+    // Every mechanic is launchable, and that is now the only shape a Match can
     // have: a World does not activate while a slot holds a mechanic with no
     // launcher, and a Match does not open over a board that is not ready. The
     // `configured_but_unimplemented` projection is covered where it lives, in
@@ -802,12 +810,18 @@ describe('Unified Match API integration', () => {
       MatchSlotStatus.COMPLETED,
     );
     expect(reconciled.match.unified.board.completedPositionCount).toBe(1);
-    // The other eleven positions are exactly as they were.
+    // The other eleven positions are exactly as they were: two to play, and
+    // nine this catalogue has no questions for.
     expect(
       reconciled.match.unified.board.positions.filter(
         (position) => position.status === MatchSlotStatus.AVAILABLE,
       ),
-    ).toHaveLength(11);
+    ).toHaveLength(2);
+    expect(
+      reconciled.match.unified.board.positions.filter(
+        (position) => position.status === MatchSlotStatus.UNAVAILABLE,
+      ),
+    ).toHaveLength(9);
     expect(positionOf(reconciled, '0#slot_2').status).toBe(
       MatchSlotStatus.AVAILABLE,
     );

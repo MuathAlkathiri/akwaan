@@ -227,7 +227,8 @@ describe('من أول نغمة — songs the model names', () => {
       8,
     );
     const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
-    expect(slot.failureReason).toBe('AUDIO_PICK_REQUIRED');
+    // The one official upload of this song clearly leads, so it is taken.
+    expect(slot.failureReason).toBe('AWAITING_LOCAL_FETCH');
     expect(slot.suggestions).toHaveLength(1);
   });
 

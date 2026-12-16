@@ -1,3 +1,5 @@
+import { BOMB_SKIP_PENALTY_SECONDS } from "../bomb-rules";
+
 /**
  * The only place the pre-challenge card copy lives.
  *
@@ -46,7 +48,7 @@ export const CHALLENGE_CARD_CAPTIONS: Record<
   },
   bomb: {
     play: "جاوبوا صح وارموها عليهم",
-    answer: "التخطّي ياكل 3 ثواني",
+    answer: `التخطّي ياكل ${BOMB_SKIP_PENALTY_SECONDS} ثواني`,
     win: "تخلص ساعتكم وهي معكم؟ خسرتوا",
   },
   closest: {
@@ -110,7 +112,7 @@ export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
   },
   bomb: {
     play: "القنبلة بيدكم؟ جاوبوا صح وارموها عليهم",
-    answer: "لاعب من كل فريق، والتخطّي ياكل من وقتكم 3 ثواني",
+    answer: `لاعب من كل فريق، والتخطّي ياكل من وقتكم ${BOMB_SKIP_PENALTY_SECONDS} ثواني`,
     win: "اللي تخلص ساعته والقنبلة عنده يخسر",
   },
   closest: {
@@ -119,7 +121,7 @@ export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
     win: "اللي أقرب للجواب ياخذها",
   },
   "top-5": {
-    play: "كل دور تطلع لكم بطاقة من التوب 5، وبينها فخاخ",
+    play: "كل دور تطلع لكم بطاقة من أفضل 5، وبينها فخاخ",
     answer: "من جوالكم: تحتفظون فيها، أو تدسّونها عليهم",
     win: "خلّوا الصح عندكم، والفخ ارموه عليهم",
   },

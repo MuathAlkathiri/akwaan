@@ -43,6 +43,10 @@ export const unavailableReasons: Record<
     label: "غير مُعدّ",
     detail: "هذه الخانة مو داخلة في إعداد المباراة.",
   },
+  content_short: {
+    label: "غير متاح",
+    detail: "ما فيه أسئلة كافية لهالتحدي",
+  },
 };
 
 export function teamName(snapshot: LiveSessionSnapshot, teamId?: string) {

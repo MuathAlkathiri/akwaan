@@ -29,7 +29,7 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  *
  * `?screen=waiting|board|preflight|complete`
  * `?screen=challenge&mechanic=<key>[&variant=<name>]`
- * `?screen=result&mechanic=<key>`
+ * `?screen=result&mechanic=<key>[&variant=<name>]`
  * `?screen=orbit` — the Scope ring alone, for checking its drag under zoom
  */
 
@@ -137,6 +137,8 @@ function buildSnapshot(
           : screen === "complete"
             ? "match_complete"
             : "board";
+  const result =
+    (variant && mechanic.resultVariants?.[variant]) || mechanic.result;
   const active =
     screen === "challenge" || screen === "result" || screen === "preflight"
       ? mechanic
@@ -263,19 +265,19 @@ function buildSnapshot(
             challengeKey: mechanic.challengeKey,
             challengeName: mechanic.challengeName,
             selectedScopeIds: scopes.map((scope) => scope.scopeId),
-            winnerTeamId: mechanic.result.winnerTeamId,
-            tie: mechanic.result.tie ?? false,
+            winnerTeamId: result.winnerTeamId,
+            tie: result.tie ?? false,
             matchPoints: [
               {
                 teamId: "team-a",
-                points: mechanic.result.winnerTeamId === "team-a" ? 1 : 0,
+                points: result.winnerTeamId === "team-a" ? 1 : 0,
               },
               {
                 teamId: "team-b",
-                points: mechanic.result.winnerTeamId === "team-b" ? 1 : 0,
+                points: result.winnerTeamId === "team-b" ? 1 : 0,
               },
             ],
-            details: mechanic.result.details,
+            details: result.details,
             startedAt: NOW,
             completedAt: NOW,
           },

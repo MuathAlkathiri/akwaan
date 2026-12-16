@@ -245,6 +245,26 @@ describe("الكومبو phone controller", () => {
     },
   );
 
+  it.each(["question", "decision"])(
+    "sends the other team to the television during a %s it cannot touch",
+    (phase) => {
+      renderPhone(
+        runtimeWith(
+          stateWith({
+            phase,
+            activeTeamId: "team-beta",
+            isActiveTeam: false,
+            canArmComboBreak: false,
+          }),
+        ),
+      );
+      expect(screen.getByTestId("combo-phone-opponent-run")).toHaveTextContent(
+        "عيونكم على التلفزيون",
+      );
+      expect(screen.queryByRole("button", { name: /ورّط/ })).toBeNull();
+    },
+  );
+
   it("hides answering during the opponent run and exposes only an authorized force action", () => {
     renderPhone(
       runtimeWith(

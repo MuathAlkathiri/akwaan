@@ -2,7 +2,9 @@
 
 import { occurrenceLabel } from "@/features/match-setup";
 import { cn } from "@/lib/utils";
+import { PlayerCharacterIcon } from "../../components/player-characters";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { actingPlayerOf } from "../phone-turn";
 
 /**
  * Where in the Match this challenge sits: «العالم الثاني · عالم الألغاز» and
@@ -42,6 +44,7 @@ export function ChallengeContextStrip({
   aside?: React.ReactNode;
   className?: string;
 }) {
+  const acting = useActingPlayer();
   return (
     <header
       data-testid="challenge-context-strip"
@@ -50,7 +53,14 @@ export function ChallengeContextStrip({
         className,
       )}
     >
-      <div className="flex min-w-0 flex-col gap-0.5">
+      {/* Beside the player's name the title gives way, not the row: a long one
+          breaks inside its own column instead of pushing the strip taller. */}
+      <div
+        className={cn(
+          "flex min-w-0 flex-col gap-0.5",
+          acting && "lg:flex-1 lg:basis-0",
+        )}
+      >
         {eyebrow && (
           <p className="truncate text-body font-semibold text-[hsl(var(--brand-gold))]">
             {eyebrow}
@@ -60,9 +70,43 @@ export function ChallengeContextStrip({
           {title}
         </h1>
       </div>
+      {acting && (
+        <p
+          data-testid="acting-player"
+          className="inline-flex min-w-0 items-center gap-2.5 whitespace-nowrap text-lead font-extrabold"
+        >
+          <span className="rounded-full bg-white p-1 empty:hidden">
+            <PlayerCharacterIcon characterKey={acting.avatarKey} size={40} />
+          </span>
+          <span className="inline-flex min-w-0">
+            دور&nbsp;
+            <bdi className="max-w-[16ch] truncate text-[hsl(var(--brand-gold))]">
+              {acting.name}
+            </bdi>
+            &nbsp;— {acting.choosing ? "اختر" : "جاوب"} من جوالك
+          </span>
+        </p>
+      )}
       {aside}
     </header>
   );
+}
+
+/** Who the room is waiting for, where the shared screen is told who it is. */
+function useActingPlayer() {
+  const { snapshot } = useLiveSession();
+  const acting = actingPlayerOf(snapshot?.gameplay);
+  const player = acting
+    ? snapshot?.participants?.find(
+        (person) => person.id === acting.participantId,
+      )
+    : undefined;
+  if (!acting || !player) return undefined;
+  return {
+    name: player.displayName,
+    avatarKey: player.avatarKey,
+    choosing: acting.choosing,
+  };
 }
 
 /** The team colour as the project allows it: a dot, never a surface. */

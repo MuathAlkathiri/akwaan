@@ -16,12 +16,16 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { MobileActionArea } from "../match/components/mobile-action-area";
-import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
+import {
+  useMobileParticipantId,
+  useMobileSurface,
+} from "../match/components/mobile-gameplay-shell";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { getMediaUrl } from "@/lib/api/media-url";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 interface Top5Card {
   id: string;
@@ -67,6 +71,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps exactly the presentation it had.
   const phone = useMobileSurface();
+  const participantId = useMobileParticipantId();
   const context = useChallengeContext();
   // Presentational only. `gameplayCommand` is fire-and-forget, so there is no
   // in-flight promise: this closes the window in which a decider could tap
@@ -114,7 +119,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     });
   };
 
-  const title = String(state.title || "توب 5");
+  const title = String(state.title || "أفضل 5");
   const stageTeams = (snapshot?.teams ?? []).filter((team) => team.active);
   const cardsOf = (teamId: string) =>
     ownership.filter((record) => record.ownerTeamId === teamId);
@@ -135,7 +140,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       >
         <span className="font-display text-h3 font-black">احتفظ فيها</span>
         <span className="text-small leading-prose">
-          تحسها من التوب 5؟ خلها عندكم
+          تحسها من أفضل 5؟ خلها عندكم
         </span>
       </button>
       <button
@@ -150,6 +155,31 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       </button>
     </>
   );
+
+  if (phone && !canDecide && !completed) {
+    // The card is on the television. Only the decider's own team has anything
+    // to add to it, and to whom.
+    const decider = snapshot?.participants.find(
+      (person) => person.id === activeParticipantId,
+    );
+    const own = snapshot?.participants.find(
+      (person) => person.id === participantId,
+    );
+    return (
+      <WatchTheTv
+        testId="top5-waiting"
+        {...(decider && own && decider.teamId === own.teamId
+          ? {
+              note: (
+                <span data-testid="top5-decider-name">
+                  ناقشوا البطاقة، والقرار عند <bdi>{decider.displayName}</bdi>
+                </span>
+              ),
+            }
+          : {})}
+      />
+    );
+  }
 
   if (phone) {
     const ownTeamId = canDecide ? activeTeamId : undefined;
@@ -182,58 +212,32 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   {current.label}
                 </p>
               </div>
-              {canDecide ? (
-                <MobileActionArea>
-                  {/* The primitive stays a place, not a component that knows
+              <MobileActionArea>
+                {/* The primitive stays a place, not a component that knows
                       about decisions: the mechanic labels its own region. */}
-                  <div
-                    data-testid="top5-decider-controls"
-                    className="contents"
-                  />
-                  {deciding && (
-                    <p
-                      role="status"
-                      className="text-center text-small font-bold text-brand-plum"
-                    >
-                      نرسل قراركم…
-                    </p>
-                  )}
-                  <div className="flex flex-col gap-3">{decisions}</div>
-                  {ownTeamId && (
-                    <p className="text-center text-small text-brand-slate">
-                      عندكم{" "}
-                      <span className="akwaan-numeral">
-                        {cardsOf(ownTeamId).length}
-                      </span>{" "}
-                      · عند الخصم{" "}
-                      <span className="akwaan-numeral">
-                        {ownership.length - cardsOf(ownTeamId).length}
-                      </span>
-                    </p>
-                  )}
-                </MobileActionArea>
-              ) : (
-                <div
-                  data-testid="top5-waiting"
-                  className="flex shrink-0 flex-col items-center gap-1 rounded-[18px] bg-brand-lavender p-4 text-center text-body"
-                >
-                  {deciderName ? (
-                    <>
-                      <p className="font-bold">ناقش البطاقة مع فريقك</p>
-                      <p
-                        className="font-semibold text-brand-plum"
-                        data-testid="top5-decider-name"
-                      >
-                        {deciderName} هو صاحب القرار
-                      </p>
-                    </>
-                  ) : (
-                    <p className="font-semibold text-brand-plum">
-                      ننتظر قرار الفريق الثاني…
-                    </p>
-                  )}
-                </div>
-              )}
+                <div data-testid="top5-decider-controls" className="contents" />
+                {deciding && (
+                  <p
+                    role="status"
+                    className="text-center text-small font-bold text-brand-plum"
+                  >
+                    نرسل قراركم…
+                  </p>
+                )}
+                <div className="flex flex-col gap-3">{decisions}</div>
+                {ownTeamId && (
+                  <p className="text-center text-small text-brand-slate">
+                    عندكم{" "}
+                    <span className="akwaan-numeral">
+                      {cardsOf(ownTeamId).length}
+                    </span>{" "}
+                    · عند الخصم{" "}
+                    <span className="akwaan-numeral">
+                      {ownership.length - cardsOf(ownTeamId).length}
+                    </span>
+                  </p>
+                )}
+              </MobileActionArea>
             </>
           )}
 
@@ -261,7 +265,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       </span>
       {/* The topic stays in the strip for the whole challenge. */}
       <ChallengeContextStrip
-        eyebrow={[context.eyebrow, "توب 5"].filter(Boolean).join(" · ")}
+        eyebrow={[context.eyebrow, "أفضل 5"].filter(Boolean).join(" · ")}
         title={title}
         aside={
           completed ? (
@@ -329,7 +333,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                 ))}
               </ul>
               <span className="mt-auto text-small leading-prose text-brand-slate">
-                ما أحد يعرف أي بطاقة من التوب 5 إلا وقت الكشف.
+                ما أحد يعرف أي بطاقة من أفضل 5 إلا وقت الكشف.
               </span>
             </aside>
           );
@@ -374,7 +378,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   يحتفظون فيها ولا يعطونها للخصم؟
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
-                  <span className={HINT}>احتفظ = تحسها من التوب 5</span>
+                  <span className={HINT}>احتفظ = تحسها من أفضل 5</span>
                   <span className={HINT}>أعطِ = تحسها فخ</span>
                 </div>
                 {canDecide && (
@@ -391,18 +395,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         </main>
       </div>
 
-      {!completed && !canDecide && (
+      {/* The strip names the decider; this is for when nobody is named. */}
+      {!completed && !canDecide && !deciderName && (
         <p
           data-testid="top5-waiting"
           className="text-body font-semibold text-brand-slate"
         >
-          {deciderName ? (
-            <span data-testid="top5-decider-name">
-              القرار عند {deciderName}…
-            </span>
-          ) : (
-            "ننتظر قرار الفريق…"
-          )}
+          ننتظر قرار الفريق…
         </p>
       )}
     </section>

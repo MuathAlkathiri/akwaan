@@ -614,7 +614,7 @@ describe('unified preconfigured Match', () => {
         match.continueFromChallengeResult({
           commandId: `continue-${runtimeId}`,
           now: NOW,
-          spentPositionKeys: new Set([SPENT]),
+          unplayablePositionKeys: new Set([SPENT]),
         });
 
         expect(match.stage).toBe(MatchStage.MATCH_COMPLETE);
@@ -701,6 +701,68 @@ describe('unified preconfigured Match', () => {
         'forged';
       expect(match.unifiedBoard()[0].challengeTypeSlug).not.toBe('forged');
     });
+  });
+});
+
+describe('stage history', () => {
+  const at = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
+
+  it('records every stage entered with its own time', () => {
+    const match = unifiedMatch();
+    match.launchChallenge({
+      commandId: 'launch',
+      now: at(5),
+      occurrenceIndex: 0,
+      slotKey: WorldChallengeSlotKey.SLOT_1,
+      challengeKey: 'read-your-opponent',
+      runtimeId: 'runtime-1',
+      contentItemIds: ['a'],
+      launchability: MatchSlotLaunchability.LAUNCHABLE,
+    });
+    match.completeChallenge({
+      commandId: 'complete',
+      now: at(9),
+      runtimeId: 'runtime-1',
+      events: events('runtime-1', TEAM_A.id, 1),
+    });
+    match.continueFromChallengeResult({ commandId: 'continue', now: at(10) });
+
+    expect(match.serialize().stageHistory).toEqual([
+      { stage: MatchStage.BOARD, enteredAt: NOW },
+      { stage: MatchStage.CHALLENGE, enteredAt: at(5) },
+      { stage: MatchStage.CHALLENGE_RESULT, enteredAt: at(9) },
+      { stage: MatchStage.BOARD, enteredAt: at(10) },
+    ]);
+  });
+
+  it('starts an older Match at the stage it was stored in', () => {
+    const state = unifiedMatch().serialize();
+    delete state.stageHistory;
+    const match = Match.restore(state, []);
+    play(match, 0, WorldChallengeSlotKey.SLOT_1);
+
+    expect(match.serialize().stageHistory?.map((entry) => entry.stage)).toEqual(
+      [
+        MatchStage.BOARD,
+        MatchStage.CHALLENGE,
+        MatchStage.CHALLENGE_RESULT,
+        MatchStage.BOARD,
+      ],
+    );
+  });
+
+  it('keeps only the newest entries once it is full', () => {
+    const state = unifiedMatch().serialize();
+    state.stageHistory = Array.from({ length: 200 }, (_, index) => ({
+      stage: MatchStage.BOARD,
+      enteredAt: at(index),
+    }));
+    const match = Match.restore(state, []);
+    play(match, 0, WorldChallengeSlotKey.SLOT_1);
+
+    const history = match.serialize().stageHistory!;
+    expect(history).toHaveLength(200);
+    expect(history[0].enteredAt).toEqual(at(3));
   });
 });
 

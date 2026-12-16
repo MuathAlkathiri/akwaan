@@ -184,6 +184,8 @@ interface EngineController {
   phase: EnginePhase;
   recognition?: SpeechRecognitionLike;
   skip?: () => void;
+  /** Ask a one-sentence engine to end now; see `endSentenceEngine`. */
+  finish?: () => void;
   retired: boolean;
   pendingStart: boolean;
   stopSafetyTimer?: number;
@@ -201,6 +203,7 @@ export function useVoiceInput({
   autoListen = false,
   onFinalTranscript,
   onInterimTranscript,
+  onSentenceProgress,
 }: {
   /** The caller's own rule for "may this surface listen right now". */
   enabled: boolean;
@@ -229,6 +232,11 @@ export function useVoiceInput({
    * engine's "final" comes late or never.
    */
   onInterimTranscript?: (transcript: string) => void;
+  /**
+   * The same moment, with the sentence in progress alone: `onInterimTranscript`
+   * joins it to the tries said just before. Called first.
+   */
+  onSentenceProgress?: (sentence: string) => void;
 }): {
   state: VoiceInputState;
   transcript: string;
@@ -236,6 +244,12 @@ export function useVoiceInput({
   start: () => void;
   stop: (nextState?: VoiceInputState) => void;
   toggleMute: () => void;
+  /**
+   * Ask the engine to call the sentence in progress finished. Its own result
+   * still arrives through `onFinalTranscript`. Only an engine that hears one
+   * sentence at a time (iPhone) is asked; one that stays open is left alone.
+   */
+  finishSentence: () => void;
   /** Measurements of the last reading handed over; see `VoiceAttemptMeta`. */
   meta: () => VoiceAttemptMeta | undefined;
 } {
@@ -258,6 +272,7 @@ export function useVoiceInput({
   const clearTimerRef = useRef<number>();
   const callbackRef = useRef(onFinalTranscript);
   const interimCallbackRef = useRef(onInterimTranscript);
+  const sentenceCallbackRef = useRef(onSentenceProgress);
   const autoListenRef = useRef(autoListen);
   const langRef = useRef(lang);
   // Set when an answer was just handed over, so the next listen comes at once.
@@ -301,6 +316,10 @@ export function useVoiceInput({
   useEffect(() => {
     interimCallbackRef.current = onInterimTranscript;
   }, [onInterimTranscript]);
+
+  useEffect(() => {
+    sentenceCallbackRef.current = onSentenceProgress;
+  }, [onSentenceProgress]);
 
   useEffect(() => {
     autoListenRef.current = autoListen;
@@ -359,6 +378,7 @@ export function useVoiceInput({
       ctrl.phase = "off";
       ctrl.recognition = undefined;
       ctrl.skip = undefined;
+      ctrl.finish = undefined;
       ctrl.retired = false;
       const shouldStart = ctrl.pendingStart;
       ctrl.pendingStart = false;
@@ -405,6 +425,7 @@ export function useVoiceInput({
         ctrl.phase = "stopping";
         ctrl.retired = true;
         ctrl.skip = undefined;
+        ctrl.finish = undefined;
         // Ignore future results/errors from the retiring engine, but KEEP
         // `onend` attached so we know when the browser has released the mic.
         recognition.onresult = null;
@@ -568,12 +589,36 @@ export function useVoiceInput({
     const isFinal = (result: SpeechRecognitionResultLike) =>
       result.isFinal && !(kind === "android" && result[0]?.confidence === 0);
 
+    /**
+     * Safari's one-sentence engine reports everything as a single result that
+     * keeps growing. Once that result has been handed over or dropped, nothing
+     * this engine says can be read again, so it is asked to end and the next one
+     * opens from its `onend`. If `onend` never comes, the safety timeout stands
+     * in for it: without this the mic showed «أستمع» and heard nothing.
+     */
+    const endSentenceEngine = () => {
+      if (!hot || continuous || isStale()) return;
+      if (ctrl.stopSafetyTimer !== undefined) return;
+      ctrl.stopSafetyTimer = window.setTimeout(() => {
+        ctrl.stopSafetyTimer = undefined;
+        recognition.onend?.();
+      }, STOP_SAFETY_TIMEOUT_MS);
+      try {
+        recognition.stop();
+      } catch {
+        // Fall back to onend / safety timeout.
+      }
+    };
+
     if (hot) {
       ctrl.skip = () => {
+        const midSentence = seen > 0;
         delivered = seen;
         recentFinalsRef.current = [];
         forgetSentence();
+        if (midSentence) endSentenceEngine();
       };
+      ctrl.finish = endSentenceEngine;
     }
 
     recognition.onaudiostart = () => {
@@ -590,6 +635,7 @@ export function useVoiceInput({
       if (ctrl.inGrace) {
         delivered = seen;
         forgetSentence();
+        if (seen > 0) endSentenceEngine();
         return;
       }
       if (!hot && finalHandledRef.current) return;
@@ -624,6 +670,7 @@ export function useVoiceInput({
         parts.length = 0;
         delivered = index + 1;
         deliver(finalTranscript, finalAlternatives, "final");
+        if (hot) endSentenceEngine();
         if (!hot) {
           ctrl.phase = "stopping";
           ctrl.retired = true;
@@ -647,6 +694,7 @@ export function useVoiceInput({
           const offered = recent.length
             ? `${recent.map((entry) => entry.text).join(" ")} ${reading}`
             : reading;
+          sentenceCallbackRef.current?.(reading);
           interimCallbackRef.current?.(offered);
         }
       }
@@ -683,6 +731,7 @@ export function useVoiceInput({
         ctrl.retired = true;
       }
       ctrl.skip = undefined;
+      ctrl.finish = undefined;
       recognition.onresult = null;
       recognition.onerror = null;
       recognition.onaudiostart = null;
@@ -840,7 +889,13 @@ export function useVoiceInput({
       return;
     }
     enginesRef.current = 0;
-    stop(connection === "connected" ? "idle" : "reconnecting");
+    // The last engine may still be letting go of the mic (a tap on «تخطي» stops
+    // it) with the next start already waiting for it. Keep that start: the
+    // state is already "idle", so nothing else would ever ask again and the mic
+    // stayed deaf for the rest of the turn. `reachOff` re-checks it may listen.
+    retireEngine(connection === "connected" ? "idle" : "reconnecting", {
+      preservePendingStart: autoListenRef.current && ctrl.phase === "stopping",
+    });
     // The key changes when the turn or current item changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lifecycleKey]);
@@ -859,6 +914,7 @@ export function useVoiceInput({
       const rec = ctrl.recognition;
       ctrl.recognition = undefined;
       ctrl.skip = undefined;
+      ctrl.finish = undefined;
       ctrl.phase = "off";
       if (rec) {
         rec.onresult = null;
@@ -921,6 +977,16 @@ export function useVoiceInput({
   }, [lifecycleKey]);
 
   const meta = useCallback(() => metaRef.current, []);
+  const finishSentence = useCallback(() => ctrlRef.current.finish?.(), []);
 
-  return { state, transcript, muted, start, stop, toggleMute, meta };
+  return {
+    state,
+    transcript,
+    muted,
+    start,
+    stop,
+    toggleMute,
+    finishSentence,
+    meta,
+  };
 }

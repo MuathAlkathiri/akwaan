@@ -16,6 +16,8 @@ import { WorldContentValidationError } from './world-content.errors';
  */
 export const BOMB_MIN_ITEMS = 10;
 export const BOMB_MAX_ITEMS = 15;
+/** What a Match plays when the stock allows it (owner, 2026-12-16). */
+export const BOMB_ITEM_COUNT = 15;
 export const BOMB_MAX_ANSWERS = 10;
 export const BOMB_MAX_ANSWER_LENGTH = 120;
 

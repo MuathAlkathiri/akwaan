@@ -21,8 +21,8 @@ export interface BraveRateGateOptions {
 /**
  * One queue for every request made with one Brave key.
  *
- * The fact search and the image search share the key, and «عبّي الناقص» runs
- * every batch of a World at once. Each client used to space only its own
+ * The fact search and the image search share the key, and several
+ * batches may run at once. Each client used to space only its own
  * calls, and the spacing read its clock before the previous waiter had
  * written it, so concurrent calls left together: on 2026-12-05 the two Call
  * of Duty batches got a 429 for every fact search — 40 questions with no
@@ -114,8 +114,18 @@ export async function braveJson(
         `this batch has made its ${budget.max} paid searches`,
       );
     }
-    await gate.acquire();
+    // Counted before the wait, so callers queued together cannot all pass the
+    // limit; given back when the balance ran out while this one waited.
     if (budget) budget.used += 1;
+    await gate.acquire();
+    if (gate.creditsExhausted()) {
+      if (budget) budget.used -= 1;
+      throw new MediaDiscoveryError(
+        'DISCOVERY_CREDITS_EXHAUSTED',
+        'Brave Search balance is spent (402); top it up in the Brave dashboard',
+        402,
+      );
+    }
     try {
       return await discoveryJson(url, 'Brave Search', options, signal);
     } catch (error) {

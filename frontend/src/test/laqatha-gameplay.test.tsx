@@ -198,7 +198,7 @@ describe("القطها", () => {
     // The five seconds belong entirely to the claiming team; this phone is told
     // that, and is told nothing about what they are typing.
     expect(screen.getByTestId("laqatha-answer-locked")).toHaveTextContent(
-      "الفريق الثاني يحاول يجاوب",
+      "عيونكم على التلفزيون",
     );
   });
 

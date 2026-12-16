@@ -35,6 +35,9 @@ export class MarhalaChallengeLauncher
   readonly launchRequirements = {
     // Nothing is drawn or reserved up front; every question arrives on demand.
     contentItemCount: 0,
+    // A race has no fixed length; the two recorded on staging used 8 and 11
+    // questions (2026-12-16). Planning only.
+    typicalContentItemCount: 10,
     requiresPhones: true,
     readiness: {
       minParticipantsPerTeam: 1,

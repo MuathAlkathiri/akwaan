@@ -5,6 +5,7 @@ import {
   AiTextGenerationRequest,
   AiTextGenerationResult,
 } from '../../ai-agent/domain/ai-provider.types';
+import { promptBlocks, promptCacheControl } from '../domain/prompt-cache';
 import {
   OpenRouterTimeoutError,
   OpenRouterUnavailableError,
@@ -145,7 +146,11 @@ export class AnthropicAiProvider implements AiProvider {
         : request.systemInstruction;
 
     const content: Record<string, unknown>[] = [
-      { type: 'text', text: request.prompt },
+      ...promptBlocks(
+        request.prompt,
+        request.cacheablePrefixLengths,
+        promptCacheControl(this.config),
+      ),
       ...(request.images ?? []).map((url) => ({
         type: 'image',
         source: url.startsWith('data:')
@@ -242,7 +247,12 @@ export class AnthropicAiProvider implements AiProvider {
 
     const parsed = JSON.parse(raw) as {
       content?: { type: string; text?: string; input?: unknown }[];
-      usage?: { input_tokens?: number; output_tokens?: number };
+      usage?: {
+        input_tokens?: number;
+        output_tokens?: number;
+        cache_creation_input_tokens?: number | null;
+        cache_read_input_tokens?: number | null;
+      };
       stop_reason?: string;
     };
 
@@ -256,7 +266,14 @@ export class AnthropicAiProvider implements AiProvider {
           .map((block) => block.text ?? '')
           .join('');
 
-    const promptTokens = parsed.usage?.input_tokens;
+    // `input_tokens` is only what was neither written to the cache nor read
+    // from it; the engine counts every input token as a prompt token.
+    const cacheCreationTokens = parsed.usage?.cache_creation_input_tokens || 0;
+    const cacheReadTokens = parsed.usage?.cache_read_input_tokens || 0;
+    const promptTokens =
+      parsed.usage?.input_tokens === undefined
+        ? undefined
+        : parsed.usage.input_tokens + cacheCreationTokens + cacheReadTokens;
     const completionTokens = parsed.usage?.output_tokens;
 
     if (!text) {
@@ -277,6 +294,8 @@ export class AnthropicAiProvider implements AiProvider {
         ...(promptTokens !== undefined && completionTokens !== undefined
           ? { totalTokens: promptTokens + completionTokens }
           : {}),
+        ...(cacheCreationTokens ? { cacheCreationTokens } : {}),
+        ...(cacheReadTokens ? { cacheReadTokens } : {}),
       },
       diagnostics: {
         stopReason: parsed.stop_reason,

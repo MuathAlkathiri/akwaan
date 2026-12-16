@@ -61,14 +61,29 @@ export interface MatchSelectableContentItem {
  * without the players' phones.
  */
 export interface MatchChallengeLaunchRequirements {
-  /** Exactly this many distinct ContentItems, chosen by the server. */
+  /**
+   * Exactly this many distinct ContentItems, chosen by the server — or at least
+   * this many, when `preferredContentItemCount` asks for more.
+   */
   contentItemCount: number;
+  /**
+   * How many items to draw when the unseen pool allows it. With this set,
+   * `contentItemCount` is the floor: a pool between the two plays what it has,
+   * and only a pool under the floor is refused (or counted as spent).
+   */
+  preferredContentItemCount?: number;
   /**
    * Minimum selectable inventory required to begin, without drawing or reserving
    * that inventory. On-demand mechanics use this independently of
    * `contentItemCount`, which remains zero so launch never builds a deck.
    */
   minimumUsableContentItems?: number;
+  /**
+   * About how many items one play shows, for an on-demand mechanic that states
+   * no minimum. Stock planning only (the Content Engine's production list):
+   * nothing about a launch or a draw reads it.
+   */
+  typicalContentItemCount?: number;
   /**
    * True when the mechanic cannot resolve without private input from connected
    * player phones. Every currently implemented mechanic is phone-required.

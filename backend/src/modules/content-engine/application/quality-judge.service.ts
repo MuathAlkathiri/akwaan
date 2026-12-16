@@ -61,6 +61,10 @@ export interface QualityJudgeMediaContext {
   picturePlanned: boolean;
 }
 
+/** Where the prompt stops being the same for every candidate of a mechanic. */
+const judgePrefixLength = (mechanicText: string): number =>
+  composeQualityJudgePrompt(mechanicText, '').length;
+
 export function composeQualityJudgePrompt(
   mechanicText: string,
   serializedDraft: string,
@@ -215,6 +219,7 @@ export class QualityJudgeService {
       serializedDraft,
       input.media,
     );
+    const prefixLength = judgePrefixLength(input.context.mechanic);
     const reservationId = `${input.jobId}:quality:${input.candidateId}:${input.attempt}`;
     const providerName =
       input.generationSpec?.provider ??
@@ -238,6 +243,7 @@ export class QualityJudgeService {
       model,
       expected: {
         promptTokens: Math.ceil(prompt.length / 3),
+        cacheablePromptTokens: Math.ceil(prefixLength / 3),
         maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
       },
     });
@@ -247,6 +253,7 @@ export class QualityJudgeService {
       response = await this.provider.generateText({
         model,
         prompt,
+        cacheablePrefixLengths: [prefixLength],
         responseSchema: QUALITY_JUDGE_SCHEMA,
         // A judge wants temperature 0 — where the model takes one. The Claude
         // 5.x models list no `temperature` on any OpenRouter endpoint, and

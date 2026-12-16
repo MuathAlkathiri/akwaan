@@ -151,8 +151,8 @@ describe("the difficulty controller", () => {
     renderPhone(shared({ actorTeamId: "team-beta", isActiveTeam: false }), []);
     expect(screen.queryByTestId("marhala-band-choices")).toBeNull();
     expect(screen.queryByTestId("marhala-choose-hard")).toBeNull();
-    expect(screen.getByTestId("marhala-phone")).toHaveTextContent(
-      "دور الفريق الآخر",
+    expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
+      "عيونكم على التلفزيون",
     );
   });
 
@@ -334,8 +334,8 @@ describe("the answer controller", () => {
       [],
     );
     expect(screen.queryByTestId("marhala-answer-form")).toBeNull();
-    expect(screen.getByTestId("marhala-phone")).toHaveTextContent(
-      "الفريق الآخر يجيب",
+    expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
+      "عيونكم على التلفزيون",
     );
   });
 });

@@ -46,6 +46,42 @@ function effectiveEvidenceType(
 }
 
 /**
+ * Whether the engine may draw `family` for `mechanicKey`, before counting how
+ * full it is. `paused` is a product decision: the family stays in the library
+ * and is not drawn from. `no-evidence` needs media the engine cannot author
+ * for this mechanic.
+ */
+export function familyDrawState(
+  family: CanonicalFamily,
+  mechanicKey: string,
+): 'open' | 'unfit' | 'paused' | 'no-evidence' {
+  if (family.mechanicFit?.[mechanicKey] === 'DO_NOT_FORCE') return 'unfit';
+  if (isFamilyPausedFor(family, mechanicKey)) return 'paused';
+  if (!family.variants?.length) {
+    return canAuthorFamilyEvidence(
+      effectiveEvidenceType(family),
+      mechanicKey,
+      family.closestSliderMode,
+    )
+      ? 'open'
+      : 'no-evidence';
+  }
+  const unpaused = family.variants.filter(
+    (variant) => !isVariantPausedFor(variant, mechanicKey),
+  );
+  if (!unpaused.length) return 'paused';
+  return unpaused.some((variant) =>
+    canAuthorFamilyEvidence(
+      effectiveEvidenceType(family, variant),
+      mechanicKey,
+      variant.closestSliderMode ?? family.closestSliderMode,
+    ),
+  )
+    ? 'open'
+    : 'no-evidence';
+}
+
+/**
  * Returns a deterministic pseudo-random number generator (sfc32)
  * seeded by a SHA-256 digest of the given seed string.
  */
@@ -406,50 +442,13 @@ export function allocateCreativeSlots(
   const fullFamilyKeys: string[] = [];
 
   for (const fam of allFamilies) {
-    const fit = fam.mechanicFit?.[input.mechanicKey];
-
-    // Exclude DO_NOT_FORCE
-    if (fit === 'DO_NOT_FORCE') {
-      continue;
-    }
-
-    // Paused by product decision: still in the library, not drawn from.
-    if (isFamilyPausedFor(fam, input.mechanicKey)) {
+    const state = familyDrawState(fam, input.mechanicKey);
+    if (state === 'unfit') continue;
+    if (state === 'paused') {
       pausedFamilyKeys.push(fam.familyKey);
       continue;
     }
-    if (
-      !fam.variants?.length &&
-      !canAuthorFamilyEvidence(
-        effectiveEvidenceType(fam),
-        input.mechanicKey,
-        fam.closestSliderMode,
-      )
-    ) {
-      unsupportedEvidenceFamilyKeys.push(fam.familyKey);
-      continue;
-    }
-    if (
-      fam.variants?.length &&
-      fam.variants.every((variant) =>
-        isVariantPausedFor(variant, input.mechanicKey),
-      )
-    ) {
-      pausedFamilyKeys.push(fam.familyKey);
-      continue;
-    }
-    if (
-      fam.variants?.length &&
-      fam.variants.every(
-        (variant) =>
-          isVariantPausedFor(variant, input.mechanicKey) ||
-          !canAuthorFamilyEvidence(
-            effectiveEvidenceType(fam, variant),
-            input.mechanicKey,
-            variant.closestSliderMode ?? fam.closestSliderMode,
-          ),
-      )
-    ) {
+    if (state === 'no-evidence') {
       unsupportedEvidenceFamilyKeys.push(fam.familyKey);
       continue;
     }

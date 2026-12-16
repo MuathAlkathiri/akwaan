@@ -187,12 +187,12 @@ describe("Moving XO phone answering", () => {
     expect(document.body).not.toHaveTextContent("correctOptionId");
   });
 
-  it("gives an opponent public context but no answer controls", () => {
+  it("sends an opponent to the television while the other team answers", () => {
     renderPhone(answerState(), []);
     expect(screen.getByTestId("moving-xo-phone-waiting")).toHaveTextContent(
-      "دور أسود الشمال",
+      "عيونكم على التلفزيون",
     );
-    expect(screen.getByTestId("moving-xo-question")).toBeInTheDocument();
+    expect(screen.queryByTestId("moving-xo-question")).toBeNull();
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(screen.queryByTestId("moving-xo-answer-submit")).toBeNull();
   });
@@ -306,7 +306,7 @@ describe("Moving XO phone placement", () => {
     );
     expect(screen.queryByTestId("moving-xo-placement-pending")).toBeNull();
     expect(screen.getByTestId("moving-xo-phone-waiting")).toHaveTextContent(
-      "دور صقور الرياض",
+      "عيونكم على التلفزيون",
     );
   });
 
@@ -326,13 +326,13 @@ describe("Moving XO phone placement", () => {
     expect(command).not.toHaveBeenCalled();
   });
 
-  it("gives an opponent a static board with no placement buttons", () => {
+  it("sends an opponent to the television while the other team places", () => {
     renderPhone(
       placementState({ legalCells: undefined, expiringCell: undefined }),
       [],
     );
     expect(screen.getByTestId("moving-xo-phone-waiting")).toBeInTheDocument();
-    expect(screen.getByTestId("moving-xo-cell-5").tagName).toBe("DIV");
+    expect(screen.queryByTestId("moving-xo-cell-5")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
   });
 

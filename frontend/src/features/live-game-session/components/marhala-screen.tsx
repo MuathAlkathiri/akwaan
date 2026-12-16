@@ -102,13 +102,6 @@ export function MarhalaScreen({
   const teamName = (id: string) =>
     teams.find((team) => team.id === id)?.name ?? "الفريق";
   const activeIdentity = teamIdentityOf(view.activeTeamId, teams);
-  // Whose phone carries the turn — the lobby captain or the rotation's pick —
-  // so the room knows who to talk to.
-  const holderName = view.assignedParticipantId
-    ? snapshot?.participants.find(
-        (participant) => participant.id === view.assignedParticipantId,
-      )?.displayName
-    : undefined;
   // Between two questions the board, the pawns and the header are exactly what
   // the room should keep looking at; only the side panel is between states.
   const waitingForNext = useWaitingForNextQuestion();
@@ -223,12 +216,6 @@ export function MarhalaScreen({
           {!done && (
             <p className="-mt-2 text-small font-semibold text-brand-slate">
               الدور <span className="akwaan-numeral">{view.turnNumber}</span>
-              {holderName && (
-                <span data-testid="marhala-turn-holder">
-                  {" "}
-                  · الجوال مع <bdi>{holderName}</bdi>
-                </span>
-              )}
             </p>
           )}
 

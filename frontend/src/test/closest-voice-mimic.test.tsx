@@ -173,6 +173,28 @@ class FakeMediaRecorder {
   }
 }
 
+/** Plays `audio` on a hand-driven clock and checks where it is stopped. */
+function expectClipPausesAtFour(audio: HTMLAudioElement) {
+  let position = 0;
+  Object.defineProperty(audio, "currentTime", {
+    configurable: true,
+    get: () => position,
+    set: (value: number) => {
+      position = value;
+    },
+  });
+  const pause = vi.mocked(HTMLMediaElement.prototype.pause);
+  pause.mockClear();
+  fireEvent.play(audio);
+  position = 3.9;
+  fireEvent.timeUpdate(audio);
+  expect(pause).not.toHaveBeenCalled();
+  position = 4.1;
+  fireEvent.timeUpdate(audio);
+  expect(pause).toHaveBeenCalledTimes(1);
+  expect(position).toBe(4);
+}
+
 describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
   const originalMediaDevices = navigator.mediaDevices;
   const originalMediaRecorder = globalThis.MediaRecorder;
@@ -436,6 +458,59 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
 
       unmount();
       expect(revokeObjectUrlSpy).toHaveBeenCalledWith("blob:voice-test-2");
+    });
+
+    it.each([undefined, 4, 8])(
+      "stops recording by itself at 4 s (item says %s)",
+      async (maxRecordSeconds) => {
+        vi.useFakeTimers();
+        try {
+          render(
+            <VoiceMimicRecorder
+              clipKind="speech"
+              {...(maxRecordSeconds ? { maxRecordSeconds } : {})}
+              onSubmit={vi.fn()}
+            />,
+          );
+          await act(async () => {
+            fireEvent.click(screen.getByTestId("voice-mimic-record-button"));
+          });
+          act(() => void vi.advanceTimersByTime(3_900));
+          expect(FakeMediaRecorder.instances[0]?.state).toBe("recording");
+          act(() => void vi.advanceTimersByTime(200));
+          expect(FakeMediaRecorder.instances[0]?.state).toBe("inactive");
+          expect(screen.getByTestId("voice-mimic-preview")).toBeTruthy();
+        } finally {
+          vi.useRealTimers();
+        }
+      },
+    );
+
+    it("pauses the phone's copy of the clip at 4 s", () => {
+      const { container } = render(
+        <VoiceMimicRecorder
+          clipKind="speech"
+          referenceAudioUrl="https://cdn.example/clip.mp3"
+          onSubmit={vi.fn()}
+        />,
+      );
+      expectClipPausesAtFour(container.querySelector("audio")!);
+    });
+
+    it("pauses the shared screen's clip at 4 s", async () => {
+      mocks.phone = false;
+      await act(async () => {
+        render(
+          <ClosestGameplayPanel
+            runtime={makeRuntime({ isAssignedActor: false })}
+          />,
+        );
+      });
+      expectClipPausesAtFour(
+        screen
+          .getByTestId("voice-mimic-reference-audio")
+          .querySelector("audio")!,
+      );
     });
 
     it("auto-submits a ready take when remainingMs reaches 0", async () => {

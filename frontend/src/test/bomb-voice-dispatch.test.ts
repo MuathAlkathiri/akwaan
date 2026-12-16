@@ -6,6 +6,7 @@ import {
   VOICE_SKIP_COOLDOWN_MS,
   VOICE_SKIP_ENABLED,
   VOICE_SKIP_MIN_ITEM_AGE_MS,
+  VOICE_SKIP_SETTLE_MS,
   VOICE_SKIP_WORDS,
 } from "@/features/live-game-session/hooks/use-bomb-voice-input";
 
@@ -336,4 +337,125 @@ describe("a spoken skip", () => {
     expect(onSkip).toHaveBeenCalledTimes(1);
     expect(onAnswer).not.toHaveBeenCalled();
   });
+});
+
+/**
+ * Staging, 2026-12-15, iPhone: every skip of the night was the button, and the
+ * mic went quiet after «تخطي». Safari opens one engine per sentence and reports
+ * the whole of it as one growing result.
+ */
+describe("«تخطي» on an iPhone", () => {
+  const IPHONE =
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1";
+  const stopSpy = () => vi.spyOn(FakeRecognition.prototype, "stop");
+
+  beforeEach(() => {
+    vi.spyOn(window.navigator, "userAgent", "get").mockReturnValue(IPHONE);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    "تخطي",
+    "تخطى",
+    "تخطّي",
+    "تخطي.",
+    "تخطي؟",
+    "\u200Fتخطي",
+    "\u200Fتخطي.\u200F",
+    "تخطي تخطي",
+    "تخطي، تخطي",
+    "سكيب",
+    "Skip",
+    "Skip.",
+  ])("reads %j as a skip", (heard) => {
+    expect(isSpokenSkip(heard)).toBe(true);
+  });
+
+  it("hears the next answer after a voice skip even when onend never comes", () => {
+    const { onSkip, onAnswer, rerender } = setup();
+    const first = FakeRecognition.latest();
+    act(() => first.emit("تخطي", true));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    rerender({ lifecycleKey: "item-2" });
+
+    act(() => void vi.advanceTimersByTime(1_500));
+    act(() => void vi.advanceTimersByTime(100));
+    const second = FakeRecognition.latest();
+    expect(second).not.toBe(first);
+    act(() => second.emit("طوكيو", true));
+    expect(onAnswer).toHaveBeenCalledWith("طوكيو", []);
+  });
+
+  it("opens the next engine as soon as the skipped sentence's engine ends", () => {
+    const { rerender } = setup();
+    const first = FakeRecognition.latest();
+    const stop = stopSpy();
+    act(() => first.emit("تخطي", true));
+    expect(stop).toHaveBeenCalledTimes(1);
+    rerender({ lifecycleKey: "item-2" });
+    act(() => first.onend?.());
+    act(() => void vi.advanceTimersByTime(30));
+    expect(FakeRecognition.latest()).not.toBe(first);
+  });
+
+  it("keeps the mic coming back when the picture changes while the engine is still stopping", () => {
+    // The skip button stops the engine itself; the next start was waiting for
+    // it, and the new picture threw that start away for good.
+    const { result, rerender } = setup();
+    const first = FakeRecognition.latest();
+    act(() => result.current.stop("idle"));
+    act(() => void vi.advanceTimersByTime(300));
+    rerender({ lifecycleKey: "item-2" });
+    act(() => first.onend?.());
+    act(() => void vi.advanceTimersByTime(2_000));
+    expect(FakeRecognition.latest()).not.toBe(first);
+    expect(result.current.state).toBe("listening");
+  });
+
+  it("asks the engine to finish a sentence that is only «تخطي», and skips on its final", () => {
+    const { onSkip } = setup();
+    const engine = FakeRecognition.latest();
+    const stop = stopSpy();
+    act(() => engine.emit("تخطي", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS - 50));
+    expect(stop).not.toHaveBeenCalled();
+    act(() => void vi.advanceTimersByTime(50));
+    expect(stop).toHaveBeenCalledTimes(1);
+    // Still only the engine's own last word skips.
+    expect(onSkip).not.toHaveBeenCalled();
+    act(() => engine.emit("تخطي", true));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not cut a sentence that goes on after «تخطي»", () => {
+    const { onSkip } = setup();
+    const engine = FakeRecognition.latest();
+    const stop = stopSpy();
+    act(() => engine.emit("تخطي", false));
+    act(() => void vi.advanceTimersByTime(400));
+    act(() => engine.emit("تخطي هذا صعب", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS * 2));
+    expect(stop).not.toHaveBeenCalled();
+    expect(onSkip).not.toHaveBeenCalled();
+  });
+
+  it("leaves the first 1.5 s of a picture closed to a finished «تخطي» too", () => {
+    const { onSkip } = setup({ mature: false });
+    const engine = FakeRecognition.latest();
+    act(() => engine.emit("تخطي", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS));
+    act(() => engine.emit("تخطي", true));
+    expect(onSkip).not.toHaveBeenCalled();
+  });
+});
+
+it("never stops an engine that stays open (Android, desktop) for a half-heard «تخطي»", () => {
+  const stop = vi.spyOn(FakeRecognition.prototype, "stop");
+  setup();
+  act(() => FakeRecognition.latest().emit("تخطي", false));
+  act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS * 2));
+  expect(stop).not.toHaveBeenCalled();
+  stop.mockRestore();
 });

@@ -929,7 +929,7 @@ describe('verifyBankDirectCandidate', () => {
             },
           ],
           attempts: 0,
-          reason: 'FAMILY_BANK_SOURCED_READINGS',
+          reason: 'FACT_SOURCE_VERIFIED_BANK',
         },
         {
           claim:
@@ -946,7 +946,7 @@ describe('verifyBankDirectCandidate', () => {
             },
           ],
           attempts: 0,
-          reason: 'FAMILY_BANK_SOURCED_READINGS',
+          reason: 'FACT_SOURCE_VERIFIED_BANK',
         },
       ],
     });

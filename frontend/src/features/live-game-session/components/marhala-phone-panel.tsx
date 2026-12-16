@@ -39,6 +39,7 @@ import { MobileActionArea } from "../match/components/mobile-action-area";
 import { AnswerOption } from "../match/components/answer-option";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { WatchOnly } from "./watch-only";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 /**
  * "المرحلة" on a player's phone — an input surface, not a small board.
@@ -190,6 +191,12 @@ export function MarhalaPhonePanel({
       ? view.lastTurn
       : undefined;
   const calm = !revealing && !rolled && !waitingForNext;
+
+  // The other team's turn is played on the television: their choice, their
+  // question and the board this team is also standing on.
+  if (calm && view.phase !== "completed" && !view.isActiveTeam) {
+    return <WatchTheTv testId="marhala-phone-waiting" />;
+  }
 
   const scopeName =
     view.phase === "question" && !revealing && !rolled
