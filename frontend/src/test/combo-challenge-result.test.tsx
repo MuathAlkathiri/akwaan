@@ -361,7 +361,7 @@ describe("completed الكومبو challenge", () => {
   it("keeps the host's single return action", () => {
     renderResult(comboResult());
     expect(screen.getByTestId("challenge-result-continue")).toHaveTextContent(
-      "العودة إلى الأكوان",
+      "العودة للوحة",
     );
   });
 

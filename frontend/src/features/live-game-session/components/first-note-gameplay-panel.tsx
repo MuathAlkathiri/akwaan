@@ -17,9 +17,13 @@ import {
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { cn } from "@/lib/utils";
 import { getMediaUrl } from "@/lib/api/media-url";
-import { FIRST_NOTE_OPENING_MIN_BID } from "../match/first-note.presentation";
+import {
+  FIRST_NOTE_MAX_PLAYBACK_SECONDS,
+  FIRST_NOTE_OPENING_MIN_BID,
+} from "../match/first-note.presentation";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useBoundedAudio } from "../hooks/use-bounded-audio";
+import { FirstNotePlayer } from "./first-note-player";
 import { WatchOnly } from "./watch-only";
 import { useTeamActionHold } from "../hooks/use-team-action-hold";
 import type { GameplayRuntimeSnapshot } from "../model";
@@ -128,9 +132,15 @@ export function FirstNoteGameplayPanel({
     view.phase === "steal"
       ? (view.stealSeconds ?? view.finalBidSeconds)
       : view.finalBidSeconds;
+  // What may actually play. Without a bid in the state the element used to have
+  // no boundary at all and a full track ran to its end.
+  const playableSeconds = Math.min(
+    clipSeconds || FIRST_NOTE_MAX_PLAYBACK_SECONDS,
+    FIRST_NOTE_MAX_PLAYBACK_SECONDS,
+  );
   const audioRef = useBoundedAudio({
     src: masterUrl || undefined,
-    seconds: clipSeconds,
+    seconds: playableSeconds,
     enabled: !phone && (view.phase === "answering" || view.phase === "steal"),
   });
   const live = connection === "connected";
@@ -428,16 +438,10 @@ export function FirstNoteGameplayPanel({
                     {FIRST_NOTE_OPEN_ANSWER_LABEL}
                   </span>
                   {masterUrl && (
-                    <audio
-                      ref={audioRef}
-                      controls
-                      preload="auto"
-                      // One canonical Master, identical for every bid and for
-                      // the steal. Only how far it is allowed to run changes.
+                    <FirstNotePlayer
+                      audioRef={audioRef}
                       src={masterUrl}
-                      data-clip-seconds={clipSeconds}
-                      data-testid="first-note-audio"
-                      className="w-full max-w-md"
+                      seconds={playableSeconds}
                     />
                   )}
                 </section>

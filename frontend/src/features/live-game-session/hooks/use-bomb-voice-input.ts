@@ -65,6 +65,14 @@ const SKIP_LEAD_INS = new Set([
 export const VOICE_SKIP_COOLDOWN_MS = 1_500;
 /** Minimum time a picture must be on screen before voice skip is accepted. */
 export const VOICE_SKIP_MIN_ITEM_AGE_MS = 1_500;
+/**
+ * How long a reading that is only «تخطي» must stand unchanged before the phone
+ * asks its engine to finish the sentence. An iPhone in a talking room keeps a
+ * sentence open far longer than the player waits, so the final this skip needs
+ * never came and they reached for the button. The engine still decides: what
+ * skips is its own last word, under the same rules as any other final.
+ */
+export const VOICE_SKIP_SETTLE_MS = 700;
 
 /**
  * Sounds a player makes while finding the name, and nothing else. A reading
@@ -195,8 +203,19 @@ export function useBombVoiceInput({
     itemAppearedAtRef.current = Date.now();
   }, [lifecycleKey]);
 
+  const settleTimerRef = useRef<number>();
+  const finishRef = useRef<() => void>(() => {});
+  const clearSettle = useCallback(() => {
+    if (settleTimerRef.current === undefined) return;
+    window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = undefined;
+  }, []);
+  // A sentence said to the old picture is not finished for the new one.
+  useEffect(() => clearSettle, [clearSettle, lifecycleKey]);
+
   const onFinalTranscript = useCallback(
     (finalTranscript: string, alternatives: string[]) => {
+      clearSettle();
       // Only the top reading of a final can skip. A runner-up that happens to
       // sound like "تخطي" would throw the item away and cost the team three
       // seconds, which is a bad trade for a guess the engine itself ranked
@@ -217,24 +236,39 @@ export function useBombVoiceInput({
       if (isOnlyHesitation(finalTranscript)) return;
       onAnswer(finalTranscript, alternatives);
     },
-    [onAnswer, onSkip, voiceSkipEnabled],
+    [clearSettle, onAnswer, onSkip, voiceSkipEnabled],
+  );
+
+  const sentenceIsSkipRef = useRef(false);
+  const onSentenceProgress = useCallback(
+    (sentence: string) => {
+      clearSettle();
+      sentenceIsSkipRef.current = voiceSkipEnabled && isSpokenSkip(sentence);
+      if (!sentenceIsSkipRef.current) return;
+      settleTimerRef.current = window.setTimeout(() => {
+        settleTimerRef.current = undefined;
+        finishRef.current();
+      }, VOICE_SKIP_SETTLE_MS);
+    },
+    [clearSettle, voiceSkipEnabled],
   );
 
   const onInterimTranscript = useCallback(
     (reading: string) => {
       // "تخطي" half-heard is a command on its way, not a guess at the name. It
       // never skips from here: only a final reading does.
-      if (voiceSkipEnabled && isSpokenSkip(reading)) return;
+      if (sentenceIsSkipRef.current) return;
       if (isOnlyHesitation(reading)) return;
       onReading?.(reading);
     },
-    [onReading, voiceSkipEnabled],
+    [onReading],
   );
 
-  return useVoiceInput({
+  const voice = useVoiceInput({
     enabled,
     connection,
     lifecycleKey,
+    onSentenceProgress,
     onInterimTranscript,
     // Bomb listens for the whole turn. See `useVoiceInput`'s own note: the
     // phone that is not holding the bomb is never enabled, so the room cannot
@@ -242,4 +276,6 @@ export function useBombVoiceInput({
     autoListen: true,
     onFinalTranscript,
   });
+  finishRef.current = voice.finishSentence;
+  return voice;
 }

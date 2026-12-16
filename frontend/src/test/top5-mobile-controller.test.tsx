@@ -206,7 +206,8 @@ describe("the phone is a decision controller", () => {
     const frame = screen.getByTestId("challenge-frame");
     expect(frame).toHaveAttribute("data-frame-surface", "phone");
     expect(frame).not.toHaveTextContent("البطاقات الموزّعة");
-    expect(frame).not.toHaveTextContent("أفضل 5");
+    // The name of the challenge is not repeated as a label; the question may say it.
+    expect(within(frame).queryByText("أفضل 5")).toBeNull();
   });
 });
 
@@ -254,7 +255,7 @@ describe("the keep-or-give contract holds: entity name only", () => {
 describe("the host is untouched", () => {
   it("puts the topic in the strip, the card in the middle and each team's cards at its side", () => {
     renderHost();
-    expect(screen.getByTestId("top5-panel")).toHaveTextContent("توب 5");
+    expect(screen.getByTestId("top5-panel")).toHaveTextContent("أفضل 5");
     expect(screen.getByTestId("top5-current-card").className).toContain(
       "text-display",
     );

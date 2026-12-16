@@ -69,6 +69,28 @@ const cardRound = (cardNumber: number, activeTeamId: string, activeParticipantId
   startedAt: "2026-12-15T17:59:40.000Z",
 });
 
+/** The same result with every card dealt to the teams in `owners`. */
+const resultWith = (owners: string[], winnerTeamId: string) => ({
+  winnerTeamId,
+  details: {
+    title: TITLE,
+    entries: ENTRIES,
+    ownership: DEALT.map(([entryId], turn) => ({
+      entryId,
+      ownerTeamId: owners[turn]!,
+      // Alternating deciders, so about half the cards read as given.
+      actingTeamId: turn % 2 === 0 ? "team-a" : "team-b",
+      turn,
+    })),
+    top5Counts: {},
+    trapCounts: {},
+    revealOrder: DEALT.map(([entryId]) => entryId),
+    winnerTeamId,
+  },
+});
+const A = "team-a";
+const B = "team-b";
+
 export const top5: MechanicBenchFixture = {
   modeKey: "top-5",
   challengeKey: "top-5",
@@ -99,6 +121,11 @@ export const top5: MechanicBenchFixture = {
         modeState: { phase: "completed", cardNumber: 10, cardCount: 10 },
       },
     },
+  },
+  resultVariants: {
+    // Nothing caps how many cards one team ends up holding.
+    uneven: resultWith([A, A, B, A, A, B, A, A, B, A], A),
+    "one-team": resultWith(Array.from({ length: 10 }, () => A), A),
   },
   result: {
     winnerTeamId: "team-a",

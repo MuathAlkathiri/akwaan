@@ -32,4 +32,6 @@ export interface MechanicBenchFixture {
     tie?: boolean;
     details: Record<string, unknown>;
   };
+  /** Other results worth looking at, by `?variant=`. */
+  resultVariants?: Record<string, MechanicBenchFixture["result"]>;
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { BOMB_SKIP_PENALTY_SECONDS } from "../../bomb-rules";
 import type { ChallengeMotion } from "./challenge-card-motion";
 import {
   a,
@@ -126,7 +127,7 @@ const BOMB: ChallengeMotion = {
           className="stroke-brand-coral"
         />
         <Num x={142} y={68} size={22} tone="coral" a="bomb-minus">
-          −5
+          {`−${BOMB_SKIP_PENALTY_SECONDS}`}
         </Num>
         <Btn x={20} y={46} w={72} h={30} label="تخطّي" a="bomb-skip" onA="bomb-skip-on" />
         <Finger a="bomb-finger" />

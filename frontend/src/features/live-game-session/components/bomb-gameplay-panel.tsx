@@ -30,6 +30,7 @@ import {
   useBombVoiceInput,
 } from "../hooks/use-bomb-voice-input";
 import type { VoiceAttemptMeta } from "../hooks/use-voice-input";
+import { BOMB_SKIP_PENALTY_SECONDS } from "../bomb-rules";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import {
   countdownSeconds,
@@ -323,10 +324,13 @@ export function BombGameplayPanel({
   // judged. Spamming tries is part of القنبلة; dropping one because the
   // previous verdict had not come back yet is not. Only the latest is kept,
   // and it is sent the moment the previous one is answered wrong.
-  const queuedRef = useRef<{ value: string; alternatives: string[] }>();
+  const queuedRef = useRef<
+    { value: string; alternatives: string[] } | { skip: true }
+  >();
   const submitAnswerRef = useRef<
     (value: string, alternatives?: string[], spoken?: boolean) => void
   >(() => {});
+  const skipByVoiceRef = useRef<() => void>(() => {});
   // What the mic measured about the reading it last handed over. Read through
   // a ref because the voice hook is created below the senders that use it.
   const voiceMetaRef = useRef<() => VoiceAttemptMeta | undefined>(
@@ -466,7 +470,9 @@ export function BombGameplayPanel({
         window.setTimeout(() => {
           const queued = queuedRef.current;
           queuedRef.current = undefined;
-          if (queued) {
+          if (queued && "skip" in queued) {
+            skipByVoiceRef.current();
+          } else if (queued) {
             submitAnswerRef.current(queued.value, queued.alternatives, true);
           }
         }, 0);
@@ -629,7 +635,16 @@ export function BombGameplayPanel({
 
   const skipItem = useCallback(
     (via: "voice" | "button" = "button") => {
-      if (!canSkip || connection !== "connected" || sendingRef.current) return;
+      if (!canSkip || connection !== "connected") return;
+      if (sendingRef.current) {
+        // A spoken «تخطي» said while the last try is still being judged waits
+        // for that verdict, like a spoken answer does. If the verdict moves the
+        // question on, the queue is cleared and nothing is skipped.
+        if (via === "voice" && pendingRef.current?.kind === "answer") {
+          queuedRef.current = { skip: true };
+        }
+        return;
+      }
       sendingRef.current = true;
       setSending(true);
       setNotice(undefined);
@@ -652,6 +667,9 @@ export function BombGameplayPanel({
   );
 
   const skipByVoice = useCallback(() => skipItem("voice"), [skipItem]);
+  useEffect(() => {
+    skipByVoiceRef.current = skipByVoice;
+  }, [skipByVoice]);
 
   // A reading still being spoken is offered to the server, which alone knows
   // whether the answer is in it. A hit passes the bomb at once — without
@@ -921,7 +939,7 @@ export function BombGameplayPanel({
                     data-testid="bomb-phone-skip"
                     className="min-h-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold disabled:opacity-60"
                   >
-                    تخطي <bdi dir="ltr">−5</bdi> ث
+                    تخطي <bdi dir="ltr">−{BOMB_SKIP_PENALTY_SECONDS}</bdi> ث
                   </button>
                   <button
                     type="submit"
@@ -1199,7 +1217,7 @@ export function BombGameplayPanel({
                   onClick={skip}
                 >
                   <SkipForward className="size-4" aria-hidden />
-                  تخطّي (-3 ثوان)
+                  تخطّي (<bdi dir="ltr">−{BOMB_SKIP_PENALTY_SECONDS}</bdi> ثوان)
                 </Button>
               </form>
             </div>

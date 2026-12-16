@@ -114,7 +114,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     });
   };
 
-  const title = String(state.title || "توب 5");
+  const title = String(state.title || "أفضل 5");
   const stageTeams = (snapshot?.teams ?? []).filter((team) => team.active);
   const cardsOf = (teamId: string) =>
     ownership.filter((record) => record.ownerTeamId === teamId);
@@ -135,7 +135,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       >
         <span className="font-display text-h3 font-black">احتفظ فيها</span>
         <span className="text-small leading-prose">
-          تحسها من التوب 5؟ خلها عندكم
+          تحسها من أفضل 5؟ خلها عندكم
         </span>
       </button>
       <button
@@ -261,7 +261,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       </span>
       {/* The topic stays in the strip for the whole challenge. */}
       <ChallengeContextStrip
-        eyebrow={[context.eyebrow, "توب 5"].filter(Boolean).join(" · ")}
+        eyebrow={[context.eyebrow, "أفضل 5"].filter(Boolean).join(" · ")}
         title={title}
         aside={
           completed ? (
@@ -329,7 +329,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                 ))}
               </ul>
               <span className="mt-auto text-small leading-prose text-brand-slate">
-                ما أحد يعرف أي بطاقة من التوب 5 إلا وقت الكشف.
+                ما أحد يعرف أي بطاقة من أفضل 5 إلا وقت الكشف.
               </span>
             </aside>
           );
@@ -374,7 +374,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   يحتفظون فيها ولا يعطونها للخصم؟
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
-                  <span className={HINT}>احتفظ = تحسها من التوب 5</span>
+                  <span className={HINT}>احتفظ = تحسها من أفضل 5</span>
                   <span className={HINT}>أعطِ = تحسها فخ</span>
                 </div>
                 {canDecide && (

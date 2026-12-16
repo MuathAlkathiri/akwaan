@@ -471,7 +471,8 @@ export const CLOSEST_VOICE_MIMIC_BOUNDS = {
   step: "1",
   correctValue: "100",
 } as const;
-export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+/** Play caps every take at 4 seconds, whatever an item says. */
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 4;
 export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
 export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
 

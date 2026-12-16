@@ -14,6 +14,7 @@ import {
   bombTerminalSummary,
 } from '../../live-game-sessions/domain/bomb-gameplay.plugin';
 import {
+  BOMB_ITEM_COUNT,
   BOMB_MAX_ITEMS,
   BOMB_MIN_ITEMS,
 } from '../../world-content/domain/bomb-content.policy';
@@ -44,9 +45,10 @@ export class BombChallengeLauncher
   readonly key = BOMB_MODE_KEY;
   readonly launchRequirements = {
     // Bomb is the one mechanic with a range rather than a fixed count: a run is
-    // 10–15 pictures. The registry takes the minimum as the selection floor and
-    // `validateLaunch` enforces the ceiling.
+    // 10–15 pictures. It draws 15 when the account has that many unseen, plays
+    // what is left down to 10, and only a pool under 10 counts as spent.
     contentItemCount: BOMB_MIN_ITEMS,
+    preferredContentItemCount: BOMB_ITEM_COUNT,
     requiresPhones: true,
     readiness: {
       minParticipantsPerTeam: 1,

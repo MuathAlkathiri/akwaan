@@ -12,7 +12,7 @@ import {
 } from "../challenge-card.presentation";
 import { challengeMotion, useChallengeMotion } from "./challenge-card-motion";
 
-/** Numbers stay left-to-right inside Arabic text so «−5» does not flip. */
+/** Numbers stay left-to-right inside Arabic text so «−3» does not flip. */
 function withNumerals(text: string) {
   return text.split(/([+−-]?\d+)/).map((part, index) =>
     index % 2 === 1 ? (

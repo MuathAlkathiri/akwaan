@@ -318,7 +318,7 @@ describe('EngineInventoryService.inventory', () => {
       now: NOW,
     });
     expect(rows.map((row) => [row.matchesLeft, row.shortfall])).toEqual([
-      [0, 13],
+      [0, 19],
       [0, 4],
       [0, 4],
       [0, 4],

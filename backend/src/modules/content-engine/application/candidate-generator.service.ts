@@ -55,6 +55,7 @@ import {
   qassaAtharPayloadOf,
   readQassaAtharProposal,
 } from '../domain/qassa-athar-authoring';
+import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-content/domain/world-content.types';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
@@ -5524,7 +5525,7 @@ export class CandidateGeneratorService {
         typeof value.voiceMaxRecordSeconds === 'number' &&
         Number.isFinite(value.voiceMaxRecordSeconds)
           ? Math.round(value.voiceMaxRecordSeconds)
-          : 8;
+          : CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS;
       const maxRecordSeconds = Math.min(10, Math.max(3, rawSeconds));
       const characterOrSource = text(value.voiceCharacterOrSource);
       const referenceTranscript = text(value.voiceReferenceTranscript);
