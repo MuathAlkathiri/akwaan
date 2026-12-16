@@ -50,7 +50,10 @@ import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
 import { MatchReconciliationService } from './match-reconciliation.service';
 import { MatchContentPool } from './match-content-pool.service';
-import { MatchContentAvailability } from './match-content-availability.service';
+import {
+  MatchContentAvailability,
+  PositionContentState,
+} from './match-content-availability.service';
 import { MatchWorldCatalog } from './match-world.catalog';
 
 /**
@@ -302,12 +305,13 @@ export class MatchSnapshotComposer
     sessionId?: string,
   ): Promise<LiveSessionUnifiedMatchProjection> {
     const positions = match.unifiedBoard();
-    // «خلّصتوها ✓»: only asked while the board is the screen, which is the only
-    // place it is shown, so a challenge in progress never pays for it.
-    const spent =
+    // «خلّصتوها ✓» and «غير متاح»: only asked while the board is the screen,
+    // which is the only place they are shown, so a challenge in progress never
+    // pays for it.
+    const contentState =
       this.availability && sessionId && match.stage === MatchStage.BOARD
-        ? await this.availability.spentPositionKeys(match, sessionId)
-        : new Set<string>();
+        ? await this.availability.positionContentState(match, sessionId)
+        : undefined;
     const preflight = await this.unifiedPreflight(match, actor);
     const occurrences: LiveSessionConfiguredOccurrence[] = [];
     // A repeated World is described once; its two occurrences still keep their own
@@ -348,7 +352,7 @@ export class MatchSnapshotComposer
       occurrences,
       board: {
         positions: positions.map((position) =>
-          this.unifiedPosition(match, position, spent),
+          this.unifiedPosition(match, position, contentState),
         ),
         totalPositionCount: MATCH_UNIFIED_BOARD_POSITION_COUNT,
         completedPositionCount:
@@ -500,7 +504,7 @@ export class MatchSnapshotComposer
   private unifiedPosition(
     match: Match,
     position: ReturnType<Match['unifiedBoard']>[number],
-    spent: ReadonlySet<string> = new Set(),
+    contentState?: PositionContentState,
   ): LiveSessionUnifiedBoardPosition {
     const occurrence = match.occurrences.find(
       (candidate) => candidate.index === position.occurrenceIndex,
@@ -512,6 +516,9 @@ export class MatchSnapshotComposer
       challengeTypeSlug: position.challengeTypeSlug,
     });
     const launchability = this.worlds.launchabilityFor(position);
+    // Projected, never stored: the Match keeps the position open, and a later
+    // board shows it playable again once the catalogue can fill it.
+    const contentShort = contentState?.short.has(position.positionKey) ?? false;
     return {
       positionKey: position.positionKey,
       occurrenceIndex: position.occurrenceIndex,
@@ -525,17 +532,21 @@ export class MatchSnapshotComposer
       // The mechanic's own launcher declares this; nothing infers it from a slug.
       requiresPhones: launcher?.launchRequirements.requiresPhones ?? false,
       launchability,
-      status: position.status,
-      ...(position.status === MatchSlotStatus.UNAVAILABLE ||
+      status: contentShort ? MatchSlotStatus.UNAVAILABLE : position.status,
+      ...(contentShort ||
+      position.status === MatchSlotStatus.UNAVAILABLE ||
       launchability !== MatchSlotLaunchability.LAUNCHABLE
         ? {
-            unavailableReason:
-              position.status === MatchSlotStatus.UNAVAILABLE
+            unavailableReason: contentShort
+              ? ('content_short' as const)
+              : position.status === MatchSlotStatus.UNAVAILABLE
                 ? ('invalid_configuration' as const)
                 : ('launcher_not_implemented' as const),
           }
         : {}),
-      ...(spent.has(position.positionKey) ? { contentSpent: true } : {}),
+      ...(contentState?.spent.has(position.positionKey)
+        ? { contentSpent: true }
+        : {}),
       ...(position.runtimeId ? { runtimeId: position.runtimeId } : {}),
       ...(position.completedAt
         ? { completedAt: position.completedAt.toISOString() }

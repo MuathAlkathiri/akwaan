@@ -791,6 +791,51 @@ describe('content already seen by the account', () => {
     });
   });
 
+  describe('per stage (Combo, Odd-Piece)', () => {
+    const staged = (id: string, stage: number) =>
+      item(id, 'scope-1', { mechanicPayload: { comboStage: stage } });
+    const drawStaged = (items: FakeItem[], seen: string[]) =>
+      withHistory(items, seen)
+        .select({
+          matchId: 'match-1',
+          occurrenceIndex: 0,
+          worldId: ANIME,
+          selectedScopeIds: ['scope-1'],
+          slotKey: WorldChallengeSlotKey.SLOT_1,
+          challengeTypeId: 'type-staged',
+          requirements: {
+            contentItemCount: 2,
+            requiresPhones: true,
+            selectionStrata: {
+              stratumOf: (candidate) => candidate.comboStage,
+              strata: [1],
+              perStratum: 2,
+            },
+          },
+          usedContentItemIds: [],
+          exposureScope: {
+            ownerAccountId: 'account-a',
+            challengeTypeKey: 'staged',
+            matchId: 'match-1',
+          },
+        })
+        .catch((cause: unknown) => cause);
+
+    it('blames the account when its history is what empties the stage', async () => {
+      expect(
+        await drawStaged([staged('a', 1), staged('b', 1)], ['a']),
+      ).toBeInstanceOf(MatchContentExhaustedError);
+    });
+
+    it('blames the catalogue when nobody could fill the stage, whatever was seen', async () => {
+      const error = await drawStaged([staged('a', 1)], ['a']);
+      expect(error).not.toBeInstanceOf(MatchContentExhaustedError);
+      expect((error as MatchDomainError).getResponse()).toMatchObject({
+        code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
+      });
+    });
+  });
+
   it('applies no history at all when no owner could be resolved', async () => {
     // A Match with no resolvable session must still be able to draw.
     const target = withHistory(SIX, ['i1', 'i2', 'i3', 'i4', 'i5', 'i6']);

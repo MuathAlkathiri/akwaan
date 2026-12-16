@@ -10,19 +10,32 @@ import {
   MatchSlotStatus,
 } from '../domain/match.constants';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
+import { isCatalogueShortage } from '../domain/match.errors';
 import { MatchContentExhaustedError } from './content-exposure.service';
 import { MatchContentSelector } from './match-content-selection.service';
 import { MatchWorldCatalog } from './match-world.catalog';
 
+/** Open positions that cannot be played, by why. No key is in both sets. */
+export interface PositionContentState {
+  /** This account has been shown every question: «خلّصتوها ✓». */
+  spent: ReadonlySet<string>;
+  /** The catalogue has too few questions for anyone: «غير متاح». */
+  short: ReadonlySet<string>;
+}
+
 /**
- * Which open board positions this account has already played to the end.
+ * Which open board positions have no questions left to play, and why.
  *
  * «خلّصتوها ✓» (owner, 2026-12-11): a position whose every question — fresh
  * and «احتياطي» alike — has already been shown to the Match owner's account is
  * not an error. Only zero unseen counts (owner, 2026-12-15): a position with
- * some unseen questions but fewer than its launch minimum is not finished. The board shows it as finished, the host cannot pick it, and
- * the Match can end without it. No question is ever repeated to make it
- * playable (roadmap §5.5).
+ * some unseen questions but fewer than its launch minimum is not finished. The
+ * board shows it as finished, the host cannot pick it, and the Match can end
+ * without it. No question is ever repeated to make it playable (roadmap §5.5).
+ *
+ * «غير متاح» (owner, 2026-12-16): a position the catalogue cannot fill for
+ * anyone does not block setup, so the board says so from the start instead of
+ * failing when it is tapped. The Match can end without it in the same way.
  *
  * The answer comes from running the real draw for each open position, so it
  * can never disagree with what a launch would do. The draw writes nothing.
@@ -34,7 +47,7 @@ export class MatchContentAvailability {
   private readonly logger = new Logger(MatchContentAvailability.name);
   private readonly cache = new Map<
     string,
-    { storedAt: number; keys: Promise<ReadonlySet<string>> }
+    { storedAt: number; state: Promise<PositionContentState> }
   >();
   private static readonly CACHE_MS = 2 * 60 * 1000;
   private static readonly CACHE_ENTRIES = 500;
@@ -47,21 +60,21 @@ export class MatchContentAvailability {
     private readonly sessions: LiveGameSessionRepository,
   ) {}
 
-  /** Position keys of open positions that have nothing unseen left. */
-  spentPositionKeys(
+  /** The open positions that cannot be played, as two sets of position keys. */
+  positionContentState(
     match: Match,
     sessionId: string,
     now: Date = new Date(),
-  ): Promise<ReadonlySet<string>> {
+  ): Promise<PositionContentState> {
     const key = `${match.id}:${match.revision}`;
     const cached = this.cache.get(key);
     if (
       cached &&
       now.getTime() - cached.storedAt < MatchContentAvailability.CACHE_MS
     ) {
-      return cached.keys;
+      return cached.state;
     }
-    const keys = this.compute(match, sessionId, now).catch((error) => {
+    const state = this.compute(match, sessionId, now).catch((error) => {
       // A board must still render if this fails; it then simply shows every
       // open position as open, which is what it showed before this existed.
       this.cache.delete(key);
@@ -70,25 +83,26 @@ export class MatchContentAvailability {
         matchId: match.id,
         message: error instanceof Error ? error.message : String(error),
       });
-      return new Set<string>();
+      return { spent: new Set<string>(), short: new Set<string>() };
     });
     if (this.cache.size >= MatchContentAvailability.CACHE_ENTRIES) {
       const oldest = this.cache.keys().next().value;
       if (oldest !== undefined) this.cache.delete(oldest);
     }
-    this.cache.set(key, { storedAt: now.getTime(), keys });
-    return keys;
+    this.cache.set(key, { storedAt: now.getTime(), state });
+    return state;
   }
 
   private async compute(
     match: Match,
     sessionId: string,
     now: Date,
-  ): Promise<ReadonlySet<string>> {
+  ): Promise<PositionContentState> {
     const session = await this.sessions.findById(sessionId);
     const ownerAccountId = session?.controllerActorId;
     const spent = new Set<string>();
-    if (!ownerAccountId) return spent;
+    const short = new Set<string>();
+    if (!ownerAccountId) return { spent, short };
 
     const open = match
       .unifiedBoard()
@@ -127,9 +141,12 @@ export class MatchContentAvailability {
         try {
           await this.selector.select(draw);
         } catch (error) {
-          // Only this account having seen everything counts. A catalog that
-          // never had enough is a content problem the board already reports
-          // in its own way, and is not something the players finished.
+          // A catalog that never had enough is not something the players
+          // finished: the board says «غير متاح», not «خلّصتوها».
+          if (isCatalogueShortage(error)) {
+            short.add(position.positionKey);
+            return;
+          }
           if (!(error instanceof MatchContentExhaustedError)) return;
           // «خلّصتوها» means nothing unseen is left (owner, 2026-12-15). A
           // position below its launch minimum — 20 unseen puzzles where XO
@@ -140,6 +157,6 @@ export class MatchContentAvailability {
         }
       }),
     );
-    return spent;
+    return { spent, short };
   }
 }

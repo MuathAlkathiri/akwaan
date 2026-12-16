@@ -124,7 +124,12 @@ export class MatchContentSelector {
           const seenInStratum = eligible.filter(
             (item) => seen.has(item.id) && strata.stratumOf(item) === stratum,
           ).length;
-          if (seenInStratum > 0) {
+          // Same rule as `refuse`: exhaustion only when the account's own
+          // history is what makes it short, never when nobody could fill it.
+          if (
+            seenInStratum > 0 &&
+            bucket.length + seenInStratum >= strata.perStratum
+          ) {
             throw new MatchContentExhaustedError(
               `This account has already seen the remaining stage ${stratum} content for this mechanic: ${bucket.length} unseen of ${strata.perStratum} needed, ${seenInStratum} already seen`,
               {

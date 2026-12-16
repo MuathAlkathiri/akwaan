@@ -163,24 +163,44 @@ describe('MatchSetupContentCheck — four picked Scopes', () => {
     expect(shortfall?.message).not.toContain('سكوب');
   });
 
-  it('treats a catalogue too small for the board as short too', async () => {
+  const catalogueShort = () =>
+    new MatchDomainError('MATCH_INSUFFICIENT_PLAYABLE_CONTENT', 'not enough');
+
+  it('lets a position the catalogue cannot fill for anyone through (Anime closest, 2026-12-16)', async () => {
     const { service } = build({
-      draw: (slug) =>
-        slug === RYO.slug
-          ? new MatchDomainError(
-              'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
-              'not enough',
-            )
-          : undefined,
-      unseen: { riddles: 2, illusions: 2, logic: 0, math: 2 },
+      draw: (slug) => (slug === RYO.slug ? catalogueShort() : undefined),
+    });
+    await expect(
+      service.checkOccurrence({
+        ownerAccountId: 'host',
+        worldId: PUZZLES,
+        selectedScopeIds: PICKED,
+      }),
+    ).resolves.toBeUndefined();
+    // Match creation follows the same rule.
+    await expect(
+      service.assertOccurrences('host', [
+        { occurrenceIndex: 0, worldId: PUZZLES, selectedScopeIds: PICKED },
+      ]),
+    ).resolves.toBeUndefined();
+  });
+
+  it('refuses only for the position the account used up when a World has both', async () => {
+    // RYO is first in board order and catalogue-short; it must be skipped, not
+    // reported in place of XO.
+    const { service } = build({
+      draw: (slug) => (slug === RYO.slug ? catalogueShort() : exhausted()),
+      unseen: { riddles: 12, illusions: 1, logic: 4, math: 3 },
     });
     const shortfall = await service.checkOccurrence({
       ownerAccountId: 'host',
       worldId: PUZZLES,
       selectedScopeIds: PICKED,
     });
-    expect(shortfall?.scopeId).toBe('logic');
-    expect(shortfall?.challengeTypeSlug).toBe(RYO.slug);
+    expect(shortfall).toMatchObject({
+      challengeTypeSlug: XO.slug,
+      scopeId: 'illusions',
+    });
   });
 
   it('reports the first short position in board order, and the first-picked Scope on a tie', async () => {
@@ -251,7 +271,8 @@ describe('MatchSetupContentCheck — used-up Scopes', () => {
         [`riddles:${XO.id}`]: 2,
         [`logic:${RYO.id}`]: 3,
         [`math:${XO.id}`]: 1,
-        // `words` has nothing on this board at all.
+        // `words` has nothing on this board at all: the catalogue's gap, not
+        // the account's, so it is neither hidden nor counted as closed.
       },
       exposed: [
         // illusions: both questions seen in their own mechanic.
@@ -283,7 +304,7 @@ describe('MatchSetupContentCheck — used-up Scopes', () => {
     expect(puzzles).toEqual({
       worldId: PUZZLES,
       spentScopeIds: ['illusions'],
-      openScopeCount: 3,
+      openScopeCount: 4,
     });
   });
 
@@ -302,6 +323,24 @@ describe('MatchSetupContentCheck — used-up Scopes', () => {
     const [puzzles] = await service.scopeAvailability('host', [PUZZLES]);
     expect(puzzles.spentScopeIds).toEqual(['logic']);
     expect(puzzles.openScopeCount).toBe(0);
+  });
+
+  it('does not call a Scope used up because one challenge has 0 ready questions', async () => {
+    const { service } = build({
+      scopes: [{ scopeId: 'riddles' }, { scopeId: 'logic' }],
+      // No RYO question exists in either Scope.
+      ready: { [`riddles:${XO.id}`]: 2, [`logic:${XO.id}`]: 1 },
+      exposed: [
+        {
+          challengeTypeKey: XO.slug,
+          scopeId: 'riddles',
+          compatibleChallengeTypeIds: [XO.id],
+        },
+      ],
+    });
+    const [puzzles] = await service.scopeAvailability('host', [PUZZLES]);
+    expect(puzzles.spentScopeIds).toEqual([]);
+    expect(puzzles.openScopeCount).toBe(2);
   });
 
   it('answers a World that cannot be picked with nothing open', async () => {

@@ -49,8 +49,8 @@ export interface ScopeContentShortfall {
 }
 
 /**
- * Four Scopes that cannot fill one of the World's board positions for this
- * account. The body carries the Scope to swap, so the setup screen can say
+ * Four Scopes this account has seen too much of to fill one of the World's
+ * board positions. The body carries the Scope to swap, so the setup screen can say
  * which one without parsing prose.
  */
 export class MatchScopeContentShortError extends BadRequestException {
@@ -72,4 +72,15 @@ export class MatchScopeContentShortError extends BadRequestException {
       },
     });
   }
+}
+
+/**
+ * A draw the catalogue could not fill for anyone: too few ready questions,
+ * whoever is asking. Never the account's own exhaustion, which is
+ * `MatchContentExhaustedError`.
+ */
+export function isCatalogueShortage(error: unknown): boolean {
+  if (!(error instanceof MatchDomainError)) return false;
+  const response = error.getResponse() as { code?: string };
+  return response.code === 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT';
 }

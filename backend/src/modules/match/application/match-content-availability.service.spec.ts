@@ -105,21 +105,38 @@ describe('MatchContentAvailability («خلّصتوها ✓»)', () => {
       positions: [position('p1'), position('p2'), position('p3')],
       outcome: (key) => (key === 'p2' ? exhausted() : undefined),
     });
-    expect([...(await service.spentPositionKeys(match, 'session-1'))]).toEqual([
-      'p2',
-    ]);
+    expect([
+      ...(await service.positionContentState(match, 'session-1')).spent,
+    ]).toEqual(['p2']);
   });
 
-  it('does not call a too-small catalog finished', async () => {
+  it('reports a too-small catalog as short, never as finished', async () => {
+    const { service, match } = setup({
+      positions: [position('p1'), position('p2'), position('p3')],
+      outcome: (key) =>
+        key === 'p1'
+          ? new MatchDomainError(
+              'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
+              'not enough content',
+            )
+          : key === 'p2'
+            ? exhausted()
+            : undefined,
+    });
+    const state = await service.positionContentState(match, 'session-1');
+    expect([...state.short]).toEqual(['p1']);
+    expect([...state.spent]).toEqual(['p2']);
+  });
+
+  it('closes nothing when the draw fails for another reason', async () => {
     const { service, match } = setup({
       positions: [position('p1')],
-      outcome: () =>
-        new MatchDomainError(
-          'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
-          'not enough content',
-        ),
+      outcome: () => new MatchDomainError('SOMETHING_ELSE', 'unrelated'),
     });
-    expect((await service.spentPositionKeys(match, 'session-1')).size).toBe(0);
+    expect(await service.positionContentState(match, 'session-1')).toEqual({
+      spent: new Set(),
+      short: new Set(),
+    });
   });
 
   it('never checks a position that is already played', async () => {
@@ -127,9 +144,9 @@ describe('MatchContentAvailability («خلّصتوها ✓»)', () => {
       positions: [position('p1', MatchSlotStatus.COMPLETED), position('p2')],
       outcome: () => exhausted(),
     });
-    expect([...(await service.spentPositionKeys(match, 'session-1'))]).toEqual([
-      'p2',
-    ]);
+    expect([
+      ...(await service.positionContentState(match, 'session-1')).spent,
+    ]).toEqual(['p2']);
     expect(asked).toEqual(['p2']);
   });
 
@@ -138,8 +155,8 @@ describe('MatchContentAvailability («خلّصتوها ✓»)', () => {
       positions: [position('p1'), position('p2')],
       outcome: () => undefined,
     });
-    await service.spentPositionKeys(match, 'session-1');
-    await service.spentPositionKeys(match, 'session-1');
+    await service.positionContentState(match, 'session-1');
+    await service.positionContentState(match, 'session-1');
     expect(asked).toHaveLength(2);
   });
 
@@ -151,9 +168,9 @@ describe('MatchContentAvailability («خلّصتوها ✓»)', () => {
       outcome: () => exhausted(),
       unseen: (key) => (key === 'p1' ? 20 : 0),
     });
-    expect([...(await service.spentPositionKeys(match, 'session-1'))]).toEqual([
-      'p2',
-    ]);
+    expect([
+      ...(await service.positionContentState(match, 'session-1')).spent,
+    ]).toEqual(['p2']);
   });
 
   it('marks nothing when the Match owner cannot be resolved', async () => {
@@ -162,7 +179,10 @@ describe('MatchContentAvailability («خلّصتوها ✓»)', () => {
       outcome: () => exhausted(),
       owner: null,
     });
-    expect((await service.spentPositionKeys(match, 'session-1')).size).toBe(0);
+    expect(await service.positionContentState(match, 'session-1')).toEqual({
+      spent: new Set(),
+      short: new Set(),
+    });
     expect(asked).toEqual([]);
   });
 });

@@ -49,7 +49,7 @@ export class ScopeCheckDto {
 /**
  * What the setup screen needs to know before the host can continue, always
  * about the caller's own account: which Scopes it has used up, and whether
- * four picked Scopes can fill the World's board. Nothing here writes.
+ * it has seen too much of four picked Scopes to play them. Nothing here writes.
  */
 @ApiTags('match-setup')
 @ApiBearerAuth()
@@ -73,9 +73,9 @@ export class MatchSetupController {
 
   @Post('scope-check')
   @ApiOperation({
-    summary: 'Whether four Scopes can fill every board position',
+    summary: 'Whether this account can still play four Scopes',
     description:
-      'Runs the launch draw for each launchable board position of the World, against this account. When one is short, names the picked Scope with the fewest unseen questions for it.',
+      'Runs the launch draw for each launchable board position of the World, against this account. When the account has seen too much for one, names the picked Scope with the fewest unseen questions for it. A position the catalogue cannot fill for anyone is not refused; the board shows it as unavailable.',
   })
   async scopeCheck(
     @CurrentUser() user: AuthenticatedUser,

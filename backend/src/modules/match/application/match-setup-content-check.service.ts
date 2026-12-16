@@ -8,7 +8,7 @@ import { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
 import { MATCH_SLOT_ORDER } from '../domain/match.constants';
 import {
-  MatchDomainError,
+  isCatalogueShortage,
   MatchScopeContentShortError,
   ScopeContentShortfall,
 } from '../domain/match.errors';
@@ -24,7 +24,11 @@ export interface WorldScopeAvailability {
   worldId: string;
   /** Scopes with ready questions on this board, every one already seen. */
   spentScopeIds: string[];
-  /** Scopes with at least one unseen question on this board. */
+  /**
+   * Scopes this account can still pick: every one it has not used up. A Scope
+   * the catalogue left empty for this board counts, because only the account's
+   * own history may close a Scope or a World (owner, 2026-12-16).
+   */
   openScopeCount: number;
 }
 
@@ -42,8 +46,12 @@ const SETUP_CHECK_MATCH_ID = 'setup-check';
  * The XO bug (prod, 2026-12-14): four Scopes with 20 unseen XO puzzles passed
  * setup, though XO needs 24, and the board then showed XO as «خلّصتوها ✓». The
  * fix is to ask the real draw at setup time — the same `MatchContentSelector`
- * and the same `launchRequirements` a launch uses — so setup can never accept
- * what a launch would refuse.
+ * and the same `launchRequirements` a launch uses.
+ *
+ * Only the account's own exhaustion refuses a set (owner, 2026-12-16). A
+ * position the catalogue cannot fill for anyone does not: Anime `closest` had
+ * no ready question in any Scope, and refusing it would have closed the whole
+ * World to everybody. The board shows that position as «غير متاح» instead.
  *
  * Two questions, both per account:
  *
@@ -52,8 +60,8 @@ const SETUP_CHECK_MATCH_ID = 'setup-check';
  *   aggregate over the account's exposures, not drawn, because the World step
  *   asks it for every World at once.
  * - **whether four picked Scopes are enough** — every launchable board
- *   position is drawn for real. A short position names the picked Scope with
- *   the fewest unseen questions for that challenge.
+ *   position is drawn for real. A position this account has used up names the
+ *   picked Scope with the fewest unseen questions for that challenge.
  */
 @Injectable()
 export class MatchSetupContentCheck {
@@ -129,8 +137,8 @@ export class MatchSetupContentCheck {
           total += readyHere;
           unseen += Math.max(0, readyHere - (seen.get(key) ?? 0));
         }
-        if (unseen > 0) openScopeCount += 1;
-        else if (total > 0) spentScopeIds.push(scope.scopeId);
+        if (total > 0 && unseen === 0) spentScopeIds.push(scope.scopeId);
+        else if (usable.length > 0) openScopeCount += 1;
       }
       answers.set(worldId, { worldId, spentScopeIds, openScopeCount });
     });
@@ -147,8 +155,9 @@ export class MatchSetupContentCheck {
   }
 
   /**
-   * The first board position (in board order) four Scopes cannot fill for
-   * this account, or `undefined` when every position can launch.
+   * The first board position (in board order) this account has seen too much
+   * of for these four Scopes to fill, or `undefined` when there is none. A
+   * position the catalogue cannot fill for anyone is skipped.
    */
   async checkOccurrence(input: {
     ownerAccountId: string;
@@ -192,7 +201,8 @@ export class MatchSetupContentCheck {
           await this.selector.select(draw);
           return undefined;
         } catch (error) {
-          if (!isShortage(error)) throw error;
+          if (isCatalogueShortage(error)) return undefined;
+          if (!(error instanceof MatchContentExhaustedError)) throw error;
           const unseen = await this.selector.unseenByScope(draw);
           return { slot, unseen };
         }
@@ -223,7 +233,7 @@ export class MatchSetupContentCheck {
   }
 
   /**
-   * Refuses a Match whose Scopes cannot fill its board. Run at Match creation,
+   * Refuses a Match whose Scopes this account has used up. Run at Match creation,
    * which «قيم جديد بنفس اللاعبين» goes through as well, so a client that
    * skipped the setup screen's check still cannot make one.
    */
@@ -255,12 +265,4 @@ export class MatchSetupContentCheck {
  */
 export function scopeShortMessage(scopeName: string): string {
   return `نطاق ${scopeName} ما فيه أسئلة كافية، اختر نطاق ثاني`;
-}
-
-/** A draw that failed for want of questions, the account's or the catalogue's. */
-function isShortage(error: unknown): boolean {
-  if (error instanceof MatchContentExhaustedError) return true;
-  if (!(error instanceof MatchDomainError)) return false;
-  const response = error.getResponse() as { code?: string };
-  return response.code === 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT';
 }

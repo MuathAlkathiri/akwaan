@@ -8,9 +8,10 @@ import { SCOPES_PER_OCCURRENCE } from "../state/match-setup-draft";
  *
  * - which Scopes the account has used up, so they are hidden, and which Worlds
  *   no longer have four Scopes left, so they cannot be picked;
- * - whether four picked Scopes can fill every challenge on the World's board —
- *   the same draw a launch runs — so a short set is caught here and not on the
- *   board as a false «خلّصتوها».
+ * - whether this account has seen too much of four picked Scopes to play the
+ *   World's board — the same draw a launch runs. A challenge the catalogue
+ *   cannot fill for anyone is not refused here; the board shows it as
+ *   «غير متاح» (owner, 2026-12-16).
  */
 
 export interface WorldScopeAvailability {

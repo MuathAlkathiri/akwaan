@@ -82,6 +82,8 @@ describe('setup checks four Scopes against the real draw (XO, 2026-12-15)', () =
       displayName: 'إكس أو',
     },
   ];
+  /** What the World's board holds; the Anime case adds an empty challenge. */
+  let board = BOARD;
   /** Puzzle ids per Scope, in insertion order. */
   const ids: Record<string, string[]> = {};
 
@@ -116,7 +118,7 @@ describe('setup checks four Scopes against the real draw (XO, 2026-12-15)', () =
     check = new MatchSetupContentCheck(
       {
         launchableBoards: () =>
-          Promise.resolve(new Map([[String(WORLD), BOARD]])),
+          Promise.resolve(new Map([[String(WORLD), board]])),
       } as never,
       launchers as never,
       selector,
@@ -248,21 +250,94 @@ describe('setup checks four Scopes against the real draw (XO, 2026-12-15)', () =
 
     // The prod case: 20 unseen, 24 needed — short, not finished.
     owner = HOST;
-    const short = await availability.spentPositionKeys(
+    const unfinished = await availability.positionContentState(
       board('host-match'),
       'session-1',
       NOW,
     );
-    expect(short.size).toBe(0);
+    expect(unfinished.spent.size).toBe(0);
+    expect(unfinished.short.size).toBe(0);
 
     // Every puzzle of these Scopes seen: now it is finished.
     owner = VETERAN;
-    const finished = await availability.spentPositionKeys(
+    const finished = await availability.positionContentState(
       board('veteran-match'),
       'session-2',
       NOW,
     );
-    expect([...finished]).toEqual(['o0:slot_3']);
+    expect([...finished.spent]).toEqual(['o0:slot_3']);
     owner = HOST;
+  });
+
+  describe('a challenge with 0 ready questions in every Scope (Anime closest, 2026-12-16)', () => {
+    const CLOSEST_TYPE = new Types.ObjectId();
+    const CLOSEST = {
+      slotKey: WorldChallengeSlotKey.SLOT_1,
+      challengeTypeId: String(CLOSEST_TYPE),
+      challengeTypeSlug: 'closest',
+      displayName: 'الأقرب',
+    };
+    beforeAll(() => {
+      board = [CLOSEST, ...BOARD];
+    });
+    afterAll(() => {
+      board = BOARD;
+    });
+
+    it('keeps the World pickable and lets its Scopes through', async () => {
+      const [world] = await check.scopeAvailability('fresh-account', [
+        String(WORLD),
+      ]);
+      expect(world.spentScopeIds).toEqual([]);
+      expect(world.openScopeCount).toBe(5);
+      await expect(
+        check.assertOccurrences(
+          'fresh-account',
+          [
+            {
+              occurrenceIndex: 0,
+              worldId: String(WORLD),
+              selectedScopeIds: PICKED,
+            },
+          ],
+          NOW,
+        ),
+      ).resolves.toBeUndefined();
+    });
+
+    it('still refuses for the challenge the account used up, and only that one', async () => {
+      const shortfall = await check.checkOccurrence({
+        ownerAccountId: HOST,
+        worldId: String(WORLD),
+        selectedScopeIds: PICKED,
+        now: NOW,
+      });
+      expect(shortfall?.challengeTypeSlug).toBe(XO);
+    });
+
+    it('shows that position as short on the board, not as finished', async () => {
+      owner = 'fresh-account';
+      const state = await availability.positionContentState(
+        {
+          id: 'anime-match',
+          revision: 1,
+          unifiedBoard: () =>
+            board.map((slot) => ({
+              ...slot,
+              positionKey: `0#${slot.slotKey}`,
+              occurrenceIndex: 0,
+              worldId: String(WORLD),
+              status: MatchSlotStatus.AVAILABLE,
+            })),
+          selectedScopeIds: () => PICKED,
+          usedContentItemIds: () => [],
+        } as unknown as Match,
+        'session-3',
+        NOW,
+      );
+      owner = HOST;
+      expect([...state.short]).toEqual(['0#slot_1']);
+      expect([...state.spent]).toEqual([]);
+    });
   });
 });

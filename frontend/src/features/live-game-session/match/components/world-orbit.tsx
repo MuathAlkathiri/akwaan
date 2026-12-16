@@ -243,6 +243,16 @@ function OrbitNode({
           خلّصتوها ✓
         </span>
       )}
+      {/* Said on the tile, not only in its title: the room reads this board
+          on a TV, where nobody can hover to learn why a circle is grey. */}
+      {unplayable && position.unavailableReason === "content_short" && (
+        <span
+          data-testid="position-content-short"
+          className="text-small font-bold whitespace-nowrap text-brand-slate"
+        >
+          {reason?.label}
+        </span>
+      )}
     </>
   );
 
