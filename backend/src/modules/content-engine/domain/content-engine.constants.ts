@@ -303,6 +303,8 @@ export interface ProviderCompletionEvidence {
   nativeFinishReason?: string;
   promptTokens?: number;
   completionTokens?: number;
+  cacheCreationTokens?: number;
+  cacheReadTokens?: number;
   /** Already included in `completionTokens`; recorded, never billed twice. */
   reasoningTokens?: number;
   /** Provider's own charge in USD credits. Observation only. */
@@ -346,12 +348,22 @@ export class ProviderOutputTokensExhaustedError extends Error {
  * and the evidence, or `null` when the error is anything else.
  */
 export function outputTokensExhaustion(error: unknown): {
-  usage: { promptTokens: number; completionTokens: number };
+  usage: {
+    promptTokens: number;
+    completionTokens: number;
+    cacheCreationTokens?: number;
+    cacheReadTokens?: number;
+  };
   evidence: ProviderCompletionEvidence;
 } | null {
   const candidate = error as {
     outputTokensExhausted?: unknown;
-    billableUsage?: { promptTokens?: unknown; completionTokens?: unknown };
+    billableUsage?: {
+      promptTokens?: unknown;
+      completionTokens?: unknown;
+      cacheCreationTokens?: number;
+      cacheReadTokens?: number;
+    };
     evidence?: ProviderCompletionEvidence;
   } | null;
   if (candidate?.outputTokensExhausted !== true) return null;
@@ -368,7 +380,7 @@ export function outputTokensExhaustion(error: unknown): {
     return null;
   }
   return {
-    usage: { promptTokens, completionTokens },
+    usage: { ...candidate.billableUsage, promptTokens, completionTokens },
     evidence: candidate.evidence ?? {},
   };
 }

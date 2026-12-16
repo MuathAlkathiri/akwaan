@@ -66,6 +66,7 @@ import {
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
   generationMaxOutputTokens,
+  generationModelFor,
   validateTargetCount,
 } from '../domain/generation-specification';
 import {
@@ -88,7 +89,7 @@ import {
   ResolvedAuthoringContext,
 } from './authoring-context.service';
 import {
-  composeGenerationPrompt,
+  composeGenerationPromptParts,
   estimateGenerationPromptTokens,
 } from './candidate-generator.service';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
@@ -429,7 +430,13 @@ export class EngineJobAdminService {
       Partial<
         Pick<
           ResolvedAuthoringContext,
-          'global' | 'mechanic' | 'world' | 'scope' | 'knowledge' | 'exemplars'
+          | 'global'
+          | 'mechanic'
+          | 'world'
+          | 'scope'
+          | 'knowledge'
+          | 'exemplars'
+          | 'canonicalFamilies'
         >
       >,
     generationSpec: GenerationSpecification,
@@ -446,7 +453,7 @@ export class EngineJobAdminService {
     judgePromptTokensPerCall: number;
     judgeMaxOutputTokensPerCall: number;
   } {
-    const generationPrompt = composeGenerationPrompt(
+    const { prompt: generationPrompt, stable } = composeGenerationPromptParts(
       context,
       generationSpec.targetCount,
       generationSpec.answerMode,
@@ -483,10 +490,16 @@ export class EngineJobAdminService {
       ? 0
       : this.budget.estimate({
           provider: generationSpec.provider,
-          model: generationSpec.generationModel,
+          model: generationModelFor(
+            generationSpec,
+            context.canonicalFamilies?.families,
+            plannedSlots,
+            generationSpec.targetCount,
+          ),
           callsExpected: 1,
           expected: {
             promptTokens: generationPromptTokens,
+            cacheablePromptTokens: estimateGenerationPromptTokens(stable),
             maxOutputTokens: generationMaxOutputTokens,
           },
         });
@@ -512,6 +525,10 @@ export class EngineJobAdminService {
       callsExpected: authoredCount,
       expected: {
         promptTokens: judgePromptTokensPerCall,
+        cacheablePromptTokens: estimateQualityJudgePromptTokens(
+          context.mechanic ?? '',
+          '',
+        ),
         maxOutputTokens: judgeMaxOutputTokensPerCall,
       },
     });

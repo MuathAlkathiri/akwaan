@@ -6,6 +6,7 @@ import type {
   AiTextGenerationResult,
 } from '../../ai-agent/domain/ai-provider.types';
 import type { ProviderCompletionEvidence } from '../domain/content-engine.constants';
+import { promptBlocks, promptCacheControl } from '../domain/prompt-cache';
 
 /**
  * JSON Schema keywords OpenAI's strict structured-output mode accepts.
@@ -164,7 +165,12 @@ export class OpenRouterEmptyCompletionError extends OpenRouterUnavailableError {
    */
   readonly outputTokensExhausted: boolean;
   /** Exactly what the success path bills: reasoning is inside completion. */
-  readonly billableUsage?: { promptTokens: number; completionTokens: number };
+  readonly billableUsage?: {
+    promptTokens: number;
+    completionTokens: number;
+    cacheCreationTokens?: number;
+    cacheReadTokens?: number;
+  };
 
   constructor(readonly evidence: ProviderCompletionEvidence) {
     super(
@@ -184,6 +190,12 @@ export class OpenRouterEmptyCompletionError extends OpenRouterUnavailableError {
       this.billableUsage = {
         promptTokens: evidence.promptTokens!,
         completionTokens: evidence.completionTokens!,
+        ...(evidence.cacheCreationTokens
+          ? { cacheCreationTokens: evidence.cacheCreationTokens }
+          : {}),
+        ...(evidence.cacheReadTokens
+          ? { cacheReadTokens: evidence.cacheReadTokens }
+          : {}),
       };
     }
   }
@@ -358,6 +370,15 @@ export class OpenRouterAiProvider implements AiProvider {
         ? adaptSchemaForOpenAiStrict(request.responseSchema)
         : request.responseSchema
       : undefined;
+    // Only Claude takes explicit cache marks; the rest cache by themselves or
+    // not at all.
+    const blocks = promptBlocks(
+      request.prompt,
+      request.cacheablePrefixLengths,
+      model.toLowerCase().startsWith('anthropic/')
+        ? promptCacheControl(this.config)
+        : null,
+    );
     const requestBody = JSON.stringify({
       model,
       messages: [
@@ -368,13 +389,15 @@ export class OpenRouterAiProvider implements AiProvider {
           role: 'user',
           content: request.images?.length
             ? [
-                { type: 'text', text: request.prompt },
+                ...blocks,
                 ...request.images.map((url) => ({
                   type: 'image_url',
                   image_url: { url, detail: request.imageDetail ?? 'low' },
                 })),
               ]
-            : request.prompt,
+            : blocks.length > 1
+              ? blocks
+              : request.prompt,
         },
       ],
       // Temperature is omitted for models that do not accept it.
@@ -517,6 +540,11 @@ export class OpenRouterAiProvider implements AiProvider {
         prompt_tokens?: number;
         completion_tokens?: number;
         total_tokens?: number;
+        /** Both are part of `prompt_tokens`. */
+        prompt_tokens_details?: {
+          cached_tokens?: number;
+          cache_write_tokens?: number;
+        };
         /**
          * Reasoning tokens, where a reasoning model reports them. For OpenAI
          * models these are **already included** in `completion_tokens`, so the
@@ -532,6 +560,15 @@ export class OpenRouterAiProvider implements AiProvider {
       model?: string;
     };
 
+    const details = payload.usage?.prompt_tokens_details;
+    const cacheUsage = {
+      ...(details?.cache_write_tokens
+        ? { cacheCreationTokens: details.cache_write_tokens }
+        : {}),
+      ...(details?.cached_tokens
+        ? { cacheReadTokens: details.cached_tokens }
+        : {}),
+    };
     const drawn = (payload.choices?.[0]?.message?.images ?? [])
       .map((image) => image?.image_url?.url)
       .filter(
@@ -558,6 +595,7 @@ export class OpenRouterAiProvider implements AiProvider {
         ...(typeof payload.usage?.completion_tokens === 'number'
           ? { completionTokens: payload.usage.completion_tokens }
           : {}),
+        ...cacheUsage,
         ...(typeof payload.usage?.completion_tokens_details
           ?.reasoning_tokens === 'number'
           ? {
@@ -630,6 +668,7 @@ export class OpenRouterAiProvider implements AiProvider {
               promptTokens: payload.usage.prompt_tokens,
               completionTokens: payload.usage.completion_tokens,
               totalTokens: payload.usage.total_tokens,
+              ...cacheUsage,
             },
           }
         : {}),
