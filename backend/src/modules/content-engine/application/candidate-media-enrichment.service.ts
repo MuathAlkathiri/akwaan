@@ -821,8 +821,14 @@ export class CandidateMediaEnrichmentService {
         for (const media of candidates) {
           // The right subject with its name written across it is a spoiled
           // question; it stays a suggestion, flagged, and the next one is tried.
+          // Exception: for `colour-hue` (character-colour-recall), the answer is
+          // a 0..360° colour wheel hue — a character name or anime logo does not
+          // reveal the hue, so an on-subject image with a measured hue is usable.
           const seenFirst = await look(media);
-          if (seenFirst?.status === 'leaks') {
+          const colourHueMeasured =
+            Boolean(colourTargetPart) &&
+            typeof seenFirst?.extractedHue === 'number';
+          if (seenFirst?.status === 'leaks' && !colourHueMeasured) {
             lastFailure = 'MEDIA_ANSWER_VISIBLE';
             continue;
           }
@@ -832,11 +838,15 @@ export class CandidateMediaEnrichmentService {
             lastFailure = 'MEDIA_SUBJECT_NOT_SHOWN';
             continue;
           }
-          if (mustBeClear && seenFirst?.status !== 'clear') {
+          if (
+            mustBeClear &&
+            seenFirst?.status !== 'clear' &&
+            !(colourHueMeasured && seenFirst?.status === 'leaks')
+          ) {
             lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
             continue;
           }
-          if (colourTargetPart && typeof seenFirst?.extractedHue !== 'number') {
+          if (colourTargetPart && !colourHueMeasured) {
             lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
             continue;
           }
@@ -1974,7 +1984,13 @@ export class CandidateMediaEnrichmentService {
         subject,
         kind: intent.kind,
         tier: 'fallback',
-        limit: WEB_SUGGESTION_LIMIT,
+        // Fetch extra candidates for `in-anime` because `wikia.nocookie.net`
+        // results (very common in anime searches) are filtered out before
+        // slicing to `WEB_SUGGESTION_LIMIT`.
+        limit:
+          intent.pictureSubject?.realm === 'in-anime'
+            ? WEB_SUGGESTION_LIMIT * 2
+            : WEB_SUGGESTION_LIMIT,
         ...(intent.photographOnly
           ? { minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE }
           : {}),

@@ -116,11 +116,13 @@ import { ENGINE_MEDIA_DISCOVERY_USER_AGENT } from './domain/content-engine.const
 import {
   braveDiscoveryKey,
   commonsDiscoveryEnabled,
+  serperDiscoveryKey,
   wikidataDiscoveryEnabled,
 } from './domain/engine-media-flags';
 import { WikimediaCommonsDiscoveryProvider } from './infrastructure/wikimedia-commons.discovery';
 import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
+import { SerperImageSearchDiscoveryProvider } from './infrastructure/serper-image-search.discovery';
 import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
 import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
@@ -394,6 +396,7 @@ import {
             config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
             undefined,
         };
+        const serperKey = serperDiscoveryKey(config);
         const braveKey = braveDiscoveryKey(config);
         // Order is preference: the catalogue's own choice before word search.
         return [
@@ -402,6 +405,9 @@ import {
             : []),
           ...(commonsDiscoveryEnabled(config)
             ? [new WikimediaCommonsDiscoveryProvider(options)]
+            : []),
+          ...(serperKey
+            ? [new SerperImageSearchDiscoveryProvider(serperKey, options)]
             : []),
           ...(braveKey
             ? [new BraveImageSearchDiscoveryProvider(braveKey, options)]

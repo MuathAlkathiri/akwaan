@@ -4,7 +4,9 @@ import {
   ENGINE_IMAGE_GENERATION_ENABLED,
   ENGINE_IMAGE_SEGMENTATION_ENABLED,
   ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY,
+  ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED,
   ENGINE_MEDIA_DISCOVERY_COMMONS_ENABLED,
+  ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY,
   ENGINE_MEDIA_DISCOVERY_WIKIDATA_ENABLED,
   ENGINE_MEDIA_VISION_CHECK_ENABLED,
   ENGINE_MEDIA_DISCOVERY_WIGOLO_ENABLED,
@@ -83,11 +85,31 @@ export function wikidataDiscoveryEnabled(
   );
 }
 
-/** The Brave key, only while enrichment is on; null switches the provider off. */
+/** The Serper key, only while enrichment is on; null switches the provider off. */
+export function serperDiscoveryKey(
+  config: FlagSource | undefined,
+): string | null {
+  if (!resolveEngineMediaFlags(config).enrichment) return null;
+  const key = String(
+    config?.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY) ?? '',
+  ).trim();
+  return key || null;
+}
+
+/** Whether Brave Search is explicitly opted back in (paused by default). */
+export function braveSearchEnabled(config: FlagSource | undefined): boolean {
+  return truthy(config, ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED);
+}
+
+/**
+ * The Brave key, only while enrichment AND the explicit Brave switch are on.
+ * Paused by default in favour of Serper without deleting Brave code.
+ */
 export function braveDiscoveryKey(
   config: FlagSource | undefined,
 ): string | null {
   if (!resolveEngineMediaFlags(config).enrichment) return null;
+  if (!braveSearchEnabled(config)) return null;
   const key = String(
     config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY) ?? '',
   ).trim();
