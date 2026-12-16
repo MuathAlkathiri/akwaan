@@ -65,7 +65,9 @@ const DEADLINE_CONTRACT: Record<
   marhala: { kind: 'runtime-state' },
   'odd-piece': { kind: 'runtime-state' },
   laqatha: { kind: 'runtime-state' },
-  'first-note': { kind: 'runtime-state' },
+  // The answer and the steal are open-ended (owner decision 2026-12-15).
+  // Fair-start comes from its multi-surface barrier, not a declaration.
+  'first-note': { kind: 'none' },
   // The technical safety window that ends a stalled image, not an answer timer.
   ekshifni: { kind: 'runtime-state' },
   // The dish window itself: thirty seconds of choosing, armed at Fair-Start.

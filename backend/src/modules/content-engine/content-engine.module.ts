@@ -116,11 +116,13 @@ import { ENGINE_MEDIA_DISCOVERY_USER_AGENT } from './domain/content-engine.const
 import {
   braveDiscoveryKey,
   commonsDiscoveryEnabled,
+  serperDiscoveryKey,
   wikidataDiscoveryEnabled,
 } from './domain/engine-media-flags';
 import { WikimediaCommonsDiscoveryProvider } from './infrastructure/wikimedia-commons.discovery';
 import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
+import { SerperImageSearchDiscoveryProvider } from './infrastructure/serper-image-search.discovery';
 import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
 import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
@@ -132,7 +134,9 @@ import { SongLengthQuestionService } from './application/song-length-question.se
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
+import { EngineJobQueueService } from './application/engine-job-queue.service';
 import { EngineInventoryService } from './application/engine-inventory.service';
+import { LaunchRequirementsReader } from './application/launch-requirements.reader';
 import { EngineAcceptanceService } from './application/engine-acceptance.service';
 import { EngineOverviewReaderService } from './application/engine-overview.reader';
 import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
@@ -171,7 +175,7 @@ import {
  * completes human review. The review service then enters World Content only
  * through ContentItemService, and only to create a draft.
  *
- * No queue, no Redis, no scheduler. At this volume a Mongo-backed job with an
+ * No Redis, no scheduler: the queue is the job collection. At this volume a Mongo-backed job with an
  * atomic claim is the simplest thing that is actually correct across processes.
  *
  * The controller is review-only: it cannot start generation, bind a provider,
@@ -303,6 +307,7 @@ import {
     AnswerAliasAdminService,
     EngineJobAdminService,
     EngineInventoryService,
+    LaunchRequirementsReader,
     EngineAcceptanceService,
     { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,
@@ -313,6 +318,7 @@ import {
     FactEvidenceAssessorService,
     QualityJudgeService,
     ContentEngineOrchestratorService,
+    EngineJobQueueService,
     // Resumes a run whose server died (a deploy mid-batch).
     EngineLeaseRecoverySweeper,
     ContentEngineReviewService,
@@ -394,6 +400,7 @@ import {
             config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
             undefined,
         };
+        const serperKey = serperDiscoveryKey(config);
         const braveKey = braveDiscoveryKey(config);
         // Order is preference: the catalogue's own choice before word search.
         return [
@@ -402,6 +409,9 @@ import {
             : []),
           ...(commonsDiscoveryEnabled(config)
             ? [new WikimediaCommonsDiscoveryProvider(options)]
+            : []),
+          ...(serperKey
+            ? [new SerperImageSearchDiscoveryProvider(serperKey, options)]
             : []),
           ...(braveKey
             ? [new BraveImageSearchDiscoveryProvider(braveKey, options)]

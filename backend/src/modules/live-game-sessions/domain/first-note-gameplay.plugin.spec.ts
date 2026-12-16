@@ -5,10 +5,7 @@ import {
   validateFirstNoteSong,
 } from './first-note-gameplay.plugin';
 import { GameplayModeState } from './gameplay-mode.plugin';
-import {
-  ContentMediaType,
-  FIRST_NOTE_ANSWER_SECONDS,
-} from '../../world-content/domain/world-content.constants';
+import { ContentMediaType } from '../../world-content/domain/world-content.constants';
 
 const song = (id: string): FirstNoteRuntimeSong => ({
   contentItemId: id,
@@ -33,8 +30,6 @@ const initial = (): GameplayModeState => ({
   finalBidSeconds: null,
   bidHistoryJson: '[]',
   resultsJson: '[]',
-  deadlineAt: null,
-  answerWindowSeconds: FIRST_NOTE_ANSWER_SECONDS,
 });
 const context = (
   participantId: string,
@@ -257,5 +252,119 @@ describe('First Note answer, privacy, and progression', () => {
     }).runtimeState;
     state = run(state, 'advance-first-note').runtimeState;
     expect(state).toMatchObject({ phase: 'preparing', currentSongIndex: 1 });
+  });
+});
+
+// Owner decision 2026-12-15: the answer and the steal have no clock. The one
+// answer rule stays — a wrong owner answer opens the steal, a wrong steal ends
+// the song with no point — but nothing ever times either out.
+describe('First Note open-ended answer', () => {
+  const answering = () =>
+    run(
+      run(
+        run(auction(), 'submit-first-note-bid', 'p1', { seconds: 9 })
+          .runtimeState,
+        'submit-first-note-bid',
+        'p2',
+        { seconds: 4 },
+      ).runtimeState,
+      'pass-first-note-bid',
+      'p1',
+    ).runtimeState;
+
+  it('declares no deadline and keeps the fair-start barrier', () => {
+    expect(FIRST_NOTE_GAMEPLAY_PLUGIN.deadline).toBeUndefined();
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.requiredPresentationSurfaces?.({
+        runtimeState: initial(),
+        roundState: {},
+      }),
+    ).toEqual([{ capability: 'shared' }]);
+  });
+
+  it('writes no deadline when the auction ends or the steal opens', () => {
+    const owner = answering();
+    expect(owner.phase).toBe('answering');
+    expect(owner).not.toHaveProperty('deadlineAt');
+    const steal = run(owner, 'submit-first-note-answer', 'p2', {
+      answer: 'خطأ',
+    }).runtimeState;
+    expect(steal.phase).toBe('steal');
+    expect(steal).not.toHaveProperty('deadlineAt');
+    for (const state of [owner, steal])
+      expect(
+        FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(state),
+      ).not.toHaveProperty('deadlineAt');
+  });
+
+  it('accepts the owner answer long after any old window would have closed', () => {
+    const later = new Date('2026-01-01T01:00:00Z');
+    const state = run(
+      answering(),
+      'submit-first-note-answer',
+      'p2',
+      { answer: 'الأماكن' },
+      later,
+    ).runtimeState;
+    expect(JSON.parse(String(state.resultsJson))[0].points).toEqual({
+      t1: 0,
+      t2: 12,
+    });
+  });
+
+  it('a wrong steal still ends the song with no point', () => {
+    const steal = run(answering(), 'submit-first-note-answer', 'p2', {
+      answer: 'خطأ',
+    }).runtimeState;
+    const result = run(steal, 'submit-first-note-answer', 'p1', {
+      answer: 'خطأ ثاني',
+    }).runtimeState;
+    expect(result.phase).toBe('resolved');
+    expect(JSON.parse(String(result.resultsJson))[0]).toMatchObject({
+      winnerTeamId: null,
+      stolen: true,
+      points: { t1: 0, t2: 0 },
+    });
+  });
+
+  it('no longer knows the old expiry command', () => {
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.command('expire-first-note-answer'),
+    ).toBeUndefined();
+  });
+
+  it('keeps a runtime started before the change playable', () => {
+    // The shape a Match in progress at deploy time still holds: the old window
+    // length and an answer instant that has long since passed.
+    const legacy = {
+      ...answering(),
+      answerWindowSeconds: 15,
+      deadlineAt: '2026-01-01T00:00:15.000Z',
+    };
+    expect(() =>
+      FIRST_NOTE_GAMEPLAY_PLUGIN.validateRuntimeState(legacy),
+    ).not.toThrow();
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(legacy),
+    ).not.toHaveProperty('deadlineAt');
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(legacy, {
+        controller: false,
+        participantId: 'p2',
+        teamId: 't2',
+      }),
+    ).not.toHaveProperty('deadlineAt');
+    const steal = run(
+      legacy,
+      'submit-first-note-answer',
+      'p2',
+      { answer: 'خطأ' },
+      new Date('2026-01-01T01:00:00Z'),
+    ).runtimeState;
+    expect(steal.phase).toBe('steal');
+    const done = run(steal, 'submit-first-note-answer', 'p1', {
+      answer: 'الأماكن',
+    }).runtimeState;
+    expect(done.phase).toBe('resolved');
   });
 });

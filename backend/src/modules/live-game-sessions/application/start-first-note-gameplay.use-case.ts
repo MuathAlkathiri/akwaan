@@ -6,7 +6,6 @@ import { WorldChallengeConfigurationRepository } from '../../world-content/persi
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
-  FIRST_NOTE_ANSWER_SECONDS,
   WorldChallengeSlotKey,
 } from '../../world-content/domain/world-content.constants';
 import { FirstNotePayload } from '../../world-content/domain/world-content.types';
@@ -133,11 +132,6 @@ export class StartFirstNoteGameplay {
         'FIRST_NOTE_REQUIRES_TWO_TEAMS',
         'First Note requires two teams',
       );
-    const configuredSeconds = Number(mechanic.defaultPresentation.timerSeconds);
-    const answerWindowSeconds =
-      Number.isFinite(configuredSeconds) && configuredSeconds > 0
-        ? configuredSeconds
-        : FIRST_NOTE_ANSWER_SECONDS;
     const actor = { kind: 'user' as const, actorId: input.actorId };
     await this.createRuntime.execute({
       sessionId: input.sessionId,
@@ -161,8 +155,8 @@ export class StartFirstNoteGameplay {
         finalBidSeconds: null,
         bidHistoryJson: '[]',
         resultsJson: '[]',
-        deadlineAt: null,
-        answerWindowSeconds,
+        // No answer window: the answer and the steal are open-ended (owner
+        // decision 2026-12-15), so the runtime carries no clock at all.
         // One phone per team moment, from the opening bid onward. Without this
         // the auction accepts a bid from any of the team's phones and the room
         // argues about which one counted.

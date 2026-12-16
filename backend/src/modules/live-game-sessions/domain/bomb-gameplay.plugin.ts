@@ -27,6 +27,53 @@ export const BOMB_MAX_VOICE_ALTERNATIVES = 5;
  * went deaf" can be read back per device. Never judged, never stored.
  */
 export const BOMB_MAX_CLIENT_JSON_LENGTH = 600;
+export const BOMB_MAX_MIC_EVIDENCE_LENGTH = 300;
+
+export function compactMicEvidence(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !value.trim()) return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    return undefined;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return undefined;
+  }
+  const raw = parsed as Record<string, unknown>;
+  const compact: Record<string, unknown> = {};
+  if (typeof raw.src === 'string' && raw.src.trim()) {
+    compact.src = raw.src.trim().slice(0, 32);
+  }
+  if (typeof raw.eng === 'string' && raw.eng.trim()) {
+    compact.eng = raw.eng.trim().slice(0, 32);
+  }
+  if (typeof raw.cont === 'boolean') {
+    compact.cont = raw.cont;
+  }
+  if (typeof raw.engines === 'number' && Number.isFinite(raw.engines)) {
+    compact.engines = Math.trunc(raw.engines);
+  }
+  if (Array.isArray(raw.errors)) {
+    const errors = raw.errors
+      .filter((entry): entry is string => typeof entry === 'string' && !!entry)
+      .map((entry) => entry.slice(0, 48))
+      .slice(-5);
+    if (errors.length) compact.errors = errors;
+  }
+  if (!Object.keys(compact).length) return undefined;
+  let json = JSON.stringify(compact);
+  while (
+    json.length > BOMB_MAX_MIC_EVIDENCE_LENGTH &&
+    Array.isArray(compact.errors) &&
+    compact.errors.length > 0
+  ) {
+    compact.errors = (compact.errors as string[]).slice(1);
+    if (!(compact.errors as string[]).length) delete compact.errors;
+    json = JSON.stringify(compact);
+  }
+  return json.length <= BOMB_MAX_MIC_EVIDENCE_LENGTH ? json : undefined;
+}
 
 function parseClientJson(value: unknown): string | undefined {
   if (value === undefined || value === null) return undefined;
@@ -416,6 +463,23 @@ function otherTeam(
   )?.teamId;
 }
 
+function parseOptionalItemIndex(
+  value: unknown,
+  errorCode: string,
+): number | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0) {
+    return value;
+  }
+  if (typeof value === 'string' && /^\d+$/.test(value.trim())) {
+    return Number(value.trim());
+  }
+  throw new LiveSessionDomainError(
+    errorCode,
+    'Bomb itemIndex must be a non-negative integer',
+  );
+}
+
 function emptyPayload(payload: GameplayCommandPayload) {
   if (Object.keys(payload).length) {
     throw new LiveSessionDomainError(
@@ -533,7 +597,8 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               (key) =>
                 key !== 'answer' &&
                 key !== 'alternativesJson' &&
-                key !== 'clientJson',
+                key !== 'clientJson' &&
+                key !== 'itemIndex',
             ) ||
             typeof payload.answer !== 'string' ||
             !payload.answer.trim()
@@ -545,12 +610,17 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           }
           const alternatives = parseVoiceAlternatives(payload.alternativesJson);
           const clientJson = parseClientJson(payload.clientJson);
+          const itemIndex = parseOptionalItemIndex(
+            payload.itemIndex,
+            'INVALID_BOMB_ANSWER',
+          );
           return {
             answer: payload.answer.trim(),
             ...(alternatives.length
               ? { alternativesJson: JSON.stringify(alternatives) }
               : {}),
             ...(clientJson ? { clientJson } : {}),
+            ...(itemIndex !== undefined ? { itemIndex } : {}),
           };
         },
       };
@@ -560,7 +630,45 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         type,
         authorization: 'active-participant',
         allowedRoundStatuses: ['active'],
-        validatePayload: emptyPayload,
+        validatePayload(payload): GameplayCommandPayload {
+          const keys = Object.keys(payload);
+          if (
+            keys.some(
+              (key) =>
+                key !== 'itemIndex' && key !== 'via' && key !== 'clientJson',
+            )
+          ) {
+            throw new LiveSessionDomainError(
+              'INVALID_GAMEPLAY_COMMAND',
+              'Bomb skip accepts only optional itemIndex, via, and clientJson',
+            );
+          }
+          const itemIndex = parseOptionalItemIndex(
+            payload.itemIndex,
+            'INVALID_GAMEPLAY_COMMAND',
+          );
+          if (
+            payload.via !== undefined &&
+            payload.via !== null &&
+            payload.via !== 'voice' &&
+            payload.via !== 'button'
+          ) {
+            throw new LiveSessionDomainError(
+              'INVALID_GAMEPLAY_COMMAND',
+              'Bomb skip via must be "voice" or "button"',
+            );
+          }
+          const via =
+            payload.via === 'voice' || payload.via === 'button'
+              ? payload.via
+              : undefined;
+          const clientJson = parseClientJson(payload.clientJson);
+          return {
+            ...(itemIndex !== undefined ? { itemIndex } : {}),
+            ...(via ? { via } : {}),
+            ...(clientJson ? { clientJson } : {}),
+          };
+        },
       };
     }
     if (type === 'expire-team') {
@@ -682,6 +790,16 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ],
       };
     }
+    if (
+      command.payload.itemIndex !== undefined &&
+      Number(command.payload.itemIndex) !== Number(round.itemIndex)
+    ) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'This Bomb item is no longer active',
+      );
+    }
+    const mic = compactMicEvidence(command.payload.clientJson);
     const next = advance(command.runtimeState, round);
     if (command.type === 'skip') {
       return {
@@ -702,7 +820,11 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           ),
         },
         eventType: 'bomb-item-skipped',
-        eventPayload: { itemIndex: next.roundState.itemIndex },
+        eventPayload: {
+          itemIndex: next.roundState.itemIndex,
+          ...(command.payload.via ? { via: String(command.payload.via) } : {}),
+          ...(mic ? { mic } : {}),
+        },
         effects: [
           { type: 'adjust-active-team-time', deltaMs: -3_000 },
           { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
@@ -784,11 +906,18 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       // What was heard travels with a miss, so a playtest that says "it said
       // wrong" can be read back: the player's own words, never the answer.
       eventPayload: correct
-        ? { correct, itemIndex: round.itemIndex }
+        ? {
+            correct,
+            itemIndex: round.itemIndex,
+            ...(mic ? { mic } : {}),
+          }
         : {
             correct,
             itemIndex: round.itemIndex,
-            heard: String(command.payload.answer).slice(0, 120),
+            heard: String(command.payload.answer)
+              .replace(/\p{Cf}/gu, '')
+              .slice(0, 120),
+            ...(mic ? { mic } : {}),
           },
       ...(arrival?.participantId
         ? {

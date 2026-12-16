@@ -153,6 +153,16 @@ services:
         sync: false
       - key: ENGINE_QUALITY_MODEL
         sync: false
+      # Writes the batches a family's bank already fixes. Unset is Haiku (once
+      # it has a price below); `off` puts every batch on ENGINE_GENERATION_MODEL.
+      - key: ENGINE_BANK_GENERATION_MODEL
+        sync: false
+      # `1h` (unset), `5m` or `off`.
+      - key: ENGINE_PROMPT_CACHE_TTL
+        sync: false
+      # Questions of a batch judged, or looking for media, at a time (4).
+      - key: ENGINE_CANDIDATE_CONCURRENCY
+        sync: false
       - key: ENGINE_MODEL_PRICING
         sync: false
       - key: ENGINE_MONTHLY_CAP_SAR

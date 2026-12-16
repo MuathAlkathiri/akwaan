@@ -3,12 +3,14 @@ import {
   Logger,
   OnApplicationBootstrap,
   OnModuleDestroy,
+  Optional,
 } from '@nestjs/common';
 import { hostname } from 'os';
 import { traceStartupStep } from '../../../common/diagnostics/startup-diagnostics';
 import { MAX_JOB_ATTEMPTS } from '../domain/content-engine.constants';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { EngineBudgetService } from './engine-budget.service';
+import { EngineJobQueueService } from './engine-job-queue.service';
 import { GenerationJobService } from './generation-job.service';
 
 /** Shown in the Admin as the reason a job ended «فشلت». */
@@ -18,8 +20,7 @@ export const INTERRUPTED_ATTEMPTS_EXHAUSTED =
 /**
  * The part that notices a generation run whose server went away.
  *
- * A job runs inline in the process that claimed it — the Admin's "run" request
- * — under a lease that process renews while it works. A deploy that replaces
+ * A job runs inside the process that claimed it, under a lease that process renews while it works. A deploy that replaces
  * the instance kills the run mid-pipeline and leaves the job `leased` for good:
  * nothing else ever looks at it, and the Admin shows it running forever.
  *
@@ -30,6 +31,8 @@ export const INTERRUPTED_ATTEMPTS_EXHAUSTED =
  * checkpoints, and its existing guards are what keep a resume from repeating
  * a paid call (candidates already generated are not regenerated; a judge call
  * whose outcome is unknown goes to a person).
+ *
+ * The same pass starts the queued jobs nobody else will (`EngineJobQueueService`).
  *
  * Concurrency is the database's: during a deploy two instances sweep at once,
  * and every transition here is a single fenced write, so exactly one of them
@@ -58,6 +61,7 @@ export class EngineLeaseRecoverySweeper
     private readonly jobs: GenerationJobService,
     private readonly budget: EngineBudgetService,
     private readonly orchestrator: ContentEngineOrchestratorService,
+    @Optional() private readonly queue?: EngineJobQueueService,
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
@@ -172,6 +176,9 @@ export class EngineLeaseRecoverySweeper
           });
         }
       }
+      // Then the jobs waiting for their turn whose admin has nothing running:
+      // what a restart left queued, and a retry whose delay has passed.
+      if (!this.stopped) await this.queue?.startAll();
     } catch (error) {
       this.logger.error({
         event: 'engine_lease_recovery_sweep_failed',

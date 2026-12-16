@@ -7,8 +7,9 @@ import type { CandidateMediaSlot } from './candidate-media-plan';
  * Animals prod-1 (2026-12-12): 9 of 48 picture questions reached the
  * reviewer with no picture, the sea turtle was written twice in one
  * close-up batch, and one peacock file was attached to two questions. Each
- * is now parked with its reason before a person is asked. Families without
- * `photographOnly` are not read here.
+ * is now parked with its reason before a person is asked. The missing picture
+ * is held against every family (`required-media.ts`); the repeats are read
+ * only where `photographOnly` is set.
  */
 
 /** A required picture was not found: the question has nothing to show. */
@@ -44,20 +45,6 @@ export function realPhotoPictureOf(
       ? record.catalogAnswer.answer.trim()
       : '';
   return { subjectKey: familyKey && answer ? `${familyKey}:${answer}` : '' };
-}
-
-/** The first required slot that holds no file, with why. */
-export function missingRequiredPicture(
-  plan: readonly CandidateMediaSlot[],
-): { slotKey: string; failureReason: string } | null {
-  for (const slot of plan) {
-    if (!slot.required || slot.asset?.url) continue;
-    return {
-      slotKey: slot.slotKey,
-      failureReason: slot.failureReason ?? slot.status,
-    };
-  }
-  return null;
 }
 
 /** The files a plan holds: their hashes and the addresses they came from. */

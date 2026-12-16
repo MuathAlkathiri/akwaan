@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { LiveSessionConnectionState } from "../model";
 import { useVoiceInput, type VoiceInputState } from "./use-voice-input";
 
@@ -19,18 +19,21 @@ import { useVoiceInput, type VoiceInputState } from "./use-voice-input";
  */
 
 /**
- * Spoken words that mean "skip", not "this is my answer", in their normalised
- * spelling (see `normalizeSpokenWord`): «تخطى» and «عدى» arrive as «تخطي» and
- * «عدي», «سكيپ» as «سكيب».
+ * Owner switch: setting this to `false` turns voice skip off completely,
+ * leaving the skip button only.
  */
-const SKIP_WORDS = new Set([
+export const VOICE_SKIP_ENABLED = true;
+
+/**
+ * Spoken words that mean "skip", not "this is my answer", in their normalised
+ * spelling (see `normalizeSpokenWord`): «تخطى» arrives as «تخطي», «سكيپ» as
+ * «سكيب». Common room chatter («عدي», «باس», «غيره») is deliberately excluded.
+ */
+export const VOICE_SKIP_WORDS = new Set([
   "تخطي",
   "تجاوز",
-  "عدي",
   "سكيب",
   "سكب",
-  "باس",
-  "غيره",
   "skip",
   "pass",
 ]);
@@ -60,6 +63,8 @@ const SKIP_LEAD_INS = new Set([
 
 /** How long after a spoken skip another one is ignored. */
 export const VOICE_SKIP_COOLDOWN_MS = 1_500;
+/** Minimum time a picture must be on screen before voice skip is accepted. */
+export const VOICE_SKIP_MIN_ITEM_AGE_MS = 1_500;
 
 /**
  * Sounds a player makes while finding the name, and nothing else. A reading
@@ -102,6 +107,7 @@ const HESITATION_WORDS = new Set([
 
 function normalizeSpokenWord(value: string): string {
   return value
+    .replace(/\p{Cf}/gu, "")
     .normalize("NFKC")
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[أإآ]/g, "ا")
@@ -131,14 +137,13 @@ function spokenWords(transcript: string): string[] {
  */
 export function isSpokenSkip(transcript: string): boolean {
   const words = spokenWords(transcript);
-  if (words.length === 0) return false;
+  if (words.length === 0 || words.length > 2) return false;
   if (SKIP_PHRASES.has(words.join(" "))) return true;
-  const skips = words.filter((word) => SKIP_WORDS.has(word)).length;
+  const skips = words.filter((word) => VOICE_SKIP_WORDS.has(word)).length;
   if (skips === 0) return false;
-  if (skips === words.length) return words.length <= 3;
-  return (
-    words.length <= 2 &&
-    words.every((word) => SKIP_WORDS.has(word) || SKIP_LEAD_INS.has(word))
+  if (skips === words.length) return true;
+  return words.every(
+    (word) => VOICE_SKIP_WORDS.has(word) || SKIP_LEAD_INS.has(word),
   );
 }
 
@@ -158,6 +163,7 @@ export function useBombVoiceInput({
   onAnswer,
   onSkip,
   onReading,
+  voiceSkipEnabled = VOICE_SKIP_ENABLED,
 }: {
   enabled: boolean;
   connection: LiveSessionConnectionState;
@@ -170,11 +176,24 @@ export function useBombVoiceInput({
    * command or a hesitation is never offered.
    */
   onReading?: (reading: string) => void;
+  /** Defaults to `VOICE_SKIP_ENABLED`; injectable for tests. */
+  voiceSkipEnabled?: boolean;
 }) {
   // When the last spoken skip went out. Engines repeat a final, and a player
   // says «سكيب سكيب» as two sentences: without this, one request would throw
   // away two items and six seconds.
   const lastSkipAtRef = useRef(Number.NEGATIVE_INFINITY);
+  // When the current picture appeared. A stray skip word in the first 1.5s
+  // (e.g. room chatter or leftover speech) must never skip the new picture.
+  const itemAppearedAtRef = useRef(Date.now());
+  const prevLifecycleKeyRef = useRef(lifecycleKey);
+  if (prevLifecycleKeyRef.current !== lifecycleKey) {
+    prevLifecycleKeyRef.current = lifecycleKey;
+    itemAppearedAtRef.current = Date.now();
+  }
+  useEffect(() => {
+    itemAppearedAtRef.current = Date.now();
+  }, [lifecycleKey]);
 
   const onFinalTranscript = useCallback(
     (finalTranscript: string, alternatives: string[]) => {
@@ -182,8 +201,11 @@ export function useBombVoiceInput({
       // sound like "تخطي" would throw the item away and cost the team three
       // seconds, which is a bad trade for a guess the engine itself ranked
       // second; and an interim reading is never a skip, only a final.
-      if (isSpokenSkip(finalTranscript)) {
+      if (voiceSkipEnabled && isSpokenSkip(finalTranscript)) {
         const now = Date.now();
+        if (now - itemAppearedAtRef.current < VOICE_SKIP_MIN_ITEM_AGE_MS) {
+          return;
+        }
         // Inside the cooldown it is the same request again: not a skip, and
         // not an answer either.
         if (now - lastSkipAtRef.current < VOICE_SKIP_COOLDOWN_MS) return;
@@ -195,18 +217,18 @@ export function useBombVoiceInput({
       if (isOnlyHesitation(finalTranscript)) return;
       onAnswer(finalTranscript, alternatives);
     },
-    [onAnswer, onSkip],
+    [onAnswer, onSkip, voiceSkipEnabled],
   );
 
   const onInterimTranscript = useCallback(
     (reading: string) => {
       // "تخطي" half-heard is a command on its way, not a guess at the name. It
       // never skips from here: only a final reading does.
-      if (isSpokenSkip(reading)) return;
+      if (voiceSkipEnabled && isSpokenSkip(reading)) return;
       if (isOnlyHesitation(reading)) return;
       onReading?.(reading);
     },
-    [onReading],
+    [onReading, voiceSkipEnabled],
   );
 
   return useVoiceInput({

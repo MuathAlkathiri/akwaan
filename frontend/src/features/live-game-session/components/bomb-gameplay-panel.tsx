@@ -257,7 +257,7 @@ const VOICE_MESSAGES: Partial<Record<BombVoiceState, string>> = {
     "لم يتم السماح باستخدام الميكروفون. فعّل الإذن أو استخدم الكتابة.",
   unsupported: "التعرّف الصوتي غير مدعوم في هذا المتصفح. استخدم الكتابة.",
   reconnecting: "جارٍ إعادة الاتصال. سيتاح الميكروفون بعد الاتصال.",
-  error: "ما قدرت أشغّل المايك. جرّب مرة ثانية أو اكتب الإجابة.",
+  error: "المايك وقف — اضغط عشان يرجع",
 };
 
 /** The voice line, which says "sending" only while a send is actually open. */
@@ -278,6 +278,13 @@ const ANSWER_NOTICES: Record<AnswerNotice, string> = {
   "not-sent": "ما انرسلت إجابتك. تأكد من الاتصال وأرسلها مرة ثانية.",
   unknown: "ما وصلنا رد على إجابتك. إذا السؤال ما تغيّر، أرسلها مرة ثانية.",
 };
+
+/** How long a wrong spoken/typed answer stays visible on the phone. */
+const MISSED_DISPLAY_MS = 2_500;
+
+function stripInvisibleFormatMarks(value: string): string {
+  return value.replace(/\p{Cf}/gu, "");
+}
 
 interface PendingCommand {
   /** Identity of this send, so an answer to an older one is never read as its. */
@@ -330,6 +337,14 @@ export function BombGameplayPanel({
   // What the server judged wrong, in the player's own words. With the mic on,
   // "غلط" alone cannot tell a wrong answer from a misheard one.
   const [missed, setMissed] = useState<string>();
+  const missedTimerRef = useRef<number>();
+  const clearMissedTimer = useCallback(() => {
+    if (missedTimerRef.current !== undefined) {
+      window.clearTimeout(missedTimerRef.current);
+      missedTimerRef.current = undefined;
+    }
+  }, []);
+  useEffect(() => () => clearMissedTimer(), [clearMissedTimer]);
   const round = runtime.activeRound;
   const activeTeamId = runtime.activeTeamId ?? round?.activeTeamId;
   const clock = useTeamClockDisplay(activeTeamId ?? "");
@@ -390,10 +405,20 @@ export function BombGameplayPanel({
     // the next one.
     queuedRef.current = undefined;
     setSending(false);
+    clearMissedTimer();
     setNotice(undefined);
+    setMissed(undefined);
     // Nor is a reading that was waiting to be asked about.
     interimProbeRef.current?.reset();
-  }, [itemIndex, activeTeamId, phase, canSubmit, canSkip, roundId]);
+  }, [
+    itemIndex,
+    activeTeamId,
+    phase,
+    canSubmit,
+    canSkip,
+    roundId,
+    clearMissedTimer,
+  ]);
 
   // An answer handed back for another try belongs to the question it was
   // typed for. A new question, or the turn coming round again, starts empty.
@@ -401,41 +426,56 @@ export function BombGameplayPanel({
     setAnswer("");
   }, [itemIndex, activeTeamId, roundId]);
 
-  const release = useCallback((outcome?: AnswerNotice) => {
-    const pending = pendingRef.current;
-    pendingRef.current = undefined;
-    sendingRef.current = false;
-    setSending(false);
-    setNotice(outcome);
-    setMissed(outcome === "incorrect" ? pending?.text : undefined);
-    // An answer that was refused, never left, or went unanswered is handed
-    // back rather than lost with the keyboard.
-    if (
-      (outcome === "rejected" ||
-        outcome === "not-sent" ||
-        outcome === "unknown") &&
-      pending?.text
-    ) {
-      setAnswer((current) => current || pending.text!);
-    }
-    // Disabling the field closed the phone keyboard; a player who has to
-    // try again should not have to tap the field to get it back.
-    if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
-    // The next spoken try, if one came in meanwhile, goes now. A move of the
-    // question clears the queue before this runs, so it never answers the
-    // wrong item.
-    if (outcome === "incorrect" || outcome === undefined) {
-      window.setTimeout(() => {
-        const queued = queuedRef.current;
+  const release = useCallback(
+    (outcome?: AnswerNotice) => {
+      const pending = pendingRef.current;
+      pendingRef.current = undefined;
+      sendingRef.current = false;
+      setSending(false);
+      clearMissedTimer();
+      setNotice(outcome);
+      const heardText =
+        outcome === "incorrect" && pending?.text
+          ? stripInvisibleFormatMarks(pending.text).trim() || undefined
+          : undefined;
+      setMissed(heardText);
+      if (outcome === "incorrect") {
+        missedTimerRef.current = window.setTimeout(() => {
+          missedTimerRef.current = undefined;
+          setNotice((current) => (current === "incorrect" ? undefined : current));
+          setMissed(undefined);
+        }, MISSED_DISPLAY_MS);
+      }
+      // An answer that was refused, never left, or went unanswered is handed
+      // back rather than lost with the keyboard.
+      if (
+        (outcome === "rejected" ||
+          outcome === "not-sent" ||
+          outcome === "unknown") &&
+        pending?.text
+      ) {
+        setAnswer((current) => current || pending.text!);
+      }
+      // Disabling the field closed the phone keyboard; a player who has to
+      // try again should not have to tap the field to get it back.
+      if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
+      // The next spoken try, if one came in meanwhile, goes now. A move of the
+      // question clears the queue before this runs, so it never answers the
+      // wrong item.
+      if (outcome === "incorrect" || outcome === undefined) {
+        window.setTimeout(() => {
+          const queued = queuedRef.current;
+          queuedRef.current = undefined;
+          if (queued) {
+            submitAnswerRef.current(queued.value, queued.alternatives, true);
+          }
+        }, 0);
+      } else {
         queuedRef.current = undefined;
-        if (queued) {
-          submitAnswerRef.current(queued.value, queued.alternatives, true);
-        }
-      }, 0);
-    } else {
-      queuedRef.current = undefined;
-    }
-  }, []);
+      }
+    },
+    [clearMissedTimer],
+  );
 
   // The server processed the command and answered at `ackRevision`. A wrong
   // answer moves nothing the reset effect above watches — the item and the turn
@@ -488,7 +528,11 @@ export function BombGameplayPanel({
             pending.ackRevision = outcome.runtimeRevision;
             setAcknowledged((count) => count + 1);
           } else if (outcome.status === "rejected") {
-            release("rejected");
+            if (outcome.code === "BOMB_ITEM_MOVED_ON") {
+              release();
+            } else {
+              release("rejected");
+            }
           } else if (outcome.status === "unknown") {
             release("unknown");
           } else {
@@ -553,6 +597,7 @@ export function BombGameplayPanel({
             commandType: "submit-answer",
             payload: {
               answer: trimmed,
+              itemIndex,
               ...(heardToo.length
                 ? { alternativesJson: JSON.stringify(heardToo) }
                 : {}),
@@ -569,7 +614,7 @@ export function BombGameplayPanel({
       }
       setAnswer("");
     },
-    [answerEnabled, follow, gameplayCommand, roundId, release],
+    [answerEnabled, follow, gameplayCommand, itemIndex, roundId, release],
   );
 
   useEffect(() => {
@@ -582,21 +627,31 @@ export function BombGameplayPanel({
     [submitAnswer],
   );
 
-  const skipItem = useCallback(() => {
-    if (!canSkip || connection !== "connected" || sendingRef.current) return;
-    sendingRef.current = true;
-    setSending(true);
-    setNotice(undefined);
-    try {
-      gameplayCommand(
-        "gameplay-command",
-        { roundId, commandType: "skip", payload: {} },
-        follow("skip"),
+  const skipItem = useCallback(
+    (via: "voice" | "button" = "button") => {
+      if (!canSkip || connection !== "connected" || sendingRef.current) return;
+      sendingRef.current = true;
+      setSending(true);
+      setNotice(undefined);
+      const clientJson = JSON.stringify(
+        via === "voice"
+          ? (voiceMetaRef.current() ?? { src: "final" })
+          : { src: "button" },
       );
-    } catch {
-      release("not-sent");
-    }
-  }, [canSkip, connection, follow, gameplayCommand, roundId, release]);
+      try {
+        gameplayCommand(
+          "gameplay-command",
+          { roundId, commandType: "skip", payload: { itemIndex, via, clientJson } },
+          follow("skip"),
+        );
+      } catch {
+        release("not-sent");
+      }
+    },
+    [canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release],
+  );
+
+  const skipByVoice = useCallback(() => skipItem("voice"), [skipItem]);
 
   // A reading still being spoken is offered to the server, which alone knows
   // whether the answer is in it. A hit passes the bomb at once — without
@@ -632,7 +687,7 @@ export function BombGameplayPanel({
     connection,
     lifecycleKey: `${roundId}:${activeTeamId ?? ""}:${itemIndex}:${phase}`,
     onAnswer: submitSpokenAnswer,
-    onSkip: skipItem,
+    onSkip: skipByVoice,
     onReading: offerReading,
   });
   voiceMetaRef.current = voice.meta ?? (() => undefined);
@@ -644,7 +699,7 @@ export function BombGameplayPanel({
 
   function skip() {
     voice.stop("idle");
-    skipItem();
+    skipItem("button");
   }
 
   if (!round) return null;
@@ -780,7 +835,7 @@ export function BombGameplayPanel({
               data-testid="bomb-phone-image"
               // Capped by the screen as well as by 170px: on a 375×667 phone a
               // fixed 170px picture pushed «إرسال» and «تخطي» below the fold.
-              className="h-[min(170px,20dvh)] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
+              className="h-[min(170px,calc(20dvh/var(--host-zoom,1)))] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
             />
           )}
           <p
@@ -825,7 +880,9 @@ export function BombGameplayPanel({
               {(voice.muted ||
                 (voice.state !== "idle" && voice.state !== "listening")) && (
                 <AnswerNote tone="info" data-testid="bomb-phone-voice-state">
-                  {voice.transcript ? `«${voice.transcript}» · ` : ""}
+                  {voice.transcript
+                    ? `«${stripInvisibleFormatMarks(voice.transcript)}» · `
+                    : ""}
                   {voiceMessage(voice.state, sending, voice.muted)}
                 </AnswerNote>
               )}

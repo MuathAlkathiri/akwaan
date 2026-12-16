@@ -1,6 +1,11 @@
+import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash } from 'crypto';
 import type { ResolvedAuthoringContext } from '../application/authoring-context.service';
+import { EnginePricingService } from './engine-pricing.service';
+import { isBankDirectBatch } from './family-bank';
+
+const specificationLogger = new Logger('GenerationSpecification');
 
 /**
  * Thinking tokens come out of the same output budget as the answer, and a
@@ -200,6 +205,12 @@ export interface GenerationSpecification {
   readonly promptVersion: string;
   readonly provider: string;
   readonly generationModel: string;
+  /**
+   * The cheaper model that writes a batch whose every question a family's bank
+   * already fixes (`generationModelFor`). Absent when the switch is off, the
+   * model has no price, or the specification is older than the field.
+   */
+  readonly bankGenerationModel?: string;
   readonly qualityModel: string | null;
   readonly temperature: number | null;
   readonly omitTemperature: boolean;
@@ -519,6 +530,9 @@ export const freezeGenerationSpecification = (
     promptVersion: spec.promptVersion,
     provider: spec.provider,
     generationModel: spec.generationModel,
+    ...(spec.bankGenerationModel
+      ? { bankGenerationModel: spec.bankGenerationModel }
+      : {}),
     qualityModel: spec.qualityModel,
     temperature: spec.temperature,
     omitTemperature: spec.omitTemperature,
@@ -547,6 +561,50 @@ export const normalizeBatchIntentId = (raw: unknown): string | null => {
   }
   return raw;
 };
+
+/** `off` (or the generation model itself) writes every batch with one model. */
+export const ENGINE_BANK_GENERATION_MODEL = 'ENGINE_BANK_GENERATION_MODEL';
+
+const DEFAULT_BANK_MODELS: Readonly<Record<string, string>> = {
+  anthropic: 'claude-haiku-5-5',
+  openrouter: 'anthropic/claude-haiku-5.5',
+};
+
+const resolveBankGenerationModel = (
+  config: ConfigService | undefined,
+  provider: string,
+  generationModel: string,
+): string | undefined => {
+  if (!config) return undefined;
+  const model =
+    config.get<string>(ENGINE_BANK_GENERATION_MODEL)?.trim() ||
+    DEFAULT_BANK_MODELS[provider.toLowerCase()];
+  if (!model || model.toLowerCase() === 'off' || model === generationModel) {
+    return undefined;
+  }
+  // A saving nobody can price must not stop the batch it was meant to cheapen.
+  if (!new EnginePricingService(config).has(provider, model)) {
+    specificationLogger.warn(
+      `${provider}/${model} has no price in ENGINE_MODEL_PRICING; bank batches stay on ${generationModel}`,
+    );
+    return undefined;
+  }
+  return model;
+};
+
+/** The model that writes this batch: Preflight and the generator both ask. */
+export const generationModelFor = (
+  spec: Pick<
+    GenerationSpecification,
+    'generationModel' | 'bankGenerationModel'
+  >,
+  families: Parameters<typeof isBankDirectBatch>[0],
+  slots: Parameters<typeof isBankDirectBatch>[1],
+  count: number,
+): string =>
+  spec.bankGenerationModel && isBankDirectBatch(families, slots, count)
+    ? spec.bankGenerationModel
+    : spec.generationModel;
 
 export const buildGenerationSpecification = (input: {
   config?: ConfigService;
@@ -600,6 +658,11 @@ export const buildGenerationSpecification = (input: {
     input.generationModelOverride ??
     (input.config?.get<string>('ENGINE_GENERATION_MODEL')?.trim() ||
       'fake-model');
+  const bankGenerationModel = resolveBankGenerationModel(
+    input.config,
+    provider,
+    generationModel,
+  );
   const configuredQualityModel = input.config
     ?.get<string>('ENGINE_QUALITY_MODEL')
     ?.trim();
@@ -623,6 +686,7 @@ export const buildGenerationSpecification = (input: {
     promptVersion: promptVersionFor(input.context.mechanicKey) as string,
     provider,
     generationModel,
+    ...(bankGenerationModel ? { bankGenerationModel } : {}),
     qualityModel,
     temperature,
     omitTemperature,
@@ -719,6 +783,13 @@ export const isGenerationSpecificationComplete = (
     return false;
   }
   if (
+    spec.bankGenerationModel !== undefined &&
+    (typeof spec.bankGenerationModel !== 'string' ||
+      !spec.bankGenerationModel.trim())
+  ) {
+    return false;
+  }
+  if (
     spec.qualityModel !== null &&
     (typeof spec.qualityModel !== 'string' || !spec.qualityModel.trim())
   ) {
@@ -791,6 +862,10 @@ const canonicalSpecPayload = (spec: GenerationSpecification) => ({
   promptVersion: spec.promptVersion,
   provider: spec.provider,
   generationModel: spec.generationModel,
+  // Conditional, so a specification without one keeps its hash.
+  ...(spec.bankGenerationModel
+    ? { bankGenerationModel: spec.bankGenerationModel }
+    : {}),
   qualityModel: spec.qualityModel,
   temperature: spec.temperature,
   omitTemperature: spec.omitTemperature,

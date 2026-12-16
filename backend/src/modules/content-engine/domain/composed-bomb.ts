@@ -28,6 +28,10 @@ import {
   composeNumberBomb,
 } from './composed-bomb-numbers';
 import {
+  PLURAL_BOMB_VARIANTS,
+  composePluralBomb,
+} from './composed-bomb-plurals';
+import {
   DIFFERENCE_VARIANTS,
   DifferenceRequest,
   composeDifference,
@@ -75,6 +79,7 @@ export const BOMB_VARIANTS = {
     'same-last',
     'dotless-sentence',
   ],
+  'plural-form': PLURAL_BOMB_VARIANTS,
   'bomb-what-is-it': ['shadow', 'close-up', 'half-hidden', 'upside-down'],
   'bomb-put-together': ['shattered-turned', 'mirrored-word'],
   'bomb-thread-end': PATH_BOMB_VARIANTS,
@@ -667,6 +672,8 @@ function drawBomb(
     }
     case 'bomb-first-letters':
       return firstLetters(seed, chosen);
+    case 'plural-form':
+      return composePluralBomb(seed, chosen);
     case 'bomb-what-is-it':
       return whatIsIt(seed, chosen);
     case 'bomb-put-together':

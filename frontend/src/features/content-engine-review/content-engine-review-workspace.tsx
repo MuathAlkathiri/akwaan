@@ -40,7 +40,10 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
-import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
+import { BatchResults } from "./batch-results";
+import { ProductionList } from "./production-list";
+import { useProductionSubmitter } from "./production-submitter";
+import { QUALITY_DETAILS, type RejectMarks, rejectionBody } from "./reject-reasons";
 
 /** Recorded with a rights acknowledgment made as part of a one-click approval. */
 const QUICK_RIGHTS_NOTE =
@@ -96,6 +99,7 @@ const FILTER_SELECT =
   "h-10 w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-small font-normal text-brand-navy";
 
 const STUDIO_SURFACES: { key: StudioSurface; label: string }[] = [
+  { key: "generate", label: "التوليد" },
   { key: "inventory", label: "المخزون" },
   { key: "review", label: "مراجعة المرشحين" },
   { key: "library", label: "مكتبة الصور" },
@@ -122,7 +126,7 @@ interface PersistedStudioState {
 
 const readInitialStudioState = (): PersistedStudioState => {
   const fallback: PersistedStudioState = {
-    surface: "inventory",
+    surface: "generate",
     activeJobId: null,
     filters: {
       jobId: "",
@@ -482,6 +486,26 @@ export function ContentEngineReviewWorkspace() {
     initial.activeJobId,
   );
   const [filters, setFilters] = useState(initial.filters);
+  /** Batches started in this tab: the generator page keeps showing them. */
+  const [startedJobIds, setStartedJobIds] = useState<string[]>(
+    initial.activeJobId ? [initial.activeJobId] : [],
+  );
+  const pinStartedJob = useCallback(
+    (jobId: string) =>
+      setStartedJobIds((current) => (current.includes(jobId) ? current : [jobId, ...current])),
+    [],
+  );
+  // A batch may be recorded while a detail page is open, so it only adds its
+  // block to the results: the selection and the filters stay where they are.
+  const productionSubmitter = useProductionSubmitter(pinStartedJob);
+  // Held here because the cards unmount when a detail page opens.
+  const rejectMarks = useState<RejectMarks>(() => new Map());
+  /**
+   * The detail page was opened from the generator page: the owner's view of it,
+   * without the AI scores, compatibility and factual-override controls. The
+   * full review workspace still has all of them.
+   */
+  const [ownerDetail, setOwnerDetail] = useState(false);
   const [selectedId, setSelectedId] = useState<string | undefined>(
     readCandidateFromUrl,
   );
@@ -726,6 +750,17 @@ export function ContentEngineReviewWorkspace() {
     },
     [clearSelectionAndUrlParam],
   );
+
+  const openDetailFromGenerator = (candidateId: string, jobId: string) => {
+    // The whole batch in every state, so no filter can hide the card just pressed.
+    setFilters({ jobId, worldKey: "", scopeKey: "", status: "" });
+    setOwnerDetail(true);
+    setActiveSurface("review");
+    selectCandidate(candidateId);
+  };
+  useEffect(() => {
+    if (activeSurface !== "review") setOwnerDetail(false);
+  }, [activeSurface]);
 
   // A new surface starts at its top; the browser otherwise keeps the old
   // scroll offset and lands the reviewer on the footer.
@@ -1318,7 +1353,7 @@ export function ContentEngineReviewWorkspace() {
           silently disables the sticky queue and decision bar. */}
       <AdminPageHeader
         title="محرّك المحتوى"
-        subtitle="كم سؤال عندك لكل نطاق ومكانيكا، عبّي الناقص، وراجع الأسئلة قبل ما تنزل في اللعبة."
+        subtitle="ولّد دفعة، وراجع أسئلتها وانشرها من نفس الصفحة."
       />
 
       <nav
@@ -1348,30 +1383,19 @@ export function ContentEngineReviewWorkspace() {
           ))}
         </div>
 
-        {/* Batches are the engine's business: the inventory is where a fill
-            starts. The full batch form and the batch history stay one quiet
-            link away, for the rare case that needs them. */}
-        <div className="flex items-center gap-4 text-caption font-semibold">
-          {(
-            [
-              ["generate", "توليد دفعة"],
-              ["jobs", "سجل الدفعات"],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              data-testid={`surface-link-${key}`}
-              aria-pressed={activeSurface === key}
-              onClick={() => setActiveSurface(key)}
-              className={`underline-offset-4 hover:underline ${activeSurface === key ? "text-brand-navy underline" : "text-brand-slate"}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {/* The batch history stays one quiet link away, for the rare case that
+            needs it: a batch's own results are on the generator page. */}
+        <button
+          type="button"
+          data-testid="surface-link-jobs"
+          aria-pressed={activeSurface === "jobs"}
+          onClick={() => setActiveSurface("jobs")}
+          className={`text-caption font-semibold underline-offset-4 hover:underline ${activeSurface === "jobs" ? "text-brand-navy underline" : "text-brand-slate"}`}
+        >
+          سجل الدفعات
+        </button>
 
-        {(activeJobId || filters.jobId) && (
+        {activeSurface !== "generate" && (activeJobId || filters.jobId) && (
           <div
             className="flex min-w-0 max-w-full flex-wrap items-center gap-2 text-caption text-brand-slate"
             data-testid="studio-preserved-context"
@@ -1402,6 +1426,8 @@ export function ContentEngineReviewWorkspace() {
       )}
 
       {activeSurface === "generate" && (
+        <>
+        <ProductionList submitter={productionSubmitter} />
         <BatchSubmissionPanel
           initialJobId={activeJobId}
           onActiveJobIdChange={setActiveJobId}
@@ -1410,6 +1436,7 @@ export function ContentEngineReviewWorkspace() {
               clearSelectionAndUrlParam();
             }
             setActiveJobId(jobId);
+            pinStartedJob(jobId);
             setFilters((current) => ({ ...current, jobId }));
           }}
           onBatchReady={handleCandidateHandoff}
@@ -1418,6 +1445,16 @@ export function ContentEngineReviewWorkspace() {
             setActiveSurface("jobs");
           }}
         />
+        <BatchResults
+          startedJobIds={startedJobIds}
+          marksState={rejectMarks}
+          onOpenDetail={openDetailFromGenerator}
+          onOpenJobs={(jobId) => {
+            setActiveJobId(jobId);
+            setActiveSurface("jobs");
+          }}
+        />
+        </>
       )}
 
       {activeSurface === "jobs" && (
@@ -1428,9 +1465,28 @@ export function ContentEngineReviewWorkspace() {
         />
       )}
 
-      {activeSurface === "review" && (
+      {activeSurface === "review" && ownerDetail && (
+        <div
+          data-testid="owner-detail-bar"
+          className="flex flex-wrap items-center gap-3"
+        >
+          <Button type="button" variant="outline" onClick={() => setActiveSurface("generate")}>
+            ارجع للدفعة
+          </Button>
+          <button
+            type="button"
+            className="text-caption font-semibold text-brand-slate underline underline-offset-4"
+            onClick={() => setOwnerDetail(false)}
+          >
+            المراجعة الكاملة
+          </button>
+        </div>
+      )}
+
+      {activeSurface === "review" && !ownerDetail && (
         <BatchQuickReview
           candidates={list.data ?? []}
+          marksState={rejectMarks}
           onChanged={() => client.invalidateQueries({ queryKey: ["content-engine-review"] })}
           onOpenDetail={(candidateId) => setSelectedId(candidateId)}
         />
@@ -2306,19 +2362,23 @@ export function ContentEngineReviewWorkspace() {
                 </div>
               ))}
             </details>
-            <AutomatedAssessmentSummary candidate={candidate} />
+            <AutomatedAssessmentSummary candidate={candidate} hideQuality={ownerDetail} />
             <EvaluationBlock
               label="التحقق الآلي"
               value={candidate.factVerification}
             />
-            <EvaluationBlock
-              label="تقييم الجودة الآلي"
-              value={candidate.qualityEvaluation}
-            />
-            <EvaluationBlock
-              label="التوافق"
-              value={candidate.compatibilityEvaluation}
-            />
+            {!ownerDetail && (
+              <>
+                <EvaluationBlock
+                  label="تقييم الجودة الآلي"
+                  value={candidate.qualityEvaluation}
+                />
+                <EvaluationBlock
+                  label="التوافق"
+                  value={candidate.compatibilityEvaluation}
+                />
+              </>
+            )}
             {spending.data && (
               <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-caption text-slate-700">
                 تكلفة الدفعة: {(spending.data.spentSar ?? 0).toFixed(4)} ر.س · محجوز:{" "}
@@ -2554,7 +2614,7 @@ export function ContentEngineReviewWorkspace() {
               onChange={(event) => setDecisionExplanation(event.target.value)}
             />}
 
-            {!quickMode && factualState !== "SUPPORTED" && (
+            {!quickMode && !ownerDetail && factualState !== "SUPPORTED" && (
                 <div
                   data-testid="factual-override-section"
                   className="space-y-2 rounded-xl border border-brand-gold bg-brand-gold-tint p-3 text-slate-900"
@@ -3578,7 +3638,7 @@ function EvaluationBlock({ label, value }: { label: string; value: unknown }) {
   );
 }
 
-function AutomatedAssessmentSummary({ candidate }: { candidate: ReviewCandidate }) {
+function AutomatedAssessmentSummary({ candidate, hideQuality }: { candidate: ReviewCandidate; hideQuality: boolean }) {
   const fact = candidate.factVerification;
   const quality = candidate.qualityEvaluation;
   const claims = Array.isArray(fact?.claims) ? fact.claims : [];
@@ -3616,8 +3676,8 @@ function AutomatedAssessmentSummary({ candidate }: { candidate: ReviewCandidate 
         })}
       </div>;
     })}
-    <p>توصية تقييم الجودة: {recommendation}</p>
-    {scores.length > 0 && <ul className="flex flex-wrap gap-x-4 gap-y-1 text-caption">{scores.map(([key, value]) => <li key={key}>{scoreLabels[key] ?? key}: {String(value)}/5</li>)}</ul>}
+    {!hideQuality && <p>توصية تقييم الجودة: {recommendation}</p>}
+    {!hideQuality && scores.length > 0 && <ul className="flex flex-wrap gap-x-4 gap-y-1 text-caption">{scores.map(([key, value]) => <li key={key}>{scoreLabels[key] ?? key}: {String(value)}/5</li>)}</ul>}
     {candidate.reviewEligibility?.quickReview && !candidate.reviewEligibility.quickReview.eligible && <p className="text-muted-foreground">المراجعة التفصيلية مطلوبة: {candidate.reviewEligibility.quickReview.reasons.join(" ")}</p>}
   </div>;
 }

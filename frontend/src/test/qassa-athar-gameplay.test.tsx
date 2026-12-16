@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { QassaAtharGameplayPanel } from "@/features/live-game-session/components/qassa-athar-gameplay-panel";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
@@ -229,6 +229,21 @@ describe("the خمّن المخفي table on the shared screen", () => {
       "lower",
     );
     expect(screen.getByTestId("qassa-athar-legend")).toBeInTheDocument();
+  });
+
+  it("never cuts a value: columns hold their widest value and text wraps rather than truncates", () => {
+    renderScreen();
+    // A squeezed column used to turn «190 كجم» into «19…» with nothing
+    // overflowing, so FitStage never zoomed the stage down to make room.
+    const table = screen.getByTestId("qassa-athar-table");
+    expect(table.style.gridTemplateColumns).toContain("minmax(max-content, 1fr)");
+    const label = within(screen.getByTestId("qassa-athar-cell-1-weightKg"))
+      .getByTestId("qassa-athar-cell-label");
+    expect(label).toHaveTextContent("190 كجم");
+    expect(label.className).not.toContain("truncate");
+    // And the card around the table shows its overflow to FitStage rather
+    // than hiding it.
+    expect(table.closest("main")?.className).not.toMatch(/overflow-hidden/);
   });
 
   it("draws whatever columns the server declares, a sixth one included", () => {

@@ -133,7 +133,7 @@ export function EkshifniBoard({
   regions,
   unmasked = false,
   newestRegionId,
-  imageClassName = "max-h-[58vh]",
+  imageClassName = "max-h-[calc(58vh/var(--host-zoom,1))]",
   showNumbers = true,
   resolveMediaUrl = true,
   presentation = "default",

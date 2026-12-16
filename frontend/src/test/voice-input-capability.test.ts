@@ -254,7 +254,7 @@ describe("failure modes never block play", () => {
 });
 
 describe("lifecycle and cleanup", () => {
-  it("aborts and detaches its handlers on stop", () => {
+  it("aborts and detaches result/error handlers on stop, keeping onend until the engine ends", () => {
     const { result } = setup();
     act(() => result.current.start());
     const engine = FakeRecognition.latest();
@@ -262,6 +262,8 @@ describe("lifecycle and cleanup", () => {
     expect(engine.aborted).toBe(1);
     expect(engine.onresult).toBeNull();
     expect(engine.onerror).toBeNull();
+    expect(engine.onend).not.toBeNull();
+    act(() => engine.onend?.());
     expect(engine.onend).toBeNull();
   });
 
@@ -414,6 +416,7 @@ describe("listening for a whole turn", () => {
     expect(FakeRecognition.latest().stopped).toBe(0);
 
     act(() => FakeRecognition.latest().fail("no-speech"));
+    act(() => FakeRecognition.latest().onend?.());
     act(() => void vi.advanceTimersByTime(RESTART));
     expect(FakeRecognition.instances).toHaveLength(2);
   });
@@ -455,6 +458,7 @@ describe("listening for a whole turn", () => {
     act(() => void vi.advanceTimersByTime(50));
     // The overlapping start is refused by the browser…
     act(() => FakeRecognition.latest().fail("not-allowed"));
+    act(() => FakeRecognition.latest().onend?.());
     expect(result.current.state).not.toBe("permission-denied");
     // …and the mic comes back by itself.
     act(() => void vi.advanceTimersByTime(RESTART * 2));

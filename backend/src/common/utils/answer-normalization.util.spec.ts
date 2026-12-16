@@ -125,20 +125,48 @@ describe('normalizeAnswer — golden behaviour', () => {
 
   describe('whitespace and invisible characters', () => {
     it.each([
-      ['no-break space collapses', 'ريال مدريد', 'ريال مدريد'],
+      ['no-break space collapses', 'ريال\u00A0مدريد', 'ريال مدريد'],
       ['tab collapses', 'ريال\tمدريد', 'ريال مدريد'],
-      // Format characters are not punctuation or space, so they survive.
-      ['zero-width non-joiner is kept', 'ريال‌مدريد', 'ريال‌مدريد'],
-      ['zero-width joiner is kept', 'ريال‍مدريد', 'ريال‍مدريد'],
-      ['bidi embedding marks are kept', '‫ميسي‬', '‫ميسي‬'],
+      // Flipped deliberately: phones prefix dictated Arabic with U+200F (RLM)
+      // and other Unicode format marks (\p{Cf}), which broke leading-ال
+      // stripping. Stripping \p{Cf} first removes invisible marks without
+      // changing any string that does not carry them.
+      ['zero-width non-joiner is stripped', 'ريال\u200Cمدريد', 'ريالمدريد'],
+      ['zero-width joiner is stripped', 'ريال\u200Dمدريد', 'ريالمدريد'],
+      ['bidi embedding marks are stripped', '\u202Bميسي\u202C', 'ميسي'],
+      ['right-to-left mark before ال is stripped', '\u200Fالنسر', 'نسر'],
+      ['BOM and isolates are stripped', '\uFEFF\u2067الدب\u2069', 'دب'],
     ])('%s', (_case, input, expected) => {
       expect(normalizeAnswer(input)).toBe(expected);
     });
 
-    it('treats an answer with an invisible joiner as a different answer', () => {
-      expect(normalizeAnswer('ريال‌مدريد')).not.toBe(
+    it('matches the same Arabic word with or without a leading RLM', () => {
+      expect(normalizeAnswer('\u200Fالنسر')).toBe(normalizeAnswer('النسر'));
+      expect(normalizeAnswer('\u200Fالدب')).toBe(normalizeAnswer('الدب'));
+      expect(normalizeAnswer('\u200Fالأسد')).toBe(normalizeAnswer('الأسد'));
+    });
+
+    it('treats an answer with an invisible joiner as joined, not space-separated', () => {
+      expect(normalizeAnswer('ريال\u200Cمدريد')).not.toBe(
         normalizeAnswer('ريال مدريد'),
       );
+    });
+
+    it('leaves strings without format characters unchanged', () => {
+      const sample: Array<[string, string]> = [
+        ['النسر', 'نسر'],
+        ['الدب', 'دب'],
+        ['الأسد', 'اسد'],
+        ['ميتسوري', 'ميتسوري'],
+        ['نجم البحر', 'نجم البحر'],
+        ['كريستيانو رونالدو', 'كريستيانو رونالدو'],
+        ['The Legend of Zelda', 'legend of zelda'],
+        ['FIFA 23', 'fifa 23'],
+        ['كأس العالم', 'كاس العالم'],
+      ];
+      for (const [input, expected] of sample) {
+        expect(normalizeAnswer(input)).toBe(expected);
+      }
     });
   });
 

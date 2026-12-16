@@ -66,6 +66,7 @@ import {
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
   generationMaxOutputTokens,
+  generationModelFor,
   validateTargetCount,
 } from '../domain/generation-specification';
 import {
@@ -88,17 +89,23 @@ import {
   ResolvedAuthoringContext,
 } from './authoring-context.service';
 import {
-  composeGenerationPrompt,
+  composeGenerationPromptParts,
   estimateGenerationPromptTokens,
 } from './candidate-generator.service';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
+import { EngineJobQueueService } from './engine-job-queue.service';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
-import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import {
+  ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY,
+  ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY,
+} from '../domain/content-engine.constants';
+import { braveSearchEnabled } from '../domain/engine-media-flags';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
+import { serperCreditsExhausted } from '../infrastructure/serper-http';
 import { SEARCH_CREDITS_EXHAUSTED } from '../domain/search-request-budget';
 import {
   composedSlotCount,
@@ -266,6 +273,7 @@ export class EngineJobAdminService {
      * to be registered. Without it the estimate stays conservative.
      */
     @Optional() private readonly composedVisuals?: ComposedVisualService,
+    @Optional() private readonly queue?: EngineJobQueueService,
   ) {}
 
   /**
@@ -422,7 +430,13 @@ export class EngineJobAdminService {
       Partial<
         Pick<
           ResolvedAuthoringContext,
-          'global' | 'mechanic' | 'world' | 'scope' | 'knowledge' | 'exemplars'
+          | 'global'
+          | 'mechanic'
+          | 'world'
+          | 'scope'
+          | 'knowledge'
+          | 'exemplars'
+          | 'canonicalFamilies'
         >
       >,
     generationSpec: GenerationSpecification,
@@ -439,7 +453,7 @@ export class EngineJobAdminService {
     judgePromptTokensPerCall: number;
     judgeMaxOutputTokensPerCall: number;
   } {
-    const generationPrompt = composeGenerationPrompt(
+    const { prompt: generationPrompt, stable } = composeGenerationPromptParts(
       context,
       generationSpec.targetCount,
       generationSpec.answerMode,
@@ -476,10 +490,16 @@ export class EngineJobAdminService {
       ? 0
       : this.budget.estimate({
           provider: generationSpec.provider,
-          model: generationSpec.generationModel,
+          model: generationModelFor(
+            generationSpec,
+            context.canonicalFamilies?.families,
+            plannedSlots,
+            generationSpec.targetCount,
+          ),
           callsExpected: 1,
           expected: {
             promptTokens: generationPromptTokens,
+            cacheablePromptTokens: estimateGenerationPromptTokens(stable),
             maxOutputTokens: generationMaxOutputTokens,
           },
         });
@@ -505,6 +525,10 @@ export class EngineJobAdminService {
       callsExpected: authoredCount,
       expected: {
         promptTokens: judgePromptTokensPerCall,
+        cacheablePromptTokens: estimateQualityJudgePromptTokens(
+          context.mechanic ?? '',
+          '',
+        ),
         maxOutputTokens: judgeMaxOutputTokensPerCall,
       },
     });
@@ -1664,10 +1688,16 @@ export class EngineJobAdminService {
       });
 
       // The runtime refuses such a batch before generating; saying so here
-      // keeps fill-all from queueing batches that would only be parked.
-      const searchCreditsSpent = braveCreditsExhausted(
-        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+      // keeps the production list from queueing batches that would only be parked.
+      const serperCreditsSpent = serperCreditsExhausted(
+        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
       );
+      const braveCreditsSpent =
+        braveSearchEnabled(this.config) &&
+        braveCreditsExhausted(
+          this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+        );
+      const searchCreditsSpent = serperCreditsSpent || braveCreditsSpent;
       const submissionReady =
         readiness.submissionReady &&
         withinBatchCap &&
@@ -1688,9 +1718,11 @@ export class EngineJobAdminService {
           ? `BATCH_CAP_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds batch cap ${batchCapMicros} micros`
           : !withinMonthlyBudget
             ? `MONTHLY_BUDGET_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds available monthly budget ${budget.availableMicros} micros`
-            : searchCreditsSpent
-              ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
-              : undefined;
+            : serperCreditsSpent
+              ? `${SEARCH_CREDITS_EXHAUSTED}: Serper balance is spent; top it up in the Serper dashboard, then wait up to five minutes`
+              : braveCreditsSpent
+                ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
+                : undefined;
 
       return {
         resolvable: true,
@@ -2094,6 +2126,8 @@ export class EngineJobAdminService {
       scopeKey: input.scopeKey,
       actorId: actor?.actorId ?? null,
     });
+    // Starts now, or waits its turn behind this admin's other batches.
+    await this.queue?.startNext(actor?.actorId);
     return {
       jobId: result.jobId,
       created: result.created,
@@ -2138,7 +2172,7 @@ export class EngineJobAdminService {
     }
 
     const owner = `admin:${actor.actorId.trim()}`;
-    if (this.running.has(trimmedJobId) || this.running.has(owner)) {
+    if (this.running.has(trimmedJobId)) {
       return { jobId: trimmedJobId, alreadyRunning: true };
     }
 
@@ -2180,6 +2214,16 @@ export class EngineJobAdminService {
       });
     }
 
+    // One batch per admin: with another under way this one takes its turn.
+    if (
+      this.running.has(owner) ||
+      (existing.status === 'queued' &&
+        (await this.queue?.isBusy(actor.actorId.trim())))
+    ) {
+      await this.queue?.add(trimmedJobId);
+      return { jobId: trimmedJobId, alreadyRunning: true };
+    }
+
     this.running.add(trimmedJobId);
     this.running.add(owner);
     try {
@@ -2196,6 +2240,8 @@ export class EngineJobAdminService {
     } finally {
       this.running.delete(trimmedJobId);
       this.running.delete(owner);
+      for (const adminId of new Set([actor.actorId.trim(), existing.createdBy]))
+        await this.queue?.startNext(adminId);
     }
   }
 
@@ -2239,6 +2285,7 @@ export class EngineJobAdminService {
     job: EngineJobDocument,
     spend: { spentMicros: number; reservedMicros: number; calls: number },
     candidates: Record<string, number>,
+    queuePosition: number | null,
   ): Record<string, unknown> {
     const provenanceComplete =
       isGenerationSpecificationComplete(job.generationSpec) &&
@@ -2258,10 +2305,14 @@ export class EngineJobAdminService {
       mechanicKey: job.mechanicKey,
       targetCount: job.targetCount,
       status: job.status,
+      // «بالدور»: 1 is the next to start. Null when it is not in the queue.
+      queuePosition,
       pipelineStage: job.pipelineStage,
       attempts: job.attempts,
       cancellationRequested: job.cancellationRequested,
       awaitingReviewReason: job.awaitingReviewReason ?? null,
+      // «ولّدنا 13 من 15»: how far short the batch ended, and why.
+      shortfall: job.shortfall ?? null,
       lastError: job.lastError ?? null,
       specVersion: job.specVersion ?? job.generationSpec?.specVersion ?? null,
       generationSpec: job.generationSpec
@@ -2291,6 +2342,19 @@ export class EngineJobAdminService {
     };
   }
 
+  private async queuePositions(
+    jobs: readonly EngineJobDocument[],
+  ): Promise<Map<string, number>> {
+    const admins = new Set(
+      jobs.flatMap((job) =>
+        job.status === 'queued' && job.queuedAt && job.createdBy
+          ? [job.createdBy]
+          : [],
+      ),
+    );
+    return admins.size ? this.jobs.queuePositions([...admins]) : new Map();
+  }
+
   /** Progress for one job: stage, attempts, failure, and what it has spent. */
   async status(jobId: string): Promise<Record<string, unknown> | null> {
     const job = await this.jobs.findById(jobId);
@@ -2309,6 +2373,7 @@ export class EngineJobAdminService {
       job,
       spend,
       Object.fromEntries(counts.map((row) => [row._id, row.count])),
+      (await this.queuePositions([job])).get(jobId) ?? null,
     );
   }
 
@@ -2335,7 +2400,7 @@ export class EngineJobAdminService {
     const jobIds = page.items.map((job) =>
       String((job as { _id?: unknown })._id ?? ''),
     );
-    const [candidateRows, spends] = await Promise.all([
+    const [candidateRows, spends, positions] = await Promise.all([
       this.candidates.aggregate<{
         _id: { jobId: string; status: string };
         count: number;
@@ -2349,6 +2414,7 @@ export class EngineJobAdminService {
         },
       ]),
       Promise.all(jobIds.map((jobId) => this.budget.spentForJob(jobId))),
+      this.queuePositions(page.items),
     ]);
 
     const candidatesByJob = new Map<string, Record<string, number>>();
@@ -2368,6 +2434,7 @@ export class EngineJobAdminService {
         job,
         spends[idx] ?? { spentMicros: 0, reservedMicros: 0, calls: 0 },
         candidatesByJob.get(jobId) ?? {},
+        positions.get(jobId) ?? null,
       );
     });
 

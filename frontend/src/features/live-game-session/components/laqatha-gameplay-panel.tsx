@@ -45,7 +45,9 @@ function ClueCard({ clue }: { clue: LaqathaClueView }) {
         </p>
       )}
       {clue.modality === "image" && clue.media?.assets[0] && (
-        <div className="mt-2">
+        // A clue, not the stage: capped so a picture never outgrows the
+        // clues around it.
+        <div className="mt-2 [&>[data-testid=marhala-question-image]]:max-w-[18rem]">
           <MarhalaQuestionImage
             url={clue.media.assets[0].url}
             altText={clue.media.assets[0].altText ?? `الدليل ${clue.order}`}
@@ -189,7 +191,10 @@ export function LaqathaGameplayPanel({
         ) : null
       }
       className={
-        phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"
+        // The whole region the Match gives it, like every other mechanic's
+        // shared screen: in `max-w-6xl` the clues wrapped onto extra lines
+        // beside two empty margins and the film overflowed the television.
+        phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full"
       }
     >
       <div
@@ -197,7 +202,8 @@ export function LaqathaGameplayPanel({
         dir="rtl"
         data-testid="laqatha-panel"
       >
-        {view.phase !== "completed" && (
+        {/* Once the film is out, the reveal says what the clue was worth. */}
+        {view.phase !== "completed" && (phone || view.phase !== "resolved") && (
           <div
             className={
               phone
@@ -229,7 +235,14 @@ export function LaqathaGameplayPanel({
 
         {/* The shared board is the hero: the revealed clue ladder, biggest first. */}
         {!phone && view.clues.length > 0 && (
-          <ol className="space-y-3" data-testid="laqatha-clues">
+          // Two columns from a laptop up: five clues and a picture stacked in
+          // one column were taller than a television even zoomed to the
+          // smallest readable size, so the last clue scrolled out of the
+          // room's sight.
+          <ol
+            className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:space-y-0"
+            data-testid="laqatha-clues"
+          >
             {view.clues.map((clue) => (
               <ClueCard key={clue.order} clue={clue} />
             ))}

@@ -6,35 +6,35 @@ import { AuthoringContextUnavailableError } from '../application/authoring-conte
 import {
   ContentEngineInventoryController,
   parseAcceptanceDays,
-  parseCellTarget,
+  parseTargetMatches,
 } from './content-engine-inventory.controller';
 
-describe('parseCellTarget', () => {
-  it('defaults to 60', () => {
-    expect(parseCellTarget(undefined)).toBe(60);
-    expect(parseCellTarget('  ')).toBe(60);
+describe('parseTargetMatches', () => {
+  it('defaults to 5', () => {
+    expect(parseTargetMatches(undefined)).toBe(5);
+    expect(parseTargetMatches('  ')).toBe(5);
   });
 
-  it.each(['1', '60', '500', ' 42 '])('accepts %p', (raw) => {
-    expect(parseCellTarget(raw)).toBe(Number(raw.trim()));
+  it.each(['1', '5', '50', ' 42 '])('accepts %p', (raw) => {
+    expect(parseTargetMatches(raw)).toBe(Number(raw.trim()));
   });
 
   it.each([
     '0',
-    '501',
+    '51',
     '-5',
     '1.5',
     '6e1',
     'abc',
-    '60abc',
+    '5abc',
     '99999999999999999999',
-  ])('rejects %p with INVALID_TARGET', (raw) => {
-    expect(() => parseCellTarget(raw)).toThrow(BadRequestException);
+  ])('rejects %p with INVALID_MATCHES', (raw) => {
+    expect(() => parseTargetMatches(raw)).toThrow(BadRequestException);
     try {
-      parseCellTarget(raw);
+      parseTargetMatches(raw);
     } catch (error) {
       expect((error as BadRequestException).getResponse()).toMatchObject({
-        code: 'INVALID_TARGET',
+        code: 'INVALID_MATCHES',
       });
     }
   });
@@ -74,10 +74,10 @@ describe('ContentEngineInventoryController', () => {
 
   it('passes the parsed target to the summary and wraps it in data', async () => {
     const { controller, summary } = make();
-    await expect(controller.readSummary('75')).resolves.toEqual({
+    await expect(controller.readSummary('7')).resolves.toEqual({
       data: { worlds: [] },
     });
-    expect(summary).toHaveBeenCalledWith({ target: 75 });
+    expect(summary).toHaveBeenCalledWith({ targetMatches: 7 });
   });
 
   it('rejects a bad target before reading anything', async () => {
@@ -96,6 +96,27 @@ describe('ContentEngineInventoryController', () => {
     );
     await expect(controller.readSummary(undefined)).rejects.toBeInstanceOf(
       ServiceUnavailableException,
+    );
+  });
+});
+
+describe('ContentEngineInventoryController.read', () => {
+  it('reads every World for the production list, or one World', async () => {
+    const inventory = jest.fn(async () => ({ rows: [] }));
+    const controller = new ContentEngineInventoryController(
+      { inventory } as never,
+      {} as never,
+      {} as never,
+    );
+    await controller.read(undefined, undefined);
+    expect(inventory).toHaveBeenLastCalledWith({ targetMatches: 5 });
+    await controller.read(' anime ', '8');
+    expect(inventory).toHaveBeenLastCalledWith({
+      targetMatches: 8,
+      worldKey: 'anime',
+    });
+    await expect(controller.read(undefined, '0')).rejects.toBeInstanceOf(
+      BadRequestException,
     );
   });
 });

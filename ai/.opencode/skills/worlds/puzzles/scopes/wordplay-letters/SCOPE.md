@@ -30,7 +30,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
-| 1 | `plural-form` | جمع الكلمات ومفرداتها المألوفة | Text Layout | `multiple_choice` |
+| 1 | `plural-form` | مفرد وجمع الكلمات | Composed picture | `match` |
 | 2 | `anagram-rearrange` | إعادة ترتيب الحروف | Typographic Vector | `multiple_choice` |
 | 3 | `add-letter` | إضافة حرف لتوليد كلمة | Text Layout | `multiple_choice` |
 | 4 | `remove-letter` | حذف حرف لتوليد معنى | Text Layout | `multiple_choice` |
@@ -58,6 +58,11 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 26 | `survivor-words` | كم كلمة نجت؟ | Composed picture | `closest` |
 | 27 | `word-paths` | كم طريق للكلمة؟ | Composed picture | `closest` |
 | 28 | `column-words` | الأعمدة المتحركة | Composed picture | `closest` |
+| 29 | `synonym` | وش مرادفها؟ | Text only | `multiple_choice` |
+| 30 | `odd-letter-spot` | وين الحرف المختلف؟ | Composed picture | `closest` |
+| 31 | `sentence-dots-count` | كم نقطة في الجملة؟ | Composed picture | `closest` |
+| 32 | `letter-hunt-board` | كم مرة ظهر الحرف؟ | Composed picture | `closest` |
+| 33 | `sentence-dotted-ratio` | نسبة الحروف المنقوطة | Composed picture | `closest` |
 
 > Rows 16–18 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §10b–11. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

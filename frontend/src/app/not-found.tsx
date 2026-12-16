@@ -3,7 +3,7 @@ import { STATE_ACTION, StateCard } from "@/components/akwaan/state-card";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[70dvh] items-center px-4 py-12">
+    <main className="flex min-h-[calc(70dvh/var(--host-zoom,1))] items-center px-4 py-12">
       <StateCard
         data-testid="state-404"
         title="هالصفحة ضايعة في الفضاء"

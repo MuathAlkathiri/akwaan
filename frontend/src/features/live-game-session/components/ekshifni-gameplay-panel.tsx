@@ -493,7 +493,7 @@ export function EkshifniGameplayPanel({
                 }
                 regions={view.regions}
                 unmasked={view.phase === "resolved"}
-                imageClassName="max-h-[58vh]"
+                imageClassName="max-h-[calc(58vh/var(--host-zoom,1))]"
                 {...(view.revealedRegionIds.length
                   ? { newestRegionId: view.revealedRegionIds.at(-1) }
                   : {})}

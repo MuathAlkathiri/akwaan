@@ -123,6 +123,7 @@ describe("BatchQuickReview — broken odd-piece cards", () => {
 
     // Reject button still works and moves the card into "للرفض"
     fireEvent.click(within(maskCard).getByRole("button", { name: /رفض/ }));
+    fireEvent.click(within(maskCard).getByRole("button", { name: "غامض" }));
     expect(within(section).getByText(/1 للرفض/)).toBeInTheDocument();
     expect(within(section).getByText(/2 فشل تجهيز صورته/)).toBeInTheDocument();
   });

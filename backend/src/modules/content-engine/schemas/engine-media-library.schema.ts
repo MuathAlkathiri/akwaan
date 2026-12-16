@@ -1,6 +1,11 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
 import type {
+  CandidateMediaRights,
+  MediaVisualCheck,
+} from '../domain/candidate-media-plan';
+import type { EngineMediaLibraryApproval } from '../domain/library-growth';
+import type {
   EngineMediaLibraryProvenance,
   EngineMediaLibraryVehicle,
 } from '../domain/vehicle-photo';
@@ -13,6 +18,9 @@ import type {
  * the answer away. The library is the answer to both: the Admin uploads the
  * right picture one time, and every later question about that subject uses it
  * without searching.
+ *
+ * Since 2026-12-16 it also grows by itself: a picture found for a question the
+ * owner approved and published is kept here too (`approval` says where).
  */
 @Schema({ collection: 'engine_media_library', timestamps: true })
 export class EngineMediaLibraryDocument {
@@ -40,6 +48,15 @@ export class EngineMediaLibraryDocument {
   /** Optional source provenance (e.g. bulk owner ZIP import). */
   @Prop({ type: SchemaTypes.Mixed, default: undefined })
   provenance?: EngineMediaLibraryProvenance;
+  /** Set only on a picture saved from an approved question. */
+  @Prop({ type: SchemaTypes.Mixed, default: undefined })
+  approval?: EngineMediaLibraryApproval;
+  /** Rights as observed at approval; never a clearance. */
+  @Prop({ type: SchemaTypes.Mixed, default: undefined })
+  rights?: CandidateMediaRights;
+  /** The clean look already paid for, reused instead of looking again. */
+  @Prop({ type: SchemaTypes.Mixed, default: undefined })
+  visualCheck?: MediaVisualCheck | null;
   @Prop({ type: String, required: true }) createdBy!: string;
   @Prop({ type: String, required: true }) createdByEmail!: string;
 }
@@ -52,6 +69,7 @@ export const EngineMediaLibrarySchema = SchemaFactory.createForClass(
 
 EngineMediaLibrarySchema.index({ kind: 1, keys: 1 });
 EngineMediaLibrarySchema.index({ kind: 1, name: 1 }, { unique: true });
+EngineMediaLibrarySchema.index({ 'asset.sha256': 1 });
 EngineMediaLibrarySchema.index({ createdAt: -1 });
 EngineMediaLibrarySchema.index({
   kind: 1,

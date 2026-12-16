@@ -239,7 +239,7 @@ export class MatchContentSelector {
     const used = new Set(input.usedContentItemIds);
     const eligible = documents
       .map((document) =>
-        this.toSelectable(document, scopeSlugs.get(String(document.scopeId))),
+        toMatchSelectable(document, scopeSlugs.get(String(document.scopeId))),
       )
       .filter((item) => !used.has(item.id))
       .filter(
@@ -437,69 +437,70 @@ export class MatchContentSelector {
     }
     return selected;
   }
+}
 
-  private toSelectable(
-    document: {
-      _id: unknown;
-      worldId: unknown;
-      scopeId: unknown;
-      prompt?: unknown;
-      answerPayload?: { mode?: string };
-      media?: unknown;
-      mechanicPayload?: Record<string, unknown>;
-      isFallback?: boolean;
-    },
-    scopeSlug?: string,
-  ): MatchSelectableContentItem {
-    const payload = document.mechanicPayload ?? {};
-    const closestSlider =
-      payload.closestSlider && typeof payload.closestSlider === 'object'
-        ? (payload.closestSlider as { mode?: unknown })
-        : undefined;
-    return {
-      id: String(document._id),
-      worldId: String(document.worldId),
-      scopeId: String(document.scopeId),
-      answerMode: String(document.answerPayload?.mode ?? ''),
-      ...(scopeSlug ? { scopeSlug } : {}),
-      ...(document.prompt !== undefined ? { prompt: document.prompt } : {}),
-      ...(document.answerPayload !== undefined
-        ? { answerPayload: document.answerPayload }
-        : {}),
-      ...(document.media !== undefined ? { media: document.media } : {}),
-      ...(typeof payload.comboStage === 'number'
-        ? { comboStage: payload.comboStage }
-        : {}),
-      ...(typeof payload.marhalaDifficulty === 'string'
-        ? { marhalaDifficulty: payload.marhalaDifficulty }
-        : {}),
-      // A record still carrying the retired four-piece payload gets no
-      // version here, so the launcher's `isPlayableItem` never selects it.
-      ...(payload.variant === 'odd-piece' && payload.version === 2
-        ? {
-            oddPieceVersion: 2 as const,
-            ...(payload.difficulty === 'easy' ||
-            payload.difficulty === 'medium' ||
-            payload.difficulty === 'hard'
-              ? { oddPieceDifficulty: payload.difficulty }
-              : {}),
-          }
-        : {}),
-      ...(typeof payload.variant === 'string'
-        ? { mechanicVariant: payload.variant }
-        : {}),
-      ...(typeof payload.authorSafetyConfirmation === 'boolean'
-        ? { authorSafetyConfirmation: payload.authorSafetyConfirmation }
-        : {}),
-      ...(typeof closestSlider?.mode === 'string'
-        ? { closestSliderMode: closestSlider.mode }
-        : {}),
-      ...(subjectPresentationOf(payload)
-        ? { subjectPresentation: subjectPresentationOf(payload) }
-        : {}),
-      ...(document.isFallback === true ? { isFallback: true } : {}),
-    };
-  }
+/** A stored ContentItem as a launcher's `isPlayableItem` reads it. */
+export function toMatchSelectable(
+  document: {
+    _id: unknown;
+    worldId: unknown;
+    scopeId: unknown;
+    prompt?: unknown;
+    answerPayload?: { mode?: string };
+    media?: unknown;
+    mechanicPayload?: Record<string, unknown>;
+    isFallback?: boolean;
+  },
+  scopeSlug?: string,
+): MatchSelectableContentItem {
+  const payload = document.mechanicPayload ?? {};
+  const closestSlider =
+    payload.closestSlider && typeof payload.closestSlider === 'object'
+      ? (payload.closestSlider as { mode?: unknown })
+      : undefined;
+  return {
+    id: String(document._id),
+    worldId: String(document.worldId),
+    scopeId: String(document.scopeId),
+    answerMode: String(document.answerPayload?.mode ?? ''),
+    ...(scopeSlug ? { scopeSlug } : {}),
+    ...(document.prompt !== undefined ? { prompt: document.prompt } : {}),
+    ...(document.answerPayload !== undefined
+      ? { answerPayload: document.answerPayload }
+      : {}),
+    ...(document.media !== undefined ? { media: document.media } : {}),
+    ...(typeof payload.comboStage === 'number'
+      ? { comboStage: payload.comboStage }
+      : {}),
+    ...(typeof payload.marhalaDifficulty === 'string'
+      ? { marhalaDifficulty: payload.marhalaDifficulty }
+      : {}),
+    // A record still carrying the retired four-piece payload gets no
+    // version here, so the launcher's `isPlayableItem` never selects it.
+    ...(payload.variant === 'odd-piece' && payload.version === 2
+      ? {
+          oddPieceVersion: 2 as const,
+          ...(payload.difficulty === 'easy' ||
+          payload.difficulty === 'medium' ||
+          payload.difficulty === 'hard'
+            ? { oddPieceDifficulty: payload.difficulty }
+            : {}),
+        }
+      : {}),
+    ...(typeof payload.variant === 'string'
+      ? { mechanicVariant: payload.variant }
+      : {}),
+    ...(typeof payload.authorSafetyConfirmation === 'boolean'
+      ? { authorSafetyConfirmation: payload.authorSafetyConfirmation }
+      : {}),
+    ...(typeof closestSlider?.mode === 'string'
+      ? { closestSliderMode: closestSlider.mode }
+      : {}),
+    ...(subjectPresentationOf(payload)
+      ? { subjectPresentation: subjectPresentationOf(payload) }
+      : {}),
+    ...(document.isFallback === true ? { isFallback: true } : {}),
+  };
 }
 
 /**

@@ -1,13 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PricingUnavailableError } from './content-engine.constants';
+import { promptCacheControl } from './prompt-cache';
+
+const UNPRICED_CACHE_WRITE = 2;
+const UNPRICED_CACHE_READ = 1;
 
 /** Token counts as a provider reports them. */
 export interface TokenUsage {
+  /** Every input token, the cached ones included. */
   promptTokens?: number;
   completionTokens?: number;
+  /** Of `promptTokens`: written to the provider's prompt cache. */
+  cacheCreationTokens?: number;
+  /** Of `promptTokens`: read back from it. */
+  cacheReadTokens?: number;
   /** Reasoning/thinking tokens, where a provider bills them separately. */
   reasoningTokens?: number;
+}
+
+export interface ExpectedTokens {
+  promptTokens: number;
+  maxOutputTokens: number;
+  /** Of `promptTokens`: the part that may have to be written to the cache. */
+  cacheablePromptTokens?: number;
 }
 
 export interface ModelRate {
@@ -17,6 +33,13 @@ export interface ModelRate {
   outputMicrosPerMillion?: number;
   /** Defaults to the output rate when a provider bills reasoning as output. */
   reasoningMicrosPerMillion?: number;
+  /**
+   * Cached input as a multiple of the input rate. A write is 2 at the one-hour
+   * lifetime and 1.25 at five minutes; a read is 0.05 on Sonnet 5.5. Left out,
+   * a write is charged at 2 and a read in full, so nothing is undercounted.
+   */
+  cacheWriteMultiplier?: number;
+  cacheReadMultiplier?: number;
   /** Micros of SAR per generated or edited image. */
   perImageMicros?: number;
   /** Micros of SAR per non-token API call (e.g. segmentation). */
@@ -84,8 +107,14 @@ export class EnginePricingService {
     }
     const reasoningRate =
       rate.reasoningMicrosPerMillion ?? rate.outputMicrosPerMillion;
+    const written = usage.cacheCreationTokens ?? 0;
+    const read = usage.cacheReadTokens ?? 0;
+    const inputTokens =
+      Math.max(0, (usage.promptTokens ?? 0) - written - read) +
+      written * (rate.cacheWriteMultiplier ?? UNPRICED_CACHE_WRITE) +
+      read * (rate.cacheReadMultiplier ?? UNPRICED_CACHE_READ);
     const micros =
-      ((usage.promptTokens ?? 0) * rate.inputMicrosPerMillion +
+      (inputTokens * rate.inputMicrosPerMillion +
         (usage.completionTokens ?? 0) * rate.outputMicrosPerMillion +
         (usage.reasoningTokens ?? 0) * reasoningRate) /
       1_000_000;
@@ -117,11 +146,15 @@ export class EnginePricingService {
   estimateMicros(
     provider: string,
     model: string,
-    expected: { promptTokens: number; maxOutputTokens: number },
+    expected: ExpectedTokens,
   ): number {
     return this.costMicros(provider, model, {
       promptTokens: expected.promptTokens,
       completionTokens: expected.maxOutputTokens,
+      // As if nothing is cached yet, which is the dear case.
+      ...(expected.cacheablePromptTokens && promptCacheControl(this.config)
+        ? { cacheCreationTokens: expected.cacheablePromptTokens }
+        : {}),
     });
   }
 }

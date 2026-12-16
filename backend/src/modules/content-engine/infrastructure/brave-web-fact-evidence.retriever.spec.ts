@@ -146,7 +146,7 @@ describe('factEvidenceRetrieverFor', () => {
     ).toBeInstanceOf(WigoloFactEvidenceRetriever);
   });
 
-  it('uses Brave only when named, and only with its key', () => {
+  it('uses Brave only when explicitly enabled, named, and given its key', () => {
     expect(
       factEvidenceRetrieverFor(
         config({
@@ -156,10 +156,25 @@ describe('factEvidenceRetrieverFor', () => {
         }),
         wigolo,
       ),
+    ).toBeUndefined();
+    expect(
+      factEvidenceRetrieverFor(
+        config({
+          ...on,
+          ENGINE_EVIDENCE_RETRIEVAL_PROVIDER: 'Brave',
+          ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED: 'true',
+          ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY: 'k',
+        }),
+        wigolo,
+      ),
     ).toBeInstanceOf(BraveWebFactEvidenceRetriever);
     expect(
       factEvidenceRetrieverFor(
-        config({ ...on, ENGINE_EVIDENCE_RETRIEVAL_PROVIDER: 'brave' }),
+        config({
+          ...on,
+          ENGINE_EVIDENCE_RETRIEVAL_PROVIDER: 'brave',
+          ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED: 'true',
+        }),
         wigolo,
       ),
     ).toBeUndefined();

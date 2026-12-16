@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AkwaanBackground } from "@/components/akwaan/akwaan-background";
 import { cn } from "@/lib/utils";
 import { MATCH_SETUP_ROUTE } from "@/features/match-setup";
+import { useHostScale } from "./use-host-scale";
 
 /**
  * The player journey: home, a World, and the Match itself. These screens own their
@@ -80,12 +81,24 @@ export function isMatchPath(pathname: string) {
   // site chrome, and a host who lands there has not started anything yet.
   return (
     (pathname.startsWith("/matches/") && pathname !== MATCH_SETUP_ROUTE) ||
-    pathname.startsWith("/join/")
+    pathname.startsWith("/join/") ||
+    isHostScreensBenchPath(pathname)
   );
 }
 
 export function isHostMatchPath(pathname: string) {
-  return pathname.startsWith("/matches/") && pathname !== MATCH_SETUP_ROUTE;
+  return (
+    (pathname.startsWith("/matches/") && pathname !== MATCH_SETUP_ROUTE) ||
+    isHostScreensBenchPath(pathname)
+  );
+}
+
+/**
+ * The development bench that renders the host's Match screens from fixtures
+ * (`app/dev/host-screens`). It is laid out exactly like a Match.
+ */
+export function isHostScreensBenchPath(pathname: string) {
+  return pathname.startsWith("/dev/host-screens");
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -97,6 +110,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const isAuth = isAuthPath(pathname);
   const isFullscreenTutorialPreview = isFullscreenTutorialPreviewPath(pathname);
   const isAdmin = isAdminPath(pathname);
+  // Host screens are drawn to the size of the room's screen.
+  useHostScale(pathname);
   // The retired identity painted a dark purple canvas behind every authenticated
   // player screen. Akwaan is one warm room: the surface comes from the tokens, and
   // nothing paints over it.
@@ -126,7 +141,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           "relative z-10 flex-1",
           isAuth || isAdmin
             ? "min-h-screen"
-            : !isPairedMatch && "min-h-[calc(100vh-5.5rem)]",
+            : !isPairedMatch &&
+                "min-h-[calc(100vh/var(--host-zoom,1)_-_5.5rem)]",
         )}
       >
         {bare ? (

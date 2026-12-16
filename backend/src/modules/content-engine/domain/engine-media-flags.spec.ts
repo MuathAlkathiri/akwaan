@@ -1,6 +1,8 @@
 import {
+  braveDiscoveryKey,
   commonsDiscoveryEnabled,
   resolveEngineMediaFlags,
+  serperDiscoveryKey,
 } from './engine-media-flags';
 
 const config = (values: Record<string, string>) => ({
@@ -137,5 +139,48 @@ describe('commonsDiscoveryEnabled', () => {
       imageSegmentation: false,
       wigoloDiscovery: false,
     });
+  });
+});
+
+describe('serperDiscoveryKey & braveDiscoveryKey', () => {
+  const enrichmentOn = {
+    CONTENT_ENGINE_ENABLED: 'true',
+    ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+  };
+
+  it('returns Serper key only when enrichment is on', () => {
+    expect(
+      serperDiscoveryKey(
+        config({ ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY: 'sk-1' }),
+      ),
+    ).toBeNull();
+    expect(
+      serperDiscoveryKey(
+        config({
+          ...enrichmentOn,
+          ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY: ' sk-1 ',
+        }),
+      ),
+    ).toBe('sk-1');
+  });
+
+  it('keeps Brave paused unless ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED is truthy', () => {
+    expect(
+      braveDiscoveryKey(
+        config({
+          ...enrichmentOn,
+          ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY: 'bk-1',
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      braveDiscoveryKey(
+        config({
+          ...enrichmentOn,
+          ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED: 'true',
+          ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY: 'bk-1',
+        }),
+      ),
+    ).toBe('bk-1');
   });
 });

@@ -25,9 +25,9 @@ const clip = (
 });
 
 describe('the pinned «تقليد الصوت» registry', () => {
-  it('ships the owner’s list valid, in nine Scopes, all from YouTube', () => {
+  it('ships the owner’s list valid across Music and Anime Scopes, all from YouTube', () => {
     expect(validatePinnedVoiceMimicClips(VOICE_MIMIC_CLIPS)).toEqual([]);
-    expect(VOICE_MIMIC_CLIPS).toHaveLength(31);
+    expect(VOICE_MIMIC_CLIPS).toHaveLength(55);
     const perScope = (scope: string) =>
       pinnedVoiceMimicClipsForScope(scope).length;
     expect({
@@ -41,6 +41,13 @@ describe('the pinned «تقليد الصوت» registry', () => {
       'levantine-music': perScope('levantine-music'),
       sheilat: perScope('sheilat'),
       'zaman-al-tayyibin': perScope('zaman-al-tayyibin'),
+      'attack-on-titan': perScope('attack-on-titan'),
+      naruto: perScope('naruto'),
+      'one-piece': perScope('one-piece'),
+      'dragon-ball': perScope('dragon-ball'),
+      'jujutsu-kaisen': perScope('jujutsu-kaisen'),
+      'demon-slayer': perScope('demon-slayer'),
+      bleach: perScope('bleach'),
     }).toEqual({
       'saudi-music': 4,
       'gulf-music': 4,
@@ -53,6 +60,13 @@ describe('the pinned «تقليد الصوت» registry', () => {
       sheilat: 2,
       // No clip yet: its voice-mimic slots stay the model's.
       'zaman-al-tayyibin': 0,
+      'attack-on-titan': 3,
+      naruto: 4,
+      'one-piece': 5,
+      'dragon-ball': 2,
+      'jujutsu-kaisen': 4,
+      'demon-slayer': 3,
+      bleach: 3,
     });
     for (const clip of VOICE_MIMIC_CLIPS) {
       expect([clip.key, Object.keys(clip.source)]).toEqual([
@@ -117,7 +131,7 @@ describe('the pinned «تقليد الصوت» registry', () => {
       { maxRecordSeconds: 9 },
       'maxRecordSeconds',
     ],
-    ['a Scope outside Music', { scopeKey: 'naruto' }, 'scopeKey'],
+    ['an unsupported Scope', { scopeKey: 'unknown-scope' }, 'scopeKey'],
     [
       'an empty transcript',
       { referenceTranscript: ' ' },
