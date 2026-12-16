@@ -84,7 +84,12 @@ import {
   searchRequestBudget,
 } from '../domain/search-request-budget';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
-import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import { serperCreditsExhausted } from '../infrastructure/serper-http';
+import {
+  ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY,
+  ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY,
+} from '../domain/content-engine.constants';
+import { braveSearchEnabled } from '../domain/engine-media-flags';
 import {
   attachedFilesOf,
   missingRequiredPicture,
@@ -373,13 +378,16 @@ export class ContentEngineOrchestratorService {
 
       // A spent search balance would leave every question of the batch
       // without a fact check, a judgement or a picture: refuse before the
-      // paid generation rather than after it (2026-12-05, Brave 402).
-      if (
-        !rows.length &&
+      // paid generation rather than after it.
+      const serperSpent = serperCreditsExhausted(
+        this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
+      );
+      const braveSpent =
+        braveSearchEnabled(this.config) &&
         braveCreditsExhausted(
           this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
-        )
-      ) {
+        );
+      if (!rows.length && (serperSpent || braveSpent)) {
         await this.jobs.awaitReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,

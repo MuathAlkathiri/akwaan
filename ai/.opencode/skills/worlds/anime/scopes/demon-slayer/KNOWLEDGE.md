@@ -116,6 +116,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 {
   "version": 1,
   "scope": "anime.demon-slayer",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-anime",
     "title": "Demon Slayer: Kimetsu no Yaiba",
@@ -1378,7 +1379,8 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "imageAcquisition": "retrieve"
     },
     {
       "familyKey": "voice-mimic",
