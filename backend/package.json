@@ -39,6 +39,7 @@
     "migrate:remove-legacy-tutorial-text": "ts-node -r tsconfig-paths/register src/scripts/migrate-remove-legacy-tutorial-text.ts",
     "migrate:media-library-keys": "ts-node -r tsconfig-paths/register src/scripts/migrate-media-library-keys.ts",
     "migrate:media-library-keys:dist": "node dist/scripts/migrate-media-library-keys.js",
+    "backfill:media-library": "ts-node --project tsconfig.json -r tsconfig-paths/register ../ai/scripts/backfill_media_library.ts",
     "provision:production-mechanics": "ts-node -r tsconfig-paths/register src/scripts/provision-production-mechanics.ts",
     "provision:production-mechanics:dist": "node dist/scripts/provision-production-mechanics.js",
     "import:questions": "ts-node -r dotenv/config src/scripts/import-reviewed-questions.ts",

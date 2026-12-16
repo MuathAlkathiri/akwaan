@@ -223,6 +223,8 @@ EngineCandidateSchema.index({ candidateId: 1 }, { unique: true });
 EngineCandidateSchema.index({ jobId: 1, ordinal: 1 }, { unique: true });
 EngineCandidateSchema.index({ jobId: 1, status: 1 });
 EngineCandidateSchema.index({ reviewStatus: 1, updatedAt: -1 });
+/** Which questions already show a media-library picture. */
+EngineCandidateSchema.index({ 'mediaPlan.asset.url': 1 });
 /** Candidate-first completeness scan: bounded approved set in deterministic order. */
 EngineCandidateSchema.index({
   reviewStatus: 1,

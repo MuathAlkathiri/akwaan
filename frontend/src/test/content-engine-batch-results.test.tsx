@@ -120,6 +120,44 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("pictures the library saved a search for", () => {
+  const withPicture = (id: string, provider: string, acquisition = "retrieve", mimetype = "image/jpeg") =>
+    candidate(id, {
+      mediaPlan: [
+        {
+          slotKey: "item-image",
+          purpose: "gameplay",
+          required: true,
+          status: "resolved",
+          asset: { url: `/uploads/${id}.jpg`, mimetype },
+          provenance: { acquisition, provider },
+        },
+      ],
+    } as Partial<ReviewCandidate>);
+
+  it("counts them beside the batch, leaving out drawings and sounds", async () => {
+    openPage(
+      [job()],
+      [
+        withPicture("a", "media-library", "upload"),
+        withPicture("b", "media-library", "upload"),
+        withPicture("c", "brave-search"),
+        withPicture("d", "akwaan-composer", "generate"),
+        withPicture("e", "itunes-preview", "retrieve", "audio/mpeg"),
+      ],
+    );
+    expect(await screen.findByTestId("batch-block-library")).toHaveTextContent(
+      "صور من المكتبة: 2 من 3 (بدون بحث)",
+    );
+  });
+
+  it("says nothing for a batch with no such picture", async () => {
+    openPage([job()], [candidate("a")]);
+    await screen.findByText("سؤال a");
+    expect(screen.queryByTestId("batch-block-library")).not.toBeInTheDocument();
+  });
+});
+
 describe("a batch waiting for its turn", () => {
   const old = new Date(Date.now() - 60 * 60_000).toISOString();
 

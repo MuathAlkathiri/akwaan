@@ -50,6 +50,7 @@ interface LibraryRow {
   aliases?: string[] | null;
   keys?: string[] | null;
   vehicle?: Parameters<typeof storedEntryKeys>[0]['vehicle'];
+  approval?: Parameters<typeof storedEntryKeys>[0]['approval'];
 }
 
 function databaseLabel(uri: string): string {
@@ -85,6 +86,7 @@ export class MediaLibraryRekey {
             aliases: 1,
             keys: 1,
             vehicle: 1,
+            approval: 1,
           },
         },
       )

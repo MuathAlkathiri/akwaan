@@ -86,6 +86,8 @@ const build = (options: {
   web?: DiscoveredMedia[];
   /** The Admin's own picture for the subject, when the library has one. */
   owned?: { url: string } | null;
+  /** Several, in the library's own order, with what each records. */
+  held?: Array<{ url: string } & Record<string, unknown>>;
   /** Verdict per image title; presence switches the visual check on. */
   looks?: Record<string, 'clear' | 'leaks' | 'unchecked' | 'off-subject'>;
 }) => {
@@ -121,21 +123,22 @@ const build = (options: {
   });
   const visual = { isAvailable: () => options.looks !== undefined, check };
   const find = jest.fn(async () =>
-    options.owned
-      ? {
-          id: 'entry-1',
-          name: 'Arsène Wenger',
-          asset: {
-            url: options.owned.url,
-            mimetype: 'image/png',
-            width: 600,
-            height: 600,
-            sha256: 'c'.repeat(64),
-          },
-        }
-      : null,
+    (options.held ?? (options.owned ? [options.owned] : [])).map(
+      (entry, at) => ({
+        id: `entry-${at + 1}`,
+        name: 'Arsène Wenger',
+        asset: {
+          url: entry.url,
+          mimetype: 'image/png',
+          width: 600,
+          height: 600,
+          sha256: 'c'.repeat(64),
+        },
+        ...entry,
+      }),
+    ),
   );
-  const library = { find };
+  const library = { findAll: find };
   const service = new CandidateMediaEnrichmentService(
     {
       discover,
@@ -969,6 +972,10 @@ describe('CandidateMediaEnrichmentService', () => {
       expect(find).toHaveBeenCalledWith(
         ['Arsène Wenger', 'أرسين فينغر'],
         'person',
+        expect.objectContaining({
+          scopeKey: 'premier-league',
+          mechanicKey: 'bomb',
+        }),
       );
       expect(discover).not.toHaveBeenCalled();
       expect(ingestRemote).not.toHaveBeenCalled();
@@ -1140,6 +1147,7 @@ describe('CandidateMediaEnrichmentService', () => {
             'غانتون',
           ],
           'place',
+          expect.anything(),
         );
       });
     });
@@ -1163,6 +1171,149 @@ describe('CandidateMediaEnrichmentService', () => {
       const [used] = kept.set.mediaPlan as CandidateMediaSlot[];
       expect(used.asset?.url).toBe(PUBLIC);
       expect(used.visualCheck).toEqual({ status: 'clear' });
+    });
+
+    describe('pictures kept from approved questions', () => {
+      const context = {
+        purpose: 'gameplay',
+        realm: null,
+        framing: null,
+        photographOnly: false,
+      };
+      const kept = (name: string, over: Record<string, unknown> = {}) => ({
+        id: name,
+        url: `https://media.example/${name}.jpg`,
+        provenance: {
+          provider: 'brave-search',
+          sourceUrl: `https://site.example/${name}.jpg`,
+        },
+        visualCheck: { status: 'clear' },
+        approval: { context },
+        ...over,
+      });
+      const slotOf = (outcome: { set: Record<string, unknown> }) =>
+        (outcome.set.mediaPlan as CandidateMediaSlot[])[0];
+
+      it('reuses the clean look already paid for: no search and no vision call', async () => {
+        const { service, check, discover } = build({
+          held: [kept('one')],
+          looks: {},
+        });
+        const outcome = await service.enrich(checked());
+        expect(check).not.toHaveBeenCalled();
+        expect(discover).not.toHaveBeenCalled();
+        expect(slotOf(outcome)).toMatchObject({
+          asset: { url: 'https://media.example/one.jpg' },
+          provenance: {
+            provider: 'media-library',
+            libraryEntryId: 'one',
+            sourceUrl: 'https://site.example/one.jpg',
+          },
+          visualCheck: { status: 'clear' },
+          review: null,
+        });
+      });
+
+      it('still looks when the entry has no verdict', async () => {
+        const { service, check } = build({
+          held: [kept('one', { visualCheck: undefined })],
+          looks: {},
+        });
+        await service.enrich(checked());
+        expect(check).toHaveBeenCalledTimes(1);
+      });
+
+      it('still looks when the question measures a colour', async () => {
+        const { service, check } = build({ held: [kept('one')], looks: {} });
+        await service.enrich({
+          ...checked(),
+          authoring: { ...authoring, colourTargetPart: 'jacket' },
+        });
+        expect(check).toHaveBeenCalledWith(
+          expect.objectContaining({
+            imageUrl: 'https://media.example/one.jpg',
+            colourTargetPart: 'jacket',
+          }),
+        );
+      });
+
+      it('holds a kept picture to a real-photo family’s size', async () => {
+        const { service, check } = build({
+          held: [kept('one')],
+          looks: {},
+          found: [],
+        });
+        await service.enrich({
+          ...checked(),
+          authoring: {
+            ...authoring,
+            mediaIntent: { ...authoring.mediaIntent, photographOnly: true },
+          },
+        });
+        // 600×600 is under TV size for a real-photo family: not even looked at.
+        expect(check).not.toHaveBeenCalled();
+      });
+
+      it('tries the next picture when the look rejects one, then searches', async () => {
+        const unseen = { visualCheck: undefined };
+        const second = build({
+          held: [kept('one', unseen), kept('two', unseen)],
+          looks: { one: 'leaks' },
+        });
+        expect(slotOf(await second.service.enrich(checked())).asset?.url).toBe(
+          'https://media.example/two.jpg',
+        );
+        expect(second.discover).not.toHaveBeenCalled();
+
+        const none = build({
+          held: [kept('one', unseen), kept('two', unseen)],
+          looks: { one: 'leaks', two: 'off-subject' },
+        });
+        const outcome = await none.service.enrich(checked());
+        expect(none.discover).toHaveBeenCalled();
+        expect(slotOf(outcome).provenance?.provider).toBe('wikimedia-commons');
+      });
+
+      it('searches when the library has nothing left to offer', async () => {
+        const { service, discover } = build({ held: [], looks: {} });
+        await service.enrich(checked());
+        expect(discover).toHaveBeenCalled();
+      });
+
+      it('gives two questions of one batch different pictures', async () => {
+        const { service } = build({
+          held: [kept('one'), kept('two')],
+          looks: {},
+        });
+        const ask = (candidateId: string) =>
+          service.enrich({
+            ...checked(),
+            check: {
+              jobId: 'job-1',
+              candidateId,
+              question: 'من هذا؟',
+              acceptedAnswers: [],
+            },
+          });
+        const both = await Promise.all([ask('cand-1'), ask('cand-2')]);
+        expect(both.map((outcome) => slotOf(outcome).asset?.url)).toEqual([
+          'https://media.example/one.jpg',
+          'https://media.example/two.jpg',
+        ]);
+      });
+
+      it('does not pay to look again at what the first try refused', async () => {
+        const { service, check } = build({
+          held: [kept('one', { visualCheck: undefined })],
+          looks: { one: 'leaks' },
+          found: [],
+        });
+        const first = await service.enrich(checked());
+        expect(first.tried).toContain('https://media.example/one.jpg');
+        check.mockClear();
+        await service.enrich({ ...checked(), retryAfter: first.tried });
+        expect(check).not.toHaveBeenCalled();
+      });
     });
 
     it('does not show a local address to a model, and records that nobody looked', async () => {

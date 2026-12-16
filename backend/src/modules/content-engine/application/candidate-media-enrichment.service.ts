@@ -44,6 +44,7 @@ import {
   MyInstantsAudioDiscoveryProvider,
 } from '../infrastructure/myinstants-audio.discovery';
 import { MediaDiscoveryService } from './media-discovery.service';
+import { pictureContextOf, verdictStillHolds } from '../domain/library-growth';
 import {
   MEDIA_LIBRARY_PROVIDER,
   MediaLibraryService,
@@ -275,6 +276,9 @@ export class CandidateMediaEnrichmentService {
   /** Bounded per-job counter enforcing `ENGINE_GEMINI_IMAGE_CLEAN_MAX_PER_JOB`. */
   private readonly geminiCleanCountsByJob = new Map<string, number>();
 
+  /** Library entries a running batch has taken: job → entry → question. */
+  private readonly libraryClaims = new Map<string, Map<string, string>>();
+
   /** Replaced in tests; production waits for real. */
   pause: (ms: number) => Promise<void> = (ms) =>
     new Promise((done) => setTimeout(done, ms));
@@ -357,6 +361,33 @@ export class CandidateMediaEnrichmentService {
       const oldest = this.geminiCleanCountsByJob.keys().next().value;
       if (oldest !== undefined) this.geminiCleanCountsByJob.delete(oldest);
     }
+  }
+
+  private claimEntry(
+    check: MediaEnrichmentInput['check'],
+    entryId: string,
+  ): boolean {
+    if (!check) return true;
+    let claims = this.libraryClaims.get(check.jobId);
+    if (!claims) {
+      claims = new Map();
+      this.libraryClaims.set(check.jobId, claims);
+      if (this.libraryClaims.size > 200) {
+        const oldest = this.libraryClaims.keys().next().value;
+        if (oldest !== undefined) this.libraryClaims.delete(oldest);
+      }
+    }
+    const holder = claims.get(entryId);
+    if (holder && holder !== check.candidateId) return false;
+    claims.set(entryId, check.candidateId);
+    return true;
+  }
+
+  private releaseEntry(
+    check: MediaEnrichmentInput['check'],
+    entryId: string,
+  ): void {
+    if (check) this.libraryClaims.get(check.jobId)?.delete(entryId);
   }
 
   /** False when no discovery provider is switched on. */
@@ -635,74 +666,125 @@ export class CandidateMediaEnrichmentService {
         unresolved.push(requirement.slotKey);
       };
 
-      // The Admin's own picture for this subject, if they have uploaded one:
-      // already chosen, already stored, so nothing is searched for or fetched.
+      // The library's picture for this subject, uploaded by the Admin or kept
+      // from a question they approved: already chosen, already stored, so
+      // nothing is searched for or fetched.
       // A bank entry's own names are asked first, in this order, and the
       // first that names a row of this kind wins: the entry's subject and
       // answer, then the model's subject, then the entry's other accepted
       // spellings (GTA prod 2026-12-13: «Ganton locator map GTA San Andreas»
       // missed the Admin's «Ganton» map).
-      const owned = await this.library?.find(
-        [
-          ...(intent.libraryNames ?? []),
-          intent.subject,
-          intent.subjectAr,
-          ...(intent.libraryAliases ?? []),
-        ],
-        intent.kind,
-      );
-      if (owned) {
+      const asked = pictureContextOf(intent, requirement.purpose);
+      const held =
+        (await this.library?.findAll(
+          [
+            ...(intent.libraryNames ?? []),
+            intent.subject,
+            intent.subjectAr,
+            ...(intent.libraryAliases ?? []),
+          ],
+          intent.kind,
+          {
+            scopeKey: input.scopeKey,
+            mechanicKey: input.mechanicKey,
+            context: asked,
+            ...(input.check ? { candidateId: input.check.candidateId } : {}),
+          },
+        )) ?? [];
+      let fromLibrary = false;
+      for (const owned of held) {
+        const { url } = owned.asset;
+        const source = owned.provenance?.sourceUrl;
+        if (excluded.has(url) || (source && excluded.has(source))) continue;
+        if (
+          strict &&
+          owned.approval &&
+          !photoLargeEnough(
+            owned.provenance?.provider ?? '',
+            owned.asset.width,
+            owned.asset.height,
+          )
+        )
+          continue;
+        // Questions of one batch look for pictures together: the first to
+        // reach an entry holds it.
+        if (!this.claimEntry(input.check, owned.id)) continue;
+        tried.add(url);
+        const clean =
+          owned.approval &&
+          !colourTargetPart &&
+          verdictStillHolds(owned.visualCheck, owned.approval.context, asked)
+            ? owned.visualCheck
+            : undefined;
         // Only a public address can be shown to a model; a local one is used
         // unlooked-at, which records as "nobody looked", never as clear.
-        const seen = /^https:\/\//i.test(owned.asset.url)
-          ? await lookAt(owned.asset.url, true)
-          : undefined;
+        const isPublic = /^https:\/\//i.test(url);
+        const seen =
+          clean ??
+          (isPublic
+            ? await lookAt(
+                url,
+                // Approved for a looser family, it is asked what this one asks.
+                !owned.approval ||
+                  owned.approval.context.photographOnly ||
+                  !asked.photographOnly,
+              )
+            : undefined);
         const usableOwned =
           seen?.status !== 'leaks' &&
           seen?.status !== 'off-subject' &&
           (!colourTargetPart ||
-            !/^https:\/\//i.test(owned.asset.url) ||
+            !isPublic ||
             typeof seen?.extractedHue === 'number');
-        if (usableOwned) {
-          const next = replaceMediaSlotAsset(
-            { mediaPlan: plan, mediaReviewRevision: revision },
-            {
-              requirement,
-              expectedMediaReviewRevision: revision,
-              asset: owned.asset,
-              provenance: {
-                acquisition: 'upload',
-                provider: MEDIA_LIBRARY_PROVIDER,
-              },
-              rights: { status: 'UNKNOWN', source: 'unrecorded' },
-            },
-          );
-          plan = next.mediaPlan.map((entry) =>
-            entry.slotKey === requirement.slotKey && seen
-              ? { ...entry, visualCheck: seen }
-              : entry,
-          );
-          revision = next.mediaReviewRevision;
-          set[`draft.${requirement.targetPath}`] = {
-            type: requirement.mediaType,
-            assets: [
-              {
-                url: owned.asset.url,
-                ...(intent.altText
-                  ? { altText: intent.altText.slice(0, 200) }
-                  : {}),
-              },
-            ],
-          };
-          if (colourTargetPart && typeof seen?.extractedHue === 'number') {
-            set['draft.answerPayload.correctValue'] = seen.extractedHue;
-          }
-          touched = true;
-          resolved.push(requirement.slotKey);
+        // It shows the answer for this particular question: try the next.
+        if (!usableOwned) {
+          this.releaseEntry(input.check, owned.id);
           continue;
         }
-        // It shows the answer for this particular question: search instead.
+        const next = replaceMediaSlotAsset(
+          { mediaPlan: plan, mediaReviewRevision: revision },
+          {
+            requirement,
+            expectedMediaReviewRevision: revision,
+            asset: owned.asset,
+            provenance: {
+              acquisition: 'upload',
+              provider: MEDIA_LIBRARY_PROVIDER,
+              libraryEntryId: owned.id,
+              ...(source ? { sourceUrl: source } : {}),
+              ...(owned.provenance?.licenceNote
+                ? { licenceNote: owned.provenance.licenceNote }
+                : {}),
+            },
+            rights: owned.rights ?? { status: 'UNKNOWN', source: 'unrecorded' },
+          },
+        );
+        plan = next.mediaPlan.map((entry) =>
+          entry.slotKey === requirement.slotKey && seen
+            ? { ...entry, visualCheck: seen }
+            : entry,
+        );
+        revision = next.mediaReviewRevision;
+        set[`draft.${requirement.targetPath}`] = {
+          type: requirement.mediaType,
+          assets: [
+            {
+              url,
+              ...(intent.altText
+                ? { altText: intent.altText.slice(0, 200) }
+                : {}),
+            },
+          ],
+        };
+        if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+          set['draft.answerPayload.correctValue'] = seen.extractedHue;
+        }
+        touched = true;
+        resolved.push(requirement.slotKey);
+        fromLibrary = true;
+        break;
       }
+      if (fromLibrary) continue;
 
       let found: DiscoveredMedia[];
       let webAsked = false;
