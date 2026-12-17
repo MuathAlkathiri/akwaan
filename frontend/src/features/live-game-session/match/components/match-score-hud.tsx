@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { MATCH_DOUBLE_VISIBLE } from "../double-visibility";
+import { useLaptopBoard } from "./use-laptop-board";
 
 export interface HudTeam {
   id: string;
@@ -43,6 +45,13 @@ export function MatchScoreHud({
   onArmDouble: (teamId: string) => void;
 }) {
   const isPending = Boolean(pending);
+  // On the laptop board the ±1 buttons wait behind the score itself, one team
+  // at a time, and are put away again whenever scoring closes.
+  const tucked = useLaptopBoard() && canScore;
+  const [openTeamId, setOpenTeamId] = useState<string>();
+  useEffect(() => {
+    if (!tucked) setOpenTeamId(undefined);
+  }, [tucked]);
   return (
     <div
       data-testid="match-score-hud"
@@ -55,6 +64,55 @@ export function MatchScoreHud({
         );
         const isActive = team.id === activeTeamId;
         const token = doubles?.find((d) => d.teamId === team.id);
+        const scoreOpen = !tucked || openTeamId === team.id;
+        const nameTag = (
+          <span className="flex items-center gap-1 sm:contents">
+            <span
+              aria-hidden
+              className={cn(
+                "size-3 shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] sm:size-[18px]",
+                identity.dot,
+              )}
+            />
+            <span
+              // Whole, never cut: the names are short and fixed («الفريق
+              // الأول» / «الفريق الثاني»), and "الفريق الـ…" on the shared
+              // screen hid which side was which. The type steps down with
+              // the width instead.
+              className="shrink-0 whitespace-nowrap font-display text-small font-extrabold text-[hsl(var(--brand-navy))] sm:text-body lg:text-lead xl:text-h3"
+              title={team.name}
+            >
+              {team.name}
+            </span>
+          </span>
+        );
+        const numeral = (
+          <strong className="akwaan-numeral min-w-6 text-center text-h3 font-bold leading-none tabular-nums sm:min-w-8 sm:text-h2 xl:min-w-9">
+            {team.score}
+          </strong>
+        );
+        const minusButton = (
+          <button
+            type="button"
+            aria-label={`إنقاص نقطة من ${team.name}`}
+            disabled={isPending}
+            className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full border-2 border-brand-dash bg-white text-[hsl(var(--brand-navy))] transition hover:border-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:size-9"
+            onClick={() => onScore(team.id, -1)}
+          >
+            <Minus className="size-3.5" aria-hidden />
+          </button>
+        );
+        const plusButton = (
+          <button
+            type="button"
+            aria-label={`إضافة نقطة إلى ${team.name}`}
+            disabled={isPending}
+            className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full border-2 border-brand-dash bg-white text-[hsl(var(--brand-navy))] transition hover:border-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:size-9"
+            onClick={() => onScore(team.id, 1)}
+          >
+            <Plus className="size-3.5" aria-hidden />
+          </button>
+        );
         return (
           <div
             key={team.id}
@@ -76,25 +134,25 @@ export function MatchScoreHud({
                   "bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]",
               )}
             >
-              <span className="flex items-center gap-1 sm:contents">
-                <span
-                  aria-hidden
-                  className={cn(
-                    "size-3 shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] sm:size-[18px]",
-                    identity.dot,
-                  )}
-                />
-                <span
-                  // Whole, never cut: the names are short and fixed («الفريق
-                  // الأول» / «الفريق الثاني»), and "الفريق الـ…" on the shared
-                  // screen hid which side was which. The type steps down with
-                  // the width instead.
-                  className="shrink-0 whitespace-nowrap font-display text-small font-extrabold text-[hsl(var(--brand-navy))] sm:text-body lg:text-lead xl:text-h3"
-                  title={team.name}
-                >
-                  {team.name}
-                </span>
-              </span>
+              {tucked ? (
+                <>
+                  {scoreOpen && plusButton}
+                  <button
+                    type="button"
+                    title="اضغط لتعديل النقاط"
+                    aria-expanded={scoreOpen}
+                    onClick={() =>
+                      setOpenTeamId(scoreOpen ? undefined : team.id)
+                    }
+                    className="flex min-h-11 items-center gap-2 rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] xl:gap-3"
+                  >
+                    {nameTag}
+                    {numeral}
+                  </button>
+                </>
+              ) : (
+                nameTag
+              )}
 
               <DoubleAffordance
                 teamName={team.name}
@@ -105,33 +163,15 @@ export function MatchScoreHud({
                 onArm={() => onArmDouble(team.id)}
               />
 
-              <span className="flex shrink-0 items-center gap-0.5">
-                {canScore && (
-                  <button
-                    type="button"
-                    aria-label={`إنقاص نقطة من ${team.name}`}
-                    disabled={isPending}
-                    className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full border-2 border-brand-dash bg-white text-[hsl(var(--brand-navy))] transition hover:border-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:size-9"
-                    onClick={() => onScore(team.id, -1)}
-                  >
-                    <Minus className="size-3.5" aria-hidden />
-                  </button>
-                )}
-                <strong className="akwaan-numeral min-w-6 text-center text-h3 font-bold leading-none tabular-nums sm:min-w-8 sm:text-h2 xl:min-w-9">
-                  {team.score}
-                </strong>
-                {canScore && (
-                  <button
-                    type="button"
-                    aria-label={`إضافة نقطة إلى ${team.name}`}
-                    disabled={isPending}
-                    className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full border-2 border-brand-dash bg-white text-[hsl(var(--brand-navy))] transition hover:border-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:size-9"
-                    onClick={() => onScore(team.id, 1)}
-                  >
-                    <Plus className="size-3.5" aria-hidden />
-                  </button>
-                )}
-              </span>
+              {tucked ? (
+                scoreOpen && minusButton
+              ) : (
+                <span className="flex shrink-0 items-center gap-0.5">
+                  {canScore && minusButton}
+                  {numeral}
+                  {canScore && plusButton}
+                </span>
+              )}
             </div>
           </div>
         );

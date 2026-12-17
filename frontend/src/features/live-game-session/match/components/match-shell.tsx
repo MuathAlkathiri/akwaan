@@ -17,6 +17,7 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import type { MatchActor } from "../types";
 import { MatchScoreHud, type HudTeam } from "./match-score-hud";
 import { FitStage } from "./fit-stage";
+import { useLaptopBoard } from "./use-laptop-board";
 import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
@@ -69,6 +70,8 @@ export function MatchShell({
     SELF_FRAMED_MODES.has(snapshot?.gameplay?.mode.key ?? "");
   const showTurnBand =
     started && match?.stage.key !== "preflight" && !challengeSaysTurn;
+  const laptopBoard =
+    useLaptopBoard() && started && match?.stage.key === "board";
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
   const canScore =
@@ -156,6 +159,9 @@ export function MatchShell({
       className={cn(
         "relative flex min-h-dvh flex-col",
         fixedScreen && "md:h-dvh md:overflow-hidden",
+        // Plain paper over the site's stars and discs: the laptop board is
+        // dense enough without them.
+        laptopBoard && "bg-white",
       )}
       data-testid="match-shell"
     >
@@ -172,7 +178,11 @@ export function MatchShell({
                       <p
                         aria-hidden
                         data-testid="board-progress-pill"
-                        className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))] sm:min-h-10 sm:px-4 sm:text-body"
+                        className={
+                          laptopBoard
+                            ? "shrink-0 whitespace-nowrap text-body text-brand-slate"
+                            : "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))] sm:min-h-10 sm:px-4 sm:text-body"
+                        }
                       >
                         {/* A phone's bar has no room for the sentence: there it is a
                             fraction, read left to right like any number. */}
@@ -183,7 +193,12 @@ export function MatchShell({
                           {boardProgress.completed}/{boardProgress.total}
                         </span>
                         <span className="max-sm:hidden">
-                          <span className="me-1 text-h3 font-extrabold">
+                          <span
+                            className={cn(
+                              "me-1",
+                              !laptopBoard && "text-h3 font-extrabold",
+                            )}
+                          >
                             {boardProgress.completed}
                           </span>
                           من {boardProgress.total} مكتملة
@@ -248,6 +263,8 @@ export function MatchShell({
           className={cn(
             "mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pb-10 pt-3 sm:px-5",
             fixedScreen && "md:min-h-0 md:pb-4",
+            // The three Worlds use the laptop's whole width.
+            laptopBoard && "max-w-none",
           )}
         >
           <TurnSlotContext.Provider value={turnSlot}>

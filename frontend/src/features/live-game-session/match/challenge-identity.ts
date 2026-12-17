@@ -4,15 +4,25 @@ import {
   ChefHat,
   PawPrint,
   Eye,
+  Flag,
   Flame,
   Gamepad2,
   Lightbulb,
   ListOrdered,
+  Music,
   Puzzle,
   ScanFace,
   Target,
+  createLucideIcon,
   type LucideIcon,
 } from "lucide-react";
+
+/** An X and an O: the one mark nobody has to be told the meaning of. */
+const XoIcon = createLucideIcon("AkwaanXo", [
+  ["path", { d: "M3 3.5 10.5 11", key: "xo-x1" }],
+  ["path", { d: "M10.5 3.5 3 11", key: "xo-x2" }],
+  ["circle", { cx: "16.75", cy: "16.25", r: "4.25", key: "xo-o" }],
+]);
 
 /**
  * One icon per challenge type, assigned once.
@@ -44,6 +54,9 @@ export const CHALLENGE_ICONS: Readonly<Record<string, LucideIcon>> = {
   ekshifni: ScanFace,
   "la-tahriqha": ChefHat,
   "qassa-athar": PawPrint,
+  "moving-xo": XoIcon,
+  marhala: Flag,
+  "first-note": Music,
 };
 
 /** The icon for anything not in the registry. Never shared with a known type. */

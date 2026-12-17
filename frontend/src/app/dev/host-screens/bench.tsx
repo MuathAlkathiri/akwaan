@@ -30,6 +30,8 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  * `?screen=waiting|board|preflight|complete`
  * `?screen=challenge&mechanic=<key>[&variant=<name>]`
  * `?screen=result&mechanic=<key>[&variant=<name>]`
+ * `?screen=board&variant=first|played` — the first turn, and a board with every
+ * state on it: won by each side, drawn, spent, locked, and long Scope names
  * `?screen=orbit` — the Scope ring alone, for checking its drag under zoom
  */
 
@@ -45,6 +47,53 @@ const SCOPES = [
   ["ون بيس", "ناروتو", "هجوم العمالقة", "كونان"],
   ["ماينكرافت", "جي تي أيه", "ريزدنت إيفل", "فالورانت"],
 ];
+
+/** The board's named states, laid over the default one. */
+function boardVariant(
+  board: UnifiedBoardPosition[],
+  variant: string | null,
+): UnifiedBoardPosition[] {
+  if (variant !== "first" && variant !== "played") return board;
+  const won = (a: number, b: number): Partial<UnifiedBoardPosition> => ({
+    status: "completed",
+    completedAt: NOW,
+    scoreSummary: [
+      { teamId: "team-a", signedTotal: a, displayTotal: a },
+      { teamId: "team-b", signedTotal: b, displayTotal: b },
+    ],
+  });
+  const short: Partial<UnifiedBoardPosition> = {
+    status: "unavailable",
+    unavailableReason: "content_short",
+  };
+  const played: Record<number, Partial<UnifiedBoardPosition>> = {
+    0: won(1, 0),
+    2: won(0, 1),
+    5: won(1, 1),
+    8: { contentSpent: true },
+    9: short,
+  };
+  const types = [
+    ["moving-xo", "إكس أو"],
+    ["bomb", "القنبلة"],
+    ["read-your-opponent", "اقرأ خصمك"],
+    ["closest", "مين اقرب"],
+    ["marhala", "المرحلة"],
+    ["first-note", "من أول نغمة"],
+  ];
+  return board.map((position, n) => {
+    const { completedAt: _at, scoreSummary: _sum, contentSpent: _spent, ...rest } =
+      position;
+    const [challengeKey, challengeName] = types[n % types.length]!;
+    return {
+      ...rest,
+      challengeKey: challengeKey!,
+      challengeName: challengeName!,
+      status: "available" as const,
+      ...(variant === "played" ? played[n] : {}),
+    };
+  });
+}
 
 const clock = {
   allocatedMs: 0,
@@ -143,7 +192,8 @@ function buildSnapshot(
     screen === "challenge" || screen === "result" || screen === "preflight"
       ? mechanic
       : undefined;
-  const board = positions(active);
+  const board = boardVariant(positions(active), active ? null : variant);
+  const longScopes = screen === "board" && variant === "played";
   const first = board[0]!;
   const scopes = SCOPES[0]!.map((name, index) => ({
     scopeId: `scope-0-${index}`,
@@ -171,14 +221,19 @@ function buildSnapshot(
         ),
         selectedScopes: SCOPES[occurrenceIndex]!.map((name, index) => ({
           scopeId: `scope-${occurrenceIndex}-${index}`,
-          name,
+          name:
+            longScopes && occurrenceIndex === 1 && index === 3
+              ? "مسلسلات وأفلام الأنمي الكلاسيكية القديمة"
+              : name,
         })),
         subtotals: [],
       })),
       board: {
         positions: board,
         totalPositionCount: 12,
-        completedPositionCount: 2,
+        completedPositionCount: board.filter(
+          (position) => position.status === "completed",
+        ).length,
       },
       selectingTeamId: "team-a",
       ...(screen === "preflight"
@@ -306,6 +361,7 @@ function buildSnapshot(
       "match:cancel",
       "match:continue",
       "match:adjust-score",
+      "match:switch-turn",
     ],
   } as unknown as LiveSessionMatchSnapshot;
 

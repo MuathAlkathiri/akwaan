@@ -32,7 +32,8 @@ describe("the active-team accent lives on the turn heading only", () => {
       "src/features/live-game-session/match/components/world-orbit.tsx",
     );
     // The only identity a circle may carry is the winner's, and only as a
-    // dot on its corner — never as the circle's own fill.
+    // dot on its corner — never as the circle's own fill. (The laptop board,
+    // `laptop-orbit.tsx`, fills the circle instead: same winner, same rule.)
     expect(orbit).toContain("completed && owner && owner.dot");
     expect(orbit).not.toContain("owner.solid");
     expect(orbit).not.toContain("activeIdentity");
