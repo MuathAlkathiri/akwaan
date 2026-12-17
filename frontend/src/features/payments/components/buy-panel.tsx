@@ -121,9 +121,14 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
                 التجربة الحالية بالدعوة: حط كود الدعوة تحت عشان تلعب. والشراء ما
                 انفتح للحين.
               </>
+            ) : !catalogue.weeklyFreeMatches ? (
+              <>
+                أول مباراة لكل حساب مجانية. والشراء ما انفتح للحين.
+              </>
             ) : (
               <>
-                أول شهر ببلاش: 3 مباريات كل أسبوع لكل حساب
+                أول شهر ببلاش: {spokenMatches(catalogue.weeklyFreeMatches)} كل
+                أسبوع لكل حساب
                 {closesOn ? `، لين ${closesOn}` : ""}. والشراء ما انفتح للحين.
               </>
             )}

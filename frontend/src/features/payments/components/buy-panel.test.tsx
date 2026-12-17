@@ -127,6 +127,21 @@ describe("BuyPanel while not selling", () => {
     expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
   });
 
+  it("says the week's number as the server has it", async () => {
+    renderPanel({ selling: false, weeklyFreeMatches: 5 });
+    expect(
+      await screen.findByText(/5 مباريات كل\s+أسبوع لكل حساب/),
+    ).toBeInTheDocument();
+  });
+
+  it("says nothing about a week when the weekly number is zero", async () => {
+    renderPanel({ selling: false, weeklyFreeMatches: 0 });
+    expect(
+      await screen.findByText(/أول مباراة لكل حساب مجانية/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/أسبوع|أول شهر/)).not.toBeInTheDocument();
+  });
+
   it("shows the agreed prices", async () => {
     renderPanel({ selling: false });
     await waitFor(() => expect(screen.getByText("12 ريال")).toBeInTheDocument());
