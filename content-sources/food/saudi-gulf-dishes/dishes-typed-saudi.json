@@ -19,9 +19,7 @@
         "قرفة",
         "لومي",
         "معجون طماطم",
-        "هيل"
-      ],
-      "acceptedKeys": [
+        "هيل",
         "طماطم",
         "قرنفل",
         "ورق غار",
@@ -34,7 +32,7 @@
       ],
       "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -236,7 +234,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الخمسة الأكثر تكرارا واضحة | «بهارات الكبسة» حُسبت بهارات مشكلة (أساسي).",
+      "note": "كل المكونات الصحيحة: 14 | «بهارات الكبسة» حُسبت بهارات مشكلة (أساسي).",
       "dataNote": "FAIL: core in >=2 of 5 sources is much larger than five (tomato, tomato paste, carrot, cumin, raisins, almonds, cloves all recur beside the five rice/cardamom/loomi/cinnamon/bay set). Every recipe differs on tomato/carrot/nuts. Note: spice blend 'بهارات الكبسة' treated as staple بهارات مشكلة and dropped."
     },
     {
@@ -254,9 +252,7 @@
         "قرفة",
         "قرنفل",
         "هيل",
-        "ورق غار"
-      ],
-      "acceptedKeys": [
+        "ورق غار",
         "طماطم",
         "كزبرة ناشفة",
         "لومي",
@@ -269,7 +265,7 @@
       ],
       "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -460,7 +456,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الخمسة الأكثر تكرارا واضحة",
+      "note": "كل المكونات الصحيحة: 14",
       "dataNote": "FAIL: core far larger than five; the sources share only the whole-spice set plus tomato/rice but disagree on the rest. Note: hungrypaprikas 'tomato sauce' mapped to معجون طماطم."
     },
     {
@@ -473,27 +469,20 @@
         "دجاج"
       ],
       "singleRecipe": true,
-      "ingredientKeys": [],
-      "acceptedKeys": [
+      "ingredientKeys": [
+        "رز",
+        "زعفران",
+        "قرفة",
+        "قرنفل",
+        "هيل",
+        "ورق غار",
         "كاري",
         "كزبرة ناشفة",
         "لوز"
       ],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 5,
-        "candidates": [
-          "رز",
-          "زعفران",
-          "قرفة",
-          "قرنفل",
-          "هيل",
-          "ورق غار"
-        ],
-        "count": 3
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -630,7 +619,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 5 من 6 (رز، زعفران، قرفة، قرنفل، هيل، ورق غار) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 9",
       "dataNote": "FAIL: core larger than five (rice, cardamom, cinnamon, clove, bay, saffron all in 3/3, plus coriander, curry, almonds in 2/3). Note: only 3 sources read. Oven/foil and pot versions differ."
     },
     {
@@ -647,22 +636,15 @@
         "رز",
         "قرفة",
         "كمون",
-        "هيل"
+        "هيل",
+        "زبيب",
+        "كزبرة ناشفة",
+        "لومي",
+        "ورق غار"
       ],
-      "acceptedKeys": [],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 1,
-        "candidates": [
-          "زبيب",
-          "كزبرة ناشفة",
-          "لومي",
-          "ورق غار"
-        ],
-        "count": 2
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -787,7 +769,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 1 من 4 (زبيب، كزبرة ناشفة، لومي، ورق غار) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 8",
       "dataNote": "FAIL: core larger than five (rice, cinnamon, cardamom, cumin in 3/3; bay, loomi, ground coriander, raisins in 2/3). Note: the earlier dishes.json canonical (رز هيل قرنفل قرفة ورق غار) is not supported: clove is optional/absent in these three."
     },
     {
@@ -802,15 +784,22 @@
         "رز",
         "طماطم",
         "معجون طماطم",
-        "هيل"
-      ],
-      "acceptedKeys": [
+        "هيل",
+        "زبيب",
+        "زنجبيل",
+        "صنوبر",
+        "قرفة",
+        "قرنفل",
+        "كركم",
+        "كمون",
+        "لوز",
+        "ورق غار",
         "دجاج",
         "لحم غنم"
       ],
-      "verdict": "tie-owner",
+      "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج",
           "لحم غنم"
         ],
@@ -818,23 +807,8 @@
           "لحم غنم"
         ]
       },
-      "tieFor5th": {
-        "slots": 1,
-        "candidates": [
-          "زبيب",
-          "زنجبيل",
-          "صنوبر",
-          "قرفة",
-          "قرنفل",
-          "كركم",
-          "كمون",
-          "لوز",
-          "ورق غار"
-        ],
-        "count": 2
-      },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -997,7 +971,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 1 من 9 (زبيب، زنجبيل، صنوبر، قرفة، قرنفل، كركم، كمون، لوز، ورق غار) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم) مقبول ما يحرق",
+      "note": "كل المكونات الصحيحة: 15 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم) يُحسب صحيح",
       "dataNote": "FAIL: core far larger than five. Also meat varies (chicken, lamb or goat per e3arabi), so the dish has no single recipe. Sources e3arabi/sotor/mawdoo3 all chicken. Note: e3arabi's ingredient URL stored percent-decoded."
     },
     {
@@ -1012,35 +986,27 @@
         "جزر",
         "رز",
         "زنجبيل",
-        "طماطم"
-      ],
-      "acceptedKeys": [
+        "طماطم",
+        "قرفة",
+        "قرنفل",
+        "كركم",
+        "كمون",
+        "ليمون",
+        "معجون طماطم",
+        "هيل",
         "دجاج",
         "لحم بقر"
       ],
-      "verdict": "tie-owner",
+      "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج",
           "لحم بقر"
         ],
         "fromNotes": []
       },
-      "tieFor5th": {
-        "slots": 1,
-        "candidates": [
-          "قرفة",
-          "قرنفل",
-          "كركم",
-          "كمون",
-          "ليمون",
-          "معجون طماطم",
-          "هيل"
-        ],
-        "count": 2
-      },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1190,7 +1156,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 1 من 7 (قرفة، قرنفل، كركم، كمون، ليمون، معجون طماطم، هيل) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر) مقبول ما يحرق",
+      "note": "كل المكونات الصحيحة: 13 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر) يُحسب صحيح",
       "dataNote": "FAIL: core larger than five and the meat differs (chicken vs beef); no stable set. Two webteb pages are the same publisher (counted as two sources here but one publisher)."
     },
     {
@@ -1205,15 +1171,20 @@
         "زبادي",
         "قمح مجروش",
         "كمون",
-        "ليمون"
-      ],
-      "acceptedKeys": [
+        "ليمون",
+        "رز",
+        "قرفة",
+        "كركم",
+        "لبن",
+        "لومي",
+        "معجون طماطم",
+        "هيل",
         "دجاج",
         "لحم غنم"
       ],
-      "verdict": "tie-owner",
+      "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج",
           "لحم غنم"
         ],
@@ -1221,21 +1192,8 @@
           "لحم غنم"
         ]
       },
-      "tieFor5th": {
-        "slots": 1,
-        "candidates": [
-          "رز",
-          "قرفة",
-          "كركم",
-          "لبن",
-          "لومي",
-          "معجون طماطم",
-          "هيل"
-        ],
-        "count": 2
-      },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1370,7 +1328,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 1 من 7 (رز، قرفة، كركم، لبن، لومي، معجون طماطم، هيل) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم) مقبول ما يحرق",
+      "note": "كل المكونات الصحيحة: 13 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم) يُحسب صحيح",
       "dataNote": "FAIL: core 12 items (wheat, chicken, yogurt, lemon, cumin in 3/3; rice, laban, loomi, turmeric, cardamom, cinnamon, tomato paste in 2/3). Meat also varies (lamb is common). Sources agree on structure but not a five-list."
     },
     {
@@ -1382,10 +1340,9 @@
       "nameKeys": [],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1465,16 +1422,7 @@
           "قرفة": 1,
           "كزبرة ناشفة": 1
         },
-        "keys": [
-          "باذنجان",
-          "جزر",
-          "طماطم",
-          "كوسا",
-          "لحم",
-          "لومي",
-          "معجون طماطم",
-          "دقيق"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "باذنجان",
@@ -1525,10 +1473,9 @@
       ],
       "singleRecipe": true,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "core-under-five",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1580,9 +1527,7 @@
           "قرفة": 1,
           "كزبرة ناشفة": 1
         },
-        "keys": [
-          "بقدونس"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "بقدونس",
@@ -1591,7 +1536,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الأساس 1 فقط (أقل من خمسة)",
+      "note": "الأساس 1 فقط بدون البروتين (أقل من خمسة)",
       "dataNote": "FAIL: sources share only parsley; the fillings differ completely (eggs+dill, carrot+peas, coriander+cumin+leek). Core is 1, not five. Dough is bought sheet in webteb, flour dough in edarabia."
     },
     {
@@ -1603,10 +1548,9 @@
       "nameKeys": [],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1689,18 +1633,7 @@
           "عرعر": 1,
           "قمح مجروش": 1
         },
-        "keys": [
-          "لحم",
-          "طماطم",
-          "قرفة",
-          "قرنفل",
-          "قمح كامل",
-          "كزبرة خضراء",
-          "كمون",
-          "لومي",
-          "معجون طماطم",
-          "هيل"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "لحم",
@@ -1757,10 +1690,9 @@
       "nameKeys": [],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1860,17 +1792,7 @@
           "زنجبيل": 1,
           "كركم": 1
         },
-        "keys": [
-          "لحم",
-          "بطاطس",
-          "جزر",
-          "خبز",
-          "طماطم",
-          "لومي",
-          "معجون طماطم",
-          "فلفل حار",
-          "ورق غار"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "لحم",
@@ -1925,10 +1847,9 @@
       ],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1983,12 +1904,7 @@
           "كزبرة ناشفة": 1,
           "ليمون": 1
         },
-        "keys": [
-          "طماطم",
-          "كمون",
-          "بقدونس",
-          "فلفل حار"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "طماطم",
@@ -2023,10 +1939,9 @@
       ],
       "singleRecipe": true,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "core-under-five",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2087,12 +2002,7 @@
           "لحم مقدد": 1,
           "طماطم": 1
         },
-        "keys": [
-          "بقدونس",
-          "فلفل حار",
-          "كمون",
-          "معجون طماطم"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "بقدونس",
@@ -2113,7 +2023,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الأساس 4 فقط (أقل من خمسة)",
+      "note": "الأساس 4 فقط بدون البروتين (أقل من خمسة)",
       "dataNote": "FAIL: the liver itself differs (lamb in maggi/mawdoo3, chicken in webteb; liver type is a name key and not counted) and no ingredient set repeats beyond 2: chili, cumin, tomato paste, parsley (core 4). Saudi home kabda recipe sources are thin: almowaten.net Saudi recipe could not be read (blocked), so only 3 weak sources; not usable. unverified for Saudi-specific version."
     },
     {
@@ -2127,10 +2037,9 @@
       ],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2213,16 +2122,7 @@
           "خل": 1,
           "كاتشب": 1
         },
-        "keys": [
-          "كزبرة ناشفة",
-          "معجون طماطم",
-          "دقيق",
-          "زنجبيل",
-          "طماطم",
-          "فلفل حار",
-          "قرفة",
-          "كمون"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "كزبرة ناشفة",
@@ -2277,9 +2177,7 @@
         "بطاطس",
         "زنجبيل",
         "لومي",
-        "معجون طماطم"
-      ],
-      "acceptedKeys": [
+        "معجون طماطم",
         "جزر",
         "فلفل حار",
         "قرفة",
@@ -2288,7 +2186,7 @@
       ],
       "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2429,7 +2327,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الخمسة الأكثر تكرارا واضحة",
+      "note": "كل المكونات الصحيحة: 10",
       "dataNote": "FAIL: core 10 (tomato, loomi, potato, tomato paste, ginger, carrot, turmeric, cinnamon, cardamom, chili). Vegetable choice varies (carrot, zucchini, eggplant, okra) and Iranian/Indian origin versions differ. s4 list is truncated at the spices (I read the main ingredients only)."
     },
     {
@@ -2444,10 +2342,9 @@
       ],
       "singleRecipe": true,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "core-under-five",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2496,12 +2393,7 @@
           "هيل": 1,
           "زنجبيل": 1
         },
-        "keys": [
-          "طماطم",
-          "معجون طماطم",
-          "كزبرة ناشفة",
-          "ورق غار"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "طماطم",
@@ -2522,7 +2414,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الأساس 4 فقط (أقل من خمسة)",
+      "note": "الأساس 4 فقط بدون البروتين (أقل من خمسة)",
       "dataNote": "FAIL: core 4 (tomato, tomato paste, ground coriander, bay) not five; bay, loomi, cardamom, ginger each appear in one or two only. Egyptian-style sources dominate; no Saudi-specific page read. Only 3 sources."
     },
     {
@@ -2534,10 +2426,9 @@
       "nameKeys": [],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2597,14 +2488,7 @@
           "تمر": 1,
           "فانيلا": 1
         },
-        "keys": [
-          "عسل",
-          "قشطة",
-          "موز",
-          "حليب",
-          "خميرة",
-          "دقيق"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "عسل",
@@ -2651,10 +2535,9 @@
         "ماء ورد",
         "هيل"
       ],
-      "acceptedKeys": [],
       "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2774,9 +2657,9 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الخمسة الأكثر تكرارا واضحة | بعض العائلات الكويتية تضيف قرفة أو زبيب: هذي تحرق لأنها في مصدر واحد فقط.",
+      "note": "كل المكونات الصحيحة: 5 | بعض العائلات الكويتية تضيف قرفة أو زبيب: هذي تحرق لأنها في مصدر واحد فقط.",
       "dataNote": "PASS on the sources: 6 of 6 give exactly شعيرية، هيل، زعفران، ماء ورد، بيض (sugar, ghee/butter/oil, salt are staples). Caveats for the owner: (1) mawdoo3 and e3arabi also print Kuwaiti variants (بالقرفة with cinnamon and no cardamom; بالزبيب with raisins), and gulfspoon/forkue say some families add cinnamon, raisins or turmeric: judged minor, but a typed 'قرفة' or 'زبيب' would burn it; (2) clarity: sources call it Emirati (webteb: 'إماراتية الأصل'), also Kuwaiti/Bahraini/Qatari; recognition among Saudis 18-35 not verified; (3) 'ماء ورد' not in BRIEF vocabulary."
     }
   ],
-  "rule": "spec §10 amendment 2026-12-18 (accepted ingredients)"
+  "rule": "spec §10.2 (every true core ingredient counts) + §10.1 (protein variants)"
 }
