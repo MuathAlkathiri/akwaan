@@ -34,8 +34,15 @@ export function MatchScoreHud({
   pending,
   onScore,
   onArmDouble,
+  onNavy = false,
 }: {
   teams: HudTeam[];
+  /**
+   * The bar lies over the challenge lobby's navy: the side on turn keeps its
+   * white box and is lifted by the lobby's purple (a navy shadow would vanish
+   * into the page), and VS is gold.
+   */
+  onNavy?: boolean;
   activeTeamId?: string;
   doubles?: ReadonlyArray<{ teamId: string; status: DoubleStatus }>;
   canScore: boolean;
@@ -131,7 +138,9 @@ export function MatchScoreHud({
                 "flex min-h-11 min-w-0 items-center gap-1 rounded-full max-sm:flex-1 max-sm:flex-col max-sm:gap-0 max-sm:rounded-2xl max-sm:py-1 border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
                 // The side on turn is lifted off the page; the other lies flat.
                 isActive &&
-                  "bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+                  (onNavy
+                    ? "shadow-[4px_5px_0_hsl(var(--lobby-shadow-1))]"
+                    : "bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]"),
               )}
             >
               {tucked ? (
@@ -181,7 +190,10 @@ export function MatchScoreHud({
         aria-hidden
         dir="ltr"
         // On a phone the two pills fill the row; VS would push them over each other.
-        className="order-2 shrink-0 px-0.5 font-display text-small font-extrabold text-brand-bronze max-sm:hidden sm:text-lead"
+        className={cn(
+          "order-2 shrink-0 px-0.5 font-display text-small font-extrabold max-sm:hidden sm:text-lead",
+          onNavy ? "text-lobby-gold" : "text-brand-bronze",
+        )}
       >
         VS
       </span>
