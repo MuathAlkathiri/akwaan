@@ -89,7 +89,7 @@ const build = (
     {
       createSession: () => undefined,
       loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-      beginBatch: jest.fn(),
+      beginBatch: jest.fn(), seedBatch: jest.fn(),
       screen,
     } as never,
     { verify } as never,
@@ -202,7 +202,7 @@ describe('resuming a run its server abandoned', () => {
     const { service, generate, screen, verify, judge, awaitReview } =
       build(rows);
 
-    await service.run(job() as never);
+    await service.run({ ...job(), targetCount: 1 } as never);
 
     expect(generate).not.toHaveBeenCalled();
     expect(screen).not.toHaveBeenCalled();

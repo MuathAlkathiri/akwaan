@@ -201,6 +201,38 @@ describe('EngineAcceptanceService', () => {
     );
   });
 
+  it('tracks each question family: its rate and its wrong facts', async () => {
+    const jobId = new Types.ObjectId();
+    const { service, candidates } = build([
+      { _id: jobId, worldKey: 'football', scopeKey: 'a', mechanicKey: 'bomb' },
+    ]);
+    const row = (familyKey: string, counts: object) => ({
+      _id: { jobId: String(jobId), familyKey },
+      familyName: 'عائلة',
+      approved: 0,
+      rejected: 0,
+      wrongFacts: 0,
+      ...counts,
+    });
+    candidates.aggregate
+      .mockReturnValueOnce({ exec: async () => [] } as never)
+      .mockReturnValueOnce({
+        exec: async () => [
+          row('good', { approved: 9, rejected: 1 }),
+          row('few', { approved: 2 }),
+          row('wrong', { approved: 5, rejected: 5, wrongFacts: 3 }),
+        ],
+      } as never);
+    const { families } = await service.acceptance({ now: NOW });
+    expect(
+      families.map((f) => [f.familyKey, f.wrongFacts, f.acceptanceRate]),
+    ).toEqual([
+      ['wrong', 3, 0.5],
+      ['few', 0, null],
+      ['good', 0, 0.9],
+    ]);
+  });
+
   it('rejects an unknown World', async () => {
     const { service } = build();
     await expect(

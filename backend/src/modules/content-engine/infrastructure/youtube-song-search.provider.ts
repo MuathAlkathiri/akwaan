@@ -1,5 +1,6 @@
 import { execFile } from 'child_process';
 import { Injectable, Logger } from '@nestjs/common';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 
 export const YOUTUBE_AUDIO_PROVIDER = 'youtube';
 export const YOUTUBE_LICENCE_NOTE =
@@ -45,6 +46,52 @@ const fold = (value: string): string =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
+const channelIsOfficial = (
+  video: YoutubeVideo,
+  artists: readonly string[],
+): boolean => {
+  const channel = fold(video.channel);
+  return (
+    OFFICIAL_CHANNEL.test(video.channel) ||
+    artists.some((artist) => channel.includes(artist))
+  );
+};
+
+/** Another performance of the song, or not the song's own sound at all. */
+const OTHER_VERSION =
+  /\b(?:live|cover|remix|karaoke|instrumental|slowed|sped up|reverb|reaction|teaser|lesson|tutorial|medley|mashup)\b|حفل|حفلة|مباشر|جلسة|كوفر|ريمكس|كاريوكي|موسيقى فقط|بدون موسيقى|عزف|تعليم|برومو|ميدلي/iu;
+
+/**
+ * The one video that clearly leads, or null when the owner should choose.
+ *
+ * YouTube gives no score, so the lead is read from the facts the ranking
+ * already uses. A video leads when it comes from an official channel, its
+ * title carries the song's whole title, and it is the recording itself, not a
+ * concert, a cover or a remix. Exactly one such video is a clear lead; two
+ * are a choice, and none is a guess.
+ */
+export function clearYoutubeLead(
+  videos: readonly YoutubeVideo[],
+  songTitles: readonly string[],
+  artistNames: readonly string[] = [],
+): YoutubeVideo | null {
+  const artists = artistNames.map(fold).filter((name) => name.length >= 3);
+  // Word by word: the answer rule drops «ال» from the first word only, and a
+  // title often puts the artist before the song.
+  const words = (value: string) =>
+    ` ${fold(value).split(' ').map(normalizeAnswer).filter(Boolean).join(' ')} `;
+  const titles = songTitles
+    .map(words)
+    .filter((title) => title.trim().length >= 3);
+  const leading = rankYoutubeVideos(videos, artistNames).filter(
+    (video) =>
+      channelIsOfficial(video, artists) &&
+      titles.some((title) => words(video.title).includes(title)) &&
+      !OTHER_VERSION.test(video.title),
+  );
+  return leading.length === 1 ? leading[0] : null;
+}
+
 /**
  * Official uploads first, in the order YouTube returned them, then the rest.
  * A channel is taken as official when its name is one of the known labels or
@@ -59,13 +106,7 @@ export function rankYoutubeVideos(
   // shorter than MIN_SECONDS is a teaser.
   const minSeconds = options.minSeconds ?? MIN_SECONDS;
   const artists = artistNames.map(fold).filter((name) => name.length >= 3);
-  const official = (video: YoutubeVideo) => {
-    const channel = fold(video.channel);
-    return (
-      OFFICIAL_CHANNEL.test(video.channel) ||
-      artists.some((artist) => channel.includes(artist))
-    );
-  };
+  const official = (video: YoutubeVideo) => channelIsOfficial(video, artists);
   const usable = videos.filter(
     (video) =>
       video.seconds === null ||

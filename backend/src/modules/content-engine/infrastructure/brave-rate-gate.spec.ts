@@ -56,6 +56,29 @@ describe('braveJson', () => {
     expect(backOff).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps calls made together within the batch’s searches', async () => {
+    const fetchImpl = jest.fn().mockResolvedValue(response(200));
+    const gate = new BraveRateGate({ now: () => 0, sleep: async () => {} });
+    const budget = { used: 0, max: 2 };
+    const results = await searchRequestBudget.run(budget, () =>
+      Promise.allSettled(
+        [1, 2, 3, 4].map(() =>
+          braveJson(gate, url, {
+            fetchImpl: fetchImpl as unknown as typeof fetch,
+          }),
+        ),
+      ),
+    );
+    expect(results.map((result) => result.status)).toEqual([
+      'fulfilled',
+      'fulfilled',
+      'rejected',
+      'rejected',
+    ]);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(budget.used).toBe(2);
+  });
+
   it('gives up after its retries, and never retries another failure', async () => {
     const limited = jest.fn().mockResolvedValue(response(429));
     const gate = new BraveRateGate({ minIntervalMs: 0 });

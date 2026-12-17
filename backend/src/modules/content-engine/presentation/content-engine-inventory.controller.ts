@@ -18,21 +18,21 @@ import {
   MAX_ACCEPTANCE_DAYS,
 } from '../application/engine-acceptance.service';
 import { EngineBudgetService } from '../application/engine-budget.service';
+import { EngineInventoryService } from '../application/engine-inventory.service';
 import {
-  DEFAULT_CELL_TARGET,
-  EngineInventoryService,
-  MAX_CELL_TARGET,
-} from '../application/engine-inventory.service';
+  DEFAULT_TARGET_MATCHES,
+  MAX_TARGET_MATCHES,
+} from '../domain/production-need';
 
-/** `?target=`: an integer 1..MAX_CELL_TARGET; absent means the default. */
-export function parseCellTarget(raw: string | undefined): number {
+/** `?matches=`: an integer 1..MAX_TARGET_MATCHES; absent means the default. */
+export function parseTargetMatches(raw: string | undefined): number {
   const text = raw?.trim();
-  if (!text) return DEFAULT_CELL_TARGET;
+  if (!text) return DEFAULT_TARGET_MATCHES;
   const value = /^\d+$/.test(text) ? Number(text) : NaN;
-  if (!Number.isSafeInteger(value) || value < 1 || value > MAX_CELL_TARGET) {
+  if (!Number.isSafeInteger(value) || value < 1 || value > MAX_TARGET_MATCHES) {
     throw new BadRequestException({
-      code: 'INVALID_TARGET',
-      message: `target must be an integer from 1 to ${MAX_CELL_TARGET}`,
+      code: 'INVALID_MATCHES',
+      message: `matches must be an integer from 1 to ${MAX_TARGET_MATCHES}`,
     });
   }
   return value;
@@ -110,22 +110,28 @@ export class ContentEngineInventoryController {
     return { data: { periodKey, capMicros, spentMicros, reservedMicros } };
   }
 
-  /** One row per World, poorest first, against `target` approved per cell. */
+  /** One row per World, poorest first, against a stock of `matches` Matches. */
   @Get('inventory/summary')
-  async readSummary(@Query('target') target?: string) {
-    const parsed = parseCellTarget(target);
+  async readSummary(@Query('matches') matches?: string) {
+    const targetMatches = parseTargetMatches(matches);
     try {
-      return { data: await this.inventory.summary({ target: parsed }) };
+      return { data: await this.inventory.summary({ targetMatches }) };
     } catch (error) {
       return unavailable(error);
     }
   }
 
+  /** One row per cell, most urgent first; every World without `worldKey`. */
   @Get('inventory')
-  async read(@Query('worldKey') worldKey?: string) {
+  async read(
+    @Query('worldKey') worldKey?: string,
+    @Query('matches') matches?: string,
+  ) {
+    const targetMatches = parseTargetMatches(matches);
     try {
       return {
         data: await this.inventory.inventory({
+          targetMatches,
           ...(worldKey?.trim() ? { worldKey: worldKey.trim() } : {}),
         }),
       };

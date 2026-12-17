@@ -37,6 +37,21 @@ export interface AcceptanceStats {
   microsPerApproved: number | null;
 }
 
+/** One question family's record with the owner, so a weak one is seen. */
+export interface FamilyAcceptance {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+  familyKey: string;
+  familyName: string | null;
+  approved: number;
+  rejected: number;
+  /** Rejected as «معلومة غلط»: the family's facts need fixing at the source. */
+  wrongFacts: number;
+  /** approved / (approved + rejected); null below `MIN_DECISIONS` decisions. */
+  acceptanceRate: number | null;
+}
+
 export interface EngineAcceptance {
   days: number;
   since: string;
@@ -50,6 +65,8 @@ export interface EngineAcceptance {
       mechanicKey: string;
     } & AcceptanceStats
   >;
+  /** Families with at least one decision, most wrong facts first. */
+  families: FamilyAcceptance[];
 }
 
 /** One job's counts, before they are added up. */
@@ -141,6 +158,58 @@ type JobRow = {
   mechanicKey: string;
 };
 
+interface FamilyDecisions {
+  _id: { jobId: string; familyKey: string };
+  familyName?: string | null;
+  approved: number;
+  rejected: number;
+  wrongFacts: number;
+}
+
+/** Adds each job's family decisions up, per Scope × mechanic × family. */
+export function familyAcceptance(
+  jobs: readonly JobRow[],
+  decisions: readonly FamilyDecisions[],
+): FamilyAcceptance[] {
+  const jobOf = new Map(jobs.map((job) => [String(job._id), job]));
+  const families = new Map<string, FamilyAcceptance>();
+  for (const row of decisions) {
+    const job = jobOf.get(row._id.jobId);
+    if (!job) continue;
+    const { familyKey } = row._id;
+    const worldKey =
+      canonicalKey(CANONICAL_WORLD_ALIASES, job.worldKey) ?? job.worldKey;
+    const scopeKey =
+      canonicalKey(CANONICAL_SCOPE_ALIASES, job.scopeKey) ?? job.scopeKey;
+    const key = [worldKey, scopeKey, job.mechanicKey, familyKey].join('\u0000');
+    const so = families.get(key);
+    families.set(key, {
+      worldKey,
+      scopeKey,
+      mechanicKey: job.mechanicKey,
+      familyKey,
+      familyName: row.familyName ?? so?.familyName ?? null,
+      approved: (so?.approved ?? 0) + row.approved,
+      rejected: (so?.rejected ?? 0) + row.rejected,
+      wrongFacts: (so?.wrongFacts ?? 0) + row.wrongFacts,
+      acceptanceRate: null,
+    });
+  }
+  return [...families.values()]
+    .map((family) => {
+      const decided = family.approved + family.rejected;
+      return {
+        ...family,
+        acceptanceRate:
+          decided >= MIN_DECISIONS ? family.approved / decided : null,
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.wrongFacts - a.wrongFacts || a.familyKey.localeCompare(b.familyKey),
+    );
+}
+
 /**
  * How often the engine's questions are approved, per World and per Scope ×
  * mechanic, over finished batches of the last `days` days. Read-only: three
@@ -184,9 +253,13 @@ export class EngineAcceptanceService {
       .exec();
 
     const ids = jobs.map((job) => String(job._id));
-    const [counts, spend] = ids.length
-      ? await Promise.all([this.candidateCounts(ids), this.spend(ids)])
-      : [new Map(), new Map()];
+    const [counts, spend, decisions] = ids.length
+      ? await Promise.all([
+          this.candidateCounts(ids),
+          this.spend(ids),
+          this.familyDecisions(ids),
+        ])
+      : [new Map(), new Map(), []];
 
     const worlds = new Map<string, JobTally[]>();
     const cells = new Map<string, JobTally[]>();
@@ -230,6 +303,7 @@ export class EngineAcceptanceService {
             ...acceptanceStats(tallies),
           };
         }),
+      families: familyAcceptance(jobs, decisions),
     };
   }
 
@@ -284,6 +358,45 @@ export class EngineAcceptanceService {
       ])
       .exec();
     return new Map(rows.map(({ _id, ...row }) => [_id, row]));
+  }
+
+  /** The owner's decisions per job and question family. */
+  private async familyDecisions(jobIds: string[]): Promise<FamilyDecisions[]> {
+    const rejectedAs = (reasonCode: string) => ({
+      $and: [
+        { $eq: ['$reviewStatus', 'rejected'] },
+        { $eq: ['$reviewDecision.reasonCode', reasonCode] },
+      ],
+    });
+    return this.candidates
+      .aggregate<FamilyDecisions>([
+        {
+          $match: {
+            jobId: { $in: jobIds },
+            reviewStatus: { $in: ['approved', 'rejected'] },
+            'authoring.assignedSlot.familyKey': { $type: 'string' },
+          },
+        },
+        {
+          $group: {
+            _id: {
+              jobId: '$jobId',
+              familyKey: '$authoring.assignedSlot.familyKey',
+            },
+            familyName: { $last: '$authoring.assignedSlot.familyNameAr' },
+            approved: {
+              $sum: { $cond: [{ $eq: ['$reviewStatus', 'approved'] }, 1, 0] },
+            },
+            rejected: {
+              $sum: { $cond: [{ $eq: ['$reviewStatus', 'rejected'] }, 1, 0] },
+            },
+            wrongFacts: {
+              $sum: { $cond: [rejectedAs('FACTUAL_ERROR'), 1, 0] },
+            },
+          },
+        },
+      ])
+      .exec();
   }
 
   /** Actual spend per job, summed the way `jobs/:jobId/spending` sums it. */

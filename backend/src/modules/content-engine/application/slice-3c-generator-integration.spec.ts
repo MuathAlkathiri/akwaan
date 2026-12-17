@@ -1,4 +1,5 @@
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
+import { replacementPlan } from './replacement-plan';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import {
   GenerationPlannerService,
@@ -121,7 +122,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -218,7 +219,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -296,7 +297,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -364,7 +365,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -428,7 +429,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -483,7 +484,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -549,7 +550,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -618,7 +619,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -683,7 +684,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -748,7 +749,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,
@@ -925,6 +926,87 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
       expect(schemaItems.required).toContain('slotIndex');
       expect(schemaItems.properties.slotIndex).toEqual(
         expect.objectContaining({ type: 'integer' }),
+      );
+    });
+
+    it('writes a replacement round after the candidates the job holds, under its own ledger id', async () => {
+      const updateOne = jest.fn(() => ({
+        exec: async () => ({ matchedCount: 1 }),
+      }));
+      const reserve = jest.fn(async () => ({ reservedMicros: 1000 }));
+      const generator = new CandidateGeneratorService(
+        { updateOne } as never,
+        { holdsLease: async () => true } as never,
+        { reserve, settle: jest.fn(async () => ({ actualMicros: 800 })) } as never,
+        {
+          get: (key: string) =>
+            key === 'ENGINE_GENERATION_MODEL' ? 'fake-model' : undefined,
+        } as never,
+        {
+          generateText: jest.fn(async () => ({
+            text: JSON.stringify({
+              candidates: [
+                {
+                  slotIndex: 0,
+                  concept: 'Plural of key',
+                  prompt: 'ما جمع مفتاح؟',
+                  options: [
+                    { id: '1', label: 'مفاتيح' },
+                    { id: '2', label: 'مفاتيحات' },
+                  ],
+                  correctOptionId: '1',
+                  distractorRationale: [{ optionId: '2', why: 'Wrong' }],
+                  estimatedConfidence: { band: 'likely', why: 'standard' },
+                  factualClaims: ['مفاتيح is plural of مفتاح'],
+                },
+              ],
+            }),
+            usage: { promptTokens: 100, outputTokens: 200 },
+          })),
+        } as never,
+      );
+      const round = {
+        round: 1,
+        firstOrdinal: 2,
+        count: 1,
+        slotIndexes: [1],
+        startedAt: '',
+      };
+      const saved = await generator.generate({
+        jobId: 'job-round',
+        leaseEpoch: 2,
+        attempt: 2,
+        context: dummyContext(),
+        count: round.count,
+        generationPlan: replacementPlan(
+          createDummyPlan([
+            dummySlot(0, 'anagram-rearrange', 'easy'),
+            dummySlot(1, 'plural-form', 'hard'),
+          ]),
+          round,
+        ),
+        replacement: round,
+      });
+      expect(saved.map(({ ordinal }) => ordinal)).toEqual([2]);
+      expect(reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId: 'job-round:generation:r1:2',
+          stage: 'generation',
+        }),
+      );
+      expect(updateOne).toHaveBeenCalledWith(
+        { jobId: 'job-round', ordinal: 2 },
+        expect.objectContaining({
+          $set: expect.objectContaining({
+            authoring: expect.objectContaining({
+              assignedSlot: expect.objectContaining({
+                slotIndex: 1,
+                familyKey: 'plural-form',
+              }),
+            }),
+          }),
+        }),
+        { upsert: true },
       );
     });
 

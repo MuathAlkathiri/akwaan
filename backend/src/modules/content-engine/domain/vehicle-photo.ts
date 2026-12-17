@@ -64,6 +64,9 @@ export interface EngineMediaLibraryProvenance {
   provider: string;
   uploadedBy?: string;
   originalFilename?: string;
+  /** Where a picture saved from an approved question was found. */
+  sourceUrl?: string;
+  licenceNote?: string;
 }
 
 export interface VehiclePhotoMatchQuery {

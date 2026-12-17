@@ -194,8 +194,7 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
       });
       expect(f.pausedReason).toBeUndefined();
       // D-140: a card's line only ever comes from a bank read in two sources.
-      // disney-pixar «الكلمة الناقصة» holds 4: one line was left out.
-      expect(f.bank!.length).toBeGreaterThanOrEqual(4);
+      expect(f.bank!.length).toBeGreaterThanOrEqual(5);
       for (const entry of f.bank!) {
         expect([entry.key, entry.variant]).toEqual([entry.key, variant]);
         expect(entry.readings!.length).toBeGreaterThanOrEqual(2);

@@ -1,3 +1,4 @@
+import { EngineJobQueueService } from '../../src/modules/content-engine/application/engine-job-queue.service';
 import { INestApplication } from '@nestjs/common';
 import { Connection, Types } from 'mongoose';
 import request from 'supertest';
@@ -82,6 +83,13 @@ describe('Content Engine pilot — fake end-to-end over Admin HTTP', () => {
   const api = () => request(app.getHttpServer());
   const asAdmin = <T extends request.Test>(value: T): T =>
     value.set('Authorization', `Bearer ${adminToken}`) as T;
+
+  /** Keeps a submitted job waiting: these tests look at one that has not run. */
+  const holdQueue = () =>
+    jest
+      .spyOn(app.get(EngineJobQueueService), 'startNext')
+      .mockResolvedValue(undefined);
+  afterEach(() => jest.restoreAllMocks());
 
   beforeAll(async () => {
     fake = new FakeAiProvider({
@@ -353,6 +361,7 @@ describe('Content Engine pilot — fake end-to-end over Admin HTTP', () => {
     });
 
     it('rechecks inventory before a queued job reaches the provider', async () => {
+      holdQueue();
       const requestBody = {
         ...PILOT,
         batchGuidance: 'queued inventory drift test',
@@ -906,6 +915,7 @@ describe('Content Engine pilot — fake end-to-end over Admin HTTP', () => {
     });
 
     it('provides read-only Admin-protected paginated job listing (GET /admin/content-engine/jobs) with filtering, bounded limits, cursor pagination, and stable ordering', async () => {
+      holdQueue();
       // Unauthenticated requests are rejected
       await api().get('/admin/content-engine/jobs').expect(401);
 

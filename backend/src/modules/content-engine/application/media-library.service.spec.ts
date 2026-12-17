@@ -20,6 +20,16 @@ const ASSET = {
   sha256: 'a'.repeat(64),
 };
 const file = { buffer: Buffer.from('png') };
+const ASKING = {
+  scopeKey: 'premier-league',
+  mechanicKey: 'bomb',
+  context: {
+    purpose: 'gameplay' as const,
+    realm: null,
+    framing: null,
+    photographOnly: false,
+  },
+};
 
 const chain = <T>(value: T) => {
   const query = {
@@ -344,9 +354,10 @@ describe('MediaLibraryService', () => {
         createdByEmail: 'a',
       },
     });
-    const found = await service.find(
+    const [found] = await service.findAll(
       ['Leicester City F.C.', 'نادي ليستر سيتي', undefined],
       'club-or-brand-mark',
+      ASKING,
     );
     expect(found?.asset).toEqual(ASSET);
     expect(entries.find).toHaveBeenCalledWith({
@@ -373,19 +384,26 @@ describe('MediaLibraryService', () => {
         row('Starfish Island', 'https://cdn.example/starfish-island.png'),
       ],
     });
-    const found = await service.find(
+    const [found] = await service.findAll(
       ['Starfish Island', 'Starfish Island locator map', 'Starfish'],
       'place',
+      ASKING,
     );
     expect(found?.name).toBe('Starfish Island');
     expect(found?.asset.url).toBe('https://cdn.example/starfish-island.png');
   });
 
-  it('answers null, never throws, when it cannot look', async () => {
-    expect(await build().service.find([undefined, ''], 'person')).toBeNull();
+  it('answers nothing, never throws, when it cannot look', async () => {
     expect(
-      await build({ findThrows: true }).service.find(['Arsenal'], 'person'),
-    ).toBeNull();
+      await build().service.findAll([undefined, ''], 'person', ASKING),
+    ).toEqual([]);
+    expect(
+      await build({ findThrows: true }).service.findAll(
+        ['Arsenal'],
+        'person',
+        ASKING,
+      ),
+    ).toEqual([]);
   });
 
   it('removes an entry, and says so when there is none', async () => {

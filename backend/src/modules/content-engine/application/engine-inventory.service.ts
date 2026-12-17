@@ -7,11 +7,23 @@ import {
   EngineJobExplanation,
   explainEngineReason,
 } from '../domain/engine-job-explanation';
-import { ScopeHistoricalCoverageReport } from '../domain/historical-coverage.types';
+import { ContentItemStatus } from '../../world-content/domain/world-content.constants';
+import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import { ContentItem } from '../../world-content/schemas/content-item.schema';
+import { toMatchSelectable } from '../../match/application/match-content-selection.service';
+import { CanonicalFamily } from '../domain/canonical-family.types';
+import { familyDrawState } from '../domain/creative-slot-allocator';
+import {
+  DEFAULT_TARGET_MATCHES,
+  cellNeed,
+  itemsPerChallenge,
+  matchesLeft,
+} from '../domain/production-need';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import { EngineJobAdminService } from './engine-job-admin.service';
-import { HistoricalCoverageService } from './historical-coverage.service';
+import { AuthoringContextService } from './authoring-context.service';
+import { LaunchRequirementsReader } from './launch-requirements.reader';
 
 /**
  * A queued or leased batch that has shown no sign of life for this long is
@@ -19,17 +31,6 @@ import { HistoricalCoverageService } from './historical-coverage.service';
  * candidates far more often than that, so a batch this quiet has no worker.
  */
 export const STALL_THRESHOLD_MS = 15 * 60_000;
-
-/** Scopes counted at once: enough to overlap round trips, not to starve the API. */
-export const COUNT_CONCURRENCY = 4;
-
-/**
- * How long a Scope's approved counts are reused. Approvals change them, but a
- * row lagging by under a minute is fine; batch progress is never cached.
- */
-export const COUNT_CACHE_MS = 45_000;
-
-type ScopeCount = { counts: Map<string, number> } | { reason: string };
 
 /** The reason a batch that finished normally hands its candidates over with. */
 const NORMAL_HANDOFF_REASON = 'PHASE_1C_EVALUATION_COMPLETE';
@@ -62,10 +63,21 @@ export interface InventoryRow {
   scopeName: string | null;
   mechanicKey: string;
   mechanicName: string | null;
-  /** Human-approved questions this mechanic can serve. Null when unreadable. */
-  approved: number | null;
-  /** Set (and `approved` null) when this Scope's inventory could not be counted. */
+  /**
+   * Questions a Match can draw for this challenge now: READY, compatible, and
+   * accepted by its launcher. Null when the Scope has no runtime record.
+   */
+  ready: number | null;
+  /** Set (and `ready` null) when this Scope could not be counted. */
   unreadableReason: string | null;
+  /** Questions that serve the target Matches; null when no launcher plays it. */
+  need: number | null;
+  /** `need` minus `ready`, never below zero; zero when either is unknown. */
+  shortfall: number;
+  /** Matches `ready` still serves, at most the target; null when unknown. */
+  matchesLeft: number | null;
+  /** No family is open for this challenge here: the engine will not generate. */
+  paused: boolean;
   /** Candidates of this target waiting for a human decision. */
   awaitingReview: number;
   latestJob: InventoryLatestJob | null;
@@ -79,6 +91,8 @@ export interface EngineInventory {
    */
   worldId: string | null;
   generatedAt: string;
+  /** Matches per account per World that `need` is computed for. */
+  targetMatches: number;
   stallThresholdMinutes: number;
   /** Whether a new batch can be submitted at all, with the fix when not. */
   engine: {
@@ -90,34 +104,41 @@ export interface EngineInventory {
   unreadable: { worldKey: string; scopeKey: string; reason: string }[];
 }
 
+interface InventoryTarget {
+  worldKey: string;
+  scopeKey: string;
+  scopeName: string | null;
+  mechanicKey: string;
+  runtimeScopeId: string | null;
+  challengeTypeId: string | null;
+}
+
 type LatestJobRow = EngineJobDocument & {
   _id: Types.ObjectId;
   createdAt?: Date;
   updatedAt?: Date;
 };
 
-/** Approved questions a cell should hold; the owner's target (2026-12-04). */
-export const DEFAULT_CELL_TARGET = 60;
-export const MAX_CELL_TARGET = 500;
-
 export interface WorldInventorySummary {
   worldKey: string;
   /** The runtime World's `_id` after alias resolution; null when unresolved. */
   worldId: string | null;
   worldName: string | null;
-  /** Scope × mechanic combinations the batch form can generate. */
+  /** Scope × challenge combinations on this World's board. */
   cells: number;
-  /** Readable cells with no approved question. */
+  /** Readable cells with no ready question. */
   emptyCells: number;
-  /** Readable cells with at least one approved question but fewer than `target`. */
+  /** Readable cells with at least one ready question but fewer than they need. */
   belowTarget: number;
-  /** Readable cells at or above `target`. */
+  /** Readable cells that hold what they need. */
   fullCells: number;
   /** Cells in Scopes that could not be counted; not in the three above. */
   unreadableCells: number;
-  /** Approved questions still missing to bring every readable cell to `target`. */
+  /** Questions still missing across the readable cells. */
   shortfall: number;
-  approvedTotal: number;
+  /** Matches the weakest readable cell still serves; null when none is known. */
+  matchesLeft: number | null;
+  readyTotal: number;
   awaitingReview: number;
   /** Latest batch of a cell still working. */
   runningJobs: number;
@@ -128,19 +149,21 @@ export interface WorldInventorySummary {
 
 export interface EngineInventorySummary {
   generatedAt: string;
-  target: number;
+  targetMatches: number;
   worlds: WorldInventorySummary[];
 }
 
 /** Folds the all-World inventory into one row per World, poorest first. */
 export function summarize(
-  inventory: Pick<EngineInventory, 'generatedAt' | 'rows' | 'unreadable'>,
+  inventory: Pick<
+    EngineInventory,
+    'generatedAt' | 'targetMatches' | 'rows' | 'unreadable'
+  >,
   worlds: Array<{
     worldKey: string;
     name?: string | null;
     runtimeWorldId?: string | null;
   }>,
-  target: number,
 ): EngineInventorySummary {
   const byWorld = new Map<string, WorldInventorySummary>(
     worlds.map((world) => [
@@ -155,7 +178,8 @@ export function summarize(
         fullCells: 0,
         unreadableCells: 0,
         shortfall: 0,
-        approvedTotal: 0,
+        matchesLeft: null,
+        readyTotal: 0,
         awaitingReview: 0,
         runningJobs: 0,
         stalledJobs: 0,
@@ -170,14 +194,19 @@ export function summarize(
     world.awaitingReview += row.awaitingReview;
     if (row.latestJob?.phase === 'running') world.runningJobs += 1;
     if (row.latestJob?.phase === 'stalled') world.stalledJobs += 1;
-    if (row.approved === null) {
+    if (row.ready === null) {
       world.unreadableCells += 1;
       continue;
     }
-    world.approvedTotal += row.approved;
-    world.shortfall += Math.max(0, target - row.approved);
-    if (row.approved === 0) world.emptyCells += 1;
-    else if (row.approved < target) world.belowTarget += 1;
+    world.readyTotal += row.ready;
+    world.shortfall += row.shortfall;
+    if (row.matchesLeft !== null)
+      world.matchesLeft = Math.min(
+        world.matchesLeft ?? row.matchesLeft,
+        row.matchesLeft,
+      );
+    if (row.ready === 0) world.emptyCells += 1;
+    else if (row.shortfall > 0) world.belowTarget += 1;
     else world.fullCells += 1;
   }
   for (const scope of inventory.unreadable) {
@@ -196,60 +225,50 @@ export function summarize(
       a.worldKey.localeCompare(b.worldKey)
     );
   });
-  return { generatedAt: inventory.generatedAt, target, worlds: rows };
+  return {
+    generatedAt: inventory.generatedAt,
+    targetMatches: inventory.targetMatches,
+    worlds: rows,
+  };
 }
 
 const iso = (value: Date | string | null | undefined): string | null =>
   value ? new Date(value).toISOString() : null;
 
 /**
- * Human-approved questions per mechanic in one Scope's coverage report.
- *
- * The report counts by family and, inside each family, by mechanic. A question
- * belongs to exactly one family (or to `unclassified`), so adding a mechanic's
- * count across the families counts each question once for that mechanic. A
- * question compatible with two mechanics is counted under both, because each
- * of them can serve it.
+ * Stalled: queued or leased, and quiet for longer than the threshold. A job in
+ * its admin's queue is waiting for its turn, however long that takes.
  */
-export function humanApprovedByMechanic(
-  report: Pick<ScopeHistoricalCoverageReport, 'families' | 'unclassified'>,
-): Map<string, number> {
-  const counts = new Map<string, number>();
-  for (const family of [
-    ...Object.values(report.families ?? {}),
-    report.unclassified,
-  ]) {
-    for (const [mechanicKey, metrics] of Object.entries(
-      family?.byMechanic ?? {},
-    )) {
-      counts.set(
-        mechanicKey,
-        (counts.get(mechanicKey) ?? 0) + (metrics.humanApprovedCount ?? 0),
-      );
-    }
-  }
-  return counts;
-}
-
-/** Stalled: queued or leased, and quiet for longer than the threshold. */
 export function isStalled(
-  job: { status: string },
+  job: { status: string; queuedAt?: Date | null },
   lastProgressAt: Date | null,
   now: Date,
   thresholdMs = STALL_THRESHOLD_MS,
 ): boolean {
   if (job.status !== 'queued' && job.status !== 'leased') return false;
+  if (job.status === 'queued' && job.queuedAt) return false;
   if (!lastProgressAt) return true;
   return now.getTime() - lastProgressAt.getTime() > thresholdMs;
 }
 
+/** Most urgent first: fewest Matches left, then the largest shortfall. */
+export function compareUrgency(
+  a: Pick<InventoryRow, 'matchesLeft' | 'shortfall'>,
+  b: Pick<InventoryRow, 'matchesLeft' | 'shortfall'>,
+): number {
+  // An unknown cell is not "empty": it goes last.
+  const left = (row: typeof a) => row.matchesLeft ?? Number.MAX_SAFE_INTEGER;
+  return left(a) - left(b) || b.shortfall - a.shortfall;
+}
+
 /**
- * The engine's inventory: one row per World, Scope and mechanic the batch form
- * can generate, with how many approved questions it has, how many wait for a
- * decision, and what the last batch is doing.
+ * The engine's inventory: one row per World, Scope and challenge on that
+ * World's board that the batch form can generate, with how many ready
+ * questions it has, how many it needs to serve the target Matches, how many
+ * wait for a decision, and what the last batch is doing.
  *
- * Read-only. There is no target count: the owner decided there is no default
- * goal (2026-12-04), so rows are only sorted thinnest first.
+ * Read-only, most urgent first: the production list and the per-World table
+ * are two views of the same rows.
  */
 @Injectable()
 export class EngineInventoryService {
@@ -258,46 +277,45 @@ export class EngineInventoryService {
     private readonly jobs: Model<EngineJobDocument>,
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates: Model<EngineCandidateDocument>,
+    @InjectModel(ContentItem.name)
+    private readonly contentItems: Model<ContentItem>,
+    private readonly scopes: ScopeRepository,
     private readonly admin: EngineJobAdminService,
-    private readonly coverage: HistoricalCoverageService,
+    private readonly contexts: AuthoringContextService,
+    private readonly requirements: LaunchRequirementsReader,
   ) {}
 
-  /** Per-Scope approved counts, by `world\u0000scope`; see `countApproved`. */
-  private readonly countCache = new Map<
-    string,
-    { at: number; count: Promise<ScopeCount> }
-  >();
-
   async inventory(
-    input: { worldKey?: string; now?: Date } = {},
+    input: { worldKey?: string; targetMatches?: number; now?: Date } = {},
   ): Promise<EngineInventory> {
     const now = input.now ?? new Date();
     const options = await this.admin.options();
-    return this.compute(options, input.worldKey?.trim() || null, now);
+    return this.compute(
+      options,
+      input.worldKey?.trim() || null,
+      input.targetMatches ?? DEFAULT_TARGET_MATCHES,
+      now,
+    );
   }
 
-  /**
-   * One row per World: how many of its inventory cells (Scope × mechanic the
-   * batch form can generate) are empty, below `target`, or at it, and what
-   * waits or runs there. Every World in one call, poorest first.
-   *
-   * Same reads as `inventory()` for all Worlds — the per-Scope count cache,
-   * bounded concurrency and alias-resolved options are shared — so opening the
-   * summary warms the per-World inventory and the other way round.
-   */
+  /** One row per World, poorest first, from the same rows as `inventory()`. */
   async summary(
-    input: { target?: number; now?: Date } = {},
+    input: { targetMatches?: number; now?: Date } = {},
   ): Promise<EngineInventorySummary> {
-    const now = input.now ?? new Date();
-    const target = input.target ?? DEFAULT_CELL_TARGET;
     const options = await this.admin.options();
-    const inventory = await this.compute(options, null, now);
-    return summarize(inventory, options.worlds, target);
+    const inventory = await this.compute(
+      options,
+      null,
+      input.targetMatches ?? DEFAULT_TARGET_MATCHES,
+      input.now ?? new Date(),
+    );
+    return summarize(inventory, options.worlds);
   }
 
   private async compute(
     options: Awaited<ReturnType<EngineJobAdminService['options']>>,
     worldKey: string | null,
+    targetMatches: number,
     now: Date,
   ): Promise<EngineInventory> {
     if (worldKey && !options.worlds.some((w) => w.worldKey === worldKey)) {
@@ -306,80 +324,87 @@ export class EngineInventoryService {
         message: `no authoring World "${worldKey}"`,
       });
     }
-    const mechanicNames = new Map(
-      options.mechanics.map((m) => [m.mechanicKey, m.name]),
-    );
+    const mechanics = new Map(options.mechanics.map((m) => [m.mechanicKey, m]));
 
-    // The combinations the batch form can actually generate.
-    const targets: Array<{
-      worldKey: string;
-      scopeKey: string;
-      scopeName: string | null;
-      mechanicKey: string;
-    }> = [];
+    // What the batch form can generate and the World's board plays.
+    const targets: InventoryTarget[] = [];
     for (const world of options.worlds) {
       if (worldKey && world.worldKey !== worldKey) continue;
       for (const scope of world.scopes) {
         for (const mechanic of scope.mechanics) {
-          if (!mechanic.eligible) continue;
+          if (!mechanic.eligible || !mechanic.onBoard) continue;
           targets.push({
             worldKey: world.worldKey,
             scopeKey: scope.scopeKey,
             scopeName: scope.name,
             mechanicKey: mechanic.mechanicKey,
+            runtimeScopeId: scope.runtimeScopeId,
+            challengeTypeId:
+              mechanics.get(mechanic.mechanicKey)?.runtimeChallengeTypeId ??
+              null,
           });
         }
       }
     }
 
-    const [approvedByScope, latestJobs, awaiting] = await Promise.all([
-      this.countApproved(targets, now),
+    const [readyOf, latestJobs, awaiting] = await Promise.all([
+      this.countReady(targets),
       this.latestJobs(worldKey, now),
       this.awaitingReview(worldKey),
     ]);
 
     const key = (w: string, s: string, m: string) => `${w}\u0000${s}\u0000${m}`;
-    const scopeKeyOf = (w: string, s: string) => `${w}\u0000${s}`;
+    const pausedFor = this.pausedLookup();
     const rows: InventoryRow[] = targets.map((target) => {
-      const counted = approvedByScope.get(
-        scopeKeyOf(target.worldKey, target.scopeKey),
-      )!;
-      const k = key(target.worldKey, target.scopeKey, target.mechanicKey);
+      const { runtimeScopeId, challengeTypeId, ...cell } = target;
+      const k = key(cell.worldKey, cell.scopeKey, cell.mechanicKey);
+      const requirements = this.requirements.find(cell.mechanicKey);
+      const perChallenge = requirements && itemsPerChallenge(requirements);
+      const ready =
+        runtimeScopeId && challengeTypeId
+          ? readyOf(runtimeScopeId, challengeTypeId, cell.mechanicKey)
+          : null;
+      const need = perChallenge ? cellNeed(targetMatches, perChallenge) : null;
       return {
-        ...target,
-        mechanicName: mechanicNames.get(target.mechanicKey) ?? null,
-        approved:
-          'reason' in counted
-            ? null
-            : (counted.counts.get(target.mechanicKey) ?? 0),
-        unreadableReason: 'reason' in counted ? counted.reason : null,
+        ...cell,
+        mechanicName: mechanics.get(cell.mechanicKey)?.name ?? null,
+        ready,
+        unreadableReason: ready === null ? 'RUNTIME_SCOPE_MISSING' : null,
+        need,
+        shortfall:
+          need === null || ready === null ? 0 : Math.max(0, need - ready),
+        matchesLeft:
+          perChallenge && ready !== null
+            ? matchesLeft(ready, perChallenge, targetMatches)
+            : null,
+        paused: pausedFor(cell.worldKey, cell.scopeKey, cell.mechanicKey),
         awaitingReview: awaiting.get(k) ?? 0,
         latestJob: latestJobs.get(k) ?? null,
       };
     });
 
-    // Thinnest first. Unreadable rows are not "zero" and do not pretend to be
-    // the thinnest: they go last. Ties are spread by a stable hash, so the
-    // order says nothing it does not know and stays put between reads.
+    // Ties are spread by a stable hash, so the order says nothing it does not
+    // know and stays put between reads.
     const tie = (row: InventoryRow) =>
       createHash('sha256')
         .update(key(row.worldKey, row.scopeKey, row.mechanicKey))
         .digest('hex');
-    rows.sort((a, b) => {
-      if (a.approved === null || b.approved === null) {
-        if (a.approved !== b.approved) return a.approved === null ? 1 : -1;
-      } else if (a.approved !== b.approved) {
-        return a.approved - b.approved;
-      }
-      return tie(a).localeCompare(tie(b));
-    });
+    rows.sort((a, b) => compareUrgency(a, b) || tie(a).localeCompare(tie(b)));
 
-    const unreadable: EngineInventory['unreadable'] = [];
-    for (const [scope, counted] of approvedByScope) {
-      if (!('reason' in counted)) continue;
-      const [w, s] = scope.split('\u0000');
-      unreadable.push({ worldKey: w, scopeKey: s, reason: counted.reason });
-    }
+    const unreadable = [
+      ...new Map(
+        rows
+          .filter((row) => row.unreadableReason)
+          .map((row) => [
+            `${row.worldKey}/${row.scopeKey}`,
+            {
+              worldKey: row.worldKey,
+              scopeKey: row.scopeKey,
+              reason: row.unreadableReason!,
+            },
+          ]),
+      ).values(),
+    ];
 
     return {
       worldKey,
@@ -388,6 +413,7 @@ export class EngineInventoryService {
             ?.runtimeWorldId ?? null)
         : null,
       generatedAt: now.toISOString(),
+      targetMatches,
       stallThresholdMinutes: STALL_THRESHOLD_MS / 60_000,
       engine: {
         submissionReady: options.engine.submissionReady,
@@ -405,61 +431,85 @@ export class EngineInventoryService {
   }
 
   /**
-   * Per Scope: the human-approved count by mechanic, or why it could not be
-   * counted. Each Scope is read once, however many mechanics it has, at most
-   * `COUNT_CONCURRENCY` at a time, and served from a short cache so a poll
-   * while a fill runs does not recount every Scope. A count already being
-   * taken is shared, not started twice.
+   * Counts what a Match could draw, with the selector's own rules: READY, in
+   * the Scope, compatible with the challenge, and playable by its launcher.
+   * One read for every Scope asked about.
    */
-  private async countApproved(
-    targets: Array<{ worldKey: string; scopeKey: string }>,
-    now: Date,
-  ): Promise<Map<string, ScopeCount>> {
-    const scopes = [
-      ...new Map(
-        targets.map((t) => [
-          `${t.worldKey}\u0000${t.scopeKey}`,
-          { worldKey: t.worldKey, scopeKey: t.scopeKey },
-        ]),
-      ).entries(),
+  private async countReady(
+    targets: InventoryTarget[],
+  ): Promise<
+    (scopeId: string, challengeTypeId: string, mechanicKey: string) => number
+  > {
+    const scopeIds = [
+      ...new Set(targets.flatMap((t) => t.runtimeScopeId ?? [])),
     ];
-    const result = new Map<string, ScopeCount>();
-    let next = 0;
-    const worker = async () => {
-      while (next < scopes.length) {
-        const [key, scope] = scopes[next++];
-        result.set(key, await this.countScope(key, scope, now));
-      }
+    if (!scopeIds.length) return () => 0;
+    const [items, scopes] = await Promise.all([
+      this.contentItems
+        .find({
+          scopeId: { $in: scopeIds.map((id) => new Types.ObjectId(id)) },
+          status: ContentItemStatus.READY,
+        })
+        .select({
+          worldId: 1,
+          scopeId: 1,
+          compatibleChallengeTypeIds: 1,
+          prompt: 1,
+          answerPayload: 1,
+          media: 1,
+          mechanicPayload: 1,
+        })
+        .lean()
+        .exec(),
+      this.scopes.findByIds(scopeIds),
+    ]);
+    const slugs = new Map(scopes.map((s) => [String(s._id), s.slug]));
+    const byScope = new Map<string, typeof items>();
+    for (const item of items) {
+      const id = String(item.scopeId);
+      const list = byScope.get(id) ?? [];
+      list.push(item);
+      byScope.set(id, list);
+    }
+    return (scopeId, challengeTypeId, mechanicKey) => {
+      const isPlayable = this.requirements.find(mechanicKey)?.isPlayableItem;
+      return (byScope.get(scopeId) ?? []).filter(
+        (item) =>
+          item.compatibleChallengeTypeIds.some(
+            (id) => String(id) === challengeTypeId,
+          ) &&
+          (!isPlayable ||
+            isPlayable(toMatchSelectable(item, slugs.get(scopeId)))),
+      ).length;
     };
-    await Promise.all(
-      Array.from(
-        { length: Math.min(COUNT_CONCURRENCY, scopes.length) },
-        worker,
-      ),
-    );
-    // Keep the caller's order: the map is read by key, the unreadable list
-    // in iteration order.
-    return new Map(scopes.map(([key]) => [key, result.get(key)!]));
   }
 
-  private countScope(
-    key: string,
-    scope: { worldKey: string; scopeKey: string },
-    now: Date,
-  ): Promise<ScopeCount> {
-    const cached = this.countCache.get(key);
-    if (cached && now.getTime() - cached.at < COUNT_CACHE_MS)
-      return cached.count;
-    const count = this.coverage
-      .getCoverage(scope)
-      .then((report): ScopeCount => ({
-        counts: humanApprovedByMechanic(report),
-      }))
-      .catch((error: unknown): ScopeCount => ({
-        reason: error instanceof Error ? error.message : String(error),
-      }));
-    this.countCache.set(key, { at: now.getTime(), count });
-    return count;
+  /**
+   * Whether every family of a Scope is paused or closed for a challenge, by
+   * the planner's own rule. A Scope with no family catalog is planned without
+   * one, and a catalog that cannot be read is the preflight's to explain.
+   */
+  private pausedLookup() {
+    const catalogs = new Map<string, CanonicalFamily[]>();
+    return (worldKey: string, scopeKey: string, mechanicKey: string) => {
+      const id = `${worldKey}/${scopeKey}`;
+      let families = catalogs.get(id);
+      if (!families) {
+        try {
+          families = this.contexts.resolveCanonicalFamiliesForScope({
+            worldKey,
+            scopeKey,
+          }).families;
+        } catch {
+          families = [];
+        }
+        catalogs.set(id, families);
+      }
+      return (
+        families.length > 0 &&
+        families.every((f) => familyDrawState(f, mechanicKey) !== 'open')
+      );
+    };
   }
 
   /** The newest batch of every target, with its progress. */
@@ -485,6 +535,7 @@ export class EngineInventoryService {
             awaitingReviewReason: 1,
             lastError: 1,
             leaseExpiresAt: 1,
+            queuedAt: 1,
             createdAt: 1,
             updatedAt: 1,
           },

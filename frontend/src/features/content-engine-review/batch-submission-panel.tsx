@@ -41,7 +41,8 @@ import {
   readBatchIntent,
   writeBatchIntent,
 } from "./batch-intent-storage";
-import { EngineBlocker, costSuffix } from "./engine-blockers";
+import { AdminMono } from "@/components/admin";
+import { EngineBlocker, costSuffix, engineBlockerSentence } from "./engine-blockers";
 import { MISSING_DISPLAY_NAME } from "./engine-names";
 import {
   cancellationFeedback,
@@ -362,16 +363,16 @@ export function BatchSubmissionPanel({
 
   const targetCountValidationError = useMemo(() => {
     if (targetCountInput.trim() === "") {
-      return "يرجى تحديد عدد المرشحات المطلوبة.";
+      return "حدد عدد الأسئلة.";
     }
     if (Number.isNaN(parsedTargetCount)) {
       return "يجب أن يكون العدد رقمًا صحيحًا.";
     }
     if (parsedTargetCount < minTargetCount) {
-      return `الحد الأدنى لعدد المرشحات هو ${minTargetCount}.`;
+      return `أقل عدد هو ${minTargetCount}.`;
     }
     if (parsedTargetCount > maxTargetCount) {
-      return `سعة الدفعة المدعومة من الخادم هي ${maxTargetCount} مرشحات كحد أقصى (تم إدخال ${parsedTargetCount}).`;
+      return `أكثر عدد في الدفعة ${maxTargetCount}، وأنت كتبت ${parsedTargetCount}.`;
     }
     return null;
   }, [targetCountInput, parsedTargetCount, minTargetCount, maxTargetCount]);
@@ -606,16 +607,18 @@ export function BatchSubmissionPanel({
         const existing = await getJobStatus(targetId);
         setJob(existing); onJobUpdated?.(existing);
         if (!isJobRunnable(existing)) {
-          setInfoMessage("تم العثور على دفعة مطابقة موجودة؛ راجع حالتها في سجل الدفعات.");
+          setInfoMessage("تم العثور على دفعة مطابقة موجودة؛ حالتها تحت.");
           return;
         }
       }
       setBusy("run");
-      const runOutcome = await runJob(targetId);
+      // The server has already started it or given it its turn; this only
+      // brings in a batch from before the queue, and answers at once otherwise.
+      await runJob(targetId);
       try {
         const refreshed = await getJobStatus(targetId);
         setJob(refreshed); onJobUpdated?.(refreshed);
-        setInfoMessage(runOutcome.alreadyRunning ? "الدفعة قيد التشغيل بالفعل؛ تابع حالتها في سجل الدفعات." : "تم إرسال الدفعة للتنفيذ؛ تابع حالتها في سجل الدفعات.");
+        setInfoMessage(refreshed.status === "queued" ? "الدفعة بالدور؛ تبدأ لحالها لما تخلص اللي قبلها، وتقدر تقفل الصفحة." : "بدأت الدفعة؛ أسئلتها تطلع تحت.");
       } catch { setInfoMessage("أُرسل التشغيل، لكن تعذر التحقق من الحالة. راجع سجل الدفعات قبل أي إجراء آخر."); }
       void queryClient.invalidateQueries({ queryKey: ["content-engine-candidates"] });
     } catch (err) {
@@ -721,6 +724,54 @@ export function BatchSubmissionPanel({
 
   const candidateTotal = totalCandidatesCount(job?.candidates);
 
+  // The first thing that stops this batch. One line at a time: fixing it
+  // re-runs the check, and the next one, if any, takes its place.
+  const preflightBlocked = Boolean(
+    preflight && (preflight.blockedReason || preflight.diagnostic || preflight.ruleConflicts?.length),
+  );
+  const blocker: {
+    testId: string;
+    tone: "coral" | "gold";
+    code: string | null;
+    reason: string | null;
+  } | null = selectionBlockedDiagnostic
+    ? { testId: "selection-blocked-diagnostic", tone: "coral", ...selectionBlockedDiagnostic }
+    : preflight && preflightBlocked
+      ? {
+          testId: "preflight-blocking-diagnostic",
+          tone: "gold",
+          code:
+            preflight.blockedCode ??
+            preflight.diagnostic?.code ??
+            (preflight.ruleConflicts?.length ? "AUTHORING_RULE_CONFLICT" : null),
+          reason: preflight.blockedReason ?? preflight.diagnostic?.message ?? null,
+        }
+      : error
+        ? { testId: "batch-error-alert", tone: "coral", code: errorCode, reason: error }
+        : options?.engine && !options.engine.submissionReady
+          ? {
+              testId: "engine-readiness-warning",
+              tone: "gold",
+              code: options.engine.blockedCode ?? "PROVIDER_CONFIG_INCOMPLETE",
+              reason: options.engine.blockedReason,
+            }
+          : null;
+  const blockerTechnical = [
+    blocker?.code,
+    // Already the visible line when the engine's reason is the Arabic sentence.
+    blocker && blocker.reason !== engineBlockerSentence(blocker.code, blocker.reason)
+      ? blocker.reason
+      : null,
+    ...(preflight?.ruleConflicts ?? []).map((conflict) => conflict.message),
+  ].filter((line): line is string => Boolean(line));
+  const defaultDifficulty = selectedMechanic?.defaultDifficulty ?? "mixed";
+  const foldedChoices = [
+    selectedMechanic?.supportsDifficultySelection && difficulty && difficulty !== defaultDifficulty
+      ? `الصعوبة: ${DIFFICULTY_LABELS[difficulty] ?? difficulty}`
+      : null,
+    familyKeys.length > 0 ? `الدفعة محصورة في ${familyKeys.length} عائلة` : null,
+  ].filter((line): line is string => line !== null);
+
   return (
     <section
       className="mb-8 rounded-2xl border border-border/80 bg-white p-6 sm:p-8 shadow-sm space-y-6 text-foreground"
@@ -730,10 +781,10 @@ export function BatchSubmissionPanel({
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border/60 pb-5">
         <div>
           <h2 className="text-h3 font-bold tracking-tight text-slate-900">
-            استوديو توليد المحتوى
+            ولّد دفعة
           </h2>
           <p className="mt-1 text-caption sm:text-small text-slate-500">
-            اختر العالم والنطاق والمكانيكا، والمحرك يولّد الأسئلة وتراجعها قبل ما تنزل في اللعبة.
+            اختر العالم والنطاق والمكانيكا والعدد. الأسئلة تطلع لك تحت، تراجعها وتنشرها من هنا.
           </p>
         </div>
 
@@ -745,7 +796,7 @@ export function BatchSubmissionPanel({
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-caption font-semibold text-slate-700 shadow-sm hover:border-brand-gold hover:bg-brand-gold-tint hover:text-brand-bronze transition"
             >
               <Layers className="size-3.5 text-slate-500" />
-              عرض سجل الدفعات الكامل
+              سجل الدفعات
             </button>
           )}
         </div>
@@ -759,7 +810,7 @@ export function BatchSubmissionPanel({
         >
           <div className="flex items-center gap-2 text-caption font-medium text-slate-600">
             <div className="size-4 animate-spin rounded-full border-2 border-brand-gold border-t-transparent" />
-            <span>جاري تحميل خيارات التأليف القانونية من الخادم...</span>
+            <span>جارٍ تحميل الخيارات…</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-4 pt-1">
             <div className="h-10 animate-pulse rounded-lg bg-slate-200/70" />
@@ -781,7 +832,7 @@ export function BatchSubmissionPanel({
               <AlertTriangle className="size-5 shrink-0 text-brand-navy mt-0.5" />
               <div>
                 <h3 className="text-small font-semibold text-brand-navy">
-                  تعذر تحميل خيارات التأليف من الخادم
+                  ما قدرنا نحمّل الخيارات
                 </h3>
                 <p className="mt-1 text-caption text-brand-navy leading-prose">
                   {extractApiError(optionsQuery.error, "خطأ في الاتصال بالخادم").message}
@@ -800,54 +851,8 @@ export function BatchSubmissionPanel({
         </div>
       )}
 
-      {/* Engine Readiness: one Arabic sentence with the fix */}
-      {options?.engine && !options.engine.submissionReady && (
-        <EngineBlocker
-          testId="engine-readiness-warning"
-          tone="gold"
-          code={options.engine.blockedCode ?? "PROVIDER_CONFIG_INCOMPLETE"}
-          reason={options.engine.blockedReason}
-        />
-      )}
-
-      {/* Selected Target Summary Pill */}
-      {selectedWorld && selectedScope && selectedMechanic && (
-        <div
-          className="flex flex-wrap items-center gap-2 rounded-xl border border-brand-gold bg-brand-gold-tint px-4 py-2.5 text-caption text-slate-800"
-          data-testid="selected-target-summary"
-        >
-          <span className="font-bold text-brand-bronze">الملخص المختار:</span>
-          <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
-            العالم: <strong className="text-slate-900">{selectedWorld.name ?? MISSING_DISPLAY_NAME}</strong>
-          </span>
-          <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
-            النطاق: <strong className="text-slate-900">{selectedScope.name ?? MISSING_DISPLAY_NAME}</strong>
-          </span>
-          <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
-            المكانيكا: <strong className="text-slate-900">{selectedMechanicCatalog?.name ?? selectedMechanic.mechanicKey}</strong>
-          </span>
-          <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
-            العدد: <strong className="text-slate-900">{targetCountInput} مرشحات</strong>
-          </span>
-          {selectedMechanic.supportsDifficultySelection && (
-            <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
-              الصعوبة: <strong className="text-slate-900">{DIFFICULTY_LABELS[difficulty] ?? difficulty}</strong>
-            </span>
-          )}
-        </div>
-      )}
-
       {/* Generation Configuration Form */}
       <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <span className="flex size-6 items-center justify-center rounded-full bg-brand-gold text-caption font-bold text-brand-bronze">
-            1
-          </span>
-          <h3 className="text-small font-bold text-slate-900">
-            إعداد التركيبة والتوجيه
-          </h3>
-        </div>
-
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {/* 1. World Selector */}
           <label className="block min-w-0 text-caption">
@@ -915,24 +920,13 @@ export function BatchSubmissionPanel({
                 const displayName = catalogItem?.name
                   ? catalogItem.name
                   : mechanic.mechanicKey;
-                const boardNote = mechanic.onBoard
-                  ? `على اللوحة: ${mechanic.boardSlotKeys.map(slotLabel).join("، ")}`
-                  : mechanic.offBoardAuthoringAllowed
-                    ? "خارج اللوحة مسموح"
-                    : "";
-                const blockedNote = !mechanic.eligible
-                  ? "غير متاح"
-                  : "";
-                const suffix = [boardNote, blockedNote]
-                  .filter(Boolean)
-                  .join(" | ");
                 return (
                   <option
                     key={mechanic.mechanicKey}
                     value={mechanic.mechanicKey}
                     disabled={!mechanic.eligible}
                   >
-                    {suffix ? `${displayName} — ${suffix}` : displayName}
+                    {mechanic.eligible ? displayName : `${displayName} — غير متاح`}
                   </option>
                 );
               })}
@@ -942,7 +936,7 @@ export function BatchSubmissionPanel({
           {/* 4. Candidate Count Input */}
           <div className="min-w-0 text-caption">
             <label htmlFor="target-count-input" className="font-semibold text-slate-700">
-              عدد المرشحين المطلوب ({minTargetCount}–{maxTargetCount})
+              عدد الأسئلة ({minTargetCount}–{maxTargetCount})
             </label>
             <input
               id="target-count-input"
@@ -959,12 +953,6 @@ export function BatchSubmissionPanel({
                   : "border-input"
               }`}
             />
-            <p
-              className="mt-1 text-caption text-slate-500"
-              data-testid="target-count-capacity"
-            >
-              سعة التوليد المسموحة: {minTargetCount} إلى {maxTargetCount} مرشحات لكل دفعة.
-            </p>
             {targetCountValidationError && (
               <p
                 className="mt-1 text-caption font-medium text-brand-navy"
@@ -976,8 +964,169 @@ export function BatchSubmissionPanel({
           </div>
         </div>
 
-        {/* Selected Mechanic Metadata, Off-Board Status & Difficulty Selection */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* Optional Batch Guidance Textarea */}
+          <div className="rounded-xl border border-border/80 bg-slate-50/60 p-4 text-caption">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="batch-guidance-textarea"
+                className="font-semibold text-slate-800"
+              >
+                توجيه إضافي للدفعة (اختياري)
+              </label>
+              <span
+                className={`font-mono text-caption ${
+                  guidanceValidationError ? "text-brand-navy font-bold" : "text-slate-400"
+                }`}
+                data-testid="batch-guidance-counter"
+              >
+                {batchGuidance.length} / {maxGuidanceLength}
+              </span>
+            </div>
+            <textarea
+              id="batch-guidance-textarea"
+              data-testid="textarea-batch-guidance"
+              rows={2}
+              value={batchGuidance}
+              onChange={(e) => handleGuidanceChange(e.target.value)}
+              placeholder="مثال: ركز على زوايا غير تقليدية أو حقب زمنية محددة ضمن هذا النطاق..."
+              className={`mt-1.5 w-full rounded-xl border bg-white p-3 text-caption text-slate-900 shadow-sm focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold placeholder:text-slate-400 ${
+                guidanceValidationError
+                  ? "border-brand-navy ring-1 ring-brand-navy"
+                  : "border-input"
+              }`}
+            />
+            <p
+              className="mt-1 text-caption text-slate-500 leading-prose"
+              data-testid="batch-guidance-subordinate-note"
+            >
+              اختياري، وما يتجاوز قواعد المكانيكا والنطاق.
+            </p>
+            {guidanceValidationError && (
+              <p
+                className="mt-1 text-caption font-medium text-brand-navy"
+                data-testid="batch-guidance-error"
+              >
+                {guidanceValidationError}
+              </p>
+            )}
+          </div>
+      </div>
+
+      {/* Unconfirmed Submit: the batch intent is held for that request */}
+      {batchIntent.pendingRequest && busy === null && (
+        <div
+          className="rounded-xl border border-brand-gold bg-brand-gold-tint p-4 text-caption text-brand-bronze shadow-sm"
+          data-testid="pending-batch-intent-notice"
+          data-mismatch={intentBoundElsewhere ? "true" : "false"}
+        >
+          <div className="flex items-start gap-2">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-brand-bronze" />
+            <span className="font-medium">
+              {intentBoundElsewhere
+                ? "لم تُؤكَّد نتيجة إرسال دفعة سابقة، والنموذج الحالي لا يطابقها. استعد طلبها لإعادة المحاولة دون تكرار، أو ابدأ دفعة جديدة بعد مراجعة سجل الدفعات."
+                : "لم تُؤكَّد نتيجة إرسال هذه الدفعة. إعادة المحاولة تستخدم هوية الدفعة نفسها، فلن تُنشأ دفعة مكررة إن كانت قد سُجّلت."}
+            </span>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {intentBoundElsewhere && (
+              <button
+                type="button"
+                data-testid="button-restore-pending-batch"
+                onClick={handleRestorePendingBatch}
+                className="rounded-lg border border-brand-gold bg-white px-3 py-1.5 font-semibold text-brand-bronze hover:bg-brand-gold-tint transition"
+              >
+                استعادة الطلب السابق
+              </button>
+            )}
+            <button
+              type="button"
+              data-testid="button-new-batch"
+              onClick={() => void handleNewBatch()}
+              disabled={reconcilingIntent}
+              className="rounded-lg border border-brand-gold bg-white px-3 py-1.5 font-semibold text-brand-bronze hover:bg-brand-gold-tint transition disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {reconcilingIntent ? "جارٍ التحقق من الإرسال السابق…" : "دفعة جديدة"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Plan Drift Alert */}
+      {planDriftMessage && (
+        <div
+          className="rounded-xl border border-brand-gold bg-brand-gold-tint p-4 text-caption text-brand-bronze shadow-sm"
+          data-testid="plan-drift-alert"
+        >
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="size-4 shrink-0 text-brand-bronze" />
+            <span className="font-medium">{planDriftMessage}</span>
+          </div>
+        </div>
+      )}
+
+      {/* Info Message */}
+      {infoMessage && (
+        <div
+          className="rounded-xl border border-brand-mist bg-brand-lavender p-4 text-caption text-brand-plum shadow-sm"
+          data-testid="batch-info-alert"
+        >
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="size-4 shrink-0 text-brand-plum" />
+            <span>{infoMessage}</span>
+          </div>
+        </div>
+      )}
+
+      {/* What stops this batch: one plain line, right above the button */}
+      {blocker && (
+        <EngineBlocker
+          plain
+          testId={blocker.testId}
+          tone={blocker.tone}
+          code={blocker.code}
+          reason={blocker.reason}
+        />
+      )}
+
+      {/* Choices folded under «تفاصيل تقنية» still shape the batch: say so */}
+      {foldedChoices.length > 0 && (
+        <p className="text-caption font-medium text-slate-600" data-testid="folded-choices">
+          {foldedChoices.join(" · ")} (من «تفاصيل تقنية»)
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center gap-3 pt-2" aria-live="polite">
+        {preflightPending && <span>جارٍ التحقق من التكلفة…</span>}
+        {!preflightPending && preflight && !validCost && <span role="alert">تعذر تحديد الحد الأقصى للتكلفة من الخادم.</span>}
+        {!preflightPending && !preflight && error && <button type="button" onClick={() => setPreflightAttempt((value) => value + 1)} className="rounded-xl border px-4 py-2 text-small">إعادة التحقق</button>}
+        <button type="button" data-testid="button-submit-job" disabled={!canSubmitJob} onClick={() => void handleSubmitJob()} className="rounded-xl bg-brand-gold px-6 py-3 text-small font-semibold text-brand-navy disabled:opacity-40">
+          {busy ? "جارٍ تنفيذ الطلب…" : `توليد ${parsedTargetCount || 0} أسئلة${validCost ? costSuffix(maximumCost) : ""}`}
+        </button>
+        {job && !isTerminalJobStatus(job.status) && !job.cancellationRequested && (
+          <button type="button" data-testid="button-cancel-job" onClick={handleCancelJob} disabled={busy !== null} className="rounded-xl border px-4 py-2 text-small">إلغاء الدفعة</button>
+        )}
+      </div>
+
+      {/* Everything technical, in one closed disclosure (owner, 2026-12-16) */}
+      <details
+        className="rounded-2xl border border-border/80 bg-slate-50/60 p-4 text-caption text-slate-800"
+        data-testid="technical-details"
+      >
+        <summary className="cursor-pointer text-small font-semibold text-slate-700">
+          تفاصيل تقنية
+        </summary>
+        <div className="mt-4 space-y-4">
+          {blockerTechnical.length > 0 && (
+            <div className="space-y-1" data-testid="blocker-technical">
+              {blockerTechnical.map((line) => (
+                <AdminMono key={line} className="block whitespace-pre-wrap break-words">
+                  {line}
+                </AdminMono>
+              ))}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* Difficulty selector or deferred explanation */}
           <div className="rounded-xl border border-border/80 bg-slate-50/60 p-4 text-caption">
             {selectedMechanic?.supportsDifficultySelection ? (
@@ -1083,37 +1232,7 @@ export function BatchSubmissionPanel({
             )}
           </div>
 
-          {/* Optional Batch Guidance Textarea */}
-          <div className="rounded-xl border border-border/80 bg-slate-50/60 p-4 text-caption">
-            <div className="flex items-center justify-between gap-2">
-              <label
-                htmlFor="batch-guidance-textarea"
-                className="font-semibold text-slate-800"
-              >
-                توجيه إضافي للدفعة (اختياري)
-              </label>
-              <span
-                className={`font-mono text-caption ${
-                  guidanceValidationError ? "text-brand-navy font-bold" : "text-slate-400"
-                }`}
-                data-testid="batch-guidance-counter"
-              >
-                {batchGuidance.length} / {maxGuidanceLength}
-              </span>
-            </div>
-            <textarea
-              id="batch-guidance-textarea"
-              data-testid="textarea-batch-guidance"
-              rows={2}
-              value={batchGuidance}
-              onChange={(e) => handleGuidanceChange(e.target.value)}
-              placeholder="مثال: ركز على زوايا غير تقليدية أو حقب زمنية محددة ضمن هذا النطاق..."
-              className={`mt-1.5 w-full rounded-xl border bg-white p-3 text-caption text-slate-900 shadow-sm focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold placeholder:text-slate-400 ${
-                guidanceValidationError
-                  ? "border-brand-navy ring-1 ring-brand-navy"
-                  : "border-input"
-              }`}
-            />
+            <div className="rounded-xl border border-border/80 bg-slate-50/60 p-4 text-caption">
             <div className="mt-4 border-t border-slate-200 pt-3" data-testid="coverage-gaps">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-slate-800">
@@ -1263,142 +1382,15 @@ export function BatchSubmissionPanel({
                 </>
               )}
             </div>
-            <p
-              className="mt-1 text-caption text-slate-500 leading-prose"
-              data-testid="batch-guidance-subordinate-note"
-            >
-              تنبيه: التوجيه الإضافي اختياري (بحد أقصى {maxGuidanceLength} حرف)
-              ويخضع دائماً لقواعد المهارات القانونية وقواعد
-              المكانيكا والنطاق؛ لا يمكنه تجاوزها أو تعديل صيغة الإجابة.
-            </p>
-            {guidanceValidationError && (
-              <p
-                className="mt-1 text-caption font-medium text-brand-navy"
-                data-testid="batch-guidance-error"
-              >
-                {guidanceValidationError}
-              </p>
-            )}
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Server Eligibility Diagnostics */}
-      {selectionBlockedDiagnostic && (
-        <EngineBlocker
-          testId="selection-blocked-diagnostic"
-          code={selectionBlockedDiagnostic.code}
-          reason={selectionBlockedDiagnostic.reason}
-        />
-      )}
-
-      {/* Unconfirmed Submit: the batch intent is held for that request */}
-      {batchIntent.pendingRequest && busy === null && (
-        <div
-          className="rounded-xl border border-brand-gold bg-brand-gold-tint p-4 text-caption text-brand-bronze shadow-sm"
-          data-testid="pending-batch-intent-notice"
-          data-mismatch={intentBoundElsewhere ? "true" : "false"}
-        >
-          <div className="flex items-start gap-2">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-brand-bronze" />
-            <span className="font-medium">
-              {intentBoundElsewhere
-                ? "لم تُؤكَّد نتيجة إرسال دفعة سابقة، والنموذج الحالي لا يطابقها. استعد طلبها لإعادة المحاولة دون تكرار، أو ابدأ دفعة جديدة بعد مراجعة سجل الدفعات."
-                : "لم تُؤكَّد نتيجة إرسال هذه الدفعة. إعادة المحاولة تستخدم هوية الدفعة نفسها، فلن تُنشأ دفعة مكررة إن كانت قد سُجّلت."}
-            </span>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {intentBoundElsewhere && (
-              <button
-                type="button"
-                data-testid="button-restore-pending-batch"
-                onClick={handleRestorePendingBatch}
-                className="rounded-lg border border-brand-gold bg-white px-3 py-1.5 font-semibold text-brand-bronze hover:bg-brand-gold-tint transition"
-              >
-                استعادة الطلب السابق
-              </button>
-            )}
-            <button
-              type="button"
-              data-testid="button-new-batch"
-              onClick={() => void handleNewBatch()}
-              disabled={reconcilingIntent}
-              className="rounded-lg border border-brand-gold bg-white px-3 py-1.5 font-semibold text-brand-bronze hover:bg-brand-gold-tint transition disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {reconcilingIntent ? "جارٍ التحقق من الإرسال السابق…" : "دفعة جديدة"}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Plan Drift Alert */}
-      {planDriftMessage && (
-        <div
-          className="rounded-xl border border-brand-gold bg-brand-gold-tint p-4 text-caption text-brand-bronze shadow-sm"
-          data-testid="plan-drift-alert"
-        >
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="size-4 shrink-0 text-brand-bronze" />
-            <span className="font-medium">{planDriftMessage}</span>
-          </div>
-        </div>
-      )}
-
-      {/* General Error Alert (deduplicated against preflight blocking reason) */}
-      {error && (!preflight?.blockedReason || error !== preflight.blockedReason) && (
-        <EngineBlocker testId="batch-error-alert" code={errorCode} reason={error} />
-      )}
-
-      {/* Info Message */}
-      {infoMessage && (
-        <div
-          className="rounded-xl border border-brand-mist bg-brand-lavender p-4 text-caption text-brand-plum shadow-sm"
-          data-testid="batch-info-alert"
-        >
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="size-4 shrink-0 text-brand-plum" />
-            <span>{infoMessage}</span>
-          </div>
-        </div>
-      )}
-
-      {/* Why the engine will not run this batch: one sentence, the fix, details folded */}
-      {preflight &&
-        (preflight.blockedReason ||
-          preflight.diagnostic ||
-          (preflight.ruleConflicts && preflight.ruleConflicts.length > 0)) && (
-          <EngineBlocker
-            testId="preflight-blocking-diagnostic"
-            tone="gold"
-            code={preflight.blockedCode ?? preflight.diagnostic?.code ?? null}
-            reason={preflight.blockedReason ?? preflight.diagnostic?.message ?? null}
-          >
-            {preflight.ruleConflicts && preflight.ruleConflicts.length > 0 && (
-              <ul className="mt-2 list-disc space-y-1 pr-5 text-caption">
-                {preflight.ruleConflicts.map((conflict, idx) => (
-                  <li key={idx}>{conflict.message}</li>
-                ))}
-              </ul>
-            )}
-          </EngineBlocker>
-        )}
-
-      {/* Cost, budget and plan: background detail, folded off the daily path */}
+      {/* Cost, budget and plan */}
       {preflight && (
-        <details
-          className="group rounded-2xl border border-border/80 bg-slate-50/60 p-4 text-caption text-slate-800 shadow-sm"
-          data-testid="preflight-results"
-        >
-          <summary className="cursor-pointer text-small font-semibold text-slate-700">
-            تفاصيل تقنية: التكلفة والميزانية وخطة الدفعة
-          </summary>
-          <div className="mt-4 space-y-4">
+        <div className="space-y-4" data-testid="preflight-results">
           {/* Header & Primary 4-Question Cards */}
           <div className="flex items-center justify-between border-b border-border/60 pb-3">
             <div className="flex items-center gap-2">
-              <span className="flex size-5 items-center justify-center rounded-full bg-brand-gold text-caption font-bold text-brand-bronze">
-                2
-              </span>
               <h3 className="font-bold text-slate-900 text-small">
                 نتائج الفحص المسبق والتحقق من الميزانية
               </h3>
@@ -1496,17 +1488,8 @@ export function BatchSubmissionPanel({
             </div>
           </div>
 
-          {/* Collapsible Advanced Technical Details & Token Accounting */}
-          <details
-            className="rounded-xl border border-border/80 bg-slate-50/50 p-4 text-caption text-slate-700 transition"
-            data-testid="preflight-advanced-details"
-          >
-            <summary className="cursor-pointer font-semibold text-slate-800 hover:text-slate-950 flex items-center justify-between">
-              <span>تفاصيل تقنية متقدمة ومحاسبة الرموز</span>
-              <span className="text-caption font-normal text-slate-500">انقر للعرض / الإخفاء</span>
-            </summary>
-
-            <div className="mt-4 pt-3 border-t border-border/60 space-y-4">
+          {/* Advanced Technical Details & Token Accounting */}
+          <div data-testid="preflight-advanced-details" className="space-y-4">
               {/* Identifiers & Digests */}
               <div className="flex flex-wrap items-center gap-2">
                 {preflight.generationSpec && (
@@ -1812,23 +1795,9 @@ export function BatchSubmissionPanel({
                   </div>
                 )}
               </div>
-            </div>
-          </details>
           </div>
-        </details>
+        </div>
       )}
-
-      <div className="flex flex-wrap items-center gap-3 pt-2" aria-live="polite">
-        {preflightPending && <span>جارٍ التحقق من التكلفة…</span>}
-        {!preflightPending && preflight && !validCost && <span role="alert">تعذر تحديد الحد الأقصى للتكلفة من الخادم.</span>}
-        {!preflightPending && !preflight && error && <button type="button" onClick={() => setPreflightAttempt((value) => value + 1)} className="rounded-xl border px-4 py-2 text-small">إعادة التحقق</button>}
-        <button type="button" data-testid="button-submit-job" disabled={!canSubmitJob} onClick={() => void handleSubmitJob()} className="rounded-xl bg-brand-gold px-6 py-3 text-small font-semibold text-brand-navy disabled:opacity-40">
-          {busy ? "جارٍ تنفيذ الطلب…" : `توليد ${parsedTargetCount || 0} أسئلة${validCost ? costSuffix(maximumCost) : ""}`}
-        </button>
-        {job && !isTerminalJobStatus(job.status) && !job.cancellationRequested && (
-          <button type="button" data-testid="button-cancel-job" onClick={handleCancelJob} disabled={busy !== null} className="rounded-xl border px-4 py-2 text-small">إلغاء الدفعة</button>
-        )}
-      </div>
 
       {/* Active Job Status & Handoff Card */}
       {job && (
@@ -2021,6 +1990,8 @@ export function BatchSubmissionPanel({
           )}
         </div>
       )}
+        </div>
+      </details>
     </section>
   );
 }
