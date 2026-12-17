@@ -76,6 +76,10 @@ export function fakeCampaignRepository() {
       redemptions.add(key);
       return true;
     },
+    codesRedeemedBy: async (accountId: string) =>
+      [...codes.keys()].filter((code) =>
+        redemptions.has(`${code}:${accountId}`),
+      ),
     forgetRedemption: async (code: string, accountId: string) => {
       redemptions.delete(`${code}:${accountId}`);
     },

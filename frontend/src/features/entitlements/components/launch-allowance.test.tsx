@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -12,12 +12,21 @@ vi.mock("@/components/auth/auth-provider", () => ({
 }));
 vi.mock("../api/token-balance", () => ({
   useTokenAccount: () => ({ data: state.account }),
+  useRedeemGiftCode: () => ({
+    mutate: vi.fn(),
+    reset: vi.fn(),
+    isPending: false,
+    isError: false,
+    isSuccess: false,
+  }),
 }));
 vi.mock("@/features/payments/api/shop", () => ({
   useShopCatalogue: () => ({ data: state.catalogue }),
 }));
 
-import { LaunchAllowance, spokenMatches } from "./launch-allowance";
+import { LaunchAllowance } from "./launch-allowance";
+import { LaunchBadge } from "./launch-badge";
+import { spokenMatches } from "../spoken-matches";
 import { moreMatchesMailto } from "../contact";
 
 const weekly = (remaining: number, renewsAt?: string) => ({
@@ -25,6 +34,12 @@ const weekly = (remaining: number, renewsAt?: string) => ({
   campaign: { open: true },
   weekly: { limit: 3, used: 3 - remaining, remaining, renewsAt },
 });
+
+const LAUNCH = {
+  packs: [],
+  selling: false,
+  freeUntil: "2027-01-01T21:00:00.000Z",
+};
 
 describe("the launch month on the home page", () => {
   beforeEach(() => {
@@ -42,7 +57,7 @@ describe("the launch month on the home page", () => {
     render(<LaunchAllowance />);
     const strip = screen.getByTestId("launch-allowance");
     expect(strip).toHaveTextContent("باقي لك 3 مباريات هالأسبوع");
-    expect(strip).toHaveTextContent("إطلاق تجريبي");
+    expect(strip).not.toHaveTextContent("إطلاق تجريبي");
     expect(screen.queryByTestId("launch-allowance-contact")).toBeNull();
   });
 
@@ -76,16 +91,16 @@ describe("the launch month on the home page", () => {
     );
   });
 
-  it("tells a visitor the offer, without a number of their own", () => {
+  it("tells a visitor the week's number, as the server has it", () => {
     state.auth = {
       isAdmin: false,
       isAuthenticated: false,
       user: null as never,
     };
-    state.catalogue = { packs: [], selling: false };
+    state.catalogue = { ...LAUNCH, weeklyFreeMatches: 2 };
     render(<LaunchAllowance />);
     expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
-      "أول شهر ببلاش: 3 مباريات كل أسبوع",
+      "أول شهر ببلاش: مباراتين كل أسبوع",
     );
   });
 
@@ -100,6 +115,17 @@ describe("the launch month on the home page", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("promises a visitor nothing once the campaign is over", () => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: false,
+      user: null as never,
+    };
+    state.catalogue = { packs: [], selling: true };
+    const { container } = render(<LaunchAllowance />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it("disappears once the campaign is over, and for an admin", () => {
     state.account = { balance: 4, campaign: { open: false } };
     const view = render(<LaunchAllowance />);
@@ -110,6 +136,120 @@ describe("the launch month on the home page", () => {
     state.account = weekly(3);
     render(<LaunchAllowance />);
     expect(screen.queryByTestId("launch-allowance")).toBeNull();
+  });
+});
+
+describe("the free first Match on the home page", () => {
+  const HINT = "وإذا حطيت كود BETA تاخذ مباراتين زيادة لفترة محدودة";
+  const player = (over: object) => ({
+    balance: 0,
+    campaign: { open: true },
+    weekly: {
+      limit: 0,
+      used: 0,
+      remaining: 0,
+      renewsAt: "2026-12-23T21:00:00.000Z",
+    },
+    firstMatchFree: false,
+    giftCodesRedeemed: [],
+    ...over,
+  });
+  const strip = () => screen.getByTestId("launch-allowance");
+
+  beforeEach(() => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: true,
+      user: { email: "a@b.com" },
+    };
+    state.account = undefined;
+    state.catalogue = { ...LAUNCH, weeklyFreeMatches: 0 };
+    window.sessionStorage.clear();
+  });
+
+  it("offers a visitor the Match and the code, through signing in", () => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: false,
+      user: null as never,
+    };
+    render(<LaunchAllowance />);
+    expect(strip()).toHaveTextContent(`عندك مباراة مجانية — ${HINT}`);
+    const code = screen.getByTestId("launch-allowance-code");
+    expect(code).toHaveAttribute("href", "/login");
+    code.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(code);
+    expect(window.sessionStorage.getItem("akwaan:post-auth-destination")).toBe(
+      "/",
+    );
+  });
+
+  it("offers a new account the same, and opens the code field in place", () => {
+    state.account = player({ firstMatchFree: true });
+    render(<LaunchAllowance />);
+    expect(strip()).toHaveTextContent(`عندك مباراة مجانية — ${HINT}`);
+    expect(screen.queryByTestId("gift-code-form")).toBeNull();
+    fireEvent.click(screen.getByTestId("launch-allowance-code"));
+    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
+  });
+
+  it("stops offering a code already used, and keeps the form that used it", () => {
+    state.account = player({ firstMatchFree: true });
+    const view = render(<LaunchAllowance />);
+    fireEvent.click(screen.getByTestId("launch-allowance-code"));
+    state.account = player({
+      firstMatchFree: true,
+      balance: 2,
+      giftCodesRedeemed: ["BETA"],
+    });
+    view.rerender(<LaunchAllowance />);
+    expect(strip()).toHaveTextContent(
+      "عندك مباراة مجانية وعندك مباراتين في رصيدك.",
+    );
+    expect(strip()).not.toHaveTextContent("BETA");
+    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
+  });
+
+  it("counts the balance once the first Match is played", () => {
+    state.account = player({ balance: 2, giftCodesRedeemed: ["BETA"] });
+    const view = render(<LaunchAllowance />);
+    expect(strip()).toHaveTextContent(/^باقي لك مباراتين$/);
+    state.account = player({ balance: 4 });
+    view.rerender(<LaunchAllowance />);
+    expect(strip()).toHaveTextContent(`باقي لك 4 مباريات — ${HINT}`);
+  });
+
+  it("offers the code when nothing is left, and no Thursday", () => {
+    state.account = player({});
+    render(<LaunchAllowance />);
+    expect(strip()).toHaveTextContent(`خلصت مبارياتك — ${HINT}`);
+    expect(strip()).not.toHaveTextContent("الخميس");
+    expect(screen.queryByTestId("launch-allowance-contact")).toBeNull();
+  });
+
+  it("offers a word with us when the code is spent too", () => {
+    state.account = player({ giftCodesRedeemed: ["BETA"] });
+    render(<LaunchAllowance />);
+    expect(strip()).not.toHaveTextContent("BETA");
+    expect(screen.getByTestId("launch-allowance-contact")).toHaveTextContent(
+      "تبي أكثر؟ كلمنا",
+    );
+  });
+});
+
+describe("«إطلاق تجريبي» beside the logo", () => {
+  it("shows while the launch runs, and not before the server says so", () => {
+    state.catalogue = undefined;
+    const view = render(<LaunchBadge />);
+    expect(screen.queryByTestId("launch-badge")).toBeNull();
+    state.catalogue = LAUNCH;
+    view.rerender(<LaunchBadge />);
+    expect(screen.getByTestId("launch-badge")).toHaveTextContent(
+      "إطلاق تجريبي",
+    );
+    state.catalogue = { packs: [], selling: true };
+    view.rerender(<LaunchBadge />);
+    expect(screen.queryByTestId("launch-badge")).toBeNull();
   });
 });
 

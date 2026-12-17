@@ -69,11 +69,20 @@ export class TokensController {
     // nothing bought can still play, and a screen that showed "0" alone would
     // be telling them they cannot.
     const now = new Date();
-    const [balance, weekly] = await Promise.all([
-      this.tokens.balanceOf(user.id),
-      this.campaign.allowanceFor(user.id, now),
-    ]);
-    return { balance, campaign: this.campaign.status(now), weekly };
+    const [balance, weekly, firstMatchFree, giftCodesRedeemed] =
+      await Promise.all([
+        this.tokens.balanceOf(user.id),
+        this.campaign.allowanceFor(user.id, now),
+        this.campaign.firstMatchFree(user.id),
+        this.gifts.redeemedBy(user.id),
+      ]);
+    return {
+      balance,
+      campaign: this.campaign.status(now),
+      weekly,
+      firstMatchFree,
+      giftCodesRedeemed,
+    };
   }
 
   @Post('redeem')
