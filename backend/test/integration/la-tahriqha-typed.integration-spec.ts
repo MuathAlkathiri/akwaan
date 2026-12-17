@@ -456,10 +456,11 @@ describe('لا تحرقها typed lifecycle integration', () => {
     commandType: string,
     ingredientKey: string,
     code: string,
+    message?: string,
   ) => {
     await expect(
       command(sessionId, actor, commandType, { ingredientKey }),
-    ).rejects.toMatchObject({ code });
+    ).rejects.toMatchObject({ code, ...(message ? { message } : {}) });
   };
 
   /** Dish keys as the runtime holds them: the five, and the name keys. */
@@ -478,8 +479,22 @@ describe('لا تحرقها typed lifecycle integration', () => {
   const assertNoLeak = async (
     session: Awaited<ReturnType<typeof startSession>>,
     five: string[],
+    ownPicks: [string[], string[]],
   ) => {
-    const actors = [controller(), session.roster[0][0], session.roster[1][0]];
+    const current = await captains(session.sessionId);
+    const captainOf = (index: number) =>
+      actorFor(
+        session,
+        session.teamIds[index],
+        current[session.teamIds[index]],
+      );
+    const actors = [
+      controller(),
+      session.roster[0][0],
+      session.roster[1][0],
+      captainOf(0),
+      captainOf(1),
+    ];
     for (const actor of actors) {
       const modeState = await projection(session.sessionId, actor);
       const { pantryChoicesJson, resultsJson, ownSelectedJson, ...rest } =
@@ -490,11 +505,11 @@ describe('لا تحرقها typed lifecycle integration', () => {
       const text = JSON.stringify(rest);
       for (const key of five) expect(text).not.toContain(key);
     }
-    // An opponent sees nothing of the other team's picks at all.
-    const opponent = await projection(session.sessionId, session.roster[1][0]);
-    expect(JSON.parse(String(opponent.ownSelectedJson))).toEqual(
-      expect.any(Array),
-    );
+    // Each captain is told their own picks, exactly, and never the other team's.
+    for (const index of [0, 1]) {
+      const own = await projection(session.sessionId, captainOf(index));
+      expect(JSON.parse(String(own.ownSelectedJson))).toEqual(ownPicks[index]);
+    }
   };
 
   const typedPlay = async (
@@ -548,7 +563,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
 
     // ---- Dish 1: a staple and a name key are refused; 3 against 4. --------
     const one = await dishKeys(session.sessionId);
-    await assertNoLeak(session, one.five);
+    await assertNoLeak(session, one.five, [[], []]);
     const captainA1 = actorFor(
       session,
       teamA,
@@ -560,6 +575,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
       'select-la-tahriqha-ingredient',
       normalizeAnswer('ملح'),
       'LA_TAHRIQHA_INGREDIENT_STAPLE',
+      'هذا من المكونات الأساسية، اختر غيره',
     );
     await refusal(
       session.sessionId,
@@ -567,6 +583,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
       'select-la-tahriqha-ingredient',
       one.nameKeys[0],
       'LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME',
+      'مذكور في اسم الطبق، اختر غيره',
     );
     await refusal(
       session.sessionId,
@@ -585,7 +602,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
     ).toEqual([]);
 
     await typedPlay(session, teamA, one.five.slice(0, 3));
-    await assertNoLeak(session, one.five);
+    await assertNoLeak(session, one.five, [one.five.slice(0, 3), []]);
     await typedPlay(session, teamB, one.five.slice(0, 4));
     expect((await rawState(session.sessionId)).phase).toBe('revealed');
     const resultsOne = await dishResults(session.sessionId);
@@ -598,11 +615,13 @@ describe('لا تحرقها typed lifecycle integration', () => {
     await command(session.sessionId, controller(), 'advance-la-tahriqha');
     await present(session.sessionId);
     const two = await dishKeys(session.sessionId);
-    await assertNoLeak(session, two.five);
+    await assertNoLeak(session, two.five, [[], []]);
     const outsider = PANTRY.map(normalizeAnswer).find(
       (key) => !two.five.includes(key) && !two.nameKeys.includes(key),
     )!;
-    await typedPlay(session, teamA, [...two.five.slice(0, 4), outsider]);
+    const burnPicks = [...two.five.slice(0, 4), outsider];
+    await typedPlay(session, teamA, burnPicks);
+    await assertNoLeak(session, two.five, [burnPicks, []]);
     await typedPlay(session, teamB, two.five);
     const resultsTwo = await dishResults(session.sessionId);
     const burned = teamGrade(resultsTwo, 1, teamA);
@@ -616,9 +635,13 @@ describe('لا تحرقها typed lifecycle integration', () => {
     await command(session.sessionId, controller(), 'advance-la-tahriqha');
     await present(session.sessionId);
     const three = await dishKeys(session.sessionId);
-    await assertNoLeak(session, three.five);
+    await assertNoLeak(session, three.five, [[], []]);
     await typedPlay(session, teamA, three.five.slice(0, 3), false);
     await typedPlay(session, teamB, three.five.slice(0, 2), false);
+    await assertNoLeak(session, three.five, [
+      three.five.slice(0, 3),
+      three.five.slice(0, 2),
+    ]);
     const document = await rawRuntime(session.sessionId);
     await database.collection('gameplay_runtimes').updateOne(
       { runtimeId: document!.runtimeId },
