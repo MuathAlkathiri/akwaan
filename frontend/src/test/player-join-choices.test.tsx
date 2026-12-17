@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -44,11 +44,12 @@ function mount() {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
-  return render(
+  render(
     <QueryClientProvider client={client}>
       <PlayerJoinPage joinCode="YQ6WBTN" />
     </QueryClientProvider>,
   );
+  return { client };
 }
 
 describe("the player's phone", () => {
@@ -94,9 +95,21 @@ describe("the player's phone", () => {
     ).toBe("true");
   });
 
-  it("marks the smaller side without choosing it for anyone", async () => {
+  const selectedTeam = () =>
+    document
+      .querySelector('[data-team-option][data-selected="true"]')
+      ?.getAttribute("data-team-option");
+
+  it("leaves the name field empty, with no example in it", async () => {
     mount();
-    await waitFor(() => screen.getByText("الأحمر"));
+    expect(await screen.findByLabelText("اسمك")).not.toHaveAttribute(
+      "placeholder",
+    );
+  });
+
+  it("marks the smaller side and picks it for the player", async () => {
+    mount();
+    await waitFor(() => expect(selectedTeam()).toBe("team-red"));
     const marked = document.querySelectorAll("[data-smaller-team]");
     expect(marked).toHaveLength(1);
     expect(
@@ -105,26 +118,58 @@ describe("the player's phone", () => {
     // In the name's own column, not a row sibling that squeezes the name.
     expect(marked[0].parentElement?.textContent).toContain("الأحمر");
     expect(marked[0].parentElement?.querySelector("button")).toBeNull();
-    // Marked, not selected: the player still has to tap.
-    expect(
-      document
-        .querySelector('[data-team-option="team-red"]')
-        ?.getAttribute("data-selected"),
-    ).toBe("false");
   });
 
-  it("marks neither side when the teams are even", async () => {
-    api.resolveJoinCode.mockResolvedValue(
-      room({
-        teams: [
-          { id: "team-blue", name: "الأزرق", playerCount: 2 },
-          { id: "team-red", name: "الأحمر", playerCount: 2 },
-        ],
-      }),
-    );
+  const counts = (blue: number, red: number) =>
+    room({
+      teams: [
+        { id: "team-blue", name: "الأزرق", playerCount: blue },
+        { id: "team-red", name: "الأحمر", playerCount: red },
+      ],
+    });
+
+  it("marks neither side when the teams are even, and picks the first", async () => {
+    api.resolveJoinCode.mockResolvedValue(counts(2, 2));
     mount();
-    await waitFor(() => screen.getByText("الأحمر"));
+    await waitFor(() => expect(selectedTeam()).toBe("team-blue"));
     expect(document.querySelectorAll("[data-smaller-team]")).toHaveLength(0);
+  });
+
+  it("follows the counts until the player taps a side, then never again", async () => {
+    api.resolveJoinCode.mockResolvedValue(counts(0, 1));
+    const { client } = mount();
+    const refresh = async (blue: number, red: number) => {
+      api.resolveJoinCode.mockResolvedValue(counts(blue, red));
+      await act(() => client.refetchQueries());
+    };
+    await waitFor(() => expect(selectedTeam()).toBe("team-blue"));
+    await refresh(2, 1);
+    await waitFor(() => expect(selectedTeam()).toBe("team-red"));
+    // Tapping the side already picked is a choice as much as changing it.
+    await userEvent.click(screen.getByText("الأحمر"));
+    await refresh(2, 5);
+    await waitFor(() => screen.getByText("5 لاعبين"));
+    expect(selectedTeam()).toBe("team-red");
+    await userEvent.click(screen.getByText("الأزرق"));
+    await refresh(9, 1);
+    await waitFor(() => screen.getByText("9 لاعبين"));
+    expect(selectedTeam()).toBe("team-blue");
+  });
+
+  it("joins with a name and nothing else", async () => {
+    api.joinLiveSession.mockRejectedValue(new Error("stop here"));
+    mount();
+    await userEvent.type(await screen.findByLabelText("اسمك"), "ريم");
+    await userEvent.click(screen.getByRole("button", { name: "يلا ندخل" }));
+    await waitFor(() =>
+      expect(api.joinLiveSession).toHaveBeenCalledWith(
+        "YQ6WBTN",
+        expect.objectContaining({
+          displayName: "ريم",
+          requestedTeamId: "team-red",
+        }),
+      ),
+    );
   });
 
   it("says how many are on each side, and says it plainly when nobody is", async () => {

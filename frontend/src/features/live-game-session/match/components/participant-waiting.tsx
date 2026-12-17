@@ -6,6 +6,7 @@ import { Spark } from "@/components/akwaan/sticker";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { InviteFriendsButton } from "../../components/invite-friends";
 import { teamName } from "../presentation";
 import type { MatchChallengeResult } from "../types";
 
@@ -186,6 +187,7 @@ export function ParticipantWaiting({
           أنت مع {joinedTeamName}
         </p>
       )}
+      <InviteFriendsButton />
     </section>
   );
 }

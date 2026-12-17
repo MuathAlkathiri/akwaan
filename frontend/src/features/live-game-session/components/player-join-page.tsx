@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
+import { extractJoinCode } from "@/lib/share";
 import { cn } from "@/lib/utils";
 import {
   Form,
@@ -30,6 +31,7 @@ import {
 } from "../api/live-session-api";
 import type { ParticipantCredential } from "../model";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
+import { InviteFriendsProvider } from "./invite-friends";
 import { LiveSessionProvider } from "./live-session-provider";
 import { NextSessionFollower } from "./next-session-follower";
 import { PlayerLobby } from "./player-lobby";
@@ -87,8 +89,12 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
   const reconnect = useMutation({
     mutationFn: reconnectLiveParticipant,
     onSuccess: (value) => {
-      participantCredentialStorage.set(joinCode, value);
-      setParticipant(value);
+      // The server does not know this phone followed the host here.
+      const next = participantCredentialStorage.get(joinCode)?.followed
+        ? { ...value, followed: true as const }
+        : value;
+      participantCredentialStorage.set(joinCode, next);
+      setParticipant(next);
     },
     onError: () => participantCredentialStorage.remove(joinCode),
   });
@@ -156,10 +162,24 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
     form.setValue("avatarKey", freeCharacters[0]);
   }, [chosenCharacter, freeCharacters, form, metadata.data, taken]);
 
+  // The side is picked for them too, so a name is all a quick join needs: the
+  // one with fewer players, or the first when they are level. It follows the
+  // room until the player taps a side themselves, and never after that.
+  const teamChosenByPlayer = useRef(false);
+  const teams = metadata.data?.teams;
+  useEffect(() => {
+    if (!teams?.length || teamChosenByPlayer.current) return;
+    const smallest = teams.reduce((best, team) =>
+      (team.playerCount ?? 0) < (best.playerCount ?? 0) ? team : best,
+    );
+    form.setValue("requestedTeamId", smallest.id);
+  }, [form, teams]);
+
   // The next game's credential is kept under this page's code: a refresh here
   // reconnects straight into the game the room moved on to.
   const followed = useCallback(
-    (next: ParticipantCredential) => {
+    (credential: ParticipantCredential) => {
+      const next = { ...credential, followed: true as const };
       participantCredentialStorage.set(joinCode, next);
       setParticipant(next);
     },
@@ -189,7 +209,13 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
           credential={participant.credential}
           onFollowed={followed}
         />
-        <PlayerLobby participantId={participant.participantId} />
+        <InviteFriendsProvider
+          {...(participant.followed
+            ? {}
+            : { joinCode: extractJoinCode(joinCode) })}
+        >
+          <PlayerLobby participantId={participant.participantId} />
+        </InviteFriendsProvider>
       </LiveSessionProvider>
     );
   }
@@ -285,7 +311,6 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                           autoComplete="nickname"
                           inputMode="text"
                           maxLength={40}
-                          placeholder="مثال: مُعاذ"
                           className="h-[52px] rounded-[14px] border-[3px] border-brand-navy bg-white text-body font-semibold"
                           {...field}
                         />
@@ -383,6 +408,11 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                              picked. */
                           value={field.value ?? ""}
                           onValueChange={field.onChange}
+                          // A tap, not a change: tapping the side already
+                          // picked is a choice too, and fires no change.
+                          onClick={() => {
+                            teamChosenByPlayer.current = true;
+                          }}
                           // Radix's group is left-to-right unless told: it put
                           // the first team on the left and the radio before
                           // the name.
@@ -395,9 +425,9 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                             );
                             const selected = field.value === team.id;
                             const count = team.playerCount;
-                            // Marked, never forced. People tap the suggestion,
-                            // so the teams even out on their own — and anyone
-                            // who wants to be with their friends still can.
+                            // Picked for them, never forced: the teams even
+                            // out on their own, and anyone who wants to be
+                            // with their friends still can.
                             const isSmaller =
                               smallestTeamId === team.id &&
                               metadata.data!.teams.length > 1;
