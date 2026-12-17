@@ -179,8 +179,9 @@ PREP_BASE = "/admin/content-engine/candidates/c/media/voice-audio/prepared-clips
 
 
 class PrepareApi:
-    def __init__(self, item=None, errors=None):
+    def __init__(self, item=None, errors=None, items=None):
         self.item = item or VOICE_ITEM
+        self.items = items
         self.errors = errors or {}
         self.gets = []
         self.posts = []
@@ -188,7 +189,7 @@ class PrepareApi:
     def __call__(self, api, token, method, path, body=None, content_type=None):
         if method == "GET":
             self.gets.append(path)
-            return {"data": [json.loads(json.dumps(self.item))]}
+            return {"data": json.loads(json.dumps(self.items or [self.item]))}
         self.posts.append((path, body, content_type))
         error = self.errors.get(path)
         if error:
@@ -206,7 +207,7 @@ def fields_of(body: bytes) -> dict:
     return found
 
 
-def prepare(api, segments, cut_seconds=8.0, fetch=None, skipped=None):
+def prepare(api, segments, cut_seconds=8.0, fetch=None, skipped=None, limit=None):
     fetches = []
 
     def fake_fetch(ytdlp, video_id, start_seconds, folder, end_seconds=None):
@@ -228,7 +229,8 @@ def prepare(api, segments, cut_seconds=8.0, fetch=None, skipped=None):
             mock.patch.object(tool, "cut_clip", fake_cut), \
             contextlib.redirect_stdout(io.StringIO()):
         result = tool.prepare_pass(
-            "https://api", "t", lambda: "yt-dlp", lambda: "python", skipped if skipped is not None else set(), quiet=True
+            "https://api", "t", lambda: "yt-dlp", lambda: "python", skipped if skipped is not None else set(), quiet=True,
+            **({"limit": limit} if limit is not None else {}),
         )
     return result, fetches
 
@@ -437,6 +439,41 @@ class PrepareVoiceClipsTest(unittest.TestCase):
             if pip:
                 self.assertIn("faster-whisper", pip[0])
                 self.assertNotIn("--upgrade", pip[0])
+
+    def test_a_watch_pass_prepares_only_one_slot(self):
+        other = dict(VOICE_ITEM, candidateId="d")
+        api = PrepareApi(items=[VOICE_ITEM, other])
+        _, fetches = prepare(api, {}, limit=1)
+        self.assertEqual([path for path, _, _ in api.posts], [PREP_BASE + "/done"])
+        self.assertEqual(len(fetches), 2)
+        api = PrepareApi(items=[VOICE_ITEM, other])
+        prepare(api, {})
+        self.assertEqual(len(api.posts), 2)
+
+    def test_the_watch_loop_fetches_chosen_clips_before_each_one_slot_preparation(self):
+        passes = []
+
+        def run_pass(*_args, **_kwargs):
+            passes.append("fetch")
+            return 0, 0
+
+        def prepare_pass(*_args, **kwargs):
+            passes.append(("prepare", kwargs.get("limit")))
+            return 0, 0
+
+        sleeps = []
+
+        def sleep(_):
+            sleeps.append(1)
+            if len(sleeps) >= 3:
+                raise KeyboardInterrupt
+
+        with mock.patch.object(tool, "run_pass", run_pass), mock.patch.object(tool, "prepare_pass", prepare_pass), \
+                mock.patch.object(tool, "read_token", return_value="t"), mock.patch.object(tool.time, "sleep", sleep), \
+                contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(KeyboardInterrupt):
+                tool.main(["--watch", "10"])
+        self.assertEqual(passes, ["fetch", ("prepare", 1)] * 3)
 
     def test_a_preparation_failure_never_stops_watching(self):
         passes = []

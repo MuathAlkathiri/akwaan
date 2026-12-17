@@ -85,6 +85,8 @@ MIN_SPEECH_SECONDS = 2.0
 MIN_CLIP_SECONDS = 3.0
 #: Results prepared per slot, best first.
 MAX_PREPARED = 3
+#: Slots prepared per watch pass: chosen clips are fetched between them.
+PREPARE_PER_PASS = 1
 NO_SPEECH_NOTE = "ما لقيت كلام"
 FETCH_FAILED_NOTE = "ما قدرت أجيب المقطع"
 #: The server refusing a prepared clip: the owner chose meanwhile, the
@@ -573,15 +575,24 @@ def prepare_item(api: str, token: str, item: dict, ytdlp_of, whisper_of, folder:
     return uploaded, failed_here
 
 
-def prepare_pass(api: str, token: str, ytdlp_of, whisper_of, skipped: set, quiet: bool) -> tuple[int, int]:
-    """Prepare voice clips for every slot waiting once. Returns (clips uploaded, items with failures)."""
+def prepare_pass(
+    api: str, token: str, ytdlp_of, whisper_of, skipped: set, quiet: bool, limit: int | None = None
+) -> tuple[int, int]:
+    """Prepare voice clips for the slots waiting, at most `limit` of them.
+
+    Returns (clips uploaded, items with failures). Watching prepares one slot
+    a pass (30–60 s), so a clip the owner chooses meanwhile waits for one
+    slot, not for a whole backlog.
+    """
     waiting = call(api, token, "GET", "/admin/content-engine/pending-voice-preparations").get("data", [])
     waiting = [item for item in waiting if preparation_key(item) not in skipped]
+    if limit is not None:
+        waiting = waiting[:limit]
     if not waiting:
         if not quiet:
             print("No voice clips to prepare.")
         return 0, 0
-    print(f"{len(waiting)} voice slot(s) to prepare on {api}", flush=True)
+    print(f"Preparing {len(waiting)} voice slot(s) on {api}", flush=True)
     prepared = failed = 0
     for item in waiting:
         label = item.get("title") or item.get("candidateId")
@@ -727,7 +738,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  pass failed: {str(error)[:200]}", flush=True)
         try:
             # After the chosen clips, which the owner is waiting for.
-            prepare_pass(api, token, ytdlp_of, whisper_of, prepared_skipped, quiet=True)
+            prepare_pass(api, token, ytdlp_of, whisper_of, prepared_skipped, quiet=True, limit=PREPARE_PER_PASS)
         except (Exception, SystemExit) as error:  # never stops the loop or the chosen-clip fetches
             print(f"  preparation failed: {str(error)[:200]}", flush=True)
         time.sleep(interval)
