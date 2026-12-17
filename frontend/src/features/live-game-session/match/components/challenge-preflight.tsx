@@ -1,8 +1,7 @@
 "use client";
 
-import { ArrowRight, Crown, QrCode, Users, X } from "lucide-react";
+import { ArrowRight, Crown, QrCode, Users } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
-import { toast } from "sonner";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { STICKER } from "@/components/akwaan/sticker";
@@ -10,17 +9,11 @@ import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { LiveSessionContext } from "../../hooks/live-session-context";
 import type { PreflightTeam, UnifiedPreflight } from "../types";
-import { CaptainControlContext } from "./captain-control";
-import { setTeamCaptain } from "../../api/live-session-api";
 import { ChallengeCard } from "./challenge-card";
-
-interface TeamPanelPlayer {
-  id: string;
-  displayName: string;
-  connected: boolean;
-  ready: boolean;
-  isCaptain: boolean;
-}
+import {
+  PreflightTeamPanel,
+  resolvePreflightTeamPlayers,
+} from "./preflight-team-panel";
 
 export function ChallengePreflight({
   preflight,
@@ -43,8 +36,6 @@ export function ChallengePreflight({
 }) {
   const live = useContext(LiveSessionContext);
   const snapshot = live?.snapshot;
-  const canChangeCaptain = useContext(CaptainControlContext);
-  const [captainPending, setCaptainPending] = useState(false);
   const match = snapshot?.match;
   // The teams card shows the players; the join QR shows only when the host
   // asks for it, and folds back once everyone is ready.
@@ -67,85 +58,14 @@ export function ChallengePreflight({
   const openTeam: PreflightTeam | undefined =
     openTeamIndex >= 0 ? preflight.teams[openTeamIndex] : undefined;
 
-  useEffect(() => {
-    if (!openTeamId) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenTeamId(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openTeamId]);
-
   const joinUrl =
     preflight.join && typeof window !== "undefined"
       ? new URL(preflight.join.joinPath, window.location.origin).href
       : preflight.join?.joinPath;
 
-  const chooseCaptain = async (teamId: string, participantId: string | null) => {
-    if (!snapshot || captainPending) return;
-    setCaptainPending(true);
-    try {
-      await setTeamCaptain(
-        snapshot.sessionId,
-        teamId,
-        participantId,
-        snapshot.revision,
-      );
-      live?.resync?.();
-    } catch {
-      toast.error("تعذر تغيير القائد. حدّث الصفحة وحاول مرة ثانية.");
-    } finally {
-      setCaptainPending(false);
-    }
-  };
+  const resolvePlayers = (team: PreflightTeam) =>
+    resolvePreflightTeamPlayers(snapshot, team);
 
-  const resolvePlayers = (team: PreflightTeam): TeamPanelPlayer[] => {
-    const captainId = snapshot?.teams.find(
-      (entry) => entry.id === team.teamId,
-    )?.captainParticipantId;
-    const byId = new Map<string, TeamPanelPlayer>();
-
-    for (const participant of snapshot?.participants ?? []) {
-      if (
-        participant.teamId !== team.teamId ||
-        participant.role !== "team-player" ||
-        participant.presence === "removed"
-      ) {
-        continue;
-      }
-      const connected =
-        participant.connected && participant.presence === "connected";
-      byId.set(participant.id, {
-        id: participant.id,
-        displayName: participant.displayName,
-        connected,
-        ready: connected && participant.ready,
-        isCaptain: Boolean(captainId && captainId === participant.id),
-      });
-    }
-
-    for (const participant of team.participants) {
-      const existing = byId.get(participant.participantId);
-      if (existing) {
-        existing.connected = existing.connected && participant.connected;
-        existing.ready = existing.ready && participant.connected;
-        continue;
-      }
-      byId.set(participant.participantId, {
-        id: participant.participantId,
-        displayName: participant.displayName,
-        connected: participant.connected,
-        ready: participant.connected,
-        isCaptain: Boolean(
-          captainId && captainId === participant.participantId,
-        ),
-      });
-    }
-
-    return Array.from(byId.values());
-  };
-
-  const openPlayers = openTeam ? resolvePlayers(openTeam) : [];
   const bannerUrl = worldImageUrl ? getMediaUrl(worldImageUrl) : undefined;
   // Named on the start button, so the host knows who the room is waiting for.
   const pending = preflight.teams
@@ -489,120 +409,11 @@ export function ChallengePreflight({
       </div>
 
       {openTeam && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-[hsl(var(--brand-navy)/0.35)]"
-          onClick={() => setOpenTeamId(null)}
-        >
-          <aside
-            role="dialog"
-            aria-modal="true"
-            aria-label={`لاعبو ${openTeam.teamName}`}
-            data-testid="preflight-team-panel"
-            dir="rtl"
-            className="flex h-full w-full max-w-sm flex-col gap-4 border-s-[3px] border-brand-navy bg-brand-paper p-5 text-brand-navy shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-3 border-b-2 border-brand-navy/15 pb-3">
-              <div className="flex items-center gap-2">
-                <i
-                  aria-hidden
-                  className={`size-3.5 rounded-full border border-brand-navy ${teamIdentity(TEAM_SLOT_ORDER[openTeamIndex % TEAM_SLOT_ORDER.length]).dot}`}
-                />
-                <h2 className="font-display text-h3 font-extrabold">
-                  {openTeam.teamName}
-                </h2>
-                <span className="rounded-full border-2 border-brand-navy bg-white px-2.5 py-0.5 text-small font-bold">
-                  <bdi dir="ltr" className="akwaan-numeral">
-                    {openTeam.connectedCount}/
-                    {openTeam.maximum ?? openTeam.minimum}
-                  </bdi>
-                </span>
-              </div>
-              <button
-                type="button"
-                aria-label="إغلاق"
-                onClick={() => setOpenTeamId(null)}
-                className="grid size-9 place-items-center rounded-full border-2 border-brand-navy bg-white"
-              >
-                <X className="size-4" aria-hidden />
-              </button>
-            </div>
-
-            {openPlayers.length === 0 ? (
-              <p className="rounded-2xl border-2 border-dashed border-brand-dash bg-white p-4 text-center text-small font-bold text-brand-slate">
-                ما انضم أحد لهالفريق للحين.
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-2.5 overflow-y-auto">
-                {openPlayers.map((player) => (
-                  <li
-                    key={player.id}
-                    data-testid={`preflight-player-${player.id}`}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-brand-navy bg-white px-3.5 py-3"
-                  >
-                    <div className="flex min-w-0 flex-wrap items-center gap-2">
-                      <span className="truncate font-bold">
-                        <bdi>{player.displayName}</bdi>
-                      </span>
-                      {player.isCaptain && (
-                        <span className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-brand-gold px-2.5 py-0.5 text-small font-extrabold text-brand-navy">
-                          <Crown className="size-3.5" aria-hidden />
-                          قائد الفريق
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {canChangeCaptain && !player.isCaptain && (
-                        <button
-                          type="button"
-                          disabled={captainPending}
-                          data-testid={`preflight-make-captain-${player.id}`}
-                          onClick={() =>
-                            void chooseCaptain(openTeam.teamId, player.id)
-                          }
-                          className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-white px-2.5 py-0.5 text-small font-bold text-brand-navy disabled:opacity-50"
-                        >
-                          <Crown className="size-3.5" aria-hidden />
-                          خلّه القائد
-                        </button>
-                      )}
-                      <span
-                        className={cn(
-                          "rounded-full border-2 border-brand-navy px-2.5 py-0.5 text-small font-extrabold text-brand-navy",
-                          player.ready ? "bg-brand-mint" : "bg-brand-coral",
-                        )}
-                      >
-                        {player.ready
-                          ? "جاهز"
-                          : !player.connected
-                            ? "غير متصل"
-                            : "مو جاهز"}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {canChangeCaptain &&
-              openPlayers.some((player) => player.isCaptain) && (
-                <button
-                  type="button"
-                  disabled={captainPending}
-                  data-testid="preflight-captain-rotate"
-                  onClick={() => void chooseCaptain(openTeam.teamId, null)}
-                  className="self-start text-small font-bold text-brand-slate underline underline-offset-4 disabled:opacity-50"
-                >
-                  بدون قائد، خلّها بالتناوب
-                </button>
-              )}
-
-            <p className="mt-auto rounded-2xl border-2 border-brand-navy bg-brand-lavender p-3.5 text-small font-bold leading-prose text-brand-navy">
-              التحدي يبدأ بالضغط على «ابدأ التحدي» من الشاشة الرئيسية، مو من
-              الجوال.
-            </p>
-          </aside>
-        </div>
+        <PreflightTeamPanel
+          team={openTeam}
+          teamIndex={openTeamIndex}
+          onClose={() => setOpenTeamId(null)}
+        />
       )}
     </section>
   );

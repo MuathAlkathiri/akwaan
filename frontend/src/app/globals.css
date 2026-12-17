@@ -286,6 +286,24 @@
     --team-2-fill: var(--team-2-on-light);
     --team-2-fill-foreground: 40 45% 99%;
 
+    /* ── Challenge lobby ─────────────────────────────────────────────────── */
+    /* The navy, retro look of the host's challenge lobby, named as the owner's
+       reference names them, for the question and result screens to reuse.
+       Where a colour is already in the identity it is that colour, not a copy. */
+    --lobby-bg: var(--brand-navy);
+    --lobby-ray: 248 44% 21%;
+    --lobby-gold: var(--brand-gold);
+    --lobby-card-1: 254 53% 57%;
+    --lobby-card-2: 254 41% 44%;
+    --lobby-card-3: 252 42% 33%;
+    --lobby-line: 254 59% 86%;
+    --lobby-panel: 256 69% 94%;
+    --lobby-shadow-1: var(--brand-purple);
+    --lobby-shadow-2: 251 43% 40%;
+    /* The reference's team colours are the teams' own, not a second blue and pink. */
+    --team-a: var(--team-1-base);
+    --team-b: var(--team-2-base);
+
     --radius: 0.875rem;
 
     /* ── Motion ─────────────────────────────────────────────────────────── */

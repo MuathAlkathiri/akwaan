@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf, type TeamIdentity } from "@/lib/team-identity";
@@ -11,6 +11,8 @@ import {
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { ChallengePreflight } from "./challenge-preflight";
+import { ChallengeLobby } from "./challenge-lobby";
+import { usesChallengeLobby } from "../lobby-challenges";
 import { MATCH_DOUBLE_VISIBLE } from "../double-visibility";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
@@ -35,6 +37,7 @@ export function UnifiedPreflightStage({
   // A phone renders this stage too, and it has no user session: fetching the
   // catalog from a participant surface 401s and bounces the player to /login.
   const worlds = usePlayableWorlds(actor === "controller");
+  const lobbyWide = useMinWidth(LOBBY_MIN_WIDTH);
   const [launching, setLaunching] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string>();
@@ -125,8 +128,15 @@ export function UnifiedPreflightStage({
     return <PreflightWaiting preflight={preflight} />;
   }
 
+  // The challenge lobby, an experiment on the challenges in its list, on a
+  // screen wide enough for it. Everything else keeps the old preflight.
+  const Preflight =
+    lobbyWide && usesChallengeLobby(preflight.challengeKey)
+      ? ChallengeLobby
+      : ChallengePreflight;
+
   return (
-    <ChallengePreflight
+    <Preflight
       preflight={preflight}
       sessionId={snapshot.sessionId}
       {...(selectingTeamId
@@ -139,6 +149,36 @@ export function UnifiedPreflightStage({
       onCancel={() => void cancel()}
       onLaunch={() => void launch()}
     />
+  );
+}
+
+/** The challenge lobby is laid out for a laptop or a television, not a tablet. */
+const LOBBY_MIN_WIDTH = 1024;
+
+/** Whether the viewport is at least `width` px wide, kept live as it resizes. */
+function useMinWidth(width: number) {
+  const query = `(min-width: ${width}px)`;
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      if (
+        typeof window === "undefined" ||
+        typeof window.matchMedia !== "function"
+      ) {
+        return () => undefined;
+      }
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    [query],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(query).matches,
+    () => false,
   );
 }
 
