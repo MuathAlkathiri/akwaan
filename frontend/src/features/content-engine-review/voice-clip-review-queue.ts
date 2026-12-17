@@ -21,15 +21,18 @@ const STATE_ORDER: Record<VoiceReviewState, number> = {
 };
 
 /**
- * The slot a voice question still needs a sound for: no asset, YouTube results
- * offered, and no result already chosen by hand (that one waits for the fetch
- * tool, which never prepares it, so it belongs to the batch screen).
+ * The slot a voice question still needs a sound for: one the server marks as a
+ * spoken line (`voiceClip`, the only slots the fetch tool prepares), with no
+ * asset, YouTube results offered, and no result already chosen by hand (that
+ * one waits for the fetch tool, which never prepares it, so it belongs to the
+ * batch screen). Game sounds and songs stay on the batch screen.
  */
 export const voiceSlotOf = (
   candidate: ReviewCandidate,
 ): CandidateMediaSlot | undefined =>
   (candidate.mediaPlan ?? []).find(
     (slot) =>
+      slot.voiceClip === true &&
       !slot.asset?.url?.trim() &&
       !slot.pendingFetch &&
       (slot.suggestions ?? []).some(

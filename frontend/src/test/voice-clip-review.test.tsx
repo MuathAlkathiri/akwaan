@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import * as api from "@/features/content-engine-review/api";
 import { BatchQuickReview } from "@/features/content-engine-review/batch-quick-review";
 import type { ReviewCandidate } from "@/features/content-engine-review/types";
@@ -53,6 +53,7 @@ const voice = (
         purpose: "gameplay",
         required: true,
         status: "planned",
+        voiceClip: true,
         suggestions: [youtube("a"), youtube("b")],
         ...slot,
       },
@@ -68,6 +69,13 @@ const second = voice("c2", "صوت مين هذا الثاني؟", "Genji", {
 
 const show = (candidates: ReviewCandidate[], onChanged = vi.fn(), onClose = vi.fn()) =>
   render(<VoiceClipReview candidates={candidates} onChanged={onChanged} onClose={onClose} />);
+
+/** Two key presses before React renders in between, as a fast double press. */
+const pressTwice = (key: string) =>
+  act(() => {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+    window.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+  });
 
 const audio = () => screen.getByTestId("voice-review-audio") as HTMLAudioElement;
 
@@ -154,6 +162,41 @@ describe("voice review mode", () => {
 
     expect(await screen.findByText("ما انعتمد")).toBeInTheDocument();
     expect(screen.getByText("صوت مين هذا الأول؟")).toBeInTheDocument();
+  });
+
+  it("a held Enter (key repeat) approves nothing", () => {
+    const choose = vi.spyOn(api, "choosePreparedClip");
+    show([first, second]);
+    fireEvent.keyDown(window, { key: "Enter", repeat: true });
+    expect(choose).not.toHaveBeenCalled();
+  });
+
+  it("two Enter presses in the same tick take the clip once", async () => {
+    const choose = vi
+      .spyOn(api, "choosePreparedClip")
+      .mockResolvedValue({ ...first, mediaReviewRevision: 8 } as ReviewCandidate);
+    const bulk = vi.spyOn(api, "bulkApproveAndPublishCandidates").mockResolvedValue({
+      results: [{ candidateId: "c1", status: "approved" }],
+      approvedCount: 1,
+      failedCount: 0,
+    });
+    show([first, second]);
+
+    pressTwice("Enter");
+
+    await waitFor(() => expect(screen.getByText("صوت مين هذا الثاني؟")).toBeInTheDocument());
+    expect(choose).toHaveBeenCalledTimes(1);
+    expect(bulk).toHaveBeenCalledTimes(1);
+  });
+
+  it("two x presses in the same tick reject once", async () => {
+    const reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue({} as never);
+    show([first, second]);
+
+    pressTwice("x");
+
+    await waitFor(() => expect(screen.getByText("صوت مين هذا الثاني؟")).toBeInTheDocument());
+    expect(reject).toHaveBeenCalledTimes(1);
   });
 
   it("ArrowRight plays the next prepared clip, and wraps", () => {

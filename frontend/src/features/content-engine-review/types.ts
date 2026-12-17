@@ -128,6 +128,11 @@ export interface CandidateMediaSlot {
    * stored but not attached. Best (lowest rank) first, at most 3.
    */
   preparedClips?: CandidatePreparedClip[] | null;
+  /**
+   * The server's read-time mark: this slot asks for a spoken line, so the
+   * fetch tool prepares clips for it. Never stored.
+   */
+  voiceClip?: boolean;
   /** Set when the fetch tool finished preparing this slot, clips or none. */
   preparation?: {
     finishedAt: string;
