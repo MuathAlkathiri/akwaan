@@ -2,6 +2,7 @@ import type { GameplaySubmissionState } from './gameplay-interaction';
 import type { GameplayCommandPayload } from './gameplay-mode.plugin';
 import {
   advanceRyoChallengeState,
+  RYO_COUNT_LEAD_MS,
   RYO_COUNTDOWN_MS,
   RYO_GAMEPLAY_PLUGIN,
   RYO_TIMER_SECONDS,
@@ -719,7 +720,10 @@ describe('RYO gameplay plugin', () => {
         activation,
       ) as { interaction?: { deadlineAt?: Date } };
       expect(opening.interaction?.deadlineAt?.getTime()).toBe(
-        late.getTime() + RYO_COUNTDOWN_MS + RYO_TIMER_SECONDS * 1000,
+        late.getTime() +
+          RYO_COUNT_LEAD_MS +
+          RYO_COUNTDOWN_MS +
+          RYO_TIMER_SECONDS * 1000,
       );
     });
   });

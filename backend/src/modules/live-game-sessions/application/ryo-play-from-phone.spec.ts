@@ -28,6 +28,7 @@ import {
 import {
   openRyoItemAssignments,
   RYO_ADVANCE_COMMAND,
+  RYO_COUNT_LEAD_MS,
   RYO_COUNTDOWN_MS,
   RYO_GAMEPLAY_PLUGIN,
   RYO_MODE_KEY,
@@ -404,7 +405,7 @@ function makeHarness() {
   return h;
 }
 
-const visibleAt = new Date(T0.getTime() + RYO_COUNTDOWN_MS);
+const visibleAt = new Date(T0.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS);
 
 /** Item 0 resolved: team A answered wrong, team B read «متأكد منهم». */
 async function resolvedFirstItem() {
@@ -434,12 +435,16 @@ describe('اقرأ خصمك played from the phones', () => {
       h.activate(T0);
       const prompt = h.runtime.serialize().activeRound!.interaction!.prompt;
       expect(prompt.visibleFrom!.getTime()).toBe(
-        T0.getTime() + RYO_COUNTDOWN_MS,
+        T0.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS,
       );
       expect(prompt.deadlineAt!.getTime()).toBe(
-        T0.getTime() + RYO_COUNTDOWN_MS + RYO_TIMER_SECONDS * 1000,
+        T0.getTime() +
+          RYO_COUNT_LEAD_MS +
+          RYO_COUNTDOWN_MS +
+          RYO_TIMER_SECONDS * 1000,
       );
       expect(RYO_COUNTDOWN_MS).toBe(2650);
+      expect(RYO_COUNT_LEAD_MS).toBe(1200);
       // Every surface derives the count from these two and the server clock.
       const snap = h.snapshot(CONTROLLER_ACTOR);
       expect(snap.activeRound!.interaction!.prompt!.visibleFrom).toBe(

@@ -38,6 +38,7 @@ describe("the count before the first question", () => {
     expect(start).toEqual({
       startServerMs: visibleMs - RYO_COUNTDOWN_MS,
       elapsedMs: 0,
+      before: false,
       step: 0,
     });
   });

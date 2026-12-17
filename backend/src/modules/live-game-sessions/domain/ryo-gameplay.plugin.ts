@@ -1,3 +1,4 @@
+import { CHALLENGE_COUNT_LEAD_MS, CHALLENGE_COUNT_MS } from './challenge-count';
 import {
   GameplayCommandPayload,
   GameplayCommandResult,
@@ -53,13 +54,15 @@ export const RYO_REVEAL_HOLD_SECONDS = Number(
  * The one-time count («3، 2، 1، يلا!») before the challenge's first question.
  *
  * Only the first item has it, and only once: at activation the item opens with
- * `visibleFrom` this far in the future and its sixty seconds start from there.
- * Every surface derives the count from `visibleFrom − RYO_COUNTDOWN_MS` and the
+ * `visibleFrom = now + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS`, and its sixty
+ * seconds start from there. The lead is an empty beat before «3», so a screen
+ * that receives the state a little late still sees the whole count. Every
+ * surface derives the count from `visibleFrom − RYO_COUNTDOWN_MS` and the
  * server clock, so a screen that reloads mid-count rejoins it rather than
- * restarting it. The same number lives in the frontend under the same name:
- * three beats of 650 ms and 700 ms for «يلا!».
+ * restarting it. Shared with every challenge that counts (`challenge-count.ts`).
  */
-export const RYO_COUNTDOWN_MS = 2650;
+export const RYO_COUNTDOWN_MS = CHALLENGE_COUNT_MS;
+export const RYO_COUNT_LEAD_MS = CHALLENGE_COUNT_LEAD_MS;
 
 /**
  * Refuses an answer or a read sent before the item is on screen.
@@ -982,7 +985,9 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       Number(_state.currentItemIndex ?? 0) === 0 &&
       ryoLastResolvedAt(_state) === undefined;
     if (counted) {
-      const visibleFrom = new Date(now.getTime() + RYO_COUNTDOWN_MS);
+      const visibleFrom = new Date(
+        now.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS,
+      );
       return {
         runtimeState: _state,
         interaction: {
