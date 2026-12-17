@@ -1,0 +1,2658 @@
+{
+  "scope": "food/restaurants-fast-food",
+  "dataset": "facts-chains",
+  "generated": "2026-12-18",
+  "note": "Chains: first branch, opening year, first Saudi branch, brand colour; signature items: launch year and sold-in-Saudi. Only verified is usable. Colours are script readings of Wikimedia logo files / website theme colours (single at best) - no brand guide read. See per-record notes.",
+  "records": [
+    {
+      "id": "albaik-first-branch-city",
+      "subjectKey": "albaik",
+      "subject_ar": "البيك",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع للبيك في جدة",
+      "value": "جدة",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Albaik (official site)",
+          "url": "https://www.albaik.com/",
+          "quote": "The ALBAIK story began in 1974 in the city of Jeddah in the Kingdom of Saudi Arabia when the late Shakour AbuGhazalah saw there was a need for high quality affordable food"
+        },
+        {
+          "name": "Wikipedia (ar)",
+          "url": "https://ar.wikipedia.org/wiki/البيك",
+          "quote": "البيك، هي سلسلة مطاعم للوجبات السريعة، تأسست في منتصف السبعينات الميلادية في مدينة جدة السعودية من قبل شكور أبو غزالة"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "en.wikipedia (existing record albaik-mecca) says 'the first Albaik restaurant was opened in Mecca in 1990' - that is the first Mecca branch, not the first branch; do not use it as 'first branch'."
+    },
+    {
+      "id": "albaik-opening-year",
+      "subjectKey": "albaik",
+      "subject_ar": "البيك",
+      "kind": "opening-year",
+      "claim_ar": "بدأ البيك عام 1974",
+      "value": 1974,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Albaik (official site)",
+          "url": "https://www.albaik.com/",
+          "quote": "The ALBAIK story began in 1974 in the city of Jeddah in the Kingdom of Saudi Arabia when the late Shakour AbuGhazalah saw there was a need for high quality affordable food"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Albaik",
+          "quote": "he began selling broasted chicken in 1974. The restaurant was located on Old Airport Road in Jeddah."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "albaik-first-riyadh-branch-year",
+      "subjectKey": "albaik",
+      "subject_ar": "البيك",
+      "kind": "first-riyadh-branch-year",
+      "claim_ar": "أول فرع للبيك في الرياض",
+      "value": "2018 or 2017",
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Albaik",
+          "quote": "They opened their first branches in Jizan and Riyadh in the year 2016 and 2018 respectively."
+        },
+        {
+          "name": "Wikipedia (ar)",
+          "url": "https://ar.wikipedia.org/wiki/البيك",
+          "quote": "في عام 2018 افتتح البيك في الرياض."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Carried over from dates-and-facts.json (2026-12-10): Wikipedia en+ar and Arab News say 2018; one other source (not re-found this run) says 2017. Not usable until the owner picks.",
+      "values": [
+        2018,
+        2017
+      ]
+    },
+    {
+      "id": "albaik-brand-colour",
+      "subjectKey": "albaik",
+      "subject_ar": "البيك",
+      "kind": "brand-colour",
+      "claim_ar": "لون البيك الأحمر والأصفر",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أصفر"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Al_Baik_Logo.svg",
+          "quote": "pixel analysis of 'Al Baik Logo.svg': #d03030 = 88% of opaque pixels, #f0d030 = 10%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Colour read from the logo file by script, not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "herfy-first-branch-city",
+      "subjectKey": "herfy",
+      "subject_ar": "هرفي",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم هرفي في الرياض",
+      "value": "الرياض",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudipedia (Saudi government encyclopedia)",
+          "url": "https://saudipedia.com/en/herfy-food-services-company",
+          "quote": "Herfy Food Services Company was established in 1981, with the opening of the first Herfy restaurant in Riyadh City."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "herfy-opening-year",
+      "subjectKey": "herfy",
+      "subject_ar": "هرفي",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول هرفي عام 1981",
+      "value": 1981,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudipedia (Saudi government encyclopedia)",
+          "url": "https://saudipedia.com/en/herfy-food-services-company",
+          "quote": "Herfy Food Services Company was established in 1981, with the opening of the first Herfy restaurant in Riyadh City."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Existing dates-and-facts.json record herfy-founded also says 1981 (verified there). Herfy's own history page failed TLS from this machine."
+    },
+    {
+      "id": "herfy-brand-colour",
+      "subjectKey": "herfy",
+      "subject_ar": "هرفي",
+      "kind": "brand-colour",
+      "claim_ar": "لون هرفي",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia article has no logo parameter; brand site not readable (TLS error). Needs a brand-guide source."
+    },
+    {
+      "id": "kudu-first-branch-city",
+      "subjectKey": "kudu",
+      "subject_ar": "كودو",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لكودو في الرياض",
+      "value": "الرياض",
+      "unit": "city",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kudu_(restaurant)",
+          "quote": "The first branch opened in Riyadh on 16 April 1988 on 30th street."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia only (cites a Kudu profile); Kudu's own site and Arab News 2018 do not state the city."
+    },
+    {
+      "id": "kudu-opening-year",
+      "subjectKey": "kudu",
+      "subject_ar": "كودو",
+      "kind": "opening-year",
+      "claim_ar": "تأسس كودو عام 1988",
+      "value": 1988,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Arab News",
+          "url": "https://www.arabnews.pk/node/1292221",
+          "quote": "Saudi fast-food chain Kudu is celebrating its 30th anniversary. The business was established in 1988"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kudu_(restaurant)",
+          "quote": "It was established in 1988"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "kudu-brand-colour",
+      "subjectKey": "kudu",
+      "subject_ar": "كودو",
+      "kind": "brand-colour",
+      "claim_ar": "لون كودو",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia only has a photo of a branch (not a logo file); needs brand-guide source."
+    },
+    {
+      "id": "altazaj-first-branch-city",
+      "subjectKey": "altazaj",
+      "subject_ar": "الطازج",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم للطازج في مكة المكرمة",
+      "value": "مكة المكرمة",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Al Tazaj (official site)",
+          "url": "https://www.taza.com.sa/",
+          "quote": "إفتتح أول مطعم لسلسة مطاعم الطازج بمدينة مكة المكرمة عام ١٩٨٩م بشارع العزيزية العام"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Al_Tazaj",
+          "quote": "Al Tazaj was founded in 1989 in Mecca by Abdul Rahman Fakieh."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "HQ is Jeddah; the first restaurant was in Mecca (Al-Azizia street)."
+    },
+    {
+      "id": "altazaj-opening-year",
+      "subjectKey": "altazaj",
+      "subject_ar": "الطازج",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم للطازج عام 1989",
+      "value": 1989,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Al Tazaj (official site)",
+          "url": "https://www.taza.com.sa/",
+          "quote": "إفتتح أول مطعم لسلسة مطاعم الطازج بمدينة مكة المكرمة عام ١٩٨٩م بشارع العزيزية العام"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Al_Tazaj",
+          "quote": "Al Tazaj was founded in 1989 in Mecca by Abdul Rahman Fakieh."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "altazaj-brand-colour",
+      "subjectKey": "altazaj",
+      "subject_ar": "الطازج",
+      "kind": "brand-colour",
+      "claim_ar": "لون الطازج",
+      "value": {
+        "main": "برتقالي",
+        "secondary": [
+          "أخضر",
+          "أبيض"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Al_Tazaj_Logo.svg",
+          "quote": "pixel analysis of 'Al Tazaj Logo.svg': #f07030 21%, #f0f0f0 20%, #109070 20%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from logo file by script; naming the green/teal is a judgement. Needs brand guide."
+    },
+    {
+      "id": "shawarmer-first-branch-city",
+      "subjectKey": "shawarmer",
+      "subject_ar": "شاورمر",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لشاورمر في الرياض",
+      "value": "الرياض",
+      "unit": "city",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Shawarmer",
+          "quote": "Shawarmer opened its first branch in Riyadh in 1999 and is currently operating in 22 cities in Saudi Arabia with 116 branches."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia only for the city."
+    },
+    {
+      "id": "shawarmer-opening-year",
+      "subjectKey": "shawarmer",
+      "subject_ar": "شاورمر",
+      "kind": "opening-year",
+      "claim_ar": "تأسس شاورمر عام 1999",
+      "value": 1999,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Shawarmer (official site)",
+          "url": "https://shawarmer.com/about-us/",
+          "quote": "Since our founding in 1999, we committed to the shawarma as the centrepiece of our menu."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Shawarmer",
+          "quote": "Shawarmer opened its first branch in Riyadh in 1999"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "shawarmer-brand-colour",
+      "subjectKey": "shawarmer",
+      "subject_ar": "شاورمر",
+      "kind": "brand-colour",
+      "claim_ar": "لون شاورمر",
+      "value": {
+        "main": "عنابي",
+        "secondary": [],
+        "pack": "logo / site theme"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Shawarmer (official site, HTML theme-color)",
+          "url": "https://shawarmer.com/",
+          "quote": "<meta name=\"theme-color\" content=\"#72253D\"/>"
+        },
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Shawarmer_logo.jpg",
+          "quote": "pixel analysis: #6c243c is the dominant non-white colour"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Two machine readings (site theme colour + logo) agree on burgundy; neither is a brand guide, so left single."
+    },
+    {
+      "id": "mama-noura-first-branch-city",
+      "subjectKey": "mama-noura",
+      "subject_ar": "ماما نورة",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لماما نورة",
+      "value": null,
+      "unit": "city",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found. World's 50 Best Discovery page says only 'over 30 years' in Riyadh - not a year or branch. Needs the company's own history."
+    },
+    {
+      "id": "mama-noura-opening-year",
+      "subjectKey": "mama-noura",
+      "subject_ar": "ماما نورة",
+      "kind": "opening-year",
+      "claim_ar": "سنة افتتاح ماما نورة",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found."
+    },
+    {
+      "id": "al-romansiah-first-branch-city",
+      "subjectKey": "al-romansiah",
+      "subject_ar": "الرومانسية",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع للرومانسية",
+      "value": null,
+      "unit": "city",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Company page alromansiah.com/ourstory renders no text for scripted fetch (33 chars). A search summary says first branch 1418 AH (~1997/98) on the company site, Riyadh - I could not open it, so it is not handed on."
+    },
+    {
+      "id": "al-romansiah-opening-year",
+      "subjectKey": "al-romansiah",
+      "subject_ar": "الرومانسية",
+      "kind": "opening-year",
+      "claim_ar": "سنة افتتاح الرومانسية",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Lead only: 1418 AH (~1997-98) per search summary of the company site; not read."
+    },
+    {
+      "id": "maestro-pizza-first-branch-city",
+      "subjectKey": "maestro-pizza",
+      "subject_ar": "مايسترو بيتزا",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لمايسترو بيتزا في الرياض",
+      "value": "الرياض",
+      "unit": "city",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maestro_Pizza",
+          "quote": "Maestro Pizza is a Saudi pizza restaurant chain founded in 2013 in Riyadh, by Khalid al Omran."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia only."
+    },
+    {
+      "id": "maestro-pizza-opening-year",
+      "subjectKey": "maestro-pizza",
+      "subject_ar": "مايسترو بيتزا",
+      "kind": "opening-year",
+      "claim_ar": "تأسست مايسترو بيتزا عام 2013",
+      "value": 2013,
+      "unit": "year",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maestro_Pizza",
+          "quote": "Founded 2013 ... Locations: Saudi Arabia 2013 (date of first store)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia only; a Destination KSA profile (not opened) reportedly says first store Nov 2013."
+    },
+    {
+      "id": "maestro-pizza-brand-colour",
+      "subjectKey": "maestro-pizza",
+      "subject_ar": "مايسترو بيتزا",
+      "kind": "brand-colour",
+      "claim_ar": "لون مايسترو بيتزا",
+      "value": {
+        "main": "أخضر",
+        "secondary": [],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Maestro_Pizza.svg",
+          "quote": "pixel analysis: #10b050 = 96% of opaque pixels"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from logo file by script."
+    },
+    {
+      "id": "burgerizzr-first-branch-city",
+      "subjectKey": "burgerizzr",
+      "subject_ar": "برقرايززر",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لبرقرايززر في الرياض",
+      "value": "الرياض",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Zawya (company press release, Nov 2021)",
+          "url": "https://www.zawya.com/en/press-release/burgerizzr-opens-the-80th-branch-and-continues-applying-the-new-identity-to-its-restaurants-hvyk1o9z",
+          "quote": "launched with one branch in Riyadh in 2009"
+        },
+        {
+          "name": "Arab News (corporate news)",
+          "url": "https://www.arabnews.pk/node/1754826/corporate-news",
+          "quote": "It was launched in 2009 with one branch in Riyadh."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Both texts originate from the company."
+    },
+    {
+      "id": "burgerizzr-opening-year",
+      "subjectKey": "burgerizzr",
+      "subject_ar": "برقرايززر",
+      "kind": "opening-year",
+      "claim_ar": "بدأ برقرايززر عام 2009",
+      "value": 2009,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Zawya (company press release, Nov 2021)",
+          "url": "https://www.zawya.com/en/press-release/burgerizzr-opens-the-80th-branch-and-continues-applying-the-new-identity-to-its-restaurants-hvyk1o9z",
+          "quote": "launched with one branch in Riyadh in 2009"
+        },
+        {
+          "name": "Arab News (corporate news)",
+          "url": "https://www.arabnews.pk/node/1754826/corporate-news",
+          "quote": "It was launched in 2009 with one branch in Riyadh."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "barns-first-branch-city",
+      "subjectKey": "barns",
+      "subject_ar": "بارنز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لبارنز",
+      "value": null,
+      "unit": "city",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "A search summary says Jeddah / 1992 but I could not open a page that states it (sharikatmubasher, World Coffee Portal pages gave no match)."
+    },
+    {
+      "id": "barns-opening-year",
+      "subjectKey": "barns",
+      "subject_ar": "بارنز",
+      "kind": "opening-year",
+      "claim_ar": "سنة تأسيس بارنز",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Lead 1992 (search summary only)."
+    },
+    {
+      "id": "barns-brand-colour",
+      "subjectKey": "barns",
+      "subject_ar": "بارنز",
+      "kind": "brand-colour",
+      "claim_ar": "لون بارنز",
+      "value": {
+        "main": "أخضر",
+        "secondary": [],
+        "pack": "site theme"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Barn's (official site, HTML theme-color)",
+          "url": "https://barns.com.sa",
+          "quote": "<meta name=\"theme-color\" content=\"#00784B\">"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "A website theme colour, not a logo/cup measurement."
+    },
+    {
+      "id": "half-million-first-branch-city",
+      "subjectKey": "half-million",
+      "subject_ar": "هاف مليون",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لهاف مليون في الرياض",
+      "value": "الرياض",
+      "unit": "city",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "World Coffee Portal",
+          "url": "https://www.worldcoffeeportal.com/news/saudi-arabias-half-million-preparing-for-iraq-launch/",
+          "quote": "Founded in 2018, Riyadh-based Half Million currently operates 65 stores across its home market"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Says Riyadh-based, founded 2018 - not literally 'first branch'. Naukri Gulf lists 2010 (not opened): treat year as contested until the company states it."
+    },
+    {
+      "id": "half-million-opening-year",
+      "subjectKey": "half-million",
+      "subject_ar": "هاف مليون",
+      "kind": "opening-year",
+      "claim_ar": "تأسس هاف مليون عام 2018",
+      "value": 2018,
+      "unit": "year",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "World Coffee Portal",
+          "url": "https://www.worldcoffeeportal.com/news/saudi-arabias-half-million-preparing-for-iraq-launch/",
+          "quote": "Founded in 2018, Riyadh-based Half Million"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "One source."
+    },
+    {
+      "id": "half-million-brand-colour",
+      "subjectKey": "half-million",
+      "subject_ar": "هاف مليون",
+      "kind": "brand-colour",
+      "claim_ar": "لون هاف مليون",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not checked."
+    },
+    {
+      "id": "dr-cafe-first-branch-city",
+      "subjectKey": "dr-cafe",
+      "subject_ar": "د. كيف",
+      "kind": "first-branch-city",
+      "claim_ar": "أول فرع لد. كيف",
+      "value": null,
+      "unit": "city",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source states it (Zawya 2011 release is about 5 new Riyadh stores)."
+    },
+    {
+      "id": "dr-cafe-opening-year",
+      "subjectKey": "dr-cafe",
+      "subject_ar": "د. كيف",
+      "kind": "opening-year",
+      "claim_ar": "سنة افتتاح د. كيف",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found."
+    },
+    {
+      "id": "dr-cafe-brand-colour",
+      "subjectKey": "dr-cafe",
+      "subject_ar": "د. كيف",
+      "kind": "brand-colour",
+      "claim_ar": "لون د. كيف",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not checked."
+    },
+    {
+      "id": "mcdonalds-first-branch-city",
+      "subjectKey": "mcdonalds",
+      "subject_ar": "ماكدونالدز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم ماكدونالدز في سان برناردينو، كاليفورنيا",
+      "value": "سان برناردينو، كاليفورنيا",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/McDonald's",
+          "quote": "opened the first McDonald's at 1398 North E Street at West 14th Street in San Bernardino, California, on May 15, 1940."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "'Original restaurant' of the McDonald brothers. Ray Kroc's first franchised restaurant (Des Plaines, Illinois) opened 15 April 1955 - the other definition. Existing record mcdonalds-founded 1940 is verified there."
+    },
+    {
+      "id": "mcdonalds-opening-year",
+      "subjectKey": "mcdonalds",
+      "subject_ar": "ماكدونالدز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم ماكدونالدز عام 1940",
+      "value": 1940,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/McDonald's",
+          "quote": "opened the first McDonald's at 1398 North E Street at West 14th Street in San Bernardino, California, on May 15, 1940."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "'Original restaurant' of the McDonald brothers. Ray Kroc's first franchised restaurant (Des Plaines, Illinois) opened 15 April 1955 - the other definition. Existing record mcdonalds-founded 1940 is verified there."
+    },
+    {
+      "id": "kfc-first-branch-city",
+      "subjectKey": "kfc",
+      "subject_ar": "كنتاكي",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم كنتاكي في كوربن، كنتاكي (1930) أو ساوث سولت ليك، يوتا (1952)",
+      "value": "كوربن، كنتاكي (1930) أو ساوث سولت ليك، يوتا (1952)",
+      "unit": "city",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KFC",
+          "quote": "Sanders Court & Café: March 20, 1930, North Corbin, Kentucky. First franchise: September 24, 1952, South Salt Lake, Utah."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Definition-dependent: first cafe/restaurant 1930 Corbin KY vs first franchise 1952 Salt Lake. Do not ask without fixing the definition.",
+      "values": [
+        "North Corbin, Kentucky (1930)",
+        "South Salt Lake, Utah (1952)"
+      ]
+    },
+    {
+      "id": "kfc-opening-year",
+      "subjectKey": "kfc",
+      "subject_ar": "كنتاكي",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم كنتاكي عام 1930",
+      "value": 1930,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KFC",
+          "quote": "Sanders Court & Café: March 20, 1930, North Corbin, Kentucky. First franchise: September 24, 1952, South Salt Lake, Utah."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Definition-dependent: first cafe/restaurant 1930 Corbin KY vs first franchise 1952 Salt Lake. Do not ask without fixing the definition.",
+      "values": [
+        1930,
+        1952
+      ]
+    },
+    {
+      "id": "burger-king-first-branch-city",
+      "subjectKey": "burger-king",
+      "subject_ar": "برجر كنج",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم برجر كنج في جاكسونفيل، فلوريدا (إنستا-برجر كنج)",
+      "value": "جاكسونفيل، فلوريدا (إنستا-برجر كنج)",
+      "unit": "city",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Burger_King",
+          "quote": "The company was founded on July 23, 1953, as Insta-Burger King, a Jacksonville, Florida-based restaurant chain."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Insta-Burger King (Jacksonville 1953) was renamed Burger King by its Miami franchisees in 1959; sources vary on which is 'the first Burger King'. Not handed on until the owner fixes the definition.",
+      "values": [
+        "Jacksonville, Florida (1953, Insta-Burger King)",
+        "Miami, Florida (Burger King, 1954/1959)"
+      ]
+    },
+    {
+      "id": "burger-king-opening-year",
+      "subjectKey": "burger-king",
+      "subject_ar": "برجر كنج",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم برجر كنج عام 1953",
+      "value": 1953,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Burger_King",
+          "quote": "The company was founded on July 23, 1953, as Insta-Burger King, a Jacksonville, Florida-based restaurant chain."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Insta-Burger King (Jacksonville 1953) was renamed Burger King by its Miami franchisees in 1959; sources vary on which is 'the first Burger King'. Not handed on until the owner fixes the definition.",
+      "values": [
+        1953,
+        1954
+      ]
+    },
+    {
+      "id": "hardees-first-branch-city",
+      "subjectKey": "hardees",
+      "subject_ar": "هارديز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم هارديز في غرينفيل، نورث كارولاينا",
+      "value": "غرينفيل، نورث كارولاينا",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Hardee's",
+          "quote": "Wilber Hardee opened his namesake restaurant in Greenville, North Carolina, on September 3, 1960."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "hardees-opening-year",
+      "subjectKey": "hardees",
+      "subject_ar": "هارديز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم هارديز عام 1960",
+      "value": 1960,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Hardee's",
+          "quote": "Wilber Hardee opened his namesake restaurant in Greenville, North Carolina, on September 3, 1960."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "pizza-hut-first-branch-city",
+      "subjectKey": "pizza-hut",
+      "subject_ar": "بيتزا هت",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم بيتزا هت في ويتشيتا، كانساس",
+      "value": "ويتشيتا، كانساس",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pizza_Hut",
+          "quote": "Pizza Hut ... founded in 1958 in Wichita, Kansas, by brothers Dan and Frank Carney."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "pizza-hut-opening-year",
+      "subjectKey": "pizza-hut",
+      "subject_ar": "بيتزا هت",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم بيتزا هت عام 1958",
+      "value": 1958,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pizza_Hut",
+          "quote": "Pizza Hut ... founded in 1958 in Wichita, Kansas, by brothers Dan and Frank Carney."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "dominos-first-branch-city",
+      "subjectKey": "dominos",
+      "subject_ar": "دومينوز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم دومينوز في إبسيلانتي، ميشيغان",
+      "value": "إبسيلانتي، ميشيغان",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Domino's",
+          "quote": "Founded December 9, 1960 in Ypsilanti, Michigan"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Opened as DomiNick's (bought by the Monaghan brothers 1960)."
+    },
+    {
+      "id": "dominos-opening-year",
+      "subjectKey": "dominos",
+      "subject_ar": "دومينوز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم دومينوز عام 1960",
+      "value": 1960,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Domino's",
+          "quote": "Founded December 9, 1960 in Ypsilanti, Michigan"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Opened as DomiNick's (bought by the Monaghan brothers 1960)."
+    },
+    {
+      "id": "papa-johns-first-branch-city",
+      "subjectKey": "papa-johns",
+      "subject_ar": "بابا جونز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم بابا جونز في جيفرسونفيل، إنديانا",
+      "value": "جيفرسونفيل، إنديانا",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Papa_Johns",
+          "quote": "founded by John Schnatter in Jeffersonville, Indiana, in 1984."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Upgrades unverified papajohns-founded (2026-12-10); Wikipedia only, uncontested."
+    },
+    {
+      "id": "papa-johns-opening-year",
+      "subjectKey": "papa-johns",
+      "subject_ar": "بابا جونز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم بابا جونز عام 1984",
+      "value": 1984,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Papa_Johns",
+          "quote": "founded by John Schnatter in Jeffersonville, Indiana, in 1984."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Upgrades unverified papajohns-founded (2026-12-10); Wikipedia only, uncontested."
+    },
+    {
+      "id": "little-caesars-first-branch-city",
+      "subjectKey": "little-caesars",
+      "subject_ar": "ليتل سيزرز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم ليتل سيزرز في غاردن سيتي، ميشيغان",
+      "value": "غاردن سيتي، ميشيغان",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Little_Caesars",
+          "quote": "Little Caesars Pizza was founded on May 8, 1959 ... The first location was in a strip mall in Garden City, Michigan"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "little-caesars-opening-year",
+      "subjectKey": "little-caesars",
+      "subject_ar": "ليتل سيزرز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم ليتل سيزرز عام 1959",
+      "value": 1959,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Little_Caesars",
+          "quote": "Little Caesars Pizza was founded on May 8, 1959 ... The first location was in a strip mall in Garden City, Michigan"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "subway-first-branch-city",
+      "subjectKey": "subway",
+      "subject_ar": "صب واي",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم صب واي في بريدجبورت، كونيتيكت",
+      "value": "بريدجبورت، كونيتيكت",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Subway_(restaurant)",
+          "quote": "founded by Fred DeLuca and financed by Peter Buck in 1965 as Pete's Super Submarine Sandwiches in Bridgeport, Connecticut."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "subway-opening-year",
+      "subjectKey": "subway",
+      "subject_ar": "صب واي",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم صب واي عام 1965",
+      "value": 1965,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Subway_(restaurant)",
+          "quote": "founded by Fred DeLuca and financed by Peter Buck in 1965 as Pete's Super Submarine Sandwiches in Bridgeport, Connecticut."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "popeyes-first-branch-city",
+      "subjectKey": "popeyes",
+      "subject_ar": "بوبايز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم بوبايز في أرابي أو نيو أورلينز، لويزيانا",
+      "value": "أرابي أو نيو أورلينز، لويزيانا",
+      "unit": "city",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Popeyes",
+          "quote": "Founded June 12, 1972 (as Chicken on the Run), Arabi, Louisiana, United States"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Same article's lead says 'founded in 1972 in New Orleans' (Arabi is a suburb of New Orleans). Year is settled; city wording differs.",
+      "values": [
+        "Arabi, Louisiana",
+        "New Orleans, Louisiana"
+      ]
+    },
+    {
+      "id": "popeyes-opening-year",
+      "subjectKey": "popeyes",
+      "subject_ar": "بوبايز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم بوبايز عام 1972",
+      "value": 1972,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Popeyes",
+          "quote": "Founded June 12, 1972 (as Chicken on the Run), Arabi, Louisiana, United States"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Same article's lead says 'founded in 1972 in New Orleans' (Arabi is a suburb of New Orleans). Year is settled; city wording differs."
+    },
+    {
+      "id": "texas-chicken-first-branch-city",
+      "subjectKey": "texas-chicken",
+      "subject_ar": "تكساس تشيكن",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم تكساس تشيكن في سان أنطونيو، تكساس",
+      "value": "سان أنطونيو، تكساس",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Church%27s_Texas_Chicken",
+          "quote": "Founded April 17, 1952 in San Antonio, Texas (Founder George W. Church Sr.)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Texas Chicken is the international name of Church's Chicken."
+    },
+    {
+      "id": "texas-chicken-opening-year",
+      "subjectKey": "texas-chicken",
+      "subject_ar": "تكساس تشيكن",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم تكساس تشيكن عام 1952",
+      "value": 1952,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Church%27s_Texas_Chicken",
+          "quote": "Founded April 17, 1952 in San Antonio, Texas (Founder George W. Church Sr.)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Texas Chicken is the international name of Church's Chicken."
+    },
+    {
+      "id": "shake-shack-first-branch-city",
+      "subjectKey": "shake-shack",
+      "subject_ar": "شيك شاك",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم شيك شاك في نيويورك (ماديسون سكوير بارك)",
+      "value": "نيويورك (ماديسون سكوير بارك)",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Shake_Shack",
+          "quote": "It started out as a hot dog cart inside Madison Square Park in 2001 ... In 2004, it received a permit to open a permanent kiosk within the park"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Year depends on definition: 2001 cart vs 2004 permanent kiosk (infobox says July 2004). City is settled: New York."
+    },
+    {
+      "id": "shake-shack-opening-year",
+      "subjectKey": "shake-shack",
+      "subject_ar": "شيك شاك",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم شيك شاك عام 2001",
+      "value": 2001,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Shake_Shack",
+          "quote": "It started out as a hot dog cart inside Madison Square Park in 2001 ... In 2004, it received a permit to open a permanent kiosk within the park"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Year depends on definition: 2001 cart vs 2004 permanent kiosk (infobox says July 2004). City is settled: New York.",
+      "values": [
+        2001,
+        2004
+      ]
+    },
+    {
+      "id": "five-guys-first-branch-city",
+      "subjectKey": "five-guys",
+      "subject_ar": "فايف قايز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم فايف قايز في أرلينغتون، فرجينيا",
+      "value": "أرلينغتون، فرجينيا",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Five_Guys",
+          "quote": "The first Five Guys restaurant opened in 1986 in Arlington County, Virginia."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "five-guys-opening-year",
+      "subjectKey": "five-guys",
+      "subject_ar": "فايف قايز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم فايف قايز عام 1986",
+      "value": 1986,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Five_Guys",
+          "quote": "The first Five Guys restaurant opened in 1986 in Arlington County, Virginia."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "dunkin-first-branch-city",
+      "subjectKey": "dunkin",
+      "subject_ar": "دانكن",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم دانكن في كوينسي، ماساتشوستس",
+      "value": "كوينسي، ماساتشوستس",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Dunkin%27",
+          "quote": "It was founded by Bill Rosenberg in Quincy, Massachusetts, in 1950."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Rosenberg's earlier 'Open Kettle' (1948) became Dunkin' Donuts in May 1950; Wikipedia only. Upgrades unverified dunkin-founded."
+    },
+    {
+      "id": "dunkin-opening-year",
+      "subjectKey": "dunkin",
+      "subject_ar": "دانكن",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم دانكن عام 1950",
+      "value": 1950,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Dunkin%27",
+          "quote": "It was founded by Bill Rosenberg in Quincy, Massachusetts, in 1950."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Rosenberg's earlier 'Open Kettle' (1948) became Dunkin' Donuts in May 1950; Wikipedia only. Upgrades unverified dunkin-founded."
+    },
+    {
+      "id": "krispy-kreme-first-branch-city",
+      "subjectKey": "krispy-kreme",
+      "subject_ar": "كرسبي كريم",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم كرسبي كريم في وينستون-سالم، نورث كارولاينا",
+      "value": "وينستون-سالم، نورث كارولاينا",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Krispy_Kreme",
+          "quote": "In 1937, Rudolph opened his own store, deciding on Winston-Salem, North Carolina, for the location"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "krispy-kreme-opening-year",
+      "subjectKey": "krispy-kreme",
+      "subject_ar": "كرسبي كريم",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم كرسبي كريم عام 1937",
+      "value": 1937,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Krispy_Kreme",
+          "quote": "In 1937, Rudolph opened his own store, deciding on Winston-Salem, North Carolina, for the location"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "starbucks-first-branch-city",
+      "subjectKey": "starbucks",
+      "subject_ar": "ستاربكس",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم ستاربكس في سياتل (بايك بليس ماركت)",
+      "value": "سياتل (بايك بليس ماركت)",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Starbucks",
+          "quote": "Founded March 30, 1971 in Pike Place Market, Seattle, Washington"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "starbucks-opening-year",
+      "subjectKey": "starbucks",
+      "subject_ar": "ستاربكس",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم ستاربكس عام 1971",
+      "value": 1971,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Starbucks",
+          "quote": "Founded March 30, 1971 in Pike Place Market, Seattle, Washington"
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "tim-hortons-first-branch-city",
+      "subjectKey": "tim-hortons",
+      "subject_ar": "تيم هورتنز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم تيم هورتنز في هاملتون، أونتاريو",
+      "value": "هاملتون، أونتاريو",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tim_Hortons",
+          "quote": "The chain's first donut store opened on May 17, 1964, in Hamilton, Ontario"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The first Tim Horton restaurant (hamburgers, North Bay) predates the donut shop; the chain's first Tim Hortons donut store is Hamilton 1964."
+    },
+    {
+      "id": "tim-hortons-opening-year",
+      "subjectKey": "tim-hortons",
+      "subject_ar": "تيم هورتنز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم تيم هورتنز عام 1964",
+      "value": 1964,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tim_Hortons",
+          "quote": "The chain's first donut store opened on May 17, 1964, in Hamilton, Ontario"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The first Tim Horton restaurant (hamburgers, North Bay) predates the donut shop; the chain's first Tim Hortons donut store is Hamilton 1964."
+    },
+    {
+      "id": "baskin-robbins-first-branch-city",
+      "subjectKey": "baskin-robbins",
+      "subject_ar": "باسكن روبنز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم باسكن روبنز في غلينديل، كاليفورنيا",
+      "value": "غلينديل، كاليفورنيا",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Baskin-Robbins",
+          "quote": "Baskin-Robbins was founded in 1945 by Burt Baskin and Irv Robbins in Glendale, California."
+        },
+        {
+          "name": "Baskin-Robbins (official site)",
+          "url": "https://www.baskinrobbins.com/en/about-us",
+          "quote": "Back in 1945, Burt Baskin and Irv Robbins had a pretty great idea."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "baskin-robbins-opening-year",
+      "subjectKey": "baskin-robbins",
+      "subject_ar": "باسكن روبنز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم باسكن روبنز عام 1945",
+      "value": 1945,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Baskin-Robbins",
+          "quote": "Baskin-Robbins was founded in 1945 by Burt Baskin and Irv Robbins in Glendale, California."
+        },
+        {
+          "name": "Baskin-Robbins (official site)",
+          "url": "https://www.baskinrobbins.com/en/about-us",
+          "quote": "Back in 1945, Burt Baskin and Irv Robbins had a pretty great idea."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "cinnabon-first-branch-city",
+      "subjectKey": "cinnabon",
+      "subject_ar": "سينابون",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم سينابون في سي-تاك مول، فيدرال واي (قرب سياتل)، واشنطن",
+      "value": "سي-تاك مول، فيدرال واي (قرب سياتل)، واشنطن",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cinnabon",
+          "quote": "The first Cinnabon bakery opened on December 4, 1985, in SeaTac Mall, now called The Commons at Federal Way."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "cinnabon-opening-year",
+      "subjectKey": "cinnabon",
+      "subject_ar": "سينابون",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم سينابون عام 1985",
+      "value": 1985,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cinnabon",
+          "quote": "The first Cinnabon bakery opened on December 4, 1985, in SeaTac Mall, now called The Commons at Federal Way."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "applebees-first-branch-city",
+      "subjectKey": "applebees",
+      "subject_ar": "أبلبيز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم أبلبيز في ديكاتور (مقاطعة ديكالب)، جورجيا",
+      "value": "ديكاتور (مقاطعة ديكالب)، جورجيا",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Applebee%27s",
+          "quote": "They opened their first location on November 19, 1980, near Decatur, Georgia in DeKalb County, at the time named T.J. Applebee's Rx for Edibles & Elixirs."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "applebees-opening-year",
+      "subjectKey": "applebees",
+      "subject_ar": "أبلبيز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم أبلبيز عام 1980",
+      "value": 1980,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Applebee%27s",
+          "quote": "They opened their first location on November 19, 1980, near Decatur, Georgia in DeKalb County, at the time named T.J. Applebee's Rx for Edibles & Elixirs."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "chilis-first-branch-city",
+      "subjectKey": "chilis",
+      "subject_ar": "تشيليز",
+      "kind": "first-branch-city",
+      "claim_ar": "أول مطعم تشيليز في دالاس، تكساس",
+      "value": "دالاس، تكساس",
+      "unit": "city",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Chili%27s",
+          "quote": "Chili's first location, a converted postal station on Greenville Avenue in the Vickery Meadows area of Dallas, Texas, opened in 1975."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "chilis-opening-year",
+      "subjectKey": "chilis",
+      "subject_ar": "تشيليز",
+      "kind": "opening-year",
+      "claim_ar": "افتتح أول مطعم تشيليز عام 1975",
+      "value": 1975,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Chili%27s",
+          "quote": "Chili's first location, a converted postal station on Greenville Avenue in the Vickery Meadows area of Dallas, Texas, opened in 1975."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "mcdonalds-first-saudi-branch",
+      "subjectKey": "mcdonalds",
+      "subject_ar": "ماكدونالدز",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـماكدونالدز في السعودية",
+      "value": {
+        "city": "الرياض",
+        "year": 1993,
+        "franchisee": "شركة الرياض العالمية للأغذية (Riyadh International Catering) وعلي رضا للخدمات الغذائية"
+      },
+      "unit": "city+year",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "McDonald's Saudi Arabia (company newsroom)",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/newsroom/article/mcDonalds-celebrates-30-years-in-saudi-arabia.html",
+          "quote": "The first McDonald's restaurant in Saudi Arabia opened in Riyadh on 8 December 1993, becoming the first McDonald's restaurant in the Arabian Gulf region."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Quote as returned by a web-search tool; the page itself gives 'Access Denied' to scripted fetch, so I could not read it. Franchisees (per same search): Riyadh International Catering Co. (central/east/north) and Ali Reza Food (west/south), rights granted 1992. Owner: open the page in a browser to confirm, then upgrade."
+    },
+    {
+      "id": "kfc-first-saudi-branch",
+      "subjectKey": "kfc",
+      "subject_ar": "كنتاكي",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـكنتاكي في السعودية",
+      "value": {
+        "city": null,
+        "year": "1975 or 1973",
+        "franchisee": "مجموعة أمريكانا"
+      },
+      "unit": "city+year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_with_KFC_franchises",
+          "quote": "Saudi Arabia 1975 Americana Group 220 outlets."
+        },
+        {
+          "name": "Fast Company ME (via search summary, not opened)",
+          "url": "https://fastcompanyme.com/?p=3180",
+          "quote": "KFC's arrival in Saudi Arabia (1973)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Year disputed (1975 Wikipedia list vs 1973 secondary). City not found. Franchisee Americana Group per Wikipedia list.",
+      "values": [
+        1975,
+        1973
+      ]
+    },
+    {
+      "id": "burger-king-first-saudi-branch",
+      "subjectKey": "burger-king",
+      "subject_ar": "برجر كنج",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـبرجر كنج في السعودية",
+      "value": {
+        "city": "الرياض",
+        "year": 1992,
+        "franchisee": "مجموعة العليان (Olayan Food Services)"
+      },
+      "unit": "city+year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Zawya (Olayan Food Services press release, AlUla)",
+          "url": "https://www.zawya.com/en/press-release/burger-king-inaugurates-first-branch-in-the-historical-city-of-al-ula-serving-visitors-and-tourists-from-upjvrvrr",
+          "quote": "The first branch was opened in the city of Riyadh in 1992"
+        },
+        {
+          "name": "Zawya (Hana International / Olayan press release, May 2012)",
+          "url": "https://www.zawya.com/en/press-release/largest-burger-king-restaurant-in-saudi-arabia-opens-in-riyadh-ltf099z4",
+          "quote": "The Olayan Group opened the first BURGER KING restaurant in the Middle East 20 years ago in Riyadh"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Franchisee: Olayan Group (Hana International; Olayan Food Services Co.)."
+    },
+    {
+      "id": "hardees-first-saudi-branch",
+      "subjectKey": "hardees",
+      "subject_ar": "هارديز",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـهارديز في السعودية",
+      "value": {
+        "city": null,
+        "year": null,
+        "franchisee": null
+      },
+      "unit": "city+year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source for the first Saudi branch. Leads: Kuwait Food Co. Riyadh store was CKE's 300th international unit (Sept 2008) - not the first; Americana opened the region's first Hardee's in Kuwait 1980."
+    },
+    {
+      "id": "pizza-hut-first-saudi-branch",
+      "subjectKey": "pizza-hut",
+      "subject_ar": "بيتزا هت",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـبيتزا هت في السعودية",
+      "value": {
+        "city": null,
+        "year": null,
+        "franchisee": null
+      },
+      "unit": "city+year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Americana relaunched Pizza Hut in KSA in 2022 (Riyadh Al Narjis), which implies earlier presence; the original entry is not documented in what I found."
+    },
+    {
+      "id": "dominos-first-saudi-branch",
+      "subjectKey": "dominos",
+      "subject_ar": "دومينوز",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـدومينوز في السعودية",
+      "value": {
+        "city": "الرياض",
+        "year": 1992,
+        "franchisee": "العمار للأغذية (Alamar Foods)"
+      },
+      "unit": "city+year",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Zawya (Alamar Foods press release, 2022)",
+          "url": "https://zawya.com/en/press-release/companies-news/alamar-foods-has-renewed-the-master-franchisee-agreement-with-dominos-cugm8j9z",
+          "quote": "The partnership with Domino's started 30 years ago, with the first store opened in Riyadh."
+        },
+        {
+          "name": "same release",
+          "url": "https://zawya.com/en/press-release/companies-news/alamar-foods-has-renewed-the-master-franchisee-agreement-with-dominos-cugm8j9z",
+          "quote": "The renewed partnership, which began in 1992"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Year 1992 is inferred from 'partnership began in 1992'; the release does not say the store opened in 1992 exactly. Franchisee: Alamar Foods (Saudi, Al Jammaz)."
+    },
+    {
+      "id": "papa-johns-first-saudi-branch",
+      "subjectKey": "papa-johns",
+      "subject_ar": "بابا جونز",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـبابا جونز في السعودية",
+      "value": {
+        "city": "الرياض",
+        "year": 2021,
+        "franchisee": "PJP Investment Group"
+      },
+      "unit": "city+year",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Arab News",
+          "url": "https://www.arabnews.pk/node/1978176",
+          "quote": "PJP, which specializes in food and beverages and is wholly owned by Levant Capital, opened the first four new outlets in Riyadh on Tuesday, October 26"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The Oct 2021 Riyadh outlets are 'new outlets' for PJP; nothing says they are the first Papa John's in KSA (the release is dated Dec 2021; the year is inferred). Franchisee PJP Investment Group (Levant Capital)."
+    },
+    {
+      "id": "subway-first-saudi-branch",
+      "subjectKey": "subway",
+      "subject_ar": "صب واي",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـصب واي في السعودية",
+      "value": {
+        "city": "الرياض",
+        "year": 1993,
+        "franchisee": "شركة شامل للأغذية (Shamel Food)"
+      },
+      "unit": "city+year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Arab News (SUBWAY Saudi Arabia, master franchisee statement, Dec 2015)",
+          "url": "https://www.arabnews.pk/node/856561",
+          "quote": "Mohsen Adeeb, CEO of Shamel Food Company Ltd., Master Franchisee of SUBWAY in KSA, said the first SUBWAY restaurant in the Kingdom opened in Riyadh in January 1993."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Franchisee statement. QSRWeb says Shamel introduced the brand in 1992 (not opened). Master franchisee: Shamel Food Company (Alhokair took over in 2021)."
+    },
+    {
+      "id": "shake-shack-first-saudi-branch",
+      "subjectKey": "shake-shack",
+      "subject_ar": "شيك شاك",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـشيك شاك في السعودية",
+      "value": {
+        "city": "جدة",
+        "year": 2013,
+        "franchisee": "مجموعة الشايع (Alshaya)"
+      },
+      "unit": "city+year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Zawya (Alshaya press release, 15 Dec 2013)",
+          "url": "https://www.zawya.com/en/press-release/six-international-restaurant-brands-debut-in-the-kingdom-of-saudi-arabia-d2ujxblh",
+          "quote": "The Cheesecake Factory, PF Chang's, Shake Shack, IHOP, Texas Roadhouse and PizzaExpress all open their first restaurants in Jeddah - Le Mall in Tahlia Street"
+        },
+        {
+          "name": "Arab News (Nov 2014)",
+          "url": "https://www.arabnews.pk/food-health/news/655001",
+          "quote": "When the world-famous burger joint Shake Shack first opened in Saudi Arabia, it aptly chose Jeddah as its entry point to the Kingdom"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Saudi Gazette (21 Feb 2016) headline 'Shake Shack opens first store in Riyadh' = first in Riyadh, not first in KSA. Franchisee: Alshaya."
+    },
+    {
+      "id": "five-guys-first-saudi-branch",
+      "subjectKey": "five-guys",
+      "subject_ar": "فايف قايز",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـفايف قايز في السعودية",
+      "value": {
+        "city": null,
+        "year": null,
+        "franchisee": null
+      },
+      "unit": "city+year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found. Leads: franchisee Cravia (sold to Alamar Foods); Jabal Omar (Makkah) opening page exists but gives no date I could read."
+    },
+    {
+      "id": "dunkin-first-saudi-branch",
+      "subjectKey": "dunkin",
+      "subject_ar": "دانكن",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـدانكن في السعودية",
+      "value": {
+        "city": "الرياض",
+        "year": 1986,
+        "franchisee": "شركة شاهية للأغذية (Shahia Food)"
+      },
+      "unit": "city+year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Search summary says Riyadh Al-Olaya 1986 (Shahia Food Co.); I could not open a page with the sentence (Arab News 2019 page has no '198' match)."
+    },
+    {
+      "id": "krispy-kreme-first-saudi-branch",
+      "subjectKey": "krispy-kreme",
+      "subject_ar": "كرسبي كريم",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـكرسبي كريم في السعودية",
+      "value": {
+        "city": "جدة",
+        "year": 2007,
+        "franchisee": "أمريكانا"
+      },
+      "unit": "city+year",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Zawya (Americana press release, 19 Nov 2007)",
+          "url": "https://www.zawya.com/en/press-release/the-heat-is-on-now-as-krispy-kreme-opens-its-first-store-in-jeddah-r0hx5lyt",
+          "quote": "'The Heat is on now' as Krispy Kreme opens Its First Store in Jeddah ... When the Hot Light was illuminated at Aziz mall on the 14th of November"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The release says first store in Jeddah; it does not say first in all of KSA. Franchisee Americana."
+    },
+    {
+      "id": "starbucks-first-saudi-branch",
+      "subjectKey": "starbucks",
+      "subject_ar": "ستاربكس",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـستاربكس في السعودية",
+      "value": {
+        "city": "الرياض",
+        "year": 2000,
+        "franchisee": "مجموعة الشايع (Alshaya)"
+      },
+      "unit": "city+year",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "World Coffee Portal",
+          "url": "https://www.worldcoffeeportal.com/news/starbucks-reaches-400-stores-in-saudi-arabia-with-new-reserve-outlet/",
+          "quote": "Seattle-based Starbucks first partnered with local franchisee Alshaya Group in 1999 to open stores in the Middle East and North Africa (MENA) and opened its first Saudi Arabian store in Riyadh the following year."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "One source read; Verdict Foodservice (summary only) also says 2000."
+    },
+    {
+      "id": "tim-hortons-first-saudi-branch",
+      "subjectKey": "tim-hortons",
+      "subject_ar": "تيم هورتنز",
+      "kind": "first-saudi-branch",
+      "claim_ar": "أول فرع لـتيم هورتنز في السعودية",
+      "value": {
+        "city": null,
+        "year": null,
+        "franchisee": null
+      },
+      "unit": "city+year",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Zawya (AG Cafe press release)",
+          "url": "https://zawya.com/en/press-release/companies-news/tim-hortons-plans-to-reach-more-than-200-new-coffee-shops-in-saudi-arabia-by-2024-joasjc6c",
+          "quote": "was introduced for the first time in the GCC in 2011"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The GCC debut was Dubai 2011; the first Saudi store is not stated. Franchisee AG Cafe (Apparel Group)."
+    },
+    {
+      "id": "mcdonalds-brand-colour",
+      "subjectKey": "mcdonalds",
+      "subject_ar": "ماكدونالدز",
+      "kind": "brand-colour",
+      "claim_ar": "لون ماكدونالدز",
+      "value": {
+        "main": "أصفر",
+        "secondary": [],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg",
+          "quote": "pixel analysis of 'McDonald's Golden Arches.svg': #f0d010 = 100% of opaque pixels"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Arches file is transparent apart from yellow; the red of the box/background is NOT read. Needs a brand source for red."
+    },
+    {
+      "id": "kfc-brand-colour",
+      "subjectKey": "kfc",
+      "subject_ar": "كنتاكي",
+      "kind": "brand-colour",
+      "claim_ar": "لون كنتاكي",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Logo file could not be analysed (Wikipedia param was a comment)."
+    },
+    {
+      "id": "burger-king-brand-colour",
+      "subjectKey": "burger-king",
+      "subject_ar": "برجر كنج",
+      "kind": "brand-colour",
+      "claim_ar": "لون برجر كنج",
+      "value": {
+        "main": "برتقالي",
+        "secondary": [
+          "أحمر",
+          "كريمي"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Burger_King_2020.svg",
+          "quote": "'Burger King 2020.svg': #f09030 31%, #f0f0d0 27%, #d03010 25%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "hardees-brand-colour",
+      "subjectKey": "hardees",
+      "subject_ar": "هارديز",
+      "kind": "brand-colour",
+      "claim_ar": "لون هارديز",
+      "value": {
+        "main": "أسود",
+        "secondary": [
+          "أصفر",
+          "أحمر"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Hardee%27s_logo_since_2022.svg",
+          "quote": "'Hardee's logo since 2022.svg': #242424 54%, #fccc24 30%, #cc0c24 7%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from 2022 logo file by script."
+    },
+    {
+      "id": "pizza-hut-brand-colour",
+      "subjectKey": "pizza-hut",
+      "subject_ar": "بيتزا هت",
+      "kind": "brand-colour",
+      "claim_ar": "لون بيتزا هت",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Infobox file was the 1962 logo (black only); current red logo not read."
+    },
+    {
+      "id": "dominos-brand-colour",
+      "subjectKey": "dominos",
+      "subject_ar": "دومينوز",
+      "kind": "brand-colour",
+      "claim_ar": "لون دومينوز",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أزرق",
+          "أبيض"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Dominos_pizza_logo.svg",
+          "quote": "'Dominos pizza logo.svg': #e4243c 41%, #0c84b4 32%, #fcfcfc 18%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "papa-johns-brand-colour",
+      "subjectKey": "papa-johns",
+      "subject_ar": "بابا جونز",
+      "kind": "brand-colour",
+      "claim_ar": "لون بابا جونز",
+      "value": {
+        "main": "أحمر",
+        "secondary": [],
+        "pack": "site theme"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Papa Johns (official site, HTML theme-color)",
+          "url": "https://www.papajohns.com",
+          "quote": "<meta name=\"theme-color\" content=\"#ab131b\">"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Website theme colour only; logo file not read (Wikipedia returned a generic file)."
+    },
+    {
+      "id": "little-caesars-brand-colour",
+      "subjectKey": "little-caesars",
+      "subject_ar": "ليتل سيزرز",
+      "kind": "brand-colour",
+      "claim_ar": "لون ليتل سيزرز",
+      "value": {
+        "main": "برتقالي",
+        "secondary": [
+          "أسود",
+          "أبيض"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Little_Caesars_logo.svg",
+          "quote": "'Little Caesars logo.svg': #fc6c0c 33%, #fcfcfc 15%, #0c0c0c 14%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "subway-brand-colour",
+      "subjectKey": "subway",
+      "subject_ar": "صب واي",
+      "kind": "brand-colour",
+      "claim_ar": "لون صب واي",
+      "value": {
+        "main": "أخضر",
+        "secondary": [
+          "أصفر"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Subway_2016_logo.svg",
+          "quote": "'Subway 2016 logo.svg': #0c843c 54%, #fcb40c 46%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "popeyes-brand-colour",
+      "subjectKey": "popeyes",
+      "subject_ar": "بوبايز",
+      "kind": "brand-colour",
+      "claim_ar": "لون بوبايز",
+      "value": {
+        "main": "برتقالي",
+        "secondary": [],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_Popeyes_en_letras.png",
+          "quote": "'Logo Popeyes en letras.png': #fc840c = 100% of opaque pixels"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Letters file only; the red/white of the current logo not read."
+    },
+    {
+      "id": "texas-chicken-brand-colour",
+      "subjectKey": "texas-chicken",
+      "subject_ar": "تكساس تشيكن",
+      "kind": "brand-colour",
+      "claim_ar": "لون تكساس تشيكن",
+      "value": {
+        "main": "أصفر",
+        "secondary": [
+          "أسود"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Churchs-logo.svg",
+          "quote": "'Churchs-logo.svg' (Church's): #fcb424 50%, #242424 49%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "File is Church's logo, the US name of the brand."
+    },
+    {
+      "id": "shake-shack-brand-colour",
+      "subjectKey": "shake-shack",
+      "subject_ar": "شيك شاك",
+      "kind": "brand-colour",
+      "claim_ar": "لون شيك شاك",
+      "value": {
+        "main": "أخضر",
+        "secondary": [
+          "أسود"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Shake_Shack_logo.svg",
+          "quote": "'Shake Shack logo.svg': #0c0c0c 49%, #549c3c 32%, #54b43c 19%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "five-guys-brand-colour",
+      "subjectKey": "five-guys",
+      "subject_ar": "فايف قايز",
+      "kind": "brand-colour",
+      "claim_ar": "لون فايف قايز",
+      "value": {
+        "main": "أحمر",
+        "secondary": [],
+        "pack": "logo / site theme"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Five_Guys_logo.svg",
+          "quote": "'Five Guys logo.svg': #cc2424 = 99%"
+        },
+        {
+          "name": "Five Guys (official site, HTML theme-color dark)",
+          "url": "https://www.fiveguys.com",
+          "quote": "<meta name=\"theme-color\" ... content=\"#d21033\">"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Two machine readings agree (red); neither is a brand guide."
+    },
+    {
+      "id": "dunkin-brand-colour",
+      "subjectKey": "dunkin",
+      "subject_ar": "دانكن",
+      "kind": "brand-colour",
+      "claim_ar": "لون دانكن",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia returned a generic file; not read."
+    },
+    {
+      "id": "krispy-kreme-brand-colour",
+      "subjectKey": "krispy-kreme",
+      "subject_ar": "كرسبي كريم",
+      "kind": "brand-colour",
+      "claim_ar": "لون كرسبي كريم",
+      "value": {
+        "main": "أخضر",
+        "secondary": [
+          "أحمر"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Logo.KrispyKreme.svg",
+          "quote": "'Logo.KrispyKreme.svg': #0c6c3c 47%, #cc0c24 43%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "starbucks-brand-colour",
+      "subjectKey": "starbucks",
+      "subject_ar": "ستاربكس",
+      "kind": "brand-colour",
+      "claim_ar": "لون ستاربكس",
+      "value": {
+        "main": "أخضر",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Starbucks_Corporation_Logo_2011.svg",
+          "quote": "'Starbucks Corporation Logo 2011.svg': #0c6c3c 46%, #fcfcfc 37%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "tim-hortons-brand-colour",
+      "subjectKey": "tim-hortons",
+      "subject_ar": "تيم هورتنز",
+      "kind": "brand-colour",
+      "claim_ar": "لون تيم هورتنز",
+      "value": {
+        "main": "أحمر",
+        "secondary": [],
+        "pack": "logo / site theme"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Tim_Hortons_Logo.svg",
+          "quote": "'Tim Hortons Logo.svg': #cc0c24 64%, #cc0c3c 36%"
+        },
+        {
+          "name": "Tim Hortons Canada (official site, HTML theme-color)",
+          "url": "https://www.timhortons.ca",
+          "quote": "<meta name=\"theme-color\" content=\"#C8102E\"/>"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Two machine readings agree (red); not a brand guide."
+    },
+    {
+      "id": "baskin-robbins-brand-colour",
+      "subjectKey": "baskin-robbins",
+      "subject_ar": "باسكن روبنز",
+      "kind": "brand-colour",
+      "claim_ar": "لون باسكن روبنز",
+      "value": {
+        "main": "وردي",
+        "secondary": [
+          "بني غامق"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Baskin-Robbins_logo_2022.svg",
+          "quote": "'Baskin-Robbins logo 2022.svg': #3c2424 56%, #fc549c 42%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Dark colour reads as brown/near-black; naming is a judgement."
+    },
+    {
+      "id": "cinnabon-brand-colour",
+      "subjectKey": "cinnabon",
+      "subject_ar": "سينابون",
+      "kind": "brand-colour",
+      "claim_ar": "لون سينابون",
+      "value": {
+        "main": "أزرق غامق",
+        "secondary": [
+          "أبيض",
+          "تركوازي"
+        ],
+        "pack": "logo"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikimedia (logo file on en.wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/Cinnabon_logo.svg",
+          "quote": "'Cinnabon logo.svg': #0c2454 60%, #fcfcfc 7%, #54b4b4 3%"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Read from the logo file by script; not from a brand guide; box/cup colour not checked."
+    },
+    {
+      "id": "big-mac-launch-year",
+      "subjectKey": "big-mac",
+      "subject_ar": "بيق ماك",
+      "kind": "launch-year",
+      "claim_ar": "طُرح البيق ماك عام 1967",
+      "value": 1967,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "History.com",
+          "url": "https://www.history.com/this-day-in-history/april-22/big-mac-introduced",
+          "quote": "On April 22, 1967, a McDonald's franchisee in Uniontown, Pennsylvania, debuts a double-decker bu[rger]"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/amp/news/michael-jim-delligatti-big-mac-creator-dead-at-98",
+          "quote": "Delligatti's franchise was based in Uniontown, not far from Pittsburgh, when he invented the chain's signature burger in 1967"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Big_Mac",
+          "quote": "It was introduced by a Greater Pittsburgh area franchisee in 1967 and expanded nationwide in 1968"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "1967 = regional debut (Uniontown PA); national menu 1968. Time says Aug 1967, History.com Apr 22 1967 - the year agrees."
+    },
+    {
+      "id": "mcflurry-launch-year",
+      "subjectKey": "mcflurry",
+      "subject_ar": "ماك فلوري",
+      "kind": "launch-year",
+      "claim_ar": "ابتُكر ماك فلوري عام 1995",
+      "value": 1995,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/McFlurry",
+          "quote": "It was created in 1995 by Ron McLellan, a Canadian McDonald's franchise owner in Bathurst, New Brunswick, and later introduced to the United States in 1997."
+        },
+        {
+          "name": "The Takeout",
+          "url": "https://www.thetakeout.com/1700262/mcdonalds-mcflurry-invented-canada/",
+          "quote": "McDonald's Iconic McFlurry Was Invented In Bathurst, New Brunswick In 1995"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Regional (Canada) 1995; US test 1997. McDonald's Canada newsroom page (30 years of McFlurry) is blocked to scripted fetch."
+    },
+    {
+      "id": "happy-meal-launch-year",
+      "subjectKey": "happy-meal",
+      "subject_ar": "هابي ميل",
+      "kind": "launch-year",
+      "claim_ar": "هابي ميل على مستوى أمريكا عام 1979",
+      "value": 1979,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Happy_Meal",
+          "quote": "A Happy Meal is a kids' meal sold at the American fast food restaurant chain McDonald's since June 1979."
+        },
+        {
+          "name": "Mental Floss",
+          "url": "https://www.mentalfloss.com/food/fast-food/mcdonalds-happy-meal-history",
+          "quote": "By 1979, Bernstein's Happy Meal was being rolled out nationally"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "National US launch 1979. Test markets from Oct 1977 (Kansas City), and Guatemala's 'Menu Ronald' 1977 are earlier claims - a question must say 'national launch' or avoid the year."
+    },
+    {
+      "id": "whopper-launch-year",
+      "subjectKey": "whopper",
+      "subject_ar": "وبر",
+      "kind": "launch-year",
+      "claim_ar": "طُرح الوبر عام 1957",
+      "value": 1957,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Whopper",
+          "quote": "Introduced in 1957 in response to the large burger size of a local restaurant in Gainesville, Florida"
+        },
+        {
+          "name": "Tasting Table",
+          "url": "https://tastingtable.com/1600954/history-burger-king-whopper",
+          "quote": "Burger King introduced its iconic Whopper in 1957, 10 years ahead of the Big Mac."
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "id": "zinger-launch-year",
+      "subjectKey": "zinger",
+      "subject_ar": "زنجر",
+      "kind": "launch-year",
+      "claim_ar": "سنة ظهور الزنجر",
+      "value": "1984 or 1993",
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Lovefood",
+          "url": "https://www.lovefood.com/gallerylist/165967/the-history-of-kfc-who-was-colonel-sanders-and-when-was-kfc-founded",
+          "quote": "The now legendary Zinger, a spicy chicken breast burger ... was born in Trinidad and Tobago, in 1984."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KFC",
+          "quote": "internationally, the \"Zinger\", a spicy chicken fillet sandwich (1993)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Disputed: 1984 (Trinidad & Tobago, Lovefood) vs 1993 (international launch, Wikipedia KFC). A Medium blog (not opened) says 1985 Australia. Do not use a year.",
+      "values": [
+        1984,
+        1993
+      ]
+    },
+    {
+      "id": "albaik-broast-sold-in-saudi",
+      "subjectKey": "albaik-broast",
+      "subject_ar": "بروستد البيك",
+      "kind": "sold-in-saudi",
+      "claim_ar": "بروستد البيك يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (ar)",
+          "url": "https://ar.wikipedia.org/wiki/البيك",
+          "quote": "واشتهرت بتقديم وجبة الدجاج والمأكولات البحرية مع البطاطس والمعروفة باسم بروست"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Albaik's own menu pages render no text for scripted fetch. Albaik is Saudi-founded (Jeddah 1974) and operates in KSA, so 'only this chain' is the brand's own product name."
+    },
+    {
+      "id": "albaik-garlic-sold-in-saudi",
+      "subjectKey": "albaik-garlic",
+      "subject_ar": "ثومية البيك",
+      "kind": "sold-in-saudi",
+      "claim_ar": "ثومية البيك يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (ar)",
+          "url": "https://ar.wikipedia.org/wiki/البيك",
+          "quote": "(image caption in the article) وجبات مطاعم البيك صلصة ثوم البيك"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Caption only; official menu not readable."
+    },
+    {
+      "id": "albaik-shrimp-sold-in-saudi",
+      "subjectKey": "albaik-shrimp",
+      "subject_ar": "جمبري البيك",
+      "kind": "sold-in-saudi",
+      "claim_ar": "جمبري البيك يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (ar)",
+          "url": "https://ar.wikipedia.org/wiki/البيك",
+          "quote": "واشتهرت بتقديم وجبة الدجاج والمأكولات البحرية مع البطاطس والمعروفة باسم بروست"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "'seafood' only in the quote; shrimp not named by an official source I could read."
+    },
+    {
+      "id": "big-mac-sold-in-saudi",
+      "subjectKey": "big-mac",
+      "subject_ar": "بيق ماك",
+      "kind": "sold-in-saudi",
+      "claim_ar": "بيق ماك يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "McDonald's Saudi Arabia (company newsroom, via search tool)",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/newsroom/article/mcDonalds-celebrates-30-years-in-saudi-arabia.html",
+          "quote": "first McDonald's restaurant in Saudi Arabia opened in Riyadh on 8 December 1993"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "McDonald's operates in KSA (chain-level), but the Saudi menu page is blocked to scripted fetch and no source I read names this item in KSA. Owner: confirm on the McDonald's KSA app/menu."
+    },
+    {
+      "id": "mcflurry-sold-in-saudi",
+      "subjectKey": "mcflurry",
+      "subject_ar": "ماك فلوري",
+      "kind": "sold-in-saudi",
+      "claim_ar": "ماك فلوري يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "McDonald's Saudi Arabia (company newsroom, via search tool)",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/newsroom/article/mcDonalds-celebrates-30-years-in-saudi-arabia.html",
+          "quote": "first McDonald's restaurant in Saudi Arabia opened in Riyadh on 8 December 1993"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "McDonald's operates in KSA (chain-level), but the Saudi menu page is blocked to scripted fetch and no source I read names this item in KSA. Owner: confirm on the McDonald's KSA app/menu."
+    },
+    {
+      "id": "happy-meal-sold-in-saudi",
+      "subjectKey": "happy-meal",
+      "subject_ar": "هابي ميل",
+      "kind": "sold-in-saudi",
+      "claim_ar": "هابي ميل يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "McDonald's Saudi Arabia (company newsroom, via search tool)",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/newsroom/article/mcDonalds-celebrates-30-years-in-saudi-arabia.html",
+          "quote": "first McDonald's restaurant in Saudi Arabia opened in Riyadh on 8 December 1993"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "McDonald's operates in KSA (chain-level), but the Saudi menu page is blocked to scripted fetch and no source I read names this item in KSA. Owner: confirm on the McDonald's KSA app/menu."
+    },
+    {
+      "id": "whopper-sold-in-saudi",
+      "subjectKey": "whopper",
+      "subject_ar": "وبر",
+      "kind": "sold-in-saudi",
+      "claim_ar": "وبر يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Burger King Saudi (Olayan press release)",
+          "url": "https://www.zawya.com/en/press-release/burger-king-inaugurates-first-branch-in-the-historical-city-of-al-ula-serving-visitors-and-tourists-from-upjvrvrr",
+          "quote": "The Burger King chain of restaurants is considered one of the oldest American chains in the Kingdom of Saudi Arabia."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Chain present (verified); Saudi menu listing for the Whopper not read. A 2020 Dubai Lynx case (not opened) says the Whopper has little equity with young Saudis - possible clarity risk."
+    },
+    {
+      "id": "zinger-sold-in-saudi",
+      "subjectKey": "zinger",
+      "subject_ar": "زنجر",
+      "kind": "sold-in-saudi",
+      "claim_ar": "زنجر يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "KFC Saudi Arabia (official ordering site, rendered headless)",
+          "url": "https://saudi.kfc.me",
+          "quote": "Mighty Zinger Combo - Mighty Zinger sandwich + Fries+ Drink"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Zinger is a KFC-branded item (trademark); other chains sell chicken burgers under other names."
+    },
+    {
+      "id": "twister-sold-in-saudi",
+      "subjectKey": "twister",
+      "subject_ar": "تويستر",
+      "kind": "sold-in-saudi",
+      "claim_ar": "تويستر يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "KFC Saudi Arabia (official ordering site, rendered headless)",
+          "url": "https://saudi.kfc.me",
+          "quote": "Twister Combo - Twister Sandwich + Fries + Drink"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Twister is a KFC-branded item."
+    },
+    {
+      "id": "krispy-original-sold-in-saudi",
+      "subjectKey": "krispy-original",
+      "subject_ar": "دونات كرسبي كريم الأصلية",
+      "kind": "sold-in-saudi",
+      "claim_ar": "دونات كرسبي كريم الأصلية يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Zawya (Americana press release, 2007)",
+          "url": "https://www.zawya.com/en/press-release/the-heat-is-on-now-as-krispy-kreme-opens-its-first-store-in-jeddah-r0hx5lyt",
+          "quote": "When the Hot Light was illuminated at Aziz mall on the 14th of November, it was a signal that hot, fresh Original Glazed dough[nuts]"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "2007 source: current Saudi stores not checked (an Eye of Riyadh listing cited ~105 KSA stores - not opened)."
+    },
+    {
+      "id": "shawarmer-saroukh-sold-in-saudi",
+      "subjectKey": "shawarmer-saroukh",
+      "subject_ar": "شاورما صاروخ",
+      "kind": "sold-in-saudi",
+      "claim_ar": "شاورما صاروخ يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Shawarmer's menu pages render no text; no other source found. The item name 'صاروخ' is unconfirmed."
+    },
+    {
+      "id": "tazaj-chicken-sold-in-saudi",
+      "subjectKey": "tazaj-chicken",
+      "subject_ar": "دجاج الطازج المشوي",
+      "kind": "sold-in-saudi",
+      "claim_ar": "دجاج الطازج المشوي يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Al Tazaj (official site)",
+          "url": "https://www.taza.com.sa/",
+          "quote": "عن الطازج فروج فقية المشوي"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Site header only; menu page renders no text."
+    },
+    {
+      "id": "timbits-sold-in-saudi",
+      "subjectKey": "timbits",
+      "subject_ar": "تيمبتس",
+      "kind": "sold-in-saudi",
+      "claim_ar": "تيمبتس يُباع في السعودية",
+      "value": true,
+      "unit": "boolean-or-unknown",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Zawya (Tim Hortons Middle East master franchisee press release)",
+          "url": "https://zawya.com/en/press-release/companies-news/300-stores-in-the-middle-east-another-milestone-in-tim-hortons-journey-towards-being-the-cafe-of-choice-n3gazt44",
+          "quote": "known ... for its wide variety of freshly baked goods, donuts, Timbits® and sandwiches"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Regional release (Saudi is the largest market, 162 stores per same release family); Saudi-specific menu not read."
+    },
+    {
+      "id": "crazy-bread-sold-in-saudi",
+      "subjectKey": "crazy-bread",
+      "subject_ar": "كريزي بريد",
+      "kind": "sold-in-saudi",
+      "claim_ar": "كريزي بريد يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Eye of Riyadh directory",
+          "url": "https://www.eyeofriyadh.com/directory/details/6094_littlecaesars",
+          "quote": "Bazbaza International Trading Co. Ltd., Riyadh is the franchisee operating in the Kingdom of Saudi Arabia."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Chain present in KSA (directory, weak); Crazy Bread on the Saudi menu not read."
+    },
+    {
+      "id": "cinnabon-classic-sold-in-saudi",
+      "subjectKey": "cinnabon-classic",
+      "subject_ar": "سينابون كلاسيك",
+      "kind": "sold-in-saudi",
+      "claim_ar": "سينابون كلاسيك يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Franchising.com (Cinnabon press release, 30 Nov 2021)",
+          "url": "https://www.franchising.com/news/20211130_cinnabon_signs_historic_deal_with_innovative_union_company_to_open_130_unit.html",
+          "quote": "Cinnabon Signs Historic Deal with Innovative Union Company to Open 130 Units in the Kingdom of Saudi Arabia"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Chain expanding in KSA (2021 deal); Classic Roll on the Saudi menu not read."
+    },
+    {
+      "id": "frosty-sold-in-saudi",
+      "subjectKey": "frosty",
+      "subject_ar": "فروستي",
+      "kind": "sold-in-saudi",
+      "claim_ar": "فروستي يُباع في السعودية",
+      "value": "unknown",
+      "unit": "boolean-or-unknown",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Eye of Riyadh (June 2016 Alghanim announcement)",
+          "url": "https://www.eyeofriyadh.com/news/details/1466595923-",
+          "quote": "Alghanim Industries ... plans to bring Wendy's to the Kingdom, first restaurant planned for spring 2017"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wendy's KSA was only an announced plan (Alghanim, 2016-17); I found no evidence of operating Saudi stores today. Clarity risk for Saudis 18-35.",
+      "clarityFlag": "Wendy's presence in Saudi Arabia not confirmed - Frosty may be unknown to the audience; owner to decide whether to drop"
+    }
+  ]
+}

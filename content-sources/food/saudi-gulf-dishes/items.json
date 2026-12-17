@@ -1,0 +1,724 @@
+{
+  "scope": "food/saudi-gulf-dishes",
+  "scopeNameAr": "سفرة البيت",
+  "dataset": "items",
+  "generated": "2026-12-18",
+  "about": "Saudi everyday food, Ramadan/Eid food, and the Levantine/Egyptian dishes common on Saudi tables (absorbs the clear dishes of the retired arab-cuisine). rice/chicken/dates are per-capita subjects only.",
+  "clarityTest": "Shown the picture for 3 seconds, at least 7 of 10 Saudis aged 18-35 recognise it (planner's judgement, owner reviews).",
+  "counts": {
+    "items": 51,
+    "new": 14,
+    "kept": 37,
+    "removed": 13
+  },
+  "items": [
+    {
+      "key": "kabsa",
+      "nameAr": "كبسة",
+      "nameEn": "Kabsa",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mandi",
+      "nameAr": "مندي",
+      "nameEn": "Mandi",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "madghoot",
+      "nameAr": "مضغوط",
+      "nameEn": "Madghout",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mathbi",
+      "nameAr": "مظبي",
+      "nameEn": "Mathbi",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "region"
+      ],
+      "picture": null
+    },
+    {
+      "key": "bukhari-rice",
+      "nameAr": "رز بخاري",
+      "nameEn": "Bukhari rice",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mufattah",
+      "nameAr": "مفطح",
+      "nameEn": "Mufattah (whole lamb on rice)",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "jareesh",
+      "nameAr": "جريش",
+      "nameEn": "Jareesh",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "qursan",
+      "nameAr": "قرصان",
+      "nameEn": "Qursan",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "alias"
+      ],
+      "picture": null
+    },
+    {
+      "key": "marqooq",
+      "nameAr": "مرقوق",
+      "nameEn": "Marqooq",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mataziz",
+      "nameAr": "مطازيز",
+      "nameEn": "Mataziz",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "alias"
+      ],
+      "picture": null
+    },
+    {
+      "key": "harees",
+      "nameAr": "هريس",
+      "nameEn": "Harees",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "alias"
+      ],
+      "picture": null
+    },
+    {
+      "key": "saleeg",
+      "nameAr": "سليق",
+      "nameEn": "Saleeg",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region"
+      ],
+      "picture": null
+    },
+    {
+      "key": "masoub",
+      "nameAr": "معصوب",
+      "nameEn": "Masoub",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mutabbaq",
+      "nameAr": "مطبق",
+      "nameEn": "Mutabbaq",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region",
+        "alias"
+      ],
+      "picture": null
+    },
+    {
+      "key": "samboosa",
+      "nameAr": "سمبوسة",
+      "nameEn": "Sambousek",
+      "group": "ramadan",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "shorbat-hab",
+      "nameAr": "شوربة حب",
+      "nameEn": "Oat/wheat soup (Ramadan)",
+      "group": "ramadan",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "thareed",
+      "nameAr": "ثريد",
+      "nameEn": "Thareed",
+      "group": "ramadan",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "foul",
+      "nameAr": "فول",
+      "nameEn": "Ful medames",
+      "group": "ramadan",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tamees",
+      "nameAr": "تميس",
+      "nameEn": "Tamees bread",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "region"
+      ],
+      "picture": null
+    },
+    {
+      "key": "areeka",
+      "nameAr": "عريكة",
+      "nameEn": "Areeka",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region"
+      ],
+      "picture": null
+    },
+    {
+      "key": "haneeth",
+      "nameAr": "حنيذ",
+      "nameEn": "Haneeth",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "region"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kebda",
+      "nameAr": "كبدة",
+      "nameEn": "Liver (kebda)",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lahm-mugalgal",
+      "nameAr": "لحم مقلقل",
+      "nameEn": "Mugalgal",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "saloona",
+      "nameAr": "صالونة",
+      "nameEn": "Saloona",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "bamia",
+      "nameAr": "بامية باللحم",
+      "nameEn": "Okra stew",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kleija",
+      "nameAr": "كليجا",
+      "nameEn": "Kleija",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "region"
+      ],
+      "picture": null
+    },
+    {
+      "key": "balaleet",
+      "nameAr": "بلاليط",
+      "nameEn": "Balaleet",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "dates",
+      "nameAr": "تمر",
+      "nameEn": "Dates",
+      "group": "ramadan",
+      "status": "new",
+      "families": [
+        "per-capita"
+      ],
+      "picture": null
+    },
+    {
+      "key": "rice",
+      "nameAr": "رز",
+      "nameEn": "Rice",
+      "group": "staple",
+      "status": "new",
+      "families": [
+        "per-capita"
+      ],
+      "picture": null
+    },
+    {
+      "key": "chicken",
+      "nameAr": "دجاج",
+      "nameEn": "Chicken",
+      "group": "staple",
+      "status": "new",
+      "families": [
+        "per-capita"
+      ],
+      "picture": null
+    },
+    {
+      "key": "hummus",
+      "nameAr": "حمص",
+      "nameEn": "Hummus",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "falafel",
+      "nameAr": "فلافل",
+      "nameEn": "Falafel",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mutabbal",
+      "nameAr": "متبل",
+      "nameEn": "Mutabbal",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tabbouleh",
+      "nameAr": "تبولة",
+      "nameEn": "Tabbouleh",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "fattoush",
+      "nameAr": "فتوش",
+      "nameEn": "Fattoush",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "warak-enab",
+      "nameAr": "ورق عنب",
+      "nameEn": "Stuffed vine leaves",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kibbeh",
+      "nameAr": "كبة",
+      "nameEn": "Kibbeh",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "maqluba",
+      "nameAr": "مقلوبة",
+      "nameEn": "Maqluba",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mansaf",
+      "nameAr": "منسف",
+      "nameEn": "Mansaf",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "molokhia",
+      "nameAr": "ملوخية",
+      "nameEn": "Molokhia",
+      "group": "egypt",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "koshary",
+      "nameAr": "كشري",
+      "nameEn": "Koshari",
+      "group": "egypt",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mahshi-kousa",
+      "nameAr": "محشي كوسا",
+      "nameEn": "Stuffed zucchini",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lentil-soup",
+      "nameAr": "شوربة عدس",
+      "nameEn": "Lentil soup",
+      "group": "ramadan",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "musakhan",
+      "nameAr": "مسخن",
+      "nameEn": "Musakhan",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "fatteh",
+      "nameAr": "فتة حمص",
+      "nameEn": "Fatteh",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "shish-tawook",
+      "nameAr": "شيش طاووق",
+      "nameEn": "Shish tawook",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kebab",
+      "nameAr": "كباب",
+      "nameEn": "Kebab (kofta skewers)",
+      "group": "levant",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "musaqqa",
+      "nameAr": "مسقعة",
+      "nameEn": "Musaqqa",
+      "group": "egypt",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "macarona-bechamel",
+      "nameAr": "مكرونة بشاميل",
+      "nameEn": "Macaroni béchamel",
+      "group": "egypt",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "shakshuka",
+      "nameAr": "شكشوكة",
+      "nameEn": "Shakshuka",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "manakish",
+      "nameAr": "مناقيش زعتر",
+      "nameEn": "Za'atar manakish",
+      "group": "levant",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "alias",
+        "la-tahriqha"
+      ],
+      "picture": null
+    }
+  ],
+  "removed": [
+    {
+      "key": "salta",
+      "nameAr": "سلتة",
+      "from": "arab-cuisine",
+      "reason": "Yemeni; fails the 3-second picture test"
+    },
+    {
+      "key": "bint-al-sahn",
+      "nameAr": "بنت الصحن",
+      "from": "arab-cuisine",
+      "reason": "Yemeni; fails the picture test and has two names/recipes"
+    },
+    {
+      "key": "baba-ghanoush",
+      "nameAr": "بابا غنوج",
+      "from": "arab-cuisine",
+      "reason": "looks the same as متبل in a picture; متبل kept"
+    },
+    {
+      "key": "muhammara",
+      "nameAr": "محمرة",
+      "from": "arab-cuisine",
+      "reason": "not common on Saudi tables"
+    },
+    {
+      "key": "mujaddara",
+      "nameAr": "مجدرة",
+      "from": "arab-cuisine",
+      "reason": "plain picture, weak recognition"
+    },
+    {
+      "key": "harira",
+      "nameAr": "حريرة",
+      "from": "arab-cuisine",
+      "reason": "Moroccan; not common in Saudi"
+    },
+    {
+      "key": "couscous",
+      "nameAr": "كسكس",
+      "from": "arab-cuisine",
+      "reason": "Maghrebi; below 7 in 10"
+    },
+    {
+      "key": "tajine",
+      "nameAr": "طاجين",
+      "from": "arab-cuisine",
+      "reason": "Maghrebi; recognised by the pot, not the food"
+    },
+    {
+      "key": "arab-salad",
+      "nameAr": "سلطة عربية",
+      "from": "arab-cuisine",
+      "reason": "generic salad, picture says nothing"
+    },
+    {
+      "key": "shawarma",
+      "nameAr": "شاورما",
+      "from": "arab-cuisine",
+      "reason": "moved to مطاعمنا (شاورمر، ماما نورة)"
+    },
+    {
+      "key": "makbous-rubyan",
+      "nameAr": "مكبوس ربيان",
+      "from": "saudi-gulf-dishes",
+      "reason": "Gulf coast dish; picture reads as كبسة"
+    },
+    {
+      "key": "saudi-coffee",
+      "nameAr": "قهوة سعودية",
+      "from": "saudi-gulf-dishes",
+      "reason": "moved to حلا وقهوة"
+    },
+    {
+      "key": "luqaimat",
+      "nameAr": "لقيمات",
+      "from": "saudi-gulf-dishes",
+      "reason": "moved to حلا وقهوة"
+    }
+  ]
+}

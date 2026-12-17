@@ -1,0 +1,1946 @@
+{
+  "scope": "food/saudi-gulf-dishes",
+  "dataset": "la-tahriqha-typed",
+  "generated": "2026-12-18",
+  "pantryVocabulary": "plain Arabic names, see BRIEF",
+  "dishes": [
+    {
+      "dishKey": "kabsa-chicken",
+      "dishName": {
+        "ar": "كبسة دجاج",
+        "en": "Chicken kabsa"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "manusmenu.com",
+            "url": "https://www.manusmenu.com/chicken-kabsa",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "هيل",
+              "لومي",
+              "قرفة",
+              "قرنفل",
+              "ورق غار",
+              "معجون طماطم",
+              "طماطم",
+              "جزر",
+              "لوز",
+              "زبيب",
+              "زنجبيل"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "eatingheritage.com",
+            "url": "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "معجون طماطم",
+              "جزر",
+              "قرفة",
+              "هيل",
+              "كمون",
+              "بابريكا",
+              "لومي",
+              "ورق غار",
+              "زبيب",
+              "لوز"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "notsoordinaryrecipes.com",
+            "url": "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "طماطم",
+              "معجون طماطم",
+              "(اختياري) جزر",
+              "لومي",
+              "ورق غار",
+              "قرفة",
+              "هيل",
+              "قرنفل",
+              "كمون",
+              "كزبرة ناشفة",
+              "بابريكا",
+              "كركم",
+              "بهارات حلوة (أليسبايس)",
+              "(اختياري) ليمون"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com (الكبسة السعودية)",
+            "url": "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "معجون طماطم",
+              "جزر",
+              "قرنفل",
+              "جوزة الطيب",
+              "كمون",
+              "كزبرة ناشفة",
+              "رز",
+              "زبيب",
+              "لوز",
+              "زعفران",
+              "قرفة",
+              "لومي",
+              "هيل"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_كبسة_الدجاج_السعودية",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "طماطم",
+              "معجون طماطم",
+              "فلفل أخضر",
+              "ورق غار",
+              "قرفة",
+              "لومي",
+              "هيل",
+              "قرنفل"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 5,
+          "هيل": 5,
+          "رز": 5,
+          "لومي": 5,
+          "قرفة": 5,
+          "قرنفل": 4,
+          "طماطم": 4,
+          "ورق غار": 4,
+          "زبيب": 3,
+          "جزر": 3,
+          "لوز": 3,
+          "كمون": 3,
+          "بابريكا": 2,
+          "كزبرة ناشفة": 2,
+          "زنجبيل": 1,
+          "كركم": 1,
+          "بهارات حلوة (أليسبايس)": 1,
+          "زعفران": 1,
+          "جوزة الطيب": 1,
+          "فلفل أخضر": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "زبيب",
+          "جزر",
+          "لوز",
+          "قرنفل",
+          "هيل",
+          "رز",
+          "طماطم",
+          "ورق غار",
+          "لومي",
+          "قرفة",
+          "كمون",
+          "بابريكا",
+          "كزبرة ناشفة"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core in >=2 of 5 sources is much larger than five (tomato, tomato paste, carrot, cumin, raisins, almonds, cloves all recur beside the five rice/cardamom/loomi/cinnamon/bay set). Every recipe differs on tomato/carrot/nuts. Note: spice blend 'بهارات الكبسة' treated as staple بهارات مشكلة and dropped."
+    },
+    {
+      "dishKey": "kabsa-lahm",
+      "dishName": {
+        "ar": "كبسة لحم",
+        "en": "Lamb kabsa"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "لحم"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "hungrypaprikas.com",
+            "url": "https://www.hungrypaprikas.com/lamb-kabsa/comment-page-1/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لومي",
+              "قرفة",
+              "ورق غار",
+              "هيل",
+              "قرنفل",
+              "معجون طماطم",
+              "رز",
+              "لوز",
+              "زبيب"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "munatycooking.com",
+            "url": "https://www.munatycooking.com/kabsa/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "طماطم",
+              "فلفل حار",
+              "معجون طماطم",
+              "لومي",
+              "هيل",
+              "قرنفل",
+              "كاري",
+              "قرفة",
+              "كمون",
+              "كزبرة ناشفة",
+              "ورق غار"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "sbs.com.au (Nadeem's lamb kabsa)",
+            "url": "https://www.sbs.com.au/food/recipes/nadeems-lamb-kabsa",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "هيل",
+              "قرفة",
+              "كزبرة ناشفة",
+              "قرنفل",
+              "جوزة الطيب",
+              "لومي",
+              "ورق غار",
+              "زنجبيل",
+              "فلفل رومي",
+              "طماطم",
+              "معجون طماطم",
+              "برتقال",
+              "رز",
+              "جزر",
+              "كاجو",
+              "كزبرة خضراء",
+              "فلفل حار",
+              "نعناع"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "krumpli.co.uk",
+            "url": "https://www.krumpli.co.uk/lamb-kabsa-rice/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "زبيب",
+              "طماطم",
+              "لوز",
+              "ورق غار",
+              "هيل",
+              "قرفة",
+              "شمر",
+              "كمون",
+              "كزبرة ناشفة",
+              "بهارات حلوة (أليسبايس)",
+              "كركم",
+              "قرنفل",
+              "زنجبيل"
+            ]
+          }
+        ],
+        "counts": {
+          "قرنفل": 4,
+          "هيل": 4,
+          "رز": 4,
+          "ورق غار": 4,
+          "قرفة": 4,
+          "معجون طماطم": 3,
+          "لومي": 3,
+          "طماطم": 3,
+          "كزبرة ناشفة": 3,
+          "زبيب": 2,
+          "لوز": 2,
+          "كمون": 2,
+          "فلفل حار": 2,
+          "زنجبيل": 2,
+          "كاري": 1,
+          "برتقال": 1,
+          "جزر": 1,
+          "فلفل رومي": 1,
+          "كزبرة خضراء": 1,
+          "نعناع": 1,
+          "جوزة الطيب": 1,
+          "كاجو": 1,
+          "كركم": 1,
+          "بهارات حلوة (أليسبايس)": 1,
+          "شمر": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "زبيب",
+          "لوز",
+          "قرنفل",
+          "هيل",
+          "رز",
+          "ورق غار",
+          "لومي",
+          "قرفة",
+          "كمون",
+          "طماطم",
+          "فلفل حار",
+          "كزبرة ناشفة",
+          "زنجبيل"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core far larger than five; the sources share only the whole-spice set plus tomato/rice but disagree on the rest. Note: hungrypaprikas 'tomato sauce' mapped to معجون طماطم."
+    },
+    {
+      "dishKey": "mandi-chicken",
+      "dishName": {
+        "ar": "مندي دجاج",
+        "en": "Chicken mandi"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "youm7.com",
+            "url": "https://www.youm7.com/story/2023/3/14/طريقة-عمل-مندي-الدجاج-فى-أسرع-وقت-وأسهل-خطوات/6114431",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "هيل",
+              "كزبرة ناشفة",
+              "كاري",
+              "زعفران",
+              "رز",
+              "جزر",
+              "طماطم",
+              "لومي",
+              "قرفة",
+              "قرنفل",
+              "ورق غار"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "justfood.tv (كبسة دجاج مندي)",
+            "url": "https://www.justfood.tv/amp/وصفات/2223/طريقة-عمل-كبسة-دجاج-مندي",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "قرنفل",
+              "جوزة الطيب",
+              "كمون",
+              "كزبرة ناشفة",
+              "ورق غار",
+              "هيل",
+              "قرفة",
+              "رز",
+              "لوز",
+              "كزبرة خضراء",
+              "زعفران",
+              "كركم"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "edarabia.com",
+            "url": "https://www.edarabia.com/ar/?p=4470",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "زعفران",
+              "ماء ورد",
+              "قرفة",
+              "ورق غار",
+              "قرنفل",
+              "هيل",
+              "كاري",
+              "فلفل أخضر",
+              "زبيب",
+              "لوز",
+              "صنوبر",
+              "كاجو"
+            ]
+          }
+        ],
+        "counts": {
+          "قرنفل": 3,
+          "هيل": 3,
+          "زعفران": 3,
+          "رز": 3,
+          "ورق غار": 3,
+          "قرفة": 3,
+          "كزبرة ناشفة": 2,
+          "كاري": 2,
+          "لوز": 2,
+          "جزر": 1,
+          "طماطم": 1,
+          "لومي": 1,
+          "كركم": 1,
+          "كمون": 1,
+          "كزبرة خضراء": 1,
+          "جوزة الطيب": 1,
+          "ماء ورد": 1,
+          "زبيب": 1,
+          "كاجو": 1,
+          "صنوبر": 1,
+          "فلفل أخضر": 1
+        },
+        "core": [
+          "قرنفل",
+          "هيل",
+          "زعفران",
+          "رز",
+          "ورق غار",
+          "قرفة",
+          "كزبرة ناشفة",
+          "كاري",
+          "لوز"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core larger than five (rice, cardamom, cinnamon, clove, bay, saffron all in 3/3, plus coriander, curry, almonds in 2/3). Note: only 3 sources read. Oven/foil and pot versions differ."
+    },
+    {
+      "dishKey": "mandi-lahm",
+      "dishName": {
+        "ar": "مندي لحم",
+        "en": "Lamb mandi"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "لحم"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/مندي-اللحم_574",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "قرفة",
+              "هيل",
+              "ورق غار",
+              "لومي",
+              "كمون",
+              "كزبرة ناشفة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "hungrypaprikas.com",
+            "url": "https://www.hungrypaprikas.com/lamb-mandi/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كزبرة ناشفة",
+              "كمون",
+              "هيل",
+              "كركم",
+              "قرفة",
+              "كرفس",
+              "ورق غار",
+              "رز",
+              "(اختياري) قرنفل",
+              "(اختياري) زعفران",
+              "لوز",
+              "زبيب",
+              "بقدونس",
+              "كزبرة خضراء",
+              "نعناع",
+              "طماطم",
+              "فلفل حار",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "gulfnews.com (Yemeni mandi)",
+            "url": "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "قرفة",
+              "هيل",
+              "جوزة الطيب",
+              "كمون",
+              "رز",
+              "لومي",
+              "زبيب"
+            ]
+          }
+        ],
+        "counts": {
+          "كمون": 3,
+          "هيل": 3,
+          "رز": 3,
+          "قرفة": 3,
+          "ورق غار": 2,
+          "لومي": 2,
+          "كزبرة ناشفة": 2,
+          "زبيب": 2,
+          "كركم": 1,
+          "ليمون": 1,
+          "لوز": 1,
+          "كزبرة خضراء": 1,
+          "نعناع": 1,
+          "كرفس": 1,
+          "طماطم": 1,
+          "فلفل حار": 1,
+          "بقدونس": 1,
+          "جوزة الطيب": 1
+        },
+        "core": [
+          "كمون",
+          "هيل",
+          "رز",
+          "ورق غار",
+          "لومي",
+          "قرفة",
+          "كزبرة ناشفة",
+          "زبيب"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core larger than five (rice, cinnamon, cardamom, cumin in 3/3; bay, loomi, ground coriander, raisins in 2/3). Note: the earlier dishes.json canonical (رز هيل قرنفل قرفة ورق غار) is not supported: clove is optional/absent in these three."
+    },
+    {
+      "dishKey": "madghoot",
+      "dishName": {
+        "ar": "مضغوط",
+        "en": "Madghoot (pressure-cooked chicken rice)"
+      },
+      "typedKeys": [],
+      "nameKeys": [],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "e3arabi.com",
+            "url": "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "رز",
+              "معجون طماطم",
+              "جزر",
+              "طماطم",
+              "كاري",
+              "قرفة",
+              "ورق غار",
+              "فلفل حار",
+              "كركم",
+              "كمون",
+              "قرنفل",
+              "هيل",
+              "زبيب",
+              "لوز",
+              "صنوبر",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "sotor.com",
+            "url": "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "زبيب",
+              "رز",
+              "زنجبيل",
+              "معجون طماطم",
+              "قرنفل",
+              "ورق غار",
+              "هيل",
+              "قرفة",
+              "طماطم",
+              "كركم",
+              "لوز",
+              "صنوبر",
+              "كاجو"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_مضغوط_الدجاج",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "طماطم",
+              "رز",
+              "زنجبيل",
+              "كزبرة ناشفة",
+              "هيل",
+              "كمون",
+              "ليمون",
+              "معجون طماطم"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 3,
+          "دجاج": 3,
+          "هيل": 3,
+          "رز": 3,
+          "طماطم": 3,
+          "كركم": 2,
+          "زبيب": 2,
+          "كمون": 2,
+          "لوز": 2,
+          "قرنفل": 2,
+          "ورق غار": 2,
+          "صنوبر": 2,
+          "قرفة": 2,
+          "زنجبيل": 2,
+          "جزر": 1,
+          "فلفل حار": 1,
+          "بقدونس": 1,
+          "كاري": 1,
+          "كاجو": 1,
+          "ليمون": 1,
+          "كزبرة ناشفة": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "كركم",
+          "زبيب",
+          "كمون",
+          "لوز",
+          "دجاج",
+          "قرنفل",
+          "هيل",
+          "رز",
+          "طماطم",
+          "ورق غار",
+          "صنوبر",
+          "قرفة",
+          "زنجبيل"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core far larger than five. Also meat varies (chicken, lamb or goat per e3arabi), so the dish has no single recipe. Sources e3arabi/sotor/mawdoo3 all chicken. Note: e3arabi's ingredient URL stored percent-decoded."
+    },
+    {
+      "dishKey": "ruz-bukhari",
+      "dishName": {
+        "ar": "رز بخاري",
+        "en": "Bukhari rice"
+      },
+      "typedKeys": [],
+      "nameKeys": [],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (الرز البخاري، دجاج)",
+            "url": "https://www.webteb.com/diet/recipes/الرز-البخاري_445",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "كمون",
+              "فلفل حار",
+              "زنجبيل",
+              "ليمون",
+              "رز",
+              "جزر",
+              "طماطم",
+              "قرفة",
+              "هيل",
+              "قرنفل",
+              "معجون طماطم"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (أرز بخاري، لحم بقري)",
+            "url": "https://www.webteb.com/diet/recipes/أرز-بخاري_99",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم بقر",
+              "جزر",
+              "طماطم",
+              "معجون طماطم",
+              "حمص حب",
+              "قرفة",
+              "هيل",
+              "قرنفل",
+              "خل",
+              "ليمون",
+              "كزبرة ناشفة",
+              "كمون",
+              "كركم",
+              "زنجبيل",
+              "بابريكا",
+              "رز",
+              "زبيب",
+              "لوز"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_أرز_البخاري_بالدجاج",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "رز",
+              "فلفل أخضر",
+              "جزر",
+              "طماطم",
+              "زنجبيل",
+              "كركم"
+            ]
+          }
+        ],
+        "counts": {
+          "جزر": 3,
+          "رز": 3,
+          "طماطم": 3,
+          "زنجبيل": 3,
+          "معجون طماطم": 2,
+          "ليمون": 2,
+          "كمون": 2,
+          "دجاج": 2,
+          "قرنفل": 2,
+          "هيل": 2,
+          "قرفة": 2,
+          "كركم": 2,
+          "فلفل حار": 1,
+          "زبيب": 1,
+          "لحم بقر": 1,
+          "لوز": 1,
+          "حمص حب": 1,
+          "بابريكا": 1,
+          "خل": 1,
+          "كزبرة ناشفة": 1,
+          "فلفل أخضر": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "جزر",
+          "ليمون",
+          "كمون",
+          "دجاج",
+          "قرنفل",
+          "هيل",
+          "رز",
+          "طماطم",
+          "زنجبيل",
+          "قرفة",
+          "كركم"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core larger than five and the meat differs (chicken vs beef); no stable set. Two webteb pages are the same publisher (counted as two sources here but one publisher)."
+    },
+    {
+      "dishKey": "jareesh",
+      "dishName": {
+        "ar": "جريش",
+        "en": "Jareesh"
+      },
+      "typedKeys": [],
+      "nameKeys": [],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "قمح مجروش",
+              "رز",
+              "دجاج",
+              "لبن",
+              "زبادي",
+              "كمون",
+              "ليمون",
+              "معجون طماطم",
+              "لومي",
+              "كركم",
+              "هيل",
+              "قرفة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_الجريش_السعودي",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "قمح مجروش",
+              "زبادي",
+              "دجاج",
+              "فلفل حار",
+              "ليمون",
+              "كمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "justfood.tv",
+            "url": "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "قمح مجروش",
+              "رز",
+              "زبادي",
+              "لبن",
+              "ليمون",
+              "كمون",
+              "لومي",
+              "كركم",
+              "هيل",
+              "قرفة",
+              "معجون طماطم"
+            ]
+          }
+        ],
+        "counts": {
+          "زبادي": 3,
+          "ليمون": 3,
+          "كمون": 3,
+          "دجاج": 3,
+          "قمح مجروش": 3,
+          "معجون طماطم": 2,
+          "كركم": 2,
+          "لبن": 2,
+          "هيل": 2,
+          "رز": 2,
+          "لومي": 2,
+          "قرفة": 2,
+          "فلفل حار": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "كركم",
+          "زبادي",
+          "ليمون",
+          "كمون",
+          "لبن",
+          "دجاج",
+          "هيل",
+          "رز",
+          "قمح مجروش",
+          "لومي",
+          "قرفة"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core 12 items (wheat, chicken, yogurt, lemon, cumin in 3/3; rice, laban, loomi, turmeric, cardamom, cinnamon, tomato paste in 2/3). Meat also varies (lamb is common). Sources agree on structure but not a five-list."
+    },
+    {
+      "dishKey": "marqooq",
+      "dishName": {
+        "ar": "مرقوق",
+        "en": "Marqooq"
+      },
+      "typedKeys": [],
+      "nameKeys": [],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "دقيق",
+              "معجون طماطم",
+              "باذنجان",
+              "جزر",
+              "طماطم",
+              "كوسا",
+              "لومي",
+              "خل"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "justfood.tv",
+            "url": "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "كوسا",
+              "باذنجان",
+              "جزر",
+              "طماطم",
+              "معجون طماطم",
+              "لومي",
+              "دقيق"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "قرع",
+              "فاصوليا خضراء",
+              "باذنجان",
+              "طماطم",
+              "كوسا",
+              "جزر",
+              "بطاطس",
+              "ليمون",
+              "لومي",
+              "فلفل حار",
+              "معجون طماطم",
+              "كزبرة ناشفة",
+              "ورق غار",
+              "كمون",
+              "قرفة"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 3,
+          "جزر": 3,
+          "باذنجان": 3,
+          "طماطم": 3,
+          "كوسا": 3,
+          "لومي": 3,
+          "لحم": 3,
+          "دقيق": 2,
+          "خل": 1,
+          "فلفل حار": 1,
+          "فاصوليا خضراء": 1,
+          "ليمون": 1,
+          "كمون": 1,
+          "بطاطس": 1,
+          "ورق غار": 1,
+          "قرع": 1,
+          "قرفة": 1,
+          "كزبرة ناشفة": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "جزر",
+          "باذنجان",
+          "دقيق",
+          "طماطم",
+          "كوسا",
+          "لومي",
+          "لحم"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core 8 (meat, tomato, tomato paste, zucchini, eggplant, carrot, loomi, flour). Also a Qassimi version (brown flour, no tomato paste) exists in justfood page and chicken replaces meat in some. Note: meat unspecified in all sources, mapped to 'لحم'."
+    },
+    {
+      "dishKey": "sambousek-lahm",
+      "dishName": {
+        "ar": "سمبوسة لحم",
+        "en": "Meat sambousek"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "لحم مفروم"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "edarabia.com",
+            "url": "https://www.edarabia.com/ar/?p=26047",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "بقدونس",
+              "شبت",
+              "بيض"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/articles/طريقة-عمل-السمبوسة_22133",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "جزر",
+              "بازلاء"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "e3arabi.com",
+            "url": "https://e3arabi.com/فن-الطهي/طريقة-عمل-حشوة-السمبوسة/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كزبرة ناشفة",
+              "كمون",
+              "قرفة",
+              "ليمون",
+              "بقدونس",
+              "كراث"
+            ]
+          }
+        ],
+        "counts": {
+          "بقدونس": 2,
+          "شبت": 1,
+          "بيض": 1,
+          "دقيق": 1,
+          "بازلاء": 1,
+          "جزر": 1,
+          "كراث": 1,
+          "ليمون": 1,
+          "كمون": 1,
+          "قرفة": 1,
+          "كزبرة ناشفة": 1
+        },
+        "core": [
+          "بقدونس"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: sources share only parsley; the fillings differ completely (eggs+dill, carrot+peas, coriander+cumin+leek). Core is 1, not five. Dough is bought sheet in webteb, flour dough in edarabia."
+    },
+    {
+      "dishKey": "shorbat-hab",
+      "dishName": {
+        "ar": "شوربة حب",
+        "en": "Shorbat hab"
+      },
+      "typedKeys": [],
+      "nameKeys": [],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "justfood.tv",
+            "url": "https://www.justfood.tv/amp/وصفات/30918/طريقة-عمل-شوربة-حب-باللحم",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "معجون طماطم",
+              "طماطم",
+              "قمح كامل",
+              "كمون",
+              "قرنفل",
+              "هيل",
+              "قرفة",
+              "ورق غار",
+              "لومي",
+              "شيبة",
+              "خولنجان"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "spinneys.com",
+            "url": "https://www.spinneys.com/ar-ae/recipes/shorba-hab/?pdf=1",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "كمون",
+              "قرنفل",
+              "عرعر",
+              "قرفة",
+              "معجون طماطم",
+              "شعير",
+              "طماطم",
+              "كزبرة خضراء"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_شوربة_حب",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لومي",
+              "قمح كامل",
+              "لحم",
+              "قرفة",
+              "هيل"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%AD%D8%A8-%D8%A7%D9%84%D9%86%D8%A7%D8%B9%D9%85%D8%A9_243",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "قمح مجروش",
+              "طماطم",
+              "كزبرة خضراء"
+            ]
+          }
+        ],
+        "counts": {
+          "لحم": 4,
+          "طماطم": 3,
+          "قرفة": 3,
+          "معجون طماطم": 2,
+          "قمح كامل": 2,
+          "كمون": 2,
+          "قرنفل": 2,
+          "هيل": 2,
+          "لومي": 2,
+          "كزبرة خضراء": 2,
+          "خولنجان": 1,
+          "ورق غار": 1,
+          "شيبة": 1,
+          "شعير": 1,
+          "عرعر": 1,
+          "قمح مجروش": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "قمح كامل",
+          "كمون",
+          "قرنفل",
+          "هيل",
+          "طماطم",
+          "قرفة",
+          "لومي",
+          "لحم",
+          "كزبرة خضراء"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: the grain itself differs (whole wheat, pearl barley, oats per Saudipedia), core 10 (meat, tomato, tomato paste, cumin, clove, cardamom, cinnamon, loomi, wheat, coriander). Saudipedia (saudipedia.com/شوربة-الحب) calls it oat soup but gives no ingredient quantities, not used as a counted source."
+    },
+    {
+      "dishKey": "thareed",
+      "dishName": {
+        "ar": "ثريد",
+        "en": "Thareed"
+      },
+      "typedKeys": [],
+      "nameKeys": [],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/ثريد-لحم_144",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "جزر",
+              "كرفس",
+              "بازلاء",
+              "شعير"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com (الثريد)",
+            "url": "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "معجون طماطم",
+              "طماطم",
+              "كاري",
+              "ورق غار",
+              "لومي",
+              "فلفل حار",
+              "حمص حب",
+              "خبز",
+              "كوسا",
+              "جزر",
+              "باذنجان",
+              "بطاطس",
+              "فاصوليا خضراء",
+              "قرع"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "spinneys.com",
+            "url": "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "طماطم",
+              "زنجبيل",
+              "معجون طماطم",
+              "لومي",
+              "ورق غار",
+              "فلفل حار",
+              "كمون",
+              "هيل",
+              "قرنفل",
+              "بطاطس",
+              "جزر",
+              "خبز"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "mawdoo3.com (طريقة عمل الثريد، لحم غنم)",
+            "url": "https://mawdoo3.com/طريقة_عمل_الثريد",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "بطاطس",
+              "معجون طماطم",
+              "طماطم",
+              "خبز",
+              "لومي",
+              "كركم"
+            ]
+          }
+        ],
+        "counts": {
+          "لحم": 4,
+          "جزر": 3,
+          "معجون طماطم": 3,
+          "طماطم": 3,
+          "بطاطس": 3,
+          "لومي": 3,
+          "خبز": 3,
+          "فلفل حار": 2,
+          "ورق غار": 2,
+          "شعير": 1,
+          "بازلاء": 1,
+          "كرفس": 1,
+          "باذنجان": 1,
+          "فاصوليا خضراء": 1,
+          "حمص حب": 1,
+          "كوسا": 1,
+          "قرع": 1,
+          "كاري": 1,
+          "كمون": 1,
+          "قرنفل": 1,
+          "هيل": 1,
+          "زنجبيل": 1,
+          "كركم": 1
+        },
+        "core": [
+          "جزر",
+          "لحم",
+          "معجون طماطم",
+          "فلفل حار",
+          "طماطم",
+          "بطاطس",
+          "ورق غار",
+          "لومي",
+          "خبز"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: Emirati (webteb, split-pea/barley soup mix), Levantine (chicken, curry) and Saudi lamb versions differ; core 9 (meat, tomato, paste, loomi, potato, carrot, bay, chili, bread). No single recipe."
+    },
+    {
+      "dishKey": "foul",
+      "dishName": {
+        "ar": "فول",
+        "en": "Saudi foul"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "فول"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "justfood.tv (الفول الحجازي)",
+            "url": "https://www.justfood.tv/amp/وصفات/31404/طريقة-عمل-الفول-الحجازي",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "فلفل حار",
+              "طماطم",
+              "كزبرة خضراء",
+              "طحينة",
+              "كمون",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "arabnews.com (Hijazi-style foul)",
+            "url": "https://arabnews.com/node/1315236",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "(اختياري) فلفل حار",
+              "كمون",
+              "قرفة",
+              "كزبرة ناشفة"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "soul-spoon.pages.dev (Foul Saudi)",
+            "url": "https://soul-spoon.pages.dev/r/cuisine/arabian/side-dishes/foul-saudi",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "(اختياري) حمص حب",
+              "كمون",
+              "فلفل حار",
+              "ليمون",
+              "بقدونس",
+              "طماطم"
+            ]
+          }
+        ],
+        "counts": {
+          "كمون": 3,
+          "طماطم": 3,
+          "بقدونس": 2,
+          "فلفل حار": 2,
+          "كزبرة خضراء": 1,
+          "طحينة": 1,
+          "قرفة": 1,
+          "كزبرة ناشفة": 1,
+          "ليمون": 1
+        },
+        "core": [
+          "بقدونس",
+          "كمون",
+          "طماطم",
+          "فلفل حار"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core 4 (tomato, cumin, chili in 3/3 incl. optional/ground; parsley in 2/3), tahini/lemon/cinnamon each in only one. Two real versions exist (traditional slow-cooked tahini-garnished vs canned + charcoal-smoked). s3 is a lesser blog, not a primary recipe site; flagged weak."
+    },
+    {
+      "dishKey": "kabda",
+      "dishName": {
+        "ar": "كبدة",
+        "en": "Kabda (liver)"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "كبدة"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "maggiarabia.com (كبدة غنم بالبصل الأخضر)",
+            "url": "https://www.maggiarabia.com/ar/recipes/kbdh-ghnm-hr-h-balbsl-alakhdhr",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "فلفل حار",
+              "كمون",
+              "معجون طماطم",
+              "بصل أخضر",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (الكبدة، كبد دجاج)",
+            "url": "https://www.webteb.com/diet/recipes/الكبدة_145",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زنجبيل",
+              "فلفل حار",
+              "كركم",
+              "كمون",
+              "كزبرة ناشفة",
+              "ليمون",
+              "كزبرة خضراء",
+              "نعناع"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com (كبدة الخروف)",
+            "url": "https://mawdoo3.com/طريقة_طبخ_كبدة_الخروف",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "طماطم",
+              "معجون طماطم",
+              "بقدونس",
+              "لحم مقدد"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 2,
+          "كمون": 2,
+          "فلفل حار": 2,
+          "بقدونس": 2,
+          "بصل أخضر": 1,
+          "كركم": 1,
+          "ليمون": 1,
+          "كزبرة خضراء": 1,
+          "نعناع": 1,
+          "زنجبيل": 1,
+          "كزبرة ناشفة": 1,
+          "دقيق": 1,
+          "لحم مقدد": 1,
+          "طماطم": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "كمون",
+          "فلفل حار",
+          "بقدونس"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: the liver itself differs (lamb in maggi/mawdoo3, chicken in webteb; liver type is a name key and not counted) and no ingredient set repeats beyond 2: chili, cumin, tomato paste, parsley (core 4). Saudi home kabda recipe sources are thin: almowaten.net Saudi recipe could not be read (blocked), so only 3 weak sources; not usable. unverified for Saudi-specific version."
+    },
+    {
+      "dishKey": "muqalqal-lahm",
+      "dishName": {
+        "ar": "لحم مقلقل",
+        "en": "Lahm muqalqal"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "لحم"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "sotor.com",
+            "url": "https://sotor.com/طريقة-عمل-مقلقل-لحم/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "فلفل رومي",
+              "معجون طماطم",
+              "كمون",
+              "كزبرة ناشفة",
+              "زنجبيل",
+              "قرفة",
+              "هيل",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "e3arabi.com",
+            "url": "https://e3arabi.com/فن-الطهي/طريقة-عمل-مقلقل-اللحم/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "فلفل حار",
+              "كمون",
+              "كزبرة ناشفة",
+              "طماطم",
+              "معجون طماطم"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "webteb.com (مقلقل لحم وكبدة)",
+            "url": "https://www.webteb.com/diet/recipes/مقلقل-لحم-وكبدة_616",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كبدة",
+              "زنجبيل",
+              "قرنفل",
+              "كركم",
+              "قرفة",
+              "فلفل حار",
+              "كزبرة ناشفة"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_لحم_مقلقل",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "معجون طماطم",
+              "كاتشب",
+              "خل",
+              "كزبرة خضراء",
+              "فطر"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 3,
+          "كزبرة ناشفة": 3,
+          "كمون": 2,
+          "طماطم": 2,
+          "زنجبيل": 2,
+          "قرفة": 2,
+          "دقيق": 2,
+          "فلفل حار": 2,
+          "فلفل رومي": 1,
+          "هيل": 1,
+          "بقدونس": 1,
+          "كركم": 1,
+          "قرنفل": 1,
+          "كبدة": 1,
+          "فطر": 1,
+          "كزبرة خضراء": 1,
+          "خل": 1,
+          "كاتشب": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "كمون",
+          "طماطم",
+          "زنجبيل",
+          "قرفة",
+          "كزبرة ناشفة",
+          "دقيق",
+          "فلفل حار"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core 8; versions differ (tomato-based, flour-dredged, meat+liver Eid version, Yemeni with vinegar/pomegranate molasses per search summary). No single recipe."
+    },
+    {
+      "dishKey": "saloona-chicken",
+      "dishName": {
+        "ar": "صالونة دجاج",
+        "en": "Chicken saloona"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%AF%D8%AC%D8%A7%D8%AC_930",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "جزر",
+              "بطاطس",
+              "كزبرة خضراء",
+              "معجون طماطم",
+              "لومي",
+              "ليمون",
+              "بابريكا",
+              "كركم",
+              "قرفة",
+              "هيل"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كركم",
+              "قرفة",
+              "طماطم",
+              "زنجبيل",
+              "فلفل حار",
+              "لومي"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "justfood.tv",
+            "url": "https://www.justfood.tv/amp/وصفات/4291/طريقة-عمل-صالونة-الدجاج",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بطاطس",
+              "جزر",
+              "كزبرة ناشفة",
+              "زنجبيل",
+              "هيل",
+              "لومي",
+              "طماطم",
+              "معجون طماطم"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "sotor.com",
+            "url": "https://sotor.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زنجبيل",
+              "طماطم",
+              "بطاطس",
+              "كوسا",
+              "معجون طماطم",
+              "كاري",
+              "فلفل حار"
+            ]
+          }
+        ],
+        "counts": {
+          "طماطم": 4,
+          "معجون طماطم": 3,
+          "بطاطس": 3,
+          "لومي": 3,
+          "زنجبيل": 3,
+          "كركم": 2,
+          "جزر": 2,
+          "هيل": 2,
+          "قرفة": 2,
+          "فلفل حار": 2,
+          "ليمون": 1,
+          "كزبرة خضراء": 1,
+          "بابريكا": 1,
+          "كزبرة ناشفة": 1,
+          "كوسا": 1,
+          "كاري": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "كركم",
+          "جزر",
+          "هيل",
+          "طماطم",
+          "بطاطس",
+          "لومي",
+          "قرفة",
+          "زنجبيل",
+          "فلفل حار"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core 10 (tomato, loomi, potato, tomato paste, ginger, carrot, turmeric, cinnamon, cardamom, chili). Vegetable choice varies (carrot, zucchini, eggplant, okra) and Iranian/Indian origin versions differ. s4 list is truncated at the spices (I read the main ingredients only)."
+    },
+    {
+      "dishKey": "bamya-lahm",
+      "dishName": {
+        "ar": "بامية باللحم",
+        "en": "Okra with meat"
+      },
+      "typedKeys": [],
+      "nameKeys": [
+        "بامية",
+        "لحم"
+      ],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/البامية-باللحمة_569",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "معجون طماطم",
+              "كزبرة ناشفة",
+              "ورق غار",
+              "لومي"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_البامية_باللحمة",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "معجون طماطم",
+              "هيل",
+              "ورق غار",
+              "زنجبيل"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "edarabia.com",
+            "url": "https://www.edarabia.com/ar/?p=17929",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كزبرة ناشفة",
+              "معجون طماطم",
+              "طماطم"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 3,
+          "طماطم": 3,
+          "ورق غار": 2,
+          "كزبرة ناشفة": 2,
+          "لومي": 1,
+          "هيل": 1,
+          "زنجبيل": 1
+        },
+        "core": [
+          "معجون طماطم",
+          "طماطم",
+          "ورق غار",
+          "كزبرة ناشفة"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: core 4 (tomato, tomato paste, ground coriander, bay) not five; bay, loomi, cardamom, ginger each appear in one or two only. Egyptian-style sources dominate; no Saudi-specific page read. Only 3 sources."
+    },
+    {
+      "dishKey": "masoub",
+      "dishName": {
+        "ar": "معصوب",
+        "en": "Masoub"
+      },
+      "typedKeys": [],
+      "nameKeys": [],
+      "singleRecipe": false,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/المعصوب_772",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "موز",
+              "قشطة",
+              "شوفان",
+              "قرفة",
+              "حليب",
+              "عسل",
+              "لوز"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com (بالموز والتمر)",
+            "url": "https://mawdoo3.com/المعصوب_السعودي_بالموز_والتمر",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "خميرة",
+              "موز",
+              "قشطة",
+              "عسل",
+              "تمر"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com (عمل المعصوب السعودي)",
+            "url": "https://mawdoo3.com/عمل_المعصوب_السعودي",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "حليب",
+              "فانيلا",
+              "خميرة",
+              "دقيق",
+              "موز",
+              "قشطة",
+              "عسل"
+            ]
+          }
+        ],
+        "counts": {
+          "موز": 3,
+          "عسل": 3,
+          "قشطة": 3,
+          "حليب": 2,
+          "دقيق": 2,
+          "خميرة": 2,
+          "شوفان": 1,
+          "لوز": 1,
+          "قرفة": 1,
+          "تمر": 1,
+          "فانيلا": 1
+        },
+        "core": [
+          "موز",
+          "عسل",
+          "حليب",
+          "قشطة",
+          "دقيق",
+          "خميرة"
+        ],
+        "equalsFive": false
+      },
+      "status": "pending-owner",
+      "note": "FAIL: three different bases (oats, yeasted wholemeal flatbread with dates, flatbread with milk/vanilla); core 6 (banana, cream, honey, flour, milk, yeast). Wikipedia (Masoob) adds bread, cheese, dates. No single recipe."
+    },
+    {
+      "dishKey": "balaleet",
+      "dishName": {
+        "ar": "بلاليط",
+        "en": "Balaleet"
+      },
+      "typedKeys": [
+        "شعيرية",
+        "هيل",
+        "زعفران",
+        "ماء ورد",
+        "بيض"
+      ],
+      "nameKeys": [],
+      "singleRecipe": true,
+      "coreCheck": {
+        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys. Items marked (اختياري) are not counted. Staples dropped: ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم.",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "gulfspoon.com",
+            "url": "https://gulfspoon.com/recipes/emirati-balaleet/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شعيرية",
+              "هيل",
+              "زعفران",
+              "ماء ورد",
+              "بيض"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "eeina.com",
+            "url": "https://eeina.com/en/recipes/balaleet.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شعيرية",
+              "هيل",
+              "زعفران",
+              "ماء ورد",
+              "بيض"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "forkue.com",
+            "url": "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شعيرية",
+              "هيل",
+              "زعفران",
+              "ماء ورد",
+              "بيض"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7_904",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شعيرية",
+              "ماء ورد",
+              "هيل",
+              "زعفران",
+              "بيض"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "mawdoo3.com (البلاليط)",
+            "url": "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شعيرية",
+              "هيل",
+              "بيض",
+              "زعفران",
+              "ماء ورد"
+            ]
+          },
+          {
+            "id": "s6",
+            "name": "ninefoods.com.pk",
+            "url": "https://ninefoods.com.pk/arabian-foods/emirati-foods/emirati-balaleet/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شعيرية",
+              "هيل",
+              "زعفران",
+              "ماء ورد",
+              "بيض",
+              "(اختياري) كركم"
+            ]
+          }
+        ],
+        "counts": {
+          "ماء ورد": 6,
+          "هيل": 6,
+          "زعفران": 6,
+          "شعيرية": 6,
+          "بيض": 6
+        },
+        "core": [
+          "ماء ورد",
+          "هيل",
+          "زعفران",
+          "شعيرية",
+          "بيض"
+        ],
+        "equalsFive": true
+      },
+      "status": "pending-owner",
+      "note": "PASS on the sources: 6 of 6 give exactly شعيرية، هيل، زعفران، ماء ورد، بيض (sugar, ghee/butter/oil, salt are staples). Caveats for the owner: (1) mawdoo3 and e3arabi also print Kuwaiti variants (بالقرفة with cinnamon and no cardamom; بالزبيب with raisins), and gulfspoon/forkue say some families add cinnamon, raisins or turmeric: judged minor, but a typed 'قرفة' or 'زبيب' would burn it; (2) clarity: sources call it Emirati (webteb: 'إماراتية الأصل'), also Kuwaiti/Bahraini/Qatari; recognition among Saudis 18-35 not verified; (3) 'ماء ورد' not in BRIEF vocabulary.",
+      "clarityFlag": "Emirati/Gulf dish; Saudi recognition unverified"
+    }
+  ]
+}

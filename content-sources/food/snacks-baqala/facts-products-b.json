@@ -1,0 +1,3908 @@
+{
+  "scope": "food/snacks-baqala",
+  "dataset": "facts-products-b",
+  "generated": "2026-12-18",
+  "note": "Half B: groups drinks, water, dairy, pantry, icecream, candy. Wikipedia quotes are verbatim from the en article text; Wikipedia counts as one publisher. 'verified' = usable. 'launch-year' of a company-level year is marked in the note. pack-colour not filled (no text source).",
+  "records": [
+    {
+      "id": "vimto-origin",
+      "subjectKey": "vimto",
+      "subject_ar": "فيمتو",
+      "kind": "origin",
+      "claim_ar": "فيمتو: بريطانيا (سالفورد/مانشستر)",
+      "value": "بريطانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Vimto",
+          "quote": "Originating in Salford, Northern England, the recipe was invented in 1908 by John Noel Nichols of Blackburn."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "vimto-maker",
+      "subjectKey": "vimto",
+      "subject_ar": "فيمتو",
+      "kind": "maker",
+      "claim_ar": "فيمتو: تنتجها شركة نيكولز في بريطانيا؛ وتُصنَّع بترخيص في السعودية",
+      "value": "Nichols plc (بريطانيا)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Vimto",
+          "quote": "Produced domestically by Nichols plc, it is available in cans and bottles in carbonated, still, cordial (squash), and energy forms and it has also been made into various sweets, an ice lolly and other items."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Vimto",
+          "quote": "Vimto is also manufactured under licence in Saudi Arabia, Yemen, The Gambia, and Ghana."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Middle East licence holder: Aujan (since 1928) per Wikipedia Aujan Group."
+    },
+    {
+      "id": "vimto-launch-year",
+      "subjectKey": "vimto",
+      "subject_ar": "فيمتو",
+      "kind": "launch-year",
+      "claim_ar": "ابتُكرت وصفة فيمتو (باسم Vim Tonic) عام 1908؛ واختُصر الاسم إلى فيمتو 1912",
+      "value": 1908,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Vimto",
+          "quote": "Originating in Salford, Northern England, the recipe was invented in 1908 by John Noel Nichols of Blackburn."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Vimto",
+          "quote": "It was originally sold under the name Vim Tonic (vim meaning 'vigour'), which Nichols shortened to 'Vimto' in 1912."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "1908 = recipe/first sold as Vim Tonic; name Vimto from 1912; fizzy version decades later."
+    },
+    {
+      "id": "tang-origin",
+      "subjectKey": "tang",
+      "subject_ar": "تانج",
+      "kind": "origin",
+      "claim_ar": "تانج: أمريكا",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tang_(drink_mix)",
+          "quote": "Tang is an American drink mix brand that was formulated by General Foods Corporation food scientist William A. Mitchell and chemist William Bruce James in 1957, and first marketed in powdered form in 1959."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "tang-maker",
+      "subjectKey": "tang",
+      "subject_ar": "تانج",
+      "kind": "maker",
+      "claim_ar": "تانج: تملكها مونديليز إنترناشونال في معظم الدول",
+      "value": "Mondelez International",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tang_(drink_mix)",
+          "quote": "The Tang brand is owned in most countries by Mondelēz International, a North American company spun off from Kraft Foods in 2012."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Kraft Heinz owns it in North America."
+    },
+    {
+      "id": "tang-launch-year",
+      "subjectKey": "tang",
+      "subject_ar": "تانج",
+      "kind": "launch-year",
+      "claim_ar": "طُرح تانج للجمهور عام 1959 (صُنعت التركيبة 1957)",
+      "value": 1959,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tang_(drink_mix)",
+          "quote": "Tang is an American drink mix brand that was formulated by General Foods Corporation food scientist William A. Mitchell and chemist William Bruce James in 1957, and first marketed in powdered form in 1959."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tang_(drink_mix)",
+          "quote": "Tang entered test markets in 1958 and was available to the public beginning in 1959."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "pepsi-origin",
+      "subjectKey": "pepsi",
+      "subject_ar": "بيبسي",
+      "kind": "origin",
+      "claim_ar": "بيبسي: أمريكا (نيو بيرن، كارولاينا الشمالية)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pepsi",
+          "quote": "Pepsi, originally created in 1893 by Caleb Bradham and named \"Brad's Drink,\" was first sold in his drugstore in New Bern, North Carolina."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "pepsi-maker",
+      "subjectKey": "pepsi",
+      "subject_ar": "بيبسي",
+      "kind": "maker",
+      "claim_ar": "بيبسي: بيبسيكو",
+      "value": "PepsiCo",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pepsi",
+          "quote": "Pepsi is a carbonated soft drink with a cola flavor, the flagship product of PepsiCo."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "pepsi-launch-year",
+      "subjectKey": "pepsi",
+      "subject_ar": "بيبسي",
+      "kind": "launch-year",
+      "claim_ar": "ابتُكر المشروب عام 1893 باسم «Brad's Drink» ثم سُمّي بيبسي كولا 1898",
+      "value": 1893,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pepsi",
+          "quote": "Pepsi was invented in 1893 as \"Brad's Drink\" by Caleb Bradham, who sold the drink at his drugstore in New Bern, North Carolina."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "1893 as Brad's Drink; renamed Pepsi-Cola 1898."
+    },
+    {
+      "id": "coca-cola-origin",
+      "subjectKey": "coca-cola",
+      "subject_ar": "كوكاكولا",
+      "kind": "origin",
+      "claim_ar": "كوكاكولا: أمريكا (أتلانتا)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Coca-Cola",
+          "quote": "Originally marketed as a temperance drink and intended as a patent medicine, Coca-Cola was invented in the late 19th century by John Stith Pemberton in Atlanta."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "coca-cola-maker",
+      "subjectKey": "coca-cola",
+      "subject_ar": "كوكاكولا",
+      "kind": "maker",
+      "claim_ar": "كوكاكولا: شركة كوكاكولا",
+      "value": "The Coca-Cola Company",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Coca-Cola",
+          "quote": "Coca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "coca-cola-launch-year",
+      "subjectKey": "coca-cola",
+      "subject_ar": "كوكاكولا",
+      "kind": "launch-year",
+      "claim_ar": "أول بيع لكوكاكولا في 8 مايو 1886",
+      "value": 1886,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Coca-Cola",
+          "quote": "The first sales were at Jacob's Pharmacy in Atlanta, Georgia, on May 8, 1886, where it initially sold for five cents a glass."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "7up-origin",
+      "subjectKey": "7up",
+      "subject_ar": "سفن أب",
+      "kind": "origin",
+      "claim_ar": "سفن أب: أمريكا (سانت لويس)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/7_Up",
+          "quote": "7 Up (stylized as 7Up) or Seven Up, is an American brand of lime-lemon non-caffeinated soft drink released in 1928."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/7_Up",
+          "quote": "7 Up was created by Charles Leiper Grigg, who launched his St. Louis–based company The Howdy Corporation in 1920."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "7up-maker",
+      "subjectKey": "7up",
+      "subject_ar": "سفن أب",
+      "kind": "maker",
+      "claim_ar": "سفن أب: بيبسيكو في الأسواق الدولية (كيوريغ دكتور بيبر في أمريكا)",
+      "value": "PepsiCo (دولياً)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/7_Up",
+          "quote": "The brand and formula are owned by Keurig Dr Pepper in the US, and PepsiCo in international regions."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "7up-launch-year",
+      "subjectKey": "7up",
+      "subject_ar": "سفن أب",
+      "kind": "launch-year",
+      "claim_ar": "طُرح سفن أب عام 1928",
+      "value": 1928,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/7_Up",
+          "quote": "7 Up (stylized as 7Up) or Seven Up, is an American brand of lime-lemon non-caffeinated soft drink released in 1928."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mirinda-origin",
+      "subjectKey": "mirinda",
+      "subject_ar": "ميرندا",
+      "kind": "origin",
+      "claim_ar": "ميرندا: إسبانيا",
+      "value": "إسبانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mirinda",
+          "quote": "Mirinda ( mə-RIN-də) is a brand of soft drink that was created in Spain in 1959 and has been distributed globally by PepsiCo since 1970."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprising: most assume American (PepsiCo)."
+    },
+    {
+      "id": "mirinda-maker",
+      "subjectKey": "mirinda",
+      "subject_ar": "ميرندا",
+      "kind": "maker",
+      "claim_ar": "ميرندا: بيبسيكو منذ 1970",
+      "value": "PepsiCo",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mirinda",
+          "quote": "Mirinda ( mə-RIN-də) is a brand of soft drink that was created in Spain in 1959 and has been distributed globally by PepsiCo since 1970."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mirinda-launch-year",
+      "subjectKey": "mirinda",
+      "subject_ar": "ميرندا",
+      "kind": "launch-year",
+      "claim_ar": "أُنشئت ميرندا عام 1959",
+      "value": 1959,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mirinda",
+          "quote": "Mirinda ( mə-RIN-də) is a brand of soft drink that was created in Spain in 1959 and has been distributed globally by PepsiCo since 1970."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mountain-dew-origin",
+      "subjectKey": "mountain-dew",
+      "subject_ar": "ماونتن ديو",
+      "kind": "origin",
+      "claim_ar": "ماونتن ديو: أمريكا (تينيسي)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mountain_Dew",
+          "quote": "The original formula was invented in 1940 by Tennessee beverage bottlers Barney and Ally Hartman."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mountain-dew-maker",
+      "subjectKey": "mountain-dew",
+      "subject_ar": "ماونتن ديو",
+      "kind": "maker",
+      "claim_ar": "ماونتن ديو: بيبسيكو",
+      "value": "PepsiCo",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mountain_Dew",
+          "quote": "Mountain Dew, stylized as Mtn Dew in some countries and colloquially known as Dew in some areas, is a soft drink brand owned by PepsiCo."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mountain-dew-launch-year",
+      "subjectKey": "mountain-dew",
+      "subject_ar": "ماونتن ديو",
+      "kind": "launch-year",
+      "claim_ar": "ماونتن ديو: التركيبة الأصلية 1940، ظهرت للبيع 1946، والنسخة الحالية 1961",
+      "value": {
+        "formula-invented": 1940,
+        "debuted": 1946,
+        "current-formula-launched": 1961
+      },
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mountain_Dew",
+          "quote": "The original formula was invented in 1940 by Tennessee beverage bottlers Barney and Ally Hartman."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mountain_Dew",
+          "quote": "The Hartmans debuted the product in 1946 using a \"hillbilly\" marketing campaign featuring labels drawn by John Brichetto that depicted a barefoot mountaineer with a rifle and moonshine jug."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Not usable as one year: Wikipedia gives 1940 (invented), 1946 (debut) and 1961 (current version). Ask owner which definition, or drop."
+    },
+    {
+      "id": "red-bull-origin",
+      "subjectKey": "red-bull",
+      "subject_ar": "ريد بول",
+      "kind": "origin",
+      "claim_ar": "ريد بول: النمسا (شركة Red Bull GmbH)، مشتق من مشروب تايلندي",
+      "value": "النمسا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Red_Bull",
+          "quote": "Red Bull is a brand of energy drinks created and owned by the Austrian company Red Bull GmbH."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Red_Bull",
+          "quote": "Red Bull was derived from a similar drink called Krating Daeng which originated in Thailand and was introduced by Chaleo Yoovidhya."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise angle: based on Thai Krating Daeng (1976, Chaleo Yoovidhya). Origin of the brand = Austria; origin of the idea = Thailand."
+    },
+    {
+      "id": "red-bull-maker",
+      "subjectKey": "red-bull",
+      "subject_ar": "ريد بول",
+      "kind": "maker",
+      "claim_ar": "ريد بول: Red Bull GmbH",
+      "value": "Red Bull GmbH",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Red_Bull",
+          "quote": "Red Bull is a brand of energy drinks created and owned by the Austrian company Red Bull GmbH."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "51% controlled by the Yoovidhya family per Wikipedia."
+    },
+    {
+      "id": "red-bull-launch-year",
+      "subjectKey": "red-bull",
+      "subject_ar": "ريد بول",
+      "kind": "launch-year",
+      "claim_ar": "طُرح ريد بول في النمسا 1 أبريل 1987",
+      "value": 1987,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Red_Bull",
+          "quote": "The product was first launched in Austria on 1 April 1987."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Middle East entry 2000."
+    },
+    {
+      "id": "code-red-origin",
+      "subjectKey": "code-red",
+      "subject_ar": "كود رد",
+      "kind": "origin",
+      "claim_ar": "كود رد: نكهة كرز من ماونتن ديو (أمريكا)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mountain_Dew",
+          "quote": "In 2001, a cherry-flavored variant called Code Red debuted."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Code Red is a Mountain Dew flavour, not an independent brand.",
+      "clarityFlag": "Not a standalone brand (Mountain Dew Code Red); Saudi availability not confirmed. Suggest drop or rename to «ماونتن ديو كود رد»."
+    },
+    {
+      "id": "code-red-launch-year",
+      "subjectKey": "code-red",
+      "subject_ar": "كود رد",
+      "kind": "launch-year",
+      "claim_ar": "ظهرت نكهة كود رد (كرز) لماونتن ديو عام 2001",
+      "value": 2001,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mountain_Dew",
+          "quote": "In 2001, a cherry-flavored variant called Code Red debuted."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "",
+      "clarityFlag": "Not a standalone brand; Saudi availability not confirmed."
+    },
+    {
+      "id": "barbican-origin",
+      "subjectKey": "barbican",
+      "subject_ar": "باربيكان",
+      "kind": "origin",
+      "claim_ar": "باربيكان: بريطانيا (صنعتها Bass Brewery)",
+      "value": "بريطانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Barbican_(drink)",
+          "quote": "Barbican was originally manufactured by U.K.-based Bass Brewery."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise: Gulf generic name for malt drinks, but British in origin."
+    },
+    {
+      "id": "barbican-maker",
+      "subjectKey": "barbican",
+      "subject_ar": "باربيكان",
+      "kind": "maker",
+      "claim_ar": "باربيكان: تملكها وتصنّعها أجوان كوكاكولا (الدمام ودبي)",
+      "value": "Aujan Coca-Cola Beverages Company",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Barbican_(drink)",
+          "quote": "Barbican is a brand of non-alcoholic malt drinks distributed by the Aujan Coca-Cola Beverages Company (ACCBC)."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Barbican_(drink)",
+          "quote": "Barbican is manufactured at ACCBC's manufacturing plants in Dammam (Saudi Arabia) and Dubai."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "barbican-launch-year",
+      "subjectKey": "barbican",
+      "subject_ar": "باربيكان",
+      "kind": "launch-year",
+      "claim_ar": "باربيكان: سنة الإطلاق الأولى",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia: Aujan began importing in 1983 and bought the brand in 1999/2010; first UK launch year not found."
+    },
+    {
+      "id": "moussy-origin",
+      "subjectKey": "moussy",
+      "subject_ar": "موسي",
+      "kind": "origin",
+      "claim_ar": "موسي: سويسرا",
+      "value": "سويسرا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Blick (Swiss newspaper)",
+          "url": "https://www.blick.ch/wirtschaft/schon-mal-was-von-moussy-gehoert-dieses-saudi-bier-kommt-aus-der-schweiz-id15232990.html",
+          "quote": "Gebraut werde nach Schweizer Originalrezept."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aujan_Group",
+          "quote": "Alongside the Swiss-made beverage Moussy, Barbican was the first non-alcoholic malt beverage to be sold in the region."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise: sold as a Gulf drink; Blick (2019): mostly made in Saudi Arabia now."
+    },
+    {
+      "id": "moussy-maker",
+      "subjectKey": "moussy",
+      "subject_ar": "موسي",
+      "kind": "maker",
+      "claim_ar": "موسي: كارلسبيرغ (الدنمارك) هي المالك؛ تُصنَّع اليوم غالباً في السعودية",
+      "value": "Carlsberg",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Blick (Swiss newspaper)",
+          "url": "https://www.blick.ch/wirtschaft/schon-mal-was-von-moussy-gehoert-dieses-saudi-bier-kommt-aus-der-schweiz-id15232990.html",
+          "quote": "Den Dänen von Carlsberg, dem Mutterkonzern von Feldschlösschen, Kronenbourg und Moussy"
+        },
+        {
+          "name": "Blick (Swiss newspaper)",
+          "url": "https://www.blick.ch/wirtschaft/schon-mal-was-von-moussy-gehoert-dieses-saudi-bier-kommt-aus-der-schweiz-id15232990.html",
+          "quote": "Mittlerweile wird es überwiegend in Saudi-Arabien hergestellt."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "As of March 2019 article."
+    },
+    {
+      "id": "moussy-launch-year",
+      "subjectKey": "moussy",
+      "subject_ar": "موسي",
+      "kind": "launch-year",
+      "claim_ar": "موسي: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source states the launch year (Blick caption mentions 1980s success only; a model summary said 1960s, not confirmed in the page text)."
+    },
+    {
+      "id": "suntop-maker",
+      "subjectKey": "suntop",
+      "subject_ar": "سن توب",
+      "kind": "maker",
+      "claim_ar": "سن توب: Co-Ro Food",
+      "value": "Co-Ro Food",
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Suntop",
+          "quote": "Sun Top, a juice drink manufactured by Co-Ro Food"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia disambiguation line only."
+    },
+    {
+      "id": "suntop-origin",
+      "subjectKey": "suntop",
+      "subject_ar": "سن توب",
+      "kind": "origin",
+      "claim_ar": "سن توب: بلد المنشأ",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Only a disambiguation line found; Co-Ro Food country and brand history not confirmed."
+    },
+    {
+      "id": "suntop-launch-year",
+      "subjectKey": "suntop",
+      "subject_ar": "سن توب",
+      "kind": "launch-year",
+      "claim_ar": "سن توب: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "rani-origin",
+      "subjectKey": "rani",
+      "subject_ar": "راني",
+      "kind": "origin",
+      "claim_ar": "راني: السعودية (أجوان، الدمام)",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aujan_Group",
+          "quote": "The company introduced Rani Orange Float, its first homegrown beverage, in 1982."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aujan_Group",
+          "quote": "It is headquartered in Dammam, Saudi Arabia, the company operates in more than 70 countries primarily in the Middle East and Africa."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise: Saudi-born, famous across the region and India."
+    },
+    {
+      "id": "rani-maker",
+      "subjectKey": "rani",
+      "subject_ar": "راني",
+      "kind": "maker",
+      "claim_ar": "راني: أجوان (وكوكاكولا تملك 50% من أعمال المشروبات منذ 2011)",
+      "value": "Aujan Group (+ Coca-Cola 50%)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aujan_Group",
+          "quote": "On 14 December 2011, the Coca-Cola acquired a 50% stake in Aujan's beverages business for $980 million."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "rani-launch-year",
+      "subjectKey": "rani",
+      "subject_ar": "راني",
+      "kind": "launch-year",
+      "claim_ar": "قدّمت أجوان «راني أورنج فلوت» عام 1982",
+      "value": 1982,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aujan_Group",
+          "quote": "The company introduced Rani Orange Float, its first homegrown beverage, in 1982."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Company: Abdulla Aujan & Brothers founded in Bahrain 1905; first Dammam plant 1979."
+    },
+    {
+      "id": "lipton-ice-origin",
+      "subjectKey": "lipton-ice",
+      "subject_ar": "ليبتون آيس تي",
+      "kind": "origin",
+      "claim_ar": "ليبتون: علامة بريطانية (توماس ليبتون، اسكتلندا)",
+      "value": "بريطانيا",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lipton",
+          "quote": "Lipton is a British brand owned by PepsiCo and Lipton Teas and Infusions."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Brand origin only; Lipton Ice Tea RTD product origin not separately stated."
+    },
+    {
+      "id": "lipton-ice-maker",
+      "subjectKey": "lipton-ice",
+      "subject_ar": "ليبتون آيس تي",
+      "kind": "maker",
+      "claim_ar": "ليبتون آيس تي: مشروع مشترك بين يونيليفر وبيبسيكو",
+      "value": "Unilever–PepsiCo joint venture",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lipton",
+          "quote": "Unilever retained use of the Lipton brand for tea in India, Nepal, Indonesia, and Sri Lanka as well as for ready to drink beverages globally, such as Lipton Iced Tea, which are sold by a joint venture between Unilever and PepsiCo, and not associated with Lipton Teas and Infusions."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lipton-ice-launch-year",
+      "subjectKey": "lipton-ice",
+      "subject_ar": "ليبتون آيس تي",
+      "kind": "launch-year",
+      "claim_ar": "ليبتون آيس تي: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia only gives the 1991 North America JV; not the product launch."
+    },
+    {
+      "id": "almarai-juice-launch-year",
+      "subjectKey": "almarai-juice",
+      "subject_ar": "عصير المراعي",
+      "kind": "launch-year",
+      "claim_ar": "عصير المراعي: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "almarai-juice-maker",
+      "subjectKey": "almarai-juice",
+      "subject_ar": "عصير المراعي",
+      "kind": "maker",
+      "claim_ar": "عصير المراعي: شركة المراعي",
+      "value": "Almarai",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "The company specializes in dairy and juice products, including plain and flavored ultra-high-temperature (UHT) milk, flavored yogurt, cheese and a variety of juices."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Almarai: 1977 start (Irish brothers McGuckian + Prince Sultan bin Mohammed Al Kabeer); offices Riyadh; farms Al Kharj."
+    },
+    {
+      "id": "almarai-juice-origin",
+      "subjectKey": "almarai-juice",
+      "subject_ar": "عصير المراعي",
+      "kind": "origin",
+      "claim_ar": "عصير المراعي: السعودية",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "Almarai Company (Arabic: شركة المراعي, lit. 'The Pasture') is a Saudi multinational dairy company listed on the Tadawul stock exchange."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "nova-launch-year",
+      "subjectKey": "nova",
+      "subject_ar": "نوفا",
+      "kind": "launch-year",
+      "claim_ar": "نوفا: سنة التأسيس",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Search summaries said Health Water Bottling Co. founded 1973, Se'ed ~120 km east of Riyadh; not confirmed on a page I opened (eyeofriyadh listing had no date). Naukrigulf listing says 2010 - conflict."
+    },
+    {
+      "id": "nova-maker",
+      "subjectKey": "nova",
+      "subject_ar": "نوفا",
+      "kind": "maker",
+      "claim_ar": "نوفا: الشركة المصنّعة",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Health Water Bottling Co. Ltd per unopened search summaries; not confirmed."
+    },
+    {
+      "id": "nova-origin",
+      "subjectKey": "nova",
+      "subject_ar": "نوفا",
+      "kind": "origin",
+      "claim_ar": "نوفا: السعودية (علامة محلية)",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Eye of Riyadh directory",
+          "url": "https://www.eyeofriyadh.com/directory/details/3161_nova-water",
+          "quote": "Nova Water - listed in Riyadh"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Directory listing only (a bare company listing, no sentence)."
+    },
+    {
+      "id": "berain-launch-year",
+      "subjectKey": "berain",
+      "subject_ar": "بيرين",
+      "kind": "launch-year",
+      "claim_ar": "بيرين: سنة التأسيس",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "A search summary said founded 2015; not confirmed on an opened page."
+    },
+    {
+      "id": "berain-maker",
+      "subjectKey": "berain",
+      "subject_ar": "بيرين",
+      "kind": "maker",
+      "claim_ar": "بيرين: شركة بيرين للمياه (حصة 40% لشركة حصانة منذ مارس 2025 من راجحي إنفست)",
+      "value": "Berain Water Company",
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Argaam (headline, via search)",
+          "url": "https://www.argaam.com/en/article/articledetail/id/1798248",
+          "quote": "Hassana acquires 40% of Berain Water"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Page itself not opened; headline only."
+    },
+    {
+      "id": "aquafina-origin",
+      "subjectKey": "aquafina",
+      "subject_ar": "أكوافينا",
+      "kind": "origin",
+      "claim_ar": "أكوافينا: أمريكا (ويتشيتا، كانساس)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aquafina",
+          "quote": "Aquafina () is an American brand of purified bottled water that is produced by PepsiCo, consisting of both unflavored and flavored water."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "aquafina-maker",
+      "subjectKey": "aquafina",
+      "subject_ar": "أكوافينا",
+      "kind": "maker",
+      "claim_ar": "أكوافينا: بيبسيكو",
+      "value": "PepsiCo",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aquafina",
+          "quote": "Aquafina () is an American brand of purified bottled water that is produced by PepsiCo, consisting of both unflavored and flavored water."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "aquafina-launch-year",
+      "subjectKey": "aquafina",
+      "subject_ar": "أكوافينا",
+      "kind": "launch-year",
+      "claim_ar": "وُزّع أكوافينا أول مرة يوليو 1994",
+      "value": 1994,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Aquafina",
+          "quote": "It was first distributed in Wichita, Kansas in July 1994, before becoming more widely sold across the United States, Canada, Spain, Peru (called \"San Carlos\"), Lebanon,  Turkey, the GCC countries, Iran, Egypt, Nigeria, Morocco,  Vietnam, Pakistan, Bangladesh and India."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "hana-origin",
+      "subjectKey": "hana",
+      "subject_ar": "هنا",
+      "kind": "origin",
+      "claim_ar": "هنا: مياه",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No brand named «Hana» water found in Saudi sources.",
+      "clarityFlag": "Name/brand not confirmed as a Saudi bottled water (possible brand is not «هنا»). Suggest drop or owner to confirm exact brand."
+    },
+    {
+      "id": "almarai-milk-maker",
+      "subjectKey": "almarai-milk",
+      "subject_ar": "حليب المراعي",
+      "kind": "maker",
+      "claim_ar": "حليب المراعي: المراعي (بدأت 1977، المقر الرئيسي الرياض)",
+      "value": "Almarai",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "Almarai started its operations in 1977 by Irish brothers Alastair McGuckian, Paddy McGuckian, and Prince Sultan bin Mohammed bin Saud Al Kabeer."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "The company's main offices are located in Riyadh, Saudi Arabia."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "almarai-milk-origin",
+      "subjectKey": "almarai-milk",
+      "subject_ar": "حليب المراعي",
+      "kind": "origin",
+      "claim_ar": "المراعي: السعودية",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "Almarai Company (Arabic: شركة المراعي, lit. 'The Pasture') is a Saudi multinational dairy company listed on the Tadawul stock exchange."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "almarai-milk-launch-year",
+      "subjectKey": "almarai-milk",
+      "subject_ar": "حليب المراعي",
+      "kind": "launch-year",
+      "claim_ar": "حليب المراعي: سنة إطلاق أول منتج",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Company start 1977 is verified (see maker); first-product year not stated."
+    },
+    {
+      "id": "laban-almarai-maker",
+      "subjectKey": "laban-almarai",
+      "subject_ar": "لبن المراعي",
+      "kind": "maker",
+      "claim_ar": "لبن المراعي: المراعي",
+      "value": "Almarai",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "Almarai started its operations in 1977 by Irish brothers Alastair McGuckian, Paddy McGuckian, and Prince Sultan bin Mohammed bin Saud Al Kabeer."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "almarai-labneh-maker",
+      "subjectKey": "almarai-labneh",
+      "subject_ar": "لبنة المراعي",
+      "kind": "maker",
+      "claim_ar": "لبنة المراعي: المراعي",
+      "value": "Almarai",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "Almarai started its operations in 1977 by Irish brothers Alastair McGuckian, Paddy McGuckian, and Prince Sultan bin Mohammed bin Saud Al Kabeer."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "laban-almarai-launch-year",
+      "subjectKey": "laban-almarai",
+      "subject_ar": "لبن المراعي",
+      "kind": "launch-year",
+      "claim_ar": "لبن المراعي: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "almarai-labneh-launch-year",
+      "subjectKey": "almarai-labneh",
+      "subject_ar": "لبنة المراعي",
+      "kind": "launch-year",
+      "claim_ar": "لبنة المراعي: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "nadec-milk-maker",
+      "subjectKey": "nadec-milk",
+      "subject_ar": "حليب نادك",
+      "kind": "maker",
+      "claim_ar": "نادك: تأسست بمرسوم ملكي عام 1981، المقر الرئيسي الرياض",
+      "value": "NADEC (الشركة الوطنية للتنمية الزراعية)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nadec",
+          "quote": "Established in 1981 by royal decree, it is a joint stock public company."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nadec",
+          "quote": "Nadec has a head office located in Riyadh, Saudi Arabia and it owns six dairy farms with around 60,000 cows and two modern dairy plants with a total capacity of 1.5 million liters of milk daily."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Another source (protenders listing, via search) says 1980; Wikipedia/Gulfbase say Aug 1981."
+    },
+    {
+      "id": "nadec-milk-origin",
+      "subjectKey": "nadec-milk",
+      "subject_ar": "حليب نادك",
+      "kind": "origin",
+      "claim_ar": "نادك: السعودية",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nadec",
+          "quote": "20% of Nadec is owned by the government of Saudi Arabia, with the rest publicly traded on the Saudi Stock Exchange."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "nadec-milk-launch-year",
+      "subjectKey": "nadec-milk",
+      "subject_ar": "حليب نادك",
+      "kind": "launch-year",
+      "claim_ar": "حليب نادك: سنة إطلاق المنتج",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Company year 1981 only."
+    },
+    {
+      "id": "alsafi-maker",
+      "subjectKey": "alsafi",
+      "subject_ar": "حليب الصافي",
+      "kind": "maker",
+      "claim_ar": "الصافي دانون: مشروع مشترك بين دانون والفيصلية (2001)",
+      "value": "Al Safi Danone",
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Danone",
+          "quote": "Danone signed joint ventures with Al Safi in Saudi Arabia (2001), Yakult in India (2005) and Vietnam (2006), Alquería in Colombia (2007), and Mengniu in China (2013–2014)."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "50.1% Danone / 49.9% Al-Faisaliah per search summary (just-food, not opened)."
+    },
+    {
+      "id": "alsafi-launch-year",
+      "subjectKey": "alsafi",
+      "subject_ar": "حليب الصافي",
+      "kind": "launch-year",
+      "claim_ar": "تأسست الصافي حسب سابيديا عام 1981 (مقرها محافظة الخرج)",
+      "value": {
+        "saudipedia": 1981,
+        "other-search-sources": 1979
+      },
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia",
+          "url": "https://saudipedia.com/en/article/2163/economy-and-business/al-safi-danone-co-ltd",
+          "quote": "It was established in 1981 and is one of the pioneering Saudi companies in the field of fresh dairy and its derivatives."
+        },
+        {
+          "name": "Saudipedia",
+          "url": "https://saudipedia.com/en/article/2163/economy-and-business/al-safi-danone-co-ltd",
+          "quote": "The company operates from its headquarters in al-Kharj Governorate, south of the Saudi capital, Riyadh."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "1979 (Al Safi farm founded by Prince Mohammad bin Abdullah Al Faisal) appears in search summaries of other sites I did not open; Zawya incorporation date 2000-11-05. Not usable until settled."
+    },
+    {
+      "id": "saudia-milk-maker",
+      "subjectKey": "saudia-milk",
+      "subject_ar": "حليب السعودية",
+      "kind": "maker",
+      "claim_ar": "حليب السعودية = علامة «Saudia» لشركة سدافكو؛ تأسست 21 أبريل 1976 وبدأ الإنتاج 1977",
+      "value": "SADAFCO (الشركة السعودية للألبان والأغذية)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Saudia_Dairy_and_Foodstuff_Co.",
+          "quote": "Saudia Dairy and Foodstuff Company (SADAFCO) was established on 21 April 1976 and began production in 1977."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Saudia_Dairy_and_Foodstuff_Co.",
+          "quote": "The company produces a wide range of dairy and food products, including milk, tomato paste, ice cream, and snacks under the Saudia brand."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Facilities in Jeddah, Dammam, Riyadh; HQ city not stated in the source.",
+      "clarityFlag": "Brand is «السعودية / Saudia» by SADAFCO; check the name shown is the real pack name."
+    },
+    {
+      "id": "saudia-milk-origin",
+      "subjectKey": "saudia-milk",
+      "subject_ar": "حليب السعودية",
+      "kind": "origin",
+      "claim_ar": "سدافكو: السعودية",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Saudia_Dairy_and_Foodstuff_Co.",
+          "quote": "Saudia Dairy and Foodstuff Co. (SADAFCO) is a Saudi Arabia-based dairy company."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "saudia-milk-launch-year",
+      "subjectKey": "saudia-milk",
+      "subject_ar": "حليب السعودية",
+      "kind": "launch-year",
+      "claim_ar": "تأسست سدافكو 1976 وبدأ الإنتاج 1977",
+      "value": 1977,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Saudia_Dairy_and_Foodstuff_Co.",
+          "quote": "Saudia Dairy and Foodstuff Company (SADAFCO) was established on 21 April 1976 and began production in 1977."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Company, not the milk product; 1976 = establishment."
+    },
+    {
+      "id": "rainbow-maker",
+      "subjectKey": "rainbow",
+      "subject_ar": "حليب أبو قوس",
+      "kind": "maker",
+      "claim_ar": "رينبو (أبو قوس): ماركة Royal Friesland Foods (اليوم FrieslandCampina)؛ تُنتج في جدة وهولندا",
+      "value": "Royal Friesland Foods / FrieslandCampina",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Zawya (Rainbow press release, 2005)",
+          "url": "https://www.zawya.com/en/press-release/rainbow-milk-celebrates-50-years-products-get-fresh-new-look-and-more-nutrition-focus-clhp0tbe",
+          "quote": "Rainbow is a brand of Royal Friesland Foods"
+        },
+        {
+          "name": "Zawya (Rainbow press release, 2005)",
+          "url": "https://www.zawya.com/en/press-release/rainbow-milk-celebrates-50-years-products-get-fresh-new-look-and-more-nutrition-focus-clhp0tbe",
+          "quote": "others are being produced in its plant in Jeddah, Saudi Arabia"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Current name FrieslandCampina: per search summary (khaleejtimes/just-food), not opened. «أبو قوس» = Rainbow assumed from the Arabic nickname; not confirmed on a page.",
+      "clarityFlag": "«حليب أبو قوس» is the nickname of Rainbow; label should say «رينبو»."
+    },
+    {
+      "id": "rainbow-origin",
+      "subjectKey": "rainbow",
+      "subject_ar": "حليب أبو قوس",
+      "kind": "origin",
+      "claim_ar": "رينبو: هولندا (ماركة فريزلاند)",
+      "value": "هولندا",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Zawya (Rainbow press release, 2005)",
+          "url": "https://www.zawya.com/en/press-release/rainbow-milk-celebrates-50-years-products-get-fresh-new-look-and-more-nutrition-focus-clhp0tbe",
+          "quote": "Rainbow is a brand of Royal Friesland Foods"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Dutch origin inferred from owner Friesland (Netherlands); press release names plant in The Netherlands."
+    },
+    {
+      "id": "rainbow-launch-year",
+      "subjectKey": "rainbow",
+      "subject_ar": "حليب أبو قوس",
+      "kind": "launch-year",
+      "claim_ar": "رينبو من أوائل العلامات العالمية التي دخلت العالم العربي عام 1955",
+      "value": 1955,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Zawya (Rainbow press release, 2005)",
+          "url": "https://www.zawya.com/en/press-release/rainbow-milk-celebrates-50-years-products-get-fresh-new-look-and-more-nutrition-focus-clhp0tbe",
+          "quote": "was one of the first multinational brands introduced to the Arab world in 1955"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "1955 = entry to the Arab world, not the global launch."
+    },
+    {
+      "id": "nido-origin",
+      "subjectKey": "nido",
+      "subject_ar": "نيدو",
+      "kind": "origin",
+      "claim_ar": "نيدو: سويسرا (نستله)",
+      "value": "سويسرا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en) Nido (brand)",
+          "url": "https://en.wikipedia.org/wiki/Nido_(brand)",
+          "quote": "introduced in the 1960s in Switzerland"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Country Switzerland not contested; year is (see launch-year)."
+    },
+    {
+      "id": "nido-maker",
+      "subjectKey": "nido",
+      "subject_ar": "نيدو",
+      "kind": "maker",
+      "claim_ar": "نيدو: نستله",
+      "value": "Nestlé",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en) Nido (brand)",
+          "url": "https://en.wikipedia.org/wiki/Nido_(brand)",
+          "quote": "manufactured by Nestlé"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "nido-launch-year",
+      "subjectKey": "nido",
+      "subject_ar": "نيدو",
+      "kind": "launch-year",
+      "claim_ar": "نيدو: 1944 (infobox) أم الستينيات (نص المقال)",
+      "value": {
+        "infobox": 1944,
+        "article-text": "1960s"
+      },
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en) Nido (brand)",
+          "url": "https://en.wikipedia.org/wiki/Nido_(brand)",
+          "quote": "introduced in the 1960s in Switzerland; infobox gives 1944"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The same Wikipedia page contradicts itself; Nestlé MENA page says only \"more than 80 years\". Not usable."
+    },
+    {
+      "id": "kiri-origin",
+      "subjectKey": "kiri",
+      "subject_ar": "كيري",
+      "kind": "origin",
+      "claim_ar": "كيري: فرنسا (مجموعة Bel)",
+      "value": "فرنسا",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bel_Group",
+          "quote": "The Bel Group (legally Société Bel) is a global food company headquartered in Suresnes (near Paris), Île-de-France, France."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bel_Group",
+          "quote": "It employs nearly 11,000 people and owns a portfolio of consumer brands including The Laughing Cow (La Vache qui rit), Babybel, Kiri, Boursin, and Pom'Potes."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Origin inferred from French owner Bel (HQ Suresnes); source does not say where Kiri was first made."
+    },
+    {
+      "id": "kiri-maker",
+      "subjectKey": "kiri",
+      "subject_ar": "كيري",
+      "kind": "maker",
+      "claim_ar": "كيري: مجموعة Bel",
+      "value": "Bel Group",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bel_Group",
+          "quote": "It employs nearly 11,000 people and owns a portfolio of consumer brands including The Laughing Cow (La Vache qui rit), Babybel, Kiri, Boursin, and Pom'Potes."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kiri-launch-year",
+      "subjectKey": "kiri",
+      "subject_ar": "كيري",
+      "kind": "launch-year",
+      "claim_ar": "أُطلقت علامة كيري عام 1966",
+      "value": 1966,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bel_Group",
+          "quote": "The Kiri brand was launched in 1966."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "laughing-cow-origin",
+      "subjectKey": "laughing-cow",
+      "subject_ar": "البقرة الضاحكة",
+      "kind": "origin",
+      "claim_ar": "البقرة الضاحكة: فرنسا",
+      "value": "فرنسا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/The_Laughing_Cow",
+          "quote": "The Laughing Cow (French: La vache qui rit, pronounced [la vaʃ ki ʁi]) is a brand of processed cheese products made by Fromageries Bel since 1921."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bel_Group",
+          "quote": "A few years later, after learning Swiss techniques for producing processed cheese with a long shelf life that could be stored at room temperature, he again commissioned Rabier to design the visual identity of the commercial brand The Laughing Cow (La Vache qui rit), which was registered in 1921."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "laughing-cow-maker",
+      "subjectKey": "laughing-cow",
+      "subject_ar": "البقرة الضاحكة",
+      "kind": "maker",
+      "claim_ar": "البقرة الضاحكة: Fromageries Bel",
+      "value": "Bel Group",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/The_Laughing_Cow",
+          "quote": "The Laughing Cow (French: La vache qui rit, pronounced [la vaʃ ki ʁi]) is a brand of processed cheese products made by Fromageries Bel since 1921."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "laughing-cow-launch-year",
+      "subjectKey": "laughing-cow",
+      "subject_ar": "البقرة الضاحكة",
+      "kind": "launch-year",
+      "claim_ar": "سُجّلت علامة البقرة الضاحكة عام 1921",
+      "value": 1921,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bel_Group",
+          "quote": "A few years later, after learning Swiss techniques for producing processed cheese with a long shelf life that could be stored at room temperature, he again commissioned Rabier to design the visual identity of the commercial brand The Laughing Cow (La Vache qui rit), which was registered in 1921."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/The_Laughing_Cow",
+          "quote": "The Laughing Cow (French: La vache qui rit, pronounced [la vaʃ ki ʁi]) is a brand of processed cheese products made by Fromageries Bel since 1921."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "puck-origin",
+      "subjectKey": "puck",
+      "subject_ar": "بوك",
+      "kind": "origin",
+      "claim_ar": "بوك: بدأ كجبنة كريمية في ألمانيا (وليس الدنمارك) حسب أرلا",
+      "value": "ألمانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Arla Foods (official brand page)",
+          "url": "https://www.arla.com/our-brands/puck/history-and-production-of-puck/",
+          "quote": "started as a spreadable cream cheese in Germany"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise: now Danish-owned (Arla). A retail page claiming Danish 1871 is unreliable and contradicted."
+    },
+    {
+      "id": "puck-maker",
+      "subjectKey": "puck",
+      "subject_ar": "بوك",
+      "kind": "maker",
+      "claim_ar": "بوك: أرلا فودز (الدنمارك/السويد)",
+      "value": "Arla Foods",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Arla_Foods",
+          "quote": "The major and strategic brands are: Arla, Lurpak, Puck and Castello cheeses that are sold worldwide."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "puck-launch-year",
+      "subjectKey": "puck",
+      "subject_ar": "بوك",
+      "kind": "launch-year",
+      "claim_ar": "دخل بوك الشرق الأوسط عام 1983",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Arla Foods (official brand page)",
+          "url": "https://www.arla.com/our-brands/puck/history-and-production-of-puck/",
+          "quote": "was launched in the Middle East in 1983"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Global launch year not found; 1983 is regional only. Not usable as launch-year."
+    },
+    {
+      "id": "kraft-cheese-origin",
+      "subjectKey": "kraft-cheese",
+      "subject_ar": "جبنة كرافت",
+      "kind": "origin",
+      "claim_ar": "جبنة كرافت شيدر: الأصل",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Kraft cheddar tin/pack not covered by any source read; Kraft Singles page (1950) is a different product.",
+      "clarityFlag": "Product ambiguous: «جبنة كرافت» in Saudi = Kraft cheddar (Mondelez/Kraft Heinz licence?). Unverified; suggest drop."
+    },
+    {
+      "id": "kraft-cheese-launch-year",
+      "subjectKey": "kraft-cheese",
+      "subject_ar": "جبنة كرافت",
+      "kind": "launch-year",
+      "claim_ar": "جبنة كرافت: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "activia-origin",
+      "subjectKey": "activia",
+      "subject_ar": "أكتيفيا",
+      "kind": "origin",
+      "claim_ar": "أكتيفيا: فرنسا (دانون)",
+      "value": "فرنسا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Activia",
+          "quote": "Activia is a brand of yogurt owned by Groupe Danone (Dannon in the United States) and introduced in France in 1987."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "activia-maker",
+      "subjectKey": "activia",
+      "subject_ar": "أكتيفيا",
+      "kind": "maker",
+      "claim_ar": "أكتيفيا: مجموعة دانون",
+      "value": "Danone",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Activia",
+          "quote": "Activia is a brand of yogurt owned by Groupe Danone (Dannon in the United States) and introduced in France in 1987."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "activia-launch-year",
+      "subjectKey": "activia",
+      "subject_ar": "أكتيفيا",
+      "kind": "launch-year",
+      "claim_ar": "أطلقت دانون أكتيفيا في فرنسا عام 1987",
+      "value": 1987,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Activia",
+          "quote": "Danone launched Activia in France in 1987 under the \"Bio\" brand name."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "indomie-origin",
+      "subjectKey": "indomie",
+      "subject_ar": "إندومي",
+      "kind": "origin",
+      "claim_ar": "إندومي: إندونيسيا",
+      "value": "إندونيسيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Indomie",
+          "quote": "Indomie is an instant noodle brand produced by the Indonesian company Indofood."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "indomie-maker",
+      "subjectKey": "indomie",
+      "subject_ar": "إندومي",
+      "kind": "maker",
+      "claim_ar": "إندومي: إندوفود",
+      "value": "Indofood",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Indomie",
+          "quote": "Indomie is an instant noodle brand produced by the Indonesian company Indofood."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "indomie-launch-year",
+      "subjectKey": "indomie",
+      "subject_ar": "إندومي",
+      "kind": "launch-year",
+      "claim_ar": "أُنتجت إندومي أول مرة في يونيو 1972",
+      "value": 1972,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Indomie",
+          "quote": "The Indomie instant noodle brand was first produced in June 1972 by PT Sanmaru Food Manufacturing Co. Ltd. with the Indomie Kuah Rasa Kaldu Ayam (chicken broth) flavour with the Indomie Kuah Rasa Kari Ayam (chicken curry) flavour being produced later in 1980."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "maggi-origin",
+      "subjectKey": "maggi",
+      "subject_ar": "ماجي",
+      "kind": "origin",
+      "claim_ar": "ماجي: سويسرا",
+      "value": "سويسرا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maggi",
+          "quote": "Maggi (German: [ˈmaɡi] , Swiss Standard German: ['maddʒi], Italian: [ˈmaddʒi]) is a Swiss brand of seasonings, instant soups, and noodles that originated in Switzerland in the late 19th century."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "maggi-maker",
+      "subjectKey": "maggi",
+      "subject_ar": "ماجي",
+      "kind": "maker",
+      "claim_ar": "ماجي: نستله منذ 1947",
+      "value": "Nestlé",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maggi",
+          "quote": "In 1947, the Maggi brand was acquired by the Swiss giant Nestlé."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "maggi-launch-year",
+      "subjectKey": "maggi",
+      "subject_ar": "ماجي",
+      "kind": "launch-year",
+      "claim_ar": "أنتج ماجي بهارات «ماجي» صناعياً أول مرة عام 1886",
+      "value": 1886,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maggi",
+          "quote": "In 1886, Maggi produced acid-hydrolyzed vegetable protein product industrially for the first time, producing the new \"Maggi seasoning\"."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Maggi started selling legume flour 1884; seasoning 1886. Ambiguous: pick definition."
+    },
+    {
+      "id": "heinz-ketchup-origin",
+      "subjectKey": "heinz-ketchup",
+      "subject_ar": "كاتشب هاينز",
+      "kind": "origin",
+      "claim_ar": "كاتشب هاينز: أمريكا",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Heinz",
+          "quote": "The H. J. Heinz Company, commonly known as Heinz (), was an American food processing company headquartered at One PPG Place in Pittsburgh, Pennsylvania."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "heinz-ketchup-maker",
+      "subjectKey": "heinz-ketchup",
+      "subject_ar": "كاتشب هاينز",
+      "kind": "maker",
+      "claim_ar": "كاتشب هاينز: كرافت هاينز",
+      "value": "Kraft Heinz",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Heinz_Tomato_Ketchup",
+          "quote": "Heinz Tomato Ketchup is a brand of ketchup manufactured by Heinz, a division of Kraft Heinz."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "heinz-ketchup-launch-year",
+      "subjectKey": "heinz-ketchup",
+      "subject_ar": "كاتشب هاينز",
+      "kind": "launch-year",
+      "claim_ar": "سُوِّق أول مرة (باسم catsup) عام 1876",
+      "value": 1876,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Heinz_Tomato_Ketchup",
+          "quote": "It was first marketed as \"catsup\" in 1876."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "goody-tuna-origin",
+      "subjectKey": "goody-tuna",
+      "subject_ar": "تونة قودي",
+      "kind": "origin",
+      "claim_ar": "تونة قودي: الأصل",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found for the Goody brand.",
+      "clarityFlag": "Brand «قودي» not verified; suggest drop unless owner supplies maker."
+    },
+    {
+      "id": "goody-tuna-launch-year",
+      "subjectKey": "goody-tuna",
+      "subject_ar": "تونة قودي",
+      "kind": "launch-year",
+      "claim_ar": "تونة قودي: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "goody-mayo-origin",
+      "subjectKey": "goody-mayo",
+      "subject_ar": "مايونيز قودي",
+      "kind": "origin",
+      "claim_ar": "مايونيز قودي: الأصل",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found for the Goody brand.",
+      "clarityFlag": "Brand «قودي» not verified; suggest drop unless owner supplies maker."
+    },
+    {
+      "id": "goody-mayo-launch-year",
+      "subjectKey": "goody-mayo",
+      "subject_ar": "مايونيز قودي",
+      "kind": "launch-year",
+      "claim_ar": "مايونيز قودي: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "afia-maker",
+      "subjectKey": "afia",
+      "subject_ar": "زيت عافية",
+      "kind": "maker",
+      "claim_ar": "عافية: ضمن منتجات صافولا للأغذية (صافولا تأسست 1979، المكتب الرئيسي جدة)",
+      "value": "Savola Group",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Savola (official site, Arabic)",
+          "url": "https://savola.com/en/about-us/history",
+          "quote": "زيوت الطعام والسمن النباتي (عافية، شمس، العربي ، روابي وجنة)"
+        },
+        {
+          "name": "Savola (official site, Arabic)",
+          "url": "https://savola.com/en/about-us/history",
+          "quote": "تأسست عام 1979م"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Savola main office: Jeddah (Savola Tower). Brand launch 1980 appears in search summaries (savola.com text not read) - unverified."
+    },
+    {
+      "id": "afia-origin",
+      "subjectKey": "afia",
+      "subject_ar": "زيت عافية",
+      "kind": "origin",
+      "claim_ar": "عافية: السعودية",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Savola_Group",
+          "quote": "The Savola Group (Arabic: مجموعة صافولا) is a Saudi Arabian industrial company."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "afia-launch-year",
+      "subjectKey": "afia",
+      "subject_ar": "زيت عافية",
+      "kind": "launch-year",
+      "claim_ar": "عافية: سنة الإطلاق (1980؟)",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Search summary: «Since 1980, Afia has been a symbol of quality»; the savola.com page opened did not state it."
+    },
+    {
+      "id": "abu-kass-maker",
+      "subjectKey": "abu-kass",
+      "subject_ar": "رز أبو كاس",
+      "kind": "maker",
+      "claim_ar": "أبو كاس: الشركة",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "A Spinneys listing (via search) calls it a Saudi brand; no company history found."
+    },
+    {
+      "id": "abu-kass-launch-year",
+      "subjectKey": "abu-kass",
+      "subject_ar": "رز أبو كاس",
+      "kind": "launch-year",
+      "claim_ar": "أبو كاس: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "al-shalan-maker",
+      "subjectKey": "al-shalan",
+      "subject_ar": "رز الشعلان",
+      "kind": "maker",
+      "claim_ar": "الشعلان: «أقدم منتج للأرز في السعودية ومالك علامة Rice King» (أرجام)",
+      "value": "Alshalan (Rice King)",
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Argaam",
+          "url": "https://www.argaam.com/en/article/articledetail/id/517914",
+          "quote": "Alshalan, Saudi Arabia's oldest rice producer and owner of the Rice King brand"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Founding 1951 (Dammam) is from a Gulfood listing seen in search results, not opened.",
+      "clarityFlag": "Alshalan's brand per Argaam is «Rice King»; «رز الشعلان» as a pack name not confirmed."
+    },
+    {
+      "id": "al-shalan-launch-year",
+      "subjectKey": "al-shalan",
+      "subject_ar": "رز الشعلان",
+      "kind": "launch-year",
+      "claim_ar": "الشعلان: سنة التأسيس",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "1951 only in an unopened Gulfood listing."
+    },
+    {
+      "id": "kelloggs-cornflakes-origin",
+      "subjectKey": "kelloggs-cornflakes",
+      "subject_ar": "كورن فليكس كيلوقز",
+      "kind": "origin",
+      "claim_ar": "كورن فليكس: أمريكا (باتل كريك)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Corn_flakes",
+          "quote": "The cereal, originally made with wheat, was created by Will Kellogg in 1894 for patients at the Battle Creek Sanitarium where he worked with his brother John Kellogg who was the superintendent."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kelloggs-cornflakes-launch-year",
+      "subjectKey": "kelloggs-cornflakes",
+      "subject_ar": "كورن فليكس كيلوقز",
+      "kind": "launch-year",
+      "claim_ar": "ابتكر ويل كيلوغ الكورن فليكس عام 1894",
+      "value": 1894,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Corn_flakes",
+          "quote": "The cereal, originally made with wheat, was created by Will Kellogg in 1894 for patients at the Battle Creek Sanitarium where he worked with his brother John Kellogg who was the superintendent."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Kellogg Company founded later; patent 1896."
+    },
+    {
+      "id": "kelloggs-cornflakes-maker",
+      "subjectKey": "kelloggs-cornflakes",
+      "subject_ar": "كورن فليكس كيلوقز",
+      "kind": "maker",
+      "claim_ar": "كيلوقز: المالك اليوم",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Kellogg split (WK Kellogg Co vs Kellanova) not confirmed for the Saudi pack."
+    },
+    {
+      "id": "coco-pops-origin",
+      "subjectKey": "coco-pops",
+      "subject_ar": "كوكو بوبس",
+      "kind": "origin",
+      "claim_ar": "كوكو بوبس: أمريكا (ظهر باسم Cocoa Krispies 1958)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cocoa_Krispies",
+          "quote": "The cereal was introduced in the United States in 1958."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "coco-pops-maker",
+      "subjectKey": "coco-pops",
+      "subject_ar": "كوكو بوبس",
+      "kind": "maker",
+      "claim_ar": "كوكو بوبس: WK Kellogg Co",
+      "value": "WK Kellogg Co",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cocoa_Krispies",
+          "quote": "Cocoa Krispies (also known as Choco Krispis, Choco Krispies, Coco Pops, Choco Pops depending on region) is a breakfast cereal produced by WK Kellogg Co (formerly Kellogg's) marketed both as a boxed cereal and as a snack bar with a 'dried milk' covered bottom."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "coco-pops-launch-year",
+      "subjectKey": "coco-pops",
+      "subject_ar": "كوكو بوبس",
+      "kind": "launch-year",
+      "claim_ar": "ظهر كوكو بوبس في أمريكا 1958 وبريطانيا 1963 (يُباع باسم Coco Pops في السعودية)",
+      "value": {
+        "us-cocoa-krispies": 1958,
+        "uk-coco-pops": 1963
+      },
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cocoa_Krispies",
+          "quote": "The cereal was introduced in the United States in 1958."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cocoa_Krispies",
+          "quote": "It was introduced in the United Kingdom as Coco Pops in 1963, and is also known by that name in the Netherlands, Denmark, Saudi Arabia, Nigeria, Bulgaria, Ghana, Malta, New Zealand, Republic of Ireland, Finland, France, Italy, Greece, Sweden, Belgium, South Africa, Kenya, Uganda, Ukraine, Botswana, Hong Kong, Lebanon, Australia, Turkey, and South Korea."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Not a conflict of sources but two definitions (US 1958 / name Coco Pops 1963); Wikipedia lists Saudi Arabia among countries using the name Coco Pops."
+    },
+    {
+      "id": "cerelac-maker",
+      "subjectKey": "cerelac",
+      "subject_ar": "سيريلاك",
+      "kind": "maker",
+      "claim_ar": "سيريلاك: نستله",
+      "value": "Nestlé",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cerelac",
+          "quote": "Cerelac is a brand of instant cereal made by Nestlé."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "cerelac-launch-year",
+      "subjectKey": "cerelac",
+      "subject_ar": "سيريلاك",
+      "kind": "launch-year",
+      "claim_ar": "سُجّلت علامة سيريلاك أول مرة عام 1949",
+      "value": 1949,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cerelac",
+          "quote": "The brand was first registered in 1949 and is sold in many countries."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Brand registration, not necessarily first sale."
+    },
+    {
+      "id": "cerelac-origin",
+      "subjectKey": "cerelac",
+      "subject_ar": "سيريلاك",
+      "kind": "origin",
+      "claim_ar": "سيريلاك: بلد المنشأ",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Nestlé is Swiss but the source does not state where Cerelac originated."
+    },
+    {
+      "id": "nescafe-3in1-origin",
+      "subjectKey": "nescafe-3in1",
+      "subject_ar": "نسكافيه ٣ في ١",
+      "kind": "origin",
+      "claim_ar": "نسكافيه (العلامة): سويسرا",
+      "value": "سويسرا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nescafé",
+          "quote": "Nestlé first introduced their flagship coffee brand in Switzerland on April 1, 1938."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Brand, not the 3-in-1 sachet."
+    },
+    {
+      "id": "nescafe-3in1-maker",
+      "subjectKey": "nescafe-3in1",
+      "subject_ar": "نسكافيه ٣ في ١",
+      "kind": "maker",
+      "claim_ar": "نسكافيه: نستله",
+      "value": "Nestlé",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nescafé",
+          "quote": "Nescafé is a brand of instant coffee sold by the multinational food and drink corporation Nestlé."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "nescafe-3in1-launch-year",
+      "subjectKey": "nescafe-3in1",
+      "subject_ar": "نسكافيه ٣ في ١",
+      "kind": "launch-year",
+      "claim_ar": "طُرحت نسكافيه في سويسرا 1 أبريل 1938",
+      "value": 1938,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nescafé",
+          "quote": "Nestlé first introduced their flagship coffee brand in Switzerland on April 1, 1938."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Brand launch; the 3in1 sachet launch year not found."
+    },
+    {
+      "id": "lipton-tea-origin",
+      "subjectKey": "lipton-tea",
+      "subject_ar": "شاي ليبتون",
+      "kind": "origin",
+      "claim_ar": "ليبتون: بريطانيا (توماس ليبتون، غلاسكو)",
+      "value": "بريطانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lipton",
+          "quote": "Lipton is a British brand owned by PepsiCo and Lipton Teas and Infusions."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lipton-tea-maker",
+      "subjectKey": "lipton-tea",
+      "subject_ar": "شاي ليبتون",
+      "kind": "maker",
+      "claim_ar": "شاي ليبتون: Lipton Teas and Infusions (اشترتها CVC من يونيليفر 2022)",
+      "value": "Lipton Teas and Infusions (CVC Capital Partners)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lipton",
+          "quote": "The brand was purchased in 2022 by CVC Capital Partners from Unilever."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lipton-tea-launch-year",
+      "subjectKey": "lipton-tea",
+      "subject_ar": "شاي ليبتون",
+      "kind": "launch-year",
+      "claim_ar": "باعت ليبتون الشاي منذ 1890 (المتجر 1871)",
+      "value": 1890,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lipton",
+          "quote": "The brand was used for various consumer goods sold in Lipton stores, including tea from 1890, for which Lipton is now best known."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Shop opened 1871; Yellow Label specifically not dated."
+    },
+    {
+      "id": "rabea-tea-maker",
+      "subjectKey": "rabea-tea",
+      "subject_ar": "شاي ربيع",
+      "kind": "maker",
+      "claim_ar": "شاي ربيع: الشركة",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Search summary only (rabea: A.M.S. Baeshen & Co., Jeddah); Saudi Gazette page returned HTTP 402; Alkbous page not found."
+    },
+    {
+      "id": "rabea-tea-launch-year",
+      "subjectKey": "rabea-tea",
+      "subject_ar": "شاي ربيع",
+      "kind": "launch-year",
+      "claim_ar": "شاي ربيع: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "rabea-tea-origin",
+      "subjectKey": "rabea-tea",
+      "subject_ar": "شاي ربيع",
+      "kind": "origin",
+      "claim_ar": "شاي ربيع: الأصل",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Saudi brand assumed; no page opened confirming."
+    },
+    {
+      "id": "alkbous-tea-maker",
+      "subjectKey": "alkbous-tea",
+      "subject_ar": "شاي الكبوس",
+      "kind": "maker",
+      "claim_ar": "شاي الكبوس: الشركة",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Search summary only (rabea: A.M.S. Baeshen & Co., Jeddah); Saudi Gazette page returned HTTP 402; Alkbous page not found."
+    },
+    {
+      "id": "alkbous-tea-launch-year",
+      "subjectKey": "alkbous-tea",
+      "subject_ar": "شاي الكبوس",
+      "kind": "launch-year",
+      "claim_ar": "شاي الكبوس: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "alkbous-tea-origin",
+      "subjectKey": "alkbous-tea",
+      "subject_ar": "شاي الكبوس",
+      "kind": "origin",
+      "claim_ar": "شاي الكبوس: الأصل",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Saudi brand assumed; no page opened confirming."
+    },
+    {
+      "id": "tahina-halawa-origin",
+      "subjectKey": "tahina-halawa",
+      "subject_ar": "حلاوة طحينية",
+      "kind": "origin",
+      "claim_ar": "حلاوة طحينية: منتج عام وليس علامة",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Generic product (halva: Wikipedia says originated in Persia, contested); no single brand.",
+      "clarityFlag": "Generic product, not a brand: remove from origin/launch/colour families or name a brand (e.g. Al Wadi)."
+    },
+    {
+      "id": "quaker-origin",
+      "subjectKey": "quaker",
+      "subject_ar": "شوفان كويكر",
+      "kind": "origin",
+      "claim_ar": "كويكر: أمريكا (أوهايو)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Quaker_Oats_Company",
+          "quote": "The Quaker Oats Company, known as Quaker, is an American food conglomerate based in Chicago, Illinois."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "quaker-maker",
+      "subjectKey": "quaker",
+      "subject_ar": "شوفان كويكر",
+      "kind": "maker",
+      "claim_ar": "كويكر: بيبسيكو (منذ 2001)",
+      "value": "PepsiCo",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Quaker_Oats_Company",
+          "quote": "In 2001, PepsiCo bought Quaker Oats for $14 billion, primarily to acquire the Gatorade brand."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "quaker-launch-year",
+      "subjectKey": "quaker",
+      "subject_ar": "شوفان كويكر",
+      "kind": "launch-year",
+      "claim_ar": "تأسست شركة Quaker Mill في رافينا، أوهايو عام 1877",
+      "value": 1877,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Quaker_Oats_Company",
+          "quote": "The company was founded in 1877 in Ravenna, Ohio, as the Quaker Mill Company."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Company founding; oats product year not separately stated."
+    },
+    {
+      "id": "magnum-origin",
+      "subjectKey": "magnum",
+      "subject_ar": "ماغنوم",
+      "kind": "origin",
+      "claim_ar": "ماغنوم: الدنمارك (آرهوس)",
+      "value": "الدنمارك",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Magnum_(ice_cream)",
+          "quote": "The ice cream today known as Magnum was developed in Aarhus, Denmark, in the late 1980s by Mogens Vigh-Larsen (1935–2019), then technical director of Frisko, which is an ice cream maker."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise: Unilever/Dutch brand but Danish origin."
+    },
+    {
+      "id": "magnum-maker",
+      "subjectKey": "magnum",
+      "subject_ar": "ماغنوم",
+      "kind": "maker",
+      "claim_ar": "ماغنوم: The Magnum Ice Cream Company",
+      "value": "The Magnum Ice Cream Company",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Magnum_(ice_cream)",
+          "quote": "Magnum is a brand of ice cream and the company's namesake, originally developed and produced by Frisko in Aarhus, Denmark, a part of the Dutch company The Magnum Ice Cream Company (TMICC)."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "magnum-launch-year",
+      "subjectKey": "magnum",
+      "subject_ar": "ماغنوم",
+      "kind": "launch-year",
+      "claim_ar": "دخل ماغنوم الإنتاج خريف 1988",
+      "value": 1988,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Magnum_(ice_cream)",
+          "quote": "It was put into production in autumn 1988 and originally manufactured by Frisko in Denmark."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "cornetto-origin",
+      "subjectKey": "cornetto",
+      "subject_ar": "كورنيتو",
+      "kind": "origin",
+      "claim_ar": "كورنيتو: إيطاليا (نابولي)",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cornetto_(frozen_dessert)",
+          "quote": "Cornetto (Italian: [korˈnetto]; 'little horn') is an Italian brand of ice cream cone dessert, which is manufactured and owned by The Magnum Ice Cream Company."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cornetto_(frozen_dessert)",
+          "quote": "In 1959, Spica and Mario Faccenda, two Italian ice cream manufacturers based in Naples, overcame this problem by insulating the inside of the waffle cone from the ice cream with a coating of oil, sugar, and chocolate."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "cornetto-maker",
+      "subjectKey": "cornetto",
+      "subject_ar": "كورنيتو",
+      "kind": "maker",
+      "claim_ar": "كورنيتو: The Magnum Ice Cream Company",
+      "value": "The Magnum Ice Cream Company",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cornetto_(frozen_dessert)",
+          "quote": "Cornetto (Italian: [korˈnetto]; 'little horn') is an Italian brand of ice cream cone dessert, which is manufactured and owned by The Magnum Ice Cream Company."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "cornetto-launch-year",
+      "subjectKey": "cornetto",
+      "subject_ar": "كورنيتو",
+      "kind": "launch-year",
+      "claim_ar": "حلّ الإخوان فاتشيندا مشكلة الكورنيت عام 1959 في نابولي",
+      "value": 1959,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cornetto_(frozen_dessert)",
+          "quote": "In 1959, Spica and Mario Faccenda, two Italian ice cream manufacturers based in Naples, overcame this problem by insulating the inside of the waffle cone from the ice cream with a coating of oil, sugar, and chocolate."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Unilever acquired Spica 1962. 1959 is the invention of the insulated cone; exact brand-launch year not stated."
+    },
+    {
+      "id": "saudia-icecream-maker",
+      "subjectKey": "saudia-icecream",
+      "subject_ar": "آيس كريم السعودية",
+      "kind": "maker",
+      "claim_ar": "آيس كريم «سعودية» = علامة Saudia من سدافكو",
+      "value": "SADAFCO",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Saudia_Dairy_and_Foodstuff_Co.",
+          "quote": "The company produces a wide range of dairy and food products, including milk, tomato paste, ice cream, and snacks under the Saudia brand."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "",
+      "clarityFlag": "Name «آيس كريم السعودية» is the Saudia (سدافكو) brand; check label. Ice-cream launch year not found."
+    },
+    {
+      "id": "saudia-icecream-launch-year",
+      "subjectKey": "saudia-icecream",
+      "subject_ar": "آيس كريم السعودية",
+      "kind": "launch-year",
+      "claim_ar": "آيس كريم سدافكو: سنة الإطلاق",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found (company 1976/1977 only)."
+    },
+    {
+      "id": "saudia-icecream-origin",
+      "subjectKey": "saudia-icecream",
+      "subject_ar": "آيس كريم السعودية",
+      "kind": "origin",
+      "claim_ar": "سدافكو: السعودية",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Saudia_Dairy_and_Foodstuff_Co.",
+          "quote": "Saudia Dairy and Foodstuff Co. (SADAFCO) is a Saudi Arabia-based dairy company."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "skittles-origin",
+      "subjectKey": "skittles",
+      "subject_ar": "سكيتلز",
+      "kind": "origin",
+      "claim_ar": "سكيتلز: بريطانيا (1971)",
+      "value": "بريطانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Skittles_(confectionery)",
+          "quote": "Skittles were introduced in 1971 by Jack Candies, a British distributor for Mars, Incorporated."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise: many assume American."
+    },
+    {
+      "id": "skittles-maker",
+      "subjectKey": "skittles",
+      "subject_ar": "سكيتلز",
+      "kind": "maker",
+      "claim_ar": "سكيتلز: Wrigley (مارس)",
+      "value": "Wrigley (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Skittles_(confectionery)",
+          "quote": "Skittles are multicolored fruit-flavored lentil-shaped sweets produced and marketed by the Wrigley Company, a division of Mars Inc. Skittles consist of hard sugar shells imprinted with the letter 'S' in lowercase, similar to M&M's which have the letter 'M'."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "skittles-launch-year",
+      "subjectKey": "skittles",
+      "subject_ar": "سكيتلز",
+      "kind": "launch-year",
+      "claim_ar": "قُدِّمت سكيتلز عام 1971",
+      "value": 1971,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Skittles_(confectionery)",
+          "quote": "Skittles were introduced in 1971 by Jack Candies, a British distributor for Mars, Incorporated."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "chupa-chups-origin",
+      "subjectKey": "chupa-chups",
+      "subject_ar": "تشوبا تشوبس",
+      "kind": "origin",
+      "claim_ar": "تشوبا تشوبس: إسبانيا",
+      "value": "إسبانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Chupa_Chups",
+          "quote": "Chupa Chups (Spanish pronunciation: [ˈtʃupa ˈtʃups]) is a Spanish brand of confectionery found in over 150 countries."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Founded by Enric Bernat; now owned by Perfetti Van Melle."
+    },
+    {
+      "id": "chupa-chups-maker",
+      "subjectKey": "chupa-chups",
+      "subject_ar": "تشوبا تشوبس",
+      "kind": "maker",
+      "claim_ar": "تشوبا تشوبس: Perfetti Van Melle",
+      "value": "Perfetti Van Melle",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Chupa_Chups",
+          "quote": "It was founded in 1958 by Enric Bernat and is owned by the Italian-Dutch company Perfetti Van Melle."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "chupa-chups-launch-year",
+      "subjectKey": "chupa-chups",
+      "subject_ar": "تشوبا تشوبس",
+      "kind": "launch-year",
+      "claim_ar": "تأسست الشركة 1958 وسُمّيت تشوبا تشوبس 1961",
+      "value": 1958,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Chupa_Chups",
+          "quote": "It was founded in 1958 by Enric Bernat and is owned by the Italian-Dutch company Perfetti Van Melle."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Chupa_Chups",
+          "quote": "By 1958, he controlled 100% of the capital of Granja Asturias and renamed the company Chupa Chups in 1961."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "1958 = company founding; 1961 = name. Ambiguous definition."
+    },
+    {
+      "id": "mentos-maker",
+      "subjectKey": "mentos",
+      "subject_ar": "منتوس",
+      "kind": "maker",
+      "claim_ar": "منتوس: Perfetti Van Melle",
+      "value": "Perfetti Van Melle",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mentos",
+          "quote": "Mentos are a brand of packaged scotch mints or mint-flavored candies owned by the Italian-Dutch company Perfetti Van Melle."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mentos-launch-year",
+      "subjectKey": "mentos",
+      "subject_ar": "منتوس",
+      "kind": "launch-year",
+      "claim_ar": "أُنتجت منتوس لأول مرة عام 1932",
+      "value": 1932,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mentos",
+          "quote": "First produced in 1932, they are now sold in more than 130 countries."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mentos-origin",
+      "subjectKey": "mentos",
+      "subject_ar": "منتوس",
+      "kind": "origin",
+      "claim_ar": "منتوس: بلد المنشأ",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia says only that testing happened in the Netherlands; original country not stated."
+    },
+    {
+      "id": "tic-tac-origin",
+      "subjectKey": "tic-tac",
+      "subject_ar": "تيك تاك",
+      "kind": "origin",
+      "claim_ar": "تيك تاك: إيطاليا (فيريرو)",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tic_Tac",
+          "quote": "Tic Tac (stylised in lowercase) is a brand of small, hard mint manufactured by the Italian company Ferrero."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "tic-tac-maker",
+      "subjectKey": "tic-tac",
+      "subject_ar": "تيك تاك",
+      "kind": "maker",
+      "claim_ar": "تيك تاك: فيريرو",
+      "value": "Ferrero",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tic_Tac",
+          "quote": "Tic Tac (stylised in lowercase) is a brand of small, hard mint manufactured by the Italian company Ferrero."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "tic-tac-launch-year",
+      "subjectKey": "tic-tac",
+      "subject_ar": "تيك تاك",
+      "kind": "launch-year",
+      "claim_ar": "أطلقت فيريرو تيك تاك عام 1969 باسم Refreshing Mints",
+      "value": 1969,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Tic_Tac",
+          "quote": "Tic Tac were first introduced by Ferrero in 1969, under the name \"Refreshing Mints\"."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "trident-origin",
+      "subjectKey": "trident",
+      "subject_ar": "ترايدنت",
+      "kind": "origin",
+      "claim_ar": "ترايدنت: أمريكا (American Chicle)",
+      "value": "أمريكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Trident_(gum)",
+          "quote": "It was originally introduced by American Chicle Company in 1960 shortly before it was bought by Warner-Lambert in 1962."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "trident-maker",
+      "subjectKey": "trident",
+      "subject_ar": "ترايدنت",
+      "kind": "maker",
+      "claim_ar": "ترايدنت: Perfetti Van Melle",
+      "value": "Perfetti Van Melle",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Trident_(gum)",
+          "quote": "Trident is a brand of sugar-free chewing gum owned by the Italian-Dutch company Perfetti Van Melle."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia: Perfetti brand outside US; in the US Mondelez owns it (not verified). Check Saudi pack."
+    },
+    {
+      "id": "trident-launch-year",
+      "subjectKey": "trident",
+      "subject_ar": "ترايدنت",
+      "kind": "launch-year",
+      "claim_ar": "طُرح ترايدنت عام 1960",
+      "value": 1960,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Trident_(gum)",
+          "quote": "It was originally introduced by American Chicle Company in 1960 shortly before it was bought by Warner-Lambert in 1962."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "smarties-origin",
+      "subjectKey": "smarties",
+      "subject_ar": "سمارتيز",
+      "kind": "origin",
+      "claim_ar": "سمارتيز: بريطانيا (يورك، راونتريز)",
+      "value": "بريطانيا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Smarties",
+          "quote": "They were first manufactured in 1937 by British company H.I."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "smarties-maker",
+      "subjectKey": "smarties",
+      "subject_ar": "سمارتيز",
+      "kind": "maker",
+      "claim_ar": "سمارتيز: نستله",
+      "value": "Nestlé",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Smarties",
+          "quote": "Smarties are dragée chocolate confections marketed by Swiss company Nestlé."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "smarties-launch-year",
+      "subjectKey": "smarties",
+      "subject_ar": "سمارتيز",
+      "kind": "launch-year",
+      "claim_ar": "سُمّيت Smarties Chocolate Beans عام 1937",
+      "value": 1937,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Smarties",
+          "quote": "They were first manufactured in 1937 by British company H.I."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "vimto-pack-colour",
+      "subjectKey": "vimto",
+      "subject_ar": "فيمتو",
+      "kind": "pack-colour",
+      "claim_ar": "فيمتو: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "tang-pack-colour",
+      "subjectKey": "tang",
+      "subject_ar": "تانج",
+      "kind": "pack-colour",
+      "claim_ar": "تانج: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "pepsi-pack-colour",
+      "subjectKey": "pepsi",
+      "subject_ar": "بيبسي",
+      "kind": "pack-colour",
+      "claim_ar": "بيبسي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "coca-cola-pack-colour",
+      "subjectKey": "coca-cola",
+      "subject_ar": "كوكاكولا",
+      "kind": "pack-colour",
+      "claim_ar": "كوكاكولا: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "7up-pack-colour",
+      "subjectKey": "7up",
+      "subject_ar": "سفن أب",
+      "kind": "pack-colour",
+      "claim_ar": "سفن أب: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "mirinda-pack-colour",
+      "subjectKey": "mirinda",
+      "subject_ar": "ميرندا",
+      "kind": "pack-colour",
+      "claim_ar": "ميرندا: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "mountain-dew-pack-colour",
+      "subjectKey": "mountain-dew",
+      "subject_ar": "ماونتن ديو",
+      "kind": "pack-colour",
+      "claim_ar": "ماونتن ديو: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "red-bull-pack-colour",
+      "subjectKey": "red-bull",
+      "subject_ar": "ريد بول",
+      "kind": "pack-colour",
+      "claim_ar": "ريد بول: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "code-red-pack-colour",
+      "subjectKey": "code-red",
+      "subject_ar": "كود رد",
+      "kind": "pack-colour",
+      "claim_ar": "كود رد: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "barbican-pack-colour",
+      "subjectKey": "barbican",
+      "subject_ar": "باربيكان",
+      "kind": "pack-colour",
+      "claim_ar": "باربيكان: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "moussy-pack-colour",
+      "subjectKey": "moussy",
+      "subject_ar": "موسي",
+      "kind": "pack-colour",
+      "claim_ar": "موسي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "suntop-pack-colour",
+      "subjectKey": "suntop",
+      "subject_ar": "سن توب",
+      "kind": "pack-colour",
+      "claim_ar": "سن توب: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "rani-pack-colour",
+      "subjectKey": "rani",
+      "subject_ar": "راني",
+      "kind": "pack-colour",
+      "claim_ar": "راني: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "lipton-ice-pack-colour",
+      "subjectKey": "lipton-ice",
+      "subject_ar": "ليبتون آيس تي",
+      "kind": "pack-colour",
+      "claim_ar": "ليبتون آيس تي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "almarai-juice-pack-colour",
+      "subjectKey": "almarai-juice",
+      "subject_ar": "عصير المراعي",
+      "kind": "pack-colour",
+      "claim_ar": "عصير المراعي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "nova-pack-colour",
+      "subjectKey": "nova",
+      "subject_ar": "نوفا",
+      "kind": "pack-colour",
+      "claim_ar": "نوفا: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "berain-pack-colour",
+      "subjectKey": "berain",
+      "subject_ar": "بيرين",
+      "kind": "pack-colour",
+      "claim_ar": "بيرين: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "aquafina-pack-colour",
+      "subjectKey": "aquafina",
+      "subject_ar": "أكوافينا",
+      "kind": "pack-colour",
+      "claim_ar": "أكوافينا: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "hana-pack-colour",
+      "subjectKey": "hana",
+      "subject_ar": "هنا",
+      "kind": "pack-colour",
+      "claim_ar": "هنا: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "almarai-milk-pack-colour",
+      "subjectKey": "almarai-milk",
+      "subject_ar": "حليب المراعي",
+      "kind": "pack-colour",
+      "claim_ar": "حليب المراعي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "nadec-milk-pack-colour",
+      "subjectKey": "nadec-milk",
+      "subject_ar": "حليب نادك",
+      "kind": "pack-colour",
+      "claim_ar": "حليب نادك: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "alsafi-pack-colour",
+      "subjectKey": "alsafi",
+      "subject_ar": "حليب الصافي",
+      "kind": "pack-colour",
+      "claim_ar": "حليب الصافي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "saudia-milk-pack-colour",
+      "subjectKey": "saudia-milk",
+      "subject_ar": "حليب السعودية",
+      "kind": "pack-colour",
+      "claim_ar": "حليب السعودية: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "rainbow-pack-colour",
+      "subjectKey": "rainbow",
+      "subject_ar": "حليب أبو قوس",
+      "kind": "pack-colour",
+      "claim_ar": "حليب أبو قوس: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "nido-pack-colour",
+      "subjectKey": "nido",
+      "subject_ar": "نيدو",
+      "kind": "pack-colour",
+      "claim_ar": "نيدو: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "laban-almarai-pack-colour",
+      "subjectKey": "laban-almarai",
+      "subject_ar": "لبن المراعي",
+      "kind": "pack-colour",
+      "claim_ar": "لبن المراعي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "kiri-pack-colour",
+      "subjectKey": "kiri",
+      "subject_ar": "كيري",
+      "kind": "pack-colour",
+      "claim_ar": "كيري: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "laughing-cow-pack-colour",
+      "subjectKey": "laughing-cow",
+      "subject_ar": "البقرة الضاحكة",
+      "kind": "pack-colour",
+      "claim_ar": "البقرة الضاحكة: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "puck-pack-colour",
+      "subjectKey": "puck",
+      "subject_ar": "بوك",
+      "kind": "pack-colour",
+      "claim_ar": "بوك: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "kraft-cheese-pack-colour",
+      "subjectKey": "kraft-cheese",
+      "subject_ar": "جبنة كرافت",
+      "kind": "pack-colour",
+      "claim_ar": "جبنة كرافت: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "almarai-labneh-pack-colour",
+      "subjectKey": "almarai-labneh",
+      "subject_ar": "لبنة المراعي",
+      "kind": "pack-colour",
+      "claim_ar": "لبنة المراعي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "activia-pack-colour",
+      "subjectKey": "activia",
+      "subject_ar": "أكتيفيا",
+      "kind": "pack-colour",
+      "claim_ar": "أكتيفيا: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "indomie-pack-colour",
+      "subjectKey": "indomie",
+      "subject_ar": "إندومي",
+      "kind": "pack-colour",
+      "claim_ar": "إندومي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "maggi-pack-colour",
+      "subjectKey": "maggi",
+      "subject_ar": "ماجي",
+      "kind": "pack-colour",
+      "claim_ar": "ماجي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "heinz-ketchup-pack-colour",
+      "subjectKey": "heinz-ketchup",
+      "subject_ar": "كاتشب هاينز",
+      "kind": "pack-colour",
+      "claim_ar": "كاتشب هاينز: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "goody-tuna-pack-colour",
+      "subjectKey": "goody-tuna",
+      "subject_ar": "تونة قودي",
+      "kind": "pack-colour",
+      "claim_ar": "تونة قودي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "afia-pack-colour",
+      "subjectKey": "afia",
+      "subject_ar": "زيت عافية",
+      "kind": "pack-colour",
+      "claim_ar": "زيت عافية: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "abu-kass-pack-colour",
+      "subjectKey": "abu-kass",
+      "subject_ar": "رز أبو كاس",
+      "kind": "pack-colour",
+      "claim_ar": "رز أبو كاس: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "al-shalan-pack-colour",
+      "subjectKey": "al-shalan",
+      "subject_ar": "رز الشعلان",
+      "kind": "pack-colour",
+      "claim_ar": "رز الشعلان: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "kelloggs-cornflakes-pack-colour",
+      "subjectKey": "kelloggs-cornflakes",
+      "subject_ar": "كورن فليكس كيلوقز",
+      "kind": "pack-colour",
+      "claim_ar": "كورن فليكس كيلوقز: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "coco-pops-pack-colour",
+      "subjectKey": "coco-pops",
+      "subject_ar": "كوكو بوبس",
+      "kind": "pack-colour",
+      "claim_ar": "كوكو بوبس: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "cerelac-pack-colour",
+      "subjectKey": "cerelac",
+      "subject_ar": "سيريلاك",
+      "kind": "pack-colour",
+      "claim_ar": "سيريلاك: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "nescafe-3in1-pack-colour",
+      "subjectKey": "nescafe-3in1",
+      "subject_ar": "نسكافيه ٣ في ١",
+      "kind": "pack-colour",
+      "claim_ar": "نسكافيه ٣ في ١: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "lipton-tea-pack-colour",
+      "subjectKey": "lipton-tea",
+      "subject_ar": "شاي ليبتون",
+      "kind": "pack-colour",
+      "claim_ar": "شاي ليبتون: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "rabea-tea-pack-colour",
+      "subjectKey": "rabea-tea",
+      "subject_ar": "شاي ربيع",
+      "kind": "pack-colour",
+      "claim_ar": "شاي ربيع: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "alkbous-tea-pack-colour",
+      "subjectKey": "alkbous-tea",
+      "subject_ar": "شاي الكبوس",
+      "kind": "pack-colour",
+      "claim_ar": "شاي الكبوس: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "tahina-halawa-pack-colour",
+      "subjectKey": "tahina-halawa",
+      "subject_ar": "حلاوة طحينية",
+      "kind": "pack-colour",
+      "claim_ar": "حلاوة طحينية: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "quaker-pack-colour",
+      "subjectKey": "quaker",
+      "subject_ar": "شوفان كويكر",
+      "kind": "pack-colour",
+      "claim_ar": "شوفان كويكر: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "goody-mayo-pack-colour",
+      "subjectKey": "goody-mayo",
+      "subject_ar": "مايونيز قودي",
+      "kind": "pack-colour",
+      "claim_ar": "مايونيز قودي: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "magnum-pack-colour",
+      "subjectKey": "magnum",
+      "subject_ar": "ماغنوم",
+      "kind": "pack-colour",
+      "claim_ar": "ماغنوم: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "cornetto-pack-colour",
+      "subjectKey": "cornetto",
+      "subject_ar": "كورنيتو",
+      "kind": "pack-colour",
+      "claim_ar": "كورنيتو: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "saudia-icecream-pack-colour",
+      "subjectKey": "saudia-icecream",
+      "subject_ar": "آيس كريم السعودية",
+      "kind": "pack-colour",
+      "claim_ar": "آيس كريم السعودية: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "skittles-pack-colour",
+      "subjectKey": "skittles",
+      "subject_ar": "سكيتلز",
+      "kind": "pack-colour",
+      "claim_ar": "سكيتلز: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "chupa-chups-pack-colour",
+      "subjectKey": "chupa-chups",
+      "subject_ar": "تشوبا تشوبس",
+      "kind": "pack-colour",
+      "claim_ar": "تشوبا تشوبس: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "mentos-pack-colour",
+      "subjectKey": "mentos",
+      "subject_ar": "منتوس",
+      "kind": "pack-colour",
+      "claim_ar": "منتوس: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "tic-tac-pack-colour",
+      "subjectKey": "tic-tac",
+      "subject_ar": "تيك تاك",
+      "kind": "pack-colour",
+      "claim_ar": "تيك تاك: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "trident-pack-colour",
+      "subjectKey": "trident",
+      "subject_ar": "ترايدنت",
+      "kind": "pack-colour",
+      "claim_ar": "ترايدنت: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "smarties-pack-colour",
+      "subjectKey": "smarties",
+      "subject_ar": "سمارتيز",
+      "kind": "pack-colour",
+      "claim_ar": "سمارتيز: لون العبوة",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No text source states the pack colour; needs a product-photo pass (Open Food Facts / retailer photo). Not filled from memory."
+    },
+    {
+      "id": "code-red-maker",
+      "subjectKey": "code-red",
+      "subject_ar": "كود رد",
+      "kind": "maker",
+      "claim_ar": "كود رد: maker",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "berain-origin",
+      "subjectKey": "berain",
+      "subject_ar": "بيرين",
+      "kind": "origin",
+      "claim_ar": "بيرين: origin",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "hana-maker",
+      "subjectKey": "hana",
+      "subject_ar": "هنا",
+      "kind": "maker",
+      "claim_ar": "هنا: maker",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "hana-launch-year",
+      "subjectKey": "hana",
+      "subject_ar": "هنا",
+      "kind": "launch-year",
+      "claim_ar": "هنا: launch-year",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "alsafi-origin",
+      "subjectKey": "alsafi",
+      "subject_ar": "حليب الصافي",
+      "kind": "origin",
+      "claim_ar": "حليب الصافي: origin",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "laban-almarai-origin",
+      "subjectKey": "laban-almarai",
+      "subject_ar": "لبن المراعي",
+      "kind": "origin",
+      "claim_ar": "لبن المراعي: origin",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "kraft-cheese-maker",
+      "subjectKey": "kraft-cheese",
+      "subject_ar": "جبنة كرافت",
+      "kind": "maker",
+      "claim_ar": "جبنة كرافت: maker",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "almarai-labneh-origin",
+      "subjectKey": "almarai-labneh",
+      "subject_ar": "لبنة المراعي",
+      "kind": "origin",
+      "claim_ar": "لبنة المراعي: origin",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "goody-tuna-maker",
+      "subjectKey": "goody-tuna",
+      "subject_ar": "تونة قودي",
+      "kind": "maker",
+      "claim_ar": "تونة قودي: maker",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "abu-kass-origin",
+      "subjectKey": "abu-kass",
+      "subject_ar": "رز أبو كاس",
+      "kind": "origin",
+      "claim_ar": "رز أبو كاس: origin",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "al-shalan-origin",
+      "subjectKey": "al-shalan",
+      "subject_ar": "رز الشعلان",
+      "kind": "origin",
+      "claim_ar": "رز الشعلان: origin",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "tahina-halawa-maker",
+      "subjectKey": "tahina-halawa",
+      "subject_ar": "حلاوة طحينية",
+      "kind": "maker",
+      "claim_ar": "حلاوة طحينية: maker",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "tahina-halawa-launch-year",
+      "subjectKey": "tahina-halawa",
+      "subject_ar": "حلاوة طحينية",
+      "kind": "launch-year",
+      "claim_ar": "حلاوة طحينية: launch-year",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    },
+    {
+      "id": "goody-mayo-maker",
+      "subjectKey": "goody-mayo",
+      "subject_ar": "مايونيز قودي",
+      "kind": "maker",
+      "claim_ar": "مايونيز قودي: maker",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not researched / no source found."
+    }
+  ]
+}
