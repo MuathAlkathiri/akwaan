@@ -3,8 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChallengeLobby } from "@/features/live-game-session/match/components/challenge-lobby";
 import { UnifiedPreflightStage } from "@/features/live-game-session/match/components/unified-preflight-stage";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
+import { CHALLENGE_CARD_CAPTIONS } from "@/features/live-game-session/match/challenge-card.presentation";
+import { CHALLENGE_MOTION } from "@/features/live-game-session/match/components/challenge-card-motion";
 import {
   LOBBY_CHALLENGE_KEYS,
+  PAUSED_CHALLENGE_KEYS,
   usesChallengeLobby,
 } from "@/features/live-game-session/match/lobby-challenges";
 import type { UnifiedPreflight } from "@/features/live-game-session/match/types";
@@ -15,9 +18,9 @@ vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
 }));
 
 /**
- * The challenge lobby: the host's new pre-challenge screen, tried on «اقرأ
- * خصمك» only. It has two states — a player is missing, everyone is ready — and
- * every other challenge, and every screen under 1024px, keeps the old one.
+ * The challenge lobby: the host's pre-challenge screen for every challenge told
+ * in pictures. It has two states — a player is missing, everyone is ready — and
+ * the paused challenges, and every screen under 1024px, keep the old one.
  */
 
 function team(
@@ -255,9 +258,27 @@ describe("which preflight the host gets", () => {
     );
   }
 
-  it("lists «اقرأ خصمك» alone", () => {
-    expect(LOBBY_CHALLENGE_KEYS).toEqual(["read-your-opponent"]);
-    expect(usesChallengeLobby("bomb")).toBe(false);
+  it("lists every pictured challenge, and only those", () => {
+    expect([...LOBBY_CHALLENGE_KEYS].sort()).toEqual(
+      Object.keys(CHALLENGE_MOTION).sort(),
+    );
+    for (const key of LOBBY_CHALLENGE_KEYS) {
+      expect(CHALLENGE_CARD_CAPTIONS[key], key).toBeDefined();
+    }
+  });
+
+  it("never moves a paused challenge to the lobby", () => {
+    expect(PAUSED_CHALLENGE_KEYS).toEqual(["rakkibha", "one-clue"]);
+    for (const key of PAUSED_CHALLENGE_KEYS) {
+      expect(LOBBY_CHALLENGE_KEYS, key).not.toContain(key);
+      expect(usesChallengeLobby(key), key).toBe(false);
+    }
+  });
+
+  it("gives «القطها» the lobby too", () => {
+    renderStage("laqatha");
+    expect(screen.getByTestId("challenge-lobby")).toBeInTheDocument();
+    expect(screen.queryByTestId("challenge-preflight")).toBeNull();
   });
 
   it("gives «اقرأ خصمك» the lobby on a wide screen", () => {
@@ -267,7 +288,7 @@ describe("which preflight the host gets", () => {
   });
 
   it("keeps the old screen for a challenge not in the list", () => {
-    renderStage("bomb");
+    renderStage("rakkibha");
     expect(screen.getByTestId("challenge-preflight")).toBeInTheDocument();
     expect(screen.queryByTestId("challenge-lobby")).toBeNull();
   });

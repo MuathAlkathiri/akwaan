@@ -7,8 +7,8 @@ import {
   challengeMotion,
 } from "../features/live-game-session/match/components/challenge-card-motion";
 
-/** Told in sentences on purpose: the owner kept these three out of pictures. */
-const IN_WORDS = ["laqatha", "rakkibha", "one-clue"];
+/** Told in sentences on purpose: both are paused by the owner (2026-12-17). */
+const IN_WORDS = ["rakkibha", "one-clue"];
 
 const PICTURED = [
   "read-your-opponent",
@@ -23,6 +23,7 @@ const PICTURED = [
   "marhala",
   "odd-piece",
   "qassa-athar",
+  "laqatha",
 ];
 
 afterEach(() => {
@@ -30,7 +31,7 @@ afterEach(() => {
 });
 
 describe("challenge card pictures", () => {
-  it("draws every challenge but the three told in words", () => {
+  it("draws every challenge but the two told in words", () => {
     expect(Object.keys(CHALLENGE_MOTION).sort()).toEqual([...PICTURED].sort());
     expect(Object.keys(CHALLENGE_CARD_CAPTIONS).sort()).toEqual([...PICTURED].sort());
     for (const key of IN_WORDS) {

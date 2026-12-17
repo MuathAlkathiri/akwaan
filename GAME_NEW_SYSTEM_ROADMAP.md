@@ -2439,6 +2439,11 @@ race) are unrelated pre-existing failures.
 **Do not invent Signature mechanics for the three undecided Worlds.** They are blocked on product design, and
 by §4.2 none of them can ship without one.
 
+> ⚠️ **بدليل واحد (`one-clue`) — design not approved; owner hold (2026-12-17).** Nobody changes, redesigns or
+> moves it (to the challenge lobby or anywhere else) until the owner decides. It keeps the old preflight and its
+> sentence card, with no pictures. Code marker: `PAUSED_CHALLENGE_KEYS` in
+> `frontend/src/features/live-game-session/match/lobby-challenges.ts`. No behaviour, availability or data change.
+
 ### 16.10 لا تحرقها — Food Signature product design *(approved 2026-09-16; reconciled)*
 
 This section was lost during a later roadmap synchronization and is restored from the previously authoritative
@@ -3808,6 +3813,7 @@ Not implemented. Not scheduled.
 | 52 | **Music `first-note` tutorial missing** | Content / tutorial | The 20th World-specific tutorial: needs an audio asset and tutorial audio-playback support. The endpoint returns `data: null` (no fallback leak). |
 | 53 | **Combo tutorial polish** | UI | Third-question display and the stage-four label need polish; the 4-stage tutorial is published and works. |
 | 54 | **Phase 1 Readiness / Match Parity archived** | Release gap | 📦 Archived: 43 entries preserved and recovery-verified; **not merged, not deployed, not ready for integration** until the review follow-ups are resolved (full real-Mongo rerun on the final tree, split commits, roadmap entry). |
+| 55 | **ركّبها paused; بدليل واحد design not approved** | Product / owner hold (2026-12-17) | ⚠️ ركّبها (`rakkibha`) is paused by the owner (§32) and بدليل واحد (`one-clue`) has no approved design (§16.2). Nobody touches either — no change, redesign or move to the challenge lobby — until the owner decides. Both keep the old preflight. Marked in code by `PAUSED_CHALLENGE_KEYS` (`frontend/src/features/live-game-session/match/lobby-challenges.ts`), with a test that keeps it apart from the lobby list. |
 
 ### 19.1 Permanent mechanic deletion — ✅ MERGED (PR #68) & DEPLOYED (Render `b5fa23bf`, Vercel) · ⬜ PRODUCTION VERIFICATION PENDING
 
@@ -7792,6 +7798,11 @@ AUTHORIZED.** No challenge configuration was changed, no ContentItem was
 touched, and no claim is made about what any environment currently serves.
 Historical implementation records — including §23.11 and the Rakkibha contract
 in `ai/.opencode/validators/RAKKIBHA.md` — remain intact.
+
+> ⚠️ **ركّبها (`rakkibha`) — paused by the owner (2026-12-17).** Nobody changes, redesigns or moves it (to the
+> challenge lobby or anywhere else) until the owner decides. It keeps the old preflight and its sentence card,
+> with no pictures. Code marker: `PAUSED_CHALLENGE_KEYS` in
+> `frontend/src/features/live-game-session/match/lobby-challenges.ts`. No behaviour, availability or data change.
 
 ### 32.2 Authoring alignment performed
 

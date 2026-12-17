@@ -1,3 +1,9 @@
+/**
+ * بدليل واحد's design is NOT APPROVED (owner hold, 2026-12-17). Do not change, redesign
+ * or move it to the challenge lobby until the owner decides. See
+ * `PAUSED_CHALLENGE_KEYS` in `frontend/src/features/live-game-session/match/lobby-challenges.ts`.
+ */
+
 import { idsFrom } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
