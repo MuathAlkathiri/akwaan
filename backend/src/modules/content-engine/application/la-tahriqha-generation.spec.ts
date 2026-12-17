@@ -647,4 +647,17 @@ describe('typed dishes behind ENGINE_LA_TAHRIQHA_TYPED_ENABLED', () => {
       })?.state,
     ).toBe('UNSUPPORTED');
   });
+
+  it('a typed-only record (no card data) is composed even with no card dish in the Scope', () => {
+    writeRecords(SCOPE, [
+      {
+        ...typedDish('koshary', 'كشري', 'Koshary'),
+        canonical: [],
+        distractors: [],
+      },
+    ]);
+    const service = new LaTahriqhaDishService(flag(true));
+    expect(draw(service, 1).payload.inputMode).toBe('typed');
+    expect(() => draw(service, 0)).toThrow(/NO_APPROVED_DISH/);
+  });
 });

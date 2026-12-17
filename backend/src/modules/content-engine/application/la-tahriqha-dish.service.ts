@@ -130,7 +130,7 @@ export class LaTahriqhaDishService {
   typedRecords(scopeKey: string, seed = 'typed'): DishRecord[] {
     const keys = this.pantry().keys;
     if (!keys) return [];
-    return typedDishDrawOrder(this.records(scopeKey), seed, scopeKey, keys);
+    return typedDishDrawOrder(this.allRecords(scopeKey), seed, scopeKey, keys);
   }
 
   /** The records the engine may draw from. */
@@ -190,6 +190,15 @@ export class LaTahriqhaDishService {
     place?: { seed: string; ordinal: number };
     usedEntityIds?: readonly string[];
   }): ComposedDishItem {
+    const place = input.place ?? { seed: input.seed, ordinal: 0 };
+    // Switch on: typed dishes accompany the cards, every second slot of a
+    // batch (odd ordinals) a typed one while the Scope has typed dishes left.
+    // A slot that cannot be typed falls back to its card dish.
+    const typed = this.composeTypedSlot(input.scopeKey, place, input);
+    if (typed) return typed;
+    // The card side stays card-based: `assertCanFill` and this refusal count
+    // card dishes only, so a Scope holding only typed-only records still
+    // reports no approved (card) dish for a slot that is not typed.
     const records = this.records(input.scopeKey);
     if (!records.length) {
       throw new LaTahriqhaDishUnavailableError(
@@ -197,12 +206,6 @@ export class LaTahriqhaDishService {
         `${dishRecordsPath(input.scopeKey)} holds no dish the owner approved`,
       );
     }
-    const place = input.place ?? { seed: input.seed, ordinal: 0 };
-    // Switch on: typed dishes accompany the cards, every second slot of a
-    // batch (odd ordinals) a typed one while the Scope has typed dishes left.
-    // A slot that cannot be typed falls back to its card dish.
-    const typed = this.composeTypedSlot(input.scopeKey, place, input);
-    if (typed) return typed;
     const record = pickDishRecord(
       records,
       place,
@@ -229,8 +232,10 @@ export class LaTahriqhaDishService {
     if (!this.typedEnabled() || place.ordinal % 2 !== 1) return null;
     const keys = this.pantry().keys;
     if (!keys) return null;
+    // All records, not `records()`: a typed-only record carries no card data
+    // and would fail the card rules (spec §5.2).
     const order = typedDishDrawOrder(
-      this.records(scopeKey),
+      this.allRecords(scopeKey),
       place.seed,
       scopeKey,
       keys,

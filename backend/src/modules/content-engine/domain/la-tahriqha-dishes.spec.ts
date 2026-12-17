@@ -6,6 +6,7 @@ import {
   composeTypedDishItem,
   typedDishProblems,
   typedDishDrawOrder,
+  verifyTypedDishAgainstRecord,
   composeDishItem,
   dishCanReturn,
   dishCardProblems,
@@ -695,5 +696,23 @@ describe('a typed لا تحرقها dish', () => {
         dishEntityId('x', 'koshary'),
       ]),
     ).toHaveLength(1);
+  });
+
+  it('needs no card data: a typed-only record is drawn, composed and verified', () => {
+    const only = typed({ canonical: [], distractors: [] });
+    expect(typedDishProblems(only, pantry)).toEqual([]);
+    expect(typedDishDrawOrder([only], 's', 'x', pantry)).toHaveLength(1);
+    const item = composeTypedDishItem(only, 's', 'x', pantry);
+    expect(item).not.toBeNull();
+    const result = verifyTypedDishAgainstRecord({
+      stamp: item!.stamp,
+      mechanicPayload: item!.payload,
+      records: [only],
+      pantryKeys: pantry,
+    });
+    expect(result.state).toBe('SUPPORTED');
+    expect(
+      typedDishProblems(typed({ status: 'pending' }), pantry).map((p) => p.code),
+    ).toContain('DISH_NOT_APPROVED');
   });
 });

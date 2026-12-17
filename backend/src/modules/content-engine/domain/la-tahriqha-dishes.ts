@@ -742,6 +742,23 @@ export function typedDishProblems(
   pantryKeys: ReadonlySet<string>,
 ): DishProblem[] {
   const problems: DishProblem[] = [];
+  // Typed base: identity, names and the owner's approval. The card data
+  // (canonical/distractors, spec §5.2) is NOT required: a typed-only record
+  // may carry none.
+  if (!nonEmpty(record?.dishKey) || !DISH_KEY_PATTERN.test(record.dishKey)) {
+    problems.push(
+      problem('DISH_KEY_INVALID', 'dishKey must be a lower-case latin slug'),
+    );
+  }
+  if (!nonEmpty(record?.dishName?.ar) || !nonEmpty(record?.dishName?.en)) {
+    problems.push(
+      problem(
+        'DISH_NAME_REQUIRED',
+        'dishName needs an Arabic and a latin name',
+      ),
+    );
+  }
+  problems.push(...dishRecordApprovalGaps(record));
   if (record?.singleRecipe !== true) {
     problems.push(
       problem(
@@ -835,8 +852,14 @@ export function typedDishDrawOrder(
   usedEntityIds: readonly string[] = [],
 ): DishRecord[] {
   const used = new Set(usedEntityIds);
+  const seen = new Set<string>();
   return seededOrder(
-    records.filter((record) => !typedDishProblems(record, pantryKeys).length),
+    records.filter((record) => {
+      if (typedDishProblems(record, pantryKeys).length) return false;
+      if (seen.has(record.dishKey)) return false;
+      seen.add(record.dishKey);
+      return true;
+    }),
     seed,
     (record) => record.dishKey,
   ).filter(
@@ -856,7 +879,6 @@ export function composeTypedDishItem(
   scopeKey: string,
   pantryKeys: ReadonlySet<string>,
 ): ComposedDishItem | null {
-  if (dishRecordProblems(record).length) return null;
   if (typedDishProblems(record, pantryKeys).length) return null;
   const keys = normalizedKeys(record.typedKeys);
   const payload: LaTahriqhaPayload = {
@@ -1074,10 +1096,7 @@ export function verifyTypedDishAgainstRecord(input: {
     automaticAdvance: false,
   });
   if (!record) return unsupported('LA_TAHRIQHA_RECORD_MISSING');
-  if (
-    dishRecordProblems(record).length ||
-    dishRecordApprovalGaps(record).length
-  ) {
+  if (dishRecordApprovalGaps(record).length) {
     return unsupported('LA_TAHRIQHA_RECORD_NOT_APPROVED');
   }
   if (!input.pantryKeys) return unsupported('LA_TAHRIQHA_PANTRY_MISSING');
