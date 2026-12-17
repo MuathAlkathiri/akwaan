@@ -1,0 +1,458 @@
+{
+  "scope": "food/world-dishes",
+  "scopeNameAr": "أطباق عالمية",
+  "dataset": "items",
+  "generated": "2026-12-18",
+  "about": "Only world dishes Saudis actually order.",
+  "clarityTest": "Shown the picture for 3 seconds, at least 7 of 10 Saudis aged 18-35 recognise it (planner's judgement, owner reviews).",
+  "counts": {
+    "items": 30,
+    "new": 16,
+    "kept": 14,
+    "removed": 15
+  },
+  "items": [
+    {
+      "key": "sushi",
+      "nameAr": "سوشي",
+      "nameEn": "Sushi",
+      "group": "japanese",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "california-roll",
+      "nameAr": "رول كاليفورنيا",
+      "nameEn": "California roll",
+      "group": "japanese",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "ramen",
+      "nameAr": "رامن",
+      "nameEn": "Ramen",
+      "group": "japanese",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tempura",
+      "nameAr": "تمبورا",
+      "nameEn": "Tempura",
+      "group": "japanese",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "katsu-curry",
+      "nameAr": "كاتسو كاري",
+      "nameEn": "Katsu curry",
+      "group": "japanese",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "dynamite-shrimp",
+      "nameAr": "ربيان ديناميت",
+      "nameEn": "Dynamite shrimp",
+      "group": "japanese",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "biryani",
+      "nameAr": "برياني دجاج",
+      "nameEn": "Chicken biryani",
+      "group": "indian",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "butter-chicken",
+      "nameAr": "دجاج بالزبدة",
+      "nameEn": "Butter chicken",
+      "group": "indian",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tikka-masala",
+      "nameAr": "دجاج تكا ماسالا",
+      "nameEn": "Chicken tikka masala",
+      "group": "indian",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tandoori",
+      "nameAr": "دجاج تندوري",
+      "nameEn": "Tandoori chicken",
+      "group": "indian",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "fried-rice",
+      "nameAr": "رز مقلي",
+      "nameEn": "Fried rice",
+      "group": "chinese",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "chow-mein",
+      "nameAr": "نودلز (تشاو مين)",
+      "nameEn": "Chow mein",
+      "group": "chinese",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "spring-rolls",
+      "nameAr": "سبرينق رول",
+      "nameEn": "Spring rolls",
+      "group": "chinese",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "pizza-margherita",
+      "nameAr": "بيتزا مارغريتا",
+      "nameEn": "Pizza Margherita",
+      "group": "italian",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lasagna",
+      "nameAr": "لازانيا",
+      "nameEn": "Lasagna",
+      "group": "italian",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "fettuccine-alfredo",
+      "nameAr": "فيتوتشيني ألفريدو",
+      "nameEn": "Fettuccine Alfredo",
+      "group": "italian",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "spaghetti-bolognese",
+      "nameAr": "سباغيتي بولونيز",
+      "nameEn": "Spaghetti bolognese",
+      "group": "italian",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "risotto",
+      "nameAr": "ريزوتو",
+      "nameEn": "Risotto",
+      "group": "italian",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tacos",
+      "nameAr": "تاكو",
+      "nameEn": "Tacos",
+      "group": "mexican",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "burrito",
+      "nameAr": "بوريتو",
+      "nameEn": "Burrito",
+      "group": "mexican",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "fajita",
+      "nameAr": "فاهيتا دجاج",
+      "nameEn": "Chicken fajita",
+      "group": "mexican",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "nachos",
+      "nameAr": "ناتشوز",
+      "nameEn": "Nachos",
+      "group": "mexican",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "quesadilla",
+      "nameAr": "كاساديا",
+      "nameEn": "Quesadilla",
+      "group": "mexican",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "caesar-salad",
+      "nameAr": "سلطة سيزر",
+      "nameEn": "Caesar salad",
+      "group": "american",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "greek-salad",
+      "nameAr": "سلطة يونانية",
+      "nameEn": "Greek salad",
+      "group": "european",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mac-and-cheese",
+      "nameAr": "ماك آند تشيز",
+      "nameEn": "Mac and cheese",
+      "group": "american",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "hot-dog",
+      "nameAr": "هوت دوق",
+      "nameEn": "Hot dog",
+      "group": "american",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "steak",
+      "nameAr": "ستيك",
+      "nameEn": "Steak",
+      "group": "american",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "fish-and-chips",
+      "nameAr": "فيش آند تشيبس",
+      "nameEn": "Fish and chips",
+      "group": "european",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "stroganoff",
+      "nameAr": "ستروغانوف",
+      "nameEn": "Beef Stroganoff",
+      "group": "european",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "la-tahriqha"
+      ],
+      "picture": null
+    }
+  ],
+  "removed": [
+    {
+      "key": "gazpacho",
+      "nameAr": "غازباتشو",
+      "from": "world-dishes",
+      "reason": "not ordered in Saudi; fails the picture test"
+    },
+    {
+      "key": "ratatouille",
+      "nameAr": "راتاتوي",
+      "from": "world-dishes",
+      "reason": "known from the film, not the plate"
+    },
+    {
+      "key": "ceviche",
+      "nameAr": "سيفيتشي",
+      "from": "world-dishes",
+      "reason": "unknown in Saudi"
+    },
+    {
+      "key": "moussaka",
+      "nameAr": "موساكا",
+      "from": "world-dishes",
+      "reason": "looks like مسقعة/لازانيا; مسقعة kept in سفرة البيت"
+    },
+    {
+      "key": "tzatziki",
+      "nameAr": "تزاتزيكي",
+      "from": "world-dishes",
+      "reason": "a sauce; weak picture"
+    },
+    {
+      "key": "caprese-salad",
+      "nameAr": "سلطة كابريزي",
+      "from": "world-dishes",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "pesto-genovese",
+      "nameAr": "بيستو جنوفيزي",
+      "from": "world-dishes",
+      "reason": "a sauce; weak picture"
+    },
+    {
+      "key": "spaghetti-aglio-olio",
+      "nameAr": "سباغيتي أليو أوليو",
+      "from": "world-dishes",
+      "reason": "unknown by name"
+    },
+    {
+      "key": "french-onion-soup",
+      "nameAr": "شوربة البصل الفرنسية",
+      "from": "world-dishes",
+      "reason": "unknown in Saudi"
+    },
+    {
+      "key": "guacamole",
+      "nameAr": "غواكامولي",
+      "from": "world-dishes",
+      "reason": "a dip; kept only inside ناتشوز"
+    },
+    {
+      "key": "paella",
+      "nameAr": "باييا",
+      "from": "world-dishes",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "kimchi",
+      "nameAr": "كيمتشي",
+      "from": "world-dishes",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "bibimbap",
+      "nameAr": "بيبمباب",
+      "from": "world-dishes",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "gyoza",
+      "nameAr": "غيوزا",
+      "from": "world-dishes",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "pad-thai",
+      "nameAr": "باد تاي",
+      "from": "world-dishes",
+      "reason": "below 7 in 10"
+    }
+  ]
+}

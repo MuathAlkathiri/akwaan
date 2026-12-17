@@ -1,0 +1,369 @@
+{
+  "scope": "food/saudi-gulf-dishes",
+  "dataset": "dish-region",
+  "generated": "2026-12-18",
+  "note": "Which Saudi region a dish is identified with, for the family «أكلة أي منطقة؟». Only dishes the Culinary Arts Commission designated in 2024 are verified region answers (marqooq, saleeg, kleija, haneeth); the other 11 dishes have no single region in any authoritative source. disputed/unverified/single = not usable as a region answer. Words must say 'المعتمد من هيئة فنون الطهي'.",
+  "records": [
+    {
+      "id": "marqooq-region",
+      "subjectKey": "marqooq",
+      "subject_ar": "مرقوق",
+      "kind": "region",
+      "claim_ar": "مرقوق هو الطبق المناطقي المعتمد لمنطقة الرياض",
+      "value": "الرياض",
+      "unit": "region",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudi Gazette, 2024-01-08",
+          "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+          "quote": "The Culinary Arts Commission revealed that Al-Margaouq has been selected as the regional dish for the Riyadh region while Saleeg was chosen as the regional dish for the Makkah region."
+        },
+        {
+          "name": "Saudipedia, List of Regional Dishes in the Kingdom (cites SPA)",
+          "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+          "quote": "Marqooq: Riyadh Province ."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Culinary Arts Commission, January 2024, 13 provinces. Saudipedia also says Marqooq and Matazeez are 'quite popular in Riyadh Province' (traditional-food-in-riyadh-province). الصياغة المقترحة: «الطبق المناطقي المعتمد من هيئة فنون الطهي (2024)» وليس «أصل الأكلة»."
+    },
+    {
+      "id": "saleeg-region",
+      "subjectKey": "saleeg",
+      "subject_ar": "سليق",
+      "kind": "region",
+      "claim_ar": "سليق هو الطبق المناطقي المعتمد لمنطقة مكة المكرمة",
+      "value": "مكة المكرمة",
+      "unit": "region",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudi Gazette, 2024-01-08",
+          "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+          "quote": "...while Saleeg was chosen as the regional dish for the Makkah region."
+        },
+        {
+          "name": "Saudipedia, List of Regional Dishes in the Kingdom (cites SPA)",
+          "url": "https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom",
+          "quote": "Saleeg: Makkah al-Mukarramah Province ."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Official designation. Popularly tied to Taif/Hejaz (ar.wikipedia 'سليق طائفي', cited in facts-dish-region.json 2026-12-10, not re-opened today); the answer 'مكة المكرمة' is the Commission's. الصياغة المقترحة: «الطبق المناطقي المعتمد من هيئة فنون الطهي (2024)» وليس «أصل الأكلة»."
+    },
+    {
+      "id": "kleija-region",
+      "subjectKey": "kleija",
+      "subject_ar": "كليجا",
+      "kind": "region",
+      "claim_ar": "كليجا هي الطبق المناطقي المعتمد لمنطقة القصيم",
+      "value": "القصيم",
+      "unit": "region",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudi Gazette, 2024-01-08",
+          "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+          "quote": "Al-Kleja was chosen from Al-Qassim region while Hassawi rice has been selected for the Eastern Province."
+        },
+        {
+          "name": "Saudipedia: Traditional Food in Qassim Province",
+          "url": "https://saudipedia.com/en/traditional-food-in-qassim-province",
+          "quote": "In 2024, the Culinary Arts Commission announced the designation of signature dishes for all provinces of the Kingdom of Saudi Arabia as part of the 'National and Regional Dishes Narratives' Initiative, naming \"al-Klija\" as the signature dish of Qassim Province."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Also: Buraydah joined UNESCO Creative Cities Network in 2021 for its Klija (Saudipedia, same page). الصياغة المقترحة: «الطبق المناطقي المعتمد من هيئة فنون الطهي (2024)» وليس «أصل الأكلة»."
+    },
+    {
+      "id": "haneeth-region",
+      "subjectKey": "haneeth",
+      "subject_ar": "حنيذ",
+      "kind": "region",
+      "claim_ar": "حنيذ هو الطبق المناطقي المعتمد لمنطقة عسير",
+      "value": "عسير",
+      "unit": "region",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudi Gazette, 2024-01-08",
+          "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+          "quote": "Al-Sayadiah was chosen for the Tabuk region, and Al-Haneeth for Asir region."
+        },
+        {
+          "name": "Saudipedia: Traditional Food in Aseer Province",
+          "url": "https://saudipedia.com/en/traditional-food-in-aseer-province",
+          "quote": "In 2024, the Culinary Arts Commission designated Haneeth as the regional dish of Aseer Province as part of the initiative Narratives of National and Regional Dishes."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Saudipedia calls it 'the most popular traditional dish in Aseer province'. The earlier list (facts-dish-region.json) warns that 'تهامة' must NOT be the answer; official region is عسير. Saudipedia's kabsa page also lists Haneeth and Mandi as dishes derived from Kabsa — no conflict with the designation. الصياغة المقترحة: «الطبق المناطقي المعتمد من هيئة فنون الطهي (2024)» وليس «أصل الأكلة»."
+    },
+    {
+      "id": "jareesh-region",
+      "subjectKey": "jareesh",
+      "subject_ar": "جريش",
+      "kind": "region",
+      "claim_ar": "جريش هو الطبق الوطني للمملكة (لا منطقة بعينها)",
+      "value": "الطبق الوطني (كل المملكة)",
+      "unit": "region",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudi Gazette, 2024-01-08",
+          "url": "https://saudigazette.com.sa/article/639431/SAUDI-ARABIA/Saudi-Culinary-Arts-Commission-announces-regional-dishes-for-all-13-provinces-nbsp",
+          "quote": "The commission launched the initiative by naming of jareesh as the Saudi national dish and maqshush as the national dessert in January 2023."
+        },
+        {
+          "name": "Saudipedia: Jareesh",
+          "url": "https://saudipedia.com/en/jareesh",
+          "quote": "Because of its symbolic and heritage value, as well as its status as a staple dish in Saudi society, the Culinary Arts Commission adopted \"Jareesh\" as the national dish of the Kingdom in 2023."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Verified as NATIONAL dish, but it has no single region (Saudipedia: 'prepared in several regions'; central region and Tabuk both described). Do not use in a which-region question.",
+      "clarityFlag": "not a region answer: national dish; remove from region family or reuse as the 'national dish' distractor"
+    },
+    {
+      "id": "tamees-region",
+      "subjectKey": "tamees",
+      "subject_ar": "تميس",
+      "kind": "region",
+      "claim_ar": "التميس عُرف أولًا في منطقة مكة المكرمة ثم انتشر في بقية المناطق",
+      "value": "مكة المكرمة",
+      "unit": "region",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Saudipedia: Tamees",
+          "url": "https://saudipedia.com/en/tamees",
+          "quote": "...it is made using white or whole wheat flour and was initially known in the Makkah al-Mukarramah Province before spreading to other provinces of Saudi Arabia."
+        },
+        {
+          "name": "Saudipedia: Saudi Cuisine",
+          "url": "https://saudipedia.com/en/saudi-cuisine",
+          "quote": "In the western region, ovens and bakeries specializing in preparing 'Tamees' bread are widespread, which is served alongside a dish of beans."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Both are Saudipedia (one publisher). Saudipedia's info box says areas of prevalence = 'All provinces'; Arab News (search snippet, not opened) says origin in Central Asia. Not an official regional dish. Weak as a 'which region' question; fine only as 'where was it first known'.",
+      "clarityFlag": "all provinces eat it; weak region identification"
+    },
+    {
+      "id": "harees-region",
+      "subjectKey": "harees",
+      "subject_ar": "هريس",
+      "kind": "region",
+      "claim_ar": "الهريس معروف خصوصًا في المنطقة الشرقية (الأحساء) وكذلك في حائل",
+      "value": "المنطقة الشرقية (الأحساء) / حائل",
+      "unit": "region",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia: Harees",
+          "url": "https://saudipedia.com/en/harees",
+          "quote": "The practices of preparing and cooking Harees originate from several Saudi regions, particularly the Eastern province , and most provinces share the culture of preparing the Harees in general, with some variations in the spices."
+        },
+        {
+          "name": "Saudipedia: Harees",
+          "url": "https://saudipedia.com/en/harees",
+          "quote": "The eastern region, especially Al-Ahsa, is renowned for this dish... Harees in Hail Province , known as 'Hail Harees', does not differ much from Al-Ahsa Harees in terms of ingredients and preparation method."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Values: Eastern Province (Al-Ahsa) 'particularly' vs Hail also named. Saudipedia saudi-cuisine adds Hail 'Hareesa'. Harees is also on UNESCO's list jointly with other countries. Do not make a single-region question.",
+      "clarityFlag": "shared by most provinces and Gulf states"
+    },
+    {
+      "id": "mataziz-region",
+      "subjectKey": "mataziz",
+      "subject_ar": "مطازيز",
+      "kind": "region",
+      "claim_ar": "المطازيز أكلة نجدية، تُعرف خصوصًا في القصيم وكذلك في الرياض",
+      "value": "القصيم / الرياض (نجد)",
+      "unit": "region",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia: Traditional Food in Qassim Province",
+          "url": "https://saudipedia.com/en/traditional-food-in-qassim-province",
+          "quote": "Matazeez is a well-known dish mastered by grandmothers and some mothers in Najd region, especially in Qassim Province."
+        },
+        {
+          "name": "Saudipedia: Matazeez",
+          "url": "https://saudipedia.com/en/matazeez",
+          "quote": "One of the most well-liked dishes in the Saudi regions of Riyadh and Qassim , as well as in some Gulf Cooperation Council nations, is matazeez, and the methods used to prepare it are well-known in other Saudi regions like the Al-Bahah Province."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Najd (Qassim + Riyadh) is consistent; a single-region answer is not. Qassim's official dish is Klija, Riyadh's is Marqooq, so Mataziz is the one that fits neither official slot.",
+      "clarityFlag": "two regions claim it; only 'نجد' is safe"
+    },
+    {
+      "id": "qursan-region",
+      "subjectKey": "qursan",
+      "subject_ar": "قرصان",
+      "kind": "region",
+      "claim_ar": "القرصان من أشهر أطباق الرياض ووسط المملكة وهو شائع أيضًا في القصيم",
+      "value": "الرياض / القصيم (وسط المملكة)",
+      "unit": "region",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia: Al-Qursan",
+          "url": "https://saudipedia.com/en/al-qursan",
+          "quote": "Al-Qursan is one of the popular dishes in the Kingdom of Saudi Arabia, with its preparation practices spreading across several Saudi regions."
+        },
+        {
+          "name": "Saudipedia: Traditional Food in Riyadh Province",
+          "url": "https://saudipedia.com/en/traditional-food-in-riyadh-province",
+          "quote": "Al-Qursan is one of the most renowned dishes served in Riyadh Province in particular during the Holy Month of Ramadan and the center of Saudi Arabia in general."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Saudipedia Qassim page also has a Qursan section ('favorite dish for visitors'); Saudipedia saudi-cuisine: 'Both Riyadh and Qassim provinces share many dishes ... such as the Qursan, Marqooq...'.",
+      "clarityFlag": "no single region; central Saudi only"
+    },
+    {
+      "id": "areeka-region",
+      "subjectKey": "areeka",
+      "subject_ar": "عريكة",
+      "kind": "region",
+      "claim_ar": "العريكة معروفة في عسير، وتُذكر أيضًا في وادي الدواسر (منطقة الرياض)",
+      "value": "عسير / وادي الدواسر (الرياض)",
+      "unit": "region",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia: Traditional Food in Aseer Province",
+          "url": "https://saudipedia.com/en/traditional-food-in-aseer-province",
+          "quote": "Areeka : Aseer Province is known for its Areeka dish, characterized by its ease of preparation and high nutritional value, hence becoming the most ideal breakfast meal."
+        },
+        {
+          "name": "Saudipedia: Traditional Food in Riyadh Province",
+          "url": "https://saudipedia.com/en/traditional-food-in-riyadh-province",
+          "quote": "Notable dishes in Riyadh Province, specifically in Wadi ad-Dawasir Governorate , include those served during winter, such as Fatteh , Areeka , al-Mahbash , Aseeda , Mafruk , and Matazeez ."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The older facts-dish-region.json lists الباحة وعسير وجازان from ar.wikipedia (single; not re-opened today, so not repeated as a value). Saudipedia 'Saudi Cuisine' also places Areeka among southern coastal dishes.",
+      "clarityFlag": "south-west dish but claimed by more than one region"
+    },
+    {
+      "id": "mandi-region",
+      "subjectKey": "mandi",
+      "subject_ar": "مندي",
+      "kind": "region",
+      "claim_ar": "المندي مشهور في المنطقة الجنوبية (عسير والباحة)، وأصله يمني، وله نسخة حساوية",
+      "value": "عسير / الباحة (الجنوب) — أصل يمني",
+      "unit": "region",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia: Mandi",
+          "url": "https://saudipedia.com/en/mandi",
+          "quote": "Mandi is famous in the southern provinces of the Kingdom, such as Aseer and al-Bahah ."
+        },
+        {
+          "name": "Wikipedia: Mandi (food)",
+          "url": "https://en.wikipedia.org/wiki/Mandi_(food)",
+          "quote": "Mandi is strongly associated with Yemeni cuisine, as it spread from Yemen to many parts of the world."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Saudipedia saudi-cuisine also: 'al-Mandi al-Hasawi dish ... popular in al-Ahsa City'; Saudipedia kabsa page lists Mandi as derived from Kabsa. Three different answers (south / Eastern / Yemen).",
+      "clarityFlag": "no Saudi region owns it; Yemeni origin"
+    },
+    {
+      "id": "kabsa-region",
+      "subjectKey": "kabsa",
+      "subject_ar": "كبسة",
+      "kind": "region",
+      "claim_ar": "الكبسة الطبق الأبرز للهوية الغذائية السعودية، وأصلها محل خلاف (نجد / اليمن)",
+      "value": "الطبق الوطني غير الرسمي (بلا منطقة)",
+      "unit": "region",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia: Saudi Kabsa",
+          "url": "https://saudipedia.com/en/saudi-kabsa",
+          "quote": "Saudi Kabsa , known in the remaining Gulf Cooperation Council (GCC) countries as Makbous, is one of the most prominent foods in the Kingdom of Saudi Arabia ."
+        },
+        {
+          "name": "Wikipedia: Kabsa",
+          "url": "https://en.wikipedia.org/wiki/Kabsa",
+          "quote": "The dish's origins are contested, with several theories as to its origin."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "A Saudi Gazette column (article 140018, found by search, not opened) reports Najdis claim it. Wikipedia infobox says Saudi Arabia / Yemen.",
+      "clarityFlag": "national-identity dish; no region answer"
+    },
+    {
+      "id": "mutabbaq-region",
+      "subjectKey": "mutabbaq",
+      "subject_ar": "مطبق",
+      "kind": "region",
+      "claim_ar": "المطبق معروف في المنطقة الغربية (الحجاز) ولدى الجوف نسخة خاصة",
+      "value": "المنطقة الغربية (الحجاز) / الجوف",
+      "unit": "region",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Saudipedia: Mutabaq",
+          "url": "https://saudipedia.com/en/mutabaq",
+          "quote": "Mutabaq stands out as one of the famous popular dishes in the cities of the western region."
+        },
+        {
+          "name": "Saudipedia: Mutabaq",
+          "url": "https://saudipedia.com/en/mutabaq",
+          "quote": "Mutabaq dish is a popular culinary tradition in al-Jawf Province, where it is prepared using olive oil."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia 'Murtabak' infobox gives place of origin 'Saudi Arabia and Yemen'. Not re-confirmed which city; do not ask a region question.",
+      "clarityFlag": "widely eaten; no clear region"
+    },
+    {
+      "id": "masoub-region",
+      "subjectKey": "masoub",
+      "subject_ar": "معصوب",
+      "kind": "region",
+      "claim_ar": "المعصوب أصله من حضرموت في اليمن، ولا مصدر موثوق يحدد له منطقة سعودية",
+      "value": "(لم تُحسم منطقة سعودية)",
+      "unit": "region",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Wikipedia: Masoob",
+          "url": "https://en.wikipedia.org/wiki/Masoob",
+          "quote": "Masoob (Arabic: معصوب) is a traditional banana-based pudding from the Hadhramaut region in Yemen... It is popular in other Arab states like Saudi Arabia and the UAE, where Hadhrami immigrant communities introduced the dish."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Older file: ar.wikipedia says تهامة/جازان (single, not re-opened). A search summary mentioned an older Saudi listing placing it in the Hejaz (not opened). No authoritative Saudi region source found.",
+      "clarityFlag": "no Saudi region established"
+    },
+    {
+      "id": "mathbi-region",
+      "subjectKey": "mathbi",
+      "subject_ar": "مظبي",
+      "kind": "region",
+      "claim_ar": "لا مصدر موثوق يربط المظبي بمنطقة سعودية محددة",
+      "value": "(غير محسوم)",
+      "unit": "region",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Al Watan (Saudi daily), 2021-12-19",
+          "url": "https://www.alwatan.com.sa/article/1095550",
+          "quote": "أوضح عبدالله باوزير المسؤول بأحد المطابخ أن المظبي أكلة شعبية يمنية يرجع أصلها إلى مئات السنين، وانتشرت ودخلت إلى السعودية وفي بعض دول الخليج"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Single quote is a restaurant worker, about the Al-Darb triangle (Jazan) kitchens. Search snippets mentioned Asir (stone-grilled chicken) and a Bedouin/north reading; none opened or verified. No Saudipedia entry found.",
+      "clarityFlag": "no region answer; also note it is a new item, check recognition"
+    }
+  ]
+}
