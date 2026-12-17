@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
@@ -15,7 +16,8 @@ import type {
   LiveSessionSnapshot,
 } from "@/features/live-game-session/model";
 import { ScopeOrbit } from "@/features/worlds/components/scope-orbit";
-import type { PlayableScope } from "@/features/worlds/types";
+import { playerCatalogKeys } from "@/features/worlds/hooks/use-player-catalog";
+import type { PlayableScope, PlayableWorld } from "@/features/worlds/types";
 import { BENCH_MECHANICS } from "./fixtures";
 import type { MechanicBenchFixture } from "./fixtures/types";
 
@@ -33,6 +35,11 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  * `?screen=board&variant=first|played` — the first turn, and a board with every
  * state on it: won by each side, drawn, spent, locked, and long Scope names
  * `?screen=orbit` — the Scope ring alone, for checking its drag under zoom
+ * `?screen=preflight&mechanic=<key>[&lobby=wait|wait-both][&world=0|1|2][&long=1]`
+ *   — a preflight with one team (or both) still short of players, on another
+ *   World, with a long team name. Each World's planet is requested from
+ *   `https://bench-media.test/<world-id>.webp`, which a screenshot script
+ *   serves; in a plain browser the planet is simply missing.
  */
 
 const NOW = "2026-12-15T18:00:00.000Z";
@@ -42,6 +49,36 @@ const WORLDS = [
   { id: "world-anime", name: "الأنمي" },
   { id: "world-games", name: "ألعاب الفيديو" },
 ];
+const LONG_TEAM_NAME = "فريق الأبطال الخارقين من الرياض";
+
+/** Worlds a preflight can be in (`?world=`), each with its own planet. */
+const PREFLIGHT_WORLDS = [
+  { id: "world-games", name: "ألعاب الفيديو" },
+  { id: "world-music", name: "الموسيقى" },
+  { id: "world-puzzles", name: "الألغاز" },
+];
+
+/** The bench's Worlds as the player catalog returns them, planets included. */
+const BENCH_CATALOG = PREFLIGHT_WORLDS.map(
+  (world, index) =>
+    ({
+      id: world.id,
+      name: world.name,
+      slug: world.id,
+      banner: { url: `https://bench-media.test/${world.id}.webp` },
+      sortOrder: index,
+      scopeCount: 4,
+      challengeConfigurationCount: 4,
+    }) as unknown as PlayableWorld,
+);
+
+interface PreflightOptions {
+  /** Which teams are short of players. */
+  lobby: "ready" | "wait" | "wait-both";
+  world: number;
+  longName: boolean;
+}
+
 const SCOPES = [
   ["الدوري السعودي", "كأس العالم", "دوري أبطال أوروبا", "أساطير الكرة"],
   ["ون بيس", "ناروتو", "هجوم العمالقة", "كونان"],
@@ -171,7 +208,13 @@ function buildSnapshot(
   screen: string,
   mechanic: MechanicBenchFixture,
   variant: string | null,
+  options: PreflightOptions = { lobby: "ready", world: 0, longName: false },
 ): LiveSessionSnapshot {
+  const teamAName = options.longName ? LONG_TEAM_NAME : "أسود الشمال";
+  const preflightWorld = PREFLIGHT_WORLDS[options.world] ?? PREFLIGHT_WORLDS[0]!;
+  const short = (teamId: string) =>
+    (options.lobby === "wait" && teamId === "team-b") ||
+    options.lobby === "wait-both";
   const totals = [
     { teamId: "team-a", signedTotal: 4, displayTotal: 4 },
     { teamId: "team-b", signedTotal: 3, displayTotal: 3 },
@@ -242,8 +285,8 @@ function buildSnapshot(
               positionKey: first.positionKey,
               occurrenceIndex: 0,
               slotKey: first.slotKey,
-              worldId: first.worldId,
-              worldName: first.worldName,
+              worldId: preflightWorld.id,
+              worldName: preflightWorld.name,
               challengeTypeId: first.challengeTypeId,
               challengeKey: mechanic.challengeKey,
               challengeName: mechanic.challengeName,
@@ -262,24 +305,27 @@ function buildSnapshot(
                   }
                 : {}),
               teams: [
-                ["team-a", "أسود الشمال"],
+                ["team-a", teamAName],
                 ["team-b", "صقور الرياض"],
               ].map(([teamId, teamName]) => ({
                 teamId: teamId!,
                 teamName: teamName!,
-                connectedCount: 2,
+                // A short team has nobody on a phone yet.
+                connectedCount: short(teamId!) ? 0 : 2,
                 minimum: 1,
-                ready: true,
-                participants: PARTICIPANTS.filter(
-                  (person) => person.teamId === teamId,
-                ).map((person) => ({
-                  participantId: person.id,
-                  displayName: person.displayName,
-                  connected: true,
-                })),
+                ready: !short(teamId!),
+                participants: short(teamId!)
+                  ? []
+                  : PARTICIPANTS.filter(
+                      (person) => person.teamId === teamId,
+                    ).map((person) => ({
+                      participantId: person.id,
+                      displayName: person.displayName,
+                      connected: true,
+                    })),
               })),
-              allTeamsReady: true,
-              readyToLaunch: true,
+              allTeamsReady: options.lobby === "ready",
+              readyToLaunch: options.lobby === "ready",
               blockingReasons: [],
               selectingTeamId: "team-a",
               preparedAt: NOW,
@@ -304,7 +350,7 @@ function buildSnapshot(
     ],
     scoring: { matchTotals: totals, worldSubtotals: [] },
     standings: [
-      { ...totals[0]!, name: "أسود الشمال" },
+      { ...totals[0]!, name: teamAName },
       { ...totals[1]!, name: "صقور الرياض" },
     ],
     ...(screen === "result"
@@ -390,7 +436,7 @@ function buildSnapshot(
     round: { number: 1 },
     teams: [
       // The bomb draws from the team clocks: one running, one waiting.
-      { id: "team-a", name: "أسود الشمال", active: true, colorId: "gold", captainParticipantId: "p-a1", clock: { allocatedMs: 45000, consumedMs: 13000, remainingMs: 32000, startedAt: NOW, running: true, expired: false } },
+      { id: "team-a", name: teamAName, active: true, colorId: "gold", captainParticipantId: "p-a1", clock: { allocatedMs: 45000, consumedMs: 13000, remainingMs: 32000, startedAt: NOW, running: true, expired: false } },
       { id: "team-b", name: "صقور الرياض", active: true, colorId: "mint", captainParticipantId: "p-b1", clock: { ...clock, allocatedMs: 45000, remainingMs: 38000, consumedMs: 7000 } },
     ],
     participants: PARTICIPANTS,
@@ -453,9 +499,25 @@ function MatchBench({ screen }: { screen: string }) {
   const params = useSearchParams();
   const mechanic = fixtureFor(params.get("mechanic"));
   const variant = params.get("variant");
+  const lobbyParam = params.get("lobby");
+  const lobby =
+    lobbyParam === "wait" || lobbyParam === "wait-both" ? lobbyParam : "ready";
+  const world = Number(params.get("world") ?? 0) || 0;
+  const longName = params.get("long") === "1";
+  // The preflight reads its World's planet from the player catalog; the bench
+  // has no server, so the catalog is laid in by hand and never refetched.
+  const queryClient = useQueryClient();
+  useState(() => {
+    queryClient.setQueryDefaults(playerCatalogKeys.worlds, {
+      staleTime: Number.POSITIVE_INFINITY,
+    });
+    queryClient.setQueryData(playerCatalogKeys.worlds, BENCH_CATALOG);
+    return null;
+  });
   const snapshot = useMemo(
-    () => buildSnapshot(screen, mechanic, variant),
-    [screen, mechanic, variant],
+    () =>
+      buildSnapshot(screen, mechanic, variant, { lobby, world, longName }),
+    [screen, mechanic, variant, lobby, world, longName],
   );
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.

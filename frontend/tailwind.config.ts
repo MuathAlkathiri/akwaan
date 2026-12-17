@@ -41,6 +41,8 @@ const config = {
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+        // The challenge lobby's headings and buttons only; see `app/fonts/lalezar.ts`.
+        lalezar: ["var(--font-lalezar)", "var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       // The type scale. Like the colours below, sizes are named once here so no
       // component carries a pixel size of its own (`text-[Npx]`). Six steps with
@@ -72,6 +74,21 @@ const config = {
         prose: "1.65",
       },
       colors: {
+        // The challenge lobby's palette (`--lobby-*` in globals.css).
+        lobby: {
+          bg: "hsl(var(--lobby-bg))",
+          ray: "hsl(var(--lobby-ray))",
+          gold: "hsl(var(--lobby-gold))",
+          "card-1": "hsl(var(--lobby-card-1))",
+          "card-2": "hsl(var(--lobby-card-2))",
+          "card-3": "hsl(var(--lobby-card-3))",
+          line: "hsl(var(--lobby-line))",
+          panel: "hsl(var(--lobby-panel))",
+          "shadow-1": "hsl(var(--lobby-shadow-1))",
+          "shadow-2": "hsl(var(--lobby-shadow-2))",
+        },
+        "team-a": "hsl(var(--team-a))",
+        "team-b": "hsl(var(--team-b))",
         brand: {
           navy: "hsl(var(--brand-navy))",
           purple: "hsl(var(--brand-purple))",
@@ -202,6 +219,21 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        // The challenge lobby's join ticket, glowing while a player is missing.
+        "lobby-glow": {
+          "0%, 100%": {
+            boxShadow:
+              "7px 8px 0 hsl(var(--lobby-shadow-1)), 14px 16px 0 hsl(var(--lobby-shadow-2)), 0 0 34px 10px hsl(var(--lobby-gold) / 0.35)",
+          },
+          "50%": {
+            boxShadow:
+              "7px 8px 0 hsl(var(--lobby-shadow-1)), 14px 16px 0 hsl(var(--lobby-shadow-2)), 0 0 70px 26px hsl(var(--lobby-gold) / 0.6)",
+          },
+        },
+        // A ring breathing out of what the lobby is waiting on, in that team's colour (`--lobby-pulse`).
+        "lobby-pulse": {
+          "50%": { boxShadow: "0 0 0 7px hsl(var(--lobby-pulse, var(--team-a)) / 0.22)" },
+        },
         "accordion-down": {
           from: { height: "0" },
           to: { height: "var(--radix-accordion-content-height)" },
@@ -212,6 +244,8 @@ const config = {
         },
       },
       animation: {
+        "lobby-glow": "lobby-glow 2s ease-in-out infinite",
+        "lobby-pulse": "lobby-pulse 1.6s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
