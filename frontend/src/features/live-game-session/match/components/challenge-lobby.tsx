@@ -3,7 +3,7 @@
 import { ArrowRight, Play } from "lucide-react";
 import { useContext, useRef, useState } from "react";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
-import { getMediaUrl } from "@/lib/api/media-url";
+import { STICKER } from "@/components/akwaan/sticker";
 import { cn } from "@/lib/utils";
 import { LiveSessionContext } from "../../hooks/live-session-context";
 import {
@@ -34,7 +34,6 @@ import { PreflightTeamPanel } from "./preflight-team-panel";
  */
 export function ChallengeLobby({
   preflight,
-  worldImageUrl,
   launching,
   cancelling,
   onCancel,
@@ -44,6 +43,7 @@ export function ChallengeLobby({
   preflight: UnifiedPreflight;
   sessionId: string;
   selectingTeamName?: string;
+  /** Unused here: the Match shell's backdrop draws the World's planet. */
   worldImageUrl?: string;
   launching: boolean;
   cancelling: boolean;
@@ -70,7 +70,6 @@ export function ChallengeLobby({
     preflight.join && typeof window !== "undefined"
       ? new URL(preflight.join.joinPath, window.location.origin).href
       : preflight.join?.joinPath;
-  const planetUrl = worldImageUrl ? getMediaUrl(worldImageUrl) : "";
 
   const pending = preflight.teams
     .map((team, index) => ({ team, index }))
@@ -90,39 +89,11 @@ export function ChallengeLobby({
       data-testid="challenge-lobby"
       data-state={ready ? "ready" : "wait"}
       className={cn(
-        // Not clipped: FitStage measures the lobby's overflow to pick its zoom,
-        // so only the background layer below clips what it draws.
-        "relative isolate flex w-full flex-1 flex-col rounded-[28px] bg-lobby-bg font-body text-lobby-bg",
+        // No background of its own: the navy, the rays and the planet are the
+        // whole page's (`ChallengeLobbyBackdrop`, drawn by the Match shell).
+        "relative isolate flex w-full flex-1 flex-col font-body text-lobby-bg",
       )}
     >
-      <div
-        aria-hidden
-        className={cn(
-          "pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[28px]",
-          // The rays: two navies turning around a point behind the ticket.
-          "bg-[repeating-conic-gradient(from_3deg_at_59%_62%,hsl(var(--lobby-bg))_0deg_7.5deg,hsl(var(--lobby-ray))_7.5deg_15deg)]",
-        )}
-      >
-        {planetUrl && (
-          // The current World's planet behind the cards, under a light dot
-          // screen. No rings: the planet alone.
-          <div
-            aria-hidden
-            data-testid="challenge-lobby-planet"
-            className="absolute left-1/2 top-[82px] -ml-[230px] size-[700px]"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={planetUrl}
-              alt=""
-              className="w-full opacity-85 contrast-[1.1] saturate-[1.15]"
-            />
-            <span className="absolute inset-[10%] rounded-full bg-[radial-gradient(hsl(var(--lobby-bg)/0.5)_1.5px,transparent_2px)] bg-[length:7px_7px]" />
-          </div>
-        )}
-        <Sparkles />
-      </div>
-
       <div className="relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between gap-3 px-8 pb-[22px] pt-4">
         <LobbyTitle
           preflight={preflight}
@@ -305,7 +276,17 @@ function LobbyTitle({
         {preflight.challengeName}
       </h1>
       {preflight.worldName && (
-        <span className="text-[18px] font-medium">{preflight.worldName}</span>
+        // The World on a small light sticker: read at a glance, quieter than
+        // the title. On the navy its shadow is the lobby's purple, not navy.
+        <span
+          data-testid="challenge-lobby-world"
+          className={cn(
+            STICKER.small,
+            "-rotate-1 rounded-[10px] bg-lobby-panel px-3.5 py-[3px] text-[16px] font-bold leading-[24px] text-lobby-bg shadow-[3px_4px_0_hsl(var(--lobby-shadow-1))]",
+          )}
+        >
+          {preflight.worldName}
+        </span>
       )}
       {startingTeam && (
         <span
@@ -490,29 +471,5 @@ function LobbyTeam({
         <span className="akwaan-numeral relative">{team.connectedCount}</span>
       </span>
     </button>
-  );
-}
-
-/** A few stars on the navy. */
-function Sparkles() {
-  const stars = [
-    { className: "left-[66px] top-11 size-[26px] fill-lobby-gold" },
-    { className: "left-[560px] top-[60px] size-[15px] fill-white" },
-    { className: "bottom-12 left-[46px] size-[17px] fill-white" },
-    { className: "right-[54px] top-10 size-[22px] fill-lobby-gold" },
-  ];
-  return (
-    <>
-      {stars.map((star, index) => (
-        <svg
-          key={index}
-          viewBox="0 0 24 24"
-          aria-hidden
-          className={cn("absolute", star.className)}
-        >
-          <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" />
-        </svg>
-      ))}
-    </>
   );
 }

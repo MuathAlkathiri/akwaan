@@ -241,7 +241,11 @@ describe("which preflight the host gets", () => {
       revision: 1,
       teams: [],
       participants: [],
-      match: { revision: 1, unified: { preflight } },
+      match: {
+        revision: 1,
+        stage: { key: "preflight" },
+        unified: { preflight },
+      },
     };
     render(
       <LiveSessionContext.Provider value={{ snapshot } as never}>

@@ -128,16 +128,24 @@ export function Header({
   variant = "default",
   hud,
   end,
+  onNavy = false,
 }: {
   merged?: boolean;
   variant?: "default" | "match";
+  /**
+   * Match bar only: the bar lies clear over a navy page (the challenge lobby)
+   * instead of on its own white strip. Only its background changes.
+   */
+  onNavy?: boolean;
   /** Match bar only: a control at the far end, opposite the logo. */
   end?: React.ReactNode;
   /** The Match HUD (scoreboard) placed opposite the logo in Match mode. */
   hud?: React.ReactNode;
 }) {
   if (variant === "match") {
-    return <MatchHeaderBar merged={merged} hud={hud} end={end} />;
+    return (
+      <MatchHeaderBar merged={merged} hud={hud} end={end} onNavy={onNavy} />
+    );
   }
   return <SiteHeader merged={merged} />;
 }
@@ -151,18 +159,24 @@ function MatchHeaderBar({
   merged,
   hud,
   end,
+  onNavy,
 }: {
   merged: boolean;
   hud?: React.ReactNode;
   end?: React.ReactNode;
+  onNavy: boolean;
 }) {
   return (
     <header
+      data-testid="match-header"
+      data-on-navy={onNavy || undefined}
       className={cn(
-        "sticky top-0 z-20 w-full shrink-0 bg-white",
-        merged
-          ? "border-b border-[hsl(var(--brand-navy)/.08)]"
-          : "border-b border-border/60",
+        "sticky top-0 z-20 w-full shrink-0",
+        onNavy
+          ? "bg-transparent"
+          : merged
+            ? "border-b border-[hsl(var(--brand-navy)/.08)] bg-white"
+            : "border-b border-border/60 bg-white",
       )}
     >
       {/* Below 820px the scoreboard cannot share a row with the logo and the
