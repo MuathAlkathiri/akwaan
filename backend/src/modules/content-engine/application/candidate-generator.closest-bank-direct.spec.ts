@@ -778,3 +778,64 @@ describe('the Movies movie-timeline banks, end to end', () => {
     60000,
   );
 });
+
+/** The owner's pinned Movies clips (2026-12-14), from the real registry. */
+describe('the owner’s pinned Movies «تقليد الصوت» clips, end to end', () => {
+  const MOVIE_VOICE: SlotSpec = {
+    familyKey: 'voice-mimic',
+    variantKey: 'iconic-line',
+    closestSliderMode: 'voice-mimic',
+    evidenceType: 'audio',
+    familyModality: 'audio',
+  };
+
+  it.each(['superheroes', 'movies-mix'])(
+    'fills a %s voice-mimic batch from its pinned clips with 0 AI calls and 0 blockers',
+    async (scope) => {
+      const own = pinnedClips.pinnedVoiceMimicClipsForScope(scope);
+      expect(own.length).toBeGreaterThanOrEqual(4);
+      const families = parseFamilyBlock(
+        readFileSync(
+          resolve(
+            __dirname,
+            `../../../../../ai/.opencode/skills/worlds/movies/scopes/${scope}/KNOWLEDGE.md`,
+          ),
+          'utf8',
+        ),
+        'KNOWLEDGE.md',
+        { worldKey: 'movies', scopeKey: scope },
+      );
+      const { stored, blockers, generateText, reserve } = await run({
+        slots: own.map(() => MOVIE_VOICE),
+        families,
+        target: { worldKey: 'movies', scopeKey: scope },
+      });
+      expect(generateText).not.toHaveBeenCalled();
+      expect(reserve).not.toHaveBeenCalled();
+      expect(blockers).toEqual(own.map(() => []));
+      expect(
+        stored.map((row) => row.authoring.pinnedVoiceMimicClip).sort(),
+      ).toEqual(own.map((clip) => clip.key).sort());
+      for (const row of stored) {
+        const clip = own.find(
+          (c) => c.key === row.authoring.pinnedVoiceMimicClip,
+        )!;
+        expect(clip.scopeKey).toBe(scope);
+        // The window is the owner's, exactly.
+        expect(row.authoring.audioIntent.pinnedClip).toEqual({
+          key: clip.key,
+          youtubeVideoId: clip.source.youtubeVideoId,
+          startSeconds: clip.startSeconds,
+          durationSeconds: clip.durationSeconds,
+        });
+        expect(row.draft.prompt).toEqual({ ar: clip.promptAr });
+        expect(row.draft.mechanicPayload.closestSlider).toMatchObject({
+          mode: 'voice-mimic',
+          maxRecordSeconds: clip.maxRecordSeconds,
+          referenceTranscript: clip.referenceTranscript,
+        });
+      }
+    },
+    60000,
+  );
+});

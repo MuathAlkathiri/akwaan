@@ -1,7 +1,7 @@
 import { createHash } from 'crypto';
 
 /**
- * Pinned «تقليد الصوت» clips for the Music World.
+ * Pinned «تقليد الصوت» clips for the Music, Anime and Movies Worlds.
  *
  * A model asked for a voice-mimic item names a song from memory, and the
  * enricher then guesses where the part sits inside a 30-second store
@@ -46,9 +46,20 @@ export const ANIME_SCOPE_KEYS = [
 ] as const;
 export type AnimeScopeKey = (typeof ANIME_SCOPE_KEYS)[number];
 
+/** The Movies Scopes a pinned voice-mimic clip can belong to (2026-12-14). */
+export const MOVIES_SCOPE_KEYS = [
+  'superheroes',
+  'fantasy',
+  'disney-pixar',
+  'movies-mix',
+] as const;
+export type MoviesScopeKey = (typeof MOVIES_SCOPE_KEYS)[number];
+
+/** Every Scope a pinned clip may name: no key is shared between Worlds. */
 export const PINNED_VOICE_MIMIC_SCOPE_KEYS = [
   ...MUSIC_SCOPE_KEYS,
   ...ANIME_SCOPE_KEYS,
+  ...MOVIES_SCOPE_KEYS,
 ] as const;
 export type PinnedVoiceMimicScopeKey =
   (typeof PINNED_VOICE_MIMIC_SCOPE_KEYS)[number];
@@ -64,7 +75,7 @@ export const PINNED_RECORD_MAX_SECONDS = 8;
 export interface PinnedVoiceMimicClip {
   /** Unique kebab-case key, e.g. `saudi-music-al-amaken-aah`. */
   key: string;
-  /** One of the ten Music Scopes. */
+  /** One of the Music, Anime or Movies Scopes. */
   scopeKey: string;
   /** The question as players read it, in lively Saudi Arabic. */
   promptAr: string;
@@ -770,6 +781,225 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     source: { youtubeVideoId: 'eb4x0oAFtCg' },
     startSeconds: 6,
     durationSeconds: 4,
+  },
+
+  // Movies (2026-12-14), from movies-voice-mimic-clips-pinned.json.
+  {
+    key: 'vm-mv-ironman-iam',
+    scopeKey: 'superheroes',
+    promptAr: 'قلّد مقولة توني ستارك الأسطورية «I am Iron Man»!',
+    characterOrSource: 'Iron Man — توني ستارك',
+    clipKind: 'speech',
+    referenceTranscript: 'I am Iron Man',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'dD12aw5KYug' },
+    startSeconds: 8,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-joker-serious',
+    scopeKey: 'superheroes',
+    promptAr: 'قلّد نبرة الجوكر المرعبة «Why so serious?»!',
+    characterOrSource: 'The Dark Knight — الجوكر',
+    clipKind: 'speech',
+    referenceTranscript: 'Why so serious',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: '7Uzm30LroAs' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-wakanda-forever',
+    scopeKey: 'superheroes',
+    promptAr: 'قلّد صرخة «Wakanda Forever!»!',
+    characterOrSource: 'Black Panther — تي تشالا',
+    clipKind: 'speech',
+    referenceTranscript: 'Wakanda Forever',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'y_pQlttBPS8' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-avengers-assemble',
+    scopeKey: 'superheroes',
+    promptAr: 'قلّد نداء كابتن أمريكا «Avengers, Assemble!»!',
+    characterOrSource: 'Avengers: Endgame — كابتن أمريكا',
+    clipKind: 'speech',
+    referenceTranscript: 'Avengers Assemble',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'ZRFkfBTHiWs' },
+    startSeconds: 0,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-mv-gandalf-pass',
+    scopeKey: 'fantasy',
+    promptAr: 'قلّد صرخة غاندالف «You shall not pass!»!',
+    characterOrSource: 'سيد الخواتم — غاندالف',
+    clipKind: 'speech',
+    referenceTranscript: 'You shall not pass',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: '3xYXUeSmb-Y' },
+    startSeconds: 0,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-mv-gollum-precious',
+    scopeKey: 'fantasy',
+    promptAr: 'قلّد صوت غولوم الشهير «My precious!»!',
+    characterOrSource: 'سيد الخواتم — غولوم',
+    clipKind: 'speech',
+    referenceTranscript: 'My precious',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'eZaVEqqZB9c' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-hagrid-wizard',
+    scopeKey: 'fantasy',
+    promptAr: "قلّد جملة هاغريد الشهيرة «You're a wizard, Harry!»!",
+    characterOrSource: 'هاري بوتر — هاغريد',
+    clipKind: 'speech',
+    referenceTranscript: 'You are a wizard Harry',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'VU__Y3mUA1M' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-voldemort-avada',
+    scopeKey: 'fantasy',
+    promptAr: 'قلّد صرخة فولدمورت «Avada Kedavra!»!',
+    characterOrSource: 'هاري بوتر — فولدمورت',
+    clipKind: 'speech',
+    referenceTranscript: 'Avada Kedavra',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'Iooyl5WxPqA' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-buzz-infinity',
+    scopeKey: 'disney-pixar',
+    promptAr: 'قلّد صرخة باز يطير «إلى اللانهائية وما بعدها!»!',
+    characterOrSource: 'حكاية لعبة — باز يطير',
+    clipKind: 'speech',
+    referenceTranscript: 'إلى اللانهائية وما بعدها',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'u3Gb2gO3_Zk' },
+    startSeconds: 10,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-mike-shalabi',
+    scopeKey: 'disney-pixar',
+    promptAr: 'قلّد صوت مارد وشوشني (هنيدي) في شركة المرعبين!',
+    characterOrSource: 'شركة المرعبين المحدودة — مارد وشوشني',
+    clipKind: 'speech',
+    referenceTranscript: 'شلبي سوليفان',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'keF2FO2wVh8' },
+    startSeconds: 3,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-mv-300-sparta',
+    scopeKey: 'movies-mix',
+    promptAr: 'قلّد صرخة ليونيداس الأسطورية «This is Sparta!»!',
+    characterOrSource: '300 — ليونيداس',
+    clipKind: 'speech',
+    referenceTranscript: 'This is Sparta',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'iLh_23U20iE' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-terminator-back',
+    scopeKey: 'movies-mix',
+    promptAr: "قلّد نبرة أرنولد الشهيرة «I'll be back»!",
+    characterOrSource: 'The Terminator — أرنولد',
+    clipKind: 'speech',
+    referenceTranscript: 'I will be back',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'U2DpkvsArTk' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-gladiator-entertained',
+    scopeKey: 'movies-mix',
+    promptAr: 'قلّد صرخة ماكسيموس «Are you not entertained?!»!',
+    characterOrSource: 'Gladiator — ماكسيموس',
+    clipKind: 'speech',
+    referenceTranscript: 'Are you not entertained',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: '6PQPMlGDGDI' },
+    startSeconds: 1.5,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-scarface-friend',
+    scopeKey: 'movies-mix',
+    promptAr: 'قلّد صرخة توني مونتانا «Say hello to my little friend!»!',
+    characterOrSource: 'Scarface — توني مونتانا',
+    clipKind: 'speech',
+    referenceTranscript: 'Say hello to my little friend',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'IxJjIQ8xBO0' },
+    startSeconds: 0,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-mv-interstellar-murph',
+    scopeKey: 'movies-mix',
+    promptAr:
+      'قلّد صرخة كوبر المؤثرة في Interstellar «Don’t let me leave, Murph!»!',
+    characterOrSource: 'Interstellar — كوبر',
+    clipKind: 'speech',
+    referenceTranscript: 'Do not let me leave Murph',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: '_ZnOfdpOEZQ' },
+    startSeconds: 6,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-mv-frozone-supersuit',
+    scopeKey: 'disney-pixar',
+    promptAr: 'قلّد صرخة فروزون الشهيرة «Where is my super suit?!»!',
+    characterOrSource: 'The Incredibles — فروزون',
+    clipKind: 'speech',
+    referenceTranscript: 'Where is my super suit',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'NNODtHky0Uo' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-cars-kachow',
+    scopeKey: 'disney-pixar',
+    promptAr: 'قلّد لازمة برق بنزين الشهيرة «Ka-chow!»!',
+    characterOrSource: 'Cars — برق بنزين',
+    clipKind: 'speech',
+    referenceTranscript: 'Kachow',
+    maxRecordSeconds: 4,
+    source: { youtubeVideoId: 'dJZhtcwpsl8' },
+    startSeconds: 0,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-mv-scar-long-live',
+    scopeKey: 'disney-pixar',
+    promptAr: 'قلّد نبرة سكار الشريرة «Long live the king!»!',
+    characterOrSource: 'The Lion King — سكار',
+    clipKind: 'speech',
+    referenceTranscript: 'Long live the king',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'Egr_lZb_ol0' },
+    startSeconds: 0,
+    durationSeconds: 3,
   },
 ];
 
