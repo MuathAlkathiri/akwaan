@@ -4,7 +4,7 @@
  * Decorative: the team's name beside them says who they are.
  */
 
-const OUTLINE = "stroke-lobby-bg";
+const OUTLINE = "stroke-lobby-ink";
 
 /** Team one: a round robot with an antenna. */
 export function LobbyRobot({ className }: { className?: string }) {
@@ -66,7 +66,7 @@ export function LobbyMonster({ className }: { className?: string }) {
           className="fill-team-b"
         />
         <ellipse cx="60" cy="68" rx="25" ry="21" className="fill-white" />
-        <circle cx="64" cy="69" r="9" className="fill-lobby-bg" />
+        <circle cx="64" cy="69" r="9" className="fill-lobby-ink" />
         <path d="M46 101c8 8 20 8 28 0" fill="none" />
       </g>
     </svg>

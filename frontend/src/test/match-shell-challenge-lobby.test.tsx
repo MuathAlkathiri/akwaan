@@ -14,19 +14,21 @@ vi.mock("@/features/match-setup", () => ({
   switchUnifiedMatchTurn: vi.fn(),
 }));
 // The backdrop asks the catalog for the World's planet; there is no server here.
+let catalog: Array<{ id: string; slug: string }> = [];
 vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
-  usePlayableWorlds: () => ({ data: [] }),
+  usePlayableWorlds: () => ({ data: catalog }),
 }));
 
 /**
- * While the challenge lobby shows, the whole page is the lobby's navy and the
- * Match header lies clear over it. Anywhere else the header keeps its white
- * strip and there is no navy page.
+ * While the challenge lobby shows, the whole page is the lobby's (white with
+ * rays in the World's colour) and the Match header lies clear over it.
+ * Anywhere else the header keeps its white strip and there is no lobby page.
  */
 
 let wide = true;
 beforeEach(() => {
   wide = true;
+  catalog = [];
   vi.stubGlobal(
     "matchMedia",
     (query: string) =>
@@ -97,14 +99,14 @@ function expectNavy(navy: boolean) {
     expect(header.className).toContain("bg-transparent");
     expect(header.className).not.toContain("bg-white");
     expect(screen.getByTestId("challenge-lobby-backdrop")).toBeInTheDocument();
-    expect(screen.getByTestId("hud-vs").className).toContain("text-lobby-gold");
+    expect(screen.getByTestId("hud-vs").className).toContain("text-[#7A5E1E]");
   } else {
     expect(header).not.toHaveAttribute("data-on-navy");
     expect(header.className).toContain("bg-white");
     expect(header.className).not.toContain("bg-transparent");
     expect(screen.queryByTestId("challenge-lobby-backdrop")).toBeNull();
     expect(screen.getByTestId("hud-vs").className).not.toContain(
-      "text-lobby-gold",
+      "text-[#7A5E1E]",
     );
   }
 }
@@ -113,6 +115,23 @@ describe("the Match shell around the challenge lobby", () => {
   it("clears the header over a navy page while the lobby shows", () => {
     show();
     expectNavy(true);
+  });
+
+  it("draws the rays in the World's colour, found by its slug", () => {
+    catalog = [{ id: "world-games", slug: "music" }];
+    show();
+    const backdrop = screen.getByTestId("challenge-lobby-backdrop");
+    expect(backdrop).toHaveAttribute("data-world-ray", "#DAF1FF");
+    expect(backdrop.style.getPropertyValue("--world-ray")).toBe("#DAF1FF");
+  });
+
+  it("draws a World with no colour of its own in the lavender", () => {
+    catalog = [{ id: "world-games", slug: "test" }];
+    show();
+    expect(screen.getByTestId("challenge-lobby-backdrop")).toHaveAttribute(
+      "data-world-ray",
+      "#EFEAFC",
+    );
   });
 
   it("keeps the white header for a challenge not in the lobby's list", () => {

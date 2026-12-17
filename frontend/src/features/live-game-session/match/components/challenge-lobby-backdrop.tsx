@@ -1,13 +1,16 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { worldRayColor } from "../lobby-world-rays";
 
 /**
- * The challenge lobby's background, behind the whole page: navy with rays,
- * the current World's planet and a few stars. The Match shell draws it, under
+ * The challenge lobby's background, behind the whole page: white with rays in
+ * the World's colour (`--world-ray`, from `lobby-world-rays.ts`), the current
+ * World's planet and a few stars. The Match shell draws it, under
  * its header and the stage, only while `useChallengeLobby` says the lobby is
  * showing.
  *
@@ -23,22 +26,27 @@ export function ChallengeLobbyBackdrop() {
   const worldId = snapshot?.match?.unified?.preflight?.worldId;
   // Only the host's screen draws the lobby, and it has a user session.
   const worlds = usePlayableWorlds(true);
-  const bannerUrl = worlds.data?.find((world) => world.id === worldId)?.banner
-    ?.url;
+  const world = worlds.data?.find((entry) => entry.id === worldId);
+  const bannerUrl = world?.banner?.url;
+  const ray = worldRayColor(world?.slug);
   const planetUrl = bannerUrl ? getMediaUrl(bannerUrl) : "";
 
   return (
     <div
       aria-hidden
       data-testid="challenge-lobby-backdrop"
+      data-world-ray={ray}
+      style={{ "--world-ray": ray } as CSSProperties}
       className={cn(
         "pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-lobby-bg",
-        // The rays: two navies turning around a point behind the ticket.
-        "bg-[repeating-conic-gradient(from_3deg_at_59%_62%,hsl(var(--lobby-bg))_0deg_7.5deg,hsl(var(--lobby-ray))_7.5deg_15deg)]",
+        // The rays: white and the World's colour, turning around a point
+        // behind the ticket.
+        "bg-[repeating-conic-gradient(from_3deg_at_59%_62%,hsl(var(--lobby-bg))_0deg_7.5deg,var(--world-ray)_7.5deg_15deg)]",
       )}
     >
       {planetUrl && (
-        // The planet behind the cards, under a light dot screen. No rings.
+        // The planet behind the cards, under a dot screen kept inside its
+        // circle. No rings, no transparency.
         <div
           data-testid="challenge-lobby-planet"
           className="absolute left-1/2 top-[calc(21.3dvh/var(--host-zoom,1))] ml-[calc(-32.7dvh/var(--host-zoom,1))] size-[calc(99.6dvh/var(--host-zoom,1))]"
@@ -47,9 +55,12 @@ export function ChallengeLobbyBackdrop() {
           <img
             src={planetUrl}
             alt=""
-            className="w-full opacity-85 contrast-[1.1] saturate-[1.15]"
+            className="w-full contrast-[1.1] saturate-[1.15]"
           />
-          <span className="absolute inset-[10%] rounded-full bg-[radial-gradient(hsl(var(--lobby-bg)/0.5)_1.5px,transparent_2px)] bg-[length:7px_7px]" />
+          <span
+            data-testid="challenge-lobby-planet-dots"
+            className="absolute inset-[14.5%] rounded-full bg-[radial-gradient(hsl(var(--lobby-ink)/0.5)_1.5px,transparent_2px)] bg-[length:7px_7px]"
+          />
         </div>
       )}
       <Sparkles />
@@ -57,12 +68,12 @@ export function ChallengeLobbyBackdrop() {
   );
 }
 
-/** A few stars on the navy, where the reference puts them. */
+/** A few stars on the white, where the reference puts them. */
 function Sparkles() {
   const stars = [
     { className: "left-[66px] top-[16%] size-[26px] fill-lobby-gold" },
-    { className: "left-[560px] top-[18%] size-[15px] fill-white" },
-    { className: "left-[46px] top-[91%] size-[17px] fill-white" },
+    { className: "left-[560px] top-[18%] size-[15px] fill-lobby-shadow-1" },
+    { className: "left-[46px] top-[91%] size-[17px] fill-lobby-shadow-1" },
     { className: "right-[54px] top-[15.4%] size-[22px] fill-lobby-gold" },
   ];
   return (

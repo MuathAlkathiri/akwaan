@@ -38,9 +38,9 @@ export function MatchScoreHud({
 }: {
   teams: HudTeam[];
   /**
-   * The bar lies over the challenge lobby's navy: the side on turn keeps its
-   * white box and is lifted by the lobby's purple (a navy shadow would vanish
-   * into the page), and VS is gold.
+   * The bar lies over the challenge lobby's page (white with rays): the side
+   * on turn keeps its white box and is lifted by the lobby's purple, and VS is
+   * a dark gold that reads on the white.
    */
   onNavy?: boolean;
   activeTeamId?: string;
@@ -192,7 +192,7 @@ export function MatchScoreHud({
         // On a phone the two pills fill the row; VS would push them over each other.
         className={cn(
           "order-2 shrink-0 px-0.5 font-display text-small font-extrabold max-sm:hidden sm:text-lead",
-          onNavy ? "text-lobby-gold" : "text-brand-bronze",
+          onNavy ? "text-[#7A5E1E]" : "text-brand-bronze",
         )}
       >
         VS

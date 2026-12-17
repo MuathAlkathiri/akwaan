@@ -35,7 +35,7 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  * `?screen=board&variant=first|played` — the first turn, and a board with every
  * state on it: won by each side, drawn, spent, locked, and long Scope names
  * `?screen=orbit` — the Scope ring alone, for checking its drag under zoom
- * `?screen=preflight&mechanic=<key>[&lobby=wait|wait-both][&world=0|1|2][&long=1]`
+ * `?screen=preflight&mechanic=<key>[&lobby=wait|wait-both][&world=0…6][&long=1]`
  *   — a preflight with one team (or both) still short of players, on another
  *   World, with a long team name. Each World's planet is requested from
  *   `https://bench-media.test/<world-id>.webp`, which a screenshot script
@@ -51,11 +51,19 @@ const WORLDS = [
 ];
 const LONG_TEAM_NAME = "فريق الأبطال الخارقين من الرياض";
 
-/** Worlds a preflight can be in (`?world=`), each with its own planet. */
+/**
+ * Worlds a preflight can be in (`?world=`), each with its own planet. The
+ * slugs are the real ones, so the lobby's rays take each World's colour
+ * (`lobby-world-rays.ts`); football's (`test`) has none and gets the default.
+ */
 const PREFLIGHT_WORLDS = [
-  { id: "world-games", name: "ألعاب الفيديو" },
-  { id: "world-music", name: "الموسيقى" },
-  { id: "world-puzzles", name: "الألغاز" },
+  { id: "world-games", slug: "world-1785784447249", name: "ألعاب الفيديو" },
+  { id: "world-music", slug: "music", name: "الموسيقى" },
+  { id: "world-puzzles", slug: "world-1786388973542", name: "الألغاز" },
+  { id: "world-movies", slug: "world-1787503885931", name: "الأفلام" },
+  { id: "world-anime", slug: "world-1785615381449", name: "الأنمي" },
+  { id: "world-animals", slug: "animals", name: "الحيوانات" },
+  { id: "world-football", slug: "test", name: "كرة القدم" },
 ];
 
 /** The bench's Worlds as the player catalog returns them, planets included. */
@@ -64,7 +72,7 @@ const BENCH_CATALOG = PREFLIGHT_WORLDS.map(
     ({
       id: world.id,
       name: world.name,
-      slug: world.id,
+      slug: world.slug,
       banner: { url: `https://bench-media.test/${world.id}.webp` },
       sortOrder: index,
       scopeCount: 4,
