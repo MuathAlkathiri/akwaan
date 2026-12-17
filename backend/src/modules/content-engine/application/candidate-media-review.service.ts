@@ -725,6 +725,13 @@ export class CandidateMediaReviewService {
       throw new UnprocessableEntityException(body);
     }
     const rights = await this.liveRights(ingested.asset.url, ingested.rights);
+    const verdict = await this.voiceVerdict(
+      candidate,
+      slotKey,
+      videoId,
+      file.buffer,
+      source.title,
+    );
     const prepared: CandidatePreparedClip = {
       videoId,
       downloadUrl: source.downloadUrl,
@@ -732,6 +739,7 @@ export class CandidateMediaReviewService {
       startSeconds: dto.startSeconds,
       seconds: dto.seconds,
       ...(dto.transcript ? { transcript: dto.transcript } : {}),
+      ...verdict,
       audioUrl: ingested.asset.url,
       asset: ingested.asset,
       provenance: {
@@ -771,6 +779,40 @@ export class CandidateMediaReviewService {
       }),
     });
     return this.review.detail(candidateId);
+  }
+
+  /** One optional Gemini check; any failure leaves the clip unchecked. */
+  private async voiceVerdict(
+    candidate: { candidateId: string; jobId: unknown; authoring?: unknown },
+    slotKey: string,
+    videoId: string,
+    audioBytes: Buffer,
+    sourceTitle: string,
+  ): Promise<{ voiceOk?: boolean; checkNote?: string }> {
+    if (!this.audioCheck?.isVoiceClipCheckEnabled()) return {};
+    try {
+      const intent = (
+        candidate.authoring as
+          | { audioIntent?: { subject?: string; subjectAr?: string } }
+          | undefined
+      )?.audioIntent;
+      const result = await this.audioCheck.checkVoiceClip({
+        jobId: String(candidate.jobId),
+        reservationKey: `${candidate.candidateId}:${slotKey}:prep:${videoId}`,
+        audioBytes,
+        characterOrSource: intent?.subject ?? intent?.subjectAr ?? sourceTitle,
+        clipTitle: sourceTitle,
+      });
+      if (result.status !== 'checked' || typeof result.voiceOk !== 'boolean') {
+        return {};
+      }
+      return {
+        voiceOk: result.voiceOk,
+        ...(result.note ? { checkNote: result.note.slice(0, 160) } : {}),
+      };
+    } catch {
+      return {};
+    }
   }
 
   /**
