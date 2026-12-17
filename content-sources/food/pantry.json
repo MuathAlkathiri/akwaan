@@ -1,0 +1,2518 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "canonicalKey": "ملح",
+      "forms": [
+        "ملح",
+        "ملح طعام",
+        "ملح بحري",
+        "salt"
+      ]
+    },
+    {
+      "canonicalKey": "ماء",
+      "forms": [
+        "ماء",
+        "موية",
+        "مي",
+        "water"
+      ]
+    },
+    {
+      "canonicalKey": "زيت",
+      "forms": [
+        "زيت",
+        "زيت نباتي",
+        "زيت طبخ",
+        "زيت ذرة",
+        "زيت دوار الشمس",
+        "oil",
+        "vegetable oil"
+      ]
+    },
+    {
+      "canonicalKey": "سمن",
+      "forms": [
+        "سمن",
+        "سمن بلدي",
+        "سمن حيواني",
+        "سمن نباتي",
+        "ghee"
+      ]
+    },
+    {
+      "canonicalKey": "زبده",
+      "forms": [
+        "زبدة",
+        "butter"
+      ]
+    },
+    {
+      "canonicalKey": "سكر",
+      "forms": [
+        "سكر",
+        "سكر أبيض",
+        "sugar"
+      ]
+    },
+    {
+      "canonicalKey": "فلفل اسود",
+      "forms": [
+        "فلفل أسود",
+        "فلفل أسود مطحون",
+        "black pepper"
+      ]
+    },
+    {
+      "canonicalKey": "بهارات مشكله",
+      "forms": [
+        "بهارات مشكلة",
+        "بهارات",
+        "بزار",
+        "بهارات كبسة",
+        "سبع بهارات",
+        "mixed spices"
+      ]
+    },
+    {
+      "canonicalKey": "بصل",
+      "forms": [
+        "بصل",
+        "بصلة",
+        "بصل أحمر",
+        "بصل أبيض",
+        "بصل بودرة",
+        "onion"
+      ]
+    },
+    {
+      "canonicalKey": "ثوم",
+      "forms": [
+        "ثوم",
+        "ثومة",
+        "توم",
+        "ثوم مطحون",
+        "ثوم بودرة",
+        "garlic"
+      ]
+    },
+    {
+      "canonicalKey": "طماطم",
+      "forms": [
+        "طماطم",
+        "بندورة",
+        "طماط",
+        "طماطم كرزية",
+        "tomato"
+      ]
+    },
+    {
+      "canonicalKey": "خيار",
+      "forms": [
+        "خيار",
+        "cucumber"
+      ]
+    },
+    {
+      "canonicalKey": "خس",
+      "forms": [
+        "خس",
+        "خس روماني",
+        "خس آيسبرغ",
+        "lettuce"
+      ]
+    },
+    {
+      "canonicalKey": "جزر",
+      "forms": [
+        "جزر",
+        "carrot"
+      ]
+    },
+    {
+      "canonicalKey": "بطاطس",
+      "forms": [
+        "بطاطس",
+        "بطاطا",
+        "بطاط",
+        "بطاطس مقلية",
+        "فرايز",
+        "potato",
+        "fries"
+      ]
+    },
+    {
+      "canonicalKey": "بطاطا حلوه",
+      "forms": [
+        "بطاطا حلوة",
+        "بطاطس حلوة",
+        "sweet potato"
+      ]
+    },
+    {
+      "canonicalKey": "باذنجان",
+      "forms": [
+        "باذنجان",
+        "بيذنجان",
+        "بادنجان",
+        "eggplant",
+        "aubergine"
+      ]
+    },
+    {
+      "canonicalKey": "كوسا",
+      "forms": [
+        "كوسا",
+        "كوسة",
+        "zucchini"
+      ]
+    },
+    {
+      "canonicalKey": "فلفل رومي",
+      "forms": [
+        "فلفل رومي",
+        "فلفل بارد",
+        "فلفل حلو",
+        "فليفلة",
+        "فلفل ألوان",
+        "فلفل أخضر",
+        "فلفل أحمر",
+        "bell pepper",
+        "capsicum"
+      ]
+    },
+    {
+      "canonicalKey": "فلفل حار",
+      "forms": [
+        "فلفل حار",
+        "فلفل أخضر حار",
+        "فلفل أحمر حار",
+        "هالبينو",
+        "chili",
+        "jalapeno"
+      ]
+    },
+    {
+      "canonicalKey": "باميه",
+      "forms": [
+        "بامية",
+        "okra"
+      ]
+    },
+    {
+      "canonicalKey": "ملفوف",
+      "forms": [
+        "ملفوف",
+        "كرنب",
+        "ملفوف أحمر",
+        "cabbage"
+      ]
+    },
+    {
+      "canonicalKey": "قرنبيط",
+      "forms": [
+        "قرنبيط",
+        "زهرة",
+        "قرنابيط",
+        "cauliflower"
+      ]
+    },
+    {
+      "canonicalKey": "بروكلي",
+      "forms": [
+        "بروكلي",
+        "بروكلي أخضر",
+        "broccoli"
+      ]
+    },
+    {
+      "canonicalKey": "سبانخ",
+      "forms": [
+        "سبانخ",
+        "spinach"
+      ]
+    },
+    {
+      "canonicalKey": "سلق",
+      "forms": [
+        "سلق",
+        "silverbeet",
+        "chard"
+      ]
+    },
+    {
+      "canonicalKey": "فطر",
+      "forms": [
+        "فطر",
+        "مشروم",
+        "عيش الغراب",
+        "mushroom"
+      ]
+    },
+    {
+      "canonicalKey": "ذره",
+      "forms": [
+        "ذرة",
+        "ذرة حلوة",
+        "corn"
+      ]
+    },
+    {
+      "canonicalKey": "بازلاء",
+      "forms": [
+        "بازلاء",
+        "بسلة",
+        "بزاليا",
+        "جلبانة",
+        "peas"
+      ]
+    },
+    {
+      "canonicalKey": "فاصوليا خضراء",
+      "forms": [
+        "فاصوليا خضراء",
+        "فاصوليا خضرا",
+        "فاصوليا",
+        "green beans"
+      ]
+    },
+    {
+      "canonicalKey": "بصل اخضر",
+      "forms": [
+        "بصل أخضر",
+        "بصل ورق",
+        "green onion",
+        "spring onion"
+      ]
+    },
+    {
+      "canonicalKey": "كراث",
+      "forms": [
+        "كراث",
+        "كرات",
+        "leek"
+      ]
+    },
+    {
+      "canonicalKey": "كرفس",
+      "forms": [
+        "كرفس",
+        "celery"
+      ]
+    },
+    {
+      "canonicalKey": "فجل",
+      "forms": [
+        "فجل",
+        "radish"
+      ]
+    },
+    {
+      "canonicalKey": "شمندر",
+      "forms": [
+        "شمندر",
+        "بنجر",
+        "شوندر",
+        "beetroot"
+      ]
+    },
+    {
+      "canonicalKey": "لفت",
+      "forms": [
+        "لفت",
+        "شلغم",
+        "turnip"
+      ]
+    },
+    {
+      "canonicalKey": "قرع",
+      "forms": [
+        "قرع",
+        "يقطين",
+        "قرع عسلي",
+        "pumpkin"
+      ]
+    },
+    {
+      "canonicalKey": "قلقاس",
+      "forms": [
+        "قلقاس",
+        "taro"
+      ]
+    },
+    {
+      "canonicalKey": "خرشوف",
+      "forms": [
+        "خرشوف",
+        "أرضي شوكي",
+        "artichoke"
+      ]
+    },
+    {
+      "canonicalKey": "هليون",
+      "forms": [
+        "هليون",
+        "asparagus"
+      ]
+    },
+    {
+      "canonicalKey": "افوكادو",
+      "forms": [
+        "أفوكادو",
+        "avocado"
+      ]
+    },
+    {
+      "canonicalKey": "زيتون",
+      "forms": [
+        "زيتون",
+        "زيتون أسود",
+        "زيتون أخضر",
+        "olives"
+      ]
+    },
+    {
+      "canonicalKey": "ملوخيه",
+      "forms": [
+        "ملوخية",
+        "mulukhiyah"
+      ]
+    },
+    {
+      "canonicalKey": "ورق عنب",
+      "forms": [
+        "ورق عنب",
+        "ورق دوالي",
+        "grape leaves"
+      ]
+    },
+    {
+      "canonicalKey": "كماه",
+      "forms": [
+        "كمأة",
+        "فقع",
+        "ترفاس",
+        "كمء",
+        "truffle"
+      ]
+    },
+    {
+      "canonicalKey": "ليمون",
+      "forms": [
+        "ليمون",
+        "ليمون حامض",
+        "ليمونة",
+        "ليم",
+        "لايم",
+        "عصير ليمون",
+        "lemon",
+        "lime"
+      ]
+    },
+    {
+      "canonicalKey": "برتقال",
+      "forms": [
+        "برتقال",
+        "عصير برتقال",
+        "orange"
+      ]
+    },
+    {
+      "canonicalKey": "يوسفي",
+      "forms": [
+        "يوسفي",
+        "يوسف أفندي",
+        "مندرين",
+        "mandarin"
+      ]
+    },
+    {
+      "canonicalKey": "جريب فروت",
+      "forms": [
+        "جريب فروت",
+        "grapefruit"
+      ]
+    },
+    {
+      "canonicalKey": "تفاح",
+      "forms": [
+        "تفاح",
+        "apple"
+      ]
+    },
+    {
+      "canonicalKey": "موز",
+      "forms": [
+        "موز",
+        "banana"
+      ]
+    },
+    {
+      "canonicalKey": "فراوله",
+      "forms": [
+        "فراولة",
+        "فريز",
+        "شليك",
+        "strawberry"
+      ]
+    },
+    {
+      "canonicalKey": "مانجو",
+      "forms": [
+        "مانجو",
+        "منجا",
+        "منجة",
+        "مانجا",
+        "mango"
+      ]
+    },
+    {
+      "canonicalKey": "اناناس",
+      "forms": [
+        "أناناس",
+        "pineapple"
+      ]
+    },
+    {
+      "canonicalKey": "رمان",
+      "forms": [
+        "رمان",
+        "حب رمان",
+        "pomegranate"
+      ]
+    },
+    {
+      "canonicalKey": "عنب",
+      "forms": [
+        "عنب",
+        "grapes"
+      ]
+    },
+    {
+      "canonicalKey": "تمر",
+      "forms": [
+        "تمر",
+        "تمور",
+        "رطب",
+        "بلح",
+        "عجوة",
+        "معجون تمر",
+        "dates"
+      ]
+    },
+    {
+      "canonicalKey": "تين",
+      "forms": [
+        "تين",
+        "تين مجفف",
+        "fig"
+      ]
+    },
+    {
+      "canonicalKey": "مشمش",
+      "forms": [
+        "مشمش",
+        "مشمش مجفف",
+        "apricot"
+      ]
+    },
+    {
+      "canonicalKey": "قمر الدين",
+      "forms": [
+        "قمر الدين",
+        "qamar al din"
+      ]
+    },
+    {
+      "canonicalKey": "خوخ",
+      "forms": [
+        "خوخ",
+        "دراق",
+        "peach"
+      ]
+    },
+    {
+      "canonicalKey": "برقوق",
+      "forms": [
+        "برقوق",
+        "آلو بخارى",
+        "بخارى",
+        "plum"
+      ]
+    },
+    {
+      "canonicalKey": "كمثري",
+      "forms": [
+        "كمثرى",
+        "إجاص",
+        "pear"
+      ]
+    },
+    {
+      "canonicalKey": "بطيخ",
+      "forms": [
+        "بطيخ",
+        "رقي",
+        "حبحب",
+        "جح",
+        "watermelon"
+      ]
+    },
+    {
+      "canonicalKey": "شمام",
+      "forms": [
+        "شمام",
+        "بطيخ أصفر",
+        "melon"
+      ]
+    },
+    {
+      "canonicalKey": "كرز",
+      "forms": [
+        "كرز",
+        "cherry"
+      ]
+    },
+    {
+      "canonicalKey": "توت",
+      "forms": [
+        "توت",
+        "توت أحمر",
+        "berries"
+      ]
+    },
+    {
+      "canonicalKey": "توت ازرق",
+      "forms": [
+        "توت أزرق",
+        "بلوبيري",
+        "blueberry"
+      ]
+    },
+    {
+      "canonicalKey": "كيوي",
+      "forms": [
+        "كيوي",
+        "kiwi"
+      ]
+    },
+    {
+      "canonicalKey": "جوافه",
+      "forms": [
+        "جوافة",
+        "guava"
+      ]
+    },
+    {
+      "canonicalKey": "زبيب",
+      "forms": [
+        "زبيب",
+        "raisins"
+      ]
+    },
+    {
+      "canonicalKey": "بقدونس",
+      "forms": [
+        "بقدونس",
+        "مقدونس",
+        "معدنوس",
+        "parsley"
+      ]
+    },
+    {
+      "canonicalKey": "كزبره",
+      "forms": [
+        "كزبرة",
+        "كسبرة",
+        "كزبرة خضراء",
+        "كزبرة خضرا",
+        "cilantro"
+      ]
+    },
+    {
+      "canonicalKey": "نعناع",
+      "forms": [
+        "نعناع",
+        "نعنع",
+        "نعناع ناشف",
+        "mint"
+      ]
+    },
+    {
+      "canonicalKey": "شبت",
+      "forms": [
+        "شبت",
+        "شبث",
+        "شبنت",
+        "dill"
+      ]
+    },
+    {
+      "canonicalKey": "ريحان",
+      "forms": [
+        "ريحان",
+        "basil"
+      ]
+    },
+    {
+      "canonicalKey": "زعتر",
+      "forms": [
+        "زعتر",
+        "زعتر بري",
+        "زعتر أخضر",
+        "thyme",
+        "zaatar"
+      ]
+    },
+    {
+      "canonicalKey": "روزماري",
+      "forms": [
+        "روزماري",
+        "إكليل الجبل",
+        "حصى لبان",
+        "rosemary"
+      ]
+    },
+    {
+      "canonicalKey": "ورق غار",
+      "forms": [
+        "ورق غار",
+        "ورق لورا",
+        "ورق الغار",
+        "ورق لاوري",
+        "bay leaf"
+      ]
+    },
+    {
+      "canonicalKey": "اوريجانو",
+      "forms": [
+        "أوريجانو",
+        "oregano"
+      ]
+    },
+    {
+      "canonicalKey": "مردقوش",
+      "forms": [
+        "مردقوش",
+        "بردقوش",
+        "marjoram"
+      ]
+    },
+    {
+      "canonicalKey": "جرجير",
+      "forms": [
+        "جرجير",
+        "rocket",
+        "arugula"
+      ]
+    },
+    {
+      "canonicalKey": "بقله",
+      "forms": [
+        "بقلة",
+        "رجلة",
+        "purslane"
+      ]
+    },
+    {
+      "canonicalKey": "كمون",
+      "forms": [
+        "كمون",
+        "cumin"
+      ]
+    },
+    {
+      "canonicalKey": "كركم",
+      "forms": [
+        "كركم",
+        "هرد",
+        "turmeric"
+      ]
+    },
+    {
+      "canonicalKey": "زعفران",
+      "forms": [
+        "زعفران",
+        "saffron"
+      ]
+    },
+    {
+      "canonicalKey": "عصفر",
+      "forms": [
+        "عصفر",
+        "قرطم",
+        "safflower"
+      ]
+    },
+    {
+      "canonicalKey": "هيل",
+      "forms": [
+        "هيل",
+        "هال",
+        "حبهان",
+        "حب الهال",
+        "cardamom"
+      ]
+    },
+    {
+      "canonicalKey": "قرفه",
+      "forms": [
+        "قرفة",
+        "دارسين",
+        "عود قرفة",
+        "قرفة مطحونة",
+        "cinnamon"
+      ]
+    },
+    {
+      "canonicalKey": "قرنفل",
+      "forms": [
+        "قرنفل",
+        "مسمار",
+        "cloves"
+      ]
+    },
+    {
+      "canonicalKey": "ليمون اسود",
+      "forms": [
+        "ليمون أسود",
+        "لومي",
+        "نومي",
+        "لومي أسود",
+        "ليمون مجفف",
+        "black lime",
+        "loomi"
+      ]
+    },
+    {
+      "canonicalKey": "بابريكا",
+      "forms": [
+        "بابريكا",
+        "بابريكا مدخنة",
+        "paprika"
+      ]
+    },
+    {
+      "canonicalKey": "فلفل احمر مطحون",
+      "forms": [
+        "فلفل أحمر مطحون",
+        "شطة مطحونة",
+        "كايين",
+        "فلفل مجروش",
+        "شطة مجروشة",
+        "chili powder",
+        "cayenne",
+        "chili flakes"
+      ]
+    },
+    {
+      "canonicalKey": "فلفل ابيض",
+      "forms": [
+        "فلفل أبيض",
+        "white pepper"
+      ]
+    },
+    {
+      "canonicalKey": "بهار حلو",
+      "forms": [
+        "بهار حلو",
+        "بهارات حلوة",
+        "allspice"
+      ]
+    },
+    {
+      "canonicalKey": "كاري",
+      "forms": [
+        "كاري",
+        "بهارات كاري",
+        "curry"
+      ]
+    },
+    {
+      "canonicalKey": "زنجبيل",
+      "forms": [
+        "زنجبيل",
+        "زنجبيل مطحون",
+        "ginger"
+      ]
+    },
+    {
+      "canonicalKey": "جوزه الطيب",
+      "forms": [
+        "جوزة الطيب",
+        "جوز الطيب",
+        "nutmeg"
+      ]
+    },
+    {
+      "canonicalKey": "حبه البركه",
+      "forms": [
+        "حبة البركة",
+        "حبة سوداء",
+        "حبة سودا",
+        "قزحة",
+        "nigella"
+      ]
+    },
+    {
+      "canonicalKey": "يانسون",
+      "forms": [
+        "يانسون",
+        "ينسون",
+        "anise"
+      ]
+    },
+    {
+      "canonicalKey": "شمر",
+      "forms": [
+        "شمر",
+        "شومر",
+        "حبة حلوة",
+        "fennel"
+      ]
+    },
+    {
+      "canonicalKey": "كراويه",
+      "forms": [
+        "كراوية",
+        "كروية",
+        "caraway"
+      ]
+    },
+    {
+      "canonicalKey": "سماق",
+      "forms": [
+        "سماق",
+        "sumac"
+      ]
+    },
+    {
+      "canonicalKey": "حلبه",
+      "forms": [
+        "حلبة",
+        "fenugreek"
+      ]
+    },
+    {
+      "canonicalKey": "كزبره ناشفه",
+      "forms": [
+        "كزبرة ناشفة",
+        "كزبرة مطحونة",
+        "حب كزبرة",
+        "بذور كزبرة",
+        "coriander seeds"
+      ]
+    },
+    {
+      "canonicalKey": "محلب",
+      "forms": [
+        "محلب",
+        "mahleb"
+      ]
+    },
+    {
+      "canonicalKey": "مستكه",
+      "forms": [
+        "مستكة",
+        "مسكة",
+        "مستكى",
+        "mastic"
+      ]
+    },
+    {
+      "canonicalKey": "راس الحانوت",
+      "forms": [
+        "رأس الحانوت",
+        "ras el hanout"
+      ]
+    },
+    {
+      "canonicalKey": "ملح ليمون",
+      "forms": [
+        "ملح ليمون",
+        "حامض ليمون",
+        "citric acid"
+      ]
+    },
+    {
+      "canonicalKey": "رز",
+      "forms": [
+        "رز",
+        "أرز",
+        "عيش",
+        "رز بسمتي",
+        "بسمتي",
+        "رز مصري",
+        "رز بني",
+        "rice"
+      ]
+    },
+    {
+      "canonicalKey": "برغل",
+      "forms": [
+        "برغل",
+        "برغل ناعم",
+        "برغل خشن",
+        "bulgur"
+      ]
+    },
+    {
+      "canonicalKey": "فريكه",
+      "forms": [
+        "فريكة",
+        "فريك",
+        "freekeh"
+      ]
+    },
+    {
+      "canonicalKey": "قمح",
+      "forms": [
+        "قمح",
+        "حب قمح",
+        "قمح مقشور",
+        "حب هريس",
+        "wheat"
+      ]
+    },
+    {
+      "canonicalKey": "جريش",
+      "forms": [
+        "جريش",
+        "قمح مجروش",
+        "حب مجروش",
+        "jareesh"
+      ]
+    },
+    {
+      "canonicalKey": "شعير",
+      "forms": [
+        "شعير",
+        "barley"
+      ]
+    },
+    {
+      "canonicalKey": "شوفان",
+      "forms": [
+        "شوفان",
+        "oats"
+      ]
+    },
+    {
+      "canonicalKey": "سميد",
+      "forms": [
+        "سميد",
+        "سميد ناعم",
+        "سمولينا",
+        "semolina"
+      ]
+    },
+    {
+      "canonicalKey": "دقيق",
+      "forms": [
+        "دقيق",
+        "طحين",
+        "دقيق أبيض",
+        "دقيق متعدد الاستعمالات",
+        "flour"
+      ]
+    },
+    {
+      "canonicalKey": "دقيق بر",
+      "forms": [
+        "دقيق بر",
+        "بر",
+        "دقيق أسمر",
+        "طحين أسمر",
+        "whole wheat flour"
+      ]
+    },
+    {
+      "canonicalKey": "نشا",
+      "forms": [
+        "نشا",
+        "نشاء",
+        "نشا ذرة",
+        "cornstarch"
+      ]
+    },
+    {
+      "canonicalKey": "كسكس",
+      "forms": [
+        "كسكس",
+        "كسكسي",
+        "سكسو",
+        "couscous"
+      ]
+    },
+    {
+      "canonicalKey": "معكرونه",
+      "forms": [
+        "معكرونة",
+        "مكرونة",
+        "مقرونة",
+        "باستا",
+        "سباغيتي",
+        "اسباغيتي",
+        "pasta",
+        "spaghetti"
+      ]
+    },
+    {
+      "canonicalKey": "شعيريه",
+      "forms": [
+        "شعيرية",
+        "شعرية",
+        "vermicelli"
+      ]
+    },
+    {
+      "canonicalKey": "نودلز",
+      "forms": [
+        "نودلز",
+        "noodles"
+      ]
+    },
+    {
+      "canonicalKey": "كينوا",
+      "forms": [
+        "كينوا",
+        "quinoa"
+      ]
+    },
+    {
+      "canonicalKey": "خبز",
+      "forms": [
+        "خبز",
+        "خبز عربي",
+        "خبز لبناني",
+        "خبز صاج",
+        "رغيف",
+        "خبز تنور",
+        "bread"
+      ]
+    },
+    {
+      "canonicalKey": "خبز محمص",
+      "forms": [
+        "خبز محمص",
+        "خبز مقلي",
+        "خبز مقرمش",
+        "كروتون",
+        "croutons"
+      ]
+    },
+    {
+      "canonicalKey": "توست",
+      "forms": [
+        "توست",
+        "خبز توست",
+        "toast"
+      ]
+    },
+    {
+      "canonicalKey": "صامولي",
+      "forms": [
+        "صامولي",
+        "خبز صامولي",
+        "خبز برقر",
+        "صمون",
+        "bun"
+      ]
+    },
+    {
+      "canonicalKey": "رقاق",
+      "forms": [
+        "رقاق",
+        "خبز رقاق",
+        "خبز رقيق"
+      ]
+    },
+    {
+      "canonicalKey": "تميس",
+      "forms": [
+        "تميس",
+        "خبز تميس",
+        "تميز"
+      ]
+    },
+    {
+      "canonicalKey": "عجين",
+      "forms": [
+        "عجين",
+        "عجينة",
+        "عجينة بيتزا",
+        "dough"
+      ]
+    },
+    {
+      "canonicalKey": "جلاش",
+      "forms": [
+        "جلاش",
+        "عجينة فيلو",
+        "رقائق الجلاش",
+        "phyllo"
+      ]
+    },
+    {
+      "canonicalKey": "عجينه بف",
+      "forms": [
+        "عجينة بف",
+        "عجينة الميل فاي",
+        "puff pastry"
+      ]
+    },
+    {
+      "canonicalKey": "تورتيلا",
+      "forms": [
+        "تورتيلا",
+        "خبز تورتيلا",
+        "tortilla"
+      ]
+    },
+    {
+      "canonicalKey": "بقسماط",
+      "forms": [
+        "بقسماط",
+        "فتات خبز",
+        "خبز مطحون",
+        "بانكو",
+        "breadcrumbs"
+      ]
+    },
+    {
+      "canonicalKey": "حمص",
+      "forms": [
+        "حمص",
+        "حمص حب",
+        "حمص مسلوق",
+        "chickpeas"
+      ]
+    },
+    {
+      "canonicalKey": "عدس",
+      "forms": [
+        "عدس",
+        "عدس أحمر",
+        "عدس أصفر",
+        "عدس بني",
+        "lentils"
+      ]
+    },
+    {
+      "canonicalKey": "فول",
+      "forms": [
+        "فول",
+        "فول مدمس",
+        "فول حب",
+        "فول أخضر",
+        "fava beans"
+      ]
+    },
+    {
+      "canonicalKey": "فاصوليا بيضاء",
+      "forms": [
+        "فاصوليا بيضاء",
+        "فاصوليا بيضا",
+        "white beans"
+      ]
+    },
+    {
+      "canonicalKey": "فاصوليا حمراء",
+      "forms": [
+        "فاصوليا حمراء",
+        "فاصوليا حمرا",
+        "كيدني",
+        "kidney beans"
+      ]
+    },
+    {
+      "canonicalKey": "لوبيا",
+      "forms": [
+        "لوبيا",
+        "black eyed peas"
+      ]
+    },
+    {
+      "canonicalKey": "ماش",
+      "forms": [
+        "ماش",
+        "mung beans"
+      ]
+    },
+    {
+      "canonicalKey": "ترمس",
+      "forms": [
+        "ترمس",
+        "lupini"
+      ]
+    },
+    {
+      "canonicalKey": "لوز",
+      "forms": [
+        "لوز",
+        "almonds"
+      ]
+    },
+    {
+      "canonicalKey": "فستق",
+      "forms": [
+        "فستق",
+        "فستق حلبي",
+        "pistachio"
+      ]
+    },
+    {
+      "canonicalKey": "جوز",
+      "forms": [
+        "جوز",
+        "عين جمل",
+        "walnuts"
+      ]
+    },
+    {
+      "canonicalKey": "بندق",
+      "forms": [
+        "بندق",
+        "hazelnuts"
+      ]
+    },
+    {
+      "canonicalKey": "كاجو",
+      "forms": [
+        "كاجو",
+        "كاشو",
+        "cashews"
+      ]
+    },
+    {
+      "canonicalKey": "صنوبر",
+      "forms": [
+        "صنوبر",
+        "pine nuts"
+      ]
+    },
+    {
+      "canonicalKey": "فول سوداني",
+      "forms": [
+        "فول سوداني",
+        "فستق سوداني",
+        "peanuts"
+      ]
+    },
+    {
+      "canonicalKey": "سمسم",
+      "forms": [
+        "سمسم",
+        "بذور السمسم",
+        "sesame"
+      ]
+    },
+    {
+      "canonicalKey": "جوز هند",
+      "forms": [
+        "جوز هند",
+        "جوز الهند",
+        "جوز هند مبشور",
+        "coconut"
+      ]
+    },
+    {
+      "canonicalKey": "مكسرات",
+      "forms": [
+        "مكسرات",
+        "nuts"
+      ]
+    },
+    {
+      "canonicalKey": "حليب",
+      "forms": [
+        "حليب",
+        "حليب طازج",
+        "milk"
+      ]
+    },
+    {
+      "canonicalKey": "لبن",
+      "forms": [
+        "لبن",
+        "لبن رائب",
+        "buttermilk"
+      ]
+    },
+    {
+      "canonicalKey": "زبادي",
+      "forms": [
+        "زبادي",
+        "روب",
+        "لبن زبادي",
+        "يوقرت",
+        "yogurt"
+      ]
+    },
+    {
+      "canonicalKey": "لبنه",
+      "forms": [
+        "لبنة",
+        "labneh"
+      ]
+    },
+    {
+      "canonicalKey": "قشطه",
+      "forms": [
+        "قشطة",
+        "قيمر",
+        "قشدة",
+        "clotted cream"
+      ]
+    },
+    {
+      "canonicalKey": "كريمه",
+      "forms": [
+        "كريمة",
+        "كريمة طبخ",
+        "كريمة سائلة",
+        "cream"
+      ]
+    },
+    {
+      "canonicalKey": "كريمه مخفوقه",
+      "forms": [
+        "كريمة مخفوقة",
+        "كريمة خفق",
+        "كريم شانتيه",
+        "whipped cream"
+      ]
+    },
+    {
+      "canonicalKey": "حليب مكثف",
+      "forms": [
+        "حليب مكثف",
+        "حليب مكثف محلى",
+        "condensed milk"
+      ]
+    },
+    {
+      "canonicalKey": "حليب مبخر",
+      "forms": [
+        "حليب مبخر",
+        "evaporated milk"
+      ]
+    },
+    {
+      "canonicalKey": "حليب بودره",
+      "forms": [
+        "حليب بودرة",
+        "حليب مجفف",
+        "milk powder"
+      ]
+    },
+    {
+      "canonicalKey": "حليب جوز الهند",
+      "forms": [
+        "حليب جوز الهند",
+        "حليب جوز هند",
+        "coconut milk"
+      ]
+    },
+    {
+      "canonicalKey": "بيض",
+      "forms": [
+        "بيض",
+        "بيضة",
+        "صفار بيض",
+        "بياض بيض",
+        "eggs"
+      ]
+    },
+    {
+      "canonicalKey": "جبن",
+      "forms": [
+        "جبن",
+        "جبنة",
+        "cheese"
+      ]
+    },
+    {
+      "canonicalKey": "جبن موزاريلا",
+      "forms": [
+        "جبن موزاريلا",
+        "موزاريلا",
+        "موتزاريلا",
+        "mozzarella"
+      ]
+    },
+    {
+      "canonicalKey": "جبن شيدر",
+      "forms": [
+        "جبن شيدر",
+        "شيدر",
+        "جبنة شيدر",
+        "cheddar"
+      ]
+    },
+    {
+      "canonicalKey": "جبن بارميزان",
+      "forms": [
+        "جبن بارميزان",
+        "بارميزان",
+        "parmesan"
+      ]
+    },
+    {
+      "canonicalKey": "جبن فيتا",
+      "forms": [
+        "جبن فيتا",
+        "فيتا",
+        "جبنة فيتا",
+        "feta"
+      ]
+    },
+    {
+      "canonicalKey": "جبن ابيض",
+      "forms": [
+        "جبن أبيض",
+        "جبنة بيضاء",
+        "جبنة بيضا",
+        "جبنة عكاوي",
+        "جبنة نابلسية",
+        "white cheese"
+      ]
+    },
+    {
+      "canonicalKey": "جبن حلوم",
+      "forms": [
+        "جبن حلوم",
+        "حلوم",
+        "حلومي",
+        "halloumi"
+      ]
+    },
+    {
+      "canonicalKey": "جبن كريمي",
+      "forms": [
+        "جبن كريمي",
+        "جبن كريمة",
+        "جبنة كريمي",
+        "كريم تشيز",
+        "cream cheese"
+      ]
+    },
+    {
+      "canonicalKey": "ماسكربوني",
+      "forms": [
+        "ماسكربوني",
+        "mascarpone"
+      ]
+    },
+    {
+      "canonicalKey": "ريكوتا",
+      "forms": [
+        "ريكوتا",
+        "ricotta"
+      ]
+    },
+    {
+      "canonicalKey": "جميد",
+      "forms": [
+        "جميد",
+        "jameed"
+      ]
+    },
+    {
+      "canonicalKey": "كشك",
+      "forms": [
+        "كشك",
+        "kishk"
+      ]
+    },
+    {
+      "canonicalKey": "اقط",
+      "forms": [
+        "أقط",
+        "بقل",
+        "dried yogurt"
+      ]
+    },
+    {
+      "canonicalKey": "دجاج",
+      "forms": [
+        "دجاج",
+        "دجاجة",
+        "فراخ",
+        "جاج",
+        "صدر دجاج",
+        "أجنحة دجاج",
+        "chicken"
+      ]
+    },
+    {
+      "canonicalKey": "لحم",
+      "forms": [
+        "لحم",
+        "لحمة",
+        "meat"
+      ]
+    },
+    {
+      "canonicalKey": "لحم غنم",
+      "forms": [
+        "لحم غنم",
+        "لحم ضأن",
+        "غنم",
+        "ضأن",
+        "لحم خروف",
+        "خروف",
+        "lamb",
+        "mutton"
+      ]
+    },
+    {
+      "canonicalKey": "لحم بقر",
+      "forms": [
+        "لحم بقر",
+        "لحم بقري",
+        "بقر",
+        "لحم عجل",
+        "عجل",
+        "ستيك",
+        "beef"
+      ]
+    },
+    {
+      "canonicalKey": "لحم حاشي",
+      "forms": [
+        "لحم حاشي",
+        "حاشي",
+        "لحم جمل",
+        "لحم إبل",
+        "camel"
+      ]
+    },
+    {
+      "canonicalKey": "لحم مفروم",
+      "forms": [
+        "لحم مفروم",
+        "مفروم",
+        "كيما",
+        "minced meat"
+      ]
+    },
+    {
+      "canonicalKey": "كبده",
+      "forms": [
+        "كبدة",
+        "كبد",
+        "liver"
+      ]
+    },
+    {
+      "canonicalKey": "نقانق",
+      "forms": [
+        "نقانق",
+        "سجق",
+        "sausage"
+      ]
+    },
+    {
+      "canonicalKey": "بيبروني",
+      "forms": [
+        "بيبروني",
+        "ببروني",
+        "pepperoni"
+      ]
+    },
+    {
+      "canonicalKey": "مرتديلا",
+      "forms": [
+        "مرتديلا",
+        "mortadella"
+      ]
+    },
+    {
+      "canonicalKey": "بسطرمه",
+      "forms": [
+        "بسطرمة",
+        "basterma"
+      ]
+    },
+    {
+      "canonicalKey": "ديك رومي",
+      "forms": [
+        "ديك رومي",
+        "حبش",
+        "turkey"
+      ]
+    },
+    {
+      "canonicalKey": "بط",
+      "forms": [
+        "بط",
+        "duck"
+      ]
+    },
+    {
+      "canonicalKey": "حمام",
+      "forms": [
+        "حمام",
+        "pigeon"
+      ]
+    },
+    {
+      "canonicalKey": "سمك",
+      "forms": [
+        "سمك",
+        "سمكة",
+        "fish"
+      ]
+    },
+    {
+      "canonicalKey": "هامور",
+      "forms": [
+        "هامور",
+        "hammour"
+      ]
+    },
+    {
+      "canonicalKey": "كنعد",
+      "forms": [
+        "كنعد",
+        "كنعت",
+        "kingfish"
+      ]
+    },
+    {
+      "canonicalKey": "سلمون",
+      "forms": [
+        "سلمون",
+        "سلمون مدخن",
+        "salmon"
+      ]
+    },
+    {
+      "canonicalKey": "تونه",
+      "forms": [
+        "تونة",
+        "تونا",
+        "tuna"
+      ]
+    },
+    {
+      "canonicalKey": "سردين",
+      "forms": [
+        "سردين",
+        "sardines"
+      ]
+    },
+    {
+      "canonicalKey": "انشوفه",
+      "forms": [
+        "أنشوفة",
+        "أنشوجة",
+        "anchovies"
+      ]
+    },
+    {
+      "canonicalKey": "جمبري",
+      "forms": [
+        "جمبري",
+        "ربيان",
+        "روبيان",
+        "قريدس",
+        "shrimp",
+        "prawns"
+      ]
+    },
+    {
+      "canonicalKey": "كابوريا",
+      "forms": [
+        "كابوريا",
+        "سرطان",
+        "سلطعون",
+        "قبقب",
+        "crab"
+      ]
+    },
+    {
+      "canonicalKey": "حبار",
+      "forms": [
+        "حبار",
+        "كاليماري",
+        "squid",
+        "calamari"
+      ]
+    },
+    {
+      "canonicalKey": "اخطبوط",
+      "forms": [
+        "أخطبوط",
+        "octopus"
+      ]
+    },
+    {
+      "canonicalKey": "محار",
+      "forms": [
+        "محار",
+        "بلح البحر",
+        "mussels"
+      ]
+    },
+    {
+      "canonicalKey": "استاكوزا",
+      "forms": [
+        "استاكوزا",
+        "lobster"
+      ]
+    },
+    {
+      "canonicalKey": "ورق نوري",
+      "forms": [
+        "ورق نوري",
+        "نوري",
+        "seaweed"
+      ]
+    },
+    {
+      "canonicalKey": "صلصه طماطم",
+      "forms": [
+        "صلصة طماطم",
+        "صلصة",
+        "معجون طماطم",
+        "رب البندورة",
+        "بيوريه طماطم",
+        "tomato paste",
+        "tomato sauce"
+      ]
+    },
+    {
+      "canonicalKey": "كاتشب",
+      "forms": [
+        "كاتشب",
+        "كاتشاب",
+        "ketchup"
+      ]
+    },
+    {
+      "canonicalKey": "مايونيز",
+      "forms": [
+        "مايونيز",
+        "مايونيزة",
+        "mayonnaise"
+      ]
+    },
+    {
+      "canonicalKey": "خردل",
+      "forms": [
+        "خردل",
+        "مسطردة",
+        "mustard"
+      ]
+    },
+    {
+      "canonicalKey": "دبس رمان",
+      "forms": [
+        "دبس رمان",
+        "pomegranate molasses"
+      ]
+    },
+    {
+      "canonicalKey": "دبس",
+      "forms": [
+        "دبس",
+        "دبس تمر",
+        "عسل تمر",
+        "date syrup"
+      ]
+    },
+    {
+      "canonicalKey": "طحينه",
+      "forms": [
+        "طحينة",
+        "طحينية",
+        "راشي",
+        "tahini"
+      ]
+    },
+    {
+      "canonicalKey": "صويا",
+      "forms": [
+        "صويا",
+        "صلصة صويا",
+        "صوص صويا",
+        "soy sauce"
+      ]
+    },
+    {
+      "canonicalKey": "خل",
+      "forms": [
+        "خل",
+        "خل أبيض",
+        "خل تفاح",
+        "vinegar"
+      ]
+    },
+    {
+      "canonicalKey": "خل بلسمي",
+      "forms": [
+        "خل بلسمي",
+        "balsamic vinegar"
+      ]
+    },
+    {
+      "canonicalKey": "زيت زيتون",
+      "forms": [
+        "زيت زيتون",
+        "olive oil"
+      ]
+    },
+    {
+      "canonicalKey": "زيت سمسم",
+      "forms": [
+        "زيت سمسم",
+        "sesame oil"
+      ]
+    },
+    {
+      "canonicalKey": "شطه",
+      "forms": [
+        "شطة",
+        "صلصة حارة",
+        "صوص حار",
+        "هوت صوص",
+        "سيراتشا",
+        "hot sauce"
+      ]
+    },
+    {
+      "canonicalKey": "دقوس",
+      "forms": [
+        "دقوس",
+        "daqoos"
+      ]
+    },
+    {
+      "canonicalKey": "سحاوق",
+      "forms": [
+        "سحاوق",
+        "zhug"
+      ]
+    },
+    {
+      "canonicalKey": "هريسه",
+      "forms": [
+        "هريسة",
+        "harissa"
+      ]
+    },
+    {
+      "canonicalKey": "بشاميل",
+      "forms": [
+        "بشاميل",
+        "صلصة بيضاء",
+        "bechamel"
+      ]
+    },
+    {
+      "canonicalKey": "بيستو",
+      "forms": [
+        "بيستو",
+        "pesto"
+      ]
+    },
+    {
+      "canonicalKey": "صلصه باربكيو",
+      "forms": [
+        "صلصة باربكيو",
+        "باربكيو",
+        "bbq sauce"
+      ]
+    },
+    {
+      "canonicalKey": "ثوميه",
+      "forms": [
+        "ثومية",
+        "تومية",
+        "صلصة ثوم",
+        "garlic sauce"
+      ]
+    },
+    {
+      "canonicalKey": "مخلل",
+      "forms": [
+        "مخلل",
+        "مخللات",
+        "طرشي",
+        "خيار مخلل",
+        "لفت مخلل",
+        "pickles"
+      ]
+    },
+    {
+      "canonicalKey": "مرق",
+      "forms": [
+        "مرق",
+        "مرقة",
+        "مكعب مرق",
+        "مرق دجاج",
+        "مرق لحم",
+        "stock"
+      ]
+    },
+    {
+      "canonicalKey": "تمر هندي",
+      "forms": [
+        "تمر هندي",
+        "tamarind"
+      ]
+    },
+    {
+      "canonicalKey": "وسابي",
+      "forms": [
+        "وسابي",
+        "wasabi"
+      ]
+    },
+    {
+      "canonicalKey": "زبده فول سوداني",
+      "forms": [
+        "زبدة فول سوداني",
+        "peanut butter"
+      ]
+    },
+    {
+      "canonicalKey": "عسل",
+      "forms": [
+        "عسل",
+        "honey"
+      ]
+    },
+    {
+      "canonicalKey": "سكر بني",
+      "forms": [
+        "سكر بني",
+        "brown sugar"
+      ]
+    },
+    {
+      "canonicalKey": "سكر بودره",
+      "forms": [
+        "سكر بودرة",
+        "سكر ناعم",
+        "icing sugar"
+      ]
+    },
+    {
+      "canonicalKey": "قطر",
+      "forms": [
+        "قطر",
+        "شيرة",
+        "شربات",
+        "syrup"
+      ]
+    },
+    {
+      "canonicalKey": "شوكولاته",
+      "forms": [
+        "شوكولاتة",
+        "شكولاتة",
+        "شوكولا",
+        "رقائق شوكولاتة",
+        "chocolate"
+      ]
+    },
+    {
+      "canonicalKey": "كاكاو",
+      "forms": [
+        "كاكاو",
+        "بودرة كاكاو",
+        "cocoa"
+      ]
+    },
+    {
+      "canonicalKey": "كراميل",
+      "forms": [
+        "كراميل",
+        "caramel"
+      ]
+    },
+    {
+      "canonicalKey": "فانيلا",
+      "forms": [
+        "فانيلا",
+        "فانيليا",
+        "vanilla"
+      ]
+    },
+    {
+      "canonicalKey": "ماء ورد",
+      "forms": [
+        "ماء ورد",
+        "ماء الورد",
+        "rose water"
+      ]
+    },
+    {
+      "canonicalKey": "ماء زهر",
+      "forms": [
+        "ماء زهر",
+        "ماء الزهر",
+        "orange blossom water"
+      ]
+    },
+    {
+      "canonicalKey": "خميره",
+      "forms": [
+        "خميرة",
+        "yeast"
+      ]
+    },
+    {
+      "canonicalKey": "بيكنج باودر",
+      "forms": [
+        "بيكنج باودر",
+        "باكينج باودر",
+        "مسحوق خبز",
+        "baking powder"
+      ]
+    },
+    {
+      "canonicalKey": "بيكنج صودا",
+      "forms": [
+        "بيكنج صودا",
+        "بيكربونات",
+        "كربونات",
+        "baking soda"
+      ]
+    },
+    {
+      "canonicalKey": "جيلاتين",
+      "forms": [
+        "جيلاتين",
+        "جلاتين",
+        "gelatin"
+      ]
+    },
+    {
+      "canonicalKey": "كاسترد",
+      "forms": [
+        "كاسترد",
+        "بودرة كاسترد",
+        "custard powder"
+      ]
+    },
+    {
+      "canonicalKey": "مربي",
+      "forms": [
+        "مربى",
+        "jam"
+      ]
+    },
+    {
+      "canonicalKey": "حلاوه طحينيه",
+      "forms": [
+        "حلاوة طحينية",
+        "حلاوة",
+        "halva"
+      ]
+    },
+    {
+      "canonicalKey": "نوجا",
+      "forms": [
+        "نوجا",
+        "nougat"
+      ]
+    },
+    {
+      "canonicalKey": "بسكويت",
+      "forms": [
+        "بسكويت",
+        "biscuits"
+      ]
+    },
+    {
+      "canonicalKey": "بسكويت ليدي فنقرز",
+      "forms": [
+        "بسكويت ليدي فنقرز",
+        "ليدي فنقرز",
+        "ladyfingers"
+      ]
+    },
+    {
+      "canonicalKey": "ايس كريم",
+      "forms": [
+        "آيس كريم",
+        "بوظة",
+        "ice cream"
+      ]
+    },
+    {
+      "canonicalKey": "قهوه",
+      "forms": [
+        "قهوة",
+        "بن",
+        "قهوة مطحونة",
+        "إسبريسو",
+        "coffee",
+        "espresso"
+      ]
+    },
+    {
+      "canonicalKey": "شاي",
+      "forms": [
+        "شاي",
+        "شاهي",
+        "tea"
+      ]
+    },
+    {
+      "canonicalKey": "خضار مشكله",
+      "forms": [
+        "خضار مشكلة",
+        "خضار مجمدة",
+        "mixed vegetables"
+      ]
+    },
+    {
+      "canonicalKey": "كرنب بروكسل",
+      "forms": [
+        "كرنب بروكسل",
+        "brussels sprouts"
+      ]
+    },
+    {
+      "canonicalKey": "توت بري",
+      "forms": [
+        "توت بري",
+        "cranberry"
+      ]
+    },
+    {
+      "canonicalKey": "باشن فروت",
+      "forms": [
+        "باشن فروت",
+        "ماراكويا",
+        "passion fruit"
+      ]
+    },
+    {
+      "canonicalKey": "فواكه مشكله",
+      "forms": [
+        "فواكه مشكلة",
+        "فواكه",
+        "fruit"
+      ]
+    },
+    {
+      "canonicalKey": "ميرميه",
+      "forms": [
+        "ميرمية",
+        "مرمرية",
+        "sage"
+      ]
+    },
+    {
+      "canonicalKey": "يانسون نجمي",
+      "forms": [
+        "يانسون نجمي",
+        "نجمة يانسون",
+        "star anise"
+      ]
+    },
+    {
+      "canonicalKey": "كورن فليكس",
+      "forms": [
+        "كورن فليكس",
+        "رقائق ذرة",
+        "cornflakes"
+      ]
+    },
+    {
+      "canonicalKey": "دقيق ذره",
+      "forms": [
+        "دقيق ذرة",
+        "طحين ذرة",
+        "cornmeal"
+      ]
+    },
+    {
+      "canonicalKey": "لسان عصفور",
+      "forms": [
+        "لسان عصفور",
+        "orzo"
+      ]
+    },
+    {
+      "canonicalKey": "مفتول",
+      "forms": [
+        "مفتول",
+        "maftoul"
+      ]
+    },
+    {
+      "canonicalKey": "فلافل",
+      "forms": [
+        "فلافل",
+        "طعمية",
+        "falafel"
+      ]
+    },
+    {
+      "canonicalKey": "فاصوليا سوداء",
+      "forms": [
+        "فاصوليا سوداء",
+        "فاصوليا سودا",
+        "black beans"
+      ]
+    },
+    {
+      "canonicalKey": "بذور دوار الشمس",
+      "forms": [
+        "بذور دوار الشمس",
+        "حب شمسي",
+        "بذر عباد الشمس",
+        "sunflower seeds"
+      ]
+    },
+    {
+      "canonicalKey": "بذور الشيا",
+      "forms": [
+        "بذور الشيا",
+        "شيا",
+        "chia"
+      ]
+    },
+    {
+      "canonicalKey": "بذور الكتان",
+      "forms": [
+        "بذور الكتان",
+        "كتان",
+        "flaxseed"
+      ]
+    },
+    {
+      "canonicalKey": "بذور يقطين",
+      "forms": [
+        "بذور يقطين",
+        "بذر قرع",
+        "pumpkin seeds"
+      ]
+    },
+    {
+      "canonicalKey": "بيكان",
+      "forms": [
+        "بيكان",
+        "pecans"
+      ]
+    },
+    {
+      "canonicalKey": "كريمه حامضه",
+      "forms": [
+        "كريمة حامضة",
+        "sour cream"
+      ]
+    },
+    {
+      "canonicalKey": "كراعين",
+      "forms": [
+        "كراعين",
+        "مقادم",
+        "كوارع",
+        "trotters"
+      ]
+    },
+    {
+      "canonicalKey": "كرشه",
+      "forms": [
+        "كرشة",
+        "كرش",
+        "tripe"
+      ]
+    },
+    {
+      "canonicalKey": "سمان",
+      "forms": [
+        "سمان",
+        "quail"
+      ]
+    },
+    {
+      "canonicalKey": "زبيدي",
+      "forms": [
+        "زبيدي",
+        "pomfret"
+      ]
+    },
+    {
+      "canonicalKey": "رانش",
+      "forms": [
+        "رانش",
+        "صلصة رانش",
+        "ranch"
+      ]
+    },
+    {
+      "canonicalKey": "صلصه سيزر",
+      "forms": [
+        "صلصة سيزر",
+        "سيزر",
+        "caesar dressing"
+      ]
+    },
+    {
+      "canonicalKey": "تيرياكي",
+      "forms": [
+        "تيرياكي",
+        "صلصة تيرياكي",
+        "teriyaki"
+      ]
+    },
+    {
+      "canonicalKey": "صلصه سمك",
+      "forms": [
+        "صلصة سمك",
+        "fish sauce"
+      ]
+    },
+    {
+      "canonicalKey": "صلصه جبن",
+      "forms": [
+        "صلصة جبن",
+        "صوص جبن",
+        "cheese sauce"
+      ]
+    },
+    {
+      "canonicalKey": "عنبه",
+      "forms": [
+        "عنبة",
+        "عمبة",
+        "amba"
+      ]
+    },
+    {
+      "canonicalKey": "شوكولاته بيضاء",
+      "forms": [
+        "شوكولاتة بيضاء",
+        "شوكولاتة بيضا",
+        "white chocolate"
+      ]
+    },
+    {
+      "canonicalKey": "مارشملو",
+      "forms": [
+        "مارشملو",
+        "خطمي",
+        "marshmallow"
+      ]
+    },
+    {
+      "canonicalKey": "عسل اسود",
+      "forms": [
+        "عسل أسود",
+        "دبس قصب",
+        "molasses"
+      ]
+    },
+    {
+      "canonicalKey": "عجينه كنافه",
+      "forms": [
+        "عجينة كنافة",
+        "كنافة",
+        "شعيرية كنافة",
+        "kataifi"
+      ]
+    },
+    {
+      "canonicalKey": "سكر نبات",
+      "forms": [
+        "سكر نبات",
+        "نبات",
+        "rock sugar"
+      ]
+    },
+    {
+      "canonicalKey": "جلي",
+      "forms": [
+        "جلي",
+        "jelly"
+      ]
+    },
+    {
+      "canonicalKey": "كيك",
+      "forms": [
+        "كيك",
+        "كيكة",
+        "اسفنج كيك",
+        "sponge cake"
+      ]
+    },
+    {
+      "canonicalKey": "شاي اخضر",
+      "forms": [
+        "شاي أخضر",
+        "green tea"
+      ]
+    },
+    {
+      "canonicalKey": "عرق سوس",
+      "forms": [
+        "عرق سوس",
+        "سوس",
+        "licorice"
+      ]
+    },
+    {
+      "canonicalKey": "كركديه",
+      "forms": [
+        "كركديه",
+        "hibiscus"
+      ]
+    },
+    {
+      "canonicalKey": "بابونج",
+      "forms": [
+        "بابونج",
+        "chamomile"
+      ]
+    },
+    {
+      "canonicalKey": "ثلج",
+      "forms": [
+        "ثلج",
+        "ice"
+      ]
+    },
+    {
+      "canonicalKey": "فلفل مشوي",
+      "forms": [
+        "فلفل مشوي",
+        "فلفل أحمر مشوي",
+        "roasted pepper"
+      ]
+    },
+    {
+      "canonicalKey": "ليمون مخلل",
+      "forms": [
+        "ليمون مخلل",
+        "ليمون مكبوس",
+        "preserved lemon"
+      ]
+    },
+    {
+      "canonicalKey": "جبن قشقوان",
+      "forms": [
+        "جبن قشقوان",
+        "قشقوان",
+        "kashkaval"
+      ]
+    },
+    {
+      "canonicalKey": "خبز فرنسي",
+      "forms": [
+        "خبز فرنسي",
+        "باقيت",
+        "baguette"
+      ]
+    }
+  ]
+}

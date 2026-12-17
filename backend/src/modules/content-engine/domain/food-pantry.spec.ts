@@ -1,6 +1,10 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { validateAliasEntry } from '../../world-content/domain/answer-alias.policy';
 import { LA_TAHRIQHA_STAPLE_KEYS } from '../../world-content/domain/world-content.constants';
 import {
+  FOOD_PANTRY_PATH,
   foodPantryKeys,
   foodPantryProblems,
   readFoodPantry,
@@ -69,5 +73,23 @@ describe('the Food pantry file', () => {
     expect(readFoodPantry({ version: 1, entries: [{}, 3] }).entries).toEqual(
       [],
     );
+  });
+
+  it('real pantry file', () => {
+    // Repository root: five levels above this domain folder.
+    const raw = JSON.parse(
+      readFileSync(join(__dirname, '../../../../..', FOOD_PANTRY_PATH), 'utf8'),
+    ) as unknown;
+    const file = readFoodPantry(raw);
+    expect(foodPantryProblems(file)).toEqual([]);
+    expect(file.entries.length).toBeGreaterThanOrEqual(250);
+    // It is imported into the answer library, so each entry must pass its rule.
+    expect(
+      file.entries.flatMap((entry) =>
+        validateAliasEntry(entry).map(
+          (problem) => `${entry.canonicalKey}: ${problem}`,
+        ),
+      ),
+    ).toEqual([]);
   });
 });

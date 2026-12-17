@@ -101,3 +101,51 @@ identity policy on the set of correct and distractor ingredients.
 - Distractors no one would ever pick (the choice stops being a choice).
 - Correct ingredients that are disputed between regions or households.
 - Garnish-level ingredients standing in for the recipe.
+
+## Typed variant (2026-12-18, behind switches, both off)
+
+Everything above describes the cards mode, which stays the default: a payload
+without `inputMode` is `cards`. The typed mode is a second way to play the same
+dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-design.md`
+(§3, §5, §10.1, §10.2).
+
+- **Shown before the reveal:** the dish name only. No cards, no hint list.
+- **Input:** the قائد الطبق types and picks from the Food pantry suggestions
+  (`content-sources/food/pantry.json`, ~300 ingredients, loaded into the Food
+  answer library as kind `ingredient`). Each pick is a removable chip; three to
+  five picks, window `LA_TAHRIQHA_TYPED_DISH_SECONDS = 45`.
+- **What counts:** a dish's `ingredientKeys` are **every** true core ingredient
+  (at least five, no upper limit; protein variants included unless the dish
+  name states the protein). Any of them counts as correct. Scoring is unchanged:
+  3 / 4 / 7 for five correct (full dish). **Any pick that is not one of the
+  dish's ingredients burns the dish** (0). Feedback only at resolution.
+- **Staple rule:** the staples are offered like any ingredient, but a pick is
+  refused — no score, no burn, not added — with
+  «هذا من المكونات الأساسية، اختر غيره». The exact list
+  (`LA_TAHRIQHA_STAPLE_KEYS`): ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود،
+  بهارات مشكلة، بصل، ثوم. طماطم، هيل and قرفة are ordinary ingredients. A
+  staple is never one of a dish's `ingredientKeys`.
+- **Name-key rule:** an ingredient named in the dish title (دجاج in «كبسة
+  دجاج») is the dish's `nameKeys`; a pick of one is refused the same way with
+  «مذكور في اسم الطبق، اختر غيره». `nameKeys` never overlap `ingredientKeys`.
+- **Single-recipe rule (§10.2):** a typed dish needs one agreed recipe. Recipes
+  that differ only in the protein still count as one (مضغوط، جريش); a dish whose
+  recipes differ beyond the protein (فلافل حمص/فول، مطبق حلو/مالح), or with fewer
+  than five core ingredients, is not used typed.
+- **Dish record fields** (`content-sources/food/<scope>/dishes.json`, Data role,
+  owner approves with `status: "approved"`): `singleRecipe: true`; `typedKeys` —
+  every true core ingredient as pantry `canonicalKey`s, found in at least two
+  sources, none a staple, none in `nameKeys`; `nameKeys`; `coreCheck:
+  { keys, sourceIds }` with `keys` equal to `typedKeys` as a set and at least two
+  `sourceIds` from the record's `sources`. Every key must exist in the pantry.
+- **Payload:** `mechanicPayload.inputMode: 'typed'`, `ingredientKeys` (≥5,
+  distinct, pantry keys, no staple), `nameKeys`. Policy codes include
+  `LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID`, `LA_TAHRIQHA_TYPED_KEYS_DUPLICATE`,
+  `LA_TAHRIQHA_TYPED_STAPLE_KEY`, `LA_TAHRIQHA_TYPED_NAME_KEY_INVALID`,
+  `LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP`, `LA_TAHRIQHA_TYPED_KEY_UNKNOWN`.
+- **Switches, both default off:** `ENGINE_LA_TAHRIQHA_TYPED_ENABLED` (the engine
+  composes typed items from approved records) and
+  `LA_TAHRIQHA_TYPED_PLAY_ENABLED` (the launcher draws typed dishes instead of
+  cards). With play off, a typed item is never drawn.
+- **Pantry status:** the pantry file exists in the repo but is not imported into
+  any World until the owner approves it.
