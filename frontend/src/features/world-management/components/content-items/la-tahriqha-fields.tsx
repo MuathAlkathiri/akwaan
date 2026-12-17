@@ -1,12 +1,13 @@
 "use client";
 
-import { Flame, Star } from "lucide-react";
+import { Flame, Plus, Star, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import {
   LA_TAHRIQHA_CORRECT_COUNT,
   LA_TAHRIQHA_DISTRACTOR_COUNT,
-  LA_TAHRIQHA_TYPED_KEY_COUNT,
+  LA_TAHRIQHA_TYPED_MIN_KEYS,
+  laTahriqhaTypedKeyRows,
   type LaTahriqhaInputMode,
   type LaTahriqhaFormState,
 } from "../../services/content-item-form.service";
@@ -41,10 +42,8 @@ export function LaTahriqhaFields({
 }) {
   const mode: LaTahriqhaInputMode = value.inputMode ?? "cards";
   const typed = mode === "typed";
-  const keys = Array.from(
-    { length: LA_TAHRIQHA_TYPED_KEY_COUNT },
-    (_, index) => value.ingredientKeys?.[index] ?? "",
-  );
+  const keys = laTahriqhaTypedKeyRows(value.ingredientKeys);
+  const canRemoveKey = keys.length > LA_TAHRIQHA_TYPED_MIN_KEYS;
   const setMode = (next: LaTahriqhaInputMode) =>
     onChange({
       ...value,
@@ -57,6 +56,12 @@ export function LaTahriqhaFields({
       ingredientKeys: keys.map((current, position) =>
         position === index ? key : current,
       ),
+    });
+  const addKey = () => onChange({ ...value, ingredientKeys: [...keys, ""] });
+  const removeKey = (index: number) =>
+    onChange({
+      ...value,
+      ingredientKeys: keys.filter((_, position) => position !== index),
     });
   const correct = value.ingredients.filter(
     (ingredient) => ingredient.correct,
@@ -157,28 +162,53 @@ export function LaTahriqhaFields({
       {typed ? (
         <div className="space-y-2" data-testid="la-tahriqha-typed-fields">
           <span className="text-small font-semibold">
-            المكوّنات الخمسة من مكتبة المكوّنات
+            كل مكوّنات الطبق الأساسية من مكتبة المكوّنات ({keys.length}، خمسة
+            على الأقل)
           </span>
+          <p className="text-caption text-muted-foreground">
+            أي مكوّن منها يُحسب صحيحًا، وخمسة صحيحة تكمّل الطبق.
+          </p>
           {keys.map((key, index) => (
-            <select
-              key={index}
-              value={key}
-              onChange={(event) => setKey(index, event.target.value)}
-              aria-label={`المكوّن ${index + 1}`}
-              data-testid={`la-tahriqha-key-${index}`}
-              className="h-10 w-full rounded-md border bg-background px-2 text-small"
-            >
-              <option value="">اختر مكوّنًا…</option>
-              {key && !pantry.some((option) => option.key === key) ? (
-                <option value={key}>{key}</option>
+            <div key={index} className="flex items-center gap-2">
+              <select
+                value={key}
+                onChange={(event) => setKey(index, event.target.value)}
+                aria-label={`المكوّن ${index + 1}`}
+                data-testid={`la-tahriqha-key-${index}`}
+                className="h-10 w-full rounded-md border bg-background px-2 text-small"
+              >
+                <option value="">اختر مكوّنًا…</option>
+                {key && !pantry.some((option) => option.key === key) ? (
+                  <option value={key}>{key}</option>
+                ) : null}
+                {pantry.map((option) => (
+                  <option key={option.key} value={option.key}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              {canRemoveKey ? (
+                <button
+                  type="button"
+                  onClick={() => removeKey(index)}
+                  aria-label={`احذف المكوّن ${index + 1}`}
+                  data-testid={`la-tahriqha-key-remove-${index}`}
+                  className="grid size-9 shrink-0 place-items-center rounded-md border-2 border-border bg-muted text-muted-foreground"
+                >
+                  <X className="size-4" aria-hidden />
+                </button>
               ) : null}
-              {pantry.map((option) => (
-                <option key={option.key} value={option.key}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            </div>
           ))}
+          <button
+            type="button"
+            onClick={addKey}
+            data-testid="la-tahriqha-key-add"
+            className="flex items-center gap-1 rounded-md border-2 border-border px-3 py-1 text-small font-semibold"
+          >
+            <Plus className="size-4" aria-hidden />
+            أضف مكوّنًا
+          </button>
           <label className="block space-y-1 text-small">
             <span className="font-semibold">
               مكوّنات مذكورة في اسم الطبق (اختيارية، افصل بينها بـ «،»)
@@ -194,7 +224,7 @@ export function LaTahriqhaFields({
           </label>
           <p className="text-caption text-muted-foreground">
             المكوّنات الأساسية (ملح، ماء، زيت…) والمذكورة في الاسم لا تدخل ضمن
-            الخمسة؛ الخادم يرفضها عند الحفظ.
+            مكوّنات الطبق؛ الخادم يرفضها عند الحفظ.
           </p>
         </div>
       ) : (

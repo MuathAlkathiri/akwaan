@@ -88,6 +88,33 @@ describe("the لا تحرقها dish editor", () => {
     expect(screen.queryByTestId("la-tahriqha-key-0")).toBeNull();
   });
 
+  it("typed starts at five pickers; adds rows and removes them down to five", () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));
+    expect(screen.queryByTestId("la-tahriqha-key-5")).toBeNull();
+    // Five is the minimum: no row can be removed yet.
+    expect(screen.queryByTestId("la-tahriqha-key-remove-0")).toBeNull();
+    fireEvent.click(screen.getByTestId("la-tahriqha-key-add"));
+    fireEvent.click(screen.getByTestId("la-tahriqha-key-add"));
+    expect(screen.getByTestId("la-tahriqha-key-6")).toBeInTheDocument();
+    expect(latest?.ingredientKeys).toHaveLength(7);
+    fireEvent.change(screen.getByTestId("la-tahriqha-key-6"), {
+      target: { value: "طماطم" },
+    });
+    fireEvent.change(screen.getByTestId("la-tahriqha-key-0"), {
+      target: { value: "رز" },
+    });
+    expect(latest?.ingredientKeys?.[6]).toBe("طماطم");
+    // Removing row 0 drops exactly that row.
+    fireEvent.click(screen.getByTestId("la-tahriqha-key-remove-0"));
+    expect(latest?.ingredientKeys).toHaveLength(6);
+    expect(latest?.ingredientKeys?.[0]).toBe("");
+    expect(latest?.ingredientKeys?.[5]).toBe("طماطم");
+    fireEvent.click(screen.getByTestId("la-tahriqha-key-remove-5"));
+    expect(latest?.ingredientKeys).toEqual(["", "", "", "", ""]);
+    expect(screen.queryByTestId("la-tahriqha-key-remove-0")).toBeNull();
+  });
+
   it("records a picked pantry key and the name keys", () => {
     render(<Harness />);
     fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));

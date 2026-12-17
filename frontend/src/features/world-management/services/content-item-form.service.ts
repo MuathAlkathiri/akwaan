@@ -557,7 +557,18 @@ export interface LaTahriqhaIngredientFormState {
   correct: boolean;
 }
 
-export const LA_TAHRIQHA_TYPED_KEY_COUNT = 5;
+/**
+ * Typed: a dish lists every true core ingredient — at least five, no upper
+ * limit. Any of them counts as correct; five correct picks is the full dish.
+ */
+export const LA_TAHRIQHA_TYPED_MIN_KEYS = 5;
+
+/** The typed key rows to show: the saved keys, padded with "" up to five. */
+export function laTahriqhaTypedKeyRows(keys: readonly string[] | undefined): string[] {
+  const rows = [...(keys ?? [])];
+  while (rows.length < LA_TAHRIQHA_TYPED_MIN_KEYS) rows.push("");
+  return rows;
+}
 
 export type LaTahriqhaInputMode = "cards" | "typed";
 
@@ -573,7 +584,7 @@ export interface LaTahriqhaFormState {
   enabled: boolean;
   /** Absent means cards, so existing forms and saved items are unchanged. */
   inputMode?: LaTahriqhaInputMode;
-  /** Typed: the five pantry keys ("" while unpicked). */
+  /** Typed: every core ingredient as a pantry key, ≥ 5 ("" while unpicked). */
   ingredientKeys?: string[];
   /** Typed: comma or «،» separated pantry keys named in the dish. */
   nameKeys?: string;
@@ -628,10 +639,7 @@ export function toLaTahriqhaFormState(
     ...(payload.inputMode === "typed"
       ? {
           inputMode: "typed" as const,
-          ingredientKeys: Array.from(
-            { length: LA_TAHRIQHA_TYPED_KEY_COUNT },
-            (_, index) => payload.ingredientKeys?.[index] ?? "",
-          ),
+          ingredientKeys: laTahriqhaTypedKeyRows(payload.ingredientKeys),
           nameKeys: (payload.nameKeys ?? []).join("، "),
         }
       : {}),
@@ -2094,14 +2102,14 @@ export function findLocalFormProblems(
     if (laTahriqha.inputMode === "typed") {
       const keys = (laTahriqha.ingredientKeys ?? []).map((key) => key.trim());
       if (
-        keys.length !== LA_TAHRIQHA_TYPED_KEY_COUNT ||
+        keys.length < LA_TAHRIQHA_TYPED_MIN_KEYS ||
         keys.some((key) => !key)
       )
         problems.push(
-          `اختر ${LA_TAHRIQHA_TYPED_KEY_COUNT} مكوّنات من المكتبة.`,
+          `اختر ${LA_TAHRIQHA_TYPED_MIN_KEYS} مكوّنات على الأقل من المكتبة، واحذف أي صف فارغ.`,
         );
       else if (new Set(keys).size !== keys.length)
-        problems.push("المكوّنات الخمسة يجب أن تكون مختلفة.");
+        problems.push("مكوّنات الطبق يجب أن تكون مختلفة.");
     } else {
       if (laTahriqha.ingredients.length !== LA_TAHRIQHA_INGREDIENT_COUNT)
         problems.push("لا تحرقها يحتاج ثمانية مكوّنات بالضبط.");

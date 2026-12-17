@@ -58,9 +58,10 @@ import { MatchStage } from '../../src/modules/match/domain/match.constants';
  * This suite runs the whole authoritative path with the typed switch on: the
  * pantry is the World answer library (kind `ingredient`), the three dishes are
  * typed items the Admin accepted, a staple and a dish-name key are refused, a
- * key outside the five burns, one dish is committed by the production
- * scheduler, and nothing a phone is sent before a dish resolves lets anyone
- * derive that dish's five.
+ * key outside the dish burns, any five correct keys make the full dish (one
+ * dish lists eight), one dish is committed by the production scheduler, and
+ * nothing a phone is sent before a dish resolves lets anyone derive that
+ * dish's keys.
  */
 
 type MatchSnapshot = LiveGameSessionSnapshot & {
@@ -75,12 +76,13 @@ const DISHES = [
   {
     name: 'كبسة دجاج',
     nameKeys: ['دجاج'],
-    keys: ['أرز', 'طماطم', 'هيل', 'لومي', 'جزر'],
+    // Every true core ingredient counts (spec §10.2): eight, not five.
+    keys: ['أرز', 'طماطم', 'هيل', 'لومي', 'جزر', 'قرنفل', 'قرفة', 'زبيب'],
   },
   {
     name: 'مكرونة بالجبن',
     nameKeys: ['جبن'],
-    keys: ['معكرونة', 'حليب', 'دقيق', 'قشطة', 'فطر'],
+    keys: ['معكرونة', 'حليب', 'دقيق', 'قشطة', 'فطر', 'كريمة'],
   },
   {
     name: 'سلطة خضار',
@@ -463,11 +465,11 @@ describe('لا تحرقها typed lifecycle integration', () => {
     ).rejects.toMatchObject({ code, ...(message ? { message } : {}) });
   };
 
-  /** Dish keys as the runtime holds them: the five, and the name keys. */
+  /** Dish keys as the runtime holds them: every correct key, and the name keys. */
   const dishKeys = async (sessionId: string) => {
     const dish = await currentDish(sessionId);
     return {
-      five: dish.ingredients.map((ingredient) => ingredient.localId),
+      correct: dish.ingredients.map((ingredient) => ingredient.localId),
       nameKeys: ((dish as { nameKeys?: string[] }).nameKeys ?? []).map(
         normalizeAnswer,
       ),
@@ -475,10 +477,10 @@ describe('لا تحرقها typed lifecycle integration', () => {
     };
   };
 
-  /** Everything a phone is sent that could leak the five, before the reveal. */
+  /** Everything a phone is sent that could leak the dish keys, before the reveal. */
   const assertNoLeak = async (
     session: Awaited<ReturnType<typeof startSession>>,
-    five: string[],
+    correct: string[],
     ownPicks: [string[], string[]],
   ) => {
     const current = await captains(session.sessionId);
@@ -503,7 +505,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
       void resultsJson;
       void ownSelectedJson;
       const text = JSON.stringify(rest);
-      for (const key of five) expect(text).not.toContain(key);
+      for (const key of correct) expect(text).not.toContain(key);
     }
     // Each captain is told their own picks, exactly, and never the other team's.
     for (const index of [0, 1]) {
@@ -563,7 +565,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
 
     // ---- Dish 1: a staple and a name key are refused; 3 against 4. --------
     const one = await dishKeys(session.sessionId);
-    await assertNoLeak(session, one.five, [[], []]);
+    await assertNoLeak(session, one.correct, [[], []]);
     const captainA1 = actorFor(
       session,
       teamA,
@@ -601,9 +603,9 @@ describe('لا تحرقها typed lifecycle integration', () => {
       ),
     ).toEqual([]);
 
-    await typedPlay(session, teamA, one.five.slice(0, 3));
-    await assertNoLeak(session, one.five, [one.five.slice(0, 3), []]);
-    await typedPlay(session, teamB, one.five.slice(0, 4));
+    await typedPlay(session, teamA, one.correct.slice(0, 3));
+    await assertNoLeak(session, one.correct, [one.correct.slice(0, 3), []]);
+    await typedPlay(session, teamB, one.correct.slice(0, 4));
     expect((await rawState(session.sessionId)).phase).toBe('revealed');
     const resultsOne = await dishResults(session.sessionId);
     expect(resultsOne[0].resolutionReason).toBe('both-locked');
@@ -615,14 +617,15 @@ describe('لا تحرقها typed lifecycle integration', () => {
     await command(session.sessionId, controller(), 'advance-la-tahriqha');
     await present(session.sessionId);
     const two = await dishKeys(session.sessionId);
-    await assertNoLeak(session, two.five, [[], []]);
+    await assertNoLeak(session, two.correct, [[], []]);
     const outsider = PANTRY.map(normalizeAnswer).find(
-      (key) => !two.five.includes(key) && !two.nameKeys.includes(key),
+      (key) => !two.correct.includes(key) && !two.nameKeys.includes(key),
     )!;
-    const burnPicks = [...two.five.slice(0, 4), outsider];
+    const burnPicks = [...two.correct.slice(0, 4), outsider];
     await typedPlay(session, teamA, burnPicks);
-    await assertNoLeak(session, two.five, [burnPicks, []]);
-    await typedPlay(session, teamB, two.five);
+    await assertNoLeak(session, two.correct, [burnPicks, []]);
+    // Any five of the dish's correct keys make the full dish.
+    await typedPlay(session, teamB, two.correct.slice(-5));
     const resultsTwo = await dishResults(session.sessionId);
     const burned = teamGrade(resultsTwo, 1, teamA);
     expect(burned.burned).toBe(true);
@@ -635,12 +638,12 @@ describe('لا تحرقها typed lifecycle integration', () => {
     await command(session.sessionId, controller(), 'advance-la-tahriqha');
     await present(session.sessionId);
     const three = await dishKeys(session.sessionId);
-    await assertNoLeak(session, three.five, [[], []]);
-    await typedPlay(session, teamA, three.five.slice(0, 3), false);
-    await typedPlay(session, teamB, three.five.slice(0, 2), false);
-    await assertNoLeak(session, three.five, [
-      three.five.slice(0, 3),
-      three.five.slice(0, 2),
+    await assertNoLeak(session, three.correct, [[], []]);
+    await typedPlay(session, teamA, three.correct.slice(0, 3), false);
+    await typedPlay(session, teamB, three.correct.slice(0, 2), false);
+    await assertNoLeak(session, three.correct, [
+      three.correct.slice(0, 3),
+      three.correct.slice(0, 2),
     ]);
     const document = await rawRuntime(session.sessionId);
     await database.collection('gameplay_runtimes').updateOne(
@@ -660,6 +663,16 @@ describe('لا تحرقها typed lifecycle integration', () => {
     expect(teamGrade(resultsThree, 2, teamA).points).toBe(3);
     expect(teamGrade(resultsThree, 2, teamB).understaffed).toBe(true);
     expect(teamGrade(resultsThree, 2, teamB).points).toBe(0);
+
+    // Each result lists every correct key of its dish, however many it has,
+    // and the dish with eight was among the three.
+    const played = [one, two, three];
+    resultsThree.forEach((result, index) => {
+      expect([...result.correctIngredientIds].sort()).toEqual(
+        [...played[index].correct].sort(),
+      );
+    });
+    expect(played.map((dish) => dish.correct.length).sort()).toEqual([5, 6, 8]);
 
     // The reveal releases the truth, and only now.
     const reveal = JSON.parse(

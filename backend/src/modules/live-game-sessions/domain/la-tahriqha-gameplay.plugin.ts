@@ -110,7 +110,8 @@ export interface LaTahriqhaRuntimeDish {
   nameKeys?: string[];
   /**
    * Cards: the eight cards in presentation order, shuffled once at launch.
-   * Typed: the five, `{ localId: pantry key, label, correct: true }`.
+   * Typed: every true core ingredient (≥ 5), `{ localId: pantry key, label,
+   * correct: true }`.
    */
   ingredients: LaTahriqhaRuntimeIngredient[];
   /** This dish's resolved window in seconds — authored, or the baseline. */
@@ -127,7 +128,7 @@ export interface LaTahriqhaTeamDishResult extends LaTahriqhaDishGrade {
   captainParticipantId: string;
   /**
    * Typed only: pantry label for every key this team picked, so the reveal can
-   * name a burning pick that is not among the five.
+   * name a burning pick that is not in the dish.
    */
   selectedLabels?: Record<string, string>;
 }
@@ -136,9 +137,9 @@ export interface LaTahriqhaDishResult {
   dishIndex: number;
   contentItemId: string;
   dishName: string;
-  /** The canonical five, released only with the reveal. */
+  /** Every correct ingredient, released only with the reveal. */
   correctIngredientIds: string[];
-  /** Typed only: label of each of the five, so the result names them itself. */
+  /** Typed only: label of every correct key, so the result names them itself. */
   correctLabels?: Record<string, string>;
   teams: LaTahriqhaTeamDishResult[];
   /** Internal running totals as of this dish. Never a Match score. */
@@ -226,8 +227,10 @@ function validatePantry(pantry: unknown): LaTahriqhaPantryEntry[] {
 }
 
 /**
- * A typed dish carries exactly its five, every one a pantry key and every one
- * correct: there are no distractor cards, because any other pantry key is one.
+ * A typed dish carries every true core ingredient — at least five, no upper
+ * limit — every one a pantry key and every one correct: there are no distractor
+ * cards, because any other pantry key is one. Five correct picks is the full
+ * dish, whichever five (`scoreLaTahriqhaDish` grades by count, not by set).
  */
 function typedDishInvalid(
   dish: LaTahriqhaRuntimeDish,
@@ -236,9 +239,10 @@ function typedDishInvalid(
   return (
     dish.inputMode !== 'typed' ||
     !dish.dishName?.trim() ||
-    dish.ingredients?.length !== LA_TAHRIQHA_CORRECT_COUNT ||
+    !Array.isArray(dish.ingredients) ||
+    dish.ingredients.length < LA_TAHRIQHA_CORRECT_COUNT ||
     new Set(dish.ingredients.map((item) => item.localId)).size !==
-      LA_TAHRIQHA_CORRECT_COUNT ||
+      dish.ingredients.length ||
     dish.ingredients.some(
       (item) =>
         !nonEmpty(item.localId) ||
@@ -387,7 +391,7 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
  * The typed branch of {@link validateRuntime}. Same progress, team and
  * selection invariants as cards, except that a live selection is a subset of
  * the launch pantry rather than of the dish's own cards — any pantry key may be
- * picked, and every one outside the five burns.
+ * picked, and every one outside the dish's ingredients burns.
  */
 function validateTypedRuntime(
   state: GameplayModeState,
@@ -405,7 +409,7 @@ function validateTypedRuntime(
     dishes.some((dish) => typedDishInvalid(dish, pantryKeys))
   ) {
     return fail(
-      'لا تحرقها typed needs three dishes of five pantry ingredients each',
+      'لا تحرقها typed needs three dishes of at least five pantry ingredients each',
     );
   }
   if (teams.length !== 2 || new Set(teams).size !== 2) {
@@ -1034,8 +1038,8 @@ function cardDishJson(dish: LaTahriqhaRuntimeDish): string {
 
 /**
  * A typed dish before it resolves is its name and nothing else: no
- * ingredients, no note, no photo (a picture of the dish shows its five), no
- * `nameKeys`. The rest — including the five as `{ key, label }` — arrives
+ * ingredients, no note, no photo (a picture of the dish shows them), no
+ * `nameKeys`. The rest — including every correct key as `{ key, label }` — arrives
  * with the reveal.
  */
 function typedDishJson(dish: LaTahriqhaRuntimeDish, revealed: boolean): string {
@@ -1093,7 +1097,7 @@ function publicState(
       ? {
           inputMode: 'typed',
           // The whole pantry, staples included, identical for every dish: its
-          // presence says nothing about which five this dish holds.
+          // presence says nothing about which keys this dish holds.
           pantryChoicesJson: JSON.stringify(pantryOf(valid)),
           stapleKeysJson: JSON.stringify(LA_TAHRIQHA_STAPLE_KEYS),
         }

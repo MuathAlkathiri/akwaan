@@ -220,14 +220,46 @@ describe('لا تحرقها typed content contract', () => {
     expect(validateLaTahriqhaPayload(typed())).toEqual([]);
   });
 
-  it('typed rejects 4 and 6 keys', () => {
+  it('typed rejects 4 keys but accepts 6 and 8 (every true core ingredient)', () => {
     const four = { ...typed(), ingredientKeys: ['رز', 'دجاج', 'طماطم', 'جزر'] };
     const six = {
       ...typed(),
       ingredientKeys: ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب', 'لوز'],
     };
+    const eight = {
+      ...typed(),
+      ingredientKeys: [
+        'رز',
+        'دجاج',
+        'طماطم',
+        'جزر',
+        'زبيب',
+        'لوز',
+        'قرنفل',
+        'لومي',
+      ],
+    };
     expect(tcodes(four)).toContain('LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID');
-    expect(tcodes(six)).toContain('LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID');
+    expect(tcodes(six)).toEqual([]);
+    expect(tcodes(eight)).toEqual([]);
+  });
+
+  it('typed: any five of eight correct keys score the full dish', () => {
+    const keys = ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب', 'لوز', 'قرنفل', 'لومي'];
+    const ingredients = keys.map((localId) => ({ localId, correct: true }));
+    for (const picks of [keys.slice(0, 5), keys.slice(3, 8)]) {
+      const grade = scoreLaTahriqhaDish(ingredients, picks);
+      expect(grade.points).toBe(7);
+      expect(grade.perfect).toBe(true);
+    }
+    expect(scoreLaTahriqhaDish(ingredients, keys.slice(2, 6)).points).toBe(4);
+    expect(scoreLaTahriqhaDish(ingredients, keys.slice(5, 8)).points).toBe(3);
+    const burned = scoreLaTahriqhaDish(ingredients, [
+      ...keys.slice(0, 4),
+      'كمون',
+    ]);
+    expect(burned.points).toBe(0);
+    expect(burned.burned).toBe(true);
   });
 
   it('typed rejects duplicate keys', () => {

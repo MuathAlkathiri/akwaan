@@ -198,7 +198,7 @@ describe("لا تحرقها authoring", () => {
       return values;
     };
 
-    it("serialises typed mode with five keys, name keys and no cards", () => {
+    it("serialises typed mode with its keys, name keys and no cards", () => {
       const values = typed();
       expect(findLocalFormProblems(values)).toEqual([]);
       expect(buildContentItemPayload(values).mechanicPayload).toEqual({
@@ -234,6 +234,33 @@ describe("لا تحرقها authoring", () => {
       values.laTahriqha.ingredientKeys = ["رز", "", "طماطم", "ليمون", "جبن"];
       expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
       values.laTahriqha.ingredientKeys = ["رز", "رز", "طماطم", "ليمون", "جبن"];
+      expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
+    });
+
+    it("accepts every true core ingredient: eight distinct keys serialise and reopen", () => {
+      const EIGHT = [...KEYS, "جزر", "قرنفل", "لومي"];
+      const values = typed();
+      values.laTahriqha.ingredientKeys = [...EIGHT];
+      expect(findLocalFormProblems(values)).toEqual([]);
+      const saved = buildContentItemPayload(values);
+      expect(saved.mechanicPayload).toMatchObject({ ingredientKeys: EIGHT });
+      const reopened = toContentItemForm({
+        ...saved,
+        id: "item-1",
+        status: "ready",
+        isReusableAcrossSessions: false,
+      } as unknown as ContentItem);
+      expect(reopened.laTahriqha.ingredientKeys).toEqual(EIGHT);
+      expect(buildContentItemPayload(reopened).mechanicPayload).toEqual(
+        saved.mechanicPayload,
+      );
+    });
+
+    it("refuses fewer than five keys, and a duplicate among more than five", () => {
+      const values = typed();
+      values.laTahriqha.ingredientKeys = KEYS.slice(0, 4);
+      expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
+      values.laTahriqha.ingredientKeys = [...KEYS, "جزر", "رز"];
       expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
     });
 

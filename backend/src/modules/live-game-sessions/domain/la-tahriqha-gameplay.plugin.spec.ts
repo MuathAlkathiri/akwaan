@@ -1115,6 +1115,81 @@ describe('لا تحرقها typed ingredients', () => {
     expect(latest(state).correctLabels).toEqual(expectedLabels);
   });
 
+  it('a dish with eight correct keys: any five correct score full; reveal lists all eight', () => {
+    const participants = players(1);
+    const EIGHT = [
+      'رز',
+      'طماطم',
+      'هيل',
+      'قرفة',
+      'لومي',
+      'جزر',
+      'كمون',
+      'نعناع',
+    ].map(key);
+    const big: LaTahriqhaRuntimeDish = {
+      ...typedDish(0),
+      ingredients: EIGHT.map((k) => ({
+        localId: k,
+        label: labelOf(k),
+        correct: true,
+      })),
+    };
+    let state = activate(
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...launchState(participants),
+        dishesJson: JSON.stringify([big, typedDish(1), typedDish(2)]),
+        pantryJson: JSON.stringify(PANTRY),
+      }),
+    );
+    // Nothing about the eight leaks before resolution.
+    const before = String(project(state).currentDishJson);
+    for (const k of EIGHT) expect(before).not.toContain(k);
+    const pickA = EIGHT.slice(0, 5);
+    const pickB = EIGHT.slice(3, 8);
+    state = pickKeys(state, participants, TEAM_A, pickA);
+    state = pickKeys(state, participants, TEAM_B, pickB);
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    const result = latest(state);
+    for (const team of result.teams) {
+      expect(team.points).toBe(7);
+      expect(team.perfect).toBe(true);
+      expect(team.burned).toBe(false);
+    }
+    expect(result.teams.find((t) => t.teamId === TEAM_A)!.selected).toEqual(
+      pickA,
+    );
+    expect(result.teams.find((t) => t.teamId === TEAM_B)!.selected).toEqual(
+      pickB,
+    );
+    expect([...result.correctIngredientIds].sort()).toEqual([...EIGHT].sort());
+    expect(result.correctLabels).toEqual(
+      Object.fromEntries(EIGHT.map((k) => [k, labelOf(k)])),
+    );
+    const current = JSON.parse(String(project(state).currentDishJson)) as {
+      ingredients?: Array<{ key: string; label: string }>;
+    };
+    expect(current.ingredients).toEqual(
+      EIGHT.map((k) => ({ key: k, label: labelOf(k) })),
+    );
+  });
+
+  it('refuses a typed runtime dish with only four ingredients', () => {
+    const participants = players(1);
+    const four: LaTahriqhaRuntimeDish = {
+      ...typedDish(0),
+      ingredients: typedDish(0).ingredients.slice(0, 4),
+    };
+    expect(() =>
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...launchState(participants),
+        dishesJson: JSON.stringify([four, typedDish(1), typedDish(2)]),
+        pantryJson: JSON.stringify(PANTRY),
+      }),
+    ).toThrow();
+  });
+
   it('select by pantry key adds it; duplicate refused; sixth refused', () => {
     const participants = players(1);
     let state = activate(typedLaunch(participants));

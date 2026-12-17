@@ -162,6 +162,26 @@ describe('StartLaTahriqhaGameplay — typed', () => {
     ).not.toThrow();
   });
 
+  it('carries every key of a dish with more than five (seven) into the runtime', async () => {
+    const SEVEN = ['رز', 'هيل', 'قرفة', 'لومي', 'طماطم', 'جزر', 'زبيب'];
+    const { execute, created } = harness([
+      typedPayload({ ingredientKeys: SEVEN.map(k) }),
+      typedPayload(),
+      typedPayload(),
+    ]);
+    await execute(PANTRY);
+
+    const [state] = created;
+    expect(dishesOf(state)[0].ingredients).toEqual(
+      SEVEN.map((label) => ({ localId: k(label), label, correct: true })),
+    );
+    expect(() =>
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.createInitialRuntimeState({
+        initialState: state,
+      } as never),
+    ).not.toThrow();
+  });
+
   it('refuses a typed dish whose key is missing from the pantry', async () => {
     const { execute, created } = harness([
       typedPayload(),

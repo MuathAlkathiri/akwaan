@@ -142,15 +142,18 @@ export interface DishRecord {
   verifiedAt?: string;
   notes?: string;
   /**
-   * Typed «لا تحرقها» (2026-12-18). The dish has one agreed recipe, so five
-   * ingredients are THE five rather than a pick from a longer list.
+   * Typed «لا تحرقها» (2026-12-18). The dish has one agreed recipe (recipes
+   * differing only in the protein still count as one, spec §10.1).
    */
   singleRecipe?: boolean;
-  /** The five pantry keys (answer-library canonical keys) of the typed dish. */
+  /**
+   * Every true core ingredient of the typed dish as pantry keys (answer-library
+   * canonical keys): at least five, no upper limit (spec §10.2).
+   */
   typedKeys?: string[];
   /** Pantry keys already named in the dish title; a pick of one is refused. */
   nameKeys?: string[];
-  /** The independent re-check of the five: same keys, at least two sources. */
+  /** The independent re-check of `typedKeys`: same keys, at least two sources. */
   coreCheck?: { keys: string[]; sourceIds: string[] };
 }
 
@@ -615,7 +618,7 @@ export interface LaTahriqhaDishStamp {
   /** `common-knowledge` unless the record was sourced. */
   basis: DishBasis;
   sources: DishSource[];
-  /** `typed` for a typed dish: `correct` then holds the five pantry keys. */
+  /** `typed` for a typed dish: `correct` then holds every pantry key (≥ 5). */
   inputMode?: 'cards' | 'typed';
 }
 
@@ -730,10 +733,11 @@ const normalizedKeys = (keys: unknown): string[] =>
 /**
  * What keeps a record from being drawn as a typed dish (empty means it may).
  *
- * A typed dish is only fair when the five are THE five: one agreed recipe
- * (`singleRecipe`), five distinct pantry keys, none a kitchen staple and none
- * named in the dish title, and an independent core check (`coreCheck`) that
- * agrees on exactly those five with at least two of the record's own sources.
+ * A typed dish is only fair when its keys are every true core ingredient: one
+ * agreed recipe (`singleRecipe`), at least five distinct pantry keys, none a
+ * kitchen staple and none named in the dish title, and an independent core
+ * check (`coreCheck`) that agrees on exactly those keys with at least two of
+ * the record's own sources.
  * Keys compare after `normalizeAnswer`. This is in addition to
  * `dishRecordProblems`/approval, which `usableDishRecords` already applies.
  */
@@ -769,14 +773,14 @@ export function typedDishProblems(
   }
   const keys = normalizedKeys(record?.typedKeys);
   if (
-    keys.length !== LA_TAHRIQHA_CORRECT_COUNT ||
+    keys.length < LA_TAHRIQHA_CORRECT_COUNT ||
     keys.some((key) => !key) ||
     new Set(keys).size !== keys.length
   ) {
     problems.push(
       problem(
         'TYPED_KEY_COUNT',
-        `a typed dish needs exactly ${LA_TAHRIQHA_CORRECT_COUNT} distinct non-empty typedKeys`,
+        `a typed dish needs at least ${LA_TAHRIQHA_CORRECT_COUNT} distinct non-empty typedKeys`,
       ),
     );
   }
@@ -868,7 +872,7 @@ export function typedDishDrawOrder(
 }
 
 /**
- * One typed dish item: the five pantry keys of the record, and the keys named
+ * One typed dish item: every pantry key of the record, and the keys named
  * in the title. `ingredients` stays `[]` (the payload type still requires it).
  * Declines (null) rather than patches when the record is not typed-usable or
  * the payload fails the runtime contract.
@@ -1069,7 +1073,7 @@ export function verifyDishAgainstRecord(input: {
 
 /**
  * The fact check for a typed dish: the approved record is the evidence, and
- * the five keys on the item must be exactly the record's `typedKeys`, with the
+ * the keys on the item must be exactly the record's `typedKeys`, with the
  * record still typed-usable. Anything else is blocked, never repaired.
  */
 export function verifyTypedDishAgainstRecord(input: {
@@ -1151,7 +1155,7 @@ export function verifyTypedDishAgainstRecord(input: {
       0;
   if (!shapeOk) {
     claims.push({
-      claim: `${dishName}: خمسة مكوّنات مكتوبة من المكتبة`,
+      claim: `${dishName}: مكوّنات الطبق كاملة من المكتبة`,
       state: 'CONTRADICTED',
       evidence: [],
       attempts: 0,

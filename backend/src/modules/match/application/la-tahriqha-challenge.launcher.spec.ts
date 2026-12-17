@@ -188,6 +188,28 @@ describe('LaTahriqhaChallengeLauncher — typed play switch', () => {
     expect(itemReads).toEqual([]);
   });
 
+  it('validateLaunch accepts a typed dish with more than five keys and refuses four', async () => {
+    const SIX = [...FIVE, 'saffron'];
+    const ok = harness({
+      enabled: 'true',
+      payloads: [typed({ ingredientKeys: SIX }), typed(), typed()],
+    });
+    await expect(
+      ok.launcher.validateLaunch(ok.context),
+    ).resolves.toBeUndefined();
+    await ok.launcher.launch(ok.context);
+    expect(ok.started).toHaveLength(1);
+    const four = harness({
+      enabled: 'true',
+      payloads: [typed({ ingredientKeys: FIVE.slice(0, 4) }), typed(), typed()],
+    });
+    await expect(
+      four.launcher.validateLaunch(four.context),
+    ).rejects.toMatchObject({
+      response: { code: 'LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID' },
+    });
+  });
+
   it('validateLaunch refuses a typed item whose key is missing from the pantry', async () => {
     // A key deleted from the World library after the item was approved.
     const { launcher, context, started } = harness({
@@ -200,7 +222,7 @@ describe('LaTahriqhaChallengeLauncher — typed play switch', () => {
     expect(started).toHaveLength(0);
   });
 
-  it('validateLaunch refuses a staple or a name key among the five', async () => {
+  it('validateLaunch refuses a staple or a name key among the dish keys', async () => {
     await expect(
       harness({
         enabled: 'true',

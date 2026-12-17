@@ -52,8 +52,11 @@ export function isLaTahriqhaStapleKey(key: string): boolean {
 }
 
 /**
- * The typed dish: five pantry keys instead of eight cards. Keys compare after
- * `normalizeAnswer`, because pantry keys are answer-library canonical keys.
+ * The typed dish: pantry keys instead of eight cards — every true core
+ * ingredient of the dish, at least five and no upper limit (spec §10.2). Any of
+ * them counts as a correct pick; five correct picks is the full dish. Keys
+ * compare after `normalizeAnswer`, because pantry keys are answer-library
+ * canonical keys.
  */
 function validateTypedKeys(
   raw: Partial<LaTahriqhaPayload>,
@@ -66,11 +69,11 @@ function validateTypedKeys(
   const keys = rawKeys.map((key) =>
     typeof key === 'string' ? normalizeAnswer(key) : '',
   );
-  if (keys.length !== LA_TAHRIQHA_CORRECT_COUNT || keys.some((key) => !key)) {
+  if (keys.length < LA_TAHRIQHA_CORRECT_COUNT || keys.some((key) => !key)) {
     problems.push(
       issue(
         'LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID',
-        `لا تحرقها typed requires exactly ${LA_TAHRIQHA_CORRECT_COUNT} non-empty ingredient keys`,
+        `لا تحرقها typed requires at least ${LA_TAHRIQHA_CORRECT_COUNT} non-empty ingredient keys`,
       ),
     );
   }
@@ -86,7 +89,7 @@ function validateTypedKeys(
     problems.push(
       issue(
         'LA_TAHRIQHA_TYPED_STAPLE_KEY',
-        'A kitchen staple cannot be one of the five ingredients',
+        'A kitchen staple cannot be one of the dish ingredients',
       ),
     );
   }
@@ -108,7 +111,7 @@ function validateTypedKeys(
     problems.push(
       issue(
         'LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP',
-        'An ingredient named in the dish title cannot be one of the five',
+        'An ingredient named in the dish title cannot be one of the dish ingredients',
       ),
     );
   }

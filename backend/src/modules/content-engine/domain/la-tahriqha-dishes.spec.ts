@@ -544,7 +544,7 @@ describe('the Food dish files', () => {
 describe('a typed لا تحرقها dish', () => {
   const KEYS = ['رز', 'عدس', 'معكرونة', 'حمص حب', 'صلصة طماطم'];
   const pantry = new Set(
-    [...KEYS, 'بصل مقلي', 'ملح', 'بصل', 'كشري'].map(normalizeAnswer),
+    [...KEYS, 'بصل مقلي', 'كمون', 'ملح', 'بصل', 'كشري'].map(normalizeAnswer),
   );
   const typed = (over: Partial<DishRecord> = {}): DishRecord =>
     record({
@@ -560,8 +560,48 @@ describe('a typed لا تحرقها dish', () => {
       ...over,
     });
 
-  it('is usable when single-recipe, five pantry keys, and the core check agrees', () => {
+  it('is usable when single-recipe, at least five pantry keys, and the core check agrees', () => {
     expect(typedDishProblems(typed(), pantry)).toEqual([]);
+  });
+
+  it('accepts every true core ingredient: seven keys are drawn, composed and verified', () => {
+    const SEVEN = [...KEYS, 'بصل مقلي', 'كمون'];
+    const seven = typed({
+      typedKeys: SEVEN,
+      coreCheck: { keys: [...SEVEN].reverse(), sourceIds: ['a', 'b'] },
+    });
+    expect(typedDishProblems(seven, pantry)).toEqual([]);
+    const item = composeTypedDishItem(seven, 's', 'x', pantry);
+    expect(item).not.toBeNull();
+    expect(item!.payload.ingredientKeys).toEqual(SEVEN.map(normalizeAnswer));
+    expect(item!.stamp.correct).toEqual(SEVEN.map(normalizeAnswer));
+    const result = verifyTypedDishAgainstRecord({
+      stamp: item!.stamp,
+      mechanicPayload: item!.payload,
+      records: [seven],
+      pantryKeys: pantry,
+    });
+    expect(result.state).toBe('SUPPORTED');
+    // the core check must still name all seven, not five of them
+    expect(
+      codes(
+        typedDishProblems(
+          typed({
+            typedKeys: SEVEN,
+            coreCheck: { keys: KEYS, sourceIds: ['a', 'b'] },
+          }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_CORE_CHECK_MISMATCH');
+    // an item carrying only five of the record's seven is not supported
+    const short = verifyTypedDishAgainstRecord({
+      stamp: item!.stamp,
+      mechanicPayload: { ...item!.payload, ingredientKeys: KEYS },
+      records: [seven],
+      pantryKeys: pantry,
+    });
+    expect(short.state).not.toBe('SUPPORTED');
   });
 
   it('is never drawn without singleRecipe', () => {
@@ -618,7 +658,7 @@ describe('a typed لا تحرقها dish', () => {
     ).toContain('TYPED_CORE_SOURCE_UNKNOWN');
   });
 
-  it('refuses a staple, a name key, a key outside the pantry, and not five distinct', () => {
+  it('refuses a staple, a name key, a key outside the pantry, and fewer than five distinct', () => {
     const swap = (last: string) => [...KEYS.slice(0, 4), last];
     expect(
       codes(

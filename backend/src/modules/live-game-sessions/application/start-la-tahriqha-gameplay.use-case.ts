@@ -183,7 +183,7 @@ export class StartLaTahriqhaGameplay {
       }
       const authored = payload as LaTahriqhaPayload;
       if (mode === 'typed') {
-        // The five in authored order. Nothing is presented before the dish
+        // Every key in authored order. Nothing is presented before the dish
         // resolves, so there is no card order to shuffle.
         const keys = (authored.ingredientKeys ?? []).map(normalizeAnswer);
         return {
