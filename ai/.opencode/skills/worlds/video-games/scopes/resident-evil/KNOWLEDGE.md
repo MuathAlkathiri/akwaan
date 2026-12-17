@@ -640,7 +640,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
     {
       "familyKey": "inventory-items",
       "name": "من شنطة النجاة",
-      "description": "أغراض الشنطة وأسلحتها في ريزدنت إيفل من القائمة الموثّقة لكل جزء (Evil Resource، نفس مصدر الوصفات D-137). في القنبلة: صورة الغرض أو السلاح كما في شاشة الشنطة، والجواب اسمه بنظرة. في اقرأ خصمك: اسم الغرض مكتوب، والسؤال وش يسوي في جزء محدد.",
+      "description": "أغراض الشنطة وأسلحتها في ريزدنت إيفل من القائمة الموثّقة لكل جزء (Evil Resource، نفس مصدر الوصفات D-137). في القنبلة: أيقونة الغرض أو render السلاح، والجواب اسمه بنظرة؛ الصورة من ملف صور يختاره المالك (content-sources/video-games/resident-evil/bomb-pictures.json)، لا من البحث، والغرض اللي ما اختار المالك صورته ما يُسأل (قرار المالك 2026-12-18). في اقرأ خصمك: اسم الغرض مكتوب، والسؤال وش يسوي في جزء محدد (موقوفة لين يُبنى بنك التأثيرات).",
       "playerSolve": "القنبلة: أيقونة الغرض أو render السلاح على خلفية نظيفة بلا اسم، والجواب اسمه بالإنجليزي كما تكتبه اللعبة (D-124). اقرأ خصمك: الغرض مكتوب باسمه والجزء مذكور، والخيارات الأربعة تأثيرات حقيقية لأغراض ثانية من نفس السلسلة (Blue Herb يعالج السم، First Aid Spray يرجّع الصحة كاملة). ممنوع خلطات الأعشاب في القنبلة لأن صورتها تكشف مكوّناتها (D-137)، وممنوع غرض يختلف تأثيره بين الأصل والريميك إلا إذا الجزء مكتوب. الأغراض والتأثيرات من صفحات Evil Resource لكل جزء، لا من الذاكرة (D-006).",
       "modality": "image",
       "mechanicFit": {
@@ -682,8 +682,10 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           ]
         }
       ],
-      "status": "paused",
-      "pausedReason": "مقترح 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج قائمة أغراض وأسلحة موثّقة لكل جزء من Evil Resource (الاسم، الأيقونة، التأثير).",
+      "status": "active",
+      "pausedFor": [
+        "read-your-opponent"
+      ],
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "mechanicAngles": {
@@ -691,6 +693,40 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
         "read-your-opponent": "معرفة الاستعمال: الغرض مكتوب باسمه، والسؤال وش يسوي، والخيارات تأثيرات أغراض ثانية"
       },
       "capacity": 80
+    },
+    {
+      "familyKey": "character-picture",
+      "name": "مين هذي الشخصية؟",
+      "description": "صورة شخصية معروفة أو B.O.W. مشهور من ريزدنت إيفل بلا أي كتابة، والجواب اسمه. الصورة من ملف صور يختاره المالك (content-sources/video-games/resident-evil/bomb-pictures.json)، لا من البحث، والشخصية اللي ما اختار المالك صورتها ما تُسأل. قرار المالك 2026-12-18 تحت D-114: الموضوع (الشخصيات والوحوش) يتقاطع مع umbrella-files (ملف بخانات نصية، تبقى موقوفة للقنبلة) ومع unknown-monster (ظل أو تفصيل، للمرحلة)، لكن الدليل هنا نوع ثاني: الصورة كاملة والحل تعرّف بنظرة.",
+      "playerSolve": "يشوف الشخصية أو الوحش ويقول اسمه في ثانيتين. شخصيات ووحوش معروفة بس (Leon، Jill، Lady Dimitrescu، Nemesis، Mr. X)، بلا اسم ولا عنوان ولا شعار في الصورة. الإجابة بالاسم الإنجليزي اللي يعرفه اللاعبون مع كتابته العربية (D-124).",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "character",
+          "name": "الشخصية",
+          "brief": "صورة شخصية بشرية معروفة من جزء واحد واضح، بلا كتابة؛ الجواب اسمها.",
+          "prompt": "مين هذي الشخصية؟"
+        },
+        {
+          "key": "creature",
+          "name": "الوحش",
+          "brief": "صورة B.O.W. أو وحش مشهور (Nemesis، Mr. X، Licker، Regenerator)، بلا كتابة؛ الجواب اسمه.",
+          "prompt": "مين هذي الشخصية؟"
+        }
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 31
     },
     {
       "familyKey": "where-it-happens",
@@ -1342,23 +1378,25 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
     {
       "familyKey": "which-entry",
       "name": "أي جزء هذا؟",
-      "description": "لقطة من داخل ريزدنت إيفل تبيّن واجهة اللعب (HUD) أو شاشة الخسارة كما ترسمها اللعبة؛ تحديد الجزء. الجواب والخيارات من بنك أجزاء السلسلة، والمشتتات أجزاء حقيقية ثانية. الأجزاء اللي شاشتها تميّزها فقط: الأجزاء اللي تشترك في المحرك والجودة (Resident Evil 4 Remake، Resident Evil 2 Remake، Resident Evil 3 Remake، Village) ومعها RE5 وRE6. مستبعد: الأصل ضد الريميك (سؤال جودة رسوم مو واجهة)، RE7 ضد Village (واجهتين شبه فاضية)، والكلاسيكية.",
+      "description": "لقطة من داخل ريزدنت إيفل تبيّن واجهة اللعب (HUD) أو شاشة الخسارة كما ترسمها اللعبة؛ تحديد الجزء. الجواب والخيارات من بنك أجزاء السلسلة، والمشتتات أجزاء حقيقية ثانية. الأجزاء اللي شاشتها تميّزها فقط: الأجزاء اللي تشترك في المحرك والجودة (Resident Evil 4 Remake، Resident Evil 2 Remake، Resident Evil 3 Remake، Village) ومعها RE5 وRE6. مستبعد: الأصل ضد الريميك (سؤال جودة رسوم مو واجهة)، RE7 ضد Village (واجهتين شبه فاضية)، والكلاسيكية. القنبلة (قرار المالك 2026-12-18): «هذي الواجهة من أي جزء؟»، الصورة لقطة واجهة من ملف صور يختاره المالك (content-sources/video-games/resident-evil/bomb-pictures.json)، لا من البحث، والجواب الجزء مكتوب أو منطوق بصيغة قصيرة («4»، «فور»، «ريزدنت إيفل 4»، «فيليج»، «فيلج») لأن الأصل مستبعد فما فيه لبس بين الأصل والريميك.",
       "playerSolve": "اللاعب يقرأ الشاشة (مكان الصحة والرادار والذخيرة، أو شكل شاشة الخسارة) ويعرف الجزء اللي قضى فيه ساعات. السؤال ثابت «أي جزء هذا؟»، والخيارات أسماء الأجزاء الرسمية بالإنجليزي (D-124). الصورة لقطة مختارة مثبّتة على صف البنك، لا من البحث: ممنوع شعار أو عنوان أو علامة مائية أو نص يسمّي الجزء. كل صف يحمل ادّعاءً مكتوبًا بما تعرضه الصورة ويُراجع قبل الاعتماد (D-116). جزءان بشاشة شبه متطابقة ما يجتمعان في سؤال واحد، والجزء اللي شاشته ما تتميّز ما يدخل البنك. قاعدة الاختيار: اللي يحسم الجواب لازم يكون الواجهة أو جيل الرسوم، بلا شخصية ولا زعيم ولا مكان مشهور في اللقطة (وإلا صار السؤال «مين هذي الشخصية»).",
       "modality": "image",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
           "key": "hud",
           "name": "الواجهة",
-          "brief": "لقطة لعب عادية تظهر فيها واجهة الجزء (صحة، رادار، ذخيرة) بلا قائمة ولا نص يسمّيه."
+          "brief": "لقطة لعب عادية تظهر فيها واجهة الجزء (صحة، رادار، ذخيرة) بلا قائمة ولا نص يسمّيه.",
+          "prompt": "هذي الواجهة من أي جزء؟"
         },
         {
           "key": "game-over",
@@ -1375,11 +1413,17 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "pausedReason": "القوائم الرئيسية تكتب اسم اللعبة أو شعارها غالبًا، والقص يخرّب اللقطة. تُفتح فقط لجزء قائمته بلا شعار، بصف بنك مثبّت."
         }
       ],
-      "status": "paused",
-      "pausedReason": "مقترح المالك 2026-12-12 (docs/content/scopes/video-games/LOCKED_CHALLENGES_DESIGN.md): بانتظار موافقة المالك. تحتاج بنك أجزاء بصورة مختارة لكل صف، وحقل صورة على صف البنك (تعديل محرك صغير، غير مبني).",
+      "status": "active",
+      "pausedFor": [
+        "read-your-opponent"
+      ],
       "evidenceType": "image",
-      "imageAcquisition": "upload",
-      "capacity": 8
+      "imageAcquisition": "retrieve",
+      "capacity": 8,
+      "mechanicAngles": {
+        "bomb": "تعرّف بنظرة: لقطة الواجهة، والجواب اسم الجزء بصيغة قصيرة تنكتب أو تنقال",
+        "read-your-opponent": "أربعة أجزاء بنفس المحرك: الخيارات أسماء الأجزاء والفرق في شكل الواجهة (موقوفة لين يُبنى حقل صورة صف البنك)"
+      }
     }
   ]
 }
