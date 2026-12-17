@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useIsMutating, useMutation, useQuery } from "@tanstack/react-query";
 import { CheckCircle2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -72,20 +72,20 @@ const formSchema = z.object({
 
 type JoinForm = z.infer<typeof formSchema>;
 
+/**
+ * How often a phone still on the form re-reads the room. The socket only admits
+ * people who have joined, so nothing can be pushed here. The server's limit on
+ * this read is sized for a full room on one Wi-Fi at this pace.
+ */
+const ROOM_POLL_MS = 2_000;
+/** After a failed read: ease off rather than hammer a server that said no. */
+const ROOM_POLL_AFTER_ERROR_MS = 10_000;
+
 export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
   const [participant, setParticipant] = useState<ParticipantCredential>();
   /** Set when a character we were holding was taken by somebody else first. */
   const [characterTakenFromUs, setCharacterTakenFromUs] = useState(false);
   const restoredCodeRef = useRef<string>();
-  const metadata = useQuery({
-    queryKey: ["live-game-session-join", joinCode],
-    queryFn: () => resolveJoinCode(joinCode),
-    retry: false,
-  });
-  const form = useForm<JoinForm>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { displayName: "", requestedTeamId: undefined },
-  });
   const reconnect = useMutation({
     mutationFn: reconnectLiveParticipant,
     onSuccess: (value) => {
@@ -98,7 +98,29 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
     },
     onError: () => participantCredentialStorage.remove(joinCode),
   });
+  const joinKey = ["live-game-session-join", joinCode, "join"];
+  const joining = useIsMutating({ mutationKey: joinKey }) > 0;
+  const metadata = useQuery({
+    queryKey: ["live-game-session-join", joinCode],
+    queryFn: () => resolveJoinCode(joinCode),
+    retry: false,
+    // Only while the form is up. React Query skips the ticks of a hidden tab.
+    refetchInterval: (query) => {
+      if (participant || reconnect.isPending || joining) return false;
+      // The code never opened a form, so there is nothing to keep current.
+      if (!query.state.data) return false;
+      return query.state.status === "error"
+        ? ROOM_POLL_AFTER_ERROR_MS
+        : ROOM_POLL_MS;
+    },
+    refetchIntervalInBackground: false,
+  });
+  const form = useForm<JoinForm>({
+    resolver: zodResolver(formSchema),
+    defaultValues: { displayName: "", requestedTeamId: undefined },
+  });
   const join = useMutation({
+    mutationKey: joinKey,
     mutationFn: (values: JoinForm) => {
       const selectedTeam = metadata.data?.teams.find(
         (team) => team.id === values.requestedTeamId,
@@ -155,12 +177,21 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
   // before the room answered left the phone holding a taken character and
   // failing the join on a choice the player never made — the worst version of
   // this, because there is nothing for them to have done differently.
+  //
+  // Only a character they tapped themselves is worth an apology: every waiting
+  // phone holds the same pre-pick, so each join would otherwise tell all of
+  // them they had lost something they never chose. And not mid-join, when the
+  // one who took it may be this very phone.
+  const characterChosenByPlayer = useRef(false);
   useEffect(() => {
-    if (!metadata.data || freeCharacters.length === 0) return;
+    if (joining || !metadata.data || freeCharacters.length === 0) return;
     if (chosenCharacter && !taken.includes(chosenCharacter)) return;
-    if (chosenCharacter) setCharacterTakenFromUs(true);
+    if (chosenCharacter && characterChosenByPlayer.current) {
+      setCharacterTakenFromUs(true);
+    }
+    characterChosenByPlayer.current = false;
     form.setValue("avatarKey", freeCharacters[0]);
-  }, [chosenCharacter, freeCharacters, form, metadata.data, taken]);
+  }, [chosenCharacter, freeCharacters, form, joining, metadata.data, taken]);
 
   // The side is picked for them too, so a name is all a quick join needs: the
   // one with fewer players, or the first when they are level. It follows the
@@ -227,7 +258,9 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
       </div>
     );
   }
-  if (metadata.error || !metadata.data) {
+  // Not `metadata.error`: one failed re-read keeps the last room we saw, and
+  // must not take the form away from someone typing their name.
+  if (!metadata.data) {
     return (
       <div dir="rtl" className="mx-auto mt-10 max-w-md px-4">
         <Alert variant="destructive" role="alert">
@@ -359,7 +392,11 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                 disabled={isTaken}
                                 data-character-option={key}
                                 data-taken={isTaken ? "true" : "false"}
-                                onClick={() => field.onChange(key)}
+                                onClick={() => {
+                                  characterChosenByPlayer.current = true;
+                                  setCharacterTakenFromUs(false);
+                                  field.onChange(key);
+                                }}
                                 className={cn(
                                   "grid min-h-16 place-items-center rounded-2xl border-[3px] p-1.5 transition-colors duration-base ease-akwaan",
                                   selected
