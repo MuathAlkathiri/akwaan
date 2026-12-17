@@ -36,3 +36,19 @@ export async function advancePastRyoReveal(
     payload: {},
   });
 }
+
+/**
+ * Waits out اقرأ خصمك's one-time count before the first question.
+ *
+ * The first item opens with `visibleFrom` `RYO_COUNTDOWN_MS` after activation
+ * and refuses submissions until then, exactly as a phone that skipped the
+ * count would be refused. A suite that answers straight after activating
+ * waits here first; later items have no count and this returns at once.
+ */
+export async function waitForRyoItemVisible(
+  visibleFrom: Date | string | undefined,
+): Promise<void> {
+  if (!visibleFrom) return;
+  const wait = new Date(visibleFrom).getTime() - Date.now();
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait + 25));
+}

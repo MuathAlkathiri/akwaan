@@ -28,8 +28,10 @@ import { ScoringService } from '../../scoring/application/scoring.service';
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
 import {
   advanceRyoChallengeState,
+  assertRyoItemVisible,
   holdRyoReveal,
   RYO_MODE_KEY,
+  ryoItemPoints,
 } from '../domain/ryo-gameplay.plugin';
 
 export interface InteractionMutationCommand {
@@ -191,6 +193,11 @@ export class GameplayInteractionUseCases {
               state.runtimeState,
             )
           : plugin.validateSubmission(command.payload);
+        // The first item opens behind the one-time count: the interaction is
+        // already open, but nothing may land before the question is shown.
+        if (runtime.modeKey === RYO_MODE_KEY) {
+          assertRyoItemVisible(interaction.prompt, now);
+        }
         runtime.submitInteraction({
           participantId: participantActor.participantId,
           teamId: participant?.teamId,
@@ -235,29 +242,45 @@ export class GameplayInteractionUseCases {
             now,
             adjudicated.prompt,
           );
-          runtime.resolveInteraction(
+          const scored = this.scoreRyoOutcome(
+            runtime,
+            session,
             plugin.validateOutcome(result.outcome),
+            now,
+          );
+          runtime.resolveInteraction(
+            scored.outcome,
             `${command.commandId}:auto-resolve`,
             'system',
             now,
             session.revision,
           );
-          this.applyRyoResolution(runtime, session, result.outcome, now);
+          this.applyRyoResolution(runtime, session, scored, now);
         }
       },
     );
   }
 
-  private applyRyoResolution(
+  /**
+   * Mints an RYO item's score events *before* the outcome is recorded, so the
+   * outcome the reveal reads can say what each team's point was.
+   *
+   * Scoring is pure — the events are only persisted by `applyRyoResolution`
+   * below, in the same transaction — so minting first changes no rule and no
+   * total; it only lets the public payload carry the per-team delta instead of
+   * every screen re-deriving it. Any other mechanic passes straight through.
+   */
+  private scoreRyoOutcome(
     runtime: GameplayRuntime,
     session: LiveGameSession,
     outcome: import('../domain/gameplay-interaction').GameplayOutcomeState,
     now: Date,
-  ): void {
-    if (runtime.modeKey !== RYO_MODE_KEY) return;
-    const state = runtime.serialize();
-    const round = state.activeRound;
-    if (!round || typeof outcome.privatePayload.scoringInputJson !== 'string') {
+  ): {
+    outcome: import('../domain/gameplay-interaction').GameplayOutcomeState;
+    events?: ReturnType<ScoringService['score']>;
+  } {
+    if (runtime.modeKey !== RYO_MODE_KEY) return { outcome };
+    if (typeof outcome.privatePayload.scoringInputJson !== 'string') {
       throw new LiveSessionDomainError(
         'INVALID_RYO_OUTCOME',
         'RYO scoring facts are missing',
@@ -273,6 +296,41 @@ export class GameplayInteractionUseCases {
       scoringInput,
       { matchId: session.id, challengeSessionId: runtime.id, occurredAt: now },
     );
+    return {
+      outcome: {
+        ...outcome,
+        publicPayload: {
+          ...outcome.publicPayload,
+          ...ryoItemPoints(
+            events as unknown as Record<string, unknown>[],
+            String(outcome.publicPayload.answeringTeamId ?? ''),
+            String(outcome.publicPayload.opposingTeamId ?? ''),
+          ),
+        },
+      },
+      events,
+    };
+  }
+
+  private applyRyoResolution(
+    runtime: GameplayRuntime,
+    session: LiveGameSession,
+    scored: {
+      outcome: import('../domain/gameplay-interaction').GameplayOutcomeState;
+      events?: ReturnType<ScoringService['score']>;
+    },
+    now: Date,
+  ): void {
+    if (runtime.modeKey !== RYO_MODE_KEY) return;
+    const { outcome, events } = scored;
+    const state = runtime.serialize();
+    const round = state.activeRound;
+    if (!round || !events || events.length === 0) {
+      throw new LiveSessionDomainError(
+        'INVALID_RYO_OUTCOME',
+        'RYO scoring facts are missing',
+      );
+    }
     const runtimeState = advanceRyoChallengeState(
       state.runtimeState,
       events as unknown as Record<string, unknown>[],
@@ -362,7 +420,13 @@ export class GameplayInteractionUseCases {
         now,
         interaction.prompt,
       );
-      const outcome = plugin.validateOutcome(result.outcome);
+      const scored = this.scoreRyoOutcome(
+        runtime,
+        session,
+        plugin.validateOutcome(result.outcome),
+        now,
+      );
+      const outcome = scored.outcome;
       const previousSessionRevision = session.revision;
       for (const effect of result.effects) {
         if (effect.type === 'switch-active-team') {
@@ -394,7 +458,7 @@ export class GameplayInteractionUseCases {
       // with nobody having answered — settled the interaction and then stopped:
       // the item never scored, the index never moved, and the round stayed
       // open on an item that was already over.
-      this.applyRyoResolution(runtime, session, outcome, now);
+      this.applyRyoResolution(runtime, session, scored, now);
       await context.saveSession(session, previousSessionRevision);
     });
   }

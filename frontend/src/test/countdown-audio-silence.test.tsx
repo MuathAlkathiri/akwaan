@@ -295,8 +295,13 @@ describe("unchanged silence elsewhere", () => {
     expect(source("marhala-screen.tsx")).toContain(
       'sound={view.media?.type !== "audio"}',
     );
-    expect(source("ryo-gameplay-panel.tsx")).toContain(
-      'sound={item.media?.type !== "audio"}',
+    // اقرأ خصمك has its own room sounds now, not the shared countdown's
+    // cues; its ticks still keep quiet under a clip.
+    expect(source("ryo-gameplay-panel.tsx")).not.toContain(
+      "ChallengeCountdown",
+    );
+    expect(source("use-ryo-tv-sounds.ts")).toContain(
+      "if (audioItem || seconds > TICK_FROM_SECONDS) return;",
     );
     // من أول نغمة has no answer clock at all (owner decision 2026-12-15), so
     // there is no countdown left to silence.

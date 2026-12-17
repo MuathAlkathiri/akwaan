@@ -86,6 +86,12 @@ export type GameplayAuthorizationRequirement =
    * teams are listening to the same thing and either may ask to hear it again.
    */
   | 'controller-or-connected-player'
+  /**
+   * The host, or the one player اقرأ خصمك names to move past a held reveal:
+   * the answering team's captain while connected, else that team's connected
+   * `ryo.answer` holder (see `ryoNavigator`). Nobody else on either team.
+   */
+  | 'controller-or-ryo-navigator'
   | 'active-participant'
   | 'observer-safe'
   | 'internal';

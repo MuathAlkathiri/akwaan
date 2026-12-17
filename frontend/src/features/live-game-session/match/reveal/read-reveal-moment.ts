@@ -46,7 +46,7 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
  */
 export const REVEAL_EXCEPTIONS: Record<string, string> = {
   "read-your-opponent":
-    "staged three-beat reveal held by the server between items (ryo-staged-reveal)",
+    "the after-question screen held by the server between items (ryo-tv-screen RyoTvAfter)",
   "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",
   rakkibha:
     "cancelled by the owner (2026-12-05); isolated, kept for possible reuse",

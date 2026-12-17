@@ -1,7 +1,10 @@
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
 import { Connection } from 'mongoose';
-import { advancePastRyoReveal } from '../helpers/ryo-reveal';
+import {
+  advancePastRyoReveal,
+  waitForRyoItemVisible,
+} from '../helpers/ryo-reveal';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
   connectTestDatabase,
@@ -593,6 +596,7 @@ describe('Unified Match API integration', () => {
     const runtime = (await runtimes.findBySessionId(sessionId))!.serialize();
     const round = runtime.activeRound!;
     const interaction = round.interaction!;
+    await waitForRyoItemVisible(interaction.prompt.visibleFrom);
     const answeringTeamId = String(round.modeState.answeringTeamId);
     const session = unwrap<{
       revision: number;

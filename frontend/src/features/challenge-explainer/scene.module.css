@@ -100,7 +100,7 @@
 
 .caption {
   margin: 0;
-  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-family: var(--font-display), "Noto Kufi Arabic", sans-serif;
   @apply text-h3;
   font-weight: 800;
   min-height: 1.6em;

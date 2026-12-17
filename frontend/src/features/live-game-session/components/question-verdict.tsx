@@ -26,10 +26,20 @@ type Verdict = "liked" | "defect";
 export function QuestionVerdict({
   contentItemId,
   className,
+  variant = "default",
 }: {
   contentItemId: string;
   className?: string;
+  /**
+   * `ryo`: the play phone's two equal pills, «عجبني السؤال» and «فيه غلط؟».
+   * Same taps, same confirmation, same signal — only the look and the first
+   * button's words differ.
+   */
+  variant?: "default" | "ryo";
 }) {
+  const ryo = variant === "ryo";
+  const pill =
+    "flex-1 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-3 py-2.5 font-play text-[16px] font-bold text-[hsl(var(--brand-navy))] active:scale-95";
   const { recordContentSignal } = useLiveSession();
   const [given, setGiven] = useState<Verdict | null>(null);
   const [confirmingDefect, setConfirmingDefect] = useState(false);
@@ -51,7 +61,11 @@ export function QuestionVerdict({
     return (
       <p
         data-testid="question-verdict-done"
-        className={cn("text-small font-bold text-muted-foreground", className)}
+        className={cn(
+          "text-small font-bold text-muted-foreground",
+          ryo && "text-center font-play",
+          className,
+        )}
       >
         {given === "liked" ? "وصلنا — شكرًا" : "وصلنا، بنراجعه"}
       </p>
@@ -61,22 +75,34 @@ export function QuestionVerdict({
   return (
     <div
       data-testid="question-verdict"
-      className={cn("flex items-center justify-center gap-2", className)}
+      className={cn(
+        "flex items-center justify-center gap-2",
+        ryo && "gap-2.5",
+        className,
+      )}
     >
       <button
         type="button"
         data-testid="question-verdict-liked"
         onClick={() => send("liked")}
-        className="rounded-full border-2 border-border bg-card px-4 py-2 text-small font-black text-foreground active:scale-95"
+        className={
+          ryo
+            ? pill
+            : "rounded-full border-2 border-border bg-card px-4 py-2 text-small font-black text-foreground active:scale-95"
+        }
       >
-        عجبني
+        {ryo ? "عجبني السؤال" : "عجبني"}
       </button>
       {confirmingDefect ? (
         <button
           type="button"
           data-testid="question-verdict-defect-confirm"
           onClick={() => send("defect")}
-          className="rounded-full border-2 border-border bg-muted px-4 py-2 text-small font-black text-muted-foreground active:scale-95"
+          className={
+            ryo
+              ? cn(pill, "bg-brand-lavender")
+              : "rounded-full border-2 border-border bg-muted px-4 py-2 text-small font-black text-muted-foreground active:scale-95"
+          }
         >
           أكيد، فيه غلط
         </button>
@@ -85,7 +111,11 @@ export function QuestionVerdict({
           type="button"
           data-testid="question-verdict-defect"
           onClick={() => setConfirmingDefect(true)}
-          className="rounded-full px-3 py-2 text-small font-bold text-muted-foreground underline underline-offset-4"
+          className={
+            ryo
+              ? pill
+              : "rounded-full px-3 py-2 text-small font-bold text-muted-foreground underline underline-offset-4"
+          }
         >
           فيه غلط؟
         </button>

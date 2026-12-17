@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RyoGameplayPanel } from "@/features/live-game-session/components/ryo-gameplay-panel";
+import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 /**
@@ -17,6 +18,9 @@ import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model
  *     ("safe default").
  *   - The clock was a small grey chip in the header, in a ten-second blind window.
  *   - Locking in had no per-team indicator, so nobody could see the opponent commit.
+ *
+ * The choices live on the phone; the room's screen shows each team's drawn
+ * phone locking in, and nothing of what it chose.
  */
 const TEAMS = [
   { id: "team-a", name: "صقور الرياض", active: true },
@@ -101,12 +105,28 @@ function ryoRuntime(options: {
   } as unknown as GameplayRuntimeSnapshot;
 }
 
-describe("the Steal / Trust decision", () => {
-  it("weights the two options identically, differing only by icon and label", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
 
-    const controls = screen.getByTestId("ryo-decision-controls");
-    const buttons = Array.from(controls.querySelectorAll("button"));
+/** The acting phone. */
+function renderPhone(runtime: GameplayRuntimeSnapshot) {
+  const tree = (next: GameplayRuntimeSnapshot) => (
+    <MobileGameplayShell turnAlert={false}>
+      <RyoGameplayPanel runtime={next} />
+    </MobileGameplayShell>
+  );
+  const view = render(tree(runtime));
+  return {
+    ...view,
+    rerender: (next: GameplayRuntimeSnapshot) => view.rerender(tree(next)),
+  };
+}
+
+const decisionControls = () => screen.getByTestId("ryo-phone-decision-controls");
+
+describe("the Steal / Trust decision", () => {
+  it("weights the two options identically, differing only by label", () => {
+    renderPhone(ryoRuntime({ role: "opposing" }));
+
+    const buttons = Array.from(decisionControls().querySelectorAll("button"));
     expect(buttons).toHaveLength(2);
 
     // Same class list means same border weight, fill, size and padding — the whole
@@ -118,11 +138,9 @@ describe("the Steal / Trust decision", () => {
   });
 
   it("gives neither option a semantic colour or a filled emphasis", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
+    renderPhone(ryoRuntime({ role: "opposing" }));
 
-    for (const button of screen
-      .getByTestId("ryo-decision-controls")
-      .querySelectorAll("button")) {
+    for (const button of decisionControls().querySelectorAll("button")) {
       // Nothing on this screen is correct or wrong yet, so nothing may be green,
       // red, or a filled dark "safe default".
       for (const banned of [
@@ -138,7 +156,7 @@ describe("the Steal / Trust decision", () => {
   });
 
   it("addresses the team in the plural", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
+    renderPhone(ryoRuntime({ role: "opposing" }));
     // A team is plural: "أثق بإجابته" spoke to one player about one player.
     expect(document.body.textContent).not.toContain("أثق بإجابته");
   });
@@ -146,8 +164,8 @@ describe("the Steal / Trust decision", () => {
 
 describe("the read-your-opponent choice terminology", () => {
   it("names the choices by the psychological read, not trust/steal", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
-    const controls = screen.getByTestId("ryo-decision-controls");
+    renderPhone(ryoRuntime({ role: "opposing" }));
+    const controls = decisionControls();
     expect(within(controls).getByText("شاكك فيهم")).toBeTruthy();
     expect(within(controls).getByText("متأكد منهم")).toBeTruthy();
     // The retired labels are gone from the active choice surface.
@@ -157,31 +175,21 @@ describe("the read-your-opponent choice terminology", () => {
     expect(controls.textContent).not.toContain("نسرق النقاط");
   });
 
-  it("shows the supporting copy directly under each choice", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
-    const controls = screen.getByTestId("ryo-decision-controls");
-    expect(
-      within(controls).getByText("ما أظنهم يعرفون. غلطوا: +1 لكم · عرفوا: −1 عليكم و+1 لهم."),
-    ).toBeTruthy();
-    expect(
-      within(controls).getByText("أكيد يعرفون. عرفوا: +1 لكم · غلطوا: −1 عليكم."),
-    ).toBeTruthy();
-    // The description sits inside the same button as its title.
+  it("says under each choice what it wins and what it costs", () => {
+    renderPhone(ryoRuntime({ role: "opposing" }));
+    const controls = decisionControls();
     const trustButton = controls.querySelector('[data-decision="trust"]');
     const stealButton = controls.querySelector('[data-decision="steal"]');
     expect(trustButton?.textContent).toContain("شاكك فيهم");
+    expect(trustButton?.textContent).toContain("غلطوا +1 لكم، عرفوا −1");
     expect(stealButton?.textContent).toContain("متأكد منهم");
-    // Neither read may be described as free: both cost a point when they miss.
-    expect(trustButton?.textContent).toContain("−1");
-    expect(stealButton?.textContent).toContain("−1");
+    expect(stealButton?.textContent).toContain("عرفوا +1 لكم، غلطوا −1");
   });
 
   it("submits the canonical trust value when «شاكك فيهم» is tapped", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
+    renderPhone(ryoRuntime({ role: "opposing" }));
     fireEvent.click(
-      screen
-        .getByTestId("ryo-decision-controls")
-        .querySelector('[data-decision="trust"]') as HTMLElement,
+      decisionControls().querySelector('[data-decision="trust"]') as HTMLElement,
     );
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("interaction-submit", {
       roundId: "round-1",
@@ -190,11 +198,9 @@ describe("the read-your-opponent choice terminology", () => {
   });
 
   it("submits the canonical steal value when «متأكد منهم» is tapped", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
+    renderPhone(ryoRuntime({ role: "opposing" }));
     fireEvent.click(
-      screen
-        .getByTestId("ryo-decision-controls")
-        .querySelector('[data-decision="steal"]') as HTMLElement,
+      decisionControls().querySelector('[data-decision="steal"]') as HTMLElement,
     );
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("interaction-submit", {
       roundId: "round-1",
@@ -203,135 +209,106 @@ describe("the read-your-opponent choice terminology", () => {
   });
 
   it("never renders the raw canonical values on the choice surface", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
-    const controls = screen.getByTestId("ryo-decision-controls");
+    renderPhone(ryoRuntime({ role: "opposing" }));
+    const controls = decisionControls();
     // The words are only ever the data-attribute, never visible text.
     expect(controls.textContent).not.toContain("trust");
     expect(controls.textContent).not.toContain("steal");
   });
 
-  it("echoes the new label back after this phone locks its choice in", () => {
-    const { rerender } = render(
-      <RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />,
-    );
+  it("echoes the label back after this phone locks its choice in", () => {
+    const { rerender } = renderPhone(ryoRuntime({ role: "opposing" }));
     fireEvent.click(
-      screen
-        .getByTestId("ryo-decision-controls")
-        .querySelector('[data-decision="steal"]') as HTMLElement,
+      decisionControls().querySelector('[data-decision="steal"]') as HTMLElement,
     );
     // The same instance re-renders with the server now reporting this side's
     // decision as locked; the local choice it just made is echoed back.
     rerender(
-      <RyoGameplayPanel
-        runtime={ryoRuntime({
-          role: "opposing",
-          submissions: [{ kind: "decision" }],
-        })}
-      />,
+      ryoRuntime({ role: "opposing", submissions: [{ kind: "decision" }] }),
     );
-    const waiting = screen.getByTestId("ryo-waiting");
-    expect(waiting.textContent).toContain("اخترت «متأكد منهم»");
-    expect(waiting.textContent).not.toContain("steal");
+    const pick = screen.getByTestId("ryo-phone-locked-pick");
+    expect(pick.textContent).toContain("متأكد منهم");
+    expect(screen.getByTestId("ryo-phone-locked").textContent).not.toContain(
+      "steal",
+    );
   });
 });
 
 describe("the blind window's clock", () => {
-  it("renders the seconds on the shared round face, in tabular numerals, beside the question", () => {
-    render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
-
-    const countdown = screen.getByTestId("challenge-countdown");
-    expect(countdown.getAttribute("role")).toBe("timer");
+  it("renders the seconds in a ring, in tabular numerals", () => {
+    renderPhone(ryoRuntime({ role: "opposing", secondsLeft: 25 }));
+    const ring = screen.getByTestId("ring-timer");
+    expect(ring.getAttribute("role")).toBe("timer");
     // Without tabular numerals the digits change width every tick and the most
     // watched element on the screen visibly jitters.
-    const numeral = countdown.querySelector(".akwaan-numeral");
-    expect(numeral?.textContent).toBe("10");
-    // The same round face every challenge uses, not a clock of its own.
-    expect(countdown.className).toContain("rounded-full");
-
-    // The approved question card: the clock takes the side of the card and the
-    // question keeps the body, so the clock is a sibling of the body rather
-    // than something stacked under the question.
-    const frame = screen.getByTestId("challenge-frame");
-    const question = screen.getByRole("heading", { level: 2 });
-    expect(frame).toContainElement(countdown);
-    expect(question.parentElement).not.toContainElement(countdown);
+    expect(ring.querySelector(".akwaan-numeral")?.textContent).toBe("25");
   });
 
-  it("escalates to gold and then to the error red in the last three seconds", () => {
-    const urgencyAt = (secondsLeft: number) => {
-      const view = render(
-        <RyoGameplayPanel runtime={ryoRuntime({ role: "opposing", secondsLeft })} />,
-      );
-      const urgency = screen.getByTestId("challenge-countdown").dataset.urgency;
+  it("turns urgent for the last ten seconds, on the phone and on the screen", () => {
+    const urgentAt = (secondsLeft: number, phone: boolean) => {
+      const runtime = ryoRuntime({ role: "opposing", secondsLeft });
+      const view = phone
+        ? renderPhone(runtime)
+        : render(<RyoGameplayPanel runtime={runtime} />);
+      const urgent = screen.getByTestId("ring-timer").dataset.urgent;
       view.unmount();
-      return urgency;
+      return urgent;
     };
-
-    // 6s, not 10s: RYO's window *is* ten seconds, so a 10s threshold meant the clock
-    // was amber for the entire window and never escalated from anything.
-    expect(urgencyAt(30)).toBe("calm");
-    expect(urgencyAt(10)).toBe("calm");
-    expect(urgencyAt(6)).toBe("warning");
-    expect(urgencyAt(3)).toBe("critical");
+    for (const phone of [true, false]) {
+      expect(urgentAt(30, phone)).toBe("false");
+      expect(urgentAt(11, phone)).toBe("false");
+      expect(urgentAt(10, phone)).toBe("true");
+      expect(urgentAt(3, phone)).toBe("true");
+    }
   });
 });
 
-describe("the per-team lock indicators", () => {
+describe("the per-team lock indicators on the room's screen", () => {
+  const team = (slot: "1" | "2") => screen.getByTestId(`teams-stage-team-${slot}`);
+  const phoneOf = (slot: "1" | "2") =>
+    screen
+      .getAllByTestId("drawn-phone")
+      .find((phone) => phone.dataset.teamSlot === slot)!;
+
   it("shows one per team, both visible to both sides", () => {
     render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
-
-    const answering = screen.getByTestId("ryo-lock-answering");
-    const opposing = screen.getByTestId("ryo-lock-opposing");
-    expect(answering.textContent).toContain("صقور الرياض");
-    expect(opposing.textContent).toContain("نجوم جدة");
-    expect(answering.dataset.locked).toBe("false");
-    expect(opposing.dataset.locked).toBe("false");
+    expect(team("1").textContent).toContain("صقور الرياض");
+    expect(team("1").textContent).toContain("يختارون...");
+    expect(team("2").textContent).toContain("نجوم جدة");
+    expect(team("2").textContent).toContain("يقرونهم...");
+    expect(phoneOf("1").dataset.phoneState).toBe("answering");
+    expect(phoneOf("2").dataset.phoneState).toBe("reading");
   });
 
   it("flips each side independently, the instant that side submits", () => {
     render(
       <RyoGameplayPanel
-        runtime={ryoRuntime({
-          role: "opposing",
-          submissions: [{ kind: "answer" }],
-        })}
+        runtime={ryoRuntime({ role: "opposing", submissions: [{ kind: "answer" }] })}
       />,
     );
-
     // The answering team has committed and the opposing team has not: watching
     // exactly this happen is the mechanic.
-    expect(screen.getByTestId("ryo-lock-answering").dataset.locked).toBe("true");
-    expect(screen.getByTestId("ryo-lock-opposing").dataset.locked).toBe("false");
+    expect(phoneOf("1").dataset.phoneState).toBe("locked");
+    expect(team("1").textContent).toContain("اختاروا");
+    expect(phoneOf("2").dataset.phoneState).toBe("reading");
   });
 
   it("never carries the other side's choice, only that it was made", () => {
     render(
       <RyoGameplayPanel
-        runtime={ryoRuntime({
-          role: "answering",
-          submissions: [{ kind: "decision" }],
-        })}
+        runtime={ryoRuntime({ role: "answering", submissions: [{ kind: "decision" }] })}
       />,
     );
-
-    expect(screen.getByTestId("ryo-lock-opposing").dataset.locked).toBe("true");
-    for (const leak of ["steal", "trust", "سرقة", "ثقة"]) {
+    expect(phoneOf("2").dataset.phoneState).toBe("locked");
+    for (const leak of ["steal", "trust", "سرقة", "ثقة", "متأكد منهم", "شاكك فيهم"]) {
       expect(document.body.textContent?.includes(leak)).toBe(false);
     }
   });
 
   it("stops offering this phone its controls once it has locked in, not when its opponent does", () => {
-    render(
-      <RyoGameplayPanel
-        runtime={ryoRuntime({
-          role: "opposing",
-          submissions: [{ kind: "answer" }],
-        })}
-      />,
-    );
-
+    renderPhone(ryoRuntime({ role: "opposing", submissions: [{ kind: "answer" }] }));
     // The opponent's submission is public now, so "already submitted" has to be
     // read off this side's own kind or a phone loses its buttons to the other team.
-    expect(screen.queryByTestId("ryo-decision-controls")).not.toBeNull();
+    expect(screen.queryByTestId("ryo-phone-decision-controls")).not.toBeNull();
   });
 });

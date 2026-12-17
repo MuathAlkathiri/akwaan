@@ -107,8 +107,12 @@ describe("اقرأ خصمك — question media", () => {
     render(<RyoGameplayPanel runtime={runtimeWithItem({ media: null })} />);
     expect(document.querySelector("img")).toBeNull();
     expect(document.querySelector("audio")).toBeNull();
-    // Existing controls are unaffected by the absence of media.
-    expect(screen.getByTestId("ryo-decision-controls")).toBeTruthy();
+    // The question takes the full width; the teams' stage is unaffected.
+    expect(screen.getByTestId("ryo-tv-question")).toHaveAttribute(
+      "data-layout",
+      "text",
+    );
+    expect(screen.getByTestId("teams-stage")).toBeTruthy();
   });
 
   it("renders the image for an image question at the expected src, controls unaffected", () => {
@@ -123,8 +127,14 @@ describe("اقرأ خصمك — question media", () => {
     expect(img).toBeTruthy();
     expect(img?.getAttribute("src")).toBe("https://cdn/ryo.webp");
     expect(img?.getAttribute("alt")).toBe("صورة");
+    // The whole picture, never cropped.
+    expect(img?.className).toContain("object-contain");
     expect(document.querySelector("audio")).toBeNull();
-    expect(screen.getByTestId("ryo-decision-controls")).toBeTruthy();
+    expect(screen.getByTestId("ryo-tv-question")).toHaveAttribute(
+      "data-layout",
+      "media",
+    );
+    expect(screen.getByTestId("teams-stage")).toBeTruthy();
   });
 
   it("renders the canonical audio player for an audio question, no image, controls unaffected", () => {
@@ -139,7 +149,11 @@ describe("اقرأ خصمك — question media", () => {
     const audio = document.querySelector("audio");
     expect(audio?.getAttribute("src")).toBe("https://cdn/ryo.mp3");
     expect(document.querySelector("img")).toBeNull();
-    expect(screen.getByTestId("ryo-decision-controls")).toBeTruthy();
+    // The player sits where an image would, beside the question.
+    expect(screen.getByTestId("ryo-tv-audio")).toContainElement(
+      screen.getByTestId("marhala-question-audio"),
+    );
+    expect(screen.getByTestId("teams-stage")).toBeTruthy();
   });
 
   it("never renders hidden answer metadata alongside media", () => {

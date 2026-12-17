@@ -99,34 +99,40 @@ describe("semantic colour never becomes a team's identity", () => {
 
 describe("team colour never means correct or wrong", () => {
   it("draws the reveal in the reserved semantic colours, not a team's", () => {
-    // اقرأ خصمك's reveal is staged in its own component. The read's verdict is
-    // the semantic stamp; the team colour appears only on the point, which says
-    // whose it is, never whether anyone was right.
-    const panel = read(
-      "src/features/live-game-session/components/ryo-staged-reveal.tsx",
+    // اقرأ خصمك's after-question screen draws each team's verdict on its drawn
+    // phone. The verdict is the semantic tick or cross; the team colour is only
+    // the phone's frame and the name's dot, never whether anyone was right.
+    const phone = read(
+      "src/features/live-game-session/match/components/stage/drawn-phone.tsx",
     );
-    const verdictBlock = panel.slice(
-      panel.indexOf('data-testid="ryo-reveal-read-verdict"'),
-      panel.indexOf("Beat 3"),
+    const verdictBlock = phone.slice(
+      phone.indexOf('state === "result" && result'),
+      phone.indexOf("export function TickIcon"),
     );
     expect(verdictBlock).not.toMatch(TEAM_UTILITY);
-    // A full surface with its own foreground, so it is legible the instant it lands.
     expect(verdictBlock).toContain("bg-sem-success");
     expect(verdictBlock).toContain("bg-sem-error");
-    expect(verdictBlock).toContain("text-sem-reveal-foreground");
   });
 
   it("keeps the lock indicators out of the verdict colours, since locking in is not a verdict", () => {
-    // Both sides lock in during the blind window; neither has been right or wrong yet.
-    const panel = read(
-      "src/features/live-game-session/components/ryo-gameplay-panel.tsx",
+    // Both sides lock in during the blind window; neither has been right or
+    // wrong yet. A locked phone goes dark with a gold tick.
+    const phone = read(
+      "src/features/live-game-session/match/components/stage/drawn-phone.tsx",
     );
-    const indicator = panel.slice(panel.indexOf("function TeamLockIndicator"));
-    expect(indicator).not.toMatch(SEMANTIC_UTILITY);
-    // The team is a dot beside its name, never a filled surface: the project's
-    // colour rule since 2026-11-19.
-    expect(indicator).toContain("identity.dot");
-    expect(indicator).not.toContain("identity.surface");
+    const locked = phone.slice(
+      phone.indexOf('state === "locked" && ('),
+      phone.indexOf('state === "result" && result'),
+    );
+    expect(locked).not.toMatch(SEMANTIC_UTILITY);
+    expect(locked).toContain("brand-gold");
+    // The stage names a team with a dot beside its name, never a filled
+    // surface: the project's colour rule since 2026-11-19.
+    const stage = read(
+      "src/features/live-game-session/match/components/stage/teams-stage.tsx",
+    );
+    expect(stage).not.toMatch(SEMANTIC_UTILITY);
+    expect(stage).not.toContain("identity.surface");
   });
 
   it("keeps a chosen answer out of the correctness colours", () => {
@@ -191,7 +197,14 @@ describe("no component holds a raw colour", () => {
       "src/features/live-game-session/match/components/challenge-countdown.tsx",
       "src/features/live-game-session/match/components/answer-option.tsx",
       "src/features/live-game-session/components/ryo-gameplay-panel.tsx",
-      "src/features/live-game-session/components/ryo-staged-reveal.tsx",
+      "src/features/live-game-session/components/ryo-tv-screen.tsx",
+      "src/features/live-game-session/components/ryo-phone-screen.tsx",
+      "src/features/live-game-session/match/components/ryo-result-recap.tsx",
+      "src/features/live-game-session/match/components/stage/drawn-phone.tsx",
+      "src/features/live-game-session/match/components/stage/teams-stage.tsx",
+      "src/features/live-game-session/match/components/stage/phone-frame.tsx",
+      "src/features/live-game-session/match/components/stage/ring-timer.tsx",
+      "src/features/live-game-session/match/components/stage/challenge-count.tsx",
       "src/components/akwaan/team-score.tsx",
       "src/lib/team-identity.ts",
     ];
@@ -208,7 +221,9 @@ describe("no component holds a raw colour", () => {
     for (const path of [
       "src/features/worlds/components/world-card.tsx",
       "src/features/live-game-session/components/ryo-gameplay-panel.tsx",
-      "src/features/live-game-session/components/ryo-staged-reveal.tsx",
+      "src/features/live-game-session/components/ryo-tv-screen.tsx",
+      "src/features/live-game-session/components/ryo-phone-screen.tsx",
+      "src/features/live-game-session/match/components/ryo-result-recap.tsx",
       "src/features/live-game-session/match/components/match-shell.tsx",
     ]) {
       expect(read(path), path).not.toMatch(RAW_PALETTE);

@@ -113,7 +113,7 @@ export function ChallengeLobby({
           >
             <h2
               id="challenge-lobby-ticket-title"
-              className="-mx-[19px] -mt-px mb-3 grid self-stretch rounded-t-[14px] bg-lobby-gold px-3 pb-[7px] text-center font-lalezar text-[25px] leading-[38px]"
+              className="-mx-[19px] -mt-px mb-3 grid self-stretch rounded-t-[14px] bg-lobby-gold px-3 pb-[7px] text-center font-display text-[20px] font-extrabold leading-[38px]"
             >
               <Stacked
                 show={ready ? "b" : "a"}
@@ -177,7 +177,7 @@ export function ChallengeLobby({
               disabled={busy}
               onClick={onCancel}
               data-testid="preflight-back-to-board"
-              className="inline-flex h-[50px] items-center gap-2.5 rounded-[14px] border-[3px] border-white bg-lobby-ink px-5 font-lalezar text-[21px] leading-none text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lobby-shadow-1 disabled:opacity-60"
+              className="inline-flex h-[50px] items-center gap-2.5 rounded-[14px] border-[3px] border-white bg-lobby-ink px-5 font-display text-[17px] font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lobby-shadow-1 disabled:opacity-60"
             >
               <ArrowRight className="size-[18px]" strokeWidth={2} aria-hidden />
               {cancelling ? "نرجع للوحة…" : "ارجع للوحة"}
@@ -191,7 +191,7 @@ export function ChallengeLobby({
               aria-hidden={ready || undefined}
               data-testid="challenge-lobby-waiting"
               className={cn(
-                "inline-flex h-[66px] w-[370px] min-w-0 items-center justify-center gap-3 justify-self-start rounded-[18px] border-[3px] border-dashed border-lobby-line bg-lobby-waiting px-[30px] font-lalezar text-[25px] leading-none text-white [grid-area:1/1]",
+                "inline-flex h-[66px] w-[370px] min-w-0 items-center justify-center gap-3 justify-self-start rounded-[18px] border-[3px] border-dashed border-lobby-line bg-lobby-waiting px-[30px] font-display text-[20px] font-bold leading-none text-white [grid-area:1/1]",
                 ready && "invisible",
               )}
             >
@@ -215,7 +215,7 @@ export function ChallengeLobby({
               onClick={onLaunch}
               data-testid="preflight-start"
               className={cn(
-                "inline-flex h-[66px] w-[420px] items-center justify-center gap-3 whitespace-nowrap rounded-[18px] border-[3px] border-lobby-ink bg-lobby-gold px-[30px] font-lalezar text-[29px] leading-none text-lobby-ink [grid-area:1/1]",
+                "inline-flex h-[66px] w-[420px] items-center justify-center gap-3 whitespace-nowrap rounded-[18px] border-[3px] border-lobby-ink bg-lobby-gold px-[30px] font-display text-[23px] font-extrabold leading-none text-lobby-ink [grid-area:1/1]",
                 "shadow-[4px_5px_0_hsl(var(--lobby-shadow-1)),8px_10px_0_hsl(var(--lobby-shadow-2))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white",
                 !ready && "invisible",
                 busy && "opacity-80",
@@ -451,7 +451,7 @@ function LobbyTeam({
         <span
           aria-hidden
           className={cn(
-            "grid size-14 place-items-center rounded-full border-[3px] border-lobby-ink font-lalezar text-[34px] leading-none text-white motion-safe:animate-lobby-pulse",
+            "grid size-14 place-items-center rounded-full border-[3px] border-lobby-ink font-display text-[27px] font-black leading-none text-white motion-safe:animate-lobby-pulse",
             first ? "bg-team-a" : "bg-team-b [--lobby-pulse:var(--team-b)]",
           )}
         >
@@ -460,7 +460,7 @@ function LobbyTeam({
       )}
       <span
         title={team.teamName}
-        className="max-w-full truncate font-lalezar text-[21px] leading-[28px]"
+        className="max-w-full truncate font-display text-[17px] font-bold leading-[28px]"
       >
         {team.teamName}
       </span>

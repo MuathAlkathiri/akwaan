@@ -5,6 +5,8 @@ import { ArrowLeft, RefreshCw } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
+import { ChallengeRayColorContext } from "../../components/ryo-tv-screen";
+import { worldRayColor } from "../lobby-world-rays";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -144,7 +146,15 @@ export function UnifiedChallengeResultStage({
   const isFinalPosition =
     match.unified.board.completedPositionCount >=
     match.unified.board.totalPositionCount;
-  const continueLabel = isFinalPosition ? "إنهاء المباراة" : "العودة للوحة";
+  // «اقرأ خصمك» draws its own full result canvas: no navy header above it,
+  // and its way on is named for where the room goes next.
+  const ownCanvas = result.challengeKey === "read-your-opponent";
+  const continueLabel = isFinalPosition
+    ? "إنهاء المباراة"
+    : ownCanvas
+      ? "التحدي الجاي"
+      : "العودة للوحة";
+  const resultWorld = worlds.data?.find((world) => world.id === result.worldId);
   const usesCanvasLayout = BANNER_RECAP_KEYS.has(result.challengeKey);
   const bannerOwnsContinue = usesCanvasLayout;
   const continueAction: ChallengeResultContinueAction | null = previewOnly
@@ -175,6 +185,7 @@ export function UnifiedChallengeResultStage({
       )}
       data-testid="unified-challenge-result"
     >
+      {!ownCanvas && (
       <header
         data-testid="challenge-result-header"
         className="relative isolate flex flex-wrap items-center justify-between gap-x-6 gap-y-2 overflow-hidden rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-6 py-3.5 text-white"
@@ -209,13 +220,18 @@ export function UnifiedChallengeResultStage({
           {headerBadge}
         </p>
       </header>
+      )}
 
       <ChallengeResultActionContext.Provider
         value={bannerOwnsContinue ? continueAction : null}
       >
         {usesCanvasLayout ? (
           <div className="flex min-h-0 flex-1 flex-col">
-            <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            <ChallengeRayColorContext.Provider
+              value={worldRayColor(resultWorld?.slug)}
+            >
+              <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            </ChallengeRayColorContext.Provider>
           </div>
         ) : (
           <section className="surface-card p-4 sm:p-5">
@@ -300,7 +316,13 @@ function ChallengeResultBody({
         />
       );
     case "read-your-opponent":
-      return <RyoResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <RyoResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "closest":
       return <ClosestResultRecap result={result} snapshot={snapshot} />;
     case "one-clue":

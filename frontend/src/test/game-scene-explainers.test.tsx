@@ -299,12 +299,13 @@ describe("GameScene unified explainers", () => {
     expect(screen.getByTestId("ryo-explain-line")).toHaveTextContent(
       "الفريق الأول جاوب صح، والفريق الثاني قرأهم صح وسرق النقطة.",
     );
-    expect(screen.getByTestId("ryo-lock-answering")).not.toHaveTextContent(
-      "يختارون",
-    );
-    expect(screen.getByTestId("ryo-lock-opposing")).not.toHaveTextContent(
-      "يختارون",
-    );
+    // Both teams' drawn phones are in: locked, or already showing the result.
+    const phones = screen.getAllByTestId("drawn-phone");
+    expect(phones).toHaveLength(2);
+    for (const phone of phones) {
+      expect(["locked", "result"]).toContain(phone.dataset.phoneState);
+    }
+    expect(screen.getByTestId("teams-stage")).not.toHaveTextContent("يختارون");
   });
 
   it("shows the bank-or-continue decision on combo step 2 and UnifiedChallengeResultStage on step 3", () => {

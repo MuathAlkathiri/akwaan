@@ -107,10 +107,10 @@ describe("read-your-opponent renders authored content", () => {
     expect(
       screen.getByText("من هو الهداف التاريخي لأبطال اوروبا ؟"),
     ).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: "كريستيانو رونالدو" }),
-    ).toBeTruthy();
-    expect(screen.getByRole("button", { name: "ميسي" })).toBeTruthy();
+    // The room's screen lists the options; the phones hold the buttons.
+    const options = screen.getByTestId("ryo-tv-options");
+    expect(options.textContent).toContain("كريستيانو رونالدو");
+    expect(options.textContent).toContain("ميسي");
     // The failure mode this guards against.
     expect(document.body.textContent).not.toContain("[object Object]");
   });

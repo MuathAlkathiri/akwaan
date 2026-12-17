@@ -34,4 +34,16 @@ export interface MechanicBenchFixture {
   };
   /** Other results worth looking at, by `?variant=`. */
   resultVariants?: Record<string, MechanicBenchFixture["result"]>;
+  /**
+   * The challenge as one player's phone sees it, by `?variant=` with
+   * `?surface=phone`. The prompt is projected per actor, so each state names
+   * whose phone it is.
+   */
+  phone?: Record<string, PhoneBenchState>;
+}
+
+export interface PhoneBenchState {
+  participantId: string;
+  runtime: Pick<GameplayRuntimeSnapshot, "status" | "modeState"> &
+    Partial<GameplayRuntimeSnapshot>;
 }

@@ -8,6 +8,46 @@ import { GameplayRuntimeState } from '../domain/gameplay-runtime';
 import { LiveGameSessionState } from '../domain/live-game-session';
 import { LiveSessionForbiddenError } from '../domain/live-session.errors';
 import { LiveSessionActor } from './live-session-actor';
+import {
+  RYO_MODE_KEY,
+  RyoNavigator,
+  ryoNavigator,
+} from '../domain/ryo-gameplay.plugin';
+
+/**
+ * The player who may move اقرأ خصمك past its held reveal right now, from the
+ * live roster. One function for the permission and for the snapshot, so the
+ * phone that is shown the button is exactly the phone the server accepts.
+ */
+export function currentRyoNavigator(
+  session: LiveGameSessionState,
+  runtime: GameplayRuntimeState,
+): RyoNavigator | undefined {
+  if (runtime.modeKey !== RYO_MODE_KEY || !runtime.activeRound) {
+    return undefined;
+  }
+  try {
+    return ryoNavigator({
+      runtimeState: runtime.runtimeState,
+      roundState: runtime.activeRound.modeState ?? {},
+      participants: session.participants
+        .filter(
+          (candidate) =>
+            candidate.role === 'team-player' && !candidate.removedAt,
+        )
+        .map((candidate) => ({
+          participantId: candidate.id,
+          teamId: candidate.teamId,
+          connected: candidate.connected,
+        })),
+      captains: Object.fromEntries(
+        session.teams.map((team) => [team.id, team.captainParticipantId]),
+      ),
+    });
+  } catch {
+    return undefined;
+  }
+}
 
 @Injectable()
 export class GameplayAuthorization {
@@ -45,6 +85,13 @@ export class GameplayAuthorization {
     if (requirement === 'connected-player') return connectedPlayer;
     if (requirement === 'controller-or-connected-player') {
       return controller || connectedPlayer;
+    }
+    if (requirement === 'controller-or-ryo-navigator') {
+      if (controller) return true;
+      if (!connectedPlayer || runtime.modeKey !== RYO_MODE_KEY) return false;
+      return (
+        currentRyoNavigator(session, runtime)?.participantId === participant.id
+      );
     }
     const activeTeamPlayer =
       connectedPlayer &&
