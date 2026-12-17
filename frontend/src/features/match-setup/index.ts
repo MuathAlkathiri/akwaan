@@ -24,7 +24,8 @@ export {
   readStoredDraft,
   writeStoredDraft,
 } from "./state/match-setup-storage";
-export { matchBoardRoute, useMatchSetup } from "./state/use-match-setup";
+export { matchBoardRoute } from "./routes";
+export { useMatchSetup } from "./state/use-match-setup";
 export {
   createConfiguredMatch,
   MatchSetupFailure,

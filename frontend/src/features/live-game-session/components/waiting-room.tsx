@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
+import { matchBoardRoute } from "@/features/match-setup/routes";
 import {
   buildWhatsAppUrl,
   copyToClipboard,
@@ -38,6 +39,12 @@ import {
   useLiveSession,
   useLiveSessionCommands,
 } from "../hooks/live-session-context";
+import {
+  BigScreenLink,
+  LobbyGuide,
+  LobbyGuideButton,
+  useLobbyGuide,
+} from "./lobby-guide";
 import { PlayerCharacterIcon } from "./player-characters";
 import { TeamNameEditor } from "./team-name-editor";
 
@@ -72,6 +79,8 @@ export function WaitingRoom() {
   const command = useLiveSessionCommands();
   const [splitting, setSplitting] = useState(false);
   const [copiedInvite, setCopiedInvite] = useState(false);
+  const [copiedScreen, setCopiedScreen] = useState(false);
+  const guide = useLobbyGuide();
   // The server's own reason, not a shrug. «ما قدرنا نحدّث الغرفة» told the host
   // nothing and told whoever they called even less: a refused move and a stale
   // revision are different problems with different fixes.
@@ -121,17 +130,38 @@ export function WaitingRoom() {
       ? `يلا ادخلوا غرفة أكوان — المنافسة بتبدأ الحين! (كود الغرفة: ${access.data.joinCode})`
       : undefined;
 
-  const handleCopyInvite = async () => {
-    if (!joinUrl) return;
-    const copied = await copyToClipboard(joinUrl);
+  const copyLink = async (
+    url: string,
+    confirmation: string,
+    setCopied: (copied: boolean) => void,
+  ) => {
+    const copied = await copyToClipboard(url);
     if (copied) {
-      setCopiedInvite(true);
-      toast.success("نسخنا رابط الغرفة — أرسله للي معك!");
-      window.setTimeout(() => setCopiedInvite(false), 2000);
+      setCopied(true);
+      toast.success(confirmation);
+      window.setTimeout(() => setCopied(false), 2000);
     } else {
       toast.error("ما قدرنا ننسخ الرابط تلقائيًا.");
     }
   };
+
+  const handleCopyInvite = async () => {
+    if (!joinUrl) return;
+    await copyLink(
+      joinUrl,
+      "نسخنا رابط الغرفة — أرسله للي معك!",
+      setCopiedInvite,
+    );
+  };
+
+  // This screen's own address, not the invite: the invite would sit the
+  // television down as a player. It opens for the host's account only.
+  const handleCopyScreen = () =>
+    copyLink(
+      `${window.location.origin}${matchBoardRoute(snapshot!.sessionId)}`,
+      "نسخنا رابط الشاشة — افتحه هناك وأنت داخل بنفس حسابك.",
+      setCopiedScreen,
+    );
 
   const handleShareInvite = async () => {
     if (!joinUrl || !inviteMessage) return;
@@ -305,23 +335,39 @@ export function WaitingRoom() {
         ) : (
           <span />
         )}
-        <span
-          data-testid="waiting-room-count"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-bold text-[hsl(var(--brand-navy))]"
-        >
-          {players.length === 0 ? (
-            "ننتظر أول لاعب"
-          ) : (
-            <>
-              انضم{" "}
-              <span className="text-h3 font-extrabold">
-                {players.length}
-              </span>{" "}
-              {players.length === 1 ? "لاعب" : "لاعبين"}
-            </>
-          )}
-        </span>
+        <div className="flex items-center gap-3">
+          <span
+            data-testid="waiting-room-count"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-bold text-[hsl(var(--brand-navy))]"
+          >
+            {players.length === 0 ? (
+              "ننتظر أول لاعب"
+            ) : (
+              <>
+                انضم{" "}
+                <span className="text-h3 font-extrabold">
+                  {players.length}
+                </span>{" "}
+                {players.length === 1 ? "لاعب" : "لاعبين"}
+              </>
+            )}
+          </span>
+          {!guide.open && <LobbyGuideButton onClick={guide.show} />}
+        </div>
       </div>
+
+      <BigScreenLink
+        copied={copiedScreen}
+        onCopy={() => void handleCopyScreen()}
+      />
+
+      {guide.open && (
+        <LobbyGuide
+          someoneJoined={players.length > 0}
+          everySideHasPlayer={everySideHasPlayer}
+          onClose={guide.hide}
+        />
+      )}
 
       <div className="grid flex-1 items-stretch gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* The way in. One panel, one job: the code is the largest thing in
