@@ -287,7 +287,6 @@ describe("the room's Bomb clock in the shared countdown states", () => {
       }
     };
     resetCountdownSoundForTests();
-    window.localStorage.setItem("akwaan.countdownSound", "on");
     try {
       currentSnapshot = stopped(3_000);
       const view = render(onStage(runtime));
@@ -302,17 +301,14 @@ describe("the room's Bomb clock in the shared countdown states", () => {
   });
 });
 
-describe("the room's sound switch on Bomb", () => {
-  it("sits beside the room's Bomb clock, and only on the room's screen", () => {
+describe("the room's sound on Bomb", () => {
+  it("has no sound switch on any screen (owner decision 2026-12-18)", () => {
     const view = render(
       <CountdownSurfaceProvider surface="stage">
         <BombGameplayPanel runtime={runtime} />
       </CountdownSurfaceProvider>,
     );
-    expect(screen.getByTestId("countdown-sound-toggle")).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
+    expect(screen.queryByTestId("countdown-sound-toggle")).toBeNull();
     view.unmount();
 
     render(<BombGameplayPanel runtime={runtime} />);

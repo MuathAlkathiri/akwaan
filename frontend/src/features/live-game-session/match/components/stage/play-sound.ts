@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect } from "react";
 import { useCountdownSurface } from "../countdown-presentation";
-import { useCountdownSoundPreference } from "../countdown-sound";
+import { useCountdownSoundEnabled } from "../countdown-sound";
 
 /**
  * The play screens' sounds: the approved warm set, synthesised in code with no
@@ -10,9 +10,8 @@ import { useCountdownSoundPreference } from "../countdown-sound";
  * envelopes, the soft limiter and the levels are the reference's own.
  *
  * Only the room's screen sounds them (`useCountdownSurface() === "stage"`); a
- * phone keeps its own turn cue and nothing else. They share the countdown's
- * switch and its remembered choice (`akwaan.countdownSound`), so the one mute
- * button the room already knows silences these too.
+ * phone keeps its own turn cue and nothing else. There is no switch: the host
+ * screen unlocks these together with the countdown's cues (`host-sound.ts`).
  *
  * `count`: i 0–2 for the numbers and 3 for «يلا!». `tick`: i alternates
  * between the two tick pitches.
@@ -39,10 +38,10 @@ const curve = () => {
   });
 };
 
-function graph(c: BaseAudioContext, muted: boolean): GainNode {
+function graph(c: BaseAudioContext): GainNode {
   const g = c.createGain();
   const k = c.createDynamicsCompressor();
-  g.gain.value = muted ? 0 : 1.5;
+  g.gain.value = 1.5;
   k.threshold.value = -14;
   k.ratio.value = 5;
   const l = c.createWaveShaper();
@@ -202,7 +201,6 @@ const RECIPES: Record<
 
 let ctx: AudioContext | undefined;
 let out: GainNode | undefined;
-let muted = false;
 
 function contextClass(): typeof AudioContext | undefined {
   if (typeof window === "undefined") return undefined;
@@ -221,7 +219,7 @@ export const PlaySound = {
     try {
       if (!ctx) {
         ctx = new Context();
-        out = graph(ctx, muted);
+        out = graph(ctx);
       }
       if (ctx.state !== "running") void ctx.resume().catch(() => undefined);
       return true;
@@ -231,7 +229,7 @@ export const PlaySound = {
   },
   /** Play one sound now. Silent, never throwing, when it cannot. */
   play(name: PlaySoundName, i?: number): boolean {
-    if (!ctx || !out || muted || ctx.state !== "running") return false;
+    if (!ctx || !out || ctx.state !== "running") return false;
     if (typeof document !== "undefined" && document.hidden) return false;
     try {
       RECIPES[name](ctx, out, ctx.currentTime + 0.02, i);
@@ -240,44 +238,25 @@ export const PlaySound = {
       return false;
     }
   },
-  mute(value: boolean) {
-    muted = value;
-    if (out && ctx) out.gain.setTargetAtTime(value ? 0 : 1.5, ctx.currentTime, 0.01);
-  },
 };
 
 /** Test seam: forget the context. */
 export function resetPlaySoundForTests() {
   ctx = undefined;
   out = undefined;
-  muted = false;
 }
 
 /**
  * The room screen's player: a function that sounds a cue when this surface is
- * the stage and the room's switch is on, and does nothing anywhere else.
- * Unlocks audio on the first gesture on the page, as the countdown does.
+ * the stage and the room's audio is unlocked, and does nothing anywhere else.
+ * The unlock itself is the host screen's (`host-sound.ts`); there is no switch.
  */
 export function usePlaySound(): (name: PlaySoundName, i?: number) => void {
   const stage = useCountdownSurface() === "stage";
-  const [enabled] = useCountdownSoundPreference();
-
-  useEffect(() => {
-    if (!stage || typeof window === "undefined") return;
-    const unlock = () => {
-      PlaySound.on();
-    };
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, [stage]);
+  const enabled = useCountdownSoundEnabled();
 
   useEffect(() => {
     if (stage && enabled) PlaySound.on();
-    PlaySound.mute(!enabled);
   }, [stage, enabled]);
 
   return useCallback(

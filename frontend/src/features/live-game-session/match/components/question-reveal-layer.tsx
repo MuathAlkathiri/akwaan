@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { Volume1 } from "lucide-react";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
@@ -10,7 +9,6 @@ import { revealFlashMs } from "../resolution-pacing";
 import { useResolutionReveal } from "../use-resolution-reveal";
 import { useCountdownSurface } from "./countdown-presentation";
 import {
-  primeCountdownSoundOnFirstGesture,
   useAudioLocked,
 } from "./countdown-sound";
 import { useMobileParticipantId } from "./mobile-gameplay-shell";
@@ -38,13 +36,6 @@ export function QuestionRevealLayer({
   const participantId = useMobileParticipantId();
   const stage = surface === "stage";
   const modeKey = runtime.mode.key;
-
-  // Browsers only allow sound after a gesture, so the room's screen unlocks it
-  // on the first tap anywhere. Phones never sound the reveal, so they skip it.
-  useEffect(() => {
-    if (!stage) return;
-    return primeCountdownSoundOnFirstGesture();
-  }, [stage]);
 
   // A phone knows its own team; the room's screen has no "own" side at all.
   const ownTeamId = stage
