@@ -23,6 +23,20 @@ The admin token is read from the environment (AKWAAN_ADMIN_TOKEN) or the
 macOS Keychain (account `akwaan`) and is never printed. yt-dlp lives in its
 own virtualenv under ~/.cache/akwaan and is upgraded on every run, because an
 old yt-dlp stops working against YouTube within weeks. Needs ffmpeg and node.
+
+It also prepares voice clips. For each voice question waiting in Admin
+(`pending-voice-preparations`) it fetches the first 180 s of the top 3
+YouTube results, finds where someone starts speaking with faster-whisper,
+run locally on the CPU (int8), cuts an 8 s clip from just before it with
+ffmpeg and uploads it as a prepared clip; a result without speech is noted
+«ما لقيت كلام». Then it tells the server the slot is done. Chosen clips are
+fetched first on every pass; a failed preparation never stops them.
+faster-whisper is installed once into the same virtualenv. The model is
+AKWAAN_WHISPER_MODEL (default `small`; set it in the environment of the run).
+
+A service installed before this change keeps running the old copy: install
+it again (the --install-service commands above, for staging and for
+production) to pick up the preparation.
 """
 from __future__ import annotations
 
@@ -58,6 +72,25 @@ LATE_LEAD_SECONDS = 15
 FINAL_UPLOAD_STATUSES = (413, 422)
 #: The upload route takes 5 MB.
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+
+# Voice preparation: clips cut on this Mac for voice questions waiting in Admin.
+#: Only the opening of each result is fetched and searched for speech.
+PREPARE_SECONDS = 180
+CLIP_SECONDS = 8
+#: The clip begins this long before the speech does.
+LEAD_SECONDS = 0.3
+#: The first segment at least this long, with a word in it, is the voice.
+MIN_SPEECH_SECONDS = 2.0
+#: A cut shorter than this (speech near the end of a short video) is no clip.
+MIN_CLIP_SECONDS = 3.0
+#: Results prepared per slot, best first.
+MAX_PREPARED = 3
+NO_SPEECH_NOTE = "ما لقيت كلام"
+FETCH_FAILED_NOTE = "ما قدرت أجيب المقطع"
+#: The server refusing a prepared clip: the owner chose meanwhile, the
+#: revision moved or the slot was filled (409), or not a suggestion (400).
+PREPARATION_STOP_STATUSES = (400, 409)
+TRANSCRIPT_CHARS = 120
 
 
 def is_video_id(value: object) -> bool:
@@ -170,9 +203,140 @@ def ensure_ytdlp() -> str:
     return str(binary)
 
 
-def fetch_audio(ytdlp: str, video_id: str, start_seconds: int | None, folder: Path) -> tuple[Path, int]:
-    """(the file, the second of the video it begins at)."""
-    first, end, kbps = plan_section(start_seconds)
+def ensure_whisper() -> str:
+    """The venv's python, with faster-whisper installed once (never upgraded)."""
+    python = VENV / "bin" / "python"
+    if not python.exists():
+        VENV.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([newest_python(), "-m", "venv", str(VENV)], check=True)
+
+    def importable() -> bool:
+        return subprocess.run([str(python), "-c", "import faster_whisper"], capture_output=True).returncode == 0
+
+    if importable():
+        return str(python)
+    installed = subprocess.run(
+        [str(VENV / "bin" / "pip"), "install", "--quiet", "faster-whisper"], capture_output=True, text=True
+    )
+    if installed.returncode != 0 or not importable():
+        raise RuntimeError(f"could not install faster-whisper: {(installed.stderr or '').strip()[-300:]}")
+    return str(python)
+
+
+def usable_segment(segments: list[dict]) -> dict | None:
+    """The first segment long enough, with a word in it."""
+    for segment in segments:
+        if segment["end"] - segment["start"] >= MIN_SPEECH_SECONDS and re.search(r"\w", segment.get("text") or ""):
+            return segment
+    return None
+
+
+def choose_clip_start(segments: list[dict]) -> float | None:
+    """Where the clip begins: just before the first real speech, or None."""
+    segment = usable_segment(segments)
+    if segment is None:
+        return None
+    return max(0.0, segment["start"] - LEAD_SECONDS)
+
+
+def first_speech(model, samples) -> list[dict]:
+    """Segments up to and including the first usable one.
+
+    Whisper's segments are lazy: stopping there takes seconds, a whole
+    transcription of the window takes most of a minute.
+    """
+    found: list[dict] = []
+    segments, _info = model.transcribe(samples, vad_filter=True)
+    for segment in segments:
+        found.append({"start": float(segment.start), "end": float(segment.end), "text": segment.text})
+        if usable_segment(found[-1:]):
+            break
+    return found
+
+
+def decode_samples(path: str):
+    """16 kHz mono float samples, decoded by ffmpeg (PyAV crashes in this venv)."""
+    import numpy
+
+    decoded = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+        capture_output=True,
+        timeout=300,
+    )
+    if decoded.returncode != 0:
+        raise RuntimeError(f"ffmpeg: {decoded.stderr.decode(errors='replace').strip()[-200:]}")
+    return numpy.frombuffer(decoded.stdout, dtype=numpy.float32)
+
+
+def transcribe_files(paths: list[str]) -> dict[str, list[dict]]:
+    """The `--speech-segments` mode, run inside the whisper venv."""
+    from faster_whisper import WhisperModel
+
+    model = WhisperModel(os.environ.get("AKWAAN_WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
+    found: dict[str, list[dict]] = {}
+    for path in paths:
+        began = time.time()
+        try:
+            found[path] = first_speech(model, decode_samples(path))
+        except Exception as error:  # one unreadable file is no speech, not a lost item
+            print(f"  {Path(path).name}: {str(error)[:200]}", file=sys.stderr, flush=True)
+            found[path] = []
+        print(f"  {Path(path).name}: {time.time() - began:.1f}s", file=sys.stderr, flush=True)
+    return found
+
+
+def speech_segments(python: str, paths: list[Path]) -> dict[str, list[dict]]:
+    """{path: segments} from this script's `--speech-segments` mode in the whisper venv."""
+    result = subprocess.run(
+        [python, str(Path(__file__).resolve()), "--speech-segments", *[str(path) for path in paths]],
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+    if result.returncode != 0:
+        last = ((result.stderr or "").strip().splitlines() or ["no output"])[-1]
+        raise RuntimeError(f"speech detection: {last[:300]}")
+    # The JSON is the last line; a library may print above it.
+    lines = (result.stdout or "").strip().splitlines()
+    return json.loads(lines[-1]) if lines else {}
+
+
+def cut_clip(source: Path, start: float, target: Path) -> float:
+    """Cut CLIP_SECONDS from `start`; its length, or 0 when too short to use."""
+    subprocess.run(
+        [
+            "ffmpeg", "-nostdin", "-v", "error", "-y",
+            "-ss", f"{start:g}", "-t", str(CLIP_SECONDS), "-i", str(source),
+            "-ac", "1", "-b:a", "96k", str(target),
+        ],
+        capture_output=True,
+        check=True,
+        timeout=120,
+    )
+    probed = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(target)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    try:
+        seconds = float((probed.stdout or "").strip())
+    except ValueError:
+        return 0
+    return seconds if seconds >= MIN_CLIP_SECONDS else 0
+
+
+def fetch_audio(
+    ytdlp: str, video_id: str, start_seconds: int | None, folder: Path, end_seconds: int | None = None
+) -> tuple[Path, int]:
+    """(the file, the second of the video it begins at).
+
+    `end_seconds` fetches the opening up to it instead (voice preparation).
+    """
+    if end_seconds is not None:
+        first, end, kbps = 0, end_seconds, 96
+    else:
+        first, end, kbps = plan_section(start_seconds)
     target = folder / f"{video_id}.mp3"
     result = subprocess.run(
         [
@@ -325,6 +489,122 @@ def run_pass(api: str, token: str, ytdlp_of, skipped: set, quiet: bool) -> tuple
     return done, failed
 
 
+def preparation_key(item: dict) -> tuple:
+    """A slot is prepared again only once its revision moves."""
+    return (item.get("candidateId"), item.get("slotKey"), item.get("expectedMediaReviewRevision"))
+
+
+class PreparationStopped(Exception):
+    """The server refused the slot (409/400): leave it, without `done`."""
+
+
+def prepare_item(api: str, token: str, item: dict, ytdlp_of, whisper_of, folder: Path) -> tuple[int, bool]:
+    """Prepare one slot. Returns (clips uploaded, whether anything failed here)."""
+    base = f"/admin/content-engine/candidates/{item['candidateId']}/media/{item['slotKey']}/prepared-clips"
+    revision = item["expectedMediaReviewRevision"]
+    notes: list[dict] = []
+    fetched: list[tuple[int, dict, Path]] = []
+    failed_here = False
+    for rank, video in enumerate((item.get("videos") or [])[:MAX_PREPARED]):
+        video_id = video.get("videoId")
+        try:
+            if not is_video_id(video_id):
+                raise RuntimeError("not a YouTube video id")
+            audio, _ = fetch_audio(ytdlp_of(), video_id, None, folder, end_seconds=PREPARE_SECONDS)
+            fetched.append((rank, video, audio))
+        except Exception as error:
+            failed_here = True
+            print(f"    {video_id}: {str(error)[:200]}", flush=True)
+            notes.append({"videoId": str(video_id)[:64], "note": FETCH_FAILED_NOTE})
+
+    segments = speech_segments(whisper_of(), [audio for _, _, audio in fetched]) if fetched else {}
+
+    uploaded = 0
+    # One at a time: the server writes the whole slot, so parallel uploads could lose a clip.
+    for rank, video, audio in fetched:
+        found = segments.get(str(audio), [])
+        start = choose_clip_start(found)
+        if start is None:
+            notes.append({"videoId": video["videoId"], "note": NO_SPEECH_NOTE})
+            continue
+        clip = folder / f"{video['videoId']}-clip.mp3"
+        try:
+            seconds = cut_clip(audio, start, clip)
+        except Exception as error:
+            failed_here = True
+            print(f"    {video['videoId']}: cut failed: {str(error)[:200]}", flush=True)
+            notes.append({"videoId": video["videoId"], "note": FETCH_FAILED_NOTE})
+            continue
+        if not seconds:
+            notes.append({"videoId": video["videoId"], "note": NO_SPEECH_NOTE})
+            continue
+        fields = {
+            "expectedMediaReviewRevision": str(revision),
+            "derivedFromUrl": video["downloadUrl"],
+            # The window starts at 0, so this is seconds into the video.
+            "startSeconds": str(round(start, 1)),
+            "seconds": str(round(seconds, 1)),
+            "rank": str(rank),
+        }
+        transcript = (usable_segment(found) or {}).get("text", "").strip()[:TRANSCRIPT_CHARS]
+        if transcript:
+            fields["transcript"] = transcript
+        body, content_type = multipart(fields, clip.name, clip.read_bytes())
+        try:
+            call(api, token, "POST", base, body, content_type)
+        except ApiError as error:
+            if error.status in PREPARATION_STOP_STATUSES:
+                raise PreparationStopped() from None
+            if error.status not in FINAL_UPLOAD_STATUSES:
+                raise  # a deploy or outage: try the slot again next pass
+            failed_here = True
+            print(f"    {video['videoId']}: refused: {str(error)[:200]}", flush=True)
+            notes.append({"videoId": video["videoId"], "note": FETCH_FAILED_NOTE})
+            continue
+        uploaded += 1
+
+    body = json.dumps({"expectedMediaReviewRevision": revision, "notes": notes}).encode()
+    try:
+        call(api, token, "POST", f"{base}/done", body, "application/json")
+    except ApiError as error:
+        if error.status in PREPARATION_STOP_STATUSES:
+            raise PreparationStopped() from None
+        raise
+    return uploaded, failed_here
+
+
+def prepare_pass(api: str, token: str, ytdlp_of, whisper_of, skipped: set, quiet: bool) -> tuple[int, int]:
+    """Prepare voice clips for every slot waiting once. Returns (clips uploaded, items with failures)."""
+    waiting = call(api, token, "GET", "/admin/content-engine/pending-voice-preparations").get("data", [])
+    waiting = [item for item in waiting if preparation_key(item) not in skipped]
+    if not waiting:
+        if not quiet:
+            print("No voice clips to prepare.")
+        return 0, 0
+    print(f"{len(waiting)} voice slot(s) to prepare on {api}", flush=True)
+    prepared = failed = 0
+    for item in waiting:
+        label = item.get("title") or item.get("candidateId")
+        try:
+            with tempfile.TemporaryDirectory(prefix="akwaan-voice-") as temp:
+                uploaded, failed_here = prepare_item(api, token, item, ytdlp_of, whisper_of, Path(temp))
+            prepared += uploaded
+            if failed_here:
+                failed += 1
+                skipped.add(preparation_key(item))
+            print(f"  prepared {uploaded} clip(s)  {label}", flush=True)
+        except PreparationStopped:
+            print(f"  left     {label} (chosen or changed meanwhile)", flush=True)
+        except ApiError as error:  # an outage: the slot is listed again next pass
+            failed += 1
+            print(f"  FAILED   {label}: {str(error)[:200]}", flush=True)
+        except Exception as error:  # local (whisper, disk): not tried again until restart or a new revision
+            failed += 1
+            skipped.add(preparation_key(item))
+            print(f"  FAILED   {label}: {str(error)[:200]}", flush=True)
+    return prepared, failed
+
+
 def install_service(api: str, keychain_service: str, interval: int) -> None:
     """Keep a copy watching in the background (a macOS LaunchAgent)."""
     paths = service_paths(api)
@@ -376,7 +656,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--watch", type=int, metavar="SECONDS", help="keep running, checking this often")
     parser.add_argument("--install-service", action="store_true", help="watch in the background from now on (macOS)")
     parser.add_argument("--uninstall-service", action="store_true", help="remove the background service")
+    parser.add_argument("--speech-segments", nargs="+", metavar="FILE", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.speech_segments:
+        # Run by speech_segments() inside the whisper venv.
+        print(json.dumps(transcribe_files(args.speech_segments)))
+        return 0
     api = args.api.rstrip("/")
     if args.uninstall_service:
         uninstall_service(api)
@@ -391,6 +676,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(waiting)} clip(s) waiting on {api}")
         for item in waiting:
             print(f"  - {item.get('song') or item.get('title')}  [{item.get('videoId')}]")
+        preparing = call(api, token, "GET", "/admin/content-engine/pending-voice-preparations").get("data", [])
+        print(f"{len(preparing)} voice slot(s) to prepare on {api}")
+        for item in preparing:
+            videos = ", ".join(video.get("videoId") or "?" for video in (item.get("videos") or [])[:MAX_PREPARED])
+            print(f"  - {item.get('title')}  [{videos}]")
         return 0
 
     state = {"binary": None, "checked": 0.0}
@@ -402,21 +692,44 @@ def main(argv: list[str] | None = None) -> int:
             state["checked"] = time.time()
         return state["binary"]
 
+    whisper = {"python": None}
+
+    def whisper_of() -> str:
+        # Checked (and installed if missing) only when there is speech to find.
+        if whisper["python"] is None:
+            whisper["python"] = ensure_whisper()
+        return whisper["python"]
+
     skipped: set = set()
+    prepared_skipped: set = set()
     if not args.watch:
         done, failed = run_pass(api, token, ytdlp_of, skipped, quiet=False)
         if done or failed:
             print(f"Done: {done} attached, {failed} failed.")
-        return 1 if failed else 0
+        prepared, unprepared = prepare_pass(api, token, ytdlp_of, whisper_of, prepared_skipped, quiet=False)
+        if prepared or unprepared:
+            print(f"Prepared: {prepared} voice clip(s), {unprepared} slot(s) with failures.")
+        return 1 if failed or unprepared else 0
 
     interval = max(10, args.watch)
     print(f"Watching {api} every {interval}s", flush=True)
     while True:
         try:
             # Read each pass: a renewed token in the Keychain is picked up.
-            run_pass(api, read_token(args.keychain_service), ytdlp_of, skipped, quiet=True)
-        except (Exception, SystemExit) as error:  # offline, a deploy, no token: try again
+            token = read_token(args.keychain_service)
+        except (Exception, SystemExit) as error:  # no token yet: try again
             print(f"  pass failed: {str(error)[:200]}", flush=True)
+            time.sleep(interval)
+            continue
+        try:
+            run_pass(api, token, ytdlp_of, skipped, quiet=True)
+        except (Exception, SystemExit) as error:  # offline, a deploy: try again
+            print(f"  pass failed: {str(error)[:200]}", flush=True)
+        try:
+            # After the chosen clips, which the owner is waiting for.
+            prepare_pass(api, token, ytdlp_of, whisper_of, prepared_skipped, quiet=True)
+        except (Exception, SystemExit) as error:  # never stops the loop or the chosen-clip fetches
+            print(f"  preparation failed: {str(error)[:200]}", flush=True)
         time.sleep(interval)
 
 
