@@ -3,13 +3,15 @@
 import type { CSSProperties } from "react";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { getMediaUrl } from "@/lib/api/media-url";
+import { WorldRays } from "@/components/akwaan/world-rays";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { worldRayColor } from "../lobby-world-rays";
 
 /**
- * The challenge lobby's background, behind the whole page: white with rays in
- * the World's colour (`--world-ray`, from `lobby-world-rays.ts`), the current
+ * The challenge lobby's background, behind the whole page: white with the
+ * shared `WorldRays` in the World's colour (`--world-ray`, from
+ * `lobby-world-rays.ts`), the current
  * World's planet and a few stars. The Match shell draws it, under
  * its header and the stage, only while `useChallengeLobby` says the lobby is
  * showing.
@@ -39,11 +41,16 @@ export function ChallengeLobbyBackdrop() {
       style={{ "--world-ray": ray } as CSSProperties}
       className={cn(
         "pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-lobby-bg",
-        // The rays: white and the World's colour, turning around a point
-        // behind the ticket.
-        "bg-[repeating-conic-gradient(from_3deg_at_59%_62%,hsl(var(--lobby-bg))_0deg_7.5deg,var(--world-ray)_7.5deg_15deg)]",
       )}
     >
+      {/* The rays: the shared World rays, turning around a point behind the
+          ticket. */}
+      <WorldRays
+        color={ray}
+        centerX="59%"
+        centerY="62%"
+        data-testid="challenge-lobby-rays"
+      />
       {planetUrl && (
         // The planet behind the cards, under a dot screen kept inside its
         // circle. No rings, no transparency.
