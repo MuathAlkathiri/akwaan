@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import {
   LA_TAHRIQHA_CORRECT_COUNT,
   LA_TAHRIQHA_DISTRACTOR_COUNT,
+  LA_TAHRIQHA_TYPED_KEY_COUNT,
+  type LaTahriqhaInputMode,
   type LaTahriqhaFormState,
 } from "../../services/content-item-form.service";
 
@@ -22,13 +24,40 @@ import {
  * before anybody sees them, so an author may keep the correct ones together
  * without handing the room the answer.
  */
+export interface LaTahriqhaPantryOption {
+  key: string;
+  label: string;
+}
+
 export function LaTahriqhaFields({
   value,
   onChange,
+  pantry = [],
 }: {
   value: LaTahriqhaFormState;
   onChange: (next: LaTahriqhaFormState) => void;
+  /** The World's «مكوّن» library, for the typed-mode key pickers. */
+  pantry?: LaTahriqhaPantryOption[];
 }) {
+  const mode: LaTahriqhaInputMode = value.inputMode ?? "cards";
+  const typed = mode === "typed";
+  const keys = Array.from(
+    { length: LA_TAHRIQHA_TYPED_KEY_COUNT },
+    (_, index) => value.ingredientKeys?.[index] ?? "",
+  );
+  const setMode = (next: LaTahriqhaInputMode) =>
+    onChange({
+      ...value,
+      inputMode: next,
+      ingredientKeys: next === "typed" ? keys : value.ingredientKeys,
+    });
+  const setKey = (index: number, key: string) =>
+    onChange({
+      ...value,
+      ingredientKeys: keys.map((current, position) =>
+        position === index ? key : current,
+      ),
+    });
   const correct = value.ingredients.filter(
     (ingredient) => ingredient.correct,
   ).length;
@@ -61,6 +90,31 @@ export function LaTahriqhaFields({
           {LA_TAHRIQHA_DISTRACTOR_COUNT} محتملة غير صحيحة. الترتيب هنا للتحرير
           فقط — اللعبة تخلط المكوّنات قبل عرضها.
         </p>
+      </div>
+
+      <div className="flex gap-2" role="group" aria-label="طريقة الإجابة">
+        {(
+          [
+            ["cards", "بطاقات"],
+            ["typed", "اختيار من المكتبة"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={mode === id}
+            onClick={() => setMode(id)}
+            data-testid={`la-tahriqha-mode-${id}`}
+            className={cn(
+              "rounded-md border-2 px-3 py-1 text-small font-semibold",
+              mode === id
+                ? "border-brand-navy bg-brand-mint text-brand-navy"
+                : "border-border bg-muted text-muted-foreground",
+            )}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <label className="block space-y-1 text-small">
@@ -100,65 +154,110 @@ export function LaTahriqhaFields({
         />
       </label>
 
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="text-small font-semibold">المكوّنات</span>
-          <span
-            className={cn(
-              "text-caption font-bold",
-              balanced ? "rounded-md bg-brand-mint px-1.5 text-brand-navy" : "text-foreground",
-            )}
-            data-testid="la-tahriqha-balance"
-          >
-            {correct} صحيحة · {distractors} محتملة
+      {typed ? (
+        <div className="space-y-2" data-testid="la-tahriqha-typed-fields">
+          <span className="text-small font-semibold">
+            المكوّنات الخمسة من مكتبة المكوّنات
           </span>
-        </div>
-        <ul className="space-y-2">
-          {value.ingredients.map((ingredient, index) => (
-            <li key={ingredient.localId} className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setIngredient(index, { correct: !ingredient.correct })
-                }
-                aria-pressed={ingredient.correct}
-                aria-label={
-                  ingredient.correct
-                    ? "مكوّن صحيح — اضغط لجعله محتملًا"
-                    : "مكوّن محتمل — اضغط لجعله صحيحًا"
-                }
-                data-testid={`la-tahriqha-correct-${index}`}
-                className={cn(
-                  "grid size-9 shrink-0 place-items-center rounded-md border-2",
-                  ingredient.correct
-                    ? "border-brand-navy bg-brand-mint text-brand-navy"
-                    : "border-border bg-muted text-muted-foreground",
-                )}
-              >
-                {ingredient.correct ? (
-                  <Star className="size-4" aria-hidden />
-                ) : (
-                  <Flame className="size-4" aria-hidden />
-                )}
-              </button>
-              <Input
-                value={ingredient.label}
-                onChange={(event) =>
-                  setIngredient(index, { label: event.target.value })
-                }
-                placeholder={
-                  ingredient.correct ? "مكوّن من الطبق" : "مكوّن محتمل"
-                }
-                data-testid={`la-tahriqha-ingredient-${index}`}
-              />
-            </li>
+          {keys.map((key, index) => (
+            <select
+              key={index}
+              value={key}
+              onChange={(event) => setKey(index, event.target.value)}
+              aria-label={`المكوّن ${index + 1}`}
+              data-testid={`la-tahriqha-key-${index}`}
+              className="h-10 w-full rounded-md border bg-background px-2 text-small"
+            >
+              <option value="">اختر مكوّنًا…</option>
+              {key && !pantry.some((option) => option.key === key) ? (
+                <option value={key}>{key}</option>
+              ) : null}
+              {pantry.map((option) => (
+                <option key={option.key} value={option.key}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
           ))}
-        </ul>
-        <p className="text-caption text-muted-foreground">
-          المكوّن المحتمل هو الذي يظن اللاعبون أنه في الطبق وليس فيه — واحد منها
-          يكفي ليحرق الطبق كاملًا.
-        </p>
-      </div>
+          <label className="block space-y-1 text-small">
+            <span className="font-semibold">
+              مكوّنات مذكورة في اسم الطبق (اختيارية، افصل بينها بـ «،»)
+            </span>
+            <Input
+              value={value.nameKeys ?? ""}
+              onChange={(event) =>
+                onChange({ ...value, nameKeys: event.target.value })
+              }
+              placeholder="دجاج"
+              data-testid="la-tahriqha-name-keys"
+            />
+          </label>
+          <p className="text-caption text-muted-foreground">
+            المكوّنات الأساسية (ملح، ماء، زيت…) والمذكورة في الاسم لا تدخل ضمن
+            الخمسة؛ الخادم يرفضها عند الحفظ.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-small font-semibold">المكوّنات</span>
+            <span
+              className={cn(
+                "text-caption font-bold",
+                balanced ? "rounded-md bg-brand-mint px-1.5 text-brand-navy" : "text-foreground",
+              )}
+              data-testid="la-tahriqha-balance"
+            >
+              {correct} صحيحة · {distractors} محتملة
+            </span>
+          </div>
+          <ul className="space-y-2">
+            {value.ingredients.map((ingredient, index) => (
+              <li key={ingredient.localId} className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIngredient(index, { correct: !ingredient.correct })
+                  }
+                  aria-pressed={ingredient.correct}
+                  aria-label={
+                    ingredient.correct
+                      ? "مكوّن صحيح — اضغط لجعله محتملًا"
+                      : "مكوّن محتمل — اضغط لجعله صحيحًا"
+                  }
+                  data-testid={`la-tahriqha-correct-${index}`}
+                  className={cn(
+                    "grid size-9 shrink-0 place-items-center rounded-md border-2",
+                    ingredient.correct
+                      ? "border-brand-navy bg-brand-mint text-brand-navy"
+                      : "border-border bg-muted text-muted-foreground",
+                  )}
+                >
+                  {ingredient.correct ? (
+                    <Star className="size-4" aria-hidden />
+                  ) : (
+                    <Flame className="size-4" aria-hidden />
+                  )}
+                </button>
+                <Input
+                  value={ingredient.label}
+                  onChange={(event) =>
+                    setIngredient(index, { label: event.target.value })
+                  }
+                  placeholder={
+                    ingredient.correct ? "مكوّن من الطبق" : "مكوّن محتمل"
+                  }
+                  data-testid={`la-tahriqha-ingredient-${index}`}
+                />
+              </li>
+            ))}
+          </ul>
+          <p className="text-caption text-muted-foreground">
+            المكوّن المحتمل هو الذي يظن اللاعبون أنه في الطبق وليس فيه — واحد منها
+            يكفي ليحرق الطبق كاملًا.
+          </p>
+        </div>
+      )}
     </section>
   );
 }

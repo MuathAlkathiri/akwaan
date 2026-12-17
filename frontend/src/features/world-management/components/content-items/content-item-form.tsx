@@ -52,7 +52,7 @@ import { ComboFields } from "./combo-fields";
 import { MarhalaFields } from "./marhala-fields";
 import { OddPieceFields } from "./odd-piece-fields";
 import { EkshifniFields } from "./ekshifni-fields";
-import { LaTahriqhaFields } from "./la-tahriqha-fields";
+import { LaTahriqhaPantryFields } from "./la-tahriqha-pantry-fields";
 import { LaqathaFields } from "./laqatha-fields";
 import { FirstNoteFields } from "./first-note-fields";
 import {
@@ -574,7 +574,8 @@ export function ContentItemForm({
           }
         />
       ) : laTahriqhaSelected ? (
-        <LaTahriqhaFields
+        <LaTahriqhaPantryFields
+          worldId={worldId}
           value={values.laTahriqha}
           onChange={(laTahriqha) => set({ laTahriqha })}
         />

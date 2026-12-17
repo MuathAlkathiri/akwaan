@@ -15,12 +15,20 @@ import {
  * checked here rather than left to the save button to discover.
  */
 
+const PANTRY = [
+  { key: "رز", label: "رز" },
+  { key: "دجاج", label: "دجاج" },
+  { key: "طماطم", label: "طماطم" },
+];
+let latest: LaTahriqhaFormState | undefined;
+
 function Harness() {
   const [value, setValue] = useState<LaTahriqhaFormState>({
     ...emptyContentItemForm("scope-food").laTahriqha,
     enabled: true,
   });
-  return <LaTahriqhaFields value={value} onChange={setValue} />;
+  latest = value;
+  return <LaTahriqhaFields value={value} onChange={setValue} pantry={PANTRY} />;
 }
 
 describe("the لا تحرقها dish editor", () => {
@@ -65,5 +73,31 @@ describe("the لا تحرقها dish editor", () => {
   it("leaves the dish window empty so an untouched field means the baseline", () => {
     render(<Harness />);
     expect(screen.getByTestId("la-tahriqha-timer")).toHaveValue("");
+  });
+
+  it("switches to typed: hides the cards, shows five pickers, and back", () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));
+    expect(screen.queryByTestId("la-tahriqha-ingredient-0")).toBeNull();
+    for (let index = 0; index < 5; index += 1) {
+      expect(screen.getByTestId(`la-tahriqha-key-${index}`)).toBeInTheDocument();
+    }
+    expect(latest?.inputMode).toBe("typed");
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-cards"));
+    expect(screen.getByTestId("la-tahriqha-ingredient-0")).toBeInTheDocument();
+    expect(screen.queryByTestId("la-tahriqha-key-0")).toBeNull();
+  });
+
+  it("records a picked pantry key and the name keys", () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));
+    fireEvent.change(screen.getByTestId("la-tahriqha-key-1"), {
+      target: { value: "دجاج" },
+    });
+    fireEvent.change(screen.getByTestId("la-tahriqha-name-keys"), {
+      target: { value: "دجاج" },
+    });
+    expect(latest?.ingredientKeys?.[1]).toBe("دجاج");
+    expect(latest?.nameKeys).toBe("دجاج");
   });
 });
