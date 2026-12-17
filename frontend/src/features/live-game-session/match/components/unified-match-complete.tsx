@@ -19,7 +19,8 @@ import {
   shareImageOrDownload,
   shareOrCopy,
 } from "@/lib/share";
-import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
+import { SocialIcon } from "@/components/akwaan/social-icon";
+import { PRIMARY_SOCIAL_LINK, SOCIAL_LINKS } from "@/lib/social";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
@@ -126,6 +127,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
         worlds: playedWorldNames,
         siteLabel,
         socialHandle: PRIMARY_SOCIAL_LINK?.handle,
+        socialPlatforms: SOCIAL_LINKS.map((link) => link.id),
       });
       if (!blob) {
         toast.error("ما قدرنا نجهّز بطاقة النتيجة على هذا المتصفح.");
@@ -440,18 +442,23 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
             تقدر تعيد نفس العوالم بأي وقت.
           </p>
         )}
-        {PRIMARY_SOCIAL_LINK && (
-          <p>
-            تابع تحديات أكوان والعوالم الجديدة على{" "}
-            <a
-              href={PRIMARY_SOCIAL_LINK.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
-            >
-              {PRIMARY_SOCIAL_LINK.label}{" "}
-              <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
-            </a>
+        {SOCIAL_LINKS.length > 0 && (
+          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>تابع تحديات أكوان والعوالم الجديدة على</span>
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`تابع أكوان على ${link.label} ${link.handle}`}
+                className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+              >
+                <SocialIcon platform={link.id} />
+                {link.label}
+              </a>
+            ))}
+            <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
           </p>
         )}
       </footer>

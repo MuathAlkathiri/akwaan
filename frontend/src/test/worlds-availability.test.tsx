@@ -153,9 +153,18 @@ describe("the worlds page reads availability from the catalog", () => {
     const box = screen.getByTestId("suggest-world");
     expect(box).toHaveTextContent("في بالك عالم تبي نضيفه بعده؟");
     const link = within(box).getByRole("link", { name: /اقترحه علينا في تيك توك/ });
-    expect(link).toHaveAttribute("href", "https://www.tiktok.com/@akwaansa");
+    expect(link).toHaveAttribute("href", "https://www.tiktok.com/@playakwaan");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link.className).toContain("shadow-[3px_4px_0");
+    expect(
+      within(box).getByRole("link", { name: "اقترحه علينا في إنستقرام @playakwaan" }),
+    ).toHaveAttribute("href", "https://www.instagram.com/playakwaan/");
+    expect(
+      within(box).getByRole("link", { name: "اقترحه علينا في سناب شات playakwaan" }),
+    ).toHaveAttribute("href", "https://www.snapchat.com/add/playakwaan");
+    for (const item of within(box).getAllByRole("link")) {
+      expect(item.querySelector("svg")).not.toBeNull();
+    }
   });
 
   it("hides the whole section when nothing is coming", () => {
