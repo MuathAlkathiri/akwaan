@@ -12,6 +12,8 @@ import {
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { WorldOrbit } from "./world-orbit";
+import { ScopeAccordion } from "./scope-accordion";
+import { useLaptopBoard } from "./use-laptop-board";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -59,6 +61,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   const match = snapshot?.match;
   const unified = match?.unified;
   const turnSlot = useTurnSlot();
+  const laptop = useLaptopBoard();
 
   /**
    * Choosing a tile *prepares* it; it does not start it.
@@ -143,8 +146,14 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
 
   return (
     <div
-      className="flex flex-1 flex-col gap-4 md:min-h-0 md:gap-3"
+      className={cn(
+        "flex flex-1 flex-col gap-4 md:min-h-0 md:gap-3",
+        // The laptop design is drawn at its own px: the page's host zoom is
+        // divided back out, and FitStage may shrink it but never enlarge it.
+        laptop && "[zoom:calc(1/var(--host-zoom,1))]",
+      )}
       data-testid="unified-board"
+      {...(laptop ? { "data-fit-max-zoom": "1" } : {})}
     >
       {turnSticker &&
         (turnSlot ? (
@@ -167,7 +176,13 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
       {board.positions.length === 0 ? (
         <EmptyBoard onResync={() => resync?.()} />
       ) : (
-        <div className="grid gap-10 md:min-h-0 md:flex-1 md:grid-cols-3 md:grid-rows-[minmax(0,1fr)] md:gap-6 xl:gap-10">
+        <div
+          className={
+            laptop
+              ? "mx-auto my-auto grid w-full max-w-[1480px] grid-cols-3 gap-6 pb-2 pt-3"
+              : "grid gap-10 md:min-h-0 md:flex-1 md:grid-cols-3 md:grid-rows-[minmax(0,1fr)] md:gap-6 xl:gap-10"
+          }
+        >
           {unified.occurrences.map((occurrence) => {
             // Sorted by slot, not left in whatever order the array arrived in: the
             // three columns showed their four challenges in different orders with no
@@ -188,7 +203,10 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                 key={occurrence.occurrenceIndex}
                 aria-label={`${occurrenceLabel(occurrence.occurrenceIndex)} · ${occurrence.worldName ?? ""}`}
                 data-testid={`unified-occurrence-${occurrence.occurrenceIndex}`}
-                className="flex flex-col md:min-h-0"
+                className={cn(
+                  "flex flex-col",
+                  laptop ? "min-w-0 items-center" : "md:min-h-0",
+                )}
               >
                 {/* The artwork is the World's name on this screen: printing it
                     underneath as well put a caption under every orbit and made
@@ -204,7 +222,13 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                 {/* The orbit takes whatever height the screen has left and
                     stays square inside it, so three Worlds, their names and
                     the tally always fit one screen. */}
-                <div className="md:grid md:min-h-0 md:flex-1 md:place-items-center md:[container-type:size]">
+                <div
+                  className={
+                    laptop
+                      ? "flex w-full justify-center"
+                      : "md:grid md:min-h-0 md:flex-1 md:place-items-center md:[container-type:size]"
+                  }
+                >
                   <WorldOrbit
                     seed={occurrence.occurrenceIndex}
                     worldName={occurrence.worldName ?? "عالم"}
@@ -229,45 +253,59 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                         : undefined
                     }
                     {...(pending ? { pendingKey: pending } : {})}
+                    laptop={laptop}
                     standings={standings}
                     onSelect={(chosen) => void prepare(chosen)}
                     onResume={() => resync?.()}
                   />
                 </div>
 
-                {/* The World's name, then four dashes, one per challenge:
-                    gold once it has been played. Who won each one is the dot
-                    on its circle above.
-                    No `dir` of its own: the page is right-to-left and so is
-                    the slot order, so the first dash sits under the first
-                    slot's circle instead of mirroring it. */}
-                <h2
-                  aria-hidden
-                  className="font-display mt-1 text-center text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
-                >
-                  {occurrence.worldName ?? "عالم"}
-                </h2>
-                <ol
-                  aria-hidden
-                  data-testid={`world-tally-${occurrence.occurrenceIndex}`}
-                  className="mt-2.5 flex justify-center gap-1.5"
-                >
-                  {positions.map((position) => (
-                    <li
-                      key={position.positionKey}
-                      className={cn(
-                        "h-2.5 w-[34px] rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                        position.status === "completed"
-                          ? "bg-[hsl(var(--brand-gold))]"
-                          : "bg-brand-mist",
-                      )}
+                {laptop ? (
+                  <ScopeAccordion
+                    key={match.id}
+                    matchId={match.id}
+                    occurrenceIndex={occurrence.occurrenceIndex}
+                    worldName={occurrence.worldName ?? "عالم"}
+                    scopes={occurrence.selectedScopes ?? []}
+                    firstTurn={board.completedPositionCount === 0}
+                  />
+                ) : (
+                  <>
+                    {/* The World's name, then four dashes, one per challenge:
+                        gold once it has been played. Who won each one is the dot
+                        on its circle above.
+                        No `dir` of its own: the page is right-to-left and so is
+                        the slot order, so the first dash sits under the first
+                        slot's circle instead of mirroring it. */}
+                    <h2
+                      aria-hidden
+                      className="font-display mt-1 text-center text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+                    >
+                      {occurrence.worldName ?? "عالم"}
+                    </h2>
+                    <ol
+                      aria-hidden
+                      data-testid={`world-tally-${occurrence.occurrenceIndex}`}
+                      className="mt-2.5 flex justify-center gap-1.5"
+                    >
+                      {positions.map((position) => (
+                        <li
+                          key={position.positionKey}
+                          className={cn(
+                            "h-2.5 w-[34px] rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                            position.status === "completed"
+                              ? "bg-[hsl(var(--brand-gold))]"
+                              : "bg-brand-mist",
+                          )}
+                        />
+                      ))}
+                    </ol>
+                    <ScopeStickers
+                      occurrenceIndex={occurrence.occurrenceIndex}
+                      scopes={occurrence.selectedScopes ?? []}
                     />
-                  ))}
-                </ol>
-                <ScopeStickers
-                  occurrenceIndex={occurrence.occurrenceIndex}
-                  scopes={occurrence.selectedScopes ?? []}
-                />
+                  </>
+                )}
               </section>
             );
           })}

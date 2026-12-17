@@ -47,6 +47,7 @@ import {
 } from "../hooks/use-recurring-question-transition";
 import { MatchConnectionBanner } from "./components/match-connection-banner";
 import { UnifiedBoard } from "./components/unified-board";
+import { useLaptopBoard } from "./components/use-laptop-board";
 import { UnifiedChallengeResultStage } from "./components/unified-challenge-result-stage";
 import { UnifiedChallengeStage } from "./components/unified-challenge-stage";
 import { UnifiedMatchComplete } from "./components/unified-match-complete";
@@ -77,6 +78,7 @@ export function MatchStageRouter({
   /** A phone, so its waiting screen can name the team it belongs to. */
   participantId?: string;
 }) {
+  const laptopScreen = useLaptopBoard();
   const { snapshot, error, resync } = useLiveSession();
 
   if (!snapshot) {
@@ -103,6 +105,13 @@ export function MatchStageRouter({
   const phoneTeamName = phoneTeamId
     ? snapshot.teams.find((team) => team.id === phoneTeamId)?.name
     : undefined;
+
+  const laptopBoard =
+    laptopScreen &&
+    !isPhone &&
+    stage === "board" &&
+    snapshot.status !== "waiting" &&
+    snapshot.status !== "ready";
 
   let content: React.ReactNode;
   // Before the session starts, nobody is playing: the screens show the room
@@ -186,6 +195,8 @@ export function MatchStageRouter({
           snapshot?.match?.challengeResult?.challengeKey === "top-5"
           ? "max-w-[92rem]"
           : "max-w-6xl",
+        // The laptop board spreads its three Worlds across the whole screen.
+        laptopBoard && "max-w-none",
         // Every stage measures itself against the height the shell hands
         // down (the board sizes its Worlds to it, a challenge centres in it).
         // This element is in the middle of that chain, so it has to pass the
