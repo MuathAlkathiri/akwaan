@@ -2,10 +2,16 @@ import {
   aliasesForScope,
   aliasScopesOverlap,
   expandAcceptedAnswers,
+  isAnswerAliasKind,
   validateAliasEntry,
 } from './answer-alias.policy';
 
 describe('answer alias policy', () => {
+  it('knows ingredient as a kind', () => {
+    expect(isAnswerAliasKind('ingredient')).toBe(true);
+    expect(isAnswerAliasKind('nonsense')).toBe(false);
+  });
+
   // «الصياد» already normalizes to «صياد» and cannot be stored twice.
   const hunter = { canonicalKey: 'hunter', forms: ['hunter', 'هنتر', 'صياد'] };
 
