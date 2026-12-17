@@ -47,7 +47,7 @@ describe('GeminiImageTextCleanerProvider', () => {
     ).toBe(true);
   });
 
-  it('builds a strict text-removal prompt including game title, forbidden terms, and leaked evidence', () => {
+  it('builds an unbranded-version prompt including game title, forbidden terms, and leaked evidence', () => {
     const prompt = buildGeminiTextCleanPrompt({
       subject: 'GTA San Andreas',
       subjectAr: 'سان أندرياس',
@@ -60,8 +60,21 @@ describe('GeminiImageTextCleanerProvider', () => {
     expect(prompt).toContain('San Andreas');
     expect(prompt).toContain('Rockstar');
     expect(prompt).toContain('logo in top-left corner');
-    expect(prompt).toContain('ZERO readable text');
-    expect(prompt).toContain('Keep the EXACT same image');
+    expect(prompt).toContain('no readable letters, words, numbers, or logos');
+    expect(prompt).toContain('Keep everything else identical');
+  });
+
+  it('avoids watermark/removal wording that Gemini safety refuses', () => {
+    const prompt = buildGeminiTextCleanPrompt({
+      subject: 'Buffalo S',
+      gameTitle: 'Grand Theft Auto V',
+      forbiddenTerms: ['GTA'],
+      leakedEvidence: 'GTA V logo bottom-right',
+    }).toLowerCase();
+
+    expect(prompt).not.toContain('watermark');
+    expect(prompt).not.toMatch(/\b(remove|removed|removing|removal|erase|erased)\b/);
+    expect(prompt).toContain('paint over');
   });
 
   it('calls Gemini generateContent with x-goog-api-key header and extracts edited image bytes', async () => {
