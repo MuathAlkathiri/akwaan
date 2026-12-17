@@ -25,9 +25,10 @@ const clip = (
 });
 
 describe('the pinned «تقليد الصوت» registry', () => {
-  it('ships the owner’s list valid across Music and Anime Scopes, all from YouTube', () => {
+  it('ships the owner’s lists valid across Music, Anime and Movies Scopes, all from YouTube', () => {
     expect(validatePinnedVoiceMimicClips(VOICE_MIMIC_CLIPS)).toEqual([]);
-    expect(VOICE_MIMIC_CLIPS).toHaveLength(55);
+    // 31 Music clips, 24 Anime clips, then 18 Movies clips.
+    expect(VOICE_MIMIC_CLIPS).toHaveLength(73);
     const perScope = (scope: string) =>
       pinnedVoiceMimicClipsForScope(scope).length;
     expect({
@@ -48,6 +49,10 @@ describe('the pinned «تقليد الصوت» registry', () => {
       'jujutsu-kaisen': perScope('jujutsu-kaisen'),
       'demon-slayer': perScope('demon-slayer'),
       bleach: perScope('bleach'),
+      superheroes: perScope('superheroes'),
+      fantasy: perScope('fantasy'),
+      'disney-pixar': perScope('disney-pixar'),
+      'movies-mix': perScope('movies-mix'),
     }).toEqual({
       'saudi-music': 4,
       'gulf-music': 4,
@@ -67,6 +72,10 @@ describe('the pinned «تقليد الصوت» registry', () => {
       'jujutsu-kaisen': 4,
       'demon-slayer': 3,
       bleach: 3,
+      superheroes: 4,
+      fantasy: 4,
+      'disney-pixar': 5,
+      'movies-mix': 5,
     });
     for (const clip of VOICE_MIMIC_CLIPS) {
       expect([clip.key, Object.keys(clip.source)]).toEqual([
