@@ -138,6 +138,8 @@ export interface LaTahriqhaDishResult {
   dishName: string;
   /** The canonical five, released only with the reveal. */
   correctIngredientIds: string[];
+  /** Typed only: label of each of the five, so the result names them itself. */
+  correctLabels?: Record<string, string>;
   teams: LaTahriqhaTeamDishResult[];
   /** Internal running totals as of this dish. Never a Match score. */
   totalsAfter: Record<string, number>;
@@ -653,6 +655,16 @@ function resolve(
       correctIngredientIds: dish.ingredients
         .filter((ingredient) => ingredient.correct)
         .map((ingredient) => ingredient.localId),
+      ...(pantryLabels
+        ? {
+            correctLabels: Object.fromEntries(
+              dish.ingredients.map((ingredient) => [
+                ingredient.localId,
+                ingredient.label,
+              ]),
+            ),
+          }
+        : {}),
       teams: graded,
       totalsAfter: {},
       resolutionReason: reason,
@@ -1023,7 +1035,8 @@ function cardDishJson(dish: LaTahriqhaRuntimeDish): string {
 /**
  * A typed dish before it resolves is its name and nothing else: no
  * ingredients, no note, no photo (a picture of the dish shows its five), no
- * `nameKeys`. The rest arrives with the reveal.
+ * `nameKeys`. The rest — including the five as `{ key, label }` — arrives
+ * with the reveal.
  */
 function typedDishJson(dish: LaTahriqhaRuntimeDish, revealed: boolean): string {
   return JSON.stringify({
@@ -1036,6 +1049,10 @@ function typedDishJson(dish: LaTahriqhaRuntimeDish, revealed: boolean): string {
             dish.media as ContentItemMedia | null | undefined,
           ),
           nameKeys: dish.nameKeys ?? [],
+          ingredients: dish.ingredients.map((ingredient) => ({
+            key: ingredient.localId,
+            label: ingredient.label,
+          })),
         }
       : {}),
   });

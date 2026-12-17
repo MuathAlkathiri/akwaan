@@ -1094,16 +1094,25 @@ describe('لا تحرقها typed ingredients', () => {
     const projection = project(state);
     const current = JSON.parse(String(projection.currentDishJson)) as {
       nameKeys?: string[];
-      ingredients?: unknown;
+      ingredients?: Array<{ key: string; label: string }>;
     };
     expect(current.nameKeys).toEqual([key('دجاج')]);
-    expect(current.ingredients).toBeUndefined();
+    const fiveWithLabels = FIVES[0].map((k) => ({ key: k, label: labelOf(k) }));
+    // The five with their labels, released only now; never a `correct` flag.
+    expect(current.ingredients).toEqual(fiveWithLabels);
+    expect(String(projection.currentDishJson)).not.toContain('correct');
     const reveal = JSON.parse(
       String(projection.revealJson),
     ) as LaTahriqhaDishResult;
     expect([...reveal.correctIngredientIds].sort()).toEqual(
       [...FIVES[0]].sort(),
     );
+    const expectedLabels = Object.fromEntries(
+      FIVES[0].map((k) => [k, labelOf(k)]),
+    );
+    expect(reveal.correctLabels).toEqual(expectedLabels);
+    // The stored result carries the same labels, so history is self-describing.
+    expect(latest(state).correctLabels).toEqual(expectedLabels);
   });
 
   it('select by pantry key adds it; duplicate refused; sixth refused', () => {
