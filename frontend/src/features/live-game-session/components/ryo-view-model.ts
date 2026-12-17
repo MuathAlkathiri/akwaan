@@ -8,17 +8,21 @@
 import type { GameplayRuntimeSnapshot } from "../model";
 import type { AuthoredText } from "../authored-text";
 import {
+  CHALLENGE_COUNT_LEAD_MS,
   CHALLENGE_COUNT_MS,
   countStepAt,
+  type CountStep,
 } from "../match/components/stage/challenge-count";
 import { ryoDecisionRevealLabel } from "../match/ryo-decision.presentation";
 
 /**
  * The one-time count before the first question, in ms: «3، 2، 1» at 650 each
- * and «يلا!» at 700. The server opens the first item this long after it
- * activates (`visibleFrom`), under the same name.
+ * and «يلا!» at 700, after an empty lead of RYO_COUNT_LEAD_MS. The server opens
+ * the first item `lead + count` after it activates (`visibleFrom`), under the
+ * same names. Shared with every challenge that counts.
  */
 export const RYO_COUNTDOWN_MS = CHALLENGE_COUNT_MS;
+export const RYO_COUNT_LEAD_MS = CHALLENGE_COUNT_LEAD_MS;
 
 export interface RyoItem {
   id: string;
@@ -48,23 +52,37 @@ export function parseRyoItem(value: unknown): RyoItem | undefined {
  * before the question's `visibleFrom`. The start is `visibleFrom −
  * RYO_COUNTDOWN_MS`, so the screen and every phone count the same beats, and a
  * screen that reloads in the middle picks the count up where it is.
+ *
+ * More than RYO_COUNTDOWN_MS before `visibleFrom` is the lead: `before` is true
+ * and `step` undefined — the count's screen with an empty disc, never «3» early.
  */
 export function ryoCountWindow(input: {
   itemIndex: number;
   visibleFrom: string | undefined;
   serverNowMs: number;
 }):
-  | { startServerMs: number; elapsedMs: number; step: 0 | 1 | 2 | 3 }
+  | {
+      startServerMs: number;
+      /** Negative during the lead. */
+      elapsedMs: number;
+      before: boolean;
+      step: CountStep | undefined;
+    }
   | undefined {
   if (input.itemIndex !== 0 || !input.visibleFrom) return undefined;
   const visibleMs = Date.parse(input.visibleFrom);
   if (!Number.isFinite(visibleMs)) return undefined;
   const left = visibleMs - input.serverNowMs;
-  // Past the question's start, or so far ahead that it is not this count.
-  if (left <= 0 || left > RYO_COUNTDOWN_MS + 1_000) return undefined;
+  // Past the question's start: no count.
+  if (left <= 0) return undefined;
   const startServerMs = visibleMs - RYO_COUNTDOWN_MS;
-  const elapsedMs = Math.max(0, input.serverNowMs - startServerMs);
-  return { startServerMs, elapsedMs, step: countStepAt(elapsedMs) };
+  const elapsedMs = input.serverNowMs - startServerMs;
+  return {
+    startServerMs,
+    elapsedMs,
+    before: elapsedMs < 0,
+    step: countStepAt(elapsedMs),
+  };
 }
 
 /** Each team's points from one resolved question, `teamId → delta`. */
