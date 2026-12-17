@@ -695,10 +695,33 @@
       "nameKeys": [
         "ورق عنب"
       ],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بقدونس",
+        "رز",
+        "طماطم"
+      ],
+      "acceptedKeys": [
+        "لحم مفروم",
+        "مرقة دجاج"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "لحم مفروم",
+          "مرقة دجاج"
+        ],
+        "fromNotes": []
+      },
+      "tieFor5th": {
+        "slots": 2,
+        "candidates": [
+          "بصل أخضر",
+          "بطاطس",
+          "ليمون"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -774,7 +797,9 @@
           "طماطم",
           "بصل أخضر",
           "بطاطس",
-          "ليمون"
+          "ليمون",
+          "لحم مفروم",
+          "مرقة دجاج"
         ],
         "ranked": [
           {
@@ -804,7 +829,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: بالزيت بدون لحم، وباللحم المفروم",
+      "note": "تعادل على المركز الخامس: 2 من 3 (بصل أخضر، بطاطس، ليمون) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (لحم مفروم، مرقة دجاج) مقبول ما يحرق | نسخة «ورق عنب بالزيت» بدون لحم عاملناها كاختلاف بروتين فقط.",
       "dataNote": "نسختان معروفتان: بالزيت (بدون لحم) وباللحم المفروم؛ اللحم يغيّر الأساس. وفوق ذلك الأساس يزيد عن خمسة."
     },
     {
@@ -965,10 +990,41 @@
         "en": "Maqluba"
       },
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
       "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "acceptedKeys": [
+        "صنوبر",
+        "طماطم",
+        "فلفل رومي",
+        "قرفة",
+        "قرنفل",
+        "دجاج",
+        "لحم غنم",
+        "لحم مفروم"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم غنم",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "لحم غنم"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 5,
+        "candidates": [
+          "باذنجان",
+          "بطاطس",
+          "رز",
+          "كركم",
+          "هيل",
+          "ورق غار"
+        ],
+        "count": 3
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -1065,12 +1121,14 @@
           "كركم",
           "هيل",
           "ورق غار",
-          "دجاج",
           "صنوبر",
           "طماطم",
           "فلفل رومي",
           "قرفة",
-          "قرنفل"
+          "قرنفل",
+          "دجاج",
+          "لحم غنم",
+          "لحم مفروم"
         ],
         "ranked": [
           {
@@ -1098,10 +1156,6 @@
             "sources": 3
           },
           {
-            "key": "دجاج",
-            "sources": 2
-          },
-          {
             "key": "صنوبر",
             "sources": 2
           },
@@ -1124,7 +1178,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: بالدجاج أو باللحم",
+      "note": "تعادل على المركز الخامس: 5 من 6 (باذنجان، بطاطس، رز، كركم، هيل، ورق غار) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم، لحم مفروم) مقبول ما يحرق",
       "dataNote": "دجاج أو لحم غنم، وأكثر من عشرة مكوّنات مشتركة. لا خمسة."
     },
     {
@@ -1134,10 +1188,43 @@
         "en": "Mansaf"
       },
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
       "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "acceptedKeys": [
+        "كركم",
+        "مكسرات",
+        "هيل",
+        "دجاج",
+        "لحم غنم",
+        "لحم ماعز",
+        "لحم مفروم"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم غنم",
+          "لحم ماعز",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "لحم غنم",
+          "دجاج"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 5,
+        "candidates": [
+          "بقدونس",
+          "بهار منسف",
+          "خبز شراك",
+          "رز",
+          "قرفة",
+          "لبن",
+          "ورق غار"
+        ],
+        "count": 3
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -1233,9 +1320,12 @@
           "لبن",
           "ورق غار",
           "كركم",
-          "لحم مفروم",
           "مكسرات",
-          "هيل"
+          "هيل",
+          "دجاج",
+          "لحم غنم",
+          "لحم ماعز",
+          "لحم مفروم"
         ],
         "ranked": [
           {
@@ -1271,10 +1361,6 @@
             "sources": 2
           },
           {
-            "key": "لحم مفروم",
-            "sources": 2
-          },
-          {
             "key": "مكسرات",
             "sources": 2
           },
@@ -1285,7 +1371,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: بلحم الغنم أو بالدجاج",
+      "note": "تعادل على المركز الخامس: 5 من 7 (بقدونس، بهار منسف، خبز شراك، رز، قرفة، لبن، ورق غار) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم، لحم ماعز، لحم مفروم) مقبول ما يحرق",
       "dataNote": "جميد وبهار منسف وخبز شراك خارج مفردات BRIEF، ولحم غنم أو دجاج يغيّر الأساس. الأساس يزيد عن خمسة."
     },
     {
@@ -1297,10 +1383,24 @@
       "nameKeys": [
         "ملوخية"
       ],
-      "singleRecipe": false,
+      "singleRecipe": true,
       "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "acceptedKeys": [
+        "دجاج",
+        "ربيان",
+        "لحم"
+      ],
+      "verdict": "core-under-five",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "ربيان",
+          "لحم"
+        ],
+        "fromNotes": [
+          "ربيان"
+        ]
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -1368,18 +1468,16 @@
         },
         "keys": [
           "كزبرة ناشفة",
-          "دجاج",
           "هيل",
-          "ورق غار"
+          "ورق غار",
+          "دجاج",
+          "ربيان",
+          "لحم"
         ],
         "ranked": [
           {
             "key": "كزبرة ناشفة",
             "sources": 3
-          },
-          {
-            "key": "دجاج",
-            "sources": 2
           },
           {
             "key": "هيل",
@@ -1392,7 +1490,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: بالدجاج أو باللحم أو بالجمبري",
+      "note": "الأساس 3 فقط (أقل من خمسة) | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان، لحم) مقبول ما يحرق",
       "dataNote": "نسخ معروفة بدجاج أو لحم (وwebteb يعرض أيضاً بالجمبري) والأساس المشترك أقل من خمسة (4: كزبرة ناشفة، دجاج، هيل، ورق غار). ليست نسخة واحدة."
     },
     {
@@ -2372,10 +2470,22 @@
       "nameKeys": [
         "مكرونة"
       ],
-      "singleRecipe": false,
+      "singleRecipe": true,
       "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "acceptedKeys": [
+        "دجاج",
+        "لحم مفروم",
+        "مرق دجاج"
+      ],
+      "verdict": "core-under-five",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم مفروم",
+          "مرق دجاج"
+        ],
+        "fromNotes": []
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -2445,8 +2555,10 @@
         "keys": [
           "حليب",
           "دقيق",
-          "مرق دجاج",
-          "جوزة الطيب"
+          "جوزة الطيب",
+          "دجاج",
+          "لحم مفروم",
+          "مرق دجاج"
         ],
         "ranked": [
           {
@@ -2458,17 +2570,13 @@
             "sources": 3
           },
           {
-            "key": "مرق دجاج",
-            "sources": 3
-          },
-          {
             "key": "جوزة الطيب",
             "sources": 2
           }
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: باللحم المفروم أو بالدجاج",
+      "note": "الأساس 3 فقط (أقل من خمسة) | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم مفروم، مرق دجاج) مقبول ما يحرق",
       "dataNote": "نسخة باللحم المفروم ونسخة بالدجاج، والمصدر الثالث صوص بشاميل فقط. المشترك أربعة (حليب، دقيق، مرق دجاج، جوزة الطيب في اثنين) لكن اللحم/الدجاج يغيّر الطبق، فليست نسخة واحدة."
     },
     {

@@ -1401,10 +1401,35 @@
       "nameKeys": [
         "رز"
       ],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بيض",
+        "زيت سمسم",
+        "صويا صوص"
+      ],
+      "acceptedKeys": [
+        "دجاج",
+        "ربيان"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "ربيان"
+        ],
+        "fromNotes": [
+          "ربيان"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 2,
+        "candidates": [
+          "بصل أخضر",
+          "صلصة محار",
+          "فلفل أبيض"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -1477,9 +1502,10 @@
           "زيت سمسم",
           "صويا صوص",
           "بصل أخضر",
-          "دجاج",
           "صلصة محار",
-          "فلفل أبيض"
+          "فلفل أبيض",
+          "دجاج",
+          "ربيان"
         ],
         "ranked": [
           {
@@ -1499,10 +1525,6 @@
             "sources": 2
           },
           {
-            "key": "دجاج",
-            "sources": 2
-          },
-          {
             "key": "صلصة محار",
             "sources": 2
           },
@@ -1513,7 +1535,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: البروتين يتغير: بيض فقط أو دجاج أو ربيان",
+      "note": "تعادل على المركز الخامس: 2 من 3 (بصل أخضر، صلصة محار، فلفل أبيض) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان) مقبول ما يحرق",
       "dataNote": "Fails: protein changes by version (egg-only / chicken / shrimp in Saudi menus) and core in >=2 sources is 7 (بيض، صويا صوص، زيت سمسم، صلصة محار، بصل أخضر، دجاج، فلفل أبيض، نشا/خضار). No five."
     },
     {
@@ -2157,10 +2179,40 @@
         "en": "Tacos"
       },
       "nameKeys": [],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "قوالب تاكو",
+        "معجون طماطم"
+      ],
+      "acceptedKeys": [
+        "دجاج",
+        "ربيان",
+        "لحم مفروم"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "ربيان",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "دجاج",
+          "ربيان"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 3,
+        "candidates": [
+          "أوريجانو",
+          "جبن شيدر",
+          "خس",
+          "طماطم",
+          "كريمة حامضة",
+          "كمون"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -2241,22 +2293,20 @@
         },
         "keys": [
           "قوالب تاكو",
-          "لحم مفروم",
           "معجون طماطم",
           "أوريجانو",
           "جبن شيدر",
           "خس",
           "طماطم",
           "كريمة حامضة",
-          "كمون"
+          "كمون",
+          "دجاج",
+          "ربيان",
+          "لحم مفروم"
         ],
         "ranked": [
           {
             "key": "قوالب تاكو",
-            "sources": 3
-          },
-          {
-            "key": "لحم مفروم",
             "sources": 3
           },
           {
@@ -2290,7 +2340,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: لحم أو دجاج أو ربيان",
+      "note": "تعادل على المركز الخامس: 3 من 6 (أوريجانو، جبن شيدر، خس، طماطم، كريمة حامضة، كمون) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان، لحم مفروم) مقبول ما يحرق",
       "dataNote": "Fails: core is 9 (لحم مفروم، معجون طماطم، قوالب تاكو، جبن شيدر، خس، طماطم، كريمة حامضة، كمون، أوريجانو، ...). Also beef vs chicken vs shrimp tacos in Saudi restaurants; 'Tacos' in Mexico (barbacoa etc.) is another version."
     },
     {
@@ -2300,10 +2350,41 @@
         "en": "Burrito"
       },
       "nameKeys": [],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "تورتيلا",
+        "سالسا",
+        "كمون"
+      ],
+      "acceptedKeys": [
+        "دجاج",
+        "لحم مفروم"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "لحم مفروم"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 2,
+        "candidates": [
+          "أوريجانو",
+          "بابريكا",
+          "جبن شيدر",
+          "ذرة",
+          "رز",
+          "شطة بودرة",
+          "فاصوليا مطبوخة",
+          "فلفل رومي",
+          "كريمة حامضة"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -2395,7 +2476,6 @@
         },
         "keys": [
           "تورتيلا",
-          "دجاج",
           "سالسا",
           "كمون",
           "أوريجانو",
@@ -2406,15 +2486,13 @@
           "شطة بودرة",
           "فاصوليا مطبوخة",
           "فلفل رومي",
-          "كريمة حامضة"
+          "كريمة حامضة",
+          "دجاج",
+          "لحم مفروم"
         ],
         "ranked": [
           {
             "key": "تورتيلا",
-            "sources": 3
-          },
-          {
-            "key": "دجاج",
             "sources": 3
           },
           {
@@ -2464,7 +2542,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: دجاج أو لحم",
+      "note": "تعادل على المركز الخامس: 2 من 9 (أوريجانو، بابريكا، جبن شيدر، ذرة، رز، شطة بودرة، فاصوليا مطبوخة، فلفل رومي، كريمة حامضة) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم مفروم) مقبول ما يحرق",
       "dataNote": "Fails: core is 10+ (دجاج، تورتيلا، رز، فاصوليا، ذرة، جبن، سالسا، كريمة حامضة، فلفل رومي، كمون، ...). Chicken vs beef versions also exist in Saudi menus."
     },
     {
@@ -2801,10 +2879,33 @@
         "en": "Caesar salad"
       },
       "nameKeys": [],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "جبن بارميزان",
+        "خردل",
+        "خس",
+        "ليمون"
+      ],
+      "acceptedKeys": [
+        "دجاج"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج"
+        ],
+        "fromNotes": [
+          "دجاج"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 1,
+        "candidates": [
+          "خبز",
+          "صلصة ورستر"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -2873,7 +2974,8 @@
           "خس",
           "ليمون",
           "خبز",
-          "صلصة ورستر"
+          "صلصة ورستر",
+          "دجاج"
         ],
         "ranked": [
           {
@@ -2903,7 +3005,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: المطاعم بالسعودية تقدمها غالبا بالدجاج المشوي، وهي نسخة ثانية",
+      "note": "تعادل على المركز الخامس: 1 من 2 (خبز، صلصة ورستر) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج) مقبول ما يحرق",
       "dataNote": "Fails (close): core by the rule is 6, not 5 — خس، جبن بارميزان، ليمون، خبز (خبز/كروتون)، خردل ديجون in 3/3 and صلصة ورستر in 2/3 — and the mayonnaise/anchovy/egg dressing differs by recipe. Saudi menus mostly serve it with grilled chicken, which is a second version. Do not bend (ورستر is not in the BRIEF vocabulary and a typed team would not say it)."
     },
     {
@@ -3070,10 +3172,30 @@
         "en": "Beef stroganoff"
       },
       "nameKeys": [],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "خردل",
+        "كريمة حامضة",
+        "دقيق",
+        "فطر",
+        "مكرونة"
+      ],
+      "acceptedKeys": [
+        "دجاج",
+        "لحم بقر",
+        "مرق لحم"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم بقر",
+          "مرق لحم"
+        ],
+        "fromNotes": [
+          "دجاج"
+        ]
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -3136,11 +3258,12 @@
         "keys": [
           "خردل",
           "كريمة حامضة",
-          "لحم بقر",
           "دقيق",
           "فطر",
-          "مرق لحم",
-          "مكرونة"
+          "مكرونة",
+          "دجاج",
+          "لحم بقر",
+          "مرق لحم"
         ],
         "ranked": [
           {
@@ -3152,19 +3275,11 @@
             "sources": 3
           },
           {
-            "key": "لحم بقر",
-            "sources": 3
-          },
-          {
             "key": "دقيق",
             "sources": 2
           },
           {
             "key": "فطر",
-            "sources": 2
-          },
-          {
-            "key": "مرق لحم",
             "sources": 2
           },
           {
@@ -3174,7 +3289,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: ستروغانوف دجاج نسخة ثانية معروفة في المطاعم",
+      "note": "الخمسة الأكثر تكرارا واضحة | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر، مرق لحم) مقبول ما يحرق | «مكرونة» من الخمسة لأنها في 2 من 3 مصادر (يُقدَّم عليها)؛ قد ترى أنها طبق جانبي.",
       "dataNote": "Fails: core is 7 — لحم بقر، فطر (2/3 counted; Wikipedia says 'common'), دقيق، مرق لحم، خردل، كريمة حامضة (+ مكرونة in serving) — and Saudi restaurants also serve chicken stroganoff, a second version. Original is mustard + smetana (Wikipedia), mushrooms/flour/broth are later variants. 'كريمة حامضة' is not in the BRIEF vocabulary."
     }
   ],

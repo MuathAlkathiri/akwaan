@@ -797,10 +797,42 @@
         "en": "Madghoot (pressure-cooked chicken rice)"
       },
       "nameKeys": [],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "رز",
+        "طماطم",
+        "معجون طماطم",
+        "هيل"
+      ],
+      "acceptedKeys": [
+        "دجاج",
+        "لحم غنم"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم غنم"
+        ],
+        "fromNotes": [
+          "لحم غنم"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 1,
+        "candidates": [
+          "زبيب",
+          "زنجبيل",
+          "صنوبر",
+          "قرفة",
+          "قرنفل",
+          "كركم",
+          "كمون",
+          "لوز",
+          "ورق غار"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -893,7 +925,6 @@
           "كزبرة ناشفة": 1
         },
         "keys": [
-          "دجاج",
           "رز",
           "طماطم",
           "معجون طماطم",
@@ -906,13 +937,11 @@
           "كركم",
           "كمون",
           "لوز",
-          "ورق غار"
+          "ورق غار",
+          "دجاج",
+          "لحم غنم"
         ],
         "ranked": [
-          {
-            "key": "دجاج",
-            "sources": 3
-          },
           {
             "key": "رز",
             "sources": 3
@@ -968,7 +997,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: اللحم يتغير (دجاج، غنم، تيس) والاسم ما يحدده",
+      "note": "تعادل على المركز الخامس: 1 من 9 (زبيب، زنجبيل، صنوبر، قرفة، قرنفل، كركم، كمون، لوز، ورق غار) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم) مقبول ما يحرق",
       "dataNote": "FAIL: core far larger than five. Also meat varies (chicken, lamb or goat per e3arabi), so the dish has no single recipe. Sources e3arabi/sotor/mawdoo3 all chicken. Note: e3arabi's ingredient URL stored percent-decoded."
     },
     {
@@ -978,10 +1007,38 @@
         "en": "Bukhari rice"
       },
       "nameKeys": [],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "جزر",
+        "رز",
+        "زنجبيل",
+        "طماطم"
+      ],
+      "acceptedKeys": [
+        "دجاج",
+        "لحم بقر"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم بقر"
+        ],
+        "fromNotes": []
+      },
+      "tieFor5th": {
+        "slots": 1,
+        "candidates": [
+          "قرفة",
+          "قرنفل",
+          "كركم",
+          "كمون",
+          "ليمون",
+          "معجون طماطم",
+          "هيل"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -1075,14 +1132,15 @@
           "رز",
           "زنجبيل",
           "طماطم",
-          "دجاج",
           "قرفة",
           "قرنفل",
           "كركم",
           "كمون",
           "ليمون",
           "معجون طماطم",
-          "هيل"
+          "هيل",
+          "دجاج",
+          "لحم بقر"
         ],
         "ranked": [
           {
@@ -1100,10 +1158,6 @@
           {
             "key": "طماطم",
             "sources": 3
-          },
-          {
-            "key": "دجاج",
-            "sources": 2
           },
           {
             "key": "قرفة",
@@ -1136,7 +1190,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: نسخة بالدجاج ونسخة باللحم",
+      "note": "تعادل على المركز الخامس: 1 من 7 (قرفة، قرنفل، كركم، كمون، ليمون، معجون طماطم، هيل) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر) مقبول ما يحرق",
       "dataNote": "FAIL: core larger than five and the meat differs (chicken vs beef); no stable set. Two webteb pages are the same publisher (counted as two sources here but one publisher)."
     },
     {
@@ -1146,10 +1200,40 @@
         "en": "Jareesh"
       },
       "nameKeys": [],
-      "singleRecipe": false,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "second-version",
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "زبادي",
+        "قمح مجروش",
+        "كمون",
+        "ليمون"
+      ],
+      "acceptedKeys": [
+        "دجاج",
+        "لحم غنم"
+      ],
+      "verdict": "tie-owner",
+      "proteinVariant": {
+        "accepted": [
+          "دجاج",
+          "لحم غنم"
+        ],
+        "fromNotes": [
+          "لحم غنم"
+        ]
+      },
+      "tieFor5th": {
+        "slots": 1,
+        "candidates": [
+          "رز",
+          "قرفة",
+          "كركم",
+          "لبن",
+          "لومي",
+          "معجون طماطم",
+          "هيل"
+        ],
+        "count": 2
+      },
       "coreCheck": {
         "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
@@ -1224,7 +1308,6 @@
           "فلفل حار": 1
         },
         "keys": [
-          "دجاج",
           "زبادي",
           "قمح مجروش",
           "كمون",
@@ -1235,13 +1318,11 @@
           "لبن",
           "لومي",
           "معجون طماطم",
-          "هيل"
+          "هيل",
+          "دجاج",
+          "لحم غنم"
         ],
         "ranked": [
-          {
-            "key": "دجاج",
-            "sources": 3
-          },
           {
             "key": "زبادي",
             "sources": 3
@@ -1289,7 +1370,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "نسخة ثانية معروفة: بالدجاج أو باللحم، والاسم ما يحدد",
+      "note": "تعادل على المركز الخامس: 1 من 7 (رز، قرفة، كركم، لبن، لومي، معجون طماطم، هيل) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم) مقبول ما يحرق",
       "dataNote": "FAIL: core 12 items (wheat, chicken, yogurt, lemon, cumin in 3/3; rice, laban, loomi, turmeric, cardamom, cinnamon, tomato paste in 2/3). Meat also varies (lamb is common). Sources agree on structure but not a five-list."
     },
     {
