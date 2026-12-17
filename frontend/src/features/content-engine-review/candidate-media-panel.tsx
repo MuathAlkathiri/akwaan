@@ -37,7 +37,7 @@ import {
  * only shows it and offers the media actions the server allows.
  */
 
-const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp";
+export const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp";
 const ACCEPTED_AUDIO_TYPES = "audio/mpeg,.mp3,audio/wav,.wav";
 
 const REJECTION_REASONS: Array<{ code: string; label: string }> = [
@@ -49,7 +49,7 @@ const REJECTION_REASONS: Array<{ code: string; label: string }> = [
   { code: "OTHER", label: "سبب آخر" },
 ];
 
-const UNSUPPORTED_REASON_LABELS: Record<string, string> = {
+export const UNSUPPORTED_REASON_LABELS: Record<string, string> = {
   AUDIO_UPLOAD_NOT_SUPPORTED:
     "رفع الصوت غير مدعوم بعد في محرك المحتوى؛ هذه الخانة لا يمكن تعبئتها من هنا.",
   ODD_PIECE_V2_IMAGE_FIELDS_NOT_SUPPORTED:
