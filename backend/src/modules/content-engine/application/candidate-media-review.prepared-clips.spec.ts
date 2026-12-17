@@ -95,12 +95,17 @@ const candidate = (
 
 const build = (
   current: unknown = candidate(),
-  options: { durationSeconds?: number; list?: unknown[] } = {},
+  options: {
+    durationSeconds?: number;
+    list?: unknown[];
+    matchedCount?: number;
+    audioCheck?: unknown;
+  } = {},
 ) => {
   const candidates = {
     findOne: jest.fn(() => chain(current)),
     find: jest.fn(() => chain(options.list ?? [current])),
-    updateOne: jest.fn(() => chain({ matchedCount: 1 })),
+    updateOne: jest.fn(() => chain({ matchedCount: options.matchedCount ?? 1 })),
   };
   const jobs = {
     findById: jest.fn(() =>
@@ -131,7 +136,7 @@ const build = (
     audio as never,
     undefined,
     trimmer as never,
-    undefined,
+    options.audioCheck as never,
   );
   return { service, candidates, audio, trimmer, detail };
 };
@@ -313,6 +318,91 @@ describe('CandidateMediaReviewService — prepared clip upload', () => {
       response: expect.objectContaining({ code: 'MEDIA_SLOT_ALREADY_FILLED' }),
     });
     expect(candidates.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('refuses a slot the owner already chose a result for', async () => {
+    const { service, candidates } = build(
+      candidate({
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: yt(V[0]),
+          title: 't',
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-18T10:00:00.000Z',
+        },
+      }),
+    );
+    await expect(
+      service.attachPreparedClip('cand-1', SLOT, upload(), mp3, actor),
+    ).rejects.toMatchObject({
+      status: 409,
+      response: expect.objectContaining({ code: 'MEDIA_FETCH_PENDING' }),
+    });
+    expect(candidates.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('refuses when the revision moved between the read and the write', async () => {
+    const { service } = build(candidate(), { matchedCount: 0 });
+    await expect(
+      service.attachPreparedClip('cand-1', SLOT, upload(), mp3, actor),
+    ).rejects.toMatchObject({
+      status: 409,
+      response: expect.objectContaining({ code: 'MEDIA_REVISION_CONFLICT' }),
+    });
+  });
+
+  it('stores the voice verdict when the check is on', async () => {
+    const audioCheck = {
+      isVoiceClipCheckEnabled: () => true,
+      checkVoiceClip: jest.fn(async () => ({
+        status: 'checked',
+        voiceOk: false,
+        note: 'موسيقى فقط',
+      })),
+    };
+    const { service, candidates } = build(candidate(), { audioCheck });
+    await service.attachPreparedClip('cand-1', SLOT, upload(), mp3, actor);
+    expect(audioCheck.checkVoiceClip).toHaveBeenCalledWith(
+      expect.objectContaining({
+        jobId: 'job-1',
+        reservationKey: `cand-1:${SLOT}:prep:${V[1]}`,
+        audioBytes: mp3.buffer,
+      }),
+    );
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].preparedClips[0]).toMatchObject({
+      voiceOk: false,
+      checkNote: 'موسيقى فقط',
+    });
+  });
+
+  it('does not ask while the switch is off', async () => {
+    const audioCheck = {
+      isVoiceClipCheckEnabled: () => false,
+      checkVoiceClip: jest.fn(),
+    };
+    const { service, candidates } = build(candidate(), { audioCheck });
+    await service.attachPreparedClip('cand-1', SLOT, upload(), mp3, actor);
+    expect(audioCheck.checkVoiceClip).not.toHaveBeenCalled();
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].preparedClips[0]).not.toHaveProperty(
+      'voiceOk',
+    );
+  });
+
+  it('stores the clip without a verdict when the check throws', async () => {
+    const audioCheck = {
+      isVoiceClipCheckEnabled: () => true,
+      checkVoiceClip: jest.fn(async () => {
+        throw new Error('boom');
+      }),
+    };
+    const { service, candidates } = build(candidate(), { audioCheck });
+    await service.attachPreparedClip('cand-1', SLOT, upload(), mp3, actor);
+    const [, update] = writeOf(candidates);
+    expect(update.$set.mediaPlan[0].preparedClips[0]).not.toHaveProperty(
+      'voiceOk',
+    );
   });
 
   it('refuses a stale revision', async () => {
