@@ -40,7 +40,6 @@ import {
   useCountdownCues,
   useCountdownSurface,
 } from "../match/components/countdown-presentation";
-import { CountdownSoundToggle } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
 import {
   ScopeTab,
@@ -1055,9 +1054,6 @@ export function BombGameplayPanel({
                 {/* The exact minutes and seconds, for anybody reading it aloud. */}
                 <span className="sr-only">{clock.formatted}</span>
               </output>
-              {/* The room's only clock in Bomb, so the room's sound switch
-                  lives here too. */}
-              {countdownSurface === "stage" && <CountdownSoundToggle />}
             </div>
             <div
               className={cn(

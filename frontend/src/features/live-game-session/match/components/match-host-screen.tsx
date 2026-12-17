@@ -11,6 +11,7 @@ import { matchErrorCopy } from "../match-error-copy";
 import { MatchShell } from "./match-shell";
 import { ConfirmationDialog } from "@/components/shared/confirmation-dialog";
 import { useExitGuard } from "../use-exit-guard";
+import { useHostSoundUnlock } from "./host-sound";
 
 /**
  * The host's Match screen.
@@ -29,6 +30,9 @@ export function MatchHostScreen() {
   // Guarded while the Match is on screen. The error screen below offers its own
   // way home, so Back is left alone there.
   const exit = useExitGuard(!(error && !snapshot));
+  // The room's sound plays by itself: any tap or key from the waiting room on
+  // unlocks it, for the whole Match. No switch (owner decision 2026-12-18).
+  useHostSoundUnlock();
 
   if (!snapshot && error) {
     // The server's message names ids and is written in English for a log reader.

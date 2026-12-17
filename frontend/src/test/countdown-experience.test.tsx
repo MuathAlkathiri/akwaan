@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -11,6 +11,7 @@ import {
   DEFAULT_COUNTDOWN_THRESHOLDS,
 } from "@/features/live-game-session/match/components/countdown-urgency";
 import { resetCountdownSoundForTests } from "@/features/live-game-session/match/components/countdown-sound";
+import { unlockHostSound } from "@/features/live-game-session/match/components/host-sound";
 
 /**
  * The timer experience: a large, four-state countdown on the room's screen, a
@@ -77,7 +78,10 @@ const stage = (seconds: number, props: Record<string, unknown> = {}) => (
   </CountdownSurfaceProvider>
 );
 const timer = () => screen.getByTestId("challenge-countdown");
-const turnSoundOn = () => fireEvent.click(screen.getByTestId("countdown-sound-toggle"));
+const turnSoundOn = () =>
+  act(() => {
+    unlockHostSound();
+  });
 
 describe("1. normal → warning → critical → expired", () => {
   it("escalates at the default ten and five seconds", () => {
@@ -168,7 +172,7 @@ describe("3. one cue per observed second, never duplicated", () => {
       </CountdownSurfaceProvider>
     );
     const { rerender } = render(both(6));
-    fireEvent.click(screen.getAllByTestId("countdown-sound-toggle")[0]);
+    turnSoundOn();
     rerender(both(5));
     expect(started).toHaveLength(1);
   });
@@ -176,7 +180,6 @@ describe("3. one cue per observed second, never duplicated", () => {
 
 describe("4. reconnect and a tab coming back never replay", () => {
   it("is silent on first sight, even mid-countdown", () => {
-    window.localStorage.setItem("akwaan.countdownSound", "on");
     render(stage(3));
     expect(started).toHaveLength(0);
   });
@@ -201,30 +204,16 @@ describe("4. reconnect and a tab coming back never replay", () => {
   });
 });
 
-describe("5. mute, opt-in and browser restrictions", () => {
-  it("is silent until someone in the room turns it on", () => {
+describe("5. unlock and browser restrictions", () => {
+  it("is silent until a gesture unlocks the page, and has no switch", () => {
     const { rerender } = render(stage(6));
     rerender(stage(5));
     expect(started).toHaveLength(0);
-    expect(screen.getByTestId("countdown-sound-toggle")).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-  });
-
-  it("turns off again and stays off", () => {
-    const { rerender } = render(stage(7));
-    turnSoundOn();
-    turnSoundOn();
-    rerender(stage(6));
-    rerender(stage(5));
-    expect(started).toHaveLength(0);
-    expect(window.localStorage.getItem("akwaan.countdownSound")).toBe("off");
+    expect(screen.queryByTestId("countdown-sound-toggle")).toBeNull();
   });
 
   it("stays quiet while the question itself is audio", () => {
     const { rerender } = render(stage(6, { sound: false }));
-    window.localStorage.setItem("akwaan.countdownSound", "on");
     rerender(stage(5, { sound: false }));
     expect(started).toHaveLength(0);
   });
@@ -295,7 +284,6 @@ describe("9. phones keep a compact, steady timer", () => {
 
 describe("10. nothing sounds without an active countdown", () => {
   it("never sounds a cue from a surface that is not the stage", () => {
-    window.localStorage.setItem("akwaan.countdownSound", "on");
     const { rerender } = render(<ChallengeCountdown remainingMs={6000} />);
     rerender(<ChallengeCountdown remainingMs={5000} />);
     expect(started).toHaveLength(0);
