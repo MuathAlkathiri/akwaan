@@ -66,6 +66,21 @@ export function VoiceClipReview({
   const [listOpen, setListOpen] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  /**
+   * Set the moment a decision starts, before React renders again: a second
+   * key press in the same tick must not decide the next question unheard.
+   */
+  const busyRef = useRef(false);
+  const begin = (): boolean => {
+    if (busyRef.current) return false;
+    busyRef.current = true;
+    setBusy(true);
+    return true;
+  };
+  const finish = () => {
+    busyRef.current = false;
+    setBusy(false);
+  };
   const audioRef = useRef<HTMLAudioElement>(null);
 
   // Session order: questions already seen keep their place (decided ones too);
@@ -128,7 +143,7 @@ export function VoiceClipReview({
 
   const approve = async (item: VoiceReviewItem, chosen: CandidatePreparedClip) => {
     const { candidate, slot } = item;
-    setBusy(true);
+    if (!begin()) return;
     setError(candidate.candidateId, null);
     try {
       let mediaReviewRevision: number;
@@ -171,13 +186,13 @@ export function VoiceClipReview({
       }
       reload();
     } finally {
-      setBusy(false);
+      finish();
     }
   };
 
   const reject = async (item: VoiceReviewItem) => {
     const { candidate } = item;
-    setBusy(true);
+    if (!begin()) return;
     setError(candidate.candidateId, null);
     try {
       await api.rejectCandidate(
@@ -190,14 +205,14 @@ export function VoiceClipReview({
     } catch (error) {
       setError(candidate.candidateId, messageOf(error));
     } finally {
-      setBusy(false);
+      finish();
     }
   };
 
   /** Today's YouTube choice, as the batch card makes it; the fetch tool brings it. */
   const chooseResult = async (item: VoiceReviewItem, downloadUrl: string, startSeconds?: number) => {
     const { candidate, slot } = item;
-    setBusy(true);
+    if (!begin()) return;
     setError(candidate.candidateId, null);
     try {
       await api.chooseCandidateMediaSuggestion(candidate.candidateId, slot.slotKey, {
@@ -211,7 +226,7 @@ export function VoiceClipReview({
     } catch (error) {
       setError(candidate.candidateId, messageOf(error));
     } finally {
-      setBusy(false);
+      finish();
     }
   };
 
@@ -230,6 +245,11 @@ export function VoiceClipReview({
   const onKey = (event: KeyboardEvent) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     if (isTypingTarget(event.target)) return;
+    // A held key repeats: it must never decide question after question.
+    if (event.repeat) {
+      if (event.key === " " || event.key === "Enter") event.preventDefault();
+      return;
+    }
     const key = event.key;
     if (key === "Escape") {
       event.preventDefault();
@@ -239,7 +259,7 @@ export function VoiceClipReview({
     if (!current) return;
     if (key === "Enter") {
       event.preventDefault();
-      if (busy) return;
+      if (busyRef.current) return;
       if (done) setIndex(at + 1);
       else if (clip) void approve(current, clip);
     } else if (key === "ArrowRight") {
@@ -248,13 +268,13 @@ export function VoiceClipReview({
     } else if (key === "ArrowLeft") {
       event.preventDefault();
       // A decision in flight moves on from the question it started on.
-      if (!busy) setIndex(Math.max(0, at - 1));
+      if (!busyRef.current) setIndex(Math.max(0, at - 1));
     } else if (key === " " || key === "Spacebar") {
       event.preventDefault();
       replay();
     } else if (key === "x" || key === "X" || event.code === "KeyX") {
       event.preventDefault();
-      if (!busy && !done) void reject(current);
+      if (!busyRef.current && !done) void reject(current);
     }
   };
   const keyHandler = useRef(onKey);

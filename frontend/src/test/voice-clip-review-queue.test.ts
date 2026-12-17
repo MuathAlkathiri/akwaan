@@ -39,6 +39,7 @@ const candidate = (
         purpose: "gameplay",
         required: true,
         status: "planned",
+        voiceClip: true,
         suggestions: [youtube("a")],
         ...slot,
       },
@@ -106,6 +107,16 @@ describe("voiceReviewQueue", () => {
         candidate("none", { suggestions: [] }),
       ]),
     ).toEqual([]);
+  });
+
+  it("leaves out YouTube slots the server does not mark as a voice line", () => {
+    expect(
+      ids([
+        candidate("game-sound", { voiceClip: undefined }),
+        candidate("marked-false", { voiceClip: false }),
+        candidate("voice", {}),
+      ]),
+    ).toEqual([["voice", "preparing"]]);
   });
 
   it("leaves out decided and published candidates", () => {
