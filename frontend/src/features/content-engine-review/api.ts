@@ -758,6 +758,19 @@ export const chooseCandidateMediaSuggestion = (
     apiClient.post(mediaPath(candidateId, slotKey, "suggestion"), data),
   );
 
+/**
+ * Take one of the slot's prepared voice clips: the server attaches it and
+ * approves the slot's media review (the revision goes up by 2).
+ */
+export const choosePreparedClip = (
+  candidateId: string,
+  slotKey: string,
+  data: { expectedMediaReviewRevision: number; audioUrl: string },
+) =>
+  unwrap<ReviewCandidate>(
+    apiClient.post(mediaPath(candidateId, slotKey, "prepared-clips/choose"), data),
+  );
+
 export const reviewCandidateMedia = (
   candidateId: string,
   slotKey: string,
