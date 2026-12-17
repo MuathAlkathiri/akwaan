@@ -15,24 +15,17 @@
       "ingredientKeys": [
         "أفوكادو",
         "خيار",
-        "كراب ستيك"
+        "كراب ستيك",
+        "أعشاب بحرية (نوري)",
+        "خل رز",
+        "رز سوشي",
+        "سمسم",
+        "صويا صوص",
+        "واسابي"
       ],
-      "acceptedKeys": [],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 2,
-        "candidates": [
-          "أعشاب بحرية (نوري)",
-          "خل رز",
-          "رز سوشي",
-          "سمسم",
-          "صويا صوص",
-          "واسابي"
-        ],
-        "count": 2
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -147,7 +140,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 2 من 6 (أعشاب بحرية (نوري)، خل رز، رز سوشي، سمسم، صويا صوص، واسابي) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 9",
       "dataNote": "Fails: core is 9 (كراب ستيك، أفوكادو، خيار، رز سوشي، نوري، سمسم) plus خل رز، صويا، واسابي in both full recipes; Wikipedia states only crab stick, avocado, cucumber. Sushi-rice and nori are 'wrapping', but a typed team would still list them -> unbounded. Not a five."
     },
     {
@@ -159,10 +152,9 @@
       "nameKeys": [],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -263,20 +255,7 @@
           "مرق": 1,
           "لحم (شاشو)": 1
         },
-        "keys": [
-          "بصل أخضر",
-          "نودلز رامن",
-          "أعشاب بحرية (نوري)",
-          "بيض",
-          "زنجبيل",
-          "زيت سمسم",
-          "ساكي",
-          "سمسم",
-          "صويا صوص",
-          "فلفل حار",
-          "ميرين",
-          "مينما"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "بصل أخضر",
@@ -340,29 +319,22 @@
       },
       "nameKeys": [],
       "singleRecipe": true,
-      "ingredientKeys": [],
-      "acceptedKeys": [
+      "ingredientKeys": [
+        "بقسماط",
+        "بيض",
+        "جزر",
+        "دجاج",
+        "دقيق",
+        "كاري بودرة",
+        "مرق دجاج",
         "رز",
         "زنجبيل",
         "سمسم",
         "صويا صوص"
       ],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 5,
-        "candidates": [
-          "بقسماط",
-          "بيض",
-          "جزر",
-          "دجاج",
-          "دقيق",
-          "كاري بودرة",
-          "مرق دجاج"
-        ],
-        "count": 3
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -534,7 +506,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 5 من 7 (بقسماط، بيض، جزر، دجاج، دقيق، كاري بودرة، مرق دجاج) — المالك يختار، والباقي يصير مقبولا | الأصل بلحم الخنزير؛ النسخة الحلال بالدجاج هي المعتمدة.",
+      "note": "كل المكونات الصحيحة: 11 | الأصل بلحم الخنزير؛ النسخة الحلال بالدجاج هي المعتمدة.",
       "dataNote": "Fails: core is 10+ (دجاج، كاري بودرة، دقيق، بيض، بقسماط، مرق دجاج، جزر، زنجبيل، صويا صوص، سمسم ...). Classic tonkatsu uses pork; chicken is the halal version. Roux-block vs curry-powder versions differ. No five."
     },
     {
@@ -547,25 +519,18 @@
         "ربيان"
       ],
       "singleRecipe": true,
-      "ingredientKeys": [],
-      "acceptedKeys": [
+      "ingredientKeys": [
+        "بتر ميلك",
+        "بصل أخضر",
+        "صلصة تشيلي حلوة",
+        "صلصة حارة",
+        "مايونيز",
+        "نشا",
         "بقسماط"
       ],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 5,
-        "candidates": [
-          "بتر ميلك",
-          "بصل أخضر",
-          "صلصة تشيلي حلوة",
-          "صلصة حارة",
-          "مايونيز",
-          "نشا"
-        ],
-        "count": 3
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -680,7 +645,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 5 من 6 (بتر ميلك، بصل أخضر، صلصة تشيلي حلوة، صلصة حارة، مايونيز، نشا) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 7",
       "dataNote": "Fails: core is 7 (مايونيز، صلصة تشيلي حلوة، صلصة حارة، نشا، بتر ميلك، بقسماط، بصل أخضر). Dynamite and bang-bang shrimp treated as the same dish (several sites say so); no recipe site found that is labelled strictly 'dynamite' beyond 12tomatoes. Coating differs by recipe."
     },
     {
@@ -694,10 +659,9 @@
       ],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -824,25 +788,7 @@
           "معجون كاري": 1,
           "مرق دجاج": 1
         },
-        "keys": [
-          "رز",
-          "قرفة",
-          "كركم",
-          "كزبرة خضراء",
-          "هيل",
-          "ورق غار",
-          "جرام ماسالا",
-          "زبادي",
-          "زنجبيل",
-          "شطة",
-          "قرنفل",
-          "زبيب",
-          "زعفران",
-          "كزبرة ناشفة",
-          "كمون",
-          "ليمون",
-          "نعناع"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "رز",
@@ -929,27 +875,20 @@
         "زبدة"
       ],
       "singleRecipe": true,
-      "ingredientKeys": [],
-      "acceptedKeys": [
+      "ingredientKeys": [
+        "جرام ماسالا",
+        "زنجبيل",
+        "شطة",
+        "طماطم",
+        "كريمة طبخ",
+        "كمون",
         "زبادي",
         "كركم",
         "كزبرة ناشفة"
       ],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 5,
-        "candidates": [
-          "جرام ماسالا",
-          "زنجبيل",
-          "شطة",
-          "طماطم",
-          "كريمة طبخ",
-          "كمون"
-        ],
-        "count": 3
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1070,7 +1009,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 5 من 6 (جرام ماسالا، زنجبيل، شطة، طماطم، كريمة طبخ، كمون) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 9",
       "dataNote": "Fails: core is 9 (طماطم، كريمة طبخ، جرام ماسالا، كمون، زنجبيل، شطة، زبادي، كركم، كزبرة ناشفة). Butter is a staple and in the name."
     },
     {
@@ -1083,29 +1022,22 @@
         "دجاج"
       ],
       "singleRecipe": true,
-      "ingredientKeys": [],
-      "acceptedKeys": [
+      "ingredientKeys": [
+        "جرام ماسالا",
+        "زبادي",
+        "زنجبيل",
+        "طماطم",
+        "كركم",
+        "كريمة طبخ",
+        "كزبرة ناشفة",
+        "كمون",
         "شطة",
         "كزبرة خضراء",
         "ليمون"
       ],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 5,
-        "candidates": [
-          "جرام ماسالا",
-          "زبادي",
-          "زنجبيل",
-          "طماطم",
-          "كركم",
-          "كريمة طبخ",
-          "كزبرة ناشفة",
-          "كمون"
-        ],
-        "count": 3
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1244,7 +1176,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 5 من 8 (جرام ماسالا، زبادي، زنجبيل، طماطم، كركم، كريمة طبخ، كزبرة ناشفة، كمون) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 11",
       "dataNote": "Fails: core is 11 (زبادي، جرام ماسالا، كمون، كزبرة ناشفة، كركم، زنجبيل، طماطم، كريمة طبخ، ...)."
     },
     {
@@ -1257,25 +1189,19 @@
         "دجاج"
       ],
       "singleRecipe": true,
-      "ingredientKeys": [],
-      "acceptedKeys": [],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 5,
-        "candidates": [
-          "جرام ماسالا",
-          "زبادي",
-          "زنجبيل",
-          "شطة",
-          "كركم",
-          "كزبرة ناشفة",
-          "كمون",
-          "ليمون"
-        ],
-        "count": 3
-      },
+      "ingredientKeys": [
+        "جرام ماسالا",
+        "زبادي",
+        "زنجبيل",
+        "شطة",
+        "كركم",
+        "كزبرة ناشفة",
+        "كمون",
+        "ليمون"
+      ],
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1389,7 +1315,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 5 من 8 (جرام ماسالا، زبادي، زنجبيل، شطة، كركم، كزبرة ناشفة، كمون، ليمون) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 8",
       "dataNote": "Fails: core is 8 (زبادي، ليمون، زنجبيل، جرام ماسالا، شطة، كركم، كمون، كزبرة ناشفة، ...). Spice-heavy marinade, no five."
     },
     {
@@ -1405,15 +1331,16 @@
       "ingredientKeys": [
         "بيض",
         "زيت سمسم",
-        "صويا صوص"
-      ],
-      "acceptedKeys": [
+        "صويا صوص",
+        "بصل أخضر",
+        "صلصة محار",
+        "فلفل أبيض",
         "دجاج",
         "ربيان"
       ],
-      "verdict": "tie-owner",
+      "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج",
           "ربيان"
         ],
@@ -1421,17 +1348,8 @@
           "ربيان"
         ]
       },
-      "tieFor5th": {
-        "slots": 2,
-        "candidates": [
-          "بصل أخضر",
-          "صلصة محار",
-          "فلفل أبيض"
-        ],
-        "count": 2
-      },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1535,7 +1453,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 2 من 3 (بصل أخضر، صلصة محار، فلفل أبيض) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان) مقبول ما يحرق",
+      "note": "كل المكونات الصحيحة: 8 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان) يُحسب صحيح",
       "dataNote": "Fails: protein changes by version (egg-only / chicken / shrimp in Saudi menus) and core in >=2 sources is 7 (بيض، صويا صوص، زيت سمسم، صلصة محار، بصل أخضر، دجاج، فلفل أبيض، نشا/خضار). No five."
     },
     {
@@ -1551,15 +1469,13 @@
         "ريحان",
         "طماطم",
         "خميرة",
-        "دقيق"
-      ],
-      "acceptedKeys": [
+        "دقيق",
         "أوريجانو",
         "عجينة بيتزا"
       ],
       "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1683,7 +1599,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الخمسة الأكثر تكرارا واضحة | زيت الزيتون حُسب «زيت» (أساسي). «عجينة بيتزا» صارت مقبولة.",
+      "note": "كل المكونات الصحيحة: 7 | زيت الزيتون حُسب «زيت» (أساسي). «عجينة بيتزا» تُحسب صحيحة مثل دقيق وخميرة.",
       "dataNote": "Fails (borderline, deliberately not bent): tomato, mozzarella, basil are 5/5; the dough is unresolved (2 sources use ready 'dough', 3 use flour+yeast -> core 6-7 if split), oregano 2/5, parmesan 1/5, and olive oil (in all 5) was treated as the staple 'زيت' — if the owner counts زيت زيتون as a non-staple the core grows again. Not exactly five by a rule that does not depend on a judgement call."
     },
     {
@@ -1695,10 +1611,9 @@
       "nameKeys": [],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1824,25 +1739,7 @@
           "سبانخ": 1,
           "مرق خضار": 1
         },
-        "keys": [
-          "جزر",
-          "حليب",
-          "دقيق",
-          "كرفس",
-          "لحم مفروم",
-          "جبن بارميزان",
-          "جوزة الطيب",
-          "طماطم",
-          "نبيذ أحمر",
-          "بيض",
-          "جبن موتزاريلا",
-          "صفائح لازانيا",
-          "صلصة ورستر",
-          "لحم خنزير مفروم",
-          "لحم مقدد (بانشيتا)",
-          "معجون طماطم",
-          "ورق غار"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "جزر",
@@ -1929,10 +1826,9 @@
       ],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -1987,10 +1883,7 @@
           "قشطة (half-and-half)": 1,
           "دجاج": 1
         },
-        "keys": [
-          "جبن بارميزان",
-          "كريمة طبخ"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "جبن بارميزان",
@@ -2020,21 +1913,14 @@
         "لحم مفروم",
         "معجون طماطم",
         "جبن بارميزان",
-        "طماطم"
+        "طماطم",
+        "أوريجانو",
+        "جزر",
+        "كريمة طبخ"
       ],
-      "acceptedKeys": [],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 1,
-        "candidates": [
-          "أوريجانو",
-          "جزر",
-          "كريمة طبخ"
-        ],
-        "count": 2
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2169,7 +2055,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 1 من 3 (أوريجانو، جزر، كريمة طبخ) — المالك يختار، والباقي يصير مقبولا | الأصل البولوني (بانشيتا، حليب، نبيذ) يختلف عن سباغيتي المطاعم؛ اعتمدنا نسخة المطاعم.",
+      "note": "كل المكونات الصحيحة: 7 | الأصل البولوني (بانشيتا، حليب، نبيذ) يختلف عن سباغيتي المطاعم؛ اعتمدنا نسخة المطاعم.",
       "dataNote": "Fails: core is 7 (لحم مفروم، معجون طماطم، طماطم، جبن بارميزان، أوريجانو، كريمة طبخ، جزر، مرق/نبيذ). Wine is dropped in the halal version but the cream/milk/carrot variations remain. Wikipedia lists the Bologna original (pancetta, milk, wine) which differs from the spaghetti version served in restaurants."
     },
     {
@@ -2182,16 +2068,20 @@
       "singleRecipe": true,
       "ingredientKeys": [
         "قوالب تاكو",
-        "معجون طماطم"
-      ],
-      "acceptedKeys": [
+        "معجون طماطم",
+        "أوريجانو",
+        "جبن شيدر",
+        "خس",
+        "طماطم",
+        "كريمة حامضة",
+        "كمون",
         "دجاج",
         "ربيان",
         "لحم مفروم"
       ],
-      "verdict": "tie-owner",
+      "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج",
           "ربيان",
           "لحم مفروم"
@@ -2201,20 +2091,8 @@
           "ربيان"
         ]
       },
-      "tieFor5th": {
-        "slots": 3,
-        "candidates": [
-          "أوريجانو",
-          "جبن شيدر",
-          "خس",
-          "طماطم",
-          "كريمة حامضة",
-          "كمون"
-        ],
-        "count": 2
-      },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2340,7 +2218,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 3 من 6 (أوريجانو، جبن شيدر، خس، طماطم، كريمة حامضة، كمون) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان، لحم مفروم) مقبول ما يحرق",
+      "note": "كل المكونات الصحيحة: 11 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان، لحم مفروم) يُحسب صحيح",
       "dataNote": "Fails: core is 9 (لحم مفروم، معجون طماطم، قوالب تاكو، جبن شيدر، خس، طماطم، كريمة حامضة، كمون، أوريجانو، ...). Also beef vs chicken vs shrimp tacos in Saudi restaurants; 'Tacos' in Mexico (barbacoa etc.) is another version."
     },
     {
@@ -2354,15 +2232,22 @@
       "ingredientKeys": [
         "تورتيلا",
         "سالسا",
-        "كمون"
-      ],
-      "acceptedKeys": [
+        "كمون",
+        "أوريجانو",
+        "بابريكا",
+        "جبن شيدر",
+        "ذرة",
+        "رز",
+        "شطة بودرة",
+        "فاصوليا مطبوخة",
+        "فلفل رومي",
+        "كريمة حامضة",
         "دجاج",
         "لحم مفروم"
       ],
-      "verdict": "tie-owner",
+      "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج",
           "لحم مفروم"
         ],
@@ -2370,23 +2255,8 @@
           "لحم مفروم"
         ]
       },
-      "tieFor5th": {
-        "slots": 2,
-        "candidates": [
-          "أوريجانو",
-          "بابريكا",
-          "جبن شيدر",
-          "ذرة",
-          "رز",
-          "شطة بودرة",
-          "فاصوليا مطبوخة",
-          "فلفل رومي",
-          "كريمة حامضة"
-        ],
-        "count": 2
-      },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2542,7 +2412,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 2 من 9 (أوريجانو، بابريكا، جبن شيدر، ذرة، رز، شطة بودرة، فاصوليا مطبوخة، فلفل رومي، كريمة حامضة) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم مفروم) مقبول ما يحرق",
+      "note": "كل المكونات الصحيحة: 14 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم مفروم) يُحسب صحيح",
       "dataNote": "Fails: core is 10+ (دجاج، تورتيلا، رز، فاصوليا، ذرة، جبن، سالسا، كريمة حامضة، فلفل رومي، كمون، ...). Chicken vs beef versions also exist in Saudi menus."
     },
     {
@@ -2559,26 +2429,18 @@
         "أفوكادو",
         "فلفل رومي",
         "كمون",
-        "ليمون"
-      ],
-      "acceptedKeys": [
+        "ليمون",
+        "تورتيلا",
+        "شطة بودرة",
+        "كريمة حامضة",
+        "كزبرة خضراء",
         "بابريكا",
         "جبن شيدر",
         "سالسا"
       ],
-      "verdict": "tie-owner",
-      "tieFor5th": {
-        "slots": 1,
-        "candidates": [
-          "تورتيلا",
-          "شطة بودرة",
-          "كريمة حامضة",
-          "كزبرة خضراء"
-        ],
-        "count": 3
-      },
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2725,7 +2587,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 1 من 4 (تورتيلا، شطة بودرة، كريمة حامضة، كزبرة خضراء) — المالك يختار، والباقي يصير مقبولا",
+      "note": "كل المكونات الصحيحة: 11",
       "dataNote": "Fails: core is 11 (ليمون، كمون، فلفل رومي، تورتيلا، كريمة حامضة، أفوكادو، كزبرة خضراء، بابريكا، سالسا/جبن). Toppings vs marinade boundary is not fixed across recipes."
     },
     {
@@ -2737,10 +2599,9 @@
       "nameKeys": [],
       "singleRecipe": false,
       "ingredientKeys": [],
-      "acceptedKeys": [],
       "verdict": "second-version",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -2818,17 +2679,7 @@
           "ليمون": 1,
           "بهارات ناتشوز": 1
         },
-        "keys": [
-          "جبن شيدر",
-          "شيبس تورتيلا",
-          "كريمة حامضة",
-          "زيتون",
-          "سالسا",
-          "طماطم",
-          "فاصوليا سوداء",
-          "فلفل حار",
-          "لحم مفروم"
-        ],
+        "keys": [],
         "ranked": [
           {
             "key": "جبن شيدر",
@@ -2884,30 +2735,22 @@
         "جبن بارميزان",
         "خردل",
         "خس",
-        "ليمون"
-      ],
-      "acceptedKeys": [
+        "ليمون",
+        "خبز",
+        "صلصة ورستر",
         "دجاج"
       ],
-      "verdict": "tie-owner",
+      "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج"
         ],
         "fromNotes": [
           "دجاج"
         ]
       },
-      "tieFor5th": {
-        "slots": 1,
-        "candidates": [
-          "خبز",
-          "صلصة ورستر"
-        ],
-        "count": 2
-      },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -3005,7 +2848,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "تعادل على المركز الخامس: 1 من 2 (خبز، صلصة ورستر) — المالك يختار، والباقي يصير مقبولا | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج) مقبول ما يحرق",
+      "note": "كل المكونات الصحيحة: 7 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج) يُحسب صحيح",
       "dataNote": "Fails (close): core by the rule is 6, not 5 — خس، جبن بارميزان، ليمون، خبز (خبز/كروتون)، خردل ديجون in 3/3 and صلصة ورستر in 2/3 — and the mayonnaise/anchovy/egg dressing differs by recipe. Saudi menus mostly serve it with grilled chicken, which is a second version. Do not bend (ورستر is not in the BRIEF vocabulary and a typed team would not say it)."
     },
     {
@@ -3021,15 +2864,13 @@
         "جبن فيتا",
         "خيار",
         "زيتون",
-        "طماطم"
-      ],
-      "acceptedKeys": [
+        "طماطم",
         "فلفل رومي",
         "خل"
       ],
       "verdict": "pass",
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -3162,7 +3003,7 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الخمسة الأكثر تكرارا واضحة",
+      "note": "كل المكونات الصحيحة: 7",
       "dataNote": "Fails (close): core is 7 — طماطم، خيار، جبن فيتا، زيتون، أوريجانو in 5/5, plus فلفل رومي in 4/5 recipes (Wikipedia: 'common addition') and خل in 3/5. Red onion and olive oil removed as staples (بصل / زيت). Would be five only if bell pepper and vinegar were dropped, which the sources do not support. SBS recipe also opened (olive oil, balsamic, oregano ... list truncated in its markup) and not counted."
     },
     {
@@ -3178,16 +3019,14 @@
         "كريمة حامضة",
         "دقيق",
         "فطر",
-        "مكرونة"
-      ],
-      "acceptedKeys": [
+        "مكرونة",
         "دجاج",
         "لحم بقر",
         "مرق لحم"
       ],
       "verdict": "pass",
       "proteinVariant": {
-        "accepted": [
+        "keys": [
           "دجاج",
           "لحم بقر",
           "مرق لحم"
@@ -3197,7 +3036,7 @@
         ]
       },
       "coreCheck": {
-        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
         "sources": [
           {
             "id": "s1",
@@ -3289,9 +3128,9 @@
         ]
       },
       "status": "pending-owner",
-      "note": "الخمسة الأكثر تكرارا واضحة | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر، مرق لحم) مقبول ما يحرق | «مكرونة» من الخمسة لأنها في 2 من 3 مصادر (يُقدَّم عليها)؛ قد ترى أنها طبق جانبي.",
+      "note": "كل المكونات الصحيحة: 8 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر، مرق لحم) يُحسب صحيح | «مكرونة» من الخمسة لأنها في 2 من 3 مصادر (يُقدَّم عليها)؛ قد ترى أنها طبق جانبي.",
       "dataNote": "Fails: core is 7 — لحم بقر، فطر (2/3 counted; Wikipedia says 'common'), دقيق، مرق لحم، خردل، كريمة حامضة (+ مكرونة in serving) — and Saudi restaurants also serve chicken stroganoff, a second version. Original is mustard + smetana (Wikipedia), mushrooms/flour/broth are later variants. 'كريمة حامضة' is not in the BRIEF vocabulary."
     }
   ],
-  "rule": "spec §10 amendment 2026-12-18 (accepted ingredients)"
+  "rule": "spec §10.2 (every true core ingredient counts) + §10.1 (protein variants)"
 }
