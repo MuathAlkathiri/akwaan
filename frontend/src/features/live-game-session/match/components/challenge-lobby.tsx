@@ -129,6 +129,7 @@ export function ChallengeLobby({
                   value={joinUrl}
                   size={184}
                   enlargedTitle="باركود الانضمام، اضغط عشان تكبّره"
+                  enlargedVariant="ticket"
                   className="rounded-none border-0 p-0"
                 />
               ) : null}
