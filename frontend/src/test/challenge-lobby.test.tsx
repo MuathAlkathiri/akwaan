@@ -93,8 +93,9 @@ describe("the challenge lobby while a player is missing", () => {
       name: /ناقصنا لاعب/,
     });
     expect(title).toHaveTextContent("ناقصنا لاعب، امسح وادخل");
-    expect(screen.getByTestId("challenge-lobby-ticket").className).toContain(
-      "motion-safe:animate-lobby-glow",
+    // No glow around the ticket: only its purple shadow, in both states.
+    expect(screen.getByTestId("challenge-lobby-ticket").className).not.toMatch(
+      /lobby-glow/,
     );
     const waiting = screen.getByTestId("challenge-lobby-waiting");
     expect(waiting).toBeDisabled();

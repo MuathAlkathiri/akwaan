@@ -133,8 +133,8 @@ export function Header({
   merged?: boolean;
   variant?: "default" | "match";
   /**
-   * Match bar only: the bar lies clear over a navy page (the challenge lobby)
-   * instead of on its own white strip. Only its background changes.
+   * Match bar only: the bar lies clear over the challenge lobby's page (white
+   * with rays) instead of on its own white strip. Only its background changes.
    */
   onNavy?: boolean;
   /** Match bar only: a control at the far end, opposite the logo. */

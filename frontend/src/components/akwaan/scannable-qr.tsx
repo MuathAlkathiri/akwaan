@@ -87,7 +87,7 @@ export function ScannableQr({
             "sm:max-w-[min(calc(90vw/var(--host-zoom,1)),calc(90vh/var(--host-zoom,1)),32rem)]",
             // The lobby ticket's frame: gold border, 22px corners, two-layer offset shadow.
             ticket &&
-              "gap-0 overflow-hidden rounded-[22px] border-8 border-lobby-gold bg-white p-0 text-lobby-bg ring-0 shadow-[7px_8px_0_hsl(var(--lobby-shadow-1)),14px_16px_0_hsl(var(--lobby-shadow-2))]",
+              "gap-0 overflow-hidden rounded-[22px] border-8 border-lobby-gold bg-white p-0 text-lobby-ink ring-0 shadow-[7px_8px_0_hsl(var(--lobby-shadow-1)),14px_16px_0_hsl(var(--lobby-shadow-2))]",
           )}
         >
           <DialogHeader

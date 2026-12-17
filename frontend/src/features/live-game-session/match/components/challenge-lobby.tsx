@@ -18,7 +18,7 @@ import { LOBBY_TEAM_CHARACTERS } from "./lobby-team-characters";
 import { PreflightTeamPanel } from "./preflight-team-panel";
 
 /**
- * The host's challenge lobby: the pre-challenge screen in the navy, retro look,
+ * The host's challenge lobby: the pre-challenge screen in the retro look,
  * for the challenges listed in `lobby-challenges.ts` on a screen 1024px wide or
  * more. Every other challenge, and every phone, keeps `ChallengePreflight`.
  *
@@ -89,9 +89,9 @@ export function ChallengeLobby({
       data-testid="challenge-lobby"
       data-state={ready ? "ready" : "wait"}
       className={cn(
-        // No background of its own: the navy, the rays and the planet are the
+        // No background of its own: the white, the rays and the planet are the
         // whole page's (`ChallengeLobbyBackdrop`, drawn by the Match shell).
-        "relative isolate flex w-full flex-1 flex-col font-body text-lobby-bg",
+        "relative isolate flex w-full flex-1 flex-col font-body text-lobby-ink",
       )}
     >
       <div className="relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between gap-3 px-8 pb-[22px] pt-4">
@@ -107,9 +107,8 @@ export function ChallengeLobby({
             aria-labelledby="challenge-lobby-ticket-title"
             data-testid="challenge-lobby-ticket"
             className={cn(
-              "me-3.5 flex w-[330px] flex-none flex-col items-center rounded-[22px] border-8 border-lobby-gold bg-white px-[18px] pb-[11px]",
+              "me-3.5 flex w-[330px] flex-none flex-col items-center rounded-[22px] border-8 border-lobby-gold bg-white px-[18px] pb-[7px]",
               "shadow-[7px_8px_0_hsl(var(--lobby-shadow-1)),14px_16px_0_hsl(var(--lobby-shadow-2))]",
-              !ready && "motion-safe:animate-lobby-glow",
             )}
           >
             <h2
@@ -160,12 +159,14 @@ export function ChallengeLobby({
 
         {/* Back to the board at the side, the start button in the middle. The
             two start buttons share one cell of one fixed width, whatever the
-            waiting line names; a long team name is cut, not widened. */}
+            waiting line names; a long team name is cut, not widened. The
+            waiting bar is narrower than the cell and kept to its far side
+            from the ticket, so it stays clear of the ticket's shadow. */}
         <div className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-5">
           {error && (
             <p
               role="alert"
-              className="absolute inset-x-0 bottom-full mx-auto mb-3 w-fit max-w-[640px] rounded-2xl border-2 border-lobby-bg bg-brand-coral px-4 py-2 text-center font-bold text-lobby-bg"
+              className="absolute inset-x-0 bottom-full mx-auto mb-3 w-fit max-w-[640px] rounded-2xl border-2 border-lobby-ink bg-brand-coral px-4 py-2 text-center font-bold text-lobby-ink"
             >
               {error}
             </p>
@@ -176,7 +177,7 @@ export function ChallengeLobby({
               disabled={busy}
               onClick={onCancel}
               data-testid="preflight-back-to-board"
-              className="inline-flex h-[50px] items-center gap-2.5 rounded-[14px] border-[3px] border-white bg-lobby-bg px-5 font-lalezar text-[21px] leading-none text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lobby-shadow-1 disabled:opacity-60"
+              className="inline-flex h-[50px] items-center gap-2.5 rounded-[14px] border-[3px] border-white bg-lobby-ink px-5 font-lalezar text-[21px] leading-none text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lobby-shadow-1 disabled:opacity-60"
             >
               <ArrowRight className="size-[18px]" strokeWidth={2} aria-hidden />
               {cancelling ? "نرجع للوحة…" : "ارجع للوحة"}
@@ -190,7 +191,7 @@ export function ChallengeLobby({
               aria-hidden={ready || undefined}
               data-testid="challenge-lobby-waiting"
               className={cn(
-                "inline-flex h-[66px] w-[420px] min-w-0 items-center justify-center gap-3 rounded-[18px] border-[3px] border-dashed border-lobby-line bg-lobby-ray px-[30px] font-lalezar text-[25px] leading-none text-white [grid-area:1/1]",
+                "inline-flex h-[66px] w-[370px] min-w-0 items-center justify-center gap-3 justify-self-start rounded-[18px] border-[3px] border-dashed border-lobby-line bg-lobby-waiting px-[30px] font-lalezar text-[25px] leading-none text-white [grid-area:1/1]",
                 ready && "invisible",
               )}
             >
@@ -214,14 +215,14 @@ export function ChallengeLobby({
               onClick={onLaunch}
               data-testid="preflight-start"
               className={cn(
-                "inline-flex h-[66px] w-[420px] items-center justify-center gap-3 whitespace-nowrap rounded-[18px] border-[3px] border-lobby-bg bg-lobby-gold px-[30px] font-lalezar text-[29px] leading-none text-lobby-bg [grid-area:1/1]",
+                "inline-flex h-[66px] w-[420px] items-center justify-center gap-3 whitespace-nowrap rounded-[18px] border-[3px] border-lobby-ink bg-lobby-gold px-[30px] font-lalezar text-[29px] leading-none text-lobby-ink [grid-area:1/1]",
                 "shadow-[4px_5px_0_hsl(var(--lobby-shadow-1)),8px_10px_0_hsl(var(--lobby-shadow-2))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white",
                 !ready && "invisible",
                 busy && "opacity-80",
               )}
             >
               <Play
-                className="size-5 fill-lobby-bg"
+                className="size-5 fill-lobby-ink"
                 strokeWidth={2}
                 aria-hidden
               />
@@ -274,17 +275,17 @@ function LobbyTitle({
     starting !== undefined ? preflight.teams[starting] : undefined;
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-white">
-      <h1 className="font-lalezar text-[70px] font-normal leading-[80px] [text-shadow:3px_3px_0_hsl(var(--lobby-shadow-1)),6px_6px_0_hsl(var(--lobby-shadow-2))]">
+      <h1 className="font-lalezar text-[70px] font-normal leading-[80px] text-lobby-ink [text-shadow:3px_3px_0_hsl(var(--lobby-line)),6px_6px_0_hsl(var(--lobby-shadow-1))]">
         {preflight.challengeName}
       </h1>
       {preflight.worldName && (
         // The World on a small light sticker: read at a glance, quieter than
-        // the title. On the navy its shadow is the lobby's purple, not navy.
+        // the title. Its shadow is the lobby's purple, not navy.
         <span
           data-testid="challenge-lobby-world"
           className={cn(
             STICKER.small,
-            "-rotate-1 rounded-[10px] bg-lobby-panel px-3.5 py-[3px] text-[16px] font-bold leading-[24px] text-lobby-bg shadow-[3px_4px_0_hsl(var(--lobby-shadow-1))]",
+            "-rotate-1 rounded-[10px] bg-lobby-panel px-3.5 py-[3px] text-[16px] font-bold leading-[24px] text-lobby-ink shadow-[3px_4px_0_hsl(var(--lobby-shadow-1))]",
           )}
         >
           {preflight.worldName}
@@ -293,7 +294,7 @@ function LobbyTitle({
       {startingTeam && (
         <span
           data-testid="challenge-lobby-starting"
-          className="flex items-center gap-2 rounded-[10px] border-2 border-white bg-lobby-bg px-4 py-[5px] text-[16px] font-bold"
+          className="flex items-center gap-2 rounded-[10px] border-2 border-white bg-lobby-ink px-4 py-[5px] text-[16px] font-bold"
         >
           <span
             aria-hidden
@@ -346,7 +347,7 @@ function HowToPlay({ challengeKey }: { challengeKey: string }) {
     >
       <h2
         id="challenge-lobby-how"
-        className="self-start rounded-[10px] border-2 border-lobby-shadow-1 bg-lobby-bg px-[18px] pb-[5px] pt-[3px] font-lalezar text-[23px] leading-[30px] text-white"
+        className="self-start rounded-[10px] border-2 border-lobby-shadow-1 bg-lobby-ink px-[18px] pb-[5px] pt-[3px] font-lalezar text-[23px] leading-[30px] text-white"
       >
         كيف تنلعب
       </h2>
@@ -372,7 +373,7 @@ function HowToPlay({ challengeKey }: { challengeKey: string }) {
               CARD_LOOK[key].card,
             )}
           >
-            <div className="grid flex-1 place-items-center overflow-hidden rounded-xl border-2 border-lobby-bg bg-lobby-panel bg-[radial-gradient(hsl(var(--lobby-line))_1.5px,transparent_1.7px)] bg-[length:9px_9px]">
+            <div className="grid flex-1 place-items-center overflow-hidden rounded-xl border-2 border-lobby-ink bg-lobby-panel bg-[radial-gradient(hsl(var(--lobby-line))_1.5px,transparent_1.7px)] bg-[length:9px_9px]">
               <div className="aspect-[200/120] w-full">
                 {motion?.stages[key]}
               </div>
@@ -395,13 +396,16 @@ function HowToPlay({ challengeKey }: { challengeKey: string }) {
   );
 }
 
-/** The ticket's tear line: two notches and a dotted gold rule. */
+/**
+ * The ticket's tear line: two white notches in a 3px gold edge, open where
+ * they meet the ticket's frame, and a dotted gold rule.
+ */
 function Perforation() {
   return (
     <div aria-hidden className="-mx-[18px] flex h-7 items-center self-stretch">
-      <span className="-ms-2 h-7 w-5 rounded-e-[14px] bg-lobby-bg" />
+      <span className="-ms-2 h-7 w-5 rounded-e-[14px] border-[3px] border-s-0 border-lobby-gold bg-white" />
       <span className="mx-2 flex-1 border-t-4 border-dotted border-lobby-gold" />
-      <span className="-me-2 h-7 w-5 rounded-s-[14px] bg-lobby-bg" />
+      <span className="-me-2 h-7 w-5 rounded-s-[14px] border-[3px] border-e-0 border-lobby-gold bg-white" />
     </div>
   );
 }
@@ -435,7 +439,7 @@ function LobbyTeam({
       {team.ready ? (
         <span
           className={cn(
-            "size-14 rounded-full border-[3px] border-lobby-bg p-1.5",
+            "size-14 rounded-full border-[3px] border-lobby-ink p-1.5",
             first
               ? "bg-[hsl(var(--team-a)/0.16)]"
               : "bg-[hsl(var(--team-b)/0.16)]",
@@ -447,7 +451,7 @@ function LobbyTeam({
         <span
           aria-hidden
           className={cn(
-            "grid size-14 place-items-center rounded-full border-[3px] border-lobby-bg font-lalezar text-[34px] leading-none text-white motion-safe:animate-lobby-pulse",
+            "grid size-14 place-items-center rounded-full border-[3px] border-lobby-ink font-lalezar text-[34px] leading-none text-white motion-safe:animate-lobby-pulse",
             first ? "bg-team-a" : "bg-team-b [--lobby-pulse:var(--team-b)]",
           )}
         >
@@ -456,7 +460,7 @@ function LobbyTeam({
       )}
       <span
         title={team.teamName}
-        className="max-w-full truncate font-lalezar text-[21px] leading-6"
+        className="max-w-full truncate font-lalezar text-[21px] leading-[28px]"
       >
         {team.teamName}
       </span>
@@ -465,7 +469,7 @@ function LobbyTeam({
         aria-label={`عدد المتصلين في ${team.teamName}: ${team.connectedCount}`}
         data-testid={`challenge-lobby-count-${team.teamId}`}
         className={cn(
-          "relative h-[30px] min-w-[38px] rounded-md bg-lobby-bg px-[9px] text-center text-[20px] font-bold leading-[30px]",
+          "relative h-[30px] min-w-[38px] rounded-md bg-lobby-ink px-[9px] text-center text-[20px] font-bold leading-[30px]",
           "before:absolute before:inset-x-0 before:top-[48%] before:h-[4%] before:bg-black/50 before:content-['']",
           team.ready ? "text-white" : "text-lobby-gold",
         )}

@@ -336,11 +336,17 @@
     --team-2-fill-foreground: 40 45% 99%;
 
     /* ── Challenge lobby ─────────────────────────────────────────────────── */
-    /* The navy, retro look of the host's challenge lobby, named as the owner's
+    /* The retro look of the host's challenge lobby, named as the owner's
        reference names them, for the question and result screens to reuse.
        Where a colour is already in the identity it is that colour, not a copy. */
-    --lobby-bg: var(--brand-navy);
-    --lobby-ray: 248 44% 21%;
+    /* The page is white; the navy is the ink of its text, borders and shapes. */
+    --lobby-bg: 0 0% 100%;
+    --lobby-ink: var(--brand-navy);
+    /* The waiting bar under the ticket: a fixed navy, never the World's rays. */
+    --lobby-waiting: 247 38% 23%;
+    /* The colour of the lobby's rays only, set per World on the backdrop
+       (`lobby-world-rays.ts`). A whole colour, not an HSL triplet. */
+    --world-ray: #efeafc;
     --lobby-gold: var(--brand-gold);
     --lobby-card-1: 254 53% 57%;
     --lobby-card-2: 254 41% 44%;
