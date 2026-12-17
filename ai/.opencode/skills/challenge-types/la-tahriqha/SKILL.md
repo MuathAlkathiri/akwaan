@@ -117,8 +117,41 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
 - **What counts:** a dish's `ingredientKeys` are **every** true core ingredient
   (at least five, no upper limit; protein variants included unless the dish
   name states the protein). Any of them counts as correct. Scoring is unchanged:
-  3 / 4 / 7 for five correct (full dish). **Any pick that is not one of the
+  3 correct = 3, 4 = 4, 5 = 7 (full dish). **Any pick that is not one of the
   dish's ingredients burns the dish** (0). Feedback only at resolution.
+- **Parent/sibling rule (Data):** the captain types the natural word. If the
+  dish has جبن موزاريلا and he types «جبن», جبن is not one of its keys and the
+  dish burns. So when a pantry parent, child or near sibling of a core key is
+  something players would call correct for that dish, list it in `typedKeys`
+  too (pizza with mozzarella → `جبن موزاريلا` and `جبن`). Staple parents (سكر،
+  زيت، بصل…) need nothing: their pick is refused, not burned. The pantry's
+  groups (general ← specific and siblings):
+  - لحم ← لحم غنم، لحم بقر، لحم حاشي، لحم مفروم
+  - سمك ← هامور، كنعد، سلمون، تونة، سردين، أنشوفة، زبيدي
+  - جبن ← جبن موزاريلا، جبن شيدر، جبن بارميزان، جبن فيتا، جبن أبيض، جبن حلوم، جبن كريمي، جبن قشقوان، ماسكربوني، ريكوتا، صلصة جبن
+  - خبز ← خبز محمص، توست، صامولي، رقاق، تميس، خبز فرنسي، تورتيلا، بقسماط
+  - عجين ← جلاش، عجينة بف، عجينة كنافة
+  - طماطم ← صلصة طماطم، كاتشب
+  - كزبرة ← كزبرة ناشفة
+  - فلفل رومي ← فلفل حار، فلفل مشوي، شطة، بابريكا
+  - ليمون ← ليمون أسود، ليمون مخلل، ملح ليمون
+  - حليب ← حليب مكثف، حليب مبخر، حليب بودرة، حليب جوز الهند
+  - زبادي ← لبن، لبنة
+  - كريمة ← كريمة مخفوقة، كريمة حامضة، قشطة
+  - مكسرات ← لوز، فستق، جوز، بندق، كاجو، صنوبر، فول سوداني، بيكان
+  - فاصوليا خضراء ← فاصوليا بيضاء، فاصوليا حمراء، فاصوليا سوداء، لوبيا
+  - دقيق ← دقيق بر، دقيق ذرة، سميد
+  - قمح ← جريش، برغل، فريكة
+  - معكرونة ← شعيرية، لسان عصفور، نودلز
+  - خل ← خل بلسمي
+  - شاي ← شاي أخضر
+  - شوكولاتة ← شوكولاتة بيضاء، كاكاو
+  - تمر ← دبس
+  - توت ← توت أزرق، توت بري
+  - يانسون ← يانسون نجمي
+  - بسكويت ← بسكويت ليدي فنقرز
+  - مخلل ← ليمون مخلل، عنبة
+  - فواكه مشكلة ← تفاح، موز، فراولة، أناناس، عنب، كيوي، مانجو
 - **Staple rule:** the staples are offered like any ingredient, but a pick is
   refused — no score, no burn, not added — with
   «هذا من المكونات الأساسية، اختر غيره». The exact list
