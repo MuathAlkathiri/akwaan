@@ -21,17 +21,23 @@ import {
 } from './team-action-assignment';
 import { toSafeQuestionMedia } from './safe-question-media';
 import {
+  isLaTahriqhaStapleKey,
   LaTahriqhaDishGrade,
   scoreLaTahriqhaDish,
 } from '../../world-content/domain/la-tahriqha-content.policy';
 import {
+  LA_TAHRIQHA_CORRECT_COUNT,
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
   LA_TAHRIQHA_DISH_COUNT,
   LA_TAHRIQHA_INGREDIENT_COUNT,
   LA_TAHRIQHA_MAX_SELECTION,
   LA_TAHRIQHA_MIN_SELECTION,
+  LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
   LA_TAHRIQHA_SLUG,
+  LA_TAHRIQHA_STAPLE_KEYS,
+  LA_TAHRIQHA_STAPLE_MESSAGE_AR,
 } from '../../world-content/domain/world-content.constants';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
 /**
@@ -75,13 +81,37 @@ export interface LaTahriqhaRuntimeIngredient {
   correct: boolean;
 }
 
+/**
+ * One entry of the Food World's pantry (answer-library kind `ingredient`), as a
+ * typed launch snapshots it. `key` is the library canonicalKey, already in
+ * `normalizeAnswer` form; `forms` are the spellings the phone may match on.
+ */
+export interface LaTahriqhaPantryEntry {
+  key: string;
+  label: string;
+  forms: string[];
+}
+
 export interface LaTahriqhaRuntimeDish {
   /** The ContentItem this dish was composed from. */
   id: string;
   dishName: string;
   dishNote?: string;
   media?: unknown;
-  /** Presentation order, shuffled once at launch and then fixed. */
+  /**
+   * Absent means `cards`, so every runtime persisted before typed mode existed
+   * stays valid. A launch never mixes the two.
+   */
+  inputMode?: 'cards' | 'typed';
+  /**
+   * Typed only: pantry keys named in the dish title (دجاج in كبسة دجاج). A pick
+   * of one is refused rather than burned. Projected only after resolution.
+   */
+  nameKeys?: string[];
+  /**
+   * Cards: the eight cards in presentation order, shuffled once at launch.
+   * Typed: the five, `{ localId: pantry key, label, correct: true }`.
+   */
   ingredients: LaTahriqhaRuntimeIngredient[];
   /** This dish's resolved window in seconds — authored, or the baseline. */
   timerSeconds: number;
@@ -95,6 +125,11 @@ export interface LaTahriqhaTeamDishResult extends LaTahriqhaDishGrade {
   lockReason: LaTahriqhaLockReason;
   /** Who held قائد الطبق for this team on this dish. */
   captainParticipantId: string;
+  /**
+   * Typed only: pantry label for every key this team picked, so the reveal can
+   * name a burning pick that is not among the five.
+   */
+  selectedLabels?: Record<string, string>;
 }
 
 export interface LaTahriqhaDishResult {
@@ -143,6 +178,79 @@ const lockedOf = (state: GameplayModeState) =>
   parse<Record<string, boolean>>(state.lockedJson ?? '{}', 'locks');
 const currentDish = (state: GameplayModeState) =>
   dishesOf(state)[Number(state.currentDishIndex)];
+const pantryOf = (state: GameplayModeState) =>
+  parse<LaTahriqhaPantryEntry[]>(state.pantryJson, 'pantry');
+
+type LaTahriqhaInputMode = 'cards' | 'typed';
+
+/** A launch never mixes modes, so the first dish speaks for the runtime. */
+const runtimeMode = (dishes: LaTahriqhaRuntimeDish[]): LaTahriqhaInputMode =>
+  dishes[0]?.inputMode === 'typed' ? 'typed' : 'cards';
+
+const isTyped = (state: GameplayModeState) =>
+  runtimeMode(dishesOf(state)) === 'typed';
+
+const nonEmpty = (value: unknown): value is string =>
+  typeof value === 'string' && value.trim().length > 0;
+
+/**
+ * The typed-launch pantry: unique keys already in `normalizeAnswer` form, each
+ * with a label. Refused rather than repaired, so a pick can only ever be
+ * compared against the exact keys the launch snapshotted.
+ */
+function validatePantry(pantry: unknown): LaTahriqhaPantryEntry[] {
+  if (
+    !Array.isArray(pantry) ||
+    !pantry.length ||
+    pantry.some(
+      (entry: Partial<LaTahriqhaPantryEntry>) =>
+        !entry ||
+        !nonEmpty(entry.key) ||
+        normalizeAnswer(entry.key) !== entry.key ||
+        !nonEmpty(entry.label) ||
+        !Array.isArray(entry.forms) ||
+        entry.forms.some((form) => typeof form !== 'string'),
+    ) ||
+    new Set(pantry.map((entry: LaTahriqhaPantryEntry) => entry.key)).size !==
+      pantry.length
+  ) {
+    return fail('لا تحرقها typed needs a pantry of unique normalized keys');
+  }
+  return (pantry as LaTahriqhaPantryEntry[]).map((entry) => ({
+    key: entry.key,
+    label: entry.label,
+    forms: [...entry.forms],
+  }));
+}
+
+/**
+ * A typed dish carries exactly its five, every one a pantry key and every one
+ * correct: there are no distractor cards, because any other pantry key is one.
+ */
+function typedDishInvalid(
+  dish: LaTahriqhaRuntimeDish,
+  pantryKeys: ReadonlySet<string>,
+): boolean {
+  return (
+    dish.inputMode !== 'typed' ||
+    !dish.dishName?.trim() ||
+    dish.ingredients?.length !== LA_TAHRIQHA_CORRECT_COUNT ||
+    new Set(dish.ingredients.map((item) => item.localId)).size !==
+      LA_TAHRIQHA_CORRECT_COUNT ||
+    dish.ingredients.some(
+      (item) =>
+        !nonEmpty(item.localId) ||
+        !pantryKeys.has(item.localId) ||
+        !nonEmpty(item.label) ||
+        item.correct !== true,
+    ) ||
+    (dish.nameKeys !== undefined &&
+      (!Array.isArray(dish.nameKeys) ||
+        dish.nameKeys.some((nameKey) => !nonEmpty(nameKey)))) ||
+    !Number.isInteger(dish.timerSeconds) ||
+    dish.timerSeconds <= 0
+  );
+}
 
 /**
  * Running internal totals from the dishes already resolved.
@@ -189,6 +297,21 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
   const results = resultsOf(state);
   const selections = selectionsOf(state);
   const locked = lockedOf(state);
+  if (
+    Array.isArray(dishes) &&
+    dishes.some(
+      (dish) => dish?.inputMode !== undefined && dish.inputMode !== 'cards',
+    )
+  ) {
+    return validateTypedRuntime(
+      state,
+      dishes,
+      teams,
+      results,
+      selections,
+      locked,
+    );
+  }
   if (
     dishes.length !== LA_TAHRIQHA_DISH_COUNT ||
     new Set(dishes.map((dish) => dish.id)).size !== LA_TAHRIQHA_DISH_COUNT ||
@@ -258,6 +381,70 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
   };
 }
 
+/**
+ * The typed branch of {@link validateRuntime}. Same progress, team and
+ * selection invariants as cards, except that a live selection is a subset of
+ * the launch pantry rather than of the dish's own cards — any pantry key may be
+ * picked, and every one outside the five burns.
+ */
+function validateTypedRuntime(
+  state: GameplayModeState,
+  dishes: LaTahriqhaRuntimeDish[],
+  teams: string[],
+  results: LaTahriqhaDishResult[],
+  selections: Record<string, string[]>,
+  locked: Record<string, boolean>,
+): GameplayModeState {
+  const pantry = validatePantry(pantryOf(state));
+  const pantryKeys = new Set(pantry.map((entry) => entry.key));
+  if (
+    dishes.length !== LA_TAHRIQHA_DISH_COUNT ||
+    new Set(dishes.map((dish) => dish.id)).size !== LA_TAHRIQHA_DISH_COUNT ||
+    dishes.some((dish) => typedDishInvalid(dish, pantryKeys))
+  ) {
+    return fail(
+      'لا تحرقها typed needs three dishes of five pantry ingredients each',
+    );
+  }
+  if (teams.length !== 2 || new Set(teams).size !== 2) {
+    return fail('لا تحرقها requires exactly two teams');
+  }
+  if (
+    !PHASES.includes(String(state.phase) as (typeof PHASES)[number]) ||
+    !Number.isInteger(state.currentDishIndex) ||
+    Number(state.currentDishIndex) < 0 ||
+    Number(state.currentDishIndex) >= LA_TAHRIQHA_DISH_COUNT ||
+    results.length > LA_TAHRIQHA_DISH_COUNT
+  ) {
+    return fail('لا تحرقها progress is incomplete');
+  }
+  for (const teamId of teams) {
+    const picked = selections[teamId] ?? [];
+    if (
+      !Array.isArray(picked) ||
+      picked.length > LA_TAHRIQHA_MAX_SELECTION ||
+      new Set(picked).size !== picked.length ||
+      picked.some((key) => !pantryKeys.has(key))
+    ) {
+      return fail('A لا تحرقها selection is not a subset of the pantry');
+    }
+  }
+  parseTeamActionAssignments(state.teamActionJson);
+  return {
+    ...state,
+    dishesJson: JSON.stringify(dishes),
+    pantryJson: JSON.stringify(pantry),
+    teamIdsJson: JSON.stringify(teams),
+    resultsJson: JSON.stringify(results),
+    selectionsJson: JSON.stringify(
+      Object.fromEntries(teams.map((id) => [id, selections[id] ?? []])),
+    ),
+    lockedJson: JSON.stringify(
+      Object.fromEntries(teams.map((id) => [id, locked[id] === true])),
+    ),
+  };
+}
+
 function validateRound(state: GameplayModeState): GameplayModeState {
   if (
     !PHASES.includes(String(state.phase) as (typeof PHASES)[number]) ||
@@ -268,15 +455,25 @@ function validateRound(state: GameplayModeState): GameplayModeState {
   return state;
 }
 
+/**
+ * Cards name a card (`ingredientId`); typed names a pantry key
+ * (`ingredientKey`). Exactly one of the two; the reducer refuses the one that
+ * does not match the runtime's mode.
+ */
 function ingredientPayload(
   payload: GameplayCommandPayload,
 ): GameplayCommandPayload {
+  const named = ['ingredientId', 'ingredientKey'].filter(
+    (field) => payload[field] !== undefined,
+  );
   if (
     Object.keys(payload).some(
-      (key) => !['ingredientId', 'assignmentSequence'].includes(key),
+      (key) =>
+        !['ingredientId', 'ingredientKey', 'assignmentSequence'].includes(key),
     ) ||
-    typeof payload.ingredientId !== 'string' ||
-    !payload.ingredientId.trim() ||
+    named.length !== 1 ||
+    typeof payload[named[0]] !== 'string' ||
+    !String(payload[named[0]]).trim() ||
     (payload.assignmentSequence !== undefined &&
       typeof payload.assignmentSequence !== 'number')
   ) {
@@ -420,6 +617,9 @@ function resolve(
   const selections = selectionsOf(runtime);
   const locked = lockedOf(runtime);
   const dishIndex = Number(runtime.currentDishIndex);
+  const pantryLabels = isTyped(runtime)
+    ? new Map(pantryOf(runtime).map((entry) => [entry.key, entry.label]))
+    : undefined;
 
   const graded: LaTahriqhaTeamDishResult[] = teams.map((teamId) => {
     const selected = selections[teamId] ?? [];
@@ -434,6 +634,13 @@ function resolve(
           ? 'deadline'
           : 'none',
       captainParticipantId: captains[teamId] ?? '',
+      ...(pantryLabels
+        ? {
+            selectedLabels: Object.fromEntries(
+              selected.map((key) => [key, pantryLabels.get(key) ?? key]),
+            ),
+          }
+        : {}),
     };
   });
 
@@ -485,6 +692,106 @@ function resolve(
   };
 }
 
+/**
+ * Select / deselect for a typed dish.
+ *
+ * Refusal order for an add: in the pantry → not a staple → not named in the
+ * dish title → not already picked → room for one more. A refusal throws, so
+ * nothing changes and the dish's clock runs on. The event carries the count,
+ * never the key, exactly as for cards.
+ */
+function selectTyped(
+  context: GameplayPluginContext,
+  command: {
+    type: string;
+    payload: GameplayCommandPayload;
+    roundState: GameplayModeState;
+  },
+  runtime: GameplayModeState,
+  dishIndex: number,
+  sequence: number | undefined,
+): GameplayCommandResult {
+  if (
+    command.payload.ingredientId !== undefined ||
+    typeof command.payload.ingredientKey !== 'string'
+  ) {
+    throw new LiveSessionDomainError(
+      'INVALID_LA_TAHRIQHA_SUBMISSION',
+      'Name exactly one pantry ingredient',
+    );
+  }
+  requireSelecting(runtime);
+  const assignments = parseTeamActionAssignments(runtime.teamActionJson);
+  const teamId = captainTeam(context, runtime, assignments, sequence);
+  const locked = lockedOf(runtime);
+  if (locked[teamId]) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_DISH_ALREADY_LOCKED',
+      'This team has already committed its ingredients',
+    );
+  }
+  const key = normalizeAnswer(command.payload.ingredientKey);
+  if (!pantryOf(runtime).some((entry) => entry.key === key)) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_INGREDIENT_NOT_IN_PANTRY',
+      'That ingredient is not in the pantry',
+    );
+  }
+  const adding = command.type === 'select-la-tahriqha-ingredient';
+  if (adding && isLaTahriqhaStapleKey(key)) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_INGREDIENT_STAPLE',
+      LA_TAHRIQHA_STAPLE_MESSAGE_AR,
+    );
+  }
+  if (
+    adding &&
+    (currentDish(runtime).nameKeys ?? []).some(
+      (nameKey) => normalizeAnswer(nameKey) === key,
+    )
+  ) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME',
+      LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
+    );
+  }
+  const selections = selectionsOf(runtime);
+  const picked = selections[teamId] ?? [];
+  if (adding && picked.includes(key)) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_INGREDIENT_ALREADY_CHOSEN',
+      'That ingredient is already in this team’s dish',
+    );
+  }
+  if (!adding && !picked.includes(key)) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_INGREDIENT_NOT_CHOSEN',
+      'That ingredient is not in this team’s dish',
+    );
+  }
+  if (adding && picked.length >= LA_TAHRIQHA_MAX_SELECTION) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_MAX_SELECTION_REACHED',
+      'Five ingredients is the whole recipe — remove one before adding another',
+    );
+  }
+  selections[teamId] = adding
+    ? [...picked, key]
+    : picked.filter((id) => id !== key);
+  return {
+    runtimeState: validateRuntime({
+      ...runtime,
+      selectionsJson: JSON.stringify(selections),
+    }),
+    roundState: command.roundState,
+    eventType: adding
+      ? 'la-tahriqha-ingredient-chosen'
+      : 'la-tahriqha-ingredient-removed',
+    eventPayload: { teamId, dishIndex, count: selections[teamId].length },
+    effects: [],
+  };
+}
+
 function handle(
   context: GameplayPluginContext,
   command: {
@@ -506,6 +813,15 @@ function handle(
     command.type === 'select-la-tahriqha-ingredient' ||
     command.type === 'deselect-la-tahriqha-ingredient'
   ) {
+    if (isTyped(runtime)) {
+      return selectTyped(context, command, runtime, dishIndex, sequence);
+    }
+    if (command.payload.ingredientKey !== undefined) {
+      throw new LiveSessionDomainError(
+        'INVALID_LA_TAHRIQHA_SUBMISSION',
+        'Name exactly one ingredient card',
+      );
+    }
     requireSelecting(runtime);
     const assignments = parseTeamActionAssignments(runtime.teamActionJson);
     const teamId = captainTeam(context, runtime, assignments, sequence);
@@ -687,6 +1003,44 @@ function handle(
   };
 }
 
+function cardDishJson(dish: LaTahriqhaRuntimeDish): string {
+  return JSON.stringify({
+    id: dish.id,
+    dishName: dish.dishName,
+    ...(dish.dishNote ? { dishNote: dish.dishNote } : {}),
+    // Player-facing shape only: never the raw ContentItem media object, which
+    // can carry storage path, filename, mimetype and size.
+    media: toSafeQuestionMedia(
+      dish.media as ContentItemMedia | null | undefined,
+    ),
+    ingredients: dish.ingredients.map((ingredient) => ({
+      localId: ingredient.localId,
+      label: ingredient.label,
+    })),
+  });
+}
+
+/**
+ * A typed dish before it resolves is its name and nothing else: no
+ * ingredients, no note, no photo (a picture of the dish shows its five), no
+ * `nameKeys`. The rest arrives with the reveal.
+ */
+function typedDishJson(dish: LaTahriqhaRuntimeDish, revealed: boolean): string {
+  return JSON.stringify({
+    id: dish.id,
+    dishName: dish.dishName,
+    ...(revealed
+      ? {
+          ...(dish.dishNote ? { dishNote: dish.dishNote } : {}),
+          media: toSafeQuestionMedia(
+            dish.media as ContentItemMedia | null | undefined,
+          ),
+          nameKeys: dish.nameKeys ?? [],
+        }
+      : {}),
+  });
+}
+
 /**
  * What one actor may know right now.
  *
@@ -716,27 +1070,24 @@ function publicState(
   const revealed = valid.phase === 'revealed' || valid.phase === 'completed';
   const results = resultsOf(valid);
   const ownTeam = actor?.teamId;
+  const typed = isTyped(valid);
   return {
+    ...(typed
+      ? {
+          inputMode: 'typed',
+          // The whole pantry, staples included, identical for every dish: its
+          // presence says nothing about which five this dish holds.
+          pantryChoicesJson: JSON.stringify(pantryOf(valid)),
+          stapleKeysJson: JSON.stringify(LA_TAHRIQHA_STAPLE_KEYS),
+        }
+      : {}),
     phase: valid.phase,
     currentDishIndex: valid.currentDishIndex,
     dishCount: LA_TAHRIQHA_DISH_COUNT,
     minSelection: LA_TAHRIQHA_MIN_SELECTION,
     maxSelection: LA_TAHRIQHA_MAX_SELECTION,
     dishSeconds: dish.timerSeconds,
-    currentDishJson: JSON.stringify({
-      id: dish.id,
-      dishName: dish.dishName,
-      ...(dish.dishNote ? { dishNote: dish.dishNote } : {}),
-      // Player-facing shape only: never the raw ContentItem media object, which
-      // can carry storage path, filename, mimetype and size.
-      media: toSafeQuestionMedia(
-        dish.media as ContentItemMedia | null | undefined,
-      ),
-      ingredients: dish.ingredients.map((ingredient) => ({
-        localId: ingredient.localId,
-        label: ingredient.label,
-      })),
-    }),
+    currentDishJson: typed ? typedDishJson(dish, revealed) : cardDishJson(dish),
     deadlineAt: valid.deadlineAt ?? null,
     teamIdsJson: JSON.stringify(teams),
     // Pressure, never information. `committedCount` is null until a team
