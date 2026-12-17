@@ -65,12 +65,12 @@ export function LaunchAllowance({ className }: { className?: string }) {
     const perWeek = catalogue.weeklyFreeMatches ?? 0;
     return (
       <Strip state="guest" className={className}>
-        <p className="text-lead font-bold">
+        <p className="inline">
           {perWeek > 0 ? (
             <>
               أول شهر ببلاش:{" "}
-              <b className="font-extrabold">{spokenMatches(perWeek)}</b> كل
-              أسبوع لكل حساب.
+              <b className="font-bold">{spokenMatches(perWeek)}</b> كل أسبوع لكل
+              حساب.
             </>
           ) : (
             <>
@@ -106,23 +106,21 @@ export function LaunchAllowance({ className }: { className?: string }) {
         state={firstMatchFree ? "first" : balance > 0 ? "has" : "out"}
         className={className}
       >
-        <p className="text-lead font-bold">
+        <p className="inline">
           {firstMatchFree ? (
             <>
               عندك مباراة مجانية <GiftMark />{" "}
               {/* The code is already in: say what it left them with instead. */}
               {codeUsed && balance > 0 ? (
                 <>
-                  وعندك{" "}
-                  <b className="font-extrabold">{spokenMatches(balance)}</b> في
+                  وعندك <b className="font-bold">{spokenMatches(balance)}</b> في
                   رصيدك.
                 </>
               ) : null}
             </>
           ) : balance > 0 ? (
             <>
-              باقي لك{" "}
-              <b className="font-extrabold">{spokenMatches(balance)}</b>{" "}
+              باقي لك <b className="font-bold">{spokenMatches(balance)}</b>{" "}
             </>
           ) : (
             <>خلصت مبارياتك </>
@@ -130,7 +128,9 @@ export function LaunchAllowance({ className }: { className?: string }) {
           {hint}
         </p>
         {!firstMatchFree && balance === 0 && codeUsed ? (
-          <ContactLink email={user?.email}>تبي أكثر؟ كلمنا</ContactLink>
+          <ContactLink inline email={user?.email}>
+            تبي أكثر؟ كلمنا
+          </ContactLink>
         ) : null}
       </Strip>
 
@@ -157,11 +157,16 @@ export function LaunchAllowance({ className }: { className?: string }) {
 /** The gift after «مباراة مجانية»: drawn, because the interface carries no emoji. */
 function GiftMark() {
   return (
-    <Gift className="inline-block size-5 align-[-0.2em]" aria-hidden="true" />
+    <Gift className="inline-block size-4 align-[-0.15em]" aria-hidden="true" />
   );
 }
 
-/** The sticker every state sits in: gold while there is a Match, lavender once there is none. */
+/**
+ * The thin band every state sits in: the width of the page, right under the
+ * header. The sentence and its link run as one line of text, so a phone needs
+ * two lines at most and not a row for the link alone. The extra room on top on
+ * a phone is for `LaunchBadge`, which hangs from the logo into this band.
+ */
 function Strip({
   state,
   className,
@@ -176,8 +181,7 @@ function Strip({
       data-testid="launch-allowance"
       data-state={state}
       className={cn(
-        "flex flex-wrap items-center justify-center gap-x-4 gap-y-3 rounded-[20px] border-[3px] border-brand-navy px-5 py-3.5 text-center text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))]",
-        state.endsWith("out") ? "bg-brand-lavender" : "bg-brand-gold",
+        "bg-brand-lavender px-5 py-2.5 text-center max-sm:pt-5 text-[0.9375rem] leading-prose text-brand-navy",
         className,
       )}
     >
@@ -200,7 +204,7 @@ function CodeHint({
   onOpen?: () => void;
 }) {
   const look =
-    "-my-2 inline-block whitespace-nowrap py-2 font-extrabold text-brand-navy underline decoration-2 underline-offset-4";
+    "-my-2 inline-block whitespace-nowrap py-2 font-bold text-brand-purple underline underline-offset-[5px] transition-colors hover:text-brand-navy";
   const label = `كود ${LAUNCH_GIFT_CODE}`;
   return (
     <>
@@ -245,9 +249,8 @@ function WeeklyStrip({
   if (weekly.remaining > 0) {
     return (
       <Strip state="has" className={className}>
-        <p className="text-lead font-bold">
-          باقي لك{" "}
-          <b className="font-extrabold">{spokenMatches(weekly.remaining)}</b>{" "}
+        <p className="inline">
+          باقي لك <b className="font-bold">{spokenMatches(weekly.remaining)}</b>{" "}
           هالأسبوع.
         </p>
       </Strip>
@@ -255,7 +258,7 @@ function WeeklyStrip({
   }
   return (
     <Strip state="out" className={className}>
-      <p className="text-lead font-bold">
+      <p className="inline">
         خلصت مبارياتك،{" "}
         {weekly.renewsAt
           ? "تتجدد يوم الخميس."
@@ -263,15 +266,16 @@ function WeeklyStrip({
         {account.balance > 0 ? (
           <>
             {" "}
-            وعندك{" "}
-            <b className="font-extrabold">
+            وعندك <b className="font-bold">
               {spokenMatches(account.balance)}
             </b>{" "}
             في رصيدك.
           </>
         ) : null}
       </p>
-      <ContactLink email={email}>تبي أكثر؟ كلمنا</ContactLink>
+      <ContactLink inline email={email}>
+        تبي أكثر؟ كلمنا
+      </ContactLink>
     </Strip>
   );
 }
@@ -295,20 +299,21 @@ function InviteOnlyStrip({
   return (
     <Strip state={`invite-${state}`} className={className}>
       {state === "guest" ? (
-        <p className="text-lead font-bold">
+        <p className="inline">
           التجربة الحالية بالدعوة: سجّل دخولك وحط كود الدعوة وابدأ.
         </p>
       ) : state === "has" ? (
-        <p className="text-lead font-bold">
-          عندك <b className="font-extrabold">{spokenMatches(balance)}</b> في
-          رصيدك.
+        <p className="inline">
+          عندك <b className="font-bold">{spokenMatches(balance)}</b> في رصيدك.
         </p>
       ) : (
         <>
-          <p className="text-lead font-bold">
+          <p className="inline">
             التجربة الحالية بالدعوة: حط كود الدعوة من رصيد المباريات فوق.
           </p>
-          <ContactLink email={email}>تبي كود؟ كلمنا</ContactLink>
+          <ContactLink inline email={email}>
+            تبي كود؟ كلمنا
+          </ContactLink>
         </>
       )}
     </Strip>
