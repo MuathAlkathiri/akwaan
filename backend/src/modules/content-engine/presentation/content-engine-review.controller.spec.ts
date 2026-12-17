@@ -9,6 +9,9 @@ import {
   CandidateMediaAttachDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
+  PreparedClipChooseDto,
+  PreparedClipsDoneDto,
+  PreparedClipUploadDto,
 } from './content-engine-review.dto';
 
 describe('ContentEngineReviewController authorization', () => {
@@ -56,7 +59,7 @@ describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)
 
   const base = '/admin/content-engine/candidates/{candidateId}/media/{slotKey}';
 
-  it('exposes exactly the five media actions as POST routes with both path parameters', async () => {
+  it('exposes exactly the eight media actions as POST routes with both path parameters', async () => {
     const document = await documentFor();
     const mediaPaths = Object.keys(document.paths).filter((path) =>
       path.includes('/media/'),
@@ -65,6 +68,9 @@ describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)
       [
         `${base}/asset`,
         `${base}/fetch-failure`,
+        `${base}/prepared-clips`,
+        `${base}/prepared-clips/choose`,
+        `${base}/prepared-clips/done`,
         `${base}/review`,
         `${base}/rights-acknowledgement`,
         `${base}/suggestion`,
@@ -98,6 +104,32 @@ describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)
     expect(contentTypes(`${base}/rights-acknowledgement`)).toEqual([
       'application/json',
     ]);
+  });
+
+  it('takes prepared clips as multipart, and their done/choose as JSON', async () => {
+    const document = await documentFor();
+    const contentTypes = (path: string) =>
+      Object.keys(
+        (
+          document.paths[path].post!.requestBody as {
+            content: Record<string, unknown>;
+          }
+        ).content,
+      );
+    expect(contentTypes(`${base}/prepared-clips`)).toEqual([
+      'multipart/form-data',
+    ]);
+    expect(contentTypes(`${base}/prepared-clips/done`)).toEqual([
+      'application/json',
+    ]);
+    expect(contentTypes(`${base}/prepared-clips/choose`)).toEqual([
+      'application/json',
+    ]);
+    expect(
+      Object.keys(
+        document.paths['/admin/content-engine/pending-voice-preparations'],
+      ),
+    ).toEqual(['get']);
   });
 });
 
@@ -178,5 +210,74 @@ describe('media-review DTOs under the global ValidationPipe', () => {
         run(CandidateMediaAttachDto, invalid),
       ).rejects.toBeInstanceOf(BadRequestException);
     }
+  });
+
+  it('types PreparedClipUploadDto, coercing multipart numbers', async () => {
+    await expect(
+      run(PreparedClipUploadDto, {
+        expectedMediaReviewRevision: '4',
+        derivedFromUrl: 'https://www.youtube.com/watch?v=aaaaaaaaaa1',
+        startSeconds: '12.4',
+        seconds: '8',
+        rank: '1',
+        transcript: ' Boy! ',
+      }),
+    ).resolves.toMatchObject({
+      expectedMediaReviewRevision: 4,
+      startSeconds: 12.4,
+      seconds: 8,
+      rank: 1,
+      transcript: 'Boy!',
+    });
+    for (const invalid of [
+      {
+        expectedMediaReviewRevision: '4',
+        startSeconds: '1',
+        seconds: '8',
+        rank: '0',
+      },
+      {
+        expectedMediaReviewRevision: '4',
+        derivedFromUrl: 'u',
+        startSeconds: '-1',
+        seconds: '8',
+        rank: '0',
+      },
+      {
+        expectedMediaReviewRevision: '4',
+        derivedFromUrl: 'u',
+        startSeconds: '1',
+        seconds: '8',
+        rank: 'x',
+      },
+    ]) {
+      await expect(run(PreparedClipUploadDto, invalid)).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+    }
+  });
+
+  it('types PreparedClipsDoneDto and PreparedClipChooseDto', async () => {
+    await expect(
+      run(PreparedClipsDoneDto, {
+        expectedMediaReviewRevision: 4,
+        notes: [{ videoId: 'aaaaaaaaaa1', note: 'ما لقيت كلام' }],
+      }),
+    ).resolves.toMatchObject({ notes: [{ note: 'ما لقيت كلام' }] });
+    await expect(
+      run(PreparedClipsDoneDto, {
+        expectedMediaReviewRevision: 4,
+        notes: [{ videoId: 'a', note: 'n', extra: 1 }],
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    await expect(
+      run(PreparedClipChooseDto, {
+        expectedMediaReviewRevision: 4,
+        audioUrl: '/uploads/x.mp3',
+      }),
+    ).resolves.toMatchObject({ audioUrl: '/uploads/x.mp3' });
+    await expect(
+      run(PreparedClipChooseDto, { expectedMediaReviewRevision: 4 }),
+    ).rejects.toBeInstanceOf(BadRequestException);
   });
 });
