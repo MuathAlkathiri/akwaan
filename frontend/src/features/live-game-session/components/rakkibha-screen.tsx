@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * ركّبها is PAUSED BY THE OWNER (2026-12-17). Do not change, redesign
+ * or move it to the challenge lobby until the owner decides. See
+ * `PAUSED_CHALLENGE_KEYS` in `frontend/src/features/live-game-session/match/lobby-challenges.ts`.
+ */
+
 import { useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";

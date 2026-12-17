@@ -145,7 +145,7 @@ describe("the Match shell around the challenge lobby", () => {
   });
 
   it("keeps the white header for a challenge not in the lobby's list", () => {
-    show({ challengeKey: "bomb" });
+    show({ challengeKey: "rakkibha" });
     expectNavy(false);
   });
 

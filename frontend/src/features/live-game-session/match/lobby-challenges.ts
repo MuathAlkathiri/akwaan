@@ -9,7 +9,38 @@ import type { MatchActor } from "./types";
  * The lobby is an experiment, so this list is its only switch: add a
  * challenge's key to move it to the lobby, remove it to send it back.
  */
-export const LOBBY_CHALLENGE_KEYS: readonly string[] = ["read-your-opponent"];
+export const LOBBY_CHALLENGE_KEYS: readonly string[] = [
+  "read-your-opponent",
+  "bomb",
+  "closest",
+  "top-5",
+  "moving-xo",
+  "combo",
+  "first-note",
+  "ekshifni",
+  "la-tahriqha",
+  "marhala",
+  "odd-piece",
+  "qassa-athar",
+  "laqatha",
+];
+
+/**
+ * PAUSED BY THE OWNER — 2026-12-17. Do not change, redesign or move these
+ * challenges to the lobby until the owner decides.
+ *
+ * - `rakkibha` (ركّبها): paused by the owner's decision.
+ * - `one-clue` (بدليل واحد): its design is not approved.
+ *
+ * Both keep the old preflight and are told in sentences, not pictures. This
+ * list is a marker only: it changes neither challenge's behaviour,
+ * availability or data. A test keeps it apart from `LOBBY_CHALLENGE_KEYS`.
+ * See GAME_NEW_SYSTEM_ROADMAP.md: §16.2 (بدليل واحد), §32 (ركّبها), §19 #55.
+ */
+export const PAUSED_CHALLENGE_KEYS: readonly string[] = [
+  "rakkibha",
+  "one-clue",
+];
 
 export function usesChallengeLobby(challengeKey: string): boolean {
   return LOBBY_CHALLENGE_KEYS.includes(challengeKey);

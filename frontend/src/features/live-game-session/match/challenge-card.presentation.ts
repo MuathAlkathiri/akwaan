@@ -101,6 +101,11 @@ export const CHALLENGE_CARD_CAPTIONS: Record<
     answer: "اختاروا حيوان من جوالكم",
     win: "عرفتوه بدري؟ نقاط أكثر",
   },
+  laqatha: {
+    play: "أدلة الفيلم تطلع وحدة وحدة",
+    answer: "أول من يضغط «جاوب» يجاوب",
+    win: "صح؟ لكم. غلط؟ الفرصة لهم",
+  },
 };
 
 export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
