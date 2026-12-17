@@ -1,7 +1,21 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type MockInstance,
+} from "vitest";
 import { PlayerJoinPage } from "@/features/live-game-session/components/player-join-page";
 import { participantCredentialStorage } from "@/features/live-game-session/storage/participant-credential-storage";
 
@@ -229,5 +243,140 @@ describe("the player's phone", () => {
       expect(screen.getByRole("alert").textContent).toContain("أحد سبقك"),
     );
     expect(api.resolveJoinCode.mock.calls.length).toBeGreaterThan(1);
+  });
+
+  it("fills the radio of the picked side", async () => {
+    mount();
+    await waitFor(() => expect(selectedTeam()).toBe("team-red"));
+    const radio = (team: string) =>
+      document.querySelector(`[data-team-option="${team}"] [role="radio"]`)!;
+    expect(radio("team-red")).toHaveAttribute("data-state", "checked");
+    expect(radio("team-blue")).toHaveAttribute("data-state", "unchecked");
+    // The fill is keyed to the attribute Radix really sets. `data-checked:`
+    // matches nothing it renders, and left the radio empty.
+    expect(radio("team-red")).toHaveClass("data-[state=checked]:bg-primary");
+    expect(radio("team-red").className).not.toContain("data-checked:");
+    expect(
+      radio("team-red").querySelector('[data-slot="radio-group-indicator"]'),
+    ).toBeTruthy();
+
+    await userEvent.click(screen.getByText("الأزرق"));
+    expect(radio("team-blue")).toHaveAttribute("data-state", "checked");
+    expect(radio("team-red")).toHaveAttribute("data-state", "unchecked");
+  });
+
+  describe("while the form is open", () => {
+    let visibility: MockInstance<[], DocumentVisibilityState>;
+    const setVisible = (visible: boolean) => {
+      visibility.mockReturnValue(visible ? "visible" : "hidden");
+      document.dispatchEvent(new Event("visibilitychange"));
+    };
+    const pass = (ms: number) =>
+      act(async () => {
+        await vi.advanceTimersByTimeAsync(ms);
+      });
+
+    beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      visibility = vi
+        .spyOn(document, "visibilityState", "get")
+        .mockReturnValue("visible");
+    });
+    afterEach(() => {
+      setVisible(true);
+      visibility.mockRestore();
+      vi.useRealTimers();
+    });
+
+    it("updates the counts, the nudge and the pre-pick as others join", async () => {
+      api.resolveJoinCode.mockResolvedValue(counts(0, 1));
+      mount();
+      await waitFor(() => expect(selectedTeam()).toBe("team-blue"));
+
+      api.resolveJoinCode.mockResolvedValue(counts(2, 1));
+      await pass(2_100);
+      expect(screen.getByText("2 لاعبين")).toBeTruthy();
+      expect(selectedTeam()).toBe("team-red");
+      expect(
+        document
+          .querySelector("[data-smaller-team]")
+          ?.closest("[data-team-option]")
+          ?.getAttribute("data-team-option"),
+      ).toBe("team-red");
+
+      // Their own tap outranks every later count.
+      fireEvent.click(screen.getByText("الأزرق"));
+      api.resolveJoinCode.mockResolvedValue(counts(7, 1));
+      await pass(2_100);
+      expect(screen.getByText("7 لاعبين")).toBeTruthy();
+      expect(selectedTeam()).toBe("team-blue");
+    });
+
+    it("rests in a hidden tab and picks up again when it is back", async () => {
+      mount();
+      await waitFor(() => screen.getByLabelText("اسمك"));
+      setVisible(false);
+      const before = api.resolveJoinCode.mock.calls.length;
+      await pass(10_000);
+      expect(api.resolveJoinCode).toHaveBeenCalledTimes(before);
+      setVisible(true);
+      await pass(2_100);
+      expect(api.resolveJoinCode.mock.calls.length).toBeGreaterThan(before);
+    });
+
+    it("stops once the player is in", async () => {
+      api.joinLiveSession.mockResolvedValue({
+        credential: "c",
+        credentialExpiresAt: "2026-01-01T01:00:00.000Z",
+        participantId: "p1",
+        sessionId: "s1",
+        snapshot: { participants: [], teams: [] },
+      });
+      mount();
+      fireEvent.change(await screen.findByLabelText("اسمك"), {
+        target: { value: "ريم" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "يلا ندخل" }));
+      await waitFor(() => expect(screen.queryByLabelText("اسمك")).toBeNull());
+      const before = api.resolveJoinCode.mock.calls.length;
+      await pass(10_000);
+      expect(api.resolveJoinCode).toHaveBeenCalledTimes(before);
+    });
+
+    it("keeps the form and what was typed when one read fails", async () => {
+      mount();
+      fireEvent.change(await screen.findByLabelText("اسمك"), {
+        target: { value: "ريم" },
+      });
+      api.resolveJoinCode.mockRejectedValue(new Error("offline"));
+      const before = api.resolveJoinCode.mock.calls.length;
+      await pass(6_000);
+      expect(screen.getByLabelText("اسمك")).toHaveValue("ريم");
+      // One failed, and the next waits longer than two seconds.
+      expect(api.resolveJoinCode).toHaveBeenCalledTimes(before + 1);
+      api.resolveJoinCode.mockResolvedValue(counts(4, 1));
+      await pass(10_000);
+      expect(screen.getByText("4 لاعبين")).toBeTruthy();
+    });
+
+    it("apologises for a lost character only if the player had tapped it", async () => {
+      const checked = (name: string) =>
+        screen.getByRole("radio", { name }).getAttribute("aria-checked");
+      mount();
+      await waitFor(() => expect(checked("رائد")).toBe("true"));
+      api.resolveJoinCode.mockResolvedValue(
+        room({ takenAvatarKeys: ["astronaut"] }),
+      );
+      await pass(2_100);
+      expect(checked("فضائي")).toBe("true");
+      expect(screen.queryByRole("alert")).toBeNull();
+
+      fireEvent.click(screen.getByRole("radio", { name: "مذنّب" }));
+      api.resolveJoinCode.mockResolvedValue(
+        room({ takenAvatarKeys: ["astronaut", "comet"] }),
+      );
+      await pass(2_100);
+      expect(screen.getByRole("alert").textContent).toContain("أحد سبقك");
+    });
   });
 });

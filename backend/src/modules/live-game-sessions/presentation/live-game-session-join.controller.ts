@@ -31,6 +31,15 @@ import {
   ParticipantCredentialGuard,
 } from './participant-auth';
 
+/**
+ * Reads of one room, per public IP. A living room is one IP, and each phone
+ * still on the join form re-reads the room every 2s (`ROOM_POLL_MS` in
+ * player-join-page.tsx): 12 phones, one per character, make 360 a minute. The
+ * rest is for reloads. The key carries the code, so this was never what stops
+ * someone guessing codes.
+ */
+export const RESOLVE_LIMIT_PER_MINUTE = 480;
+
 @ApiTags('live-game-session-join')
 @UseFilters(LiveSessionHttpExceptionFilter)
 @Controller('live-game-session-join')
@@ -43,7 +52,10 @@ export class LiveGameSessionJoinController {
 
   @Get(':joinCode')
   resolve(@Param('joinCode') joinCode: string, @Req() request: Request) {
-    this.limiter.consume(`resolve:${request.ip}:${joinCode}`, 30);
+    this.limiter.consume(
+      `resolve:${request.ip}:${joinCode}`,
+      RESOLVE_LIMIT_PER_MINUTE,
+    );
     return this.resolveJoinCode.execute(joinCode);
   }
 
