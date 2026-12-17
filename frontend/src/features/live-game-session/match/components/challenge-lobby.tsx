@@ -2,7 +2,6 @@
 
 import { ArrowRight, Play } from "lucide-react";
 import { useContext, useRef, useState } from "react";
-import { lalezar } from "@/app/fonts/lalezar";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { STICKER } from "@/components/akwaan/sticker";
 import { cn } from "@/lib/utils";
@@ -90,7 +89,6 @@ export function ChallengeLobby({
       data-testid="challenge-lobby"
       data-state={ready ? "ready" : "wait"}
       className={cn(
-        lalezar.variable,
         // No background of its own: the navy, the rays and the planet are the
         // whole page's (`ChallengeLobbyBackdrop`, drawn by the Match shell).
         "relative isolate flex w-full flex-1 flex-col font-body text-lobby-bg",

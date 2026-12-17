@@ -129,7 +129,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   const turnSticker = selectingTeamName ? (
     <h1
       data-testid="selecting-team-board"
-      className="font-display inline-flex min-h-12 -rotate-1 items-center gap-3 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7"
+      className="font-display inline-flex min-h-12 -rotate-1 items-center gap-3 text-balance rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7"
     >
       <span
         aria-hidden

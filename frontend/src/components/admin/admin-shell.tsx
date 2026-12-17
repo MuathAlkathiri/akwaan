@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,6 +23,16 @@ import { cn } from "@/lib/utils";
  */
 export function AdminShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Marks the document as the admin, so the action-button rule in
+  // `globals.css` keeps admin buttons in Readex, portalled dialogs included.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.surface = "admin";
+    return () => {
+      delete root.dataset.surface;
+    };
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-brand-canvas text-brand-navy lg:flex-row">

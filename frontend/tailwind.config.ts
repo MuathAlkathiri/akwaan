@@ -41,7 +41,8 @@ const config = {
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
-        // The challenge lobby's headings and buttons only; see `app/fonts/lalezar.ts`.
+        // The challenge lobby's Lalezar at its own size (no `size-adjust`): the
+        // lobby was drawn against Lalezar itself. Same file as `display`.
         lalezar: ["var(--font-lalezar)", "var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       // The type scale. Like the colours below, sizes are named once here so no
