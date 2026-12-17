@@ -15,9 +15,9 @@ import { rememberPostAuthDestination } from "@/features/auth/navigation/post-aut
 import { cn } from "@/lib/utils";
 import { useShopCatalogue } from "@/features/payments/api/shop";
 import { useTokenAccount, type TokenAccount } from "../api/token-balance";
-import { moreMatchesMailto } from "../contact";
 import { LAUNCH_GIFT_CODE, LAUNCH_GIFT_MATCHES } from "../launch-gift-code";
 import { spokenMatches } from "../spoken-matches";
+import { ContactLink } from "./contact-link";
 import { GiftCodeForm } from "./gift-code-form";
 
 /**
@@ -227,24 +227,6 @@ function CodeHint({
       )}{" "}
       تاخذ {spokenMatches(LAUNCH_GIFT_MATCHES)} زيادة لفترة محدودة
     </>
-  );
-}
-
-function ContactLink({
-  email,
-  children,
-}: {
-  email?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={moreMatchesMailto(email)}
-      data-testid="launch-allowance-contact"
-      className="inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy bg-white px-5 text-body font-bold text-brand-navy no-underline transition-transform hover:-translate-y-0.5"
-    >
-      {children}
-    </a>
   );
 }
 

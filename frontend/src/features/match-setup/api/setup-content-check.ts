@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import apiClient from "@/lib/api/client";
 import { SCOPES_PER_OCCURRENCE } from "../state/match-setup-draft";
 
@@ -34,9 +34,10 @@ export interface ScopeContentShortfall {
 export type ScopeCheckResult =
   { ok: true } | { ok: false; shortfall: ScopeContentShortfall };
 
-export function useScopeAvailability(worldIds: string[]) {
+/** Shared by the setup screen and the random pick, so both read one answer. */
+export function scopeAvailabilityQuery(worldIds: string[]) {
   const ids = [...new Set(worldIds)].sort().slice(0, 30);
-  return useQuery({
+  return queryOptions({
     queryKey: ["match-setup", "scope-availability", ids.join(",")] as const,
     enabled: ids.length > 0,
     queryFn: async (): Promise<Map<string, WorldScopeAvailability>> => {
@@ -53,19 +54,27 @@ export function useScopeAvailability(worldIds: string[]) {
   });
 }
 
+export const useScopeAvailability = (worldIds: string[]) =>
+  useQuery(scopeAvailabilityQuery(worldIds));
+
+export const checkScopes = async (
+  worldId: string,
+  selectedScopeIds: string[],
+): Promise<ScopeCheckResult> =>
+  (
+    await apiClient.post<ScopeCheckResult>("/match-setup/scope-check", {
+      worldId,
+      selectedScopeIds,
+    })
+  ).data;
+
 export function useScopeCheck(worldId: string, selectedScopeIds: string[]) {
   const ids = [...selectedScopeIds].sort();
   const complete = ids.length === SCOPES_PER_OCCURRENCE;
   return useQuery({
     queryKey: ["match-setup", "scope-check", worldId, ids.join(",")] as const,
     enabled: Boolean(worldId) && complete,
-    queryFn: async (): Promise<ScopeCheckResult> => {
-      const response = await apiClient.post<ScopeCheckResult>(
-        "/match-setup/scope-check",
-        { worldId, selectedScopeIds },
-      );
-      return response.data;
-    },
+    queryFn: () => checkScopes(worldId, selectedScopeIds),
     staleTime: 30_000,
     retry: 1,
   });

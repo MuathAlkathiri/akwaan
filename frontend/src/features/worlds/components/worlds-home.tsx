@@ -1,15 +1,16 @@
 "use client";
 
 import { LaunchAllowance } from "@/features/entitlements/components/launch-allowance";
+import { OutOfMatchesDialog } from "@/features/entitlements/components/out-of-matches-dialog";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 import {
+  ArrowDown,
   ArrowLeft,
   DoorOpen,
-  HelpCircle,
+  Play,
   Shuffle,
   Trash2,
   Trophy,
@@ -35,12 +36,9 @@ import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
 import { ScopeOrbit, ScopeTray } from "./scope-orbit";
-import { fetchPlayableScopes } from "../api/player-catalog.api";
-import {
-  playerCatalogKeys,
-  usePlayableScopes,
-  usePlayableWorlds,
-} from "../hooks/use-player-catalog";
+import { useMatchPick } from "../hooks/use-match-pick";
+import { usePlayNow } from "../hooks/use-play-now";
+import { usePlayableScopes, usePlayableWorlds } from "../hooks/use-player-catalog";
 import { worldSignatureFromScopes } from "../utils/world-signature";
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { isSelectableScope } from "../utils/scopes";
@@ -68,17 +66,13 @@ function motionAllowed(): boolean {
   );
 }
 
-function shuffleItems<T>(items: readonly T[]): T[] {
-  const copy = [...items];
-  for (let index = copy.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
-  }
-  return copy;
+function scrollToWorlds() {
+  document
+    .getElementById("worlds")
+    ?.scrollIntoView?.({ behavior: motionAllowed() ? "smooth" : "auto" });
 }
 
 export function WorldsHome() {
-  const queryClient = useQueryClient();
   const query = usePlayableWorlds();
   // One catalog response, partitioned. The page holds no opinion about which
   // Worlds are open — that was the bug: الأغاني shipped and the hardcoded
@@ -201,32 +195,24 @@ export function WorldsHome() {
   });
   const selectedCount = selected.length;
 
+  const pick = useMatchPick(worlds, isAuthenticated);
+  const playNow = usePlayNow({
+    catalogue: query.isSuccess
+      ? "ready"
+      : query.isError
+        ? "failed"
+        : "loading",
+    pick,
+    launch: setup.launch,
+    onNothingPlayable: scrollToWorlds,
+  });
+
   const pickRandomMatch = async () => {
     if (randomizing || worlds.length < OCCURRENCE_COUNT) return;
     setRandomizing(true);
     try {
-      const candidates = shuffleItems(worlds);
-      const occurrences: MatchSetupDraft["occurrences"] = [];
-
-      for (const world of candidates) {
-        if (occurrences.length >= OCCURRENCE_COUNT) break;
-        const rawScopes = await queryClient.fetchQuery({
-          queryKey: playerCatalogKeys.scopes(world.id),
-          queryFn: () => fetchPlayableScopes(world.id),
-        });
-        const selectable = rawScopes.filter(isSelectableScope);
-        if (selectable.length < SCOPES_PER_OCCURRENCE) continue;
-
-        occurrences.push({
-          occurrenceIndex: occurrences.length,
-          worldId: world.id,
-          selectedScopeIds: shuffleItems(selectable)
-            .slice(0, SCOPES_PER_OCCURRENCE)
-            .map((scope) => scope.id),
-        });
-      }
-
-      if (occurrences.length < OCCURRENCE_COUNT) {
+      const occurrences = await pick();
+      if (!occurrences) {
         toast.error("ما لقينا 3 عوالم مكتملة للاختيار العشوائي الآن.");
         return;
       }
@@ -261,12 +247,19 @@ export function WorldsHome() {
           closing={closing}
         />
       )}
+      {playNow.outOfMatches && (
+        <OutOfMatchesDialog open onOpenChange={playNow.setOutOfMatches} />
+      )}
       <div
         ref={pageRef}
         aria-hidden={focusedWorld ? true : undefined}
         className="relative space-y-10 lg:space-y-12"
       >
-        <AkwaanHero />
+        <AkwaanHero
+          preparing={playNow.preparing}
+          disabled={randomizing || setup.submitting}
+          onPlayNow={playNow.play}
+        />
         <LaunchAllowance className="mx-auto max-w-3xl" />
 
         <section
@@ -289,7 +282,9 @@ export function WorldsHome() {
                   <button
                     type="button"
                     data-testid="worlds-home-random-pick"
-                    disabled={randomizing || setup.submitting}
+                    disabled={
+                      randomizing || setup.submitting || playNow.preparing
+                    }
                     onClick={() => void pickRandomMatch()}
                     className={cn(
                       "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-body font-extrabold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50",
@@ -430,7 +425,7 @@ export function WorldsHome() {
             </div>
             <WorldSelectionSidebar
               draft={draft}
-              submitting={setup.submitting}
+              submitting={setup.submitting || playNow.preparing}
               onStart={setup.start}
               worlds={worlds}
               selectedCount={selectedCount}
@@ -445,7 +440,16 @@ export function WorldsHome() {
   );
 }
 
-function AkwaanHero() {
+function AkwaanHero({
+  preparing,
+  disabled,
+  onPlayNow,
+}: {
+  /** «العب الحين» was pressed and its room is being made. */
+  preparing: boolean;
+  disabled: boolean;
+  onPlayNow: () => void;
+}) {
   const router = useRouter();
   const [joinOpen, setJoinOpen] = useState(false);
   const [rawCode, setRawCode] = useState("");
@@ -471,8 +475,9 @@ function AkwaanHero() {
     <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-6 px-4 pt-2 sm:px-8">
       {/* Right column. Its inline padding lines the headline up with the header
           logo's edge above it, which is the one alignment the eye checks on a
-          page this sparse. */}
-      <div className="flex max-w-[37.5rem] flex-1 basis-[28.75rem] flex-col items-start ps-2.5">
+          page this sparse. It takes the larger share of the spare width so the
+          three actions stay on one line at desktop. */}
+      <div className="flex max-w-[37.5rem] flex-[2] basis-[28.75rem] flex-col items-start ps-2.5">
         <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
           {/* The numeral is set in the body face on purpose: the display face
               draws Arabic beautifully and Western digits stiffly, and this
@@ -510,8 +515,22 @@ function AkwaanHero() {
 
         <div className="mt-7 flex flex-wrap items-center gap-3.5">
           <GoldPill
-            data-testid="hero-join-code-trigger"
+            data-testid="hero-play-now"
             className="gap-2.5 px-8"
+            disabled={preparing || disabled}
+            aria-busy={preparing}
+            onClick={onPlayNow}
+          >
+            <Play className="size-5 fill-current" aria-hidden />
+            {preparing ? "نجهّز لكم…" : "العب الحين"}
+          </GoldPill>
+          <button
+            type="button"
+            data-testid="hero-join-code-trigger"
+            className={cn(
+              "inline-flex min-h-[3.5rem] items-center justify-center gap-2 rounded-full bg-white px-6 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5",
+              STICKER.base,
+            )}
             onClick={() => {
               setCodeError(undefined);
               setJoinOpen(true);
@@ -519,18 +538,22 @@ function AkwaanHero() {
           >
             <DoorOpen className="size-5" aria-hidden />
             ادخل للغرفة
-          </GoldPill>
+          </button>
           <Link
             href="/how-to-play"
-            className={cn(
-              "inline-flex min-h-[3.5rem] items-center justify-center gap-2 rounded-full bg-white px-7 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[4.25rem]",
-              STICKER.base,
-            )}
+            className="inline-flex min-h-11 items-center text-body font-bold text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4"
           >
-            <HelpCircle className="size-5" aria-hidden />
             كيف تلعب؟
           </Link>
         </div>
+        <a
+          href="#worlds"
+          data-testid="hero-customise"
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-body font-bold text-brand-slate underline decoration-2 underline-offset-4"
+        >
+          أو اختر عوالمك بنفسك
+          <ArrowDown className="size-4" aria-hidden />
+        </a>
       </div>
 
       <Dialog open={joinOpen} onOpenChange={setJoinOpen}>
