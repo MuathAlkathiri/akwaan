@@ -171,3 +171,45 @@ not by an AI call at generation time (cheaper, reviewable, owner has the last wo
 ## 9. Delivery
 - Branch from `staging`, PRs to `staging`; nothing to `main`.
 - Owner rule: implementation runs in its own session, not the planning session.
+
+## 10. Amendment 2026-12-18 — accepted ingredients (owner-approved)
+
+The data bank found only 2 of 58 dishes whose sourced core is exactly five, so
+the "core equals five" rule is replaced:
+
+- `ingredientKeys` = the **five most common** core ingredients across the
+  sources (ties broken by the Data role, owner reviews).
+- `acceptedKeys` = every other core ingredient found in at least 2 sources
+  (e.g. جزر، قرنفل، لومي in كبسة). Picking one is refused with
+  «صحيح، بس مو من الخمسة الأساسية، اختر غيره» (code
+  `LA_TAHRIQHA_INGREDIENT_ACCEPTED_NOT_CORE`); it neither scores nor burns and
+  is not added — same handling as staples and `nameKeys`.
+- Burn now happens only on an ingredient that is truly not in the dish.
+- `coreCheck.keys` must equal `ingredientKeys ∪ acceptedKeys`; `singleRecipe`
+  still excludes dishes with a second well-known version.
+- Validation: the three sets (`ingredientKeys`, `acceptedKeys`, `nameKeys`) are
+  disjoint, none contains a staple; `acceptedKeys` may be empty.
+
+### 10.1 Protein variants (owner, 2026-12-18)
+A dish whose only "second version" is the protein (دجاج أو لحم، e.g. مضغوط،
+جريش) is **not** excluded. Unless the dish name states the protein (then it is a
+`nameKeys` entry), the proteins found in the sources go to `acceptedKeys`, so
+naming one neither scores nor burns. `singleRecipe: false` is kept only for
+dishes whose recipes really differ beyond the protein (e.g. فلافل حمص/فول).
+
+### 10.2 Every true core ingredient counts (owner, 2026-12-18 — replaces the five/accepted split of §10)
+«عادي نحط اكثر من اجابه مقبوله ولازم يجيب ٥ صح ، اي شي من الاجابه الصحيحه تحسب كمكون صحيح»
+
+- There is no fixed five and no tie-break. `ingredientKeys` = **every** true core
+  ingredient: found in at least 2 sources, plus the §10.1 protein variants. It
+  holds at least 5 keys; there is no upper limit.
+- Any key in `ingredientKeys` counts as a correct pick. The captain still needs
+  5 correct picks for the full dish; scoring by correct count is unchanged.
+- `acceptedKeys` and the `LA_TAHRIQHA_INGREDIENT_ACCEPTED_NOT_CORE` refusal are
+  dropped. Staples and `nameKeys` are still refused with their message, and
+  burn still happens only on an ingredient not in the dish.
+- Validation: `ingredientKeys` length ≥ 5 (was exactly 5); still no staples, no
+  overlap with `nameKeys`, no duplicates. `coreCheck.keys` = `ingredientKeys`.
+- Dishes with fewer than 5 core ingredients, or with recipes that differ beyond
+  the protein, stay excluded.
+- The reveal lists all correct ingredients, with the captain's picks marked.
