@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { WaitingRoom } from "@/features/live-game-session/components/waiting-room";
 
-/** The waiting room, explained to a host who has never opened one. */
+/** The waiting room, explained by its own state. */
 const copy = vi.hoisted(() => vi.fn(async (_: string) => true));
 
 vi.mock("@/lib/share", async (load) => ({
@@ -56,44 +56,23 @@ const room = (players: Player[]) => (
   </QueryClientProvider>
 );
 
-const lit = () =>
+const states = () =>
   [1, 2, 3].map(
-    (step) => screen.getByTestId(`lobby-guide-step-${step}`).dataset.lit,
+    (step) => screen.getByTestId(`lobby-step-${step}`).dataset.state,
   );
 
 beforeEach(() => {
-  window.localStorage.clear();
   copy.mockClear();
 });
 
-describe("the host guide", () => {
-  it("opens by itself the first time, then waits behind «؟»", () => {
-    const first = render(room([]));
-    expect(screen.getByTestId("lobby-guide")).toBeInTheDocument();
-    expect(screen.queryByTestId("lobby-guide-open")).not.toBeInTheDocument();
-    first.unmount();
-
-    render(room([]));
-    expect(screen.queryByTestId("lobby-guide")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("lobby-guide-open"));
-    expect(screen.getByTestId("lobby-guide")).toBeInTheDocument();
-  });
-
-  it("can be closed and reopened", () => {
-    render(room([]));
-    fireEvent.click(screen.getByTestId("lobby-guide-close"));
-    expect(screen.queryByTestId("lobby-guide")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("lobby-guide-open"));
-    expect(screen.getByTestId("lobby-guide")).toBeInTheDocument();
-  });
-
+describe("the steps under the QR", () => {
   it("lights each step from what is happening in the room", () => {
     const view = render(room([]));
-    expect(lit()).toEqual(["true", "false", "false"]);
+    expect(states()).toEqual(["current", "next", "next"]);
     view.rerender(room([{ teamId: "blue" }]));
-    expect(lit()).toEqual(["true", "true", "false"]);
+    expect(states()).toEqual(["done", "current", "next"]);
     view.rerender(room([{ teamId: "blue" }, { teamId: "red" }]));
-    expect(lit()).toEqual(["true", "true", "true"]);
+    expect(states()).toEqual(["done", "done", "current"]);
     expect(screen.getByTestId("waiting-room-start")).toHaveTextContent(
       "ابدأ المباراة",
     );
@@ -101,14 +80,42 @@ describe("the host guide", () => {
 
   it("does not count a removed player, as the start button does not", () => {
     const view = render(room([{ teamId: "blue", presence: "removed" }]));
-    expect(lit()).toEqual(["true", "false", "false"]);
+    expect(states()).toEqual(["current", "next", "next"]);
     view.rerender(
       room([{ teamId: "blue" }, { teamId: "red", presence: "removed" }]),
     );
-    expect(lit()).toEqual(["true", "true", "false"]);
+    expect(states()).toEqual(["done", "current", "next"]);
     expect(screen.getByTestId("waiting-room-start")).not.toHaveTextContent(
       "ابدأ المباراة",
     );
+  });
+
+  it("is always there and keeps its shape from an empty room to four players", () => {
+    const players = ["blue", "red", "blue", "red"].map((teamId) => ({
+      teamId,
+    }));
+    const view = render(room([]));
+    const steps = screen.getByTestId("lobby-steps");
+    const shape = () =>
+      Array.from(steps.children, (step) => step.textContent?.replace(/^\d/, ""));
+    const empty = shape();
+    for (let count = 1; count <= 4; count += 1) {
+      view.rerender(room(players.slice(0, count)));
+      // The same element, not a new one: nothing was taken away and redrawn.
+      expect(screen.getByTestId("lobby-steps")).toBe(steps);
+      expect(shape()).toEqual(empty);
+    }
+  });
+
+  it("has no guide to open or close, and no second share button", async () => {
+    render(room([]));
+    await screen.findByTestId("waiting-room-whatsapp-invite");
+    expect(screen.getByTestId("waiting-room-copy-invite")).toHaveTextContent(
+      "انسخ الرابط",
+    );
+    expect(screen.queryByText("؟")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("كيف نبدأ؟")).not.toBeInTheDocument();
+    expect(screen.queryByText("شارك رابط الغرفة")).not.toBeInTheDocument();
   });
 });
 

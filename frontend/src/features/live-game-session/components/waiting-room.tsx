@@ -8,7 +8,6 @@ import {
   Copy,
   Crown,
   MessageCircle,
-  Share2,
   Shuffle,
   UserMinus,
 } from "lucide-react";
@@ -18,9 +17,9 @@ import { Button } from "@/components/ui/button";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { matchBoardRoute } from "@/features/match-setup/routes";
 import {
+  buildJoinInvite,
   buildWhatsAppUrl,
   copyToClipboard,
-  shareOrCopy,
 } from "@/lib/share";
 import { teamIdentities } from "@/lib/team-identity";
 import { cn, getApiErrorMessage } from "@/lib/utils";
@@ -39,12 +38,7 @@ import {
   useLiveSession,
   useLiveSessionCommands,
 } from "../hooks/live-session-context";
-import {
-  BigScreenLink,
-  LobbyGuide,
-  LobbyGuideButton,
-  useLobbyGuide,
-} from "./lobby-guide";
+import { BigScreenLink, LobbySteps } from "./lobby-guide";
 import { PlayerCharacterIcon } from "./player-characters";
 import { TeamNameEditor } from "./team-name-editor";
 
@@ -80,7 +74,6 @@ export function WaitingRoom() {
   const [splitting, setSplitting] = useState(false);
   const [copiedInvite, setCopiedInvite] = useState(false);
   const [copiedScreen, setCopiedScreen] = useState(false);
-  const guide = useLobbyGuide();
   // The server's own reason, not a shrug. «ما قدرنا نحدّث الغرفة» told the host
   // nothing and told whoever they called even less: a refused move and a stale
   // revision are different problems with different fixes.
@@ -120,15 +113,10 @@ export function WaitingRoom() {
     issuing.current = true;
     issue.mutate();
   }, [access.data?.enabled, access.isFetched, issue, snapshot?.sessionId]);
-  const joinUrl =
+  const invite =
     typeof window === "undefined" || !access.data?.enabled
       ? undefined
-      : `${window.location.origin}/join/live-session/${access.data.joinCode}`;
-
-  const inviteMessage =
-    joinUrl && access.data?.joinCode
-      ? `يلا ادخلوا غرفة أكوان — المنافسة بتبدأ الحين! (كود الغرفة: ${access.data.joinCode})`
-      : undefined;
+      : buildJoinInvite(access.data.joinCode);
 
   const copyLink = async (
     url: string,
@@ -146,9 +134,9 @@ export function WaitingRoom() {
   };
 
   const handleCopyInvite = async () => {
-    if (!joinUrl) return;
+    if (!invite) return;
     await copyLink(
-      joinUrl,
+      invite.url,
       "نسخنا رابط الغرفة — أرسله للي معك!",
       setCopiedInvite,
     );
@@ -162,22 +150,6 @@ export function WaitingRoom() {
       "نسخنا رابط الشاشة — افتحه هناك وأنت داخل بنفس حسابك.",
       setCopiedScreen,
     );
-
-  const handleShareInvite = async () => {
-    if (!joinUrl || !inviteMessage) return;
-    const outcome = await shareOrCopy({
-      title: "انضم لمباراتنا في أكوان",
-      text: inviteMessage,
-      url: joinUrl,
-    });
-    if (outcome === "copied") {
-      setCopiedInvite(true);
-      toast.success("نسخنا رسالة الدعوة مع الرابط — الصقها في قروبكم!");
-      window.setTimeout(() => setCopiedInvite(false), 2000);
-    } else if (outcome === "failed") {
-      toast.error("ما قدرنا نشارك الرابط تلقائيًا.");
-    }
-  };
 
   const move = useMutation({
     mutationFn: (input: { participantId: string; teamId: string }) =>
@@ -335,39 +307,28 @@ export function WaitingRoom() {
         ) : (
           <span />
         )}
-        <div className="flex items-center gap-3">
-          <span
-            data-testid="waiting-room-count"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-bold text-[hsl(var(--brand-navy))]"
-          >
-            {players.length === 0 ? (
-              "ننتظر أول لاعب"
-            ) : (
-              <>
-                انضم{" "}
-                <span className="text-h3 font-extrabold">
-                  {players.length}
-                </span>{" "}
-                {players.length === 1 ? "لاعب" : "لاعبين"}
-              </>
-            )}
-          </span>
-          {!guide.open && <LobbyGuideButton onClick={guide.show} />}
-        </div>
+        <span
+          data-testid="waiting-room-count"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-bold text-[hsl(var(--brand-navy))]"
+        >
+          {players.length === 0 ? (
+            "ننتظر أول لاعب"
+          ) : (
+            <>
+              انضم{" "}
+              <span className="text-h3 font-extrabold">
+                {players.length}
+              </span>{" "}
+              {players.length === 1 ? "لاعب" : "لاعبين"}
+            </>
+          )}
+        </span>
       </div>
 
       <BigScreenLink
         copied={copiedScreen}
         onCopy={() => void handleCopyScreen()}
       />
-
-      {guide.open && (
-        <LobbyGuide
-          someoneJoined={players.length > 0}
-          everySideHasPlayer={everySideHasPlayer}
-          onClose={guide.hide}
-        />
-      )}
 
       <div className="grid flex-1 items-stretch gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* The way in. One panel, one job: the code is the largest thing in
@@ -384,7 +345,7 @@ export function WaitingRoom() {
           {/* Never shrinks below its content: squeezed, the steps overflowed
               onto «مسحة وحدة…» below them where nothing could see it. Too tall
               now shows as overflow, which FitStage answers by zooming out. */}
-          <div className="flex shrink-0 flex-col items-center gap-4">
+          <div className="flex shrink-0 flex-col items-center gap-3">
             <div
               data-testid="waiting-room-qr"
               data-join-code={access.data?.enabled ? access.data.joinCode : ""}
@@ -393,8 +354,8 @@ export function WaitingRoom() {
               // in the room on a tall one.
               className="grid aspect-square w-full max-w-[clamp(11rem,calc(100dvh/var(--host-zoom,1)_-_33rem),340px)] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
             >
-              {joinUrl ? (
-                <ScannableQr value={joinUrl} fluid />
+              {invite ? (
+                <ScannableQr value={invite.url} fluid />
               ) : (
                 <span className="text-body font-semibold text-brand-plum">
                   نجهّز الرمز…
@@ -424,37 +385,14 @@ export function WaitingRoom() {
                 </button>
               </div>
             )}
-            <ol className="m-0 flex w-full list-none flex-wrap items-center justify-between gap-3 p-0">
-              {["امسح الرمز", "اختر شخصيتك", "اختر فريقك"].map(
-                (step, index) => (
-                  <li
-                    key={step}
-                    className="inline-flex items-center gap-2.5 whitespace-nowrap text-lead font-bold text-[hsl(var(--brand-navy))]"
-                  >
-                    <span className="grid size-[34px] shrink-0 place-items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-body font-extrabold">
-                      {index + 1}
-                    </span>
-                    {step}
-                  </li>
-                ),
-              )}
-            </ol>
-            {joinUrl && inviteMessage && (
+            <LobbySteps
+              someoneJoined={players.length > 0}
+              everySideHasPlayer={everySideHasPlayer}
+            />
+            {invite && (
               <div className="flex w-full flex-wrap items-center justify-center gap-2.5">
-                <button
-                  type="button"
-                  data-testid="waiting-room-share-invite"
-                  onClick={() => void handleShareInvite()}
-                  className={cn(
-                    "inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
-                    STICKER.small,
-                  )}
-                >
-                  <Share2 className="size-4" aria-hidden />
-                  شارك رابط الغرفة
-                </button>
                 <a
-                  href={buildWhatsAppUrl(`${inviteMessage}\n${joinUrl}`)}
+                  href={buildWhatsAppUrl(`${invite.text}\n${invite.url}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="waiting-room-whatsapp-invite"

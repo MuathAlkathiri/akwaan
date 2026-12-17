@@ -295,6 +295,11 @@ export interface ParticipantCredential {
   participantId: string;
   sessionId: string;
   snapshot: LiveSessionSnapshot;
+  /**
+   * Set on this phone only, never by the server: it moved here by following the
+   * host from an earlier game, so the code in its URL opens that earlier game.
+   */
+  followed?: true;
 }
 
 export type LiveSessionConnectionState =

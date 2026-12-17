@@ -46,6 +46,25 @@ export async function shareOrCopy(input: {
   return copied ? "copied" : "failed";
 }
 
+/**
+ * The invite into a room: its join link and the words that go with it.
+ *
+ * The one source for both, whoever sends it — the host's screen or a player's
+ * phone. Always the join link, never the room's own address: whoever opens it
+ * sits down as a player. Client only, since the link carries this origin.
+ */
+export function buildJoinInvite(joinCode: string): {
+  title: string;
+  text: string;
+  url: string;
+} {
+  return {
+    title: "انضم لمباراتنا في أكوان",
+    text: `يلا ادخلوا غرفة أكوان — المنافسة بتبدأ الحين! (كود الغرفة: ${joinCode})`,
+    url: `${window.location.origin}/join/live-session/${joinCode}`,
+  };
+}
+
 /** Builds a direct WhatsApp share URL that works on both mobile and desktop. */
 export function buildWhatsAppUrl(text: string): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
