@@ -2,6 +2,9 @@ import { ConfigService } from '@nestjs/config';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { dirname, join } from 'path';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { FOOD_PANTRY_PATH } from '../domain/food-pantry';
+import { LA_TAHRIQHA_STAPLE_KEYS } from '../../world-content/domain/world-content.constants';
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
@@ -520,5 +523,128 @@ describe('the dish picture', () => {
       ],
     });
     expect(discover).not.toHaveBeenCalled();
+  });
+});
+
+describe('typed dishes behind ENGINE_LA_TAHRIQHA_TYPED_ENABLED', () => {
+  const KEYS = ['رز', 'عدس', 'معكرونة', 'حمص حب', 'صلصة طماطم'];
+  const typedDish = (dishKey: string, ar: string, en: string): DishRecord => ({
+    ...dish(dishKey, ar, en),
+    sources: SOURCES,
+    singleRecipe: true,
+    typedKeys: KEYS,
+    nameKeys: [],
+    coreCheck: { keys: KEYS, sourceIds: ['wiki', 'book'] },
+  });
+  const writePantry = (entries?: unknown) => {
+    const file = join(root, FOOD_PANTRY_PATH);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(
+      file,
+      JSON.stringify({
+        version: 1,
+        entries:
+          entries ??
+          [...LA_TAHRIQHA_STAPLE_KEYS, ...KEYS.map(normalizeAnswer)].map(
+            (key) => ({ canonicalKey: key, forms: [key] }),
+          ),
+      }),
+    );
+  };
+  const flag = (on: boolean) =>
+    ({
+      get: (key: string) =>
+        key === 'ENGINE_AUTHORING_ROOT'
+          ? root
+          : key === 'ENGINE_LA_TAHRIQHA_TYPED_ENABLED'
+            ? String(on)
+            : undefined,
+    }) as unknown as ConfigService;
+  const draw = (service: LaTahriqhaDishService, ordinal: number) =>
+    service.compose({
+      scopeKey: SCOPE,
+      seed: `job:${ordinal}`,
+      place: { seed: 'job', ordinal },
+    });
+
+  beforeEach(() => {
+    writeRecords(SCOPE, [
+      typedDish('koshary', 'كشري', 'Koshary'),
+      dish('plain', 'طبق عادي', 'Plain'),
+    ]);
+    writePantry();
+  });
+
+  it('switch off: cards exactly as before, even with typed-ready records', () => {
+    const service = new LaTahriqhaDishService(flag(false));
+    [0, 1].forEach((ordinal) =>
+      expect(draw(service, ordinal).payload.inputMode).toBeUndefined(),
+    );
+    const bare = new LaTahriqhaDishService(config());
+    expect(draw(bare, 1).payload.inputMode).toBeUndefined();
+  });
+
+  it('switch on: a typed item accompanies the cards, with its own identity', () => {
+    const service = new LaTahriqhaDishService(flag(true));
+    const cards = draw(service, 0);
+    const typed = draw(service, 1);
+    expect(cards.payload.inputMode).toBeUndefined();
+    expect(typed.payload.inputMode).toBe('typed');
+    expect(typed.entityId).toBe(dishEntityId(SCOPE, 'koshary', 'typed'));
+    expect(
+      validateLaTahriqhaPayload(typed.payload, service.pantry().keys!),
+    ).toEqual([]);
+  });
+
+  it('switch on, typed dish already in the library: the slot falls back to cards', () => {
+    const service = new LaTahriqhaDishService(flag(true));
+    const item = service.compose({
+      scopeKey: SCOPE,
+      seed: 'job:1',
+      place: { seed: 'job', ordinal: 1 },
+      usedEntityIds: [dishEntityId(SCOPE, 'koshary', 'typed')],
+    });
+    expect(item.payload.inputMode).toBeUndefined();
+  });
+
+  it.each([
+    ['missing', () => rmSync(join(root, FOOD_PANTRY_PATH))],
+    ['invalid', () => writePantry([{ canonicalKey: 'رز', forms: ['رز'] }])],
+  ])(
+    'a %s pantry: typed yields nothing, cards are unaffected, nothing throws',
+    (_n, break_) => {
+      break_();
+      const service = new LaTahriqhaDishService(flag(true));
+      expect(service.pantry().keys).toBeNull();
+      expect(service.pantry().problems.length).toBeGreaterThan(0);
+      expect(service.typedRecords(SCOPE)).toEqual([]);
+      expect(() => draw(service, 1)).not.toThrow();
+      expect(draw(service, 1).payload.inputMode).toBeUndefined();
+    },
+  );
+
+  it('checks a typed item against its record, and blocks one that drifted', () => {
+    const service = new LaTahriqhaDishService(flag(true));
+    const item = draw(service, 1);
+    const verify = (payload: unknown) =>
+      service.verify({
+        authoring: { laTahriqhaDish: item.stamp },
+        draft: { mechanicPayload: payload },
+      });
+    expect(verify(item.payload)?.state).toBe('SUPPORTED');
+    expect(
+      verify({
+        ...item.payload,
+        ingredientKeys: [...item.payload.ingredientKeys!.slice(0, 4), 'عدس'],
+      })?.state,
+    ).toBe('CONTRADICTED');
+    rmSync(join(root, FOOD_PANTRY_PATH));
+    const noPantry = new LaTahriqhaDishService(flag(true));
+    expect(
+      noPantry.verify({
+        authoring: { laTahriqhaDish: item.stamp },
+        draft: { mechanicPayload: item.payload },
+      })?.state,
+    ).toBe('UNSUPPORTED');
   });
 });

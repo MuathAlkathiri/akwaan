@@ -1,6 +1,9 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
-import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import {
+  isLaTahriqhaStapleKey,
+  validateLaTahriqhaPayload,
+} from '../../world-content/domain/la-tahriqha-content.policy';
 import {
   LA_TAHRIQHA_CORRECT_COUNT,
   LA_TAHRIQHA_DISTRACTOR_COUNT,
@@ -138,6 +141,17 @@ export interface DishRecord {
   verifiedBy?: string;
   verifiedAt?: string;
   notes?: string;
+  /**
+   * Typed «لا تحرقها» (2026-12-18). The dish has one agreed recipe, so five
+   * ingredients are THE five rather than a pick from a longer list.
+   */
+  singleRecipe?: boolean;
+  /** The five pantry keys (answer-library canonical keys) of the typed dish. */
+  typedKeys?: string[];
+  /** Pantry keys already named in the dish title; a pick of one is refused. */
+  nameKeys?: string[];
+  /** The independent re-check of the five: same keys, at least two sources. */
+  coreCheck?: { keys: string[]; sourceIds: string[] };
 }
 
 export interface DishRecordFile {
@@ -512,8 +526,12 @@ export const usableDishRecords = (
 };
 
 /** How an item composed from a dish record is marked. One dish, one identity. */
-export const dishEntityId = (scopeKey: string, dishKey: string): string =>
-  `${COMPOSED_ENTITY_PREFIX}dish:${scopeKey}:${dishKey}`;
+export const dishEntityId = (
+  scopeKey: string,
+  dishKey: string,
+  mode: 'cards' | 'typed' = 'cards',
+): string =>
+  `${COMPOSED_ENTITY_PREFIX}dish:${scopeKey}:${dishKey}${mode === 'typed' ? ':typed' : ''}`;
 
 const rankOf = (seed: string, value: string): string =>
   createHash('sha256').update(`${seed}:${value}`).digest('hex');
@@ -597,6 +615,8 @@ export interface LaTahriqhaDishStamp {
   /** `common-knowledge` unless the record was sourced. */
   basis: DishBasis;
   sources: DishSource[];
+  /** `typed` for a typed dish: `correct` then holds the five pantry keys. */
+  inputMode?: 'cards' | 'typed';
 }
 
 export interface ComposedDishItem {
@@ -693,6 +713,185 @@ export function composeDishItem(
       kind: 'object',
       // Shown at the reveal, after every card is out: the name written on
       // the picture gives nothing away there.
+      mustNotShow: [],
+      altText: `صورة ${record.dishName.ar.trim()}`,
+      ...(pinnedMediaOf(record.image)
+        ? { pinned: pinnedMediaOf(record.image) }
+        : {}),
+    },
+  };
+}
+
+const normalizedKeys = (keys: unknown): string[] =>
+  (Array.isArray(keys) ? keys : []).map((key) =>
+    typeof key === 'string' ? normalizeAnswer(key) : '',
+  );
+
+/**
+ * What keeps a record from being drawn as a typed dish (empty means it may).
+ *
+ * A typed dish is only fair when the five are THE five: one agreed recipe
+ * (`singleRecipe`), five distinct pantry keys, none a kitchen staple and none
+ * named in the dish title, and an independent core check (`coreCheck`) that
+ * agrees on exactly those five with at least two of the record's own sources.
+ * Keys compare after `normalizeAnswer`. This is in addition to
+ * `dishRecordProblems`/approval, which `usableDishRecords` already applies.
+ */
+export function typedDishProblems(
+  record: DishRecord,
+  pantryKeys: ReadonlySet<string>,
+): DishProblem[] {
+  const problems: DishProblem[] = [];
+  if (record?.singleRecipe !== true) {
+    problems.push(
+      problem(
+        'TYPED_NOT_SINGLE_RECIPE',
+        'a typed dish needs singleRecipe: true (one agreed recipe)',
+      ),
+    );
+  }
+  const keys = normalizedKeys(record?.typedKeys);
+  if (
+    keys.length !== LA_TAHRIQHA_CORRECT_COUNT ||
+    keys.some((key) => !key) ||
+    new Set(keys).size !== keys.length
+  ) {
+    problems.push(
+      problem(
+        'TYPED_KEY_COUNT',
+        `a typed dish needs exactly ${LA_TAHRIQHA_CORRECT_COUNT} distinct non-empty typedKeys`,
+      ),
+    );
+  }
+  const nameKeys = normalizedKeys(record?.nameKeys);
+  keys.forEach((key) => {
+    if (!key) return;
+    if (!pantryKeys.has(key)) {
+      problems.push(
+        problem(
+          'TYPED_KEY_NOT_IN_PANTRY',
+          `«${key}» is not in the Food pantry`,
+        ),
+      );
+    }
+    if (isLaTahriqhaStapleKey(key)) {
+      problems.push(
+        problem('TYPED_KEY_IS_STAPLE', `«${key}» is a kitchen staple`),
+      );
+    }
+    if (nameKeys.includes(key)) {
+      problems.push(
+        problem(
+          'TYPED_KEY_IN_DISH_NAME',
+          `«${key}» is named in the dish title`,
+        ),
+      );
+    }
+  });
+  const core = record?.coreCheck;
+  const coreKeys = normalizedKeys(core?.keys);
+  if (
+    !core ||
+    coreKeys.length !== keys.length ||
+    new Set(coreKeys).size !== coreKeys.length ||
+    coreKeys.some((key) => !keys.includes(key))
+  ) {
+    problems.push(
+      problem(
+        'TYPED_CORE_CHECK_MISMATCH',
+        'coreCheck.keys must be exactly the typedKeys, as a set',
+      ),
+    );
+  }
+  const sourceIds = Array.isArray(core?.sourceIds) ? core.sourceIds : [];
+  if (new Set(sourceIds).size < 2) {
+    problems.push(
+      problem(
+        'TYPED_CORE_SOURCES_TOO_FEW',
+        'coreCheck needs at least two distinct sourceIds',
+      ),
+    );
+  }
+  const known = new Set(
+    (Array.isArray(record?.sources) ? record.sources : []).map((s) => s?.id),
+  );
+  if (sourceIds.some((id) => !known.has(id))) {
+    problems.push(
+      problem(
+        'TYPED_CORE_SOURCE_UNKNOWN',
+        "every coreCheck sourceId must be one of the record's sources",
+      ),
+    );
+  }
+  return problems;
+}
+
+/** The typed dishes a batch may draw, in the order it draws them. */
+export function typedDishDrawOrder(
+  records: readonly DishRecord[],
+  seed: string,
+  scopeKey: string,
+  pantryKeys: ReadonlySet<string>,
+  usedEntityIds: readonly string[] = [],
+): DishRecord[] {
+  const used = new Set(usedEntityIds);
+  return seededOrder(
+    records.filter((record) => !typedDishProblems(record, pantryKeys).length),
+    seed,
+    (record) => record.dishKey,
+  ).filter(
+    (record) => !used.has(dishEntityId(scopeKey, record.dishKey, 'typed')),
+  );
+}
+
+/**
+ * One typed dish item: the five pantry keys of the record, and the keys named
+ * in the title. `ingredients` stays `[]` (the payload type still requires it).
+ * Declines (null) rather than patches when the record is not typed-usable or
+ * the payload fails the runtime contract.
+ */
+export function composeTypedDishItem(
+  record: DishRecord,
+  _seed: string,
+  scopeKey: string,
+  pantryKeys: ReadonlySet<string>,
+): ComposedDishItem | null {
+  if (dishRecordProblems(record).length) return null;
+  if (typedDishProblems(record, pantryKeys).length) return null;
+  const keys = normalizedKeys(record.typedKeys);
+  const payload: LaTahriqhaPayload = {
+    variant: 'la-tahriqha',
+    inputMode: 'typed',
+    dishName: { ar: record.dishName.ar.trim() },
+    ...(record.dishNote?.ar?.trim()
+      ? { dishNote: { ar: record.dishNote.ar.trim() } }
+      : {}),
+    ingredients: [],
+    ingredientKeys: keys,
+    nameKeys: normalizedKeys(record.nameKeys),
+  };
+  if (validateLaTahriqhaPayload(payload, pantryKeys).length) return null;
+  const named = `${record.dishName.ar}${record.dishNote?.ar ? ` (${record.dishNote.ar})` : ''}`;
+  return {
+    entityId: dishEntityId(scopeKey, record.dishKey, 'typed'),
+    concept: `dish:${scopeKey}:${record.dishKey}:typed`,
+    payload,
+    factualClaim: `${named}: فيه دائمًا ${keys.join('، ')}.`,
+    stamp: {
+      dataset: dishRecordsPath(scopeKey),
+      scopeKey,
+      dishKey: record.dishKey,
+      correct: keys,
+      distractors: [],
+      basis: dishBasis(record),
+      sources: Array.isArray(record.sources) ? record.sources : [],
+      inputMode: 'typed',
+    },
+    mediaIntent: {
+      slotKey: LA_TAHRIQHA_DISH_IMAGE_SLOT,
+      subject: (record.imageSubject?.trim() || record.dishName.en).trim(),
+      subjectAr: record.dishName.ar.trim(),
+      kind: 'object',
       mustNotShow: [],
       altText: `صورة ${record.dishName.ar.trim()}`,
       ...(pinnedMediaOf(record.image)
@@ -843,5 +1042,106 @@ export function verifyDishAgainstRecord(input: {
     });
   }
   const state = broken || !shapeOk ? 'CONTRADICTED' : 'SUPPORTED';
+  return { state, claims, automaticAdvance: state === 'SUPPORTED' };
+}
+
+/**
+ * The fact check for a typed dish: the approved record is the evidence, and
+ * the five keys on the item must be exactly the record's `typedKeys`, with the
+ * record still typed-usable. Anything else is blocked, never repaired.
+ */
+export function verifyTypedDishAgainstRecord(input: {
+  stamp: LaTahriqhaDishStamp;
+  mechanicPayload: unknown;
+  records: readonly DishRecord[];
+  pantryKeys: ReadonlySet<string> | null;
+}): FactVerificationResult {
+  const { stamp } = input;
+  const payload = input.mechanicPayload as Partial<LaTahriqhaPayload> | null;
+  const record = input.records.find((row) => row.dishKey === stamp.dishKey);
+  const dishName = payload?.dishName?.ar ?? stamp.dishKey;
+  const unsupported = (reason: string): FactVerificationResult => ({
+    state: 'UNSUPPORTED',
+    claims: [
+      {
+        claim: `${dishName}: مكوّنات الطبق من سجل ${stamp.dataset}`,
+        state: 'UNSUPPORTED',
+        evidence: [],
+        attempts: 0,
+        reason,
+      },
+    ],
+    automaticAdvance: false,
+  });
+  if (!record) return unsupported('LA_TAHRIQHA_RECORD_MISSING');
+  if (
+    dishRecordProblems(record).length ||
+    dishRecordApprovalGaps(record).length
+  ) {
+    return unsupported('LA_TAHRIQHA_RECORD_NOT_APPROVED');
+  }
+  if (!input.pantryKeys) return unsupported('LA_TAHRIQHA_PANTRY_MISSING');
+  if (typedDishProblems(record, input.pantryKeys).length) {
+    return unsupported('LA_TAHRIQHA_RECORD_NOT_TYPED_USABLE');
+  }
+  const recordKeys = new Set(normalizedKeys(record.typedKeys));
+  const itemKeys = normalizedKeys(payload?.ingredientKeys);
+  const sources = (Array.isArray(record.sources) ? record.sources : []).filter(
+    (source) => nonEmpty(source?.url),
+  );
+  const claims: ClaimVerificationResult[] = itemKeys.map((key) => {
+    const holds = recordKeys.has(key);
+    const claim = `«${key}» موجود دائمًا في ${dishName}`;
+    const excerpt = `${claim} — approved record ${record.dishKey} of ${stamp.dataset}.`;
+    const relation: RetrievedFactEvidence['relation'] = holds
+      ? 'supports'
+      : 'contradicts';
+    return {
+      claim,
+      state: holds ? 'SUPPORTED' : 'CONTRADICTED',
+      evidence: [
+        {
+          sourceId: `dataset:${stamp.dataset}#${record.dishKey}`,
+          sourceName: `Approved dish list (${dishBasis(record)})`,
+          url: '',
+          excerpt,
+          retrievedAt: record.approvedAt ?? record.verifiedAt ?? '',
+          relation,
+        },
+        ...sources.map((source) => ({
+          sourceId: `dataset:${source.url}`,
+          sourceName: source.name,
+          url: source.url,
+          excerpt,
+          retrievedAt: source.retrieved ?? record.verifiedAt ?? '',
+          relation,
+        })),
+      ],
+      attempts: 0,
+      reason: holds
+        ? 'LA_TAHRIQHA_TYPED_KEY_IN_RECORD'
+        : 'LA_TAHRIQHA_TYPED_KEY_NOT_IN_RECORD',
+    };
+  });
+  const complete =
+    itemKeys.length === recordKeys.size &&
+    new Set(itemKeys).size === itemKeys.length;
+  const shapeOk =
+    complete &&
+    validateLaTahriqhaPayload(payload ?? undefined, input.pantryKeys).length ===
+      0;
+  if (!shapeOk) {
+    claims.push({
+      claim: `${dishName}: خمسة مكوّنات مكتوبة من المكتبة`,
+      state: 'CONTRADICTED',
+      evidence: [],
+      attempts: 0,
+      reason: 'LA_TAHRIQHA_PAYLOAD_INVALID',
+    });
+  }
+  const state =
+    shapeOk && claims.every((claim) => claim.state === 'SUPPORTED')
+      ? 'SUPPORTED'
+      : 'CONTRADICTED';
   return { state, claims, automaticAdvance: state === 'SUPPORTED' };
 }
