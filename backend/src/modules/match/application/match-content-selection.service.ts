@@ -510,6 +510,14 @@ export function toMatchSelectable(
     ...(typeof payload.variant === 'string'
       ? { mechanicVariant: payload.variant }
       : {}),
+    ...(payload.variant === 'la-tahriqha'
+      ? {
+          laTahriqhaInputMode:
+            payload.inputMode === 'typed'
+              ? ('typed' as const)
+              : ('cards' as const),
+        }
+      : {}),
     ...(typeof payload.authorSafetyConfirmation === 'boolean'
       ? { authorSafetyConfirmation: payload.authorSafetyConfirmation }
       : {}),

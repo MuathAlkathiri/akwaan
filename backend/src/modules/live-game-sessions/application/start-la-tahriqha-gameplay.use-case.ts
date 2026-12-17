@@ -8,9 +8,14 @@ import {
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
   LA_TAHRIQHA_DISH_COUNT,
   LA_TAHRIQHA_SLUG,
+  LA_TAHRIQHA_TYPED_DISH_SECONDS,
   WorldChallengeSlotKey,
 } from '../../world-content/domain/world-content.constants';
-import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import {
+  laTahriqhaInputMode,
+  validateLaTahriqhaPayload,
+} from '../../world-content/domain/la-tahriqha-content.policy';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
@@ -23,6 +28,7 @@ import {
 import { LiveSessionDomainError } from '../domain/live-session.errors';
 import {
   LA_TAHRIQHA_MODE_KEY,
+  LaTahriqhaPantryEntry,
   LaTahriqhaRuntimeDish,
   LaTahriqhaRuntimeIngredient,
   laTahriqhaDishAction,
@@ -85,6 +91,12 @@ export class StartLaTahriqhaGameplay {
     worldId: string;
     slotKey: WorldChallengeSlotKey;
     contentItemIds: string[];
+    /**
+     * The Food World's pantry, snapshotted by the launcher. Present means a
+     * typed launch: every dish must be typed and every key in it. Absent means
+     * cards, exactly as before. A launch never mixes the two.
+     */
+    pantry?: LaTahriqhaPantryEntry[];
   }) {
     if (
       input.contentItemIds.length !== LA_TAHRIQHA_DISH_COUNT ||
@@ -124,6 +136,11 @@ export class StartLaTahriqhaGameplay {
         'The selected board slot must use the canonical لا تحرقها mechanic',
       );
     }
+    const pantry = input.pantry;
+    const mode = pantry ? 'typed' : 'cards';
+    const pantryLabels = new Map(
+      (pantry ?? []).map((entry) => [entry.key, entry.label]),
+    );
     const documents = await Promise.all(
       input.contentItemIds.map((id) => this.items.findById(id)),
     );
@@ -143,9 +160,21 @@ export class StartLaTahriqhaGameplay {
       }
       const payload = item.mechanicPayload as
         Partial<LaTahriqhaPayload> | undefined;
+      if (laTahriqhaInputMode(payload) !== mode) {
+        throw new LiveSessionDomainError(
+          'LA_TAHRIQHA_CONTENT_INVALID',
+          `Every dish of this لا تحرقها launch must be a ${mode} dish`,
+        );
+      }
       // The very predicate the Admin ran when the dish was saved, so a dish the
-      // producer was told was ready cannot be refused here on game night.
-      const problems = validateLaTahriqhaPayload(payload);
+      // producer was told was ready cannot be refused here on game night. A
+      // typed dish is also checked against this launch's pantry, so a key the
+      // World library has since lost refuses the dish instead of starting it
+      // with an unlabeled ingredient.
+      const problems = validateLaTahriqhaPayload(
+        payload,
+        pantry ? new Set(pantryLabels.keys()) : undefined,
+      );
       if (problems.length) {
         throw new LiveSessionDomainError(
           'LA_TAHRIQHA_CONTENT_INVALID',
@@ -153,6 +182,27 @@ export class StartLaTahriqhaGameplay {
         );
       }
       const authored = payload as LaTahriqhaPayload;
+      if (mode === 'typed') {
+        // The five in authored order. Nothing is presented before the dish
+        // resolves, so there is no card order to shuffle.
+        const keys = (authored.ingredientKeys ?? []).map(normalizeAnswer);
+        return {
+          id: String(item._id),
+          dishName: authored.dishName.ar.trim(),
+          ...(authored.dishNote?.ar?.trim()
+            ? { dishNote: authored.dishNote.ar.trim() }
+            : {}),
+          media: item.media ?? null,
+          inputMode: 'typed' as const,
+          nameKeys: (authored.nameKeys ?? []).map(normalizeAnswer),
+          ingredients: keys.map((key) => ({
+            localId: key,
+            label: pantryLabels.get(key)!,
+            correct: true,
+          })),
+          timerSeconds: authored.timerSeconds ?? LA_TAHRIQHA_TYPED_DISH_SECONDS,
+        };
+      }
       const ingredients: LaTahriqhaRuntimeIngredient[] = shuffled(
         authored.ingredients,
       ).map((ingredient) => ({
@@ -241,6 +291,7 @@ export class StartLaTahriqhaGameplay {
         ),
         resultsJson: '[]',
         teamActionJson: serializeTeamActionAssignments(assignments),
+        ...(pantry ? { pantryJson: JSON.stringify(pantry) } : {}),
       },
     });
     let runtime = (await this.runtimes.findBySessionId(input.sessionId))!;
