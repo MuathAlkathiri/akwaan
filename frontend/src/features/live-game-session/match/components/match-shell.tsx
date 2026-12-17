@@ -19,6 +19,8 @@ import { MatchScoreHud, type HudTeam } from "./match-score-hud";
 import { FitStage } from "./fit-stage";
 import { useLaptopBoard } from "./use-laptop-board";
 import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
+import { useChallengeLobby } from "../lobby-challenges";
+import { ChallengeLobbyBackdrop } from "./challenge-lobby-backdrop";
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -106,6 +108,9 @@ export function MatchShell({
   // a screen half the room cannot see, so a stage that does not fit is zoomed
   // to fit (`FitStage`) rather than pushed below the fold.
   const fixedScreen = true;
+  // The challenge lobby paints the whole page navy, header included: the same
+  // hook the preflight stage uses to pick it, so the two always agree.
+  const showsLobby = useChallengeLobby(actor);
 
   // The visible score/turn change is the confirmation of a control; only a
   // failure needs a message. So this reports errors and stays silent on success.
@@ -141,6 +146,7 @@ export function MatchShell({
             }),
           )
         }
+        onNavy={showsLobby}
         onArmDouble={(teamId) =>
           void runControl("double", () =>
             armUnifiedMatchDouble({
@@ -162,13 +168,17 @@ export function MatchShell({
         // Plain paper over the site's stars and discs: the laptop board is
         // dense enough without them.
         laptopBoard && "bg-white",
+        showsLobby && "isolate",
       )}
       data-testid="match-shell"
+      data-challenge-lobby={showsLobby || undefined}
     >
+      {showsLobby && <ChallengeLobbyBackdrop />}
       <CaptainControlContext.Provider value={canChangeCaptain}>
         <Header
           variant="match"
           merged
+          onNavy={showsLobby}
           hud={hud}
           {...(showCaptain || boardProgress
             ? {
