@@ -27,7 +27,7 @@ const ALTERNATE_NAMES = ["اكوان", "لعبة أكوان", "Akwaan", "akwaan"
 
 /**
  * The official channels, read from `social.ts` so a new one lands here too.
- * `sameAs` is how a crawler learns that the TikTok account and this site are
+ * `sameAs` is how a crawler learns that those accounts and this site are
  * one أكوان.
  */
 function officialProfiles(): string[] {

@@ -41,11 +41,18 @@ describe("the site's structured data", () => {
   });
 
   it("links the official channels from the one list that holds them", () => {
-    // sameAs ties the TikTok account and the site into one entity. Read from
+    // sameAs ties the social accounts and the site into one entity. Read from
     // social.ts, so a channel added there cannot be missing here.
     const hrefs = SOCIAL_LINKS.map((link) => link.href);
-    expect(hrefs.length).toBeGreaterThan(0);
+    expect(hrefs).toEqual([
+      "https://www.tiktok.com/@playakwaan",
+      "https://www.instagram.com/playakwaan/",
+      "https://www.snapchat.com/add/playakwaan",
+    ]);
     expect(siteStructuredData().sameAs).toEqual(hrefs);
+    for (const data of [siteStructuredData(), websiteStructuredData()]) {
+      expect((data.publisher as Record<string, unknown>).sameAs).toEqual(hrefs);
+    }
   });
 
   it("names أكوان as publisher, with a logo Google will accept", () => {

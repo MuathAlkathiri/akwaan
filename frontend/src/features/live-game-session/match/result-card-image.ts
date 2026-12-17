@@ -1,3 +1,6 @@
+import type { SocialPlatformId } from "@/lib/social";
+import { SOCIAL_MARKS } from "@/lib/social-marks";
+
 export interface ResultCardTeam {
   name: string;
   score: number;
@@ -11,6 +14,8 @@ export interface ResultCardInput {
   worlds: string[];
   siteLabel: string;
   socialHandle?: string;
+  /** Drawn as marks beside the handle, which is the same on each of them. */
+  socialPlatforms?: SocialPlatformId[];
 }
 
 const WIDTH = 1080;
@@ -64,6 +69,49 @@ function drawStickerCard(
   ctx.lineWidth = 6;
   ctx.strokeStyle = COLORS.navy;
   ctx.stroke();
+}
+
+/** "site • [marks] handle", centred as one line. */
+function drawFooterLine(
+  ctx: CanvasRenderingContext2D,
+  input: ResultCardInput,
+  y: number,
+) {
+  if (!input.socialHandle) {
+    ctx.fillText(input.siteLabel, WIDTH / 2, y, WIDTH - 300);
+    return;
+  }
+  const markSize = 32;
+  const markGap = 14;
+  const lead = `${input.siteLabel}   •   `;
+  const marks = (input.socialPlatforms ?? []).flatMap(
+    (id) => SOCIAL_MARKS[id] ?? [],
+  );
+  const leadWidth = ctx.measureText(lead).width;
+  const marksWidth = marks.length * (markSize + markGap);
+  const handleWidth = ctx.measureText(input.socialHandle).width;
+
+  ctx.save();
+  ctx.textAlign = "left";
+  let x = (WIDTH - (leadWidth + marksWidth + handleWidth)) / 2;
+  ctx.fillText(lead, x, y);
+  x += leadWidth;
+  ctx.strokeStyle = ctx.fillStyle;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const mark of marks) {
+    ctx.save();
+    ctx.translate(x, y - markSize / 2);
+    ctx.scale(markSize / 24, markSize / 24);
+    const path = new Path2D(mark.d);
+    if (mark.paint === "fill") ctx.fill(path);
+    else ctx.stroke(path);
+    ctx.restore();
+    x += markSize + markGap;
+  }
+  ctx.fillText(input.socialHandle, x, y);
+  ctx.restore();
 }
 
 /**
@@ -181,10 +229,7 @@ export async function renderMatchResultCardPng(
 
   ctx.fillStyle = COLORS.white;
   ctx.font = `700 30px ${fontStack}`;
-  const footerLine = input.socialHandle
-    ? `${input.siteLabel}   •   TikTok ${input.socialHandle}`
-    : input.siteLabel;
-  ctx.fillText(footerLine, WIDTH / 2, 1158, WIDTH - 300);
+  drawFooterLine(ctx, input, 1158);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(blob), "image/png");

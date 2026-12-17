@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { SOCIAL_LINKS } from "@/lib/social";
 import { buildWhatsAppUrl, extractJoinCode, shareOrCopy } from "@/lib/share";
 import { Footer } from "@/components/layout/footer";
 import { HowToPlayHero } from "@/features/how-to-play/components/how-to-play-hero";
@@ -263,9 +264,16 @@ describe("staging growth CTAs", () => {
 
     wrap("shared-screen");
     expect(screen.queryByTestId("match-complete-actions")).toBeNull();
+    for (const { label, handle, href } of SOCIAL_LINKS) {
+      const link = screen.getByRole("link", {
+        name: `تابع أكوان على ${label} ${handle}`,
+      });
+      expect(link).toHaveAttribute("href", href);
+      expect(link.querySelector("svg")).not.toBeNull();
+    }
   });
 
-  it("renders the 16:9 how-to-play explainer stage and links TikTok in the footer", async () => {
+  it("renders the 16:9 how-to-play explainer stage and links every social channel in the footer", async () => {
     render(
       <>
         <HowToPlayHero />
@@ -284,12 +292,14 @@ describe("staging growth CTAs", () => {
     expect(video).toBeInTheDocument();
     expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
 
-    const tiktokLink = screen.getByRole("link", {
-      name: /تابع أكوان على تيك توك @akwaansa/,
-    });
-    expect(tiktokLink).toHaveAttribute(
-      "href",
-      "https://www.tiktok.com/@akwaansa",
-    );
+    for (const [name, href] of [
+      ["تابع أكوان على تيك توك @playakwaan", "https://www.tiktok.com/@playakwaan"],
+      ["تابع أكوان على إنستقرام @playakwaan", "https://www.instagram.com/playakwaan/"],
+      ["تابع أكوان على سناب شات playakwaan", "https://www.snapchat.com/add/playakwaan"],
+    ]) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link.querySelector("svg")).not.toBeNull();
+    }
   });
 });

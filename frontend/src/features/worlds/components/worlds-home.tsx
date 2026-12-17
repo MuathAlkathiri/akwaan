@@ -30,7 +30,7 @@ import {
 } from "@/features/match-setup/state/match-setup-draft";
 import { useMatchSetup } from "@/features/match-setup/state/use-match-setup";
 import { extractJoinCode } from "@/lib/share";
-import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
+import { SOCIAL_LINKS } from "@/lib/social";
 import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
@@ -47,6 +47,7 @@ import { WorldDisc } from "./world-disc";
 import { useFitText } from "./scope-capsule";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useWorldRemaining } from "../api/world-remaining";
+import { SocialIcon } from "@/components/akwaan/social-icon";
 import { GoldPill, Spark } from "@/components/akwaan/sticker";
 import { SectionTag } from "@/components/akwaan/sticker";
 
@@ -344,7 +345,7 @@ export function WorldsHome() {
                           </li>
                         ))}
                       </ul>
-                      {PRIMARY_SOCIAL_LINK && (
+                      {SOCIAL_LINKS.length > 0 && (
                         <div
                           data-testid="suggest-world"
                           className={cn(
@@ -356,22 +357,34 @@ export function WorldsHome() {
                           <p className="m-0 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
                             في بالك عالم تبي نضيفه بعده؟
                           </p>
-                          <a
-                            href={PRIMARY_SOCIAL_LINK.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={cn(
-                              "inline-flex min-h-11 items-center gap-2 rounded-full bg-[hsl(var(--brand-gold))] px-5",
-                              "text-body font-extrabold text-[hsl(var(--brand-navy))]",
-                              "transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none",
-                              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2",
-                              STICKER.small,
-                            )}
-                          >
-                            <Spark className="size-3 shrink-0" />
-                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}
-                            <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
-                          </a>
+                          {/* The first channel carries the sentence; the rest
+                              are the same invitation, shortened. */}
+                          <div className="flex flex-wrap items-center justify-center gap-3">
+                            {SOCIAL_LINKS.map((link, index) => (
+                              <a
+                                key={link.id}
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`اقترحه علينا في ${link.label} ${link.handle}`}
+                                className={cn(
+                                  "inline-flex min-h-11 items-center gap-2 rounded-full px-5",
+                                  index === 0
+                                    ? "bg-[hsl(var(--brand-gold))]"
+                                    : "bg-white",
+                                  "text-body font-extrabold text-[hsl(var(--brand-navy))]",
+                                  "transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none",
+                                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2",
+                                  STICKER.small,
+                                )}
+                              >
+                                <SocialIcon platform={link.id} />
+                                {index === 0
+                                  ? `اقترحه علينا في ${link.label}`
+                                  : link.label}
+                              </a>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </>
