@@ -111,7 +111,7 @@ export function VoiceClipReview({
   const anyPreparing = live.some((item) => item.state === "preparing");
   useEffect(() => {
     if (!anyPreparing) return;
-    const timer = setInterval(() => void refresh.current(), 8_000);
+    const timer = setInterval(reload, 8_000);
     return () => clearInterval(timer);
   }, [anyPreparing]);
 
@@ -260,8 +260,10 @@ export function VoiceClipReview({
     if (key === "Enter") {
       event.preventDefault();
       if (busyRef.current) return;
-      if (done) setIndex(at + 1);
-      else if (clip) void approve(current, clip);
+      // Decided, or no clip to approve yet (still preparing, or left to the
+      // owner's own pick): Enter only moves on, so no question can block.
+      if (done || !clip) setIndex(at + 1);
+      else void approve(current, clip);
     } else if (key === "ArrowRight") {
       event.preventDefault();
       if (clips.length > 1) setClipAt((existing) => ({ ...existing, [id]: (clipIndex + 1) % clips.length }));
@@ -301,7 +303,7 @@ export function VoiceClipReview({
           )}
         </div>
         <p className="text-caption text-muted-foreground">
-          Enter اعتمد · → المقطع التالي · مسافة أعد · X ارفض · ← السابق
+          Enter اعتمد/التالي · → المقطع التالي · مسافة أعد · X ارفض · ← السابق
         </p>
       </header>
 

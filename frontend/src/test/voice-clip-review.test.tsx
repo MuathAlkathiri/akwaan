@@ -302,6 +302,40 @@ describe("voice review mode", () => {
     expect(screen.getAllByTestId("media-youtube-suggestion")).toHaveLength(2);
   });
 
+  it("Enter on a question still being prepared moves on without a call", () => {
+    const choose = vi.spyOn(api, "choosePreparedClip");
+    const bulk = vi.spyOn(api, "bulkApproveAndPublishCandidates");
+    show([voice("c4", "صوت مين هذا الجاري؟", "Ana", {})]);
+    expect(screen.getByText("يتجهّز…")).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Enter" });
+
+    expect(screen.getByText("خلصت الأصوات")).toBeInTheDocument();
+    expect(choose).not.toHaveBeenCalled();
+    expect(bulk).not.toHaveBeenCalled();
+  });
+
+  it("Enter on a question with no prepared clip moves on without a call", () => {
+    const choose = vi.spyOn(api, "choosePreparedClip");
+    show([
+      voice("c5", "صوت مين هذا اليدوي؟", "Ana", {
+        preparedClips: [],
+        preparation: { finishedAt: "2026-12-18T10:00:00Z", notes: [] },
+      }),
+    ]);
+    expect(screen.getByText("صوت مين هذا اليدوي؟")).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Enter" });
+
+    expect(screen.getByText("خلصت الأصوات")).toBeInTheDocument();
+    expect(choose).not.toHaveBeenCalled();
+  });
+
+  it("the key legend says Enter approves or moves on", () => {
+    show([first]);
+    expect(screen.getByText(/Enter اعتمد\/التالي/)).toBeInTheDocument();
+  });
+
   it("«خيارات ثانية» chooses a YouTube result the way the batch card does", async () => {
     const chooseSuggestion = vi
       .spyOn(api, "chooseCandidateMediaSuggestion")
@@ -326,6 +360,24 @@ describe("voice review mode", () => {
       vi.advanceTimersByTime(8_000);
       expect(onChanged).toHaveBeenCalledTimes(1);
     } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("a failed look-again while preparing is swallowed", async () => {
+    vi.useFakeTimers();
+    const unhandled = vi.fn();
+    process.on("unhandledRejection", unhandled);
+    try {
+      const onChanged = vi.fn().mockRejectedValue(new Error("offline"));
+      show([voice("c4", "صوت مين؟", "Ana", {})], onChanged);
+      await vi.advanceTimersByTimeAsync(8_000);
+      vi.useRealTimers();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(onChanged).toHaveBeenCalledTimes(1);
+      expect(unhandled).not.toHaveBeenCalled();
+    } finally {
+      process.off("unhandledRejection", unhandled);
       vi.useRealTimers();
     }
   });
