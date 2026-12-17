@@ -11,13 +11,15 @@
         "ar": "حمص",
         "en": "Hummus (dip)"
       },
-      "typedKeys": [],
       "nameKeys": [
         "حمص حب"
       ],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "core-under-five",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -64,15 +66,24 @@
           "نعناع": 1,
           "كمون": 1
         },
-        "core": [
-          "ليمون",
-          "طحينة"
+        "keys": [
+          "طحينة",
+          "ليمون"
         ],
-        "coreSize": 2,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "طحينة",
+            "sources": 3
+          },
+          {
+            "key": "ليمون",
+            "sources": 3
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "الأساس ثلاثة أو أقل: الحمص (اسم الطبق) + طحينة + ليمون؛ لا تصل إلى خمسة. أقل من خمسة في كل المصادر."
+      "note": "الأساس 2 فقط (أقل من خمسة)",
+      "dataNote": "الأساس ثلاثة أو أقل: الحمص (اسم الطبق) + طحينة + ليمون؛ لا تصل إلى خمسة. أقل من خمسة في كل المصادر."
     },
     {
       "dishKey": "falafel",
@@ -80,11 +91,13 @@
         "ar": "فلافل",
         "en": "Falafel"
       },
-      "typedKeys": [],
       "nameKeys": [],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -144,18 +157,39 @@
           "دقيق": 1,
           "كراث": 1
         },
-        "core": [
-          "كمون",
+        "keys": [
           "بقدونس",
           "بيكربونات الصودا",
           "حمص حب",
-          "فول"
+          "فول",
+          "كمون"
         ],
-        "coreSize": 5,
-        "equalsFive": true
+        "ranked": [
+          {
+            "key": "بقدونس",
+            "sources": 2
+          },
+          {
+            "key": "بيكربونات الصودا",
+            "sources": 2
+          },
+          {
+            "key": "حمص حب",
+            "sources": 2
+          },
+          {
+            "key": "فول",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "نسختان معروفتان تغيّران الأساس: الشامية بالحمص، والمصرية (طعمية) بالفول. Wikipedia: made from ground fava beans, chickpeas, or both. الحساب الآلي يعطي خمسة لكنه خليط من نسختين (فول مع حمص حب) فلا يُعتمد. singleRecipe=false."
+      "note": "نسخة ثانية معروفة: شامية بالحمص ومصرية (طعمية) بالفول",
+      "dataNote": "نسختان معروفتان تغيّران الأساس: الشامية بالحمص، والمصرية (طعمية) بالفول. Wikipedia: made from ground fava beans, chickpeas, or both. الحساب الآلي يعطي خمسة لكنه خليط من نسختين (فول مع حمص حب) فلا يُعتمد. singleRecipe=false."
     },
     {
       "dishKey": "mutabbal",
@@ -163,11 +197,23 @@
         "ar": "متبل",
         "en": "Mutabbal (eggplant dip)"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "باذنجان",
+        "طحينة",
+        "ليمون",
+        "بقدونس",
+        "لبن"
+      ],
+      "acceptedKeys": [
+        "بابريكا",
+        "طماطم",
+        "كمون"
+      ],
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -253,21 +299,54 @@
           "صلصة حارة": 1,
           "دقيق": 1
         },
-        "core": [
-          "ليمون",
-          "طحينة",
+        "keys": [
           "باذنجان",
+          "طحينة",
+          "ليمون",
           "بقدونس",
           "لبن",
+          "بابريكا",
           "طماطم",
-          "كمون",
-          "بابريكا"
+          "كمون"
         ],
-        "coreSize": 8,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "باذنجان",
+            "sources": 5
+          },
+          {
+            "key": "طحينة",
+            "sources": 4
+          },
+          {
+            "key": "ليمون",
+            "sources": 4
+          },
+          {
+            "key": "بقدونس",
+            "sources": 3
+          },
+          {
+            "key": "لبن",
+            "sources": 3
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "الباذنجان مكوّن عادي لأن كل النسخ تستخدمه. الأساس يخرج ثمانية؛ والنسخة المقلية بالدقيق والكمون تختلف عن المشوية. لا خمسة."
+      "note": "الخمسة الأكثر تكرارا واضحة | نسخة مقلية بالدقيق والكمون: الدقيق في مصدر واحد فيحرق.",
+      "dataNote": "الباذنجان مكوّن عادي لأن كل النسخ تستخدمه. الأساس يخرج ثمانية؛ والنسخة المقلية بالدقيق والكمون تختلف عن المشوية. لا خمسة."
     },
     {
       "dishKey": "tabbouleh",
@@ -275,11 +354,22 @@
         "ar": "تبولة",
         "en": "Tabbouleh"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "برغل",
+        "بقدونس",
+        "طماطم",
+        "ليمون",
+        "نعناع"
+      ],
+      "acceptedKeys": [
+        "بصل أخضر",
+        "خيار"
+      ],
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -348,20 +438,49 @@
           "بصل أخضر": 3,
           "خيار": 2
         },
-        "core": [
+        "keys": [
           "برغل",
-          "ليمون",
           "بقدونس",
           "طماطم",
+          "ليمون",
           "نعناع",
           "بصل أخضر",
           "خيار"
         ],
-        "coreSize": 7,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "برغل",
+            "sources": 4
+          },
+          {
+            "key": "بقدونس",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "ليمون",
+            "sources": 4
+          },
+          {
+            "key": "نعناع",
+            "sources": 4
+          },
+          {
+            "key": "بصل أخضر",
+            "sources": 3
+          },
+          {
+            "key": "خيار",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "زيت الزيتون عُدّ ضمن «زيت» (مكوّن أساسي). الأساس خمسة مشتركة في الأربعة (بقدونس، نعناع، برغل، طماطم، ليمون) لكن بصل أخضر (3 من 4) وخيار (2 من 4) يدخلان بقاعدة 2 من 3+ فيصير سبعة. لو قرّر المالك أن الخيار/البصل الأخضر اختياري تعود خمسة، لكن هذا حكم وليس ما تقوله القاعدة."
+      "note": "الخمسة الأكثر تكرارا واضحة",
+      "dataNote": "زيت الزيتون عُدّ ضمن «زيت» (مكوّن أساسي). الأساس خمسة مشتركة في الأربعة (بقدونس، نعناع، برغل، طماطم، ليمون) لكن بصل أخضر (3 من 4) وخيار (2 من 4) يدخلان بقاعدة 2 من 3+ فيصير سبعة. لو قرّر المالك أن الخيار/البصل الأخضر اختياري تعود خمسة، لكن هذا حكم وليس ما تقوله القاعدة."
     },
     {
       "dishKey": "fattoush",
@@ -369,11 +488,32 @@
         "ar": "فتوش",
         "en": "Fattoush"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "acceptedKeys": [
+        "دبس رمان",
+        "بقدونس",
+        "فلفل رومي"
+      ],
+      "verdict": "tie-owner",
+      "tieFor5th": {
+        "slots": 5,
+        "candidates": [
+          "بصل أخضر",
+          "خبز عربي",
+          "خس",
+          "خيار",
+          "سماق",
+          "طماطم",
+          "فجل",
+          "ليمون",
+          "نعناع"
+        ],
+        "count": 4
+      },
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -477,25 +617,74 @@
           "جزر": 1,
           "قرفة": 1
         },
-        "core": [
-          "خيار",
-          "ليمون",
-          "طماطم",
-          "سماق",
-          "فجل",
-          "نعناع",
-          "خبز عربي",
-          "دبس رمان",
-          "خس",
+        "keys": [
           "بصل أخضر",
+          "خبز عربي",
+          "خس",
+          "خيار",
+          "سماق",
+          "طماطم",
+          "فجل",
+          "ليمون",
+          "نعناع",
+          "دبس رمان",
           "بقدونس",
           "فلفل رومي"
         ],
-        "coreSize": 12,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "بصل أخضر",
+            "sources": 4
+          },
+          {
+            "key": "خبز عربي",
+            "sources": 4
+          },
+          {
+            "key": "خس",
+            "sources": 4
+          },
+          {
+            "key": "خيار",
+            "sources": 4
+          },
+          {
+            "key": "سماق",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "فجل",
+            "sources": 4
+          },
+          {
+            "key": "ليمون",
+            "sources": 4
+          },
+          {
+            "key": "نعناع",
+            "sources": 4
+          },
+          {
+            "key": "دبس رمان",
+            "sources": 3
+          },
+          {
+            "key": "بقدونس",
+            "sources": 2
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "عشرة مكوّنات أو أكثر مشتركة في المصادر. لا خمسة."
+      "note": "تعادل على المركز الخامس: 5 من 9 (بصل أخضر، خبز عربي، خس، خيار، سماق، طماطم، فجل، ليمون، نعناع) — المالك يختار، والباقي يصير مقبولا",
+      "dataNote": "عشرة مكوّنات أو أكثر مشتركة في المصادر. لا خمسة."
     },
     {
       "dishKey": "warak-enab",
@@ -503,13 +692,15 @@
         "ar": "ورق عنب",
         "en": "Stuffed grape leaves"
       },
-      "typedKeys": [],
       "nameKeys": [
         "ورق عنب"
       ],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -577,19 +768,44 @@
           "لحم مفروم": 1,
           "مرقة دجاج": 1
         },
-        "core": [
-          "ليمون",
+        "keys": [
           "بقدونس",
-          "طماطم",
           "رز",
+          "طماطم",
+          "بصل أخضر",
           "بطاطس",
-          "بصل أخضر"
+          "ليمون"
         ],
-        "coreSize": 6,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "بقدونس",
+            "sources": 3
+          },
+          {
+            "key": "رز",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 3
+          },
+          {
+            "key": "بصل أخضر",
+            "sources": 2
+          },
+          {
+            "key": "بطاطس",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "نسختان معروفتان: بالزيت (بدون لحم) وباللحم المفروم؛ اللحم يغيّر الأساس. وفوق ذلك الأساس يزيد عن خمسة."
+      "note": "نسخة ثانية معروفة: بالزيت بدون لحم، وباللحم المفروم",
+      "dataNote": "نسختان معروفتان: بالزيت (بدون لحم) وباللحم المفروم؛ اللحم يغيّر الأساس. وفوق ذلك الأساس يزيد عن خمسة."
     },
     {
       "dishKey": "kibbeh",
@@ -597,11 +813,27 @@
         "ar": "كبة مقلية",
         "en": "Fried kibbeh"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "برغل",
+        "لحم مفروم",
+        "صنوبر"
+      ],
+      "acceptedKeys": [],
+      "verdict": "tie-owner",
+      "tieFor5th": {
+        "slots": 2,
+        "candidates": [
+          "جوز",
+          "سماق",
+          "كمون",
+          "ليمون"
+        ],
+        "count": 2
+      },
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -682,20 +914,49 @@
           "بردقوش": 1,
           "بقدونس": 1
         },
-        "core": [
+        "keys": [
           "برغل",
           "لحم مفروم",
+          "صنوبر",
           "جوز",
           "سماق",
-          "ليمون",
-          "صنوبر",
-          "كمون"
+          "كمون",
+          "ليمون"
         ],
-        "coreSize": 7,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "برغل",
+            "sources": 5
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 5
+          },
+          {
+            "key": "صنوبر",
+            "sources": 3
+          },
+          {
+            "key": "جوز",
+            "sources": 2
+          },
+          {
+            "key": "سماق",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "الحشوة تنقسم بين جوز وصنوبر، واللحم بين مفروم وغنم، ومع قاعدة 2 من 3+ يخرج الأساس سبعة. ملاحظة: sotor يذكر الصنوبر في المقدمة لا في قائمة المقادير."
+      "note": "تعادل على المركز الخامس: 2 من 4 (جوز، سماق، كمون، ليمون) — المالك يختار، والباقي يصير مقبولا",
+      "dataNote": "الحشوة تنقسم بين جوز وصنوبر، واللحم بين مفروم وغنم، ومع قاعدة 2 من 3+ يخرج الأساس سبعة. ملاحظة: sotor يذكر الصنوبر في المقدمة لا في قائمة المقادير."
     },
     {
       "dishKey": "maqluba",
@@ -703,11 +964,13 @@
         "ar": "مقلوبة",
         "en": "Maqluba"
       },
-      "typedKeys": [],
       "nameKeys": [],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -795,25 +1058,74 @@
           "زبادي": 1,
           "كراث": 1
         },
-        "core": [
-          "صنوبر",
+        "keys": [
           "باذنجان",
-          "دجاج",
-          "رز",
           "بطاطس",
+          "رز",
           "كركم",
-          "قرنفل",
-          "قرفة",
-          "ورق غار",
           "هيل",
+          "ورق غار",
+          "دجاج",
+          "صنوبر",
           "طماطم",
-          "فلفل رومي"
+          "فلفل رومي",
+          "قرفة",
+          "قرنفل"
         ],
-        "coreSize": 12,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "باذنجان",
+            "sources": 3
+          },
+          {
+            "key": "بطاطس",
+            "sources": 3
+          },
+          {
+            "key": "رز",
+            "sources": 3
+          },
+          {
+            "key": "كركم",
+            "sources": 3
+          },
+          {
+            "key": "هيل",
+            "sources": 3
+          },
+          {
+            "key": "ورق غار",
+            "sources": 3
+          },
+          {
+            "key": "دجاج",
+            "sources": 2
+          },
+          {
+            "key": "صنوبر",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 2
+          },
+          {
+            "key": "قرفة",
+            "sources": 2
+          },
+          {
+            "key": "قرنفل",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "دجاج أو لحم غنم، وأكثر من عشرة مكوّنات مشتركة. لا خمسة."
+      "note": "نسخة ثانية معروفة: بالدجاج أو باللحم",
+      "dataNote": "دجاج أو لحم غنم، وأكثر من عشرة مكوّنات مشتركة. لا خمسة."
     },
     {
       "dishKey": "mansaf",
@@ -821,11 +1133,13 @@
         "ar": "منسف",
         "en": "Mansaf"
       },
-      "typedKeys": [],
       "nameKeys": [],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -910,24 +1224,69 @@
           "نشا": 1,
           "بصل أخضر": 1
         },
-        "core": [
+        "keys": [
           "بقدونس",
-          "لبن",
           "بهار منسف",
           "خبز شراك",
           "رز",
           "قرفة",
+          "لبن",
           "ورق غار",
+          "كركم",
           "لحم مفروم",
           "مكسرات",
-          "كركم",
           "هيل"
         ],
-        "coreSize": 11,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "بقدونس",
+            "sources": 3
+          },
+          {
+            "key": "بهار منسف",
+            "sources": 3
+          },
+          {
+            "key": "خبز شراك",
+            "sources": 3
+          },
+          {
+            "key": "رز",
+            "sources": 3
+          },
+          {
+            "key": "قرفة",
+            "sources": 3
+          },
+          {
+            "key": "لبن",
+            "sources": 3
+          },
+          {
+            "key": "ورق غار",
+            "sources": 3
+          },
+          {
+            "key": "كركم",
+            "sources": 2
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 2
+          },
+          {
+            "key": "مكسرات",
+            "sources": 2
+          },
+          {
+            "key": "هيل",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "جميد وبهار منسف وخبز شراك خارج مفردات BRIEF، ولحم غنم أو دجاج يغيّر الأساس. الأساس يزيد عن خمسة."
+      "note": "نسخة ثانية معروفة: بلحم الغنم أو بالدجاج",
+      "dataNote": "جميد وبهار منسف وخبز شراك خارج مفردات BRIEF، ولحم غنم أو دجاج يغيّر الأساس. الأساس يزيد عن خمسة."
     },
     {
       "dishKey": "mulukhiyah",
@@ -935,13 +1294,15 @@
         "ar": "ملوخية",
         "en": "Molokhia"
       },
-      "typedKeys": [],
       "nameKeys": [
         "ملوخية"
       ],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1005,17 +1366,34 @@
           "كرفس": 1,
           "كراث": 1
         },
-        "core": [
-          "دجاج",
+        "keys": [
           "كزبرة ناشفة",
-          "ورق غار",
-          "هيل"
+          "دجاج",
+          "هيل",
+          "ورق غار"
         ],
-        "coreSize": 4,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "كزبرة ناشفة",
+            "sources": 3
+          },
+          {
+            "key": "دجاج",
+            "sources": 2
+          },
+          {
+            "key": "هيل",
+            "sources": 2
+          },
+          {
+            "key": "ورق غار",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "نسخ معروفة بدجاج أو لحم (وwebteb يعرض أيضاً بالجمبري) والأساس المشترك أقل من خمسة (4: كزبرة ناشفة، دجاج، هيل، ورق غار). ليست نسخة واحدة."
+      "note": "نسخة ثانية معروفة: بالدجاج أو باللحم أو بالجمبري",
+      "dataNote": "نسخ معروفة بدجاج أو لحم (وwebteb يعرض أيضاً بالجمبري) والأساس المشترك أقل من خمسة (4: كزبرة ناشفة، دجاج، هيل، ورق غار). ليست نسخة واحدة."
     },
     {
       "dishKey": "kushari",
@@ -1023,11 +1401,28 @@
         "ar": "كشري",
         "en": "Koshari"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "acceptedKeys": [
+        "حمص حب",
+        "فلفل حار"
+      ],
+      "verdict": "tie-owner",
+      "tieFor5th": {
+        "slots": 5,
+        "candidates": [
+          "خل",
+          "رز",
+          "طماطم",
+          "عدس",
+          "كمون",
+          "مكرونة"
+        ],
+        "count": 4
+      },
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1104,21 +1499,54 @@
           "كزبرة ناشفة": 1,
           "معجون طماطم": 1
         },
-        "core": [
-          "كمون",
+        "keys": [
           "خل",
-          "طماطم",
           "رز",
-          "مكرونة",
+          "طماطم",
           "عدس",
+          "كمون",
+          "مكرونة",
           "حمص حب",
           "فلفل حار"
         ],
-        "coreSize": 8,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "خل",
+            "sources": 4
+          },
+          {
+            "key": "رز",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "عدس",
+            "sources": 4
+          },
+          {
+            "key": "كمون",
+            "sources": 4
+          },
+          {
+            "key": "مكرونة",
+            "sources": 4
+          },
+          {
+            "key": "حمص حب",
+            "sources": 2
+          },
+          {
+            "key": "فلفل حار",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "ثمانية في المصادر (رز، عدس، مكرونة، طماطم، خل، كمون، حمص حب، فلفل حار). لا خمسة."
+      "note": "تعادل على المركز الخامس: 5 من 6 (خل، رز، طماطم، عدس، كمون، مكرونة) — المالك يختار، والباقي يصير مقبولا",
+      "dataNote": "ثمانية في المصادر (رز، عدس، مكرونة، طماطم، خل، كمون، حمص حب، فلفل حار). لا خمسة."
     },
     {
       "dishKey": "mahshi-koosa",
@@ -1126,13 +1554,15 @@
         "ar": "محشي كوسا",
         "en": "Stuffed zucchini"
       },
-      "typedKeys": [],
       "nameKeys": [
         "كوسا"
       ],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1220,19 +1650,44 @@
           "لبن": 1,
           "دقيق": 1
         },
-        "core": [
-          "لحم مفروم",
-          "طماطم",
-          "معجون طماطم",
+        "keys": [
           "رز",
-          "نعناع",
-          "كركم"
+          "لحم مفروم",
+          "معجون طماطم",
+          "طماطم",
+          "كركم",
+          "نعناع"
         ],
-        "coreSize": 6,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "رز",
+            "sources": 4
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 4
+          },
+          {
+            "key": "معجون طماطم",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "كركم",
+            "sources": 2
+          },
+          {
+            "key": "نعناع",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "نسخة بصلصة طماطم ونسخة بصوص لبن (شيخ المحشي) تغيّران الأساس. وبعض الصفحات بدون لحم. لا خمسة واحدة."
+      "note": "نسخة ثانية معروفة: بصلصة طماطم أو بصوص لبن (شيخ المحشي)",
+      "dataNote": "نسخة بصلصة طماطم ونسخة بصوص لبن (شيخ المحشي) تغيّران الأساس. وبعض الصفحات بدون لحم. لا خمسة واحدة."
     },
     {
       "dishKey": "lentil-soup",
@@ -1240,13 +1695,15 @@
         "ar": "شوربة عدس",
         "en": "Lentil soup"
       },
-      "typedKeys": [],
       "nameKeys": [
         "عدس"
       ],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "core-under-five",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1313,17 +1770,34 @@
           "دقيق": 1,
           "سبانخ": 1
         },
-        "core": [
+        "keys": [
+          "بطاطس",
           "جزر",
           "كزبرة خضراء",
-          "بطاطس",
           "ليمون"
         ],
-        "coreSize": 4,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "بطاطس",
+            "sources": 2
+          },
+          {
+            "key": "جزر",
+            "sources": 2
+          },
+          {
+            "key": "كزبرة خضراء",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "المصادر تختلف كثيراً (تركية بالجزر والطماطم، شامية بحامض، بالبطاطس). المشترك في اثنين فأكثر أربعة فقط (جزر، بطاطس، كزبرة خضراء، ليمون)، وأقل من خمسة."
+      "note": "الأساس 4 فقط (أقل من خمسة)",
+      "dataNote": "المصادر تختلف كثيراً (تركية بالجزر والطماطم، شامية بحامض، بالبطاطس). المشترك في اثنين فأكثر أربعة فقط (جزر، بطاطس، كزبرة خضراء، ليمون)، وأقل من خمسة."
     },
     {
       "dishKey": "fattet-hummus",
@@ -1331,13 +1805,28 @@
         "ar": "فتة حمص",
         "en": "Hummus fatteh"
       },
-      "typedKeys": [],
       "nameKeys": [
         "حمص حب"
       ],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "خبز عربي",
+        "لبن"
+      ],
+      "acceptedKeys": [],
+      "verdict": "tie-owner",
+      "tieFor5th": {
+        "slots": 3,
+        "candidates": [
+          "رمان",
+          "سماق",
+          "لوز",
+          "ليمون"
+        ],
+        "count": 2
+      },
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1396,19 +1885,44 @@
           "كمون": 1,
           "صنوبر": 1
         },
-        "core": [
-          "لوز",
-          "لبن",
-          "سماق",
+        "keys": [
           "خبز عربي",
+          "لبن",
           "رمان",
+          "سماق",
+          "لوز",
           "ليمون"
         ],
-        "coreSize": 6,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "خبز عربي",
+            "sources": 3
+          },
+          {
+            "key": "لبن",
+            "sources": 3
+          },
+          {
+            "key": "رمان",
+            "sources": 2
+          },
+          {
+            "key": "سماق",
+            "sources": 2
+          },
+          {
+            "key": "لوز",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "المشترك في اثنين فأكثر ستة (خبز عربي، لبن، ليمون، رمان، لوز، سماق)؛ والمكسرات تتفاوت بين لوز وصنوبر. أكثر من خمسة."
+      "note": "تعادل على المركز الخامس: 3 من 4 (رمان، سماق، لوز، ليمون) — المالك يختار، والباقي يصير مقبولا",
+      "dataNote": "المشترك في اثنين فأكثر ستة (خبز عربي، لبن، ليمون، رمان، لوز، سماق)؛ والمكسرات تتفاوت بين لوز وصنوبر. أكثر من خمسة."
     },
     {
       "dishKey": "shish-tawook",
@@ -1416,11 +1930,26 @@
         "ar": "شيش طاووق",
         "en": "Shish tawook"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "دجاج"
+      ],
+      "acceptedKeys": [],
+      "verdict": "tie-owner",
+      "tieFor5th": {
+        "slots": 4,
+        "candidates": [
+          "بابريكا",
+          "خل",
+          "زعتر",
+          "قرفة",
+          "لبن"
+        ],
+        "count": 2
+      },
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1488,19 +2017,44 @@
           "عسل": 1,
           "فلفل حار": 1
         },
-        "core": [
+        "keys": [
           "دجاج",
-          "زعتر",
-          "لبن",
-          "قرفة",
           "بابريكا",
-          "خل"
+          "خل",
+          "زعتر",
+          "قرفة",
+          "لبن"
         ],
-        "coreSize": 6,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "دجاج",
+            "sources": 3
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "خل",
+            "sources": 2
+          },
+          {
+            "key": "زعتر",
+            "sources": 2
+          },
+          {
+            "key": "قرفة",
+            "sources": 2
+          },
+          {
+            "key": "لبن",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "ثلاث تتبيلات مختلفة (زبادي وليمون، خل وماسترد وكاتشب، خل وعسل وبهارات). المشترك في اثنين فأكثر ستة (دجاج، لبن، خل، بابريكا، قرفة، زعتر). والدجاج مكوّن عادي لأن الاسم لا يذكره."
+      "note": "تعادل على المركز الخامس: 4 من 5 (بابريكا، خل، زعتر، قرفة، لبن) — المالك يختار، والباقي يصير مقبولا | التتبيلة تختلف كثيرا بين المصادر؛ أي بهار في مصدر واحد يحرق.",
+      "dataNote": "ثلاث تتبيلات مختلفة (زبادي وليمون، خل وماسترد وكاتشب، خل وعسل وبهارات). المشترك في اثنين فأكثر ستة (دجاج، لبن، خل، بابريكا، قرفة، زعتر). والدجاج مكوّن عادي لأن الاسم لا يذكره."
     },
     {
       "dishKey": "musakhan",
@@ -1508,11 +2062,23 @@
         "ar": "مسخن",
         "en": "Musakhan"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "دجاج",
+        "سماق",
+        "قرفة",
+        "صنوبر",
+        "هيل"
+      ],
+      "acceptedKeys": [
+        "خبز عربي",
+        "كمون",
+        "لوز"
+      ],
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1599,21 +2165,54 @@
           "حليب": 1,
           "دقيق": 1
         },
-        "core": [
-          "لوز",
-          "كمون",
+        "keys": [
           "دجاج",
           "سماق",
           "قرفة",
           "صنوبر",
+          "هيل",
           "خبز عربي",
-          "هيل"
+          "كمون",
+          "لوز"
         ],
-        "coreSize": 8,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "دجاج",
+            "sources": 4
+          },
+          {
+            "key": "سماق",
+            "sources": 4
+          },
+          {
+            "key": "قرفة",
+            "sources": 4
+          },
+          {
+            "key": "صنوبر",
+            "sources": 3
+          },
+          {
+            "key": "هيل",
+            "sources": 3
+          },
+          {
+            "key": "خبز عربي",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          },
+          {
+            "key": "لوز",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "المشترك في اثنين فأكثر ثمانية (دجاج، سماق، قرفة، هيل، صنوبر، كمون، لوز، خبز). والخبز مرة عربي جاهز ومرة عجين بالبيت."
+      "note": "الخمسة الأكثر تكرارا واضحة",
+      "dataNote": "المشترك في اثنين فأكثر ثمانية (دجاج، سماق، قرفة، هيل، صنوبر، كمون، لوز، خبز). والخبز مرة عربي جاهز ومرة عجين بالبيت."
     },
     {
       "dishKey": "moussaka",
@@ -1621,11 +2220,13 @@
         "ar": "مسقعة",
         "en": "Moussaka"
       },
-      "typedKeys": [],
       "nameKeys": [],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1703,23 +2304,64 @@
           "صنوبر": 1,
           "فلفل رومي": 1
         },
-        "core": [
-          "جوزة الطيب",
-          "لحم مفروم",
+        "keys": [
           "باذنجان",
-          "حليب",
-          "طماطم",
+          "لحم مفروم",
           "معجون طماطم",
           "أوريجانو",
+          "جبن بارميزان",
+          "جوزة الطيب",
+          "حليب",
           "دقيق",
-          "قرفة",
-          "جبن بارميزان"
+          "طماطم",
+          "قرفة"
         ],
-        "coreSize": 10,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "باذنجان",
+            "sources": 3
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 3
+          },
+          {
+            "key": "معجون طماطم",
+            "sources": 3
+          },
+          {
+            "key": "أوريجانو",
+            "sources": 2
+          },
+          {
+            "key": "جبن بارميزان",
+            "sources": 2
+          },
+          {
+            "key": "جوزة الطيب",
+            "sources": 2
+          },
+          {
+            "key": "حليب",
+            "sources": 2
+          },
+          {
+            "key": "دقيق",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "قرفة",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "نسخة بالبشاميل (يونانية الطابع) ونسخة بالطماطم بدون بشاميل، وبعضها بدون لحم. الأساس يزيد عن خمسة."
+      "note": "نسخة ثانية معروفة: بالبشاميل أو بالطماطم بدون بشاميل",
+      "dataNote": "نسخة بالبشاميل (يونانية الطابع) ونسخة بالطماطم بدون بشاميل، وبعضها بدون لحم. الأساس يزيد عن خمسة."
     },
     {
       "dishKey": "macaroni-bechamel",
@@ -1727,13 +2369,15 @@
         "ar": "مكرونة بشاميل",
         "en": "Macaroni béchamel"
       },
-      "typedKeys": [],
       "nameKeys": [
         "مكرونة"
       ],
       "singleRecipe": false,
+      "ingredientKeys": [],
+      "acceptedKeys": [],
+      "verdict": "second-version",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1798,17 +2442,34 @@
           "فلفل رومي": 1,
           "كريمة طبخ": 1
         },
-        "core": [
-          "جوزة الطيب",
+        "keys": [
           "حليب",
           "دقيق",
-          "مرق دجاج"
+          "مرق دجاج",
+          "جوزة الطيب"
         ],
-        "coreSize": 4,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "حليب",
+            "sources": 3
+          },
+          {
+            "key": "دقيق",
+            "sources": 3
+          },
+          {
+            "key": "مرق دجاج",
+            "sources": 3
+          },
+          {
+            "key": "جوزة الطيب",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "نسخة باللحم المفروم ونسخة بالدجاج، والمصدر الثالث صوص بشاميل فقط. المشترك أربعة (حليب، دقيق، مرق دجاج، جوزة الطيب في اثنين) لكن اللحم/الدجاج يغيّر الطبق، فليست نسخة واحدة."
+      "note": "نسخة ثانية معروفة: باللحم المفروم أو بالدجاج",
+      "dataNote": "نسخة باللحم المفروم ونسخة بالدجاج، والمصدر الثالث صوص بشاميل فقط. المشترك أربعة (حليب، دقيق، مرق دجاج، جوزة الطيب في اثنين) لكن اللحم/الدجاج يغيّر الطبق، فليست نسخة واحدة."
     },
     {
       "dishKey": "shakshuka",
@@ -1816,11 +2477,26 @@
         "ar": "شكشوكة",
         "en": "Shakshuka"
       },
-      "typedKeys": [],
       "nameKeys": [],
-      "singleRecipe": false,
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بيض",
+        "طماطم",
+        "فلفل رومي",
+        "فلفل حار"
+      ],
+      "acceptedKeys": [],
+      "verdict": "tie-owner",
+      "tieFor5th": {
+        "slots": 1,
+        "candidates": [
+          "بابريكا",
+          "بقدونس"
+        ],
+        "count": 2
+      },
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1890,19 +2566,44 @@
           "كزبرة خضراء": 1,
           "كمون": 1
         },
-        "core": [
-          "طماطم",
+        "keys": [
           "بيض",
+          "طماطم",
           "فلفل رومي",
-          "بابريكا",
           "فلفل حار",
+          "بابريكا",
           "بقدونس"
         ],
-        "coreSize": 6,
-        "equalsFive": false
+        "ranked": [
+          {
+            "key": "بيض",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 4
+          },
+          {
+            "key": "فلفل حار",
+            "sources": 3
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "بقدونس",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "ستة مشتركة في اثنين فأكثر (بيض، طماطم، فلفل رومي، فلفل حار، بابريكا، بقدونس). وmawdoo3 يعرض أيضاً نسخة بالباذنجان والبطاطس ونسخة بالأرز."
+      "note": "تعادل على المركز الخامس: 1 من 2 (بابريكا، بقدونس) — المالك يختار، والباقي يصير مقبولا",
+      "dataNote": "ستة مشتركة في اثنين فأكثر (بيض، طماطم، فلفل رومي، فلفل حار، بابريكا، بقدونس). وmawdoo3 يعرض أيضاً نسخة بالباذنجان والبطاطس ونسخة بالأرز."
     },
     {
       "dishKey": "manaqish-zaatar",
@@ -1910,17 +2611,19 @@
         "ar": "مناقيش زعتر",
         "en": "Manakish za'atar"
       },
-      "typedKeys": [
-        "دقيق",
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
         "خميرة",
+        "دقيق",
         "زعتر",
         "سمسم",
         "سماق"
       ],
-      "nameKeys": [],
-      "singleRecipe": true,
+      "acceptedKeys": [],
+      "verdict": "pass",
       "coreCheck": {
-        "rule": "non-staple, non-name ingredients present in at least 2 of the 3+ sources; core must equal typedKeys",
+        "rule": "spec §10: core = non-staple, non-name ingredients in >=2 of the 3+ sources; ingredientKeys = five most common, acceptedKeys = the rest; keys = both",
         "sources": [
           {
             "id": "s1",
@@ -1996,18 +2699,40 @@
           "بيض": 1,
           "حليب": 1
         },
-        "core": [
-          "سمسم",
+        "keys": [
           "خميرة",
-          "زعتر",
           "دقيق",
+          "زعتر",
+          "سمسم",
           "سماق"
         ],
-        "coreSize": 5,
-        "equalsFive": true
+        "ranked": [
+          {
+            "key": "خميرة",
+            "sources": 5
+          },
+          {
+            "key": "دقيق",
+            "sources": 5
+          },
+          {
+            "key": "زعتر",
+            "sources": 5
+          },
+          {
+            "key": "سمسم",
+            "sources": 3
+          },
+          {
+            "key": "سماق",
+            "sources": 2
+          }
+        ]
       },
       "status": "pending-owner",
-      "note": "الخمسة بقاعدة 2 من 3+ . حكمان للمالك: (1) زيت الزيتون موجود في كل المصادر وعُدّ «زيت» أي مكوّناً أساسياً؛ لو لم يُقبل يصير الأساس ستة وتفشل. (2) سماق في 2 من 5 مصادر فقط (حدّي) وسمسم في 3 من 5. بيكنج باودر/بيض/حليب في مصدر واحد فلا تدخل. «خميرة» خارج مفردات BRIEF. لا توجد نسخة ثانية معروفة باسم مناقيش زعتر (زعتر وجبنة اسم مختلف)."
+      "note": "الخمسة الأكثر تكرارا واضحة | زيت الزيتون حُسب «زيت» (أساسي). سماق في 2 من 5 فقط.",
+      "dataNote": "الخمسة بقاعدة 2 من 3+ . حكمان للمالك: (1) زيت الزيتون موجود في كل المصادر وعُدّ «زيت» أي مكوّناً أساسياً؛ لو لم يُقبل يصير الأساس ستة وتفشل. (2) سماق في 2 من 5 مصادر فقط (حدّي) وسمسم في 3 من 5. بيكنج باودر/بيض/حليب في مصدر واحد فلا تدخل. «خميرة» خارج مفردات BRIEF. لا توجد نسخة ثانية معروفة باسم مناقيش زعتر (زعتر وجبنة اسم مختلف)."
     }
-  ]
+  ],
+  "rule": "spec §10 amendment 2026-12-18 (accepted ingredients)"
 }
