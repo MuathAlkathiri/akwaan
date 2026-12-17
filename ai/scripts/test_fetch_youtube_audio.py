@@ -189,6 +189,9 @@ class PrepareApi:
     def __call__(self, api, token, method, path, body=None, content_type=None):
         if method == "GET":
             self.gets.append(path)
+            error = self.errors.get(path)
+            if error:
+                raise error
             return {"data": json.loads(json.dumps(self.items or [self.item]))}
         self.posts.append((path, body, content_type))
         error = self.errors.get(path)
@@ -207,7 +210,7 @@ def fields_of(body: bytes) -> dict:
     return found
 
 
-def prepare(api, segments, cut_seconds=8.0, fetch=None, skipped=None, limit=None):
+def prepare(api, segments, cut_seconds=8.0, fetch=None, skipped=None, limit=None, whisper_of=None, speech=None):
     fetches = []
 
     def fake_fetch(ytdlp, video_id, start_seconds, folder, end_seconds=None):
@@ -225,11 +228,12 @@ def prepare(api, segments, cut_seconds=8.0, fetch=None, skipped=None, limit=None
 
     with mock.patch.object(tool, "call", api), \
             mock.patch.object(tool, "fetch_audio", fetch or fake_fetch), \
-            mock.patch.object(tool, "speech_segments", fake_segments), \
+            mock.patch.object(tool, "speech_segments", speech or fake_segments), \
             mock.patch.object(tool, "cut_clip", fake_cut), \
             contextlib.redirect_stdout(io.StringIO()):
         result = tool.prepare_pass(
-            "https://api", "t", lambda: "yt-dlp", lambda: "python", skipped if skipped is not None else set(), quiet=True,
+            "https://api", "t", lambda: "yt-dlp", whisper_of or (lambda: "python"),
+            skipped if skipped is not None else set(), quiet=True,
             **({"limit": limit} if limit is not None else {}),
         )
     return result, fetches
@@ -336,6 +340,90 @@ class PrepareVoiceClipsTest(unittest.TestCase):
         self.assertEqual([path for path, _, _ in api.posts], [PREP_BASE, PREP_BASE + "/done"])
         self.assertEqual(json.loads(api.posts[1][1])["notes"], [{"videoId": FIRST, "note": "ما قدرت أجيب المقطع"}])
         self.assertIn(("c", "voice-audio", 7), skipped)
+
+    def test_a_broken_whisper_fails_before_any_fetch(self):
+        def broken():
+            raise RuntimeError("could not install faster-whisper")
+
+        api = PrepareApi()
+        (prepared, failed), fetches = prepare(api, {}, whisper_of=broken)
+        self.assertEqual((prepared, failed), (0, 1))
+        self.assertEqual(fetches, [])
+
+    def test_a_local_failure_of_the_whole_item_marks_the_slot_done_with_notes(self):
+        def crash(python, paths):
+            raise RuntimeError("speech detection: Segmentation fault")
+
+        api = PrepareApi()
+        skipped = set()
+        (prepared, failed), _ = prepare(api, {}, skipped=skipped, speech=crash)
+        self.assertEqual((prepared, failed), (0, 1))
+        self.assertEqual([path for path, _, _ in api.posts], [PREP_BASE + "/done"])
+        self.assertEqual(
+            json.loads(api.posts[0][1]),
+            {
+                "expectedMediaReviewRevision": 7,
+                "notes": [
+                    {"videoId": FIRST, "note": "ما قدرت أجهّز"},
+                    {"videoId": SECOND, "note": "ما قدرت أجهّز"},
+                ],
+            },
+        )
+        self.assertIn(("c", "voice-audio", 7), skipped)
+
+    def test_a_failing_done_after_a_local_failure_is_ignored(self):
+        def crash(python, paths):
+            raise RuntimeError("disk full")
+
+        api = PrepareApi(errors={PREP_BASE + "/done": tool.ApiError(409, "moved")})
+        skipped = set()
+        (prepared, failed), _ = prepare(api, {}, skipped=skipped, speech=crash)
+        self.assertEqual((prepared, failed), (0, 1))
+        self.assertIn(("c", "voice-audio", 7), skipped)
+
+    def test_a_server_outage_does_not_mark_the_slot_done(self):
+        api = PrepareApi(errors={PREP_BASE: tool.ApiError(503, "deploying")})
+        segments = {FIRST: [{"start": 5, "end": 9, "text": "Boy"}]}
+        (prepared, failed), _ = prepare(api, segments)
+        self.assertEqual((prepared, failed), (0, 1))
+        self.assertEqual([path for path, _, _ in api.posts], [PREP_BASE])
+
+    def test_an_api_without_preparation_is_quietly_nothing_to_do(self):
+        path = "/admin/content-engine/pending-voice-preparations"
+        api = PrepareApi(errors={path: tool.ApiError(404, "Cannot GET")})
+        (prepared, failed), fetches = prepare(api, {})
+        self.assertEqual((prepared, failed, fetches, api.posts), (0, 0, [], []))
+
+    def test_another_listing_error_still_raises(self):
+        path = "/admin/content-engine/pending-voice-preparations"
+        api = PrepareApi(errors={path: tool.ApiError(500, "boom")})
+        with self.assertRaises(tool.ApiError):
+            prepare(api, {})
+
+    def test_a_dry_run_against_an_api_without_preparation_lists_none(self):
+        def call(api, token, method, path, body=None, content_type=None):
+            if path.endswith("pending-voice-preparations"):
+                raise tool.ApiError(404, "Cannot GET")
+            return {"data": []}
+
+        out = io.StringIO()
+        with mock.patch.object(tool, "call", call), mock.patch.object(tool, "read_token", return_value="t"), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(tool.main(["--dry-run"]), 0)
+        self.assertIn("0 voice slot(s) to prepare", out.getvalue())
+
+    def test_a_one_shot_run_prepares_one_slot_like_a_watch_pass(self):
+        limits = []
+
+        def prepare_pass(*_args, **kwargs):
+            limits.append(kwargs.get("limit"))
+            return 0, 0
+
+        with mock.patch.object(tool, "run_pass", return_value=(0, 0)), \
+                mock.patch.object(tool, "prepare_pass", prepare_pass), \
+                mock.patch.object(tool, "read_token", return_value="t"), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(tool.main([]), 0)
+        self.assertEqual(limits, [tool.PREPARE_PER_PASS])
 
     def test_a_skipped_item_is_not_prepared_again(self):
         api = PrepareApi()

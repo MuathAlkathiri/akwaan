@@ -32,7 +32,12 @@ ffmpeg and uploads it as a prepared clip; a result without speech is noted
 «ما لقيت كلام». Then it tells the server the slot is done. Chosen clips are
 fetched first on every pass; a failed preparation never stops them.
 faster-whisper is installed once into the same virtualenv. The model is
-AKWAAN_WHISPER_MODEL (default `small`; set it in the environment of the run).
+AKWAAN_WHISPER_MODEL, default `small`. The installed LaunchAgent does not pass
+AKWAAN_WHISPER_MODEL, so the background service always uses `small`; another
+model applies only to a run started by hand with it set.
+If the whole slot fails here (Whisper, disk), the slot is told it is done with
+«ما قدرت أجهّز» for each result, so Admin offers the manual pick instead of
+waiting. An API without the preparation route (404) is quietly skipped.
 
 A service installed before this change keeps running the old copy: install
 it again (the --install-service commands above, for staging and for
@@ -89,6 +94,9 @@ MAX_PREPARED = 3
 PREPARE_PER_PASS = 1
 NO_SPEECH_NOTE = "ما لقيت كلام"
 FETCH_FAILED_NOTE = "ما قدرت أجيب المقطع"
+#: The whole slot failed on this Mac (Whisper, disk): the slot turns manual.
+PREPARE_FAILED_NOTE = "ما قدرت أجهّز"
+PENDING_PREPARATIONS_PATH = "/admin/content-engine/pending-voice-preparations"
 #: The server refusing a prepared clip: the owner chose meanwhile, the
 #: revision moved or the slot was filled (409), or not a suggestion (400).
 PREPARATION_STOP_STATUSES = (400, 409)
@@ -502,7 +510,9 @@ class PreparationStopped(Exception):
 
 def prepare_item(api: str, token: str, item: dict, ytdlp_of, whisper_of, folder: Path) -> tuple[int, bool]:
     """Prepare one slot. Returns (clips uploaded, whether anything failed here)."""
-    base = f"/admin/content-engine/candidates/{item['candidateId']}/media/{item['slotKey']}/prepared-clips"
+    # A broken install fails here, before minutes of fetching.
+    whisper = whisper_of()
+    base = prepared_clips_path(item)
     revision = item["expectedMediaReviewRevision"]
     notes: list[dict] = []
     fetched: list[tuple[int, dict, Path]] = []
@@ -519,7 +529,7 @@ def prepare_item(api: str, token: str, item: dict, ytdlp_of, whisper_of, folder:
             print(f"    {video_id}: {str(error)[:200]}", flush=True)
             notes.append({"videoId": str(video_id)[:64], "note": FETCH_FAILED_NOTE})
 
-    segments = speech_segments(whisper_of(), [audio for _, _, audio in fetched]) if fetched else {}
+    segments = speech_segments(whisper, [audio for _, _, audio in fetched]) if fetched else {}
 
     uploaded = 0
     # One at a time: the server writes the whole slot, so parallel uploads could lose a clip.
@@ -575,16 +585,43 @@ def prepare_item(api: str, token: str, item: dict, ytdlp_of, whisper_of, folder:
     return uploaded, failed_here
 
 
+def prepared_clips_path(item: dict) -> str:
+    return f"/admin/content-engine/candidates/{item['candidateId']}/media/{item['slotKey']}/prepared-clips"
+
+
+def give_up_preparing(api: str, token: str, item: dict) -> None:
+    """Best effort: the slot is done, each result noted, so Admin offers the manual pick."""
+    notes = [
+        {"videoId": str(video.get("videoId"))[:64], "note": PREPARE_FAILED_NOTE}
+        for video in (item.get("videos") or [])[:MAX_PREPARED]
+    ]
+    body = json.dumps({"expectedMediaReviewRevision": item.get("expectedMediaReviewRevision"), "notes": notes}).encode()
+    try:
+        call(api, token, "POST", f"{prepared_clips_path(item)}/done", body, "application/json")
+    except Exception as error:  # the slot is still skipped here; it can be prepared after a restart
+        print(f"    could not mark the slot done: {str(error)[:200]}", flush=True)
+
+
+def pending_voice_preparations(api: str, token: str) -> list:
+    """The waiting voice slots; none from an API that has no preparation yet (404)."""
+    try:
+        return call(api, token, "GET", PENDING_PREPARATIONS_PATH).get("data", [])
+    except ApiError as error:
+        if error.status == 404:
+            return []
+        raise
+
+
 def prepare_pass(
     api: str, token: str, ytdlp_of, whisper_of, skipped: set, quiet: bool, limit: int | None = None
 ) -> tuple[int, int]:
     """Prepare voice clips for the slots waiting, at most `limit` of them.
 
-    Returns (clips uploaded, items with failures). Watching prepares one slot
-    a pass (30–60 s), so a clip the owner chooses meanwhile waits for one
-    slot, not for a whole backlog.
+    Returns (clips uploaded, items with failures). Watching, and a one-shot
+    run, prepare one slot a pass (30–60 s), so a clip the owner chooses
+    meanwhile waits for one slot, not for a whole backlog.
     """
-    waiting = call(api, token, "GET", "/admin/content-engine/pending-voice-preparations").get("data", [])
+    waiting = pending_voice_preparations(api, token)
     waiting = [item for item in waiting if preparation_key(item) not in skipped]
     if limit is not None:
         waiting = waiting[:limit]
@@ -606,13 +643,14 @@ def prepare_pass(
             print(f"  prepared {uploaded} clip(s)  {label}", flush=True)
         except PreparationStopped:
             print(f"  left     {label} (chosen or changed meanwhile)", flush=True)
-        except ApiError as error:  # an outage: the slot is listed again next pass
+        except (ApiError, urllib.error.URLError, TimeoutError) as error:  # an outage: listed again next pass
             failed += 1
             print(f"  FAILED   {label}: {str(error)[:200]}", flush=True)
         except Exception as error:  # local (whisper, disk): not tried again until restart or a new revision
             failed += 1
             skipped.add(preparation_key(item))
             print(f"  FAILED   {label}: {str(error)[:200]}", flush=True)
+            give_up_preparing(api, token, item)
     return prepared, failed
 
 
@@ -687,7 +725,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(waiting)} clip(s) waiting on {api}")
         for item in waiting:
             print(f"  - {item.get('song') or item.get('title')}  [{item.get('videoId')}]")
-        preparing = call(api, token, "GET", "/admin/content-engine/pending-voice-preparations").get("data", [])
+        preparing = pending_voice_preparations(api, token)
         print(f"{len(preparing)} voice slot(s) to prepare on {api}")
         for item in preparing:
             videos = ", ".join(video.get("videoId") or "?" for video in (item.get("videos") or [])[:MAX_PREPARED])
@@ -717,7 +755,9 @@ def main(argv: list[str] | None = None) -> int:
         done, failed = run_pass(api, token, ytdlp_of, skipped, quiet=False)
         if done or failed:
             print(f"Done: {done} attached, {failed} failed.")
-        prepared, unprepared = prepare_pass(api, token, ytdlp_of, whisper_of, prepared_skipped, quiet=False)
+        prepared, unprepared = prepare_pass(
+            api, token, ytdlp_of, whisper_of, prepared_skipped, quiet=False, limit=PREPARE_PER_PASS
+        )
         if prepared or unprepared:
             print(f"Prepared: {prepared} voice clip(s), {unprepared} slot(s) with failures.")
         return 1 if failed or unprepared else 0
