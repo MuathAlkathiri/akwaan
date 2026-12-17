@@ -163,6 +163,18 @@ export class SubmitGameplaySocketCommandDto extends GameplayRoundSocketMutationD
   @MaxLength(80)
   commandType!: string;
 
+  /**
+   * Every gameplay command from a client carries the interaction revision it
+   * saw. Mode commands do not check it, but the gateway forbids unknown
+   * fields, so undeclared it failed validation whenever the round still held
+   * an interaction — اقرأ خصمك's held reveal is exactly that, and its
+   * «السؤال اللي بعده» never reached the server.
+   */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  expectedInteractionRevision?: number;
+
   @IsObject()
   payload!: GameplayCommandPayload;
 }

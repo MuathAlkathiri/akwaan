@@ -11,30 +11,14 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-// Lalezar sets headings and action buttons. It has one weight, so the face is
-// declared at 400 and `globals.css` turns off weight synthesis: the many
-// `font-black` / `font-extrabold` classes on display text keep Lalezar's own
-// heavy strokes instead of a browser-smeared fake bold.
-//
-// Lalezar draws its letters about a quarter smaller per em than Noto Kufi
-// Arabic, the display face it replaced (alef 0.57em against 0.76em). Every
-// display size on the site was set against Kufi, so `size-adjust` scales the
-// face back up once here instead of resizing ~300 call sites. (Font loader
-// options must be literals, so the value is written inline.)
+// The identity sets headings in 800 and 900. The file is a variable font, so
+// the range is what decides whether a `font-weight: 800` lands on a real 800
+// or is quietly clamped to 700 — which looks like nothing is wrong, only
+// lighter than the design everywhere at once.
 const displayFont = localFont({
-  src: "./fonts/Lalezar/Lalezar-Regular.ttf",
-  weight: "400",
+  src: "./fonts/NotoKufiArabic/NotoKufiArabic-Variable.ttf",
+  weight: "600 900",
   variable: "--font-display",
-  display: "swap",
-  declarations: [{ prop: "size-adjust", value: "125%" }],
-});
-
-// The same file at its own size, for the challenge lobby only: its sizes were
-// drawn against Lalezar itself, not against Kufi. Same bytes, one download.
-const lobbyDisplayFont = localFont({
-  src: "./fonts/Lalezar/Lalezar-Regular.ttf",
-  weight: "400",
-  variable: "--font-lalezar",
   display: "swap",
 });
 
@@ -43,6 +27,47 @@ const bodyFont = localFont({
   weight: "400 700",
   variable: "--font-body",
   display: "swap",
+});
+
+// Lalezar at its own size: the challenge setup screen's challenge name
+// and its «كيف تنلعب» cards only, through `font-lalezar`. Bundled, so the
+// build fetches nothing.
+const lobbyDisplayFont = localFont({
+  src: "./fonts/Lalezar/Lalezar-Regular.ttf",
+  weight: "400",
+  variable: "--font-lalezar",
+  display: "swap",
+});
+
+// Google Sans, the play face: the question, the phone and the result screens
+// (`font-play`). Two files per weight, Latin and Arabic, loaded as two faces;
+// `--font-play` in `globals.css` lists Latin first so digits and English names
+// come from the Latin cut and every Arabic letter falls through to the Arabic.
+const playLatinFont = localFont({
+  src: [
+    { path: "./fonts/GoogleSans/gs-latin-400.woff2", weight: "400" },
+    { path: "./fonts/GoogleSans/gs-latin-500.woff2", weight: "500" },
+    { path: "./fonts/GoogleSans/gs-latin-700.woff2", weight: "700" },
+  ],
+  variable: "--font-play-latin",
+  display: "swap",
+  // No metric fallback: Next would put an adjusted Arial between the two
+  // cuts, and Arial has Arabic glyphs, so Arabic would never reach the
+  // Arabic cut.
+  adjustFontFallback: false,
+});
+const playArabicFont = localFont({
+  src: [
+    { path: "./fonts/GoogleSans/gs-arabic-400.woff2", weight: "400" },
+    { path: "./fonts/GoogleSans/gs-arabic-500.woff2", weight: "500" },
+    { path: "./fonts/GoogleSans/gs-arabic-700.woff2", weight: "700" },
+  ],
+  variable: "--font-play-arabic",
+  display: "swap",
+  // No metric fallback: Next would put an adjusted Arial between the two
+  // cuts, and Arial has Arabic glyphs, so Arabic would never reach the
+  // Arabic cut.
+  adjustFontFallback: false,
 });
 
 const siteUrl = SITE_URL;
@@ -123,7 +148,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${displayFont.variable} ${lobbyDisplayFont.variable} ${bodyFont.variable}`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${lobbyDisplayFont.variable} ${playLatinFont.variable} ${playArabicFont.variable}`}
     >
       {/* The boot script writes the host zoom onto <body> before React does. */}
       <body suppressHydrationWarning>

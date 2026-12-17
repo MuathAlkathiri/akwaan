@@ -256,6 +256,17 @@ export interface GameplayRuntimeSnapshot {
   }>;
   availableActions: string[];
   serverTimestamp: string;
+  /**
+   * «اقرأ خصمك»: who moves the room on from a resolved question — the
+   * answering team's captain, or its answerer when the captain is away. `null`
+   * when nobody on that team is present; absent outside the reveal hold and in
+   * every other mechanic.
+   */
+  ryoNavigator?: {
+    teamId: string;
+    participantId: string;
+    isCaptain: boolean;
+  } | null;
 }
 
 export type LiveSessionJoinPolicy = "explicit" | "balanced" | "host-assigned";

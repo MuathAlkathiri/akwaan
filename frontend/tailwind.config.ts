@@ -41,9 +41,11 @@ const config = {
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
-        // The challenge lobby's Lalezar at its own size (no `size-adjust`): the
-        // lobby was drawn against Lalezar itself. Same file as `display`.
+        // Raw Lalezar: the challenge setup screen's name and «كيف تنلعب» only.
         lalezar: ["var(--font-lalezar)", "var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Google Sans: the play screens (question, phone, result). `--font-play`
+        // is set in globals.css (Latin cut first, then Arabic).
+        play: ["var(--font-play)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       // The type scale. Like the colours below, sizes are named once here so no
       // component carries a pixel size of its own (`text-[Npx]`). Six steps with

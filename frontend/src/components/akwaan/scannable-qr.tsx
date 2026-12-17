@@ -98,7 +98,7 @@ export function ScannableQr({
             <DialogTitle
               className={cn(
                 "text-center text-body font-black",
-                ticket && "font-lalezar text-[22px] font-normal leading-[34px]",
+                ticket && "font-display text-[18px] font-extrabold leading-[34px]",
               )}
             >
               {dialogTitle ?? enlargedTitle}

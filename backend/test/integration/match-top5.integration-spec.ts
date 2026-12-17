@@ -68,6 +68,7 @@ import {
   MATCH_REPOSITORY,
   MatchRepository,
 } from '../../src/modules/match/persistence/match.repository';
+import { waitForRyoItemVisible } from '../helpers/ryo-reveal';
 
 type MatchBearingSnapshot = LiveGameSessionSnapshot & {
   match: NonNullable<LiveGameSessionSnapshot['match']> & {
@@ -875,6 +876,10 @@ describe('Match Top 5 integration', () => {
       await openThroughPresentation(
         assigned.answererParticipantId,
         assigned.deciderParticipantId,
+      );
+      await waitForRyoItemVisible(
+        (await runtimeState(sessionId)).activeRound?.interaction?.prompt
+          .visibleFrom,
       );
 
       if (item === 0) {

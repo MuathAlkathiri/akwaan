@@ -254,7 +254,7 @@ function OrbitNode({
           "text-small font-bold whitespace-nowrap sm:text-body",
           // The television board (every board this wide that is not the
           // laptop's): Lalezar with a soft white halo, to read on the rays.
-          "lg:font-lalezar lg:text-[22px] lg:font-normal lg:leading-[28px] lg:[text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
+          "lg:font-display lg:text-[18px] lg:font-extrabold lg:leading-[28px] lg:[text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
           completed && "text-brand-slate",
           unplayable && "text-disabled-foreground",
         )}

@@ -112,38 +112,17 @@ widen their use until the roadmap decides.
 
 ## Typography
 
-**Sources:** `src/app/layout.tsx` (`next/font/local`; both faces are bundled in `src/app/fonts/`, never fetched
-from Google at build time), `tailwind.config.ts` `fontFamily`, and the `globals.css` base and components layers.
-Status: Implemented. The roadmap does not name the typefaces.
+**Sources:** `src/app/layout.tsx` (`next/font/local` and `next/font/google`), `tailwind.config.ts` `fontFamily`, and the `globals.css`
+base layer. Status: Implemented. The roadmap does not name the typefaces.
 
 | Role | Family | Variable / utility | Weights | Use |
 |---|---|---|---|---|
-| Display | Lalezar (local, `fonts/Lalezar/`, OFL) | `--font-display`, `font-display` | 400 only | Headings (`h1` to `h3` by default, and every `font-display`) and action buttons |
-| Body | Readex Pro (Arabic and Latin, local variable font) | `--font-body`, `font-body`, `font-sans` | 400 to 700 | Everything else: reading text, inputs, links, small and inline buttons, tables, counters, the whole admin |
+| Display | Noto Kufi Arabic (local variable font) | `--font-display`, `font-display` | 600, 700 | `h1` to `h3` by default; identity at display scale |
+| Body | Readex Pro (Arabic and Latin) | `--font-body`, `font-body`, `font-sans` | 400 to 700 | Everything else: reading and interaction |
 | Numerals | Readex Pro | `.akwaan-numeral` | — | Tabular, LTR-isolated Western digits for scores inside Arabic UI |
 
 `globals.css` states the rule as "Two voices, one hierarchy". There is no custom type-size scale: Tailwind's
 default scale is used.
-
-**Display face details** (Lalezar replaced Noto Kufi Arabic in December 2026):
-
-- **One weight.** Lalezar has only 400. `html { font-synthesis: style }` turns weight synthesis off, so the
-  `font-bold` / `font-extrabold` / `font-black` already on display text draw Lalezar as it is, never a
-  browser-faked bold. Weight classes on display text are therefore inert; they still matter for any Readex
-  text inside.
-- **Size.** Lalezar draws its letters about a quarter smaller per em than Kufi, the face every display size was
-  set against. The `@font-face` carries `size-adjust: 125%`, so sizes keep their visual weight without
-  touching call sites.
-- **Spaces.** Lalezar's space is narrow (0.15em), so display text gets `word-spacing: 0.1em`; anything set back
-  to Readex (`font-body`, `font-sans`, `.akwaan-numeral`) resets it.
-- **Buttons.** One rule in `globals.css`, read off the shared `Button`'s data attributes: filled buttons
-  (`default`, `secondary`, `destructive`) at the default and `lg` sizes, and `outline` at the default size,
-  are set in Lalezar. `sm` / `xs` / icon buttons, `ghost` and `link` buttons, and large outlined tiles (which
-  carry answers and choices) stay Readex. Hand-built `<button>`s opt in with `font-display`, as before.
-  The admin stays Readex: `AdminShell` sets `<html data-surface="admin">`, which also covers portalled
-  drawers and dialogs.
-- **The challenge lobby** (`challenge-lobby.tsx`, `font-lalezar`) was drawn against Lalezar at its natural
-  size, so `--font-lalezar` is the same file without `size-adjust`.
 
 **Explainer step captions** (the instruction a room reads off the shared screen) are body size: 16px from `sm`
 (14px below) in both the production player caption and the preview controls caption, with measured

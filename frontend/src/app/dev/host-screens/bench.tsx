@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { MatchHostScreen } from "@/features/live-game-session/match/components/match-host-screen";
+import { ParticipantMatchView } from "@/features/live-game-session/match/views";
 import type {
   LiveSessionMatchSnapshot,
   MatchSlotKey,
@@ -36,6 +37,11 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  * state on it: won by each side, drawn, spent, locked, and long Scope names
  * `?screen=board&turn=b` — the same board on the other team's turn
  * `?screen=orbit` — the Scope ring alone, for checking its drag under zoom
+ * `?screen=challenge&mechanic=<key>&surface=phone&variant=<name>` — one
+ *   player's phone in that state (mechanics with `phone` fixtures)
+ * `&long=20` — both teams with twenty-character names
+ * A `count` variant stops this page's clock at the bench's instant, so the
+ *   count stays on one face for a screenshot.
  * `?screen=preflight&mechanic=<key>[&lobby=wait|wait-both][&world=0…6][&long=1]`
  *   — a preflight with one team (or both) still short of players, on another
  *   World, with a long team name. Each World's planet is requested from
@@ -51,6 +57,9 @@ const WORLDS = [
   { id: "world-games", name: "ألعاب الفيديو" },
 ];
 const LONG_TEAM_NAME = "فريق الأبطال الخارقين من الرياض";
+/** Twenty characters each, the longest a team name is expected to run. */
+const TWENTY_A = "الصقور الذهبية للشرق";
+const TWENTY_B = "فريق النجوم الساطعة!";
 
 /**
  * Worlds a preflight can be in (`?world=`), each with its own planet. The
@@ -86,6 +95,10 @@ interface PreflightOptions {
   lobby: "ready" | "wait" | "wait-both";
   world: number;
   longName: boolean;
+  /** Both teams at twenty characters. */
+  twenty?: boolean;
+  /** The phone state to project instead of the host's runtime. */
+  phoneRuntime?: MechanicBenchFixture["challenge"][string];
   /** Whose turn it is on the board. */
   turn?: "team-a" | "team-b";
 }
@@ -221,7 +234,12 @@ function buildSnapshot(
   variant: string | null,
   options: PreflightOptions = { lobby: "ready", world: 0, longName: false },
 ): LiveSessionSnapshot {
-  const teamAName = options.longName ? LONG_TEAM_NAME : "أسود الشمال";
+  const teamAName = options.twenty
+    ? TWENTY_A
+    : options.longName
+      ? LONG_TEAM_NAME
+      : "أسود الشمال";
+  const teamBName = options.twenty ? TWENTY_B : "صقور الرياض";
   const preflightWorld = PREFLIGHT_WORLDS[options.world] ?? PREFLIGHT_WORLDS[0]!;
   const short = (teamId: string) =>
     (options.lobby === "wait" && teamId === "team-b") ||
@@ -317,7 +335,7 @@ function buildSnapshot(
                 : {}),
               teams: [
                 ["team-a", teamAName],
-                ["team-b", "صقور الرياض"],
+                ["team-b", teamBName],
               ].map(([teamId, teamName]) => ({
                 teamId: teamId!,
                 teamName: teamName!,
@@ -362,7 +380,7 @@ function buildSnapshot(
     scoring: { matchTotals: totals, worldSubtotals: [] },
     standings: [
       { ...totals[0]!, name: teamAName },
-      { ...totals[1]!, name: "صقور الرياض" },
+      { ...totals[1]!, name: teamBName },
     ],
     ...(screen === "result"
       ? {
@@ -424,7 +442,9 @@ function buildSnapshot(
 
   const variants = mechanic.challenge;
   const chosen =
-    (variant && variants[variant]) ?? Object.values(variants)[0]!;
+    options.phoneRuntime ??
+    (variant && variants[variant]) ??
+    Object.values(variants)[0]!;
   const gameplay =
     screen === "challenge"
       ? ({
@@ -448,7 +468,7 @@ function buildSnapshot(
     teams: [
       // The bomb draws from the team clocks: one running, one waiting.
       { id: "team-a", name: teamAName, active: true, colorId: "gold", captainParticipantId: "p-a1", clock: { allocatedMs: 45000, consumedMs: 13000, remainingMs: 32000, startedAt: NOW, running: true, expired: false } },
-      { id: "team-b", name: "صقور الرياض", active: true, colorId: "mint", captainParticipantId: "p-b1", clock: { ...clock, allocatedMs: 45000, remainingMs: 38000, consumedMs: 7000 } },
+      { id: "team-b", name: teamBName, active: true, colorId: "mint", captainParticipantId: "p-b1", clock: { ...clock, allocatedMs: 45000, remainingMs: 38000, consumedMs: 7000 } },
     ],
     participants: PARTICIPANTS,
     readiness: {
@@ -515,7 +535,22 @@ function MatchBench({ screen }: { screen: string }) {
     lobbyParam === "wait" || lobbyParam === "wait-both" ? lobbyParam : "ready";
   const world = Number(params.get("world") ?? 0) || 0;
   const longName = params.get("long") === "1";
+  const twenty = params.get("long") === "20";
   const turn = params.get("turn") === "b" ? "team-b" : "team-a";
+  const phoneState =
+    params.get("surface") === "phone" && mechanic.phone
+      ? ((variant && mechanic.phone[variant]) ??
+        Object.values(mechanic.phone)[0]!)
+      : undefined;
+  // A count is drawn from the clock; on the bench the clock stands still.
+  // In the browser only: on the server this would stop the server's own clock.
+  useState(() => {
+    if (typeof window !== "undefined" && variant?.startsWith("count")) {
+      const frozen = Date.parse(NOW);
+      Date.now = () => frozen;
+    }
+    return null;
+  });
   // The preflight reads its World's planet from the player catalog; the bench
   // has no server, so the catalog is laid in by hand and never refetched.
   const queryClient = useQueryClient();
@@ -532,9 +567,11 @@ function MatchBench({ screen }: { screen: string }) {
         lobby,
         world,
         longName,
+        twenty,
         turn,
+        ...(phoneState ? { phoneRuntime: phoneState.runtime } : {}),
       }),
-    [screen, mechanic, variant, lobby, world, longName, turn],
+    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState],
   );
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.
@@ -546,11 +583,17 @@ function MatchBench({ screen }: { screen: string }) {
     command: noop,
     gameplayCommand: noop,
     resync: noop,
+    // So a phone offers «عجبني السؤال» / «فيه غلط؟» as it would in play.
+    recordContentSignal: async () => undefined,
   } as never;
   return (
     <LiveSessionContext.Provider value={value}>
       <LiveSessionClockContext.Provider value={receivedAt}>
-        <MatchHostScreen />
+        {phoneState ? (
+          <ParticipantMatchView participantId={phoneState.participantId} />
+        ) : (
+          <MatchHostScreen />
+        )}
       </LiveSessionClockContext.Provider>
     </LiveSessionContext.Provider>
   );

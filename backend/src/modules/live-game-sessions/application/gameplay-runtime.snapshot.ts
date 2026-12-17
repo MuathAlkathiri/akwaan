@@ -2,14 +2,21 @@ import { Injectable } from '@nestjs/common';
 import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
 import { GameplayRuntime } from '../domain/gameplay-runtime';
 import { LiveGameSession } from '../domain/live-game-session';
-import { GameplayAuthorization } from './gameplay-authorization';
+import {
+  currentRyoNavigator,
+  GameplayAuthorization,
+} from './gameplay-authorization';
 import { LiveSessionActor } from './live-session-actor';
 import { canSeeVisibility } from '../domain/gameplay-interaction.plugin';
 import {
   PresentationSurfaceCapability,
   PresentationSurfaceRequirement,
 } from '../domain/gameplay-mode.plugin';
-import { RYO_MODE_KEY, ryoItemAudioUrl } from '../domain/ryo-gameplay.plugin';
+import {
+  RYO_MODE_KEY,
+  RYO_REVEAL_PHASE,
+  ryoItemAudioUrl,
+} from '../domain/ryo-gameplay.plugin';
 import type { GameplayRuntimeState } from '../domain/gameplay-runtime';
 
 /**
@@ -197,6 +204,19 @@ export interface GameplayRuntimeSnapshot {
     timestamp: string;
   }>;
   availableActions: string[];
+  /**
+   * اقرأ خصمك only, and only while a resolved item's reveal is held: the
+   * player whose phone moves the room on («السؤال اللي بعده» / «شوفوا
+   * النتيجة»). `null` when nobody on the answering team is here to do it —
+   * the host's button and the hold's own deadline still move on. Absent for
+   * every other mechanic and phase. Projected to everyone: who navigates is
+   * not a secret, and the other phones say so.
+   */
+  ryoNavigator?: {
+    teamId: string;
+    participantId: string;
+    isCaptain: boolean;
+  } | null;
   serverTimestamp: string;
 }
 
@@ -541,6 +561,10 @@ export class GameplayRuntimeSnapshotMapper {
         state,
         plugin,
       ),
+      ...(state.modeKey === RYO_MODE_KEY &&
+      state.runtimeState.phase === RYO_REVEAL_PHASE
+        ? { ryoNavigator: currentRyoNavigator(sessionState, state) ?? null }
+        : {}),
       serverTimestamp: now.toISOString(),
     };
   }

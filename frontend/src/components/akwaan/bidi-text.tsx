@@ -33,12 +33,20 @@ export function bidiSegments(
   const segments: Array<{ text: string; ltr: boolean }> = [];
   let cursor = 0;
   for (const match of text.matchAll(LTR_RUN)) {
-    const start = match.index ?? 0;
+    let start = match.index ?? 0;
+    let end = start + match[0].length;
+    // «فأس (Leviathan Axe)»: brackets that wrap an English run belong to it.
+    // Left in the Arabic run they were laid out as if left-to-right once the
+    // run wrapped onto two lines, and came out the wrong way round.
+    if (start - 1 >= cursor && text[start - 1] === "(" && text[end] === ")") {
+      start -= 1;
+      end += 1;
+    }
     if (start > cursor) {
       segments.push({ text: text.slice(cursor, start), ltr: false });
     }
-    segments.push({ text: match[0], ltr: true });
-    cursor = start + match[0].length;
+    segments.push({ text: text.slice(start, end), ltr: true });
+    cursor = end;
   }
   if (cursor < text.length) {
     segments.push({ text: text.slice(cursor), ltr: false });
