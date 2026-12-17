@@ -18,7 +18,7 @@ const COUNTS: Record<string, number> = {
   overwatch: 11,
   fifa: 8,
   'god-of-war': 10,
-  'resident-evil': 9,
+  'resident-evil': 10,
 };
 const SHARED = [
   'place-and-map',
@@ -103,13 +103,22 @@ const RETRIEVE_OPENED = new Set([
  * the catalog paused, waiting for the owner, and nothing draws them.
  */
 const PROPOSED_PAUSED = new Set([
-  'resident-evil/inventory-items',
   // The owner's «أي جزء هذا؟», one pattern in four series Scopes.
   'gta/which-entry',
-  'resident-evil/which-entry',
   'god-of-war/which-entry',
   // The owner's follow-up: FIFA main menu (CoD's angles went elsewhere).
   'fifa/which-entry',
+]);
+
+/**
+ * Resident Evil's القنبلة, opened by the owner on 2026-12-18: each picture
+ * comes from the owner's picture file (`bomb-pictures.json`), never from a
+ * search, and only القنبلة draws them.
+ */
+const PICTURE_FILE_OPENED = new Set([
+  'resident-evil/inventory-items',
+  'resident-evil/character-picture',
+  'resident-evil/which-entry',
 ]);
 
 /**
@@ -177,7 +186,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 104 scoped families', () => {
+  it('registers exactly the nine approved scopes and 105 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -246,6 +255,17 @@ describe('approved Video Games family catalogs', () => {
           }
           continue;
         }
+        if (PICTURE_FILE_OPENED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('active');
+          expect(family.pausedReason).toBeUndefined();
+          expect(drawable).toEqual(['bomb']);
+          expect(family.answerModes).toContain('match');
+          expect(family.imageAcquisition).toBe('retrieve');
+          expect(family.description).toContain(
+            'content-sources/video-games/resident-evil/bomb-pictures.json',
+          );
+          continue;
+        }
         if (PROPOSED_PAUSED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('paused');
           expect(family.pausedReason).toContain('بانتظار موافقة المالك');
@@ -302,7 +322,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(104);
+    expect(total).toBe(105);
     expect(sharedUses).toBe(28);
   });
 
@@ -1833,7 +1853,7 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
-  it('keeps the 2026-12-12 proposals for the locked challenges unwired', () => {
+  it('opens the Resident Evil Bomb to the picture-file families only', () => {
     const load = (scope: string) => {
       const source = `${BASE}/${scope}/KNOWLEDGE.md`;
       const families = parseFamilyBlock(
@@ -1860,11 +1880,14 @@ describe('approved Video Games family catalogs', () => {
         catalog: load(scope),
         seed: `locked-${scope}-${mechanicKey}`,
       });
-    // Still locked until the owner approves: no proposal is drawn.
-    for (const [scope, mechanicKey] of [
-      ['resident-evil', 'bomb'],
-    ]) {
-      expect(() => draw(scope, mechanicKey)).toThrow();
+    // Resident Evil's القنبلة opened 2026-12-18 (owner): only the three
+    // families whose pictures come from the owner's picture file are drawn.
+    const reBomb = draw('resident-evil', 'bomb').slots;
+    expect(reBomb).toHaveLength(6);
+    for (const slot of reBomb) {
+      expect(['inventory-items', 'character-picture', 'which-entry']).toContain(
+        slot.familyKey,
+      );
     }
     // God of War's المرحلة opened with YouTube sounds and hidden-boss ›
     // which-game (2026-12-12): see «opens god-of-war hidden-boss › which-game».
