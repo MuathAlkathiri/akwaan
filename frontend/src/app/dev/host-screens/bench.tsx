@@ -34,6 +34,7 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  * `?screen=result&mechanic=<key>[&variant=<name>]`
  * `?screen=board&variant=first|played` — the first turn, and a board with every
  * state on it: won by each side, drawn, spent, locked, and long Scope names
+ * `?screen=board&turn=b` — the same board on the other team's turn
  * `?screen=orbit` — the Scope ring alone, for checking its drag under zoom
  * `?screen=preflight&mechanic=<key>[&lobby=wait|wait-both][&world=0…6][&long=1]`
  *   — a preflight with one team (or both) still short of players, on another
@@ -85,6 +86,8 @@ interface PreflightOptions {
   lobby: "ready" | "wait" | "wait-both";
   world: number;
   longName: boolean;
+  /** Whose turn it is on the board. */
+  turn?: "team-a" | "team-b";
 }
 
 const SCOPES = [
@@ -286,7 +289,7 @@ function buildSnapshot(
           (position) => position.status === "completed",
         ).length,
       },
-      selectingTeamId: "team-a",
+      selectingTeamId: options.turn ?? "team-a",
       ...(screen === "preflight"
         ? {
             preflight: {
@@ -512,6 +515,7 @@ function MatchBench({ screen }: { screen: string }) {
     lobbyParam === "wait" || lobbyParam === "wait-both" ? lobbyParam : "ready";
   const world = Number(params.get("world") ?? 0) || 0;
   const longName = params.get("long") === "1";
+  const turn = params.get("turn") === "b" ? "team-b" : "team-a";
   // The preflight reads its World's planet from the player catalog; the bench
   // has no server, so the catalog is laid in by hand and never refetched.
   const queryClient = useQueryClient();
@@ -524,8 +528,13 @@ function MatchBench({ screen }: { screen: string }) {
   });
   const snapshot = useMemo(
     () =>
-      buildSnapshot(screen, mechanic, variant, { lobby, world, longName }),
-    [screen, mechanic, variant, lobby, world, longName],
+      buildSnapshot(screen, mechanic, variant, {
+        lobby,
+        world,
+        longName,
+        turn,
+      }),
+    [screen, mechanic, variant, lobby, world, longName, turn],
   );
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.

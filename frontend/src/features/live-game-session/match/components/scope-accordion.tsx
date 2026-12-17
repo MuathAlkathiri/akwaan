@@ -83,7 +83,7 @@ export function ScopeAccordion({
           aria-controls={listId}
           onClick={toggle}
           className={cn(
-            "flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-t-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-brand-wash px-4 py-1 shadow-[5px_6px_0_hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
+            "flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-t-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-lobby-card-2 px-4 py-1 text-white shadow-[5px_6px_0_hsl(var(--lobby-shadow-1))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
             !open && "rounded-b-[18px]",
           )}
         >
@@ -95,7 +95,7 @@ export function ScopeAccordion({
             <span
               aria-hidden
               className={cn(
-                "grid size-[30px] place-items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] transition-transform motion-reduce:transition-none",
+                "grid size-[30px] place-items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] transition-transform motion-reduce:transition-none",
                 open && "rotate-180",
               )}
             >
@@ -109,7 +109,7 @@ export function ScopeAccordion({
         data-testid={`world-scopes-${occurrenceIndex}`}
         aria-label="النطاقات"
         className={cn(
-          "relative grid grid-cols-2 gap-[1.5px] overflow-hidden rounded-b-[18px] border-[2.5px] border-t-0 border-[hsl(var(--brand-navy))] bg-brand-dash shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+          "relative grid grid-cols-2 gap-[1.5px] overflow-hidden rounded-b-[18px] border-[2.5px] border-t-0 border-[hsl(var(--brand-navy))] bg-lobby-line shadow-[5px_6px_0_hsl(var(--lobby-shadow-1))]",
           !open && "invisible",
         )}
       >

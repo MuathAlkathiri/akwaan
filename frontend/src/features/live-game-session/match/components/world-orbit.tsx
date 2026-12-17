@@ -251,7 +251,10 @@ function OrbitNode({
       </span>
       <span
         className={cn(
-          "text-small font-bold whitespace-nowrap sm:text-body xl:text-lead",
+          "text-small font-bold whitespace-nowrap sm:text-body",
+          // The television board (every board this wide that is not the
+          // laptop's): Lalezar with a soft white halo, to read on the rays.
+          "lg:font-lalezar lg:text-[22px] lg:font-normal lg:leading-[28px] lg:[text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
           completed && "text-brand-slate",
           unplayable && "text-disabled-foreground",
         )}
@@ -419,7 +422,11 @@ export function WorldOrbit({
       {/* Two spans, not one: the centring translate and the drift are both
           transforms, and an animation on the same element would throw the
           planet off centre the moment it ran. */}
-      <span className="absolute top-[49%] left-1/2 z-10 aspect-square w-[37.5%] -translate-x-1/2 -translate-y-1/2">
+      <span
+        // The board's rays turn around this box's centre.
+        data-planet
+        className="absolute top-[49%] left-1/2 z-10 aspect-square w-[37.5%] -translate-x-1/2 -translate-y-1/2"
+      >
         <span
           className="akwaan-planet-drift relative block size-full overflow-hidden rounded-full bg-[#F1DCEC]"
           style={{ animationDelay: `${-seed * 2.3}s` }}
