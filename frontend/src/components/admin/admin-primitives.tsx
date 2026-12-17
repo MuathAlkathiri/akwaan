@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /* ── Page header ────────────────────────────────────────────────────────── */
 
 /**
- * Every admin page opens the same way: a 32px Kufi title, one grey line under
+ * Every admin page opens the same way: a 32px display title, one grey line under
  * it (a summary or a path), and the page's primary action at the opposite end.
  */
 export function AdminPageHeader({

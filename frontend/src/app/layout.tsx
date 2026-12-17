@@ -11,14 +11,30 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-// The identity sets headings in 800 and 900. The file is a variable font, so
-// the range is what decides whether a `font-weight: 800` lands on a real 800
-// or is quietly clamped to 700 — which looks like nothing is wrong, only
-// lighter than the design everywhere at once.
+// Lalezar sets headings and action buttons. It has one weight, so the face is
+// declared at 400 and `globals.css` turns off weight synthesis: the many
+// `font-black` / `font-extrabold` classes on display text keep Lalezar's own
+// heavy strokes instead of a browser-smeared fake bold.
+//
+// Lalezar draws its letters about a quarter smaller per em than Noto Kufi
+// Arabic, the display face it replaced (alef 0.57em against 0.76em). Every
+// display size on the site was set against Kufi, so `size-adjust` scales the
+// face back up once here instead of resizing ~300 call sites. (Font loader
+// options must be literals, so the value is written inline.)
 const displayFont = localFont({
-  src: "./fonts/NotoKufiArabic/NotoKufiArabic-Variable.ttf",
-  weight: "600 900",
+  src: "./fonts/Lalezar/Lalezar-Regular.ttf",
+  weight: "400",
   variable: "--font-display",
+  display: "swap",
+  declarations: [{ prop: "size-adjust", value: "125%" }],
+});
+
+// The same file at its own size, for the challenge lobby only: its sizes were
+// drawn against Lalezar itself, not against Kufi. Same bytes, one download.
+const lobbyDisplayFont = localFont({
+  src: "./fonts/Lalezar/Lalezar-Regular.ttf",
+  weight: "400",
+  variable: "--font-lalezar",
   display: "swap",
 });
 
@@ -107,7 +123,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${displayFont.variable} ${bodyFont.variable}`}
+      className={`${displayFont.variable} ${lobbyDisplayFont.variable} ${bodyFont.variable}`}
     >
       {/* The boot script writes the host zoom onto <body> before React does. */}
       <body suppressHydrationWarning>

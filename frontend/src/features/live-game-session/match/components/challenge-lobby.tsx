@@ -2,7 +2,6 @@
 
 import { ArrowRight, Play } from "lucide-react";
 import { useContext, useRef, useState } from "react";
-import { lalezar } from "@/app/fonts/lalezar";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
@@ -91,7 +90,6 @@ export function ChallengeLobby({
       data-testid="challenge-lobby"
       data-state={ready ? "ready" : "wait"}
       className={cn(
-        lalezar.variable,
         // Not clipped: FitStage measures the lobby's overflow to pick its zoom,
         // so only the background layer below clips what it draws.
         "relative isolate flex w-full flex-1 flex-col rounded-[28px] bg-lobby-bg font-body text-lobby-bg",
