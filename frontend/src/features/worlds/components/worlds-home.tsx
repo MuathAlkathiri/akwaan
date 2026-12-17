@@ -26,6 +26,8 @@ import { Input } from "@/components/ui/input";
 import {
   OCCURRENCE_COUNT,
   SCOPES_PER_OCCURRENCE,
+  createDraft,
+  type DraftOccurrence,
   type MatchSetupDraft,
 } from "@/features/match-setup/state/match-setup-draft";
 import { useMatchSetup } from "@/features/match-setup/state/use-match-setup";
@@ -34,12 +36,14 @@ import { SOCIAL_LINKS } from "@/lib/social";
 import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
+import { PlayNowLayer } from "./play-now-layer";
 import { ScopeOrbit, ScopeTray } from "./scope-orbit";
 import { useMatchPick } from "../hooks/use-match-pick";
 import { usePlayNow } from "../hooks/use-play-now";
 import { usePlayableScopes, usePlayableWorlds } from "../hooks/use-player-catalog";
 import { worldSignatureFromScopes } from "../utils/world-signature";
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
+import { motionAllowed } from "../utils/motion";
 import { isSelectableScope } from "../utils/scopes";
 import type { PlayableWorld } from "../types";
 import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
@@ -53,18 +57,6 @@ import { SectionTag } from "@/components/akwaan/sticker";
 
 /** How long the orbit takes to fall back into its World before the overlay leaves. */
 const ORBIT_CLOSE_MS = 320;
-
-/**
- * Whether to animate at all: not under reduced motion, and not where there is
- * no `matchMedia` to ask (tests), so nothing waits on an animation that never
- * plays.
- */
-function motionAllowed(): boolean {
-  return Boolean(
-    typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches,
-  );
-}
 
 function scrollToWorlds() {
   document
@@ -103,14 +95,51 @@ export function WorldsHome() {
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
   const returnFocusWorldId = useRef<string | undefined>(undefined);
-  // While a World is open the page behind it is still drawn, out of reach.
+
+  const pick = useMatchPick(worlds, isAuthenticated);
+  const playNow = usePlayNow({
+    catalogue: query.isSuccess
+      ? "ready"
+      : query.isError
+        ? "failed"
+        : "loading",
+    reloadCatalogue: async () => (await query.refetch()).isSuccess,
+    pick,
+    launch: setup.launch,
+  });
+  const covered = Boolean(focusedWorld || playNow.layer);
+  // Where the host goes once the «هذي عوالمكم» layer has left: back to the
+  // button, or down to the Worlds. Acted on after it closes, because until
+  // then the page is inert and can neither take focus nor scroll.
+  const afterPlayNow = useRef<"button" | "worlds">("button");
+  const playNowOpen = useRef(false);
+
+  // While something is open over it the page is still drawn, out of reach.
   const pageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
-    if (focusedWorld) page.setAttribute("inert", "");
+    if (covered) page.setAttribute("inert", "");
     else page.removeAttribute("inert");
-  }, [focusedWorld]);
+  }, [covered]);
+  useEffect(() => {
+    if (playNow.layer) {
+      playNowOpen.current = true;
+      return;
+    }
+    if (!playNowOpen.current) return;
+    playNowOpen.current = false;
+    const destination = afterPlayNow.current;
+    afterPlayNow.current = "button";
+    // The out-of-matches dialog has taken over, focus included.
+    if (playNow.outOfMatches) return;
+    document
+      .getElementById(
+        destination === "worlds" ? "worlds-title" : "hero-play-now",
+      )
+      ?.focus({ preventScroll: true });
+    if (destination === "worlds") scrollToWorlds();
+  }, [playNow.layer, playNow.outOfMatches]);
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
@@ -194,21 +223,18 @@ export function WorldsHome() {
   });
   const selectedCount = selected.length;
 
-  const pick = useMatchPick(worlds, isAuthenticated);
-  const playNow = usePlayNow({
-    catalogue: query.isSuccess
-      ? "ready"
-      : query.isError
-        ? "failed"
-        : "loading",
-    pick,
-    launch: setup.launch,
-    onNothingPlayable: scrollToWorlds,
-  });
+  const leaveForWorlds = () => {
+    afterPlayNow.current = "worlds";
+    playNow.close();
+  };
+  const customiseDrawn = (occurrences: DraftOccurrence[]) => {
+    dispatch({ type: "restore", draft: { ...createDraft(), occurrences } });
+    leaveForWorlds();
+  };
 
   return (
-    <div ref={pageRef} aria-hidden={focusedWorld ? true : undefined}>
-      {/* Both of these open on the body, outside this page. */}
+    <div ref={pageRef} aria-hidden={covered ? true : undefined}>
+      {/* All of these open on the body, outside this page. */}
       {focusedWorld && (
         <WorldScopeOverlay
           state={focusedWorld}
@@ -219,6 +245,17 @@ export function WorldsHome() {
           closing={closing}
         />
       )}
+      {playNow.layer && (
+        <PlayNowLayer
+          state={playNow.layer}
+          worlds={worlds}
+          onStart={() => void playNow.start()}
+          onCustomise={customiseDrawn}
+          onChooseYourself={leaveForWorlds}
+          onRetry={() => void playNow.retry()}
+          onClose={playNow.close}
+        />
+      )}
       {playNow.outOfMatches && (
         <OutOfMatchesDialog open onOpenChange={playNow.setOutOfMatches} />
       )}
@@ -226,11 +263,7 @@ export function WorldsHome() {
           running edge to edge under the header. */}
       <LaunchAllowance />
       <JourneyShell className="max-w-[1440px]">
-        <AkwaanHero
-          preparing={playNow.preparing}
-          disabled={setup.submitting}
-          onPlayNow={playNow.play}
-        />
+        <AkwaanHero disabled={setup.submitting} onPlayNow={playNow.play} />
         <div className="relative z-10 flex justify-center">
           <a
             href="#worlds"
@@ -251,7 +284,11 @@ export function WorldsHome() {
             <div className="min-w-0" dir="rtl">
               <div className="flex flex-col items-center gap-4">
                 <SectionTag tone="purple" tilt={-2}>
-                  <h2 id="worlds-title" className="m-0 font-[inherit]">
+                  <h2
+                    id="worlds-title"
+                    tabIndex={-1}
+                    className="m-0 font-[inherit] outline-none"
+                  >
                     اختر عوالمك
                   </h2>
                 </SectionTag>
@@ -396,7 +433,7 @@ export function WorldsHome() {
             </div>
             <WorldSelectionSidebar
               draft={draft}
-              submitting={setup.submitting || playNow.preparing}
+              submitting={setup.submitting}
               onStart={setup.start}
               worlds={worlds}
               selectedCount={selectedCount}
@@ -416,12 +453,9 @@ const HERO_ACTION =
   "min-h-[4.125rem] flex-1 basis-[13rem] gap-3 whitespace-nowrap px-6 sm:min-h-[4.125rem]";
 
 function AkwaanHero({
-  preparing,
   disabled,
   onPlayNow,
 }: {
-  /** «العب الحين» was pressed and its room is being made. */
-  preparing: boolean;
   disabled: boolean;
   onPlayNow: () => void;
 }) {
@@ -472,14 +506,14 @@ function AkwaanHero({
             on a phone. The end padding is the width of their hard shadow. */}
         <div className="mt-2 flex flex-wrap gap-5 pe-1.5">
           <GoldPill
+            id="hero-play-now"
             data-testid="hero-play-now"
             className={cn(HERO_ACTION, "text-[1.375rem]")}
-            disabled={preparing || disabled}
-            aria-busy={preparing}
+            disabled={disabled}
             onClick={onPlayNow}
           >
             <Play className="size-5 fill-current" aria-hidden />
-            {preparing ? "نجهّز لكم…" : "العب الحين"}
+            العب الحين
           </GoldPill>
           <button
             type="button"

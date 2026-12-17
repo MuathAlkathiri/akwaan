@@ -13,6 +13,7 @@ import {
   type ConfiguredMatchCreation,
 } from "../api/create-configured-match";
 import { createUnifiedMatch } from "../api/unified-match.api";
+import { matchBoardRoute } from "../routes";
 import {
   createDraft,
   isDraftComplete,
@@ -29,9 +30,6 @@ import {
 export type MatchLaunchResult =
   | { ok: true; created: ConfiguredMatchCreation }
   | { ok: false; failure: MatchSetupFailure };
-
-/** The route a created Match hands off to. */
-export const matchBoardRoute = (sessionId: string) => `/matches/${sessionId}`;
 
 const DEFAULT_DEPENDENCIES = {
   createSession: createLiveSession,
