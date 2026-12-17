@@ -21,6 +21,7 @@ import { useLaptopBoard } from "./use-laptop-board";
 import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
 import { useChallengeLobby } from "../lobby-challenges";
 import { ChallengeLobbyBackdrop } from "./challenge-lobby-backdrop";
+import { BoardBackdropSlotContext } from "./unified-board";
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -34,6 +35,8 @@ export function MatchShell({
   const [pendingControl, setPendingControl] = useState<string>();
   // A place in the turn row the board fills with its own sticker.
   const [turnSlot, setTurnSlot] = useState<HTMLElement | null>(null);
+  // A layer behind the board, where it draws its World panels.
+  const [boardBackdrop, setBoardBackdrop] = useState<HTMLElement | null>(null);
   const match = snapshot?.match;
   const teams: HudTeam[] = (
     match?.standings ??
@@ -72,8 +75,8 @@ export function MatchShell({
     SELF_FRAMED_MODES.has(snapshot?.gameplay?.mode.key ?? "");
   const showTurnBand =
     started && match?.stage.key !== "preflight" && !challengeSaysTurn;
-  const laptopBoard =
-    useLaptopBoard() && started && match?.stage.key === "board";
+  const onBoard = started && match?.stage.key === "board";
+  const laptopBoard = useLaptopBoard() && onBoard;
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
   const canScore =
@@ -166,19 +169,30 @@ export function MatchShell({
         "relative flex min-h-dvh flex-col",
         fixedScreen && "md:h-dvh md:overflow-hidden",
         // Plain paper over the site's stars and discs: the laptop board is
-        // dense enough without them.
+        // dense enough without them. From 1024px the board's World panels
+        // cover it, edge to edge, under the header.
         laptopBoard && "bg-white",
+        onBoard && "lg:isolate",
         showsLobby && "isolate",
       )}
       data-testid="match-shell"
       data-challenge-lobby={showsLobby || undefined}
     >
       {showsLobby && <ChallengeLobbyBackdrop />}
+      {onBoard && (
+        <div
+          ref={setBoardBackdrop}
+          aria-hidden
+          data-testid="board-backdrop"
+          className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden bg-white lg:block"
+        />
+      )}
       <CaptainControlContext.Provider value={canChangeCaptain}>
         <Header
           variant="match"
           merged
           onNavy={showsLobby}
+          boardRule={onBoard}
           hud={hud}
           {...(showCaptain || boardProgress
             ? {
@@ -278,11 +292,13 @@ export function MatchShell({
           )}
         >
           <TurnSlotContext.Provider value={turnSlot}>
-            {/* A little room inside the fitted region, so the stickers'
+            <BoardBackdropSlotContext.Provider value={boardBackdrop}>
+              {/* A little room inside the fitted region, so the stickers'
               offset shadows on its edges are not clipped by it. */}
-            <FitStage className="flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5">
-              {children}
-            </FitStage>
+              <FitStage className="flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5">
+                {children}
+              </FitStage>
+            </BoardBackdropSlotContext.Provider>
           </TurnSlotContext.Provider>
         </div>
       </CaptainControlContext.Provider>

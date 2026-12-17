@@ -129,8 +129,14 @@ export function Header({
   hud,
   end,
   onNavy = false,
+  boardRule = false,
 }: {
   merged?: boolean;
+  /**
+   * Match bar only: the Match board, whose World panels start under the bar,
+   * gets a 2.5px navy rule from 1024px. Phones keep the hairline.
+   */
+  boardRule?: boolean;
   variant?: "default" | "match";
   /**
    * Match bar only: the bar lies clear over the challenge lobby's page (white
@@ -144,7 +150,13 @@ export function Header({
 }) {
   if (variant === "match") {
     return (
-      <MatchHeaderBar merged={merged} hud={hud} end={end} onNavy={onNavy} />
+      <MatchHeaderBar
+        merged={merged}
+        hud={hud}
+        end={end}
+        onNavy={onNavy}
+        boardRule={boardRule}
+      />
     );
   }
   return <SiteHeader merged={merged} />;
@@ -160,11 +172,13 @@ function MatchHeaderBar({
   hud,
   end,
   onNavy,
+  boardRule,
 }: {
   merged: boolean;
   hud?: React.ReactNode;
   end?: React.ReactNode;
   onNavy: boolean;
+  boardRule: boolean;
 }) {
   return (
     <header
@@ -177,6 +191,7 @@ function MatchHeaderBar({
           : merged
             ? "border-b border-[hsl(var(--brand-navy)/.08)] bg-white"
             : "border-b border-border/60 bg-white",
+        boardRule && !onNavy && "lg:border-b-[2.5px] lg:border-lobby-ink",
       )}
     >
       {/* Below 820px the scoreboard cannot share a row with the logo and the

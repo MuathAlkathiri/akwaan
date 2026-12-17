@@ -50,6 +50,8 @@ export function LaptopOrbitFrame({
           with things standing on its edge. */}
       <span
         data-testid="laptop-planet"
+        // The board's rays turn around this box's centre.
+        data-planet
         className="absolute left-1/2 top-1/2 grid aspect-square w-[57%] -translate-x-1/2 -translate-y-1/2 place-items-center"
       >
         {artwork ? (
@@ -122,7 +124,8 @@ export function LaptopNodeBody({
       </span>
       <span
         className={cn(
-          "absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-lead font-bold leading-[1.4]",
+          // Lalezar with a soft white halo, so a name reads on the rays.
+          "absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-lalezar text-[22px] font-normal leading-[28px] [text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
           labelAbove ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+11px)]",
           completed && "text-brand-slate",
           locked && "text-muted-foreground",
