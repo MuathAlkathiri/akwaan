@@ -124,3 +124,22 @@ describe("the ticket frame for the enlarged dialog", () => {
     expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
   });
 });
+
+describe("the dialog title", () => {
+  it("defaults to the trigger label, and can be set apart from it", () => {
+    const { unmount } = render(<ScannableQr value={JOIN_URL} />);
+    fireEvent.click(screen.getByTestId("qr-enlarge-trigger"));
+    expect(
+      within(screen.getByRole("dialog")).getByText("كبّر رمز QR للانضمام"),
+    ).toBeTruthy();
+    unmount();
+
+    render(<ScannableQr value={JOIN_URL} dialogTitle="امسح وادخل" />);
+    const trigger = screen.getByTestId("qr-enlarge-trigger");
+    expect(trigger).toHaveAccessibleName("كبّر رمز QR للانضمام");
+    fireEvent.click(trigger);
+    expect(
+      within(screen.getByRole("dialog")).getByText("امسح وادخل"),
+    ).toBeTruthy();
+  });
+});

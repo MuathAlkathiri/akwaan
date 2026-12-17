@@ -30,6 +30,7 @@ export function ScannableQr({
   value,
   size = 88,
   enlargedTitle = "كبّر رمز QR للانضمام",
+  dialogTitle,
   hint = "اضغط على الكود عشان تكبّره",
   level = "M",
   fluid = false,
@@ -41,6 +42,8 @@ export function ScannableQr({
   /** Inline pixel size. The enlarged size is viewport-responsive, not this. */
   size?: number;
   enlargedTitle?: string;
+  /** The dialog's visible title. Defaults to `enlargedTitle`, which stays the trigger's label. */
+  dialogTitle?: string;
   hint?: string;
   /** Fill the box instead of taking `size`, for a screen that is short. */
   fluid?: boolean;
@@ -98,7 +101,7 @@ export function ScannableQr({
                 ticket && "font-lalezar text-[22px] font-normal leading-[34px]",
               )}
             >
-              {enlargedTitle}
+              {dialogTitle ?? enlargedTitle}
             </DialogTitle>
           </DialogHeader>
           <div
