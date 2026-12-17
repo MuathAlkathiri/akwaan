@@ -36,6 +36,7 @@ import {
   isVoiceClipIntent,
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
+import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
 import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
 import {
   YOUTUBE_AUDIO_PROVIDER,
@@ -92,6 +93,26 @@ const GAME_SOUND_CLIP_SECONDS = 8;
 const PREPARED_CLIP_MAX_SECONDS = 12;
 /** YouTube results the fetch tool prepares clips from, per slot. */
 const PREPARED_VIDEOS_PER_SLOT = 3;
+/** One voice slot the fetch tool should prepare clips for. */
+export interface PendingVoicePreparation {
+  candidateId: string;
+  jobId: string;
+  slotKey: string;
+  title: string;
+  expectedMediaReviewRevision: number;
+  videos: {
+    videoId: string;
+    downloadUrl: string;
+    title: string;
+    seconds: number | null;
+  }[];
+}
+/** Voice slots handed to the fetch tool per request. */
+const MAX_PENDING_VOICE_PREPARATIONS = 50;
+/** Candidates read per store round trip while looking for voice slots. */
+const VOICE_PREPARATION_BATCH = 200;
+/** Candidates read at most per request, so a huge backlog stays cheap. */
+const MAX_VOICE_PREPARATION_SCAN = 2000;
 
 /**
  * Admin media actions on an Engine candidate (roadmap §30.22, Phase 3A).
@@ -560,78 +581,113 @@ export class CandidateMediaReviewService {
   }
 
   /**
-   * Voice slots whose clips the owner's fetch tool should prepare: open
-   * candidates, an audio slot with YouTube results and nothing chosen,
-   * attached or already prepared. Each lists its first three results.
+   * Voice slots whose clips the owner's fetch tool should prepare: open,
+   * reviewable candidates, an audio slot with YouTube results and nothing
+   * chosen, attached or already prepared. Each lists its first three
+   * results. Newest candidates first; the store is read in batches until
+   * enough voice slots are found, so a window full of non-voice slots
+   * (music, sound effects) cannot hide them.
    */
   async pendingVoicePreparations() {
-    const candidates = await this.candidates
-      .find({
-        // Narrowed in the store so the window of 200 is not filled by slots
-        // that are already chosen, filled or prepared.
-        mediaPlan: {
-          $elemMatch: {
-            'suggestions.provider': YOUTUBE_AUDIO_PROVIDER,
-            'asset.url': { $exists: false },
-            'pendingFetch.downloadUrl': { $exists: false },
-            'preparation.finishedAt': { $exists: false },
-          },
+    const filter = {
+      // Narrowed in the store so the batches are not filled by slots that
+      // are already chosen, filled or prepared.
+      mediaPlan: {
+        $elemMatch: {
+          'suggestions.provider': YOUTUBE_AUDIO_PROVIDER,
+          'asset.url': { $exists: false },
+          'pendingFetch.downloadUrl': { $exists: false },
+          'preparation.finishedAt': { $exists: false },
         },
-        'authoring.audioIntent.youtubeSearch': true,
-        publishedContentItemId: null,
-        reviewStatus: { $nin: ['approved', 'rejected'] },
-      })
-      .select(
-        'candidateId jobId mediaPlan mediaReviewRevision authoring reviewStatus publishedContentItemId',
-      )
-      .limit(200)
-      .lean()
-      .exec();
-    return candidates
-      .filter(
-        (candidate) =>
-          !candidate.publishedContentItemId &&
-          !['approved', 'rejected'].includes(candidate.reviewStatus ?? ''),
-      )
-      .flatMap((candidate) =>
-        (
-          (candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[]
-        ).flatMap((slot) => {
-          if (
-            slot.asset?.url ||
-            slot.pendingFetch ||
-            slot.preparation?.finishedAt
-          ) {
-            return [];
-          }
-          const intent = audioIntentOf(candidate.authoring, slot.slotKey);
-          if (!intent || !isVoiceClipIntent(intent)) return [];
-          const videos = (slot.suggestions ?? [])
-            .filter(
-              (suggestion) =>
-                suggestion.provider === YOUTUBE_AUDIO_PROVIDER &&
-                youtubeVideoIdOf(suggestion.downloadUrl),
-            )
-            .slice(0, PREPARED_VIDEOS_PER_SLOT)
-            .map((suggestion) => ({
-              videoId: youtubeVideoIdOf(suggestion.downloadUrl)!,
-              downloadUrl: suggestion.downloadUrl,
-              title: suggestion.title,
-              seconds: suggestion.durationSeconds ?? null,
-            }));
-          if (!videos.length) return [];
-          return [
-            {
-              candidateId: candidate.candidateId,
-              jobId: String(candidate.jobId),
-              slotKey: slot.slotKey,
-              title: intent.subjectAr || intent.subject,
-              expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
-              videos,
-            },
-          ];
-        }),
-      );
+      },
+      'authoring.audioIntent.youtubeSearch': true,
+      status: { $in: [...REVIEWABLE_PIPELINE_STATUSES] },
+      publishedContentItemId: null,
+      reviewStatus: { $nin: ['approved', 'rejected'] },
+    };
+    const found: PendingVoicePreparation[] = [];
+    let before: unknown = undefined;
+    let scanned = 0;
+    while (
+      found.length < MAX_PENDING_VOICE_PREPARATIONS &&
+      scanned < MAX_VOICE_PREPARATION_SCAN
+    ) {
+      const batch = await this.candidates
+        .find(
+          before === undefined ? filter : { ...filter, _id: { $lt: before } },
+        )
+        .select(
+          '_id candidateId jobId status mediaPlan mediaReviewRevision authoring reviewStatus publishedContentItemId',
+        )
+        .sort({ _id: -1 })
+        .limit(VOICE_PREPARATION_BATCH)
+        .lean()
+        .exec();
+      scanned += batch.length;
+      for (const candidate of batch) {
+        found.push(...this.voicePreparationsOf(candidate));
+      }
+      if (batch.length < VOICE_PREPARATION_BATCH) break;
+      before = (batch[batch.length - 1] as { _id?: unknown })._id;
+      if (before === undefined) break;
+    }
+    return found.slice(0, MAX_PENDING_VOICE_PREPARATIONS);
+  }
+
+  private voicePreparationsOf(candidate: {
+    candidateId: string;
+    jobId: unknown;
+    status?: string;
+    reviewStatus?: string | null;
+    publishedContentItemId?: unknown;
+    mediaPlan?: unknown;
+    authoring?: unknown;
+    mediaReviewRevision?: number;
+  }): PendingVoicePreparation[] {
+    if (
+      candidate.publishedContentItemId ||
+      ['approved', 'rejected'].includes(candidate.reviewStatus ?? '') ||
+      !REVIEWABLE_PIPELINE_STATUSES.includes(candidate.status as never)
+    ) {
+      return [];
+    }
+    return (
+      (candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[]
+    ).flatMap((slot) => {
+      if (
+        slot.asset?.url ||
+        slot.pendingFetch ||
+        slot.preparation?.finishedAt
+      ) {
+        return [];
+      }
+      const intent = audioIntentOf(candidate.authoring as never, slot.slotKey);
+      if (!intent || !isVoiceClipIntent(intent)) return [];
+      const videos = (slot.suggestions ?? [])
+        .filter(
+          (suggestion) =>
+            suggestion.provider === YOUTUBE_AUDIO_PROVIDER &&
+            youtubeVideoIdOf(suggestion.downloadUrl),
+        )
+        .slice(0, PREPARED_VIDEOS_PER_SLOT)
+        .map((suggestion) => ({
+          videoId: youtubeVideoIdOf(suggestion.downloadUrl)!,
+          downloadUrl: suggestion.downloadUrl,
+          title: suggestion.title,
+          seconds: suggestion.durationSeconds ?? null,
+        }));
+      if (!videos.length) return [];
+      return [
+        {
+          candidateId: candidate.candidateId,
+          jobId: String(candidate.jobId),
+          slotKey: slot.slotKey,
+          title: intent.subjectAr || intent.subject,
+          expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+          videos,
+        },
+      ];
+    });
   }
 
   /**

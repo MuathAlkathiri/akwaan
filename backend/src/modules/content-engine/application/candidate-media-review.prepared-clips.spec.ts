@@ -22,6 +22,7 @@ const chain = <T>(value: T) => {
   const query = {
     lean: () => query,
     select: () => query,
+    sort: () => query,
     limit: () => query,
     exec: async () => value,
   };
@@ -73,6 +74,7 @@ const candidate = (
 ) => ({
   candidateId: 'cand-1',
   jobId: 'job-1',
+  status: 'awaiting_review',
   reviewStatus: 'pending',
   reviewRevision: 3,
   publishedContentItemId: null,
@@ -239,6 +241,10 @@ describe('CandidateMediaReviewService — pending voice preparations', () => {
     ],
     ['an approved candidate', candidate({}, { reviewStatus: 'approved' })],
     ['a slot with no YouTube results', candidate({ suggestions: [] })],
+    [
+      'a candidate in a non-reviewable status',
+      candidate({}, { status: 'generated' }),
+    ],
   ])('leaves out %s', async (_label, current) => {
     const { service } = build(current);
     await expect(service.pendingVoicePreparations()).resolves.toEqual([]);
@@ -260,9 +266,68 @@ describe('CandidateMediaReviewService — pending voice preparations', () => {
         },
       },
       'authoring.audioIntent.youtubeSearch': true,
+      status: { $in: ['awaiting_review', 'fact_blocked', 'screened_pass'] },
       publishedContentItemId: null,
       reviewStatus: { $nin: ['approved', 'rejected'] },
     });
+  });
+
+  it('reads past a full window of non-voice slots, newest first', async () => {
+    const music = {
+      authoring: {
+        audioIntent: {
+          ...voiceIntent,
+          subject: 'Boss theme',
+          subjectAr: 'موسيقى',
+          cue: 'boss theme music',
+        },
+      },
+    };
+    // Newest first: 250 music candidates, then the one voice candidate.
+    const store = [
+      ...Array.from({ length: 250 }, (_unused, index) => ({
+        ...candidate({}, music),
+        _id: 1000 - index,
+        candidateId: `m-${index}`,
+      })),
+      { ...candidate(), _id: 1, candidateId: 'voice-1' },
+    ];
+    const sorts: unknown[] = [];
+    const candidates = {
+      find: jest.fn((filter: { _id?: { $lt: number } }) => {
+        let limit = Infinity;
+        const query = {
+          lean: () => query,
+          select: () => query,
+          sort: (order: unknown) => {
+            sorts.push(order);
+            return query;
+          },
+          limit: (count: number) => {
+            limit = count;
+            return query;
+          },
+          exec: async () =>
+            store
+              .filter((entry) =>
+                filter._id ? entry._id < filter._id.$lt : true,
+              )
+              .slice(0, limit),
+        };
+        return query;
+      }),
+    };
+    const service = new CandidateMediaReviewService(
+      candidates as never,
+      {} as never,
+      {} as never,
+      {} as never,
+    );
+    const pending = await service.pendingVoicePreparations();
+    expect(pending.map((entry) => entry.candidateId)).toEqual(['voice-1']);
+    expect(sorts.every((order) => JSON.stringify(order) === '{"_id":-1}')).toBe(
+      true,
+    );
   });
 });
 
