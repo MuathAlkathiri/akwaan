@@ -54,6 +54,10 @@ vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
   },
 }));
 
+// The real mirror of the server's penalty, not a number typed here.
+import { BOMB_SKIP_PENALTY_SECONDS } from "@/features/live-game-session/bomb-rules";
+import { SCENES } from "@/features/live-game-session/match/components/challenge-motion-scenes";
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
   usePathname: () => "/join/live-session/ABC123",
@@ -250,7 +254,11 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -264,12 +272,95 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "skip",
-        payload: {},
+        payload: {
+          itemIndex: 1,
+          via: "button",
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
-    // The clock is untouched by the client: only the server takes the 5 seconds.
+    // The clock is untouched by the client: only the server takes the 3 seconds.
     expect(screen.getByTestId("bomb-phone-clock")).toHaveTextContent("18");
+  });
+
+  it("names the cost the server takes for a skip: 3 seconds", () => {
+    renderPhone();
+    expect(BOMB_SKIP_PENALTY_SECONDS).toBe(3);
+    expect(screen.getByTestId("bomb-phone-skip")).toHaveTextContent("تخطي −3 ث");
+  });
+
+  it("shows the same cost in the challenge card's picture", () => {
+    const { container } = render(<>{SCENES.bomb?.stages.answer}</>);
+    expect(container.querySelector('[data-a="bomb-minus"]')).toHaveTextContent(
+      "−3",
+    );
+  });
+
+  it("holds a spoken skip until the try before it is judged, then sends it", () => {
+    vi.useFakeTimers();
+    try {
+      const cmd = vi.fn();
+      const { rerender } = render(phoneTree(runtimeOf({ revision: 4 }), cmd));
+      act(() => voiceMock.onAnswer?.("أوساكا", []));
+      act(() => voiceMock.onSkip?.());
+      expect(cmd).toHaveBeenCalledTimes(1);
+
+      const delivery = cmd.mock.calls[0]?.[2] as {
+        onOutcome: (outcome: {
+          status: string;
+          runtimeRevision?: number;
+        }) => void;
+      };
+      act(() => delivery.onOutcome({ status: "accepted", runtimeRevision: 5 }));
+      rerender(
+        phoneTree(
+          runtimeOf({
+            revision: 5,
+            transitions: [
+              {
+                type: "bomb-answer-incorrect",
+                revision: 5,
+                roundId: "round-1",
+              },
+            ],
+          }),
+          cmd,
+        ),
+      );
+      act(() => void vi.advanceTimersByTime(0));
+      expect(cmd).toHaveBeenCalledTimes(2);
+      expect(cmd.mock.calls[1]?.[1]).toMatchObject({
+        commandType: "skip",
+        payload: { itemIndex: 1, via: "voice" },
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("drops a waiting spoken skip when the try before it was right", () => {
+    vi.useFakeTimers();
+    try {
+      const cmd = vi.fn();
+      const { rerender } = render(phoneTree(runtimeOf(), cmd));
+      act(() => voiceMock.onAnswer?.("طوكيو", []));
+      act(() => voiceMock.onSkip?.());
+      rerender(
+        phoneTree(
+          runtimeOf(
+            { revision: 5, currentItem: { index: 2, totalItems: 12 } },
+            ACTOR_ACTIONS,
+            { itemIndex: 2 },
+          ),
+          cmd,
+        ),
+      );
+      act(() => void vi.advanceTimersByTime(50));
+      expect(cmd).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("lets one answer window produce exactly one command, however it arrives", () => {
@@ -307,7 +398,11 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -321,7 +416,11 @@ describe("the acting phone", () => {
       {
         roundId: "round-1",
         commandType: "skip",
-        payload: {},
+        payload: {
+          itemIndex: 1,
+          via: "voice",
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -412,7 +511,11 @@ describe("the answer lock opens on this command's own outcome", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -434,7 +537,11 @@ describe("the answer lock opens on this command's own outcome", () => {
     expect(cmd).toHaveBeenLastCalledWith(
       "gameplay-command",
       expect.objectContaining({
-        payload: { answer: "الاتحاد", clientJson: expect.any(String) },
+        payload: {
+          answer: "الاتحاد",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       }),
       expect.anything(),
     );
@@ -694,10 +801,10 @@ describe("every other phone waits, and waits empty", () => {
   /** A teammate on the active team who is not the active participant. */
   const peer = () => runtimeOf({}, []);
 
-  it("gives an active-team peer a status and nothing else", () => {
+  it("sends an active-team peer to the television and nothing else", () => {
     renderPhone(peer());
     const waiting = screen.getByTestId("bomb-phone-waiting");
-    expect(waiting).toHaveTextContent("مُعاذ يجاوب الآن");
+    expect(waiting).toHaveTextContent("عيونكم على التلفزيون");
     expect(screen.queryByTestId("bomb-phone-answer")).toBeNull();
     expect(screen.queryByTestId("bomb-phone-voice")).toBeNull();
     expect(screen.queryByTestId("bomb-phone-skip")).toBeNull();
@@ -743,7 +850,7 @@ describe("every other phone waits, and waits empty", () => {
       ),
     );
     expect(screen.getByTestId("bomb-phone-waiting")).toHaveTextContent(
-      "الدور على الفريق الآخر",
+      "عيونكم على التلفزيون",
     );
     expect(screen.queryByTestId("bomb-phone-clock")).toBeNull();
   });
@@ -782,7 +889,7 @@ describe("ownership follows the server, never a team comparison", () => {
     expect(screen.queryByTestId("bomb-phone-clock")).toBeNull();
     expect(document.body.textContent).not.toContain(PROMPT);
     expect(screen.getByTestId("bomb-phone-waiting")).toHaveTextContent(
-      "سالم يجاوب الآن",
+      "عيونكم على التلفزيون",
     );
     // Nothing under the shell remounted.
     expect(screen.getByTestId("mobile-shell-main")).toBe(shellNode);
@@ -929,6 +1036,7 @@ describe("a spoken answer carries the engine's other guesses", () => {
         commandType: "submit-answer",
         payload: {
           answer: "طوكيو",
+          itemIndex: 1,
           // The repeat of the answer itself is dropped: it is not a guess.
           alternativesJson: JSON.stringify(["دوكيو"]),
           clientJson: expect.any(String),
@@ -950,7 +1058,11 @@ describe("a spoken answer carries the engine's other guesses", () => {
       {
         roundId: "round-1",
         commandType: "submit-answer",
-        payload: { answer: "طوكيو", clientJson: expect.any(String) },
+        payload: {
+          answer: "طوكيو",
+          itemIndex: 1,
+          clientJson: expect.any(String),
+        },
       },
       expect.anything(),
     );
@@ -1008,5 +1120,98 @@ describe("a reading still being spoken is offered to the server", () => {
       expect.objectContaining({ commandType: "submit-answer" }),
       expect.anything(),
     );
+  });
+});
+
+describe("itemIndex on submit-answer and skip, and heard text on wrong spoken answers", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("includes itemIndex in skip payload and shows no notice on BOMB_ITEM_MOVED_ON", () => {
+    const { cmd } = renderPhone();
+    fireEvent.click(screen.getByTestId("bomb-phone-skip"));
+
+    expect(cmd).toHaveBeenCalledWith(
+      "gameplay-command",
+      {
+        roundId: "round-1",
+        commandType: "skip",
+        payload: {
+          itemIndex: 1,
+          via: "button",
+          clientJson: expect.any(String),
+        },
+      },
+      expect.anything(),
+    );
+
+    const delivery = cmd.mock.calls[0]?.[2] as {
+      onOutcome: (outcome: { status: string; code?: string }) => void;
+    };
+    act(() =>
+      delivery.onOutcome({ status: "rejected", code: "BOMB_ITEM_MOVED_ON" }),
+    );
+    expect(screen.queryByTestId("bomb-phone-answer-notice")).toBeNull();
+  });
+
+  it("shows no notice when submit-answer is rejected with BOMB_ITEM_MOVED_ON", () => {
+    const { cmd } = renderPhone();
+    act(() => voiceMock.onAnswer?.("طوكيو", []));
+
+    const delivery = cmd.mock.calls[0]?.[2] as {
+      onOutcome: (outcome: { status: string; code?: string }) => void;
+    };
+    act(() =>
+      delivery.onOutcome({ status: "rejected", code: "BOMB_ITEM_MOVED_ON" }),
+    );
+    expect(screen.queryByTestId("bomb-phone-answer-notice")).toBeNull();
+  });
+
+  it("shows stripped heard text for 2.5s on a wrong spoken answer, survives interims, and then clears", () => {
+    vi.useFakeTimers();
+    const cmd = vi.fn();
+    const bombProbe = vi.fn();
+    const { rerender } = render(
+      phoneTree(runtimeOf({ revision: 4 }), cmd, {}, { bombProbe }),
+    );
+
+    act(() => voiceMock.onAnswer?.("\u200Fأوساكا", []));
+    const delivery = cmd.mock.calls[0]?.[2] as {
+      onOutcome: (outcome: { status: string; runtimeRevision?: number }) => void;
+    };
+    act(() => delivery.onOutcome({ status: "accepted", runtimeRevision: 5 }));
+
+    rerender(
+      phoneTree(
+        runtimeOf({
+          revision: 5,
+          transitions: [
+            {
+              type: "bomb-answer-incorrect",
+              revision: 5,
+              roundId: "round-1",
+            },
+          ],
+        }),
+        cmd,
+        {},
+        { bombProbe },
+      ),
+    );
+
+    expect(screen.getByTestId("bomb-phone-missed-answer")).toHaveTextContent(
+      "«أوساكا»",
+    );
+
+    // New interim readings do not clear the missed text prematurely.
+    act(() => voiceMock.onReading?.("كيوتو"));
+    expect(screen.getByTestId("bomb-phone-missed-answer")).toHaveTextContent(
+      "«أوساكا»",
+    );
+
+    // Clears after ~2.5s.
+    act(() => void vi.advanceTimersByTime(2_500));
+    expect(screen.queryByTestId("bomb-phone-answer-notice")).toBeNull();
   });
 });

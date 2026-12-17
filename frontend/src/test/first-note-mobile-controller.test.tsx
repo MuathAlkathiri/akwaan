@@ -37,7 +37,6 @@ const phoneState = (over: Record<string, unknown> = {}) => ({
   currentBidSeconds: 8,
   currentBidTeamId: "team-beta",
   biddingTeamId: "team-alpha",
-  deadlineAt: "2026-01-01T00:00:40.000Z",
   canBid: true,
   canPass: true,
   canAnswer: false,
@@ -231,7 +230,7 @@ describe("the auction controller", () => {
     expect(screen.queryByTestId("first-note-bid-slider")).toBeNull();
     expect(screen.queryByTestId("first-note-submit-bid")).toBeNull();
     expect(screen.getByTestId("first-note-auction-waiting")).toHaveTextContent(
-      "ننتظر",
+      "عيونكم على التلفزيون",
     );
   });
 
@@ -247,9 +246,50 @@ describe("the auction controller", () => {
     });
   });
 
-  it("shows the server's own deadline, and only one clock", () => {
+  it("runs no clock during the auction", () => {
     renderPhone();
-    expect(screen.getAllByTestId("challenge-countdown")).toHaveLength(1);
+    expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+    expect(screen.queryByTestId("first-note-open-answer")).toBeNull();
+  });
+});
+
+// Owner decision 2026-12-15: the answer and the steal are open-ended.
+describe("the answer and the steal have no clock", () => {
+  it.each(["answering", "steal"])(
+    "tells the phone the time is open during %s, with no countdown",
+    (phase) => {
+      // A runtime started before the change may still carry an old instant;
+      // it must not start a countdown either.
+      renderPhone(
+        phoneState({
+          phase,
+          canBid: false,
+          canPass: false,
+          canAnswer: true,
+          answerOwnerTeamId: "team-alpha",
+          finalBidSeconds: 5,
+          deadlineAt: "2026-01-01T00:00:15.000Z",
+        }),
+      );
+      expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+      expect(screen.getByTestId("first-note-open-answer")).toHaveTextContent(
+        "وقت الإجابة مفتوح",
+      );
+    },
+  );
+
+  it("tells the TV the time is open, with no countdown", () => {
+    renderHost(
+      screenState({
+        phase: "answering",
+        finalBidSeconds: 5,
+        deadlineAt: "2026-01-01T00:00:15.000Z",
+      }),
+    );
+    expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+    expect(screen.getByTestId("first-note-open-answer")).toHaveTextContent(
+      "وقت الإجابة مفتوح",
+    );
   });
 });
 
@@ -315,7 +355,7 @@ describe("the auction → answer transition happens in place", () => {
     );
     expect(screen.queryByTestId("first-note-answer-input")).toBeNull();
     expect(screen.getByTestId("first-note-answer-waiting")).toHaveTextContent(
-      "فرصة السرقة مع الخصم",
+      "عيونكم على التلفزيون",
     );
   });
 });
@@ -375,7 +415,7 @@ describe("the answer controller", () => {
     );
     expect(screen.queryByTestId("first-note-answer-input")).toBeNull();
     expect(screen.getByTestId("first-note-answer-waiting")).toHaveTextContent(
-      "ننتظر الفريق اللي يجاوب",
+      "عيونكم على التلفزيون",
     );
   });
 });

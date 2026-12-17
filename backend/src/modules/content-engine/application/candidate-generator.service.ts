@@ -32,6 +32,7 @@ import {
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
   generationMaxOutputTokens,
+  generationModelFor,
   GeneratorAnswerMode,
   generatorAnswerModeFor,
   promptVersionFor,
@@ -54,6 +55,7 @@ import {
   qassaAtharPayloadOf,
   readQassaAtharProposal,
 } from '../domain/qassa-athar-authoring';
+import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-content/domain/world-content.types';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
@@ -140,7 +142,7 @@ import {
   openSongGuidance,
   openSongPin,
   openSongSlotFames,
-  pinsCoverBatch,
+  pinnedSlotsCovered,
   usedSongLabels,
 } from '../domain/first-note-open-songs';
 import { EngineBudgetService } from './engine-budget.service';
@@ -1372,7 +1374,7 @@ export const FIRST_NOTE_PINNED_TASK_GUIDANCE = [
   'Each item is ONE song from the SONG CATALOG below, named by its id. These are classics a person pinned to one recording; the engine cuts a clip of the singer that does not sing the title.',
   "Each slot names its fame in its Direction (ICON or KNOWN); choose from that fame's list. ICON: a song today's 20–35 year-olds know even if they never lived it. KNOWN: a song those raised on it with their parents know.",
   'Clues: artist (the engine writes the singer), era (only where the catalog lists one; the engine writes the decade), other (the colour and country of the song, e.g. «طرب كويتي», «طرب حضرمي»). Never a year, never an album, never a word of the title or a lyric, never a label like «الفنان:».',
-  'One song per singer in the batch.',
+  'One song per singer first; a singer twice only once every singer of that fame in the catalog has a song in the batch. Never one song twice.',
   'The answer is the song title; the catalog gives it. Add only other names fans really use for it.',
 ].join('\n');
 /** Steps a slider may fall back to, roundest first. */
@@ -1772,6 +1774,11 @@ import {
   GenerationPlannerService,
   GenerationPlan,
 } from './generation-planner.service';
+import { isRecognitionMechanic } from '../domain/duplicate-rule';
+import {
+  formatOwnerRejections,
+  type OwnerRejection,
+} from '../domain/owner-rejections';
 export interface GenerateInput {
   jobId: string;
   leaseEpoch: number;
@@ -1793,7 +1800,34 @@ export interface GenerateInput {
    * from a dataset is not asked again in a later batch.
    */
   existingEntityIds?: readonly string[];
+  /** Recent «ممل» / «غامض» rejections; see `formatOwnerRejections`. */
+  ownerRejections?: readonly OwnerRejection[];
+  /**
+   * A replacement round: `count` candidates written after the ones the job
+   * already holds. `generationPlan.slots` are the round's own, in order.
+   */
+  replacement?: {
+    round: number;
+    /** Ordinal of the round's first candidate. */
+    firstOrdinal: number;
+    /** The pinned plan's slot each candidate of the round stands in for. */
+    slotIndexes: readonly number[];
+  };
 }
+/**
+ * The ledger id of a replacement round's one paid call. The round is part of
+ * it, so a job that comes back after a crash can tell which rounds it has
+ * already paid for (`replacementReservationPrefix`).
+ */
+export const replacementReservationPrefix = (
+  jobId: string,
+  round: number,
+): string => `${jobId}:generation:r${round}:`;
+export const replacementReservationId = (
+  jobId: string,
+  round: number,
+  attempt: number,
+): string => `${replacementReservationPrefix(jobId, round)}${attempt}`;
 export const EXISTING_CONTENT_MAX_ITEMS = 80;
 export const EXISTING_CONTENT_MAX_CHARS = 160;
 /**
@@ -1812,6 +1846,8 @@ export const EXISTING_CONTENT_MAX_CHARS = 160;
  */
 export function formatExistingContent(
   prompts: readonly string[] | undefined,
+  /** `subjects`: a recognition challenge, where the answer IS the question. */
+  kind: 'questions' | 'subjects' = 'questions',
 ): string | undefined {
   const seen = new Set<string>();
   const lines: string[] = [];
@@ -1830,11 +1866,23 @@ export function formatExistingContent(
   if (!lines.length) return undefined;
   return [
     '## ALREADY IN THE LIBRARY — DO NOT REPEAT',
-    'These questions already exist in this Scope. A candidate that asks any of',
-    'them again is rejected automatically and wasted — and so is the same',
-    'question with the wording changed, and the same scenario with the same',
-    'numbers. Author NEW items: a different scenario, different numbers and a',
-    'different answer from every line below.',
+    ...(kind === 'subjects'
+      ? [
+          'These answer subjects are already used for this challenge in this',
+          'Scope. The picture or sound IS the question here, so a candidate',
+          'whose answer is any of them — under any spelling, nickname or',
+          'wording — is rejected automatically and wasted. A line that ends in',
+          'a presentation, like (close-up), is used up for that presentation',
+          'only. Choose OTHER subjects:',
+        ]
+      : [
+          'These questions already exist in this Scope for this challenge. A candidate that asks any of',
+          'them again is rejected automatically and wasted — and so is the same',
+          'question with the wording changed, and the same scenario with the same',
+          'numbers. Author NEW items: a different scenario and different numbers',
+          'from every line below. The same answer is fine when the question is',
+          'genuinely another one.',
+        ]),
     ...lines.slice(-EXISTING_CONTENT_MAX_ITEMS).map((line) => `  - ${line}`),
   ].join('\n');
 }
@@ -1868,6 +1916,7 @@ export function formatAnswerLibrary(
 }
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
+  ownerRejections?: readonly OwnerRejection[];
   /** من أول نغمة only: the songs this batch picks from. */
   songCatalog?: FirstNoteSongCatalog | null;
   /**
@@ -1909,12 +1958,125 @@ export function buildRyoDifficultyGuidance(
     'performance and do not override the certainty, clarity or fairness rules.',
   ].join('\n');
 }
+/** The generation prompt and where its repeating parts end. */
+export interface GenerationPromptParts {
+  prompt: string;
+  /** Everything before the batch's own part. */
+  stable: string;
+  cacheablePrefixLengths: number[];
+}
+
+/** Scope knowledge without its family blocks, and those blocks. */
+function splitKnowledgeFamilies(knowledge: string): {
+  prose: string;
+  families: string[];
+} {
+  const families: string[] = [];
+  const prose = knowledge.replace(
+    /```akwaan-families\s*\n[\s\S]*?\n```/g,
+    (block) => {
+      families.push(block);
+      return '';
+    },
+  );
+  return { prose, families };
+}
+
+/** The mechanic's task guidance: what never changes, and what a batch sets. */
+function taskGuidanceOf(
+  context: Pick<ResolvedAuthoringContext, 'mechanicKey' | 'worldKey'>,
+  answerMode: GeneratorAnswerMode,
+  options: BuildPromptOptions | undefined,
+  ryoDifficulty: RyoRequestedDifficulty,
+  fallbackTargetsResolver?: () => RyoDifficultyTargets,
+): { stable: string[]; batch: string[] } {
+  const always = (...stable: Array<string | null | undefined>) => ({
+    stable: stable.filter((text): text is string => Boolean(text)),
+    batch: [],
+  });
+  if (answerMode === 'closest') return always(CLOSEST_TASK_GUIDANCE);
+  if (answerMode === 'odd_piece') {
+    return always(
+      ODD_PIECE_TASK_GUIDANCE,
+      formatVehiclePhotoLibrary(options?.vehiclePhotoLibrary),
+    );
+  }
+  if (answerMode === 'match') {
+    if (context.mechanicKey === BOMB_SLUG) return always(BOMB_TASK_GUIDANCE);
+    if (context.mechanicKey === QASSA_ATHAR_SLUG) {
+      return always(QASSA_ATHAR_TASK_GUIDANCE);
+    }
+    if (context.mechanicKey !== FIRST_NOTE_SLUG) {
+      return always(COMBO_TASK_GUIDANCE);
+    }
+    if (options?.themes) {
+      return {
+        stable: [themeTaskGuidance(FIRST_NOTE_MAX_BID_SECONDS)],
+        batch: [formatThemeBatch(options.themes.entries)],
+      };
+    }
+    if (options?.openSongs) {
+      return {
+        stable: [],
+        batch: [
+          openSongGuidance({
+            maxBidSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+            maxOriginalYear: options.openSongs.scope.maxOriginalYear,
+            singers: [
+              ...new Set(
+                options.openSongs.scope.songs.map((song) => song.artist.nameAr),
+              ),
+            ],
+            used: usedSongLabels(
+              options.openSongs.scope,
+              options.openSongs.usedEntityIds,
+            ),
+            spares: OPEN_SONG_SPARES,
+            pinned: (options.openSongs.pins ?? []).map((song) => song.pinned!),
+          }),
+        ],
+      };
+    }
+    if (options?.songCatalog?.songs.length) {
+      return {
+        stable: [
+          options.songCatalog.songs.some((song) => song.pinned)
+            ? FIRST_NOTE_PINNED_TASK_GUIDANCE
+            : FIRST_NOTE_CATALOG_TASK_GUIDANCE,
+        ],
+        batch: [formatFirstNoteSongCatalog(options.songCatalog)],
+      };
+    }
+    return always(FIRST_NOTE_TASK_GUIDANCE);
+  }
+  if (context.mechanicKey === MOVING_XO_SLUG) {
+    return always(MOVING_XO_TASK_GUIDANCE);
+  }
+  if (context.mechanicKey === MARHALA_SLUG)
+    return always(MARHALA_TASK_GUIDANCE);
+  if (context.worldKey === 'puzzles') return always(PUZZLES_RYO_TASK_GUIDANCE);
+  return {
+    stable: [RYO_TASK_GUIDANCE],
+    batch: [
+      buildRyoDifficultyGuidance(
+        ryoDifficulty,
+        options?.ryoDifficultyTargets,
+        fallbackTargetsResolver,
+      ),
+    ],
+  };
+}
+
 /**
  * Shared canonical prompt composer used by both `CandidateGeneratorService`
  * and `EngineJobAdminService` preflight/submit cost estimation so token
  * estimates and actual execution reservations derive from the exact same text.
+ *
+ * The parts that repeat come first, so a provider can cache them: the
+ * mechanic's, then the cell's, then the batch's own (its families, count,
+ * plan, guidance, avoid list and rejections).
  */
-export function composeGenerationPrompt(
+export function composeGenerationPromptParts(
   context: Pick<
     ResolvedAuthoringContext,
     'mechanicKey' | 'worldKey' | 'scopeKey'
@@ -1938,7 +2100,7 @@ export function composeGenerationPrompt(
   answerMode: GeneratorAnswerMode = 'multiple_choice',
   options?: BuildPromptOptions,
   fallbackTargetsResolver?: () => RyoDifficultyTargets,
-): string {
+): GenerationPromptParts {
   const resolvedDifficulty =
     answerMode === 'closest'
       ? resolveRequestedDifficulty('closest', options?.difficulty)
@@ -1986,28 +2148,39 @@ export function composeGenerationPrompt(
       .map((slot) => slot.familyKey)
       .filter((key): key is string => Boolean(key)),
   );
-  const knowledgeForPrompt =
+  const { prose, families } = splitKnowledgeFamilies(
     assignedFamilyKeys.size > 0
       ? filterKnowledgeToAssignedFamilies(
           context.knowledge ?? '',
           assignedFamilyKeys,
         )
-      : (context.knowledge ?? '');
-  return [
+      : (context.knowledge ?? ''),
+  );
+  const guidance = taskGuidanceOf(
+    context,
+    answerMode,
+    options,
+    (resolvedDifficulty ?? 'mixed') as RyoRequestedDifficulty,
+    fallbackTargetsResolver,
+  );
+  // What every batch of this mechanic shares, whatever its Scope.
+  const mechanic = [
     '# AKWAAN AUTHORING CONTEXT',
     '## 1. GLOBAL GOVERNANCE',
     context.global ?? '',
     `## 2. MECHANIC PROFILE (${context.mechanicKey})`,
     context.mechanic ?? '',
+  ];
+  // What every batch of this World, Scope and mechanic shares.
+  const cell = [
     `## 3. WORLD (${context.worldKey})`,
     context.world ?? '',
     `## 4. SCOPE (${context.scopeKey})`,
     context.scope ?? '',
     '## 5. SCOPE KNOWLEDGE',
-    knowledgeForPrompt,
+    prose,
     ...(context.exemplars ? ['## 6. EXEMPLARS', context.exemplars] : []),
     '## TASK',
-    `Author exactly ${count} candidate items for the mechanic above, inside this Scope.`,
     answerMode === 'odd_piece'
       ? 'Return JSON matching the provided schema. No commentary.'
       : 'Return JSON matching the provided schema. Arabic prompt text. No commentary.',
@@ -2015,81 +2188,7 @@ export function composeGenerationPrompt(
     ...(answerMode === 'odd_piece' || context.mechanicKey === QASSA_ATHAR_SLUG
       ? []
       : ['The correct answer must never appear in the prompt text.']),
-    formattedPlan,
-    answerMode === 'closest'
-      ? CLOSEST_TASK_GUIDANCE
-      : answerMode === 'match'
-        ? context.mechanicKey === BOMB_SLUG
-          ? BOMB_TASK_GUIDANCE
-          : context.mechanicKey === QASSA_ATHAR_SLUG
-            ? QASSA_ATHAR_TASK_GUIDANCE
-          : context.mechanicKey === FIRST_NOTE_SLUG
-            ? options?.themes
-              ? [
-                  themeTaskGuidance(FIRST_NOTE_MAX_BID_SECONDS),
-                  formatThemeBatch(options.themes.entries),
-                ].join('\n\n')
-              : options?.openSongs
-              ? openSongGuidance({
-                  maxBidSeconds: FIRST_NOTE_MAX_BID_SECONDS,
-                  maxOriginalYear: options.openSongs.scope.maxOriginalYear,
-                  singers: [
-                    ...new Set(
-                      options.openSongs.scope.songs.map(
-                        (song) => song.artist.nameAr,
-                      ),
-                    ),
-                  ],
-                  used: usedSongLabels(
-                    options.openSongs.scope,
-                    options.openSongs.usedEntityIds,
-                  ),
-                  spares: OPEN_SONG_SPARES,
-                })
-              : options?.songCatalog?.songs.length
-                ? [
-                    options.songCatalog.songs.some((song) => song.pinned)
-                      ? FIRST_NOTE_PINNED_TASK_GUIDANCE
-                      : FIRST_NOTE_CATALOG_TASK_GUIDANCE,
-                    formatFirstNoteSongCatalog(options.songCatalog),
-                  ].join('\n\n')
-                : FIRST_NOTE_TASK_GUIDANCE
-            : COMBO_TASK_GUIDANCE
-        : answerMode === 'odd_piece'
-          ? [
-              ODD_PIECE_TASK_GUIDANCE,
-              formatVehiclePhotoLibrary(options?.vehiclePhotoLibrary),
-            ]
-              .filter(Boolean)
-              .join('\n\n')
-          : context.mechanicKey === MOVING_XO_SLUG
-          ? MOVING_XO_TASK_GUIDANCE
-          : context.mechanicKey === MARHALA_SLUG
-            ? MARHALA_TASK_GUIDANCE
-            : context.worldKey === 'puzzles'
-            ? PUZZLES_RYO_TASK_GUIDANCE
-            : [
-                RYO_TASK_GUIDANCE,
-                buildRyoDifficultyGuidance(
-                  (resolvedDifficulty ?? 'mixed') as RyoRequestedDifficulty,
-                  options?.ryoDifficultyTargets,
-                  fallbackTargetsResolver,
-                ),
-              ].join('\n\n'),
-    ...(normalizedGuidance
-      ? [
-          [
-            '## OPERATOR BATCH GUIDANCE (SUBORDINATE TO CANONICAL RULES)',
-            'The following operator batch guidance narrows topic emphasis or framing within the resolved World and Scope only.',
-            'It is strictly subordinate to the Global Governance, Mechanic Profile, World Profile, Scope Profile, Scope Knowledge, and Effective Rules above.',
-            'If any instruction in this batch guidance conflicts with canonical mechanic, World, Scope, or schema rules, obey the canonical rules and ignore the conflicting instruction.',
-            `<batch_guidance>\n${normalizedGuidance}\n</batch_guidance>`,
-          ].join('\n'),
-        ]
-      : []),
-    ...(formatExistingContent(options?.existingPrompts)
-      ? [formatExistingContent(options?.existingPrompts) as string]
-      : []),
+    ...guidance.stable,
     // Combo only: the names a player can pick from, so the answer is linked to
     // its library key at authoring time.
     ...(answerMode === 'match' &&
@@ -2101,10 +2200,53 @@ export function composeGenerationPrompt(
     formatAnswerLibrary(options?.answerLibrary)
       ? [formatAnswerLibrary(options?.answerLibrary) as string]
       : []),
+  ];
+  const batch = [
+    // The families' descriptions, cut to the ones this batch was given.
+    ...families,
+    `Author exactly ${count} candidate items for the mechanic above, inside this Scope.`,
+    formattedPlan,
+    ...guidance.batch,
+    ...(normalizedGuidance
+      ? [
+          [
+            '## OPERATOR BATCH GUIDANCE (SUBORDINATE TO CANONICAL RULES)',
+            'The following operator batch guidance narrows topic emphasis or framing within the resolved World and Scope only.',
+            'It is strictly subordinate to the Global Governance, Mechanic Profile, World Profile, Scope Profile, Scope Knowledge, and Effective Rules above.',
+            'If any instruction in this batch guidance conflicts with canonical mechanic, World, Scope, or schema rules, obey the canonical rules and ignore the conflicting instruction.',
+            `<batch_guidance>\n${normalizedGuidance}\n</batch_guidance>`,
+          ].join('\n'),
+        ]
+      : []),
+    ...[
+      formatExistingContent(
+        options?.existingPrompts,
+        isRecognitionMechanic(context.mechanicKey) ? 'subjects' : 'questions',
+      ),
+      formatOwnerRejections(
+        options?.ownerRejections,
+        new Set(
+          (options?.generationPlan?.slots ?? []).map((slot) => slot.familyKey),
+        ),
+      ),
+    ].filter((section): section is string => Boolean(section)),
     // Last, deliberately: the instruction a generator is most likely to act
     // on is the one it read most recently.
     ORIGINALITY_GUIDANCE,
-  ].join('\n\n');
+  ];
+  const join = (sections: string[]) => sections.join('\n\n');
+  const stable = `${join([...mechanic, ...cell])}\n\n`;
+  return {
+    prompt: stable + join(batch),
+    stable,
+    cacheablePrefixLengths: [join(mechanic).length + 2, stable.length],
+  };
+}
+/** The prompt alone; see `composeGenerationPromptParts`. */
+export function composeGenerationPrompt(
+  ...input: Parameters<typeof composeGenerationPromptParts>
+): string {
+  return composeGenerationPromptParts(...input).prompt;
 }
 /**
  * Estimates generation prompt tokens from prompt character length for preflight reservations.
@@ -2172,6 +2314,8 @@ export interface CandidateAuthoring {
   fameTier?: string;
   /** من أول نغمة, pinned song: its registry key (`first-note-songs.ts`). */
   pinnedSong?: string;
+  /** The question states only what the pinned registry records. */
+  factsFromBank?: boolean;
   /** من أول نغمة, theme list: the theme's key (`first-note-themes.data.ts`). */
   theme?: string;
   /** A sourced original release year, never the store's. */
@@ -2187,6 +2331,12 @@ export interface CandidateAuthoring {
    * this reason and a spare took its place.
    */
   spareFor?: string;
+  /**
+   * من أول نغمة, a pinned Scope: this slot's own song (a song the model named,
+   * or one held back) gave way to an unused pin, which the engine wrote
+   * itself; the reason it gave way.
+   */
+  pinFor?: string;
   /** For `colour-hue` Closest items: visible part whose hex hue is measured from the retrieved picture. */
   colourTargetPart?: string;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
@@ -2294,6 +2444,12 @@ export interface OpenSongsBatch {
   usedEntityIds: readonly string[];
   /** The fame each slot asks for; a spare of the same fame replaces it. */
   slotFames?: readonly (FirstNoteSongFame | null)[];
+  /**
+   * The Scope's unused pins, read from the store, when they are too few for
+   * the batch (owner, 2026-12-15): they fill their slots first and the model
+   * names songs only for the slots left.
+   */
+  pins?: FirstNoteSongCatalog['songs'];
 }
 /** A من أول نغمة batch over a theme list; see `parseFirstNoteTheme`. */
 export interface ThemeBatch {
@@ -2426,9 +2582,15 @@ export class CandidateGeneratorService {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
     const spec = input.generationSpec;
+    const replacement = input.replacement;
+    // What the round's draws are seeded from. A replacement drawn from the
+    // job's own seed would be handed the very items that were just dropped.
+    const seedId = replacement
+      ? `${input.jobId}:r${replacement.round}`
+      : input.jobId;
     const count = spec
       ? validateTargetCount(
-          spec.targetCount,
+          replacement ? input.count : spec.targetCount,
           Math.max(this.maxBatchSize(), spec.targetCount),
         )
       : this.batchSize(input.count);
@@ -2507,7 +2669,7 @@ export class CandidateGeneratorService {
     const fc =
       hasFcSlots && this.fcCards
         ? await this.fcCards.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
             slots: fcSlots,
@@ -2538,7 +2700,7 @@ export class CandidateGeneratorService {
     const sourced =
       hasSourcedSlots && this.sourcedNumbers
         ? this.sourcedNumbers.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
             slots: fcSlots,
@@ -2559,7 +2721,7 @@ export class CandidateGeneratorService {
       unplanned: number[];
     } = this.bombPictures
       ? this.bombPictures.planBatch({
-          jobId: input.jobId,
+          jobId: seedId,
           worldKey: input.context.worldKey ?? '',
           scopeKey: input.context.scopeKey,
           mechanicKey: input.context.mechanicKey,
@@ -2579,7 +2741,7 @@ export class CandidateGeneratorService {
     const bank = planFamilyBank({
       families: input.context.canonicalFamilies?.families ?? [],
       slots: fcSlots,
-      seed: input.jobId,
+      seed: seedId,
       used: new Set(input.existingEntityIds ?? []),
       mechanicKey: input.context.mechanicKey,
     });
@@ -2686,7 +2848,7 @@ export class CandidateGeneratorService {
       ? planPinnedVoiceMimicClips({
           clips: pinnedVoiceMimicClipsForScope(input.context.scopeKey),
           ordinals: voiceMimicOrdinals,
-          seed: input.jobId,
+          seed: seedId,
           usedEntityIds: input.existingEntityIds,
         })
       : { plans: new Map<number, PinnedVoiceMimicClip>(), unplanned: [] };
@@ -2719,7 +2881,7 @@ export class CandidateGeneratorService {
     } =
       songLengthOrdinals.length && this.songLengths
         ? await this.songLengths.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             scopeKey: input.context.scopeKey,
             ordinals: songLengthOrdinals,
             usedEntityIds: input.existingEntityIds,
@@ -2746,7 +2908,7 @@ export class CandidateGeneratorService {
     const recipeSlots =
       hasRecipeSlots && this.recipes
         ? this.recipes.planBatch({
-            jobId: input.jobId,
+            jobId: seedId,
             slots: fcSlots,
             usedEntityIds: input.existingEntityIds,
             mechanicKey: input.context.mechanicKey,
@@ -2795,6 +2957,12 @@ export class CandidateGeneratorService {
     // rather than letting the model name songs from memory.
     let songCatalog: FirstNoteSongCatalog | null = null;
     let openSongs: OpenSongsBatch | null = null;
+    const firstNoteSlotFames = openSongSlotFames(
+      Array.from(
+        { length: count },
+        (_, ordinal) => plannedSlots[ordinal]?.variantKey,
+      ),
+    );
     let themes: ThemeBatch | null = null;
     // A theme Scope («سبيستون») asks its own closed list: no store, no
     // model-named songs. A list too short for the batch fails here, before
@@ -2838,30 +3006,29 @@ export class CandidateGeneratorService {
           .map((slot) => slot?.variantKey),
         usedEntityIds: input.existingEntityIds,
       });
-      // A pinned Scope whose unused pins cannot fill this batch: the model
-      // names the songs and the reviewer picks each recording on YouTube.
-      // Before 2026-12-11 such a batch came back short and failed whole
-      // (CANDIDATE_COUNT_INVALID, three songs for five slots).
+      // A pinned Scope whose unused pins cannot fill this batch: the pins
+      // still fill the slots they can, and only the slots left go to songs
+      // the model names, whose recording the reviewer picks on YouTube
+      // (partial fill, owner 2026-12-15; until then such a batch went
+      // wholly to the model's songs, and a Scope of seven singers never
+      // spent its pins in a batch of ten). Before 2026-12-11 such a batch
+      // came back short and failed whole (CANDIDATE_COUNT_INVALID).
       const pinned = firstNoteSongsOf(input.context.scopeKey);
+      const pins = songCatalog?.songs.filter((song) => song.pinned) ?? [];
       if (
         pinned &&
-        (!songCatalog ||
-          !pinsCoverBatch(pinned, {
-            count,
-            variantKeys: plannedSlots
-              .slice(0, count)
-              .map((slot) => slot?.variantKey),
-            usedEntityIds: input.existingEntityIds,
-          }))
+        pinnedSlotsCovered(
+          pins.map((song) => song.pinned!),
+          firstNoteSlotFames,
+        ) < count
       ) {
         songCatalog = null;
         openSongs = {
           scopeKey: input.context.scopeKey,
           scope: pinned,
           usedEntityIds: input.existingEntityIds ?? [],
-          slotFames: openSongSlotFames(
-            plannedSlots.slice(0, count).map((slot) => slot?.variantKey),
-          ),
+          slotFames: firstNoteSlotFames,
+          ...(pins.length ? { pins } : {}),
         };
       } else if (!songCatalog) {
         throw new CandidateParseError(
@@ -2936,18 +3103,27 @@ export class CandidateGeneratorService {
             }),
           }
         : input.generationPlan;
-    const prompt = this.buildPrompt(input.context, count, answerMode, {
+    const promptOptions: BuildPromptOptions = {
       difficulty: resolvedDifficulty,
       ryoDifficultyTargets: spec?.ryoDifficultyTargets,
       batchGuidance: normalizedGuidance,
       generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
+      ownerRejections: input.ownerRejections,
       answerLibrary: input.answerLibrary,
       vehiclePhotoLibrary: input.vehiclePhotoLibrary,
       songCatalog,
       openSongs,
       themes,
-    });
+    };
+    const { prompt, stable, cacheablePrefixLengths } =
+      composeGenerationPromptParts(
+        input.context,
+        count,
+        answerMode,
+        promptOptions,
+        () => this.ryoDifficultyTargets(),
+      );
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
     // mid-batch would waste the whole paid call, which is the more expensive
@@ -2957,19 +3133,27 @@ export class CandidateGeneratorService {
     // Model-named songs come with spares, written in the same reply: their
     // tokens are reserved and sent with the rest.
     const outputTokenBudget =
-      (spec?.maxOutputTokens ??
+      ((replacement ? undefined : spec?.maxOutputTokens) ??
         generationMaxOutputTokens(
           count,
           perCandidateTokens,
           resolveReasoningEffort(this.config),
         )) + (openSongs ? OPEN_SONG_SPARES * perCandidateTokens : 0);
-    const reservationId = `${input.jobId}:generation:${input.attempt}`;
+    const reservationId = replacement
+      ? replacementReservationId(input.jobId, replacement.round, input.attempt)
+      : `${input.jobId}:generation:${input.attempt}`;
     const providerName =
       spec?.provider ??
       this.config.get<string>('ENGINE_PROVIDER_NAME') ??
       'fake';
     const model =
-      spec?.generationModel ??
+      (spec &&
+        generationModelFor(
+          spec,
+          input.context.canonicalFamilies?.families,
+          fcSlots,
+          count,
+        )) ??
       this.config.get<string>('ENGINE_GENERATION_MODEL') ??
       'fake-model';
     const promptVersion = spec?.promptVersion ?? activePromptVersion;
@@ -2995,6 +3179,7 @@ export class CandidateGeneratorService {
         // under-reserving is what lets a bill land above the cap.
         expected: {
           promptTokens: estimateGenerationPromptTokens(prompt),
+          cacheablePromptTokens: estimateGenerationPromptTokens(stable),
           maxOutputTokens: outputTokenBudget,
         },
       });
@@ -3038,6 +3223,7 @@ export class CandidateGeneratorService {
           model,
           promptVersion,
           prompt,
+          cacheablePrefixLengths,
           responseSchema,
           omitTemperature,
           ...(temperature !== undefined ? { temperature } : {}),
@@ -3170,6 +3356,7 @@ export class CandidateGeneratorService {
                 songCatalog,
                 openSongs,
                 themes,
+                firstNoteSlotFames,
                 // The slots the engine draws. Their model output is discarded a few
                 // lines below, so holding it to the mechanic's contract can only
                 // throw away the rest of a paid batch.
@@ -3202,8 +3389,10 @@ export class CandidateGeneratorService {
       await this.withArabicSongNames(parsed, this.songCatalogs);
     }
     if (input.context.mechanicKey === MARHALA_SLUG) {
+      // A replacement round fills the bands the dropped questions left, not a
+      // mix of its own; each slot still holds its candidate to its band.
       const quotas =
-        resolvedDifficulty === 'mixed'
+        resolvedDifficulty === 'mixed' && !replacement
           ? new GenerationPlannerService().plan({
               worldKey: input.context.worldKey,
               scopeKey: input.context.scopeKey,
@@ -3266,9 +3455,10 @@ export class CandidateGeneratorService {
     const effectiveContextHash = spec?.contextHash ?? input.context.contextHash;
     for (let ordinal = 0; ordinal < parsed.length; ordinal += 1) {
       let { draft, factualClaims, authoring } = parsed[ordinal];
+      const jobOrdinal = (replacement?.firstOrdinal ?? 0) + ordinal;
       const candidateId = this.candidateId(
         input.jobId,
-        ordinal,
+        jobOrdinal,
         effectiveContextHash,
       );
       const assignedSlot = input.generationPlan?.slots?.[ordinal];
@@ -3281,7 +3471,7 @@ export class CandidateGeneratorService {
       if (this.composedVisuals && isComposedFamily(assignedSlot?.familyKey)) {
         const composed = await this.composedVisuals.compose(
           assignedSlot.familyKey,
-          `${input.jobId}:${ordinal}`,
+          `${seedId}:${ordinal}`,
           {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
@@ -3291,7 +3481,7 @@ export class CandidateGeneratorService {
           // drawn from six lineups are fourteen different boards until the
           // six run out — not five distinct ones and nine repeats.
           {
-            seed: input.jobId,
+            seed: seedId,
             ordinal,
             // A dish already in the library is not drawn again.
             ...(isLaTahriqhaDishFamily(assignedSlot.familyKey)
@@ -3353,7 +3543,7 @@ export class CandidateGeneratorService {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
           },
-          seed: `${input.jobId}:${ordinal}`,
+          seed: `${seedId}:${ordinal}`,
         });
         draft = built.draft;
         factualClaims = built.factualClaims;
@@ -3370,7 +3560,7 @@ export class CandidateGeneratorService {
         const built = await this.fcCards.build({
           plan: fcPlan,
           raw: parsed[ordinal].raw,
-          seed: `${input.jobId}:${ordinal}`,
+          seed: `${seedId}:${ordinal}`,
           target: {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
@@ -3468,7 +3658,7 @@ export class CandidateGeneratorService {
         draft = applyFamilyBankEntry(
           draft,
           banked.entry,
-          `${input.jobId}:${ordinal}`,
+          `${seedId}:${ordinal}`,
         );
         const rationale = (authoring as { distractorRationale?: unknown })
           ?.distractorRationale;
@@ -3554,7 +3744,8 @@ export class CandidateGeneratorService {
         ...(assignedSlot
           ? {
               assignedSlot: {
-                slotIndex: assignedSlot.slotIndex,
+                slotIndex:
+                  replacement?.slotIndexes[ordinal] ?? assignedSlot.slotIndex,
                 familyKey: assignedSlot.familyKey,
                 familyNameAr: assignedSlot.familyNameAr,
                 // Read downstream by the media contract: a family whose
@@ -3722,7 +3913,7 @@ export class CandidateGeneratorService {
       // instead of growing a second batch.
       await this.candidates
         .updateOne(
-          { jobId: input.jobId, ordinal },
+          { jobId: input.jobId, ordinal: jobOrdinal },
           {
             $set: {
               candidateId,
@@ -3753,7 +3944,12 @@ export class CandidateGeneratorService {
           { upsert: true },
         )
         .exec();
-      saved.push({ candidateId, ordinal, draft, factualClaims });
+      saved.push({
+        candidateId,
+        ordinal: jobOrdinal,
+        draft,
+        factualClaims,
+      });
     }
     return saved;
   }
@@ -4139,6 +4335,27 @@ export class CandidateGeneratorService {
       (artist): artist is string => Boolean(artist),
     );
     const entityId = openSongEntityId(open.scopeKey, open.scope, { titles });
+    // One of the batch's unused pins, named by its title: it keeps its
+    // verified recording and is written as the pinned path writes it. A
+    // singer may give two pins; the singers of the pins are closed to the
+    // songs the model names.
+    const pin = open.pins?.find(
+      (entry) => firstNoteEntityId(entry.track.trackId) === entityId,
+    );
+    if (
+      pin &&
+      !open.usedEntityIds.includes(entityId) &&
+      !picked.has(entityId)
+    ) {
+      picked.add(entityId);
+      picked.add(`artist:${normalizeAnswer(pin.artist.nameAr)}`);
+      return this.firstNoteFromPin(
+        pin,
+        item as { concept?: unknown; clueKind?: unknown },
+        parsed.factualClaims,
+        answers,
+      );
+    }
     const singer = `artist:${normalizeAnswer(artists[0] ?? '')}`;
     const authoring = (parsed.authoring ?? {}) as CandidateAuthoring & {
       releaseYear?: number;
@@ -4272,10 +4489,118 @@ export class CandidateGeneratorService {
         return;
       }
     });
-    return results.map((result) => {
+    const settled = open.pins?.length
+      ? this.pinsFirst(results, open.pins, open.slotFames, isComposed)
+      : results;
+    return settled.map((result) => {
       if (result instanceof CandidateParseError) throw result;
       return result;
     });
+  }
+  /**
+   * من أول نغمة, a pinned Scope (owner, 2026-12-15): a batch spends its
+   * unused pins in this order. First one pin of each singer, then a second
+   * pin of a singer, and only once every pin is spent a song the model
+   * named. The model is told so; this holds it to it. A slot whose song was
+   * held back, or that the model gave a song of its own while a pin of its
+   * fame is left, takes that pin; then a singer's second pin gives way to a
+   * pin of a singer the batch does not have yet. A pin the engine places
+   * is written from the registry, its clue the singer.
+   */
+  private pinsFirst(
+    results: (ParsedCandidate | CandidateParseError)[],
+    pins: FirstNoteSongCatalog['songs'],
+    slotFames: readonly (FirstNoteSongFame | null)[] | undefined,
+    isComposed: (ordinal: number) => boolean,
+  ): (ParsedCandidate | CandidateParseError)[] {
+    const out = [...results];
+    const pinOf = (result: ParsedCandidate | CandidateParseError) =>
+      result instanceof CandidateParseError ||
+      result.authoring?.songCatalogMiss ||
+      !result.authoring?.pinnedSong
+        ? undefined
+        : pins.find(
+            (song) => song.pinned!.key === result.authoring!.pinnedSong,
+          );
+    const spent = new Set<string>();
+    const singers = new Map<number, number>();
+    const count = (artistId: number, by: number) =>
+      singers.set(artistId, (singers.get(artistId) ?? 0) + by);
+    for (const result of out) {
+      const song = pinOf(result);
+      if (!song) continue;
+      spent.add(song.pinned!.key);
+      count(song.artist.artistId, 1);
+    }
+    const fits = (song: (typeof pins)[number], ordinal: number) =>
+      !slotFames?.[ordinal] || slotFames[ordinal] === song.pinned!.fame;
+    const nextPin = (ordinal: number, newSingerOnly: boolean) => {
+      const free = pins.filter(
+        (song) => !spent.has(song.pinned!.key) && fits(song, ordinal),
+      );
+      return (
+        free.find((song) => !singers.get(song.artist.artistId)) ??
+        (newSingerOnly ? undefined : free[0])
+      );
+    };
+    const place = (
+      ordinal: number,
+      song: (typeof pins)[number],
+      reason: string,
+    ) => {
+      spent.add(song.pinned!.key);
+      count(song.artist.artistId, 1);
+      const placed = this.firstNoteFromPin(
+        song,
+        { clueKind: 'artist' },
+        [`«${song.pinned!.titleAr}» من غناء ${song.artist.nameAr}`],
+        [],
+      );
+      out[ordinal] = {
+        ...placed,
+        authoring: { ...placed.authoring, pinFor: reason },
+      };
+      this.logger.log(
+        `FIRST_NOTE_PIN_FIRST: slot ${ordinal} took pin ${song.pinned!.key} in place of ${reason}`,
+      );
+    };
+    // A pin the store could not read, named by the model, is still a pin.
+    const registryPin = (result: ParsedCandidate | CandidateParseError) =>
+      !(result instanceof CandidateParseError) &&
+      !result.authoring?.songCatalogMiss &&
+      String(
+        (result.draft.metadata as { entityId?: unknown } | undefined)
+          ?.entityId ?? '',
+      ).startsWith('itunes:track:');
+    // A held-back slot, or a song of the model's own, while a pin is left.
+    out.forEach((result, ordinal) => {
+      if (isComposed(ordinal) || pinOf(result) || registryPin(result)) return;
+      const song = nextPin(ordinal, false);
+      if (!song) return;
+      const reason =
+        result instanceof CandidateParseError
+          ? result.message
+          : (result.authoring?.songCatalogMiss ?? 'a song the model named');
+      place(ordinal, song, reason);
+    });
+    // A singer's second pin, while a singer the batch lacks has one.
+    const seen = new Set<number>();
+    out.forEach((result, ordinal) => {
+      if (isComposed(ordinal)) return;
+      const song = pinOf(result);
+      if (!song) return;
+      if (!seen.has(song.artist.artistId)) {
+        seen.add(song.artist.artistId);
+        return;
+      }
+      const fresh = nextPin(ordinal, true);
+      if (!fresh) return;
+      count(song.artist.artistId, -1);
+      spent.delete(song.pinned!.key);
+      place(ordinal, fresh, `${song.pinned!.key} (singer twice)`);
+      seen.add(fresh.artist.artistId);
+    });
+    return out;
   }
   /**
    * من أول نغمة: one song. The prompt is fixed — the player always names the
@@ -4583,21 +4908,15 @@ export class CandidateGeneratorService {
       );
     }
     acceptedAnswers.splice(COMBO_MAX_ACCEPTED_ANSWERS);
-    // A pinned catalog (زمن الطيبين) also holds a batch to one song per
-    // singer: the Scope is few voices, and three طلال مداح in one challenge
-    // is one question asked three times.
-    const singer = song?.pinned ? `artist:${song.artist.artistId}` : '';
+    // A pinned catalog may ask a singer twice once every singer has a song
+    // (owner, 2026-12-15): `pinsFirst` swaps a second song of a singer for
+    // an unused singer's pin where one is left.
     const miss = !song
       ? songId || '(none)'
       : picked.has(songId)
         ? `${songId} (twice)`
-        : singer && picked.has(singer)
-          ? `${songId} (singer twice)`
-          : '';
-    if (song && !miss) {
-      picked.add(songId);
-      if (singer) picked.add(singer);
-    }
+        : '';
+    if (song && !miss) picked.add(songId);
     if (!song || miss) {
       const clue = withoutClueLabel(text(value.contextualClue)) ?? '';
       return {
@@ -4741,6 +5060,9 @@ export class CandidateGeneratorService {
         : clueKind === 'other'
           ? modelClue!
           : artist.nameAr;
+    // Everything the question states is then the registry's own; only a clue
+    // the model wrote («other») still has a fact to look up.
+    const factsFromBank = clueKind !== 'other';
     const titles = [pin.titleAr, pin.titleStore, ...(pin.alternates ?? [])];
     const audioIntent: CandidateAudioIntent = {
       slotKey: FIRST_NOTE_AUDIO_SLOT,
@@ -4763,7 +5085,16 @@ export class CandidateGeneratorService {
       avoidSungTitles: titles,
     };
     return {
-      factualClaims,
+      factualClaims: factsFromBank
+        ? [
+            `سجل الأغاني المثبتة (${track.trackViewUrl}): «${pin.titleAr} — ${artist.nameAr}»`,
+            ...(clueKind === 'era'
+              ? [
+                  `${pin.originalYear!.source}: «${pin.titleAr} — ${pin.originalYear!.year}»`,
+                ]
+              : []),
+          ]
+        : factualClaims,
       draft: {
         prompt: { ar: FIRST_NOTE_PROMPT_AR },
         answerPayload: { mode: 'match', acceptedAnswers: answers },
@@ -4787,6 +5118,7 @@ export class CandidateGeneratorService {
           : {}),
         fameTier: FIRST_NOTE_SONG_FAME_LABELS[pin.fame],
         pinnedSong: pin.key,
+        ...(factsFromBank ? { factsFromBank: true } : {}),
         audioIntent,
       },
     };
@@ -5193,7 +5525,7 @@ export class CandidateGeneratorService {
         typeof value.voiceMaxRecordSeconds === 'number' &&
         Number.isFinite(value.voiceMaxRecordSeconds)
           ? Math.round(value.voiceMaxRecordSeconds)
-          : 8;
+          : CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS;
       const maxRecordSeconds = Math.min(10, Math.max(3, rawSeconds));
       const characterOrSource = text(value.voiceCharacterOrSource);
       const referenceTranscript = text(value.voiceReferenceTranscript);
@@ -5413,6 +5745,8 @@ export class CandidateGeneratorService {
       songCatalog?: FirstNoteSongCatalog | null;
       /** من أول نغمة: the model named the songs itself. */
       openSongs?: OpenSongsBatch | null;
+      /** من أول نغمة: the fame each slot asks for, for a pinned catalog. */
+      firstNoteSlotFames?: readonly (FirstNoteSongFame | null)[];
       /** من أول نغمة: the Scope's closed theme list. */
       themes?: ThemeBatch | null;
       providerDiagnostics?: Record<string, unknown>;
@@ -5683,6 +6017,39 @@ export class CandidateGeneratorService {
                       )
                     : this.parseFirstNote(item)
             : (item: unknown) => this.parseCombo(item);
+      const pinnedCatalog = options?.songCatalog?.songs.some(
+        (song) => song.pinned,
+      )
+        ? options.songCatalog
+        : null;
+      if (
+        options?.mechanicKey === FIRST_NOTE_SLUG &&
+        !options.themes &&
+        pinnedCatalog
+      ) {
+        const isComposed = (ordinal: number) =>
+          composedOrdinals?.has(ordinal) ?? false;
+        const results = orderedCandidates.map(
+          (item, ordinal): ParsedCandidate | CandidateParseError => {
+            if (isComposed(ordinal)) return discarded(item, ordinal);
+            try {
+              return parseOne(item, ordinal);
+            } catch (error) {
+              if (error instanceof CandidateParseError) return error;
+              throw error;
+            }
+          },
+        );
+        return this.pinsFirst(
+          results,
+          pinnedCatalog.songs.filter((song) => song.pinned),
+          options.firstNoteSlotFames,
+          isComposed,
+        ).map((result) => {
+          if (result instanceof CandidateParseError) throw result;
+          return result;
+        });
+      }
       if (
         options?.mechanicKey === FIRST_NOTE_SLUG &&
         options.openSongs &&

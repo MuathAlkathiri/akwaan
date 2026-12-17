@@ -364,15 +364,15 @@
 | # | Family Slug | Arabic Name | Moving XO | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
 | 1 | `missing-number-pattern` | الرقم الناقص في المتتالية | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Typographic Track | Multiple Choice (4 numbers) |
-| 2 | `visual-quantity-estimate` | تقدير الكميات والمجموعات | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Scatter Vector | 1D Continuous Slider / MC |
-| 3 | `proportion-estimate` | تقدير النسبة والامتلاء | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Gauge Vector | 1D Continuous Slider (0–100%) |
-| 4 | `balance-scale-weight` | أوزان كفة الميزان | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D/3D Pan Scale | Multiple Choice (4 numbers) |
+| 2 | `visual-quantity-estimate` | تقدير الكميات والمجموعات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
+| 3 | `proportion-estimate` | تقدير النسبة المظللة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 percentages) |
+| 4 | `balance-scale-weight` | أوزان كفة الميزان | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
 | 5 | `number-relationship-grid` | علاقات الأرقام في الشبكة | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Grid Vector | Multiple Choice (4 numbers) |
-| 6 | `time-angle-intuition` | حدس زوايا عقارب الساعة | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Clock Dial | 1D Angular Slider (0°–180°) |
+| 6 | `time-angle-intuition` | زوايا عقارب الساعة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 angles) |
 | 7 | `between-two-anchors` | التقدير بين نقطتين مرجعيتين | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 1D Vector Track | 1D Slider (Min to Max) |
 | 8 | `relative-magnitude-sort` | المقارنة النسبية بين المقادير | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | 2D Vector Cards | Multiple Choice (4 options) |
 | 9 | `geometric-area-estimate` | تقدير المساحات الهندسية | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Geometry Vector | 1D Continuous Slider (0–100%) |
-| 10 | `structured-subitizing-count` | العد السريع للمجموعات | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | **LIMITED** | 2D Grouped Tokens | Multiple Choice (4 numbers) |
+| 10 | `structured-subitizing-count` | العد السريع للمجموعات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
 | 11 | `ratio-intuition` | حدس النسب الرياضية | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Dual-Color Tokens | 1D Slider / MC |
 | 12 | `ordering-values-span` | مدى الفروق وترتيب القيم | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Data Badges | 1D Slider (Numeric span) |
 | 13 | `occurrence-count` | كم مرة يظهر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -385,7 +385,7 @@
 | 20 | `deceptive-ratio` | النسبة الخادعة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
 | 21 | `age-trap` | فخ العمر | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
 | 22 | `symbol-arithmetic` | حساب بالرموز | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (4 numbers) |
-| 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (3 colours) |
+| 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 colours/numbers) |
 | 24 | `mental-arithmetic` | حساب ذهني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 25 | `sequence-next` | كمّل السلسلة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 26 | `everyday-conversions` | تحويلات يومية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
@@ -670,61 +670,107 @@ out of generation; `pausedReason` says why.
     {
       "familyKey": "visual-quantity-estimate",
       "name": "تقدير الكميات والمجموعات",
-      "description": "تقدير عدد عناصر غير منظمة في وعاء أو ساحة على شريط انزلاقي مستمر.",
-      "playerSolve": "تقدير عدد عناصر غير منظمة في وعاء أو ساحة على شريط انزلاقي مستمر.",
-      "modality": "numeric-visual",
+      "description": "تقدير عدد عناصر متناثرة مرسومة (كرات في برطمان، نجوم، عملات) بين أربعة خيارات متباعدة.",
+      "playerSolve": "تقدير العدد التقريبي بالعين دون عدّ فردي بطيء.",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
         "moving-xo": "EXCELLENT",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
-        "closest": "EXCELLENT"
-      },
-      "answerModes": [
-        "multiple_choice",
-        "closest"
-      ],
-      "status": "paused",
-      "pausedReason": "Not in the 2026-11-24 product selection for this World."
-    },
-    {
-      "familyKey": "proportion-estimate",
-      "name": "تقدير النسبة والامتلاء",
-      "description": "تقدير نسبة الامتلاء أو الجزء المظلل (0% إلى 100%) دون علامات قياس مسبقة.",
-      "playerSolve": "تقدير نسبة الامتلاء أو الجزء المظلل (0% إلى 100%) دون علامات قياس مسبقة.",
-      "modality": "numeric-visual",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "moving-xo": "EXCELLENT",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
-        "closest": "EXCELLENT"
-      },
-      "answerModes": [
-        "multiple_choice",
-        "closest"
-      ],
-      "status": "paused",
-      "pausedReason": "Approved 2026-11-24; waits for the image composer to draw its picture."
-    },
-    {
-      "familyKey": "balance-scale-weight",
-      "name": "أوزان كفة الميزان",
-      "description": "استنتاج وزن مكافئ بسيط من موازين ذات كفتين.",
-      "playerSolve": "استنتاج وزن مكافئ بسيط من موازين ذات كفتين.",
-      "modality": "numeric-visual",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "moving-xo": "EXCELLENT",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+      "variants": [
+        {
+          "key": "marbles-jar",
+          "name": "كرات في برطمان",
+          "brief": "Scattered coloured marbles inside a drawn glass jar."
+        },
+        {
+          "key": "star-field",
+          "name": "سماء النجوم",
+          "brief": "Scattered gold stars on a dark night sky panel."
+        },
+        {
+          "key": "coin-scatter",
+          "name": "عملات مبعثرة",
+          "brief": "Scattered gold coins on a felt tray."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "proportion-estimate",
+      "name": "تقدير النسبة المظللة",
+      "description": "تقدير النسبة المئوية للجزء المظلل في قرص دائري أو كوب أو شبكة مربعات دون تدريج.",
+      "playerSolve": "تقدير النسبة المئوية بالعين بين أربعة خيارات متباعدة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "pie-slice",
+          "name": "قرص دائري",
+          "brief": "Unmarked pie chart with one shaded sector."
+        },
+        {
+          "key": "beaker-fill",
+          "name": "امتلاء الكوب",
+          "brief": "Unmarked glass beaker partially filled with coloured liquid."
+        },
+        {
+          "key": "shaded-grid",
+          "name": "شبكة مربعات",
+          "brief": "20-cell geometric grid with a subset of cells shaded."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "balance-scale-weight",
+      "name": "أوزان كفة الميزان",
+      "description": "استنتاج الوزن المكافئ لمجسم هندسي من موازين ذات كفتين مرسومة.",
+      "playerSolve": "تعويض بسيط بين كفتي الميزان لإيجاد الوزن أو العدد المطلوب.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "two-scales",
+          "name": "ميزانان",
+          "brief": "One equivalence on scale 1, substitute into scale 2."
+        },
+        {
+          "key": "chain-scales",
+          "name": "سلسلة موازين",
+          "brief": "Chain A = k1 B and B = k2 C to find A in terms of C."
+        },
+        {
+          "key": "numbered-pan",
+          "name": "أوزان مرقمة",
+          "brief": "Two balanced scales with numbered kg weights."
+        }
+      ],
+      "capacity": 200
     },
     {
       "familyKey": "number-relationship-grid",
@@ -747,23 +793,38 @@ out of generation; `pausedReason` says why.
     },
     {
       "familyKey": "time-angle-intuition",
-      "name": "حدس زوايا عقارب الساعة",
-      "description": "تقدير الزاوية الحادة أو المنفرجة بين عقربي الساعة (0° إلى 180°).",
-      "playerSolve": "تقدير الزاوية الحادة أو المنفرجة بين عقربي الساعة (0° إلى 180°).",
-      "modality": "numeric-visual",
+      "name": "زوايا عقارب الساعة",
+      "description": "تحديد الزاوية الصغرى بالدرجات بين عقربي ساعة أو مؤشري قرص مرسوم.",
+      "playerSolve": "قراءة الزاوية الصغرى بين العقربين من الرسم مباشرة.",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
         "moving-xo": "EXCELLENT",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
-        "closest": "EXCELLENT"
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice",
-        "closest"
+        "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+      "variants": [
+        {
+          "key": "on-the-hour",
+          "name": "على رأس الساعة",
+          "brief": "Analog clock showing an exact hour."
+        },
+        {
+          "key": "half-hour",
+          "name": "نصف الساعة",
+          "brief": "Analog clock showing a half-hour (h:30)."
+        },
+        {
+          "key": "dial-angle",
+          "name": "زاوية القرص",
+          "brief": "Two pointers on a circular dial forming a multiple of 15 degrees."
+        }
+      ],
+      "capacity": 200
     },
     {
       "familyKey": "between-two-anchors",
@@ -827,21 +888,37 @@ out of generation; `pausedReason` says why.
     {
       "familyKey": "structured-subitizing-count",
       "name": "العد السريع للمجموعات",
-      "description": "عد فوري لمجموعات متناسقة (أزواج أو ثلاثيات).",
-      "playerSolve": "عد فوري لمجموعات متناسقة (أزواج أو ثلاثيات).",
-      "modality": "numeric-visual",
+      "description": "عدّ فوري لنقاط مرتبة في مجموعات متناسقة أو وجوه نرد مرسومة.",
+      "playerSolve": "التجميع البصري السريع لحساب المجموع الكلي دون عدّ واحدًا واحدًا.",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
         "moving-xo": "EXCELLENT",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "EXCELLENT",
-        "closest": "LIMITED"
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+      "variants": [
+        {
+          "key": "equal-groups",
+          "name": "مجموعات متساوية",
+          "brief": "Equal dot cards arranged in a clean grid."
+        },
+        {
+          "key": "groups-plus-extra",
+          "name": "مجموعات وزيادة",
+          "brief": "Equal dot cards plus one dashed remainder card."
+        },
+        {
+          "key": "dice-clusters",
+          "name": "وجوه النرد",
+          "brief": "Four to six drawn dice faces to sum quickly."
+        }
+      ],
+      "capacity": 200
     },
     {
       "familyKey": "ratio-intuition",
@@ -1191,6 +1268,8 @@ out of generation; `pausedReason` says why.
       "pausedFor": [
         "read-your-opponent"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: numbers-estimation Moving XO uses drawn visual puzzles only.",
       "variants": [
         {
           "key": "bag-of-balls",
@@ -1243,6 +1322,8 @@ out of generation; `pausedReason` says why.
       "pausedFor": [
         "read-your-opponent"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: numbers-estimation Moving XO uses drawn visual puzzles only.",
       "variants": [
         {
           "key": "machines-and-time",
@@ -1295,6 +1376,8 @@ out of generation; `pausedReason` says why.
       "pausedFor": [
         "read-your-opponent"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: numbers-estimation Moving XO uses drawn visual puzzles only.",
       "variants": [
         {
           "key": "half-age-later",
@@ -1342,6 +1425,8 @@ out of generation; `pausedReason` says why.
       "pausedFor": [
         "read-your-opponent"
       ],
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-12-16: numbers-estimation Moving XO uses drawn visual puzzles only.",
       "variants": [
         {
           "key": "two-fruits",
@@ -1373,49 +1458,37 @@ out of generation; `pausedReason` says why.
     {
       "familyKey": "colour-pattern-position",
       "name": "النمط الملوّن",
-      "description": "نمط ألوان يتكرر، تُعرض بدايته بدوائر إيموجي ملونة، والسؤال عن لون موضع بعيد لم يُعرض.",
-      "playerSolve": "اكتشاف طول الدورة ثم تحديد أين يقع الموضع المطلوب داخلها.",
-      "modality": "pattern-cycle",
+      "description": "سلسلة أشكال ودوائر ملونة مرسومة ومرقّمة تتكرر في دورة ثابتة، والسؤال عن لون موضع بعيد أو عدد مرات ظهور لون.",
+      "playerSolve": "اكتشاف طول الدورة المرسومة ثم تحديد لون الموضع المطلوب أو عدده.",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
         "moving-xo": "EXCELLENT",
-        "read-your-opponent": "GOOD",
+        "read-your-opponent": "DO_NOT_FORCE",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
         "multiple_choice"
       ],
-      "pausedFor": [
-        "read-your-opponent"
-      ],
       "variants": [
         {
           "key": "nth-in-cycle",
           "name": "رقم كم في التكرار",
-          "brief": "A repeating run of colours shown for two full cycles; which colour is at a stated later position?"
+          "brief": "A drawn repeating chain of coloured circles; which colour sits at a stated later index?"
         },
         {
-          "key": "emoji-cycle",
-          "name": "إيموجي يتكرر",
-          "brief": "A repeating run of emoji shapes; which one is at a stated later position?"
-        },
-        {
-          "key": "growing-run",
-          "name": "نمط يكبر",
-          "brief": "A pattern whose runs grow — one red, two blue, three red — which colour is at a stated position?"
+          "key": "two-shape-cycle",
+          "name": "أشكال وألوان متكررة",
+          "brief": "A drawn repeating chain of coloured geometric beads; which colour sits at a stated later index?"
         },
         {
           "key": "how-many-of-one",
           "name": "كم واحد من لون",
-          "brief": "A repeating run of colours; how many of one colour are among the first stated number of items?"
-        },
-        {
-          "key": "traffic-and-days",
-          "name": "إشارات وأيام",
-          "brief": "A familiar cycle (traffic lights, days of the week) repeated; what comes at a stated step?"
+          "brief": "A drawn repeating chain of colours; how many of one colour appear in the first N beads?"
         }
-      ]
+      ],
+      "capacity": 200
     },
     {
       "familyKey": "mental-arithmetic",

@@ -23,37 +23,68 @@ import { discTint } from "./world-disc";
  * The Scopes of one World as an orbit: the World as a large disc in the exact
  * middle, its Scopes as capsules on a ring around it.
  *
- * The geometry is fixed. Four Scopes or eight, the disc, the ring and every
- * capsule are the same size; a World with more Scopes only fills more of the
- * ring. Past eight, the ring holds eight at a time and the rest come round.
+ * Up to eight Scopes, the geometry is fixed: the disc, the ring and every
+ * capsule are the same size, and a World with more Scopes only fills more of
+ * the ring. Nine to twelve are all shown at once too (owner, 2026-12-15 — the
+ * ninth was hidden behind the window): the ring widens and the capsules shrink
+ * a little so they still clear each other. Only past twelve does the ring
+ * hold eight at a time and let the rest come round.
  *
  * The ring itself stands still. Each capsule floats instead, tracing a small
  * upright circle about its own place (3 × 2 px, seven to eight seconds round,
  * each on its own timing), so the screen feels alive while every Scope stays
  * where the player saw it. The owner picked this over a turning ring and over
  * a plain bob, from a side-by-side comparison (2026-12-05). A capsule stops
- * floating under the pointer or with focus. Past eight, the ring turns only
+ * floating under the pointer or with focus. Past twelve, the ring turns only
  * when dragged or stepped with the arrows.
  *
  * Focus order follows `sortOrder`, not where a capsule happens to be on the
  * ring. Tabbing to a capsule that has turned out of view brings it to the top.
  */
 
-const RADIUS = 280;
-const MAX_VISIBLE = 8;
-const STEP = 360 / MAX_VISIBLE;
+/** Every Scope stands on the ring at once up to this many. */
+export const SHOW_ALL_UP_TO = 12;
+/** Past `SHOW_ALL_UP_TO`, how many the turning window shows. */
+const WINDOW = 8;
+const STEP = 360 / WINDOW;
 /** The capsule, from `ScopeCapsule`: 188 × 96. */
 const CAPSULE_W = 188;
 const CAPSULE_H = 96;
 /** The World disc in the middle: well larger than a capsule. */
-const DISC = 260;
-const RING_W = RADIUS * 2 + CAPSULE_W + 16;
-const RING_H = RADIUS * 2 + CAPSULE_H + 16;
-/** Room under the ring for the arrows of a World past eight. */
+export const DISC = 260;
+/** Room under the ring for the arrows of a World past twelve. */
 const CONTROLS_H = 56;
-const STAGE_W = RING_W;
-const CX = RING_W / 2;
-const CY = RING_H / 2;
+
+/**
+ * Ring radius and capsule scale for nine to twelve Scopes. Each keeps at least
+ * 6 px between neighbouring capsules at any turn of the ring — room for the
+ * float — and every capsule clear of the World disc.
+ */
+const CROWDED: Record<number, { radius: number; capsuleScale: number }> = {
+  9: { radius: 305, capsuleScale: 0.92 },
+  10: { radius: 320, capsuleScale: 0.88 },
+  11: { radius: 335, capsuleScale: 0.85 },
+  12: { radius: 350, capsuleScale: 0.82 },
+};
+
+/** How big the ring is, and how big its capsules, for a World of `count`. */
+export function orbitGeometry(count: number): {
+  radius: number;
+  capsuleScale: number;
+  capsuleWidth: number;
+  capsuleHeight: number;
+} {
+  const { radius, capsuleScale } = CROWDED[count] ?? {
+    radius: 280,
+    capsuleScale: 1,
+  };
+  return {
+    radius,
+    capsuleScale,
+    capsuleWidth: CAPSULE_W * capsuleScale,
+    capsuleHeight: CAPSULE_H * capsuleScale,
+  };
+}
 /** How far the pointer must travel before a press becomes a drag. */
 const DRAG_THRESHOLD = 6;
 
@@ -107,7 +138,7 @@ export function capsulePlacement(
   count: number,
   offset: number,
 ): { theta: number; opacity: number } {
-  if (count <= MAX_VISIBLE) {
+  if (count <= SHOW_ALL_UP_TO) {
     return { theta: mod((index * 360) / count - offset, 360), opacity: 1 };
   }
   // The Scopes stand on a loop longer than the ring. The ring shows a window of
@@ -155,9 +186,15 @@ export function ScopeOrbit({
   // opening must not be cut short or replayed by any of those renders.
   const [opening] = useState(animateOpen);
   const count = scopes.length;
-  const turns = count > MAX_VISIBLE;
+  const turns = count > SHOW_ALL_UP_TO;
+  const { radius, capsuleScale } = orbitGeometry(count);
+  const ringW = radius * 2 + CAPSULE_W * capsuleScale + 16;
+  const ringH = radius * 2 + CAPSULE_H * capsuleScale + 16;
+  const stageW = ringW;
+  const cx = ringW / 2;
+  const cy = ringH / 2;
   // Room for the arrows only when there are arrows.
-  const stageH = RING_H + (turns ? CONTROLS_H : 0);
+  const stageH = ringH + (turns ? CONTROLS_H : 0);
 
   const [offset, setOffset] = useState(0);
   const offsetRef = useRef(0);
@@ -180,7 +217,7 @@ export function ScopeOrbit({
     const frame = frameRef.current;
     if (!frame || typeof ResizeObserver === "undefined") return;
     const measure = () => {
-      const byWidth = frame.clientWidth / STAGE_W;
+      const byWidth = frame.clientWidth / stageW;
       const next =
         fit === "box"
           ? Math.min(byWidth, frame.clientHeight / stageH)
@@ -193,7 +230,7 @@ export function ScopeOrbit({
     observer.observe(frame);
     measure();
     return () => observer.disconnect();
-  }, [fit, stageH]);
+  }, [fit, stageH, stageW]);
 
   // One frame loop, for easing towards a target (arrows, focus). The ring does
   // not move on its own.
@@ -251,7 +288,7 @@ export function ScopeOrbit({
     // The ring's centre, scaled with the stage.
     const ratio = box.height / stageH || 1;
     const dx = event.clientX - (box.left + box.width / 2);
-    const dy = event.clientY - (box.top + CY * ratio);
+    const dy = event.clientY - (box.top + cy * ratio);
     return (Math.atan2(dx, -dy) * 180) / Math.PI;
   };
 
@@ -307,7 +344,7 @@ export function ScopeOrbit({
           count > 0 && "cursor-grab touch-none active:cursor-grabbing",
         )}
         style={{
-          width: STAGE_W,
+          width: stageW,
           height: stageH,
           transform: `translate(-50%, -50%) scale(${scale})`,
         }}
@@ -336,21 +373,23 @@ export function ScopeOrbit({
             closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
           )}
           style={{
-            left: CX - RADIUS,
-            top: CY - RADIUS,
-            width: RADIUS * 2,
-            height: RADIUS * 2,
+            left: cx - radius,
+            top: cy - radius,
+            width: radius * 2,
+            height: radius * 2,
           }}
         />
 
-        {world && <OrbitWorld world={world} closing={closing} />}
+        {world && (
+          <OrbitWorld world={world} closing={closing} cx={cx} cy={cy} />
+        )}
 
         {/* The capsules, in sortOrder so Tab follows the catalogue. */}
         {scopes.map((scope, index) => {
           const { theta, opacity } = capsulePlacement(index, count, offset);
           const radians = (theta * Math.PI) / 180;
-          const x = RADIUS * Math.sin(radians);
-          const y = -RADIUS * Math.cos(radians);
+          const x = radius * Math.sin(radians);
+          const y = -radius * Math.cos(radians);
           const selected = selectedScopeIds.includes(scope.id);
           return (
             <div
@@ -359,9 +398,13 @@ export function ScopeOrbit({
               data-testid="scope-orbit-slot"
               data-visible={opacity > 0 ? "true" : "false"}
               style={{
-                left: CX - CAPSULE_W / 2,
-                top: CY - CAPSULE_H / 2,
-                transform: `translate(${x}px, ${y}px)`,
+                left: cx - CAPSULE_W / 2,
+                top: cy - CAPSULE_H / 2,
+                // Scaled about the capsule's own centre, so it stays on the ring.
+                transform:
+                  capsuleScale === 1
+                    ? `translate(${x}px, ${y}px)`
+                    : `translate(${x}px, ${y}px) scale(${capsuleScale})`,
                 opacity,
                 pointerEvents: opacity < 0.5 ? "none" : undefined,
                 zIndex: opacity < 1 ? 1 : 2,
@@ -375,8 +418,10 @@ export function ScopeOrbit({
                 )}
                 style={
                   {
-                    "--orbit-from-x": `${-x}px`,
-                    "--orbit-from-y": `${-y}px`,
+                    // Inside the scaled slot: undo the scale so the capsule
+                    // still flies out of the World's centre.
+                    "--orbit-from-x": `${-x / capsuleScale}px`,
+                    "--orbit-from-y": `${-y / capsuleScale}px`,
                   } as CSSProperties
                 }
               >
@@ -402,7 +447,7 @@ export function ScopeOrbit({
         {turns && !closing && (
           <div
             className="absolute inset-x-0 flex justify-center"
-            style={{ top: RING_H }}
+            style={{ top: ringH }}
           >
             <div className="flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-1 py-0.5 text-small font-bold text-[hsl(var(--brand-navy))]">
               <button
@@ -414,7 +459,7 @@ export function ScopeOrbit({
                 <ChevronRight className="size-4" aria-hidden />
               </button>
               <span data-testid="scope-orbit-window" className="px-1">
-                <span className="akwaan-numeral">{MAX_VISIBLE}</span> من{" "}
+                <span className="akwaan-numeral">{WINDOW}</span> من{" "}
                 <span className="akwaan-numeral">{count}</span>
               </span>
               <button
@@ -440,9 +485,14 @@ export function ScopeOrbit({
 function OrbitWorld({
   world,
   closing,
+  cx,
+  cy,
 }: {
   world: PlayableWorld;
   closing: boolean;
+  /** The ring's centre on the stage. */
+  cx: number;
+  cy: number;
 }) {
   const artwork =
     getMediaUrl(world.icon?.url) || getMediaUrl(world.banner?.url) || "";
@@ -455,8 +505,8 @@ function OrbitWorld({
         closing ? "akwaan-orbit-world-out" : "akwaan-orbit-world-in",
       )}
       style={{
-        left: CX - DISC / 2,
-        top: CY - DISC / 2,
+        left: cx - DISC / 2,
+        top: cy - DISC / 2,
         width: DISC,
         height: DISC,
       }}

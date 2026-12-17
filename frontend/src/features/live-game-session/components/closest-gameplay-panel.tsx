@@ -27,6 +27,7 @@ import { authoredText, type AuthoredText } from "../authored-text";
 import { CLOSEST_COLOUR_MODE, HUE_TRACK, hueColour } from "../closest-colour";
 import {
   CLOSEST_VOICE_MIMIC_MODE,
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
   formatClosestValue,
   type ClosestSlider,
 } from "../closest-value";
@@ -35,6 +36,7 @@ import {
   resolveLiveSessionAuthToken,
   submitClosestVoiceMimic,
 } from "../api/live-session-api";
+import { useBoundedAudio } from "../hooks/use-bounded-audio";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
@@ -140,7 +142,12 @@ function VoiceMimicReferenceAudio({
   judgingTeamName?: string | null;
 }) {
   const resolvedUrl = getMediaUrl(url);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  // Autoplay and replay stay below; this only stops the clip at its limit.
+  const audioRef = useBoundedAudio({
+    src: resolvedUrl || undefined,
+    seconds: CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
+    autoStart: false,
+  });
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
 
@@ -161,7 +168,7 @@ function VoiceMimicReferenceAudio({
     } catch {
       setIsPlaying(false);
     }
-  }, [resolvedUrl, stopped]);
+  }, [audioRef, resolvedUrl, stopped]);
 
   useEffect(() => {
     if (!stopped) return;
@@ -173,7 +180,7 @@ function VoiceMimicReferenceAudio({
       // Playback unavailable in this environment.
     }
     setIsPlaying(false);
-  }, [stopped]);
+  }, [audioRef, stopped]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -184,7 +191,7 @@ function VoiceMimicReferenceAudio({
         // Ignore cleanup errors.
       }
     };
-  }, []);
+  }, [audioRef]);
 
   const replay = () => {
     const el = audioRef.current;

@@ -130,6 +130,7 @@ record the spoiler endpoint and source date with every unstable claim.
 {
   "version": 1,
   "scope": "anime.one-piece",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-anime",
     "title": "One Piece",
@@ -1371,7 +1372,8 @@ record the spoiler endpoint and source date with every unstable claim.
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "imageAcquisition": "retrieve"
     },
     {
       "familyKey": "voice-mimic",

@@ -53,11 +53,9 @@ export const ENGINE_EVIDENCE_RETRIEVAL_ENABLED =
 
 /**
  * Which search the fact stage retrieves from, once retrieval is on: `wigolo`
- * (the default, as before) or `brave` (the Brave web search, with the key the
- * image search already uses). Measured 2026-12-04 on five Call of Duty claims:
- * Wigolo returned Microsoft DirectX pages, an Apple forum and Google's home
- * page, or nothing; Brave returned the Call of Duty Wiki and IGN pages that
- * decide each claim.
+ * (the default, as before), `serper` (Google search via Serper.dev, with
+ * `ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY`), or `brave` (paused unless
+ * `ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED=true`).
  */
 export const ENGINE_EVIDENCE_RETRIEVAL_PROVIDER =
   'ENGINE_EVIDENCE_RETRIEVAL_PROVIDER';
@@ -114,9 +112,22 @@ export const ENGINE_MEDIA_DISCOVERY_WIKIDATA_ENABLED =
   'ENGINE_MEDIA_DISCOVERY_WIKIDATA_ENABLED';
 
 /**
- * Brave Search API key. Setting it adds general web image search as a last
- * resort: asked only when the licensed sources found nothing trustworthy, and
- * only ever to offer a reviewer images to choose from. Unset means off.
+ * Serper.dev API key (Google Images + Web Search). Setting it adds general web
+ * image search as a fallback tier (and powers `ENGINE_EVIDENCE_RETRIEVAL_PROVIDER=serper`).
+ * Unset means off.
+ */
+export const ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY =
+  'ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY';
+
+/**
+ * Explicit opt-in switch for Brave Search (paused by default in favour of
+ * Serper; kept without deletion so Brave can be re-enabled if needed).
+ */
+export const ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED =
+  'ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED';
+
+/**
+ * Brave Search API key. Only active when `ENGINE_MEDIA_DISCOVERY_BRAVE_ENABLED=true`.
  */
 export const ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY =
   'ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY';
@@ -189,6 +200,9 @@ export const DEFAULT_LEASE_MS = 5 * 60_000;
  * mechanism, not two.
  */
 export const MAX_JOB_ATTEMPTS = 3;
+
+/** How long a job released for a retry lets the admin's other jobs go first. */
+export const JOB_RETRY_DELAY_MS = 60_000;
 
 /** Durable checkpoints for the Phase 1 pipeline. */
 export const ENGINE_PIPELINE_STAGES = [
@@ -289,6 +303,8 @@ export interface ProviderCompletionEvidence {
   nativeFinishReason?: string;
   promptTokens?: number;
   completionTokens?: number;
+  cacheCreationTokens?: number;
+  cacheReadTokens?: number;
   /** Already included in `completionTokens`; recorded, never billed twice. */
   reasoningTokens?: number;
   /** Provider's own charge in USD credits. Observation only. */
@@ -332,12 +348,22 @@ export class ProviderOutputTokensExhaustedError extends Error {
  * and the evidence, or `null` when the error is anything else.
  */
 export function outputTokensExhaustion(error: unknown): {
-  usage: { promptTokens: number; completionTokens: number };
+  usage: {
+    promptTokens: number;
+    completionTokens: number;
+    cacheCreationTokens?: number;
+    cacheReadTokens?: number;
+  };
   evidence: ProviderCompletionEvidence;
 } | null {
   const candidate = error as {
     outputTokensExhausted?: unknown;
-    billableUsage?: { promptTokens?: unknown; completionTokens?: unknown };
+    billableUsage?: {
+      promptTokens?: unknown;
+      completionTokens?: unknown;
+      cacheCreationTokens?: number;
+      cacheReadTokens?: number;
+    };
     evidence?: ProviderCompletionEvidence;
   } | null;
   if (candidate?.outputTokensExhausted !== true) return null;
@@ -354,7 +380,7 @@ export function outputTokensExhaustion(error: unknown): {
     return null;
   }
   return {
-    usage: { promptTokens, completionTokens },
+    usage: { ...candidate.billableUsage, promptTokens, completionTokens },
     evidence: candidate.evidence ?? {},
   };
 }

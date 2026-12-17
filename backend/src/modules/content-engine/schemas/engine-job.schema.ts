@@ -1,4 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import type {
+  JobShortfall,
+  ReplacementRound,
+} from '../domain/replacement-rounds';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
 import {
   ENGINE_PIPELINE_STAGES,
@@ -81,6 +85,14 @@ export class EngineJobDocument {
   })
   status!: EngineJobStatus;
 
+  /**
+   * The job's place in its admin's queue: the oldest starts first, and none
+   * before this time (a job released for a retry waits a little). Null on a
+   * job from before the queue, which only a press on «شغّل» starts.
+   */
+  @Prop({ type: Date, default: null })
+  queuedAt?: Date | null;
+
   @Prop({ type: String, default: null })
   leaseOwner!: string | null;
 
@@ -127,6 +139,18 @@ export class EngineJobDocument {
 
   @Prop({ type: String, default: null })
   awaitingReviewReason!: string | null;
+
+  /**
+   * The replacement rounds this job started, each written before its paid
+   * call, so a job that comes back after a crash resumes the round it was in
+   * instead of starting one more.
+   */
+  @Prop({ type: [Object], default: undefined })
+  replacementRounds?: ReplacementRound[];
+
+  /** How far short of its target the job ended, and why; null when it did not. */
+  @Prop({ type: Object, default: null })
+  shortfall?: JobShortfall | null;
 }
 
 export type EngineJob = HydratedDocument<EngineJobDocument>;
@@ -138,3 +162,5 @@ EngineJobSchema.index({ requestHash: 1 }, { unique: true });
 /** Drives both "what may I claim" and the expired-lease recovery sweep. */
 EngineJobSchema.index({ status: 1, leaseExpiresAt: 1 });
 EngineJobSchema.index({ worldKey: 1, scopeKey: 1 });
+/** The admin's queue, oldest first, and whether they have a job running. */
+EngineJobSchema.index({ status: 1, createdBy: 1, queuedAt: 1 });

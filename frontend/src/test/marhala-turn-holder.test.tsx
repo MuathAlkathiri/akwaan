@@ -185,7 +185,7 @@ describe("the other team's phone", () => {
       }),
     );
     expect(screen.getByTestId("marhala-phone-waiting").textContent).toContain(
-      "دور الفريق الآخر",
+      "عيونكم على التلفزيون",
     );
     expect(screen.queryByTestId("marhala-phone-coaching")).toBeNull();
   });

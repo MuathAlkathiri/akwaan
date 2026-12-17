@@ -3,9 +3,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 import {
+  DISC,
   ScopeOrbit,
   ScopeTray,
   capsulePlacement,
+  orbitGeometry,
 } from "@/features/worlds/components/scope-orbit";
 import { SCOPE_TINTS, scopeTint } from "@/features/worlds/components/scope-tint";
 import type { PlayableScope } from "@/features/worlds/types";
@@ -91,8 +93,8 @@ describe("capsulePlacement", () => {
     }
   });
 
-  it("spaces four or eight evenly and turns them as one ring", () => {
-    for (const count of [4, 5, 8]) {
+  it("spaces four to twelve evenly and turns them as one ring", () => {
+    for (const count of [4, 5, 8, 9, 12]) {
       const atRest = Array.from({ length: count }, (_, i) =>
         capsulePlacement(i, count, 0),
       );
@@ -107,6 +109,65 @@ describe("capsulePlacement", () => {
         expect((atRest[i].theta - placed.theta + 360) % 360).toBeCloseTo(30);
         expect(placed.opacity).toBe(1);
       });
+    }
+  });
+});
+
+describe("orbitGeometry", () => {
+  /** Centre of capsule `index` on the ring, turned by `offset`. */
+  const centre = (index: number, count: number, offset: number) => {
+    const { theta } = capsulePlacement(index, count, offset);
+    const { radius } = orbitGeometry(count);
+    const radians = (theta * Math.PI) / 180;
+    return { x: radius * Math.sin(radians), y: -radius * Math.cos(radians) };
+  };
+
+  it("keeps eight and fewer at today's size", () => {
+    for (const count of [1, 4, 8]) {
+      expect(orbitGeometry(count)).toMatchObject({
+        radius: 280,
+        capsuleScale: 1,
+      });
+    }
+  });
+
+  it("widens the ring and shrinks the capsules a little from nine to twelve", () => {
+    let previous = orbitGeometry(8);
+    for (const count of [9, 10, 11, 12]) {
+      const next = orbitGeometry(count);
+      expect(next.radius).toBeGreaterThan(previous.radius);
+      expect(next.capsuleScale).toBeLessThan(previous.capsuleScale);
+      // «a little»: never under four fifths of today's capsule.
+      expect(next.capsuleScale).toBeGreaterThanOrEqual(0.8);
+      previous = next;
+    }
+  });
+
+  it("never lets two capsules touch, nor one touch the World, at any turn of the ring", () => {
+    for (let count = 2; count <= 12; count += 1) {
+      const { capsuleWidth: w, capsuleHeight: h } = orbitGeometry(count);
+      // Room for the float (3 px each way) once the ring is crowded.
+      const gap = count > 8 ? 6 : 0;
+      for (let offset = 0; offset < 360; offset += 1) {
+        const points = Array.from({ length: count }, (_, i) =>
+          centre(i, count, offset),
+        );
+        for (let i = 0; i < count; i += 1) {
+          const a = points[i];
+          // Nearest point of the capsule to the World's centre.
+          const nx = Math.max(Math.abs(a.x) - w / 2, 0);
+          const ny = Math.max(Math.abs(a.y) - h / 2, 0);
+          expect(Math.hypot(nx, ny)).toBeGreaterThan(DISC / 2);
+          for (let j = i + 1; j < count; j += 1) {
+            const b = points[j];
+            const apart = Math.max(
+              Math.abs(a.x - b.x) - w,
+              Math.abs(a.y - b.y) - h,
+            );
+            expect(apart).toBeGreaterThanOrEqual(gap);
+          }
+        }
+      }
     }
   });
 });
@@ -179,6 +240,31 @@ describe("ScopeOrbit", () => {
     expect(visibleNames()).toHaveLength(5);
     expect(screen.queryByTestId("scope-orbit-window")).toBeNull();
     expect(screen.queryByRole("button", { name: "النطاقات التالية" })).toBeNull();
+  });
+
+  it("shows every Scope of a World of nine to twelve at once, with no arrows (owner, 2026-12-15)", () => {
+    for (const count of [9, 12]) {
+      const { unmount } = render(<Harness scopes={many(count)} />);
+      expect(visibleNames()).toEqual(many(count).map((s) => s.name));
+      expect(screen.queryByTestId("scope-orbit-window")).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: "النطاقات التالية" }),
+      ).toBeNull();
+      // Every capsule shrunk by the same amount.
+      const scales = screen
+        .getAllByTestId("scope-orbit-slot")
+        .map((slot) => /scale\(([\d.]+)\)/.exec(slot.style.transform)?.[1]);
+      expect(new Set(scales)).toEqual(
+        new Set([String(orbitGeometry(count).capsuleScale)]),
+      );
+      unmount();
+    }
+  });
+
+  it("keeps the turning window for a World past twelve", () => {
+    render(<Harness scopes={many(13)} />);
+    expect(screen.getByTestId("scope-orbit-window")).toHaveTextContent("8 من 13");
+    expect(visibleNames()).toHaveLength(8);
   });
 
   it("turns a World of twenty through all of them, eight at a time", () => {

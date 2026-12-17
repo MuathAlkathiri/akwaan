@@ -157,6 +157,47 @@ describe("bounded Master playback", () => {
     },
   );
 
+  it.each([
+    ["no bid in the state", {}],
+    ["a bid above the limit", { finalBidSeconds: 240 }],
+    ["a steal with no length of its own", { phase: "steal" }],
+  ])("pauses at 15 s with %s, and shows 15 s as the length", (_, over) => {
+    render(
+      <FirstNoteGameplayPanel
+        runtime={runtime(state({ answerOwnerTeamId: "team-a", ...over }))}
+        actor="shared-screen"
+      />,
+    );
+    expect(playCalls).toBe(1);
+    expect(screen.getByTestId("first-note-progress")).toHaveAttribute(
+      "max",
+      "15",
+    );
+    expect(screen.getByTestId("first-note-clock")).toHaveTextContent(
+      "0:00 / 0:15",
+    );
+    // The file's own four-minute length is never offered to the room.
+    expect(el()).not.toHaveAttribute("controls");
+
+    advanceTo(14.9);
+    expect(paused).toHaveLength(0);
+    advanceTo(15.2);
+    expect(paused).toHaveLength(1);
+    expect(el().currentTime).toBe(15);
+  });
+
+  it("shows the clip's own length for a shorter bid", () => {
+    render(
+      <FirstNoteGameplayPanel
+        runtime={runtime(state({ finalBidSeconds: 7, answerOwnerTeamId: "team-a" }))}
+        actor="shared-screen"
+      />,
+    );
+    expect(screen.getByTestId("first-note-clock")).toHaveTextContent(
+      "0:00 / 0:07",
+    );
+  });
+
   it("starts again from 0 when play is pressed on a finished clip", () => {
     render(
       <FirstNoteGameplayPanel

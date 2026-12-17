@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/auth-provider";
 import { TokenChip } from "@/components/layout/token-chip";
+import { LaunchBadge } from "@/features/entitlements/components/launch-badge";
+import { cssZoomOf } from "./host-scale";
 
 /** Worlds are the primary destination; everything else hangs off them. The
  *  public nav mirrors the approved Pencil homepage design. */
@@ -83,7 +85,11 @@ function holdAtTarget(target: HTMLElement) {
       frame = requestAnimationFrame(tick);
       return;
     }
-    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    // The margin is in the page's own px; the rectangle is in screen px, which
+    // differ by the host zoom on a host screen.
+    const margin =
+      (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) *
+      cssZoomOf(target);
     const drift = target.getBoundingClientRect().top - margin;
     // A drift wider than the viewport means we are no longer looking at the same
     // page we aimed at; leave it alone rather than yanking the reader back.
@@ -252,7 +258,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
       )}
     >
       <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:h-[84px] lg:px-20">
-        <div className="flex shrink-0 items-center">
+        <div className="relative flex shrink-0 items-center">
           <Link
             href="/"
             className="relative block h-14 w-28 overflow-hidden sm:h-16 sm:w-36"
@@ -267,6 +273,10 @@ function SiteHeader({ merged }: { merged: boolean }) {
               className="object-contain"
             />
           </Link>
+          {/* Out of the row's flow, so it never moves the nav. Beside the logo
+              where there is room; on phones, and where the nav first appears,
+              the row is full, so it hangs from the logo's foot instead. */}
+          <LaunchBadge className="absolute start-1 top-[calc(100%-0.25rem)] sm:start-full sm:top-1/2 sm:ms-1 sm:-translate-y-1/2 lg:start-4 lg:top-[calc(100%-0.25rem)] lg:ms-0 lg:translate-y-0 xl:start-full xl:top-1/2 xl:ms-1 xl:-translate-y-1/2" />
         </div>
 
         <nav className="hidden items-center gap-6 lg:flex lg:gap-8 xl:gap-10">

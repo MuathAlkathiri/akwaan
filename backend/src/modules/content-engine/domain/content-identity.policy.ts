@@ -15,6 +15,7 @@ import {
   SemanticFact,
   SemanticTarget,
 } from './content-identity.types';
+import { bombTextCardText } from './media-requirements';
 import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 
 /**
@@ -756,9 +757,13 @@ export function extractContentIdentity(
   const cognitiveTask = inferCognitiveTask(rawPrompt, mode, familyKey);
   const semanticTarget = extractSemanticTarget(input, normPrompt);
   const presentation = subjectPresentationOf(input.mechanicPayload);
+  const textCard = normalizeAnswer(
+    bombTextCardText({ mechanicPayload: input.mechanicPayload }),
+  );
   const mechanicPayload = {
     ...extractMechanicPayloadIdentity(input),
     ...(presentation ? { subjectPresentation: presentation } : {}),
+    ...(textCard ? { textCard } : {}),
   };
 
   const fingerprint = `${cognitiveTask.taskType}:${semanticTarget.normalizedValue}:${mechanicPayload.structureKey}`;

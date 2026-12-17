@@ -143,6 +143,22 @@ export class CampaignRepository {
     }
   }
 
+  /**
+   * Every code this account has used.
+   *
+   * Asked by code as well as by account because that is how the collection is
+   * indexed, and there are only ever a handful of codes.
+   */
+  async codesRedeemedBy(accountId: string): Promise<string[]> {
+    const codes = await this.codes.distinct('code').exec();
+    const found = await this.redemptions
+      .find({ code: { $in: codes }, accountId })
+      .select({ code: 1 })
+      .lean()
+      .exec();
+    return found.map((redemption) => redemption.code);
+  }
+
   async forgetRedemption(code: string, accountId: string): Promise<void> {
     await this.redemptions.deleteOne({ code, accountId }).exec();
   }

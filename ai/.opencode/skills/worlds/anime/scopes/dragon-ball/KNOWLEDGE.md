@@ -118,6 +118,7 @@
 {
   "version": 1,
   "scope": "anime.dragon-ball",
+  "audioSource": "game-youtube",
   "pictureSubject": {
     "realm": "in-anime",
     "title": "Dragon Ball",
@@ -1383,7 +1384,8 @@
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "imageAcquisition": "retrieve"
     },
     {
       "familyKey": "voice-mimic",

@@ -11,6 +11,7 @@ import {
 import {
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
   ClosestSliderConfig,
 } from '../../world-content/domain/world-content.types';
 import {
@@ -45,7 +46,7 @@ import {
   StartGameplayRuntime,
 } from './gameplay-runtime.lifecycle';
 
-function normalizeRuntimeSlider(
+export function normalizeRuntimeSlider(
   slider: ClosestSliderConfig | undefined,
 ): ClosestSliderConfig | undefined {
   if (!slider) return undefined;
@@ -60,9 +61,11 @@ function normalizeRuntimeSlider(
       max: CLOSEST_VOICE_MIMIC_MAX_SCORE,
       step: slider.step ?? 1,
       clipKind: slider.clipKind,
-      maxRecordSeconds:
+      maxRecordSeconds: Math.min(
         slider.maxRecordSeconds ??
-        CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+          CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+        CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
+      ),
       ...(trimmedTranscript ? { targetTranscript: trimmedTranscript } : {}),
       ...(typeof slider.clipSeconds === 'number'
         ? { clipSeconds: slider.clipSeconds }

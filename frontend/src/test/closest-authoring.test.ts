@@ -389,11 +389,11 @@ describe("«تقليد الصوت» authoring", () => {
     return values;
   };
 
-  it("is a mode new content may choose and defaults to speech / 8s", () => {
+  it("is a mode new content may choose and defaults to speech / 4s", () => {
     expect(hasClosestSliderMode("voice-mimic")).toBe(true);
     const values = voiceMimic();
     expect(values.answer.closestVoiceClipKind).toBe("speech");
-    expect(values.answer.closestVoiceMaxRecordSeconds).toBe("8");
+    expect(values.answer.closestVoiceMaxRecordSeconds).toBe("4");
     expect(values.answer.closestVoiceTargetTranscript).toBe("");
     expect(findLocalFormProblems(values, { isNewItem: true })).toEqual([]);
   });
@@ -411,7 +411,7 @@ describe("«تقليد الصوت» authoring", () => {
         max: 100,
         step: 1,
         clipKind: "speech",
-        maxRecordSeconds: 8,
+        maxRecordSeconds: 4,
       },
     });
 

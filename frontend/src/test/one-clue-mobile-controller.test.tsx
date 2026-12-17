@@ -212,6 +212,7 @@ describe("the phone is a controller", () => {
   it("shows a submitted state driven by the server's own lock", () => {
     renderPhone(runtimeWith({ ownAnswerLocked: true }));
     const status = screen.getByTestId("one-clue-phone-status");
+    expect(status).toHaveTextContent("عيونكم على التلفزيون");
     expect(status).toHaveTextContent("تم تثبيت إجابتكم");
     expect(screen.queryByTestId("one-clue-answer-input")).toBeNull();
   });

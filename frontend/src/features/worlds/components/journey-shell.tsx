@@ -21,7 +21,7 @@ export function JourneyShell({
   className?: string;
 }) {
   return (
-    <div className="relative min-h-[calc(100vh-5.5rem)] bg-transparent px-4 pb-20 pt-5 text-foreground sm:px-6 lg:px-8">
+    <div className="relative min-h-[calc(100vh/var(--host-zoom,1)_-_5.5rem)] bg-transparent px-4 pb-20 pt-5 text-foreground sm:px-6 lg:px-8">
       <div className={cn("relative z-10 mx-auto max-w-7xl", className)}>
         {trail?.length ? <JourneyTrail trail={trail} /> : null}
         {children}

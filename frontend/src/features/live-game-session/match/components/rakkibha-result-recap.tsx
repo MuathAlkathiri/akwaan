@@ -33,7 +33,7 @@ function SelectionView({ selection }: { selection: Selection }) {
         <img
           src={url}
           alt={selection.media.altText ?? "القطعة"}
-          className="mx-auto max-h-48 max-w-full object-contain"
+          className="mx-auto max-h-48 max-w-full object-contain lg:max-h-24"
         />
       )}
       {selection.media.type === "audio" && url && (
@@ -44,7 +44,7 @@ function SelectionView({ selection }: { selection: Selection }) {
           controls
           preload="none"
           src={url}
-          className="max-h-48 max-w-full"
+          className="max-h-48 max-w-full lg:max-h-24"
         />
       )}
     </div>
@@ -64,35 +64,49 @@ export function RakkibhaResultRecap({
   return (
     <div className="space-y-4" data-testid="rakkibha-terminal-summary">
       <ChallengeWinnerBanner result={result} snapshot={snapshot} />
-      {puzzles.map((puzzle) => (
-        <ResolutionReveal
-          key={`${puzzle.teamId}:${puzzle.contentItemId}`}
-          title={`${teamName(snapshot, puzzle.teamId)} — ${puzzle.instruction}`}
-        >
-          <ResolutionAnswerRow label="الاختيارات المرسلة">
-            {puzzle.selections.length
-              ? puzzle.selections.map((entry, index) => (
-                  <div key={index} className="space-y-2 pb-3">
-                    <SelectionView selection={entry.selected} />
-                    <ResolutionOutcome
-                      tone={entry.correct ? "correct" : "wrong"}
+      {/* Side by side on the shared screen. Stacked full width, three puzzles
+          with their pictures came to two and a half screens, and the room saw
+          only the first. */}
+      <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:grid-cols-3">
+        {puzzles.map((puzzle) => (
+          <ResolutionReveal
+            key={`${puzzle.teamId}:${puzzle.contentItemId}`}
+            title={`${teamName(snapshot, puzzle.teamId)} — ${puzzle.instruction}`}
+          >
+            <ResolutionAnswerRow label="الاختيارات المرسلة">
+              {puzzle.selections.length ? (
+                // A team's attempts side by side on the shared screen, so a
+                // puzzle with three tries is not three pictures tall.
+                <div className="lg:flex lg:flex-wrap lg:items-start lg:gap-3">
+                  {puzzle.selections.map((entry, index) => (
+                    <div
+                      key={index}
+                      className="space-y-2 pb-3 lg:min-w-0 lg:flex-1"
                     >
-                      {entry.correct ? "اختيار صحيح" : "اختيار غير صحيح"}
-                    </ResolutionOutcome>
-                  </div>
-                ))
-              : "ما تم إرسال إجابة"}
-          </ResolutionAnswerRow>
-          <ResolutionAnswerRow label="القطعة الصحيحة">
-            <SelectionView selection={puzzle.correctSelection} />
-          </ResolutionAnswerRow>
-          <ResolutionOutcome>
-            {puzzle.outcome === "solved"
-              ? "تم حل اللغز"
-              : "انتهى التحدي قبل حل اللغز"}
-          </ResolutionOutcome>
-        </ResolutionReveal>
-      ))}
+                      <SelectionView selection={entry.selected} />
+                      <ResolutionOutcome
+                        tone={entry.correct ? "correct" : "wrong"}
+                      >
+                        {entry.correct ? "اختيار صحيح" : "اختيار غير صحيح"}
+                      </ResolutionOutcome>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                "ما تم إرسال إجابة"
+              )}
+            </ResolutionAnswerRow>
+            <ResolutionAnswerRow label="القطعة الصحيحة">
+              <SelectionView selection={puzzle.correctSelection} />
+            </ResolutionAnswerRow>
+            <ResolutionOutcome>
+              {puzzle.outcome === "solved"
+                ? "تم حل اللغز"
+                : "انتهى التحدي قبل حل اللغز"}
+            </ResolutionOutcome>
+          </ResolutionReveal>
+        ))}
+      </div>
     </div>
   );
 }

@@ -30,7 +30,9 @@ export type LiveSessionUnifiedUnavailableReason =
   /** The configured mechanic has no launcher yet. */
   | 'launcher_not_implemented'
   /** The Match holds no configuration for this position. */
-  | 'invalid_configuration';
+  | 'invalid_configuration'
+  /** The catalogue has too few questions for this position, for anyone. */
+  | 'content_short';
 
 /** One of the twelve positions of a preconfigured Match board. */
 export interface LiveSessionUnifiedBoardPosition {

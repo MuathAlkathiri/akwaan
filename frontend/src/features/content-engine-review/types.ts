@@ -469,7 +469,13 @@ export interface MediaLibraryEntry {
     provider: string;
     uploadedBy?: string;
     originalFilename?: string;
+    sourceUrl?: string;
+    licenceNote?: string;
   };
+  /** Set on a picture kept from an approved question; absent on an upload. */
+  approval?: { subject: string; worldKey: string; scopeKey: string };
+  /** How many questions show this picture. Absent when it was not counted. */
+  uses?: number;
   createdByEmail: string;
   createdAt: string | null;
 }

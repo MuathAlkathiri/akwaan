@@ -11,6 +11,7 @@ import {
   EnginePipelineStage,
   EngineJobStatus,
   isTerminal,
+  JOB_RETRY_DELAY_MS,
   LeaseLostError,
   MAX_JOB_ATTEMPTS,
 } from '../domain/content-engine.constants';
@@ -24,6 +25,10 @@ import {
   isValidBatchIntentId,
 } from '../domain/generation-specification';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
+import type {
+  JobShortfall,
+  ReplacementRound,
+} from '../domain/replacement-rounds';
 import type { GenerationPlan } from './generation-planner.service';
 
 export interface SubmitJobInput {
@@ -172,6 +177,8 @@ export class GenerationJobService {
             lastExecutedBy: null,
             lastExecutedByEmail: null,
             status: 'queued' as EngineJobStatus,
+            // In its admin's queue from here; a job with no admin has none.
+            queuedAt: input.createdBy ? new Date() : null,
             leaseOwner: null,
             leaseExpiresAt: null,
             leaseEpoch: 0,
@@ -419,9 +426,8 @@ export class GenerationJobService {
     executedBy?: string | null;
     executedByEmail?: string | null;
     /**
-     * Claim only a job whose lease lapsed — never a queued one. Recovery uses
-     * this so it can resume an interrupted run without ever starting a job an
-     * Admin submitted but has not chosen to run.
+     * Claim only a job whose lease lapsed — never a queued one, which starts
+     * in its turn (`EngineJobQueueService`).
      */
     requireExpiredLease?: boolean;
   }): Promise<LeasedJob | null> {
@@ -475,6 +481,89 @@ export class GenerationJobService {
         ? freezeGenerationSpecification(claimed.generationSpec)
         : null,
     };
+  }
+
+  /** A job `startNext` may claim now. */
+  private claimable(now: Date): Record<string, unknown> {
+    return {
+      status: 'queued',
+      cancellationRequested: false,
+      attempts: { $lt: MAX_JOB_ATTEMPTS },
+      queuedAt: { $ne: null, $lte: now },
+    };
+  }
+
+  /** The admin's oldest waiting job. */
+  async nextQueued(
+    adminId: string,
+    now = new Date(),
+  ): Promise<{ jobId: string; createdByEmail: string | null } | null> {
+    const job = await this.jobs
+      .findOne(
+        { ...this.claimable(now), createdBy: adminId },
+        { createdByEmail: 1 },
+      )
+      .sort({ queuedAt: 1, _id: 1 })
+      .lean()
+      .exec();
+    return job
+      ? { jobId: String(job._id), createdByEmail: job.createdByEmail ?? null }
+      : null;
+  }
+
+  async adminsWithQueuedJobs(now = new Date()): Promise<string[]> {
+    const ids = await this.jobs.distinct('createdBy', this.claimable(now));
+    return ids.filter((id): id is string => Boolean(id));
+  }
+
+  /**
+   * Whether one of this admin's jobs, or one they started, is running. A
+   * lapsed lease still counts: recovery resumes or closes it first.
+   */
+  async hasRunning(adminId: string): Promise<boolean> {
+    return Boolean(
+      await this.jobs.exists({
+        status: 'leased',
+        $or: [{ createdBy: adminId }, { leaseOwner: `admin:${adminId}` }],
+      }),
+    );
+  }
+
+  /** Puts a job from before the queue into it; a queued one keeps its place. */
+  async enqueue(jobId: string): Promise<void> {
+    await this.jobs
+      .updateOne(
+        { _id: jobId, status: 'queued', queuedAt: null },
+        { $set: { queuedAt: new Date() } },
+      )
+      .exec();
+  }
+
+  /** Job id to its place (1 = next) in the queue of each of these admins. */
+  async queuePositions(
+    adminIds: readonly string[],
+  ): Promise<Map<string, number>> {
+    const positions = new Map<string, number>();
+    if (!adminIds.length) return positions;
+    const rows = await this.jobs
+      .find(
+        {
+          status: 'queued',
+          createdBy: { $in: [...adminIds] },
+          queuedAt: { $ne: null },
+        },
+        { createdBy: 1 },
+      )
+      .sort({ queuedAt: 1, _id: 1 })
+      .lean()
+      .exec();
+    const counts = new Map<string, number>();
+    for (const row of rows) {
+      const place = (counts.get(row.createdBy!) ?? 0) + 1;
+      counts.set(row.createdBy!, place);
+      positions.set(String(row._id), place);
+    }
+    return positions;
   }
 
   /**
@@ -644,12 +733,34 @@ export class GenerationJobService {
     }
   }
 
+  /** Record the replacement rounds started so far, under the same fence. */
+  async recordReplacementRounds(input: {
+    jobId: string;
+    leaseEpoch: number;
+    rounds: readonly ReplacementRound[];
+  }): Promise<void> {
+    const updated = await this.jobs
+      .updateOne(
+        {
+          _id: input.jobId,
+          leaseEpoch: input.leaseEpoch,
+          status: 'leased',
+        },
+        { $set: { replacementRounds: input.rounds } },
+      )
+      .exec();
+    if (updated.matchedCount !== 1) {
+      throw new LeaseLostError(input.jobId, input.leaseEpoch);
+    }
+  }
+
   /** End the automated slice without claiming approval or ContentItem creation. */
   async awaitReview(input: {
     jobId: string;
     leaseEpoch: number;
     reason: string;
     stage?: EnginePipelineStage;
+    shortfall?: JobShortfall | null;
   }): Promise<void> {
     const stage = input.stage ?? 'awaiting_review';
     const updated = await this.jobs
@@ -664,6 +775,7 @@ export class GenerationJobService {
             status: 'awaiting_review' as EngineJobStatus,
             pipelineStage: stage,
             awaitingReviewReason: input.reason,
+            ...(input.shortfall ? { shortfall: input.shortfall } : {}),
             leaseOwner: null,
             leaseExpiresAt: null,
             [`stageCheckpoints.${stage}`]: {
@@ -705,6 +817,7 @@ export class GenerationJobService {
               }
             : {
                 status: 'queued' as EngineJobStatus,
+                queuedAt: new Date(Date.now() + JOB_RETRY_DELAY_MS),
                 leaseOwner: null,
                 leaseExpiresAt: null,
                 lastError: reason,

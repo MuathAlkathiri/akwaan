@@ -448,6 +448,16 @@
   100% { transform: translateY(0); }
 }
 
+/* «دورك»: the phone's whole screen in the team's colour, once, then gone. */
+@keyframes akwaan-turn-flash {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes akwaan-shake {
   0%,
   100% {
@@ -478,6 +488,10 @@
 
   .akwaan-shake {
     animation: akwaan-shake var(--motion-base) ease-in-out;
+  }
+
+  .akwaan-turn-flash {
+    animation: akwaan-turn-flash 400ms ease-out both;
   }
 
   .akwaan-hero-logo-in {
@@ -541,7 +555,7 @@
      read as a success. */
   .cn-toast {
     width: fit-content;
-    max-width: min(88vw, 22rem);
+    max-width: min(calc(88vw / var(--host-zoom, 1)), 22rem);
     margin-inline: auto;
     padding: 0.45rem 0.7rem;
     border-width: 1px;
@@ -577,7 +591,7 @@
    */
   .stage-center {
     display: flex;
-    min-height: calc(100dvh - 11rem);
+    min-height: calc(100dvh / var(--host-zoom, 1) - 11rem);
     flex-direction: column;
     justify-content: center;
   }
@@ -862,7 +876,8 @@
   .animate-reveal-fade {
     animation: reveal-fade 0.3s ease-out both;
   }
-  .animate-reveal-burst {
+  .animate-reveal-burst,
+  .akwaan-turn-flash {
     display: none;
   }
 }

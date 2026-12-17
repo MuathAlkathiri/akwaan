@@ -34,6 +34,7 @@ const DIGIT_FOLD: Record<string, string> = {
 
 export function normalizeAnswer(value: string): string {
   return value
+    .replace(/\p{Cf}/gu, '')
     .replace(/[٠-٩۰-۹]/g, (digit) => DIGIT_FOLD[digit] ?? digit)
     .normalize('NFKD')
     .replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g, '')

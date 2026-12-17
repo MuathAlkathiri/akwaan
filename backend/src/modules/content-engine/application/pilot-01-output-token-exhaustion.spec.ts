@@ -456,7 +456,7 @@ describe('Pilot 01 — output-token exhaustion (reasoning-only empty completion)
         {
           createSession: () => undefined,
           loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-          beginBatch: jest.fn(),
+          beginBatch: jest.fn(), seedBatch: jest.fn(),
           screen: jest.fn(),
         } as never,
         { verify: jest.fn() } as never,

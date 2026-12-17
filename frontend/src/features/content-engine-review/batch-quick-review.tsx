@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hueColour } from "@/features/live-game-session/closest-colour";
@@ -8,7 +8,12 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
 import { FAILURE_REASON_LABELS } from "./candidate-media-panel";
-import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
+import {
+  OWNER_REJECT_REASONS,
+  type OwnerRejectReason,
+  type RejectMarks,
+  rejectionBody,
+} from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 import {
@@ -29,17 +34,8 @@ import {
 
 type Outcome = "approved" | "rejected" | "failed";
 
-/** The same reasons the detailed page offers, so a batch rejection reads the
- *  same in the record as a single one. */
-const REASONS: Array<[string, string]> = [
-  ["LOW_QUALITY", "جودة سيئة"],
-  ["FACTUAL_ERROR", "معلومة خاطئة"],
-  ["DUPLICATE", "مكرر"],
-  ["UNSUPPORTED_CLAIM", "غير مدعومة"],
-  ["MECHANIC_MISMATCH", "ما تناسب المكانيكا"],
-  ["SCOPE_MISMATCH", "خارج السكوب"],
-  ["UNSAFE_OR_INAPPROPRIATE", "غير لائقة"],
-];
+/** A tap on one of these belongs to the control, never to the card around it. */
+const CARD_CONTROLS = "button, a, audio, input, label, select, textarea";
 
 const ODD_PIECE_FAILURE_LABELS: Record<string, string> = {
   ODD_PIECE_NO_MATCHING_PHOTO: "ما لقينا صورة مطابقة للسيارة المطلوبة",
@@ -124,6 +120,48 @@ function firstNoteClueOf(candidate: ReviewCandidate): string | null {
   const clue = payload?.variant === "first-note" ? payload.contextualClue?.ar?.trim() : "";
   if (!clue) return null;
   return `${payload?.clueLabel?.ar ?? "التلميح"}: ${clue}`;
+}
+
+/**
+ * أفضل 5: the card as the reviewer judges it — what is ranked and by what
+ * source, the five ranked entries in order and the five traps.
+ */
+type Top5View = {
+  rankingBasis: string;
+  sourceLabel: string;
+  sourceUrl: string | null;
+  asOfDate?: string;
+  ranked: Array<{ id: string; label: string; rank: number }>;
+  traps: Array<{ id: string; label: string }>;
+};
+
+function top5CardOf(candidate: ReviewCandidate): Top5View | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | {
+        variant?: string;
+        rankingBasis?: string;
+        sourceLabel?: string;
+        sourceUrl?: string;
+        asOfDate?: string;
+        entries?: Array<{ id?: string; label?: string; rank?: number | null }>;
+      }
+    | undefined;
+  if (payload?.variant !== "keep-or-give" || !Array.isArray(payload.entries)) return null;
+  const entries = payload.entries.map((entry, index) => ({
+    id: entry.id ?? `entry-${index}`,
+    label: entry.label?.trim() || "—",
+    rank: typeof entry.rank === "number" ? entry.rank : null,
+  }));
+  return {
+    rankingBasis: payload.rankingBasis?.trim() || "—",
+    sourceLabel: payload.sourceLabel?.trim() || "—",
+    sourceUrl: payload.sourceUrl && /^https:\/\//.test(payload.sourceUrl) ? payload.sourceUrl : null,
+    asOfDate: payload.asOfDate?.trim() || undefined,
+    ranked: entries
+      .filter((entry): entry is { id: string; label: string; rank: number } => entry.rank !== null)
+      .sort((a, b) => a.rank - b.rank),
+    traps: entries.filter((entry) => entry.rank === null).map(({ id, label }) => ({ id, label })),
+  };
 }
 
 /** لا تحرقها: the dish as the reviewer judges it — name, picture, eight cards. */
@@ -242,6 +280,8 @@ function answerOf(candidate: ReviewCandidate): string {
     const correct = dish.cards.filter((card) => card.correct).length;
     return `${correct} صحيحة · ${dish.cards.length - correct} فخ`;
   }
+  const top5 = top5CardOf(candidate);
+  if (top5) return `${top5.ranked.length} مرتبة · ${top5.traps.length} فخ`;
   if (payload.acceptedAnswers?.length) return payload.acceptedAnswers.join(" · ");
   if (payload.options?.length) {
     const right = payload.options.find((option) => option.id === payload.correctOptionId);
@@ -300,17 +340,28 @@ export function BatchQuickReview({
   candidates,
   onChanged,
   onOpenDetail,
+  isChecking,
+  marksState,
 }: {
   candidates: ReviewCandidate[];
   onChanged: () => Promise<unknown> | void;
   onOpenDetail: (candidateId: string) => void;
+  /** Still in the automated checks: shown, but not decidable yet. */
+  isChecking?: (candidate: ReviewCandidate) => boolean;
+  /**
+   * The rejection marks, held by a parent that outlives this screen. Approval
+   * is the default, so a mark lost on the way to «تفاصيل» and back would
+   * publish a question the owner rejected.
+   */
+  marksState?: [RejectMarks, Dispatch<SetStateAction<RejectMarks>>];
 }) {
   const pending = useMemo(
     () => candidates.filter((candidate) => candidate.reviewStatus === "pending" && !candidate.publishedContentItemId),
     [candidates],
   );
-  const [rejected, setRejected] = useState<Map<string, string>>(new Map());
-  const [details, setDetails] = useState<Map<string, string>>(new Map());
+  const ownMarks = useState<RejectMarks>(() => new Map());
+  const [rejected, setRejected] = marksState ?? ownMarks;
+  const [reasonsOpen, setReasonsOpen] = useState<string | null>(null);
   const [outcomes, setOutcomes] = useState<Record<string, { outcome: Outcome; note?: string }>>({});
   const [running, setRunning] = useState<string | null>(null);
   const [choosing, setChoosing] = useState<string | null>(null);
@@ -330,6 +381,16 @@ export function BatchQuickReview({
     return () => clearInterval(timer);
   }, [awaitingFetch]);
 
+  const checking = new Set(
+    isChecking
+      ? pending
+          .filter(
+            (candidate) =>
+              !failedOddPieceSlot(candidate) && !canGoInOneClick(candidate) && isChecking(candidate),
+          )
+          .map((candidate) => candidate.candidateId)
+      : [],
+  );
   const ready = pending.filter(
     (candidate) =>
       !rejected.has(candidate.candidateId) &&
@@ -345,19 +406,31 @@ export function BatchQuickReview({
     (candidate) =>
       !rejected.has(candidate.candidateId) &&
       !failedOddPieceSlot(candidate) &&
+      !checking.has(candidate.candidateId) &&
       !canGoInOneClick(candidate),
   );
 
-  const toggle = (candidateId: string) =>
+  const unmark = (ids: string[]) =>
     setRejected((current) => {
       const next = new Map(current);
-      if (next.has(candidateId)) next.delete(candidateId);
-      else next.set(candidateId, REASONS[0][0]);
+      for (const id of ids) next.delete(id);
       return next;
     });
 
-  const setReason = (candidateId: string, reasonCode: string) =>
-    setRejected((current) => new Map(current).set(candidateId, reasonCode));
+  /** One tap opens the reasons; a tap on a marked card takes the mark off. */
+  const tapCard = (candidateId: string) => {
+    if (rejected.has(candidateId)) {
+      unmark([candidateId]);
+      setReasonsOpen(null);
+      return;
+    }
+    setReasonsOpen((current) => (current === candidateId ? null : candidateId));
+  };
+
+  const markRejected = (candidateId: string, reason: OwnerRejectReason) => {
+    setRejected((current) => new Map(current).set(candidateId, reason));
+    setReasonsOpen(null);
+  };
 
   const runAll = async () => {
     const done: Record<string, { outcome: Outcome; note?: string }> = {};
@@ -433,15 +506,13 @@ export function BatchQuickReview({
     }
 
     for (const candidate of marked) {
+      const reason = rejected.get(candidate.candidateId);
+      if (!reason) continue;
       setRunning(candidate.candidateId);
       try {
         await api.rejectCandidate(
           candidate.candidateId,
-          rejectionBody(
-            candidate.reviewRevision,
-            rejected.get(candidate.candidateId) ?? REASONS[0][0],
-            details.get(candidate.candidateId),
-          ),
+          rejectionBody(candidate.reviewRevision, reason.reasonCode, reason.detail),
         );
         done[candidate.candidateId] = { outcome: "rejected" };
       } catch (error) {
@@ -451,8 +522,13 @@ export function BatchQuickReview({
     }
 
     setRunning(null);
-    setRejected(new Map());
-    setDetails(new Map());
+    // A rejection that failed keeps its mark: without it the card falls back to
+    // the default, and the next press would publish it.
+    unmark(
+      marked
+        .map((candidate) => candidate.candidateId)
+        .filter((id) => done[id]?.outcome === "rejected"),
+    );
     await onChanged();
   };
 
@@ -554,6 +630,7 @@ export function BatchQuickReview({
             {ready.length} جاهز للاعتماد
             {marked.length ? ` · ${marked.length} للرفض` : ""}
             {waiting.length ? ` · ${waiting.length} يحتاج صورة أو صوت أو مراجعة تفصيلية` : ""}
+            {checking.size ? ` · ${checking.size} يفحص…` : ""}
             {broken.length ? ` · ${broken.length} فشل تجهيز صورته` : ""}
           </p>
         </div>
@@ -566,8 +643,8 @@ export function BatchQuickReview({
           {busy
             ? "جارٍ التنفيذ…"
             : marked.length
-              ? `اعتماد ${ready.length} ورفض ${marked.length}`
-              : `اعتماد ونشر الكل (${ready.length})`}
+              ? `انشر ${ready.length} وارفض ${marked.length}`
+              : `انشر الكل (${ready.length})`}
         </Button>
       </header>
 
@@ -581,7 +658,9 @@ export function BatchQuickReview({
             typeof candidate.draft?.answerPayload?.correctValue === "number"
               ? candidate.draft.answerPayload.correctValue
               : null;
-          const isRejected = rejected.has(candidate.candidateId);
+          const mark = rejected.get(candidate.candidateId);
+          const isRejected = Boolean(mark);
+          const stillChecking = checking.has(candidate.candidateId);
           const failedSlot = failedOddPieceSlot(candidate);
           const eligible = !failedSlot && canGoInOneClick(candidate);
           const result = outcomes[candidate.candidateId];
@@ -597,6 +676,12 @@ export function BatchQuickReview({
               key={candidate.candidateId}
               data-testid={`batch-card-${candidate.candidateId}`}
               data-media-failed={failedSlot ? "true" : undefined}
+              data-checking={stillChecking ? "true" : undefined}
+              onClick={(event) => {
+                if (busy || stillChecking) return;
+                if ((event.target as HTMLElement).closest(CARD_CONTROLS)) return;
+                tapCard(candidate.candidateId);
+              }}
               className={`flex flex-col gap-2 rounded-lg border p-3 ${
                 isRejected
                   ? "border-destructive/60 bg-destructive/5 opacity-70"
@@ -796,6 +881,58 @@ export function BatchQuickReview({
                 );
               })()}
               {(() => {
+                const top5 = top5CardOf(candidate);
+                if (!top5) return null;
+                // أفضل 5: the whole card — the ranking and its source, the
+                // five in their order, and the five traps — so one look is
+                // enough to approve it.
+                return (
+                  <div className="space-y-2" data-testid="batch-card-top5">
+                    <p className="text-small text-muted-foreground" data-testid="batch-card-top5-basis">
+                      الترتيب حسب {top5.rankingBasis} ·{" "}
+                      {top5.sourceUrl ? (
+                        <a
+                          href={top5.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="underline"
+                          data-testid="batch-card-top5-source"
+                        >
+                          {top5.sourceLabel}
+                        </a>
+                      ) : (
+                        <span data-testid="batch-card-top5-source">{top5.sourceLabel}</span>
+                      )}
+                      {top5.asOfDate && <span> ({top5.asOfDate})</span>}
+                    </p>
+                    <ol className="space-y-1" data-testid="batch-card-top5-ranked">
+                      {top5.ranked.map((entry) => (
+                        <li
+                          key={entry.id}
+                          data-testid={`batch-card-top5-rank-${entry.rank}`}
+                          className="flex items-center gap-2 rounded border border-brand-navy bg-muted px-2 py-1 text-small font-semibold"
+                        >
+                          <span className="akwaan-numeral w-4 shrink-0 text-center">{entry.rank}</span>
+                          <span>{entry.label}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <ul className="grid grid-cols-2 gap-1" data-testid="batch-card-top5-traps">
+                      {top5.traps.map((entry) => (
+                        <li
+                          key={entry.id}
+                          data-testid="batch-card-top5-trap"
+                          className="flex items-center gap-1 rounded border border-dashed px-2 py-1 text-small text-muted-foreground"
+                        >
+                          <X className="size-3.5 shrink-0" aria-label="فخ" />
+                          <span>{entry.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
+              {(() => {
                 const animal = qassaAtharAnimalOf(candidate);
                 if (!animal) return null;
                 // خمّن المخفي: the record a guess is compared against, value
@@ -845,7 +982,12 @@ export function BatchQuickReview({
                 )}
                 <span>{answerOf(candidate)}</span>
               </p>
-              {!eligible && !isRejected && !failedSlot && (picture || !slot) && reasons.length > 0 && (
+              {stillChecking && (
+                <p className="text-caption text-muted-foreground" data-testid="batch-card-checking">
+                  يفحص…
+                </p>
+              )}
+              {!eligible && !stillChecking && !isRejected && !failedSlot && (picture || !slot) && reasons.length > 0 && (
                 <p className="text-caption text-brand-bronze">{reasons[0]}</p>
               )}
               {result && (
@@ -853,58 +995,38 @@ export function BatchQuickReview({
                   {result.outcome === "approved" ? "تم الاعتماد والنشر" : result.outcome === "rejected" ? "تم الرفض" : `فشل: ${result.note}`}
                 </p>
               )}
-              <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                <div className="flex flex-wrap items-center gap-1">
-                  <Button
-                    size="sm"
-                    variant={isRejected ? "destructive" : "outline"}
-                    disabled={busy}
-                    onClick={() => toggle(candidate.candidateId)}
-                  >
-                    <X className="me-1 size-4" /> {isRejected ? "تراجع" : "رفض"}
-                  </Button>
-                  {isRejected && (
-                    <select
-                      aria-label="سبب الرفض"
-                      className="rounded-md border bg-background px-1 py-1 text-caption"
+              {(isRejected || reasonsOpen === candidate.candidateId) && (
+                <div role="group" aria-label="سبب الرفض" className="flex flex-wrap gap-1">
+                  {OWNER_REJECT_REASONS.map((reason) => (
+                    <Button
+                      key={reason.key}
+                      type="button"
+                      size="sm"
+                      variant={mark?.key === reason.key ? "destructive" : "outline"}
+                      aria-pressed={mark?.key === reason.key}
                       disabled={busy}
-                      value={rejected.get(candidate.candidateId)}
-                      onChange={(event) => setReason(candidate.candidateId, event.target.value)}
+                      onClick={() => markRejected(candidate.candidateId, reason)}
                     >
-                      {REASONS.map(([code, label]) => (
-                        <option key={code} value={code}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                  {isRejected && rejected.get(candidate.candidateId) === "LOW_QUALITY" && (
-                    <select
-                      aria-label="وش فيها؟"
-                      className="rounded-md border bg-background px-1 py-1 text-caption"
-                      disabled={busy}
-                      value={details.get(candidate.candidateId) ?? ""}
-                      onChange={(event) =>
-                        setDetails((current) => {
-                          const next = new Map(current);
-                          if (event.target.value) next.set(candidate.candidateId, event.target.value);
-                          else next.delete(candidate.candidateId);
-                          return next;
-                        })
-                      }
-                    >
-                      <option value="">وش فيها؟</option>
-                      {QUALITY_DETAILS.map((detail) => (
-                        <option key={detail} value={detail}>
-                          {detail}
-                        </option>
-                      ))}
-                    </select>
-                  )}
+                      {reason.label}
+                    </Button>
+                  ))}
                 </div>
+              )}
+              <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  aria-expanded={isRejected ? undefined : reasonsOpen === candidate.candidateId}
+                  disabled={busy || stillChecking}
+                  onClick={() => tapCard(candidate.candidateId)}
+                >
+                  <X className="me-1 size-4" /> {isRejected ? "تراجع" : "رفض"}
+                </Button>
                 <button
                   type="button"
                   className="text-caption text-muted-foreground underline"
+                  disabled={busy}
                   onClick={() => onOpenDetail(candidate.candidateId)}
                 >
                   تفاصيل

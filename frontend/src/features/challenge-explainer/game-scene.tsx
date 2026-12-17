@@ -36,6 +36,7 @@ import {
   type SceneExample,
   type SceneWorldContext,
 } from "./scene-projection";
+import { BOMB_SKIP_PENALTY_SECONDS } from "../live-game-session/bomb-rules";
 import { useBoundedAudio } from "../live-game-session/hooks/use-bounded-audio";
 import { SceneTemplate } from "./scene-template";
 
@@ -57,12 +58,12 @@ const captions = {
   ],
   bomb: [
     "القنبلة عندك وساعتك تمشي. جاوب صح عشان ترميها على خصمك.",
-    "الجواب الصح ينقل القنبلة للخصم وتبدأ ساعته. والتخطي يكلفك 3 ثواني.",
+    `الجواب الصح ينقل القنبلة للخصم وتبدأ ساعته. والتخطي يكلفك ${BOMB_SKIP_PENALTY_SECONDS} ثواني.`,
     "اللي تخلص ساعته والقنبلة عنده يخسر التحدي.",
   ],
   "top-5": [
     "تطلع بطاقة: تحتفظون فيها، ولا تدسّونها على الخصم؟",
-    "البطاقات تنكشف وحدة وحدة. كل بطاقة عندكم من التوب 5 تعطيكم نقطة.",
+    "البطاقات تنكشف وحدة وحدة. كل بطاقة عندكم من أفضل 5 تعطيكم نقطة.",
     "الأكثر نقاط بعد كشف البطاقات العشر يفوز بالتحدي.",
   ],
   combo: [
@@ -448,7 +449,7 @@ function Surface({
       <LiveSessionClockContext.Provider value={Date.parse(snapshot.createdAt)}>
         <CountdownSurfaceProvider surface="compact">
           {team ? (
-            <MobileGameplayShell participantId={team}>
+            <MobileGameplayShell participantId={team} turnAlert={false}>
               {panel}
             </MobileGameplayShell>
           ) : (

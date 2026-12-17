@@ -25,10 +25,10 @@ const clip = (
 });
 
 describe('the pinned «تقليد الصوت» registry', () => {
-  it('ships the owner’s lists valid, Music and Movies, all from YouTube', () => {
+  it('ships the owner’s lists valid across Music, Anime and Movies Scopes, all from YouTube', () => {
     expect(validatePinnedVoiceMimicClips(VOICE_MIMIC_CLIPS)).toEqual([]);
-    // 31 Music clips, then 18 Movies clips (2026-12-14).
-    expect(VOICE_MIMIC_CLIPS).toHaveLength(49);
+    // 31 Music clips, 24 Anime clips, then 18 Movies clips.
+    expect(VOICE_MIMIC_CLIPS).toHaveLength(73);
     const perScope = (scope: string) =>
       pinnedVoiceMimicClipsForScope(scope).length;
     expect({
@@ -42,6 +42,13 @@ describe('the pinned «تقليد الصوت» registry', () => {
       'levantine-music': perScope('levantine-music'),
       sheilat: perScope('sheilat'),
       'zaman-al-tayyibin': perScope('zaman-al-tayyibin'),
+      'attack-on-titan': perScope('attack-on-titan'),
+      naruto: perScope('naruto'),
+      'one-piece': perScope('one-piece'),
+      'dragon-ball': perScope('dragon-ball'),
+      'jujutsu-kaisen': perScope('jujutsu-kaisen'),
+      'demon-slayer': perScope('demon-slayer'),
+      bleach: perScope('bleach'),
       superheroes: perScope('superheroes'),
       fantasy: perScope('fantasy'),
       'disney-pixar': perScope('disney-pixar'),
@@ -58,6 +65,13 @@ describe('the pinned «تقليد الصوت» registry', () => {
       sheilat: 2,
       // No clip yet: its voice-mimic slots stay the model's.
       'zaman-al-tayyibin': 0,
+      'attack-on-titan': 3,
+      naruto: 4,
+      'one-piece': 5,
+      'dragon-ball': 2,
+      'jujutsu-kaisen': 4,
+      'demon-slayer': 3,
+      bleach: 3,
       superheroes: 4,
       fantasy: 4,
       'disney-pixar': 5,
@@ -126,7 +140,7 @@ describe('the pinned «تقليد الصوت» registry', () => {
       { maxRecordSeconds: 9 },
       'maxRecordSeconds',
     ],
-    ['a Scope outside Music and Movies', { scopeKey: 'naruto' }, 'scopeKey'],
+    ['an unsupported Scope', { scopeKey: 'unknown-scope' }, 'scopeKey'],
     [
       'an empty transcript',
       { referenceTranscript: ' ' },

@@ -1151,6 +1151,33 @@ describe('MediaVisualCheckService', () => {
       expect(sent.prompt).toContain('orange jumpsuit jacket');
     });
 
+    it('still extracts hue and returns clear for colourTargetPart even when text leaks is true', async () => {
+      const { service } = build({
+        reply: {
+          readableText: 'Naruto',
+          leaks: true,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '#FF7A00',
+          reason: 'Anime logo visible in corner, orange jacket clearly visible',
+        },
+      });
+      const result = await service.check({
+        ...request,
+        inGameSubject: {
+          realm: 'in-anime',
+          name: 'Naruto Uzumaki',
+          title: 'Naruto',
+        },
+        colourTargetPart: 'orange jumpsuit jacket',
+      });
+      expect(result).toEqual({
+        status: 'clear',
+        extractedHue: 29,
+        extractedHex: '#ff7a00',
+      });
+    });
+
     it('returns off-subject when the target part is achromatic or not visible', async () => {
       const achromatic = build({
         reply: {

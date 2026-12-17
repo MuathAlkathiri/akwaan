@@ -791,6 +791,51 @@ describe('content already seen by the account', () => {
     });
   });
 
+  describe('per stage (Combo, Odd-Piece)', () => {
+    const staged = (id: string, stage: number) =>
+      item(id, 'scope-1', { mechanicPayload: { comboStage: stage } });
+    const drawStaged = (items: FakeItem[], seen: string[]) =>
+      withHistory(items, seen)
+        .select({
+          matchId: 'match-1',
+          occurrenceIndex: 0,
+          worldId: ANIME,
+          selectedScopeIds: ['scope-1'],
+          slotKey: WorldChallengeSlotKey.SLOT_1,
+          challengeTypeId: 'type-staged',
+          requirements: {
+            contentItemCount: 2,
+            requiresPhones: true,
+            selectionStrata: {
+              stratumOf: (candidate) => candidate.comboStage,
+              strata: [1],
+              perStratum: 2,
+            },
+          },
+          usedContentItemIds: [],
+          exposureScope: {
+            ownerAccountId: 'account-a',
+            challengeTypeKey: 'staged',
+            matchId: 'match-1',
+          },
+        })
+        .catch((cause: unknown) => cause);
+
+    it('blames the account when its history is what empties the stage', async () => {
+      expect(
+        await drawStaged([staged('a', 1), staged('b', 1)], ['a']),
+      ).toBeInstanceOf(MatchContentExhaustedError);
+    });
+
+    it('blames the catalogue when nobody could fill the stage, whatever was seen', async () => {
+      const error = await drawStaged([staged('a', 1)], ['a']);
+      expect(error).not.toBeInstanceOf(MatchContentExhaustedError);
+      expect((error as MatchDomainError).getResponse()).toMatchObject({
+        code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
+      });
+    });
+  });
+
   it('applies no history at all when no owner could be resolved', async () => {
     // A Match with no resolvable session must still be able to draw.
     const target = withHistory(SIX, ['i1', 'i2', 'i3', 'i4', 'i5', 'i6']);
@@ -1121,8 +1166,10 @@ describe('subjectGuard — one animal once per bomb', () => {
         matchId: `match-wild-${index}`,
         requirements: bomb,
       }).result;
-      expect(selected).toHaveLength(10);
-      expect(new Set(selected.map(animalOf)).size).toBe(10);
+      // Twelve animals, so twelve pictures: the guard keeps the draw under the
+      // fifteen it would like, and that is not a shortage.
+      expect(selected).toHaveLength(12);
+      expect(new Set(selected.map(animalOf)).size).toBe(12);
     }
   });
 
@@ -1188,9 +1235,109 @@ describe('subjectGuard — one animal once per bomb', () => {
       }).result;
       const plain = await select(pool, {
         matchId,
-        requirements: BOMB_REQUIREMENTS,
+        requirements: {
+          ...BOMB_REQUIREMENTS,
+          preferredContentItemCount: bomb.preferredContentItemCount,
+        },
       }).result;
       expect(guarded).toEqual(plain);
     }
+  });
+});
+
+/**
+ * القنبلة plays 15 when the account has 15 left, and what it has down to 10
+ * (owner, 2026-12-16). An exact count of 15 would have shown «خلّصتوها» on every
+ * board holding 10–14 unseen pictures.
+ */
+describe('preferredContentItemCount — القنبلة draws 15 when it can', () => {
+  const launcher = new BombChallengeLauncher(
+    { register: () => undefined } as never,
+    {} as never,
+    {} as never,
+  );
+  const pictures = (count: number) =>
+    Array.from({ length: count }, (_, index) =>
+      item(`picture-${index}`, POOL_0[index % 4], {
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: [`جواب ${index}`],
+        },
+      }),
+    );
+
+  it.each([
+    [20, 15],
+    [15, 15],
+    [12, 12],
+    [10, 10],
+  ])('%i unseen → %i drawn, and Bomb plays them', async (unseen, drawn) => {
+    const contentItemIds = await select(pictures(unseen), {
+      requirements: launcher.launchRequirements,
+    }).result;
+    expect(new Set(contentItemIds).size).toBe(drawn);
+    await expect(
+      launcher.validateLaunch({ contentItemIds } as never),
+    ).resolves.toBeUndefined();
+  });
+
+  it('9 unseen → refused, as before, against the floor of 10', async () => {
+    await expect(
+      select(pictures(9), { requirements: launcher.launchRequirements }).result,
+    ).rejects.toMatchObject({
+      response: {
+        code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
+        message: expect.stringContaining('needs 10'),
+      },
+    });
+  });
+
+  it('leaves a mechanic that states no preference at its exact count', async () => {
+    expect(
+      await select(pictures(20), { requirements: BOMB_REQUIREMENTS }).result,
+    ).toHaveLength(10);
+  });
+});
+
+describe('MatchContentSelector.unseenByScope', () => {
+  it('counts what each picked Scope still has unseen, through the same pool as the draw', async () => {
+    const items = [
+      item('a1', 's0'),
+      item('a2', 's0'),
+      item('b1', 's1'),
+      // Not playable by this mechanic: never counted.
+      item('b2', 's1', { answerPayload: { mode: ChallengeAnswerMode.MATCH } }),
+      item('c1', 's2'),
+    ];
+    const seen = new Set(['a2', 'c1']);
+    const repository = {
+      listPlayableForOccurrence: () => Promise.resolve(items),
+    } as unknown as ContentItemRepository;
+    const service = new MatchContentSelector(
+      repository,
+      {
+        selectable: (_scope: unknown, ids: string[]) =>
+          Promise.resolve(ids.filter((id) => !seen.has(id))),
+      } as unknown as ContentExposureService,
+      {
+        findByIds: (ids: string[]) =>
+          Promise.resolve(ids.map((id) => ({ _id: id, slug: id }))),
+      } as never,
+    );
+
+    const unseen = await service.unseenByScope({
+      worldId: ANIME,
+      selectedScopeIds: POOL_0,
+      challengeTypeId: RYO_TYPE,
+      requirements: RYO_REQUIREMENTS,
+      usedContentItemIds: [],
+      exposureScope: {
+        ownerAccountId: 'account-1',
+        challengeTypeKey: 'read-your-opponent',
+        matchId: MATCH_ID,
+      },
+    });
+
+    expect(Object.fromEntries(unseen)).toEqual({ s0: 1, s1: 1, s2: 0, s3: 0 });
   });
 });

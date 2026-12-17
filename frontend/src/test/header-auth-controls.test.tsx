@@ -27,6 +27,12 @@ vi.mock("@/components/auth/auth-provider", () => ({
   }),
 }));
 
+const shop = vi.hoisted(() => ({ catalogue: undefined as unknown }));
+vi.mock("@/features/payments/api/shop", async (load) => ({
+  ...(await load<typeof import("@/features/payments/api/shop")>()),
+  useShopCatalogue: () => ({ data: shop.catalogue }),
+}));
+
 import { Header } from "@/components/layout/header";
 
 function renderHeader(props: React.ComponentProps<typeof Header> = {}) {
@@ -102,5 +108,18 @@ describe("authenticated header controls", () => {
     expect(
       screen.getByRole("link", { name: "أكوان - الرئيسية" }),
     ).toBeInTheDocument();
+  });
+
+  it("wears «إطلاق تجريبي» only while the launch runs", () => {
+    shop.catalogue = { packs: [], selling: false, freeUntil: "2027-01-01" };
+    const view = renderHeader();
+    expect(screen.getByTestId("launch-badge")).toHaveTextContent(
+      "إطلاق تجريبي",
+    );
+    view.unmount();
+
+    shop.catalogue = { packs: [], selling: false };
+    renderHeader();
+    expect(screen.queryByTestId("launch-badge")).toBeNull();
   });
 });

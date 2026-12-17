@@ -421,6 +421,21 @@ describe("اكشفني on a player's phone", () => {
     expect(locked).not.toHaveTextContent("خسرتم");
   });
 
+  it("sends a team with neither right to the television", () => {
+    renderPhone(
+      phoneState({
+        hasInitiative: false,
+        canReveal: false,
+        canAnswer: false,
+        answerPenaltyTeamId: A,
+      }),
+    );
+    const calm = screen.getByTestId("ekshifni-answer-locked");
+    expect(calm).toHaveTextContent("عيونكم على التلفزيون");
+    expect(calm).toHaveTextContent("ترجع لكم الإجابة بعد ما يتحرك الخصم");
+    expect(screen.queryByTestId("ekshifni-controller")).toBeNull();
+  });
+
   it("tells the team without initiative that it may still answer", () => {
     renderPhone(
       phoneState({ hasInitiative: false, canReveal: false, canAnswer: true }),

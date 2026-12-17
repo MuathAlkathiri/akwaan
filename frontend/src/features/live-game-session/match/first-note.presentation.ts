@@ -1,7 +1,18 @@
 export const FIRST_NOTE_MODE_KEY = "first-note";
 export const FIRST_NOTE_NAME = "من أول نغمة";
+/**
+ * Shown on the TV and the phones while a team answers or steals. There is no
+ * answer clock (owner decision 2026-12-15), so the room is told so in words.
+ */
+export const FIRST_NOTE_OPEN_ANSWER_LABEL = "وقت الإجابة مفتوح";
 /** Mirrors the server's floor on an opening bid; the server is the authority. */
 export const FIRST_NOTE_OPENING_MIN_BID = 8;
+/**
+ * The most of a song the room ever hears, whatever the state says (owner,
+ * 2026-12-16). It is also the highest bid: some Masters are whole tracks, and
+ * nothing in this challenge needs more than the first 15 seconds of one.
+ */
+export const FIRST_NOTE_MAX_PLAYBACK_SECONDS = 15;
 const json = <T>(value: unknown, fallback: T): T => {
   if (typeof value !== "string") return fallback;
   try {
@@ -24,7 +35,6 @@ export interface FirstNoteView {
   finalBidSeconds?: number;
   /** During a steal, the clip length the stealing team earned with its own bid. */
   stealSeconds?: number;
-  deadlineAt?: string;
   canBid: boolean;
   canPass: boolean;
   canAnswer: boolean;
@@ -81,9 +91,6 @@ export function readFirstNoteView(
       : {}),
     ...(typeof state.finalBidSeconds === "number"
       ? { finalBidSeconds: state.finalBidSeconds }
-      : {}),
-    ...(typeof state.deadlineAt === "string"
-      ? { deadlineAt: state.deadlineAt }
       : {}),
     canBid: state.canBid === true,
     canPass: state.canPass === true,

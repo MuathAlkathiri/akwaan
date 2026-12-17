@@ -14,22 +14,26 @@ import {
   runtimeScopeName,
   scopeHostClass,
 } from "../match/components/scope-tab";
-import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { MobileActionArea } from "../match/components/mobile-action-area";
-import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { cn } from "@/lib/utils";
 import { getMediaUrl } from "@/lib/api/media-url";
-import { FIRST_NOTE_OPENING_MIN_BID } from "../match/first-note.presentation";
+import {
+  FIRST_NOTE_MAX_PLAYBACK_SECONDS,
+  FIRST_NOTE_OPENING_MIN_BID,
+} from "../match/first-note.presentation";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useBoundedAudio } from "../hooks/use-bounded-audio";
+import { FirstNotePlayer } from "./first-note-player";
 import { WatchOnly } from "./watch-only";
 import { useTeamActionHold } from "../hooks/use-team-action-hold";
 import type { GameplayRuntimeSnapshot } from "../model";
 import type { MatchActor } from "../match/types";
 import {
   FIRST_NOTE_NAME,
+  FIRST_NOTE_OPEN_ANSWER_LABEL,
   readFirstNoteView,
 } from "../match/first-note.presentation";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 const NAVY = "border-[3px] border-[hsl(var(--brand-navy))]";
 const GOLD_ACTION =
@@ -129,9 +133,15 @@ export function FirstNoteGameplayPanel({
     view.phase === "steal"
       ? (view.stealSeconds ?? view.finalBidSeconds)
       : view.finalBidSeconds;
+  // What may actually play. Without a bid in the state the element used to have
+  // no boundary at all and a full track ran to its end.
+  const playableSeconds = Math.min(
+    clipSeconds || FIRST_NOTE_MAX_PLAYBACK_SECONDS,
+    FIRST_NOTE_MAX_PLAYBACK_SECONDS,
+  );
   const audioRef = useBoundedAudio({
     src: masterUrl || undefined,
-    seconds: clipSeconds,
+    seconds: playableSeconds,
     enabled: !phone && (view.phase === "answering" || view.phase === "steal"),
   });
   const live = connection === "connected";
@@ -140,12 +150,9 @@ export function FirstNoteGameplayPanel({
   // the first bid has a floor as well as a ceiling. The server refuses a lower
   // one regardless; offering it here would only invite a rejected tap.
   const min = view.currentBidSeconds == null ? FIRST_NOTE_OPENING_MIN_BID : 1;
-  // The phone shows the clock for the action it is being asked to take. The
-  // deadline is the server's; nothing here counts on its own.
-  const remainingMs = useInteractionDeadline(
-    view.deadlineAt,
-    view.phase === "resolved" || view.phase === "completed",
-  );
+  // The answer and the steal have no clock (owner decision 2026-12-15): the
+  // room is told the time is open instead of being shown a countdown.
+  const openAnswer = view.phase === "answering" || view.phase === "steal";
 
   // Any authoritative move — a new phase, a new song, a competing bid that
   // changed the floor, or the right to act being withdrawn — releases the guard
@@ -428,17 +435,14 @@ export function FirstNoteGameplayPanel({
                       ? `فرصة سرقة وحدة بمزايدتهم: ${secondsLabel(clipSeconds ?? 0)}`
                       : `${team(view.answerOwnerTeamId)} قالوا يعرفونها من ${secondsLabel(view.finalBidSeconds ?? 0)}`}
                   </p>
+                  <span className={CHIP} data-testid="first-note-open-answer">
+                    {FIRST_NOTE_OPEN_ANSWER_LABEL}
+                  </span>
                   {masterUrl && (
-                    <audio
-                      ref={audioRef}
-                      controls
-                      preload="auto"
-                      // One canonical Master, identical for every bid and for
-                      // the steal. Only how far it is allowed to run changes.
+                    <FirstNotePlayer
+                      audioRef={audioRef}
                       src={masterUrl}
-                      data-clip-seconds={clipSeconds}
-                      data-testid="first-note-audio"
-                      className="w-full max-w-md"
+                      seconds={playableSeconds}
                     />
                   )}
                 </section>
@@ -486,13 +490,32 @@ export function FirstNoteGameplayPanel({
     );
   }
 
+  // The bid or the answer is with the other team, and every word of it is on
+  // the television. Both teams come back to their own controls in turn.
+  const answering = view.phase === "answering" || view.phase === "steal";
+  if (
+    (view.phase === "auction" &&
+      !(view.canBid && can("submit-first-note-bid"))) ||
+    (answering && !(view.canAnswer && can("submit-first-note-answer")))
+  ) {
+    return (
+      <WatchTheTv
+        testId={
+          answering ? "first-note-answer-waiting" : "first-note-auction-waiting"
+        }
+      />
+    );
+  }
+
   return (
     <ChallengeFrame
       compact
       scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
       aside={
-        remainingMs !== undefined ? (
-          <ChallengeCountdown remainingMs={remainingMs} sound={false} />
+        openAnswer ? (
+          <span className={CHIP} data-testid="first-note-open-answer">
+            {FIRST_NOTE_OPEN_ANSWER_LABEL}
+          </span>
         ) : null
       }
       title={view.phase === "completed" ? "نتيجة التحدي" : step}
@@ -529,133 +552,114 @@ export function FirstNoteGameplayPanel({
                 "ما بدت المزايدة"
               )}
             </p>
-            {view.canBid && can("submit-first-note-bid") ? (
-              <WatchOnly
-                when={!mayAct}
-                holderName={holderName}
-                testId="first-note-auction-teammate"
-              >
-                <>
-                  <div className="flex flex-1 flex-col items-center justify-center gap-1">
-                    <p className="text-small font-bold text-brand-slate">مزايدتكم</p>
-                    <p
-                      className="font-display text-numeral font-black leading-[1.4]"
-                      data-testid="first-note-bid-value"
-                    >
-                      {secondsLabel(chosen)}
-                    </p>
-                    <p className="inline-flex min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
-                      لو جاوبتوا صح: {pointsLabel(rewardFor(chosen))}
-                    </p>
-                  </div>
-                  <MobileActionArea>
-                    {/* Only the seconds the current floor allows. Sliding picks,
+            <WatchOnly
+              when={!mayAct}
+              holderName={holderName}
+              testId="first-note-auction-teammate"
+            >
+              <>
+                <div className="flex flex-1 flex-col items-center justify-center gap-1">
+                  <p className="text-small font-bold text-brand-slate">
+                    مزايدتكم
+                  </p>
+                  <p
+                    className="font-display text-numeral font-black leading-[1.4]"
+                    data-testid="first-note-bid-value"
+                  >
+                    {secondsLabel(chosen)}
+                  </p>
+                  <p className="inline-flex min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
+                    لو جاوبتوا صح: {pointsLabel(rewardFor(chosen))}
+                  </p>
+                </div>
+                <MobileActionArea>
+                  {/* Only the seconds the current floor allows. Sliding picks,
                         the button sends: an auction is latency-sensitive and a
                         mis-touch on the slider must not be a bid. */}
-                    {/* The same control as «مين أقرب»: a step button each side
-                        of the gold track. */}
-                    <div dir="ltr" className="flex w-full items-center gap-2.5">
-                      <button
-                        type="button"
-                        aria-label="نقّص ثانية"
-                        data-testid="first-note-bid-down"
-                        disabled={!live || Boolean(sending) || chosen <= min}
-                        onClick={() => setBid(String(Math.max(min, chosen - 1)))}
-                        className={STEP_BUTTON}
-                      >
-                        −
-                      </button>
-                      <div className="flex min-w-0 flex-1 flex-col gap-1">
-                        <input
-                          type="range"
-                          dir="ltr"
-                          min={min}
-                          max={max}
-                          step={1}
-                          value={chosen}
-                          disabled={!live || Boolean(sending) || max <= min}
-                          onChange={(event) => setBid(event.target.value)}
-                          aria-label="عدد الثواني"
-                          aria-valuetext={secondsLabel(chosen)}
-                          data-testid="first-note-bid-slider"
-                          style={
-                            {
-                              "--closest-progress": `${max > min ? ((chosen - min) / (max - min)) * 100 : 100}%`,
-                            } as React.CSSProperties
-                          }
-                          className="closest-slider h-11 w-full cursor-pointer"
-                        />
-                        <div className="akwaan-numeral flex justify-between px-1 text-small font-bold text-brand-slate">
-                          <span>{min}</span>
-                          <span>{max}</span>
-                        </div>
+                  {/* The same control as «مين أقرب»: a step button each side
+                      of the gold track. */}
+                  <div dir="ltr" className="flex w-full items-center gap-2.5">
+                    <button
+                      type="button"
+                      aria-label="نقّص ثانية"
+                      data-testid="first-note-bid-down"
+                      disabled={!live || Boolean(sending) || chosen <= min}
+                      onClick={() => setBid(String(Math.max(min, chosen - 1)))}
+                      className={STEP_BUTTON}
+                    >
+                      −
+                    </button>
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                      <input
+                        type="range"
+                        dir="ltr"
+                        min={min}
+                        max={max}
+                        step={1}
+                        value={chosen}
+                        disabled={!live || Boolean(sending) || max <= min}
+                        onChange={(event) => setBid(event.target.value)}
+                        aria-label="عدد الثواني"
+                        aria-valuetext={secondsLabel(chosen)}
+                        data-testid="first-note-bid-slider"
+                        style={
+                          {
+                            "--closest-progress": `${max > min ? ((chosen - min) / (max - min)) * 100 : 100}%`,
+                          } as React.CSSProperties
+                        }
+                        className="closest-slider h-11 w-full cursor-pointer"
+                      />
+                      <div className="akwaan-numeral flex justify-between px-1 text-small font-bold text-brand-slate">
+                        <span>{min}</span>
+                        <span>{max}</span>
                       </div>
-                      <button
-                        type="button"
-                        aria-label="زوّد ثانية"
-                        data-testid="first-note-bid-up"
-                        disabled={!live || Boolean(sending) || chosen >= max}
-                        onClick={() => setBid(String(Math.min(max, chosen + 1)))}
-                        className={STEP_BUTTON}
-                      >
-                        +
-                      </button>
                     </div>
                     <button
                       type="button"
-                      disabled={
-                        !live ||
-                        Boolean(sending) ||
-                        !Number.isInteger(chosen) ||
-                        chosen < min ||
-                        chosen > max
-                      }
-                      onClick={() =>
-                        dispatch("bid", "submit-first-note-bid", {
-                          seconds: chosen,
-                        })
-                      }
-                      data-testid="first-note-submit-bid"
-                      className={cn(GOLD_ACTION, "w-full")}
+                      aria-label="زوّد ثانية"
+                      data-testid="first-note-bid-up"
+                      disabled={!live || Boolean(sending) || chosen >= max}
+                      onClick={() => setBid(String(Math.min(max, chosen + 1)))}
+                      className={STEP_BUTTON}
                     >
-                      {sending === "bid"
-                        ? "نرسلها…"
-                        : `زايد بـ ${secondsLabel(chosen)}`}
+                      +
                     </button>
-                    {view.canPass && can("pass-first-note-bid") && (
-                      <button
-                        type="button"
-                        disabled={!live || Boolean(sending)}
-                        onClick={() => dispatch("pass", "pass-first-note-bid")}
-                        data-testid="first-note-pass"
-                        className={cn(WHITE_ACTION, "w-full")}
-                      >
-                        {sending === "pass" ? "ننسحب…" : "ننسحب، خلهم يجاوبون"}
-                      </button>
-                    )}
-                  </MobileActionArea>
-                </>
-              </WatchOnly>
-            ) : (
-              // Waiting still means nothing to do — but "the other team" is
-              // nobody. Naming who holds the bid and what their two moves are
-              // turns an empty screen into a thing worth watching.
-              <section
-                className="flex flex-1 flex-col justify-center gap-3"
-                data-testid="first-note-auction-waiting"
-              >
-                <div className="flex flex-col gap-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-center">
-                  <p className="text-small font-bold text-brand-slate">ننتظر</p>
-                  <p className="font-display text-h3 font-extrabold">
-                    {team(view.biddingTeamId)}
-                  </p>
-                  <p className="text-small leading-prose text-brand-slate">
-                    يزايدون أو ينسحبون. لو انسحبوا، المقطع يروح لصاحب آخر
-                    مزايدة.
-                  </p>
-                </div>
-              </section>
-            )}
+                  </div>
+                  <button
+                    type="button"
+                    disabled={
+                      !live ||
+                      Boolean(sending) ||
+                      !Number.isInteger(chosen) ||
+                      chosen < min ||
+                      chosen > max
+                    }
+                    onClick={() =>
+                      dispatch("bid", "submit-first-note-bid", {
+                        seconds: chosen,
+                      })
+                    }
+                    data-testid="first-note-submit-bid"
+                    className={cn(GOLD_ACTION, "w-full")}
+                  >
+                    {sending === "bid"
+                      ? "نرسلها…"
+                      : `زايد بـ ${secondsLabel(chosen)}`}
+                  </button>
+                  {view.canPass && can("pass-first-note-bid") && (
+                    <button
+                      type="button"
+                      disabled={!live || Boolean(sending)}
+                      onClick={() => dispatch("pass", "pass-first-note-bid")}
+                      data-testid="first-note-pass"
+                      className={cn(WHITE_ACTION, "w-full")}
+                    >
+                      {sending === "pass" ? "ننسحب…" : "ننسحب، خلهم يجاوبون"}
+                    </button>
+                  )}
+                </MobileActionArea>
+              </>
+            </WatchOnly>
           </section>
         )}
         {(view.phase === "answering" || view.phase === "steal") && (
@@ -668,56 +672,45 @@ export function FirstNoteGameplayPanel({
                 ? `فرصة سرقة وحدة بمزايدتكم: ${secondsLabel(clipSeconds ?? 0)}`
                 : `${team(view.answerOwnerTeamId)} قالوا يعرفونها من ${secondsLabel(view.finalBidSeconds ?? 0)}`}
             </p>
-            {view.canAnswer && can("submit-first-note-answer") ? (
-              <WatchOnly
-                when={!mayAct}
-                holderName={holderName}
-                testId="first-note-answer-teammate"
+            <WatchOnly
+              when={!mayAct}
+              holderName={holderName}
+              testId="first-note-answer-teammate"
+            >
+              <form
+                className="flex min-h-0 flex-1 flex-col"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (answer.trim())
+                    dispatch("answer", "submit-first-note-answer", {
+                      answer: answer.trim(),
+                    });
+                }}
               >
-                <form
-                  className="flex min-h-0 flex-1 flex-col"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    if (answer.trim())
-                      dispatch("answer", "submit-first-note-answer", {
-                        answer: answer.trim(),
-                      });
-                  }}
-                >
-                  <div className="flex flex-1 flex-col justify-center">
-                    <AnswerEntry
-                      value={answer}
-                      onChange={setAnswer}
-                      placeholder="اسم الأغنية"
-                      inputTestId="first-note-answer-input"
-                    />
-                  </div>
-                  <MobileActionArea>
-                    <button
-                      type="submit"
-                      disabled={!live || Boolean(sending) || !answer.trim()}
-                      data-testid="first-note-submit-answer"
-                      className={cn(
-                        GOLD_ACTION,
-                        "w-full",
-                        !answer.trim() && !sending && "bg-brand-lavender",
-                      )}
-                    >
-                      {sending === "answer" ? "نرسلها…" : "إرسال الإجابة"}
-                    </button>
-                  </MobileActionArea>
-                </form>
-              </WatchOnly>
-            ) : (
-              <p
-                className="flex flex-1 items-center justify-center text-lead font-bold text-brand-slate"
-                data-testid="first-note-answer-waiting"
-              >
-                {view.phase === "steal"
-                  ? "فرصة السرقة مع الخصم"
-                  : "ننتظر الفريق اللي يجاوب"}
-              </p>
-            )}
+                <div className="flex flex-1 flex-col justify-center">
+                  <AnswerEntry
+                    value={answer}
+                    onChange={setAnswer}
+                    placeholder="اسم الأغنية"
+                    inputTestId="first-note-answer-input"
+                  />
+                </div>
+                <MobileActionArea>
+                  <button
+                    type="submit"
+                    disabled={!live || Boolean(sending) || !answer.trim()}
+                    data-testid="first-note-submit-answer"
+                    className={cn(
+                      GOLD_ACTION,
+                      "w-full",
+                      !answer.trim() && !sending && "bg-brand-lavender",
+                    )}
+                  >
+                    {sending === "answer" ? "نرسلها…" : "إرسال الإجابة"}
+                  </button>
+                </MobileActionArea>
+              </form>
+            </WatchOnly>
           </section>
         )}
         {reveal}

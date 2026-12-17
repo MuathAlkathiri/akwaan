@@ -88,7 +88,7 @@ const build = (conflicts: RuleConflict[]) => {
     } as never,
     { resolve: () => context(conflicts) } as never,
     { generate } as never,
-    { ...completeInventory, beginBatch: jest.fn(), screen: jest.fn() } as never,
+    { ...completeInventory, beginBatch: jest.fn(), seedBatch: jest.fn(), screen: jest.fn() } as never,
     { verify: jest.fn() } as never,
     { evaluate: jest.fn() } as never,
     { judge: jest.fn() } as never,
@@ -215,7 +215,7 @@ describe('generator capability guard when preflight is bypassed', () => {
       { generate } as never,
       {
         ...completeInventory,
-        beginBatch: jest.fn(),
+        beginBatch: jest.fn(), seedBatch: jest.fn(),
         screen: jest.fn(),
       } as never,
       { verify: jest.fn() } as never,
@@ -286,13 +286,13 @@ describe('exemplar corpus wiring', () => {
       } as never,
       { resolve: () => context } as never,
       { generate: jest.fn() } as never,
-      { ...completeInventory, beginBatch, screen } as never,
+      { ...completeInventory, beginBatch, seedBatch: jest.fn(), screen } as never,
       { verify: jest.fn() } as never,
       { evaluate: jest.fn(() => ({ preDraft: { blockers: [] } })) } as never,
       { judge: jest.fn() } as never,
     );
 
-    await service.run(job as never);
+    await service.run({ ...job, targetCount: 1 } as never);
 
     expect(beginBatch).toHaveBeenCalledWith(
       'WITHHELD-HISTORICAL-CORPUS',
@@ -482,7 +482,7 @@ describe('legacy job provenance guard and exact-job execution', () => {
       { generate } as never,
       {
         ...completeInventory,
-        beginBatch: jest.fn(),
+        beginBatch: jest.fn(), seedBatch: jest.fn(),
         screen: jest.fn(() => ({ passed: true, findings: [] })),
       } as never,
       {
@@ -565,7 +565,7 @@ describe('legacy job provenance guard and exact-job execution', () => {
       } as never,
       {
         ...completeInventory,
-        beginBatch: jest.fn(),
+        beginBatch: jest.fn(), seedBatch: jest.fn(),
         screen: jest.fn(() => ({ passed: true, findings: [] })),
       } as never,
       {
@@ -641,7 +641,7 @@ describe('legacy job provenance guard and exact-job execution', () => {
       } as never,
       {
         ...completeInventory,
-        beginBatch: jest.fn(),
+        beginBatch: jest.fn(), seedBatch: jest.fn(),
         screen: jest.fn(() => ({ passed: true, findings: [] })),
       } as never,
       {
@@ -737,7 +737,7 @@ describe('the fact stage and a retrieved picture', () => {
       } as never,
       {
         ...completeInventory,
-        beginBatch: jest.fn(),
+        beginBatch: jest.fn(), seedBatch: jest.fn(),
         screen: jest.fn(() => ({ passed: true, findings: [] })),
       } as never,
       { verify } as never,
@@ -979,7 +979,7 @@ describe('Bank-Direct fast path in orchestrator (fact-check and judge bypass)', 
       } as never,
       { resolve: () => ctx } as never,
       { generate: jest.fn() } as never,
-      { ...completeInventory, beginBatch: jest.fn(), screen } as never,
+      { ...completeInventory, beginBatch: jest.fn(), seedBatch: jest.fn(), screen } as never,
       { verify } as never,
       { evaluate } as never,
       { judge } as never,
@@ -1021,8 +1021,8 @@ describe('Bank-Direct fast path in orchestrator (fact-check and judge bypass)', 
     expect(bd.factVerification.state).toBe('SUPPORTED');
     expect(bd.factVerification.automaticAdvance).toBe(true);
     expect(bd.factVerification.claims.map((c) => c.reason)).toEqual([
-      'FAMILY_BANK_SOURCED_READINGS',
-      'FAMILY_BANK_SOURCED_READINGS',
+      'FACT_SOURCE_VERIFIED_BANK',
+      'FACT_SOURCE_VERIFIED_BANK',
     ]);
     expect(bd.qualityEvaluation).toBeNull();
     expect(bd.status).toBe('awaiting_review');

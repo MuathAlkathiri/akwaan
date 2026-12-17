@@ -95,7 +95,7 @@ export function MovingXoBoard({
         "mx-auto grid w-full grid-cols-3",
         compact
           ? "max-w-[314px] gap-2.5"
-          : "max-w-[min(478px,52dvh)] gap-3.5",
+          : "max-w-[min(478px,calc(52dvh/var(--host-zoom,1)))] gap-3.5",
       )}
     >
       {board.cells.map((owner, cell) => {

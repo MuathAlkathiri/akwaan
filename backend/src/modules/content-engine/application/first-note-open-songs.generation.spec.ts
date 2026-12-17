@@ -227,7 +227,8 @@ describe('من أول نغمة — songs the model names', () => {
       8,
     );
     const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
-    expect(slot.failureReason).toBe('AUDIO_PICK_REQUIRED');
+    // The one official upload of this song clearly leads, so it is taken.
+    expect(slot.failureReason).toBe('AWAITING_LOCAL_FETCH');
     expect(slot.suggestions).toHaveLength(1);
   });
 
@@ -405,6 +406,201 @@ describe('من أول نغمة — songs the model names', () => {
         }),
       ]);
       expect(clueOf(dated)).toEqual({ label: 'الفنان', clue: 'مطرب' });
+    });
+  });
+
+  describe('partial fill: pins first, then the model (owner, 2026-12-15)', () => {
+    type Pin = (typeof scope.songs)[number];
+    const catalogSong = (pin: Pin, index: number) => ({
+      id: `S${String(index + 1).padStart(2, '0')}`,
+      tier: 'classic' as const,
+      artist: pin.artist,
+      track: {
+        trackId: pin.trackId,
+        artistId: pin.artist.artistId,
+        trackName: pin.titleStore,
+        artistName: pin.artist.itunesName,
+        previewUrl: `https://audio.example/${pin.trackId}.m4a`,
+        trackViewUrl: `https://music.apple.com/sa/song/${pin.trackId}`,
+      },
+      pinned: pin,
+    });
+    const bySinger = new Map<number, Pin[]>();
+    for (const pin of scope.songs) {
+      bySinger.set(pin.artist.artistId, [
+        ...(bySinger.get(pin.artist.artistId) ?? []),
+        pin,
+      ]);
+    }
+    const [twoOfOne] = [...bySinger.values()].filter(
+      (list) => list.length >= 2,
+    );
+    const other = scope.songs.find(
+      (pin) => pin.artist.artistId !== twoOfOne[0].artist.artistId,
+    )!;
+    const named = (pin: Pin) => song(pin.titleAr, pin.artist.nameAr);
+    const parseMixed = (
+      items: unknown[],
+      pins: Pin[],
+      spares: unknown[] = [],
+    ) =>
+      new CandidateGeneratorService(
+        {} as never,
+        {} as never,
+        {} as never,
+        { get: () => undefined } as unknown as ConfigService,
+      ).parse(
+        JSON.stringify({ candidates: items, spares }),
+        items.length,
+        'match',
+        {
+          mechanicKey: 'first-note',
+          openSongs: {
+            scopeKey: 'zaman-al-tayyibin',
+            scope,
+            usedEntityIds: [],
+            pins: pins.map(catalogSong),
+          },
+        },
+      );
+
+    it('keeps a pin the model named on its verified recording', () => {
+      const [candidate] = parseMixed([named(other)], [other]);
+      expect(candidate.authoring?.pinnedSong).toBe(other.key);
+      expect(candidate.draft.metadata).toEqual({
+        entityId: `itunes:track:${other.trackId}`,
+      });
+      const intent = audioIntentOf(candidate.authoring, 'song-audio')!;
+      expect(intent.songTrack?.trackId).toBe(other.trackId);
+      expect(intent.skipStore).toBeUndefined();
+    });
+
+    it("puts an unused pin in place of a song of the model's own", () => {
+      const [first, second] = parseMixed(
+        [song('أغنية حرة', 'مطرب حر'), song('أغنية ثانية', 'مطرب ثان')],
+        [other],
+      );
+      expect(first.authoring).toMatchObject({
+        pinnedSong: other.key,
+        pinFor: 'a song the model named',
+      });
+      // The pins are spent: the slot left keeps the model's song.
+      expect(second.authoring?.openSong).toBe(true);
+      expect(second.authoring?.pinnedSong).toBeUndefined();
+    });
+
+    it("swaps a singer's second pin for a singer the batch lacks", () => {
+      const parsed = parseMixed(
+        [named(twoOfOne[0]), named(twoOfOne[1])],
+        [twoOfOne[0], twoOfOne[1], other],
+      );
+      expect(parsed.map((c) => c.authoring?.pinnedSong)).toEqual([
+        twoOfOne[0].key,
+        other.key,
+      ]);
+      expect(parsed[1].authoring?.pinFor).toBe(
+        `${twoOfOne[1].key} (singer twice)`,
+      );
+    });
+
+    it('asks a singer twice once no other singer has a pin, then the model fills the rest', () => {
+      const parsed = parseMixed(
+        [named(twoOfOne[0]), named(twoOfOne[1]), song('أغنية حرة', 'مطرب حر')],
+        [twoOfOne[0], twoOfOne[1]],
+      );
+      expect(parsed.map((c) => c.authoring?.pinnedSong)).toEqual([
+        twoOfOne[0].key,
+        twoOfOne[1].key,
+        undefined,
+      ]);
+      expect(parsed[2].authoring?.openSong).toBe(true);
+      expect(blockers(parsed[2])).toEqual([]);
+    });
+
+    it('closes the singers of the pins to the songs the model names', () => {
+      const [, own] = parseMixed(
+        [named(other), song('أغنية أخرى', other.artist.nameAr)],
+        [other],
+      );
+      expect(own.authoring?.songCatalogMiss).toContain('singer twice');
+    });
+
+    it('sends the pins and fills the batch from them before the model', async () => {
+      const generateText = jest.fn(async () => ({
+        text: JSON.stringify({
+          candidates: [
+            named(twoOfOne[0]),
+            song('أغنية حرة', 'مطرب حر'),
+            song('أغنية ثانية', 'مطرب ثان'),
+          ],
+          spares: [],
+        }),
+        usage: { promptTokens: 10, completionTokens: 10 },
+      }));
+      const pins = [twoOfOne[0], twoOfOne[1]];
+      const gen = new CandidateGeneratorService(
+        {
+          updateOne: jest.fn(() => ({
+            exec: async () => ({ matchedCount: 1 }),
+          })),
+        } as never,
+        { holdsLease: async () => true } as never,
+        {
+          reserve: jest.fn(async () => ({ reservedMicros: 1 })),
+          settle: jest.fn(async () => ({ actualMicros: 1 })),
+        } as never,
+        {
+          get: (key: string) =>
+            ({ ENGINE_OUTPUT_TOKENS_PER_CANDIDATE: '400' })[key],
+        } as unknown as ConfigService,
+        { generateText } as never,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        {
+          covers: () => true,
+          build: async () => ({ songs: pins.map(catalogSong) }),
+        } as never,
+      );
+      const candidates = await gen.generate({
+        jobId: 'job-partial-1',
+        leaseEpoch: 1,
+        attempt: 1,
+        context: {
+          mechanicKey: 'first-note',
+          worldKey: 'music',
+          scopeKey: 'zaman-al-tayyibin',
+          global: 'G',
+          mechanic: 'M',
+          world: 'W',
+          scope: 'S',
+          knowledge: 'K',
+          exemplars: '',
+          historicalExemplars: '',
+          exemplarDiagnostics: [],
+          contextHash: 'hash',
+        } as never,
+        count: 3,
+      });
+      const sent = (
+        generateText.mock.calls[0] as unknown as [{ prompt: string }]
+      )[0];
+      expect(sent.prompt).toContain('PINNED SONGS FIRST (2)');
+      expect(sent.prompt).toContain(twoOfOne[1].titleAr);
+      const ids = candidates.map(
+        (candidate) =>
+          (candidate.draft.metadata as { entityId: string }).entityId,
+      );
+      // The model named one pin and two songs of its own: the second pin
+      // takes the first slot it gave a song of its own.
+      expect(ids.slice(0, 2)).toEqual([
+        `itunes:track:${twoOfOne[0].trackId}`,
+        `itunes:track:${twoOfOne[1].trackId}`,
+      ]);
+      expect(ids[2].startsWith('first-note:song:zaman-al-tayyibin:')).toBe(
+        true,
+      );
     });
   });
 

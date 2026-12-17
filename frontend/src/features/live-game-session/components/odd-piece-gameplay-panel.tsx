@@ -46,7 +46,9 @@ import {
   readOddPieceHotspotView,
 } from "../match/odd-piece.presentation";
 import { getMediaUrl } from "@/lib/api/media-url";
+import { cssZoomOf } from "@/components/layout/host-scale";
 import { WatchOnly } from "./watch-only";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 export function OddPieceGameplayPanel({
   runtime,
@@ -359,7 +361,7 @@ function HotspotPresentationGate({
   };
   return (
     <section
-      className="mx-auto flex min-h-[55vh] w-full max-w-3xl flex-col items-center justify-center gap-4 p-4 text-center"
+      className="mx-auto flex min-h-[calc(55vh/var(--host-zoom,1))] w-full max-w-3xl flex-col items-center justify-center gap-4 p-4 text-center"
       dir="rtl"
       data-testid="odd-piece-v2-preparing"
     >
@@ -368,7 +370,7 @@ function HotspotPresentationGate({
           <img
             src={imageUrl}
             alt=""
-            className="block max-h-[58vh] w-full object-contain"
+            className="block max-h-[calc(58vh/var(--host-zoom,1))] w-full object-contain"
             onLoad={(event) => {
               const image = event.currentTarget;
               const decoded = image.decode ? image.decode() : Promise.resolve();
@@ -449,6 +451,21 @@ function OddPieceHotspotPhoneController({
   const watchingTap = view.phase === "answering" && view.canAnswer && !mayAct;
   const seconds =
     remainingMs !== undefined ? Math.max(0, Math.ceil(remainingMs / 1000)) : 0;
+  // One attempt per picture. A team that spent it has nothing left to look for
+  // on its own phone; a team that still may claim keeps the picture to zoom.
+  if (
+    view.attemptUsed &&
+    (view.phase === "open" || view.phase === "answering") &&
+    !view.canClaim &&
+    !view.canAnswer
+  ) {
+    return (
+      <WatchTheTv
+        testId="odd-piece-v2-phone-waiting"
+        note="راحت فرصتكم في هالصورة."
+      />
+    );
+  }
   return (
     <ChallengeFrame
       compact
@@ -903,14 +920,19 @@ function HotspotImageSurface({
   const reset = () => setTransform({ scale: 1, x: 0, y: 0 });
   const distance = (a: { x: number; y: number }, b: { x: number; y: number }) =>
     Math.hypot(a.x - b.x, a.y - b.y);
+  // Pointer positions and the box's rectangle are in screen px; the pan offset
+  // is applied inside the page's zoom (the host scale), so it is kept in the
+  // box's own px and converted at the boundary.
+  const zoomOfBox = () => cssZoomOf(boxRef.current);
   const pointFromClient = (clientX: number, clientY: number) => {
     const box = boxRef.current?.getBoundingClientRect();
     if (!box) return undefined;
     const center = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    const zoom = zoomOfBox();
     const baseX =
-      center.x + (clientX - center.x - transform.x) / transform.scale;
+      center.x + (clientX - center.x - transform.x * zoom) / transform.scale;
     const baseY =
-      center.y + (clientY - center.y - transform.y) / transform.scale;
+      center.y + (clientY - center.y - transform.y * zoom) / transform.scale;
     const imageRatio = image.width / image.height;
     const boxRatio = box.width / box.height;
     const rendered =
@@ -943,8 +965,10 @@ function HotspotImageSurface({
     currentTarget: HTMLDivElement;
     nativeEvent: { offsetX?: number; offsetY?: number };
   }) => {
-    const width = event.currentTarget.clientWidth;
-    const height = event.currentTarget.clientHeight;
+    // `offsetX` is in screen px, so it is measured against the box as drawn.
+    const drawn = event.currentTarget.getBoundingClientRect();
+    const width = drawn.width || event.currentTarget.clientWidth;
+    const height = drawn.height || event.currentTarget.clientHeight;
     const x = event.nativeEvent.offsetX;
     const y = event.nativeEvent.offsetY;
     if (!width || !height || !Number.isFinite(x) || !Number.isFinite(y))
@@ -1010,8 +1034,10 @@ function HotspotImageSurface({
             const dx = last.x - start.current.x;
             const dy = last.y - start.current.y;
             if (Math.hypot(dx, dy) > 6) start.current.moved = true;
-            if (transform.scale > 1)
-              setTransform({ ...transform, x: dx, y: dy });
+            if (transform.scale > 1) {
+              const zoom = zoomOfBox();
+              setTransform({ ...transform, x: dx / zoom, y: dy / zoom });
+            }
           }
         }}
         onPointerUp={(event) => {

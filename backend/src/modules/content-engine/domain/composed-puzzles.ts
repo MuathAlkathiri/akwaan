@@ -54,6 +54,12 @@ export const COMPOSED_PUZZLE_FAMILIES = [
   'size-distortion-illusion',
   'picture-initials',
   'wordle-single-guess',
+  'colour-pattern-position',
+  'balance-scale-weight',
+  'proportion-estimate',
+  'time-angle-intuition',
+  'structured-subitizing-count',
+  'visual-quantity-estimate',
 ] as const;
 
 export type ComposedPuzzleFamily = (typeof COMPOSED_PUZZLE_FAMILIES)[number];
@@ -102,6 +108,11 @@ import {
   composeObservation,
 } from './composed-observation';
 import { PATHS_VARIANTS, PathsFamily, composePaths } from './composed-paths';
+import {
+  NUMBERS_VARIANTS,
+  NumbersFamily,
+  composeNumbers,
+} from './composed-numbers';
 import { CUBE_NETS, Cell, cubeNetNormals, cubeNetOpposites } from './cube-nets';
 
 export { CUBE_NETS, cubeNetNormals, cubeNetOpposites };
@@ -139,6 +150,7 @@ export const COMPOSED_PUZZLE_VARIANTS = {
   ...OBSERVATION_VARIANTS,
   ...LETTERS_VARIANTS,
   ...WORDLE_VARIANTS,
+  ...NUMBERS_VARIANTS,
 } as const satisfies Record<ComposedPuzzleFamily, readonly string[]>;
 
 export interface ComposedPuzzle extends ComposedPuzzleDrawing {
@@ -1601,6 +1613,13 @@ export function composePuzzle(
   variantKey?: string,
 ): ComposedPuzzle {
   const variant = chooseVariant(familyKey, seed, variantKey);
+  if (familyKey in NUMBERS_VARIANTS) {
+    return composeNumbers(
+      familyKey as NumbersFamily,
+      seed,
+      variant,
+    ) as ComposedPuzzle;
+  }
   if (familyKey in PATHS_VARIANTS) {
     return composePaths(
       familyKey as PathsFamily,

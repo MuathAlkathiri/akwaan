@@ -21,6 +21,22 @@ const config = {
       },
     },
     extend: {
+      // Viewport heights that survive the host zoom (`components/layout/host-scale.ts`).
+      // A zoomed page multiplies `100vh` by its zoom, so a host screen drawn at
+      // 1.5× made every `min-h-screen` one and a half screens tall. Divided back
+      // out here; `--host-zoom` is unset off host screens, where nothing changes.
+      height: {
+        screen: "calc(100vh / var(--host-zoom, 1))",
+        dvh: "calc(100dvh / var(--host-zoom, 1))",
+      },
+      minHeight: {
+        screen: "calc(100vh / var(--host-zoom, 1))",
+        dvh: "calc(100dvh / var(--host-zoom, 1))",
+      },
+      maxHeight: {
+        screen: "calc(100vh / var(--host-zoom, 1))",
+        dvh: "calc(100dvh / var(--host-zoom, 1))",
+      },
       fontFamily: {
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],

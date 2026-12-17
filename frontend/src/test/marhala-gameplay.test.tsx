@@ -910,7 +910,7 @@ describe("the opposing team's phone", () => {
   it("waits during the other team's decision", () => {
     render(<MarhalaPhonePanel runtime={runtime(opposingState(), [])} />);
     expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
-      "دور الفريق الآخر",
+      "عيونكم على التلفزيون",
     );
     expect(screen.queryByTestId("marhala-band-choices")).toBeNull();
   });
@@ -939,7 +939,7 @@ describe("the opposing team's phone", () => {
     );
     expect(screen.queryByTestId("marhala-answer-form")).toBeNull();
     expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
-      "الفريق الآخر يجيب",
+      "عيونكم على التلفزيون",
     );
   });
 

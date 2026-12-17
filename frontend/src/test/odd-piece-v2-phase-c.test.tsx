@@ -74,6 +74,19 @@ beforeEach(() => {
 });
 
 describe("Odd Piece V2 Phase C player surface", () => {
+  it("sends a team that spent its attempt to the television", () => {
+    render(
+      <OddPieceGameplayPanel
+        runtime={runtime(v2State({ canClaim: false, attemptUsed: true }))}
+        actor="participant"
+      />,
+    );
+    const calm = screen.getByTestId("odd-piece-v2-phone-waiting");
+    expect(calm).toHaveTextContent("عيونكم على التلفزيون");
+    expect(calm).toHaveTextContent("راحت فرصتكم في هالصورة.");
+    expect(screen.queryByTestId("odd-piece-v2-phone-image")).toBeNull();
+  });
+
   it("keeps the modified image mounted and submits one normalized tap from the answer phone", () => {
     const { container } = render(
       <OddPieceGameplayPanel

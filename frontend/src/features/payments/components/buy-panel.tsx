@@ -7,7 +7,7 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { Loader2, X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRedeemGiftCode } from "@/features/entitlements/api/token-balance";
-import { spokenMatches } from "@/features/entitlements/components/launch-allowance";
+import { spokenMatches } from "@/features/entitlements/spoken-matches";
 import apiClient from "@/lib/api/client";
 import { getApiErrorMessage } from "@/lib/utils";
 import {
@@ -90,7 +90,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="شراء مباريات"
-      className="w-[min(22rem,calc(100vw-1.5rem))] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-right shadow-[6px_8px_0_hsl(var(--brand-navy))] outline-none"
+      className="w-[min(22rem,calc(100vw/var(--host-zoom,1)_-_1.5rem))] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-right shadow-[6px_8px_0_hsl(var(--brand-navy))] outline-none"
     >
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
@@ -121,9 +121,14 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
                 التجربة الحالية بالدعوة: حط كود الدعوة تحت عشان تلعب. والشراء ما
                 انفتح للحين.
               </>
+            ) : !catalogue.weeklyFreeMatches ? (
+              <>
+                أول مباراة لكل حساب مجانية. والشراء ما انفتح للحين.
+              </>
             ) : (
               <>
-                أول شهر ببلاش: 3 مباريات كل أسبوع لكل حساب
+                أول شهر ببلاش: {spokenMatches(catalogue.weeklyFreeMatches)} كل
+                أسبوع لكل حساب
                 {closesOn ? `، لين ${closesOn}` : ""}. والشراء ما انفتح للحين.
               </>
             )}

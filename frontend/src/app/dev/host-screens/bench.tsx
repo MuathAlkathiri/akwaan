@@ -1,0 +1,422 @@
+"use client";
+
+import { useMemo } from "react";
+import { useSearchParams } from "next/navigation";
+import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
+import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
+import { MatchHostScreen } from "@/features/live-game-session/match/components/match-host-screen";
+import type {
+  LiveSessionMatchSnapshot,
+  MatchSlotKey,
+  UnifiedBoardPosition,
+} from "@/features/live-game-session/match/types/match";
+import type {
+  GameplayRuntimeSnapshot,
+  LiveSessionSnapshot,
+} from "@/features/live-game-session/model";
+import { ScopeOrbit } from "@/features/worlds/components/scope-orbit";
+import type { PlayableScope } from "@/features/worlds/types";
+import { BENCH_MECHANICS } from "./fixtures";
+import type { MechanicBenchFixture } from "./fixtures/types";
+
+/**
+ * A layout bench for the host's Match screens, not a game.
+ *
+ * It feeds the real `MatchHostScreen` — shell, HUD, `FitStage`, router and
+ * every mechanic's own screen — a hand-written snapshot, so each host screen
+ * can be looked at on any screen size without a server. Values are
+ * illustrative placeholders for layout only, not verified content.
+ *
+ * `?screen=waiting|board|preflight|complete`
+ * `?screen=challenge&mechanic=<key>[&variant=<name>]`
+ * `?screen=result&mechanic=<key>[&variant=<name>]`
+ * `?screen=orbit` — the Scope ring alone, for checking its drag under zoom
+ */
+
+const NOW = "2026-12-15T18:00:00.000Z";
+const SLOTS: MatchSlotKey[] = ["slot_1", "slot_2", "slot_3", "slot_4"];
+const WORLDS = [
+  { id: "world-football", name: "كرة القدم" },
+  { id: "world-anime", name: "الأنمي" },
+  { id: "world-games", name: "ألعاب الفيديو" },
+];
+const SCOPES = [
+  ["الدوري السعودي", "كأس العالم", "دوري أبطال أوروبا", "أساطير الكرة"],
+  ["ون بيس", "ناروتو", "هجوم العمالقة", "كونان"],
+  ["ماينكرافت", "جي تي أيه", "ريزدنت إيفل", "فالورانت"],
+];
+
+const clock = {
+  allocatedMs: 0,
+  consumedMs: 0,
+  remainingMs: 0,
+  running: false,
+  expired: false,
+};
+
+const PARTICIPANTS = [
+  ["p-a1", "محمد", "team-a", "lion"],
+  ["p-a2", "سارة", "team-a", "star"],
+  ["p-b1", "خالد", "team-b", "rocket"],
+  ["p-b2", "نورة", "team-b", "moon"],
+].map(([id, displayName, teamId, avatarKey]) => ({
+  id: id!,
+  displayName: displayName!,
+  role: "team-player" as const,
+  teamId: teamId!,
+  ready: true,
+  joinedAt: NOW,
+  connected: true,
+  connectedDeviceCount: 1,
+  lastSeenAt: NOW,
+  presence: "connected" as const,
+  avatarKey: avatarKey!,
+}));
+
+function fixtureFor(key: string | null): MechanicBenchFixture {
+  return (key ? BENCH_MECHANICS[key] : undefined) ??
+    Object.values(BENCH_MECHANICS)[0]!;
+}
+
+function positions(active?: MechanicBenchFixture): UnifiedBoardPosition[] {
+  const mechanics = Object.values(BENCH_MECHANICS);
+  return WORLDS.flatMap((world, occurrenceIndex) =>
+    SLOTS.map((slotKey, index) => {
+      const n = occurrenceIndex * 4 + index;
+      const mechanic =
+        n === 0 && active ? active : mechanics[n % mechanics.length]!;
+      return {
+        positionKey: `${occurrenceIndex}#${slotKey}`,
+        occurrenceIndex,
+        worldId: world.id,
+        worldName: world.name,
+        slotKey,
+        challengeTypeId: `type-${mechanic.challengeKey}`,
+        challengeKey: mechanic.challengeKey,
+        challengeName: mechanic.challengeName,
+        requiresPhones: mechanic.requiresPhones,
+        launchability: "launchable" as const,
+        // A board mid-Match: some done, one spent, the rest open.
+        status:
+          n === 0 && active
+            ? ("in_progress" as const)
+            : n === 3 || n === 6
+              ? ("completed" as const)
+              : ("available" as const),
+        ...(n === 9 ? { contentSpent: true as const } : {}),
+        ...(n === 3 || n === 6
+          ? {
+              completedAt: NOW,
+              scoreSummary: [
+                { teamId: "team-a", signedTotal: n === 3 ? 1 : 0, displayTotal: n === 3 ? 1 : 0 },
+                { teamId: "team-b", signedTotal: n === 6 ? 1 : 0, displayTotal: n === 6 ? 1 : 0 },
+              ],
+            }
+          : {}),
+      };
+    }),
+  );
+}
+
+function buildSnapshot(
+  screen: string,
+  mechanic: MechanicBenchFixture,
+  variant: string | null,
+): LiveSessionSnapshot {
+  const totals = [
+    { teamId: "team-a", signedTotal: 4, displayTotal: 4 },
+    { teamId: "team-b", signedTotal: 3, displayTotal: 3 },
+  ];
+  const stageKey =
+    screen === "challenge"
+      ? "challenge"
+      : screen === "result"
+        ? "challenge_result"
+        : screen === "preflight"
+          ? "preflight"
+          : screen === "complete"
+            ? "match_complete"
+            : "board";
+  const result =
+    (variant && mechanic.resultVariants?.[variant]) || mechanic.result;
+  const active =
+    screen === "challenge" || screen === "result" || screen === "preflight"
+      ? mechanic
+      : undefined;
+  const board = positions(active);
+  const first = board[0]!;
+  const scopes = SCOPES[0]!.map((name, index) => ({
+    scopeId: `scope-0-${index}`,
+    name,
+  }));
+
+  const match = {
+    id: "match-bench",
+    revision: 40,
+    status: screen === "complete" ? "completed" : "active",
+    stage: {
+      key: stageKey,
+      enteredAt: NOW,
+      minimumDisplayDurationMs: 0,
+      audioCue: null,
+      animationCue: null,
+    },
+    unified: {
+      occurrences: WORLDS.map((world, occurrenceIndex) => ({
+        occurrenceIndex,
+        worldId: world.id,
+        worldName: world.name,
+        selectedScopeIds: SCOPES[occurrenceIndex]!.map(
+          (_, index) => `scope-${occurrenceIndex}-${index}`,
+        ),
+        selectedScopes: SCOPES[occurrenceIndex]!.map((name, index) => ({
+          scopeId: `scope-${occurrenceIndex}-${index}`,
+          name,
+        })),
+        subtotals: [],
+      })),
+      board: {
+        positions: board,
+        totalPositionCount: 12,
+        completedPositionCount: 2,
+      },
+      selectingTeamId: "team-a",
+      ...(screen === "preflight"
+        ? {
+            preflight: {
+              positionKey: first.positionKey,
+              occurrenceIndex: 0,
+              slotKey: first.slotKey,
+              worldId: first.worldId,
+              worldName: first.worldName,
+              challengeTypeId: first.challengeTypeId,
+              challengeKey: mechanic.challengeKey,
+              challengeName: mechanic.challengeName,
+              requiresPhones: mechanic.requiresPhones,
+              selectedScopes: scopes,
+              ...(mechanic.requiresPhones
+                ? {
+                    join: {
+                      joinCode: "KX42QZ",
+                      joinPath: "/join/live-session/KX42QZ",
+                    },
+                    requirement: {
+                      minParticipantsPerTeam: 1,
+                      requiresBothTeams: true,
+                    },
+                  }
+                : {}),
+              teams: [
+                ["team-a", "أسود الشمال"],
+                ["team-b", "صقور الرياض"],
+              ].map(([teamId, teamName]) => ({
+                teamId: teamId!,
+                teamName: teamName!,
+                connectedCount: 2,
+                minimum: 1,
+                ready: true,
+                participants: PARTICIPANTS.filter(
+                  (person) => person.teamId === teamId,
+                ).map((person) => ({
+                  participantId: person.id,
+                  displayName: person.displayName,
+                  connected: true,
+                })),
+              })),
+              allTeamsReady: true,
+              readyToLaunch: true,
+              blockingReasons: [],
+              selectingTeamId: "team-a",
+              preparedAt: NOW,
+            },
+          }
+        : {}),
+    },
+    ...(screen === "challenge"
+      ? {
+          currentChallenge: {
+            occurrenceIndex: 0,
+            slotKey: first.slotKey,
+            challengeKey: mechanic.challengeKey,
+            runtimeId: "runtime-bench",
+            startedAt: NOW,
+          },
+        }
+      : {}),
+    doubles: [
+      { teamId: "team-a", status: "available" },
+      { teamId: "team-b", status: "consumed" },
+    ],
+    scoring: { matchTotals: totals, worldSubtotals: [] },
+    standings: [
+      { ...totals[0]!, name: "أسود الشمال" },
+      { ...totals[1]!, name: "صقور الرياض" },
+    ],
+    ...(screen === "result"
+      ? {
+          challengeResult: {
+            id: "result-bench",
+            positionKey: first.positionKey,
+            occurrenceIndex: 0,
+            slotKey: first.slotKey,
+            worldId: first.worldId,
+            worldName: first.worldName,
+            challengeTypeId: first.challengeTypeId,
+            challengeKey: mechanic.challengeKey,
+            challengeName: mechanic.challengeName,
+            selectedScopeIds: scopes.map((scope) => scope.scopeId),
+            winnerTeamId: result.winnerTeamId,
+            tie: result.tie ?? false,
+            matchPoints: [
+              {
+                teamId: "team-a",
+                points: result.winnerTeamId === "team-a" ? 1 : 0,
+              },
+              {
+                teamId: "team-b",
+                points: result.winnerTeamId === "team-b" ? 1 : 0,
+              },
+            ],
+            details: result.details,
+            startedAt: NOW,
+            completedAt: NOW,
+          },
+        }
+      : {}),
+    ...(screen === "complete"
+      ? {
+          result: {
+            teams: totals,
+            winnerTeamId: "team-a",
+            tie: false,
+            worlds: WORLDS.map((world, occurrenceIndex) => ({
+              occurrenceIndex,
+              worldId: world.id,
+              subtotals: [
+                { teamId: "team-a", signedTotal: 2 - (occurrenceIndex % 2), displayTotal: 2 - (occurrenceIndex % 2) },
+                { teamId: "team-b", signedTotal: 1 + (occurrenceIndex % 2), displayTotal: 1 + (occurrenceIndex % 2) },
+              ],
+              completedAt: NOW,
+            })),
+          },
+        }
+      : {}),
+    availableActions: [
+      "match:launch-challenge",
+      "match:cancel",
+      "match:continue",
+      "match:adjust-score",
+    ],
+  } as unknown as LiveSessionMatchSnapshot;
+
+  const variants = mechanic.challenge;
+  const chosen =
+    (variant && variants[variant]) ?? Object.values(variants)[0]!;
+  const gameplay =
+    screen === "challenge"
+      ? ({
+          runtimeId: "runtime-bench",
+          sessionId: "session-bench",
+          revision: 7,
+          mode: { key: mechanic.modeKey, version: 1, stateSchemaVersion: 1 },
+          availableActions: [],
+          ...chosen,
+        } as unknown as GameplayRuntimeSnapshot)
+      : undefined;
+
+  return {
+    sessionId: "session-bench",
+    mode: { key: "unified-match", version: 1 },
+    status: screen === "waiting" ? "waiting" : "active",
+    revision: 40,
+    serverTimestamp: NOW,
+    activeTeamId: "team-a",
+    round: { number: 1 },
+    teams: [
+      // The bomb draws from the team clocks: one running, one waiting.
+      { id: "team-a", name: "أسود الشمال", active: true, colorId: "gold", captainParticipantId: "p-a1", clock: { allocatedMs: 45000, consumedMs: 13000, remainingMs: 32000, startedAt: NOW, running: true, expired: false } },
+      { id: "team-b", name: "صقور الرياض", active: true, colorId: "mint", captainParticipantId: "p-b1", clock: { ...clock, allocatedMs: 45000, remainingMs: 38000, consumedMs: 7000 } },
+    ],
+    participants: PARTICIPANTS,
+    readiness: {
+      canMarkSessionReady: true,
+      readyPlayers: 4,
+      totalPlayers: 4,
+      readyTeamIds: ["team-a", "team-b"],
+    },
+    ...(gameplay ? { gameplay } : {}),
+    match,
+    availableActions: ["session:start"],
+    createdAt: NOW,
+    startedAt: NOW,
+    lastTransitionAt: NOW,
+    expiresAt: "2026-12-16T18:00:00.000Z",
+  } as unknown as LiveSessionSnapshot;
+}
+
+const noop = () => undefined;
+
+/** Eight Scopes: a full ring, every capsule visible, centred on the World. */
+const ORBIT_SCOPES = SCOPES.flat()
+  .slice(0, 8)
+  .map(
+    (name, index) =>
+      ({
+        id: `scope-${index}`,
+        worldId: "world-football",
+        name,
+        slug: `scope-${index}`,
+        sortOrder: index,
+        readyContentItemCount: 40,
+        usableSlots: [],
+      }) as unknown as PlayableScope,
+  );
+
+function OrbitBench() {
+  return (
+    <div className="mx-auto w-full max-w-3xl p-6">
+      <ScopeOrbit
+        scopes={ORBIT_SCOPES}
+        selectedScopeIds={[]}
+        complete={false}
+        onToggle={noop}
+        animateOpen={false}
+      />
+    </div>
+  );
+}
+
+export function HostScreensBench() {
+  const params = useSearchParams();
+  const screen = params.get("screen") ?? "board";
+  if (screen === "orbit") return <OrbitBench />;
+  return <MatchBench screen={screen} />;
+}
+
+function MatchBench({ screen }: { screen: string }) {
+  const params = useSearchParams();
+  const mechanic = fixtureFor(params.get("mechanic"));
+  const variant = params.get("variant");
+  const snapshot = useMemo(
+    () => buildSnapshot(screen, mechanic, variant),
+    [screen, mechanic, variant],
+  );
+  // The bench's clock stands still at the snapshot's own instant, so a
+  // countdown reads the same in every screenshot.
+  const receivedAt = useMemo(() => Date.parse(NOW), []);
+  const value = {
+    snapshot,
+    connection: "connected",
+    snapshotReceivedAtMs: receivedAt,
+    command: noop,
+    gameplayCommand: noop,
+    resync: noop,
+  } as never;
+  return (
+    <LiveSessionContext.Provider value={value}>
+      <LiveSessionClockContext.Provider value={receivedAt}>
+        <MatchHostScreen />
+      </LiveSessionClockContext.Provider>
+    </LiveSessionContext.Provider>
+  );
+}

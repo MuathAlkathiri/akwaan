@@ -172,24 +172,35 @@ export class LaunchCampaignService {
   }
 
   /**
-   * The one Match every account gets for nothing.
+   * Whether the one Match every account gets for nothing is still there.
    *
    * "First" means the account has never started one, free or paid — so an
    * account that played through the launch month does not get another when it
    * ends, and one that bought before ever playing still gets this.
+   *
+   * The only copy of the rule: what the home page promises and what starting
+   * a Match gives are both answered here.
    */
+  async firstMatchFree(
+    accountId: string,
+    transaction?: ClientSession,
+  ): Promise<boolean> {
+    // By invitation only, nothing is free — the first Match included.
+    if (this.inviteOnly()) return false;
+    if ((await this.campaign.claimedEver(accountId, transaction)) > 0) {
+      return false;
+    }
+    const history = await this.tokens.history(accountId, 200);
+    return !history.some((movement) => movement.entry.reason === 'match.start');
+  }
+
+  /** Takes the free first Match, if this account still has it. */
   private async claimFirstMatch(
     accountId: string,
     matchId: string,
     transaction?: ClientSession,
   ): Promise<boolean> {
-    if ((await this.campaign.claimedEver(accountId, transaction)) > 0) {
-      return false;
-    }
-    const history = await this.tokens.history(accountId, 200);
-    if (history.some((movement) => movement.entry.reason === 'match.start')) {
-      return false;
-    }
+    if (!(await this.firstMatchFree(accountId, transaction))) return false;
     return this.campaign.claim(
       { accountId, windowKey: FIRST_MATCH_WINDOW, slot: 1, matchId },
       transaction,

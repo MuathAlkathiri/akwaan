@@ -1,7 +1,7 @@
 import { createHash } from 'crypto';
 
 /**
- * Pinned «تقليد الصوت» clips for the Music and Movies Worlds.
+ * Pinned «تقليد الصوت» clips for the Music, Anime and Movies Worlds.
  *
  * A model asked for a voice-mimic item names a song from memory, and the
  * enricher then guesses where the part sits inside a 30-second store
@@ -34,19 +34,35 @@ export const MUSIC_SCOPE_KEYS = [
 ] as const;
 export type MusicScopeKey = (typeof MUSIC_SCOPE_KEYS)[number];
 
-/** The Movies Scopes a clip can belong to (2026-12-14). */
+/** The Anime Scopes a pinned voice-mimic clip can belong to. */
+export const ANIME_SCOPE_KEYS = [
+  'attack-on-titan',
+  'bleach',
+  'demon-slayer',
+  'dragon-ball',
+  'jujutsu-kaisen',
+  'naruto',
+  'one-piece',
+] as const;
+export type AnimeScopeKey = (typeof ANIME_SCOPE_KEYS)[number];
+
+/** The Movies Scopes a pinned voice-mimic clip can belong to (2026-12-14). */
 export const MOVIES_SCOPE_KEYS = [
   'superheroes',
   'fantasy',
   'disney-pixar',
   'movies-mix',
 ] as const;
+export type MoviesScopeKey = (typeof MOVIES_SCOPE_KEYS)[number];
 
-/** Every Scope a pinned clip may name: no key is shared between the two Worlds. */
-export const VOICE_MIMIC_SCOPE_KEYS: readonly string[] = [
+/** Every Scope a pinned clip may name: no key is shared between Worlds. */
+export const PINNED_VOICE_MIMIC_SCOPE_KEYS = [
   ...MUSIC_SCOPE_KEYS,
+  ...ANIME_SCOPE_KEYS,
   ...MOVIES_SCOPE_KEYS,
-];
+] as const;
+export type PinnedVoiceMimicScopeKey =
+  (typeof PINNED_VOICE_MIMIC_SCOPE_KEYS)[number];
 
 /** A clip lasts at least this long: shorter is not a moment anyone can copy. */
 export const PINNED_CLIP_MIN_SECONDS = 2;
@@ -59,7 +75,7 @@ export const PINNED_RECORD_MAX_SECONDS = 8;
 export interface PinnedVoiceMimicClip {
   /** Unique kebab-case key, e.g. `saudi-music-al-amaken-aah`. */
   key: string;
-  /** One of the ten Music or four Movies Scopes. */
+  /** One of the Music, Anime or Movies Scopes. */
   scopeKey: string;
   /** The question as players read it, in lively Saudi Arabic. */
   promptAr: string;
@@ -464,6 +480,309 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     startSeconds: 12,
     durationSeconds: 4,
   },
+
+  // ── Anime: attack-on-titan (owner curated 2026-12-15) ───────────────────
+  {
+    key: 'vm-aot-erwin-sasageyo',
+    scopeKey: 'attack-on-titan',
+    promptAr: 'قلّد صرخة إيروين سميث الأسطورية «شينزو وو ساساغيو!»',
+    characterOrSource: 'إيروين سميث — هجوم العمالقة',
+    clipKind: 'speech',
+    referenceTranscript: 'Shinzou wo sasageyo!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'mui-x9s7DQU' },
+    startSeconds: 31,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-aot-levi-kenny',
+    scopeKey: 'attack-on-titan',
+    promptAr: 'قلّد صرخة ليفاي أكرمان الشهيرة «كينييي!»',
+    characterOrSource: 'ليفاي أكرمان — هجوم العمالقة',
+    clipKind: 'speech',
+    referenceTranscript: 'Kenny!',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'kpwtHgo_Cd4' },
+    startSeconds: 1,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-aot-eren-tatakae',
+    scopeKey: 'attack-on-titan',
+    promptAr: 'قلّد إيرين ييغر وهو يقول «تاتاكاي! تاتاكاي!»',
+    characterOrSource: 'إيرين ييغر — هجوم العمالقة',
+    clipKind: 'speech',
+    referenceTranscript: 'Tatakae! Tatakae!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'CxiF9Mahu8g' },
+    startSeconds: 10,
+    durationSeconds: 4,
+  },
+
+  // ── Anime: naruto (owner curated 2026-12-15) ────────────────────────────
+  {
+    key: 'vm-naruto-pain-shinra-tensei',
+    scopeKey: 'naruto',
+    promptAr: 'قلّد باين وهو يطلق «شينرا تينسي!»',
+    characterOrSource: 'باين — ناروتو شيبودن',
+    clipKind: 'speech',
+    referenceTranscript: 'Shinra Tensei!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'zfnY6MAgExw' },
+    startSeconds: 38,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-naruto-rasengan',
+    scopeKey: 'naruto',
+    promptAr: 'قلّد صرخة ناروتو الشهيرة «راسينغان!»',
+    characterOrSource: 'ناروتو أوزوماكي — ناروتو',
+    clipKind: 'speech',
+    referenceTranscript: 'Rasengan!',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'R0ClAZz1gZs' },
+    startSeconds: 7,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-naruto-madara-laugh',
+    scopeKey: 'naruto',
+    promptAr: 'قلّد ضحكة مادارا أوتشيها الشريرة!',
+    characterOrSource: 'مادارا أوتشيها — ناروتو شيبودن',
+    clipKind: 'sound-effect',
+    referenceTranscript: 'Madara Uchiha evil laugh',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: '7wnkSJyrCME' },
+    startSeconds: 6,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-naruto-guy-dynamic-entry',
+    scopeKey: 'naruto',
+    promptAr: 'قلّد دخلة مايت غاي الحماسية «دايناميك إنتري!»',
+    characterOrSource: 'مايت غاي — ناروتو',
+    clipKind: 'speech',
+    referenceTranscript: 'Dynamic Entry!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'DkN0nSzRRag' },
+    startSeconds: 3,
+    durationSeconds: 4,
+  },
+
+  // ── Anime: one-piece (owner curated 2026-12-15) ─────────────────────────
+  {
+    key: 'vm-op-blackbeard-zehahaha',
+    scopeKey: 'one-piece',
+    promptAr: 'قلّد ضحكة اللحية السوداء الأيقونية «زيهاهاهاها!»',
+    characterOrSource: 'مارشال دي تيتش (اللحية السوداء) — ون بيس',
+    clipKind: 'sound-effect',
+    referenceTranscript: 'Zehahahaha!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'vC7Z1uxgBQ8' },
+    startSeconds: 0,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-op-brook-yohohoho',
+    scopeKey: 'one-piece',
+    promptAr: 'قلّد ضحكة بروك الشهيرة «يوهوهوهوهو!»',
+    characterOrSource: 'بروك — ون بيس',
+    clipKind: 'sound-effect',
+    referenceTranscript: 'Yohohohoho!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'dxbjHLCJB74' },
+    startSeconds: 0,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-op-luffy-kaizoku-ou',
+    scopeKey: 'one-piece',
+    promptAr: 'قلّد لوفي وهو يصرخ «كايزوكو أو ني أوري وا نارو!»',
+    characterOrSource: 'مونكي دي لوفي — ون بيس',
+    clipKind: 'speech',
+    referenceTranscript: 'Kaizoku ou ni ore wa naru!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'DU2hkgUp-G8' },
+    startSeconds: 1,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-op-whitebeard-one-piece',
+    scopeKey: 'one-piece',
+    promptAr: 'قلّد صرخة اللحية البيضاء «ون بيس وا جيتسوزاي سورو!»',
+    characterOrSource: 'إدوارد نيوجيت (اللحية البيضاء) — ون بيس',
+    clipKind: 'speech',
+    referenceTranscript: 'One Piece wa jitsuzai suru!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'Cshu4gPOBMI' },
+    startSeconds: 6,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-op-doflamingo-laugh',
+    scopeKey: 'one-piece',
+    promptAr: 'قلّد ضحكة دوفلامينغو الشريرة «فوفوفوفوفو!»',
+    characterOrSource: 'دونكيهوتي دوفلامينغو — ون بيس',
+    clipKind: 'sound-effect',
+    referenceTranscript: 'Fufufufufu!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'nqBxdF7chCQ' },
+    startSeconds: 3,
+    durationSeconds: 4,
+  },
+
+  // ── Anime: dragon-ball (owner curated 2026-12-15) ───────────────────────
+  {
+    key: 'vm-db-vegeta-final-flash',
+    scopeKey: 'dragon-ball',
+    promptAr: 'قلّد صرخة فيجيتا الشهيرة «فاينال فلاش!»',
+    characterOrSource: 'فيجيتا — دراغون بول زد',
+    clipKind: 'speech',
+    referenceTranscript: 'Final Flash!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'CQQH913Xfic' },
+    startSeconds: 0,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-db-frieza-laugh',
+    scopeKey: 'dragon-ball',
+    promptAr: 'قلّد ضحكة فريزا المتعجرفة «أوهوهوهوهو!»',
+    characterOrSource: 'فريزا — دراغون بول',
+    clipKind: 'sound-effect',
+    referenceTranscript: 'Ohohohoho!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'V4gMCLN6Emo' },
+    startSeconds: 3,
+    durationSeconds: 4,
+  },
+
+  // ── Anime: jujutsu-kaisen (owner curated 2026-12-15) ────────────────────
+  {
+    key: 'vm-jjk-gojo-muryokusho',
+    scopeKey: 'jujutsu-kaisen',
+    promptAr: 'قلّد غوجو ساتورو وهو يفتح مجاله «ريويكي تينكاي: موريوكوشو!»',
+    characterOrSource: 'غوجو ساتورو — جوجوتسو كايسن',
+    clipKind: 'speech',
+    referenceTranscript: 'Ryoiki Tenkai: Muryokusho!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'nmvkhLz8t7I' },
+    startSeconds: 17,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-jjk-sukuna-fukuma-mizushi',
+    scopeKey: 'jujutsu-kaisen',
+    promptAr: 'قلّد سوكونا وهو يفتح مجاله «ريويكي تينكاي: فوكوما ميزوشي!»',
+    characterOrSource: 'ريومن سوكونا — جوجوتسو كايسن',
+    clipKind: 'speech',
+    referenceTranscript: 'Ryoiki Tenkai: Fukuma Mizushi!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'jJKJ0dfyqcE' },
+    startSeconds: 2,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-jjk-todo-besto-friendo',
+    scopeKey: 'jujutsu-kaisen',
+    promptAr: 'قلّد صرخة آوي تودو الحماسية «ماي بيستو فريندو!»',
+    characterOrSource: 'آوي تودو — جوجوتسو كايسن',
+    clipKind: 'speech',
+    referenceTranscript: 'My besto friendo!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'gqE0mXna89Q' },
+    startSeconds: 1,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-jjk-gojo-daijoubu',
+    scopeKey: 'jujutsu-kaisen',
+    promptAr: 'قلّد ثقة غوجو ساتورو وهو يقول «دايجوبو، بوكو سايكيو داكارا!»',
+    characterOrSource: 'غوجو ساتورو — جوجوتسو كايسن',
+    clipKind: 'speech',
+    referenceTranscript: 'Daijoubu, boku saikyou dakara!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'TVh6KOhZV0M' },
+    startSeconds: 0,
+    durationSeconds: 4,
+  },
+
+  // ── Anime: demon-slayer (owner curated 2026-12-15) ──────────────────────
+  {
+    key: 'vm-ds-rengoku-umai',
+    scopeKey: 'demon-slayer',
+    promptAr: 'قلّد رينغوكو وهو يأكل ويصرخ «أوماااي!»',
+    characterOrSource: 'كيوجورو رينغوكو — قاتل الشياطين',
+    clipKind: 'speech',
+    referenceTranscript: 'Umai!',
+    maxRecordSeconds: 5,
+    source: { youtubeVideoId: 'Ez84zH5Hh94' },
+    startSeconds: 2,
+    durationSeconds: 3,
+  },
+  {
+    key: 'vm-ds-zenitsu-nezuko',
+    scopeKey: 'demon-slayer',
+    promptAr: 'قلّد صرخة زينيتسو وهو ينادي «نيزوكو تشاااان!»',
+    characterOrSource: 'زينيتسو أغاتسوما — قاتل الشياطين',
+    clipKind: 'speech',
+    referenceTranscript: 'Nezuko-chan!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'I6fq-hBjp2A' },
+    startSeconds: 8,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-ds-tanjiro-hinokami',
+    scopeKey: 'demon-slayer',
+    promptAr: 'قلّد تانجيرو وهو يطلق «هينوكامي كاغورا!»',
+    characterOrSource: 'تانجيرو كامادو — قاتل الشياطين',
+    clipKind: 'speech',
+    referenceTranscript: 'Hinokami Kagura!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'h9DMv7ChSHo' },
+    startSeconds: 9,
+    durationSeconds: 4,
+  },
+
+  // ── Anime: bleach (owner curated 2026-12-15) ────────────────────────────
+  {
+    key: 'vm-bleach-ichigo-getsuga',
+    scopeKey: 'bleach',
+    promptAr: 'قلّد صرخة إيتشيغو الشهيرة «غيتسوغا تينشو!»',
+    characterOrSource: 'إيتشيغو كوروساكي — بليتش',
+    clipKind: 'speech',
+    referenceTranscript: 'Getsuga Tenshou!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'c1l0kupv2kM' },
+    startSeconds: 11,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-bleach-ikkaku-bankai',
+    scopeKey: 'bleach',
+    promptAr: 'قلّد صرخة إيكاكو المجنونة «باااانكاااااي!»',
+    characterOrSource: 'إيكاكو مادارامي — بليتش',
+    clipKind: 'speech',
+    referenceTranscript: 'Bankai!',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'qPm3lEerKEQ' },
+    startSeconds: 7,
+    durationSeconds: 4,
+  },
+  {
+    key: 'vm-bleach-aizen-yare-yare',
+    scopeKey: 'bleach',
+    promptAr: 'قلّد آيزن بصوته الهادئ الواثق وهو يقول «ياري ياري...»',
+    characterOrSource: 'سوسكي آيزن — بليتش',
+    clipKind: 'speech',
+    referenceTranscript: 'Yare yare',
+    maxRecordSeconds: 6,
+    source: { youtubeVideoId: 'eb4x0oAFtCg' },
+    startSeconds: 6,
+    durationSeconds: 4,
+  },
+
   // Movies (2026-12-14), from movies-voice-mimic-clips-pinned.json.
   {
     key: 'vm-mv-ironman-iam',
@@ -713,8 +1032,12 @@ export function validatePinnedVoiceMimicClips(
     } else {
       keys.add(clip.key);
     }
-    if (!VOICE_MIMIC_SCOPE_KEYS.includes(String(clip?.scopeKey))) {
-      errors.push(`${at}: scopeKey must be one of the Music or Movies Scopes`);
+    if (
+      !PINNED_VOICE_MIMIC_SCOPE_KEYS.includes(
+        clip?.scopeKey as PinnedVoiceMimicScopeKey,
+      )
+    ) {
+      errors.push(`${at}: scopeKey must be a supported pinned Scope`);
     }
     for (const field of [
       'promptAr',

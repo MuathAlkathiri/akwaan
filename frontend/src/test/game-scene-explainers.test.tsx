@@ -348,7 +348,7 @@ describe("GameScene unified explainers", () => {
     expect(screen.getByTestId("odd-piece-result-puzzle-0")).toBeInTheDocument();
     expect(
       screen.getByTestId("challenge-result-continue-preview"),
-    ).toHaveTextContent("العودة إلى الأكوان");
+    ).toHaveTextContent("العودة للوحة");
     expect(screen.queryByTestId("challenge-result-continue")).toBeNull();
     expect(screen.getByText(/عالم السيارات/)).toBeInTheDocument();
     expect(screen.getAllByTestId("participant-waiting")).toHaveLength(2);

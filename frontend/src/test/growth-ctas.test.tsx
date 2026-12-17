@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -195,7 +195,7 @@ describe("staging growth CTAs", () => {
     );
   });
 
-  it("offers join-by-code and how-to-play in the Hero and random selection in the Worlds section", async () => {
+  it("offers join-by-code and how-to-play in the Hero, and no random pick in the Worlds section", async () => {
     render(
       <QueryClientProvider client={makeClient()}>
         <WorldsHome />
@@ -216,12 +216,8 @@ describe("staging growth CTAs", () => {
     await userEvent.click(screen.getByTestId("hero-join-code-submit"));
     expect(nav.push).toHaveBeenCalledWith("/join/live-session/YQ6WBTN");
 
-    const randomButton = await screen.findByTestId("worlds-home-random-pick");
-    await userEvent.click(randomButton);
-
-    await waitFor(() => {
-      expect(screen.getByTestId("worlds-home-start")).not.toBeDisabled();
-    });
+    await screen.findByRole("button", { name: "كرة القدم" });
+    expect(screen.queryByTestId("worlds-home-random-pick")).toBeNull();
   });
 
   it("renders role-aware share, WhatsApp, and PNG card CTAs on match completion without cluttering the TV screen", () => {

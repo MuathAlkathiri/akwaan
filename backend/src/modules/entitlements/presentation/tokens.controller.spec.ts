@@ -24,15 +24,19 @@ function controllerWith(overrides: Partial<TokenLedgerService> = {}) {
   const campaign = {
     allowanceFor: jest.fn(async () => undefined),
     status: jest.fn(() => ({ open: false })),
+    firstMatchFree: jest.fn(async () => true),
   };
+  const gifts = { redeemedBy: jest.fn(async () => ['BETA']) };
   return {
     controller: new TokensController(
       tokens,
       campaign as never,
-      {} as never,
+      gifts as never,
       {} as never,
     ),
     tokens,
+    campaign,
+    gifts,
   };
 }
 
@@ -69,6 +73,20 @@ describe('who may reach a balance', () => {
     await controller.myBalance({ id: 'account-9' } as never);
 
     expect(tokens.balanceOf).toHaveBeenCalledWith('account-9');
+  });
+
+  it('says whether the first Match is still free, and which codes were used', async () => {
+    const { controller, campaign, gifts } = controllerWith();
+
+    await expect(
+      controller.myBalance({ id: 'account-9' } as never),
+    ).resolves.toMatchObject({
+      balance: 4,
+      firstMatchFree: true,
+      giftCodesRedeemed: ['BETA'],
+    });
+    expect(campaign.firstMatchFree).toHaveBeenCalledWith('account-9');
+    expect(gifts.redeemedBy).toHaveBeenCalledWith('account-9');
   });
 });
 

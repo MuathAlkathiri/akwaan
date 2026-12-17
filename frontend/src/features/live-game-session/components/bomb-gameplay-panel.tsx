@@ -2,7 +2,6 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import {
-  Bomb,
   Loader2,
   Mic,
   Pause,
@@ -30,6 +29,7 @@ import {
   useBombVoiceInput,
 } from "../hooks/use-bomb-voice-input";
 import type { VoiceAttemptMeta } from "../hooks/use-voice-input";
+import { BOMB_SKIP_PENALTY_SECONDS } from "../bomb-rules";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import {
   countdownSeconds,
@@ -61,6 +61,7 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 function BombItemImage({ url, altText }: { url: string; altText: string }) {
   const [state, setState] = useState<"loading" | "loaded" | "unavailable">(
@@ -257,7 +258,7 @@ const VOICE_MESSAGES: Partial<Record<BombVoiceState, string>> = {
     "لم يتم السماح باستخدام الميكروفون. فعّل الإذن أو استخدم الكتابة.",
   unsupported: "التعرّف الصوتي غير مدعوم في هذا المتصفح. استخدم الكتابة.",
   reconnecting: "جارٍ إعادة الاتصال. سيتاح الميكروفون بعد الاتصال.",
-  error: "ما قدرت أشغّل المايك. جرّب مرة ثانية أو اكتب الإجابة.",
+  error: "المايك وقف — اضغط عشان يرجع",
 };
 
 /** The voice line, which says "sending" only while a send is actually open. */
@@ -278,6 +279,13 @@ const ANSWER_NOTICES: Record<AnswerNotice, string> = {
   "not-sent": "ما انرسلت إجابتك. تأكد من الاتصال وأرسلها مرة ثانية.",
   unknown: "ما وصلنا رد على إجابتك. إذا السؤال ما تغيّر، أرسلها مرة ثانية.",
 };
+
+/** How long a wrong spoken/typed answer stays visible on the phone. */
+const MISSED_DISPLAY_MS = 2_500;
+
+function stripInvisibleFormatMarks(value: string): string {
+  return value.replace(/\p{Cf}/gu, "");
+}
 
 interface PendingCommand {
   /** Identity of this send, so an answer to an older one is never read as its. */
@@ -316,10 +324,13 @@ export function BombGameplayPanel({
   // judged. Spamming tries is part of القنبلة; dropping one because the
   // previous verdict had not come back yet is not. Only the latest is kept,
   // and it is sent the moment the previous one is answered wrong.
-  const queuedRef = useRef<{ value: string; alternatives: string[] }>();
+  const queuedRef = useRef<
+    { value: string; alternatives: string[] } | { skip: true }
+  >();
   const submitAnswerRef = useRef<
     (value: string, alternatives?: string[], spoken?: boolean) => void
   >(() => {});
+  const skipByVoiceRef = useRef<() => void>(() => {});
   // What the mic measured about the reading it last handed over. Read through
   // a ref because the voice hook is created below the senders that use it.
   const voiceMetaRef = useRef<() => VoiceAttemptMeta | undefined>(
@@ -330,6 +341,14 @@ export function BombGameplayPanel({
   // What the server judged wrong, in the player's own words. With the mic on,
   // "غلط" alone cannot tell a wrong answer from a misheard one.
   const [missed, setMissed] = useState<string>();
+  const missedTimerRef = useRef<number>();
+  const clearMissedTimer = useCallback(() => {
+    if (missedTimerRef.current !== undefined) {
+      window.clearTimeout(missedTimerRef.current);
+      missedTimerRef.current = undefined;
+    }
+  }, []);
+  useEffect(() => () => clearMissedTimer(), [clearMissedTimer]);
   const round = runtime.activeRound;
   const activeTeamId = runtime.activeTeamId ?? round?.activeTeamId;
   const clock = useTeamClockDisplay(activeTeamId ?? "");
@@ -390,10 +409,20 @@ export function BombGameplayPanel({
     // the next one.
     queuedRef.current = undefined;
     setSending(false);
+    clearMissedTimer();
     setNotice(undefined);
+    setMissed(undefined);
     // Nor is a reading that was waiting to be asked about.
     interimProbeRef.current?.reset();
-  }, [itemIndex, activeTeamId, phase, canSubmit, canSkip, roundId]);
+  }, [
+    itemIndex,
+    activeTeamId,
+    phase,
+    canSubmit,
+    canSkip,
+    roundId,
+    clearMissedTimer,
+  ]);
 
   // An answer handed back for another try belongs to the question it was
   // typed for. A new question, or the turn coming round again, starts empty.
@@ -401,41 +430,58 @@ export function BombGameplayPanel({
     setAnswer("");
   }, [itemIndex, activeTeamId, roundId]);
 
-  const release = useCallback((outcome?: AnswerNotice) => {
-    const pending = pendingRef.current;
-    pendingRef.current = undefined;
-    sendingRef.current = false;
-    setSending(false);
-    setNotice(outcome);
-    setMissed(outcome === "incorrect" ? pending?.text : undefined);
-    // An answer that was refused, never left, or went unanswered is handed
-    // back rather than lost with the keyboard.
-    if (
-      (outcome === "rejected" ||
-        outcome === "not-sent" ||
-        outcome === "unknown") &&
-      pending?.text
-    ) {
-      setAnswer((current) => current || pending.text!);
-    }
-    // Disabling the field closed the phone keyboard; a player who has to
-    // try again should not have to tap the field to get it back.
-    if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
-    // The next spoken try, if one came in meanwhile, goes now. A move of the
-    // question clears the queue before this runs, so it never answers the
-    // wrong item.
-    if (outcome === "incorrect" || outcome === undefined) {
-      window.setTimeout(() => {
-        const queued = queuedRef.current;
+  const release = useCallback(
+    (outcome?: AnswerNotice) => {
+      const pending = pendingRef.current;
+      pendingRef.current = undefined;
+      sendingRef.current = false;
+      setSending(false);
+      clearMissedTimer();
+      setNotice(outcome);
+      const heardText =
+        outcome === "incorrect" && pending?.text
+          ? stripInvisibleFormatMarks(pending.text).trim() || undefined
+          : undefined;
+      setMissed(heardText);
+      if (outcome === "incorrect") {
+        missedTimerRef.current = window.setTimeout(() => {
+          missedTimerRef.current = undefined;
+          setNotice((current) => (current === "incorrect" ? undefined : current));
+          setMissed(undefined);
+        }, MISSED_DISPLAY_MS);
+      }
+      // An answer that was refused, never left, or went unanswered is handed
+      // back rather than lost with the keyboard.
+      if (
+        (outcome === "rejected" ||
+          outcome === "not-sent" ||
+          outcome === "unknown") &&
+        pending?.text
+      ) {
+        setAnswer((current) => current || pending.text!);
+      }
+      // Disabling the field closed the phone keyboard; a player who has to
+      // try again should not have to tap the field to get it back.
+      if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
+      // The next spoken try, if one came in meanwhile, goes now. A move of the
+      // question clears the queue before this runs, so it never answers the
+      // wrong item.
+      if (outcome === "incorrect" || outcome === undefined) {
+        window.setTimeout(() => {
+          const queued = queuedRef.current;
+          queuedRef.current = undefined;
+          if (queued && "skip" in queued) {
+            skipByVoiceRef.current();
+          } else if (queued) {
+            submitAnswerRef.current(queued.value, queued.alternatives, true);
+          }
+        }, 0);
+      } else {
         queuedRef.current = undefined;
-        if (queued) {
-          submitAnswerRef.current(queued.value, queued.alternatives, true);
-        }
-      }, 0);
-    } else {
-      queuedRef.current = undefined;
-    }
-  }, []);
+      }
+    },
+    [clearMissedTimer],
+  );
 
   // The server processed the command and answered at `ackRevision`. A wrong
   // answer moves nothing the reset effect above watches — the item and the turn
@@ -488,7 +534,11 @@ export function BombGameplayPanel({
             pending.ackRevision = outcome.runtimeRevision;
             setAcknowledged((count) => count + 1);
           } else if (outcome.status === "rejected") {
-            release("rejected");
+            if (outcome.code === "BOMB_ITEM_MOVED_ON") {
+              release();
+            } else {
+              release("rejected");
+            }
           } else if (outcome.status === "unknown") {
             release("unknown");
           } else {
@@ -553,6 +603,7 @@ export function BombGameplayPanel({
             commandType: "submit-answer",
             payload: {
               answer: trimmed,
+              itemIndex,
               ...(heardToo.length
                 ? { alternativesJson: JSON.stringify(heardToo) }
                 : {}),
@@ -569,7 +620,7 @@ export function BombGameplayPanel({
       }
       setAnswer("");
     },
-    [answerEnabled, follow, gameplayCommand, roundId, release],
+    [answerEnabled, follow, gameplayCommand, itemIndex, roundId, release],
   );
 
   useEffect(() => {
@@ -582,21 +633,43 @@ export function BombGameplayPanel({
     [submitAnswer],
   );
 
-  const skipItem = useCallback(() => {
-    if (!canSkip || connection !== "connected" || sendingRef.current) return;
-    sendingRef.current = true;
-    setSending(true);
-    setNotice(undefined);
-    try {
-      gameplayCommand(
-        "gameplay-command",
-        { roundId, commandType: "skip", payload: {} },
-        follow("skip"),
+  const skipItem = useCallback(
+    (via: "voice" | "button" = "button") => {
+      if (!canSkip || connection !== "connected") return;
+      if (sendingRef.current) {
+        // A spoken «تخطي» said while the last try is still being judged waits
+        // for that verdict, like a spoken answer does. If the verdict moves the
+        // question on, the queue is cleared and nothing is skipped.
+        if (via === "voice" && pendingRef.current?.kind === "answer") {
+          queuedRef.current = { skip: true };
+        }
+        return;
+      }
+      sendingRef.current = true;
+      setSending(true);
+      setNotice(undefined);
+      const clientJson = JSON.stringify(
+        via === "voice"
+          ? (voiceMetaRef.current() ?? { src: "final" })
+          : { src: "button" },
       );
-    } catch {
-      release("not-sent");
-    }
-  }, [canSkip, connection, follow, gameplayCommand, roundId, release]);
+      try {
+        gameplayCommand(
+          "gameplay-command",
+          { roundId, commandType: "skip", payload: { itemIndex, via, clientJson } },
+          follow("skip"),
+        );
+      } catch {
+        release("not-sent");
+      }
+    },
+    [canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release],
+  );
+
+  const skipByVoice = useCallback(() => skipItem("voice"), [skipItem]);
+  useEffect(() => {
+    skipByVoiceRef.current = skipByVoice;
+  }, [skipByVoice]);
 
   // A reading still being spoken is offered to the server, which alone knows
   // whether the answer is in it. A hit passes the bomb at once — without
@@ -632,7 +705,7 @@ export function BombGameplayPanel({
     connection,
     lifecycleKey: `${roundId}:${activeTeamId ?? ""}:${itemIndex}:${phase}`,
     onAnswer: submitSpokenAnswer,
-    onSkip: skipItem,
+    onSkip: skipByVoice,
     onReading: offerReading,
   });
   voiceMetaRef.current = voice.meta ?? (() => undefined);
@@ -644,7 +717,7 @@ export function BombGameplayPanel({
 
   function skip() {
     voice.stop("idle");
-    skipItem();
+    skipItem("button");
   }
 
   if (!round) return null;
@@ -690,33 +763,7 @@ export function BombGameplayPanel({
     // all no clock. The exact remaining time is the acting player's instrument
     // and the room's drama — a teammate reading it off their own screen would be
     // playing a different game from the one on the wall.
-    const waitingForTeammate =
-      Boolean(activeTeamId) &&
-      snapshot?.participants.find(
-        (person) => person.id === round?.activeParticipantId,
-      );
-    return (
-      <section
-        dir="rtl"
-        data-testid="bomb-phone-waiting"
-        className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 text-center"
-      >
-        <span
-          aria-hidden
-          className="grid size-14 place-items-center rounded-full border border-border bg-muted/50"
-        >
-          <Bomb className="size-7 text-muted-foreground" />
-        </span>
-        <p className="text-body font-black text-foreground">
-          {waitingForTeammate
-            ? `${waitingForTeammate.displayName} يجاوب الآن`
-            : "الدور على الفريق الآخر"}
-        </p>
-        <p className="text-small font-bold text-muted-foreground">
-          تابعوا الشاشة.
-        </p>
-      </section>
-    );
+    return <WatchTheTv testId="bomb-phone-waiting" />;
   }
 
   if (phone) {
@@ -780,7 +827,7 @@ export function BombGameplayPanel({
               data-testid="bomb-phone-image"
               // Capped by the screen as well as by 170px: on a 375×667 phone a
               // fixed 170px picture pushed «إرسال» and «تخطي» below the fold.
-              className="h-[min(170px,20dvh)] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
+              className="h-[min(170px,calc(20dvh/var(--host-zoom,1)))] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
             />
           )}
           <p
@@ -825,7 +872,9 @@ export function BombGameplayPanel({
               {(voice.muted ||
                 (voice.state !== "idle" && voice.state !== "listening")) && (
                 <AnswerNote tone="info" data-testid="bomb-phone-voice-state">
-                  {voice.transcript ? `«${voice.transcript}» · ` : ""}
+                  {voice.transcript
+                    ? `«${stripInvisibleFormatMarks(voice.transcript)}» · `
+                    : ""}
                   {voiceMessage(voice.state, sending, voice.muted)}
                 </AnswerNote>
               )}
@@ -864,7 +913,7 @@ export function BombGameplayPanel({
                     data-testid="bomb-phone-skip"
                     className="min-h-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold disabled:opacity-60"
                   >
-                    تخطي <bdi dir="ltr">−5</bdi> ث
+                    تخطي <bdi dir="ltr">−{BOMB_SKIP_PENALTY_SECONDS}</bdi> ث
                   </button>
                   <button
                     type="submit"
@@ -1142,7 +1191,7 @@ export function BombGameplayPanel({
                   onClick={skip}
                 >
                   <SkipForward className="size-4" aria-hidden />
-                  تخطّي (-3 ثوان)
+                  تخطّي (<bdi dir="ltr">−{BOMB_SKIP_PENALTY_SECONDS}</bdi> ثوان)
                 </Button>
               </form>
             </div>

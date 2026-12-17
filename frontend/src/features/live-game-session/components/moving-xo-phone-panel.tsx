@@ -33,6 +33,7 @@ import type { GameplayRuntimeSnapshot } from "../model";
 import { MovingXoBoard } from "./moving-xo-board";
 import { MovingXoQuestion } from "./moving-xo-question";
 import { WatchOnly } from "./watch-only";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 const ANSWER_COMMAND = "submit-moving-xo-answer";
 const PLACE_COMMAND = "place-moving-xo-mark";
@@ -63,7 +64,6 @@ export function MovingXoPhonePanel({
     terminal,
   );
   const teams = snapshot?.teams ?? [];
-  const activeTeam = teams.find((team) => team.id === view.activeTeamId);
   const can = (command: string) =>
     runtime.availableActions.includes(`mode:${command}`);
   // The server offers the commands to the whole active team; of those phones,
@@ -153,7 +153,14 @@ export function MovingXoPhonePanel({
         }
       />
     ) : null;
-  const otherTeam = activeTeam?.name ?? "الفريق الآخر";
+
+  // The other team's question and move are on the television's board.
+  if (
+    (phase === "answering" && !mayAnswer && !coaching) ||
+    (phase === "placement" && !mayPlace && !coaching)
+  ) {
+    return <WatchTheTv testId="moving-xo-phone-waiting" />;
+  }
 
   const scopeName =
     phase === "answering" && view.question
@@ -172,7 +179,7 @@ export function MovingXoPhonePanel({
       <ScopeTab name={scopeName} compact />
       {phase === "question-pending" && <PendingPhone />}
 
-      {phase === "answering" && view.question && (mayAnswer || coaching) && (
+      {phase === "answering" && view.question && (
         <WatchOnly
           when={coaching}
           holderName={holderName}
@@ -245,19 +252,7 @@ export function MovingXoPhonePanel({
         </WatchOnly>
       )}
 
-      {phase === "answering" && !mayAnswer && !coaching && (
-        <WaitingPhone title={`دور ${otherTeam}`} body="شوفوا اللغز على الشاشة.">
-          {view.question && (
-            <MovingXoQuestion
-              compact
-              question={view.question}
-              showOptions={false}
-            />
-          )}
-        </WaitingPhone>
-      )}
-
-      {phase === "placement" && (mayPlace || coaching) && (
+      {phase === "placement" && (
         <WatchOnly
           when={coaching}
           holderName={holderName}
@@ -310,20 +305,6 @@ export function MovingXoPhonePanel({
         </WatchOnly>
       )}
 
-      {phase === "placement" && !mayPlace && !coaching && (
-        <WaitingPhone
-          title={`${otherTeam} يختار خانته`}
-          body="اللوحة تتحدث أول ما يختارون خانتهم."
-        >
-          <MovingXoBoard
-            compact
-            board={view.board}
-            teams={teams}
-            {...(movingCell !== undefined ? { expiringCell: movingCell } : {})}
-          />
-        </WaitingPhone>
-      )}
-
       {terminal && (
         <PhoneTerminal
           board={view.board}
@@ -372,35 +353,6 @@ function SentState({ label }: { label: string }) {
         {label}
       </p>
       <p className="text-small font-semibold text-brand-slate">ننتظر النتيجة…</p>
-    </div>
-  );
-}
-
-function WaitingPhone({
-  title,
-  body,
-  children,
-  testId = "moving-xo-phone-waiting",
-}: {
-  title: string;
-  body?: string;
-  children?: React.ReactNode;
-  testId?: string;
-}) {
-  return (
-    <div
-      data-testid={testId}
-      className="flex min-h-0 flex-1 flex-col justify-center gap-4"
-    >
-      <p className="text-center font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-        {title}
-      </p>
-      {children}
-      {body && (
-        <p className="text-center text-small font-semibold leading-prose text-brand-slate">
-          {body}
-        </p>
-      )}
     </div>
   );
 }

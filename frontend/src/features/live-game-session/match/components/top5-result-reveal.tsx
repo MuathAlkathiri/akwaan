@@ -1,6 +1,9 @@
 "use client";
 
-import { ChallengeWinnerBanner } from "./challenge-result-banner";
+import {
+  ChallengeResultContinueButton,
+  ChallengeWinnerBanner,
+} from "./challenge-result-banner";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -70,6 +73,11 @@ function pointsLabel(count: number) {
   if (count === 2) return "نقطتين";
   return `${count} نقاط`;
 }
+
+/** More cards than half the deal: more than one column of rows can show. */
+const crowded = (cardCount: number) => cardCount > 5;
+/** The narrowest a nearly empty column gets, in cards: its name still reads. */
+const MIN_COLUMN_SHARE = 3;
 
 /**
  * The Top 5 reveal — the screen this challenge is played for.
@@ -177,26 +185,50 @@ export function Top5ResultReveal({
         data-testid="top5-result-unreadable"
         className="rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral-tint p-4 text-body font-bold text-[hsl(var(--brand-navy))]"
       >
-        ما قدرنا نعرض تفاصيل نتيجة توب 5.
+        ما قدرنا نعرض تفاصيل نتيجة أفضل 5.
       </p>
     );
   }
 
   const complete = revealedCount >= total;
   const teams = snapshot.teams.filter((team) => team.active !== false);
+  // Equal halves, unless one team ended up holding most of the ten: the widths
+  // then follow the cards and that team's go two abreast, so the reveal stays
+  // five rows tall at most and never scrolls on the room's screen.
+  const held = teams.map(
+    (team) => dealt.filter((card) => card.ownerTeamId === team.id).length,
+  );
+  const teamColumns = held
+    .map((count) =>
+      held.some(crowded)
+        ? `minmax(0,${Math.max(MIN_COLUMN_SHARE, count)}fr)`
+        : "minmax(0,1fr)",
+    )
+    .join(" ");
 
   return (
-    <div className="space-y-4" data-testid="top5-result-reveal">
+    <div
+      // The winner bar's shadow needs its own room at the foot of the stage.
+      className="space-y-4 md:pb-2.5"
+      data-testid="top5-result-reveal"
+    >
       <p
         data-testid="top5-reveal-step"
-        className="mx-auto flex w-fit min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]"
+        // A sticker on the header's lower edge: the room it would take as a row
+        // of its own goes to the cards.
+        className="relative z-10 mx-auto flex w-fit min-h-9 items-center rounded-full md:-mt-[34px] border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]"
       >
         {complete
           ? "انكشفت كل البطاقات"
           : `الكشف · البطاقة ${Math.min(revealedCount + 1, total)} من ${total}`}
       </p>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div
+        className="grid gap-5 md:grid-cols-[var(--top5-columns)]"
+        style={
+          { "--top5-columns": teamColumns } as React.CSSProperties
+        }
+      >
         {teams.map((team) => {
           const identity = teamIdentityOf(team.id, snapshot.teams);
           const cards = dealt.filter((card) => card.ownerTeamId === team.id);
@@ -228,7 +260,18 @@ export function Top5ResultReveal({
                   {pointsLabel(points)}
                 </span>
               </div>
-              <ul className="flex list-none flex-col gap-[7px]">
+              <ul
+                className={cn(
+                  "grid list-none gap-[7px]",
+                  crowded(cards.length) && "md:grid-cols-2",
+                  // The stage is drawn at about nine tenths to fit, so a chip a
+                  // step above body is body size in the room. Ten cards in one
+                  // team's hands need the smaller chip to stay on one line.
+                  held.some(crowded)
+                    ? "[--top5-chip:1rem]"
+                    : "[--top5-chip:1rem] md:[--top5-chip:1.1875rem]",
+                )}
+              >
                 {cards.map((card) => {
                   const revealed = card.cardNumber <= revealedCount;
                   const justTurned = paced && card.cardNumber === revealedCount;
@@ -242,7 +285,9 @@ export function Top5ResultReveal({
                       data-in-top5={revealed ? String(inTop5) : ""}
                       data-owner-team={card.ownerTeamId}
                       className={cn(
-                        "flex flex-col gap-1.5 rounded-2xl px-3.5 py-2 transition-all duration-slow ease-akwaan",
+                        // One line on a television: the column is wide enough for the
+                        // name and both chips. Narrow screens wrap the chips.
+                        "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-2xl px-3.5 py-2 transition-all duration-slow ease-akwaan",
                         !revealed &&
                           "border-2 border-dashed border-brand-dash bg-white",
                         revealed &&
@@ -261,42 +306,43 @@ export function Top5ResultReveal({
                             : "animate-reveal-shake"),
                       )}
                     >
-                      <div className="flex items-center gap-2.5">
+                      {/* Sized by the name, so the chips wrap before it does. */}
+                      <div className="flex min-w-0 flex-auto items-center gap-2.5">
                         <span
                           aria-label={`البطاقة ${card.cardNumber}`}
-                          className="akwaan-numeral inline-flex size-[30px] flex-none items-center justify-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-bold text-white"
+                          className="akwaan-numeral inline-flex size-[34px] flex-none items-center justify-center rounded-full bg-[hsl(var(--brand-navy))] text-body font-bold text-white"
                         >
                           {card.cardNumber}
                         </span>
                         <span className="min-w-0 flex-1 font-display text-h3 font-extrabold [overflow-wrap:anywhere]">
                           {card.label}
                         </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
                         {/* How the team came to hold it: where the teasing is. */}
                         {card.givenByTeamId ? (
                           <span
                             data-testid="top5-card-given"
-                            className="inline-flex min-h-7 shrink-0 items-center rounded-full border-2 border-dashed border-brand-plum bg-brand-wash px-2.5 text-small font-extrabold text-brand-plum"
+                            className="inline-flex min-h-[34px] shrink-0 items-center rounded-full border-2 border-dashed border-brand-plum bg-brand-wash px-3 [font-size:var(--top5-chip)] leading-ui font-extrabold text-brand-plum"
                           >
                             دسّها عليهم {teamName(snapshot, card.givenByTeamId)}
                           </span>
                         ) : (
                           <span
                             data-testid="top5-card-kept"
-                            className="inline-flex min-h-7 shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 text-small font-bold"
+                            className="inline-flex min-h-[34px] shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-3 [font-size:var(--top5-chip)] leading-ui font-bold"
                           >
                             احتفظوا فيها
                           </span>
                         )}
-                      </div>
-                      <div className="flex items-center gap-2 ps-10">
                         {!revealed ? (
-                          <span className="inline-flex min-h-[30px] items-center rounded-full border-2 border-dashed border-brand-dash px-3.5 text-small font-bold text-brand-plum">
+                          <span className="inline-flex min-h-[34px] items-center rounded-full border-2 border-dashed border-brand-dash px-3.5 [font-size:var(--top5-chip)] leading-ui font-bold text-brand-plum">
                             ما انكشفت
                           </span>
                         ) : inTop5 ? (
                           <>
-                            <span className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-mint px-3 text-small font-extrabold">
-                              ✓ من التوب 5 · المركز{" "}
+                            <span className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-mint px-3 [font-size:var(--top5-chip)] leading-ui font-extrabold">
+                              ✓ من أفضل 5 · المركز{" "}
                               <span className="akwaan-numeral">
                                 {card.rank}
                               </span>
@@ -304,14 +350,14 @@ export function Top5ResultReveal({
                             <span
                               dir="ltr"
                               data-testid="top5-point-badge"
-                              className="akwaan-pop akwaan-numeral inline-flex min-h-[30px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-body font-extrabold"
+                              className="akwaan-pop akwaan-numeral inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 [font-size:var(--top5-chip)] leading-ui font-extrabold"
                             >
                               +1
                             </span>
                           </>
                         ) : (
-                          <span className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-coral px-3 text-small font-extrabold">
-                            ✗ برا التوب 5
+                          <span className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-coral px-3 [font-size:var(--top5-chip)] leading-ui font-extrabold">
+                            ✗ برا أفضل 5
                           </span>
                         )}
                       </div>
@@ -333,13 +379,14 @@ export function Top5ResultReveal({
               {Math.min(revealedCount + 1, total)}
             </span>
           </span>
+          <ChallengeResultContinueButton />
         </div>
       )}
 
       {/* The winner is withheld until the last card has been turned. */}
-      {complete && result.winnerTeamId && (
+      {complete && (
         <ChallengeWinnerBanner
-          className="akwaan-rise"
+          className="akwaan-rise md:py-2.5"
           result={result}
           snapshot={snapshot}
           testIds={{ root: "top5-winner" }}

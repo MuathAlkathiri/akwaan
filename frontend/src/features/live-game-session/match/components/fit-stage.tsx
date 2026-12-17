@@ -35,6 +35,15 @@ const SEARCH_STEPS = 8;
  * for a moment and made macOS flash its scrollbar once a second.
  *
  * Phones never come here: below `md` the stage keeps its natural flow.
+ *
+ * On a host screen the whole page is already zoomed to the room's screen
+ * (`components/layout/host-scale.ts`), so the region measured here is in the
+ * reference laptop's px whatever the screen: a television hands FitStage the
+ * same region a laptop does, FitStage picks the same zoom it picked there, and
+ * the two multiply. Nothing here needs to know about the outer zoom — every
+ * size it compares (`scrollHeight` with `clientHeight`) is in the stage's own
+ * px — and it must not try to grow the stage to the television on its own,
+ * which would apply the screen's size twice.
  */
 export function FitStage({
   children,
@@ -62,6 +71,11 @@ export function FitStage({
     // Whether the next fit has to search again, or may keep the zoom it has
     // while the stage still fits.
     let reshaped = true;
+    // A ceiling learnt from a zoom that fitted while it was measured and then
+    // overflowed a frame later (see `verify`). Cleared when the region or the
+    // stage's shape changes.
+    let ceiling = Number.POSITIVE_INFINITY;
+    let verifyFrame = 0;
 
     const fits = () =>
       element.scrollHeight <= element.clientHeight + 1 &&
@@ -84,10 +98,15 @@ export function FitStage({
         element.querySelector<HTMLElement>("[data-fit-max-zoom]")?.dataset
           .fitMaxZoom,
       );
-      const maxZoom =
-        capped > 0
-          ? Math.max(FIT_STAGE_MIN_ZOOM, Math.min(FIT_STAGE_MAX_ZOOM, capped))
-          : FIT_STAGE_MAX_ZOOM;
+      const maxZoom = Math.max(
+        FIT_STAGE_MIN_ZOOM,
+        Math.min(
+          capped > 0
+            ? Math.max(FIT_STAGE_MIN_ZOOM, Math.min(FIT_STAGE_MAX_ZOOM, capped))
+            : FIT_STAGE_MAX_ZOOM,
+          ceiling,
+        ),
+      );
       const current = Number(element.dataset.fitZoom);
       const search = reshaped || !current;
       reshaped = false;
@@ -124,12 +143,31 @@ export function FitStage({
       // Too tall even at the smallest readable size: let it scroll.
       if (!fits()) element.style.overflowY = "auto";
       element.dataset.fitZoom = zoom.toFixed(2);
+      verifyLater(zoom);
+    };
+    // Some stages settle a frame after they are zoomed — a ring or a picture
+    // sized by its own ResizeObserver — and come out taller than they were
+    // measured. Nothing inside the stage is observed that deeply, so a zoom
+    // that fitted during the search is checked again two frames on, and if
+    // the stage now overflows, the search runs again below it.
+    const verifyLater = (zoom: number) => {
+      if (verifyFrame) window.cancelAnimationFrame(verifyFrame);
+      verifyFrame = window.requestAnimationFrame(() => {
+        verifyFrame = window.requestAnimationFrame(() => {
+          verifyFrame = 0;
+          if (fits() || zoom <= FIT_STAGE_MIN_ZOOM) return;
+          ceiling = Math.max(FIT_STAGE_MIN_ZOOM, zoom - 0.02);
+          reshaped = true;
+          schedule();
+        });
+      });
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(fit);
     };
     const reshape = () => {
       reshaped = true;
+      ceiling = Number.POSITIVE_INFINITY;
       schedule();
     };
 
@@ -154,8 +192,15 @@ export function FitStage({
     // A picture arriving changes the height without changing the tree.
     element.addEventListener("load", reshape, true);
     wide.addEventListener("change", reshape);
+    // A web font arriving reflows every line without changing the tree.
+    let fontsLive = true;
+    void document.fonts?.ready.then(() => {
+      if (fontsLive) reshape();
+    });
     return () => {
+      fontsLive = false;
       if (frame) window.cancelAnimationFrame(frame);
+      if (verifyFrame) window.cancelAnimationFrame(verifyFrame);
       resize.disconnect();
       content.disconnect();
       mutations.disconnect();

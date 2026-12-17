@@ -613,13 +613,19 @@ describe('Closest gameplay', () => {
     };
 
     it('listens to the clip before the 20 recording seconds start', () => {
-      // An unmeasured clip is assumed 8 s long, plus 1 s to load it.
+      // An unmeasured clip is given the 4 s a clip may play, plus 1 s to load it.
       expect(closestItemTimerSeconds(voiceItem())).toBe(
-        9 + CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
+        5 + CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
       );
       const measured = voiceItem();
       measured.slider = { ...measured.slider, clipSeconds: 3.2 } as never;
       expect(closestItemTimerSeconds(measured)).toBe(
+        5 + CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
+      );
+      // A longer clip stops at 4 s, so nobody waits for the rest of it.
+      const long = voiceItem();
+      long.slider = { ...long.slider, clipSeconds: 12 } as never;
+      expect(closestItemTimerSeconds(long)).toBe(
         5 + CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
       );
     });
@@ -659,9 +665,9 @@ describe('Closest gameplay', () => {
         activateAt,
         {} as never,
       ) as Record<string, unknown>;
-      expect(activated.deadlineAt).toBe('2026-01-01T00:01:29.000Z');
+      expect(activated.deadlineAt).toBe('2026-01-01T00:01:25.000Z');
 
-      // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 9 + 20 s.
+      // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 5 + 20 s.
       const revealedNumeric = {
         ...buildAssignedRuntime(
           [{ ...item, id: 'item-1' }, voiceItem('voice-1'), { ...item, id: 'item-3' }],
@@ -686,7 +692,7 @@ describe('Closest gameplay', () => {
         },
       );
       expect(advancedToVoice.runtimeState.deadlineAt).toBe(
-        '2026-01-01T00:02:29.000Z',
+        '2026-01-01T00:02:25.000Z',
       );
 
       // Advancing from the voice-mimic item (index 1) back to a numeric item (index 2) arms 45s.

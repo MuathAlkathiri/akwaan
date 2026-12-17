@@ -45,6 +45,7 @@ export function Shop() {
         tokensAdded={settlement.tokensAdded}
         freeUntil={freeUntil}
         inviteOnly={catalogue.data?.inviteOnly}
+        weeklyFreeMatches={catalogue.data?.weeklyFreeMatches}
       />
 
       <Balance balance={balance.data} />

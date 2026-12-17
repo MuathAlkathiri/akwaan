@@ -75,7 +75,7 @@ export function ScannableQr({
             a real quiet zone the scanner needs, not decoration. */}
         <DialogContent
           data-testid="qr-enlarged-dialog"
-          className="sm:max-w-[min(90vw,90vh,32rem)]"
+          className="sm:max-w-[min(calc(90vw/var(--host-zoom,1)),calc(90vh/var(--host-zoom,1)),32rem)]"
         >
           <DialogHeader>
             <DialogTitle className="text-center text-body font-black">
@@ -83,7 +83,7 @@ export function ScannableQr({
             </DialogTitle>
           </DialogHeader>
           <div className="flex items-center justify-center px-2 pb-2">
-            <div className="w-full max-w-[min(80vw,80vh,26rem)] rounded-2xl bg-white p-4 sm:p-6">
+            <div className="w-full max-w-[min(calc(80vw/var(--host-zoom,1)),calc(80vh/var(--host-zoom,1)),26rem)] rounded-2xl bg-white p-4 sm:p-6">
               <QRCodeSVG
                 value={value}
                 level={level}

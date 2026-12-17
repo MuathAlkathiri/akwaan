@@ -202,27 +202,33 @@ export const CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS = 4;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
 
 export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
-export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+/**
+ * The longest clip the room hears and the longest take a player records (owner,
+ * 2026-12-16). Authored items may still say up to 10; play caps them here, so no
+ * stored item had to change. The frontend mirrors it in `closest-value.ts`.
+ */
+export const CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS = 4;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS =
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS;
 export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
 export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
 export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 20;
-/** Listening time assumed for a clip whose length was never measured. */
-export const CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS = 8;
 export const CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS = 30;
 /** Slack after the clip for the screen to load and start it. */
 export const CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS = 1;
 
 /**
- * Seconds the room listens before the recording window opens: the clip's own
- * length, rounded up, plus a second to load it.
+ * Seconds the room listens before the recording window opens: as much of the
+ * clip as is played, rounded up, plus a second to load it. A clip whose length
+ * was never measured gets the longest it could be.
  */
 export function closestVoiceMimicListenSeconds(clipSeconds?: number): number {
   const length =
     typeof clipSeconds === 'number' &&
     Number.isFinite(clipSeconds) &&
     clipSeconds > 0
-      ? Math.min(CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS, clipSeconds)
-      : CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS;
+      ? Math.min(CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS, clipSeconds)
+      : CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS;
   return Math.ceil(length) + CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS;
 }
 export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;

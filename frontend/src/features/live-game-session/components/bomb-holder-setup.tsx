@@ -192,7 +192,7 @@ export function BombHolderSetup({
       data-testid="bomb-holder-setup"
       data-ready={allReady}
       // Read from across a room: centred, and larger on a room-sized screen.
-      className="mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col justify-center gap-4 py-6 lg:max-w-5xl lg:gap-6"
+      className="mx-auto flex min-h-[calc(60vh/var(--host-zoom,1))] w-full max-w-3xl flex-col justify-center gap-4 py-6 lg:max-w-5xl lg:gap-6"
     >
       <h2 className="flex items-center justify-center gap-2 text-center text-h3 font-black md:text-h2">
         <Bomb className="size-7 lg:size-9" aria-hidden />

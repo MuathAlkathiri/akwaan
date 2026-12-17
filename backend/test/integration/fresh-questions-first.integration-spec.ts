@@ -212,7 +212,11 @@ describe('fresh questions first, reserve as fallback', () => {
       } as never,
     );
 
-    const spent = await availability.spentPositionKeys(match, 'session-1', NOW);
+    const { spent } = await availability.positionContentState(
+      match,
+      'session-1',
+      NOW,
+    );
     expect([...spent]).toEqual([positionKey]);
   });
 

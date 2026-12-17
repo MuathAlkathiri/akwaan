@@ -6,6 +6,7 @@ import {
   ENGINE_FACT_ASSESSMENT_MODEL,
 } from '../domain/content-engine.constants';
 import { RetrievedFactEvidence } from '../domain/fact-verification.types';
+import type { TokenUsage } from '../domain/engine-pricing.service';
 import { EngineBudgetService } from './engine-budget.service';
 
 /**
@@ -21,6 +22,20 @@ export const ASSESSMENT_PROMPT_TOKENS = 3_500;
  * finished. Reserved and sent from this one number, settled at actual usage.
  */
 export const ASSESSMENT_MAX_OUTPUT_TOKENS = 3_000;
+
+/** Read by every assessment, so it comes first and is cached. */
+const ASSESSMENT_RULES = [
+  'You check one factual claim for a quiz question against sources a web search returned. Use ONLY the text of the sources below, never what you know yourself.',
+  'In "claimTitle", copy the exact words of the CLAIM that name the specific game, edition or title it puts the subject in (for example "Call of Duty: Modern Warfare 2"), character for character; an empty string when the claim names no title.',
+  'A claim that names a title is supported only by a source that names THAT title. Titles of the same series are different games: "Modern Warfare 2" is not "Modern Warfare" (2019), "Call of Duty 4: Modern Warfare", "Modern Warfare 3" or Warzone; "Black Ops" is not "Black Ops II". A source that ties the subject only to "Modern Warfare" in general, or to another title of the series, does NOT support.',
+  'For every source, give its number in "index" and one "relation":',
+  '- "supports": the quoted words themselves state the claim. When the claim names a game, an edition, a year or what kind of thing the subject is (perk, killstreak, equipment, weapon, map, character…), the quote — or the source\'s title — must state that too. A source about the same name in another game of the series, a description of what it does without the game the claim puts it in, or an opinion, does NOT support.',
+  '- "contradicts": the quoted words cannot be true together with the claim: they call the subject a different kind of thing ("a piece of equipment" for a claimed perk; "a Scorestreak" for a claimed perk); they give a different value, date or holder; or they give the COMPLETE list of games the subject appears in ("featured in A and B", "exclusive to A") and the claimed game is not on it. Saying the subject is in one game ("is a killstreak in Black Ops") does NOT contradict that it is also in another; a page about one game ("in Black Ops Cold War") says nothing about the others.',
+  '- "mentions": anything else — the source is about something else, is a question or opinion, or neither states nor rules out the claim. When unsure, "mentions".',
+  'In "quote", copy the exact words from that source that decide it, character for character (under 200 characters). For "mentions" give an empty string.',
+].join('\n');
+/** Its tokens, rounded up, for the reservation. */
+export const ASSESSMENT_RULES_TOKENS = 1_000;
 
 const ASSESSMENT_SCHEMA = {
   type: 'object',
@@ -115,6 +130,7 @@ export class FactEvidenceAssessorService {
         model,
         expected: {
           promptTokens: ASSESSMENT_PROMPT_TOKENS,
+          cacheablePromptTokens: ASSESSMENT_RULES_TOKENS,
           maxOutputTokens: ASSESSMENT_MAX_OUTPUT_TOKENS,
         },
       });
@@ -128,6 +144,7 @@ export class FactEvidenceAssessorService {
       response = await this.provider.generateText({
         model,
         prompt: this.prompt(input),
+        cacheablePrefixLengths: [ASSESSMENT_RULES.length],
         responseSchema: ASSESSMENT_SCHEMA as unknown as Record<string, unknown>,
         omitTemperature: true,
         reasoningEffort: null,
@@ -144,7 +161,7 @@ export class FactEvidenceAssessorService {
     } catch (error) {
       const failure = error as {
         definitelyNotBilled?: unknown;
-        billableUsage?: { promptTokens: number; completionTokens: number };
+        billableUsage?: TokenUsage;
       };
       await this.budget
         .settle({
@@ -216,15 +233,8 @@ export class FactEvidenceAssessorService {
       )
       .join('\n\n');
     return [
-      'You check one factual claim for a quiz question against sources a web search returned. Use ONLY the text of the sources below, never what you know yourself.',
+      ASSESSMENT_RULES,
       `CLAIM: ${input.claim}`,
-      'In "claimTitle", copy the exact words of the CLAIM that name the specific game, edition or title it puts the subject in (for example "Call of Duty: Modern Warfare 2"), character for character; an empty string when the claim names no title.',
-      'A claim that names a title is supported only by a source that names THAT title. Titles of the same series are different games: "Modern Warfare 2" is not "Modern Warfare" (2019), "Call of Duty 4: Modern Warfare", "Modern Warfare 3" or Warzone; "Black Ops" is not "Black Ops II". A source that ties the subject only to "Modern Warfare" in general, or to another title of the series, does NOT support.',
-      'For every source, give its number in "index" and one "relation":',
-      '- "supports": the quoted words themselves state the claim. When the claim names a game, an edition, a year or what kind of thing the subject is (perk, killstreak, equipment, weapon, map, character…), the quote — or the source\'s title — must state that too. A source about the same name in another game of the series, a description of what it does without the game the claim puts it in, or an opinion, does NOT support.',
-      '- "contradicts": the quoted words cannot be true together with the claim: they call the subject a different kind of thing ("a piece of equipment" for a claimed perk; "a Scorestreak" for a claimed perk); they give a different value, date or holder; or they give the COMPLETE list of games the subject appears in ("featured in A and B", "exclusive to A") and the claimed game is not on it. Saying the subject is in one game ("is a killstreak in Black Ops") does NOT contradict that it is also in another; a page about one game ("in Black Ops Cold War") says nothing about the others.',
-      '- "mentions": anything else — the source is about something else, is a question or opinion, or neither states nor rules out the claim. When unsure, "mentions".',
-      'In "quote", copy the exact words from that source that decide it, character for character (under 200 characters). For "mentions" give an empty string.',
       'SOURCES:',
       sources,
     ].join('\n');

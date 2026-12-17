@@ -65,7 +65,7 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
           />
         </button>
       </DialogTrigger>
-      <DialogContent dir="rtl" className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <DialogContent dir="rtl" className="max-h-[calc(100dvh/var(--host-zoom,1)_-_2rem)] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>قائد الفريق</DialogTitle>
         </DialogHeader>

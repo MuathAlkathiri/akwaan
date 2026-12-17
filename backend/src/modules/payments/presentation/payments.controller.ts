@@ -97,7 +97,7 @@ export class PaymentsController {
   @ApiOperation({
     summary: 'What a player can buy, and whether the shop sells',
   })
-  packs() {
+  async packs() {
     // While the launch month runs, every Match is free and balances are not
     // consumed — so the shop shows its prices and refuses to take money for
     // something the player already has. The screen needs to know that before
@@ -119,6 +119,11 @@ export class PaymentsController {
       // The closed beta: the screen must not promise free Matches to a
       // visitor who can only play with an invitation code.
       ...(campaign.inviteOnly ? { inviteOnly: true } : {}),
+      // What a visitor without an account may be promised for a week. Zero is
+      // an answer: only the first Match is free.
+      ...(campaign.open && !campaign.inviteOnly
+        ? { weeklyFreeMatches: await this.campaign.weeklyLimit() }
+        : {}),
     };
   }
 
