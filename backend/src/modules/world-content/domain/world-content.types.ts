@@ -516,6 +516,15 @@ export interface LaTahriqhaPayload {
   /** Optional producer note shown with the dish, e.g. the regional style. */
   dishNote?: LocalizedText;
   ingredients: LaTahriqhaIngredientAuthoring[];
+  /** Absent means `cards`, so every existing dish stays valid. */
+  inputMode?: 'cards' | 'typed';
+  /**
+   * Typed mode: the five correct pantry keys (answer-library canonical keys,
+   * `normalizeAnswer` form). The `ingredients` card list is ignored.
+   */
+  ingredientKeys?: string[];
+  /** Typed mode: pantry keys already named in the dish title; picking one is refused. */
+  nameKeys?: string[];
   /**
    * This dish's own window. Absent means the product baseline
    * (`LA_TAHRIQHA_DEFAULT_DISH_SECONDS`), so a harder dish can be given more

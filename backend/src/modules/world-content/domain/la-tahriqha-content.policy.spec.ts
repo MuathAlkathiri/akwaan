@@ -1,7 +1,16 @@
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
+  isLaTahriqhaStapleKey,
+  laTahriqhaInputMode,
   scoreLaTahriqhaDish,
   validateLaTahriqhaPayload,
 } from './la-tahriqha-content.policy';
+import {
+  LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
+  LA_TAHRIQHA_STAPLE_KEYS,
+  LA_TAHRIQHA_STAPLE_MESSAGE_AR,
+  LA_TAHRIQHA_TYPED_DISH_SECONDS,
+} from './world-content.constants';
 import { LaTahriqhaPayload } from './world-content.types';
 
 const dish = (): LaTahriqhaPayload => ({
@@ -153,5 +162,120 @@ describe('لا تحرقها dish scoring', () => {
     ]);
     expect(grade.points).toBe(7);
     expect(grade.perfect).toBe(true);
+  });
+});
+
+describe('لا تحرقها typed content contract', () => {
+  const typed = (): LaTahriqhaPayload => ({
+    variant: 'la-tahriqha',
+    dishName: { ar: 'كبسة دجاج' },
+    inputMode: 'typed',
+    ingredients: [],
+    ingredientKeys: ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب'],
+    nameKeys: [normalizeAnswer('كبسة')],
+  });
+  const tcodes = (
+    payload: Partial<LaTahriqhaPayload>,
+    pantry?: ReadonlySet<string>,
+  ) => validateLaTahriqhaPayload(payload, pantry).map((p) => p.code);
+
+  it('exposes the exact constants', () => {
+    expect(LA_TAHRIQHA_TYPED_DISH_SECONDS).toBe(45);
+    expect(LA_TAHRIQHA_STAPLE_MESSAGE_AR).toBe(
+      'هذا من المكونات الأساسية، اختر غيره',
+    );
+    expect(LA_TAHRIQHA_NAME_KEY_MESSAGE_AR).toBe(
+      'مذكور في اسم الطبق، اختر غيره',
+    );
+  });
+
+  it('stores every approved staple in normalized form', () => {
+    const staples = [
+      'ملح',
+      'ماء',
+      'زيت',
+      'سمن',
+      'زبدة',
+      'سكر',
+      'فلفل أسود',
+      'بهارات مشكلة',
+      'بصل',
+      'ثوم',
+    ];
+    expect(LA_TAHRIQHA_STAPLE_KEYS).toHaveLength(10);
+    for (const staple of staples) {
+      expect(LA_TAHRIQHA_STAPLE_KEYS).toContain(normalizeAnswer(staple));
+      expect(isLaTahriqhaStapleKey(staple)).toBe(true);
+    }
+    expect(isLaTahriqhaStapleKey('رز')).toBe(false);
+  });
+
+  it('reads the input mode, defaulting to cards', () => {
+    expect(laTahriqhaInputMode(dish())).toBe('cards');
+    expect(laTahriqhaInputMode(typed())).toBe('typed');
+    expect(laTahriqhaInputMode(undefined)).toBe('cards');
+  });
+
+  it('typed payload with five distinct keys is valid', () => {
+    expect(validateLaTahriqhaPayload(typed())).toEqual([]);
+  });
+
+  it('typed rejects 4 and 6 keys', () => {
+    const four = { ...typed(), ingredientKeys: ['رز', 'دجاج', 'طماطم', 'جزر'] };
+    const six = {
+      ...typed(),
+      ingredientKeys: ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب', 'لوز'],
+    };
+    expect(tcodes(four)).toContain('LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID');
+    expect(tcodes(six)).toContain('LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID');
+  });
+
+  it('typed rejects duplicate keys', () => {
+    const payload = {
+      ...typed(),
+      ingredientKeys: ['رز', 'رز', 'طماطم', 'جزر', 'زبيب'],
+    };
+    expect(tcodes(payload)).toContain('LA_TAHRIQHA_TYPED_KEYS_DUPLICATE');
+  });
+
+  it('typed rejects a staple among the five', () => {
+    const payload = {
+      ...typed(),
+      ingredientKeys: ['رز', 'بصل', 'طماطم', 'جزر', 'زبيب'],
+    };
+    expect(tcodes(payload)).toContain('LA_TAHRIQHA_TYPED_STAPLE_KEY');
+  });
+
+  it('typed rejects a nameKey among the five', () => {
+    const payload = { ...typed(), nameKeys: ['دجاج'] };
+    expect(tcodes(payload)).toContain('LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP');
+  });
+
+  it('typed rejects a key not in pantryKeys', () => {
+    const pantry = new Set(['رز', 'دجاج', 'طماطم', 'جزر']);
+    expect(tcodes(typed(), pantry)).toContain('LA_TAHRIQHA_TYPED_KEY_UNKNOWN');
+    const full = new Set([...pantry, 'زبيب']);
+    expect(tcodes(typed(), full)).toEqual([]);
+  });
+
+  it('typed ignores the ingredients card list', () => {
+    const payload = { ...typed(), ingredients: dish().ingredients.slice(0, 2) };
+    expect(validateLaTahriqhaPayload(payload)).toEqual([]);
+  });
+
+  it('typed still needs the variant and a dish name', () => {
+    expect(tcodes({ ...typed(), dishName: { ar: ' ' } })).toContain(
+      'LA_TAHRIQHA_DISH_NAME_REQUIRED',
+    );
+    expect(tcodes({ ...typed(), variant: undefined })).toContain(
+      'LA_TAHRIQHA_PAYLOAD_REQUIRED',
+    );
+  });
+
+  it('payload without inputMode still validates as cards', () => {
+    expect(validateLaTahriqhaPayload(dish())).toEqual([]);
+    expect(codes({ ...dish(), ingredients: [] })).toContain(
+      'LA_TAHRIQHA_INGREDIENT_COUNT_INVALID',
+    );
   });
 });
