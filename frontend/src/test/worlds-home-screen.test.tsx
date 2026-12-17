@@ -198,7 +198,9 @@ describe("home is a dashboard of Worlds", () => {
     // lets a search result show «أكوان» rather than the bare domain.
     const lead = headline.nextElementSibling;
     expect(lead?.tagName).toBe("P");
-    expect(lead).toHaveTextContent(/^أكوان لعبة تحديات جماعية/);
+    expect(lead).toHaveTextContent(
+      /^أكوان لعبة تحديات جماعية للمّة، وكل عالم له تحديه الخاص\. شاشة وحدة للكل، جوال لكل لاعب، وفريق ضد فريق\.$/,
+    );
     // Each active World is a circular portal button keyed by its name.
     expect(
       screen.getByRole("button", { name: "كرة القدم" }),

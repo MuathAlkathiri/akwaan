@@ -10,12 +10,11 @@ import {
   ArrowDown,
   ArrowLeft,
   DoorOpen,
+  HelpCircle,
   Play,
-  Shuffle,
   Trash2,
   Trophy,
 } from "lucide-react";
-import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
@@ -99,7 +98,6 @@ export function WorldsHome() {
     occurrenceIndex: number;
   }>();
   const [pendingScopeIds, setPendingScopeIds] = useState<string[]>([]);
-  const [randomizing, setRandomizing] = useState(false);
   // The orbit closes with an animation; the overlay leaves once it has played.
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -207,36 +205,9 @@ export function WorldsHome() {
     onNothingPlayable: scrollToWorlds,
   });
 
-  const pickRandomMatch = async () => {
-    if (randomizing || worlds.length < OCCURRENCE_COUNT) return;
-    setRandomizing(true);
-    try {
-      const occurrences = await pick();
-      if (!occurrences) {
-        toast.error("ما لقينا 3 عوالم مكتملة للاختيار العشوائي الآن.");
-        return;
-      }
-
-      dispatch({
-        type: "restore",
-        draft: {
-          occurrences,
-          activeOccurrenceIndex: OCCURRENCE_COUNT - 1,
-          activeStep: "scopes",
-        },
-      });
-      toast.success(
-        "اخترنا لكم 3 عوالم جاهزة! اضغط ابدأ المباراة أو عدّل أي عالم.",
-      );
-    } catch {
-      toast.error("تعذر الاختيار العشوائي الآن. جرّب تختار العوالم يدويًا.");
-    } finally {
-      setRandomizing(false);
-    }
-  };
-
   return (
-    <JourneyShell className="max-w-[1440px]">
+    <div ref={pageRef} aria-hidden={focusedWorld ? true : undefined}>
+      {/* Both of these open on the body, outside this page. */}
       {focusedWorld && (
         <WorldScopeOverlay
           state={focusedWorld}
@@ -250,22 +221,30 @@ export function WorldsHome() {
       {playNow.outOfMatches && (
         <OutOfMatchesDialog open onOpenChange={playNow.setOutOfMatches} />
       )}
-      <div
-        ref={pageRef}
-        aria-hidden={focusedWorld ? true : undefined}
-        className="relative space-y-10 lg:space-y-12"
-      >
+      {/* Outside the shell, whose padding and width would keep it from
+          running edge to edge under the header. */}
+      <LaunchAllowance />
+      <JourneyShell className="max-w-[1440px]">
         <AkwaanHero
           preparing={playNow.preparing}
-          disabled={randomizing || setup.submitting}
+          disabled={setup.submitting}
           onPlayNow={playNow.play}
         />
-        <LaunchAllowance className="mx-auto max-w-3xl" />
+        <div className="relative z-10 flex justify-center">
+          <a
+            href="#worlds"
+            data-testid="hero-customise"
+            className="inline-flex min-h-11 items-center gap-2 text-body font-bold text-brand-slate underline-offset-4 transition-colors hover:text-brand-navy hover:underline"
+          >
+            أو اختر عوالمك بنفسك
+            <ArrowDown className="size-[1.125rem]" aria-hidden />
+          </a>
+        </div>
 
         <section
           id="worlds"
           aria-labelledby="worlds-title"
-          className="relative scroll-mt-24"
+          className="relative mt-6 scroll-mt-24"
         >
           <div className="flex flex-col gap-8">
             <div className="min-w-0" dir="rtl">
@@ -278,27 +257,6 @@ export function WorldsHome() {
                 <p className="text-center text-lead text-brand-slate">
                   اختر 3 عوالم، والترتيب اللي تختاره هو ترتيب اللعب.
                 </p>
-                {worlds.length >= OCCURRENCE_COUNT && (
-                  <button
-                    type="button"
-                    data-testid="worlds-home-random-pick"
-                    disabled={
-                      randomizing || setup.submitting || playNow.preparing
-                    }
-                    onClick={() => void pickRandomMatch()}
-                    className={cn(
-                      "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-body font-extrabold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50",
-                      STICKER.small,
-                    )}
-                  >
-                    <Shuffle className="size-4" aria-hidden />
-                    {randomizing
-                      ? "نختار لكم عوالم…"
-                      : selectedCount === OCCURRENCE_COUNT
-                        ? "بدّل الاختيار عشوائيًا"
-                        : "اختر لنا عشوائي"}
-                  </button>
-                )}
               </div>
               {/* Room for the count stickers, which stand above the planets. */}
               <div className="h-10" />
@@ -435,10 +393,14 @@ export function WorldsHome() {
         </section>
 
         <HowToPlaySection />
-      </div>
-    </JourneyShell>
+      </JourneyShell>
+    </div>
   );
 }
+
+/** The box the hero's two main actions share, so they can never differ in size. */
+const HERO_ACTION =
+  "min-h-[4.125rem] flex-1 basis-[13rem] gap-3 whitespace-nowrap px-6 sm:min-h-[4.125rem]";
 
 function AkwaanHero({
   preparing,
@@ -468,55 +430,37 @@ function AkwaanHero({
   };
 
   return (
-    // One block in the middle, not two columns pushed to opposite edges: with
-    // `justify-between` on a 1440px container the headline and the logo sat
-    // ~400px apart, and once the type scale shrank the headline the gap read
-    // as a hole in the page.
-    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-6 px-4 pt-2 sm:px-8">
-      {/* Right column. Its inline padding lines the headline up with the header
-          logo's edge above it, which is the one alignment the eye checks on a
-          page this sparse. It takes the larger share of the spare width so the
-          three actions stay on one line at desktop. */}
-      <div className="flex max-w-[37.5rem] flex-[2] basis-[28.75rem] flex-col items-start ps-2.5">
-        <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
+    // One block in the middle, not two columns pushed to opposite edges. The
+    // text comes first in the markup and the wrap is reversed, so on a phone
+    // the logo stands above the headline. The shell already pads the top by
+    // 1.25rem, which is taken off here.
+    <section className="relative z-10 mx-auto flex w-full max-w-[75rem] flex-wrap-reverse items-center justify-center gap-[clamp(1.25rem,5vw,4.5rem)] px-2 pb-[clamp(1.5rem,3vw,2.5rem)] pt-[calc(clamp(1.25rem,5vw,4.5rem)_-_1.25rem)] sm:px-0">
+      <div className="flex min-w-0 max-w-[35rem] flex-1 basis-[21.25rem] flex-col gap-[clamp(1rem,2vw,1.5rem)]">
+        <h1 className="font-display text-[clamp(2.375rem,4.5vw,3.875rem)] font-black leading-[1.35] text-brand-navy">
           {/* The numeral is set in the body face on purpose: the display face
               draws Arabic beautifully and Western digits stiffly, and this
               digit is the first thing on the page. */}
           <span className="font-body font-bold">3</span> عوالم مختلفة
           <br />
-          <span className="text-[hsl(var(--brand-purple))]">
-            منافسة واحدة
-          </span>
+          <span className="text-brand-purple">منافسة واحدة</span>
         </h1>
 
-        {/* The name opens the lead on purpose. Before this it appeared in the
-            server-rendered page only once, in the footer's ©, so Google had
-            nothing on the home page to tie «أكوان» to playakwaan.com and showed
-            the bare domain in results instead of the name. */}
-        <p className="mt-5 max-w-[35rem] text-lead text-brand-slate">
-          <b className="font-bold text-[hsl(var(--brand-navy))]">أكوان</b> لعبة
-          تحديات جماعية للمّة، مو مجرد أسئلة: كل عالم له تحديه الخاص.{" "}
-          <b className="font-bold text-[hsl(var(--brand-navy))]">
-            شاشة وحدة للكل
+        {/* The name opens the lead on purpose: it is what ties «أكوان» to
+            playakwaan.com in a search result, rather than the bare domain. */}
+        <p className="text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.75] text-brand-slate">
+          <b className="font-bold text-brand-navy">أكوان</b> لعبة تحديات جماعية
+          للمّة، وكل عالم له تحديه الخاص.{" "}
+          <b className="font-bold text-brand-navy md:block">
+            شاشة وحدة للكل، جوال لكل لاعب، وفريق ضد فريق.
           </b>
-          ،{" "}
-          <b className="font-bold text-[hsl(var(--brand-navy))]">
-            جوال لكل لاعب
-          </b>
-          ،{" "}
-          {/* The waw is inside the bold, not beside it. In Arabic it attaches
-              to the word it joins — split out, it renders at the paragraph's
-              weight and detaches from «فريق», which reads as a typo. */}
-          <b className="font-bold text-[hsl(var(--brand-navy))]">
-            وفريق ضد فريق
-          </b>
-          .
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3.5">
+        {/* Two equal actions, side by side where both fit and a full row each
+            on a phone. The end padding is the width of their hard shadow. */}
+        <div className="mt-2 flex flex-wrap gap-5 pe-1.5">
           <GoldPill
             data-testid="hero-play-now"
-            className="gap-2.5 px-8"
+            className={cn(HERO_ACTION, "text-[1.375rem]")}
             disabled={preparing || disabled}
             aria-busy={preparing}
             onClick={onPlayNow}
@@ -528,7 +472,8 @@ function AkwaanHero({
             type="button"
             data-testid="hero-join-code-trigger"
             className={cn(
-              "inline-flex min-h-[3.5rem] items-center justify-center gap-2 rounded-full bg-white px-6 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5",
+              "inline-flex items-center justify-center rounded-full bg-white font-display text-[1.25rem] font-extrabold text-brand-navy transition-transform duration-150 hover:-translate-y-0.5",
+              HERO_ACTION,
               STICKER.base,
             )}
             onClick={() => {
@@ -536,24 +481,23 @@ function AkwaanHero({
               setJoinOpen(true);
             }}
           >
-            <DoorOpen className="size-5" aria-hidden />
+            <DoorOpen className="size-[1.375rem]" aria-hidden />
             ادخل للغرفة
           </button>
-          <Link
-            href="/how-to-play"
-            className="inline-flex min-h-11 items-center text-body font-bold text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4"
-          >
-            كيف تلعب؟
-          </Link>
         </div>
-        <a
-          href="#worlds"
-          data-testid="hero-customise"
-          className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-body font-bold text-brand-slate underline decoration-2 underline-offset-4"
+        <Link
+          href="/how-to-play"
+          data-testid="hero-how-to-play"
+          className="me-1.5 mt-1 flex min-h-[3.375rem] items-center justify-center gap-2.5 rounded-full border-[2.5px] border-brand-navy bg-brand-lavender px-6 py-2 text-body text-brand-navy shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5"
         >
-          أو اختر عوالمك بنفسك
-          <ArrowDown className="size-4" aria-hidden />
-        </a>
+          <HelpCircle
+            className="size-[1.375rem] shrink-0 text-brand-purple"
+            aria-hidden
+          />
+          <span>
+            أول مرة تلعب؟ <b className="font-bold">شوف كيف تلعب</b>
+          </span>
+        </Link>
       </div>
 
       <Dialog open={joinOpen} onOpenChange={setJoinOpen}>
@@ -601,9 +545,10 @@ function AkwaanHero({
       </Dialog>
 
       {/* Left column: the logo, tilted, orbited by two faces and two sparks.
+          On a phone the logo stands alone: at that size they would cover it.
           Hidden from assistive technology as a group — the wordmark is already
           announced in the header, and a second "أكوان" here is noise. */}
-      <div className="relative flex min-h-[20rem] max-w-[28.75rem] flex-1 basis-[22.5rem] items-center justify-center">
+      <div className="relative flex min-w-0 max-w-[14.375rem] flex-1 basis-[18.75rem] items-center justify-center md:max-w-[33.75rem]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/brand/logo-full.svg"
@@ -615,15 +560,15 @@ function AkwaanHero({
         <FacePlanet
           tone="purple"
           orbited
-          className="absolute bottom-0 right-[2%]"
+          className="absolute bottom-0 right-[2%] max-md:hidden"
         />
-        <FacePlanet tone="gold" className="absolute left-[4%] top-0" />
+        <FacePlanet tone="gold" className="absolute left-[4%] top-0 max-md:hidden" />
         <Spark
-          className="absolute right-[8%] top-5 size-[1.875rem]"
+          className="absolute right-[8%] top-5 size-[1.875rem] max-md:hidden"
           fill="hsl(var(--brand-gold))"
         />
         <Spark
-          className="absolute bottom-6 left-[20%] size-5"
+          className="absolute bottom-6 left-[20%] size-5 max-md:hidden"
           fill="hsl(var(--brand-gold))"
         />
       </div>
@@ -748,7 +693,7 @@ const HOW_TO_PLAY = [
 
 function HowToPlaySection() {
   return (
-    <section className="relative z-10 flex flex-col gap-6 px-4 sm:px-8">
+    <section className="relative z-10 mt-10 flex flex-col gap-6 px-4 sm:px-8 lg:mt-12">
       <div className="flex justify-center">
         <SectionTag tone="gold" tilt={1.5}>
           كيف تلعب
