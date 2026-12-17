@@ -9,7 +9,6 @@ import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../hooks/live-session-context";
 import { authoredText } from "../authored-text";
 import { worldRayColor } from "../match/lobby-world-rays";
-import { CountdownSoundToggle } from "../match/components/challenge-countdown";
 import { ChallengeCount } from "../match/components/stage/challenge-count";
 import {
   DrawnPhone,
@@ -136,7 +135,6 @@ function RyoTopRow({
             />
           ))}
         </span>
-        <CountdownSoundToggle />
         {abort}
       </div>
     </div>
@@ -163,7 +161,6 @@ export function RyoTvCount({
     >
       <WorldRays color={rayColor} centerY="44%" className="-z-10" />
       <div className="absolute end-4 top-4 flex items-center gap-3">
-        <CountdownSoundToggle />
         {abort}
       </div>
       <h1 className="mt-[26px] font-play text-[34px] font-bold leading-[46px] text-[hsl(var(--brand-navy))]">
