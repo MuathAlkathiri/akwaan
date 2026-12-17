@@ -19,6 +19,8 @@ import {
   rejectionBody,
 } from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
+import { VoiceClipReview } from "./voice-clip-review";
+import { voiceReviewQueue } from "./voice-clip-review-queue";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 import {
   YOUTUBE_PROVIDER,
@@ -276,7 +278,7 @@ function qassaAtharAnimalOf(candidate: ReviewCandidate): AnimalView | null {
   };
 }
 
-function answerOf(candidate: ReviewCandidate): string {
+export function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
   const dish = laTahriqhaDishOf(candidate);
@@ -335,7 +337,7 @@ const isComposerClearedSlot = (
 
 const BULK_APPROVE_CHUNK_SIZE = 50;
 
-const messageOf = (error: unknown): string => {
+export const messageOf = (error: unknown): string => {
   const data = (error as { response?: { data?: { message?: string; reasons?: string[] } } })?.response?.data;
   return data?.reasons?.join("، ") || data?.message || (error as Error)?.message || "تعذر التنفيذ";
 };
@@ -416,6 +418,8 @@ export function BatchQuickReview({
   /** The card whose picture is being changed: «بدّل الصورة» opens it. */
   const [changingPicture, setChangingPicture] = useState<string | null>(null);
   const [pictureErrors, setPictureErrors] = useState<Record<string, string>>({});
+  /** «راجع الأصوات»: voice questions one at a time, decided by key. */
+  const [voiceMode, setVoiceMode] = useState(false);
   const setPictureError = (candidateId: string, message: string | null) =>
     setPictureErrors((current) => {
       const next = { ...current };
@@ -700,6 +704,20 @@ export function BatchQuickReview({
     }
   };
 
+  // A card marked for rejection here stays out of the voice review.
+  const voiceCandidates = pending.filter((candidate) => !rejected.has(candidate.candidateId));
+  const voiceCount = voiceReviewQueue(voiceCandidates).length;
+
+  if (voiceMode) {
+    return (
+      <VoiceClipReview
+        candidates={voiceCandidates}
+        onChanged={onChanged}
+        onClose={() => setVoiceMode(false)}
+      />
+    );
+  }
+
   if (!pending.length && !Object.keys(outcomes).length) return null;
   const busy = Boolean(running);
 
@@ -797,18 +815,30 @@ export function BatchQuickReview({
             {broken.length ? ` · ${broken.length} فشل تجهيز صورته` : ""}
           </p>
         </div>
-        <Button
-          data-testid="button-approve-batch"
-          disabled={busy || ready.length + marked.length === 0}
-          onClick={() => void runAll()}
-        >
-          <Check className="me-2 size-4" />
-          {busy
-            ? "جارٍ التنفيذ…"
-            : marked.length
-              ? `انشر ${ready.length} وارفض ${marked.length}`
-              : `انشر الكل (${ready.length})`}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {voiceCount > 0 && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={busy}
+              onClick={() => setVoiceMode(true)}
+            >
+              {`راجع الأصوات (${voiceCount})`}
+            </Button>
+          )}
+          <Button
+            data-testid="button-approve-batch"
+            disabled={busy || ready.length + marked.length === 0}
+            onClick={() => void runAll()}
+          >
+            <Check className="me-2 size-4" />
+            {busy
+              ? "جارٍ التنفيذ…"
+              : marked.length
+                ? `انشر ${ready.length} وارفض ${marked.length}`
+                : `انشر الكل (${ready.length})`}
+          </Button>
+        </div>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
