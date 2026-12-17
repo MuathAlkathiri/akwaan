@@ -692,7 +692,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
         "bomb": "تعرّف بنظرة: صورة الغرض أو السلاح، والجواب اسمه",
         "read-your-opponent": "معرفة الاستعمال: الغرض مكتوب باسمه، والسؤال وش يسوي، والخيارات تأثيرات أغراض ثانية"
       },
-      "capacity": 80
+      "capacity": 86
     },
     {
       "familyKey": "character-picture",
@@ -1419,7 +1419,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       ],
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
-      "capacity": 8,
+      "capacity": 4,
       "mechanicAngles": {
         "bomb": "تعرّف بنظرة: لقطة الواجهة، والجواب اسم الجزء بصيغة قصيرة تنكتب أو تنقال",
         "read-your-opponent": "أربعة أجزاء بنفس المحرك: الخيارات أسماء الأجزاء والفرق في شكل الواجهة (موقوفة لين يُبنى حقل صورة صف البنك)"

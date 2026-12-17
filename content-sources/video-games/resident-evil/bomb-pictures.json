@@ -39,7 +39,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/items/green-herb",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/green-herb.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/items/green-herb",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/green-herb.png",
@@ -47,7 +51,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-bolt-cutter",
@@ -64,7 +70,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/items/bolt-cutter",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/bolt-cutter.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/items/bolt-cutter",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/bolt-cutter.png",
@@ -72,7 +82,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-spade-key",
@@ -88,7 +100,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/items/spade-key",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/spade-key.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/items/spade-key",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/spade-key.png",
@@ -96,7 +112,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-diamond-key",
@@ -113,7 +131,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/items/diamond-key",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/diamond-key.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/items/diamond-key",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/diamond-key.png",
@@ -121,7 +143,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-matilda",
@@ -137,7 +161,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/matilda",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/matilda.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/matilda",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/matilda.png",
@@ -145,7 +173,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-lightning-hawk",
@@ -163,7 +193,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/lightning-hawk",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/lightning-hawk.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/lightning-hawk",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/lightning-hawk.png",
@@ -177,7 +211,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE2 remake MODEL - Lightning Hawk.jpg»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-w-870",
@@ -194,7 +230,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/w-870",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/w-870.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/w-870",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/w-870.png",
@@ -202,7 +242,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-jmb-hp3",
@@ -219,7 +261,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/jmb-hp3",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/jmb-hp3.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/jmb-hp3",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/jmb-hp3.png",
@@ -227,7 +273,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-mq-11",
@@ -244,7 +292,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/mq-11",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/mq-11.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/mq-11",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/mq-11.png",
@@ -252,7 +304,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-sls-60",
@@ -269,7 +323,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/sls-60",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/sls-60.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/sls-60",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/sls-60.png",
@@ -277,7 +335,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-le-5",
@@ -294,7 +354,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/le-5",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/le-5.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/le-5",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/le-5.png",
@@ -302,7 +366,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-gm-79",
@@ -319,7 +385,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/gm-79",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/gm-79.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/gm-79",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/gm-79.png",
@@ -327,7 +397,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-combat-knife",
@@ -344,7 +416,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/combat-knife",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/combat-knife.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/combat-knife",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/combat-knife.png",
@@ -358,7 +434,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE2 remake MODEL - Combat Knife (default).jpg»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-hand-grenade",
@@ -375,7 +453,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/hand-grenade",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/hand-grenade.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/hand-grenade",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/hand-grenade.png",
@@ -389,7 +471,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE2 remake MODEL - Grenade.jpg»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-minigun",
@@ -406,7 +490,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/minigun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/minigun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/minigun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/minigun.png",
@@ -414,7 +502,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-chemical-flamethrower",
@@ -431,7 +521,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/chemical-flamethrower",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/chemical-flamethrower.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/chemical-flamethrower",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/chemical-flamethrower.png",
@@ -439,7 +533,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-atm-4",
@@ -457,7 +553,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/atm-4",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/atm-4.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/atm-4",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/atm-4.png",
@@ -465,7 +565,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re2r-spark-shot",
@@ -482,7 +584,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/spark-shot",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re2remake/spark-shot.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-2-remake/weaponry/spark-shot",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re2remake/spark-shot.png",
@@ -490,7 +596,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-lock-pick",
@@ -508,7 +616,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/items/lock-pick",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/lock-pick.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/items/lock-pick",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/lock-pick.png",
@@ -516,7 +628,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-red-herb",
@@ -533,7 +647,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/items/red-herb",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/red-herb.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/items/red-herb",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/red-herb.png",
@@ -541,7 +659,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-fire-hose",
@@ -558,7 +678,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/items/fire-hose",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/fire-hose.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/items/fire-hose",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/fire-hose.png",
@@ -566,7 +690,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-g18-handgun",
@@ -583,7 +709,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/weaponry/g18-handgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/g18-handgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/weaponry/g18-handgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/g18-handgun.png",
@@ -591,7 +721,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-g19-handgun",
@@ -608,7 +740,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/weaponry/g19-handgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/g19-handgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/weaponry/g19-handgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/g19-handgun.png",
@@ -616,7 +752,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-m3-shotgun",
@@ -633,7 +771,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/weaponry/m3-shotgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/m3-shotgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/weaponry/m3-shotgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/m3-shotgun.png",
@@ -641,7 +783,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-cqbr-assault-rifle",
@@ -658,7 +802,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/weaponry/cqbr-assault-rifle",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/cqbr-assault-rifle.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/weaponry/cqbr-assault-rifle",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/cqbr-assault-rifle.png",
@@ -666,7 +814,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-mgl-grenade-launcher",
@@ -683,7 +833,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/weaponry/mgl-grenade-launcher",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/mgl-grenade-launcher.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/weaponry/mgl-grenade-launcher",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/mgl-grenade-launcher.png",
@@ -691,7 +845,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-survival-knife",
@@ -707,7 +863,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/weaponry/survival-knife",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/survival-knife.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/weaponry/survival-knife",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/survival-knife.png",
@@ -715,7 +875,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re3r-flame-rounds",
@@ -732,7 +894,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-3-remake/weaponry/flame-rounds",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re3remake/flame-rounds.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-3-remake/weaponry/flame-rounds",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re3remake/flame-rounds.png",
@@ -740,7 +906,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-yellow-herb",
@@ -757,7 +925,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/items/yellow-herb",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/67/RE4R_Yellow_Herb.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Yellow_Herb.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/yellow-herb.png",
@@ -771,7 +943,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Yellow Herb.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-dynamite",
@@ -788,7 +962,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/items/dynamite",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/b/b2/RE4R_Dynamite.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Dynamite.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/dynamite.png",
@@ -802,7 +980,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Dynamite.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-crimson-lantern",
@@ -819,7 +999,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/items/crimson-lantern",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/d/dc/RE4R_Crimson_Lantern.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Crimson_Lantern.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/crimson-lantern.png",
@@ -833,7 +1017,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Crimson Lantern.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-red9",
@@ -850,7 +1036,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/red9",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/b/b8/RE4R_Red9.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Red9.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/red9.png",
@@ -864,7 +1054,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Red9.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-blacktail",
@@ -881,7 +1073,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/blacktail",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/3/35/RE4R_Blacktail.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Blacktail.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/blacktail.png",
@@ -895,7 +1091,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Blacktail.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-killer7",
@@ -912,7 +1110,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/killer7",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/c/cc/RE4R_Killer7.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Killer7.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/killer7.png",
@@ -926,7 +1128,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Killer7.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-handcannon",
@@ -943,7 +1147,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/handcannon",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/2/21/RE4R_Handcannon.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Handcannon.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/handcannon.png",
@@ -957,7 +1165,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Handcannon.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-punisher",
@@ -974,7 +1184,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/punisher",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/e/ed/RE4R_Punisher.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Punisher.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/punisher.png",
@@ -988,7 +1202,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Punisher.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-riot-gun",
@@ -1005,7 +1221,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/riot-gun",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/5/5f/RE4R_Riot_Gun.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Riot_Gun.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/riot-gun.png",
@@ -1019,7 +1239,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Riot Gun.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-striker",
@@ -1036,7 +1258,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/striker",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/4/43/RE4make_Striker.jpg",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4make_Striker.jpg",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/striker.png",
@@ -1050,7 +1276,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4make Striker.jpg»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-chicago-sweeper",
@@ -1068,7 +1296,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/chicago-sweeper",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/7/76/RE4RE_Chicago_Sweeper_Base_Magazine.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4RE_Chicago_Sweeper_Base_Magazine.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/chicago-sweeper.png",
@@ -1082,7 +1314,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4RE Chicago Sweeper Base Magazine.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-tmp",
@@ -1099,7 +1333,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/tmp",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/b/be/RE4R_TMP.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_TMP.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/tmp.png",
@@ -1113,7 +1351,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R TMP.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-sr-m1903",
@@ -1131,7 +1371,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/sr-m1903",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/7/72/RE4R_SR_M1903.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_SR_M1903.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/sr-m1903.png",
@@ -1145,7 +1389,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R SR M1903.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-bolt-thrower",
@@ -1162,7 +1408,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/bolt-thrower",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/e/e7/RE4R_Bolt_Thrower.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Bolt_Thrower.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/bolt-thrower.png",
@@ -1176,7 +1426,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Bolt Thrower.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-stingray",
@@ -1193,7 +1445,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/stingray",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/b/ba/RE4R_Stingray.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Stingray.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/stingray.png",
@@ -1207,7 +1463,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Stingray.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-rocket-launcher",
@@ -1224,7 +1482,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/rocket-launcher",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/f/f0/RE4R_Rocket_Launcher.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Rocket_Launcher.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/rocket-launcher.png",
@@ -1238,7 +1500,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Rocket Launcher.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-broken-butterfly",
@@ -1255,7 +1519,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/broken-butterfly",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/1/19/RE4R_Broken_Butterfly.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Broken_Butterfly.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/broken-butterfly.png",
@@ -1269,7 +1537,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Broken Butterfly.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-sentinel-nine",
@@ -1286,7 +1556,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/sentinel-nine",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/b/b0/RE4R_Sentinel_Nine.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_Sentinel_Nine.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/sentinel-nine.png",
@@ -1300,7 +1574,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R Sentinel Nine.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re4r-sg-09-r",
@@ -1318,7 +1594,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-4-remake/weaponry/sg-09-r",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/9/91/RE4R_SG-09_R.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE4R_SG-09_R.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re4remake/sg-09-r.png",
@@ -1332,7 +1612,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE4R SG-09 R.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-first-aid-med",
@@ -1350,7 +1632,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-7/items/first-aid-med",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/first-aid-med.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/items/first-aid-med",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/first-aid-med.png",
@@ -1358,7 +1644,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-snake-key",
@@ -1375,7 +1663,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-7/items/snake-key",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/snake-key.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/items/snake-key",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/snake-key.png",
@@ -1383,7 +1675,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-crow-key",
@@ -1399,7 +1693,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-7/items/crow-key",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/crow-key.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/items/crow-key",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/crow-key.png",
@@ -1407,7 +1705,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-serum",
@@ -1424,7 +1724,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-7/items/serum",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/serum.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/items/serum",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/serum.png",
@@ -1432,7 +1736,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-m19-handgun",
@@ -1449,7 +1755,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/m19-handgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/m19-handgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/m19-handgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/m19-handgun.png",
@@ -1457,7 +1767,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-g17-handgun",
@@ -1474,7 +1786,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/g17-handgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/g17-handgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/g17-handgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/g17-handgun.png",
@@ -1482,7 +1798,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-mpm-handgun",
@@ -1499,7 +1817,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/mpm-handgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/mpm-handgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/mpm-handgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/mpm-handgun.png",
@@ -1507,7 +1829,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-albert-01r",
@@ -1525,7 +1849,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/albert-01r",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/albert-01r.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/albert-01r",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/albert-01r.png",
@@ -1533,7 +1861,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-44-mag",
@@ -1551,7 +1881,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/44-mag",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/44-mag.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/44-mag",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/44-mag.png",
@@ -1559,7 +1893,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-m37-shotgun",
@@ -1576,7 +1912,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/m37-shotgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/m37-shotgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/m37-shotgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/m37-shotgun.png",
@@ -1584,7 +1924,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-m21-shotgun",
@@ -1601,7 +1943,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/m21-shotgun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/m21-shotgun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/m21-shotgun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/m21-shotgun.png",
@@ -1609,7 +1955,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-chainsaw",
@@ -1627,7 +1975,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/chainsaw",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/chainsaw.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/chainsaw",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/chainsaw.png",
@@ -1635,7 +1987,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-axe",
@@ -1652,7 +2006,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/axe",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/axe.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/axe",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/axe.png",
@@ -1660,7 +2018,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-crowbar",
@@ -1678,7 +2038,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/crowbar",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/crowbar.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/crowbar",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/crowbar.png",
@@ -1686,7 +2050,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-burner",
@@ -1704,7 +2070,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/burner",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/burner.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/burner",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/burner.png",
@@ -1712,7 +2082,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-grenade-launcher",
@@ -1729,7 +2101,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/grenade-launcher",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/grenade-launcher.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/grenade-launcher",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/grenade-launcher.png",
@@ -1737,7 +2113,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-remote-bomb",
@@ -1754,7 +2132,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/remote-bomb",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/remote-bomb.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/remote-bomb",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/remote-bomb.png",
@@ -1762,7 +2144,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re7-p19-machine-gun",
@@ -1779,7 +2163,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-7/weaponry/p19-machine-gun",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re7/p19-machine-gun.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-7/weaponry/p19-machine-gun",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re7/p19-machine-gun.png",
@@ -1787,7 +2175,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-sanguis-virginis",
@@ -1804,7 +2194,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-village/items/sanguis-virginis",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/8/80/RE8_KeyItem_Sanguis_Virginis.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE8_KeyItem_Sanguis_Virginis.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/sanguis-virginis.png",
@@ -1818,7 +2212,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE8 KeyItem Sanguis Virginis.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-four-winged-key",
@@ -1835,7 +2231,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-village/items/four-winged-key",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/5/58/RE8_KeyItem_Four-Winged_Key.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE8_KeyItem_Four-Winged_Key.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/four-winged-key.png",
@@ -1849,7 +2249,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE8 KeyItem Four-Winged Key.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-wedding-ring",
@@ -1866,7 +2268,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-village/items/wedding-ring",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/61/RE8_KeyItem_Wedding_Ring.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE8_KeyItem_Wedding_Ring.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/wedding-ring.png",
@@ -1880,7 +2286,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «RE8 KeyItem Wedding Ring.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-screwdriver",
@@ -1897,7 +2305,11 @@
       ],
       "prompt": "وش اسم هذا الغرض؟",
       "source": "https://www.evilresource.com/resident-evil-village/items/screwdriver",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re8/screwdriver.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-village/items/screwdriver",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/screwdriver.png",
@@ -1905,7 +2317,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-lemi",
@@ -1922,7 +2336,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/lemi",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/9/9e/Figure_-_LEMI.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_LEMI.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/lemi.png",
@@ -1936,7 +2354,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - LEMI.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-m1851-wolfsbane",
@@ -1954,7 +2374,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/m1851-wolfsbane",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/5/5d/Figure_-_M1851_Wolfsbane.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_M1851_Wolfsbane.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/m1851-wolfsbane.png",
@@ -1968,7 +2392,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - M1851 Wolfsbane.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-m1911",
@@ -1985,7 +2411,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/m1911",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/f/f9/Figure_-_M1911.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_M1911.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/m1911.png",
@@ -1999,7 +2429,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - M1911.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-m1897",
@@ -2016,7 +2448,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/m1897",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/d/d1/Figure_-_M1897.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_M1897.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/m1897.png",
@@ -2030,7 +2466,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - M1897.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-syg-12",
@@ -2048,7 +2486,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/syg-12",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/6b/Figure_-_SYG-12.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_SYG-12.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/syg-12.png",
@@ -2062,7 +2504,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - SYG-12.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-wcx",
@@ -2079,7 +2523,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/wcx",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/7/7b/Figure_-_WCX.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_WCX.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/wcx.png",
@@ -2093,7 +2541,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - WCX.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-v61-custom",
@@ -2110,7 +2560,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/v61-custom",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/6a/Figure_-_V81_Custom.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_V81_Custom.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/v61-custom.png",
@@ -2124,7 +2578,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - V81 Custom.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-f2-rifle",
@@ -2141,7 +2597,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/f2-rifle",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/63/Figure_-_F2_Rifle.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_F2_Rifle.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/f2-rifle.png",
@@ -2155,7 +2615,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - F2 Rifle.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-lz-answerer",
@@ -2172,7 +2634,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/lz-answerer",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re8/lz-answerer.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-village/weaponry/lz-answerer",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/lz-answerer.png",
@@ -2180,7 +2646,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-stake",
@@ -2198,7 +2666,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/stake",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/e/ee/Figure_-_S.T.A.K.E..png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_S.T.A.K.E..png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/stake.png",
@@ -2212,7 +2684,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - S.T.A.K.E..png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-dragoon",
@@ -2229,7 +2703,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/dragoon",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re8/dragoon.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-village/weaponry/dragoon",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/dragoon.png",
@@ -2237,7 +2715,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-usm-ai",
@@ -2254,7 +2734,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/usm-ai",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/3/3e/Figure_-_USM-AI.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_USM-AI.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/usm-ai.png",
@@ -2268,7 +2752,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - USM-AI.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-rocket-pistol",
@@ -2285,7 +2771,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/rocket-pistol",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/8/8b/Figure_-_Rocket_Pistol.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_Rocket_Pistol.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/rocket-pistol.png",
@@ -2299,7 +2789,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - Rocket Pistol.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-karambit-knife",
@@ -2316,7 +2808,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/karambit-knife",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/9/98/Figure_-_Karambit_Knife.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AFigure_-_Karambit_Knife.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/karambit-knife.png",
@@ -2330,7 +2826,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "wiki file «Figure - Karambit Knife.png»"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-pipe-bomb",
@@ -2347,7 +2845,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/pipe-bomb",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re8/pipe-bomb.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-village/weaponry/pipe-bomb",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/pipe-bomb.png",
@@ -2355,7 +2857,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-mine",
@@ -2372,7 +2876,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/mine",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re8/mine.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-village/weaponry/mine",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/mine.png",
@@ -2380,7 +2888,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "re8-samurai-edge-aw-model-01",
@@ -2398,7 +2908,11 @@
       ],
       "prompt": "وش اسم هذا السلاح؟",
       "source": "https://www.evilresource.com/resident-evil-village/weaponry/samurai-edge-aw-model-01",
-      "image": null,
+      "image": {
+        "url": "https://www.evilresource.com/images/data/full/re8/samurai-edge-aw-model-01.png",
+        "pageUrl": "https://www.evilresource.com/resident-evil-village/weaponry/samurai-edge-aw-model-01",
+        "licence": "unknown (Capcom game art, via Evil Resource)"
+      },
       "candidates": [
         {
           "url": "https://www.evilresource.com/images/data/full/re8/samurai-edge-aw-model-01.png",
@@ -2406,7 +2920,9 @@
           "licence": "unknown (Capcom game art, via Evil Resource)",
           "note": "icon/render on black, no name shown; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-leon",
@@ -2424,7 +2940,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Leon_S._Kennedy",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/8/8e/Resident_Evil_4_-_Leon_Scott_Kennedy_with_jacket_render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AResident_Evil_4_-_Leon_Scott_Kennedy_with_jacket_render.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/8/8e/Resident_Evil_4_-_Leon_Scott_Kennedy_with_jacket_render.png",
@@ -2438,7 +2958,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "RE9_-_Leon_Render.png: RE Requiem look; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-claire",
@@ -2455,7 +2977,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Claire_Redfield",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/9/9e/Claire_-_Death_Island_Render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Claire_Redfield",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/9/9e/Claire_-_Death_Island_Render.png",
@@ -2469,7 +2995,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Claire_Redfield_Infinite_Darkness_(Full_Render).png: Infinite Darkness CG render; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-jill",
@@ -2486,7 +3014,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Jill_Valentine",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/0/0e/Jill_-_Death_Island_Render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Jill_Valentine",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/0/0e/Jill_-_Death_Island_Render.png",
@@ -2500,7 +3032,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Re3_jill_valentine_render_by_allan_valentine_d5w.png: RE3 1999 look; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-chris",
@@ -2516,7 +3050,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Chris_Redfield",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/d/d8/ChrisBFull.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Chris_Redfield",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/d/d8/ChrisBFull.png",
@@ -2530,7 +3068,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Resident_Evil_6_Chris_Redfield_render_01_alpha.png: RE6 look; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-ada",
@@ -2548,7 +3088,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Ada_Wong",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/a/a7/Ada_Wong_RE6_render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Ada_Wong",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/a/a7/Ada_Wong_RE6_render.png",
@@ -2556,7 +3100,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Ada_Wong_RE6_render.png: RE6 render with crossbow; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-wesker",
@@ -2573,7 +3119,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Albert_Wesker",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/3/33/RE_Remake_Wesker.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE_Remake_Wesker.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/3/33/RE_Remake_Wesker.png",
@@ -2587,7 +3137,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Wesker_Revelations_2_Render.png: Revelations 2 look; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-sherry",
@@ -2603,7 +3155,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Sherry_Birkin",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/b/b5/Sherry_Birkin_Requiem_Render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Sherry_Birkin",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/d/d2/Sherry_re2_render.png",
@@ -2617,7 +3173,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Sherry_Birkin_Requiem_Render.png: Requiem adult look - different age; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-carlos",
@@ -2633,7 +3191,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Carlos_Oliveira",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/7/75/Carlos_Oliveira_RE3_Nemesis_render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ACarlos_Oliveira_RE3_Nemesis_render.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/7/75/Carlos_Oliveira_RE3_Nemesis_render.png",
@@ -2647,7 +3209,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Carlos_Oliveira_umbrella_chronicles_render.png: Umbrella Chronicles look; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-ashley",
@@ -2664,7 +3228,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Ashley_Graham",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/f/f5/Ashley_RE4_.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Ashley_Graham",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/f/f5/Ashley_RE4_.png",
@@ -2672,7 +3240,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Ashley_RE4_.png: sitting on a barrel, no text; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-luis",
@@ -2689,7 +3259,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Luis_Sera",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/5/57/Resident_Evil_-_Luis_Serra_%28Original%29.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Luis_Sera",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/5/57/Resident_Evil_-_Luis_Serra_%28Original%29.png",
@@ -2697,7 +3271,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Resident_Evil_-_Luis_Serra_(Original).png: RE4 original look; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-krauser",
@@ -2714,7 +3290,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Jack_Krauser",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/6d/RE_Mercenaries_3D_Krauser_psd_jpgcopy.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Jack_Krauser",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/6/6d/RE_Mercenaries_3D_Krauser_psd_jpgcopy.png",
@@ -2722,7 +3302,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "RE_Mercenaries_3D_Krauser_psd_jpgcopy.png: RE4 look; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-ethan",
@@ -2739,7 +3321,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Ethan_Winters",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/4/4f/Ethan_Village_Render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Ethan_Winters",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/4/4f/Ethan_Village_Render.png",
@@ -2747,7 +3333,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Ethan_Village_Render.png: Village render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-mia",
@@ -2763,7 +3351,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Mia_Winters",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/66/Mia_Winters_%28Village_-_Full%29.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Mia_Winters",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/6/66/Mia_Winters_%28Village_-_Full%29.png",
@@ -2771,7 +3363,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Mia_Winters_(Village_-_Full).png: Village render with baby; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-jack-baker",
@@ -2788,7 +3382,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Jack_Baker",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/c/c4/Jack_Baker_RE7_Avatar.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Jack_Baker",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/c/c4/Jack_Baker_RE7_Avatar.png",
@@ -2796,7 +3394,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Jack_Baker_RE7_Avatar.png: RE7 portrait; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-lady-dimitrescu",
@@ -2817,7 +3417,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Alcina_Dimitrescu",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/f/f8/ADimitrescuFull.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Alcina_Dimitrescu",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/f/f8/ADimitrescuFull.png",
@@ -2825,7 +3429,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "ADimitrescuFull.png: Village render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-heisenberg",
@@ -2843,7 +3449,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Karl_Heisenberg",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/5/5b/HeisenbergFull.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Karl_Heisenberg",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/5/5b/HeisenbergFull.png",
@@ -2851,7 +3461,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "HeisenbergFull.png: Village render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-mother-miranda",
@@ -2869,7 +3481,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Mother_Miranda",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/b/b5/Mother_Miranda_RE8.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Mother_Miranda",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/b/b5/Mother_Miranda_RE8.png",
@@ -2877,7 +3493,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Mother_Miranda_RE8.png: winged form render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-donna-beneviento",
@@ -2896,7 +3514,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Donna_Beneviento",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/6b/DonnaAndAngie.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Donna_Beneviento",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/6/6b/DonnaAndAngie.png",
@@ -2904,7 +3526,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "DonnaAndAngie.png: render with doll Angie; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-salvatore-moreau",
@@ -2922,7 +3546,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Salvatore_Moreau",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/7/7a/MoreauAFull.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Salvatore_Moreau",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/7/7a/MoreauAFull.png",
@@ -2930,7 +3558,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "MoreauAFull.png: Village render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-nemesis",
@@ -2950,7 +3580,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Nemesis-T_Type",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/8/8f/RE3_remake_Nemesis_key_visual.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3ARE3_remake_Nemesis_key_visual.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/8/8f/RE3_remake_Nemesis_key_visual.png",
@@ -2964,7 +3598,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "RERES_Nemesis.png: Resistance render; CAUTION tape labels on coat; cut-out render, no text"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-william-birkin",
@@ -2982,7 +3618,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/William_Birkin",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/d/de/William_Birkin_DC_render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/William_Birkin",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/d/de/William_Birkin_DC_render.png",
@@ -2990,7 +3630,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "William_Birkin_DC_render.png: Darkside Chronicles render, lab coat; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-licker",
@@ -3007,7 +3649,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Licker",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/5/55/RE2LickerConceptA.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Licker",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/5/55/RE2LickerConceptA.png",
@@ -3015,7 +3661,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "RE2LickerConceptA.png: artwork on white; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-regenerator",
@@ -3032,7 +3680,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Regenerator",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/9/9f/Regenerador_%28RE4make%29.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Regenerator",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/9/9f/Regenerador_%28RE4make%29.png",
@@ -3040,7 +3692,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Regenerador_(RE4make).png: RE4 remake render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-verdugo",
@@ -3058,7 +3712,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Verdugo",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/7/79/Verdugo_Render.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/File%3AVerdugo_Render.png",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/7/79/Verdugo_Render.png",
@@ -3066,7 +3724,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Verdugo_Render.png: RE4 remake render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-el-gigante",
@@ -3084,7 +3744,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/El_Gigante",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/0/07/El_Gigante_RE42023.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/El_Gigante",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/0/07/El_Gigante_RE42023.png",
@@ -3092,7 +3756,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "El_Gigante_RE42023.png: RE4 remake render; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-salazar",
@@ -3110,7 +3776,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Ram%C3%B3n_Salazar",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/5/51/Re4-ramon-salazar.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Ram%C3%B3n_Salazar",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/5/51/Re4-ramon-salazar.png",
@@ -3118,7 +3788,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Re4-ramon-salazar.png: two hooded cultists stand beside him; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-saddler",
@@ -3136,7 +3808,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Osmund_Saddler",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/d/da/Osmund_Saddler_2.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Osmund_Saddler",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/d/da/Osmund_Saddler_2.png",
@@ -3144,7 +3820,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Osmund_Saddler_2.png: RE4 render with staff; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-marguerite-baker",
@@ -3162,7 +3840,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Marguerite_Baker",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/e/ed/Marguerite_Baker_RE7_Avatar.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Marguerite_Baker",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/e/ed/Marguerite_Baker_RE7_Avatar.png",
@@ -3170,7 +3852,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Marguerite_Baker_RE7_Avatar.png: RE7 portrait; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-lucas-baker",
@@ -3187,7 +3871,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Lucas_Baker",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/d/d5/Lucas_Baker_RE7_Avatar.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Lucas_Baker",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/d/d5/Lucas_Baker_RE7_Avatar.png",
@@ -3195,7 +3883,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Lucas_Baker_RE7_Avatar.png: RE7 portrait, low resolution (240x240); cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-cerberus",
@@ -3214,7 +3904,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Cerberus",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/6/65/Cerberus_-_Resident_Evil.png",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Cerberus",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/6/65/Cerberus_-_Resident_Evil.png",
@@ -3222,7 +3916,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Cerberus_-_Resident_Evil.png: artwork, low resolution (238x499); cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "char-eveline",
@@ -3239,7 +3935,11 @@
       ],
       "prompt": "مين هذي الشخصية؟",
       "source": "https://residentevil.fandom.com/wiki/Eveline",
-      "image": null,
+      "image": {
+        "url": "https://static.wikia.nocookie.net/residentevil/images/7/7d/Tumblr_opq1ryTLHm1uq9trmo6_1280.jpg",
+        "pageUrl": "https://residentevil.fandom.com/wiki/Eveline",
+        "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)"
+      },
       "candidates": [
         {
           "url": "https://static.wikia.nocookie.net/residentevil/images/7/7d/Tumblr_opq1ryTLHm1uq9trmo6_1280.jpg",
@@ -3247,7 +3947,9 @@
           "licence": "unknown (Capcom game art, via Resident Evil Wiki, Fandom)",
           "note": "Tumblr_opq1ryTLHm1uq9trmo6_1280.jpg: RE7 portrait, no text; cut-out render, no text; only clean picture found (no second candidate)"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "hud-re4-1",
@@ -3268,7 +3970,11 @@
       ],
       "prompt": "هذي الواجهة من أي جزء؟",
       "source": "https://store.steampowered.com/app/2050650/",
-      "image": null,
+      "image": {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_d90819dc43141eee26b69a6cab43be00164adcb0.1920x1080.jpg",
+        "pageUrl": "https://store.steampowered.com/app/2050650/",
+        "licence": "unknown (Capcom promotional screenshot, via Steam store page)"
+      },
       "candidates": [
         {
           "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_d90819dc43141eee26b69a6cab43be00164adcb0.1920x1080.jpg",
@@ -3276,7 +3982,9 @@
           "licence": "unknown (Capcom promotional screenshot, via Steam store page)",
           "note": "HUD ammo ring bottom right; Leon with knife and a villager face"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "hud-re4-2",
@@ -3297,7 +4005,11 @@
       ],
       "prompt": "هذي الواجهة من أي جزء؟",
       "source": "https://store.steampowered.com/app/2050650/",
-      "image": null,
+      "image": {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_0442f7fb4327d79802c2db8ea8d23d228a28d896.1920x1080.jpg",
+        "pageUrl": "https://store.steampowered.com/app/2050650/",
+        "licence": "unknown (Capcom promotional screenshot, via Steam store page)"
+      },
       "candidates": [
         {
           "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_0442f7fb4327d79802c2db8ea8d23d228a28d896.1920x1080.jpg",
@@ -3305,7 +4017,9 @@
           "licence": "unknown (Capcom promotional screenshot, via Steam store page)",
           "note": "HUD ammo ring small at bottom right; close-up of Leon and an enemy - HUD is tiny, weakest cue"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "hud-re6-1",
@@ -3324,7 +4038,11 @@
       ],
       "prompt": "هذي الواجهة من أي جزء؟",
       "source": "https://store.steampowered.com/app/221040/",
-      "image": null,
+      "image": {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_42cfd0ed6ef0bf03a28e48f1faf25c21777d6fa6.1920x1080.jpg",
+        "pageUrl": "https://store.steampowered.com/app/221040/",
+        "licence": "unknown (Capcom promotional screenshot, via Steam store page)"
+      },
       "candidates": [
         {
           "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_42cfd0ed6ef0bf03a28e48f1faf25c21777d6fa6.1920x1080.jpg",
@@ -3338,7 +4056,9 @@
           "licence": "unknown (Capcom promotional screenshot, via Steam store page)",
           "note": "same scene as the first candidate, slightly different framing"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "hud-re6-2",
@@ -3357,7 +4077,11 @@
       ],
       "prompt": "هذي الواجهة من أي جزء؟",
       "source": "https://store.steampowered.com/app/221040/",
-      "image": null,
+      "image": {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_0a639c5912f2b359824cf80f35c7351b9e5ba984.1920x1080.jpg",
+        "pageUrl": "https://store.steampowered.com/app/221040/",
+        "licence": "unknown (Capcom promotional screenshot, via Steam store page)"
+      },
       "candidates": [
         {
           "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_0a639c5912f2b359824cf80f35c7351b9e5ba984.1920x1080.jpg",
@@ -3371,7 +4095,9 @@
           "licence": "unknown (Capcom promotional screenshot, via Steam store page)",
           "note": "HUD bottom right; Leon from behind, a woman character and zombies"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     }
   ]
 }
