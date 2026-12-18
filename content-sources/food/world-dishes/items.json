@@ -149,7 +149,8 @@
       "group": "chinese",
       "status": "new",
       "families": [
-        "bomb-picture"
+        "bomb-picture",
+        "la-tahriqha"
       ],
       "picture": null
     },
@@ -219,7 +220,8 @@
       "group": "italian",
       "status": "kept",
       "families": [
-        "bomb-picture"
+        "bomb-picture",
+        "la-tahriqha"
       ],
       "picture": null
     },
@@ -301,8 +303,7 @@
       "group": "european",
       "status": "kept",
       "families": [
-        "bomb-picture",
-        "la-tahriqha"
+        "bomb-picture"
       ],
       "picture": null
     },
@@ -335,7 +336,8 @@
       "group": "american",
       "status": "new",
       "families": [
-        "bomb-picture"
+        "bomb-picture",
+        "la-tahriqha"
       ],
       "picture": null
     },
@@ -346,7 +348,8 @@
       "group": "european",
       "status": "kept",
       "families": [
-        "bomb-picture"
+        "bomb-picture",
+        "la-tahriqha"
       ],
       "picture": null
     },
