@@ -4,12 +4,10 @@
   "dataset": "bomb-pictures",
   "generated": "2026-12-18",
   "families": [
-    "food-photo"
-  ],
-  "pendingFamilies": [
+    "food-photo",
     "date-photo"
   ],
-  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟ (sweets and café drinks): no name, menu, cup print or pack. Drinks that look alike in a cup (لاتيه/فلات وايت/كابتشينو) need a picture that shows what tells them apart, or «ولا وحدة». Round 2 (2026-12-18): subjects with `round: 2` were searched again for professional pictures (sharp, good light, clean plate, subject fills the frame, no text) on Wikimedia Commons and Openverse (cc0, pdm, by, by-sa); a subject with no candidate has `unsplashSearch`, a search the owner opens to paste back one Unsplash photo link. `revealOnly` dishes have names that change by region: kept for the «لا تحرقها» reveal (family `la-tahriqha-reveal`), never asked by the Bomb. `pendingFamilies` lists Bomb families approved on 2026-12-18 that are not in `families` yet, so the engine reads none of their subjects until the family catalog adds them.",
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟ (sweets and café drinks): no name, menu, cup print or pack. Drinks that look alike in a cup (لاتيه/فلات وايت/كابتشينو) need a picture that shows what tells them apart, or «ولا وحدة». Round 2 (2026-12-18): subjects with `round: 2` were searched again for professional pictures (sharp, good light, clean plate, subject fills the frame, no text) on Wikimedia Commons and Openverse (cc0, pdm, by, by-sa); a subject with no candidate has `unsplashSearch`, a search the owner opens to paste back one Unsplash photo link. `revealOnly` dishes have names that change by region: kept for the «لا تحرقها» reveal (family `la-tahriqha-reveal`), never asked by the Bomb. `families` includes the three Bomb families approved on 2026-12-18 (PR #577): home-tool-photo, spice-photo, date-photo.",
   "sources": [
     {
       "name": "Wikimedia Commons",
@@ -38,7 +36,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614892015-35f4ae11ba00.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe.jpg",
+        "licence": "CC BY 2.0",
+        "author": "elif ayse",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/K%C3%BCnefe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/K%C3%BCnefe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -76,7 +81,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Knafeh.jpg/500px-Knafeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Knafeh.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "luqaimat",
@@ -90,7 +97,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614894809-9da6b0d94abe.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Sam%27dan_lokma_tatlisi.jpg",
+        "licence": "CC BY 2.0",
+        "author": "elif ayse",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sam%27dan_lokma_tatlisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sam%27dan_lokma_tatlisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -119,7 +133,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Lokma_Galata_Bridge.JPG/500px-Lokma_Galata_Bridge.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Lokma Galata Bridge.JPG"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "saffron-cake",
@@ -134,7 +150,9 @@
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/saffron-cake"
     },
     {
       "key": "basbousa",
@@ -148,7 +166,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614872820-d7d359695aa2.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Basboosa.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "stu_spivack",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/1280px-Basboosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/1280px-Basboosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -177,7 +202,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Basbousa2.JPG/500px-Basbousa2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Basbousa2.JPG"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "umm-ali",
@@ -191,7 +218,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614911716-2ea502e3c4c8.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "تالا",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -229,7 +263,9 @@
           "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Traditional_Om_Ali_Dessert_Served_Warm_with_Nuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "note": "Traditional Om Ali Dessert Served Warm with Nuts.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "baklava",
@@ -242,7 +278,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614869512-f301bd5a1e48.png",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Baklava(1).png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sakaman",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baklava%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baklava%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -280,7 +323,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Armenian_baklava%2C_Togh%2C_Artsakh_-_%D5%80%D5%A1%D5%B5%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6_%D6%83%D5%A1%D5%AD%D5%AC%D5%A1%D5%BE%D5%A1%2C_%D5%8F%D5%B8%D5%B2%2C_%D4%B1%D6%80%D6%81%D5%A1%D5%AD.jpg/500px-Armenian_baklava%2C_Togh%2C_Artsakh_-_%D5%80%D5%A1%D5%B5%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6_%D6%83%D5%A1%D5%AD%D5%AC%D5%A1%D5%BE%D5%A1%2C_%D5%8F%D5%B8%D5%B2%2C_%D4%B1%D6%80%D6%81%D5%A1%D5%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Armenian baklava, Togh, Artsakh - Հայկական փախլավա, Տող, Արցախ.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "qatayef",
@@ -293,7 +338,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614903207-08572badf01a.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kataef_12.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Aseel zm",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Kataef_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Kataef_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -331,7 +383,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg/500px-%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "قطايف محشوة بالجبن.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "maamoul",
@@ -344,7 +398,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614896273-85aa5f48bcbf.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Ma%27amoul_Filled_with_Dates_and_Nuts.jpg",
+        "licence": "CC BY 4.0",
+        "author": "روتانا",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ma%27amoul_Filled_with_Dates_and_Nuts.jpg/1280px-Ma%27amoul_Filled_with_Dates_and_Nuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ma%27amoul_Filled_with_Dates_and_Nuts.jpg/1280px-Ma%27amoul_Filled_with_Dates_and_Nuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -364,7 +425,9 @@
           "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mamoul_biscotti_libanesi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "note": "Mamoul biscotti libanesi.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "muhallebi",
@@ -378,7 +441,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614900256-faa23405ec1e.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mahalabia.JPG",
+        "licence": "CC0",
+        "author": "Miansari66",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mahalabia.JPG/1280px-Mahalabia.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg/1280px-Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -407,7 +477,9 @@
           "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/99/Turkish_muhallebi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "note": "Turkish muhallebi.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "rice-pudding",
@@ -421,7 +493,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614906340-0090cdcb8749.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kheer_with_condensed_milk..JPG",
+        "licence": "CC BY-SA 4.0",
+        "author": "Shivangisj",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/1280px-Kheer_with_condensed_milk..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/1280px-Kheer_with_condensed_milk..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -450,7 +529,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Firinda_s%C3%BCtla%C3%A7.jpg/500px-Firinda_s%C3%BCtla%C3%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Firinda sütlaç.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "san-sebastian",
@@ -503,7 +584,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg/500px-Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Baked Cheesecake - Jazz Kissa Lazy Bird 2025-04-19.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/basque-burnt-cheesecake"
     },
     {
       "key": "cheesecake",
@@ -516,7 +601,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614876746-3bf1a7fad9e5.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg",
+        "licence": "CC BY 2.0",
+        "author": "zingyyellow",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Baked_cheesecake_with_raspberries_and_blueberries.jpg/1280px-Baked_cheesecake_with_raspberries_and_blueberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Baked_cheesecake_with_raspberries_and_blueberries.jpg/1280px-Baked_cheesecake_with_raspberries_and_blueberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -545,7 +637,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Italian_style_cheesecake.jpg/500px-Italian_style_cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Italian style cheesecake.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "tiramisu",
@@ -556,7 +650,14 @@
       "aliases": [],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614910386-2e41a03c5112.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-3_(29989504485).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Sharon Chen from Austin, United States",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Classic_Italian_Tiramisu-3_%2829989504485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Classic_Italian_Tiramisu-3_%2829989504485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -585,7 +686,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/A_bowl_of_Tiramisu_with_mints.jpg/500px-A_bowl_of_Tiramisu_with_mints.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "A bowl of Tiramisu with mints.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "tres-leches",
@@ -620,7 +723,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/El_conspicuo_pastel_tres_leches..._%40_Hotel_Crowne_Plaza%2C_SV.jpg/500px-El_conspicuo_pastel_tres_leches..._%40_Hotel_Crowne_Plaza%2C_SV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "El conspicuo pastel tres leches... @ Hotel Crowne Plaza, SV.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/tres-leches"
     },
     {
       "key": "honey-cake",
@@ -672,7 +779,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/IC_510_Ko%C5%A1ice_-_Wien_%2843381543765%29.jpg/500px-IC_510_Ko%C5%A1ice_-_Wien_%2843381543765%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "IC 510 Košice - Wien (43381543765).jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/honey-cake"
     },
     {
       "key": "red-velvet",
@@ -686,7 +797,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614904837-9f894097397e.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake,_d%C3%A9cembre_2023.JPG",
+        "licence": "CC0",
+        "author": "Benoît Prieur",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake%2C_d%C3%A9cembre_2023.JPG/1280px-B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake%2C_d%C3%A9cembre_2023.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cake_red_velvet.jpg/1280px-Cake_red_velvet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -724,7 +842,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Celebrating_Love.jpg/500px-Celebrating_Love.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Celebrating Love.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "creme-caramel",
@@ -740,7 +860,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614881600-35340bde7e3c.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Abade_de_Priscos.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Joseolgon",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Abade_de_Priscos.JPG/1280px-Abade_de_Priscos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Abade_de_Priscos.JPG/1280px-Abade_de_Priscos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -778,7 +905,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/CremeCaramelPrd.jpg/500px-CremeCaramelPrd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "CremeCaramelPrd.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "brownies",
@@ -792,7 +921,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614874089-f6e34c1af15a.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Ɱ",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Chocolatebrownie.JPG/1280px-Chocolatebrownie.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Chocolatebrownie.JPG/1280px-Chocolatebrownie.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -811,7 +947,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Chocolate_brownies_without_table.jpg/500px-Chocolate_brownies_without_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Chocolate brownies without table.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "cookies",
@@ -824,7 +962,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614880044-4452d363ab7e.png",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Choco_chip_cookie.png",
+        "licence": "CC BY 2.5",
+        "author": "brainloc on sxc.hu (Bob Smith)",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Choco_chip_cookie.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Choco_chip_cookie.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -853,7 +998,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Toll_House_cookies.jpg/500px-Toll_House_cookies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Toll House cookies.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "donut",
@@ -867,7 +1014,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614885818-15de5700d3cf.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:4_donuts.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Dave Crosby",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/4_donuts.jpg/1280px-4_donuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/4_donuts.jpg/1280px-4_donuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -887,7 +1041,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Doughnut.jpg/500px-Doughnut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Doughnut.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "croissant",
@@ -900,7 +1056,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614882763-631c9de2846c.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg",
+        "licence": "CC0",
+        "author": "Petr Kratochvil",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Croissant-Petr_Kratochvil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Croissant-Petr_Kratochvil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -938,7 +1101,9 @@
           "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Croissants_au_beurre_%2818953292873%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "note": "Croissants au beurre (18953292873).jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "pancakes",
@@ -951,7 +1116,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614901610-596a39f7f9c7.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+        "licence": "CC0",
+        "author": "Mae Mu",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/1280px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Banana_on_pancake.jpg/1280px-Banana_on_pancake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -980,7 +1152,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Pancakes_on_table_3.jpg/500px-Pancakes_on_table_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Pancakes on table 3.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "waffle",
@@ -993,7 +1167,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614914422-6fcafbc6bf1f.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Gaufre_molle.jpg",
+        "licence": "Public domain",
+        "author": "No machine-readable author provided. Jrenier assumed (based on copyright claims).",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Gaufre_molle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Gaufre_molle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -1013,7 +1194,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Waffles_with_Strawberries.jpg/500px-Waffles_with_Strawberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Waffles with Strawberries.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "cinnamon-roll",
@@ -1027,7 +1210,14 @@
       ],
       "prompt": "وش اسم هالحلا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614878423-89680cc80762.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cinnamon-Roll-US-Bakery.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Cinnamon-Roll-US-Bakery.jpg/1280px-Cinnamon-Roll-US-Bakery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Cinnamon-Roll-US-Bakery.jpg/1280px-Cinnamon-Roll-US-Bakery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1064,7 +1254,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Cinnamon_rolls_ready_to_bake.jpg/500px-Cinnamon_rolls_ready_to_bake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Cinnamon rolls ready to bake.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "saudi-coffee",
@@ -1078,7 +1270,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614907796-1433fec89610.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Canbel",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Arabic_coffee_6.jpg/1280px-Arabic_coffee_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1107,7 +1306,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Arabic_coffee_with_logaimat.jpg/500px-Arabic_coffee_with_logaimat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Arabic coffee with logaimat.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "spanish-latte",
@@ -1122,7 +1323,9 @@
       "prompt": "وش هذا؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/spanish-latte"
     },
     {
       "key": "v60",
@@ -1139,7 +1342,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614912960-febb0e1d1ca6.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Coffee_brewing_at_Juan_Valdez,_Cartagena,_Colombia_(23933619573).jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Joe Ross from Lansing, Michigan",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg/1280px-Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg/1280px-Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1150,7 +1360,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg/500px-Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Coffee brewing at Juan Valdez, Cartagena, Colombia (23933619573).jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "karak",
@@ -1164,7 +1376,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614889689-37d9ced57624.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Dadhichbittu007",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Chai_In_Sakora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Masala_Chai.JPG/1280px-Masala_Chai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1184,7 +1403,9 @@
           "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/89/Chai_In_Sakora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "note": "Chai In Sakora.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "cappuccino",
@@ -1197,7 +1418,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614875501-c045fe46f625.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cappuccino_in_original.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Vee Satayamas",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cappuccino_in_original.jpg/1280px-Cappuccino_in_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cappuccino_in_original.jpg/1280px-Cappuccino_in_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1217,7 +1445,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg/500px-Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Roma - Cappuccini al caffè Tazza d'Oro.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "latte",
@@ -1230,7 +1460,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614893503-83ad32e7780b.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg",
+        "licence": "CC0",
+        "author": "B adger1",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg/1280px-Caffe_Latte_at_Pulse_Cafe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg/1280px-Caffe_Latte_at_Pulse_Cafe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1259,7 +1496,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Caff%C3%A8_Latte_at_The_Royal_Albion_Hotel%2C_Broadstairs%2C_Kent%2C_England.jpg/500px-Caff%C3%A8_Latte_at_The_Royal_Albion_Hotel%2C_Broadstairs%2C_Kent%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Caffè Latte at The Royal Albion Hotel, Broadstairs, Kent, England.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "flat-white",
@@ -1308,7 +1547,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg/500px-Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Flat white coffee at Sainsbury's, Chingford, London, England 4.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/flat-white"
     },
     {
       "key": "espresso",
@@ -1322,7 +1565,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614887155-13ce4c761aee.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Espresso_BW_1.jpg",
+        "licence": "Public domain",
+        "author": "Berthold Werner",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Espresso_BW_1.jpg/1280px-Espresso_BW_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Espresso_BW_1.jpg/1280px-Espresso_BW_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1360,7 +1610,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Doppio.jpg/500px-Doppio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Doppio.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "mocha",
@@ -1373,7 +1625,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614899012-9183e8265a87.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mocha_coffee.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Ernst Vikne",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Mocha_coffee.jpg/1280px-Mocha_coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mocaccino-Coffee.jpg/1280px-Mocaccino-Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1411,7 +1670,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Black_Mocha_-_Black_Mocha_2024-01-08.jpg/500px-Black_Mocha_-_Black_Mocha_2024-01-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Black Mocha - Black Mocha 2024-01-08.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "matcha-latte",
@@ -1424,7 +1685,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614897674-dba91ea90de3.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:2019_Nitro_Matcha_Cold_Brew.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mark Yasuda",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2019_Nitro_Matcha_Cold_Brew.jpg/1280px-2019_Nitro_Matcha_Cold_Brew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2019_Nitro_Matcha_Cold_Brew.jpg/1280px-2019_Nitro_Matcha_Cold_Brew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1435,7 +1703,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2019_Nitro_Matcha_Cold_Brew.jpg/500px-2019_Nitro_Matcha_Cold_Brew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "2019 Nitro Matcha Cold Brew.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "hot-chocolate",
@@ -1449,7 +1719,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614888563-d8dac654a14c.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "4028mdk09",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG/1280px-Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG/1280px-Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1487,7 +1764,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Hot_chocolate_%281%29.jpg/500px-Hot_chocolate_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Hot chocolate (1).jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "dallah",
@@ -1501,7 +1780,14 @@
       ],
       "prompt": "وش هذا؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614884329-93f3363cff93.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Dallah.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Slmcom",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Dallah.jpg/1280px-Dallah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Dalleh.JPG/1280px-Dalleh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1530,7 +1816,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Al_Dallah%2C_Bait_al_Zubair_Museum%2C_Oman.jpg/500px-Al_Dallah%2C_Bait_al_Zubair_Museum%2C_Oman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Al Dallah, Bait al Zubair Museum, Oman.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "sukkari",
@@ -1544,7 +1832,14 @@
       ],
       "prompt": "وش نوع هالتمر؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614909063-ef3dd0520c33.jpg",
+        "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=24700749",
+        "licence": "CC BY-SA 3.0",
+        "author": "Rushakhalid",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sukkary_date.jpg",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/sukkari-dates",
       "candidates": [
@@ -1558,7 +1853,9 @@
           "note": "Sukkary date",
           "attribution": "\"Sukkary date\" by Rushakhalid is licensed under CC BY-SA 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/."
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "khalas",
@@ -1573,7 +1870,14 @@
       "prompt": "وش نوع هالتمر؟",
       "twin": "khudri",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614890802-50cad2180a78.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:1_Dattes_Bejjou.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Med Dhifallah",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/1_Dattes_Bejjou.JPG/1280px-1_Dattes_Bejjou.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/khalas-dates",
       "candidates": [
@@ -1586,7 +1890,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/1_Dattes_Bejjou.JPG/500px-1_Dattes_Bejjou.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "1 Dattes Bejjou.JPG"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "ajwa",
@@ -1604,7 +1910,8 @@
       "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/ajwa-dates",
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "medjool",
@@ -1640,7 +1947,8 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg/500px-%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Świeży daktyle odmiany MEDJOOL.jpg"
         }
-      ]
+      ],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "segae",
@@ -1657,7 +1965,8 @@
       "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/segae-dates",
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "barhi",
@@ -1671,7 +1980,14 @@
       ],
       "prompt": "وش نوع هالتمر؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614871064-297ddc4d6673.jpg",
+        "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=163281017",
+        "licence": "CC BY-SA 4.0",
+        "author": "Samsule2",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Pile_of_Barhi_Dates_at_Barkin_Dogo_Market%2C_Kaduna_North_01.jpg",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/barhi-dates",
       "candidates": [
@@ -1695,7 +2011,9 @@
           "note": "Pile of Barhi Dates at Barkin Dogo Market, Kaduna North",
           "attribution": "\"Pile of Barhi Dates at Barkin Dogo Market, Kaduna North\" by Samsule2 is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/."
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "safawi",
@@ -1712,7 +2030,8 @@
       "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/safawi-dates",
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "khudri",
@@ -1729,7 +2048,8 @@
       "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/khudri-dates",
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "nabtat-ali",
@@ -1746,7 +2066,8 @@
       "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/nabtat-ali-dates",
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "mabroom",
@@ -1762,7 +2083,8 @@
       "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/mabroom-dates",
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     }
   ]
 }

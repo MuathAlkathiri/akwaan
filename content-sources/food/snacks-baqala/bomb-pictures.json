@@ -30,7 +30,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614817183-08bcb2e66d32.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/0028400160148",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/002/840/016/0148/front_en.17.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/002/840/016/0148/front_en.17.full.jpg",
@@ -59,7 +66,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/002/840/016/0209/front_en.10.400.jpg",
           "note": "Lay's Wavy Original Potato Chips 10 Ounce Bag · Lay's, Fritolay"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "oman-chips",
@@ -74,7 +83,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614837377-183c089a9001.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/9501100014122",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/950/110/001/4122/front_en.8.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/950/110/001/9776/front_fr.3.full.jpg",
@@ -103,7 +119,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/140/551/020/4105/front_en.3.400.jpg",
           "note": "Chips Oman بطاطس عمان"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "doritos",
@@ -116,14 +134,7 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Doritos.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Doritos.jpg",
-        "licence": "Public domain",
-        "author": "Scott Ehardt"
-      },
-      "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "image": null,
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Doritos.jpg",
@@ -160,7 +171,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/103/600/8343/front_en.10.400.jpg",
           "note": "Doritos Flamin Hot"
         }
-      ]
+      ],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/doritos"
     },
     {
       "key": "cheetos",
@@ -174,13 +187,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Cheetos_Crunchy_Cheddar_Jalapeno%2C_Canada%2C_2026-04-02_03.jpg/1280px-Cheetos_Crunchy_Cheddar_Jalapeno%2C_Canada%2C_2026-04-02_03.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cheetos_Crunchy_Cheddar_Jalapeno,_Canada,_2026-04-02_03.jpg",
-        "licence": "CC BY-SA 4.0",
-        "author": "Chris Woodrich"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614788995-2de8211c9cec.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281036014030",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/103/601/4030/front_en.11.full.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Cheetos_Crunchy_Cheddar_Jalapeno%2C_Canada%2C_2026-04-02_03.jpg/1280px-Cheetos_Crunchy_Cheddar_Jalapeno%2C_Canada%2C_2026-04-02_03.jpg",
@@ -232,13 +247,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Pringles_chips.JPG",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pringles_chips.JPG",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614842422-4bfa455cfaae.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5053990156009",
         "licence": "CC BY-SA 3.0",
-        "author": "Glane23"
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/505/399/015/6009/front_fr.288.full.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Pringles_chips.JPG",
@@ -290,13 +307,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bugles_brand_snack_food.jpg/1280px-Bugles_brand_snack_food.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Bugles_brand_snack_food.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614781857-fdb87b6b9d64.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5203912390886",
         "licence": "CC BY-SA 3.0",
-        "author": "Geoff"
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/520/391/239/0886/front_fr.3.full.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bugles_brand_snack_food.jpg/1280px-Bugles_brand_snack_food.jpg",
@@ -346,7 +365,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614856679-352ee7741e3e.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/8412600028599",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/841/260/002/8599/front_en.63.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/841/260/002/8599/front_en.63.full.jpg",
@@ -375,7 +401,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/841/260/001/9672/front_en.9.400.jpg",
           "note": "Takis Fuego · Takis, Barcel"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "galaxy",
@@ -389,7 +417,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614799192-0966838ff3a5.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:GlaxayME.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Formidableone",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/GlaxayME.jpg/1280px-GlaxayME.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/629/400/183/0368/front_en.4.full.jpg",
@@ -418,7 +453,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/GlaxayME.jpg/500px-GlaxayME.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "GlaxayME.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "snickers",
@@ -433,13 +470,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Snickers-broken.JPG/1280px-Snickers-broken.JPG",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Snickers-broken.JPG",
-        "licence": "Public domain",
-        "author": "Evan-Amos"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614854425-62ed75a28ec4.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:2019-01-28_19_55_14_A_Snickers_bar_with_the_wrapper_still_intact_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Famartin",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/2019-01-28_19_55_14_A_Snickers_bar_with_the_wrapper_still_intact_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/1280px-2019-01-28_19_55_14_A_Snickers_bar_with_the_wrapper_still_intact_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Snickers-broken.JPG/1280px-Snickers-broken.JPG",
@@ -492,13 +531,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Kit-Kat-Split_%28crop%29.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kit-Kat-Split_(crop).jpg",
-        "licence": "Public domain",
-        "author": "Evan-Amos"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614812191-004570abe8ec.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6294003532956",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/629/400/353/2956/front_en.48.full.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Kit-Kat-Split_%28crop%29.jpg",
@@ -547,13 +588,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Twix-broken.jpg/1280px-Twix-broken.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614866739-676a16227b14.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Twix-broken.jpg",
         "licence": "Public domain",
-        "author": "Evan-Amos"
+        "author": "Evan-Amos",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Twix-broken.jpg/1280px-Twix-broken.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Twix-broken.jpg/1280px-Twix-broken.jpg",
@@ -604,13 +647,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Bounty-Split.jpg/1280px-Bounty-Split.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Bounty-Split.jpg",
-        "licence": "Public domain",
-        "author": "Evan-Amos"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614780515-f09ffe4aca05.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/40111216",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/000/004/011/1216/front_en.231.full.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Bounty-Split.jpg/1280px-Bounty-Split.jpg",
@@ -659,13 +704,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mars_Ice_Cream_%28split%29.jpg/1280px-Mars_Ice_Cream_%28split%29.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mars_Ice_Cream_(split).jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614827599-3ecff49b3ee2.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:2023_Baton_Mars_(1).jpg",
         "licence": "CC BY-SA 4.0",
-        "author": "The wub"
+        "author": "Jacek Halicki",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/2023_Baton_Mars_%281%29.jpg/1280px-2023_Baton_Mars_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mars_Ice_Cream_%28split%29.jpg/1280px-Mars_Ice_Cream_%28split%29.jpg",
@@ -717,13 +764,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Kinder-Bueno-Split.jpg/1280px-Kinder-Bueno-Split.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614804878-3101090d8a83.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinder-Bueno-Split.jpg",
         "licence": "Public domain",
-        "author": "Evan-Amos"
+        "author": "Evan-Amos",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Kinder-Bueno-Split.jpg/1280px-Kinder-Bueno-Split.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Kinder-Bueno-Split.jpg/1280px-Kinder-Bueno-Split.jpg",
@@ -774,7 +823,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614807834-7cbaed5c4417.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/80310891",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/031/0891/front_en.134.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/000/008/031/0891/front_en.134.full.jpg",
@@ -803,7 +859,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/008/097/4482/front_en.102.400.jpg",
           "note": "Kinder Joy Boy · Kinder, คินเดอร์"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "kinder-chocolate",
@@ -818,13 +876,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Kinder_Riegel_split_%288344753889%29.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinder_Riegel_split_(8344753889).jpg",
-        "licence": "CC BY 2.0",
-        "author": "Bodo"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614806268-c11f4c2692da.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/80177609",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/017/7609/front_en.478.full.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Kinder_Riegel_split_%288344753889%29.jpg",
@@ -877,13 +937,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg/1280px-2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614797603-88015f6365c2.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly,_Fairfax_County,_Virginia.jpg",
         "licence": "CC BY-SA 4.0",
-        "author": "Famartin"
+        "author": "Famartin",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg/1280px-2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg/1280px-2019-05-23_17_39_17_Ferrero_Rocher_individual_chocolate_after_being_unwrapped_in_Chantilly%2C_Fairfax_County%2C_Virginia.jpg",
@@ -935,13 +997,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Toblerone-Split.jpg/1280px-Toblerone-Split.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Toblerone-Split.jpg",
-        "licence": "Public domain",
-        "author": "Evan-Amos"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614862434-075541b4f160.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Toblerone_3362.jpg",
+        "licence": "CC BY 3.0",
+        "author": "Ashley Pomeroy",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Toblerone_3362.jpg/1280px-Toblerone_3362.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Toblerone-Split.jpg/1280px-Toblerone-Split.jpg",
@@ -993,13 +1057,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plain-M%26Ms-Pile.jpg/1280px-Plain-M%26Ms-Pile.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614830030-6c82f845516b.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Plain-M%26Ms-Pile.jpg",
         "licence": "Public domain",
-        "author": "Evan-Amos"
+        "author": "Evan-Amos",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plain-M%26Ms-Pile.jpg/1280px-Plain-M%26Ms-Pile.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plain-M%26Ms-Pile.jpg/1280px-Plain-M%26Ms-Pile.jpg",
@@ -1050,13 +1116,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Maltesers-Pile-and-Split.jpg/1280px-Maltesers-Pile-and-Split.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614825340-952af9b33e0d.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Maltesers-Pile-and-Split.jpg",
         "licence": "Public domain",
-        "author": "Evan-Amos"
+        "author": "Evan-Amos",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Maltesers-Pile-and-Split.jpg/1280px-Maltesers-Pile-and-Split.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Maltesers-Pile-and-Split.jpg/1280px-Maltesers-Pile-and-Split.jpg",
@@ -1106,7 +1174,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614839870-c0af1d057a46.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/7622210989277",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/762/221/098/9277/front_en.17.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/762/221/098/9277/front_en.17.full.jpg",
@@ -1135,7 +1210,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/762/220/171/1825/front_en.3.400.jpg",
           "note": "Picnic Super Peanut · Alpen Gold"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "loacker",
@@ -1149,13 +1226,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Loacker_Quadratini%2C_napolitaner.jpg/1280px-Loacker_Quadratini%2C_napolitaner.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Loacker_Quadratini,_napolitaner.jpg",
-        "licence": "CC0",
-        "author": "Samuel Wiki"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614821344-1d117cbee13f.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pacchetto_di_Loacker_Classic_Napolitaner_-_Vigevano.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Capricornis crispus",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Pacchetto_di_Loacker_Classic_Napolitaner_-_Vigevano.jpg/1280px-Pacchetto_di_Loacker_Classic_Napolitaner_-_Vigevano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Loacker_Quadratini%2C_napolitaner.jpg/1280px-Loacker_Quadratini%2C_napolitaner.jpg",
@@ -1206,7 +1285,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614794877-5fbb0db23b39.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/7622202334009",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/762/220/233/4009/front_en.9.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/762/220/233/4009/front_en.9.full.jpg",
@@ -1235,7 +1321,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/762/220/237/6160/front_en.7.400.jpg",
           "note": "Cadbury dairy milk nutty cream 136.5g"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "nutella",
@@ -1248,7 +1336,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614836181-724873719628.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/80176800",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/017/6800/front_en.321.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/000/008/017/6800/front_en.321.full.jpg",
@@ -1277,7 +1372,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/008/017/7173/front_en.511.400.jpg",
           "note": "Nutella · Ferrero"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "kitkat-chunky",
@@ -1291,7 +1388,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614811171-dfe5e930ff73.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6294017135501",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/629/401/713/5501/front_en.3.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/629/401/713/5501/front_en.3.full.jpg",
@@ -1311,7 +1415,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/629/400/354/5581/front_en.5.400.jpg",
           "note": "KitKat Chunky 16mini"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "lindt",
@@ -1353,7 +1459,11 @@
           "thumb": "https://images.openfoodfacts.org/images/products/065/000/407/0198/front_en.3.400.jpg",
           "note": "Swiss Dark Chocolate · Lindt"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/lindt"
     },
     {
       "key": "milka",
@@ -1367,13 +1477,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Milka_Alpine_Milk_Chocolate_bar_100g.jpg/1280px-Milka_Alpine_Milk_Chocolate_bar_100g.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Milka_Alpine_Milk_Chocolate_bar_100g.jpg",
-        "licence": "CC BY-SA 4.0",
-        "author": "Ubcule"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614828683-f3f60d91ad35.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/3045140105502",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/304/514/010/5502/front_fr.635.full.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Milka_Alpine_Milk_Chocolate_bar_100g.jpg/1280px-Milka_Alpine_Milk_Chocolate_bar_100g.jpg",
@@ -1424,13 +1536,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Oreo-Two-Cookies.jpg/1280px-Oreo-Two-Cookies.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614838751-1c06a11cfebb.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Oreo-Two-Cookies.jpg",
         "licence": "Public domain",
-        "author": "Evan-Amos"
+        "author": "Evan-Amos",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Oreo-Two-Cookies.jpg/1280px-Oreo-Two-Cookies.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Oreo-Two-Cookies.jpg/1280px-Oreo-Two-Cookies.jpg",
@@ -1481,7 +1595,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614764134-86758f4e07aa.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/9501100040107",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/950/110/004/0107/front_en.9.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/950/110/004/0107/front_en.9.full.jpg",
@@ -1510,7 +1631,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/101/620/2129/front_fr.29.400.jpg",
           "note": "Abu Walad Yemeni Sandwich Biscuits · Teashop"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "biscrem",
@@ -1522,7 +1645,9 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/biscrem"
     },
     {
       "key": "lotus",
@@ -1535,7 +1660,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614822579-575b5cbb3e6a.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5410126716016",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/541/012/671/6016/front_en.363.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/541/012/671/6016/front_en.363.full.jpg",
@@ -1564,7 +1696,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/541/012/670/6970/front_fr.82.400.jpg",
           "note": "LOTUS BISCOFF à tartiner - Creamy - 410g · Lotus"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "digestive",
@@ -1580,13 +1714,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/McVitie%27s_chocolate_digestive_biscuit_-_01.jpg/1280px-McVitie%27s_chocolate_digestive_biscuit_-_01.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614796211-1d6b1a308f9c.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:McVitie%27s_chocolate_digestive_biscuit_-_01.jpg",
         "licence": "CC BY-SA 4.0",
-        "author": "Quercus acuta"
+        "author": "Quercus acuta",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/McVitie%27s_chocolate_digestive_biscuit_-_01.jpg/1280px-McVitie%27s_chocolate_digestive_biscuit_-_01.jpg",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/McVitie%27s_chocolate_digestive_biscuit_-_01.jpg/1280px-McVitie%27s_chocolate_digestive_biscuit_-_01.jpg",
@@ -1638,7 +1774,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614826564-97aa5af5331c.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281016100111",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/101/610/0111/front_en.11.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/101/610/0111/front_en.11.full.jpg",
@@ -1658,7 +1801,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Galleta_Mar%C3%ADa.jpg/500px-Galleta_Mar%C3%ADa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Galleta María.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "7days",
@@ -1671,7 +1816,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614754121-bac844835874.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5201360521210",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/520/136/052/1210/front_en.67.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/520/136/052/1210/front_en.67.full.jpg",
@@ -1700,7 +1852,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/762/220/138/9482/front_en.4.400.jpg",
           "note": "7 DAYS Maxi · 7 DAYS"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "tuc",
@@ -1713,7 +1867,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614865430-258f3e6bacf7.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5410041001204",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/541/004/100/1204/front_en.520.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/541/004/100/1204/front_en.520.full.jpg",
@@ -1742,7 +1903,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/541/004/143/5702/front_en.8.400.jpg",
           "note": "098230 TUC Original · Tuc"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "pop-tarts",
@@ -1755,7 +1918,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614841189-76a18aa33227.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5059320000042",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/505/932/000/0042/front_en.90.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/505/932/000/0042/front_en.90.full.jpg",
@@ -1784,7 +1954,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/003/800/022/2795/front_en.34.400.jpg",
           "note": "Frosted S'mores · Pop-Tarts"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "lusine",
@@ -1796,7 +1968,9 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/lusine"
     },
     {
       "key": "tamria",
@@ -1809,7 +1983,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614858002-9393fbe446b7.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281004233531",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/100/423/3531/front_en.3.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/100/423/3531/front_en.3.full.jpg",
@@ -1820,7 +2001,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/100/423/3531/front_en.3.400.jpg",
           "note": "Gandour TAMRIA Quality Date 🎂"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "vimto",
@@ -1831,7 +2014,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614868104-1ec6ea6460a1.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281034001063",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/103/400/1063/front_xx.36.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Vimto_Can.jpg/1280px-Vimto_Can.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1860,7 +2050,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Vimto_can.jpg/500px-Vimto_can.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Vimto can.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "tang",
@@ -1874,7 +2066,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614859593-59d9e33c835f.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/7622201129118",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/762/220/112/9118/front_en.4.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/762/220/112/9118/front_en.4.full.jpg",
@@ -1903,7 +2102,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Drinking_Tang_by_the_gallon.jpg/500px-Drinking_Tang_by_the_gallon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Drinking Tang by the gallon.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "pepsi",
@@ -1945,7 +2146,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Pepsi_355_ml%2C_591_ml%2C_and_710_ml%2C_Canada_%28obverse%29%2C_2026-03-05.jpg/500px-Pepsi_355_ml%2C_591_ml%2C_and_710_ml%2C_Canada_%28obverse%29%2C_2026-03-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Pepsi 355 ml, 591 ml, and 710 ml, Canada (obverse), 2026-03-05.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/pepsi"
     },
     {
       "key": "coca-cola",
@@ -1960,7 +2165,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614791772-ada800e9e37d.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_(Germany).jpg",
+        "licence": "Public domain",
+        "author": "Ralf Roletschek",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg/1280px-15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/544/900/005/4227/front_en.563.full.jpg",
@@ -1989,7 +2201,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/005/449/2004/front_en.9.400.jpg",
           "note": "Cocacola original taste · Coca-Cola"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "7up",
@@ -2003,7 +2217,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614757256-cc7ac2473d7d.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:7up_1.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Connor J Williams",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/7up_1.jpg/1280px-7up_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/7up_1.jpg/1280px-7up_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2032,7 +2253,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Osmenia_-_panoramio_-_%EF%BC%A4%EF%BC%A1%EF%BC%B6%EF%BC%A9%EF%BC%A4.jpg/500px-Osmenia_-_panoramio_-_%EF%BC%A4%EF%BC%A1%EF%BC%B6%EF%BC%A9%EF%BC%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Osmenia - panoramio - ＤＡＶＩＤ.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "mirinda",
@@ -2072,7 +2295,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Mirinda-Vietnam-Can.jpg/500px-Mirinda-Vietnam-Can.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Mirinda-Vietnam-Can.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/mirinda"
     },
     {
       "key": "mountain-dew",
@@ -2085,7 +2312,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614831293-5d7f3cf28b83.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mountain_Dew_Flasche_(cropped).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "DYVER",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mountain_Dew_Flasche_%28cropped%29.jpg/1280px-Mountain_Dew_Flasche_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/001/200/005/7564/front_fr.3.full.jpg",
@@ -2114,7 +2348,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/001/200/000/2977/front_en.5.400.jpg",
           "note": "Mountain dew · Mountain Dew"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "red-bull",
@@ -2127,7 +2363,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614847311-125e50d8e9ce.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Redbull_Dose.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "DYVER",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Redbull_Dose.jpg/1280px-Redbull_Dose.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Redbull_Dose.jpg/1280px-Redbull_Dose.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2156,7 +2399,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Red_Bull_Special_Editions.jpg/500px-Red_Bull_Special_Editions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Red Bull Special Editions.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "barbican",
@@ -2169,7 +2414,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614777622-7f1285cb8877.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Six_pack_of_Barbican_Lemon_Arabic_01.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Noon Plastic",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Six_pack_of_Barbican_Lemon_Arabic_01.jpg/1280px-Six_pack_of_Barbican_Lemon_Arabic_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Six_pack_of_Barbican_Lemon_Arabic_01.jpg/1280px-Six_pack_of_Barbican_Lemon_Arabic_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2198,7 +2450,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Barbican_Lemon_1.jpg/500px-Barbican_Lemon_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Barbican Lemon 1.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "moussy",
@@ -2210,7 +2464,9 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/moussy"
     },
     {
       "key": "suntop",
@@ -2223,7 +2479,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614855614-7d75b4646b4d.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6241000910195",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/624/100/091/0195/front_en.4.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/624/100/091/0195/front_en.4.full.jpg",
@@ -2252,7 +2515,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/101/204/5324/front_en.3.400.jpg",
           "note": "Suntop Orange Juice 125ml"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "rani",
@@ -2264,7 +2529,9 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/rani"
     },
     {
       "key": "lipton-ice",
@@ -2277,7 +2544,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614818588-c3ab7a10e8b4.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281168003124",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/116/800/3124/front_en.8.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/116/800/3124/front_en.8.full.jpg",
@@ -2306,7 +2580,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/001/200/006/1165/front_fr.3.400.jpg",
           "note": "Ice tea · Lipton"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "almarai-juice",
@@ -2319,7 +2595,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614769189-445497c59661.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281007054980",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/100/705/4980/front_en.6.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/100/705/4980/front_en.6.full.jpg",
@@ -2348,7 +2631,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/100/707/0751/front_en.3.400.jpg",
           "note": "المراعي مانجو · Almarai"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "nova",
@@ -2362,7 +2647,9 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/nova-water"
     },
     {
       "key": "berain",
@@ -2375,7 +2662,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614779031-423b5b7d5dc6.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281101220786",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/110/122/0786/front_en.11.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/110/122/0786/front_en.11.full.jpg",
@@ -2404,7 +2698,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/110/122/0762/front_en.7.400.jpg",
           "note": "Berain Water"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "aquafina",
@@ -2417,7 +2713,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614776279-93d82218ba38.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Aquafina_bottle.png",
+        "licence": "CC BY 4.0",
+        "author": "Hstoops",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Aquafina_bottle.png/1280px-Aquafina_bottle.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Aquafina_bottle.png/1280px-Aquafina_bottle.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2446,7 +2749,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/001/200/001/4338/front_en.38.400.jpg",
           "note": "water · Aquafina"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "almarai-milk",
@@ -2459,7 +2764,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614772459-e8dcfe4f21f1.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281007033565",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/100/703/3565/front_en.24.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/100/712/0401/front_en.26.full.jpg",
@@ -2488,7 +2800,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/100/703/2261/front_en.48.400.jpg",
           "note": "Almarai milk full fat · Almarai"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "nadec-milk",
@@ -2501,7 +2815,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614832554-2de64db2b309.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281057010011",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/105/701/0011/front_en.53.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/105/701/0011/front_en.53.full.jpg",
@@ -2530,7 +2851,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/105/700/2641/front_en.3.400.jpg",
           "note": "نداك حليب كبير · nadec"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "alsafi",
@@ -2543,7 +2866,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614774177-a45589a19695.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/0012622120349",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/001/262/212/0349/front_en.3.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/001/262/212/0349/front_en.3.full.jpg",
@@ -2554,7 +2884,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/001/262/212/0349/front_en.3.400.jpg",
           "note": "Al safi milk"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "saudia-milk",
@@ -2567,7 +2899,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614850080-a4de36908353.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281039100914",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/103/910/0914/front_en.8.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/103/910/0914/front_en.8.full.jpg",
@@ -2596,7 +2935,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/103/937/1413/front_en.3.400.jpg",
           "note": "Saudia Milk Powder 900g"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "rainbow",
@@ -2611,7 +2952,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614846136-01abb8cdb920.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/8716200200905",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/871/620/020/0905/front_en.8.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/871/620/020/0905/front_en.8.full.jpg",
@@ -2640,7 +2988,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/008/716/2035/front_en.3.400.jpg",
           "note": "Rainbow fresh Milk Original · Rainbow"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "nido",
@@ -2651,7 +3001,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614834954-dc3c375db475.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6294017116296",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/629/401/711/6296/front_en.8.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/629/401/711/1079/front_en.26.full.jpg",
@@ -2680,7 +3037,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/629/401/712/2037/front_en.3.400.jpg",
           "note": "Nido"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "laban-almarai",
@@ -2693,7 +3052,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614814499-1544198430b9.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281007110501",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/100/711/0501/front_en.8.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/100/711/0501/front_en.8.full.jpg",
@@ -2722,7 +3088,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/100/702/3221/front_en.38.400.jpg",
           "note": "ALMARAI FRESH LABAN STRAWBERRY 180ML · al MARAI"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "kiri",
@@ -2733,7 +3101,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614809456-dd300b1d16c6.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/3073781147087",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/307/378/114/7087/front_en.10.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/307/378/114/7087/front_en.10.full.jpg",
@@ -2762,7 +3137,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/307/378/119/0908/front_en.3.400.jpg",
           "note": "Kiri Fresh Cream & Milk 2x24 Promo · Kiri"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "laughing-cow",
@@ -2775,7 +3152,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614815785-1128f4257c9e.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/3073781192186",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/307/378/119/2186/front_en.25.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/307/378/119/2186/front_en.25.full.jpg",
@@ -2804,7 +3188,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/307/378/115/7031/front_en.3.400.jpg",
           "note": "La vache qui rit creamy taste · La Vache qui rit"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "puck",
@@ -2817,7 +3203,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614843585-2b7ca210e6ce.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5711953139802",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/571/195/313/9802/front_en.7.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/571/195/313/9802/front_en.7.full.jpg",
@@ -2846,7 +3239,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/104/809/7588/front_en.13.400.jpg",
           "note": "Puck spreadable processed cream cheese analogue cheddar taste"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "kraft-cheese",
@@ -2859,7 +3254,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614813143-8736f9c6ad63.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6084012090420",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/608/401/209/0420/front_en.35.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Kraft_Singles.jpg/1280px-Kraft_Singles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2888,7 +3290,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2019-02-06_21_06_13_A_packet_of_Kraft_Singles_White_American_cheese_still_in_its_packaging_in_Dunn_Loring%2C_Fairfax_County%2C_Virginia.jpg/500px-2019-02-06_21_06_13_A_packet_of_Kraft_Singles_White_American_cheese_still_in_its_packaging_in_Dunn_Loring%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "2019-02-06 21 06 13 A packet of Kraft Singles White American cheese still in its packaging in Dunn Loring, Fairfax County, Virginia.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "almarai-labneh",
@@ -2901,7 +3305,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614770797-2eae1952d26a.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281007026017",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/100/702/6017/front_en.23.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/100/702/6017/front_en.23.full.jpg",
@@ -2921,7 +3332,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/100/702/6031/front_en.24.400.jpg",
           "note": "Labneh 2.75kg · Almarai"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "activia",
@@ -2934,7 +3347,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614765488-77ab7ad803a0.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281022116472",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/102/211/6472/front_en.3.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/102/211/6472/front_en.3.full.jpg",
@@ -2963,7 +3383,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/102/213/2359/front_en.3.400.jpg",
           "note": "اكتيفيا زبادي يوناني حبوب وخوخ · Activia"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "indomie",
@@ -3005,7 +3427,11 @@
           "thumb": "https://images.openfoodfacts.org/images/products/528/500/039/7465/front_ar.21.400.jpg",
           "note": "Indomie · indomie"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/indomie"
     },
     {
       "key": "maggi",
@@ -3045,7 +3471,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Maggi_Bouillon_gras_bo%C3%AEte_fer_de_112_%C3%A9tuis_-_Maggi_France_-.jpg/500px-Maggi_Bouillon_gras_bo%C3%AEte_fer_de_112_%C3%A9tuis_-_Maggi_France_-.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Maggi Bouillon gras boîte fer de 112 étuis - Maggi France -.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/maggi"
     },
     {
       "key": "heinz-ketchup",
@@ -3059,7 +3489,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614802284-c2dc1f20c885.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Heinz_Tomato_Ketchup,_Canada_(front),_2026-02-19.jpg",
+        "licence": "Public domain",
+        "author": "Chris Woodrich",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Heinz_Tomato_Ketchup%2C_Canada_%28front%29%2C_2026-02-19.jpg/1280px-Heinz_Tomato_Ketchup%2C_Canada_%28front%29%2C_2026-02-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Heinz_Tomato_Ketchup%2C_Canada_%28front%29%2C_2026-02-19.jpg/1280px-Heinz_Tomato_Ketchup%2C_Canada_%28front%29%2C_2026-02-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3088,7 +3525,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/871/570/040/7760/front_en.141.400.jpg",
           "note": "Tomato Ketchup BIO · Heinz"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "goody-tuna",
@@ -3101,7 +3540,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614800746-053eb2fa15a5.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281014620208",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/101/462/0208/front_en.11.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/101/462/0208/front_en.11.full.jpg",
@@ -3130,7 +3576,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/101/480/0433/front_fr.12.400.jpg",
           "note": "Tuna · GOODY"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "afia",
@@ -3143,7 +3591,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614766893-94c1e5e1b319.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281011111877",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/101/111/1877/front_fr.3.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/101/111/1877/front_fr.3.full.jpg",
@@ -3172,7 +3627,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/101/111/1457/front_fr.10.400.jpg",
           "note": "Pure corn oil · Afia"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "abu-kass",
@@ -3185,7 +3642,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614761233-3be2cae58825.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281100410072",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/110/041/0072/front_en.7.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/110/041/2137/front_sv.3.full.jpg",
@@ -3205,7 +3669,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/110/041/0072/front_en.7.400.jpg",
           "note": "Indian sella Basmati Rice · ABU KASS"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "al-shalan",
@@ -3219,7 +3685,9 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/al-shalan-rice"
     },
     {
       "key": "kelloggs-cornflakes",
@@ -3233,7 +3701,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614803485-31f0d04fc64a.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/8410188012092",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/841/018/801/2092/front_it.110.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/841/018/801/2092/front_it.110.full.jpg",
@@ -3262,7 +3737,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/315/947/000/0120/front_en.147.400.jpg",
           "note": "CORN FLAKES · KELLOGG S PRODUITS ALIMENT SAS"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "coco-pops",
@@ -3273,7 +3750,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614793079-36c94ddf6915.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/2030001326296",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/203/000/132/6296/front_en.3.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/203/000/132/6296/front_en.3.full.jpg",
@@ -3302,7 +3786,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/622/101/200/4082/front_en.5.400.jpg",
           "note": "Breakfast cereal coco pops jumbos 480gm Kellogg's · Kellogg's"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "cerelac",
@@ -3313,7 +3799,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614783536-7c1595f42a10.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/8445290340993",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/844/529/034/0993/front_en.15.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/844/529/066/7915/front_en.7.full.jpg",
@@ -3342,7 +3835,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/844/529/034/1259/front_en.10.400.jpg",
           "note": "Nestle Cerelac wheat dates · Cerelac"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "nescafe-3in1",
@@ -3356,7 +3851,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614833725-a763cd9a0489.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/59945369",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/000/005/994/5369/front_en.3.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/761/303/690/0072/front_fr.76.full.jpg",
@@ -3385,7 +3887,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/005/994/5369/front_en.3.400.jpg",
           "note": "Nescafe 3in1 brown sugar · Nestlé"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "lipton-tea",
@@ -3398,7 +3902,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614819949-fdf1d898613c.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6221048700705",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/622/104/870/0705/front_en.48.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/622/104/870/0705/front_en.48.full.jpg",
@@ -3427,7 +3938,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/872/060/861/4011/front_en.11.400.jpg",
           "note": "Yellow label · Lipton"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "rabea-tea",
@@ -3469,7 +3982,11 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/101/324/3002/front_en.11.400.jpg",
           "note": "Rabea greeen tea"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/rabea-tea"
     },
     {
       "key": "alkbous-tea",
@@ -3483,7 +4000,9 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/al-kbous-tea"
     },
     {
       "key": "quaker",
@@ -3497,7 +4016,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614844792-4aaea89c1ed2.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/5000108478119",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/500/010/847/8119/front_en.88.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/500/010/847/8119/front_en.88.full.jpg",
@@ -3526,7 +4052,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/629/110/807/0345/front_en.8.400.jpg",
           "note": "Crispy Oats Cereal: Raisins & Almonds · Quaker"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "goody-mayo",
@@ -3568,7 +4096,11 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/101/430/1558/front_en.3.400.jpg",
           "note": "Mayonnaise · Goody"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/goody-mayonnaise"
     },
     {
       "key": "magnum",
@@ -3582,7 +4114,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614823990-d2fdf84f155d.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/8711327606234",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/871/132/760/6234/front_fr.48.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/871/132/760/6234/front_fr.48.full.jpg",
@@ -3611,7 +4150,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Magnum_ice_cream.jpg/500px-Magnum_ice_cream.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Magnum ice cream.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "cornetto",
@@ -3651,7 +4192,11 @@
           "thumb": "https://images.openfoodfacts.org/images/products/871/410/087/0686/front_fr.23.400.jpg",
           "note": "Cornetto classico · Eskimo, Ola"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/cornetto"
     },
     {
       "key": "saudia-icecream",
@@ -3662,7 +4207,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614848718-78d27b7d3a04.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/6281039525212",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/628/103/952/5212/front_en.4.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/628/103/959/5314/front_en.3.full.jpg",
@@ -3691,7 +4243,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/628/103/959/4218/front_en.16.400.jpg",
           "note": "Baboo (Chocolate Semi Ice Milk) · Saudia"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "skittles",
@@ -3705,13 +4259,15 @@
       "prompt": "وش هالمنتج؟",
       "kind": "object",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/%28Skittles%29_a_handful.JPG/1280px-%28Skittles%29_a_handful.JPG",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614851303-a266272c29e5.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:(Skittles)_a_handful.JPG",
         "licence": "CC BY-SA 4.0",
-        "author": "David Adam Kess"
+        "author": "David Adam Kess",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/%28Skittles%29_a_handful.JPG/1280px-%28Skittles%29_a_handful.JPG",
+        "storedAt": "2026-12-18"
       },
       "pickedBy": "owner",
-      "pickedAt": "2026-12-11",
+      "pickedAt": "2026-12-18",
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/%28Skittles%29_a_handful.JPG/1280px-%28Skittles%29_a_handful.JPG",
@@ -3762,7 +4318,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614790418-b6cb2fe35587.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:ChupaChups_a_Corea.JPG",
+        "licence": "Public domain",
+        "author": "solsolet_bcn",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ChupaChups_a_Corea.JPG/1280px-ChupaChups_a_Corea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ChupaChups_a_Corea.JPG/1280px-ChupaChups_a_Corea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3791,7 +4354,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/008/081/8724/front_en.3.400.jpg",
           "note": "chupa chups bubble gum imp · Chupa Chups"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "mentos",
@@ -3832,7 +4397,11 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/008/090/8944/front_fr.3.400.jpg",
           "note": "Mentos gum (pure fresh) · Mentos"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/mentos"
     },
     {
       "key": "tic-tac",
@@ -3845,7 +4414,14 @@
       ],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614861165-ac0234eb5c3e.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/80052043",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/005/2043/front_en.64.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/000/008/005/2043/front_en.64.full.jpg",
@@ -3874,7 +4450,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/000/008/090/7886/front_fr.3.400.jpg",
           "note": "Tic tac fresh mint · Tic Tac"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "trident",
@@ -3885,7 +4463,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614863905-e217e55091f1.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/7622201118617",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/762/220/111/8617/front_en.17.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/762/220/111/8693/front_en.4.full.jpg",
@@ -3914,7 +4499,9 @@
           "thumb": "https://images.openfoodfacts.org/images/products/762/221/062/0620/front_fr.3.400.jpg",
           "note": "Trident · Trident"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "smarties",
@@ -3925,7 +4512,14 @@
       "aliases": [],
       "prompt": "وش هالمنتج؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614852942-17fbc33447fb.jpg",
+        "pageUrl": "https://world.openfoodfacts.org/product/42395034",
+        "licence": "CC BY-SA 3.0",
+        "author": "Open Food Facts contributors",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/000/004/239/5034/front_fr.122.full.jpg",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://images.openfoodfacts.org/images/products/000/004/239/5034/front_fr.122.full.jpg",
@@ -3954,7 +4548,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Smarties_Riesenrolle.jpg/500px-Smarties_Riesenrolle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Smarties Riesenrolle.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "crunchie",
