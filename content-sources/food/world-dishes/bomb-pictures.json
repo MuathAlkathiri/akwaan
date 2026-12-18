@@ -6,7 +6,7 @@
   "families": [
     "food-photo"
   ],
-  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟: a plated dish, no name, menu or pack. `dishKeys` names the typed «لا تحرقها» dishes whose reveal shows this subject's picture. Round 2 (2026-12-18): subjects with `round: 2` were searched again for professional pictures (sharp, good light, clean plate, subject fills the frame, no text) on Wikimedia Commons and Openverse (cc0, pdm, by, by-sa); a subject with no candidate has `unsplashSearch`, a search the owner opens to paste back one Unsplash photo link. `revealOnly` dishes have names that change by region: kept for the «لا تحرقها» reveal (family `la-tahriqha-reveal`), never asked by the Bomb. `pendingFamilies` lists Bomb families approved on 2026-12-18 that are not in `families` yet, so the engine reads none of their subjects until the family catalog adds them.",
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟: a plated dish, no name, menu or pack. `dishKeys` names the typed «لا تحرقها» dishes whose reveal shows this subject's picture. Round 2 (2026-12-18): subjects with `round: 2` were searched again for professional pictures (sharp, good light, clean plate, subject fills the frame, no text) on Wikimedia Commons and Openverse (cc0, pdm, by, by-sa); a subject with no candidate has `unsplashSearch`, a search the owner opens to paste back one Unsplash photo link. `revealOnly` dishes have names that change by region: kept for the «لا تحرقها» reveal (family `la-tahriqha-reveal`), never asked by the Bomb.",
   "sources": [
     {
       "name": "Wikimedia Commons",
@@ -29,7 +29,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614948261-e20dfe0da96b.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:BC_Roll.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Underbar dk",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/BC_Roll.jpg/1280px-BC_Roll.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/1280px-Sushi_platter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -67,7 +74,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/BC_Roll.jpg/500px-BC_Roll.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "BC Roll.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "california-roll",
@@ -84,7 +93,14 @@
         "california-roll"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614921729-d52ecdf37d23.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:California_Rolls_(cropped).JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Mk2010",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/California_Rolls_%28cropped%29.JPG/1280px-California_Rolls_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/california-roll",
       "candidates": [
@@ -115,7 +131,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/California_Rolls_%28cropped%29.JPG/500px-California_Rolls_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "California Rolls (cropped).JPG"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "ramen",
@@ -129,7 +147,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614942633-b637aaabb945.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Ramen,_sopa_de_fideus.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mariaaa05",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Ramen%2C_sopa_de_fideus.jpg/1280px-Ramen%2C_sopa_de_fideus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Shoyu_ramen%2C_at_Kasukabe_Station_%282014.05.05%29_1.jpg/1280px-Shoyu_ramen%2C_at_Kasukabe_Station_%282014.05.05%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -167,7 +192,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg/500px-Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Soy Milk Ramen and Tonkotsu Miso Ramen by Goemon Ramen Bar.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "tempura",
@@ -207,7 +234,11 @@
           "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Mushroom_tempura_%281841913668%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "note": "Mushroom tempura (1841913668).jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/tempura"
     },
     {
       "key": "katsu-curry",
@@ -246,7 +277,10 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Beef_curry_rice_003.jpg/500px-Beef_curry_rice_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Beef curry rice 003.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "dynamite-shrimp",
@@ -266,7 +300,8 @@
       "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/dynamite-shrimp",
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "biryani",
@@ -279,7 +314,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614915832-ef1c67c9626b.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mahi Tatavarty",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg/1280px-%22Hyderabadi_Dum_Biryani%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Biryani_Home.jpg/1280px-Biryani_Home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -317,7 +359,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Havij_polo.jpg/500px-Havij_polo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Havij polo.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "butter-chicken",
@@ -331,7 +375,14 @@
         "butter-chicken"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614918726-dc6148187e34.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_0000x0000_0.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Joe mon bkk",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Butter_Chicken_0000x0000_0.jpg/1280px-Butter_Chicken_0000x0000_0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/butter-chicken",
       "candidates": [
@@ -362,7 +413,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Butter_Chicken_%282446546141%29.jpg/500px-Butter_Chicken_%282446546141%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Butter Chicken (2446546141).jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "tikka-masala",
@@ -379,7 +432,14 @@
         "chicken-tikka-masala"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614952407-4e7f15b01fe8.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala_(cropped).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Michael Hays",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Chicken_tikka_masala_%28cropped%29.jpg/1280px-Chicken_tikka_masala_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/chicken-tikka-masala",
       "candidates": [
@@ -410,7 +470,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Chicken_Tikka_Masala_on_White_Plate_with_Spoon.jpg/500px-Chicken_Tikka_Masala_on_White_Plate_with_Spoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Chicken Tikka Masala on White Plate with Spoon.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "tandoori",
@@ -426,7 +488,14 @@
         "tandoori-chicken"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614951039-937ec125a209.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_laccha_piyaz1_(36886283595).jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Bharat Mirchandani from Mumbai, India",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Tandoori_chicken_laccha_piyaz1_%2836886283595%29.jpg/1280px-Tandoori_chicken_laccha_piyaz1_%2836886283595%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/tandoori-chicken",
       "candidates": [
@@ -457,7 +526,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Tandoori.JPG/500px-Tandoori.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Tandoori.JPG"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "fried-rice",
@@ -474,7 +545,14 @@
         "fried-rice"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614928007-149dce1e2e3e.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Fried_rice_in_home.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Peachyeung316",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Fried_rice_in_home.jpg/1280px-Fried_rice_in_home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/fried-rice",
       "candidates": [
@@ -505,7 +583,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Chaufa_salvaje_Selva_17042010.JPG/500px-Chaufa_salvaje_Selva_17042010.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Chaufa salvaje Selva 17042010.JPG"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "chow-mein",
@@ -520,7 +600,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614923733-9e675beb7ca6.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Hoitintungs",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG/1280px-HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg/1280px-Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -558,7 +645,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Subgum_chow_mein.jpg/500px-Subgum_chow_mein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Subgum chow mein.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "spring-rolls",
@@ -573,7 +662,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614945552-c7562cd5cb04.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Spring_Rolls_(3357696061).jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Donna Benjamin",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Spring_Rolls_%283357696061%29.jpg/1280px-Spring_Rolls_%283357696061%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Spring_Rolls_%283357696061%29.jpg/1280px-Spring_Rolls_%283357696061%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -602,7 +698,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/YosriPopiaGoreng1.jpg/500px-YosriPopiaGoreng1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "YosriPopiaGoreng1.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "pizza-margherita",
@@ -660,7 +758,8 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Traditional_pizza_from_Napoli.jpg/500px-Traditional_pizza_from_Napoli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Traditional pizza from Napoli.jpg"
         }
-      ]
+      ],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "lasagna",
@@ -673,7 +772,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614938078-c70ac6414525.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Meaty_Lasagna_8of8_(8736299782).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Breville USA",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Meaty_Lasagna_8of8_%288736299782%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Lasagne_-_stonesoup.jpg/1280px-Lasagne_-_stonesoup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -702,7 +808,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lasagna_bolognese.jpg/500px-Lasagna_bolognese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Lasagna bolognese.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "fettuccine-alfredo",
@@ -717,7 +825,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614925181-3d80058e6f86.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Fettruccine_Alfredo.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Nanaapriana",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Fettruccine_Alfredo.jpg/1280px-Fettruccine_Alfredo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Fettruccine_Alfredo.jpg/1280px-Fettruccine_Alfredo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -737,7 +852,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fettuccine_Alfredo_originals.jpg/500px-Fettuccine_Alfredo_originals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Fettuccine Alfredo originals.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "spaghetti-bolognese",
@@ -755,7 +872,14 @@
         "spaghetti-bolognese"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614944134-c37299479c30.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Ivan Vighetto",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg/1280px-Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/spaghetti-bolognese",
       "candidates": [
@@ -777,7 +901,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tagliatelle_al_ragu_Bolognese.jpg/500px-Tagliatelle_al_ragu_Bolognese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Tagliatelle al ragu Bolognese.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "risotto",
@@ -826,7 +952,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Risotto_giallo_%286954045202%29.jpg/500px-Risotto_giallo_%286954045202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Risotto giallo (6954045202).jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/risotto"
     },
     {
       "key": "tacos",
@@ -842,7 +972,14 @@
         "tacos"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614949611-dcefddc0836f.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Taco.jpg",
+        "licence": "Public domain",
+        "author": "Renee Comet (photographer)",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/NCI_Visuals_Food_Taco.jpg/1280px-NCI_Visuals_Food_Taco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/tacos",
       "candidates": [
@@ -873,7 +1010,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/El_Nutri_Taco%2C_Lents%2C_Portland%2C_Oregon%2C_2025_-_4_%28cropped%29.jpg/500px-El_Nutri_Taco%2C_Lents%2C_Portland%2C_Oregon%2C_2025_-_4_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "El Nutri Taco, Lents, Portland, Oregon, 2025 - 4 (cropped).jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "burrito",
@@ -887,7 +1026,14 @@
         "burrito"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614917219-1c65f83be658.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Breakfast_burritos.jpg",
+        "licence": "CC BY 2.0",
+        "author": "jeffreyw",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Breakfast_burritos.jpg/1280px-Breakfast_burritos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/burrito",
       "candidates": [
@@ -918,7 +1064,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Burrito_at_Redi.jpg/500px-Burrito_at_Redi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Burrito at Redi.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "fajita",
@@ -966,7 +1114,10 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Beef_Fajitas_Costa_Rica.JPG/500px-Beef_Fajitas_Costa_Rica.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Beef Fajitas Costa Rica.JPG"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "nachos",
@@ -1017,7 +1168,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Nachos.2.jpg/500px-Nachos.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Nachos.2.jpg"
         }
-      ]
+      ],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/nachos"
     },
     {
       "key": "quesadilla",
@@ -1030,7 +1183,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614941086-51889788e79b.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Famartin",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/1280px-2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/1280px-2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1050,7 +1210,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Quesadilles_de_Blanes_amb_salses.jpg/500px-Quesadilles_de_Blanes_amb_salses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Quesadilles de Blanes amb salses.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "caesar-salad",
@@ -1067,7 +1229,14 @@
         "caesar-salad"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614920098-64dea605f7f5.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Caesar_salad_(2).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Geoff Peters from Vancouver, BC, Canada",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/1280px-Caesar_salad_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/caesar-salad",
       "candidates": [
@@ -1098,7 +1267,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Caesar_salad_%281%29.jpg/500px-Caesar_salad_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Caesar salad (1).jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "greek-salad",
@@ -1114,7 +1285,14 @@
         "greek-salad"
       ],
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614934594-e530ea19b49c.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "cyclonebill",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg/1280px-Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/greek-salad",
       "candidates": [
@@ -1145,7 +1323,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tavern_Library_%28Likotinarea%29_-_salade_grecque.jpg/500px-Tavern_Library_%28Likotinarea%29_-_salade_grecque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Tavern Library (Likotinarea) - salade grecque.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "mac-and-cheese",
@@ -1159,7 +1339,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614939613-b2e7523cca84.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Texasfoodgawker",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Original_Mac_n_Cheese_.jpg/1280px-Original_Mac_n_Cheese_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Macaroni_and_cheese_%281%29.jpg/1280px-Macaroni_and_cheese_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1197,7 +1384,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cicis-Mac%26Cheese-Pizza.jpg/500px-Cicis-Mac%26Cheese-Pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Cicis-Mac&Cheese-Pizza.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "hot-dog",
@@ -1211,7 +1400,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614936598-6ee540f9109d.png",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Hot_dog_with_mustard.png",
+        "licence": "Public domain",
+        "author": "Czar, original photographed by Renee Comet",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/1280px-Hot_dog_with_mustard.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hotdog_-_Evan_Swigart.jpg/1280px-Hotdog_-_Evan_Swigart.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1249,7 +1445,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cachorro-quente.jpg/500px-Cachorro-quente.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Cachorro-quente.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "steak",
@@ -1262,7 +1460,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614946936-440185cb4917.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:2nd_June_2012_Lamb_Steak_1.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Murcotipton",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/2nd_June_2012_Lamb_Steak_1.jpg/1280px-2nd_June_2012_Lamb_Steak_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Steak_with_shitaki_mushrooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -1291,7 +1496,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Beef_fillet_steak_with_mushrooms.jpg/500px-Beef_fillet_steak_with_mushrooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Beef fillet steak with mushrooms.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "fish-and-chips",
@@ -1304,7 +1511,14 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614926538-429e94f2cf5b.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Matthias Meckel",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Fish_and_chips_blackpool.jpg/1280px-Fish_and_chips_blackpool.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Fish_and_chips_blackpool.jpg/1280px-Fish_and_chips_blackpool.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1342,7 +1556,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Fish_and_Chips_2.jpg/500px-Fish_and_Chips_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Fish and Chips 2.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "stroganoff",
@@ -1390,7 +1606,10 @@
           "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Beef_Stroganoff-02_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "note": "Beef Stroganoff-02 cropped.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     }
   ]
 }

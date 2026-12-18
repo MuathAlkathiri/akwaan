@@ -34,7 +34,14 @@
         "nameEn": "Albaik broasted chicken"
       },
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614629932-ac8be7d4e8ac.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Al_Baik_broast_chicken_meal.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Efren Rodriguez",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Al_Baik_broast_chicken_meal.jpg/1280px-Al_Baik_broast_chicken_meal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Al_Baik_broast_chicken_meal.jpg/1280px-Al_Baik_broast_chicken_meal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -45,7 +52,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Al_Baik_broast_chicken_meal.jpg/500px-Al_Baik_broast_chicken_meal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Al Baik broast chicken meal.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "albaik-garlic",
@@ -64,7 +73,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik"
     },
     {
       "key": "albaik-shrimp",
@@ -83,7 +94,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik"
     },
     {
       "key": "big-mac",
@@ -102,7 +115,14 @@
         "nameEn": "Big Mac"
       },
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614631883-94d1fefab1ca.png",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Big_Mac.png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Anemonemma, 3df",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Big_Mac.png/1280px-Big_Mac.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Big_Mac.png/1280px-Big_Mac.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -140,7 +160,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2021-07-22_18_53_56_McDonald%E2%80%99s_Big_Mac_at_the_McDonald%27s_on_U.S._Route_9_in_Woodbridge_Township%2C_Middlesex_County%2C_New_Jersey.jpg/500px-2021-07-22_18_53_56_McDonald%E2%80%99s_Big_Mac_at_the_McDonald%27s_on_U.S._Route_9_in_Woodbridge_Township%2C_Middlesex_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "2021-07-22 18 53 56 McDonald’s Big Mac at the McDonald's on U.S. Route 9 in Woodbridge Township, Middlesex County, New Jersey.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "mcflurry",
@@ -170,7 +192,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tiramisu_McFlurry_02.jpg/500px-Tiramisu_McFlurry_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Tiramisu McFlurry 02.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds"
     },
     {
       "key": "happy-meal",
@@ -190,7 +216,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds"
     },
     {
       "key": "whopper",
@@ -248,7 +276,11 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Impossible_Whopper_1.jpg/500px-Impossible_Whopper_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Impossible Whopper 1.jpg"
         }
-      ]
+      ],
+      "ownerRejected": true,
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/burger-king"
     },
     {
       "key": "zinger",
@@ -266,7 +298,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/kfc"
     },
     {
       "key": "twister",
@@ -284,7 +318,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/kfc"
     },
     {
       "key": "krispy-original",
@@ -303,7 +339,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/krispy-kreme"
     },
     {
       "key": "shawarmer-saroukh",
@@ -321,7 +359,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/shawarmer"
     },
     {
       "key": "tazaj-chicken",
@@ -340,7 +380,9 @@
       },
       "kind": "object",
       "image": null,
-      "candidates": []
+      "candidates": [],
+      "ownerNoPick": "2026-12-18",
+      "unsplashSearch": "https://unsplash.com/s/photos/al-tazaj"
     },
     {
       "key": "timbits",
@@ -358,7 +400,14 @@
         "nameEn": "Timbits"
       },
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614637231-653fbf079b18.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Timbits2.jpg",
+        "licence": "CC0",
+        "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/1280px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/1280px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -378,7 +427,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Little_Chocolate_Balls_of_Goodness.jpg/500px-Little_Chocolate_Balls_of_Goodness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Little Chocolate Balls of Goodness.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "crazy-bread",
@@ -395,7 +446,14 @@
         "nameEn": "Little Caesars Crazy Bread"
       },
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614635902-d8f6c1c7ea08.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Crazy_puffs_en_Little_Caesars.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Koffermejia",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Crazy_puffs_en_Little_Caesars.jpg/1280px-Crazy_puffs_en_Little_Caesars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Crazy_puffs_en_Little_Caesars.jpg/1280px-Crazy_puffs_en_Little_Caesars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -406,7 +464,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Crazy_puffs_en_Little_Caesars.jpg/500px-Crazy_puffs_en_Little_Caesars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Crazy puffs en Little Caesars.jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     },
     {
       "key": "cinnabon-classic",
@@ -423,7 +483,14 @@
         "nameEn": "Cinnabon Classic Roll"
       },
       "kind": "object",
-      "image": null,
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614634392-c6eb4a67abda.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cinnabon_(2911840038).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Satoru Fujiwara from Yokohama, Japan",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Cinnabon_%282911840038%29.jpg/1280px-Cinnabon_%282911840038%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
       "candidates": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Cinnabon_%282911840038%29.jpg/1280px-Cinnabon_%282911840038%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -443,7 +510,9 @@
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cinnabon_%286051156594%29.jpg/500px-Cinnabon_%286051156594%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "note": "Cinnabon (6051156594).jpg"
         }
-      ]
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18"
     }
   ]
 }
