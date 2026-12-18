@@ -83,7 +83,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "knafeh"
+      ]
     },
     {
       "key": "luqaimat",
@@ -204,7 +207,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "basbousa"
+      ]
     },
     {
       "key": "umm-ali",
@@ -265,7 +271,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "umm-ali"
+      ]
     },
     {
       "key": "baklava",
@@ -325,7 +334,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "baklava"
+      ]
     },
     {
       "key": "qatayef",
@@ -385,7 +397,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "qatayef"
+      ]
     },
     {
       "key": "maamoul",
@@ -479,7 +494,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "muhallabia"
+      ]
     },
     {
       "key": "rice-pudding",
@@ -639,7 +657,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "cheesecake"
+      ]
     },
     {
       "key": "tiramisu",
@@ -688,7 +709,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "tiramisu"
+      ]
     },
     {
       "key": "tres-leches",
@@ -949,7 +973,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "brownie"
+      ]
     },
     {
       "key": "cookies",
@@ -1043,7 +1070,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "donut"
+      ]
     },
     {
       "key": "croissant",
@@ -1103,7 +1133,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "croissant"
+      ]
     },
     {
       "key": "pancakes",
@@ -1154,7 +1187,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "pancake"
+      ]
     },
     {
       "key": "waffle",
@@ -1196,7 +1232,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "waffle"
+      ]
     },
     {
       "key": "cinnamon-roll",
@@ -1672,7 +1711,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "mocha"
+      ]
     },
     {
       "key": "matcha-latte",
