@@ -1,7 +1,6 @@
 import { comboRevealAdapter } from "./adapters/combo";
 import { ekshifniRevealAdapter } from "./adapters/ekshifni";
 import { firstNoteRevealAdapter } from "./adapters/first-note";
-import { laTahriqhaRevealAdapter } from "./adapters/la-tahriqha";
 import { oneClueRevealAdapter } from "./adapters/one-clue";
 import type { RevealMoment } from "./reveal-moment";
 
@@ -23,7 +22,6 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
   "one-clue": oneClueRevealAdapter,
   combo: comboRevealAdapter,
   ekshifni: ekshifniRevealAdapter,
-  "la-tahriqha": laTahriqhaRevealAdapter,
   "first-note": firstNoteRevealAdapter,
 };
 
@@ -44,6 +42,8 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
     "the picture's own reveal — taps, ring and the two crops — held by the server between pictures (odd-piece-tv-screen, redesign batch 5, owner 2026-12-18)",
   "moving-xo":
     "the room's screen draws the wrong answer, the move and الحسم as their own beats (moving-xo-screen, redesign batch 5, owner 2026-12-18)",
+  "la-tahriqha":
+    "the dish's own reveal — the picture, the slots turning over with who wrote each, then the picks outside in red — held by the server between dishes (la-tahriqha-tv-screen, redesign batch 6, owner 2026-12-18)",
   marhala:
     "the room's screen draws the verdict, the dice, the hops and the ladder or slide as their own beats (marhala-screen, redesign batch 5, owner 2026-12-18)",
   "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",

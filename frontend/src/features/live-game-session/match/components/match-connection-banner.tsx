@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { PhoneOffline } from "./lobby-phone";
 import {
+  matchErrorIsHandledInPlace,
   matchErrorIsRecoverable,
   matchErrorMessage,
 } from "../errors/match-errors";
@@ -81,6 +82,8 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
   // A race the client already recovered from is not something the room needs
   // to read about; see `matchErrorIsRecoverable`.
   if (matchErrorIsRecoverable(error.code)) return null;
+  // A refusal the challenge screen already shows in place.
+  if (matchErrorIsHandledInPlace(error.code)) return null;
   const message =
     matchErrorMessage(error.code) ??
     "ما قدرنا ننفّذ آخر حركة. المباراة محفوظة.";

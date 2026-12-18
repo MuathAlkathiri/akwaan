@@ -69,7 +69,11 @@ export type DrawnPhoneState =
   /** Lit, three buttons of one, two and three dots: choosing a level («المرحلة»). */
   | "levels"
   /** White, a die showing `figure` (1–6): this team has rolled («المرحلة»). */
-  | "dice";
+  | "dice"
+  /** White, a points chip showing `figure` (`chipTone` fill): a dish's score («لا تحرقها»). */
+  | "points"
+  /** White, a smoking pot: this team's dish burnt («لا تحرقها»). */
+  | "burnt";
 
 export interface DrawnPhoneResult {
   /** The verdict circle: a tick or a cross. */
@@ -103,6 +107,7 @@ export function DrawnPhone({
   track = "plain",
   mark = "plain",
   goldCells = [],
+  chipTone = "white",
   className,
   style,
 }: {
@@ -121,6 +126,8 @@ export function DrawnPhone({
   mark?: "plain" | "swatch";
   /** `grid`: the cells drawn gold (0–8, left to right, top to bottom). */
   goldCells?: readonly number[];
+  /** `points`: the chip's fill — mint for points, gold for a full dish, white for none. */
+  chipTone?: "mint" | "gold" | "white";
   className?: string;
   style?: CSSProperties;
 }) {
@@ -176,7 +183,9 @@ export function DrawnPhone({
               : state === "result" ||
                   state === "right" ||
                   state === "wrong" ||
-                  state === "dice"
+                  state === "dice" ||
+                  state === "points" ||
+                  state === "burnt"
                 ? "bg-white"
                 : TINT[slot],
           )}
@@ -356,6 +365,31 @@ export function DrawnPhone({
                 value={typeof figure === "number" ? figure : 1}
                 size={112}
               />
+            </span>
+          )}
+          {state === "points" && (
+            <span className="flex justify-center pt-[26px]">
+              <strong
+                className={cn(
+                  "box-border min-w-[104px] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] px-4 pb-2.5 pt-1 text-center font-play text-[50px] font-bold leading-[70px] text-[hsl(var(--brand-navy))]",
+                  chipTone !== "white" && "shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+                  chipTone === "mint"
+                    ? "bg-brand-mint"
+                    : chipTone === "gold"
+                      ? "bg-[hsl(var(--brand-gold))]"
+                      : "bg-white",
+                  styles.checkIn,
+                )}
+              >
+                <bdi dir="ltr" className="akwaan-numeral">
+                  {figure}
+                </bdi>
+              </strong>
+            </span>
+          )}
+          {state === "burnt" && (
+            <span className="flex justify-center pt-3.5">
+              <BurntPot size={116} />
             </span>
           )}
           {state === "watching" && (
@@ -786,5 +820,58 @@ export function DieFace({
         />
       ))}
     </span>
+  );
+}
+
+/** A burnt pot, smoke rising: a dish that one wrong pick burnt («لا تحرقها»). */
+export function BurntPot({
+  size = 116,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 120 120"
+      role="img"
+      aria-label="طبق محروق"
+      className={className}
+    >
+      <g fill="none" stroke="hsl(var(--brand-navy) / 0.4)" strokeWidth="6" strokeLinecap="round">
+        <path className={styles.smoke} d="M42 46c-8-8 8-14 0-24" />
+        <path
+          className={styles.smoke}
+          style={{ animationDelay: "0.5s" }}
+          d="M61 42c-8-8 8-14 0-26"
+        />
+        <path
+          className={styles.smoke}
+          style={{ animationDelay: "1s" }}
+          d="M80 46c-8-8 8-14 0-24"
+        />
+      </g>
+      <path
+        d="M20 60h82v28a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18z"
+        fill="hsl(var(--brand-navy) / 0.78)"
+        stroke="hsl(var(--brand-navy))"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M20 70H8M102 70h12"
+        stroke="hsl(var(--brand-navy))"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M44 78l10 8M54 78l-10 8M68 78l10 8M78 78l-10 8"
+        stroke="white"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }

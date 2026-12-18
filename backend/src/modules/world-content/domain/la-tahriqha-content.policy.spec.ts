@@ -180,7 +180,7 @@ describe('لا تحرقها typed content contract', () => {
   ) => validateLaTahriqhaPayload(payload, pantry).map((p) => p.code);
 
   it('exposes the exact constants', () => {
-    expect(LA_TAHRIQHA_TYPED_DISH_SECONDS).toBe(45);
+    expect(LA_TAHRIQHA_TYPED_DISH_SECONDS).toBe(60);
     expect(LA_TAHRIQHA_STAPLE_MESSAGE_AR).toBe(
       'هذا من المكونات الأساسية، اختر غيره',
     );

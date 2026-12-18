@@ -425,7 +425,12 @@ function Surface({
           />
         );
       case "la-tahriqha":
-        return <LaTahriqhaGameplayPanel runtime={runtime} />;
+        return (
+          <LaTahriqhaGameplayPanel
+            runtime={runtime}
+            actor={team ? "participant" : "shared-screen"}
+          />
+        );
       case "first-note":
         return (
           <FirstNoteGameplayPanel

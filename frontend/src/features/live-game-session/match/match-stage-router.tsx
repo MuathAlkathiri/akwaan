@@ -631,10 +631,10 @@ function renderMechanic(
     case EKSHIFNI_MODE_KEY:
       return <EkshifniGameplayPanel runtime={runtime} actor={actor} />;
     // One panel for every surface: the server already decided what each of them
-    // may know about the eight cards, so this only chooses a size, never a
-    // secret. The shell tells the panel whether it is a phone.
+    // may know about the dish and the picks, so this only chooses a screen,
+    // never a secret.
     case LA_TAHRIQHA_MODE_KEY:
-      return <LaTahriqhaGameplayPanel runtime={runtime} />;
+      return <LaTahriqhaGameplayPanel runtime={runtime} actor={actor} />;
     case FIRST_NOTE_MODE_KEY:
       return <FirstNoteGameplayPanel runtime={runtime} actor={actor} />;
     // Moving XO keeps its public board on the room screen and gives phones only

@@ -4,7 +4,9 @@ import {
   LaTahriqhaDishResult,
   LaTahriqhaPantryEntry,
   LaTahriqhaRuntimeDish,
+  LA_TAHRIQHA_REVEAL_HOLD_SECONDS,
   laTahriqhaDishAction,
+  laTahriqhaNavigator,
 } from './la-tahriqha-gameplay.plugin';
 import {
   GameplayCommandPayload,
@@ -28,6 +30,7 @@ import {
   LA_TAHRIQHA_TYPED_DISH_SECONDS,
 } from '../../world-content/domain/world-content.constants';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { CHALLENGE_COUNT_LEAD_MS, CHALLENGE_COUNT_MS } from './challenge-count';
 
 const TEAM_A = 'team-a';
 const TEAM_B = 'team-b';
@@ -92,10 +95,19 @@ function launchState(participants: EligibleParticipant[]): GameplayModeState {
 
 const START = new Date('2026-09-17T18:00:00.000Z');
 
+/**
+ * Opens the prepared dish so that it is on screen at `now`. The challenge's
+ * first dish opens behind the one-time count, so it is activated that much
+ * earlier: its window still starts at `now`.
+ */
 function activate(state: GameplayModeState, now = START): GameplayModeState {
+  const counted =
+    state.phase === 'preparing' && Number(state.currentDishIndex) === 0;
   const result = LA_TAHRIQHA_GAMEPLAY_PLUGIN.activatePresentation!(
     state,
-    now,
+    counted
+      ? new Date(now.getTime() - CHALLENGE_COUNT_LEAD_MS - CHALLENGE_COUNT_MS)
+      : now,
     {} as GameplayPluginContext,
   );
   return (
@@ -1401,5 +1413,156 @@ describe('لا تحرقها typed ingredients', () => {
     expect(JSON.parse(String(teammate.ownSelectedJson))).toEqual(
       FIVES[0].slice(0, 3),
     );
+  });
+});
+
+describe('لا تحرقها redesign (batch 6)', () => {
+  const participants = players(2);
+  const project = (state: GameplayModeState) =>
+    LA_TAHRIQHA_GAMEPLAY_PLUGIN.projectRuntimeState!(state);
+
+  it('opens the first dish behind the one-time count and refuses picks during it', () => {
+    const activatedAt = START;
+    const raw = LA_TAHRIQHA_GAMEPLAY_PLUGIN.activatePresentation!(
+      launchState(participants),
+      activatedAt,
+      {} as GameplayPluginContext,
+    );
+    const state = (
+      'runtimeState' in raw ? raw.runtimeState : raw
+    ) as GameplayModeState;
+    const visibleFrom =
+      activatedAt.getTime() + CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS;
+    expect(state.visibleFrom).toBe(new Date(visibleFrom).toISOString());
+    expect(Date.parse(String(state.deadlineAt))).toBe(
+      visibleFrom + LA_TAHRIQHA_DEFAULT_DISH_SECONDS * 1000,
+    );
+    expect(project(state).visibleFrom).toBe(state.visibleFrom);
+    expect(() =>
+      send(
+        state,
+        'select-la-tahriqha-ingredient',
+        participants,
+        captainOf(state, TEAM_A),
+        { ingredientId: 'd1-c1' },
+        new Date(visibleFrom - 1),
+      ),
+    ).toThrow('has not started yet');
+    expect(() =>
+      send(
+        state,
+        'select-la-tahriqha-ingredient',
+        participants,
+        captainOf(state, TEAM_A),
+        { ingredientId: 'd1-c1' },
+        new Date(visibleFrom),
+      ),
+    ).not.toThrow();
+  });
+
+  it('does not count again for a later dish or a recurring activation', () => {
+    const raw = LA_TAHRIQHA_GAMEPLAY_PLUGIN.activatePresentation!(
+      launchState(participants),
+      START,
+      { presentationKind: 'recurring' } as GameplayPluginContext,
+    );
+    const state = (
+      'runtimeState' in raw ? raw.runtimeState : raw
+    ) as GameplayModeState;
+    expect(state.visibleFrom).toBeUndefined();
+    expect(Date.parse(String(state.deadlineAt))).toBe(
+      START.getTime() + LA_TAHRIQHA_DEFAULT_DISH_SECONDS * 1000,
+    );
+  });
+
+  it('holds a resolved dish for 20 seconds, then the scheduler advances it', () => {
+    let state = activate(launchState(participants));
+    state = pick(state, participants, TEAM_A, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = pick(state, participants, TEAM_B, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    expect(state.phase).toBe('revealed');
+    expect(Date.parse(String(state.deadlineAt))).toBe(
+      START.getTime() + LA_TAHRIQHA_REVEAL_HOLD_SECONDS * 1000,
+    );
+    expect(LA_TAHRIQHA_GAMEPLAY_PLUGIN.deadline).toMatchObject({
+      commandTypeByPhase: { revealed: 'advance-la-tahriqha' },
+    });
+    expect(
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.command('advance-la-tahriqha')?.authorization,
+    ).toBe('controller-or-navigator');
+    const next = send(state, 'advance-la-tahriqha', participants, undefined);
+    expect(next.phase).toBe('preparing');
+    expect(next.visibleFrom).toBeNull();
+  });
+
+  it('names the navigator by dish, the teams taking turns, and rotates a captainless team', () => {
+    let state = activate(launchState(participants));
+    state = pick(state, participants, TEAM_A, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = pick(state, participants, TEAM_B, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = lock(lock(state, participants, TEAM_A), participants, TEAM_B);
+    const first = laTahriqhaNavigator({ runtimeState: state, participants });
+    expect(first).toEqual({
+      teamId: TEAM_A,
+      participantId: `${TEAM_A}-p1`,
+      isCaptain: false,
+    });
+    expect(
+      laTahriqhaNavigator({
+        runtimeState: state,
+        participants,
+        captains: { [TEAM_A]: `${TEAM_A}-p2` },
+      }),
+    ).toEqual({
+      teamId: TEAM_A,
+      participantId: `${TEAM_A}-p2`,
+      isCaptain: true,
+    });
+    const next = send(state, 'advance-la-tahriqha', participants, undefined);
+    expect(next.navigatorLastId).toBe(`${TEAM_A}-p1`);
+    expect(
+      laTahriqhaNavigator({ runtimeState: next, participants })?.teamId,
+    ).toBe(TEAM_B);
+  });
+
+  it('keeps a card dish’s photo off every screen until the reveal', () => {
+    const withPhoto = (index: number): LaTahriqhaRuntimeDish => ({
+      ...dish(index),
+      media: {
+        type: 'image',
+        assets: [{ url: `/uploads/dish-${index}.webp`, altText: 'الطبق' }],
+      },
+    });
+    let state = activate(
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...launchState(participants),
+        dishesJson: JSON.stringify([withPhoto(1), withPhoto(2), withPhoto(3)]),
+      }),
+    );
+    const live = JSON.parse(String(project(state).currentDishJson));
+    expect(live.media).toBeNull();
+    expect(JSON.stringify(project(state))).not.toContain('dish-1.webp');
+    state = pick(state, participants, TEAM_A, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = pick(state, participants, TEAM_B, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = lock(lock(state, participants, TEAM_A), participants, TEAM_B);
+    const revealed = JSON.parse(String(project(state).currentDishJson));
+    expect(revealed.media).toMatchObject({ type: 'image' });
+    expect(JSON.stringify(revealed.media)).toContain('dish-1.webp');
+  });
+
+  it('never sends a team’s picks to the room’s screen or the other team before the reveal', () => {
+    let state = activate(launchState(participants));
+    state = pick(state, participants, TEAM_A, ['d1-x1', 'd1-c2', 'd1-c3']);
+    state = lock(state, participants, TEAM_A);
+    const room = project(state);
+    const rival = LA_TAHRIQHA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      state,
+      { participantId: `${TEAM_B}-p1`, teamId: TEAM_B } as never,
+    );
+    for (const projection of [room, rival]) {
+      expect(beyondTheDish(projection)).not.toContain('d1-x1');
+      expect(beyondTheDish(projection)).not.toContain('d1-c2');
+      expect(projection.revealJson).toBeUndefined();
+    }
   });
 });

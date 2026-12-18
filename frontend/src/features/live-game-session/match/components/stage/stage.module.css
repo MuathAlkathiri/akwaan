@@ -620,3 +620,26 @@
     transform: rotate(-4deg);
   }
 }
+
+/* «لا تحرقها»: smoke rising from a burnt pot. */
+.smoke {
+  animation: smoke 1.5s ease-out infinite;
+}
+@keyframes smoke {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smoke {
+    animation: none;
+  }
+}

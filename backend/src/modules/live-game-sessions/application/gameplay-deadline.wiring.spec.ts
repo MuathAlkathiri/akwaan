@@ -72,6 +72,7 @@ const DEADLINE_CONTRACT: Record<
   // The technical safety window that ends a stalled image, not an answer timer.
   ekshifni: { kind: 'runtime-state' },
   // The dish window itself: thirty seconds of choosing, armed at Fair-Start.
+  // The dish (typed 60 s, cards 30 s) and the 20 s reveal hold.
   'la-tahriqha': { kind: 'runtime-state' },
   'moving-xo': { kind: 'runtime-state' },
   // The sixty-second turn; a round's first turn is armed at Fair-Start.
@@ -534,6 +535,13 @@ describe('a mechanic may own more than one deadline window', () => {
         // The resolved movie's reveal moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({
           resolved: 'advance-laqatha',
+        });
+        continue;
+      }
+      if (plugin.key === 'la-tahriqha') {
+        // A resolved dish moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          revealed: 'advance-la-tahriqha',
         });
         continue;
       }

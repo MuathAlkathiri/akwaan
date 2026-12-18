@@ -187,12 +187,12 @@ describe("GameScene unified explainers", () => {
     expect(
       screen.getAllByTestId("la-tahriqha-dish-name").length,
     ).toBeGreaterThan(0);
-    expect(screen.getAllByTestId("la-tahriqha-commit").length).toBeGreaterThan(
+    expect(screen.getAllByTestId("la-tahriqha-phone-lock").length).toBeGreaterThan(
       0,
     );
 
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
-    expect(screen.getAllByTestId("la-tahriqha-reveal").length).toBeGreaterThan(
+    expect(screen.getAllByTestId("la-tahriqha-reveal-slots").length).toBeGreaterThan(
       0,
     );
 

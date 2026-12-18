@@ -10,8 +10,8 @@ import { StartLaTahriqhaGameplay } from './start-la-tahriqha-gameplay.use-case';
 
 // Literals rather than World Content imports: this spec stays off the
 // world-content boundary (world-content.architecture.spec). The typed window
-// is the product's 45 seconds (World Content's LA_TAHRIQHA_TYPED_DISH_SECONDS).
-const TYPED_DISH_SECONDS = 45;
+// is the product's 60 seconds (World Content's LA_TAHRIQHA_TYPED_DISH_SECONDS).
+const TYPED_DISH_SECONDS = 60;
 
 const WORLD = 'world-food';
 const MECHANIC = 'mechanic-la-tahriqha';
@@ -124,7 +124,7 @@ const dishesOf = (state: Record<string, unknown>) =>
   JSON.parse(String(state.dishesJson)) as LaTahriqhaRuntimeDish[];
 
 describe('StartLaTahriqhaGameplay — typed', () => {
-  it('builds typed dishes from the pantry with timer 45 unless timerSeconds is authored', async () => {
+  it('builds typed dishes from the pantry with timer 60 unless timerSeconds is authored', async () => {
     const { execute, created } = harness([
       typedPayload(),
       typedPayload({ timerSeconds: 60 }),

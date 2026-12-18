@@ -39,7 +39,9 @@ export type PlaySoundName =
   | "dice"
   | "hop"
   | "climb"
-  | "slide";
+  | "slide"
+  | "burn"
+  | "bell";
 
 type Out = AudioNode;
 
@@ -343,6 +345,28 @@ const RECIPES: Record<
     osc(c, o, t + 1.28, 150, 0.3, 0.8, "sine", 52);
     noise(c, o, t + 1.28, 0.07, 0.35, "lowpass", 700);
     osc(c, o, t + 1.5, 233, 0.34, 0.3, "triangle", 165);
+  },
+  /** A dish burnt: a sizzle and a falling note. */
+  burn(c, o, t) {
+    noise(c, o, t, 0.1, 0.5, "highpass", 2500);
+    noise(c, o, t + 0.04, 1.15, 0.42, "bandpass", 6200, 1500);
+    [0.12, 0.21, 0.33, 0.4, 0.55, 0.63, 0.8].forEach((d, i) =>
+      noise(c, o, t + d, 0.025, 0.4, "bandpass", 1800 + (i % 3) * 900),
+    );
+    osc(c, o, t + 0.1, 330, 0.3, 0.42, "triangle", 262);
+    osc(c, o, t + 0.42, 262, 0.75, 0.45, "triangle", 110);
+  },
+  /** A full dish: the kitchen bell and a rising chord. */
+  bell(c, o, t) {
+    [0, 0.2].forEach((d) =>
+      [2093, 2637, 4186].forEach((f, i) =>
+        osc(c, o, t + d, f, 0.5 + d * 3, [0.3, 0.16, 0.08][i] ?? 0.08),
+      ),
+    );
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+      note(c, o, t + 0.42 + i * 0.08, f, i === 3 ? 1 : 0.3, 0.3),
+    );
+    noise(c, o, t + 0.68, 0.5, 0.05, "highpass", 6500);
   },
 };
 

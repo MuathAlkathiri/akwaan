@@ -7,8 +7,13 @@ import {
   GameplayPluginContext,
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 import { LiveSessionDomainError } from './live-session.errors';
 import {
+  EligibleParticipant,
   assertTeamActionAuthorized,
   assignNextTeamActionOrHold,
   assignmentFor,
@@ -19,6 +24,11 @@ import {
   teamActionStandInWindow,
   teamActionClock,
 } from './team-action-assignment';
+import {
+  captainOrRotatingPlayer,
+  nextLastHolderId,
+  TeamNavigator,
+} from './team-navigator';
 import { toSafeQuestionMedia } from './safe-question-media';
 import {
   isLaTahriqhaStapleKey,
@@ -69,6 +79,49 @@ import { ContentItemMedia } from '../../world-content/domain/world-content.types
 
 export const LA_TAHRIQHA_MODE_KEY = LA_TAHRIQHA_SLUG;
 export { LA_TAHRIQHA_DISH_COUNT, LA_TAHRIQHA_DEFAULT_DISH_SECONDS };
+
+/** The phase that holds a resolved dish on screen. */
+export const LA_TAHRIQHA_REVEAL_PHASE = 'revealed';
+
+/**
+ * How long a resolved dish holds before the room moves on by itself
+ * (`advance-la-tahriqha`), unless the navigator's phone or the host does first.
+ */
+export const LA_TAHRIQHA_REVEAL_HOLD_SECONDS = 20;
+
+/**
+ * Who moves the room past a resolved dish from their phone.
+ *
+ * Both teams cook every dish, so the teams take it in turn by dish: the first
+ * team after dish 1, the second after dish 2, and so on. Within the team: its
+ * captain while connected, otherwise its players take turns
+ * (`captainOrRotatingPlayer`).
+ */
+export function laTahriqhaNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  captains?: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const runtime = input.runtimeState;
+  let teams: string[];
+  try {
+    teams = teamsOf(runtime);
+  } catch {
+    return undefined;
+  }
+  if (teams.length !== 2) return undefined;
+  const index = Number(runtime.currentDishIndex) || 0;
+  const teamId = teams[index % teams.length];
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: teamId ? input.captains?.[teamId] : undefined,
+    lastHolderId:
+      typeof runtime.navigatorLastId === 'string'
+        ? runtime.navigatorLastId
+        : undefined,
+  });
+}
 
 /** One team's authoritative action on one dish. */
 export const laTahriqhaDishAction = (teamId: string) =>
@@ -593,6 +646,21 @@ function captainTeam(
   return teamId;
 }
 
+/**
+ * The first dish opens behind the one-time count («3، 2، 1، يلا!»): nothing a
+ * captain sends lands before it is on screen.
+ */
+function requireVisible(
+  context: GameplayPluginContext,
+  runtime: GameplayModeState,
+): void {
+  if (!context.now) return;
+  assertChallengeItemVisible(
+    typeof runtime.visibleFrom === 'string' ? runtime.visibleFrom : null,
+    context.now,
+  );
+}
+
 function requireSelecting(runtime: GameplayModeState): void {
   if (runtime.phase !== 'selecting') {
     throw new LiveSessionDomainError(
@@ -690,7 +758,10 @@ function resolve(
   const next = validateRuntime({
     ...runtime,
     phase: 'revealed',
-    deadlineAt: null,
+    // The resolved dish holds, then the scheduler moves the room on by itself.
+    deadlineAt: new Date(
+      now.getTime() + LA_TAHRIQHA_REVEAL_HOLD_SECONDS * 1000,
+    ).toISOString(),
     resultsJson: JSON.stringify(results),
     teamActionJson: serializeTeamActionAssignments(cleared),
   });
@@ -737,6 +808,7 @@ function selectTyped(
     );
   }
   requireSelecting(runtime);
+  requireVisible(context, runtime);
   const assignments = parseTeamActionAssignments(runtime.teamActionJson);
   const teamId = captainTeam(context, runtime, assignments, sequence);
   const locked = lockedOf(runtime);
@@ -839,6 +911,7 @@ function handle(
       );
     }
     requireSelecting(runtime);
+    requireVisible(context, runtime);
     const assignments = parseTeamActionAssignments(runtime.teamActionJson);
     const teamId = captainTeam(context, runtime, assignments, sequence);
     const locked = lockedOf(runtime);
@@ -898,6 +971,7 @@ function handle(
 
   if (command.type === 'lock-la-tahriqha-dish') {
     requireSelecting(runtime);
+    requireVisible(context, runtime);
     const assignments = parseTeamActionAssignments(runtime.teamActionJson);
     const teamId = captainTeam(context, runtime, assignments, sequence);
     const locked = lockedOf(runtime);
@@ -987,6 +1061,17 @@ function handle(
     };
   }
   const teams = teamsOf(runtime);
+  // Whoever moved the room on, the navigator's turn was used: the next time
+  // this team navigates it is the next player's (unless its captain is here).
+  const lastNavigator = nextLastHolderId(
+    laTahriqhaNavigator({
+      runtimeState: command.runtimeState,
+      participants: context.eligibleParticipants ?? [],
+    }),
+    typeof runtime.navigatorLastId === 'string'
+      ? runtime.navigatorLastId
+      : undefined,
+  );
   const opened = openCaptaincies(
     parseTeamActionAssignments(runtime.teamActionJson),
     teams,
@@ -1001,6 +1086,8 @@ function handle(
     currentDishIndex: nextIndex,
     phase: 'preparing',
     deadlineAt: null,
+    visibleFrom: null,
+    ...(lastNavigator ? { navigatorLastId: lastNavigator } : {}),
     selectionsJson: JSON.stringify(
       Object.fromEntries(teams.map((teamId) => [teamId, []])),
     ),
@@ -1019,16 +1106,21 @@ function handle(
   };
 }
 
-function cardDishJson(dish: LaTahriqhaRuntimeDish): string {
+/**
+ * A card dish: its name, note and eight cards from the first second. Its photo
+ * is not: a picture of the dish shows what is in it, so it arrives with the
+ * reveal, exactly as for a typed dish.
+ */
+function cardDishJson(dish: LaTahriqhaRuntimeDish, revealed: boolean): string {
   return JSON.stringify({
     id: dish.id,
     dishName: dish.dishName,
     ...(dish.dishNote ? { dishNote: dish.dishNote } : {}),
     // Player-facing shape only: never the raw ContentItem media object, which
     // can carry storage path, filename, mimetype and size.
-    media: toSafeQuestionMedia(
-      dish.media as ContentItemMedia | null | undefined,
-    ),
+    media: revealed
+      ? toSafeQuestionMedia(dish.media as ContentItemMedia | null | undefined)
+      : null,
     ingredients: dish.ingredients.map((ingredient) => ({
       localId: ingredient.localId,
       label: ingredient.label,
@@ -1100,6 +1192,9 @@ function publicState(
           // presence says nothing about which keys this dish holds.
           pantryChoicesJson: JSON.stringify(pantryOf(valid)),
           stapleKeysJson: JSON.stringify(LA_TAHRIQHA_STAPLE_KEYS),
+          // How many hidden slots the room's screen draws: the dish's count of
+          // true core ingredients (usually five), never which ones.
+          slotCount: dish.ingredients.length,
         }
       : {}),
     phase: valid.phase,
@@ -1108,8 +1203,14 @@ function publicState(
     minSelection: LA_TAHRIQHA_MIN_SELECTION,
     maxSelection: LA_TAHRIQHA_MAX_SELECTION,
     dishSeconds: dish.timerSeconds,
-    currentDishJson: typed ? typedDishJson(dish, revealed) : cardDishJson(dish),
+    currentDishJson: typed
+      ? typedDishJson(dish, revealed)
+      : cardDishJson(dish, revealed),
     deadlineAt: valid.deadlineAt ?? null,
+    // The first dish opens behind the count; screens hold it until then.
+    ...(typeof valid.visibleFrom === 'string' && valid.visibleFrom
+      ? { visibleFrom: valid.visibleFrom }
+      : {}),
     teamIdsJson: JSON.stringify(teams),
     // Pressure, never information. `committedCount` is null until a team
     // commits, so an opponent watching the strip learns that someone is still
@@ -1180,6 +1281,8 @@ export const LA_TAHRIQHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     // Only while a dish is actually open. `preparing` is deliberately unarmed,
     // which is what lets a dish wait for its surfaces without its clock running.
     activePhases: ['selecting'],
+    // A resolved dish moves on by itself when its hold ends.
+    commandTypeByPhase: { [LA_TAHRIQHA_REVEAL_PHASE]: 'advance-la-tahriqha' },
     requiresPresentationActivation: true,
   },
   /**
@@ -1197,16 +1300,33 @@ export const LA_TAHRIQHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * already on screen and cannot move the captaincy, which is what makes
    * reconnect, refresh and a second Fair-Start acknowledgement all safe.
    */
-  activatePresentation: (state, now) => {
+  activatePresentation: (state, now, context) => {
     const valid = validateRuntime(state);
     if (valid.phase !== 'preparing' && valid.phase !== 'selecting')
       return valid;
+    // The challenge's first dish opens behind the shared one-time count: its
+    // clock starts when the count ends. A repeated activation of a dish already
+    // open keeps its count and re-anchors no earlier than it.
+    const counted =
+      valid.phase === 'preparing' &&
+      context?.presentationKind !== 'recurring' &&
+      Number(valid.currentDishIndex) === 0;
+    const held =
+      typeof valid.visibleFrom === 'string'
+        ? Date.parse(valid.visibleFrom)
+        : NaN;
+    const opensAt = counted
+      ? challengeCountVisibleFrom(now)
+      : Number.isFinite(held) && held > now.getTime()
+        ? new Date(held)
+        : now;
     return validateRuntime({
       ...valid,
       phase: 'selecting',
       deadlineAt: new Date(
-        now.getTime() + currentDish(valid).timerSeconds * 1000,
+        opensAt.getTime() + currentDish(valid).timerSeconds * 1000,
       ).toISOString(),
+      ...(counted ? { visibleFrom: opensAt.toISOString() } : {}),
     });
   },
   createInitialRuntimeState: (context) =>
@@ -1245,7 +1365,9 @@ export const LA_TAHRIQHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     if (type === 'advance-la-tahriqha') {
       return {
         type,
-        authorization: 'controller',
+        // The host, the scheduler when the hold ends (as the host), or the
+        // navigator from their phone (`laTahriqhaNavigator`).
+        authorization: 'controller-or-navigator',
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
       };

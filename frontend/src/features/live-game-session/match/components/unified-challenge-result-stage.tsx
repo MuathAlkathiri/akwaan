@@ -162,6 +162,7 @@ export function UnifiedChallengeResultStage({
     result.challengeKey === "odd-piece" ||
     result.challengeKey === "first-note" ||
     result.challengeKey === "moving-xo" ||
+    result.challengeKey === "la-tahriqha" ||
     result.challengeKey === "top-5";
   const continueLabel = isFinalPosition
     ? "إنهاء المباراة"
@@ -419,7 +420,13 @@ function ChallengeResultBody({
     case "ekshifni":
       return <EkshifniResultRecap result={result} snapshot={snapshot} />;
     case "la-tahriqha":
-      return <LaTahriqhaResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <LaTahriqhaResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "first-note":
       return (
         <FirstNoteResultRecap

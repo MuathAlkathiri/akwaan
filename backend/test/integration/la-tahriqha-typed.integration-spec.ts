@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import request from 'supertest';
+import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import { INestApplication } from '@nestjs/common';
 import { Connection, Types } from 'mongoose';
 import { normalizeAnswer } from '../../src/common/utils/answer-normalization.util';
@@ -392,6 +393,12 @@ describe('لا تحرقها typed lifecycle integration', () => {
           : {}),
       },
       'shared-screen-socket',
+    );
+    // The first dish opens behind «3، 2، 1، يلا!» and refuses picks until its
+    // `visibleFrom`, as a real phone would be refused; later dishes open at once.
+    const { visibleFrom } = await rawState(sessionId);
+    await waitForChallengeItemVisible(
+      typeof visibleFrom === 'string' ? visibleFrom : undefined,
     );
   };
   const command = async (

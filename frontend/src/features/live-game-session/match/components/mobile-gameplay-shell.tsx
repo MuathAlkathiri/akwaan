@@ -141,6 +141,7 @@ const COUNTED_MODES: ReadonlySet<string> = new Set([
   "qassa-athar",
   "moving-xo",
   "marhala",
+  "la-tahriqha",
 ]);
 
 /**
@@ -159,6 +160,7 @@ export const PHONE_STAGE_MODES: ReadonlySet<string> = new Set([
   "qassa-athar",
   "moving-xo",
   "marhala",
+  "la-tahriqha",
 ]);
 
 const PHASE_LABEL: Record<MobilePhase, string> = {

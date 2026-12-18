@@ -53,6 +53,7 @@ const ABORT_IN_TOP_ROW_MODES: ReadonlySet<string> = new Set([
   "top-5",
   "qassa-athar",
   "moving-xo",
+  "la-tahriqha",
 ]);
 
 /**
