@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { PhoneOffline } from "./lobby-phone";
 import {
   matchErrorIsRecoverable,
   matchErrorMessage,
@@ -51,6 +52,9 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
   const lost = useLostConnection(connection);
   // A strip pinned over the top, not a row in the page: the last screen stays
   // exactly where it was, and what is safe is said before anything else.
+  // A phone gives the whole screen to it (JoinOffline): the player cannot do
+  // anything until it is back, and it goes back to its place by itself.
+  if (lost && phone) return <PhoneOffline />;
   if (lost)
     return (
       <aside

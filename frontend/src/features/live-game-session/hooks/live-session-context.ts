@@ -138,6 +138,8 @@ export interface LiveSessionContextValue {
   }) => Promise<void>;
   /** The picker's phone starts the prepared challenge. Phone only. */
   startPickedChallenge?: (input: { commandId: string }) => Promise<void>;
+  /** «بدّل فريقك»: this phone's player moves to `teamId`. Phone only. */
+  chooseOwnTeam?: (participantId: string, teamId: string) => Promise<void>;
 }
 
 export const LiveSessionContext = createContext<LiveSessionContextValue | null>(

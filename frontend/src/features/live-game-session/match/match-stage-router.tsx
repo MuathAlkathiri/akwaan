@@ -40,6 +40,7 @@ import { MovingXoPhonePanel } from "../components/moving-xo-phone-panel";
 import { QASSA_ATHAR_MODE_KEY } from "./qassa-athar.presentation";
 import { QassaAtharGameplayPanel } from "../components/qassa-athar-gameplay-panel";
 import { WaitingRoom } from "../components/waiting-room";
+import { JoinWait } from "./components/lobby-phone";
 import { useLiveSession } from "../hooks/live-session-context";
 import {
   useRecurringQuestionTransition,
@@ -128,9 +129,7 @@ export function MatchStageRouter({
   // screen it already lands on after joining.
   if (snapshot.status === "waiting" || snapshot.status === "ready") {
     content = isPhone ? (
-      <ParticipantWaiting
-        {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
-      />
+      <JoinWait {...(participantId ? { participantId } : {})} />
     ) : (
       <WaitingRoom />
     );

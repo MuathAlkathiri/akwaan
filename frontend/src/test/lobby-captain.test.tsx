@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -88,39 +88,23 @@ describe("the lobby captain", () => {
     api.setTeamCaptain.mockResolvedValue(snapshot());
   });
 
-  it("offers no captain first, then only that side's players", () => {
-    mount();
-    const picker = screen.getByTestId("waiting-room-captain-team-blue");
-    const options = within(picker).getAllByRole("option");
-    expect(options.map((option) => option.textContent)).toEqual([
-      "بدون قائد",
-      "سارة",
-      "خالد",
-    ]);
-    expect((picker as HTMLSelectElement).value).toBe("");
-    expect(screen.getByLabelText("قائد الفريق", { selector: "#captain-team-blue" })).toBe(picker);
-  });
-
-  it("says that no captain means automatic rotation", () => {
-    mount();
-    const picker = screen.getByTestId("waiting-room-captain-team-red");
-    const hint = document.getElementById(picker.getAttribute("aria-describedby")!);
-    expect(hint?.textContent).toContain("بدون قائد = تناوب تلقائي");
-  });
-
-  it("sends the host's pick, and null for none", async () => {
+  // Batch 3: the captain is chosen from a player's own menu on the room
+  // screen («خلّه الكابتن»). Nobody chosen still means the side rotates.
+  it("makes a player captain from their menu", async () => {
     const user = userEvent.setup();
-    mount({ "team-blue": "p1" });
-    const picker = screen.getByTestId("waiting-room-captain-team-blue");
-    expect((picker as HTMLSelectElement).value).toBe("p1");
-    await user.selectOptions(picker, "p2");
+    mount();
+    await user.click(screen.getByRole("button", { name: "خيارات خالد" }));
+    await user.click(screen.getByRole("button", { name: "خلّه الكابتن" }));
     await waitFor(() =>
       expect(api.setTeamCaptain).toHaveBeenCalledWith("s1", "team-blue", "p2", 7),
     );
-    await user.selectOptions(picker, "");
-    await waitFor(() =>
-      expect(api.setTeamCaptain).toHaveBeenLastCalledWith("s1", "team-blue", null, 7),
-    );
+  });
+
+  it("does not offer it again to the captain", async () => {
+    const user = userEvent.setup();
+    mount({ "team-blue": "p1" });
+    await user.click(screen.getByRole("button", { name: "خيارات سارة" }));
+    expect(screen.getByRole("button", { name: "خلّه الكابتن" })).toBeDisabled();
   });
 
   it("marks the captain on their row", () => {
@@ -132,9 +116,6 @@ describe("the lobby captain", () => {
 
   it("reads a captain who left the side as none", () => {
     mount({ "team-red": "p1" });
-    expect(
-      (screen.getByTestId("waiting-room-captain-team-red") as HTMLSelectElement).value,
-    ).toBe("");
     expect(screen.queryByTestId("waiting-room-captain-badge")).toBeNull();
   });
 });

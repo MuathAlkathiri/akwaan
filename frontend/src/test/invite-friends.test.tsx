@@ -8,7 +8,7 @@ import { WaitingRoom } from "@/features/live-game-session/components/waiting-roo
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { ParticipantMatchView } from "@/features/live-game-session/match/views";
 import { participantCredentialStorage } from "@/features/live-game-session/storage/participant-credential-storage";
-import { buildJoinInvite, buildWhatsAppUrl } from "@/lib/share";
+import { buildJoinInvite } from "@/lib/share";
 
 /** «ادعُ أصحابك»: a joined player sends the join link from their own phone. */
 const api = vi.hoisted(() => ({
@@ -89,7 +89,9 @@ const phone = (value: never, joinCode: string | undefined = CODE) => (
 const setNavigator = (key: "share" | "clipboard", value: unknown) =>
   Object.defineProperty(navigator, key, { configurable: true, value });
 
-const button = () => screen.queryByRole("button", { name: "ادعُ أصحابك" });
+// «نادِ أصحابك» in the room (JoinWait, batch 3), «ادعُ أصحابك» on the board.
+const button = () =>
+  screen.queryByRole("button", { name: /^(نادِ|ادعُ) أصحابك$/ });
 
 describe("«ادعُ أصحابك» on the player's phone", () => {
   const writeText = vi.fn(async (_: string) => undefined);
@@ -186,7 +188,7 @@ describe("«ادعُ أصحابك» on the player's phone", () => {
         </InviteFriendsProvider>
       </LiveSessionContext.Provider>,
     );
-    expect(screen.getByTestId("participant-waiting")).toBeInTheDocument();
+    expect(screen.getByTestId("join-wait")).toBeInTheDocument();
     expect(button()).not.toBeInTheDocument();
   });
 
@@ -215,7 +217,7 @@ describe("«ادعُ أصحابك» on the player's phone", () => {
     const share = vi.fn(async () => undefined);
     setNavigator("share", share);
     openPage();
-    await screen.findByTestId("participant-waiting");
+    await screen.findByTestId("join-wait");
     fireEvent.click(button()!);
     await waitFor(() =>
       expect(share).toHaveBeenCalledWith(buildJoinInvite(CODE)),
@@ -225,13 +227,13 @@ describe("«ادعُ أصحابك» on the player's phone", () => {
   // The code in the URL opens the game before this one.
   it("is hidden on a phone that followed the host into a new game", async () => {
     openPage(true);
-    await screen.findByTestId("participant-waiting");
+    await screen.findByTestId("join-wait");
     expect(button()).not.toBeInTheDocument();
   });
 });
 
 describe("the waiting room's invite", () => {
-  it("is the same invite the phone sends", async () => {
+  it("shows the code the phone sends", async () => {
     api.getJoinAccess.mockResolvedValue({ joinCode: CODE, enabled: true });
     render(
       <QueryClientProvider client={new QueryClient()}>
@@ -242,9 +244,11 @@ describe("the waiting room's invite", () => {
         </LiveSessionContext.Provider>
       </QueryClientProvider>,
     );
-    const { text, url } = buildJoinInvite(CODE);
-    expect(
-      await screen.findByTestId("waiting-room-whatsapp-invite"),
-    ).toHaveAttribute("href", buildWhatsAppUrl(`${text}\n${url}`));
+    await waitFor(() =>
+      expect(screen.getByTestId("waiting-room-qr")).toHaveAttribute(
+        "data-join-code",
+        CODE,
+      ),
+    );
   });
 });

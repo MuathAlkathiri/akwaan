@@ -119,7 +119,8 @@ describe("the canonical Akwaan brand asset", () => {
   it("uses the primary logo on active player-facing brand surfaces", () => {
     for (const path of [
       "src/components/layout/header.tsx",
-      "src/features/live-game-session/components/player-join-page.tsx",
+      // The phone's join steps draw the header (batch 3).
+      "src/features/live-game-session/components/join-screens.tsx",
     ]) {
       const source = read(path);
       // The 2026 identity's header mark. The guard's real job is that the

@@ -10,7 +10,7 @@ import { useLiveSession } from "../hooks/live-session-context";
 import type { LiveSessionSnapshot } from "../model";
 
 /** The code of the room this phone is in; absent means nobody can be invited. */
-const InviteCodeContext = createContext<string | undefined>(undefined);
+export const InviteCodeContext = createContext<string | undefined>(undefined);
 
 /**
  * Whether a challenge is being played, or ever was, in this Match.
