@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -236,21 +236,24 @@ describe("القطها", () => {
     media: { type: "audio", assets: [{ url: "https://cdn/c.mp3" }] },
   };
 
-  it("silences the countdown while an audio clue is on screen", () => {
+  it("plays an audio clue with no countdown cue over it", () => {
     render(
       <LaqathaGameplayPanel
         runtime={laqatha([text, audio])}
         actor="shared-screen"
       />,
     );
-    expect(spy.countdowns.at(-1)?.sound).toBe(false);
+    expect(screen.getByTestId("laqatha-audio-2")).toBeInTheDocument();
+    // The ring is silent; its only cue is the answer window's last ticks,
+    // and those are muted while an audio clue is on screen.
+    expect(spy.countdowns).toHaveLength(0);
   });
 
-  it("allows cues while the clues are not audio", () => {
+  it("shows a text clue without any audio", () => {
     render(
       <LaqathaGameplayPanel runtime={laqatha([text])} actor="shared-screen" />,
     );
-    expect(spy.countdowns.at(-1)?.sound).toBe(true);
+    expect(screen.queryByTestId("laqatha-audio-1")).toBeNull();
   });
 });
 

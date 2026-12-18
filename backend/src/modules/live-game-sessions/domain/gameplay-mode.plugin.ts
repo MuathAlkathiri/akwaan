@@ -218,6 +218,7 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   // Top 5.
   'decide-card',
   'skip-card',
+  'expire-top5-card',
   // ركّبها.
   'submit-candidate',
   'expire-race',
@@ -240,6 +241,8 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'arm-combo-break',
   'advance-combo-run',
   'expire-combo-question',
+  'expire-combo-decision',
+  'expire-combo-break-reveal',
   // المرحلة: a difficulty choice, the server-supplied question, the answer, the
   // clock, the turn, and the honest end when no content remains.
   'choose-marhala-difficulty',
@@ -265,6 +268,8 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'pass-first-note-bid',
   'submit-first-note-answer',
   'advance-first-note',
+  // The answering team plays the clip on the shared screen. Presentation only.
+  'play-first-note-clip',
   // اكشفني: the region a team spends its initiative on, the open answer race,
   // the host's advance, and the technical safety expiry.
   'reveal-ekshifni-region',

@@ -330,7 +330,8 @@ describe("challenge result is an authoritative Match stage", () => {
   it("moves on only through the host's explicit continue command", async () => {
     renderRouter(match({ challengeResult: top5Result() }));
     const button = screen.getByTestId("challenge-result-continue");
-    expect(button.textContent).toContain("العودة للوحة");
+    // أفضل 5 draws its own canvas, and names the way on for where it goes.
+    expect(button.textContent).toContain("التحدي الجاي");
     await userEvent.click(button);
     expect(mocks.continueFromChallengeResult).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -340,23 +341,27 @@ describe("challenge result is an authoritative Match stage", () => {
     );
   });
 
-  it("keeps the host's way on inside أفضل 5's own bars, once, before and after the reveal", async () => {
+  it("keeps the host's way on inside أفضل 5's own canvas, once, before and after the reveal", async () => {
     vi.useFakeTimers();
     try {
       renderRouter(match({ challengeResult: top5Result() }));
       // Mid-reveal: the host can still leave, as before.
       expect(screen.queryByTestId("top5-winner")).toBeNull();
       expect(screen.getAllByTestId("challenge-result-continue")).toHaveLength(1);
-      for (let step = 0; step < 10; step += 1) {
+      // Ten cards, then one more step to the result.
+      for (let step = 0; step < 11; step += 1) {
         await act(async () => {
           vi.advanceTimersByTime(TOP5_REVEAL_STEP_MS);
         });
       }
+      expect(screen.getByTestId("top5-winner")).toHaveTextContent(
+        "كفو يا أسود الشمال!",
+      );
       expect(
-        within(screen.getByTestId("top5-winner")).getByTestId(
+        within(screen.getByTestId("top5-result-reveal")).getByTestId(
           "challenge-result-continue",
         ),
-      ).toHaveTextContent("العودة للوحة");
+      ).toHaveTextContent("التحدي الجاي");
       expect(screen.getAllByTestId("challenge-result-continue")).toHaveLength(1);
     } finally {
       vi.useRealTimers();
@@ -414,16 +419,15 @@ describe("Top 5 reveal", () => {
     ]);
   });
 
-  it("says how each card was acquired: kept, or slipped in by the other team", () => {
+  it("marks each card slipped in by the other team", () => {
     render(<Top5ResultReveal result={result} snapshot={snapshot} />);
     const kept = screen.getByTestId("top5-field-trap-3");
-    expect(within(kept).getByTestId("top5-card-kept")).toHaveTextContent(
-      "احتفظوا فيها",
-    );
+    expect(within(kept).queryByTestId("top5-slipped-tag")).toBeNull();
     // Team A decided, team B holds it: team A slipped it to them.
     const given = screen.getByTestId("top5-field-real-2");
-    expect(within(given).getByTestId("top5-card-given")).toHaveTextContent(
-      "دسّها عليهم أسود الشمال",
+    expect(given.dataset.given).toBe("true");
+    expect(within(given).getByTestId("top5-slipped-tag")).toHaveTextContent(
+      "مدسوسة",
     );
   });
 
@@ -440,8 +444,9 @@ describe("Top 5 reveal", () => {
       const first = screen.getByTestId("top5-field-trap-3");
       expect(first.dataset.revealed).toBe("true");
       expect(first.dataset.inTop5).toBe("false");
-      expect(first).toHaveTextContent("برا أفضل 5");
-      expect(within(first).queryByTestId("top5-point-badge")).toBeNull();
+      expect(screen.getByTestId("top5-reveal-verdict")).toHaveTextContent(
+        "برا أفضل 5!",
+      );
       expect(count(TEAM_A)).toBe("0");
       // Nothing dealt later has been turned.
       expect(screen.getByTestId("top5-field-real-2").dataset.revealed).toBe(
@@ -454,8 +459,9 @@ describe("Top 5 reveal", () => {
       });
       const second = screen.getByTestId("top5-field-real-2");
       expect(second.dataset.inTop5).toBe("true");
-      expect(second).toHaveTextContent("من أفضل 5");
-      expect(within(second).getByTestId("top5-point-badge")).toBeTruthy();
+      expect(screen.getByTestId("top5-reveal-verdict")).toHaveTextContent(
+        "من أفضل 5، المركز 2",
+      );
       expect(count(TEAM_B)).toBe("1");
       expect(screen.queryByTestId("top5-winner")).toBeNull();
 
@@ -466,13 +472,16 @@ describe("Top 5 reveal", () => {
       }
       expect(count(TEAM_A)).toBe("3");
       expect(count(TEAM_B)).toBe("2");
-      // «نقطتين», never «2 نقاط».
-      expect(screen.getByTestId(`top5-live-count-${TEAM_B}`)).toHaveTextContent(
-        "نقطتين",
-      );
+      expect(screen.queryByTestId("top5-winner")).toBeNull();
+      // One more step: the result.
+      await act(async () => {
+        vi.advanceTimersByTime(10);
+      });
       const winner = screen.getByTestId("top5-winner");
       expect(winner.textContent).toContain("أسود الشمال");
-      expect(winner.textContent).toContain("+1 نقطة للمباراة");
+      expect(winner.textContent).toContain("التحدي لكم، ومعه نقطة في المباراة");
+      expect(screen.getByTestId("top5-podium-count-1")).toHaveTextContent("3");
+      expect(screen.getByTestId("top5-podium-count-2")).toHaveTextContent("2");
     } finally {
       vi.useRealTimers();
     }

@@ -54,7 +54,15 @@ export function phoneCanAct(gameplay: GameplayRuntimeSnapshot): boolean {
     case "combo": {
       const view = readComboView(state);
       const holds = view.isActiveTeam && view.isAssignedActor;
-      if (view.phase === "question") return holds || view.canArmComboBreak;
+      // The other team's trick is a turn only on the phone that holds it.
+      const holdsTrick =
+        view.canArmComboBreak &&
+        (view.breakHolderParticipantId === undefined || view.isBreakHolder);
+      if (view.phase === "question") return holds || holdsTrick;
+      // The hand-over: the navigator's phone starts the next run.
+      if (view.phase === "run-complete") {
+        return Boolean(actions?.includes("mode:advance-combo-run"));
+      }
       return (
         (view.phase === "decision" || view.phase === "break-reveal") && holds
       );

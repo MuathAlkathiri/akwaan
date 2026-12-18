@@ -255,7 +255,7 @@ describe("GameScene unified explainers", () => {
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
-    expect(screen.getAllByTestId("first-note-reveal").length).toBeGreaterThan(
+    expect(screen.getAllByTestId("first-note-reveal-center").length).toBeGreaterThan(
       0,
     );
 
@@ -317,10 +317,12 @@ describe("GameScene unified explainers", () => {
     // The board's second step: the decision after a right answer, with the
     // opponent's break still in hand and the run's balance on the ladder.
     expect(screen.queryByTestId("combo-answer-input")).toBeNull();
-    expect(screen.getByTestId("combo-decision")).toHaveTextContent(
-      "نوقف ولا نكمل؟",
+    expect(screen.getByTestId("combo-stage")).toHaveTextContent(
+      "نوقف ولا نكمّل؟",
     );
-    expect(screen.getByTestId("combo-charge-team-b")).toHaveTextContent("باقي");
+    // The deciding team's phone holds the choice; the opponent's «ورّطهم»
+    // stays secret, so nothing on the board says whether it is still in hand.
+    expect(screen.getByTestId("combo-phone-decision")).toBeInTheDocument();
     expect(screen.getByTestId("combo-streak-points")).toHaveTextContent("2");
 
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));

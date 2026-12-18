@@ -27,7 +27,11 @@ export type PlaySoundName =
   | "wrong"
   | "win"
   | "boom"
-  | "pop";
+  | "pop"
+  | "clue"
+  | "grab"
+  | "bid"
+  | "steal";
 
 type Out = AudioNode;
 
@@ -206,6 +210,42 @@ const RECIPES: Record<
     osc(c, o, t, f * 0.5, 0.09, 0.6, "sine", f * 1.1);
     note(c, o, t + 0.07, f, 0.28, 0.42);
     osc(c, o, t + 0.15, f * 1.5, 0.12, 0.16, "triangle");
+  },
+  clue(c, o, t) {
+    noise(c, o, t, 0.22, 0.2, "bandpass", 700, 2400);
+    osc(c, o, t + 0.16, 240, 0.12, 0.6, "sine", 120);
+    note(c, o, t + 0.24, 739.99, 0.22, 0.34);
+    note(c, o, t + 0.36, 587.33, 0.35, 0.3);
+  },
+  grab(c, o, t) {
+    osc(c, o, t, 260, 0.12, 0.95, "triangle", 70);
+    noise(c, o, t, 0.06, 0.6, "lowpass", 2600);
+    [659.25, 830.61, 987.77, 1318.5].forEach((f, i) =>
+      note(c, o, t + 0.07 + i * 0.055, f, i === 3 ? 0.6 : 0.18, 0.34),
+    );
+    noise(c, o, t + 0.24, 0.35, 0.05, "highpass", 6500);
+  },
+  /** A bid; `i` 0..2 climbs as the bids climb. */
+  bid(c, o, t, i = 0) {
+    const f = [523.25, 622.25, 739.99][Math.min(2, Math.max(0, i))]!;
+    osc(c, o, t, 190, 0.07, 0.6, "sine", 90);
+    note(c, o, t + 0.03, f, 0.2, 0.42);
+    note(c, o, t + 0.12, f * 1.5, 0.34, 0.32);
+  },
+  steal(c, o, t) {
+    (
+      [
+        [0, 220],
+        [0.17, 261.63],
+        [0.34, 311.13],
+        [0.51, 369.99],
+      ] as const
+    ).forEach(([a, f]) => {
+      osc(c, o, t + a, f, 0.1, 0.5, "triangle");
+      noise(c, o, t + a, 0.02, 0.16, "highpass", 3000);
+    });
+    osc(c, o, t + 0.78, 739.99, 0.5, 0.4, "triangle", 698.46);
+    osc(c, o, t + 0.78, 554.37, 0.5, 0.3, "triangle", 523.25);
   },
 };
 

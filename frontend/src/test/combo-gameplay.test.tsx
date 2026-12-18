@@ -1,6 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 const mocks = vi.hoisted(() => ({
   gameplayCommand: vi.fn(),
@@ -23,7 +22,10 @@ vi.mock("@/features/live-game-session/hooks/live-session-context", () => ({
         { id: "team-alpha", name: "ألفا" },
         { id: "team-beta", name: "بيتا" },
       ],
-      participants: [],
+      participants: [
+        { id: "p-a1", displayName: "محمد", teamId: "team-alpha" },
+        { id: "p-b1", displayName: "خالد", teamId: "team-beta" },
+      ],
     },
     snapshotReceivedAtMs: mocks.nowMs,
     gameplayCommand: mocks.gameplayCommand,
@@ -38,7 +40,7 @@ const DEADLINE = "2026-01-01T00:00:40.000Z";
 
 /**
  * The shared half of the projection — what `projectRuntimeState` publishes with
- * no actor, i.e. exactly what the shared screen receives.
+ * no actor, i.e. exactly what the room's screen receives.
  */
 const sharedState = (overrides: Record<string, unknown> = {}) => ({
   phase: "question",
@@ -47,6 +49,7 @@ const sharedState = (overrides: Record<string, unknown> = {}) => ({
   questionNumber: 2,
   questionsPerRun: 4,
   activeTeamId: "team-alpha",
+  assignedParticipantId: "p-a1",
   unbankedPoints: 2,
   forcedQuestion: false,
   teamIdsJson: JSON.stringify(["team-alpha", "team-beta"]),
@@ -61,24 +64,6 @@ const sharedState = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-/** The running team's phone: `isActiveTeam`, and never a break offer. */
-const runningTeamState = (overrides: Record<string, unknown> = {}) => ({
-  ...sharedState(),
-  actorTeamId: "team-alpha",
-  isActiveTeam: true,
-  canArmComboBreak: false,
-  ...overrides,
-});
-
-/** The opposing team's phone, charge still in hand. */
-const opposingTeamState = (overrides: Record<string, unknown> = {}) => ({
-  ...sharedState(),
-  actorTeamId: "team-beta",
-  isActiveTeam: false,
-  canArmComboBreak: true,
-  ...overrides,
-});
-
 const ALL_ACTIONS = [
   "mode:submit-combo-answer",
   "mode:cash-out-combo",
@@ -87,40 +72,70 @@ const ALL_ACTIONS = [
   "mode:advance-combo-run",
 ];
 
-const runtime = (modeState: Record<string, unknown>, actions = ALL_ACTIONS) =>
+const runtime = (
+  modeState: Record<string, unknown>,
+  actions = ALL_ACTIONS,
+  extra: Record<string, unknown> = {},
+) =>
   ({
     runtimeId: "runtime-1",
     sessionId: "session-1",
     mode: { key: "combo", version: 1 },
     status: "in-round",
+    revision: 3,
     availableActions: actions,
     activeRound: { id: "round-1", status: "active" },
     modeState,
+    ...extra,
   }) as never;
+
+const resolved = (correct: boolean) =>
+  JSON.stringify({
+    questionIndex: 1,
+    teamId: "team-alpha",
+    submittedAnswer: correct ? "فرنسا" : "كرواتيا",
+    correctAnswer: "فرنسا",
+    correct,
+    resolvedBy: "answer",
+    earned: correct ? 1 : 0,
+    // Long past: the answer beat is over.
+    resolvedAt: "2025-12-31T23:00:00.000Z",
+  });
 
 beforeEach(() => {
   mocks.gameplayCommand.mockReset();
   mocks.connection = "connected";
 });
 
-describe("الكومبو — shared screen", () => {
-  it("shows the prompt, the streak and both charges without offering any control", () => {
+describe("الكومبو — the room's screen while a question is open", () => {
+  it("shows the question, the ladder, what is at stake and who answers — and no control", () => {
     render(<ComboGameplayPanel runtime={runtime(sharedState())} />);
 
+    expect(screen.getByTestId("combo-stage")).toHaveAttribute(
+      "data-moment",
+      "question",
+    );
     expect(screen.getByTestId("combo-prompt")).toHaveTextContent(
       "من فاز بكأس العالم 2018؟",
     );
     expect(screen.getByTestId("combo-streak-points")).toHaveTextContent("2");
-    expect(screen.getByTestId("combo-charge-team-beta")).toHaveTextContent(
-      "باقي",
+    expect(screen.getByTestId("combo-streak")).toHaveTextContent("على المحك");
+    expect(screen.getByTestId("combo-ladder")).toHaveAttribute(
+      "data-cleared",
+      "1",
     );
-    // No actor projection means no actor controls, even though the runtime lists
-    // the actions — the shared screen is nobody's phone.
-    expect(screen.queryByTestId("combo-answer-controls")).toBeNull();
-    expect(screen.queryByTestId("combo-arm-break")).toBeNull();
+    expect(screen.getByText("الدور على محمد")).toBeInTheDocument();
+    // The runtime lists the actions, but the room's screen is nobody's phone.
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
   });
 
-  it("reports a spent charge, because whether it was used is public", () => {
+  it("says the other team still holds its trick", () => {
+    render(<ComboGameplayPanel runtime={runtime(sharedState())} />);
+    expect(screen.getByText("معهم توريطة وحدة")).toBeInTheDocument();
+  });
+
+  it("drops the trick line once it is publicly spent", () => {
     render(
       <ComboGameplayPanel
         runtime={runtime(
@@ -133,288 +148,233 @@ describe("الكومبو — shared screen", () => {
         )}
       />,
     );
-    expect(screen.getByTestId("combo-charge-team-beta")).toHaveTextContent(
-      "الخصم استخدم «ورّطهم»",
-    );
-    expect(screen.getByTestId("combo-charge-team-beta")).not.toHaveTextContent(
-      "يقدر يورّطكم",
-    );
-  });
-});
-
-describe("الكومبو — the running team", () => {
-  it("submits a trimmed answer against the open question", async () => {
-    render(<ComboGameplayPanel runtime={runtime(runningTeamState())} />);
-    await userEvent.type(
-      screen.getByPlaceholderText("اكتب إجابتك"),
-      "  فرنسا  ",
-    );
-    await userEvent.click(screen.getByRole("button", { name: "إرسال" }));
-
-    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
-      roundId: "round-1",
-      commandType: "submit-combo-answer",
-      payload: { answer: "فرنسا" },
-    });
+    expect(screen.queryByText("معهم توريطة وحدة")).toBeNull();
+    expect(screen.getByText("يتفرجون")).toBeInTheDocument();
   });
 
-  it("is never offered the break, even while holding its own charge", () => {
-    render(<ComboGameplayPanel runtime={runtime(runningTeamState())} />);
-    expect(screen.queryByTestId("combo-arm-break")).toBeNull();
-  });
-
-  it("cannot submit while disconnected", () => {
-    mocks.connection = "reconnecting";
-    render(<ComboGameplayPanel runtime={runtime(runningTeamState())} />);
-    expect(screen.getByRole("button", { name: "إرسال" })).toBeDisabled();
-  });
-
-  it("banks the streak the server published, without adding a bonus itself", async () => {
-    // The runtime already folded the survival bonus into `unbankedPoints` when it
-    // paid the forced question. A client that re-added it would offer 4 for 3.
+  it("never shows the old «used it» line, and never reads the runtime's own armed key", () => {
     render(
       <ComboGameplayPanel
         runtime={runtime(
-          runningTeamState({
-            phase: "decision",
-            unbankedPoints: 3,
-            deadlineAt: null,
-          }),
+          sharedState({ armedBreakByTeamId: "team-beta" } as never),
         )}
       />,
     );
-    await userEvent.click(screen.getByTestId("combo-cash-out"));
-    expect(screen.getByTestId("combo-cash-out")).toHaveTextContent("3 نقاط");
-    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
-      roundId: "round-1",
-      commandType: "cash-out-combo",
-      payload: {},
-    });
+    expect(document.body.textContent).not.toContain("الخصم استخدم");
+    expect(document.body.textContent).not.toContain("ورّطوهم");
+    expect(screen.getByText("معهم توريطة وحدة")).toBeInTheDocument();
   });
 
-  it("clears a typed answer when the server moves to the next question", async () => {
-    const { rerender } = render(
-      <ComboGameplayPanel runtime={runtime(runningTeamState())} />,
-    );
-    await userEvent.type(screen.getByPlaceholderText("اكتب إجابتك"), "خطأ");
-    rerender(
-      <ComboGameplayPanel
-        runtime={runtime(
-          runningTeamState({ questionIndex: 2, questionNumber: 3 }),
-        )}
-      />,
-    );
-    expect(screen.getByPlaceholderText("اكتب إجابتك")).toHaveValue("");
-  });
-
-  it("waits when the other team is the one answering", () => {
-    render(<ComboGameplayPanel runtime={runtime(opposingTeamState())} />);
-    expect(screen.queryByTestId("combo-answer-controls")).toBeNull();
-    expect(screen.getByText(/ألفا يجاوبون الحين/)).toBeInTheDocument();
-  });
-});
-
-describe("الكومبو — ورّطهم secrecy", () => {
-  it("offers the break to the opposing team and arms it with no payload", async () => {
-    render(<ComboGameplayPanel runtime={runtime(opposingTeamState())} />);
-    await userEvent.click(screen.getByTestId("combo-arm-break"));
-    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
-      roundId: "round-1",
-      commandType: "arm-combo-break",
-      payload: {},
-    });
-  });
-
-  it("acknowledges the armed break privately, to the arming team only", () => {
+  it("draws the question's picture when it has one", () => {
     render(
       <ComboGameplayPanel
         runtime={runtime(
-          opposingTeamState({
-            canArmComboBreak: false,
-            ownComboBreakArmed: true,
-          }),
-        )}
-      />,
-    );
-    expect(
-      screen.getByTestId("combo-armed-acknowledgement"),
-    ).toBeInTheDocument();
-    // The charge is now spent, so the offer is gone — one use only.
-    expect(screen.queryByTestId("combo-arm-break")).toBeNull();
-  });
-
-  it("shows the running team nothing at all while a break is armed against it", () => {
-    // This is the running team's projection at the very same moment as the test
-    // above: the server sent no armed key of any kind, so nothing can be shown.
-    render(<ComboGameplayPanel runtime={runtime(runningTeamState())} />);
-    expect(screen.queryByTestId("combo-armed-acknowledgement")).toBeNull();
-    expect(screen.queryByTestId("combo-forced-banner")).toBeNull();
-    expect(screen.queryByTestId("combo-break-reveal")).toBeNull();
-  });
-
-  it("never reads the runtime's own armed key, even if it were leaked", () => {
-    // `armedBreakByTeamId` is internal and is stripped by every projection. The
-    // client has no path from it to a rendered secret, so an accidental leak
-    // upstream still cannot surface here.
-    const view = readComboView({
-      ...sharedState(),
-      armedBreakByTeamId: "team-beta",
-    });
-    expect(view.ownComboBreakArmed).toBe(false);
-    expect(view.breakRevealedByTeamId).toBeUndefined();
-  });
-});
-
-describe("الكومبو — surviving the break", () => {
-  it("names the revealer and removes the right to stop", () => {
-    render(
-      <ComboGameplayPanel
-        runtime={runtime(
-          runningTeamState({
-            phase: "break-reveal",
-            comboBreakRevealedByTeamId: "team-beta",
-            chargesJson: JSON.stringify({
-              "team-alpha": "available",
-              "team-beta": "spent",
+          sharedState({
+            questionMediaJson: JSON.stringify({
+              type: "image",
+              url: "https://cdn.example/stadium.jpg",
+              altText: "صورة ملعب",
             }),
           }),
         )}
       />,
     );
-    expect(screen.getByTestId("combo-break-reveal")).toHaveTextContent(
-      "بيتا ورّطكم: ما فيه تثبيت هالمرة",
+    expect(screen.getByTestId("combo-picture")).toHaveAttribute(
+      "src",
+      "https://cdn.example/stadium.jpg",
     );
-    // Removing cash-out is the whole ability; the server rejects it here too.
-    expect(screen.queryByTestId("combo-cash-out")).toBeNull();
-    expect(screen.getByTestId("combo-forced-continue")).toBeInTheDocument();
   });
+});
 
-  it("keeps the revealer visible through the forced question", () => {
+describe("الكومبو — after a right answer", () => {
+  it("asks «نوقف ولا نكمّل؟» with the answer and who decides", () => {
     render(
       <ComboGameplayPanel
         runtime={runtime(
-          runningTeamState({
+          sharedState({
+            phase: "decision",
+            unbankedPoints: 2,
+            lastQuestionRevealJson: resolved(true),
+          }),
+        )}
+      />,
+    );
+    expect(screen.getByTestId("combo-stage")).toHaveAttribute(
+      "data-moment",
+      "decide",
+    );
+    expect(screen.getByText("نوقف ولا نكمّل؟")).toBeInTheDocument();
+    expect(screen.getByTestId("play-subtitle")).toHaveTextContent("فرنسا");
+    expect(screen.getByText("القرار عند محمد")).toBeInTheDocument();
+    expect(screen.getByTestId("combo-streak")).toHaveTextContent(
+      "يا تثبت، يا تروح",
+    );
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("names who played «ورّطوهم» once it is revealed, and the forced step", () => {
+    render(
+      <ComboGameplayPanel
+        runtime={runtime(
+          sharedState({
+            phase: "break-reveal",
+            unbankedPoints: 2,
+            comboBreakRevealedByTeamId: "team-beta",
+            lastQuestionRevealJson: resolved(true),
+          }),
+        )}
+      />,
+    );
+    expect(screen.getByText("تورّطوا!")).toBeInTheDocument();
+    expect(screen.getByTestId("combo-stamp")).toHaveTextContent(
+      "بيتا ورّطوهم!",
+    );
+    expect(screen.getByTestId("combo-step-forced")).toHaveTextContent(
+      "إجباري",
+    );
+    expect(screen.getByTestId("combo-streak")).toHaveTextContent(
+      "كلها على المحك",
+    );
+  });
+
+  it("keeps the forced step on the ladder through the forced question", () => {
+    render(
+      <ComboGameplayPanel
+        runtime={runtime(
+          sharedState({
+            questionNumber: 3,
             forcedQuestion: true,
             comboBreakRevealedByTeamId: "team-beta",
           }),
         )}
       />,
     );
-    const banner = screen.getByTestId("combo-forced-banner");
-    expect(banner).toHaveTextContent("سؤال إجباري");
-    expect(banner).toHaveTextContent("بيتا ورّطهم");
-    expect(screen.queryByTestId("combo-cash-out")).toBeNull();
-    // The bonus is not paid until this question is answered, so the streak on
-    // screen is still the pre-bonus figure the server sent. Previewing the
-    // reward here would show the team points it does not hold.
-    expect(screen.getByTestId("combo-streak-points")).toHaveTextContent("2");
+    expect(screen.getByTestId("combo-step-forced")).toBeInTheDocument();
   });
 });
 
-describe("الكومبو — run handover and result", () => {
-  it("offers the handover only to the actor the server gave the action to", () => {
-    const recap = runningTeamState({
+describe("الكومبو — the hand-over", () => {
+  const handOver = (run: Record<string, unknown>) =>
+    sharedState({
       phase: "run-complete",
-      deadlineAt: null,
+      runIndex: 1,
+      questionNumber: 1,
+      activeTeamId: "team-beta",
+      unbankedPoints: 0,
+      deadlineAt: DEADLINE,
       runResultsJson: JSON.stringify([
         {
           teamId: "team-alpha",
           runIndex: 0,
-          bankedPoints: 3,
-          questionsAnswered: 3,
-          endedBy: "combo-break",
-          brokenByTeamId: "team-beta",
-          endedAt: "2026-01-01T00:01:00.000Z",
+          endedAt: "2026-01-01T00:00:05.000Z",
+          ...run,
         },
       ]),
     });
+  const NAVIGATOR = {
+    navigator: { teamId: "team-beta", participantId: "p-b1", isCaptain: true },
+  };
 
-    const { unmount } = render(
-      <ComboGameplayPanel
-        runtime={runtime(recap, ["mode:advance-combo-run"])}
-      />,
-    );
-    expect(screen.getByTestId("combo-advance-run")).toHaveTextContent(
-      "دور الفريق الآخر",
-    );
-    expect(screen.getByTestId("combo-recap-team-alpha")).toHaveTextContent("3");
-    expect(screen.getByTestId("combo-recap-team-alpha")).toHaveTextContent(
-      "تورّطوا وراح الرصيد",
-    );
-    expect(screen.getByTestId("combo-recap-team-alpha")).toHaveTextContent(
-      "على يد بيتا",
-    );
-    expect(screen.getByTestId("combo-recap-team-beta")).toHaveTextContent(
-      "ما لعبوا للحين",
-    );
-    unmount();
-
-    // A player's action list does not carry the handover, so no button exists.
-    render(
-      <ComboGameplayPanel
-        runtime={runtime(recap, ["mode:submit-combo-answer"])}
-      />,
-    );
-    expect(screen.queryByTestId("combo-advance-run")).toBeNull();
-    expect(screen.getByText("ننتظر المضيف يكمّل…")).toBeInTheDocument();
-  });
-
-  it("words the final handover as the challenge result", () => {
+  it("shows the kept points and who starts the next run", () => {
     render(
       <ComboGameplayPanel
         runtime={runtime(
-          runningTeamState({
-            phase: "run-complete",
-            runIndex: 1,
-            deadlineAt: null,
+          handOver({
+            bankedPoints: 3,
+            questionsAnswered: 3,
+            endedBy: "cash-out",
+            brokenByTeamId: null,
+          }),
+          [],
+          NAVIGATOR,
+        )}
+      />,
+    );
+    expect(screen.getByTestId("play-title")).toHaveTextContent("ثبّتوا 3 نقاط!");
+    expect(screen.getByTestId("combo-streak")).toHaveTextContent("مضمونة");
+    expect(screen.getByTestId("navigator-cta")).toHaveTextContent(
+      "الجولة الثانية",
+    );
+    expect(screen.getByTestId("navigator-cta")).toHaveTextContent(
+      "كابتن بيتا يبدأ",
+    );
+    // Not this screen's to press: the pill is drawn still.
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("shows a fallen run as «طاح الكومبو!»", () => {
+    render(
+      <ComboGameplayPanel
+        runtime={runtime(
+          handOver({
+            bankedPoints: 0,
+            questionsAnswered: 3,
+            endedBy: "combo-break",
+            brokenByTeamId: null,
+          }),
+          [],
+          NAVIGATOR,
+        )}
+      />,
+    );
+    expect(screen.getByText("طاح الكومبو!")).toBeInTheDocument();
+    expect(screen.getByTestId("combo-stamp")).toHaveTextContent(
+      "راح الرصيد كله!",
+    );
+  });
+
+  it("lets the room's screen press the hand-over only when the server allows it", () => {
+    render(
+      <ComboGameplayPanel
+        runtime={runtime(
+          handOver({
+            bankedPoints: 2,
+            questionsAnswered: 2,
+            endedBy: "cash-out",
+            brokenByTeamId: null,
           }),
           ["mode:advance-combo-run"],
+          NAVIGATOR,
         )}
       />,
     );
-    expect(screen.getByTestId("combo-advance-run")).toHaveTextContent(
-      "عرض نتيجة التحدي",
+    fireEvent.click(screen.getByTestId("navigator-next"));
+    fireEvent.click(screen.getByTestId("navigator-next"));
+    expect(mocks.gameplayCommand).toHaveBeenCalledTimes(1);
+    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "advance-combo-run",
+      payload: {},
+    });
+  });
+});
+
+describe("readComboView", () => {
+  it("reads the picture, the count and the trick's holder, and nothing else", () => {
+    const view = readComboView(
+      sharedState({
+        questionMediaJson: JSON.stringify({
+          type: "image",
+          url: "/m.jpg",
+          path: "secret/path",
+        }),
+        visibleFrom: "2026-01-01T00:00:12.000Z",
+        breakHolderParticipantId: "p-b1",
+        isBreakHolder: true,
+      }),
     );
+    expect(view.media).toEqual({ type: "image", url: "/m.jpg" });
+    expect(view.visibleFrom).toBe("2026-01-01T00:00:12.000Z");
+    expect(view.breakHolderParticipantId).toBe("p-b1");
+    expect(view.isBreakHolder).toBe(true);
   });
 
-  it("declares the winner the server declared", () => {
-    render(
-      <ComboGameplayPanel
-        runtime={runtime(
-          sharedState({
-            phase: "completed",
-            runIndex: 1,
-            deadlineAt: null,
-            resultJson: JSON.stringify({
-              winnerTeamId: "team-beta",
-              tie: false,
-              points: { "team-alpha": 2, "team-beta": 4 },
-            }),
-          }),
-        )}
-      />,
+  it("ignores anything but a picture", () => {
+    const view = readComboView(
+      sharedState({
+        questionMediaJson: JSON.stringify({ type: "audio", url: "/a.mp3" }),
+      }),
     );
-    expect(screen.getByTestId("combo-result")).toHaveTextContent(
-      "بيتا فاز بالتحدي!",
-    );
-  });
-
-  it("declares a tie without inventing a winner", () => {
-    render(
-      <ComboGameplayPanel
-        runtime={runtime(
-          sharedState({
-            phase: "completed",
-            deadlineAt: null,
-            resultJson: JSON.stringify({
-              winnerTeamId: null,
-              tie: true,
-              points: { "team-alpha": 3, "team-beta": 3 },
-            }),
-          }),
-        )}
-      />,
-    );
-    expect(screen.getByTestId("combo-result")).toHaveTextContent("تعادل!");
+    expect(view.media).toBeUndefined();
   });
 });

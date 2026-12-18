@@ -4,6 +4,10 @@ import {
   COMBO_QUESTION_SECONDS,
 } from './combo-gameplay.plugin';
 import { pendingDeadline } from '../application/gameplay-deadline.scheduler';
+import { CHALLENGE_COUNT_LEAD_MS, CHALLENGE_COUNT_MS } from './challenge-count';
+
+/** The first question opens behind «3، 2، 1، يلا!», and its clock with it. */
+const COUNT = CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS;
 import { GameplayRuntime } from './gameplay-runtime';
 import type { GameplayRuntimeState } from './gameplay-runtime';
 import type {
@@ -12,7 +16,7 @@ import type {
 } from './gameplay-mode.plugin';
 
 /**
- * Combo fair-start (P0 vertical): the 30-second question clock is anchored to the
+ * Combo fair-start (P0 vertical): the question clock is anchored to the
  * moment gameplay is presented, not to launch, and no deadline is armed until then.
  * These are pure-domain proofs — the plugin's re-anchor hook plus the reconciler's
  * opt-in gate — with a controlled clock and no sleeps.
@@ -130,7 +134,7 @@ describe('combo fair-start', () => {
     ).toBeUndefined();
   });
 
-  it('anchors the FULL 30s from activation time, not launch (delay costs no gameplay time)', () => {
+  it('anchors the FULL window from activation time, not launch (delay costs no gameplay time)', () => {
     const launchState = comboQuestionState(
       new Date(LAUNCH.getTime() + COMBO_QUESTION_SECONDS * 1000).toISOString(),
     );
@@ -150,9 +154,13 @@ describe('combo fair-start', () => {
     const pending = pendingDeadline(activated, COMBO_GAMEPLAY_PLUGIN.deadline);
     expect(pending).toBeDefined();
     expect(pending!.kind).toBe('mode-command');
-    // The full 30 seconds is measured from activation, not from launch.
+    // The full window is measured from activation (after the count), not
+    // from launch.
     expect(new Date(pending!.deadlineAt).getTime() - activateAt.getTime()).toBe(
-      COMBO_QUESTION_SECONDS * 1000,
+      COUNT + COMBO_QUESTION_SECONDS * 1000,
+    );
+    expect(reanchoredState.visibleFrom).toBe(
+      new Date(activateAt.getTime() + COUNT).toISOString(),
     );
     // And strictly later than a launch-anchored deadline would have been.
     const launchDeadline = LAUNCH.getTime() + COMBO_QUESTION_SECONDS * 1000;
@@ -175,6 +183,8 @@ describe('combo fair-start', () => {
     const withoutDeadline = (state: GameplayModeState) => {
       const clone = { ...state };
       delete (clone as { deadlineAt?: unknown }).deadlineAt;
+      // The count's instant is part of the clock, not of the content.
+      delete (clone as { visibleFrom?: unknown }).visibleFrom;
       return clone;
     };
     expect(withoutDeadline(reanchoredState)).toEqual(
@@ -213,7 +223,7 @@ describe('combo fair-start', () => {
       expect(after.presentationActivatedAt).toBe(activateAt.toISOString());
       expect(after.runtimeState.deadlineAt).toBe(
         new Date(
-          activateAt.getTime() + COMBO_QUESTION_SECONDS * 1000,
+          activateAt.getTime() + COUNT + COMBO_QUESTION_SECONDS * 1000,
         ).toISOString(),
       );
     });

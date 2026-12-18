@@ -2,7 +2,6 @@ import { comboRevealAdapter } from "./adapters/combo";
 import { ekshifniRevealAdapter } from "./adapters/ekshifni";
 import { firstNoteRevealAdapter } from "./adapters/first-note";
 import { laTahriqhaRevealAdapter } from "./adapters/la-tahriqha";
-import { laqathaRevealAdapter } from "./adapters/laqatha";
 import { marhalaRevealAdapter } from "./adapters/marhala";
 import { movingXoRevealAdapter } from "./adapters/moving-xo";
 import { oddPieceRevealAdapter } from "./adapters/odd-piece";
@@ -28,7 +27,6 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
   combo: comboRevealAdapter,
   marhala: marhalaRevealAdapter,
   "odd-piece": oddPieceRevealAdapter,
-  laqatha: laqathaRevealAdapter,
   ekshifni: ekshifniRevealAdapter,
   "la-tahriqha": laTahriqhaRevealAdapter,
   "first-note": firstNoteRevealAdapter,
@@ -46,6 +44,8 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
   bomb: "the bomb's own screen shows the answer as it flies and at the boom (redesign batch 2, owner 2026-12-18)",
   closest:
     "the reveal track held by the server between items (closest-tv-screen, redesign batch 2, owner 2026-12-18)",
+  laqatha:
+    "the movie's own reveal held by the server between movies (laqatha-tv-screen, redesign batch 4, owner 2026-12-18)",
   "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",
   rakkibha:
     "cancelled by the owner (2026-12-05); isolated, kept for possible reuse",

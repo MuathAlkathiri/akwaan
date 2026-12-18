@@ -1,6 +1,7 @@
 import {
   LAQATHA_GAMEPLAY_PLUGIN,
   LAQATHA_VALUES,
+  laqathaNavigator,
   LaqathaRuntimeClue,
   LaqathaRuntimeQuestion,
   validateLaqathaQuestion,
@@ -171,7 +172,61 @@ describe('القطها fair-start + clue progression', () => {
     ) as GameplayModeState;
     expect(activated.phase).toBe('revealing');
     expect(activated.revealedClueCount).toBe(1);
-    expect(activated.deadlineAt).toBe('2026-01-01T00:00:20.000Z');
+    // The first movie opens behind the 3-2-1 count: 1.2 s lead + 2.65 s count.
+    expect(activated.visibleFrom).toBe('2026-01-01T00:00:13.850Z');
+    expect(activated.deadlineAt).toBe('2026-01-01T00:00:23.850Z');
+    expect(project(activated).visibleFrom).toBe('2026-01-01T00:00:13.850Z');
+  });
+
+  it('refuses a grab during the count, and accepts it once clue 1 is up', () => {
+    const activated = LAQATHA_GAMEPLAY_PLUGIN.activatePresentation!(
+      initial(),
+      new Date('2026-01-01T00:00:10Z'),
+      context('p1'),
+    ) as GameplayModeState;
+    expect(() =>
+      run(
+        activated,
+        'claim-laqatha',
+        'p1',
+        {},
+        new Date('2026-01-01T00:00:12Z'),
+      ),
+    ).toThrow(
+      expect.objectContaining({ code: 'CHALLENGE_ITEM_NOT_STARTED' }) as Error,
+    );
+    const claimed = run(
+      activated,
+      'claim-laqatha',
+      'p1',
+      {},
+      new Date('2026-01-01T00:00:14Z'),
+    ).runtimeState;
+    expect(claimed.phase).toBe('claiming');
+  });
+
+  it('counts only before the first movie, never on a recurring activation', () => {
+    const second = {
+      ...initial(),
+      currentQuestionIndex: 1,
+      visibleFrom: null,
+    } as GameplayModeState;
+    const opened = LAQATHA_GAMEPLAY_PLUGIN.activatePresentation!(
+      second,
+      new Date('2026-01-01T00:01:00Z'),
+      context('p1'),
+    ) as GameplayModeState;
+    expect(opened.visibleFrom).toBeUndefined();
+    expect(opened.deadlineAt).toBe('2026-01-01T00:01:10.000Z');
+    expect(project(opened).visibleFrom).toBeUndefined();
+
+    const recurring = LAQATHA_GAMEPLAY_PLUGIN.activatePresentation!(
+      initial(),
+      new Date('2026-01-01T00:01:00Z'),
+      { ...context('p1'), presentationKind: 'recurring' },
+    ) as GameplayModeState;
+    expect(recurring.visibleFrom).toBeUndefined();
+    expect(recurring.deadlineAt).toBe('2026-01-01T00:01:10.000Z');
   });
 
   it('reveals the next clue every 10 seconds and drops the reward 5→4→3', () => {
@@ -237,11 +292,12 @@ describe('القطها claim race + answer window', () => {
     ).runtimeState;
     expect(claimed.phase).toBe('claiming');
     expect(claimed.claimOwnerTeamId).toBe('t1');
+    expect(claimed.claimOwnerParticipantId).toBe('p1');
     expect(claimed.frozenReward).toBe(4);
     // 5000 - 3700 = 1300ms remained to the next clue; frozen exactly.
     expect(claimed.revealRemainingMs).toBe(1300);
-    // 10-second answer window from the claim instant.
-    expect(claimed.deadlineAt).toBe('2026-01-01T00:00:13.700Z');
+    // 25-second answer window from the claim instant.
+    expect(claimed.deadlineAt).toBe('2026-01-01T00:00:28.700Z');
   });
 
   it('closes the race to a second claimant (CAS-guarded first-claim-wins)', () => {
@@ -268,13 +324,55 @@ describe('القطها claim race + answer window', () => {
     expect(results[0].solvedAtClue).toBe(2);
   });
 
-  it('grades any teammate submission through Arabic normalization', () => {
+  it('grades the claimant submission through Arabic normalization', () => {
     const claimed = run(revealing(3), 'claim-laqatha', 'p1').runtimeState;
-    // A different player on the claiming team, with a diacritic/spacing variant.
-    const resolved = run(claimed, 'submit-laqatha', 'p1b', {
+    const resolved = run(claimed, 'submit-laqatha', 'p1', {
       answer: '  الاسد  الملك ',
     }).runtimeState;
     expect(resolved.phase).toBe('resolved');
+  });
+
+  it('refuses an answer from a teammate who did not grab', () => {
+    const claimed = run(revealing(3), 'claim-laqatha', 'p1').runtimeState;
+    expect(() =>
+      run(claimed, 'submit-laqatha', 'p1b', { answer: 'الأسد الملك' }),
+    ).toThrow(
+      expect.objectContaining({ code: 'LAQATHA_NOT_CLAIMANT' }) as Error,
+    );
+  });
+
+  it('names the claimant publicly and gives the input to that phone only', () => {
+    const claimed = run(revealing(2), 'claim-laqatha', 'p1').runtimeState;
+    expect(project(claimed).claimOwnerParticipantId).toBe('p1');
+    const teammate = LAQATHA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      claimed,
+      { participantId: 'p1b', teamId: 't1' } as never,
+    );
+    expect(teammate.canSubmit).toBe(false);
+    expect(teammate.claimOwnerParticipantId).toBe('p1');
+  });
+
+  it('hides every clue from every projection while a team types, and brings them back on a miss', () => {
+    const claimed = run(revealing(3), 'claim-laqatha', 'p1').runtimeState;
+    const shared = project(claimed);
+    expect(shared.cluesJson).toBe('[]');
+    expect(JSON.stringify(shared)).not.toContain('دليل');
+    const opponent = LAQATHA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      claimed,
+      { participantId: 'p2', teamId: 't2' } as never,
+    );
+    expect(opponent.cluesJson).toBe('[]');
+    expect(JSON.stringify(opponent)).not.toContain('دليل');
+    const resumed = run(claimed, 'submit-laqatha', 'p1', {
+      answer: 'Inception',
+    }).runtimeState;
+    const back = project(resumed);
+    expect(JSON.parse(String(back.cluesJson))).toHaveLength(3);
+    // The judged-wrong answer may be shown while the other team plays on.
+    expect(JSON.parse(String(back.failedAnswersJson))).toEqual({
+      t1: 'Inception',
+    });
+    expect(back.claimOwnerParticipantId).toBeNull();
   });
 
   it('consumes the attempt on a wrong answer and resumes the exact remaining interval for the opponent', () => {
@@ -296,13 +394,13 @@ describe('القطها claim race + answer window', () => {
     expect(resumed.phase).toBe('revealing');
     expect(JSON.parse(String(resumed.failedTeamIdsJson))).toEqual(['t1']);
     // Resumes with the SAME 1300ms that remained, from the resume instant — not a
-    // fresh 10s, and not skipped forward by the 10-second typing window.
+    // fresh 10s, and not skipped forward by the typing window.
     expect(resumed.deadlineAt).toBe('2026-01-01T00:00:05.500Z');
     // The opponent may now claim; the failed team may not.
     expect(project(resumed).currentReward).toBe(4);
   });
 
-  it('treats a 10-second answer-window timeout exactly like a wrong answer', () => {
+  it('treats a 25-second answer-window timeout exactly like a wrong answer', () => {
     const claimed = run(
       revealing(2, '2026-01-01T00:00:05.000Z'),
       'claim-laqatha',
@@ -315,7 +413,7 @@ describe('القطها claim race + answer window', () => {
       'expire-laqatha-phase',
       'p1',
       {},
-      new Date('2026-01-01T00:00:13.700Z'),
+      new Date('2026-01-01T00:00:28.700Z'),
     ).runtimeState;
     expect(timedOut.phase).toBe('revealing');
     expect(JSON.parse(String(timedOut.failedTeamIdsJson))).toEqual(['t1']);
@@ -353,7 +451,7 @@ describe('القطها claim race + answer window', () => {
       answer: 'The Lion King',
     }).runtimeState;
     expect(() =>
-      run(resolved, 'submit-laqatha', 'p1b', { answer: 'The Lion King' }),
+      run(resolved, 'submit-laqatha', 'p1', { answer: 'The Lion King' }),
     ).toThrow(/only the claiming team/i);
   });
 });
@@ -385,6 +483,60 @@ describe('القطها question progression + completion', () => {
     expect(advanced.runtimeState.currentQuestionIndex).toBe(1);
     expect(advanced.runtimeState.revealedClueCount).toBe(1);
     expect(advanced.runtimeState.deadlineAt).toBeNull();
+  });
+
+  it('holds a resolved reveal for 20 seconds, then the scheduler advances it', () => {
+    const claimed = run(revealing(2), 'claim-laqatha', 'p1').runtimeState;
+    const resolved = run(
+      claimed,
+      'submit-laqatha',
+      'p1',
+      { answer: 'The Lion King' },
+      new Date('2026-01-01T00:00:04Z'),
+    ).runtimeState;
+    expect(resolved.phase).toBe('resolved');
+    expect(resolved.deadlineAt).toBe('2026-01-01T00:00:24.000Z');
+    expect(
+      LAQATHA_GAMEPLAY_PLUGIN.deadline?.source === 'runtime-state' &&
+        LAQATHA_GAMEPLAY_PLUGIN.deadline.commandTypeByPhase?.resolved,
+    ).toBe('advance-laqatha');
+  });
+
+  it('lets the navigator (or the host) move on from a phone', () => {
+    expect(
+      LAQATHA_GAMEPLAY_PLUGIN.command('advance-laqatha')?.authorization,
+    ).toBe('controller-or-navigator');
+  });
+
+  it('names the winning team as navigator, else alternates teams by movie', () => {
+    const participants = context('p1').eligibleParticipants;
+    expect(
+      laqathaNavigator({ runtimeState: resolvedAt(0), participants }),
+    ).toEqual({ teamId: 't1', participantId: 'p1', isCaptain: false });
+    const unclaimed = {
+      ...resolvedAt(1),
+      resultsJson: JSON.stringify([
+        {
+          ...JSON.parse(String(resolvedAt(1).resultsJson))[0],
+          winnerTeamId: null,
+        },
+      ]),
+    };
+    expect(
+      laqathaNavigator({ runtimeState: unclaimed, participants })?.teamId,
+    ).toBe('t2');
+    expect(
+      laqathaNavigator({
+        runtimeState: resolvedAt(0),
+        participants,
+        captains: { t1: 'p1b' },
+      }),
+    ).toEqual({ teamId: 't1', participantId: 'p1b', isCaptain: true });
+  });
+
+  it('rotates the navigator to the next teammate once a reveal is used', () => {
+    const advanced = run(resolvedAt(0), 'advance-laqatha', 'p1');
+    expect(advanced.runtimeState.navigatorLastId).toBe('p1');
   });
 
   it('completes the challenge after the third question', () => {

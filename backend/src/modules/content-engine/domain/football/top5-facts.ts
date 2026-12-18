@@ -49,6 +49,8 @@ export interface ComposedTop5Entry {
   id: string;
   label: string;
   rank: number | null;
+  /** «71 هدف», shown only when the card is revealed. */
+  valueLabel: string;
 }
 
 export interface ComposedTop5Item {
@@ -163,6 +165,7 @@ export function composeTop5Fact(
         id: entry.id,
         label: entry.label,
         rank: entry.rank,
+        valueLabel: `${entry.value} ${table.unit}`,
       })),
     },
   };

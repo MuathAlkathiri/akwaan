@@ -584,3 +584,39 @@
     #eae4fa 15deg 30deg
   );
 }
+
+/* «القطها»: the grab button breathing, and a name stamped on the screen. */
+.buz {
+  animation: buz 0.9s ease-in-out infinite;
+}
+@keyframes buz {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+.stamp {
+  animation: stamp 0.35s 0.25s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes stamp {
+  0% {
+    transform: scale(2.2) rotate(-14deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buz {
+    animation: none;
+  }
+  .stamp {
+    animation: none;
+    transform: rotate(-4deg);
+  }
+}

@@ -324,6 +324,11 @@ export interface Top5Entry {
   media?: ContentAssetRef;
   /** 1..5 for a real Top 5 entry; null for a trap. */
   rank: number | null;
+  /**
+   * The figure the ranking is based on, as players read it («71 هدف»).
+   * Shown only when the card is revealed. Optional: older items have none.
+   */
+  valueLabel?: string;
 }
 
 export interface Top5Payload {

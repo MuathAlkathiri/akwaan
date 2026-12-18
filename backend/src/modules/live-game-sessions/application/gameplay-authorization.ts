@@ -23,6 +23,20 @@ import { EligibleParticipant } from '../domain/team-action-assignment';
 import { TeamNavigator } from '../domain/team-navigator';
 import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
 import {
+  COMBO_MODE_KEY,
+  comboNavigator,
+} from '../domain/combo-gameplay.plugin';
+import {
+  FIRST_NOTE_MODE_KEY,
+  FIRST_NOTE_REVEAL_PHASE,
+  firstNoteNavigator,
+} from '../domain/first-note-gameplay.plugin';
+import {
+  LAQATHA_MODE_KEY,
+  LAQATHA_REVEAL_PHASE,
+  laqathaNavigator,
+} from '../domain/laqatha-gameplay.plugin';
+import {
   bombStartNavigator,
   bombStartPending,
 } from '../domain/bomb-holder-setup';
@@ -95,8 +109,17 @@ export function navigatorPending(runtime: GameplayRuntimeState): boolean {
   if (runtime.modeKey === CLOSEST_MODE_KEY) {
     return runtime.runtimeState.phase === CLOSEST_REVEAL_PHASE;
   }
+  if (runtime.modeKey === COMBO_MODE_KEY) {
+    return runtime.runtimeState.phase === 'run-complete';
+  }
   if (runtime.modeKey === BOMB_MODE_KEY) {
     return bombStartPending(runtime.runtimeState);
+  }
+  if (runtime.modeKey === LAQATHA_MODE_KEY) {
+    return runtime.runtimeState.phase === LAQATHA_REVEAL_PHASE;
+  }
+  if (runtime.modeKey === FIRST_NOTE_MODE_KEY) {
+    return runtime.runtimeState.phase === FIRST_NOTE_REVEAL_PHASE;
   }
   return false;
 }
@@ -115,6 +138,27 @@ export function currentNavigator(
   }
   if (runtime.modeKey === BOMB_MODE_KEY) {
     return bombStartNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === LAQATHA_MODE_KEY) {
+    return laqathaNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === FIRST_NOTE_MODE_KEY) {
+    return firstNoteNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === COMBO_MODE_KEY) {
+    return comboNavigator({
       runtimeState: runtime.runtimeState,
       participants: rosterOf(session),
       captains: captainsOf(session),

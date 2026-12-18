@@ -61,11 +61,15 @@ describe("من أول نغمة", () => {
         actor="participant"
       />,
     );
-    expect(screen.getByTestId("first-note-clue")).toHaveTextContent(
-      "أغنية خليجية من التسعينات",
+    // The other team's standing bid, and the question.
+    expect(screen.getByTestId("first-note-phone-strip")).toHaveTextContent(
+      "بيتا",
     );
-    expect(screen.getByTestId("first-note-auction")).toHaveTextContent(
+    expect(screen.getByTestId("first-note-phone-strip")).toHaveTextContent(
       "9 ثواني",
+    );
+    expect(screen.getByTestId("first-note-phone-bid")).toHaveTextContent(
+      "من كم ثانية تعرفونها؟",
     );
     // The floor is 9, so the phone offers 1..8 and nothing at or above it.
     expect(screen.getByTestId("first-note-bid-slider")).toHaveAttribute(
@@ -201,9 +205,47 @@ describe("من أول نغمة", () => {
         actor="shared-screen"
       />,
     );
-    expect(screen.getByTestId("first-note-answer-phase")).toHaveTextContent(
-      "مدة المقطع: 3 ثواني",
+    // The steal plays the stealing team's own seconds, when it has them.
+    expect(screen.getByTestId("first-note-audio")).toHaveAttribute(
+      "data-clip-seconds",
+      "3",
     );
+    expect(screen.getByTestId("first-note-tv")).toHaveTextContent(
+      "غلط! فرصة سرقة",
+    );
+  });
+
+  it("shows the room the clue, the standing bid and every bid so far", () => {
+    render(
+      <FirstNoteGameplayPanel
+        runtime={runtime(
+          state({
+            bidHistoryJson: JSON.stringify([
+              { teamId: "team-a", seconds: 12 },
+              { teamId: "team-b", seconds: 9 },
+            ]),
+          }),
+        )}
+        actor="shared-screen"
+      />,
+    );
+    expect(screen.getByTestId("first-note-tv")).toHaveTextContent(
+      "من كم ثانية تعرفونها؟",
+    );
+    expect(screen.getByTestId("first-note-clue")).toHaveTextContent(
+      "أغنية خليجية من التسعينات",
+    );
+    expect(screen.getByTestId("first-note-standing-bid")).toHaveTextContent(
+      "9 ثواني",
+    );
+    expect(screen.getByTestId("first-note-bid-center")).toHaveTextContent(
+      "لو صح 7 نقاط",
+    );
+    const chips = screen.getByTestId("first-note-bid-chips");
+    expect(chips.querySelectorAll("li")).toHaveLength(2);
+    expect(
+      chips.querySelector('[data-standing="true"]'),
+    ).toHaveTextContent("9");
   });
 
   it("reveals a song result and renders the three-song recap totals", () => {
@@ -225,24 +267,64 @@ describe("من أول نغمة", () => {
         actor="shared-screen"
       />,
     );
-    expect(screen.getByTestId("first-note-reveal")).toHaveTextContent(
+    expect(screen.getByTestId("first-note-reveal-center")).toHaveTextContent(
       "الأماكن",
     );
+    expect(screen.getByTestId("first-note-tv")).toHaveTextContent("عرفوها!");
+    expect(screen.getByTestId("first-note-reveal-winner")).toHaveTextContent(
+      "ألفا",
+    );
+    // A steal names itself.
     rerender(
       <FirstNoteGameplayPanel
         runtime={runtime(
           state({
-            phase: "completed",
-            resultJson: JSON.stringify({
-              winnerTeamId: "team-a",
-              tie: false,
-              points: { "team-a": 5, "team-b": 1 },
+            phase: "resolved",
+            revealJson: JSON.stringify({
+              title: "الأماكن",
+              finalBidSeconds: 3,
+              auctionTeamId: "team-a",
+              winnerTeamId: "team-b",
+              stolen: true,
+              points: { "team-a": 0, "team-b": 13 },
+              answers: { "team-a": "يا طيب القلب", "team-b": "الأماكن" },
             }),
           }),
         )}
         actor="shared-screen"
       />,
     );
-    expect(screen.getByTestId("first-note-recap")).toHaveTextContent("ألفا5");
+    expect(screen.getByTestId("first-note-tv")).toHaveTextContent("سرقوها!");
+    expect(screen.getByTestId("first-note-tv")).toHaveTextContent(
+      "قالوا يا طيب القلب",
+    );
+  });
+
+  it("lets the navigator's phone move the room on after a reveal", async () => {
+    render(
+      <FirstNoteGameplayPanel
+        runtime={runtime(
+          state({
+            phase: "resolved",
+            revealJson: JSON.stringify({
+              title: "الأماكن",
+              finalBidSeconds: 3,
+              auctionTeamId: "team-a",
+              winnerTeamId: null,
+              stolen: false,
+              points: { "team-a": 0, "team-b": 0 },
+            }),
+          }),
+          ["mode:advance-first-note"],
+        )}
+        actor="participant"
+      />,
+    );
+    await userEvent.click(screen.getByTestId("ryo-phone-next"));
+    expect(mocks.gameplayCommand).toHaveBeenLastCalledWith("gameplay-command", {
+      roundId: "round",
+      commandType: "advance-first-note",
+      payload: {},
+    });
   });
 });

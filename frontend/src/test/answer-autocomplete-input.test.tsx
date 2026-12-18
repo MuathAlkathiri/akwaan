@@ -180,12 +180,18 @@ const renderPhone = (modeState = state(), gameplayCommand = vi.fn()) => {
 describe("الكومبو with answer autocomplete", () => {
   it("submits the picked name's key, not typed text", () => {
     const gameplayCommand = renderPhone();
-    const submit = screen.getByTestId("combo-answer-submit");
+    expect(screen.getByTestId("combo-answer-submit")).toBeDisabled();
     fireEvent.change(screen.getByTestId("combo-answer-input"), {
       target: { value: "ita" },
     });
-    expect(submit).toBeDisabled();
+    // While names are suggested the field takes the room; nothing to send yet.
+    expect(screen.queryByTestId("combo-answer-submit")).toBeNull();
     fireEvent.click(screen.getByRole("option", { name: "إيتاتشي" }));
+    // Picked: the name in its pill with «غيّر», and the send button back.
+    expect(screen.getByTestId("answer-autocomplete-chosen")).toHaveTextContent(
+      "إيتاتشي",
+    );
+    const submit = screen.getByTestId("combo-answer-submit");
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
     expect(gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
@@ -206,11 +212,18 @@ describe("الكومبو with answer autocomplete", () => {
     );
   });
 
-  it("shows a teammate the same field, locked", () => {
+  it("shows a teammate the same question, still, with who answers", () => {
     renderPhone(
       state({ assignedParticipantId: "p-3", isAssignedActor: false }),
     );
-    expect(screen.getByTestId("combo-phone-coaching")).toBeInTheDocument();
-    expect(screen.getByRole("combobox")).toBeDisabled();
+    expect(screen.getByTestId("combo-phone-answer")).toHaveAttribute(
+      "data-watch-only",
+      "true",
+    );
+    expect(screen.getByTestId("combo-phone-turn-line")).toHaveTextContent(
+      "الدور على قائد ألفا",
+    );
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.queryByTestId("combo-answer-submit")).toBeNull();
   });
 });

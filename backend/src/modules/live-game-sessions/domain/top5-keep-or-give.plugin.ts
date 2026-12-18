@@ -4,6 +4,7 @@ import {
   TOP5_RANKS,
   TOP5_SLUG,
   TOP5_TRAP_COUNT,
+  TOP5_TURN_SECONDS,
   TOP5_VARIANT,
 } from '../../world-content/domain/world-content.constants';
 import {
@@ -13,6 +14,10 @@ import {
   GameplayModeState,
   GameplayPluginContext,
 } from './gameplay-mode.plugin';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 import { LiveSessionDomainError } from './live-session.errors';
 import {
   assertTeamActionAuthorized,
@@ -53,6 +58,8 @@ export interface Top5RuntimeEntry {
   media?: Record<string, unknown>;
   /** 1..5 for a real Top 5 entry, `null` for a trap. Never projected early. */
   rank: number | null;
+  /** «71 هدف». Part of the answer, so it is projected only in the result. */
+  valueLabel?: string;
 }
 
 export interface Top5Ownership {
@@ -63,12 +70,17 @@ export interface Top5Ownership {
   action: Top5Action;
   /** The one participant the server had authorised for that decision. */
   decidedByParticipantId: string | null;
-  resolutionReason: 'submitted' | 'host-skipped';
+  resolutionReason: 'submitted' | 'host-skipped' | 'timed-out';
   decidedAt: string;
 }
 
 export interface Top5Result {
-  entries: Array<{ id: string; label: string; rank: number | null }>;
+  entries: Array<{
+    id: string;
+    label: string;
+    rank: number | null;
+    valueLabel?: string;
+  }>;
   ownership: Top5Ownership[];
   /** Real Top 5 entries owned, per team. Always sums to five. */
   top5Counts: Record<string, number>;
@@ -253,6 +265,7 @@ export function top5Result(state: GameplayModeState): Top5Result {
       id: entry.id,
       label: entry.label,
       rank: entry.rank,
+      ...(entry.valueLabel ? { valueLabel: entry.valueLabel } : {}),
     })),
     ownership,
     top5Counts,
@@ -260,6 +273,10 @@ export function top5Result(state: GameplayModeState): Top5Result {
     revealOrder: parseJson<string[]>(valid.revealOrderJson, 'reveal order'),
     winnerTeamId: top5Counts[teamA] > top5Counts[teamB] ? teamA : teamB,
   };
+}
+
+function cardDeadline(now: Date): string {
+  return new Date(now.getTime() + TOP5_TURN_SECONDS * 1000).toISOString();
 }
 
 function currentCard(
@@ -306,6 +323,18 @@ function decide(
   );
   let assignments = parseTeamActionAssignments(runtime.teamActionJson);
   const hostSkipped = command.type === 'skip-card';
+  const timedOut = command.type === 'expire-top5-card';
+  const now = context.now ?? fail('Server command time is missing');
+  if (
+    timedOut &&
+    (typeof runtime.deadlineAt !== 'string' ||
+      now.getTime() < Date.parse(runtime.deadlineAt))
+  ) {
+    throw new LiveSessionDomainError(
+      'TOP5_NOT_EXPIRED',
+      'The Top 5 card window has not elapsed',
+    );
+  }
   const open = assignmentFor(assignments, TOP5_DECISION_ACTION);
   if (!open) {
     throw new LiveSessionDomainError(
@@ -316,7 +345,13 @@ function decide(
   // The host's escape hatch bypasses the participant check and nothing else: it
   // is still the assigned team's card, and it is still recorded as a decision
   // that team's players did not make.
-  if (!hostSkipped) {
+  if (!hostSkipped && !timedOut) {
+    // The first card opens after the 3-2-1 count; a decision sent during the
+    // count could only come from a client that skipped it.
+    assertChallengeItemVisible(
+      typeof runtime.visibleFrom === 'string' ? runtime.visibleFrom : null,
+      now,
+    );
     assertTeamActionAuthorized(assignments, {
       ...teamActionStandInWindow(context),
       action: TOP5_DECISION_ACTION,
@@ -327,8 +362,11 @@ function decide(
     });
   }
   const actingTeamId = open.teamId;
-  const action = (hostSkipped ? 'keep' : String(command.payload.action)) as
-    'keep' | 'give';
+  // A card nobody decided in time stays with the team it was handed to,
+  // exactly like the host's skip.
+  const action = (
+    hostSkipped || timedOut ? 'keep' : String(command.payload.action)
+  ) as 'keep' | 'give';
   const opponentTeamId =
     teams.find((teamId) => teamId !== actingTeamId) ??
     fail('Opponent is missing');
@@ -339,11 +377,13 @@ function decide(
     actingTeamId,
     ownerTeamId: action === 'keep' ? actingTeamId : opponentTeamId,
     action,
-    decidedByParticipantId: hostSkipped ? null : open.participantId,
-    resolutionReason: hostSkipped ? 'host-skipped' : 'submitted',
-    decidedAt: (
-      context.now ?? fail('Server command time is missing')
-    ).toISOString(),
+    decidedByParticipantId: hostSkipped || timedOut ? null : open.participantId,
+    resolutionReason: timedOut
+      ? 'timed-out'
+      : hostSkipped
+        ? 'host-skipped'
+        : 'submitted',
+    decidedAt: now.toISOString(),
   });
 
   const nextTurn = turnIndex + 1;
@@ -367,6 +407,7 @@ function decide(
     ownershipJson: JSON.stringify(ownership),
     teamActionJson: serializeTeamActionAssignments(assignments),
     phase: terminal ? 'completed' : 'deciding',
+    deadlineAt: terminal ? null : cardDeadline(now),
   };
   const withResult = terminal
     ? { ...nextRuntime, resultJson: JSON.stringify(top5Result(nextRuntime)) }
@@ -430,6 +471,13 @@ function publicRuntime(state: GameplayModeState): GameplayModeState {
     asOfDate: valid.asOfDate ?? null,
     phase: valid.phase ?? 'deciding',
     entryCount: TOP5_ENTRY_COUNT,
+    deadlineAt:
+      valid.phase === 'deciding' && typeof valid.deadlineAt === 'string'
+        ? valid.deadlineAt
+        : null,
+    // When the first card comes up, after the shared 3-2-1 count.
+    visibleFrom:
+      typeof valid.visibleFrom === 'string' ? valid.visibleFrom : null,
     ownershipJson: JSON.stringify(
       ownership.map((record) => ({
         turn: record.turn,
@@ -468,8 +516,26 @@ export const TOP5_KEEP_OR_GIVE_PLUGIN: GameplayModePlugin = {
   key: TOP5_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
-  // No `deadline` declaration on purpose: a Top 5 card waits for the player it
-  // was handed to, and a player who leaves is handed off rather than timed out.
+  // Each card has its own clock (TOP5_TURN_SECONDS). A card nobody decides in
+  // time stays with the team it was handed to. Fair-start: the first card
+  // opens after the shared 3-2-1 count that follows activation (never at
+  // launch), and its clock starts there.
+  deadline: {
+    source: 'runtime-state',
+    commandType: 'expire-top5-card',
+    activePhases: ['deciding'],
+    requiresPresentationActivation: true,
+  },
+  activatePresentation: (state, now) => {
+    if (String((state as { phase?: unknown }).phase) !== 'deciding')
+      return state;
+    const opensAt = challengeCountVisibleFrom(now);
+    return {
+      ...state,
+      visibleFrom: opensAt.toISOString(),
+      deadlineAt: cardDeadline(opensAt),
+    };
+  },
   createInitialRuntimeState: (context) =>
     validateRuntime(context.initialState ?? {}),
   /**
@@ -509,6 +575,14 @@ export const TOP5_KEEP_OR_GIVE_PLUGIN: GameplayModePlugin = {
         authorization: 'active-participant',
         allowedRoundStatuses: ['active'],
         validatePayload: decisionPayload,
+      };
+    }
+    if (type === 'expire-top5-card') {
+      return {
+        type,
+        authorization: 'internal',
+        allowedRoundStatuses: ['active'],
+        validatePayload: noPayload,
       };
     }
     if (type === 'skip-card') {

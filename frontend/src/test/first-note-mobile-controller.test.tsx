@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { FirstNoteGameplayPanel } from "@/features/live-game-session/components/first-note-gameplay-panel";
@@ -171,18 +171,19 @@ describe("the auction controller", () => {
     renderPhone();
     expect(screen.getByTestId("first-note-bid-slider")).toHaveValue("7");
     expect(screen.getByTestId("first-note-submit-bid")).toHaveTextContent(
-      "زايد بـ 7 ثواني",
+      "نعرفها من 7 ثواني",
     );
   });
 
   it("shows a teammate the holder's own bid screen, locked", () => {
     const { cmd } = renderPhone(phoneState({ isAssignedActor: false }));
-    const watch = screen.getByTestId("first-note-auction-teammate");
+    const watch = screen.getByTestId("first-note-phone-bid");
     expect(watch).toHaveAttribute("data-watch-only", "true");
     expect(watch).toHaveTextContent("القرار عند");
     expect(screen.getByTestId("first-note-bid-slider")).toBeDisabled();
-    expect(screen.getByTestId("first-note-submit-bid")).toBeDisabled();
-    fireEvent.click(screen.getByTestId("first-note-submit-bid"));
+    // Nothing to send from a teammate's phone: no bid, no withdrawal.
+    expect(screen.queryByTestId("first-note-submit-bid")).toBeNull();
+    expect(screen.queryByTestId("first-note-pass")).toBeNull();
     expect(cmd).not.toHaveBeenCalled();
   });
 
@@ -221,7 +222,7 @@ describe("the auction controller", () => {
       "3",
     );
     expect(screen.getByTestId("first-note-submit-bid")).toHaveTextContent(
-      "زايد بـ 3 ثواني",
+      "نعرفها من 3 ثواني",
     );
   });
 
@@ -229,8 +230,9 @@ describe("the auction controller", () => {
     renderPhone(phoneState({ canBid: false, canPass: false }));
     expect(screen.queryByTestId("first-note-bid-slider")).toBeNull();
     expect(screen.queryByTestId("first-note-submit-bid")).toBeNull();
+    // It is the other team's call; this phone waits for it.
     expect(screen.getByTestId("first-note-auction-waiting")).toHaveTextContent(
-      "عيونكم على التلفزيون",
+      "أسود الشمال يقررون",
     );
   });
 
@@ -272,9 +274,8 @@ describe("the answer and the steal have no clock", () => {
         }),
       );
       expect(screen.queryByTestId("challenge-countdown")).toBeNull();
-      expect(screen.getByTestId("first-note-open-answer")).toHaveTextContent(
-        "وقت الإجابة مفتوح",
-      );
+      expect(screen.queryByTestId("ring-timer")).toBeNull();
+      expect(screen.getByTestId("first-note-answer-input")).toBeInTheDocument();
     },
   );
 
@@ -287,8 +288,10 @@ describe("the answer and the steal have no clock", () => {
       }),
     );
     expect(screen.queryByTestId("challenge-countdown")).toBeNull();
-    expect(screen.getByTestId("first-note-open-answer")).toHaveTextContent(
-      "وقت الإجابة مفتوح",
+    expect(screen.queryByTestId("ring-timer")).toBeNull();
+    expect(screen.getByTestId("first-note-tv")).toHaveAttribute(
+      "data-phase",
+      "answering",
     );
   });
 });
@@ -297,7 +300,7 @@ describe("the auction → answer transition happens in place", () => {
   it("swaps the primary control without remounting anything", () => {
     const cmd = vi.fn();
     const { rerender } = renderPhone(phoneState(), undefined, cmd);
-    const panelNode = screen.getByTestId("first-note-panel");
+    const shellNode = screen.getByTestId("mobile-gameplay-shell");
     expect(screen.getByTestId("first-note-bid-slider")).toBeInTheDocument();
 
     rerender(
@@ -317,11 +320,11 @@ describe("the auction → answer transition happens in place", () => {
     );
     // Same DOM node: nothing below the shell unmounted, so no fair-start
     // readiness could have been re-run by this transition.
-    expect(screen.getByTestId("first-note-panel")).toBe(panelNode);
+    expect(screen.getByTestId("mobile-gameplay-shell")).toBe(shellNode);
     // The bidding control is gone the moment the phase says so — no flash. The
     // whole auction section goes, not just its controls: a phase the server has
     // left must not linger because the actor merely lacks permission in it.
-    expect(screen.queryByTestId("first-note-auction")).toBeNull();
+    expect(screen.queryByTestId("first-note-phone-bid")).toBeNull();
     expect(screen.queryByTestId("first-note-bid-slider")).toBeNull();
     expect(screen.getByTestId("first-note-answer-input")).toBeInTheDocument();
   });
@@ -355,7 +358,7 @@ describe("the auction → answer transition happens in place", () => {
     );
     expect(screen.queryByTestId("first-note-answer-input")).toBeNull();
     expect(screen.getByTestId("first-note-answer-waiting")).toHaveTextContent(
-      "عيونكم على التلفزيون",
+      "صقور الرياض يحاولون يسرقونها",
     );
   });
 });
@@ -372,15 +375,48 @@ describe("the answer controller", () => {
       ...over,
     });
 
-  it("gives the eligible team a large answer field and one CTA", () => {
+  it("gives the eligible team the clip button, an answer field and one CTA", () => {
     renderPhone(answering());
-    expect(screen.getByTestId("first-note-answer-input").className).toContain(
-      "min-h-[60px]",
+    const form = screen.getByTestId("first-note-phone-answer");
+    expect(within(form).getByTestId("first-note-play-clip")).toHaveTextContent(
+      "شغّلوا المقطع",
     );
-    const area = screen.getByTestId("mobile-action-area");
+    expect(form).toHaveTextContent("5 ثواني، ويطلع من الشاشة");
     expect(
-      within(area).getByTestId("first-note-submit-answer"),
-    ).toBeInTheDocument();
+      within(form).getByTestId("first-note-submit-answer"),
+    ).toHaveTextContent("أرسلوا الجواب");
+  });
+
+  it("plays the clip on the room's screen, as often as the team presses", () => {
+    vi.useFakeTimers();
+    try {
+      const { cmd } = renderPhone(answering(), [
+        "mode:submit-first-note-answer",
+        "mode:play-first-note-clip",
+      ]);
+      fireEvent.click(screen.getByTestId("first-note-play-clip"));
+      expect(cmd).toHaveBeenCalledWith("gameplay-command", {
+        roundId: "round-1",
+        commandType: "play-first-note-clip",
+        payload: {},
+      });
+      // A double tap sends once…
+      fireEvent.click(screen.getByTestId("first-note-play-clip"));
+      expect(cmd).toHaveBeenCalledTimes(1);
+      // …but the team may play it again.
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      fireEvent.click(screen.getByTestId("first-note-play-clip"));
+      expect(cmd).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("offers no clip button the server did not allow", () => {
+    renderPhone(answering());
+    expect(screen.getByTestId("first-note-play-clip")).toBeDisabled();
   });
 
   it("sends the mechanic's exact answer command", () => {
@@ -414,8 +450,9 @@ describe("the answer controller", () => {
       answering({ canAnswer: false, answerOwnerTeamId: "team-beta" }),
     );
     expect(screen.queryByTestId("first-note-answer-input")).toBeNull();
+    // The other team listens; a slip would be this team's to steal.
     expect(screen.getByTestId("first-note-answer-waiting")).toHaveTextContent(
-      "عيونكم على التلفزيون",
+      "صقور الرياض يسمعون",
     );
   });
 });
@@ -481,17 +518,63 @@ describe("the host keeps its production-verified Master path", () => {
     expect(screen.getByTestId("first-note-audio-preload")).toBeInTheDocument();
   });
 
-  it("keeps its non-compact frame, its eyebrow and its clip duration", () => {
-    renderHost(screenState({ phase: "answering", finalBidSeconds: 5 }));
-    expect(screen.getByTestId("challenge-context-strip")).toHaveTextContent(
-      "من أول نغمة",
+  it("names the challenge and the seconds the team bought", () => {
+    renderHost(
+      screenState({
+        phase: "answering",
+        finalBidSeconds: 5,
+        answerOwnerTeamId: "team-alpha",
+      }),
     );
-    expect(document.body.textContent).toContain("مدة المقطع");
+    const tv = screen.getByTestId("first-note-tv");
+    expect(tv).toHaveTextContent("من أول نغمة");
+    expect(tv).toHaveTextContent("أسود الشمال يعرفونها من 5 ثواني!");
+    expect(screen.getByTestId("first-note-bars")).toHaveAttribute(
+      "data-filled",
+      "5",
+    );
+    expect(screen.getByTestId("first-note-prize")).toHaveTextContent(
+      "لو صح 11 نقطة",
+    );
   });
 
   it("renders no phone action area and no countdown of its own", () => {
     renderHost();
     expect(screen.queryByTestId("mobile-action-area")).toBeNull();
     expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+  });
+});
+
+// rules.md: «العد 3، 2، 1، يلا! قبل أول سؤال في كل تحدي».
+describe("the first song opens behind the 3-2-1 count", () => {
+  // The snapshot's server time is 00:00:10; the auction opens at 00:00:12.
+  const counting = { visibleFrom: "2026-01-01T00:00:12.000Z" };
+
+  it("shows the count on the phone instead of the bid, then the bid", () => {
+    const cmd = vi.fn();
+    const { rerender } = renderPhone(phoneState(counting), undefined, cmd);
+    expect(screen.getByTestId("first-note-phone-count")).toHaveTextContent(
+      "من أول نغمة",
+    );
+    expect(screen.queryByTestId("first-note-bid-slider")).toBeNull();
+    rerender(
+      phoneTree(
+        runtimeOf(phoneState({ visibleFrom: "2026-01-01T00:00:09.000Z" })),
+        cmd,
+      ),
+    );
+    expect(screen.queryByTestId("first-note-phone-count")).toBeNull();
+    expect(screen.getByTestId("first-note-bid-slider")).toBeInTheDocument();
+  });
+
+  it("counts on the room's screen too", () => {
+    renderHost(screenState(counting));
+    expect(screen.getByTestId("first-note-tv-count")).toBeInTheDocument();
+    expect(screen.queryByTestId("first-note-tv")).toBeNull();
+  });
+
+  it("never counts before a later song", () => {
+    renderPhone(phoneState({ ...counting, currentSongIndex: 1 }));
+    expect(screen.queryByTestId("first-note-phone-count")).toBeNull();
   });
 });
