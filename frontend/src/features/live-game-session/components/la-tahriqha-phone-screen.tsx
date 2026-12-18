@@ -21,10 +21,21 @@ import {
   laTahriqhaPointsLabel,
   type LaTahriqhaPantryEntry,
 } from "../match/la-tahriqha.presentation";
+import { FitLabel, type LabelSizes } from "./fit-label";
 import { LaTahriqhaFlame } from "./la-tahriqha-tv-screen";
 import styles from "./la-tahriqha.module.css";
 
 const NAVY = "hsl(var(--brand-navy))";
+
+/** Names on the eight cards, and on the chosen tiles before the lock. */
+const CARD_LABEL: LabelSizes = {
+  oneLine: { max: 18, min: 15 },
+  twoLineMax: 18,
+};
+const TILE_LABEL: LabelSizes = {
+  oneLine: { max: 22, min: 15 },
+  twoLineMax: 18,
+};
 
 /** One chosen ingredient on a phone. */
 export interface LatChosen {
@@ -395,8 +406,8 @@ export function LatPhoneReady({
                 data-testid={`la-tahriqha-tile-${item.key}`}
                 className={cn(tile, "justify-center")}
               >
-                <span className="min-w-0 truncate">
-                  <BidiText>{item.label}</BidiText>
+                <span className="flex min-w-0 flex-1 items-center justify-center self-stretch">
+                  <FitLabel text={item.label} sizes={TILE_LABEL} />
                 </span>
               </div>
             ) : (
@@ -412,8 +423,8 @@ export function LatPhoneReady({
                   "justify-between shadow-[3px_4px_0_hsl(var(--brand-navy))] disabled:opacity-60",
                 )}
               >
-                <span className="min-w-0 truncate">
-                  <BidiText>{item.label}</BidiText>
+                <span className="flex min-w-0 flex-1 items-center self-stretch">
+                  <FitLabel text={item.label} sizes={TILE_LABEL} />
                 </span>
                 <CrossIcon size={19} />
               </button>
@@ -614,9 +625,7 @@ export function LatPhoneCards({
                     data-testid={`la-tahriqha-card-${card.localId}`}
                     data-chosen={String(on)}
                   >
-                    <span className="line-clamp-2 break-words">
-                      <BidiText>{card.label}</BidiText>
-                    </span>
+                    <FitLabel text={card.label} sizes={CARD_LABEL} />
                   </div>
                 ) : (
                   <button
@@ -628,9 +637,7 @@ export function LatPhoneCards({
                     onClick={() => onToggle(card.localId)}
                     className={cn(className, "disabled:opacity-60")}
                   >
-                    <span className="line-clamp-2 break-words">
-                      <BidiText>{card.label}</BidiText>
-                    </span>
+                    <FitLabel text={card.label} sizes={CARD_LABEL} />
                   </button>
                 )}
               </li>

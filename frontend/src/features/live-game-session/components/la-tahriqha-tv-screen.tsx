@@ -18,6 +18,7 @@ import {
   type LaTahriqhaOutsideView,
   type LaTahriqhaSlotView,
 } from "../match/la-tahriqha.presentation";
+import { FitLabel, type LabelSizes } from "./fit-label";
 import styles from "./la-tahriqha.module.css";
 
 const NAVY = "hsl(var(--brand-navy))";
@@ -331,6 +332,16 @@ export function DishPicture({
   );
 }
 
+/** Names on the revealed cards: one row of up to six, or two rows past it. */
+export const REVEAL_LABEL: LabelSizes = {
+  oneLine: { max: 27, min: 17 },
+  twoLineMax: 21,
+};
+export const REVEAL_LABEL_TWO_ROWS: LabelSizes = {
+  oneLine: { max: 23, min: 17 },
+  twoLineMax: 18,
+};
+
 /**
  * The reveal: every true ingredient turning over one by one, each with the
  * dots of the teams that wrote it («محد كتبه» when neither did), then every
@@ -369,8 +380,8 @@ export function RevealSlots({
               data-testid={`la-tahriqha-slot-${index}`}
               data-written={written ? "true" : "false"}
               className={cn(
-                "box-border flex flex-col items-center justify-center gap-[5px] rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-3",
-                two ? "h-[74px]" : "h-[92px]",
+                "box-border flex flex-col items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-2",
+                two ? "h-[74px]" : "h-[92px] gap-[5px]",
                 animate && styles.flip,
               )}
               style={{
@@ -378,27 +389,18 @@ export function RevealSlots({
                 ...delay(index * LA_TAHRIQHA_FLIP_STAGGER_MS),
               }}
             >
-              <strong
-                className={cn(
-                  "line-clamp-2 max-w-full break-words text-center",
-                  slot.label.length > 8
-                    ? two
-                      ? "text-[18px] leading-[21px]"
-                      : "text-[21px] leading-[25px]"
-                    : two
-                      ? "text-[23px] leading-[30px]"
-                      : "text-[27px] leading-9",
-                )}
-              >
-                <BidiText>{slot.label}</BidiText>
-              </strong>
+              <FitLabel
+                text={slot.label}
+                sizes={two ? REVEAL_LABEL_TWO_ROWS : REVEAL_LABEL}
+                height={two ? 44 : 57}
+              />
               <span className="flex h-6 items-center gap-1.5">
                 {written ? (
                   slot.teamIds.map((teamId) => (
                     <TeamDot key={teamId} slot={slotOf(teamId)} size={18} />
                   ))
                 ) : (
-                  <span className="text-[17px] font-medium text-brand-slate">
+                  <span className="whitespace-nowrap text-[17px] font-medium text-brand-slate">
                     محد كتبه
                   </span>
                 )}
