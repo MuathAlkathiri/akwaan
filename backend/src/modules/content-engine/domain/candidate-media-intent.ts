@@ -577,3 +577,30 @@ export function withCatalogAudioSource(
       : {}),
   };
 }
+
+// `\b` does not work next to Arabic letters, so the Arabic words stay outside it.
+const VOICE_CLIP_WORDS =
+  /\b(?:voice|says?|said|line|lines|quote|dialogue|speech|taunt|shout|laugh)\b|صوت|عبارة|يقول|جملة|كلام|صرخة|ضحكة/i;
+
+/**
+ * A YouTube-searched game sound that asks for a spoken line: the slots whose
+ * prepared clips start on the character speaking.
+ */
+export function isVoiceClipIntent(
+  intent: Pick<
+    CandidateAudioIntent,
+    | 'subject'
+    | 'subjectAr'
+    | 'cue'
+    | 'sourceContext'
+    | 'songPreview'
+    | 'youtubeSearch'
+    | 'pinnedClip'
+  >,
+): boolean {
+  if (intent.youtubeSearch !== true || intent.songPreview || intent.pinnedClip)
+    return false;
+  return [intent.subject, intent.subjectAr, intent.cue, intent.sourceContext]
+    .filter((text): text is string => typeof text === 'string')
+    .some((text) => VOICE_CLIP_WORDS.test(text));
+}

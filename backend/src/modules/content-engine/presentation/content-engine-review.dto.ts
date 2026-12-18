@@ -7,6 +7,7 @@ import {
   IsIn,
   IsInt,
   IsNotEmpty,
+  IsNumber,
   IsObject,
   IsOptional,
   IsString,
@@ -310,6 +311,81 @@ export class CandidateMediaFetchFailureDto {
   @IsString()
   @MaxLength(300)
   detail?: string;
+}
+
+/**
+ * A voice clip the owner's fetch tool cut from one of the slot's YouTube
+ * results (multipart, so numbers arrive as strings). `derivedFromUrl` names
+ * the result; one the slot never offered is refused.
+ */
+export class PreparedClipUploadDto {
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  expectedMediaReviewRevision!: number;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(2000)
+  derivedFromUrl!: string;
+
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @Max(3600)
+  startSeconds!: number;
+
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @Max(60)
+  seconds!: number;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @Max(50)
+  rank!: number;
+
+  @IsOptional()
+  @Transform(trimString)
+  @IsString()
+  @MaxLength(300)
+  transcript?: string;
+}
+
+export class PreparedClipNoteDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(64)
+  videoId!: string;
+
+  @Transform(trimString)
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(300)
+  note!: string;
+}
+
+/** The fetch tool finished preparing a slot; `notes` say why a result gave no clip. */
+export class PreparedClipsDoneDto {
+  @IsInt() @Min(0) expectedMediaReviewRevision!: number;
+
+  @IsArray()
+  @ArrayMaxSize(10)
+  @ValidateNested({ each: true })
+  @Type(() => PreparedClipNoteDto)
+  notes!: PreparedClipNoteDto[];
+}
+
+/** The reviewer's pick among the slot's prepared clips, named by its stored URL. */
+export class PreparedClipChooseDto {
+  @IsInt() @Min(0) expectedMediaReviewRevision!: number;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(2000)
+  audioUrl!: string;
 }
 
 /**

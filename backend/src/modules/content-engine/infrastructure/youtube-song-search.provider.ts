@@ -179,3 +179,24 @@ export class YoutubeSongSearchProvider {
     return videos;
   }
 }
+
+const VOICE_TITLE = /voice ?lines?|dialogue|quotes?|all lines|صوت/i;
+const NOT_VOICE_TITLE = /boss fight|gameplay|walkthrough|full game|reaction/i;
+
+/**
+ * A voice slot wants an upload of lines, not a playthrough. Stable: results
+ * with equal scores keep the order they came in.
+ */
+export function rankVoiceVideos(
+  videos: readonly YoutubeVideo[],
+): YoutubeVideo[] {
+  const score = (video: YoutubeVideo): number =>
+    (VOICE_TITLE.test(video.title) ? 2 : 0) -
+    (NOT_VOICE_TITLE.test(video.title) ? 2 : 0) +
+    (video.seconds !== null && video.seconds <= 900 ? 1 : 0) -
+    (video.seconds !== null && video.seconds > 1800 ? 1 : 0);
+  return videos
+    .map((video, index) => ({ video, index, score: score(video) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((entry) => entry.video);
+}
