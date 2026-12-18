@@ -708,7 +708,10 @@ function publicState(
 ): GameplayModeState {
   const valid = validateRuntime(state);
   const teams = teamsOf(valid);
-  const dish = currentDish(valid);
+  // No dish picture on any screen, in any phase (owner, 2026-12-19): the reveal
+  // is one drawn plate. Dropped here, so an item that already has a picture and
+  // a match already in play stop showing it with no data change.
+  const dish = { ...currentDish(valid), media: null };
   const selections = selectionsOf(valid);
   const locked = lockedOf(valid);
   const assignments = parseTeamActionAssignments(valid.teamActionJson);

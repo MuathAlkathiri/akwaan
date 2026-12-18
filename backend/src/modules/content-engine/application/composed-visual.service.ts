@@ -201,10 +201,10 @@ export class ComposedVisualService {
 
   /**
    * A لا تحرقها dish: eight cards drawn from one verified record, and no
-   * picture in play. The answer is the `correct` flag on each card, so
+   * picture at all. The answer is the `correct` flag on each card, so
    * `answerPayload` carries the mode and nothing else, as the runtime contract
-   * has it. The dish picture is asked for through `mediaIntent` and lands in
-   * `revealMedia`, never in `media` (a photo during play shows ingredients).
+   * has it. No `mediaIntent` either: the reveal shows one drawn plate for
+   * every dish (owner, 2026-12-19).
    */
   private dishCandidate(item: ComposedDishItem): ComposedCandidate {
     return {
@@ -228,7 +228,6 @@ export class ComposedVisualService {
           recordedFact: true,
         },
         laTahriqhaDish: item.stamp,
-        mediaIntent: item.mediaIntent,
       },
     };
   }

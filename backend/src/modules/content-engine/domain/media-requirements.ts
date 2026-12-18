@@ -8,7 +8,6 @@ import {
   BOMB_SLUG,
   EKSHIFNI_SLUG,
   FIRST_NOTE_SLUG,
-  LA_TAHRIQHA_SLUG,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
   ODD_PIECE_SLUG,
@@ -203,25 +202,11 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
       },
     ],
   },
-  {
-    // لا تحرقها: the dish picture is optional (§16.10) and shown only at the
-    // reveal. A photo during play shows the ingredients, so it never goes in
-    // `media`; it goes in `revealMedia`. Decorative and not required: a dish
-    // with no picture is a whole dish. Found by the same discovery as every
-    // other picture, from the record's latin dish name.
-    mechanicKey: LA_TAHRIQHA_SLUG,
-    slots: [
-      {
-        slotKey: 'dish-image',
-        purpose: 'decorative',
-        required: false,
-        mediaType: 'image',
-        targetPath: 'revealMedia',
-        acquisition: ['retrieve', 'upload'],
-        aspectPolicy: 'native',
-      },
-    ],
-  },
+  // لا تحرقها has no entry on purpose (owner, 2026-12-19): the reveal shows one
+  // drawn plate, the same for every dish, so no dish picture is planned,
+  // searched for or looked at. A candidate generated before that still carries
+  // a `dish-image` slot in its plan; it reads as unregistered, which warns and
+  // never blocks its approval.
   {
     // The three definitionally visual Puzzles Scopes, mirroring the canonical
     // PUZZLE_SCOPE_REQUIRES_MEDIA rule for Moving XO.

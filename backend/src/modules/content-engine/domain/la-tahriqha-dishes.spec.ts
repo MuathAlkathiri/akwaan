@@ -218,6 +218,15 @@ describe('the card checks', () => {
       'LA_TAHRIQHA_CARD_LABEL_TOO_LONG',
     );
   });
+
+  it('allows the spice «جرام ماسالا» and still refuses Marsala wine', () => {
+    expect(check('بتر تشكن', [['جرام ماسالا', true]])).not.toContain(
+      'LA_TAHRIQHA_CARD_FORBIDDEN',
+    );
+    expect(check('تيراميسو', [['مارسالا', false]])).toContain(
+      'LA_TAHRIQHA_CARD_FORBIDDEN',
+    );
+  });
 });
 
 describe('composing a dish item', () => {
@@ -242,32 +251,23 @@ describe('composing a dish item', () => {
         dishKey: 'koshary',
       }),
     );
-    expect(item.mediaIntent).toEqual(
-      expect.objectContaining({
-        slotKey: 'dish-image',
-        subject: 'Koshary',
-        mustNotShow: [],
-      }),
-    );
+    expect(item).not.toHaveProperty('mediaIntent');
   });
 
-  it('carries the picture pinned to the record, and refuses an incomplete one', () => {
+  it('asks for no picture even when the record has one, and refuses an incomplete one', () => {
     const image = {
       url: 'https://upload.wikimedia.org/wikipedia/commons/k/ko/Koshary.jpg',
       pageUrl: 'https://commons.wikimedia.org/wiki/File:Koshary.jpg',
       licence: 'CC BY-SA 4.0',
     };
     const item = composeDishItem(record({ image }), 'job:0', 'arab-cuisine')!;
-    expect(item.mediaIntent.pinned).toEqual(image);
+    expect(item).not.toHaveProperty('mediaIntent');
     expect(dishRecordProblems(record({ image }))).toEqual([]);
     expect(
       dishRecordProblems(
         record({ image: { ...image, licence: '' } }),
       ).map((entry) => entry.code),
     ).toContain('DISH_IMAGE_INCOMPLETE');
-    expect(
-      composeDishItem(record(), 'job:0', 'arab-cuisine')!.mediaIntent.pinned,
-    ).toBeUndefined();
   });
 
   it('keeps the source line inside the content item limit, whole URLs only', () => {
