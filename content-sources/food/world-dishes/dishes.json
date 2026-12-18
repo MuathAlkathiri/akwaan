@@ -4,327 +4,6 @@
   "about": "لا تحرقها dish records. Rule: correct card in every one of three independent sources; distractor in none; partial = neverCard. Written by the Data role.",
   "dishes": [
     {
-      "dishKey": "greek-salad",
-      "dishName": {
-        "ar": "سلطة يونانية",
-        "en": "Greek salad"
-      },
-      "dishNote": {
-        "ar": "الأصلية"
-      },
-      "angle": "original-dish",
-      "sources": [
-        {
-          "id": "s1",
-          "name": "jamieoliver.com",
-          "url": "https://www.jamieoliver.com/recipes/cheese-recipes/horiatiki-salad/",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "id": "s2",
-          "name": "sbs.com.au",
-          "url": "https://www.sbs.com.au/food/recipes/greek-salad-horiatiki-salata",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "id": "s3",
-          "name": "jamieoliver.com",
-          "url": "https://www.jamieoliver.com/recipes/vegetables/yiayia-margarita-s-horiatiki-village-salad-from-santorini/",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "id": "s4",
-          "name": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Greek_salad",
-          "retrieved": "2026-12-10"
-        }
-      ],
-      "canonical": [
-        {
-          "ar": "طماطم",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "خيار",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "بصل",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "جبن فيتا",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "زيت زيتون",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "أوريجانو",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "خبز محمص",
-          "sisterDish": "فتوش وسيزر",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "جبن بارميزان",
-          "sisterDish": "سيزر",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "ثوم",
-          "sisterDish": "التومية",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "جرجير",
-          "sisterDish": "سلطة الجرجير",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "ذرة",
-          "sisterDish": "سلطة مكسيكية",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "تونة",
-          "sisterDish": "سلطة نيسواز",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        }
-      ],
-      "neverCard": [
-        "فجل",
-        "خس",
-        "ليمون",
-        "مايونيز"
-      ],
-      "confidence": "verified",
-      "verifiedBy": "Data role (scripted presence check + read)",
-      "verifiedAt": "2026-12-10",
-      "notes": "",
-      "image": {
-        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614934594-e530ea19b49c.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
-        "licence": "CC BY-SA 2.0",
-        "author": "cyclonebill"
-      }
-    },
-    {
-      "dishKey": "gazpacho",
-      "dishName": {
-        "ar": "غازباتشو",
-        "en": "Gazpacho"
-      },
-      "angle": "original-dish",
-      "sources": [
-        {
-          "id": "s1",
-          "name": "196flavors.com",
-          "url": "https://www.196flavors.com/gazpacho/",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "id": "s2",
-          "name": "recipetineats.com",
-          "url": "https://www.recipetineats.com/gazpacho/",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "id": "s3",
-          "name": "quirkyfoodster.com",
-          "url": "https://quirkyfoodster.com/recipes/gazpacho-andaluz-chilled-andalusian-tomato-and-vegetable-soup/",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "id": "s4",
-          "name": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Gazpacho",
-          "retrieved": "2026-12-10"
-        }
-      ],
-      "canonical": [
-        {
-          "ar": "طماطم",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "خيار",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "فلفل رومي",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "ثوم",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "خل",
-          "sourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "حمص",
-          "sisterDish": "حمص بالطحينة",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "زبادي",
-          "sisterDish": "فتة وتزاتزيكي",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "جزر",
-          "sisterDish": "شوربة الخضار",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "ar": "بطاطس",
-          "sisterDish": "سلطة البطاطس",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        }
-      ],
-      "neverCard": [
-        "زيت زيتون",
-        "نعناع",
-        "كزبرة",
-        "أفوكادو",
-        "بصل"
-      ],
-      "confidence": "verified",
-      "verifiedBy": "Data role (scripted presence check + read)",
-      "verifiedAt": "2026-12-10",
-      "notes": "audit 2026-12-10: Wikipedia lists onion only as a garnish and olive oil was optional in a recipe source; demoted",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Gazpacho_Cazuela_Barro.jpg/1280px-Gazpacho_Cazuela_Barro.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Gazpacho_Cazuela_Barro.jpg",
-        "licence": "CC BY-SA 2.0",
-        "author": "Bocadorada"
-      }
-    },
-    {
       "dishKey": "ratatouille",
       "dishName": {
         "ar": "راتاتوي",
@@ -1048,76 +727,6 @@
       }
     },
     {
-      "dishKey": "guacamole",
-      "dishName": {
-        "ar": "غواكامولي",
-        "en": "Guacamole"
-      },
-      "dishNote": {
-        "ar": "المكسيك"
-      },
-      "canonical": [
-        {
-          "ar": "أفوكادو"
-        },
-        {
-          "ar": "ليمون"
-        },
-        {
-          "ar": "بصل"
-        },
-        {
-          "ar": "كزبرة"
-        },
-        {
-          "ar": "طماطم"
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "جبن",
-          "sisterDish": "كيسو",
-          "whyWrong": "«جبن» من كيسو، وما يدخل في غواكامولي"
-        },
-        {
-          "ar": "فاصوليا",
-          "sisterDish": "فاصوليا مقلية",
-          "whyWrong": "«فاصوليا» من فاصوليا مقلية، وما يدخل في غواكامولي"
-        },
-        {
-          "ar": "زبادي",
-          "sisterDish": "تزاتزيكي",
-          "whyWrong": "«زبادي» من تزاتزيكي، وما يدخل في غواكامولي"
-        },
-        {
-          "ar": "طحينة",
-          "sisterDish": "حمص",
-          "whyWrong": "«طحينة» من حمص، وما يدخل في غواكامولي"
-        },
-        {
-          "ar": "خيار",
-          "sisterDish": "تزاتزيكي",
-          "whyWrong": "«خيار» من تزاتزيكي، وما يدخل في غواكامولي"
-        }
-      ],
-      "neverCard": [
-        "ثوم",
-        "فلفل",
-        "كمون"
-      ],
-      "status": "approved",
-      "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
-      "approvedBy": "owner",
-      "approvedAt": "2026-12-10",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Guacamole_IMGP1271.jpg/1280px-Guacamole_IMGP1271.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1271.jpg",
-        "licence": "CC BY-SA 3.0",
-        "author": "Nikodem Nijaki"
-      }
-    },
-    {
       "dishKey": "moussaka",
       "dishName": {
         "ar": "موساكا",
@@ -1175,354 +784,6 @@
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
-    },
-    {
-      "dishKey": "tzatziki",
-      "dishName": {
-        "ar": "تزاتزيكي",
-        "en": "Tzatziki"
-      },
-      "dishNote": {
-        "ar": "اليونان"
-      },
-      "canonical": [
-        {
-          "ar": "زبادي"
-        },
-        {
-          "ar": "خيار"
-        },
-        {
-          "ar": "ثوم"
-        },
-        {
-          "ar": "زيت زيتون"
-        },
-        {
-          "ar": "شبت"
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "طحينة",
-          "sisterDish": "حمص",
-          "whyWrong": "«طحينة» من حمص، وما يدخل في تزاتزيكي"
-        },
-        {
-          "ar": "باذنجان",
-          "sisterDish": "متبل",
-          "whyWrong": "«باذنجان» من متبل، وما يدخل في تزاتزيكي"
-        },
-        {
-          "ar": "جبن فيتا",
-          "sisterDish": "تيروكافتيري",
-          "whyWrong": "«جبن فيتا» من تيروكافتيري، وما يدخل في تزاتزيكي"
-        },
-        {
-          "ar": "كزبرة",
-          "sisterDish": "غواكامولي",
-          "whyWrong": "«كزبرة» من غواكامولي، وما يدخل في تزاتزيكي"
-        },
-        {
-          "ar": "كمون",
-          "sisterDish": "حمص",
-          "whyWrong": "«كمون» من حمص، وما يدخل في تزاتزيكي"
-        }
-      ],
-      "neverCard": [
-        "نعناع",
-        "ليمون"
-      ],
-      "status": "approved",
-      "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
-      "approvedBy": "owner",
-      "approvedAt": "2026-12-10",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Tzatziki_IMGP1376.jpg/1280px-Tzatziki_IMGP1376.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Tzatziki_IMGP1376.jpg",
-        "licence": "CC BY-SA 3.0",
-        "author": "Nikodem Nijaki"
-      }
-    },
-    {
-      "dishKey": "caprese",
-      "dishName": {
-        "ar": "سلطة كابريزي",
-        "en": "Caprese salad"
-      },
-      "dishNote": {
-        "ar": "إيطاليا"
-      },
-      "canonical": [
-        {
-          "ar": "طماطم"
-        },
-        {
-          "ar": "موزاريلا"
-        },
-        {
-          "ar": "ريحان"
-        },
-        {
-          "ar": "زيت زيتون"
-        },
-        {
-          "ar": "خل بلسمي"
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "جبن فيتا",
-          "sisterDish": "سلطة يونانية",
-          "whyWrong": "«جبن فيتا» من سلطة يونانية، وما يدخل في سلطة كابريزي"
-        },
-        {
-          "ar": "جرجير",
-          "sisterDish": "سلطة الجرجير",
-          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في سلطة كابريزي"
-        },
-        {
-          "ar": "خبز محمص",
-          "sisterDish": "بانزانيلا",
-          "whyWrong": "«خبز محمص» من بانزانيلا، وما يدخل في سلطة كابريزي"
-        },
-        {
-          "ar": "خيار",
-          "sisterDish": "سلطة يونانية",
-          "whyWrong": "«خيار» من سلطة يونانية، وما يدخل في سلطة كابريزي"
-        },
-        {
-          "ar": "بصل",
-          "sisterDish": "فتوش",
-          "whyWrong": "«بصل» من فتوش، وما يدخل في سلطة كابريزي"
-        }
-      ],
-      "neverCard": [
-        "فلفل",
-        "ثوم"
-      ],
-      "status": "approved",
-      "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
-      "approvedBy": "owner",
-      "approvedAt": "2026-12-10",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caprese-1.jpg/1280px-Caprese-1.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Caprese-1.jpg",
-        "licence": "CC BY-SA 3.0",
-        "author": "Rainer Zenz"
-      }
-    },
-    {
-      "dishKey": "pesto",
-      "dishName": {
-        "ar": "بيستو جنوفيزي",
-        "en": "Pesto genovese"
-      },
-      "dishNote": {
-        "ar": "إيطاليا"
-      },
-      "canonical": [
-        {
-          "ar": "ريحان"
-        },
-        {
-          "ar": "صنوبر"
-        },
-        {
-          "ar": "ثوم"
-        },
-        {
-          "ar": "زيت زيتون"
-        },
-        {
-          "ar": "جبن بارميزان"
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "كريمة",
-          "sisterDish": "ألفريدو",
-          "whyWrong": "«كريمة» من ألفريدو، وما يدخل في بيستو جنوفيزي"
-        },
-        {
-          "ar": "سبانخ",
-          "sisterDish": "بيستو السبانخ",
-          "whyWrong": "«سبانخ» من بيستو السبانخ، وما يدخل في بيستو جنوفيزي"
-        },
-        {
-          "ar": "جرجير",
-          "sisterDish": "بيستو الجرجير",
-          "whyWrong": "«جرجير» من بيستو الجرجير، وما يدخل في بيستو جنوفيزي"
-        },
-        {
-          "ar": "كزبرة",
-          "sisterDish": "بيستو الكزبرة",
-          "whyWrong": "«كزبرة» من بيستو الكزبرة، وما يدخل في بيستو جنوفيزي"
-        },
-        {
-          "ar": "فلفل حار",
-          "sisterDish": "أرابياتا",
-          "whyWrong": "«فلفل حار» من أرابياتا، وما يدخل في بيستو جنوفيزي"
-        }
-      ],
-      "neverCard": [
-        "لوز",
-        "جوز",
-        "بقدونس"
-      ],
-      "status": "approved",
-      "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
-      "approvedBy": "owner",
-      "approvedAt": "2026-12-10",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pesto_alla_genovese.jpg/1280px-Pesto_alla_genovese.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pesto_alla_genovese.jpg",
-        "licence": "CC BY-SA 4.0",
-        "author": "AlfonsoLucifredi"
-      }
-    },
-    {
-      "dishKey": "ceviche",
-      "dishName": {
-        "ar": "سيفيتشي",
-        "en": "Ceviche"
-      },
-      "dishNote": {
-        "ar": "بيرو"
-      },
-      "canonical": [
-        {
-          "ar": "سمك"
-        },
-        {
-          "ar": "ليمون"
-        },
-        {
-          "ar": "بصل"
-        },
-        {
-          "ar": "كزبرة"
-        },
-        {
-          "ar": "فلفل حار"
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "صويا",
-          "sisterDish": "بوكي",
-          "whyWrong": "«صويا» من بوكي، وما يدخل في سيفيتشي"
-        },
-        {
-          "ar": "سمسم",
-          "sisterDish": "بوكي",
-          "whyWrong": "«سمسم» من بوكي، وما يدخل في سيفيتشي"
-        },
-        {
-          "ar": "وسابي",
-          "sisterDish": "سوشي",
-          "whyWrong": "«وسابي» من سوشي، وما يدخل في سيفيتشي"
-        },
-        {
-          "ar": "زيت زيتون",
-          "sisterDish": "كارباتشيو",
-          "whyWrong": "«زيت زيتون» من كارباتشيو، وما يدخل في سيفيتشي"
-        },
-        {
-          "ar": "حليب جوز الهند",
-          "sisterDish": "كوكودا",
-          "whyWrong": "«حليب جوز الهند» من كوكودا، وما يدخل في سيفيتشي"
-        }
-      ],
-      "neverCard": [
-        "طماطم",
-        "أفوكادو",
-        "ذرة"
-      ],
-      "status": "approved",
-      "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
-      "approvedBy": "owner",
-      "approvedAt": "2026-12-10",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Ceviche_del_Per%C3%BA.jpg/1280px-Ceviche_del_Per%C3%BA.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Ceviche_del_Per%C3%BA.jpg",
-        "licence": "CC BY 3.0",
-        "author": "Manuel González Olaechea"
-      }
-    },
-    {
-      "dishKey": "onion-soup",
-      "dishName": {
-        "ar": "شوربة البصل الفرنسية",
-        "en": "French onion soup"
-      },
-      "dishNote": {
-        "ar": "فرنسا"
-      },
-      "canonical": [
-        {
-          "ar": "جبن"
-        },
-        {
-          "ar": "خبز"
-        },
-        {
-          "ar": "مرق"
-        },
-        {
-          "ar": "زبدة"
-        },
-        {
-          "ar": "زعتر"
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "كريمة",
-          "sisterDish": "شوربة الكريمة",
-          "whyWrong": "«كريمة» من شوربة الكريمة، وما يدخل في شوربة البصل الفرنسية"
-        },
-        {
-          "ar": "كراث",
-          "sisterDish": "فيشيسواز",
-          "whyWrong": "«كراث» من فيشيسواز، وما يدخل في شوربة البصل الفرنسية"
-        },
-        {
-          "ar": "طماطم",
-          "sisterDish": "شوربة الطماطم",
-          "whyWrong": "«طماطم» من شوربة الطماطم، وما يدخل في شوربة البصل الفرنسية"
-        },
-        {
-          "ar": "جزر",
-          "sisterDish": "شوربة الخضار",
-          "whyWrong": "«جزر» من شوربة الخضار، وما يدخل في شوربة البصل الفرنسية"
-        },
-        {
-          "ar": "كرفس",
-          "sisterDish": "مينسترون",
-          "whyWrong": "«كرفس» من مينسترون، وما يدخل في شوربة البصل الفرنسية"
-        }
-      ],
-      "neverCard": [
-        "ثوم",
-        "نبيذ",
-        "بطاطس"
-      ],
-      "status": "approved",
-      "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
-      "approvedBy": "owner",
-      "approvedAt": "2026-12-10",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mmm...onion_soup_%285344349906%29.jpg/1280px-Mmm...onion_soup_%285344349906%29.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mmm...onion_soup_(5344349906).jpg",
-        "licence": "CC BY 2.0",
-        "author": "jeffreyw"
-      }
     },
     {
       "dishKey": "sushi",
@@ -1855,6 +1116,1490 @@
         "licence": "CC BY 2.0",
         "author": "Pittaya Sroilong  (original file) ; cropped and retouched by Off-shell"
       }
+    },
+    {
+      "dishKey": "chicken-fajita",
+      "dishName": {
+        "ar": "فاهيتا دجاج",
+        "en": "Chicken fajitas"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-fajitas/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/chicken-fajitas/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "فلفل رومي",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "تورتيلا",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "ليمون",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "كمون",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "خيار",
+          "sisterDish": "شاورما دجاج",
+          "whyWrong": "«خيار» من شاورما دجاج، وما يدخل في فاهيتا دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "كبسة دجاج",
+          "whyWrong": "«جزر» من كبسة دجاج، وما يدخل في فاهيتا دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "صويا صوص",
+          "sisterDish": "تيرياكي دجاج",
+          "whyWrong": "«صويا صوص» من تيرياكي دجاج، وما يدخل في فاهيتا دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "صلصة باربكيو",
+          "sisterDish": "دجاج باربكيو",
+          "whyWrong": "«صلصة باربكيو» من دجاج باربكيو، وما يدخل في فاهيتا دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "neverCard": [
+        "كزبرة",
+        "أفوكادو",
+        "كريمة حامضة",
+        "جبن",
+        "سالسا",
+        "بابريكا",
+        "شطة",
+        "فطر",
+        "ذرة"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick"
+    },
+    {
+      "dishKey": "chicken-tikka-masala",
+      "dishName": {
+        "ar": "دجاج تكا ماسالا",
+        "en": "Chicken tikka masala"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-tikka-masala/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/chicken-tikka-masala/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "زبادي",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "كريمة",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "زنجبيل",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "كمون",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "حليب جوز الهند",
+          "sisterDish": "كاري تايلندي",
+          "whyWrong": "«حليب جوز الهند» من كاري تايلندي، وما يدخل في دجاج تكا ماسالا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "بطاطس",
+          "sisterDish": "كاري بطاطس",
+          "whyWrong": "«بطاطس» من كاري بطاطس، وما يدخل في دجاج تكا ماسالا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "بازلاء",
+          "sisterDish": "كاري دجاج بالبازلاء",
+          "whyWrong": "«بازلاء» من كاري دجاج بالبازلاء، وما يدخل في دجاج تكا ماسالا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "صويا صوص",
+          "sisterDish": "دجاج صيني",
+          "whyWrong": "«صويا صوص» من دجاج صيني، وما يدخل في دجاج تكا ماسالا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "neverCard": [
+        "كزبرة",
+        "كركم",
+        "ليمون",
+        "شطة",
+        "بابريكا",
+        "زبدة",
+        "هيل",
+        "رز",
+        "فلفل رومي"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | بدون «جرام ماسالا» كبطاقة: «ماسالا» في اسم الطبق. | picture = the owner's Bomb pick for «دجاج تكا ماسالا» (2026-12-18)",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614952407-4e7f15b01fe8.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala_(cropped).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Michael Hays"
+      }
+    },
+    {
+      "dishKey": "butter-chicken",
+      "dishName": {
+        "ar": "بتر تشكن",
+        "en": "Butter chicken"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/butter-chicken/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/butter-chicken/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "indianhealthyrecipes.com",
+          "url": "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "زبادي",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "كريمة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "زنجبيل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جرام ماسالا",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "زعفران",
+          "sisterDish": "برياني",
+          "whyWrong": "«زعفران» من برياني، وما يدخل في بتر تشكن",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "ستروغانوف",
+          "whyWrong": "«فطر» من ستروغانوف، وما يدخل في بتر تشكن",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "برياني",
+          "whyWrong": "«زبيب» من برياني، وما يدخل في بتر تشكن",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بازلاء",
+          "sisterDish": "كاري دجاج بالبازلاء",
+          "whyWrong": "«بازلاء» من كاري دجاج بالبازلاء، وما يدخل في بتر تشكن",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "كركم",
+        "كمون",
+        "شطة",
+        "ليمون",
+        "حلبة",
+        "كاجو",
+        "كزبرة",
+        "هيل",
+        "قرفة",
+        "رز"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | الاسم «بتر تشكن» من قائمة المالك؛ سؤال القنبلة يقبل «دجاج بالزبدة». | picture = the owner's Bomb pick for «دجاج بالزبدة» (2026-12-18)",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614918726-dc6148187e34.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_0000x0000_0.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Joe mon bkk"
+      }
+    },
+    {
+      "dishKey": "pad-thai",
+      "dishName": {
+        "ar": "باد تاي",
+        "en": "Pad thai"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-pad-thai/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/pad-thai/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/pad-thai/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "نودلز رز",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بيض",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "فول سوداني",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "براعم فاصوليا",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ليمون",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "تمر هندي",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "كاري",
+          "sisterDish": "كاري تايلندي",
+          "whyWrong": "«كاري» من كاري تايلندي، وما يدخل في باد تاي",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "أناناس",
+          "sisterDish": "رز مقلي بالأناناس",
+          "whyWrong": "«أناناس» من رز مقلي بالأناناس، وما يدخل في باد تاي",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بروكلي",
+          "sisterDish": "نودلز باد سي إيو",
+          "whyWrong": "«بروكلي» من نودلز باد سي إيو، وما يدخل في باد تاي",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "حليب جوز الهند",
+          "sisterDish": "كاري تايلندي",
+          "whyWrong": "«حليب جوز الهند» من كاري تايلندي، وما يدخل في باد تاي",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "ربيان",
+        "دجاج",
+        "توفو",
+        "بصل أخضر",
+        "صلصة سمك",
+        "صويا صوص",
+        "شطة",
+        "كزبرة",
+        "بصل",
+        "ثوم"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | البروتين يختلف (ربيان، دجاج، توفو) فما يطلع بطاقة."
+    },
+    {
+      "dishKey": "teriyaki-chicken",
+      "dishName": {
+        "ar": "تيرياكي دجاج",
+        "en": "Teriyaki chicken"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/chicken-teriyaki.html",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/easy-teriyaki-chicken/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "صويا صوص",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "سمسم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بصل أخضر",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ثوم",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "رز",
+          "sourceIds": [
+            "s2"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "باد تاي",
+          "whyWrong": "«فول سوداني» من باد تاي، وما يدخل في تيرياكي دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "كاري",
+          "sisterDish": "كاتسو كاري",
+          "whyWrong": "«كاري» من كاتسو كاري، وما يدخل في تيرياكي دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "صلصة سمك",
+          "sisterDish": "باد تاي",
+          "whyWrong": "«صلصة سمك» من باد تاي، وما يدخل في تيرياكي دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "أناناس",
+          "sisterDish": "دجاج حلو وحامض",
+          "whyWrong": "«أناناس» من دجاج حلو وحامض، وما يدخل في تيرياكي دجاج",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "زنجبيل",
+        "عسل",
+        "زيت سمسم",
+        "بروكلي",
+        "برتقال",
+        "نشا",
+        "سكر"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «رز» بطاقة صحيحة لأن الطبق يُقدَّم عليه (common knowledge)، وما هو في كل قائمة مكوّنات. الصلصة في وصفات كثيرة فيها ميرين أو ساكي، وما يطلعون بطاقة ولا في neverCard."
+    },
+    {
+      "dishKey": "mushroom-risotto",
+      "dishName": {
+        "ar": "ريزوتو فطر",
+        "en": "Mushroom risotto"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/mushroom-risotto/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/creamy-mushroom-risotto/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-and-mushroom-risotto/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "رز",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن بارميزان",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "مرق دجاج",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "زبدة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "زعفران",
+          "sisterDish": "ريزوتو ميلانو",
+          "whyWrong": "«زعفران» من ريزوتو ميلانو، وما يدخل في ريزوتو فطر",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sisterDish": "باييلا",
+          "whyWrong": "«طماطم» من باييلا، وما يدخل في ريزوتو فطر",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن موزاريلا",
+          "sisterDish": "بيتزا مارغريتا",
+          "whyWrong": "«جبن موزاريلا» من بيتزا مارغريتا، وما يدخل في ريزوتو فطر",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ريحان",
+          "sisterDish": "بيستو",
+          "whyWrong": "«ريحان» من بيستو، وما يدخل في ريزوتو فطر",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "ثوم",
+        "كريمة",
+        "بقدونس",
+        "زعتر",
+        "زيت زيتون"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «فطر» في الاسم فما يطلع بطاقة. الوصفات تحط نبيذ أبيض (اختياري)، وما يطلع بطاقة أبدًا."
+    },
+    {
+      "dishKey": "fish-and-chips",
+      "dishName": {
+        "ar": "فيش آند تشيبس",
+        "en": "Fish and chips"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/crispy-beer-battered-fish/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "jamieoliver.com",
+          "url": "https://www.jamieoliver.com/recipes/fish/fish-chips-and-mushy-peas/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "jamieoliver.com",
+          "url": "https://www.jamieoliver.com/recipes/fish/easy-fish-and-chips",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "دقيق",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بيكنج باودر",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ليمون",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "صلصة تارتار",
+          "sourceIds": [
+            "s1"
+          ]
+        },
+        {
+          "ar": "بازلاء",
+          "sourceIds": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بقسماط",
+          "sisterDish": "سمك مقلي بالبقسماط",
+          "whyWrong": "«بقسماط» من سمك مقلي بالبقسماط، وما يدخل في فيش آند تشيبس",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "سمسم",
+          "sisterDish": "تمبورا",
+          "whyWrong": "«سمسم» من تمبورا، وما يدخل في فيش آند تشيبس",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "سمك بالجبن",
+          "whyWrong": "«جبن» من سمك بالجبن، وما يدخل في فيش آند تشيبس",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "كمون",
+          "sisterDish": "صيادية",
+          "whyWrong": "«كمون» من صيادية، وما يدخل في فيش آند تشيبس",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "خل",
+        "بيض",
+        "نعناع",
+        "كاتشب",
+        "مخلل",
+        "بابريكا"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «سمك» و«بطاطس» في الاسم (فيش، تشيبس) فما يطلعون بطاقة. «صلصة تارتار» في مصدر واحد ومعروفة معه؛ «بازلاء» (المهروسة) في مصدرين. العجينة في وصفات كثيرة فيها بيرة، وما تطلع بطاقة أبدًا."
+    },
+    {
+      "dishKey": "steak",
+      "dishName": {
+        "ar": "ستيك",
+        "en": "Steak"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/pan-seared-steak/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/how-to-cook-steak/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/steakhouse-steak/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "لحم بقر",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "زبدة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ثوم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "فلفل أسود",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "روزماري",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بقسماط",
+          "sisterDish": "شنيتزل",
+          "whyWrong": "«بقسماط» من شنيتزل، وما يدخل في ستيك",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "زبادي",
+          "sisterDish": "تكا",
+          "whyWrong": "«زبادي» من تكا، وما يدخل في ستيك",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "كمون",
+          "sisterDish": "كباب",
+          "whyWrong": "«كمون» من كباب، وما يدخل في ستيك",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "فيلي ستيك",
+          "whyWrong": "«جبن» من فيلي ستيك، وما يدخل في ستيك",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "زعتر",
+        "ملح",
+        "ليمون",
+        "فطر",
+        "بطاطس"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «روزماري» أو زعتر حسب الوصفة؛ «روزماري» هو المعروف، و«زعتر» في neverCard."
+    },
+    {
+      "dishKey": "enchilada",
+      "dishName": {
+        "ar": "إنشيلادا",
+        "en": "Enchiladas"
+      },
+      "dishNote": {
+        "ar": "بالصلصة الحمراء"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-enchiladas/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/chicken-enchiladas/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "تورتيلا",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "جبن",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "صلصة طماطم",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "شطة",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "بابريكا",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "أناناس",
+          "sisterDish": "تاكو الباستور",
+          "whyWrong": "«أناناس» من تاكو الباستور، وما يدخل في إنشيلادا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "بطاطس",
+          "sisterDish": "تاكو بطاطس",
+          "whyWrong": "«بطاطس» من تاكو بطاطس، وما يدخل في إنشيلادا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "كيساديا",
+          "whyWrong": "«فطر» من كيساديا، وما يدخل في إنشيلادا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "باذنجان",
+          "sisterDish": "موساكا",
+          "whyWrong": "«باذنجان» من موساكا، وما يدخل في إنشيلادا",
+          "absentFromSourceIds": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "neverCard": [
+        "دجاج",
+        "لحم",
+        "بصل",
+        "ثوم",
+        "كمون",
+        "فاصوليا",
+        "ذرة",
+        "كريمة حامضة",
+        "كزبرة",
+        "زيتون",
+        "أفوكادو"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | البروتين يختلف (دجاج، لحم) فما يطلع بطاقة. النسخة الخضراء (صلصة طماطم خضراء) غير هذي."
+    },
+    {
+      "dishKey": "cordon-bleu",
+      "dishName": {
+        "ar": "كوردون بلو",
+        "en": "Chicken cordon bleu"
+      },
+      "dishNote": {
+        "ar": "دجاج"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "دجاج",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بقسماط",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بيض",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "ar": "دقيق",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طماطم",
+          "sisterDish": "دجاج بارميجانا",
+          "whyWrong": "«طماطم» من دجاج بارميجانا، وما يدخل في كوردون بلو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "سبانخ",
+          "sisterDish": "دجاج محشي سبانخ",
+          "whyWrong": "«سبانخ» من دجاج محشي سبانخ، وما يدخل في كوردون بلو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ذرة",
+          "sisterDish": "دجاج مكسيكي",
+          "whyWrong": "«ذرة» من دجاج مكسيكي، وما يدخل في كوردون بلو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "صلصة باربكيو",
+          "sisterDish": "دجاج باربكيو",
+          "whyWrong": "«صلصة باربكيو» من دجاج باربكيو، وما يدخل في كوردون بلو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "خردل",
+        "زبدة",
+        "حليب",
+        "كريمة",
+        "جبن بارميزان",
+        "تيركي مدخن"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | الوصفات الغربية تحشيه لحم خنزير (هام)؛ النسخة اللي في المطاعم عندنا تيركي أو لحم مدخن. الحشوة ما تطلع بطاقة أبدًا. صورة الكشف لازم ما تبيّن هام."
+    },
+    {
+      "dishKey": "chow-mein",
+      "dishName": {
+        "ar": "تشاو مين",
+        "en": "Chow mein"
+      },
+      "dishNote": {
+        "ar": "نودلز صينية"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chow-mein/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/chicken-chow-mein/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/chicken-chow-mein/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "نودلز",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "صويا صوص",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ملفوف",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "براعم فاصوليا",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بصل أخضر",
+          "sourceIds": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "زبادي",
+          "sisterDish": "دجاج تكا",
+          "whyWrong": "«زبادي» من دجاج تكا، وما يدخل في تشاو مين",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sisterDish": "نودلز بالصلصة",
+          "whyWrong": "«طماطم» من نودلز بالصلصة، وما يدخل في تشاو مين",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "كريمة",
+          "sisterDish": "ألفريدو",
+          "whyWrong": "«كريمة» من ألفريدو، وما يدخل في تشاو مين",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "ماك آند تشيز",
+          "whyWrong": "«جبن» من ماك آند تشيز، وما يدخل في تشاو مين",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "دجاج",
+        "جزر",
+        "صلصة محار",
+        "زيت سمسم",
+        "زنجبيل",
+        "فطر",
+        "كرفس",
+        "بصل",
+        "ثوم"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | البروتين يختلف فما يطلع بطاقة. «بصل أخضر» في مصدرين من ثلاثة."
+    },
+    {
+      "dishKey": "chicken-alfredo",
+      "dishName": {
+        "ar": "تشكن ألفريدو",
+        "en": "Chicken fettuccine Alfredo"
+      },
+      "angle": "main-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s2",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/fettuccine-alfredo.html",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "s3",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/fettuccine-alfredo/",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "مكرونة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "كريمة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن بارميزان",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "زبدة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ثوم",
+          "sourceIds": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "صلصة طماطم",
+          "sisterDish": "سباغيتي بولونيز",
+          "whyWrong": "«صلصة طماطم» من سباغيتي بولونيز، وما يدخل في تشكن ألفريدو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "كمون",
+          "sisterDish": "تاكو",
+          "whyWrong": "«كمون» من تاكو، وما يدخل في تشكن ألفريدو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ريحان",
+          "sisterDish": "بيستو",
+          "whyWrong": "«ريحان» من بيستو، وما يدخل في تشكن ألفريدو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "جبن شيدر",
+          "sisterDish": "ماك آند تشيز",
+          "whyWrong": "«جبن شيدر» من ماك آند تشيز، وما يدخل في تشكن ألفريدو",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "فطر",
+        "بقدونس",
+        "جوزة الطيب",
+        "بصل",
+        "حليب",
+        "جبن موزاريلا"
+      ],
+      "status": "pending",
+      "basis": "common-knowledge",
+      "confidence": "pending",
+      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «دجاج» في الاسم فما يطلع بطاقة. ثوم في ٢ من ٣ مصادر (الأصلية بدونه) ومعروف في نسخة المطاعم."
     }
   ],
   "bombOnly": [

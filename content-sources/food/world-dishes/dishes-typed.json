@@ -2852,161 +2852,6 @@
       "dataNote": "Fails (close): core by the rule is 6, not 5 — خس، جبن بارميزان، ليمون، خبز (خبز/كروتون)، خردل ديجون in 3/3 and صلصة ورستر in 2/3 — and the mayonnaise/anchovy/egg dressing differs by recipe. Saudi menus mostly serve it with grilled chicken, which is a second version. Do not bend (ورستر is not in the BRIEF vocabulary and a typed team would not say it)."
     },
     {
-      "dishKey": "greek-salad",
-      "dishName": {
-        "ar": "سلطة يونانية",
-        "en": "Greek salad"
-      },
-      "nameKeys": [],
-      "singleRecipe": true,
-      "ingredientKeys": [
-        "أوريجانو",
-        "جبن فيتا",
-        "خيار",
-        "زيتون",
-        "طماطم",
-        "فلفل رومي",
-        "خل"
-      ],
-      "verdict": "pass",
-      "coreCheck": {
-        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
-        "sources": [
-          {
-            "id": "s1",
-            "name": "jamieoliver.com (horiatiki)",
-            "url": "https://www.jamieoliver.com/recipes/cheese-recipes/horiatiki-salad/",
-            "retrieved": "2026-12-18",
-            "ingredients": [
-              "جبن فيتا",
-              "فلفل رومي",
-              "خيار",
-              "طماطم",
-              "زيتون",
-              "أوريجانو",
-              "خل"
-            ]
-          },
-          {
-            "id": "s2",
-            "name": "jamieoliver.com (Santorini village salad)",
-            "url": "https://www.jamieoliver.com/recipes/vegetables/yiayia-margarita-s-horiatiki-village-salad-from-santorini/",
-            "retrieved": "2026-12-18",
-            "ingredients": [
-              "طماطم",
-              "خيار",
-              "فلفل رومي",
-              "كبر",
-              "زيتون",
-              "جبن فيتا",
-              "أوريجانو"
-            ]
-          },
-          {
-            "id": "s3",
-            "name": "loveandlemons.com",
-            "url": "https://www.loveandlemons.com/greek-salad/",
-            "retrieved": "2026-12-18",
-            "ingredients": [
-              "خل",
-              "أوريجانو",
-              "خردل",
-              "خيار",
-              "فلفل رومي",
-              "طماطم",
-              "جبن فيتا",
-              "زيتون",
-              "نعناع"
-            ]
-          },
-          {
-            "id": "s4",
-            "name": "recipetineats.com",
-            "url": "https://www.recipetineats.com/greek-salad/",
-            "retrieved": "2026-12-18",
-            "ingredients": [
-              "طماطم",
-              "خيار",
-              "فلفل رومي",
-              "جبن فيتا",
-              "زيتون",
-              "أوريجانو",
-              "خل"
-            ]
-          },
-          {
-            "id": "s5",
-            "name": "en.wikipedia.org",
-            "url": "https://en.wikipedia.org/wiki/Greek_salad",
-            "retrieved": "2026-12-18",
-            "ingredients": [
-              "طماطم",
-              "خيار",
-              "جبن فيتا",
-              "زيتون",
-              "أوريجانو",
-              "(اختياري) فلفل رومي",
-              "(اختياري) ليمون"
-            ]
-          }
-        ],
-        "counts": {
-          "جبن فيتا": 5,
-          "طماطم": 5,
-          "أوريجانو": 5,
-          "زيتون": 5,
-          "خيار": 5,
-          "فلفل رومي": 4,
-          "خل": 3,
-          "كبر": 1,
-          "خردل": 1,
-          "نعناع": 1
-        },
-        "keys": [
-          "أوريجانو",
-          "جبن فيتا",
-          "خيار",
-          "زيتون",
-          "طماطم",
-          "فلفل رومي",
-          "خل"
-        ],
-        "ranked": [
-          {
-            "key": "أوريجانو",
-            "sources": 5
-          },
-          {
-            "key": "جبن فيتا",
-            "sources": 5
-          },
-          {
-            "key": "خيار",
-            "sources": 5
-          },
-          {
-            "key": "زيتون",
-            "sources": 5
-          },
-          {
-            "key": "طماطم",
-            "sources": 5
-          },
-          {
-            "key": "فلفل رومي",
-            "sources": 4
-          },
-          {
-            "key": "خل",
-            "sources": 3
-          }
-        ]
-      },
-      "status": "pending-owner",
-      "note": "كل المكونات الصحيحة: 7",
-      "dataNote": "Fails (close): core is 7 — طماطم، خيار، جبن فيتا، زيتون، أوريجانو in 5/5, plus فلفل رومي in 4/5 recipes (Wikipedia: 'common addition') and خل in 3/5. Red onion and olive oil removed as staples (بصل / زيت). Would be five only if bell pepper and vinegar were dropped, which the sources do not support. SBS recipe also opened (olive oil, balsamic, oregano ... list truncated in its markup) and not counted."
-    },
-    {
       "dishKey": "stroganoff",
       "dishName": {
         "ar": "ستروغانوف",
@@ -3130,6 +2975,995 @@
       "status": "pending-owner",
       "note": "كل المكونات الصحيحة: 8 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر، مرق لحم) يُحسب صحيح | «مكرونة» من الخمسة لأنها في 2 من 3 مصادر (يُقدَّم عليها)؛ قد ترى أنها طبق جانبي.",
       "dataNote": "Fails: core is 7 — لحم بقر، فطر (2/3 counted; Wikipedia says 'common'), دقيق، مرق لحم، خردل، كريمة حامضة (+ مكرونة in serving) — and Saudi restaurants also serve chicken stroganoff, a second version. Original is mustard + smetana (Wikipedia), mushrooms/flour/broth are later variants. 'كريمة حامضة' is not in the BRIEF vocabulary."
+    },
+    {
+      "dishKey": "pad-thai",
+      "dishName": {
+        "ar": "باد تاي",
+        "en": "Pad thai"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "نودلز",
+        "تمر هندي",
+        "صلصة سمك",
+        "بيض",
+        "براعم فاصوليا",
+        "فول سوداني",
+        "ليمون",
+        "صلصة محار",
+        "كراث",
+        "شطة",
+        "بصل أخضر",
+        "دجاج",
+        "ربيان",
+        "توفو"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "ربيان",
+          "توفو"
+        ],
+        "fromNotes": []
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chicken-pad-thai/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "نودلز",
+              "تمر هندي",
+              "صلصة سمك",
+              "صلصة محار",
+              "دجاج",
+              "بيض",
+              "براعم فاصوليا",
+              "توفو",
+              "كراث",
+              "فول سوداني",
+              "ليمون",
+              "شطة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "thewoksoflife.com",
+            "url": "https://thewoksoflife.com/pad-thai/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "تمر هندي",
+              "صلصة سمك",
+              "صويا صوص",
+              "فلفل أبيض",
+              "نودلز",
+              "دجاج",
+              "نشا",
+              "ربيان",
+              "فجل",
+              "بيض",
+              "براعم فاصوليا",
+              "كراث",
+              "فول سوداني",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "cafedelites.com",
+            "url": "https://cafedelites.com/pad-thai/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "نودلز",
+              "تمر هندي",
+              "صلصة سمك",
+              "صلصة محار",
+              "دجاج",
+              "بيض",
+              "براعم فاصوليا",
+              "توفو",
+              "بصل أخضر",
+              "فول سوداني",
+              "ليمون",
+              "شطة"
+            ]
+          }
+        ],
+        "counts": {
+          "نودلز": 3,
+          "تمر هندي": 3,
+          "صلصة سمك": 3,
+          "دجاج": 3,
+          "بيض": 3,
+          "براعم فاصوليا": 3,
+          "فول سوداني": 3,
+          "ليمون": 3,
+          "صلصة محار": 2,
+          "توفو": 2,
+          "كراث": 2,
+          "شطة": 2,
+          "صويا صوص": 1,
+          "فلفل أبيض": 1,
+          "نشا": 1,
+          "ربيان": 1,
+          "فجل": 1,
+          "بصل أخضر": 1
+        },
+        "keys": [
+          "نودلز",
+          "تمر هندي",
+          "صلصة سمك",
+          "بيض",
+          "براعم فاصوليا",
+          "فول سوداني",
+          "ليمون",
+          "صلصة محار",
+          "كراث",
+          "شطة",
+          "بصل أخضر",
+          "دجاج",
+          "ربيان",
+          "توفو"
+        ],
+        "ranked": [
+          {
+            "key": "نودلز",
+            "sources": 3
+          },
+          {
+            "key": "تمر هندي",
+            "sources": 3
+          },
+          {
+            "key": "صلصة سمك",
+            "sources": 3
+          },
+          {
+            "key": "بيض",
+            "sources": 3
+          },
+          {
+            "key": "براعم فاصوليا",
+            "sources": 3
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 14 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان، توفو) يُحسب صحيح | «بصل أخضر» مع «كراث» (أخ قريب: اللاعب يكتب الكلمة الطبيعية).",
+      "pantryNeeds": [
+        "براعم فاصوليا",
+        "توفو",
+        "صلصة محار"
+      ]
+    },
+    {
+      "dishKey": "teriyaki-chicken",
+      "dishName": {
+        "ar": "تيرياكي دجاج",
+        "en": "Teriyaki chicken"
+      },
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "صويا صوص",
+        "زيت سمسم",
+        "بصل أخضر",
+        "زنجبيل",
+        "نشا",
+        "سمسم"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/chicken-teriyaki.html",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "صويا صوص",
+              "زيت سمسم",
+              "زنجبيل",
+              "دجاج",
+              "نشا",
+              "بصل أخضر",
+              "سمسم"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "cafedelites.com",
+            "url": "https://cafedelites.com/teriyaki-chicken-recipe/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "دجاج",
+              "صويا صوص",
+              "زيت سمسم",
+              "بصل أخضر",
+              "بروكلي",
+              "نشا"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/easy-teriyaki-chicken/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "صويا صوص",
+              "برتقال",
+              "عسل",
+              "زنجبيل",
+              "زيت سمسم",
+              "دجاج",
+              "بصل أخضر",
+              "سمسم"
+            ]
+          }
+        ],
+        "counts": {
+          "صويا صوص": 3,
+          "زيت سمسم": 3,
+          "دجاج": 3,
+          "بصل أخضر": 3,
+          "زنجبيل": 2,
+          "نشا": 2,
+          "سمسم": 2,
+          "بروكلي": 1,
+          "برتقال": 1,
+          "عسل": 1
+        },
+        "keys": [
+          "صويا صوص",
+          "زيت سمسم",
+          "بصل أخضر",
+          "زنجبيل",
+          "نشا",
+          "سمسم"
+        ],
+        "ranked": [
+          {
+            "key": "صويا صوص",
+            "sources": 3
+          },
+          {
+            "key": "زيت سمسم",
+            "sources": 3
+          },
+          {
+            "key": "بصل أخضر",
+            "sources": 3
+          },
+          {
+            "key": "زنجبيل",
+            "sources": 2
+          },
+          {
+            "key": "نشا",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 6 | الميرين والساكي (في مصدرين) متروكين: كحول، وما ينكتبون."
+    },
+    {
+      "dishKey": "mushroom-risotto",
+      "dishName": {
+        "ar": "ريزوتو فطر",
+        "en": "Mushroom risotto"
+      },
+      "nameKeys": [
+        "فطر"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "verdict": "too-few",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/mushroom-risotto/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "فطر",
+              "رز",
+              "مرق دجاج",
+              "كريمة طبخ",
+              "جبن بارميزان",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "spendwithpennies.com",
+            "url": "https://www.spendwithpennies.com/creamy-mushroom-risotto/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "فطر",
+              "رز",
+              "مرق دجاج",
+              "جبن بارميزان",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chicken-and-mushroom-risotto/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "دجاج",
+              "فطر",
+              "رز",
+              "مرق دجاج",
+              "جبن بارميزان",
+              "بقدونس"
+            ]
+          }
+        ],
+        "counts": {
+          "فطر": 3,
+          "رز": 3,
+          "مرق دجاج": 3,
+          "جبن بارميزان": 3,
+          "بقدونس": 3,
+          "كريمة طبخ": 1,
+          "دجاج": 1
+        }
+      },
+      "status": "pending-owner",
+      "note": "أقل من 5 مكوّنات أساسية (4)",
+      "dataNote": "Fails: core without staples and the name (فطر) is 4 — رز، مرق دجاج، جبن بارميزان، بقدونس (garnish). Butter, onion and garlic are staples; white wine is left out (alcohol). Not a five."
+    },
+    {
+      "dishKey": "fish-and-chips",
+      "dishName": {
+        "ar": "فيش آند تشيبس",
+        "en": "Fish and chips"
+      },
+      "nameKeys": [
+        "سمك",
+        "بطاطس"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "دقيق",
+        "بيكنج باودر",
+        "ليمون",
+        "نعناع",
+        "بازلاء"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/crispy-beer-battered-fish/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "سمك",
+              "دقيق",
+              "بيكنج باودر",
+              "صلصة تارتار",
+              "ليمون",
+              "بطاطس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "jamieoliver.com",
+            "url": "https://www.jamieoliver.com/recipes/fish/fish-chips-and-mushy-peas/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "بطاطس",
+              "سمك",
+              "دقيق",
+              "بيكنج باودر",
+              "نعناع",
+              "بازلاء",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "jamieoliver.com",
+            "url": "https://www.jamieoliver.com/recipes/fish/easy-fish-and-chips",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "بطاطس",
+              "ليمون",
+              "روزماري",
+              "مخلل",
+              "شبت",
+              "بازلاء",
+              "نعناع",
+              "دقيق",
+              "بيكنج باودر",
+              "بابريكا",
+              "سمك"
+            ]
+          }
+        ],
+        "counts": {
+          "سمك": 3,
+          "دقيق": 3,
+          "بيكنج باودر": 3,
+          "ليمون": 3,
+          "بطاطس": 3,
+          "نعناع": 2,
+          "بازلاء": 2,
+          "صلصة تارتار": 1,
+          "روزماري": 1,
+          "مخلل": 1,
+          "شبت": 1,
+          "بابريكا": 1
+        },
+        "keys": [
+          "دقيق",
+          "بيكنج باودر",
+          "ليمون",
+          "نعناع",
+          "بازلاء"
+        ],
+        "ranked": [
+          {
+            "key": "دقيق",
+            "sources": 3
+          },
+          {
+            "key": "بيكنج باودر",
+            "sources": 3
+          },
+          {
+            "key": "ليمون",
+            "sources": 3
+          },
+          {
+            "key": "نعناع",
+            "sources": 2
+          },
+          {
+            "key": "بازلاء",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 5 | «سمك» و«بطاطس» في nameKeys: «فيش» و«تشيبس» يسمّونهم. البيرة في عجينة مصدرين متروكة (كحول). «دقيق» ذاتي التخمير = دقيق + بيكنج باودر."
+    },
+    {
+      "dishKey": "steak",
+      "dishName": {
+        "ar": "ستيك",
+        "en": "Steak"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "verdict": "too-few",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/pan-seared-steak/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "لحم بقر",
+              "روزماري"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/how-to-cook-steak/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "لحم بقر",
+              "زعتر",
+              "روزماري"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "cafedelites.com",
+            "url": "https://cafedelites.com/steakhouse-steak/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "لحم بقر",
+              "زعتر",
+              "روزماري"
+            ]
+          }
+        ],
+        "counts": {
+          "لحم بقر": 3,
+          "روزماري": 3,
+          "زعتر": 2
+        }
+      },
+      "status": "pending-owner",
+      "note": "أقل من 5 مكوّنات أساسية (3)",
+      "dataNote": "Fails: beyond staples (salt, pepper, butter, garlic, oil) the core is 3 — لحم بقر، روزماري، زعتر (thyme or rosemary). Not a five."
+    },
+    {
+      "dishKey": "enchilada",
+      "dishName": {
+        "ar": "إنشيلادا",
+        "en": "Enchiladas"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "تورتيلا",
+        "بابريكا",
+        "شطة",
+        "صلصة طماطم",
+        "جبن",
+        "جبن شيدر",
+        "فلفل حار",
+        "دجاج",
+        "لحم مفروم"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "لحم مفروم"
+        ],
+        "fromNotes": []
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chicken-enchiladas/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "تورتيلا",
+              "كمون",
+              "بابريكا",
+              "أوريجانو",
+              "شطة",
+              "دقيق",
+              "مرق دجاج",
+              "صلصة طماطم",
+              "دجاج",
+              "فلفل رومي",
+              "فاصوليا",
+              "ذرة",
+              "جبن",
+              "كزبرة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/chicken-enchiladas/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "تورتيلا",
+              "دجاج",
+              "جبن كريمي",
+              "كريمة حامضة",
+              "شطة",
+              "صلصة طماطم",
+              "بابريكا",
+              "جبن"
+            ]
+          }
+        ],
+        "counts": {
+          "تورتيلا": 2,
+          "بابريكا": 2,
+          "شطة": 2,
+          "صلصة طماطم": 2,
+          "دجاج": 2,
+          "جبن": 2,
+          "كمون": 1,
+          "أوريجانو": 1,
+          "دقيق": 1,
+          "مرق دجاج": 1,
+          "فلفل رومي": 1,
+          "فاصوليا": 1,
+          "ذرة": 1,
+          "كزبرة": 1,
+          "جبن كريمي": 1,
+          "كريمة حامضة": 1
+        },
+        "keys": [
+          "تورتيلا",
+          "بابريكا",
+          "شطة",
+          "صلصة طماطم",
+          "جبن",
+          "جبن شيدر",
+          "فلفل حار",
+          "دجاج",
+          "لحم مفروم"
+        ],
+        "ranked": [
+          {
+            "key": "تورتيلا",
+            "sources": 2
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "شطة",
+            "sources": 2
+          },
+          {
+            "key": "صلصة طماطم",
+            "sources": 2
+          },
+          {
+            "key": "جبن",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 9 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم مفروم) يُحسب صحيح | مصدرين بس (الثالث ما انقرا). «شطة» = cayenne / green chilis، ومعها «فلفل حار»؛ «جبن شيدر» أخ «جبن» (خلطة مكسيكية)."
+    },
+    {
+      "dishKey": "cordon-bleu",
+      "dishName": {
+        "ar": "كوردون بلو",
+        "en": "Chicken cordon bleu"
+      },
+      "nameKeys": [],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "بقسماط",
+              "دجاج",
+              "جبن",
+              "مايونيز",
+              "خردل",
+              "بيض",
+              "دقيق",
+              "حليب",
+              "جبن بارميزان"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "دجاج",
+              "جبن",
+              "بقسماط",
+              "جبن بارميزان",
+              "دقيق",
+              "بيض",
+              "خردل",
+              "مرق دجاج",
+              "كريمة طبخ",
+              "زعتر"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "spendwithpennies.com",
+            "url": "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "دجاج",
+              "جبن",
+              "بقسماط",
+              "زعتر",
+              "دقيق",
+              "حليب",
+              "خردل",
+              "مرق دجاج",
+              "صلصة ورستر",
+              "جبن بارميزان"
+            ]
+          }
+        ],
+        "counts": {
+          "بقسماط": 3,
+          "دجاج": 3,
+          "جبن": 3,
+          "خردل": 3,
+          "دقيق": 3,
+          "جبن بارميزان": 3,
+          "بيض": 2,
+          "حليب": 2,
+          "مرق دجاج": 2,
+          "زعتر": 2,
+          "مايونيز": 1,
+          "كريمة طبخ": 1,
+          "صلصة ورستر": 1
+        }
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: الغربية بهام وصلصة خردل وكريمة، ونسخة المطاعم عندنا بتيركي مدخن وبدون صلصة",
+      "dataNote": "Fails: two versions. Western recipes stuff it with pork ham (left out) and add a Dijon cream sauce (حليب، مرق، بارميزان، زعتر); the Saudi restaurant version uses smoked turkey or beef and no sauce. Core changes with the version."
+    },
+    {
+      "dishKey": "chow-mein",
+      "dishName": {
+        "ar": "تشاو مين",
+        "en": "Chow mein"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "نودلز",
+        "ملفوف",
+        "براعم فاصوليا",
+        "صويا صوص",
+        "زيت سمسم",
+        "جزر",
+        "بصل أخضر",
+        "صلصة محار",
+        "نشا",
+        "مرق دجاج",
+        "دجاج",
+        "لحم بقر",
+        "ربيان"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "لحم بقر",
+          "ربيان"
+        ],
+        "fromNotes": []
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chow-mein/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "دجاج",
+              "نودلز",
+              "ملفوف",
+              "جزر",
+              "بصل أخضر",
+              "براعم فاصوليا",
+              "صويا صوص",
+              "صلصة محار",
+              "زيت سمسم"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "thewoksoflife.com",
+            "url": "https://thewoksoflife.com/chicken-chow-mein/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "نودلز",
+              "دجاج",
+              "صويا صوص",
+              "زيت سمسم",
+              "نشا",
+              "كرفس",
+              "فطر",
+              "ملفوف",
+              "مرق دجاج",
+              "براعم فاصوليا"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "cafedelites.com",
+            "url": "https://cafedelites.com/chicken-chow-mein/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "دجاج",
+              "زنجبيل",
+              "صويا صوص",
+              "نشا",
+              "زيت سمسم",
+              "نودلز",
+              "مرق دجاج",
+              "صلصة محار",
+              "ملفوف",
+              "جزر",
+              "براعم فاصوليا",
+              "بصل أخضر"
+            ]
+          }
+        ],
+        "counts": {
+          "دجاج": 3,
+          "نودلز": 3,
+          "ملفوف": 3,
+          "براعم فاصوليا": 3,
+          "صويا صوص": 3,
+          "زيت سمسم": 3,
+          "جزر": 2,
+          "بصل أخضر": 2,
+          "صلصة محار": 2,
+          "نشا": 2,
+          "مرق دجاج": 2,
+          "كرفس": 1,
+          "فطر": 1,
+          "زنجبيل": 1
+        },
+        "keys": [
+          "نودلز",
+          "ملفوف",
+          "براعم فاصوليا",
+          "صويا صوص",
+          "زيت سمسم",
+          "جزر",
+          "بصل أخضر",
+          "صلصة محار",
+          "نشا",
+          "مرق دجاج",
+          "دجاج",
+          "لحم بقر",
+          "ربيان"
+        ],
+        "ranked": [
+          {
+            "key": "نودلز",
+            "sources": 3
+          },
+          {
+            "key": "ملفوف",
+            "sources": 3
+          },
+          {
+            "key": "براعم فاصوليا",
+            "sources": 3
+          },
+          {
+            "key": "صويا صوص",
+            "sources": 3
+          },
+          {
+            "key": "زيت سمسم",
+            "sources": 3
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 13 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر، ربيان) يُحسب صحيح | «مكرونة» (أب «نودلز») ما انضافت: ما أحد يسمّي نودلز التشاو مين مكرونة.",
+      "pantryNeeds": [
+        "براعم فاصوليا",
+        "صلصة محار"
+      ]
+    },
+    {
+      "dishKey": "chicken-alfredo",
+      "dishName": {
+        "ar": "تشكن ألفريدو",
+        "en": "Chicken fettuccine Alfredo"
+      },
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "مكرونة",
+        "كريمة طبخ",
+        "جبن بارميزان",
+        "بقدونس",
+        "جوزة الطيب"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "spendwithpennies.com",
+            "url": "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "مكرونة",
+              "دجاج",
+              "كريمة طبخ",
+              "جبن بارميزان",
+              "بقدونس",
+              "جوزة الطيب"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/fettuccine-alfredo.html",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "مكرونة",
+              "كريمة طبخ",
+              "جبن بارميزان",
+              "جوزة الطيب"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/fettuccine-alfredo/",
+            "retrieved": "2026-12-19",
+            "ingredients": [
+              "مكرونة",
+              "كريمة طبخ",
+              "جبن بارميزان",
+              "بقدونس"
+            ]
+          }
+        ],
+        "counts": {
+          "مكرونة": 3,
+          "كريمة طبخ": 3,
+          "جبن بارميزان": 3,
+          "بقدونس": 2,
+          "جوزة الطيب": 2,
+          "دجاج": 1
+        },
+        "keys": [
+          "مكرونة",
+          "كريمة طبخ",
+          "جبن بارميزان",
+          "بقدونس",
+          "جوزة الطيب"
+        ],
+        "ranked": [
+          {
+            "key": "مكرونة",
+            "sources": 3
+          },
+          {
+            "key": "كريمة طبخ",
+            "sources": 3
+          },
+          {
+            "key": "جبن بارميزان",
+            "sources": 3
+          },
+          {
+            "key": "بقدونس",
+            "sources": 2
+          },
+          {
+            "key": "جوزة الطيب",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 5 | نسخة المطاعم (كريمة + دجاج)؛ «فيتوتشيني ألفريدو» الأصلية سجلها نسخة ثانية. «فطر» يجي أحيانًا، ما يُحسب."
     }
   ],
   "rule": "spec §10.2 (every true core ingredient counts) + §10.1 (protein variants)"
