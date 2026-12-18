@@ -58,3 +58,20 @@ describe("isolating Latin and numeric runs inside Arabic", () => {
     expect(render(<BidiText>{undefined}</BidiText>).container.textContent).toBe("");
   });
 });
+
+describe("brackets around an English run", () => {
+  it("travel with the run, so a wrapped option keeps them the right way round", () => {
+    expect(bidiSegments("فأس ليفياثان (Leviathan Axe)")).toEqual([
+      { text: "فأس ليفياثان ", ltr: false },
+      { text: "(Leviathan Axe)", ltr: true },
+    ]);
+  });
+
+  it("stay Arabic when they hold more than the run", () => {
+    expect(bidiSegments("(فأس Leviathan)")).toEqual([
+      { text: "(فأس ", ltr: false },
+      { text: "Leviathan", ltr: true },
+      { text: ")", ltr: false },
+    ]);
+  });
+});

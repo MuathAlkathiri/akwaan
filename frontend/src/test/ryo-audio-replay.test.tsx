@@ -292,11 +292,11 @@ describe("اقرأ خصمك — shared-screen audio replay", () => {
     const { rerender } = render(
       <RyoGameplayPanel runtime={runtime({ replaySequence: 1 })} />,
     );
-    const before = screen.getByTestId("challenge-countdown").textContent;
+    const before = screen.getByTestId("ring-timer").textContent;
     rerender(
       <RyoGameplayPanel runtime={runtime({ replaySequence: 2, revision: 8 })} />,
     );
-    expect(screen.getByTestId("challenge-countdown").textContent).toBe(before);
+    expect(screen.getByTestId("ring-timer").textContent).toBe(before);
   });
 
   it("stops playback when the authoritative window has closed", () => {

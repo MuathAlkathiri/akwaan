@@ -16,6 +16,7 @@ import {
   acknowledgeMediaRights,
   CandidateMediaEvent,
   CandidateMediaRights,
+  CandidatePreparedClip,
   CandidateMediaSlot,
   CandidateMediaSuggestion,
   CandidateMediaTransitionError,
@@ -23,13 +24,19 @@ import {
   replaceMediaSlotAsset,
   requestMediaSlotFetch,
   withLiveRights,
+  withPreparedClip,
 } from '../domain/candidate-media-plan';
 import {
   familyImageAcquisitionOf,
   MediaSlotRequirement,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
-import { audioIntentOf, mediaIntentOf } from '../domain/candidate-media-intent';
+import {
+  audioIntentOf,
+  isVoiceClipIntent,
+  mediaIntentOf,
+} from '../domain/candidate-media-intent';
+import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
 import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
 import {
   YOUTUBE_AUDIO_PROVIDER,
@@ -52,6 +59,9 @@ import {
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
   CandidateMediaSuggestionDto,
+  PreparedClipChooseDto,
+  PreparedClipsDoneDto,
+  PreparedClipUploadDto,
 } from '../presentation/content-engine-review.dto';
 import { ContentEngineReviewService } from './content-engine-review.service';
 
@@ -79,6 +89,30 @@ const FETCHED_CLIP_SECONDS = 20;
  * recognise, short enough not to run into the next line.
  */
 const GAME_SOUND_CLIP_SECONDS = 8;
+/** A prepared voice clip is cut to 8 s; anything much longer is not one. */
+const PREPARED_CLIP_MAX_SECONDS = 12;
+/** YouTube results the fetch tool prepares clips from, per slot. */
+const PREPARED_VIDEOS_PER_SLOT = 3;
+/** One voice slot the fetch tool should prepare clips for. */
+export interface PendingVoicePreparation {
+  candidateId: string;
+  jobId: string;
+  slotKey: string;
+  title: string;
+  expectedMediaReviewRevision: number;
+  videos: {
+    videoId: string;
+    downloadUrl: string;
+    title: string;
+    seconds: number | null;
+  }[];
+}
+/** Voice slots handed to the fetch tool per request. */
+const MAX_PENDING_VOICE_PREPARATIONS = 50;
+/** Candidates read per store round trip while looking for voice slots. */
+const VOICE_PREPARATION_BATCH = 200;
+/** Candidates read at most per request, so a huge backlog stays cheap. */
+const MAX_VOICE_PREPARATION_SCAN = 2000;
 
 /**
  * Admin media actions on an Engine candidate (roadmap §30.22, Phase 3A).
@@ -544,6 +578,447 @@ export class CandidateMediaReviewService {
         }),
     );
     return pending.sort((a, b) => a.chosenAt.localeCompare(b.chosenAt));
+  }
+
+  /**
+   * Voice slots whose clips the owner's fetch tool should prepare: open,
+   * reviewable candidates, an audio slot with YouTube results and nothing
+   * chosen, attached or already prepared. Each lists its first three
+   * results. Newest candidates first; the store is read in batches until
+   * enough voice slots are found, so a window full of non-voice slots
+   * (music, sound effects) cannot hide them.
+   */
+  async pendingVoicePreparations() {
+    const filter = {
+      // Narrowed in the store so the batches are not filled by slots that
+      // are already chosen, filled or prepared.
+      mediaPlan: {
+        $elemMatch: {
+          'suggestions.provider': YOUTUBE_AUDIO_PROVIDER,
+          'asset.url': { $exists: false },
+          'pendingFetch.downloadUrl': { $exists: false },
+          'preparation.finishedAt': { $exists: false },
+        },
+      },
+      'authoring.audioIntent.youtubeSearch': true,
+      status: { $in: [...REVIEWABLE_PIPELINE_STATUSES] },
+      publishedContentItemId: null,
+      reviewStatus: { $nin: ['approved', 'rejected'] },
+    };
+    const found: PendingVoicePreparation[] = [];
+    let before: unknown = undefined;
+    let scanned = 0;
+    while (
+      found.length < MAX_PENDING_VOICE_PREPARATIONS &&
+      scanned < MAX_VOICE_PREPARATION_SCAN
+    ) {
+      const batch = await this.candidates
+        .find(
+          before === undefined ? filter : { ...filter, _id: { $lt: before } },
+        )
+        .select(
+          '_id candidateId jobId status mediaPlan mediaReviewRevision authoring reviewStatus publishedContentItemId',
+        )
+        .sort({ _id: -1 })
+        .limit(VOICE_PREPARATION_BATCH)
+        .lean()
+        .exec();
+      scanned += batch.length;
+      for (const candidate of batch) {
+        found.push(...this.voicePreparationsOf(candidate));
+      }
+      if (batch.length < VOICE_PREPARATION_BATCH) break;
+      before = (batch[batch.length - 1] as { _id?: unknown })._id;
+      if (before === undefined) break;
+    }
+    return found.slice(0, MAX_PENDING_VOICE_PREPARATIONS);
+  }
+
+  private voicePreparationsOf(candidate: {
+    candidateId: string;
+    jobId: unknown;
+    status?: string;
+    reviewStatus?: string | null;
+    publishedContentItemId?: unknown;
+    mediaPlan?: unknown;
+    authoring?: unknown;
+    mediaReviewRevision?: number;
+  }): PendingVoicePreparation[] {
+    if (
+      candidate.publishedContentItemId ||
+      ['approved', 'rejected'].includes(candidate.reviewStatus ?? '') ||
+      !REVIEWABLE_PIPELINE_STATUSES.includes(candidate.status as never)
+    ) {
+      return [];
+    }
+    return (
+      (candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[]
+    ).flatMap((slot) => {
+      if (
+        slot.asset?.url ||
+        slot.pendingFetch ||
+        slot.preparation?.finishedAt
+      ) {
+        return [];
+      }
+      const intent = audioIntentOf(candidate.authoring as never, slot.slotKey);
+      if (!intent || !isVoiceClipIntent(intent)) return [];
+      const videos = (slot.suggestions ?? [])
+        .filter(
+          (suggestion) =>
+            suggestion.provider === YOUTUBE_AUDIO_PROVIDER &&
+            youtubeVideoIdOf(suggestion.downloadUrl),
+        )
+        .slice(0, PREPARED_VIDEOS_PER_SLOT)
+        .map((suggestion) => ({
+          videoId: youtubeVideoIdOf(suggestion.downloadUrl)!,
+          downloadUrl: suggestion.downloadUrl,
+          title: suggestion.title,
+          seconds: suggestion.durationSeconds ?? null,
+        }));
+      if (!videos.length) return [];
+      return [
+        {
+          candidateId: candidate.candidateId,
+          jobId: String(candidate.jobId),
+          slotKey: slot.slotKey,
+          title: intent.subjectAr || intent.subject,
+          expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+          videos,
+        },
+      ];
+    });
+  }
+
+  /**
+   * Stores a voice clip the fetch tool cut, beside the slot rather than in
+   * it. The media revision is not moved, so a reviewer with the page open
+   * keeps working; a clip that arrives after the reviewer acted is refused.
+   */
+  async attachPreparedClip(
+    candidateId: string,
+    slotKey: string,
+    dto: PreparedClipUploadDto,
+    file: UploadedCandidateMediaFile | undefined,
+    actor: AuthenticatedUser,
+  ) {
+    if (!file?.buffer?.length) {
+      throw new BadRequestException({
+        code: 'MEDIA_ASSET_REQUIRED',
+        message: 'A media file is required',
+      });
+    }
+    const { candidate, requirement } = await this.target(candidateId, slotKey);
+    if (requirement.mediaType !== 'audio') {
+      throw new BadRequestException({
+        code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
+        message: `Slot "${slotKey}" does not take prepared clips`,
+      });
+    }
+    this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
+    const slot = this.state(candidate).mediaPlan.find(
+      (entry) => entry.slotKey === slotKey,
+    );
+    if (slot?.asset?.url) {
+      throw new ConflictException({
+        code: 'MEDIA_SLOT_ALREADY_FILLED',
+        message: 'This slot already has its sound',
+      });
+    }
+    if (slot?.pendingFetch) {
+      throw new ConflictException({
+        code: 'MEDIA_FETCH_PENDING',
+        message: 'The reviewer already chose a result for this slot',
+      });
+    }
+    const source = (slot?.suggestions ?? []).find(
+      (suggestion) =>
+        suggestion.provider === YOUTUBE_AUDIO_PROVIDER &&
+        suggestion.downloadUrl === dto.derivedFromUrl,
+    );
+    const videoId = youtubeVideoIdOf(source?.downloadUrl);
+    if (!source || !videoId) {
+      throw new BadRequestException({
+        code: 'MEDIA_DERIVED_SOURCE_UNKNOWN',
+        message: 'derivedFromUrl must name a YouTube result this slot offered',
+      });
+    }
+    if (file.mimetype !== 'audio/mpeg') {
+      throw new BadRequestException({
+        code: 'MEDIA_TYPE_MISMATCH',
+        message: 'Prepared clips must be MP3 files',
+      });
+    }
+    if (!this.audio) {
+      throw new ServiceUnavailableException({
+        code: 'AUDIO_INGESTION_UNAVAILABLE',
+        message: 'Audio ingestion is not configured',
+      });
+    }
+    if (this.trimmer?.isAvailable()) {
+      let seconds: number;
+      try {
+        seconds = await this.trimmer.durationSeconds(file.buffer);
+      } catch (error) {
+        throw new UnprocessableEntityException({
+          code: 'AUDIO_UNREADABLE',
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+      if (seconds > PREPARED_CLIP_MAX_SECONDS) {
+        throw new UnprocessableEntityException({
+          code: 'PREPARED_CLIP_TOO_LONG',
+          message: `A prepared clip is at most ${PREPARED_CLIP_MAX_SECONDS} s`,
+        });
+      }
+    }
+    const ingested = await this.audio.ingestBytes(file.buffer);
+    if (ingested.status !== 'resolved') {
+      const body = { code: ingested.failureReason, message: ingested.detail };
+      if (STORAGE_FAILURES.has(ingested.failureReason)) {
+        throw new ServiceUnavailableException(body);
+      }
+      throw new UnprocessableEntityException(body);
+    }
+    const rights = await this.liveRights(ingested.asset.url, ingested.rights);
+    const verdict = await this.voiceVerdict(
+      candidate,
+      slotKey,
+      videoId,
+      file.buffer,
+      source.title,
+    );
+    const prepared: CandidatePreparedClip = {
+      videoId,
+      downloadUrl: source.downloadUrl,
+      rank: dto.rank,
+      startSeconds: dto.startSeconds,
+      seconds: dto.seconds,
+      ...(dto.transcript ? { transcript: dto.transcript } : {}),
+      ...verdict,
+      audioUrl: ingested.asset.url,
+      asset: ingested.asset,
+      provenance: {
+        ...ingested.provenance,
+        acquisition: 'retrieve',
+        provider: YOUTUBE_AUDIO_PROVIDER,
+        sourceUrl: source.downloadUrl,
+        derivedFromUrl: source.downloadUrl,
+        licenceNote: `${YOUTUBE_LICENCE_NOTE} · ${source.title} · prepared from ${dto.startSeconds}s, ${dto.seconds}s`,
+        actorId: actor.id,
+      },
+      rights,
+      preparedAt: new Date().toISOString(),
+    };
+    const state = this.state(candidate);
+    await this.write(candidate, {
+      set: {
+        mediaPlan: state.mediaPlan.map((entry) =>
+          entry.slotKey === slotKey
+            ? {
+                ...entry,
+                preparedClips: withPreparedClip(entry.preparedClips, prepared),
+              }
+            : entry,
+        ),
+      },
+      event: this.event('media_clip_prepared', [slotKey], actor, candidate, {
+        mediaReviewRevision: state.mediaReviewRevision,
+        details: {
+          videoId,
+          rank: dto.rank,
+          startSeconds: dto.startSeconds,
+          seconds: dto.seconds,
+          asset: ingested.asset,
+          storage: ingested.storage,
+        },
+      }),
+    });
+    return this.review.detail(candidateId);
+  }
+
+  /** One optional Gemini check; any failure leaves the clip unchecked. */
+  private async voiceVerdict(
+    candidate: { candidateId: string; jobId: unknown; authoring?: unknown },
+    slotKey: string,
+    videoId: string,
+    audioBytes: Buffer,
+    sourceTitle: string,
+  ): Promise<{ voiceOk?: boolean; checkNote?: string }> {
+    if (!this.audioCheck?.isVoiceClipCheckEnabled()) return {};
+    try {
+      const intent = (
+        candidate.authoring as
+          | { audioIntent?: { subject?: string; subjectAr?: string } }
+          | undefined
+      )?.audioIntent;
+      const result = await this.audioCheck.checkVoiceClip({
+        jobId: String(candidate.jobId),
+        reservationKey: `${candidate.candidateId}:${slotKey}:prep:${videoId}`,
+        audioBytes,
+        characterOrSource: intent?.subject ?? intent?.subjectAr ?? sourceTitle,
+        clipTitle: sourceTitle,
+      });
+      if (result.status !== 'checked' || typeof result.voiceOk !== 'boolean') {
+        return {};
+      }
+      return {
+        voiceOk: result.voiceOk,
+        ...(result.note ? { checkNote: result.note.slice(0, 160) } : {}),
+      };
+    } catch {
+      return {};
+    }
+  }
+
+  /**
+   * The fetch tool is done with a slot, with or without clips: it is not
+   * listed again, and the review screen stops waiting for it.
+   */
+  async finishVoicePreparation(
+    candidateId: string,
+    slotKey: string,
+    dto: Pick<PreparedClipsDoneDto, 'expectedMediaReviewRevision' | 'notes'>,
+    actor: AuthenticatedUser,
+  ) {
+    const { candidate } = await this.target(candidateId, slotKey);
+    this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
+    const state = this.state(candidate);
+    const preparation = {
+      finishedAt: new Date().toISOString(),
+      notes: (dto.notes ?? []).map(({ videoId, note }) => ({ videoId, note })),
+    };
+    await this.write(candidate, {
+      set: {
+        mediaPlan: state.mediaPlan.map((entry) =>
+          entry.slotKey === slotKey ? { ...entry, preparation } : entry,
+        ),
+      },
+      event: this.event(
+        'media_preparation_finished',
+        [slotKey],
+        actor,
+        candidate,
+        {
+          mediaReviewRevision: state.mediaReviewRevision,
+          details: {
+            clips: (
+              state.mediaPlan.find((entry) => entry.slotKey === slotKey)
+                ?.preparedClips ?? []
+            ).length,
+            notes: preparation.notes,
+          },
+        },
+      ),
+    });
+    return this.review.detail(candidateId);
+  }
+
+  /**
+   * The reviewer heard a prepared clip and took it: its stored file becomes
+   * the slot's sound, approved, as a clip chosen with a start second is.
+   */
+  async choosePreparedClip(
+    candidateId: string,
+    slotKey: string,
+    dto: Pick<
+      PreparedClipChooseDto,
+      'expectedMediaReviewRevision' | 'audioUrl'
+    >,
+    actor: AuthenticatedUser,
+  ) {
+    const { candidate, requirement } = await this.target(candidateId, slotKey);
+    if (requirement.mediaType !== 'audio') {
+      throw new BadRequestException({
+        code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
+        message: `Slot "${slotKey}" does not take prepared clips`,
+      });
+    }
+    this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
+    const slot = this.state(candidate).mediaPlan.find(
+      (entry) => entry.slotKey === slotKey,
+    );
+    const chosen = (slot?.preparedClips ?? []).find(
+      (entry) => entry.audioUrl === dto.audioUrl,
+    );
+    if (!chosen?.asset?.url) {
+      throw new BadRequestException({
+        code: 'PREPARED_CLIP_UNKNOWN',
+        message: 'That sound is not one of the prepared clips on this slot',
+      });
+    }
+    const rights = await this.liveRights(chosen.asset.url, chosen.rights);
+    const next = this.transition(() =>
+      replaceMediaSlotAsset(this.state(candidate), {
+        requirement,
+        expectedMediaReviewRevision: dto.expectedMediaReviewRevision,
+        asset: chosen.asset,
+        provenance: {
+          ...chosen.provenance,
+          actorId: actor.id,
+          licenceNote: `${YOUTUBE_LICENCE_NOTE} · prepared from ${chosen.startSeconds}s, ${chosen.seconds}s`,
+        },
+        rights,
+      }),
+    );
+    // The results and the other clips stay on offer, so the reviewer can
+    // still change their mind without a new search or a new preparation.
+    const kept = {
+      mediaPlan: next.mediaPlan.map((entry) =>
+        entry.slotKey === slotKey
+          ? {
+              ...entry,
+              suggestions: next.previous?.suggestions ?? null,
+              preparedClips: next.previous?.preparedClips ?? null,
+              preparation: next.previous?.preparation ?? null,
+            }
+          : entry,
+      ),
+      mediaReviewRevision: next.mediaReviewRevision,
+    };
+    const approved = this.transition(() =>
+      recordMediaReview(kept, {
+        slotKey,
+        expectedMediaReviewRevision: kept.mediaReviewRevision,
+        status: 'approved',
+        explanation: `Prepared clip from ${chosen.startSeconds}s, chosen in voice review`,
+        actorId: actor.id,
+        actorEmail: actor.email,
+        at: new Date(),
+      }),
+    );
+    await this.write(candidate, {
+      textRevisionMustMatch: true,
+      set: {
+        mediaPlan: approved.mediaPlan,
+        mediaReviewRevision: approved.mediaReviewRevision,
+        [`draft.${requirement.targetPath}`]: {
+          type: requirement.mediaType,
+          assets: [{ url: chosen.asset.url }],
+        },
+      },
+      event: this.event('media_attached', [slotKey], actor, candidate, {
+        mediaReviewRevision: approved.mediaReviewRevision,
+        details: {
+          source: 'prepared-clip',
+          videoId: chosen.videoId,
+          startSeconds: chosen.startSeconds,
+          seconds: chosen.seconds,
+          asset: chosen.asset,
+          rightsStatus: rights.status,
+          superseded: next.previous?.asset?.url
+            ? {
+                assetUrl: next.previous.asset.url,
+                reviewStatus: next.previous.review?.status ?? null,
+                rightsAcknowledged: Boolean(
+                  next.previous.rightsAcknowledgement,
+                ),
+              }
+            : null,
+        },
+      }),
+    });
+    return this.review.detail(candidateId);
   }
 
   private async cutFetchedRecording(

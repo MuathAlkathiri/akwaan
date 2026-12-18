@@ -612,6 +612,60 @@ describe('CandidateMediaEnrichmentService', () => {
       'Annie M.G. Schmidt, Anefo 1950.jpg',
     );
 
+    // Prod job 6b2471897481bd04a989fe28 (Resident Evil القنبلة, 2026-12-18):
+    // the owner's pinned Lightning Hawk was put to the in-game subject check,
+    // judged off-subject, dropped, and the web search was asked in its place.
+    const pinnedInGame = (subject = 'Lightning Hawk') =>
+      input({
+        scopeKey: 'resident-evil',
+        authoring: {
+          ...cod(subject),
+          mediaIntent: {
+            ...cod(subject).mediaIntent,
+            pinned: {
+              url: 'https://media.example/lightning-hawk.png',
+              pageUrl: 'https://www.evilresource.com/lightning-hawk',
+              licence: 'unknown (Capcom game art)',
+            },
+          },
+        },
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'وش اسم هذا السلاح؟',
+          acceptedAnswers: ['Lightning Hawk'],
+        },
+      });
+
+    it("attaches the owner's pinned picture in a game Scope: no search, no subject question", async () => {
+      const { service, discover, ingestRemote, check } = build({
+        web: [webShot('m1911')],
+        looks: {},
+      });
+      const outcome = await service.enrich(pinnedInGame());
+      expect(discover).not.toHaveBeenCalled();
+      expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+        'https://media.example/lightning-hawk.png',
+      ]);
+      expect(check).toHaveBeenCalledTimes(1);
+      expect(check.mock.calls[0][0]).not.toHaveProperty('inGameSubject');
+      expect(check.mock.calls[0][0]).not.toHaveProperty('subject');
+      expect(outcome.resolved).toEqual(['item-image']);
+    });
+
+    it("never searches in place of a pinned picture that shows its name", async () => {
+      const { service, discover, ingestRemote } = build({
+        web: [webShot('m1911')],
+        looks: { 'lightning-hawk': 'leaks' },
+      });
+      const outcome = await service.enrich(pinnedInGame());
+      expect(discover).not.toHaveBeenCalled();
+      expect(ingestRemote).not.toHaveBeenCalled();
+      expect(outcome.unresolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toMatch(/^MEDIA_ANSWER_VISIBLE/);
+    });
+
     it('never asks the catalogued photo sources, only the web search', async () => {
       const { service, discover } = build({
         found: [commonsPortrait],

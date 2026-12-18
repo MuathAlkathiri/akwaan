@@ -3,6 +3,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
   audioIntentOf,
   gameSoundYoutubeQuery,
+  isVoiceClipIntent,
   CandidateMediaIntent,
   CandidatePinnedAudioClip,
   mediaIntentOf,
@@ -59,6 +60,7 @@ import {
 import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
 import {
   clearYoutubeLead,
+  rankVoiceVideos,
   rankYoutubeVideos,
   YOUTUBE_AUDIO_PROVIDER,
   YOUTUBE_LICENCE_NOTE,
@@ -587,7 +589,11 @@ export class CandidateMediaEnrichmentService {
           question: input.check.question,
           acceptedAnswers: input.check.acceptedAnswers,
           mustNotShow: intent.mustNotShow,
-          ...(inGame
+          // The owner's own picture is asked only whether it gives the answer
+          // away, in a game Scope as elsewhere: prod job 6b247189 (Resident
+          // Evil, 2026-12-18) lost the pinned Lightning Hawk to an in-game
+          // subject check that judged it off-subject.
+          ...(inGame && !ownerChosen
             ? {
                 inGameSubject: {
                   realm: inGame.realm,
@@ -910,16 +916,19 @@ export class CandidateMediaEnrichmentService {
       // web page titled after a gun shows the real gun as often as the game's.
       // A real-photo family attaches nothing unseen at all (animals prod-1:
       // a bleeding rhino and a zoo goat went through `unchecked`).
+      // The owner's pinned picture is tied to the subject by the owner, in a
+      // game Scope too.
       const confident = found.filter(
         (media) =>
-          !inGame &&
+          media.provider === PINNED_MEDIA_PROVIDER ||
+          (!inGame &&
           !colourTargetPart &&
           (media.subjectVerified === true ||
             (nameIsEnough &&
               titleNamesSubject(media.title, [
                 intent.subject,
                 intent.subjectAr,
-              ]))),
+              ])))),
       );
       // Owner, 2026-11-28: with nothing tied to the subject, the engine takes
       // its best guess rather than leaving the slot empty — the first picture
@@ -1076,7 +1085,15 @@ export class CandidateMediaEnrichmentService {
         confidentFailure === 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH' ||
         confidentFailure === 'MEDIA_IMAGE_TOO_SMALL';
       let fallbackTried = false;
-      if (attached === null && !guessed && !storageFailed && judgedOut) {
+      // A pinned picture is the owner's choice: nothing is searched for in its
+      // place, even when it is refused.
+      if (
+        attached === null &&
+        !guessed &&
+        !storageFailed &&
+        judgedOut &&
+        !intent.pinned
+      ) {
         fallbackTried = true;
         const fallback = [...others, ...(await askWeb())];
         await tryAttach(fallback, true, () => [...pool, ...fallback]);
@@ -2127,11 +2144,12 @@ export class CandidateMediaEnrichmentService {
       );
       return [];
     }
-    return rankYoutubeVideos(
+    const ranked = rankYoutubeVideos(
       videos,
       intent.gameTitle ? [intent.gameTitle] : [],
       { minSeconds: GAME_SOUND_MIN_VIDEO_SECONDS },
-    )
+    );
+    return (isVoiceClipIntent(intent) ? rankVoiceVideos(ranked) : ranked)
       .slice(0, YOUTUBE_SUGGESTION_LIMIT)
       .map((video) => ({
         provider: YOUTUBE_AUDIO_PROVIDER,

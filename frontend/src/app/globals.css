@@ -30,55 +30,6 @@
     font-weight: 700;
   }
 
-  /*
-   * Action buttons speak in the display voice (Lalezar). The rule lives here,
-   * read off the shared `Button`'s data attributes, so no call site changes:
-   *   - filled actions (default, secondary, destructive) at the default and
-   *     large sizes, and outlined secondary actions at the default size;
-   *   - not `sm` / `xs` / icon buttons, ghost or link buttons, and not the
-   *     large outlined tiles, which carry answers and choices, not actions;
-   *   - not anywhere in the admin, which is a data tool and stays Readex
-   *     (`AdminShell` marks `<html data-surface="admin">`, so drawers and
-   *     dialogs portalled out of the shell are covered too).
-   * One class selector's weight, so a `font-*` utility on the button still wins.
-   */
-  [data-slot="button"]:where(
-      [data-variant="default"],
-      [data-variant="secondary"],
-      [data-variant="destructive"]
-    ):where([data-size="default"], [data-size="lg"]),
-  [data-slot="button"]:where([data-variant="outline"][data-size="default"]) {
-    font-family: var(--font-display), var(--font-body), ui-sans-serif, system-ui,
-      sans-serif;
-  }
-  [data-slot="button"]:where(html[data-surface="admin"] *) {
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  }
-
-  /*
-   * Lalezar's space is narrow (0.15em, Noto Kufi's was 0.34em), so display
-   * words ran together ("دورأسود"). Widen it wherever the display face is set;
-   * text that switches back to Readex inside a heading resets it.
-   */
-  h1,
-  h2,
-  h3,
-  .font-display,
-  [data-slot="button"]:where(
-      [data-variant="default"],
-      [data-variant="secondary"],
-      [data-variant="destructive"]
-    ):where([data-size="default"], [data-size="lg"]),
-  [data-slot="button"]:where([data-variant="outline"][data-size="default"]) {
-    word-spacing: 0.1em;
-  }
-  .font-body,
-  .font-sans,
-  .akwaan-numeral,
-  [data-slot="button"]:where(html[data-surface="admin"] *) {
-    word-spacing: normal;
-  }
-
   /* ---- World portal soft glow ------------------------------------------- */
   .akwaan-portal::before {
     content: "";
@@ -225,6 +176,9 @@
  */
 @layer base {
   :root {
+    /* Google Sans for the play screens: the Latin cut first (digits, English
+       names), the Arabic cut for every Arabic letter. See app/layout.tsx. */
+    --font-play: var(--font-play-latin), var(--font-play-arabic);
     /* ── Brand identity ────────────────────────────────────────────────── */
     --brand-navy: 247 44% 16%;
     --brand-purple: 254 58% 61%;
@@ -390,11 +344,6 @@
 
   html {
     @apply font-body;
-    /* The display face (Lalezar) has a single weight. Without this, every
-       `font-bold` / `font-black` on a heading would ask the browser to smear a
-       fake bold over it. Readex Pro is variable up to 700, so it is never
-       synthesised either way. `style` keeps italic synthesis as it was. */
-    font-synthesis: style;
   }
 
   body {
@@ -403,8 +352,8 @@
     @apply min-h-screen bg-background text-foreground antialiased;
   }
 
-  /* Two voices, one hierarchy: Lalezar carries identity in headings and action
-     buttons, while Readex remains the calmer reading face everywhere else. */
+  /* Two voices, one hierarchy: Kufi carries identity at display scale while
+     Readex remains the calmer reading and interaction face everywhere else. */
   h1,
   h2,
   h3 {

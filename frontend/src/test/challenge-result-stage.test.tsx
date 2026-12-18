@@ -513,12 +513,13 @@ describe("the Match scoreboard counts challenge wins, not mechanic points", () =
 
   it("shows the RYO challenge totals and its single Match point separately", () => {
     renderRouter(match({ challengeResult: ryoResult() }));
-    // The mechanic's own signed totals: +1 / +2 across three items.
-    const totals = screen.getByTestId("ryo-mechanic-totals");
-    expect(totals.textContent).toContain("+2");
-    // And exactly one Match point, stated as its own line.
-    expect(screen.getByTestId("ryo-match-point").textContent).toContain(
-      "+1 نقطة للمباراة",
+    // The mechanic's own totals on each team's podium, plain like the
+    // reference: no plus sign.
+    expect(screen.getByTestId("ryo-mechanic-total-1").textContent).toBe("1");
+    expect(screen.getByTestId("ryo-mechanic-total-2").textContent).toBe("2");
+    // And the one Match point, stated as its own line.
+    expect(screen.getByTestId("ryo-match-point").textContent).toBe(
+      "التحدي لكم، ومعه نقطة في المباراة",
     );
   });
 
@@ -533,29 +534,105 @@ describe("the Match scoreboard counts challenge wins, not mechanic points", () =
       ],
     };
     renderRouter(match({ challengeResult: tied }));
-    expect(screen.getByTestId("ryo-result-winner").dataset.tie).toBe("true");
-    expect(screen.getByTestId("ryo-match-point").textContent).toContain(
-      "لا نقطة مباراة",
+    expect(screen.getByTestId("ryo-result-recap").dataset.outcome).toBe("tie");
+    expect(screen.getByTestId("ryo-result-winner").textContent).toContain(
+      "تعادل!",
+    );
+    expect(screen.getByTestId("ryo-match-point").textContent).toBe(
+      "محد قدر على الثاني، وما فيه نقطة هالمرة",
     );
   });
 });
 
 describe("RYO result recap", () => {
-  it("explains all three interactions and names both authoritative players", () => {
+  it("lists every question with its answer, both teams' parts and the points", () => {
     renderRouter(match({ challengeResult: ryoResult() }));
     const recap = screen.getByTestId("ryo-result-recap");
-    expect(within(recap).getAllByTestId(/^ryo-result-item-/)).toHaveLength(3);
+    expect(within(recap).getAllByTestId(/^ryo-result-item-\d$/)).toHaveLength(3);
     const first = screen.getByTestId("ryo-result-item-0");
-    expect(first.textContent).toContain("أحمد");
-    expect(first.textContent).toContain("خالد");
+    expect(first.textContent).toContain("جاوبوا صح");
     expect(first.textContent).toContain("شاكك فيهم");
+    expect(screen.getByTestId("ryo-result-points-0").textContent).toContain(
+      "+1",
+    );
     const second = screen.getByTestId("ryo-result-item-1");
     expect(second.textContent).toContain("متأكد منهم");
-    // The card stamps the answer rather than labelling it: same fact, the
-    // wording the approved recap uses.
-    expect(second.textContent).toContain("جاوب غلط");
+    expect(second.textContent).toContain("جاوبوا غلط");
     expect(screen.getByTestId("ryo-result-winner").textContent).toContain(
-      "صقور الرياض",
+      "كفو يا صقور الرياض!",
+    );
+  });
+
+  it("shows every point a question moved, «محد» only when none did, and «ما جاوبوا» / «ما قرروا»", () => {
+    const base = ryoResult();
+    const items = (base.details.items as Array<Record<string, unknown>>).map(
+      (item, index) =>
+        index === 0
+          ? {
+              ...item,
+              answerSubmitted: false,
+              decisionSubmitted: false,
+              selectedAnswer: null,
+              correct: false,
+              pointsByTeam: { [TEAM_A]: 0, [TEAM_B]: 0 },
+            }
+          : index === 1
+            ? { ...item, pointsByTeam: { [TEAM_A]: -1, [TEAM_B]: 1 } }
+            : item,
+    );
+    renderRouter(
+      match({
+        challengeResult: { ...base, details: { ...base.details, items } },
+      }),
+    );
+    expect(screen.getByTestId("ryo-result-answer-0").textContent).toContain(
+      "ما جاوبوا",
+    );
+    expect(screen.getByTestId("ryo-result-read-0").textContent).toContain(
+      "ما قرروا",
+    );
+    expect(screen.getByTestId("ryo-result-points-0").textContent).toBe("محد");
+    const both = screen.getByTestId("ryo-result-points-1");
+    expect(both.textContent).not.toContain("محد");
+    expect(
+      [...both.querySelectorAll("[data-delta]")].map((chip) =>
+        chip.getAttribute("data-delta"),
+      ),
+    ).toEqual(["-1", "1"]);
+  });
+
+  it("raises the winner's podium above the other's, and both alike on a tie", () => {
+    const height = (slot: "1" | "2") =>
+      (
+        screen.getByTestId(`ryo-podium-${slot}`).lastElementChild as HTMLElement
+      ).style.minHeight;
+    const { unmount } = renderRouter(match({ challengeResult: ryoResult() }));
+    expect(screen.getByTestId("ryo-podium-2").dataset.winner).toBe("true");
+    expect(height("2")).toBe("236px");
+    expect(height("1")).toBe("158px");
+    unmount();
+    renderRouter(
+      match({
+        challengeResult: { ...ryoResult(), winnerTeamId: null, tie: true },
+      }),
+    );
+    expect(height("1")).toBe("190px");
+    expect(height("2")).toBe("190px");
+  });
+
+  it("draws its own canvas with «التحدي الجاي», and «إنهاء المباراة» at the end", () => {
+    const { unmount } = renderRouter(match({ challengeResult: ryoResult() }));
+    expect(screen.queryByTestId("challenge-result-header")).toBeNull();
+    expect(screen.getByTestId("challenge-result-continue")).toHaveTextContent(
+      "التحدي الجاي",
+    );
+    expect(screen.queryByText("كابتن الفريق الثاني يختار")).toBeNull();
+    unmount();
+    renderRouter(
+      match({ challengeResult: ryoResult(), completedPositionCount: 12 }),
+    );
+    expect(screen.getByTestId("challenge-result-continue")).toHaveTextContent(
+      "إنهاء المباراة",
     );
   });
 });

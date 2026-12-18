@@ -303,6 +303,9 @@ function MatchAbsent({ actor }: { actor: MatchActor }) {
  * pause rather than the rest of the match.
  */
 const PRESENTATION_RESYNC_GRACE_MS = 2_500;
+/** A non-acknowledging «اقرأ خصمك» surface: every 400 ms, at most 12 times. */
+const SPECTATOR_RESYNC_MS = 400;
+const SPECTATOR_RESYNC_ATTEMPTS = 12;
 
 /**
  * The runtime in progress, routed by its own mode key.
@@ -464,11 +467,29 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
   // re-arms until the next wait begins. It never reloads the page, never
   // navigates and never touches gameplay.
   const awaitingAuthoritativeState = awaiting || !gameplay;
+  // A «اقرأ خصمك» surface the server is not waiting on (a teammate's phone)
+  // sends no acknowledgement, so no reply carries the activation to it; at the
+  // ordinary grace it joined the 2.65 s count late or only at «يلا!». It asks
+  // sooner, a few times, while the wait lasts — still only reads.
+  const quickSpectator =
+    awaiting &&
+    gameplay?.mode.key === "read-your-opponent" &&
+    gameplay.presentationSurface?.required === false;
   useEffect(() => {
     if (!awaitingAuthoritativeState || !resync) return;
+    if (quickSpectator) {
+      let attempts = 0;
+      const timer = setInterval(() => {
+        attempts += 1;
+        resync();
+        if (attempts >= SPECTATOR_RESYNC_ATTEMPTS) clearInterval(timer);
+      }, SPECTATOR_RESYNC_MS);
+      return () => clearInterval(timer);
+    }
     const timer = setTimeout(resync, PRESENTATION_RESYNC_GRACE_MS);
     return () => clearTimeout(timer);
   }, [
+    quickSpectator,
     awaitingAuthoritativeState,
     resync,
     gameplay?.revision,

@@ -22,6 +22,8 @@ import {
 } from '../domain/team-action-assignment';
 import {
   openRyoItemAssignments,
+  RYO_COUNT_LEAD_MS,
+  RYO_COUNTDOWN_MS,
   RYO_GAMEPLAY_PLUGIN,
   RYO_MODE_KEY,
   RYO_TIMER_SECONDS,
@@ -627,7 +629,10 @@ describe('PresentationReady (RYO multi-surface)', () => {
       const opened = activated.activeRound!.interaction!;
       expect(opened.status).toBe('open');
       expect(new Date(opened.prompt.deadlineAt!).getTime()).toBe(
-        late.getTime() + RYO_TIMER_SECONDS * 1000,
+        late.getTime() +
+          RYO_COUNT_LEAD_MS +
+          RYO_COUNTDOWN_MS +
+          RYO_TIMER_SECONDS * 1000,
       );
     });
 

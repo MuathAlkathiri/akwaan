@@ -1,0 +1,302 @@
+/*
+ * Motion for the shared play pieces (TeamsStage, DrawnPhone, RingTimer,
+ * ChallengeCount, PhoneFrame), from the approved reference. Easing and spring
+ * are the reference's own; every animation stops under prefers-reduced-motion.
+ */
+
+.lit {
+  animation: ring 1.5s ease-in-out infinite;
+}
+@keyframes ring {
+  50% {
+    box-shadow: 0 0 0 10px var(--lit-ring);
+  }
+}
+
+/* A number of the count: pops in large, settles, then leaves small. */
+.countNumber {
+  animation: pop 650ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.countGo {
+  animation: popIn 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+/* «يلا!» stays up until the question takes the screen. */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  37%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  37% {
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* The count's two phones, rising into the bottom of the screen. */
+.countRise {
+  animation: countRise 760ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes countRise {
+  0% {
+    translate: 0 115%;
+  }
+  75% {
+    translate: 0 -4%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* A question's phones rising onto the stage. */
+.phoneRise {
+  animation: phoneRise 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes phoneRise {
+  from {
+    translate: 0 320px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* The result phones: the same rise, a little quicker. */
+.resultRise {
+  animation: phoneRise 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.fadeUp {
+  animation: fadeUp 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The TV timer arriving with its question. */
+.timerIn {
+  animation: timerIn 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 260ms both;
+}
+@keyframes timerIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The TV timer's beat in its last ten seconds: one per second. */
+.timerBeat {
+  animation: timerBeat 300ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes timerBeat {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The phone timer's last ten seconds: it swells and a wave leaves it. */
+.tick {
+  animation: tick 1s ease-out infinite;
+}
+@keyframes tick {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      4px 5px 0 hsl(var(--brand-navy)),
+      0 0 0 0 rgb(255 123 107 / 0.95);
+  }
+  12% {
+    transform: scale(1.14);
+  }
+  30% {
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      4px 5px 0 hsl(var(--brand-navy)),
+      0 0 0 22px rgb(255 123 107 / 0);
+  }
+}
+
+/* A team locking in: its phone drops into the stage. */
+.lockDrop {
+  animation: lockDrop 380ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes lockDrop {
+  0% {
+    translate: 0 -46px;
+  }
+  55% {
+    translate: 0 14px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+.checkIn {
+  animation: checkIn 340ms cubic-bezier(0.3, 1.6, 0.5, 1) 90ms both;
+}
+@keyframes checkIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The answer landing on the after screen. */
+.answerIn {
+  animation: answerIn 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes answerIn {
+  0% {
+    transform: rotate(-1deg) scale(1.9);
+  }
+  60% {
+    transform: rotate(-1deg) scale(0.95);
+  }
+  100% {
+    transform: rotate(-1deg) scale(1);
+  }
+}
+
+/* The side that lost the point shakes its phone. */
+.shake {
+  animation: shake 520ms ease-in-out 420ms both;
+}
+@keyframes shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  16% {
+    translate: -12px 0;
+  }
+  33% {
+    translate: 12px 0;
+  }
+  50% {
+    translate: -9px 0;
+  }
+  66% {
+    translate: 9px 0;
+  }
+  83% {
+    translate: -4px 0;
+  }
+}
+
+/* The result: podium rising, crown dropping, confetti falling. */
+.podiumRise {
+  transform-origin: bottom;
+  animation: podiumRise 560ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes podiumRise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.crownDrop {
+  animation: crownDrop 520ms cubic-bezier(0.3, 1.6, 0.5, 1) 560ms both;
+}
+@keyframes crownDrop {
+  from {
+    translate: 0 -120px;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+.confetti {
+  animation: confetti 1.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes confetti {
+  from {
+    translate: 0 -160px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit,
+  .countRise,
+  .phoneRise,
+  .resultRise,
+  .fadeUp,
+  .timerIn,
+  .timerBeat,
+  .lockDrop,
+  .checkIn,
+  .answerIn,
+  .shake,
+  .podiumRise,
+  .crownDrop,
+  .confetti {
+    animation: none;
+  }
+  .countNumber,
+  .countGo {
+    animation: none;
+    opacity: 1;
+  }
+  .tick {
+    animation: none;
+    box-shadow:
+      4px 5px 0 hsl(var(--brand-navy)),
+      0 0 0 6px rgb(255 123 107 / 0.45);
+  }
+}

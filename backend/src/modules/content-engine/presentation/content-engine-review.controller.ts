@@ -38,6 +38,9 @@ import {
   CandidateMediaSuggestionDto,
   CandidateRejectionDto,
   CreateCandidateDraftDto,
+  PreparedClipChooseDto,
+  PreparedClipsDoneDto,
+  PreparedClipUploadDto,
   ReviewCandidateQueryDto,
 } from './content-engine-review.dto';
 
@@ -197,6 +200,63 @@ export class ContentEngineReviewController {
   @Get('pending-media-fetches')
   async pendingMediaFetches() {
     return envelope(await this.media.pendingFetches());
+  }
+
+  /**
+   * Voice slots whose clips the owner's fetch tool should prepare. It sends
+   * each clip to `prepared-clips`, then `prepared-clips/done`.
+   */
+  @Get('pending-voice-preparations')
+  async pendingVoicePreparations() {
+    return envelope(await this.media.pendingVoicePreparations());
+  }
+
+  /** A voice clip the fetch tool cut, stored beside the slot (not attached). */
+  @Post('candidates/:candidateId/media/:slotKey/prepared-clips')
+  @UseInterceptors(candidateMediaAssetInterceptor)
+  @ApiConsumes('multipart/form-data')
+  async attachPreparedClip(
+    @Param('candidateId') candidateId: string,
+    @Param('slotKey') slotKey: string,
+    @Body() dto: PreparedClipUploadDto,
+    @UploadedFile() asset: UploadedCandidateMediaFile | undefined,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(
+      await this.media.attachPreparedClip(
+        candidateId,
+        slotKey,
+        dto,
+        asset,
+        user,
+      ),
+    );
+  }
+
+  /** The fetch tool finished preparing a slot, with notes on results it skipped. */
+  @Post('candidates/:candidateId/media/:slotKey/prepared-clips/done')
+  async finishVoicePreparation(
+    @Param('candidateId') candidateId: string,
+    @Param('slotKey') slotKey: string,
+    @Body() dto: PreparedClipsDoneDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(
+      await this.media.finishVoicePreparation(candidateId, slotKey, dto, user),
+    );
+  }
+
+  /** The reviewer takes a prepared clip: attached and approved. */
+  @Post('candidates/:candidateId/media/:slotKey/prepared-clips/choose')
+  async choosePreparedClip(
+    @Param('candidateId') candidateId: string,
+    @Param('slotKey') slotKey: string,
+    @Body() dto: PreparedClipChooseDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(
+      await this.media.choosePreparedClip(candidateId, slotKey, dto, user),
+    );
   }
 
   /** The fetch tool could not bring a chosen clip: the slot stops waiting. */

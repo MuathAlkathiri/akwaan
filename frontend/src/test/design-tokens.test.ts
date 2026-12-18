@@ -76,15 +76,26 @@ describe("Tailwind can see every file that writes utility classes", () => {
 describe("the semantic typography experiment", () => {
   it("loads one display face and one body face through Next font variables", () => {
     const layout = read("src/app/layout.tsx");
-    // Lalezar is the display face: headings and action buttons. It has one
-    // weight, declared honestly at 400; weight synthesis is off in
-    // `globals.css`, so `font-black` on a heading never becomes a fake bold.
+    expect(layout).toContain("NotoKufiArabic-Variable.ttf");
+    // The approved identity sets headings in 800 and 900. The face is a
+    // variable font, so this range is what decides whether `font-weight: 800`
+    // lands on a real 800 or is silently clamped to 700 — which looks like
+    // nothing is broken, only lighter than the design on every screen at once.
+    expect(layout).toContain('weight: "600 900"');
+    // Kufi carries the headings again, at its own size: no `size-adjust`.
+    expect(layout).not.toContain("size-adjust");
+    // Lalezar stays, raw and bundled, for the challenge setup screen only.
     expect(layout).toContain("Lalezar/Lalezar-Regular.ttf");
-    expect(layout).not.toContain("NotoKufiArabic");
+    expect(layout).toContain('variable: "--font-lalezar"');
     expect(layout).not.toContain("next/font/google");
-    // Lalezar draws a quarter smaller per em than the Kufi every display size
-    // was set against; `size-adjust` restores the visual size in one place.
-    expect(layout).toContain('{ prop: "size-adjust", value: "125%" }');
+    // Google Sans, the play face, bundled in its Latin and Arabic cuts.
+    expect(layout).toContain("GoogleSans/gs-arabic-700.woff2");
+    expect(layout).toContain("GoogleSans/gs-latin-700.woff2");
+    // Three Lalezar spots on the setup screen: the name, «كيف تنلعب», the cards.
+    const lobby = read(
+      "src/features/live-game-session/match/components/challenge-lobby.tsx",
+    );
+    expect(lobby.match(/font-lalezar/g)).toHaveLength(3);
     // The body face is bundled too, so the assertion is the file, same as the
     // display face above: a Google-font import name would pass while the build
     // fetches nothing.
@@ -101,15 +112,6 @@ describe("the semantic typography experiment", () => {
     expect(css).toMatch(/h1,\s*\n\s*h2,\s*\n\s*h3\s*\{\s*\n\s*@apply font-display/);
     expect(css).toContain("@apply font-body");
     expect(css).toMatch(/\.akwaan-numeral\s*\{\s*\n\s*font-family: var\(--font-body\)/);
-    expect(css).toContain("font-synthesis: style;");
-  });
-
-  it("sets action buttons in the display face, except in the admin", () => {
-    const css = read("src/app/globals.css");
-    const shell = read("src/components/admin/admin-shell.tsx");
-    expect(css).toContain('[data-slot="button"]:where([data-variant="outline"][data-size="default"])');
-    expect(css).toContain('[data-slot="button"]:where(html[data-surface="admin"] *)');
-    expect(shell).toContain('root.dataset.surface = "admin"');
   });
 });
 

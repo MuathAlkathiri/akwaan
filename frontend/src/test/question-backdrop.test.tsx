@@ -87,6 +87,7 @@ const match = (questionBackdropUrl?: string): LiveSessionMatchSnapshot =>
 const renderStage = (
   value: LiveSessionMatchSnapshot,
   actor: MatchActor = "controller",
+  modeKey = "closest",
 ) => {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -105,7 +106,7 @@ const renderStage = (
     gameplay: {
       runtimeId: "runtime-1",
       revision: 1,
-      mode: { key: "read-your-opponent", version: 1 },
+      mode: { key: modeKey, version: 1 },
       status: "active",
       modeState: {},
       transitions: [],
@@ -165,6 +166,13 @@ describe("question backdrop", () => {
       "data-challenge-surface",
       "phone",
     );
+    expect(screen.queryByTestId("question-backdrop")).not.toBeInTheDocument();
+  });
+
+  it("leaves «اقرأ خصمك» to its own rays, with no wallpaper behind them", () => {
+    renderStage(match(BACKDROP), "controller", "read-your-opponent");
+
+    expect(screen.getByTestId("renderer")).toBeInTheDocument();
     expect(screen.queryByTestId("question-backdrop")).not.toBeInTheDocument();
   });
 

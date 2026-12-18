@@ -1,10 +1,13 @@
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
+  BOMB_IMAGE_KINDS,
   pinnedMediaOf,
+  type BombImageKind,
   type CandidateMediaIntent,
   type PinnedMedia,
 } from './candidate-media-intent';
 import { seededRandom, shuffled } from './composed-kit';
+import { BOMB_PICTURE_ENTITY_PREFIX } from './content-identity.policy';
 
 /**
  * القنبلة from a list of pictured subjects the owner chose.
@@ -15,6 +18,13 @@ import { seededRandom, shuffled } from './composed-kit';
  * refusal before any search, the same bar twice). Where a Scope holds
  * `bomb-pictures.json`, the engine draws the product itself and attaches the
  * picture the owner picked: the model names nothing and nothing is searched.
+ *
+ * Any family can use it (2026-12-18, Resident Evil): the file names the
+ * families it serves in `families`, and each subject its `family`. A file
+ * with no `families` serves `food-photo` only, as the first snack file does.
+ * A subject with no `image` yet (the owner has not picked among its
+ * `candidates`) is not asked. A family the file serves never falls back to
+ * open search: a slot it cannot fill refuses the batch.
  *
  * A Scope without the file is untouched.
  */
@@ -30,11 +40,20 @@ export const bombPicturesPath = (worldKey: string, scopeKey: string): string =>
 export const isBombPictureSlot = (
   mechanicKey: string | null | undefined,
   familyKey: string | null | undefined,
+  families: readonly string[] = [BOMB_PICTURE_FAMILY],
 ): boolean =>
-  mechanicKey === BOMB_PICTURE_MECHANIC && familyKey === BOMB_PICTURE_FAMILY;
+  mechanicKey === BOMB_PICTURE_MECHANIC &&
+  !!familyKey &&
+  families.includes(familyKey);
 
 export interface BombPictureRecord {
   key: string;
+  /** The family that asks this subject (`food-photo` when the file names none). */
+  familyKey: string;
+  /** Which name the item shows as its answer: Arabic (default) or English (D-124). */
+  answerFirst: 'ar' | 'en';
+  /** What the picture shows, for the media step (`object` by default). */
+  kind: BombImageKind;
   nameAr: string;
   nameEn: string;
   /** Other spellings a player may say or type. */
@@ -56,15 +75,39 @@ export const bombPictureEntityId = (
   worldKey: string,
   scopeKey: string,
   key: string,
-): string => `bomb-picture:${worldKey}:${scopeKey}:${key}`;
+): string => `${BOMB_PICTURE_ENTITY_PREFIX}${worldKey}:${scopeKey}:${key}`;
 
 const text = (value: unknown): string =>
   typeof value === 'string' ? value.trim() : '';
 
-/** The file's usable records. A record missing a name or a picture is dropped. */
+/**
+ * The families a file serves: its `families` list when it has one, otherwise
+ * `food-photo` as long as it holds a usable record.
+ */
+export function bombPictureFamilies(raw: unknown): string[] {
+  const listed = (raw as { families?: unknown } | null)?.families;
+  if (Array.isArray(listed)) {
+    return [...new Set(listed.map((family) => text(family)).filter(Boolean))];
+  }
+  return readBombPictureFile(raw).length ? [BOMB_PICTURE_FAMILY] : [];
+}
+
+/**
+ * The file's usable records. A record missing a name or a picture is dropped,
+ * and so is one whose family the file's `families` list does not name.
+ */
 export function readBombPictureFile(raw: unknown): BombPictureRecord[] {
-  const rows = (raw as { subjects?: unknown } | null)?.subjects;
+  const file = raw as {
+    subjects?: unknown;
+    families?: unknown;
+    answerFirst?: unknown;
+  } | null;
+  const rows = file?.subjects;
   if (!Array.isArray(rows)) return [];
+  const served = Array.isArray(file?.families)
+    ? new Set(file.families.map((family) => text(family)))
+    : null;
+  const fileAnswerFirst = text(file?.answerFirst) === 'en' ? 'en' : 'ar';
   const seen = new Set<string>();
   const records: BombPictureRecord[] = [];
   for (const row of rows as Array<Record<string, unknown> | null>) {
@@ -72,10 +115,22 @@ export function readBombPictureFile(raw: unknown): BombPictureRecord[] {
     const nameAr = text(row?.nameAr);
     const nameEn = text(row?.nameEn);
     const image = pinnedMediaOf(row?.image);
+    const familyKey = text(row?.family) || BOMB_PICTURE_FAMILY;
     if (!key || !nameAr || !nameEn || !image || seen.has(key)) continue;
+    if (served && !served.has(familyKey)) continue;
     seen.add(key);
+    const answerFirst = text(row?.answerFirst);
+    const kind = text(row?.kind);
     records.push({
       key,
+      familyKey,
+      answerFirst:
+        answerFirst === 'en' || answerFirst === 'ar'
+          ? answerFirst
+          : fileAnswerFirst,
+      kind: (BOMB_IMAGE_KINDS as readonly string[]).includes(kind)
+        ? (kind as BombImageKind)
+        : 'object',
       nameAr,
       nameEn,
       aliases: (Array.isArray(row?.aliases) ? row.aliases : [])
@@ -88,11 +143,18 @@ export function readBombPictureFile(raw: unknown): BombPictureRecord[] {
   return records;
 }
 
-/** Every name the item accepts: Arabic first, no two that grade the same. */
+/**
+ * Every name the item accepts, no two that grade the same: Arabic first, or
+ * English first where the record says players know it in English (D-124).
+ */
 export function bombPictureAnswers(record: BombPictureRecord): string[] {
   const seen = new Set<string>();
   const answers: string[] = [];
-  for (const name of [record.nameAr, record.nameEn, ...record.aliases]) {
+  const names =
+    record.answerFirst === 'en'
+      ? [record.nameEn, record.nameAr, ...record.aliases]
+      : [record.nameAr, record.nameEn, ...record.aliases];
+  for (const name of names) {
     const folded = normalizeAnswer(name);
     if (!folded || seen.has(folded)) continue;
     seen.add(folded);
@@ -104,8 +166,8 @@ export function bombPictureAnswers(record: BombPictureRecord): string[] {
 
 /**
  * The record for one slot. The job deals the list once, in its own order, and
- * each slot takes the next record no earlier slot took and the library does
- * not already hold. `null` when none is left.
+ * each slot takes the next record of its family no earlier slot took and the
+ * library does not already hold. `null` when none is left.
  */
 export function planBombPicture(input: {
   worldKey: string;
@@ -114,9 +176,12 @@ export function planBombPicture(input: {
   jobId: string;
   taken: Set<string>;
   used: ReadonlySet<string>;
+  /** The slot's family; `food-photo` when not given. */
+  familyKey?: string;
 }): BombPicturePlan | null {
+  const familyKey = input.familyKey ?? BOMB_PICTURE_FAMILY;
   const deck = shuffled(
-    input.records,
+    input.records.filter((record) => record.familyKey === familyKey),
     seededRandom(`bomb-pictures:${input.jobId}`),
   );
   for (const record of deck) {
@@ -176,7 +241,7 @@ export function buildBombPictureCandidate(input: {
     slotKey: written.slotKey || 'item-image',
     subject: record.nameEn,
     subjectAr: record.nameAr,
-    kind: 'object',
+    kind: record.kind,
     mustNotShow,
     ...(written.altText ? { altText: written.altText } : {}),
     pinned: record.image,

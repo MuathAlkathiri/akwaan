@@ -2,6 +2,8 @@ import type { GameplaySubmissionState } from './gameplay-interaction';
 import type { GameplayCommandPayload } from './gameplay-mode.plugin';
 import {
   advanceRyoChallengeState,
+  RYO_COUNT_LEAD_MS,
+  RYO_COUNTDOWN_MS,
   RYO_GAMEPLAY_PLUGIN,
   RYO_TIMER_SECONDS,
   ryoAnsweringTeam,
@@ -710,13 +712,18 @@ describe('RYO gameplay plugin', () => {
       expect(activated.interaction?.deadlineAt?.getTime()).toBe(
         late.getTime() + RYO_TIMER_SECONDS * 1000,
       );
+      // The challenge's first question opens behind the one-time count, and
+      // its window starts when the count ends.
       const opening = RYO_GAMEPLAY_PLUGIN.activatePresentation!(
         { resultsJson: '[]' },
         late,
         activation,
       ) as { interaction?: { deadlineAt?: Date } };
       expect(opening.interaction?.deadlineAt?.getTime()).toBe(
-        late.getTime() + RYO_TIMER_SECONDS * 1000,
+        late.getTime() +
+          RYO_COUNT_LEAD_MS +
+          RYO_COUNTDOWN_MS +
+          RYO_TIMER_SECONDS * 1000,
       );
     });
   });
