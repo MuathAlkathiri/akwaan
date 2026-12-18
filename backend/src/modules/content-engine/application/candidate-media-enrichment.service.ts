@@ -3,6 +3,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
   audioIntentOf,
   gameSoundYoutubeQuery,
+  isVoiceClipIntent,
   CandidateMediaIntent,
   CandidatePinnedAudioClip,
   mediaIntentOf,
@@ -59,6 +60,7 @@ import {
 import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
 import {
   clearYoutubeLead,
+  rankVoiceVideos,
   rankYoutubeVideos,
   YOUTUBE_AUDIO_PROVIDER,
   YOUTUBE_LICENCE_NOTE,
@@ -2127,11 +2129,12 @@ export class CandidateMediaEnrichmentService {
       );
       return [];
     }
-    return rankYoutubeVideos(
+    const ranked = rankYoutubeVideos(
       videos,
       intent.gameTitle ? [intent.gameTitle] : [],
       { minSeconds: GAME_SOUND_MIN_VIDEO_SECONDS },
-    )
+    );
+    return (isVoiceClipIntent(intent) ? rankVoiceVideos(ranked) : ranked)
       .slice(0, YOUTUBE_SUGGESTION_LIMIT)
       .map((video) => ({
         provider: YOUTUBE_AUDIO_PROVIDER,

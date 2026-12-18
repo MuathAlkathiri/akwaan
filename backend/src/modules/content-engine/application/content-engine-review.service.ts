@@ -98,6 +98,10 @@ import {
   withLiveRights,
 } from '../domain/candidate-media-plan';
 import {
+  audioIntentOf,
+  isVoiceClipIntent,
+} from '../domain/candidate-media-intent';
+import {
   familyModalityOf,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
@@ -172,10 +176,28 @@ type PresentableCandidate = object & {
   reviewEvents?: CandidateReviewEvent[];
   publishedContentItemId?: string | null;
   draft?: Record<string, unknown> | null;
+  authoring?: unknown;
   mediaPlan?: Record<string, unknown>[] | null;
   mediaReviewRevision?: number | null;
   mediaEvents?: Record<string, unknown>[] | null;
 };
+
+/**
+ * Marks the slots whose audio asks for a spoken line (`voiceClip: true`), the
+ * only ones the fetch tool prepares clips for, so Admin's voice review takes
+ * no other slot. Read-time only: it is never written to the candidate.
+ */
+const withVoiceClipMarks = (
+  mediaPlan: Record<string, unknown>[] | null | undefined,
+  authoring: unknown,
+): Record<string, unknown>[] =>
+  (mediaPlan ?? []).map((slot) => {
+    const slotKey = typeof slot?.slotKey === 'string' ? slot.slotKey : '';
+    const intent = slotKey ? audioIntentOf(authoring, slotKey) : null;
+    return intent && isVoiceClipIntent(intent)
+      ? { ...slot, voiceClip: true }
+      : slot;
+  });
 
 /** The overlapping question as the reviewer must see it beside «مو مكرر». */
 interface OverlapReferenceText {
@@ -5139,7 +5161,7 @@ export class ContentEngineReviewService {
       reviewRevision: candidate.reviewRevision ?? 0,
       reviewStatus: candidate.reviewStatus ?? 'pending',
       lastInvalidatedAssessments: candidate.lastInvalidatedAssessments ?? null,
-      mediaPlan: candidate.mediaPlan ?? [],
+      mediaPlan: withVoiceClipMarks(candidate.mediaPlan, candidate.authoring),
       mediaReviewRevision: candidate.mediaReviewRevision ?? 0,
       mediaEvents: candidate.mediaEvents ?? [],
       reviewEligibility: this.computeReviewEligibility(

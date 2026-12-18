@@ -211,6 +211,59 @@ export interface CandidateMediaSlot {
    * sends it up; attaching any asset clears it.
    */
   pendingFetch?: CandidateMediaPendingFetch | null;
+  /**
+   * Voice clips the owner's fetch tool cut from the slot's YouTube results,
+   * stored but not attached; the reviewer picks one. Best (lowest rank) first.
+   */
+  preparedClips?: CandidatePreparedClip[] | null;
+  /** Set when the fetch tool finished preparing this slot, clips or none. */
+  preparation?: CandidateVoicePreparation | null;
+}
+
+/** A clip cut where a character speaks, waiting to be chosen. */
+export interface CandidatePreparedClip {
+  videoId: string;
+  /** The slot suggestion it was cut from. */
+  downloadUrl: string;
+  /** The result's place in the slot's ranked list (0 = best). */
+  rank: number;
+  startSeconds: number;
+  seconds: number;
+  transcript?: string;
+  /** What the voice check heard; absent when nobody listened. */
+  voiceOk?: boolean;
+  checkNote?: string;
+  audioUrl: string;
+  asset: CandidateMediaAsset;
+  provenance: CandidateMediaProvenance;
+  rights: CandidateMediaRights;
+  preparedAt: string;
+}
+
+export interface CandidateVoicePreparation {
+  finishedAt: string;
+  /** Per result the tool could not use, why (e.g. «ما لقيت كلام»). */
+  notes: Array<{ videoId: string; note: string }>;
+}
+
+export const MAX_PREPARED_CLIPS = 3;
+
+/**
+ * Adds a prepared clip: one per video (a newer cut replaces the older), best
+ * rank first, at most `MAX_PREPARED_CLIPS`.
+ */
+export function withPreparedClip(
+  clips: readonly CandidatePreparedClip[] | null | undefined,
+  clip: CandidatePreparedClip,
+): CandidatePreparedClip[] {
+  return [
+    ...(Array.isArray(clips) ? clips : []).filter(
+      (entry) => entry.videoId !== clip.videoId,
+    ),
+    clip,
+  ]
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, MAX_PREPARED_CLIPS);
 }
 
 export interface CandidateMediaPendingFetch {
@@ -793,6 +846,8 @@ export function acknowledgeMediaRights(
 export interface CandidateMediaEvent {
   action:
     | 'media_attached'
+    | 'media_clip_prepared'
+    | 'media_preparation_finished'
     | 'media_fetch_requested'
     | 'media_fetch_failed'
     | 'media_reviewed'
