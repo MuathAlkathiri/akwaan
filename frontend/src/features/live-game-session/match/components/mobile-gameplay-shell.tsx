@@ -12,6 +12,7 @@ import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchStageKey } from "../types";
 import { phoneCanAct } from "../phone-turn";
+import { canStartHere, readPicker } from "../next-pick";
 import {
   usePrimeTurnSound,
   useTurnAlertPreference,
@@ -101,11 +102,18 @@ export function mobilePhaseOf(
     // «اقرأ خصمك»'s first question opens behind a count: the phone may answer
     // only once it is visible, so the turn (and its flash) starts then, not
     // over the «3».
+    // «القنبلة» and «مين أقرب» open the same way; their `visibleFrom` is on
+    // the runtime's own state.
     const visibleFrom = Date.parse(
-      String(gameplay.activeRound?.interaction?.prompt?.visibleFrom ?? ""),
+      String(
+        gameplay.activeRound?.interaction?.prompt?.visibleFrom ??
+          (gameplay.modeState as { visibleFrom?: unknown } | undefined)
+            ?.visibleFrom ??
+          "",
+      ),
     );
     if (
-      gameplay.mode?.key === "read-your-opponent" &&
+      COUNTED_MODES.has(gameplay.mode?.key ?? "") &&
       serverNowMs !== undefined &&
       Number.isFinite(visibleFrom) &&
       serverNowMs < visibleFrom
@@ -119,6 +127,23 @@ export function mobilePhaseOf(
   }
   return "waiting";
 }
+
+/** The challenges whose first question opens behind a count. */
+const COUNTED_MODES: ReadonlySet<string> = new Set([
+  "read-your-opponent",
+  "bomb",
+  "closest",
+]);
+
+/**
+ * The challenges played on the phone stage: a white controller under a thin
+ * bar in the team's colour, with «أنت مع …» and the score.
+ */
+export const PHONE_STAGE_MODES: ReadonlySet<string> = new Set([
+  "read-your-opponent",
+  "bomb",
+  "closest",
+]);
 
 const PHASE_LABEL: Record<MobilePhase, string> = {
   ready: "جاهزين",
@@ -169,10 +194,22 @@ export function MobileGameplayShell({
   // fall back to the old header the moment the last question resolves.
   const ryoOnStage =
     (snapshot?.match?.stage.key === "challenge" &&
-      snapshot.gameplay?.mode.key === "read-your-opponent") ||
+      PHONE_STAGE_MODES.has(snapshot.gameplay?.mode.key ?? "")) ||
     (snapshot?.match?.stage.key === "challenge_result" &&
-      snapshot.match.challengeResult?.challengeKey === "read-your-opponent");
-  const framed = ryoOnStage && team !== undefined && identity !== undefined;
+      PHONE_STAGE_MODES.has(snapshot.match.challengeResult?.challengeKey ?? ""));
+  // Picking the next challenge, waiting on whoever picks, and the picker's
+  // «ابدأ التحدي» are drawn on the same frame.
+  const stageKey = snapshot?.match?.stage.key;
+  const picker = readPicker(snapshot?.match);
+  const pickOnStage =
+    picker !== undefined &&
+    picker !== null &&
+    ((stageKey === "board" || stageKey === "challenge_result") ||
+      (stageKey === "preflight" &&
+        (picker.participantId === participantId ||
+          canStartHere(snapshot?.match))));
+  const framed =
+    (ryoOnStage || pickOnStage) && team !== undefined && identity !== undefined;
   const totals = snapshot?.match?.scoring?.matchTotals ?? [];
   const otherTeam = snapshot?.teams.find((item) => item.id !== team?.id);
   const score =
@@ -195,8 +232,12 @@ export function MobileGameplayShell({
           data-testid="mobile-gameplay-shell"
           data-mobile-phase={phase}
           className={cn(
-            "flex min-h-[100dvh] flex-col text-foreground",
-            framed ? "bg-white" : "bg-background",
+            "flex flex-col text-foreground",
+            // A play frame is the whole phone and never scrolls: its screens
+            // give way (the picture first) instead of growing the page.
+            framed
+              ? "h-[100dvh] overflow-hidden bg-white"
+              : "min-h-[100dvh] bg-background",
             // A notch, a home indicator and a browser's disappearing chrome are all
             // the same problem, solved once here rather than in every mechanic.
             "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",

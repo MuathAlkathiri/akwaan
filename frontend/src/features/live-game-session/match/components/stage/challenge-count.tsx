@@ -33,6 +33,59 @@ export function countStepAt(elapsedMs: number): CountStep | undefined {
   return 3;
 }
 
+/** Where a challenge's count stands on the server's clock. */
+export interface ChallengeCountWindow {
+  /** The count's first instant («3»), in server time. */
+  startServerMs: number;
+  /** Negative during the lead. */
+  elapsedMs: number;
+  /** In the lead: the empty disc, never «3» early. */
+  before: boolean;
+  step: CountStep | undefined;
+}
+
+/**
+ * The count before a challenge's first question, read from the server's
+ * `visibleFrom` (the moment the question opens) and the server's clock.
+ *
+ * `undefined` once the question is open, or when there is no `visibleFrom`.
+ * The count itself is the CHALLENGE_COUNT_MS before `visibleFrom`; anything
+ * earlier is the lead (`before`). Every screen derives the same beats, so one
+ * that reloads in the middle joins the count where the room is.
+ */
+export function challengeCountWindow(input: {
+  visibleFrom: string | null | undefined;
+  serverNowMs: number;
+}): ChallengeCountWindow | undefined {
+  if (!input.visibleFrom) return undefined;
+  const visibleMs = Date.parse(input.visibleFrom);
+  if (!Number.isFinite(visibleMs)) return undefined;
+  if (visibleMs - input.serverNowMs <= 0) return undefined;
+  const startServerMs = visibleMs - CHALLENGE_COUNT_MS;
+  const elapsedMs = input.serverNowMs - startServerMs;
+  return {
+    startServerMs,
+    elapsedMs,
+    before: elapsedMs < 0,
+    step: countStepAt(elapsedMs),
+  };
+}
+
+/**
+ * The count's first instant on this device's own `Date.now()` clock, for
+ * `ChallengeCount`: the server's start minus this snapshot's clock offset, so
+ * it is fixed per snapshot rather than drifting with the session's tick.
+ */
+export function countStartOnDevice(
+  window: ChallengeCountWindow,
+  serverAnchorMs: number,
+  snapshotReceivedAtMs: number | undefined,
+): number {
+  return Number.isFinite(serverAnchorMs) && snapshotReceivedAtMs !== undefined
+    ? window.startServerMs - (serverAnchorMs - snapshotReceivedAtMs)
+    : Date.now() - window.elapsedMs;
+}
+
 /**
  * «3، 2، 1، يلا!» in the gold disc.
  *

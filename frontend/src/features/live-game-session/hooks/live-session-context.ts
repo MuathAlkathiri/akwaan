@@ -126,6 +126,18 @@ export interface LiveSessionContextValue {
     armed: boolean,
     assignmentSequence: number,
   ) => Promise<void>;
+  /**
+   * The picker's phone chooses the next challenge. Present only on a phone
+   * (it signs with the player's credential). `commandId` is fixed per tap, so a
+   * retry is a replay.
+   */
+  pickNextChallenge?: (input: {
+    commandId: string;
+    occurrenceIndex: number;
+    slotKey: string;
+  }) => Promise<void>;
+  /** The picker's phone starts the prepared challenge. Phone only. */
+  startPickedChallenge?: (input: { commandId: string }) => Promise<void>;
 }
 
 export const LiveSessionContext = createContext<LiveSessionContextValue | null>(

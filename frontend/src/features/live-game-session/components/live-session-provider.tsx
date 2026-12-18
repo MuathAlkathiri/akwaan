@@ -19,6 +19,10 @@ import {
   setMatchDouble,
 } from "../api/live-session-api";
 import {
+  pickNextChallenge,
+  startPickedChallenge,
+} from "@/features/match-setup/api/unified-match.api";
+import {
   LiveSessionContext,
   type GameplayCommandDelivery,
   type GameplayCommandOptions,
@@ -190,6 +194,45 @@ export function LiveSessionProvider({
       });
       adoptSnapshot(next);
     },
+    [adoptSnapshot, participantCredential, sessionId],
+  );
+
+  // Phone only: both sign with the player's credential, and both send the
+  // Match revision they were decided on.
+  const pickChallenge = useMemo(
+    () =>
+      participantCredential
+        ? async (input: {
+            commandId: string;
+            occurrenceIndex: number;
+            slotKey: string;
+          }) => {
+            const match = snapshotRef.current?.match;
+            if (!match) return;
+            adoptSnapshot(
+              await pickNextChallenge(sessionId, participantCredential, {
+                ...input,
+                expectedMatchRevision: match.revision,
+              }),
+            );
+          }
+        : undefined,
+    [adoptSnapshot, participantCredential, sessionId],
+  );
+  const startChallenge = useMemo(
+    () =>
+      participantCredential
+        ? async (input: { commandId: string }) => {
+            const match = snapshotRef.current?.match;
+            if (!match) return;
+            adoptSnapshot(
+              await startPickedChallenge(sessionId, participantCredential, {
+                ...input,
+                expectedMatchRevision: match.revision,
+              }),
+            );
+          }
+        : undefined,
     [adoptSnapshot, participantCredential, sessionId],
   );
 
@@ -399,6 +442,8 @@ export function LiveSessionProvider({
       adoptSnapshot,
       resync,
       setMatchDouble: updateMatchDouble,
+      pickNextChallenge: pickChallenge,
+      startPickedChallenge: startChallenge,
     }),
     [
       command,
@@ -417,6 +462,8 @@ export function LiveSessionProvider({
       resync,
       updateMatchDouble,
       sendContentSignal,
+      pickChallenge,
+      startChallenge,
     ],
   );
 

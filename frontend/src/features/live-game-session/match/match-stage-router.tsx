@@ -52,6 +52,10 @@ import { UnifiedChallengeResultStage } from "./components/unified-challenge-resu
 import { UnifiedChallengeStage } from "./components/unified-challenge-stage";
 import { UnifiedMatchComplete } from "./components/unified-match-complete";
 import { ParticipantWaiting } from "./components/participant-waiting";
+import {
+  usePhoneNextPick,
+  usePhonePickerStart,
+} from "./components/next-pick-stage";
 import { UnifiedPreflightStage } from "./components/unified-preflight-stage";
 import type { MatchActor } from "./types";
 import { CountdownSurfaceProvider } from "./components/countdown-presentation";
@@ -80,6 +84,11 @@ export function MatchStageRouter({
 }) {
   const laptopScreen = useLaptopBoard();
   const { snapshot, error, resync } = useLiveSession();
+  // Picking and starting the next challenge from a phone; `null` keeps the
+  // phone's own wait (no picker named, or an older server).
+  const phoneParticipant = actor === "participant" ? participantId : undefined;
+  const phonePick = usePhoneNextPick(phoneParticipant);
+  const phoneStart = usePhonePickerStart(phoneParticipant);
 
   if (!snapshot) {
     return (
@@ -133,9 +142,11 @@ export function MatchStageRouter({
     // The board is the host's screen. A phone between challenges waits instead,
     // on the page it joined on, with its socket open.
     content = isPhone ? (
-      <ParticipantWaiting
-        {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
-      />
+      (phonePick ?? (
+        <ParticipantWaiting
+          {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
+        />
+      ))
     ) : (
       <UnifiedBoard actor={actor} />
     );
@@ -149,6 +160,8 @@ export function MatchStageRouter({
       <ParticipantWaiting
         {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
       />
+    ) : isPhone && phoneStart ? (
+      phoneStart
     ) : (
       <UnifiedPreflightStage
         actor={actor}
@@ -161,7 +174,7 @@ export function MatchStageRouter({
     // A phone gets one screen that is both the result and the wait for whatever
     // comes next — no second page, no redirect, same socket.
     content = isPhone ? (
-      <ParticipantWaiting
+      phonePick ?? <ParticipantWaiting
         {...(match.challengeResult
           ? { challengeResult: match.challengeResult }
           : {})}

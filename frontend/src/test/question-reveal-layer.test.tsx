@@ -174,63 +174,28 @@ describe("QuestionRevealLayer", () => {
     expect(card.closest("[data-watch-only]")).toBeNull();
   });
 
-  it("bomb renders the flash banner, not the centred card, and hides after 1.2 s", () => {
-    // The real bomb adapter, reading what the plugin projects: the room's
-    // screen gets a banner over the live question, never the paused card.
-    const snap = snapshot("bomb", {
-      phase: "ready",
-      lastOutcomeJson: JSON.stringify({
-        itemIndex: 0,
-        teamId: "team-alpha",
-        outcome: "correct",
-        correctAnswer: "ميسي",
-        resolvedAt: RESOLVED_AT,
-      }),
-    });
-    clock.now = T0 + 1_000;
-    const { rerender } = render(tree(snap, "shared-screen"));
-    const flash = screen.getByTestId("question-reveal-flash");
-    expect(flash).toContainElement(screen.getByTestId("question-reveal"));
-    expect(screen.getByTestId("question-reveal-answer")).toHaveTextContent(
-      "ميسي",
-    );
-    expect(screen.getByText("القنبلة")).toBeTruthy();
-
-    clock.now = T0 + 1_300;
-    rerender(tree(snap, "shared-screen"));
-    expect(screen.queryByTestId("question-reveal")).toBeNull();
-    expect(screen.queryByTestId("question-reveal-flash")).toBeNull();
-  });
-
-  it("a bomb wrong attempt shows no card anywhere and only sounds on the stage", () => {
-    // Spec §6b: the mic re-listens, so misses are frequent; the phone keeps its
-    // own message and the room's screen only hears it.
-    const vibrate = vi.fn();
-    Object.defineProperty(navigator, "vibrate", {
-      value: vibrate,
-      configurable: true,
-    });
-    const snap = snapshot("bomb", {
-      phase: "ready",
-      lastOutcomeJson: JSON.stringify({
-        itemIndex: 0,
-        teamId: "team-alpha",
-        outcome: "wrong",
-        resolvedAt: RESOLVED_AT,
-      }),
-    });
-    clock.now = T0 + 300;
-    const stage = render(tree(snap, "shared-screen"));
-    expect(screen.queryByTestId("question-reveal")).toBeNull();
-    expect(screen.queryByTestId("question-reveal-flash")).toBeNull();
-    expect(cue.play).toHaveBeenCalledTimes(1);
-    expect(cue.play).toHaveBeenCalledWith("answer-wrong");
-    stage.unmount();
-
-    render(tree(snap, "participant"));
-    expect(screen.queryByTestId("question-reveal")).toBeNull();
-    expect(vibrate).not.toHaveBeenCalled();
-    Reflect.deleteProperty(navigator, "vibrate");
+  it("leaves القنبلة to its own screen: no card, no banner, no cue from the layer", () => {
+    // Redesign batch 2 (owner 2026-12-18): the bomb's own screen shows the
+    // answer as it flies, and its TV-only sounds (use-bomb-tv-sounds) play
+    // right and wrong. The shared layer must not draw or sound over it.
+    for (const outcome of ["correct", "wrong"]) {
+      const snap = snapshot("bomb", {
+        phase: "ready",
+        lastOutcomeJson: JSON.stringify({
+          itemIndex: 0,
+          teamId: "team-alpha",
+          outcome,
+          ...(outcome === "correct" ? { correctAnswer: "ميسي" } : {}),
+          resolvedAt: RESOLVED_AT,
+        }),
+      });
+      clock.now = T0 + 300;
+      const stage = render(tree(snap, "shared-screen"));
+      expect(screen.queryByTestId("question-reveal")).toBeNull();
+      expect(screen.queryByTestId("question-reveal-flash")).toBeNull();
+      stage.unmount();
+    }
+    expect(cue.play).not.toHaveBeenCalled();
   });
 
   it("leaves the mechanic a direct child of the stage, with no box interposed", () => {

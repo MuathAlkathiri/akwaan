@@ -17,6 +17,8 @@ import {
 import { useLiveSession } from "../../hooks/live-session-context";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
+import { pickerTvLine, readPicker } from "../next-pick";
+import { PlayerAvatar } from "./stage/player-badge";
 import {
   ChallengeResultActionContext,
   type ChallengeResultContinueAction,
@@ -167,6 +169,33 @@ export function UnifiedChallengeResultStage({
         }
       : null;
 
+  // Who picks next from their phone, under the result on the room's screen.
+  const picker = readPicker(match);
+  const pickerPerson = picker
+    ? snapshot.participants.find((person) => person.id === picker.participantId)
+    : undefined;
+  const pickerLine =
+    picker && !isFinalPosition && actor !== "participant"
+      ? pickerTvLine({
+          isCaptain: picker.isCaptain,
+          teamName: teamName(snapshot, picker.teamId),
+          ...(pickerPerson ? { personName: pickerPerson.displayName } : {}),
+        })
+      : undefined;
+  const pickerBadge = pickerLine && picker ? (
+    <p
+      data-testid="challenge-result-picker"
+      className="mx-auto inline-flex min-h-[52px] items-center gap-3 self-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white py-1 pe-6 ps-1.5 font-play text-[24px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+    >
+      <PlayerAvatar
+        avatarKey={pickerPerson?.avatarKey}
+        slot={teamIdentityOf(picker.teamId, snapshot.teams).slot}
+        size={44}
+      />
+      {pickerLine}
+    </p>
+  ) : null;
+
   const eyebrow = [occurrenceLabel(result.occurrenceIndex), result.worldName]
     .filter(Boolean)
     .join(" · ");
@@ -240,6 +269,8 @@ export function UnifiedChallengeResultStage({
         )}
       </ChallengeResultActionContext.Provider>
 
+      {pickerBadge}
+
       {error && (
         <Alert variant="destructive" role="alert">
           <AlertDescription className="font-bold">{error}</AlertDescription>
@@ -267,13 +298,13 @@ export function UnifiedChallengeResultStage({
               {continueAction.label}
             </Button>
           </div>
-        ) : (
+        ) : pickerBadge ? null : (
           <p className="text-center text-small font-bold text-muted-foreground">
             بانتظار المضيف للمتابعة…
           </p>
         ))}
 
-      {bannerOwnsContinue && !continueAction && (
+      {bannerOwnsContinue && !continueAction && !pickerBadge && (
         <p className="text-center text-small font-bold text-muted-foreground">
           بانتظار المضيف للمتابعة…
         </p>

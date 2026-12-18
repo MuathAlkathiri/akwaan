@@ -512,6 +512,13 @@ describe('a mechanic may own more than one deadline window', () => {
         });
         continue;
       }
+      if (plugin.key === 'closest') {
+        // The held reveal moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          revealed: 'advance-closest-item',
+        });
+        continue;
+      }
       // No other mechanic declares a per-phase map, so each still arms its one
       // command in its one set of phases.
       expect(declaration.commandTypeByPhase).toBeUndefined();

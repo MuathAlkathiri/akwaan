@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { getMediaUrl } from "@/lib/api/media-url";
 import type { TeamSlot } from "@/lib/team-identity";
@@ -9,7 +9,13 @@ import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../hooks/live-session-context";
 import { authoredText } from "../authored-text";
 import { worldRayColor } from "../match/lobby-world-rays";
-import { ChallengeCount } from "../match/components/stage/challenge-count";
+import {
+  ChallengeAbortSlotContext,
+  ChallengeRayColorContext,
+  useStageRayColor,
+} from "../match/components/stage/stage-context";
+import { ChallengeTvCount } from "../match/components/stage/challenge-count-screens";
+import { PlayerAvatar } from "../match/components/stage/player-badge";
 import {
   DrawnPhone,
   NextArrow,
@@ -23,15 +29,12 @@ import {
   TeamsStage,
   type StageTeam,
 } from "../match/components/stage/teams-stage";
-import { WorldRays } from "@/components/akwaan/world-rays";
 import styles from "../match/components/stage/stage.module.css";
 import type { RyoItem, RyoPoints } from "./ryo-view-model";
 
-/**
- * The shared screen's way back to the board, lent to the challenge so it sits
- * in the challenge's own top row instead of under its stage.
- */
-export const ChallengeAbortSlotContext = createContext<ReactNode>(null);
+// Shared with every challenge on the phone stage; re-exported for the callers
+// that already import them from here.
+export { ChallengeAbortSlotContext, ChallengeRayColorContext };
 
 /** One of the two teams, as the shared screen draws it. */
 export interface RyoTvTeam {
@@ -44,17 +47,8 @@ export interface RyoTvTeam {
   locked: boolean;
 }
 
-/**
- * The World's ray colour for the challenge on screen, lent by the stage that
- * knows the World (`UnifiedChallengeStage`). Anywhere else — the explainer, a
- * test — the default lavender.
- */
-export const ChallengeRayColorContext = createContext<string | undefined>(
-  undefined,
-);
-
 export function useRyoRayColor(): string {
-  return useContext(ChallengeRayColorContext) ?? worldRayColor(undefined);
+  return useStageRayColor();
 }
 
 /**
@@ -153,34 +147,15 @@ export function RyoTvCount({
   rayColor: string;
   onStep?: (step: 0 | 1 | 2 | 3) => void;
 }) {
-  const abort = useContext(ChallengeAbortSlotContext);
   return (
-    <div
-      data-testid="ryo-tv-count"
-      className="relative isolate flex min-h-[635px] flex-1 flex-col items-center overflow-hidden rounded-[28px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white"
-    >
-      <WorldRays color={rayColor} centerY="44%" className="-z-10" />
-      <div className="absolute end-4 top-4 flex items-center gap-3">
-        {abort}
-      </div>
-      <h1 className="mt-[26px] font-play text-[34px] font-bold leading-[46px] text-[hsl(var(--brand-navy))]">
-        اقرأ خصمك
-      </h1>
-      <div className="absolute left-1/2 top-[116px] -translate-x-1/2">
-        <ChallengeCount startAt={startAt} size="tv" {...(onStep ? { onStep } : {})} />
-      </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto flex h-[300px] max-w-[1060px] justify-between">
-        {teams.map((team, index) => (
-          <div
-            key={team.id}
-            className={cn("-mb-[110px] self-end", styles.countRise)}
-            style={{ animationDelay: `${index * 120}ms` }}
-          >
-            <DrawnPhone slot={team.slot} state="waiting" tilt={index === 0 ? 6 : -6} />
-          </div>
-        ))}
-      </div>
-    </div>
+    <ChallengeTvCount
+      title="اقرأ خصمك"
+      testId="ryo-tv-count"
+      teams={teams}
+      startAt={startAt}
+      rayColor={rayColor}
+      {...(onStep ? { onStep } : {})}
+    />
   );
 }
 
@@ -413,6 +388,7 @@ export function RyoTvAfter({
   lastItem,
   navigatorLine,
   navigatorSlot,
+  navigatorAvatarKey,
   onAdvance,
   advancing,
 }: {
@@ -426,6 +402,8 @@ export function RyoTvAfter({
   /** «كابتن … ينقلنا», from the server's navigator; absent when nobody is. */
   navigatorLine?: string;
   navigatorSlot?: TeamSlot;
+  /** The navigator's character, drawn beside the line. */
+  navigatorAvatarKey?: string;
   /** Present only where the server lets this screen move the room on. */
   onAdvance?: () => void;
   advancing?: boolean;
@@ -517,7 +495,12 @@ export function RyoTvAfter({
                 data-testid="ryo-tv-navigator"
                 className="flex max-w-[300px] items-center gap-[9px] font-play text-[20px] font-bold leading-[30px] text-[hsl(var(--brand-navy))]"
               >
-                {navigatorSlot && <PhoneGlyph slot={navigatorSlot} />}
+                {navigatorSlot &&
+                  (navigatorAvatarKey ? (
+                    <PlayerAvatar avatarKey={navigatorAvatarKey} slot={navigatorSlot} size={36} />
+                  ) : (
+                    <PhoneGlyph slot={navigatorSlot} />
+                  ))}
                 <bdi className="line-clamp-2">{navigatorLine}</bdi>
               </span>
             )}

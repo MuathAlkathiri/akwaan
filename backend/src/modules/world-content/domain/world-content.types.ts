@@ -141,6 +141,9 @@ export const CLOSEST_VALUE_DISPLAY_FORMATS = [
 export type ClosestValueDisplayFormat =
   (typeof CLOSEST_VALUE_DISPLAY_FORMATS)[number];
 
+/** Most characters of a between-anchors answer label. */
+export const CLOSEST_ANSWER_LABEL_MAX_LENGTH = 40;
+
 export type ClosestSliderConfig =
   | {
       mode: 'numeric-range';
@@ -160,6 +163,11 @@ export type ClosestSliderConfig =
       step?: number;
       leftAnchor: string;
       rightAnchor: string;
+      /**
+       * Optional: the answer in words («22 فبراير»), shown only on the reveal.
+       * Absent or empty shows nothing in its place.
+       */
+      answerLabel?: string;
     }
   | {
       /**

@@ -1,4 +1,4 @@
-import type { MechanicBenchFixture } from "./types";
+import type { BenchRuntime, MechanicBenchFixture } from "./types";
 
 /** Illustrative only — layout review, not verified content. */
 const PROMPT =
@@ -70,12 +70,148 @@ const items = [
   },
 ];
 
+const NOW_MS = Date.parse("2026-12-15T18:00:00.000Z");
+const at = (offsetMs: number) => new Date(NOW_MS + offsetMs).toISOString();
+
+const NUMBER_ITEM = {
+  id: "closest-num",
+  prompt: "كم فيلم في «ملحمة اللانهاية» من أفلام MCU؟",
+  slider: { mode: "numeric-range", min: 10, max: 40, step: 1, unit: "فيلم" },
+};
+/** A number question that comes with its own picture. */
+const NUMBER_PICTURE_ITEM = {
+  ...NUMBER_ITEM,
+  id: "closest-num-pic",
+  prompt: "كم مقعد في هالملعب؟",
+  media: { type: "image", url: "http://localhost:3477/tutorial-media/bomb/football/anfield.jpg", altText: "صورة" },
+  slider: { mode: "numeric-range", min: 20000, max: 80000, step: 500, unit: "مقعد" },
+};
+/** A number between two named references at the ends of the range. */
+const NUMBER_REFS_ITEM = {
+  id: "closest-num-refs",
+  prompt: "قدّر ضرر السلاح الثالث",
+  slider: { mode: "numeric-range", min: 20, max: 80, step: 1, unit: "ضرر", leftAnchor: "المسدس", rightAnchor: "القناصة" },
+};
+const HUE_ITEM = {
+  id: "closest-hue",
+  prompt: "وش كان لون المظلة؟",
+  media: { type: "image", url: "http://localhost:3477/tutorial-media/bomb/football/anfield.jpg", altText: "صورة" },
+  slider: { mode: "colour-hue", min: 0, max: 359, step: 1 },
+};
+const LINE_ITEM = {
+  id: "closest-line",
+  prompt: "وين يوم التأسيس في السنة؟",
+  slider: { mode: "between-anchors", min: 0, max: 100, step: 1, leftAnchor: "1 يناير", rightAnchor: "31 ديسمبر" },
+};
+
+/** One «مين أقرب» state on the bench. */
+function state(
+  item: object,
+  extra: Record<string, unknown>,
+  options: { availableActions?: string[]; navigator?: unknown; itemIndex?: number } = {},
+): BenchRuntime {
+  return {
+    status: "round-active",
+    scope: { name: "أبطال خارقين" },
+    modeState: {
+      ...base,
+      currentItemIndex: options.itemIndex ?? 1,
+      currentItemJson: JSON.stringify(item),
+      submissionStatusJson: JSON.stringify({ "team-a": false, "team-b": false }),
+      phase: "answering",
+      deadlineAt: at(25_000),
+      ...extra,
+    },
+    activeRound: round,
+    ...(options.availableActions ? { availableActions: options.availableActions } : {}),
+    ...(options.navigator !== undefined ? { navigator: options.navigator } : {}),
+  } as BenchRuntime;
+}
+
+const NAVIGATOR = { teamId: "team-a", participantId: "p-a1", isCaptain: true };
+const NAV_PLAYER = { teamId: "team-a", participantId: "p-a2", isCaptain: false };
+
+const numberReveal = (tie: boolean) =>
+  JSON.stringify({
+    correctValue: 23,
+    answers: { "team-a": 21, "team-b": tie ? 25 : 28 },
+    distances: { "team-a": 2, "team-b": tie ? 2 : 5 },
+    winnerTeamId: "team-a",
+    tie: false,
+    ...(tie ? { decidedBy: "first-answer" } : {}),
+  });
+
+const revealed = (item: object, resultJson: string, navigator: unknown = NAVIGATOR) =>
+  state(
+    item,
+    {
+      phase: "revealed",
+      deadlineAt: null,
+      advanceAt: at(14_000),
+      submissionStatusJson: JSON.stringify({ "team-a": true, "team-b": true }),
+      revealedResultJson: resultJson,
+    },
+    { navigator },
+  );
+
+const hueResult = JSON.stringify({
+  correctValue: 210,
+  sliderMode: "colour-hue",
+  answers: { "team-a": 200, "team-b": 120 },
+  distances: { "team-a": 10, "team-b": 90 },
+  winnerTeamId: "team-a",
+  tie: false,
+});
+const lineResult = (label: boolean) =>
+  JSON.stringify({
+    correctValue: 14,
+    answers: { "team-a": 30, "team-b": 12 },
+    distances: { "team-a": 16, "team-b": 2 },
+    winnerTeamId: "team-b",
+    tie: false,
+    ...(label ? { answerLabel: "22 فبراير" } : {}),
+  });
+
+const voiceTurn = (listening: boolean) =>
+  state(
+    { ...VOICE_ITEM, media: { type: "audio", url: "http://localhost:3477/tutorial-media/bomb/music/missing.mp3" } },
+    {
+      voiceTurnTeamId: "team-a",
+      ...(listening
+        ? { recordOpensAt: at(5_000) }
+        : { recordOpensAt: at(-2_000), deadlineAt: at(14_000) }),
+    },
+    { itemIndex: 2 },
+  );
+
 export const closest: MechanicBenchFixture = {
   modeKey: "closest",
   challengeKey: "closest",
   challengeName: "مين أقرب",
   requiresPhones: true,
   challenge: {
+    number: state(NUMBER_ITEM, {
+      submissionStatusJson: JSON.stringify({ "team-a": true, "team-b": false }),
+    }),
+    "number-picture": state(NUMBER_PICTURE_ITEM, {}),
+    "number-refs": state(NUMBER_REFS_ITEM, {}),
+    "number-reveal": revealed(NUMBER_ITEM, numberReveal(false)),
+    "number-tie": revealed(NUMBER_ITEM, numberReveal(true)),
+    // The colour on screen, then grey once its moment passes.
+    "hue-show": state(HUE_ITEM, { mediaGreyAt: at(3_000) }),
+    hue: state(HUE_ITEM, {
+      mediaGreyAt: at(-3_000),
+      submissionStatusJson: JSON.stringify({ "team-a": false, "team-b": true }),
+    }),
+    "hue-reveal": revealed(HUE_ITEM, hueResult),
+    line: state(LINE_ITEM, {}),
+    "line-reveal": revealed(LINE_ITEM, lineResult(true), NAV_PLAYER),
+    // A place whose author gave no name: nothing under the track.
+    "line-reveal-nolabel": revealed(LINE_ITEM, lineResult(false)),
+    "voice-hear": voiceTurn(true),
+    "voice-turn": voiceTurn(false),
+    "count-before": state(NUMBER_ITEM, { visibleFrom: at(3_250) }, { itemIndex: 0 }),
+    count: state(NUMBER_ITEM, { visibleFrom: at(1_700) }, { itemIndex: 0 }),
     // Question 2 with a running clock; one team has locked its estimate.
     question: {
       status: "round-active",
@@ -116,6 +252,69 @@ export const closest: MechanicBenchFixture = {
       },
       activeRound: round,
     },
+  },
+  phone: {
+    number: {
+      participantId: "p-a1",
+      runtime: state(NUMBER_ITEM, { isAssignedActor: true, actorTeamId: "team-a" }, { availableActions: ["mode:submit-estimate"] }),
+    },
+    hue: {
+      participantId: "p-a1",
+      runtime: state(HUE_ITEM, { mediaGreyAt: at(-3_000), isAssignedActor: true, actorTeamId: "team-a" }, { availableActions: ["mode:submit-estimate"] }),
+    },
+    line: {
+      participantId: "p-a1",
+      runtime: state(LINE_ITEM, { isAssignedActor: true, actorTeamId: "team-a" }, { availableActions: ["mode:submit-estimate"] }),
+    },
+    // Sarah watches Mohammed place the pointer.
+    watching: {
+      participantId: "p-a2",
+      runtime: state(NUMBER_ITEM, { isAssignedActor: false, actorTeamId: "team-a" }, { availableActions: ["mode:submit-estimate"] }),
+    },
+    locked: {
+      participantId: "p-a1",
+      runtime: state(NUMBER_ITEM, {
+        isAssignedActor: true,
+        actorTeamId: "team-a",
+        ownSubmittedValue: 21,
+        submissionStatusJson: JSON.stringify({ "team-a": true, "team-b": false }),
+      }),
+    },
+    voice: {
+      participantId: "p-a1",
+      runtime: (() => {
+        const turn = voiceTurn(false);
+        return {
+          ...turn,
+          availableActions: ["mode:submit-voice-mimic"],
+          modeState: { ...turn.modeState, isAssignedActor: true, actorTeamId: "team-a" },
+        } as BenchRuntime;
+      })(),
+    },
+    // The navigator's phone: the way on is his to press.
+    "reveal-navigator": {
+      participantId: "p-a1",
+      runtime: {
+        ...revealed(NUMBER_ITEM, numberReveal(false)),
+        availableActions: ["mode:advance-closest-item"],
+        modeState: {
+          ...revealed(NUMBER_ITEM, numberReveal(false)).modeState,
+          actorTeamId: "team-a",
+        },
+      } as BenchRuntime,
+    },
+    // Everyone else: «كابتن … ينقلنا…».
+    "reveal-other": {
+      participantId: "p-b1",
+      runtime: {
+        ...revealed(NUMBER_ITEM, numberReveal(false)),
+        modeState: {
+          ...revealed(NUMBER_ITEM, numberReveal(false)).modeState,
+          actorTeamId: "team-b",
+        },
+      } as BenchRuntime,
+    },
+    count: { participantId: "p-a1", runtime: state(NUMBER_ITEM, { visibleFrom: at(1_700) }, { itemIndex: 0 }) },
   },
   result: {
     winnerTeamId: "team-a",

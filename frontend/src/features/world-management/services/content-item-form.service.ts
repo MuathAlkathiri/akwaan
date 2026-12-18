@@ -882,6 +882,11 @@ export interface AnswerFormState {
   closestUnit: string;
   closestLeftAnchor: string;
   closestRightAnchor: string;
+  /**
+   * «اسم الجواب»: the between-anchors answer in words («22 فبراير»), shown on
+   * the reveal only. Empty means the reveal shows no label.
+   */
+  closestAnswerLabel: string;
 }
 
 export function emptyAnswerState(
@@ -920,6 +925,7 @@ export function emptyAnswerState(
     closestUnit: "",
     closestLeftAnchor: "",
     closestRightAnchor: "",
+    closestAnswerLabel: "",
   };
 }
 
@@ -1010,6 +1016,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
             displayFormat?: "number" | "calendar-year";
             leftAnchor?: string;
             rightAnchor?: string;
+            answerLabel?: string;
           };
         }
       | undefined
@@ -1103,6 +1110,10 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
       closestUnit: closestSlider?.unit ?? "",
       closestLeftAnchor: closestSlider?.leftAnchor ?? "",
       closestRightAnchor: closestSlider?.rightAnchor ?? "",
+      closestAnswerLabel:
+        closestSlider?.mode === "between-anchors"
+          ? (closestSlider.answerLabel ?? "")
+          : "",
     },
     rakkibha: toRakkibhaFormState(
       item.mechanicPayload as RakkibhaPayload | undefined,
@@ -1582,6 +1593,14 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
                                   values.answer.closestLeftAnchor.trim(),
                                 rightAnchor:
                                   values.answer.closestRightAnchor.trim(),
+                                ...(values.answer.closestInteraction ===
+                                  "between-anchors" &&
+                                values.answer.closestAnswerLabel.trim()
+                                  ? {
+                                      answerLabel:
+                                        values.answer.closestAnswerLabel.trim(),
+                                    }
+                                  : {}),
                               }),
                         ...(values.answer.closestInteraction ===
                         "numeric-references"

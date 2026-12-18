@@ -27,6 +27,8 @@ const messages: Record<string, string> = {
   MATCH_CANCELLED: "هذه المباراة انلغت.",
   SESSION_NOT_ACTIVE: "ابدأ الجلسة الأول، بعدها أنشئ المباراة.",
   MATCH_STAGE_INVALID: "هذا الإجراء مو متاح في هالمرحلة.",
+  MATCH_CONCURRENT_MODIFICATION: "سبقكم جهاز ثاني. نجيب آخر حالة الحين.",
+  MATCH_PICK_FORBIDDEN: "الاختيار لغيرك هالمرة.",
 
   // The mechanic itself cannot be launched.
   CHALLENGE_NOT_LAUNCHABLE: "هذا التحدي غير متاح للعب حاليًا.",
@@ -49,6 +51,7 @@ const messages: Record<string, string> = {
     "الخانة المجهّزة تغيّرت. ارجع للوحة واختار من جديد.",
   MATCH_REQUIRES_TWO_TEAMS: "المباراة تحتاج فريقين نشطين.",
   TEAM_NEEDS_MORE_PLAYERS: "أحد الفريقين يحتاج لاعبين متصلين زيادة.",
+  MATCH_CHALLENGE_NOT_READY: "أحد الفريقين يحتاج لاعبين متصلين زيادة.",
   TEAM_HAS_TOO_MANY_PLAYERS: "أحد الفريقين عنده لاعبين متصلين أكثر من اللازم.",
 
   // Content: the mechanic works, its Scope pool does not have enough for it.

@@ -267,6 +267,16 @@ export interface GameplayRuntimeSnapshot {
     participantId: string;
     isCaptain: boolean;
   } | null;
+  /**
+   * Who moves the room on while an advance is pending (RYO between items,
+   * «مين أقرب» revealed): that team's captain, or the next connected player
+   * in turn. `null` when nobody on that team is connected; absent otherwise.
+   */
+  navigator?: {
+    teamId: string;
+    participantId: string;
+    isCaptain: boolean;
+  } | null;
 }
 
 export type LiveSessionJoinPolicy = "explicit" | "balanced" | "host-assigned";

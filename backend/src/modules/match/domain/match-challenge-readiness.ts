@@ -20,3 +20,22 @@ export interface MatchChallengeReadinessRequirement {
   /** True when a joined-but-disconnected phone does not count. */
   requiresConnectedPresence: boolean;
 }
+
+/**
+ * The floor under every challenge: one player on each side.
+ *
+ * Starting the session is deliberately not blocked — the waiting room lets a
+ * host begin with a side empty, because the QR stays up on the challenge screen
+ * for whoever is late. So the block lives at the challenge instead, where it
+ * would otherwise be played by a team that cannot answer it.
+ *
+ * It asks for a team-assigned player and not a connected one. A mechanic that
+ * needs no phones has no reason to care whether a screen is awake, and a
+ * mechanic that does care states its own requirement, which wins over this.
+ */
+export const EVERY_TEAM_NEEDS_A_PLAYER: MatchChallengeReadinessRequirement = {
+  minParticipantsPerTeam: 1,
+  requiresBothTeams: true,
+  requiresTeamAssignment: true,
+  requiresConnectedPresence: false,
+};

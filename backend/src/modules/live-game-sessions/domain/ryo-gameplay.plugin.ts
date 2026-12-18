@@ -1,4 +1,8 @@
-import { CHALLENGE_COUNT_LEAD_MS, CHALLENGE_COUNT_MS } from './challenge-count';
+import {
+  assertChallengeItemVisible,
+  CHALLENGE_COUNT_LEAD_MS,
+  CHALLENGE_COUNT_MS,
+} from './challenge-count';
 import {
   GameplayCommandPayload,
   GameplayCommandResult,
@@ -76,12 +80,7 @@ export function assertRyoItemVisible(
   prompt: { visibleFrom?: Date },
   now: Date,
 ): void {
-  if (prompt.visibleFrom && now.getTime() < prompt.visibleFrom.getTime()) {
-    throw new LiveSessionDomainError(
-      'RYO_ITEM_NOT_STARTED',
-      'The question has not started yet',
-    );
-  }
+  assertChallengeItemVisible(prompt.visibleFrom, now, 'RYO_ITEM_NOT_STARTED');
 }
 
 /** Opens the next item, or ends the challenge, after a reveal. */

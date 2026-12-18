@@ -34,6 +34,7 @@ export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
   "la-tahriqha",
   "first-note",
   "read-your-opponent",
+  "closest",
 ]);
 
 /**
@@ -42,6 +43,8 @@ export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
  */
 const ABORT_IN_TOP_ROW_MODES: ReadonlySet<string> = new Set([
   "read-your-opponent",
+  "bomb",
+  "closest",
 ]);
 
 /**
@@ -111,7 +114,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
   const selfFramed = SELF_FRAMED_MODES.has(modeKey);
   // Rays are drawn on the host's screens only.
   const RayColor =
-    actor !== "participant" && modeKey === "read-your-opponent"
+    actor !== "participant" && abortInTopRow
       ? CurrentChallengeRayColor
       : Fragment;
   const abortButton = (compact: boolean) => (

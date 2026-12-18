@@ -810,7 +810,18 @@ export class LiveGameSession {
     }
   }
 
-  startTurn(teamId: string, reason: string, now: Date): void {
+  /**
+   * `clockStartsAt`, when later than `now`, gives the team the turn now and
+   * starts its clock burning only then (القنبلة's count before the first
+   * question). The clock reads as running with a future `startedAt`; nothing is
+   * consumed before it, and its expiry is that instant plus the budget.
+   */
+  startTurn(
+    teamId: string,
+    reason: string,
+    now: Date,
+    clockStartsAt?: Date,
+  ): void {
     this.assertStatus(['active'], now);
     if (this.state.currentTurn && !this.state.currentTurn.endedAt) {
       throw new LiveSessionDomainError(
@@ -818,7 +829,7 @@ export class LiveGameSession {
         'End or switch the active turn before starting another',
       );
     }
-    this.activateTeam(teamId, reason, now);
+    this.activateTeam(teamId, reason, now, clockStartsAt);
   }
 
   pauseTurn(now: Date): void {
@@ -998,7 +1009,12 @@ export class LiveGameSession {
     return LiveGameSession.restore(this.state, this.rules).state;
   }
 
-  private activateTeam(teamId: string, reason: string, now: Date): void {
+  private activateTeam(
+    teamId: string,
+    reason: string,
+    now: Date,
+    clockStartsAt?: Date,
+  ): void {
     const team = this.requireTeam(teamId);
     const clock = TeamClock.restore(team.clock);
     // Eligibility is about the team, not its budget. A Match outlives its
@@ -1024,7 +1040,11 @@ export class LiveGameSession {
         'Only the active team clock may run',
       );
     }
-    clock.start(now);
+    clock.start(
+      clockStartsAt && clockStartsAt.getTime() > now.getTime()
+        ? clockStartsAt
+        : now,
+    );
     team.clock = clock.serialize();
     const turn: LiveSessionTurnState = {
       sequence: (this.state.currentTurn?.sequence ?? 0) + 1,

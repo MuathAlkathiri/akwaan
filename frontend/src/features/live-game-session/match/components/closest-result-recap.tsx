@@ -8,6 +8,7 @@ import { hueColour } from "../../closest-colour";
 import {
   CLOSEST_VOICE_MIMIC_MODE,
   formatClosestValue,
+  type ClosestSlider,
 } from "../../closest-value";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
@@ -17,6 +18,13 @@ interface ClosestRecapItem {
   correctValue: number;
   /** Present for «تذكّر اللون» (hues) and «تقليد الصوت» (0–100% scores). */
   sliderMode?: "colour-hue" | "voice-mimic";
+  /**
+   * The item's public slider (unit, range, anchors), when the server sends it:
+   * values are then written exactly as they were during play.
+   */
+  slider?: ClosestSlider;
+  /** `between-anchors` only, when authored: the answer in words. */
+  answerLabel?: string;
   answers: Record<string, number | null>;
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
@@ -33,6 +41,44 @@ function isColour(item: ClosestRecapItem) {
 
 function isVoiceMimic(item: ClosestRecapItem) {
   return item.sliderMode === CLOSEST_VOICE_MIMIC_MODE;
+}
+
+function isAnchors(item: ClosestRecapItem) {
+  return item.slider?.mode === "between-anchors";
+}
+
+/** A place between two anchors: a small track with the dot where it sat. */
+function AnchorPlace({
+  slider,
+  value,
+  testId,
+}: {
+  slider: ClosestSlider;
+  value: number;
+  testId?: string;
+}) {
+  const span = slider.max - slider.min;
+  const at =
+    span > 0 ? Math.max(0, Math.min(1, (value - slider.min) / span)) : 0.5;
+  const percent = Math.round(at * 100);
+  return (
+    <span
+      role="img"
+      data-testid={testId}
+      aria-label={
+        slider.leftAnchor && slider.rightAnchor
+          ? `${percent}% من ${slider.leftAnchor} إلى ${slider.rightAnchor}`
+          : `${percent}%`
+      }
+      dir="ltr"
+      className="relative inline-block h-3.5 w-24 rounded-full border-2 border-brand-navy bg-white align-middle"
+    >
+      <i
+        className="absolute -top-[5px] block size-5 -translate-x-1/2 rounded-full border-2 border-brand-navy bg-[hsl(var(--brand-gold))]"
+        style={{ left: `${percent}%` }}
+      />
+    </span>
+  );
 }
 
 /**
@@ -68,7 +114,15 @@ function renderValue(
       </span>
     );
   }
-  return <span className="akwaan-numeral">{value}</span>;
+  if (isAnchors(item) && item.slider) {
+    return <AnchorPlace slider={item.slider} value={value} testId={testId} />;
+  }
+  // As during play: grouped, with the item's unit when the server sent it.
+  return (
+    <span className="akwaan-numeral" data-testid={testId}>
+      {formatClosestValue(value, item.slider)}
+    </span>
+  );
 }
 
 export function ClosestResultRecap({
@@ -129,8 +183,14 @@ export function ClosestResultRecap({
                     ? "اللون الصحيح"
                     : isVoiceMimic(item)
                       ? "التطابق الكامل"
-                      : "الرقم الصحيح",
-                  value: renderValue(
+                      : isAnchors(item)
+                        ? "المكان الصحيح"
+                        : "الرقم الصحيح",
+                  value: isAnchors(item) && item.answerLabel?.trim() ? (
+                    <bdi data-testid={`closest-recap-label-${item.itemIndex}`}>
+                      {item.answerLabel.trim()}
+                    </bdi>
+                  ) : renderValue(
                     item,
                     item.correctValue,
                     "اللون الصحيح",
