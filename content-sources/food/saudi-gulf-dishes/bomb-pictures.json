@@ -38,7 +38,8 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "dishKeys": [
-        "kabsa-chicken"
+        "kabsa-chicken",
+        "chicken-kabsa"
       ],
       "kind": "object",
       "image": {
@@ -199,32 +200,15 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "dishKeys": [
-        "ruz-bukhari"
+        "ruz-bukhari",
+        "bukhari-rice"
       ],
       "kind": "object",
-      "image": {
-        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614650262-b0efdae5aa4f.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pilau_lovers_here_we_go.jpg",
-        "licence": "CC BY-SA 4.0",
-        "author": "Jameswasswa",
-        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Pilau_lovers_here_we_go.jpg/1280px-Pilau_lovers_here_we_go.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "storedAt": "2026-12-18"
-      },
+      "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/bukhari-rice",
-      "candidates": [
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Pilau_lovers_here_we_go.jpg/1280px-Pilau_lovers_here_we_go.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Pilau_lovers_here_we_go.jpg",
-          "licence": "CC BY-SA 4.0",
-          "author": "Jameswasswa",
-          "source": "commons",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Pilau_lovers_here_we_go.jpg/500px-Pilau_lovers_here_we_go.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "note": "Pilau lovers here we go.jpg"
-        }
-      ],
-      "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "mufattah",
@@ -278,29 +262,11 @@
         "jareesh"
       ],
       "kind": "object",
-      "image": {
-        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614674472-f43cba0fd938.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg",
-        "licence": "CC BY 2.0",
-        "author": "Divya Kudua",
-        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg/1280px-Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "storedAt": "2026-12-18"
-      },
+      "image": null,
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/jareesh",
-      "candidates": [
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg/1280px-Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg",
-          "licence": "CC BY 2.0",
-          "author": "Divya Kudua",
-          "source": "commons",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg/500px-Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "note": "Cracked Wheat Payasam Kheer India Sweet.jpg"
-        }
-      ],
-      "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "candidates": [],
+      "ownerNoPick": "2026-12-18"
     },
     {
       "key": "qursan",
@@ -399,7 +365,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "harees"
+      ]
     },
     {
       "key": "saleeg",
@@ -435,7 +404,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "saleeg"
+      ]
     },
     {
       "key": "masoub",
@@ -510,7 +482,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "mutabbaq"
+      ]
     },
     {
       "key": "samboosa",
@@ -568,7 +543,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "samboosa"
+      ]
     },
     {
       "key": "shorbat-hab",
@@ -652,7 +630,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "thareed"
+      ]
     },
     {
       "key": "foul",
@@ -907,7 +888,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "kleija"
+      ]
     },
     {
       "key": "balaleet",

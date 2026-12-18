@@ -76,7 +76,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "sushi"
+      ]
     },
     {
       "key": "california-roll",
@@ -194,7 +197,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "ramen"
+      ]
     },
     {
       "key": "tempura",
@@ -361,7 +367,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "biryani-dajaj"
+      ]
     },
     {
       "key": "butter-chicken",
@@ -810,7 +819,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "lasagna"
+      ]
     },
     {
       "key": "fettuccine-alfredo",
@@ -869,7 +881,8 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "dishKeys": [
-        "spaghetti-bolognese"
+        "spaghetti-bolognese",
+        "bolognese"
       ],
       "kind": "object",
       "image": {
@@ -969,7 +982,8 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "dishKeys": [
-        "tacos"
+        "tacos",
+        "taco-lahm"
       ],
       "kind": "object",
       "image": {

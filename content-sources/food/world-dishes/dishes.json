@@ -174,10 +174,10 @@
       "verifiedAt": "2026-12-10",
       "notes": "",
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Greek_Salad_Choriatiki.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg",
-        "licence": "CC BY 2.0",
-        "author": "https://www.flickr.com/photos/zone41/"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614934594-e530ea19b49c.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "cyclonebill"
       }
     },
     {
@@ -634,7 +634,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": " | 2026-12-10 مراجعة العدل: فخ «بيض» انشال (ما له علاقة)"
+      "notes": " | 2026-12-10 مراجعة العدل: فخ «بيض» انشال (ما له علاقة)",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614921729-d52ecdf37d23.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:California_Rolls_(cropped).JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Mk2010"
+      }
     },
     {
       "dishKey": "margherita",
@@ -822,7 +828,7 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Meaty_Lasagna_8of8_%288736299782%29.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614938078-c70ac6414525.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Meaty_Lasagna_8of8_(8736299782).jpg",
         "licence": "CC BY 2.0",
         "author": "Breville USA"
@@ -892,10 +898,10 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg/1280px-Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg",
-        "licence": "CC0",
-        "author": "Andy Li"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614942633-b637aaabb945.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Ramen,_sopa_de_fideus.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mariaaa05"
       }
     },
     {
@@ -1035,10 +1041,10 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Spaghetti_Bolognese_-_Figaros%2C_Brighton_2023-10-06.jpg/1280px-Spaghetti_Bolognese_-_Figaros%2C_Brighton_2023-10-06.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_-_Figaros,_Brighton_2023-10-06.jpg",
-        "licence": "CC0",
-        "author": "Andy Li"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614944134-c37299479c30.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Ivan Vighetto"
       }
     },
     {
@@ -1546,9 +1552,9 @@
       ],
       "distractors": [
         {
-          "ar": "جزر",
-          "sisterDish": "كيمباب",
-          "whyWrong": "«جزر» من كيمباب، وما يدخل في سوشي"
+          "ar": "صلصة سمك",
+          "sisterDish": "باد تاي",
+          "whyWrong": "«صلصة سمك» من باد تاي، وما يدخل في سوشي"
         },
         {
           "ar": "كيمتشي",
@@ -1578,10 +1584,10 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Sushi_roll.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Sushi_roll.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614948261-e20dfe0da96b.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:BC_Roll.jpg",
         "licence": "CC BY-SA 4.0",
-        "author": "Ralbahitha"
+        "author": "Underbar dk"
       }
     },
     {
@@ -1643,10 +1649,10 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/1280px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
-        "licence": "CC BY-SA 2.0",
-        "author": "Larry Miller"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614949611-dcefddc0836f.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Taco.jpg",
+        "licence": "Public domain",
+        "author": "Renee Comet (photographer)"
       }
     },
     {
@@ -1713,10 +1719,10 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Burrito.JPG/1280px-Burrito.JPG",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Burrito.JPG",
-        "licence": "CC0",
-        "author": "samuelfernandezrivera"
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614917219-1c65f83be658.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Breakfast_burritos.jpg",
+        "licence": "CC BY 2.0",
+        "author": "jeffreyw"
       }
     },
     {
@@ -1752,9 +1758,9 @@
           "whyWrong": "«لومي» من كبسة، وما يدخل في برياني دجاج"
         },
         {
-          "ar": "جزر",
-          "sisterDish": "رز بخاري",
-          "whyWrong": "«جزر» من رز بخاري، وما يدخل في برياني دجاج"
+          "ar": "حليب جوز الهند",
+          "sisterDish": "كاري",
+          "whyWrong": "«حليب جوز الهند» من كاري، وما يدخل في برياني دجاج"
         },
         {
           "ar": "شعيرية",
@@ -1778,10 +1784,10 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chicken_Dum_Biryani_03.jpg/1280px-Chicken_Dum_Biryani_03.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Dum_Biryani_03.jpg",
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614915832-ef1c67c9626b.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
         "licence": "CC BY-SA 4.0",
-        "author": "Vis M"
+        "author": "Mahi Tatavarty"
       }
     },
     {
