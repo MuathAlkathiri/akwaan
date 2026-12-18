@@ -11,7 +11,7 @@ import {
   CLOSEST_VOICE_MIMIC_MODE,
   formatClosestValue,
 } from "@/features/live-game-session/closest-value";
-import { readRevealMoment } from "@/features/live-game-session/match/reveal/read-reveal-moment";
+import { closestRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/closest";
 import type {
   GameplayRuntimeSnapshot,
   LiveSessionSnapshot,
@@ -549,7 +549,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
   });
 
   describe("ClosestGameplayPanel — voice-mimic", () => {
-    it("renders shared-screen badge, reference audio replay, transcript, and team status", async () => {
+    it("renders the shared screen: the line to imitate, the clip, and whose turn it is", async () => {
       mocks.phone = false;
       await act(async () => {
         render(
@@ -559,18 +559,19 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
         );
       });
 
-      expect(screen.getByTestId("closest-voice-mimic-badge").textContent).toContain(
-        "تقليد الصوت",
+      expect(screen.getByTestId("closest-tv-question")).toHaveAttribute(
+        "data-form",
+        "voice",
       );
-      expect(
-        screen.getByTestId("voice-mimic-reference-replay-shared").textContent,
-      ).toContain("إعادة تشغيل الصوت");
-      expect(
-        screen.getByTestId("closest-voice-mimic-transcript").textContent,
-      ).toContain("سأصبح ملك القراصنة!");
-      expect(
-        screen.getByTestId("closest-submission-status").textContent,
-      ).toContain("يسجّل معاذ");
+      // The room's own copy of the clip, never a phone's.
+      expect(screen.getByTestId("voice-mimic-reference-audio")).toBeTruthy();
+      expect(screen.getByTestId("closest-tv-question").textContent).toContain(
+        "سأصبح ملك القراصنة!",
+      );
+      // Whose turn it is: the first team, named on the room's screen.
+      expect(screen.getByTestId("closest-tv-question").textContent).toContain(
+        "الفريق الأول",
+      );
     });
 
     it("keeps the other team's phone waiting while one team records", () => {
@@ -604,12 +605,8 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
           })}
         />,
       );
-      expect(
-        screen.getByTestId("voice-mimic-listen-status").textContent,
-      ).toContain("دور الفريق الأول");
-      const status = screen.getByTestId("closest-submission-status");
-      expect(status.textContent).toContain("يسجّل معاذ");
-      expect(status.textContent).toContain("ينتظر دوره");
+      expect(screen.getByText("الحين الفريق الأول")).toBeTruthy();
+      expect(screen.getByText("بعدهم الفريق الثاني")).toBeTruthy();
       expect(screen.getByRole("timer")).toBeTruthy();
 
       rerender(
@@ -622,13 +619,8 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
           })}
         />,
       );
+      // The clock stands still while the take is judged.
       expect(screen.queryByRole("timer")).toBeNull();
-      expect(
-        screen.getByTestId("voice-mimic-listen-status").textContent,
-      ).toContain("جاري تحكيم تقليد الفريق الأول");
-      expect(
-        screen.getByTestId("closest-submission-status").textContent,
-      ).toContain("جاري التحكيم");
       delete mocks.remaining[DEADLINE];
       delete mocks.remaining["2020-01-01T00:00:00.000Z"];
     });
@@ -691,18 +683,13 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
         />,
       );
 
-      expect(screen.getByTestId("closest-team-result-team-1").textContent).toContain(
-        "84%",
-      );
-      expect(screen.getByTestId("closest-team-result-team-2").textContent).toContain(
-        "71%",
-      );
-      expect(
-        screen.getByTestId("closest-voice-comment-team-1").textContent,
-      ).toBe("النبرة مضبوطة كأنك الشخصية نفسها!");
-      expect(
-        screen.getByTestId("closest-voice-comment-team-2").textContent,
-      ).toBe("قريب بس يبيلها شوي حماس زيادة.");
+      const take1 = screen.getByTestId("closest-voice-take-team-1");
+      const take2 = screen.getByTestId("closest-voice-take-team-2");
+      expect(take1.textContent).toContain("84%");
+      expect(take2.textContent).toContain("71%");
+      expect(take1).toHaveAttribute("data-winner", "true");
+      expect(take1.textContent).toContain("النبرة مضبوطة كأنك الشخصية نفسها!");
+      expect(take2.textContent).toContain("قريب بس يبيلها شوي حماس زيادة.");
 
       await waitFor(() => {
         expect(mocks.fetchVoiceMimicClipBlobUrl).toHaveBeenCalledWith(
@@ -717,14 +704,11 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
         );
       });
 
-      const playBothBtn = screen.getByTestId(
-        "closest-voice-play-both",
-      ) as HTMLButtonElement;
+      // Each podium plays its team's take once the clip has arrived.
       await waitFor(() => {
-        expect(playBothBtn.disabled).toBe(false);
+        expect(screen.getByTestId("closest-voice-play-team-1")).toBeEnabled();
+        expect(screen.getByTestId("closest-voice-play-team-2")).toBeEnabled();
       });
-      expect(screen.getByTestId("closest-voice-play-team-1")).toBeTruthy();
-      expect(screen.getByTestId("closest-voice-play-team-2")).toBeTruthy();
 
       unmount();
       expect(revokeObjectUrlSpy).toHaveBeenCalledWith("blob:clip-team-1");
@@ -831,8 +815,9 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
     });
 
     it("adapts voice-mimic reveal moment with percentage score and winner judge comment", () => {
-      const moment = readRevealMoment(
-        "closest",
+      // مين أقرب draws its own reveal now (redesign batch 2); the adapter
+      // is still what the result recap reads.
+      const moment = closestRevealAdapter(
         {
           phase: "revealed",
           currentItemJson: JSON.stringify(voiceMimicItem),

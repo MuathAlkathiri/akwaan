@@ -3,8 +3,10 @@ import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
 import { GameplayRuntime } from '../domain/gameplay-runtime';
 import { LiveGameSession } from '../domain/live-game-session';
 import {
+  currentNavigator,
   currentRyoNavigator,
   GameplayAuthorization,
+  navigatorPending,
 } from './gameplay-authorization';
 import { LiveSessionActor } from './live-session-actor';
 import { canSeeVisibility } from '../domain/gameplay-interaction.plugin';
@@ -213,6 +215,18 @@ export interface GameplayRuntimeSnapshot {
    * not a secret, and the other phones say so.
    */
   ryoNavigator?: {
+    teamId: string;
+    participantId: string;
+    isCaptain: boolean;
+  } | null;
+  /**
+   * Who may move the room past the reveal being held right now, for every
+   * mechanic that holds one («اقرأ خصمك» between items, «مين أقرب» revealed).
+   * Present only while an advance is pending; `null` then means nobody on the
+   * navigating team is connected, so only the host (or the hold running out)
+   * moves on. The same function decides the permission.
+   */
+  navigator?: {
     teamId: string;
     participantId: string;
     isCaptain: boolean;
@@ -564,6 +578,9 @@ export class GameplayRuntimeSnapshotMapper {
       ...(state.modeKey === RYO_MODE_KEY &&
       state.runtimeState.phase === RYO_REVEAL_PHASE
         ? { ryoNavigator: currentRyoNavigator(sessionState, state) ?? null }
+        : {}),
+      ...(navigatorPending(state)
+        ? { navigator: currentNavigator(sessionState, state) ?? null }
         : {}),
       serverTimestamp: now.toISOString(),
     };

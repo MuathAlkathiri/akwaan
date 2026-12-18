@@ -314,6 +314,128 @@ describe('MatchSnapshotComposer', () => {
     expect(playerView.match?.availableActions).toEqual([]);
   });
 
+  describe('the picker of the next challenge (batch 2)', () => {
+    const phoneOf = (participantId: string): LiveSessionActor => ({
+      kind: 'participant',
+      actorId: `actor-${participantId}`,
+      sessionId: 'live-session-1',
+      participantId,
+      role: 'team-player',
+      credentialVersion: 1,
+    });
+
+    const onResult = () => {
+      const match = unifiedMatch();
+      match.launchChallenge({
+        commandId: 'launch',
+        now,
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeKey: RYO,
+        runtimeId: 'runtime-1',
+        contentItemIds: ['a', 'b', 'c'],
+        launchability: MatchSlotLaunchability.LAUNCHABLE,
+      });
+      match.completeChallenge({
+        commandId: 'complete',
+        now,
+        runtimeId: 'runtime-1',
+        events: [],
+      });
+      return match;
+    };
+
+    it('names the picker to every phone and gives only that phone the board', async () => {
+      const match = unifiedMatch();
+      const views = await Promise.all(
+        ['p1', 'p2', 'p3'].map(async (id) => {
+          const value = snapshot();
+          await composerFor(match).enrich(value, phoneOf(id));
+          return value.match!;
+        }),
+      );
+      for (const view of views) {
+        expect(view.unified.pickingTeamId).toBe('team-alpha');
+        // No captain: the team's first player in join order.
+        expect(view.unified.picker).toEqual({
+          participantId: 'p1',
+          teamId: 'team-alpha',
+          isCaptain: false,
+        });
+      }
+      expect(views.map((view) => view.availableActions)).toEqual([
+        ['match:pick-challenge'],
+        [],
+        [],
+      ]);
+    });
+
+    it('on the result screen, hands it to the next team and shows what is played or unavailable', async () => {
+      const value = snapshot();
+      await composerFor(onResult(), {
+        spent: new Set(['1#slot_2']),
+        short: new Set(['2#slot_2']),
+      }).enrich(value, phoneOf('p3'));
+      const view = value.match!;
+      expect(view.stage.key).toBe(MatchStage.CHALLENGE_RESULT);
+      expect(view.unified.picker).toEqual({
+        participantId: 'p3',
+        teamId: 'team-beta',
+        isCaptain: false,
+      });
+      expect(view.availableActions).toEqual(['match:pick-challenge']);
+      const at = (key: string) =>
+        view.unified.board.positions.find(
+          (position) => position.positionKey === key,
+        )!;
+      expect(at('0#slot_2').status).toBe(MatchSlotStatus.COMPLETED);
+      expect(at('1#slot_2')).toMatchObject({ contentSpent: true });
+      expect(at('2#slot_2')).toMatchObject({
+        status: MatchSlotStatus.UNAVAILABLE,
+        unavailableReason: 'content_short',
+      });
+    });
+
+    it('lets the picker start a prepared challenge once both teams have players', async () => {
+      const match = unifiedMatch();
+      match.prepareChallenge({
+        commandId: 'prepare',
+        now,
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeTypeId: 'type-slot_2',
+        challengeTypeSlug: RYO,
+        requiresPhones: true,
+        selectingTeamId: 'team-alpha',
+      });
+      const value = snapshot();
+      await composerFor(match).enrich(value, phoneOf('p1'));
+      expect(value.match!.unified.preflight?.readyToLaunch).toBe(true);
+      expect(value.match!.availableActions).toEqual(['match:start-challenge']);
+      const other = snapshot();
+      await composerFor(match).enrich(other, phoneOf('p2'));
+      expect(other.match!.availableActions).toEqual([]);
+    });
+
+    it('names nobody while a challenge is being played', async () => {
+      const match = unifiedMatch();
+      match.launchChallenge({
+        commandId: 'launch',
+        now,
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeKey: RYO,
+        runtimeId: 'runtime-1',
+        contentItemIds: ['a', 'b', 'c'],
+        launchability: MatchSlotLaunchability.LAUNCHABLE,
+      });
+      const value = snapshot();
+      await composerFor(match).enrich(value, phoneOf('p1'));
+      expect(value.match!.unified).not.toHaveProperty('picker');
+      expect(value.match!.availableActions).toEqual([]);
+    });
+  });
+
   it('publishes team totals but never the ScoreEvents behind them', async () => {
     const match = unifiedMatch();
     match.launchChallenge({

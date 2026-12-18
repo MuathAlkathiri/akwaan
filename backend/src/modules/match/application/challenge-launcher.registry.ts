@@ -168,6 +168,23 @@ export interface MatchChallengeLaunchContext {
   challengeTypeSlug: string;
   contentItemIds: string[];
   startingTeamId?: string;
+  /**
+   * The team that picked this position on the board, whoever pressed launch —
+   * a phone or the big screen. Always filled from the Match when it knows;
+   * unlike `startingTeamId`, it never changes who opens a mechanic.
+   */
+  pickingTeamId?: string;
+  /**
+   * The phone that picked this position, when one did — the Match picker read
+   * before the launch. Bomb lets this phone press its own Start.
+   */
+  pickerParticipantId?: string;
+  /**
+   * How many challenges of this same mechanic this Match has already played.
+   * A mechanic that rotates a team role per challenge (Bomb's automatic
+   * holder) counts from it, so each new challenge moves to the next player.
+   */
+  playedBefore?: number;
 }
 
 export interface MatchChallengeCompletionSummary {

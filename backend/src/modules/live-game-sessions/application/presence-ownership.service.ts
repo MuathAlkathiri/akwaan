@@ -510,6 +510,8 @@ export class PresenceOwnershipService
       );
     }
     for (const id of dirty) {
+      // A swept connection is a disconnect nobody announced.
+      this.reconciler.announcePresenceChanged(id, { presence: 'removed' });
       if (!this.quarantine.has(id)) this.enqueueRetry(id, stats);
     }
 

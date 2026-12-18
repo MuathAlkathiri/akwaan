@@ -72,6 +72,18 @@ export function normalizeRuntimeSlider(
         : {}),
     };
   }
+  if (slider.mode === 'between-anchors' || 'answerLabel' in slider) {
+    // The answer in words, for the reveal only. Between anchors alone, and
+    // never empty: a blank label shows nothing, so it is not carried.
+    const { answerLabel, ...rest } = slider as ClosestSliderConfig & {
+      answerLabel?: unknown;
+    };
+    const label =
+      slider.mode === 'between-anchors' && typeof answerLabel === 'string'
+        ? answerLabel.trim()
+        : '';
+    return { ...rest, ...(label ? { answerLabel: label } : {}) };
+  }
   return slider;
 }
 
@@ -98,6 +110,11 @@ export class StartClosestGameplay {
     worldId: string;
     slotKey: WorldChallengeSlotKey;
     contentItemIds: string[];
+    /**
+     * The team that picked this challenge on the board. Its captain (or its
+     * players, in turn) moves the room past each reveal.
+     */
+    pickingTeamId?: string;
   }) {
     if (
       input.contentItemIds.length !== CLOSEST_ITEM_COUNT ||
@@ -224,6 +241,9 @@ export class StartClosestGameplay {
         answersJson: '{}',
         resultsJson: '[]',
         teamActionJson: serializeTeamActionAssignments(assignments),
+        ...(input.pickingTeamId && teams.includes(input.pickingTeamId)
+          ? { pickingTeamId: input.pickingTeamId }
+          : {}),
         deadlineAt: new Date(
           now.getTime() + firstItemTimerSeconds * 1000,
         ).toISOString(),

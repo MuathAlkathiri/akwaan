@@ -12,7 +12,15 @@ const SIZES = {
   tv: { box: 148, hole: 57, digits: "text-[62px]", border: 3, shadow: "5px 6px" },
   // A phone's, under its header.
   phone: { box: 96, hole: 35, digits: "text-[40px]", border: 3, shadow: "4px 5px" },
+  // The play field's centre, large («مين أقرب» numbers).
+  "tv-lg": { box: 190, hole: 68, digits: "text-[80px]", border: 3, shadow: "4px 5px" },
+  // The play field's centre, above a track («بين مرساتين»).
+  "tv-md": { box: 150, hole: 54, digits: "text-[63px]", border: 3, shadow: "4px 5px" },
+  // The top row's end, when the centre holds a picture or a clip.
+  "tv-sm": { box: 92, hole: 33, digits: "text-[39px]", border: 3, shadow: "4px 5px" },
 } as const;
+
+export type RingTimerSize = keyof typeof SIZES;
 
 /**
  * The round timer every play screen shares: the seconds in the middle and the
@@ -32,7 +40,7 @@ export function RingTimer({
   seconds: number;
   /** 0–1: the share of the window still left. */
   fraction: number;
-  size: "tv" | "phone";
+  size: RingTimerSize;
   className?: string;
   /** Scale in with the question (the shared screen's arrival). */
   entering?: boolean;

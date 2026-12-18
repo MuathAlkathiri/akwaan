@@ -17,6 +17,8 @@ import {
   BOMB_ITEM_COUNT,
   BOMB_MAX_ITEMS,
   BOMB_MIN_ITEMS,
+  BombAuthoredItem,
+  readBombItem,
 } from '../../world-content/domain/bomb-content.policy';
 import { ChallengeAnswerMode } from '../../world-content/domain/world-content.constants';
 import { answerSubjectKeys } from '../../world-content/domain/subject-presentation';
@@ -56,8 +58,13 @@ export class BombChallengeLauncher
       requiresTeamAssignment: true,
       requiresConnectedPresence: true,
     },
+    // The same per-item check the Bomb start runs, so the draw never hands it
+    // an item it will refuse (owner playtest 2026-12-18: a Puzzles Bomb was
+    // picked and then failed at Start with BOMB_ITEM_ANSWER_DUPLICATE). Too
+    // few playable items now reads as «غير متاح» on the board instead.
     isPlayableItem: (item: MatchSelectableContentItem) =>
-      item.answerMode === ChallengeAnswerMode.MATCH,
+      item.answerMode === ChallengeAnswerMode.MATCH &&
+      readBombItem(item as unknown as BombAuthoredItem, 1).value !== null,
     // A close-up and a full photo of one animal are two questions, but never
     // both in one bomb (owner, animals/wild, 2026-12-11). Only items whose
     // Scope declared a presentation are guarded; every other bomb draws as
@@ -115,6 +122,13 @@ export class BombChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       contentItemIds: context.contentItemIds,
+      ...(context.pickingTeamId
+        ? { pickingTeamId: context.pickingTeamId }
+        : {}),
+      ...(context.pickerParticipantId
+        ? { pickerParticipantId: context.pickerParticipantId }
+        : {}),
+      holderTurn: context.playedBefore ?? 0,
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {

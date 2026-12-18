@@ -653,6 +653,10 @@ export function RyoGameplayPanel({
   const navigatorName = navigator
     ? ryoNavigatorName(navigator, { team, person: personName })
     : undefined;
+  const navigatorAvatarKey = navigator
+    ? snapshot?.participants.find((person) => person.id === navigator.participantId)
+        ?.avatarKey
+    : undefined;
 
   const audioItem = item?.media?.type === "audio";
   const rayColor = useRyoRayColor();
@@ -829,6 +833,7 @@ export function RyoGameplayPanel({
                     kind: "line",
                     text: `${navigatorName} ينقلنا ${whereTo}`,
                     slot: navSlot,
+                    ...(navigatorAvatarKey ? { avatarKey: navigatorAvatarKey } : {}),
                   }
                 : { kind: "none" }
           }
@@ -995,6 +1000,7 @@ export function RyoGameplayPanel({
             ? {
                 navigatorLine: `${navigatorName} ينقلنا`,
                 navigatorSlot: teamIdentityOf(navigator?.teamId, teams).slot,
+                ...(navigatorAvatarKey ? { navigatorAvatarKey } : {}),
               }
             : {})}
           {...(canAdvance ? { onAdvance: advance, advancing } : {})}

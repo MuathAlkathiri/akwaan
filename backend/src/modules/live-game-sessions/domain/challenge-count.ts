@@ -1,3 +1,5 @@
+import { LiveSessionDomainError } from './live-session.errors';
+
 /**
  * The one-time count before a challenge's first question, shared by every
  * challenge that opens with it («اقرأ خصمك» today; others to follow).
@@ -13,3 +15,38 @@
  */
 export const CHALLENGE_COUNT_MS = 2650;
 export const CHALLENGE_COUNT_LEAD_MS = 1200;
+
+/**
+ * When the question behind a count opens: activation + the quiet lead + the
+ * count itself. One function, so every counting challenge agrees.
+ */
+export function challengeCountVisibleFrom(activatedAt: Date): Date {
+  return new Date(
+    activatedAt.getTime() + CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS,
+  );
+}
+
+/**
+ * Refuses an answer, an estimate or a skip sent before the question is on
+ * screen. During the count the challenge is already live server-side, but no
+ * screen has shown the question yet, so a submission in that window could only
+ * come from a client that skipped the count.
+ *
+ * `code` lets اقرأ خصمك keep its own `RYO_ITEM_NOT_STARTED`; every other
+ * challenge answers with the shared `CHALLENGE_ITEM_NOT_STARTED`.
+ */
+export function assertChallengeItemVisible(
+  visibleFrom: Date | string | null | undefined,
+  now: Date,
+  code = 'CHALLENGE_ITEM_NOT_STARTED',
+): void {
+  if (visibleFrom === null || visibleFrom === undefined || visibleFrom === '')
+    return;
+  const at =
+    visibleFrom instanceof Date
+      ? visibleFrom.getTime()
+      : Date.parse(visibleFrom);
+  if (Number.isFinite(at) && now.getTime() < at) {
+    throw new LiveSessionDomainError(code, 'The question has not started yet');
+  }
+}

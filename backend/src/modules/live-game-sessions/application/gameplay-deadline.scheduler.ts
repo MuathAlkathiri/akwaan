@@ -285,6 +285,17 @@ export function pendingDeadline(
   // The mechanic's own declaration wins when it has one, which preserves the
   // existing precedence for a mechanic that carries both kinds of deadline.
   if (declaration?.source === 'session-clock') {
+    const held = declaration.hold
+      ? state.runtimeState[declaration.hold.stateField]
+      : undefined;
+    if (declaration.hold && typeof held === 'string' && held) {
+      return {
+        kind: 'mode-command',
+        key: `${identity}|mode|${declaration.hold.commandType}|${held}`,
+        deadlineAt: held,
+        commandType: declaration.hold.commandType,
+      };
+    }
     const deadlineAt = sessionClockDeadline(session);
     return deadlineAt
       ? {

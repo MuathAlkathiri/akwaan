@@ -1,6 +1,7 @@
 import { GameplayModeState } from './gameplay-mode.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
 import { EligibleParticipant } from './team-action-assignment';
+import { captainOrRotatingPlayer, TeamNavigator } from './team-navigator';
 
 /**
  * Who holds each team's bomb first, decided before the first picture.
@@ -240,4 +241,66 @@ export function chooseBombHolder(
     },
     team: chosen,
   };
+}
+
+/**
+ * Who, besides the host, may press Start Challenge — from their phone.
+ *
+ * Owner rule (2026-12-18): play controls live on the phones and the big screen
+ * is the fallback. The phone that picked and started the challenge from the
+ * board is the phone that starts the bomb: the picker recorded at launch while
+ * they are connected; otherwise the picking team's captain, else its next
+ * connected player. Only once both teams are READY and before Start — the one
+ * moment there is something to press. A runtime launched without a picker
+ * (legacy, or before batch 2) has none: the host's Start alone.
+ */
+export function bombStartNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  captains: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const state = input.runtimeState;
+  const setup = parseBombHolderSetup(state);
+  if (!setup || setup.startedAt || !isBombHolderSetupComplete(state)) {
+    return undefined;
+  }
+  const teamId =
+    typeof state.pickingTeamId === 'string' ? state.pickingTeamId : undefined;
+  if (!teamId) return undefined;
+  const picker =
+    typeof state.pickerParticipantId === 'string'
+      ? state.pickerParticipantId
+      : undefined;
+  if (
+    picker &&
+    input.participants.some(
+      (participant) =>
+        participant.participantId === picker &&
+        participant.teamId === teamId &&
+        participant.connected,
+    )
+  ) {
+    return {
+      teamId,
+      participantId: picker,
+      isCaptain: input.captains[teamId] === picker,
+    };
+  }
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: input.captains[teamId],
+    lastHolderId: picker,
+  });
+}
+
+/** Whether a phone may start the bomb right now (see `bombStartNavigator`). */
+export function bombStartPending(state: GameplayModeState): boolean {
+  const setup = parseBombHolderSetup(state);
+  return Boolean(
+    setup &&
+    !setup.startedAt &&
+    typeof state.pickingTeamId === 'string' &&
+    isBombHolderSetupComplete(state),
+  );
 }

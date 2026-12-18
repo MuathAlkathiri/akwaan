@@ -64,6 +64,7 @@ import {
   EkshifniPayload,
   LaTahriqhaPayload,
   CLOSEST_COLOUR_HUE_MAX,
+  CLOSEST_ANSWER_LABEL_MAX_LENGTH,
   CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
@@ -1224,6 +1225,20 @@ export class ContentItemCompatibilityPolicy {
           issue(
             'CLOSEST_SLIDER_ANCHORS_INVALID',
             'Closest slider needs distinct anchor labels of at most 80 characters',
+          ),
+        );
+      // Optional: the answer in words for the reveal («22 فبراير»). Empty is
+      // the same as absent; anything else must be short text.
+      if (
+        slider.answerLabel !== undefined &&
+        slider.answerLabel !== null &&
+        (typeof slider.answerLabel !== 'string' ||
+          slider.answerLabel.trim().length > CLOSEST_ANSWER_LABEL_MAX_LENGTH)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_SLIDER_ANSWER_LABEL_INVALID',
+            `Closest answer label must be text of at most ${CLOSEST_ANSWER_LABEL_MAX_LENGTH} characters`,
           ),
         );
     } else if (slider.mode === 'colour-hue') {

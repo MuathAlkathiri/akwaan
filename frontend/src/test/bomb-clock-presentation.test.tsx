@@ -53,6 +53,29 @@ const snapshot = {
   ],
 } as unknown as LiveSessionSnapshot;
 let currentSnapshot: LiveSessionSnapshot = snapshot;
+/** The room's Bomb is drawn between two teams. */
+const withSecondTeam = (): LiveSessionSnapshot =>
+  ({
+    ...snapshot,
+    activeTeamId: "team-1",
+    teams: [
+      ...snapshot.teams,
+      {
+        id: "team-2",
+        name: "نسور جدة",
+        active: true,
+        clock: {
+          allocatedMs: 60_000,
+          consumedMs: 36_000,
+          remainingMs: 24_000,
+          running: false,
+          expired: false,
+        },
+      },
+    ],
+  }) as unknown as LiveSessionSnapshot;
+
+
 
 vi.mock("@/features/live-game-session/hooks/live-session-context", () => ({
   useLiveSession: () => ({
@@ -143,21 +166,23 @@ describe("bomb countdown is presentation only", () => {
     expect(mocks.gameplayCommand).not.toHaveBeenCalled();
   });
 
-  it("still tells the players the clock is spent", () => {
-    // The countdown keeps doing its real job: it stops offering an answer box
-    // for a clock that has visibly run out, and says why.
+  it("still shows the players the clock is spent", () => {
+    // The countdown keeps doing its real job: no answer box for a clock that
+    // has visibly run out, and the bomb reads zero (redesign batch 2: the
+    // bomb carries the clock; the boom itself comes from the server).
+    currentSnapshot = withSecondTeam();
     render(<BombGameplayPanel runtime={runtime} />);
-    expect(screen.getByText(/انتهى الوقت/)).toBeInTheDocument();
+    expect(screen.getByTestId("bomb-dial")).toHaveAttribute(
+      "data-urgency",
+      "expired",
+    );
     expect(screen.queryByRole("textbox")).toBeNull();
   });
 
   it("prominently renders the authoritative active-team clock", () => {
+    currentSnapshot = withSecondTeam();
     render(<BombGameplayPanel runtime={runtime} />);
-    expect(
-      screen.getByRole("status", {
-        name: /الوقت المتبقي لـصقور الرياض/,
-      }),
-    ).toHaveTextContent("0:00");
+    expect(screen.getByTestId("bomb-dial")).toHaveTextContent("0");
   });
 
   it("follows each team's authoritative remaining clock across handovers", () => {
@@ -191,7 +216,7 @@ describe("bomb countdown is presentation only", () => {
       ],
     };
     const view = render(<BombGameplayPanel runtime={runtime} />);
-    expect(screen.getByText("0:18")).toBeInTheDocument();
+    expect(screen.getByTestId("bomb-dial")).toHaveTextContent("18");
 
     currentSnapshot = { ...currentSnapshot, activeTeamId: "team-2" };
     view.rerender(
@@ -199,7 +224,7 @@ describe("bomb countdown is presentation only", () => {
         runtime={{ ...runtime, activeTeamId: "team-2", revision: 4 }}
       />,
     );
-    expect(screen.getByText("0:24")).toBeInTheDocument();
+    expect(screen.getByTestId("bomb-dial")).toHaveTextContent("24");
 
     currentSnapshot = { ...currentSnapshot, activeTeamId: "team-1" };
     view.rerender(
@@ -207,7 +232,7 @@ describe("bomb countdown is presentation only", () => {
         runtime={{ ...runtime, activeTeamId: "team-1", revision: 5 }}
       />,
     );
-    expect(screen.getByText("0:18")).toBeInTheDocument();
+    expect(screen.getByTestId("bomb-dial")).toHaveTextContent("18");
   });
 });
 
@@ -257,7 +282,7 @@ describe("the room's Bomb clock in the shared countdown states", () => {
     ] as const) {
       currentSnapshot = stopped(ms);
       const view = render(onStage(runtime));
-      expect(screen.getByTestId("bomb-stage-clock")).toHaveAttribute(
+      expect(screen.getByTestId("bomb-dial")).toHaveAttribute(
         "data-urgency",
         urgency,
       );
@@ -292,7 +317,7 @@ describe("the room's Bomb clock in the shared countdown states", () => {
       const view = render(onStage(runtime));
       currentSnapshot = { ...stopped(3_000), activeTeamId: "team-2" };
       view.rerender(onStage({ ...runtime, activeTeamId: "team-2", revision: 4 }));
-      expect(screen.getByText("0:24")).toBeInTheDocument();
+      expect(screen.getByTestId("bomb-dial")).toHaveTextContent("24");
       expect(started).toHaveLength(0);
     } finally {
       window.localStorage.clear();

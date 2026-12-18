@@ -132,6 +132,16 @@ export class ProbeBombAnswer {
       // A spent clock belongs to the expiry path, which gives the room a real
       // verdict; a probe must not race it.
       if (this.clockSpent(sessionState, new Date(startedAt))) return undefined;
+      // The shared count before the first picture: nothing is heard until the
+      // picture is up. "Not yet", like every other probe refusal, so the mic
+      // keeps listening and the phone shows nothing.
+      const visibleFrom = runtimeState.runtimeState.visibleFrom;
+      if (
+        typeof visibleFrom === 'string' &&
+        new Date(visibleFrom).getTime() > startedAt
+      ) {
+        return undefined;
+      }
       if (
         matchBombAnswer(runtimeState.runtimeState, round.modeState, [heard]) ===
         undefined

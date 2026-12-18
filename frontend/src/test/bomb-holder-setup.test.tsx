@@ -51,14 +51,19 @@ const setup = (holderA: string | null = null) =>
       },
     ],
   });
-const runtime = (holderA: string | null = null) =>
+const runtime = (
+  holderA: string | null = null,
+  actions: string[] = [],
+  navigator?: { teamId: string; participantId: string; isCaptain: boolean },
+) =>
   ({
+    ...(navigator ? { navigator } : {}),
     runtimeId: "r1",
     sessionId: "s1",
     revision: 3,
     mode: { key: "bomb", version: 1, stateSchemaVersion: 1 },
     status: "round-active",
-    availableActions: [],
+    availableActions: actions,
     activeRound: {
       id: "round-1",
       sequence: 1,
@@ -73,6 +78,8 @@ const mount = (
   me?: string,
   holderA: string | null = null,
   people = PEOPLE,
+  actions: string[] = [],
+  navigator?: { teamId: string; participantId: string; isCaptain: boolean },
 ) => {
   const gameplayCommand = vi.fn();
   const context = {
@@ -86,7 +93,10 @@ const mount = (
     connection: "connected",
     gameplayCommand,
   } as never;
-  const view = <BombHolderSetup runtime={runtime(holderA)} actor={actor} />;
+  const view = <BombHolderSetup
+      runtime={runtime(holderA, actions, navigator)}
+      actor={actor}
+    />;
   render(
     <LiveSessionContext.Provider value={context}>
       {actor === "participant" ? (
@@ -207,5 +217,48 @@ describe("everyone else's phone", () => {
     );
     mount("participant", "a1", null, captainAway);
     expect(screen.getByTestId("bomb-holder-picker")).toBeInTheDocument();
+  });
+});
+
+describe("the picker's phone, when the server gives it the Start", () => {
+  const START = ["mode:start-bomb-challenge"];
+
+  it("shows the gold «ابدأ التحدي» instead of waiting for the host", () => {
+    const command = mount("participant", "a1", "a1", PEOPLE, START);
+    expect(screen.queryByText(/ننتظر المضيف/)).toBeNull();
+    const start = screen.getByTestId("bomb-holder-phone-start");
+    expect(start).toHaveTextContent("ابدأ التحدي");
+    expect(start).toBeEnabled();
+    fireEvent.click(start);
+    fireEvent.click(start);
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(command).toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({ commandType: "start-bomb-challenge" }),
+    );
+  });
+
+  it("keeps it off, with why, until both teams have a holder", () => {
+    mount("participant", "b1", null, PEOPLE, START);
+    expect(screen.getByTestId("bomb-holder-phone-start")).toBeDisabled();
+    expect(screen.getByTestId("bomb-holder-phone-ready")).toHaveTextContent(
+      "ما يبدأ الوقت لين يختار الفريقين",
+    );
+  });
+
+  it("names the phone that starts it on every other phone", () => {
+    mount("participant", "b1", "a1", PEOPLE, [], {
+      teamId: "team-a",
+      participantId: "a2",
+      isCaptain: true,
+    });
+    expect(screen.getByTestId("bomb-holder-waiting")).toHaveTextContent(
+      "ننتظر خالد يبدأ التحدي",
+    );
+  });
+
+  it("is not on a phone without the action", () => {
+    mount("participant", "a1", "a1");
+    expect(screen.queryByTestId("bomb-holder-phone-start")).toBeNull();
   });
 });

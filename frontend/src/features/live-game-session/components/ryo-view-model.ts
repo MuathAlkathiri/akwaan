@@ -10,8 +10,8 @@ import type { AuthoredText } from "../authored-text";
 import {
   CHALLENGE_COUNT_LEAD_MS,
   CHALLENGE_COUNT_MS,
-  countStepAt,
-  type CountStep,
+  challengeCountWindow,
+  type ChallengeCountWindow,
 } from "../match/components/stage/challenge-count";
 import { ryoDecisionRevealLabel } from "../match/ryo-decision.presentation";
 
@@ -60,29 +60,9 @@ export function ryoCountWindow(input: {
   itemIndex: number;
   visibleFrom: string | undefined;
   serverNowMs: number;
-}):
-  | {
-      startServerMs: number;
-      /** Negative during the lead. */
-      elapsedMs: number;
-      before: boolean;
-      step: CountStep | undefined;
-    }
-  | undefined {
-  if (input.itemIndex !== 0 || !input.visibleFrom) return undefined;
-  const visibleMs = Date.parse(input.visibleFrom);
-  if (!Number.isFinite(visibleMs)) return undefined;
-  const left = visibleMs - input.serverNowMs;
-  // Past the question's start: no count.
-  if (left <= 0) return undefined;
-  const startServerMs = visibleMs - RYO_COUNTDOWN_MS;
-  const elapsedMs = input.serverNowMs - startServerMs;
-  return {
-    startServerMs,
-    elapsedMs,
-    before: elapsedMs < 0,
-    step: countStepAt(elapsedMs),
-  };
+}): ChallengeCountWindow | undefined {
+  if (input.itemIndex !== 0) return undefined;
+  return challengeCountWindow(input);
 }
 
 /** Each team's points from one resolved question, `teamId → delta`. */

@@ -227,3 +227,46 @@ export async function startLiveSession(
   );
   return response.data;
 }
+
+/**
+ * The picker's phone chooses the next challenge. From a challenge result the
+ * server moves to the board and prepares the position in one step; the answer
+ * is the session snapshot at its preflight.
+ */
+export async function pickNextChallenge(
+  sessionId: string,
+  credential: string,
+  input: {
+    commandId: string;
+    expectedMatchRevision: number;
+    occurrenceIndex: number;
+    slotKey: string;
+  },
+) {
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-sessions/${sessionId}/match/unified/challenges/pick`,
+    input,
+    {
+      headers: { Authorization: `Bearer ${credential}` },
+      skipAuthRedirect: true,
+    },
+  );
+  return response.data;
+}
+
+/** The picker's phone starts the challenge it prepared. */
+export async function startPickedChallenge(
+  sessionId: string,
+  credential: string,
+  input: { commandId: string; expectedMatchRevision: number },
+) {
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-sessions/${sessionId}/match/unified/challenges/start`,
+    input,
+    {
+      headers: { Authorization: `Bearer ${credential}` },
+      skipAuthRedirect: true,
+    },
+  );
+  return response.data;
+}

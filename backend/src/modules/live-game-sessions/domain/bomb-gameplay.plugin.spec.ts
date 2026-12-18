@@ -1,4 +1,7 @@
 import {
+  BOMB_BOOM_HOLD_MS,
+  BOMB_BOOM_PHASE,
+  BOMB_FINISH_BOOM_COMMAND,
   BOMB_GAMEPLAY_PLUGIN,
   BOMB_MODE_KEY,
   bombTerminalSummary,
@@ -219,15 +222,46 @@ describe('Bomb gameplay rules', () => {
     });
 
     /** The Option A change, and the only rule-adjacent behaviour that moved. */
-    it('ends the challenge — not the live session — when the clock expires', () => {
+    it('ends the challenge — not the live session — when the clock expires, after the boom', () => {
       const result = run('expire-team');
 
       expect(result.eventType).toBe('bomb-clock-expired');
-      expect(result.roundState.phase).toBe('completed');
+      // The final boom holds the room first; nothing more is asked meanwhile.
+      expect(result.roundState.phase).toBe(BOMB_BOOM_PHASE);
       expect(result.roundState.endedBy).toBe('clock-expired');
+      expect(typeof result.runtimeState.boomUntil).toBe('string');
       // The session must survive so the Match can score and reopen the board.
       expect(result.effects).not.toContainEqual(
         expect.objectContaining({ type: 'finish-live-session' }),
+      );
+      expect(() =>
+        run('submit-answer', { answer: 'ميسي' }, { phase: BOMB_BOOM_PHASE }),
+      ).toThrow(expect.objectContaining({ code: 'BOMB_ROUND_COMPLETE' }));
+      expect(() => run('skip', {}, { phase: BOMB_BOOM_PHASE })).toThrow(
+        expect.objectContaining({ code: 'BOMB_ROUND_COMPLETE' }),
+      );
+
+      // When the hold ends, the server completes the round as before.
+      const finished = BOMB_GAMEPLAY_PLUGIN.handleCommand(
+        { sessionId: 's', runtimeId: 'r', activeTeamId: 'team-a' },
+        {
+          type: BOMB_FINISH_BOOM_COMMAND,
+          payload: {},
+          runtimeState: result.runtimeState,
+          roundState: result.roundState,
+        },
+      );
+      expect(finished.roundState.phase).toBe('completed');
+      expect(finished.roundState.endedBy).toBe('clock-expired');
+      expect(finished.runtimeState).not.toHaveProperty('boomUntil');
+    });
+
+    it('lets only the server end the boom, and only while it is on screen', () => {
+      expect(
+        BOMB_GAMEPLAY_PLUGIN.command(BOMB_FINISH_BOOM_COMMAND),
+      ).toMatchObject({ authorization: 'internal' });
+      expect(() => run(BOMB_FINISH_BOOM_COMMAND)).toThrow(
+        expect.objectContaining({ code: 'BOMB_NO_BOOM' }),
       );
     });
 
@@ -309,25 +343,43 @@ describe('Bomb gameplay rules', () => {
       expect(result.runtimeState.outcomeHistoryJson).toBeUndefined();
     });
 
-    it('skip and timeout never publish an answer', () => {
+    it('a skip never publishes an answer', () => {
       // Questions come back: `questionIndex` wraps around the list, so an
-      // answer shown on a skip or a timeout could be read before it returns.
-      for (const [type, outcome] of [
-        ['skip', 'skipped'],
-        ['expire-team', 'timeout'],
-      ] as const) {
-        const result = runAt(type);
-        const view = projected(result.runtimeState);
-        expect(outcomeOf(result.runtimeState)).toEqual({
-          itemIndex: 0,
-          teamId: 'team-a',
-          outcome,
-          resolvedAt: NOW.toISOString(),
-        });
-        expect(view).not.toHaveProperty('outcomeHistoryJson');
-        expect(JSON.stringify(view)).not.toContain('ميسي');
-        expect(JSON.stringify(view)).not.toContain('رونالدو');
-      }
+      // answer shown on a skip could be read before it returns.
+      const result = runAt('skip');
+      const view = projected(result.runtimeState);
+      expect(outcomeOf(result.runtimeState)).toEqual({
+        itemIndex: 0,
+        teamId: 'team-a',
+        outcome: 'skipped',
+        resolvedAt: NOW.toISOString(),
+      });
+      expect(view).not.toHaveProperty('outcomeHistoryJson');
+      expect(JSON.stringify(view)).not.toContain('ميسي');
+      expect(JSON.stringify(view)).not.toContain('رونالدو');
+    });
+
+    it('the final boom tells the room the answer of the question on screen', () => {
+      // The clock that runs out ends the challenge: nothing is asked again
+      // after it, so the answer can be shown. Only the display spelling — the
+      // other accepted spellings stay private.
+      const result = runAt('expire-team');
+      expect(outcomeOf(result.runtimeState)).toEqual({
+        itemIndex: 0,
+        teamId: 'team-a',
+        outcome: 'timeout',
+        correctAnswer: 'ميسي',
+        resolvedAt: NOW.toISOString(),
+        boom: true,
+      });
+      expect(result.roundState.endedBy).toBe('clock-expired');
+      // The room holds the boom for BOMB_BOOM_HOLD_MS before the result.
+      expect(projected(result.runtimeState).boomUntil).toBe(
+        new Date(NOW.getTime() + BOMB_BOOM_HOLD_MS).toISOString(),
+      );
+      const view = projected(result.runtimeState);
+      expect(view).not.toHaveProperty('outcomeHistoryJson');
+      expect(JSON.stringify(view)).not.toContain('رونالدو');
     });
 
     it('the team clock is not paused by any of them', () => {

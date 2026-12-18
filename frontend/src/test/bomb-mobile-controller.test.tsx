@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { BombGameplayPanel } from "@/features/live-game-session/components/bomb-gameplay-panel";
@@ -237,9 +237,9 @@ describe("the acting phone", () => {
     renderPhone();
     const answer = screen.getByTestId("bomb-phone-answer");
     const mic = screen.getByTestId("bomb-phone-voice");
-    expect(answer.className).toContain("min-h-[60px]");
+    expect(answer.className).toContain("h-[clamp(48px,8.2dvh,64px)]");
     // Secondary: a round button the height of the field, never the centrepiece.
-    expect(mic.className).toContain("size-[60px]");
+    expect(mic.className).toContain("size-[clamp(48px,8.2dvh,64px)]");
     expect(mic.className).not.toContain("size-20");
   });
 
@@ -287,7 +287,9 @@ describe("the acting phone", () => {
   it("names the cost the server takes for a skip: 3 seconds", () => {
     renderPhone();
     expect(BOMB_SKIP_PENALTY_SECONDS).toBe(3);
-    expect(screen.getByTestId("bomb-phone-skip")).toHaveTextContent("تخطي −3 ث");
+    expect(screen.getByTestId("bomb-phone-skip")).toHaveTextContent(
+      "تخطي السؤال، يروح منك 3 ثواني",
+    );
   });
 
   it("shows the same cost in the challenge card's picture", () => {
@@ -803,8 +805,9 @@ describe("every other phone waits, and waits empty", () => {
 
   it("sends an active-team peer to the television and nothing else", () => {
     renderPhone(peer());
-    const waiting = screen.getByTestId("bomb-phone-waiting");
-    expect(waiting).toHaveTextContent("عيونكم على التلفزيون");
+    // Redesign batch 2: every other phone shows the bomb and whose it is.
+    const waiting = screen.getByTestId("bomb-phone-wait");
+    expect(waiting).toHaveTextContent("القنبلة عند");
     expect(screen.queryByTestId("bomb-phone-answer")).toBeNull();
     expect(screen.queryByTestId("bomb-phone-voice")).toBeNull();
     expect(screen.queryByTestId("bomb-phone-skip")).toBeNull();
@@ -849,8 +852,8 @@ describe("every other phone waits, and waits empty", () => {
         [],
       ),
     );
-    expect(screen.getByTestId("bomb-phone-waiting")).toHaveTextContent(
-      "عيونكم على التلفزيون",
+    expect(screen.getByTestId("bomb-phone-wait")).toHaveTextContent(
+      "القنبلة عند",
     );
     expect(screen.queryByTestId("bomb-phone-clock")).toBeNull();
   });
@@ -888,8 +891,8 @@ describe("ownership follows the server, never a team comparison", () => {
     expect(screen.queryByTestId("bomb-phone-answer")).toBeNull();
     expect(screen.queryByTestId("bomb-phone-clock")).toBeNull();
     expect(document.body.textContent).not.toContain(PROMPT);
-    expect(screen.getByTestId("bomb-phone-waiting")).toHaveTextContent(
-      "عيونكم على التلفزيون",
+    expect(screen.getByTestId("bomb-phone-wait")).toHaveTextContent(
+      "القنبلة عند",
     );
     // Nothing under the shell remounted.
     expect(screen.getByTestId("mobile-shell-main")).toBe(shellNode);
@@ -938,7 +941,7 @@ describe("ownership follows the server, never a team comparison", () => {
         cmd,
       ),
     );
-    expect(screen.getByTestId("bomb-phone-waiting")).toBeInTheDocument();
+    expect(screen.getByTestId("bomb-phone-wait")).toBeInTheDocument();
     expect(screen.queryByTestId("bomb-phone-clock")).toBeNull();
     expect(screen.getByTestId("mobile-shell-main")).toBe(shellNode);
   });
@@ -949,7 +952,7 @@ describe("the shared screen keeps the room's Bomb", () => {
     renderHost(withImage([]));
     expect(document.body.textContent).toContain(PROMPT);
     expect(document.querySelector("img")).not.toBeNull();
-    expect(document.body.textContent).toContain("0:18");
+    expect(screen.getAllByTestId("bomb-dial")[0]).toHaveTextContent("18");
   });
 
   it("gains no phone controls and no compact frame", () => {
@@ -961,7 +964,7 @@ describe("the shared screen keeps the room's Bomb", () => {
     // The room has its own layout: both players at the sides, each with
     // their team's clock.
     expect(screen.queryByTestId("challenge-frame")).toBeNull();
-    expect(screen.getAllByTestId(/^bomb-side-/)).toHaveLength(2);
+    expect(screen.getAllByTestId(/^play-field-team-/)).toHaveLength(2);
   });
 
   it("keeps the historical audio item playing on the room's screen", () => {
@@ -1213,5 +1216,58 @@ describe("itemIndex on submit-answer and skip, and heard text on wrong spoken an
     // Clears after ~2.5s.
     act(() => void vi.advanceTimersByTime(2_500));
     expect(screen.queryByTestId("bomb-phone-answer-notice")).toBeNull();
+  });
+});
+
+describe("the final boom hold on a phone (contract v5)", () => {
+  /** The server's hold, as v5 sends it: phase `boom`, `boomUntil`, `boom: true`. */
+  const boomHold = () =>
+    runtimeOf(
+      {
+        modeState: {
+          lastOutcomeJson: JSON.stringify({
+            itemIndex: 1,
+            teamId: "team-alpha",
+            outcome: "timeout",
+            correctAnswer: "طوكيو",
+            resolvedAt: "2026-01-01T00:00:09.500Z",
+            boom: true,
+          }),
+        },
+      },
+      [],
+      {
+        phase: "boom",
+        endedBy: "clock-expired",
+        boomUntil: "2026-01-01T00:00:13.000Z",
+      },
+    );
+
+  it("shows the burst, who it went off on, and the answer", () => {
+    renderPhone(boomHold(), vi.fn(), { remainingMs: 0, expired: true });
+    const boom = screen.getByTestId("bomb-phone-boom");
+    expect(within(boom).getByTestId("bomb-boom")).toHaveTextContent("بوووم!");
+    expect(screen.getByTestId("bomb-phone-boom-title")).toHaveTextContent(
+      "أسود الشمال",
+    );
+    expect(within(boom).getByTestId("answer-chip")).toHaveTextContent("طوكيو");
+    // Nothing to answer with during the hold, and no dial at zero.
+    expect(screen.queryByTestId("bomb-phone-answer")).toBeNull();
+    expect(screen.queryByTestId("bomb-dial")).toBeNull();
+  });
+
+  it("plays no sound on a phone", () => {
+    const created = vi.fn();
+    (window as unknown as { AudioContext: unknown }).AudioContext = class {
+      constructor() {
+        created();
+      }
+    };
+    try {
+      renderPhone(boomHold(), vi.fn(), { remainingMs: 0, expired: true });
+      expect(created).not.toHaveBeenCalled();
+    } finally {
+      delete (window as unknown as { AudioContext?: unknown }).AudioContext;
+    }
   });
 });

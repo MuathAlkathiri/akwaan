@@ -309,6 +309,9 @@ describe('Match module architecture', () => {
       'live-game-sessions/domain/qassa-athar-gameplay.plugin',
       'live-game-sessions/application/start-bomb-from-content.use-case',
       'live-game-sessions/domain/team-action-assignment',
+      // Who picks the next challenge from the phone follows the same
+      // captain-else-take-turns rule as who moves a reveal on in play.
+      'live-game-sessions/domain/team-navigator',
       'live-game-sessions/presentation/participant-auth',
       'live-game-sessions/live-game-sessions.module',
     ];

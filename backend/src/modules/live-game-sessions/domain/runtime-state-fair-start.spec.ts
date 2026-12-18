@@ -10,6 +10,7 @@ import {
 } from './one-clue-gameplay.plugin';
 import { RAKKIBHA_PLUGIN, RAKKIBHA_MODE_KEY } from './rakkibha.plugin';
 import { pendingDeadline } from '../application/gameplay-deadline.scheduler';
+import { CHALLENGE_COUNT_LEAD_MS, CHALLENGE_COUNT_MS } from './challenge-count';
 import type {
   GameplayModePlugin,
   GameplayModeState,
@@ -70,6 +71,11 @@ interface FairStartCase {
   modeKey: string;
   phase: string;
   durationMs: number;
+  /**
+   * The one-time count before the first question, when the mechanic has one:
+   * its window then starts when the count ends, not at activation.
+   */
+  countMs?: number;
   launchState: () => GameplayModeState;
 }
 
@@ -80,6 +86,7 @@ const CASES: FairStartCase[] = [
     modeKey: CLOSEST_MODE_KEY,
     phase: 'collecting',
     durationMs: CLOSEST_TIMER_SECONDS * 1000,
+    countMs: CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS,
     launchState: () => ({
       phase: 'collecting',
       deadlineAt: new Date(
@@ -118,6 +125,7 @@ const omitTiming = (state: GameplayModeState) => {
   const clone = { ...state } as Record<string, unknown>;
   delete clone.deadlineAt;
   delete clone.startedAtMs;
+  delete clone.visibleFrom;
   return clone;
 };
 
@@ -141,7 +149,7 @@ const activatedState = (
 
 describe.each(CASES)(
   '$name fair-start (runtime-state)',
-  ({ plugin, modeKey, phase, durationMs, launchState }) => {
+  ({ plugin, modeKey, phase, durationMs, countMs = 0, launchState }) => {
     it('opts into presentation activation through its deadline declaration', () => {
       expect(plugin.deadline).toMatchObject({
         source: 'runtime-state',
@@ -169,7 +177,7 @@ describe.each(CASES)(
       const reanchored = activatedState(plugin, launchState(), activateAt);
       expect(reanchored.phase).toBe(phase);
       const armed = new Date(String(reanchored.deadlineAt)).getTime();
-      expect(armed - activateAt.getTime()).toBe(durationMs);
+      expect(armed - activateAt.getTime()).toBe(countMs + durationMs);
       // Strictly later than a launch-anchored deadline would have been.
       expect(armed).toBeGreaterThan(LAUNCH.getTime() + durationMs);
     });

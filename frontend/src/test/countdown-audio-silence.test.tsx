@@ -19,6 +19,23 @@ import type {
 const spy = vi.hoisted(() => ({
   countdowns: [] as Array<{ sound?: boolean }>,
   cueGates: [] as boolean[],
+  // The room's own sounds of the redesigned القنبلة and مين أقرب (batch 2):
+  // what each was told about the item on screen.
+  bombSounds: [] as Array<{ audioItem: boolean }>,
+  closestSounds: [] as Array<{ audioItem: boolean }>,
+}));
+
+vi.mock("@/features/live-game-session/components/use-bomb-tv-sounds", () => ({
+  useBombTvSounds: (input: { audioItem: boolean }) => {
+    spy.bombSounds.push(input);
+    return { onCountStep: () => undefined };
+  },
+}));
+vi.mock("@/features/live-game-session/components/use-ryo-tv-sounds", () => ({
+  useRyoTvSounds: (input: { audioItem: boolean }) => {
+    spy.closestSounds.push(input);
+    return { onCountStep: () => undefined };
+  },
 }));
 
 vi.mock(
@@ -174,24 +191,26 @@ describe("مين أقرب", () => {
       deadlineAt: "2026-01-01T00:00:19Z",
     });
 
-  it("silences the countdown for an audio question", () => {
+  // The room's ticks come from its own sound hook now; an audio question
+  // tells it so, and the hook keeps the ticks off (use-ryo-tv-sounds).
+  it("silences the room's ticks for an audio question", () => {
     render(
       <ClosestGameplayPanel
         runtime={closest({ type: "audio", url: "https://cdn/q.mp3" })}
       />,
     );
-    expect(spy.countdowns.at(-1)?.sound).toBe(false);
+    expect(spy.closestSounds.at(-1)?.audioItem).toBe(true);
   });
 
-  it("allows cues for an ordinary one", () => {
+  it("allows them for an ordinary one", () => {
     render(
       <ClosestGameplayPanel
         runtime={closest({ type: "image", url: "https://cdn/q.webp" })}
       />,
     );
-    expect(spy.countdowns.at(-1)?.sound).toBe(true);
+    expect(spy.closestSounds.at(-1)?.audioItem).toBe(false);
     render(<ClosestGameplayPanel runtime={closest()} />);
-    expect(spy.countdowns.at(-1)?.sound).toBe(true);
+    expect(spy.closestSounds.at(-1)?.audioItem).toBe(false);
   });
 });
 
@@ -270,17 +289,17 @@ describe("القنبلة's room clock", () => {
       },
     );
 
-  it("never sounds over an audio item", () => {
+  it("never ticks over an audio item", () => {
     render(<BombGameplayPanel runtime={bomb("audio")} />);
-    expect(spy.cueGates.length).toBeGreaterThan(0);
-    expect(spy.cueGates.every((gate) => gate === false)).toBe(true);
+    expect(spy.bombSounds.length).toBeGreaterThan(0);
+    expect(spy.bombSounds.every((input) => input.audioItem === true)).toBe(true);
   });
 
-  it("may sound for a picture or a text item", () => {
+  it("may tick for a picture or a text item", () => {
     render(<BombGameplayPanel runtime={bomb("image")} />);
-    expect(spy.cueGates.at(-1)).toBe(true);
+    expect(spy.bombSounds.at(-1)?.audioItem).toBe(false);
     render(<BombGameplayPanel runtime={bomb("none")} />);
-    expect(spy.cueGates.at(-1)).toBe(true);
+    expect(spy.bombSounds.at(-1)?.audioItem).toBe(false);
   });
 });
 

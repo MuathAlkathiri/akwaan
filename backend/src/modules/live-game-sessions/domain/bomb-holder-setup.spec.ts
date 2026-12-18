@@ -192,9 +192,9 @@ describe('Bomb initial holder setup', () => {
     );
   });
 
-  it('declares Start as the host’s command', () => {
+  it('declares Start as the host’s command, or the phone that picked it', () => {
     expect(BOMB_GAMEPLAY_PLUGIN.command(BOMB_START_COMMAND)).toMatchObject({
-      authorization: 'controller',
+      authorization: 'controller-or-navigator',
     });
   });
 
