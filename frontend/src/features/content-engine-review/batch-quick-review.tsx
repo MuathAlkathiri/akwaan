@@ -178,7 +178,6 @@ function top5CardOf(candidate: ReviewCandidate): Top5View | null {
 type DishView = {
   dishName: string;
   dishNote?: string;
-  revealPicture: string | null;
   cards: Array<{ localId: string; label: string; correct: boolean }>;
   /** Present only for a typed dish (`inputMode: "typed"`). */
   typed?: { ingredientKeys: string[]; nameKeys: string[] };
@@ -206,8 +205,6 @@ function laTahriqhaDishOf(candidate: ReviewCandidate): DishView | null {
   return {
     dishName: payload.dishName?.ar?.trim() || "—",
     dishNote: payload.dishNote?.ar?.trim() || undefined,
-    // Shown at the reveal only, so it lives in revealMedia, never in media.
-    revealPicture: candidate.draft?.revealMedia?.assets?.[0]?.url || null,
     cards: typed
       ? []
       : (payload.ingredients ?? []).map((card, index) => ({
@@ -1054,21 +1051,10 @@ export function BatchQuickReview({
               {(() => {
                 const dish = laTahriqhaDishOf(candidate);
                 if (!dish) return null;
-                // لا تحرقها: the dish at a glance — its picture (reveal only),
-                // its name, and the eight cards with the five that belong.
+                // لا تحرقها: the dish at a glance — its name, and the eight
+                // cards with the five that belong.
                 return (
                   <div className="space-y-2" data-testid="batch-card-dish">
-                    {dish.revealPicture ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={getMediaUrl(dish.revealPicture)}
-                        alt={dish.dishName}
-                        className="h-36 w-full rounded-md bg-muted object-contain"
-                        data-testid="batch-card-dish-picture"
-                      />
-                    ) : (
-                      <p className="text-caption text-muted-foreground">بدون صورة للطبق (اختيارية، تظهر في الكشف)</p>
-                    )}
                     <p className="text-body font-bold" data-testid="batch-card-dish-name">
                       {dish.dishName}
                       {dish.dishNote && (

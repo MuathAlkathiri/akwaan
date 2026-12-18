@@ -1525,7 +1525,7 @@ describe('لا تحرقها redesign (batch 6)', () => {
     ).toBe(TEAM_B);
   });
 
-  it('keeps a card dish’s photo off every screen until the reveal', () => {
+  it('never sends a card dish’s photo, at the reveal either', () => {
     const withPhoto = (index: number): LaTahriqhaRuntimeDish => ({
       ...dish(index),
       media: {
@@ -1546,8 +1546,8 @@ describe('لا تحرقها redesign (batch 6)', () => {
     state = pick(state, participants, TEAM_B, ['d1-c1', 'd1-c2', 'd1-c3']);
     state = lock(lock(state, participants, TEAM_A), participants, TEAM_B);
     const revealed = JSON.parse(String(project(state).currentDishJson));
-    expect(revealed.media).toMatchObject({ type: 'image' });
-    expect(JSON.stringify(revealed.media)).toContain('dish-1.webp');
+    expect(revealed.media).toBeNull();
+    expect(JSON.stringify(project(state))).not.toContain('.webp');
   });
 
   it('never sends a team’s picks to the room’s screen or the other team before the reveal', () => {

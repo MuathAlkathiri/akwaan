@@ -1404,7 +1404,7 @@ export class ContentEngineOrchestratorService {
       // Discovery costs searches and vision checks, so it stays with the
       // survivors, exactly as before.
       // An item the engine composed has its picture already, or never needs
-      // one. Only a dish names a photo to look for (its `mediaIntent`).
+      // one, unless it names a photo to look for (its `mediaIntent`).
       const composedWhole =
         isEngineComposed(row.authoring) &&
         !(row.authoring as { mediaIntent?: unknown }).mediaIntent;
