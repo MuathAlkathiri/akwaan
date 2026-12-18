@@ -23,14 +23,14 @@ import {
 } from './authoring-target-aliases';
 
 /**
- * The Food World skeleton (owner, 2026-12-10).
+ * The Food World (owner, 2026-12-10; redesigned 2026-12-18,
+ * docs/content/scopes/food/REDESIGN-2026-12-18.md).
  *
- * The six Scope keys are provisional until the Families role proposes the
- * final ones, so the manifest is the one list this suite reads: rename a Scope
- * there and forget its alias here, and this fails. It also pins what Food can
- * and cannot do today — the World and its Scopes resolve, each Scope carries
- * لا تحرقها and its Gate 1 families, colour recall for مين أقرب (owner,
- * 2026-12-10, after Gate 1), and لا تحرقها never opens in a Scope with no
+ * The manifest is the one list this suite reads: rename a Scope there and
+ * forget its alias here, and this fails. It also pins what Food can and cannot
+ * do today — the World and its Scopes resolve, each Scope offers exactly the
+ * challenges the redesign gives it (the rest show «غير متاح»), the retired
+ * `arab-cuisine` offers nothing, and لا تحرقها never opens in a Scope with no
  * owner-approved dish record.
  */
 const ROOT = resolve(__dirname, '../../../../..');
@@ -106,30 +106,53 @@ describeIf('Food World registration', () => {
   });
 
   /**
-   * Gate 1 (owner, 2026-12-10): every Scope carries لا تحرقها plus the approved
-   * angles for اقرأ خصمك, مين أقرب and القنبلة, one family per mechanic or
-   * more. Left out: voice mimicry anywhere in Food.
+   * The redesign (owner, 2026-12-18): which challenges each Scope offers
+   * through an active family. لا تحرقها only in سفرة البيت and أطباق عالمية;
+   * أطباق عالمية has no اقرأ خصمك or مين أقرب family, and حلا وقهوة only
+   * القنبلة (its «كم عمره؟» is paused for thin data). A challenge left out
+   * shows «غير متاح» on the board. Left out everywhere: voice mimicry.
    */
-  it('offers each Scope its approved families, and none of the left-out ones', () => {
+  const OFFERED: Record<string, string[]> = {
+    'saudi-gulf-dishes': [
+      'la-tahriqha',
+      'read-your-opponent',
+      'closest',
+      'bomb',
+    ],
+    'world-dishes': ['la-tahriqha', 'bomb'],
+    'restaurants-fast-food': ['read-your-opponent', 'closest', 'bomb'],
+    'sweets-coffee': ['bomb'],
+    'snacks-baqala': ['read-your-opponent', 'closest', 'bomb'],
+    'arab-cuisine': [],
+  };
+
+  it('offers each Scope exactly the challenges of the redesign, and none of the left-out families', () => {
+    expect(Object.keys(OFFERED).sort()).toEqual([...foodScopes].sort());
     for (const scopeKey of foodScopes) {
       const families = service.resolveCanonicalFamiliesForScope({
         worldKey: 'food',
         scopeKey,
       }).families;
-      const dish = families.find(
-        (family) => family.familyKey === LA_TAHRIQHA_DISH_FAMILY,
-      );
-      expect(dish?.mechanicFit?.['la-tahriqha']).toBe('EXCELLENT');
-      for (const mechanicKey of ['read-your-opponent', 'closest', 'bomb']) {
+      const active = families.filter((family) => family.status !== 'paused');
+      for (const mechanicKey of [
+        'la-tahriqha',
+        'read-your-opponent',
+        'closest',
+        'bomb',
+      ]) {
         expect({
           scopeKey,
           mechanicKey,
-          offered: families.some((family) =>
+          offered: active.some((family) =>
             ['EXCELLENT', 'GOOD'].includes(
               family.mechanicFit?.[mechanicKey] ?? '',
             ),
           ),
-        }).toEqual({ scopeKey, mechanicKey, offered: true });
+        }).toEqual({
+          scopeKey,
+          mechanicKey,
+          offered: OFFERED[scopeKey].includes(mechanicKey),
+        });
       }
       const keys = families.map((family) => family.familyKey);
       expect(keys).not.toContain('voice-mimic');
@@ -140,15 +163,44 @@ describeIf('Food World registration', () => {
   });
 
   /**
-   * Colour recall joined مين أقرب in Food after Gate 1 (owner, 2026-12-10):
-   * a product's packaging, a chain's box or logo, the colour of a dish or a
-   * part of it. It is the existing mode, exactly as in anime, cars and
-   * football (D-134): the anime key (never the puzzle composer's
-   * `colour-recall`), `colour-hue` on the family and every variant, the
-   * picture retrieved and its hue measured from that picture.
+   * The redesign removed «هالشخصية لأي منتج؟» (mascots) from every Scope.
    */
-  it('gives every Food Scope colour recall through the existing colour-hue path', () => {
+  it('asks no mascot picture anywhere in Food', () => {
     for (const scopeKey of foodScopes) {
+      const photo = service
+        .resolveCanonicalFamiliesForScope({ worldKey: 'food', scopeKey })
+        .families.find((family) => family.familyKey === 'food-photo');
+      const variants = (photo?.variants ?? []).map((variant) => variant.key);
+      expect({ scopeKey, mascot: variants.includes('mascot') }).toEqual({
+        scopeKey,
+        mascot: false,
+      });
+    }
+  });
+
+  /**
+   * Colour recall (D-134), kept by the redesign as «لون الغلاف / الكوب» in
+   * البقالة and مطاعمنا only; paused elsewhere. It is the existing mode,
+   * exactly as in anime, cars and football: the anime key (never the puzzle
+   * composer's `colour-recall`), `colour-hue` on the family and every
+   * variant, the picture retrieved and its hue measured from that picture.
+   */
+  const COLOUR_SCOPES = ['restaurants-fast-food', 'snacks-baqala'];
+
+  it('gives البقالة and مطاعمنا colour recall through the existing colour-hue path, and pauses it elsewhere', () => {
+    for (const scopeKey of foodScopes) {
+      if (!COLOUR_SCOPES.includes(scopeKey)) {
+        const colour = service
+          .resolveCanonicalFamiliesForScope({ worldKey: 'food', scopeKey })
+          .families.find(
+            (family) => family.familyKey === 'character-colour-recall',
+          );
+        expect({ scopeKey, status: colour?.status ?? 'paused' }).toEqual({
+          scopeKey,
+          status: 'paused',
+        });
+        continue;
+      }
       const families = service.resolveCanonicalFamiliesForScope({
         worldKey: 'food',
         scopeKey,
@@ -181,7 +233,7 @@ describeIf('Food World registration', () => {
   });
 
   it('lands a Food مين أقرب slot on colour-hue with a required picture', () => {
-    for (const scopeKey of foodScopes) {
+    for (const scopeKey of COLOUR_SCOPES) {
       const catalog = service.resolveCanonicalFamiliesForScope({
         worldKey: 'food',
         scopeKey,
@@ -244,14 +296,18 @@ describeIf('Food World registration', () => {
    * The two sourced «مين أقرب» families (2026-12-10): active in the catalog
    * only because the engine draws their numbers from Data's files. Each
    * catalog variant is a template of the registry entry, so a slot never
-   * reaches the model without a record.
+   * reaches the model without a record. The redesign keeps نصيب الفرد in
+   * سفرة البيت only; in أطباق عالمية and the retired مطبخ عربي the registry
+   * entry stays but the family is paused.
    */
   it('opens food-per-capita and big-mac-index only where the engine sources their numbers', () => {
     const expected: Record<string, string[]> = {
       'saudi-gulf-dishes': ['food-per-capita'],
+      'restaurants-fast-food': ['big-mac-index'],
+    };
+    const pausedButSourced: Record<string, string[]> = {
       'arab-cuisine': ['food-per-capita'],
       'world-dishes': ['food-per-capita'],
-      'restaurants-fast-food': ['big-mac-index'],
     };
     for (const scopeKey of foodScopes) {
       const families = service.resolveCanonicalFamiliesForScope({
@@ -261,6 +317,12 @@ describeIf('Food World registration', () => {
       for (const familyKey of ['food-per-capita', 'big-mac-index']) {
         const family = families.find((f) => f.familyKey === familyKey);
         const sourced = sourcedNumberFamilyOf(scopeKey, familyKey, 'closest');
+        if ((pausedButSourced[scopeKey] ?? []).includes(familyKey)) {
+          expect(family).toMatchObject({ status: 'paused' });
+          expect(family!.pausedReason).toBeTruthy();
+          expect(sourced).toBeDefined();
+          continue;
+        }
         if (!(expected[scopeKey] ?? []).includes(familyKey)) {
           expect({
             scopeKey,

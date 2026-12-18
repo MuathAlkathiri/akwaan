@@ -1,21 +1,30 @@
 # Scope Knowledge Profile: arab-cuisine
 
-> Family catalog: the Gate 1 families (owner, 2026-12-10) plus colour recall
-> for مين أقرب (owner, 2026-12-10, after Gate 1). «لا تحرقها» (`dish-ingredients`)
-> draws only from owner-approved records in `content-sources/food/arab-cuisine/dishes.json`.
+> Family catalog: Food redesign (owner, 2026-12-18), `docs/content/scopes/food/REDESIGN-2026-12-18.md`. It supersedes the Gate 1 lists (2026-12-10) where they differ. Families the redesign removes or leaves out stay below as `paused`, each with its reason; do not propose them again.
 
 ## Identity / Boundaries
-Arab Cuisine as players in the region know them: «مطبخ عربي». See SCOPE.md for the boundary.
+«مطبخ عربي (متقاعد)». **متقاعد (المالك، 2026-12-18).** أطباقه الواضحة انتقلت إلى سفرة البيت (`saudi-gulf-dishes`). كل عائلاته موقوفة، وما ينولّد فيه شي. المجلد باقي لأن السكوب ما زال موجود في الإدارة وقاعدة البيانات لين يقرر المالك. See SCOPE.md for the boundary.
 
 ## Strong Content Territories
-Awaiting the Families text.
+- لا شي: المحتوى صار في سفرة البيت.
 
 ## Weak / Boring Territories
-Awaiting the Families text.
+- كل شي هنا: لا تولّد في هذا السكوب.
+
+## Family Table
+
+Human-readable copy of the catalog below; the engine checks both agree (keys, ratings, answer modes).
+
+| Family | Name | لا تحرقها | اقرأ خصمك | مين أقرب | القنبلة | Answer modes | Status |
+|---|---|---|---|---|---|---|---|
+| `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | paused |
+| `food-photo` | وش هذا؟ (صورة أكل) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | GOOD | match | paused |
+| `national-dish` | الطبق الوطني | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `dish-alias` | اسمها عندهم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
-
-The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engine from the Scope's owner-approved dish records, then the Gate 1 families for اقرأ خصمك، مين أقرب and القنبلة, and `character-colour-recall` (مين أقرب `colour-hue`, D-134).
 
 ```akwaan-families
 {
@@ -39,8 +48,9 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "la_tahriqha"
       ],
-      "status": "active",
-      "capacity": 25
+      "status": "paused",
+      "capacity": 25,
+      "pausedReason": "السكوب متقاعد (المالك، 2026-12-18): أطباقه الواضحة انتقلت إلى سفرة البيت (saudi-gulf-dishes). ما ينولّد فيه شي. حذف السكوب أو إخفاؤه من الإدارة وقاعدة البيانات قرار المالك. سجلات content-sources/food/arab-cuisine/dishes.json تبقى بدون استخدام."
     },
     {
       "familyKey": "food-photo",
@@ -59,7 +69,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "dish",
@@ -68,7 +78,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "prompt": "وش اسم هالأكلة؟"
         }
       ],
-      "capacity": 50
+      "capacity": 50,
+      "pausedReason": "السكوب متقاعد (المالك، 2026-12-18): أطباقه الواضحة انتقلت إلى سفرة البيت (saudi-gulf-dishes). ما ينولّد فيه شي. حذف السكوب أو إخفاؤه من الإدارة وقاعدة البيانات قرار المالك."
     },
     {
       "familyKey": "national-dish",
@@ -87,7 +98,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "dish-to-country",
@@ -100,7 +111,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "brief": "«أي طبق من هذي هو الطبق الوطني لـ{بلد}؟»"
         }
       ],
-      "capacity": 15
+      "capacity": 15,
+      "pausedReason": "السكوب متقاعد (المالك، 2026-12-18): أطباقه الواضحة انتقلت إلى سفرة البيت (saudi-gulf-dishes). ما ينولّد فيه شي. حذف السكوب أو إخفاؤه من الإدارة وقاعدة البيانات قرار المالك. (و«البلد ← الطبق» محذوفة في التصميم.)"
     },
     {
       "familyKey": "dish-alias",
@@ -119,7 +131,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "alias-by-country",
@@ -127,7 +139,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "brief": "«{أكلة} في {بلد}، وش يسمونها في {بلد}؟»"
         }
       ],
-      "capacity": 20
+      "capacity": 20,
+      "pausedReason": "السكوب متقاعد (المالك، 2026-12-18): أطباقه الواضحة انتقلت إلى سفرة البيت (saudi-gulf-dishes). ما ينولّد فيه شي. حذف السكوب أو إخفاؤه من الإدارة وقاعدة البيانات قرار المالك."
     },
     {
       "familyKey": "food-per-capita",
@@ -147,7 +160,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "per-capita-kg",
@@ -156,7 +169,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "closestSliderMode": "numeric-range"
         }
       ],
-      "capacity": 40
+      "capacity": 40,
+      "pausedReason": "السكوب متقاعد (المالك، 2026-12-18): أطباقه الواضحة انتقلت إلى سفرة البيت (saudi-gulf-dishes). ما ينولّد فيه شي. حذف السكوب أو إخفاؤه من الإدارة وقاعدة البيانات قرار المالك."
     },
     {
       "familyKey": "character-colour-recall",
@@ -176,7 +190,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "dish-part",
@@ -185,7 +199,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 30
+      "capacity": 30,
+      "pausedReason": "السكوب متقاعد (المالك، 2026-12-18): أطباقه الواضحة انتقلت إلى سفرة البيت (saudi-gulf-dishes). ما ينولّد فيه شي. حذف السكوب أو إخفاؤه من الإدارة وقاعدة البيانات قرار المالك."
     }
   ]
 }
