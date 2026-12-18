@@ -22,28 +22,21 @@ describe('media requirements registry', () => {
   it('governs the generatable mechanics that need media, so no other candidate is retroactively gated', () => {
     // القنبلة and القطعة الدخيلة need pictures everywhere; إكس أو المتحرك only
     // in the three Scopes that are visual by definition; من أول نغمة needs its
-    // song clip (generatable since 2026-12-08). لا تحرقها (2026-12-10) has
-    // one optional, decorative dish picture for the reveal, so nothing is
-    // gated on it. The rest are text-only.
+    // song clip (generatable since 2026-12-08). The rest are text-only,
+    // لا تحرقها among them: its dish picture went on 2026-12-19.
     const governed = Object.keys(MECHANIC_ANSWER_MODES).filter((mechanicKey) =>
       scopes.some(
         (scopeKey) =>
           resolveMediaRequirements({ mechanicKey, scopeKey }).length > 0,
       ),
     );
-    expect(governed).toEqual([
-      'bomb',
-      'moving-xo',
-      'odd-piece',
-      'first-note',
-      'la-tahriqha',
-    ]);
+    expect(governed).toEqual(['bomb', 'moving-xo', 'odd-piece', 'first-note']);
     expect(
       resolveMediaRequirements({
         mechanicKey: 'la-tahriqha',
         scopeKey: 'any-scope',
-      }).every((slot) => !slot.required && slot.purpose === 'decorative'),
-    ).toBe(true);
+      }),
+    ).toEqual([]);
     expect(
       resolveMediaRequirements({
         mechanicKey: 'moving-xo',

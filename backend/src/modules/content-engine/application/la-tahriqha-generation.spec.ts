@@ -7,7 +7,6 @@ import { FOOD_PANTRY_PATH } from '../domain/food-pantry';
 import { LA_TAHRIQHA_STAPLE_KEYS } from '../../world-content/domain/world-content.constants';
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
-import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
 import {
   generatorAnswerModeFor,
   promptVersionFor,
@@ -213,7 +212,7 @@ describe('a composed dish candidate', () => {
     };
   };
 
-  it('carries the runtime payload, no gameplay picture, and a reveal-picture intent', async () => {
+  it('carries the runtime payload and asks for no picture', async () => {
     const { candidate } = await compose();
     expect(candidate.draft.prompt).toEqual({ ar: LA_TAHRIQHA_PROMPT_AR });
     expect(candidate.draft.answerPayload).toEqual({ mode: 'la_tahriqha' });
@@ -224,10 +223,11 @@ describe('a composed dish candidate', () => {
     expect(candidate.authoring).toEqual(
       expect.objectContaining({
         composedVisual: expect.objectContaining({ recordedFact: true }),
-        mediaIntent: expect.objectContaining({ slotKey: 'dish-image' }),
         laTahriqhaDish: expect.objectContaining({ scopeKey: SCOPE }),
       }),
     );
+    expect(candidate.draft.revealMedia).toBeUndefined();
+    expect(candidate.authoring).not.toHaveProperty('mediaIntent');
     expect(
       (candidate.draft.metadata as { entityId?: string }).entityId,
     ).toMatch(/^composed:dish:arab-cuisine:/);
@@ -408,75 +408,33 @@ describe('the generator', () => {
   });
 });
 
-describe('the dish picture', () => {
-  it('is an optional reveal picture, never gameplay media', () => {
-    expect(
-      resolveMediaRequirements({ mechanicKey: 'la-tahriqha', scopeKey: SCOPE }),
-    ).toEqual([
-      expect.objectContaining({
-        slotKey: 'dish-image',
-        purpose: 'decorative',
-        required: false,
-        targetPath: 'revealMedia',
-        acquisition: ['retrieve', 'upload'],
-      }),
-    ]);
-  });
-
-  it('is looked for by the existing discovery and lands in revealMedia', async () => {
-    const planned = planCandidateMedia({
-      mechanicKey: 'la-tahriqha',
-      scopeKey: SCOPE,
-      mediaPlan: null,
-      flags: { enrichment: true } as never,
-    });
-    const [slot] = planned.mediaPlan as CandidateMediaSlot[];
-    expect(slot.status).toBe('skipped');
-
-    const discover = jest.fn(async () => ({
-      candidates: [
-        {
-          provider: 'wikimedia-commons',
-          rank: 0,
-          matchedPhrase: 'Koshary',
-          title: 'Koshary.jpg',
-          downloadUrl: 'https://img.example/koshary.jpg',
-          width: 1280,
-          height: 960,
-          originalUrl: 'https://img.example/koshary.jpg',
-          pageUrl: 'https://commons.example/File:Koshary.jpg',
-          originalMimetype: 'image/jpeg',
-          licence: {
-            name: 'CC BY-SA 4.0',
-            url: null,
-            attributionRequired: true,
-          },
-          author: 'Someone',
-          credit: null,
-          subjectVerified: true,
-        },
-      ],
-      reports: [],
-    }));
-    const ingestRemote = jest.fn(async () => ({
-      status: 'resolved',
-      asset: {
-        url: '/uploads/world-content/content-items/engine-koshary.jpg',
-        mimetype: 'image/jpeg',
-        width: 1280,
-        height: 960,
-        sha256: 'k'.repeat(64),
-      },
-      provenance: { acquisition: 'retrieve', provider: 'wikimedia-commons' },
-      rights: { status: 'UNKNOWN', source: 'unrecorded' },
-      storage: { objectKey: 'k', mirrored: true, reusedLocalFile: false },
-    }));
-    const enrichment = new CandidateMediaEnrichmentService(
+describe('the dish picture (dropped 2026-12-19)', () => {
+  const mechanicKey = 'la-tahriqha';
+  const enrichmentWith = (discover: jest.Mock, ingestRemote: jest.Mock) =>
+    new CandidateMediaEnrichmentService(
       { discover, isAvailable: () => true, hasFallback: () => false } as never,
       { ingestRemote } as never,
     );
-    const outcome = await enrichment.enrich({
-      mechanicKey: 'la-tahriqha',
+
+  it('has no slot, so nothing is planned', () => {
+    expect(resolveMediaRequirements({ mechanicKey, scopeKey: SCOPE })).toEqual(
+      [],
+    );
+    expect(
+      planCandidateMedia({
+        mechanicKey,
+        scopeKey: SCOPE,
+        mediaPlan: null,
+        flags: { enrichment: true } as never,
+      }),
+    ).toEqual(expect.objectContaining({ governed: false, mediaPlan: null }));
+  });
+
+  it('is not looked for, even by a candidate that asked before the change', async () => {
+    const discover = jest.fn();
+    const ingestRemote = jest.fn();
+    const outcome = await enrichmentWith(discover, ingestRemote).enrich({
+      mechanicKey,
       scopeKey: SCOPE,
       authoring: {
         mediaIntent: {
@@ -486,33 +444,13 @@ describe('the dish picture', () => {
           kind: 'object',
           mustNotShow: [],
           altText: 'صورة كشري',
+          pinned: {
+            url: 'https://img.example/koshary.jpg',
+            pageUrl: 'https://img.example/koshary',
+            licence: 'CC BY-SA 4.0',
+          },
         },
       },
-      mediaPlan: [slot],
-    });
-    expect(outcome.resolved).toEqual(['dish-image']);
-    expect(outcome.set['draft.revealMedia']).toEqual({
-      type: 'image',
-      assets: [
-        {
-          url: '/uploads/world-content/content-items/engine-koshary.jpg',
-          altText: 'صورة كشري',
-        },
-      ],
-    });
-    expect(outcome.set['draft.media']).toBeUndefined();
-  });
-
-  it('is not looked for when the candidate did not ask for one', async () => {
-    const discover = jest.fn();
-    const enrichment = new CandidateMediaEnrichmentService(
-      { discover, isAvailable: () => true, hasFallback: () => false } as never,
-      { ingestRemote: jest.fn() } as never,
-    );
-    await enrichment.enrich({
-      mechanicKey: 'la-tahriqha',
-      scopeKey: SCOPE,
-      authoring: {},
       mediaPlan: [
         {
           slotKey: 'dish-image',
@@ -523,6 +461,8 @@ describe('the dish picture', () => {
       ],
     });
     expect(discover).not.toHaveBeenCalled();
+    expect(ingestRemote).not.toHaveBeenCalled();
+    expect(outcome.set['draft.revealMedia']).toBeUndefined();
   });
 });
 
