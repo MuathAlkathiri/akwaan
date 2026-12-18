@@ -10,6 +10,7 @@ import { hueColour } from "@/features/live-game-session/closest-colour";
 import { bombRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/bomb";
 import { closestRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/closest";
 import { oddPieceRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/odd-piece";
+import { laTahriqhaRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/la-tahriqha";
 
 /**
  * One resolved question per mechanic, read into the reveal card's shape.
@@ -25,13 +26,15 @@ const AT = "2026-01-01T00:00:10.000Z";
 
 /**
  * القنبلة and مين أقرب draw their own reveal since the redesign (batch 2), and
- * القطعة الدخيلة since batch 5, so the shared card no longer reads them; their
+ * القطعة الدخيلة since batch 5 and لا تحرقها since batch 6, so the shared card
+ * no longer reads them; their
  * adapters still hold the reading, and are checked here directly.
  */
 const STANDALONE: Record<string, typeof bombRevealAdapter> = {
   bomb: bombRevealAdapter,
   closest: closestRevealAdapter,
   "odd-piece": oddPieceRevealAdapter,
+  "la-tahriqha": laTahriqhaRevealAdapter,
 };
 const read = (modeKey: string, state: Record<string, unknown>) =>
   STANDALONE[modeKey]
@@ -709,7 +712,6 @@ describe("registry", () => {
       "one-clue",
       "first-note",
       "ekshifni",
-      "la-tahriqha",
     ]) {
       expect(REVEAL_ADAPTERS[key], key).toBeTypeOf("function");
     }
@@ -726,6 +728,11 @@ describe("registry", () => {
   it("القطعة الدخيلة draws its own reveal instead of the shared card", () => {
     expect(REVEAL_ADAPTERS["odd-piece"]).toBeUndefined();
     expect(REVEAL_EXCEPTIONS["odd-piece"]).toBeTruthy();
+  });
+
+  it("لا تحرقها draws its own reveal instead of the shared card", () => {
+    expect(REVEAL_ADAPTERS["la-tahriqha"]).toBeUndefined();
+    expect(REVEAL_EXCEPTIONS["la-tahriqha"]).toBeTruthy();
   });
 
   it("إكس أو المتحرك draws its own beats instead of the shared card", () => {

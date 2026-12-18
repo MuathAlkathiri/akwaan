@@ -1,0 +1,459 @@
+"use client";
+
+import type { CSSProperties, ReactNode } from "react";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import type { TeamSlot } from "@/lib/team-identity";
+import { cn } from "@/lib/utils";
+import { getMediaUrl } from "@/lib/api/media-url";
+import {
+  PlayField,
+  PlayTopRow,
+  TeamDot,
+  type FieldTeam,
+} from "../match/components/stage/play-field";
+import {
+  LA_TAHRIQHA_CHALLENGE_NAME,
+  LA_TAHRIQHA_FLIP_STAGGER_MS,
+  LA_TAHRIQHA_OUTSIDE_GAP_MS,
+  type LaTahriqhaCardView,
+  type LaTahriqhaDishView,
+  type LaTahriqhaOutsideView,
+  type LaTahriqhaSlotView,
+} from "../match/la-tahriqha.presentation";
+import styles from "./la-tahriqha.module.css";
+
+const NAVY = "hsl(var(--brand-navy))";
+const MINT_TINT = "#DDF7EA";
+const CORAL = "#FF7B6B";
+const CORAL_TINT = "#FFE4DF";
+
+/**
+ * «لا تحرقها» on the room's screen: the top row (the Scope, the dish or the
+ * verdict over its line, the clock or the way on), and the field with each
+ * team as a narrow column at its edge and the dish between.
+ */
+export function LaTahriqhaTvScreen({
+  scope,
+  title,
+  titleSize = "xl",
+  subtitle,
+  end,
+  teams,
+  center,
+  rayColor,
+  testId,
+}: {
+  scope?: string;
+  title: ReactNode;
+  titleSize?: "xl" | "lg" | "md";
+  subtitle?: ReactNode;
+  end?: ReactNode;
+  teams: readonly [FieldTeam, FieldTeam];
+  center: ReactNode;
+  rayColor: string;
+  testId: string;
+}) {
+  return (
+    <section
+      dir="rtl"
+      data-testid={testId}
+      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+    >
+      <PlayTopRow
+        {...(scope ? { scope } : {})}
+        challengeName={LA_TAHRIQHA_CHALLENGE_NAME}
+        title={title}
+        titleSize={titleSize}
+        {...(subtitle ? { subtitle } : {})}
+        sideWidth={210}
+        {...(end ? { end } : {})}
+      />
+      <PlayField
+        columns
+        teams={teams}
+        rayColor={rayColor}
+        center={
+          <div
+            data-testid="la-tahriqha-center"
+            className="box-border flex h-full w-full flex-col items-center justify-center gap-5 px-2.5 pb-[18px] pt-3 text-center"
+          >
+            {center}
+          </div>
+        }
+      />
+    </section>
+  );
+}
+
+/** The dish under its lid, «؟» on the dome: nothing of it shows yet. */
+export function DishCover({ compact = false }: { compact?: boolean }) {
+  return (
+    <svg
+      role="img"
+      aria-label="الطبق مغطى"
+      data-testid="la-tahriqha-cover"
+      viewBox="0 0 380 190"
+      className="block max-w-full flex-none"
+      style={{ height: compact ? 170 : 236, width: compact ? 340 : 472 }}
+    >
+      <g
+        stroke={NAVY}
+        strokeWidth="6"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <g className={styles.lid}>
+          <circle cx="190" cy="24" r="13" fill="hsl(var(--brand-gold))" />
+          <path d="M72 146c0-64 50-108 118-108s118 44 118 108z" fill="#EAE4FA" />
+          <path
+            d="M102 122c6-30 26-50 52-58"
+            fill="none"
+            stroke="#FFF"
+            strokeWidth="9"
+          />
+        </g>
+        <rect
+          x="40"
+          y="146"
+          width="300"
+          height="22"
+          rx="11"
+          fill="hsl(var(--brand-gold))"
+        />
+      </g>
+      <text
+        x="194"
+        y="126"
+        textAnchor="middle"
+        fontFamily="Google Sans"
+        fontWeight="700"
+        fontSize="62"
+        fill={NAVY}
+      >
+        ؟
+      </text>
+    </svg>
+  );
+}
+
+/** Up to six slots share one row; more go onto two. */
+function slotColumns(count: number): number {
+  return count <= 6 ? Math.max(1, count) : Math.ceil(count / 2);
+}
+
+/** One dashed «؟» for every true ingredient of the dish, none named. */
+export function HiddenSlots({ count }: { count: number }) {
+  const two = count > 6;
+  return (
+    <ul
+      aria-label={`${count} مكونات مخفية`}
+      data-testid="la-tahriqha-hidden-slots"
+      data-count={count}
+      className="m-0 grid w-full list-none gap-3 p-0"
+      style={{
+        gridTemplateColumns: `repeat(${slotColumns(count)}, minmax(0, 1fr))`,
+      }}
+    >
+      {Array.from({ length: count }, (_unused, index) => (
+        <li
+          key={index}
+          className={cn(
+            "box-border flex items-center justify-center rounded-[20px] border-[3px] border-dashed border-[hsl(var(--brand-navy))] bg-white/70 text-[36px] font-bold",
+            two ? "h-[60px]" : "h-[78px]",
+          )}
+        >
+          ؟
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function FlameIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill={CORAL}
+      stroke={NAVY}
+      strokeWidth="2"
+      strokeLinejoin="round"
+      aria-hidden
+      className="flex-none"
+    >
+      <path d="M12.5 2.5c.6 3.6 5.8 5.5 5.8 11a6.3 6.3 0 0 1-12.6 0c0-2.4 1.1-4 2.5-5.4.2 1.7.9 2.7 2 3.1-.6-3.5.2-6.6 2.3-8.7z" />
+    </svg>
+  );
+}
+
+export { FlameIcon as LaTahriqhaFlame };
+
+/** What a dish pays: 3، 4، the gold 7 for all five, and the burn. */
+export function PointsLegend() {
+  const items: Array<{ top: string; bottom: ReactNode; fill: string }> = [
+    { top: "3 نقاط", bottom: "3 صح", fill: "white" },
+    { top: "4 نقاط", bottom: "4 صح", fill: "white" },
+    { top: "7 نقاط", bottom: "5 صح", fill: "hsl(var(--brand-gold))" },
+    {
+      top: "ينحرق",
+      bottom: (
+        <>
+          <FlameIcon />
+          وحدة غلط
+        </>
+      ),
+      fill: CORAL_TINT,
+    },
+  ];
+  return (
+    <ul
+      aria-label="النقاط"
+      data-testid="la-tahriqha-legend"
+      className="m-0 flex w-full list-none gap-3 p-0"
+    >
+      {items.map((item) => (
+        <li
+          key={item.top}
+          className="min-w-0 flex-1 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-2 pb-1.5 pt-1 text-center"
+          style={{ background: item.fill }}
+        >
+          <strong className="block whitespace-nowrap text-[25px] leading-9">
+            {item.top}
+          </strong>
+          <span className="flex items-center justify-center gap-[5px] whitespace-nowrap text-[18px] font-medium leading-[26px]">
+            {item.bottom}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The eight cards of a card dish while it is live: names only, the same for
+ * the whole room. Nothing says which belong.
+ */
+export function CardBoard({ cards }: { cards: readonly LaTahriqhaCardView[] }) {
+  return (
+    <ul
+      aria-label="المكونات"
+      data-testid="la-tahriqha-cards"
+      className="m-0 grid w-full list-none grid-cols-4 gap-3 p-0"
+    >
+      {cards.map((card) => (
+        <li
+          key={card.localId}
+          data-testid={`la-tahriqha-card-${card.localId}`}
+          className="box-border flex h-[78px] items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 text-[24px] font-bold leading-[30px]"
+        >
+          <span className="line-clamp-2 break-words">
+            <BidiText>{card.label}</BidiText>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A plate with a mound of food: the picture when the dish has none of its own. */
+function PlateDrawing() {
+  return (
+    <svg viewBox="0 0 380 190" aria-hidden className="size-full">
+      <g
+        stroke={NAVY}
+        strokeWidth="5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <ellipse cx="190" cy="142" rx="160" ry="34" fill="#FFF" />
+        <path
+          d="M62 138c8-44 62-74 128-74s120 30 128 74c-30 20-226 20-256 0z"
+          fill="#F0A93C"
+        />
+      </g>
+      {[
+        [92, 122, 20, "#FFF6DC"],
+        [120, 104, -30, "#FFF6DC"],
+        [140, 128, 10, "#C9542B"],
+        [176, 134, -15, "#FFF6DC"],
+        [206, 128, 30, "#FFF6DC"],
+        [238, 132, -20, "#C9542B"],
+        [266, 108, 25, "#FFF6DC"],
+        [286, 126, -10, "#FFF6DC"],
+        [112, 136, 0, "#C9542B"],
+        [258, 140, 10, "#FFF6DC"],
+        [190, 98, 12, "#C9542B"],
+        [160, 112, -8, "#FFF6DC"],
+      ].map(([x, y, turn, fill]) => (
+        <ellipse
+          key={`${x}-${y}`}
+          cx={x}
+          cy={y}
+          rx="7"
+          ry="3.5"
+          transform={`rotate(${turn} ${x} ${y})`}
+          fill={String(fill)}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** The dish uncovered: its own photo when it has one, a plate when not. */
+export function DishPicture({
+  dish,
+  compact = false,
+}: {
+  dish: LaTahriqhaDishView;
+  compact?: boolean;
+}) {
+  const media = dish.media;
+  const src =
+    media?.type === "image" && media.url ? getMediaUrl(media.url) : undefined;
+  return (
+    <div
+      role="img"
+      aria-label={`صورة ${dish.dishName}`}
+      data-testid="la-tahriqha-dish-picture"
+      className={cn(
+        "box-border max-w-full flex-none overflow-hidden rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFD98A] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+        styles.flip,
+      )}
+      style={{ height: compact ? 170 : 216, width: compact ? 340 : 432 }}
+    >
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt=""
+          data-testid="la-tahriqha-dish-image"
+          className="block size-full object-cover"
+        />
+      ) : (
+        <PlateDrawing />
+      )}
+    </div>
+  );
+}
+
+/**
+ * The reveal: every true ingredient turning over one by one, each with the
+ * dots of the teams that wrote it («محد كتبه» when neither did), then every
+ * pick outside the dish in red with its team's dot.
+ */
+export function RevealSlots({
+  slots,
+  outside,
+  slotOf,
+  animate,
+}: {
+  slots: readonly LaTahriqhaSlotView[];
+  outside: readonly LaTahriqhaOutsideView[];
+  slotOf: (teamId: string) => TeamSlot;
+  /** The reveal just arrived on this screen: turn the slots over. */
+  animate: boolean;
+}) {
+  const two = slots.length > 6;
+  const delay = (ms: number): CSSProperties | undefined =>
+    animate ? { animationDelay: `${ms}ms` } : undefined;
+  return (
+    <>
+      <ul
+        aria-label="المكونات الخمسة"
+        data-testid="la-tahriqha-reveal-slots"
+        className="m-0 grid w-full list-none gap-3 p-0"
+        style={{
+          gridTemplateColumns: `repeat(${slotColumns(slots.length)}, minmax(0, 1fr))`,
+        }}
+      >
+        {slots.map((slot, index) => {
+          const written = slot.teamIds.length > 0;
+          return (
+            <li
+              key={slot.key}
+              data-testid={`la-tahriqha-slot-${index}`}
+              data-written={written ? "true" : "false"}
+              className={cn(
+                "box-border flex flex-col items-center justify-center gap-[5px] rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-3",
+                two ? "h-[74px]" : "h-[92px]",
+                animate && styles.flip,
+              )}
+              style={{
+                background: written ? MINT_TINT : "white",
+                ...delay(index * LA_TAHRIQHA_FLIP_STAGGER_MS),
+              }}
+            >
+              <strong
+                className={cn(
+                  "line-clamp-2 max-w-full break-words text-center",
+                  slot.label.length > 8
+                    ? two
+                      ? "text-[18px] leading-[21px]"
+                      : "text-[21px] leading-[25px]"
+                    : two
+                      ? "text-[23px] leading-[30px]"
+                      : "text-[27px] leading-9",
+                )}
+              >
+                <BidiText>{slot.label}</BidiText>
+              </strong>
+              <span className="flex h-6 items-center gap-1.5">
+                {written ? (
+                  slot.teamIds.map((teamId) => (
+                    <TeamDot key={teamId} slot={slotOf(teamId)} size={18} />
+                  ))
+                ) : (
+                  <span className="text-[17px] font-medium text-brand-slate">
+                    محد كتبه
+                  </span>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {outside.length > 0 && (
+        <ul
+          aria-label="برا الخمسة"
+          data-testid="la-tahriqha-outside"
+          className="m-0 flex list-none flex-wrap justify-center gap-2.5 p-0"
+        >
+          {outside.map((pick, index) => (
+            <li
+              key={`${pick.teamId}:${pick.key}`}
+              data-testid={`la-tahriqha-outside-${index}`}
+              className={cn(
+                "flex items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] px-4 text-[24px] font-bold leading-[48px]",
+                animate && styles.flip,
+              )}
+              style={{
+                background: CORAL,
+                ...delay(
+                  slots.length * LA_TAHRIQHA_FLIP_STAGGER_MS +
+                    LA_TAHRIQHA_OUTSIDE_GAP_MS +
+                    index * LA_TAHRIQHA_FLIP_STAGGER_MS,
+                ),
+              }}
+            >
+              <TeamDot slot={slotOf(pick.teamId)} size={18} />
+              <BidiText>{pick.label}</BidiText>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke={NAVY}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                aria-hidden
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}

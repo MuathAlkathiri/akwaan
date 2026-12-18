@@ -198,3 +198,21 @@ export const RECOVERABLE_MATCH_ERROR_CODES: readonly string[] = [
 export function matchErrorIsRecoverable(code?: string): boolean {
   return code ? recoverable.has(code) : false;
 }
+
+/**
+ * Refusals a challenge's own phone screen already answers in place (the gold
+ * line under «لا تحرقها»'s input). The room's banner stays quiet for them:
+ * nothing went wrong with the Match.
+ */
+const handledInPlace = new Set<string>([
+  "LA_TAHRIQHA_INGREDIENT_STAPLE",
+  "LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME",
+  "LA_TAHRIQHA_INGREDIENT_NOT_IN_PANTRY",
+  "LA_TAHRIQHA_INGREDIENT_ALREADY_CHOSEN",
+  "LA_TAHRIQHA_INGREDIENT_NOT_CHOSEN",
+  "LA_TAHRIQHA_INGREDIENT_NOT_ON_DISH",
+]);
+
+export function matchErrorIsHandledInPlace(code?: string): boolean {
+  return code ? handledInPlace.has(code) : false;
+}

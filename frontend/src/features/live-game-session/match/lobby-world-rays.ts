@@ -18,6 +18,10 @@ export const WORLD_RAYS: Readonly<Record<string, string>> = {
   "world-1785615381449": "#FEE5EF",
   // Animals
   animals: "#FAEBD2",
+  // Food
+  "world-1796835723444": "#FFF0B8",
+  // Cars
+  "world-1787503872700": "#DFE5F0",
 };
 
 /** The rays' colour for a World's slug: its own, or the lavender. */

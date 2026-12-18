@@ -348,7 +348,7 @@ export const LA_TAHRIQHA_PERFECT_BONUS = 2;
 export const LA_TAHRIQHA_DEFAULT_DISH_SECONDS = 30;
 
 /** The window for one typed dish: the captain types, so it gets longer than the card baseline. */
-export const LA_TAHRIQHA_TYPED_DISH_SECONDS = 45;
+export const LA_TAHRIQHA_TYPED_DISH_SECONDS = 60;
 
 /**
  * Kitchen staples every dish quietly assumes. Naming one proves nothing about

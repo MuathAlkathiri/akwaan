@@ -677,6 +677,9 @@ function MatchBench({ screen }: { screen: string }) {
     params.get("surface") === "phone" ? (params.get("as") ?? undefined) : undefined;
   const roomSize = ROOM_SIZE[params.get("room") ?? "four"] ?? 4;
   const offline = params.get("offline") === "1";
+  // `&refuse=<CODE>`: every gameplay command is refused with that code, so a
+  // phone's refusal copy can be looked at without a server.
+  const refuse = params.get("refuse");
   const phoneState =
     params.get("surface") === "phone" && mechanic.phone
       ? ((variant && mechanic.phone[variant]) ??
@@ -734,7 +737,15 @@ function MatchBench({ screen }: { screen: string }) {
     connection: "connected",
     snapshotReceivedAtMs: receivedAt,
     command: noop,
-    gameplayCommand: noop,
+    gameplayCommand: refuse
+      ? (
+          _action: string,
+          _payload: unknown,
+          delivery?: {
+            onOutcome?: (outcome: { status: "rejected"; code: string }) => void;
+          },
+        ) => delivery?.onOutcome?.({ status: "rejected", code: refuse })
+      : noop,
     resync: noop,
     // So a phone offers «عجبني السؤال» / «فيه غلط؟» as it would in play.
     recordContentSignal: async () => undefined,

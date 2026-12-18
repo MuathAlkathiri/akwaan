@@ -1,5 +1,83 @@
+import { searchQassaAtharAnimals } from "./qassa-athar.presentation";
+
 export const LA_TAHRIQHA_MODE_KEY = "la-tahriqha";
 export const LA_TAHRIQHA_CHALLENGE_NAME = "لا تحرقها";
+
+export const LA_TAHRIQHA_SELECT_COMMAND = "select-la-tahriqha-ingredient";
+export const LA_TAHRIQHA_DESELECT_COMMAND = "deselect-la-tahriqha-ingredient";
+export const LA_TAHRIQHA_LOCK_COMMAND = "lock-la-tahriqha-dish";
+export const LA_TAHRIQHA_ADVANCE_COMMAND = "advance-la-tahriqha";
+
+/** The server holds a resolved dish this long before moving on by itself. */
+export const LA_TAHRIQHA_HOLD_MS = 20_000;
+/** The reveal turns the slots over one by one, this far apart. */
+export const LA_TAHRIQHA_FLIP_STAGGER_MS = 300;
+/** After the slots, the picks outside the dish turn over in red. */
+export const LA_TAHRIQHA_OUTSIDE_GAP_MS = 500;
+
+/** The question under every typed dish's name, as the reference says it. */
+export const LA_TAHRIQHA_QUESTION = "وش أهم 5 مكونات في هذا الطبق؟";
+
+/**
+ * The question for a dish with `count` hidden slots: the reference's own words
+ * for five, and the same sentence with the dish's real count otherwise, so the
+ * room never reads «5» over nine slots.
+ */
+export function laTahriqhaQuestion(count: number): string {
+  if (count === 5 || !Number.isFinite(count) || count < 3) {
+    return LA_TAHRIQHA_QUESTION;
+  }
+  const noun = count <= 10 ? "مكونات" : "مكوّن";
+  return `وش أهم ${count} ${noun} في هذا الطبق؟`;
+}
+
+/** The server's refusal copy, for a refusal that arrives without its message. */
+export const LA_TAHRIQHA_REFUSALS: Record<string, string> = {
+  LA_TAHRIQHA_INGREDIENT_STAPLE: "هذا من المكونات الأساسية، اختر غيره",
+  LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME: "مذكور في اسم الطبق، اختر غيره",
+};
+
+/** 3 right pays 3, 4 pays 4, and all 5 pays 7. */
+export function laTahriqhaDishPoints(count: number): number {
+  return count >= 5 ? 7 : count;
+}
+
+/** «نقطة», «نقطتين», «3 نقاط» — never «2 نقاط». */
+export function laTahriqhaPointsLabel(count: number): string {
+  if (count === 1) return "نقطة";
+  if (count === 2) return "نقطتين";
+  if (count >= 3 && count <= 10) return `${count} نقاط`;
+  return `${count} نقطة`;
+}
+
+const ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس"];
+
+/** «ضيف الخامس»: the button that opens the input for the next pick. */
+export function laTahriqhaAddLabel(count: number): string {
+  return `ضيف ${ORDINALS[Math.min(count, ORDINALS.length - 1)]}`;
+}
+
+/** One entry of the Food pantry, as the typed projection carries it. */
+export interface LaTahriqhaPantryEntry {
+  key: string;
+  label: string;
+  forms: string[];
+}
+
+/** Pantry suggestions for what the captain has typed, best match first. */
+export function searchLaTahriqhaPantry(
+  pantry: readonly LaTahriqhaPantryEntry[],
+  query: string,
+  exclude: ReadonlySet<string> = new Set(),
+): LaTahriqhaPantryEntry[] {
+  if (!query.trim()) return [];
+  return searchQassaAtharAnimals(
+    pantry
+      .filter((entry) => !exclude.has(entry.key))
+      .map((entry) => ({ ...entry, nameAr: entry.label, aliasesAr: entry.forms })),
+    query,
+  ).map(({ key, label, forms }) => ({ key, label, forms }));
+}
 
 /**
  * One ingredient card, as the server projects it.
@@ -18,11 +96,16 @@ export interface LaTahriqhaDishView {
   id: string;
   dishName: string;
   dishNote?: string;
+  /** Released only with the reveal, in both modes. */
   media?: {
     type: "image" | "audio";
     url: string;
     altText?: string;
   } | null;
+  /**
+   * Cards: the eight cards from the first second. Typed: every true core
+   * ingredient as `{ key, label }`, released only with the reveal.
+   */
   ingredients: LaTahriqhaCardView[];
 }
 
@@ -50,6 +133,8 @@ export interface LaTahriqhaTeamDishResult {
   understaffed: boolean;
   lockReason: "manual" | "deadline" | "none";
   captainParticipantId: string;
+  /** Typed: the pantry label of every key this team picked. */
+  selectedLabels?: Record<string, string>;
 }
 
 export interface LaTahriqhaRevealView {
@@ -57,6 +142,8 @@ export interface LaTahriqhaRevealView {
   contentItemId: string;
   dishName: string;
   correctIngredientIds: string[];
+  /** Typed: the label of every correct key. */
+  correctLabels?: Record<string, string>;
   teams: LaTahriqhaTeamDishResult[];
   totalsAfter: Record<string, number>;
   resolutionReason: "both-locked" | "deadline";
@@ -64,6 +151,8 @@ export interface LaTahriqhaRevealView {
 }
 
 export interface LaTahriqhaView {
+  /** Cards (the eight-card mode) unless the server says typed. */
+  inputMode: "cards" | "typed";
   phase: "preparing" | "selecting" | "revealed" | "completed";
   dishIndex: number;
   dishCount: number;
@@ -73,6 +162,12 @@ export interface LaTahriqhaView {
   dishSeconds: number;
   dish?: LaTahriqhaDishView;
   deadlineAt?: string;
+  /** The first dish opens behind the count, at this instant. */
+  visibleFrom?: string;
+  /** Typed: the whole Food pantry, the same for every dish. */
+  pantry: LaTahriqhaPantryEntry[];
+  /** Typed: staple keys (refused by the server with its own copy). */
+  stapleKeys: string[];
   teamIds: string[];
   teamStatus: Record<string, LaTahriqhaTeamStatus>;
   /** Public on purpose: a team needs to know who to argue with. */
@@ -108,7 +203,22 @@ export function readLaTahriqhaView(
     state.currentDishJson,
     undefined,
   );
+  const rawDish = dish as
+    | (Omit<LaTahriqhaDishView, "ingredients"> & {
+        ingredients?: Array<{ localId?: string; key?: string; label: string }>;
+      })
+    | undefined;
+  const normalizedDish = rawDish
+    ? {
+        ...rawDish,
+        ingredients: (rawDish.ingredients ?? []).map((item) => ({
+          localId: String(item.localId ?? item.key ?? ""),
+          label: item.label,
+        })),
+      }
+    : undefined;
   return {
+    inputMode: state.inputMode === "typed" ? "typed" : "cards",
     phase: String(state.phase ?? "preparing") as LaTahriqhaView["phase"],
     dishIndex,
     dishCount: Number(state.dishCount ?? 3),
@@ -116,10 +226,15 @@ export function readLaTahriqhaView(
     minSelection: Number(state.minSelection ?? 3),
     maxSelection: Number(state.maxSelection ?? 5),
     dishSeconds: Number(state.dishSeconds ?? 30),
-    ...(dish ? { dish } : {}),
+    ...(normalizedDish ? { dish: normalizedDish } : {}),
     ...(typeof state.deadlineAt === "string"
       ? { deadlineAt: state.deadlineAt }
       : {}),
+    ...(typeof state.visibleFrom === "string" && state.visibleFrom
+      ? { visibleFrom: state.visibleFrom }
+      : {}),
+    pantry: json<LaTahriqhaPantryEntry[]>(state.pantryChoicesJson, []),
+    stapleKeys: json<string[]>(state.stapleKeysJson, []),
     teamIds: json<string[]>(state.teamIdsJson, []),
     teamStatus: json<Record<string, LaTahriqhaTeamStatus>>(
       state.teamStatusJson,
@@ -149,4 +264,70 @@ export function readLaTahriqhaView(
         }
       : {}),
   };
+}
+
+/** One hidden slot of the reveal: a true ingredient and who wrote it. */
+export interface LaTahriqhaSlotView {
+  key: string;
+  label: string;
+  teamIds: string[];
+}
+
+/** One pick outside the dish, in red after the slots. */
+export interface LaTahriqhaOutsideView {
+  key: string;
+  label: string;
+  teamId: string;
+}
+
+/**
+ * The reveal's slots: every true ingredient of the dish with the teams that
+ * wrote it, then every pick outside the dish with the team that wrote it.
+ * Read from the dish released at the reveal and the committed result only.
+ */
+export function laTahriqhaRevealSlots(view: LaTahriqhaView): {
+  slots: LaTahriqhaSlotView[];
+  outside: LaTahriqhaOutsideView[];
+} {
+  const reveal = view.reveal;
+  if (!reveal) return { slots: [], outside: [] };
+  const labelOf = (key: string): string =>
+    reveal.correctLabels?.[key] ??
+    view.dish?.ingredients.find((item) => item.localId === key)?.label ??
+    reveal.teams.find((team) => team.selectedLabels?.[key])?.selectedLabels?.[
+      key
+    ] ??
+    key;
+  const orderedTeams = view.teamIds.length
+    ? view.teamIds
+    : reveal.teams.map((team) => team.teamId);
+  const teamsOf = reveal.teams.slice().sort(
+    (a, b) => orderedTeams.indexOf(a.teamId) - orderedTeams.indexOf(b.teamId),
+  );
+  const slots = reveal.correctIngredientIds.map((key) => ({
+    key,
+    label: labelOf(key),
+    teamIds: teamsOf
+      .filter((team) => team.selected.includes(key))
+      .map((team) => team.teamId),
+  }));
+  const outside = teamsOf.flatMap((team) =>
+    team.wrongIds.map((key) => ({ key, label: labelOf(key), teamId: team.teamId })),
+  );
+  return { slots, outside };
+}
+
+/** The label of a key this team picked, for «"زيتون" مو من الخمسة». */
+export function laTahriqhaPickLabel(
+  view: LaTahriqhaView,
+  team: LaTahriqhaTeamDishResult,
+  key: string,
+): string {
+  return (
+    team.selectedLabels?.[key] ??
+    view.reveal?.correctLabels?.[key] ??
+    view.dish?.ingredients.find((item) => item.localId === key)?.label ??
+    view.pantry.find((entry) => entry.key === key)?.label ??
+    key
+  );
 }
