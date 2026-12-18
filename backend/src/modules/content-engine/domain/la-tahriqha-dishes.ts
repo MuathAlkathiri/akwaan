@@ -735,11 +735,15 @@ const normalizedKeys = (keys: unknown): string[] =>
  *
  * A typed dish is only fair when its keys are every true core ingredient: one
  * agreed recipe (`singleRecipe`), at least five distinct pantry keys, none a
- * kitchen staple and none named in the dish title, and an independent core
- * check (`coreCheck`) that agrees on exactly those keys with at least two of
- * the record's own sources.
- * Keys compare after `normalizeAnswer`. This is in addition to
- * `dishRecordProblems`/approval, which `usableDishRecords` already applies.
+ * kitchen staple and none named in the dish title, every name key itself a
+ * pantry key, and an independent core check (`coreCheck`) that agrees on
+ * exactly those keys with at least two of the record's own sources.
+ * Keys compare after `normalizeAnswer`.
+ *
+ * This is the whole typed gate: the typed path does not go through
+ * `usableDishRecords`/`dishRecordProblems`, so it checks the typed base itself
+ * (dish key, names, owner approval) and does NOT require the card data
+ * (canonical ingredients, distractors) — a typed-only record may carry none.
  */
 export function typedDishProblems(
   record: DishRecord,
@@ -805,6 +809,19 @@ export function typedDishProblems(
         problem(
           'TYPED_KEY_IN_DISH_NAME',
           `«${key}» is named in the dish title`,
+        ),
+      );
+    }
+  });
+  // A name key must be a pantry key too, or a misspelling («دجاجة» for the
+  // pantry's «دجاج») would let the title ingredient burn instead of being
+  // refused with «مذكور في اسم الطبق».
+  nameKeys.forEach((key) => {
+    if (key && !pantryKeys.has(key)) {
+      problems.push(
+        problem(
+          'TYPED_NAME_KEY_NOT_IN_PANTRY',
+          `name key «${key}» is not in the Food pantry`,
         ),
       );
     }

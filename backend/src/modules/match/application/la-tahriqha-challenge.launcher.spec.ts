@@ -222,6 +222,17 @@ describe('LaTahriqhaChallengeLauncher — typed play switch', () => {
     expect(started).toHaveLength(0);
   });
 
+  it('validateLaunch refuses a name key missing from the pantry (misspelled)', async () => {
+    const { launcher, context, started } = harness({
+      enabled: 'true',
+      payloads: [typed(), typed({ nameKeys: [k('دجاجة')] }), typed()],
+    });
+    await expect(launcher.validateLaunch(context)).rejects.toMatchObject({
+      response: { code: 'LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN' },
+    });
+    expect(started).toHaveLength(0);
+  });
+
   it('validateLaunch refuses a staple or a name key among the dish keys', async () => {
     await expect(
       harness({

@@ -190,4 +190,24 @@ the approval; colour recall joins مين أقرب in every Food Scope.
    `LA_TAHRIQHA_TYPED_PLAY_ENABLED` (اللعب يسحب أطباق الكتابة بدل البطاقات). والمخزن ما ينزل في أي عالم قبل ما
    يعتمده المالك.
 
+### Before switching on (قبل فتح المفاتيح)
+
+ما تنفّذ شي منها بدون موافقة المالك. التفاصيل الكاملة في
+`ai/.opencode/skills/challenge-types/la-tahriqha/SKILL.md` («Before switching on»).
+
+1. **استيراد المخزن لعالم الأكل** (مرة لكل بيئة):
+   - شكل الملف غير شكل الاستيراد: الملف `{ version, entries: [{ canonicalKey, forms }] }`، والاستيراد يبغى
+     **مصفوفة** صفوف `{ forms }` (بدون `scopeId`، يعني على مستوى العالم)، و`forms[0]` يصير المفتاح.
+     مثال: `jq '[.entries[] | {forms}]' content-sources/food/pantry.json > pantry-rows.json`.
+   - الطلب: `POST /admin/content-engine/answer-aliases/<foodWorldId>/import?kind=ingredient`
+     (مشرف، `multipart/form-data`، الملف في الحقل `entries`). بدون `?kind=ingredient` تنحفظ كـ `character`
+     واللعب ما يشوف مخزن. شاشة الأسماء في الإدارة ما ترسل `kind`، فهو طلب API.
+   - افحص قبل: عدد أسماء عالم الأكل + ~300 ≤ `ANSWER_ALIAS_CATALOG_CEILING` (2000)، وما فيه اسم من **أي نوع**
+     يشارك مفتاح أو صيغة مع المخزن (التصادم يرفض الملف كامل).
+2. **مفتاح المحرك `ENGINE_LA_TAHRIQHA_TYPED_ENABLED`:** بعد ما تكون السجلات المعتمدة فيها `typedKeys`
+   و`nameKeys` (كلها من المخزن) و`coreCheck`، وبطاقة المراجعة تعرض أطباق الكتابة، والـScope فيه أطباق بطاقات
+   معتمدة (فحص الامتلاء `readiness()`/`dishCanReturn` على البطاقات، وأطباق الكتابة تاخذ الخانات الفردية بس).
+3. **مفتاح اللعب `LA_TAHRIQHA_TYPED_PLAY_ENABLED`:** بعد استيراد المخزن في نفس البيئة، وأطباق كتابة معتمدة
+   ومنشورة كفاية، و**شاشات الجوال والتلفزيون الجديدة للكتابة منشورة**. لا تفتحه قبلها.
+
 This World supplies presentation context only.

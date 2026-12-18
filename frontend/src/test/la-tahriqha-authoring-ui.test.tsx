@@ -121,10 +121,55 @@ describe("the لا تحرقها dish editor", () => {
     fireEvent.change(screen.getByTestId("la-tahriqha-key-1"), {
       target: { value: "دجاج" },
     });
-    fireEvent.change(screen.getByTestId("la-tahriqha-name-keys"), {
+    fireEvent.change(screen.getByTestId("la-tahriqha-name-key-add"), {
       target: { value: "دجاج" },
     });
     expect(latest?.ingredientKeys?.[1]).toBe("دجاج");
     expect(latest?.nameKeys).toBe("دجاج");
+  });
+
+  it("name keys are pantry pickers: none by default, add, change, remove", () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));
+    // May be empty: no rows, only the add picker.
+    expect(screen.queryByTestId("la-tahriqha-name-key-0")).toBeNull();
+    const add = screen.getByTestId("la-tahriqha-name-key-add");
+    expect(add.tagName).toBe("SELECT");
+    fireEvent.change(add, { target: { value: "دجاج" } });
+    fireEvent.change(screen.getByTestId("la-tahriqha-name-key-add"), {
+      target: { value: "رز" },
+    });
+    // Serialised as the same «، » line the form always saved.
+    expect(latest?.nameKeys).toBe("دجاج، رز");
+    expect(screen.getByTestId("la-tahriqha-name-key-1")).toHaveValue("رز");
+    fireEvent.change(screen.getByTestId("la-tahriqha-name-key-1"), {
+      target: { value: "طماطم" },
+    });
+    expect(latest?.nameKeys).toBe("دجاج، طماطم");
+    fireEvent.click(screen.getByTestId("la-tahriqha-name-key-remove-0"));
+    expect(latest?.nameKeys).toBe("طماطم");
+    fireEvent.click(screen.getByTestId("la-tahriqha-name-key-remove-0"));
+    expect(latest?.nameKeys).toBe("");
+    expect(screen.queryByTestId("la-tahriqha-name-key-0")).toBeNull();
+  });
+
+  it("a saved name key outside the pantry stays visible, flagged", () => {
+    function Saved() {
+      const [value, setValue] = useState<LaTahriqhaFormState>({
+        ...emptyContentItemForm("scope-food").laTahriqha,
+        enabled: true,
+        inputMode: "typed",
+        nameKeys: "دجاجة",
+      });
+      latest = value;
+      return (
+        <LaTahriqhaFields value={value} onChange={setValue} pantry={PANTRY} />
+      );
+    }
+    render(<Saved />);
+    expect(screen.getByTestId("la-tahriqha-name-key-0")).toHaveValue("دجاجة");
+    expect(screen.getByTestId("la-tahriqha-name-key-0")).toHaveTextContent(
+      "ليس في المكتبة",
+    );
   });
 });

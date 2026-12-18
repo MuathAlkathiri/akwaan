@@ -519,11 +519,13 @@ export interface LaTahriqhaPayload {
   /** Absent means `cards`, so every existing dish stays valid. */
   inputMode?: 'cards' | 'typed';
   /**
-   * Typed mode: the five correct pantry keys (answer-library canonical keys,
-   * `normalizeAnswer` form). The `ingredients` card list is ignored.
+   * Typed mode: every true core ingredient of the dish as pantry keys
+   * (answer-library canonical keys, `normalizeAnswer` form) — at least five,
+   * no upper limit (spec §10.2); any of them counts as correct. The
+   * `ingredients` card list is ignored.
    */
   ingredientKeys?: string[];
-  /** Typed mode: pantry keys already named in the dish title; picking one is refused. */
+  /** Typed mode: pantry keys (must exist in the pantry) already named in the dish title; picking one is refused. */
   nameKeys?: string[];
   /**
    * This dish's own window. Absent means the product baseline

@@ -123,6 +123,16 @@ function validateTypedKeys(
       ),
     );
   }
+  // A misspelled name key («دجاجة» for the pantry's «دجاج») would never match
+  // a pick, so the title ingredient would burn instead of being refused.
+  if (pantryKeys && nameKeys.some((key) => key && !pantryKeys.has(key))) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN',
+        'Every name key must exist in the pantry',
+      ),
+    );
+  }
   return problems;
 }
 

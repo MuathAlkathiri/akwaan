@@ -398,7 +398,7 @@ describe('لا تحرقها captain authority', () => {
         'team-a-p1',
         { ingredientId: 'd1-x1' },
       ),
-    ).toThrow('Five ingredients');
+    ).toThrow('Five picks is the most a team may lock');
   });
 
   it('lets the captain take a card back before committing', () => {

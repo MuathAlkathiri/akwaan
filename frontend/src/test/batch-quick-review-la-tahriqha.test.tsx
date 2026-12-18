@@ -70,3 +70,50 @@ describe("a لا تحرقها candidate on the batch screen", () => {
     expect(screen.getByTestId("batch-card-dish")).toHaveTextContent("بدون صورة للطبق");
   });
 });
+
+const typedDish = (): ReviewCandidate =>
+  ({
+    candidateId: "t1",
+    reviewStatus: "pending",
+    reviewRevision: 0,
+    mediaReviewRevision: 0,
+    draft: {
+      prompt: { ar: "وش مكوّنات هذا الطبق؟" },
+      answerPayload: { mode: "la_tahriqha" },
+      mechanicPayload: {
+        variant: "la-tahriqha",
+        inputMode: "typed",
+        dishName: { ar: "كبسة دجاج" },
+        ingredients: [],
+        ingredientKeys: ["رز", "هيل", "قرفة", "لومي", "طماطم", "قرنفل"],
+        nameKeys: ["دجاج"],
+      },
+    },
+  }) as unknown as ReviewCandidate;
+
+describe("a typed لا تحرقها candidate on the batch screen", () => {
+  it("shows every ingredient key, the name keys, and «N مكوّن صحيح» — no cards", () => {
+    render(<BatchQuickReview candidates={[typedDish()]} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
+    const card = screen.getByTestId("batch-card-t1");
+    expect(within(card).getByTestId("batch-card-dish-name")).toHaveTextContent("كبسة دجاج");
+    expect(within(card).getAllByTestId("batch-card-dish-key").map((node) => node.textContent)).toEqual([
+      "رز",
+      "هيل",
+      "قرفة",
+      "لومي",
+      "طماطم",
+      "قرنفل",
+    ]);
+    expect(within(card).getByTestId("batch-card-dish-name-keys")).toHaveTextContent("دجاج");
+    expect(within(card).getByTestId("batch-card-answer")).toHaveTextContent("6 مكوّن صحيح");
+    expect(within(card).queryByTestId("batch-card-dish-cards")).toBeNull();
+    expect(within(card).queryByTestId("batch-card-dish-card-trap")).toBeNull();
+  });
+
+  it("leaves a cards dish unchanged beside it", () => {
+    render(<BatchQuickReview candidates={[typedDish(), dishCard()]} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
+    const cardsDish = screen.getByTestId("batch-card-d1");
+    expect(within(cardsDish).getByTestId("batch-card-answer")).toHaveTextContent("5 صحيحة · 3 فخ");
+    expect(within(cardsDish).queryByTestId("batch-card-dish-typed")).toBeNull();
+  });
+});

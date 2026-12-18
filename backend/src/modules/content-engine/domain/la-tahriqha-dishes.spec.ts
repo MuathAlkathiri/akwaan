@@ -658,6 +658,19 @@ describe('a typed لا تحرقها dish', () => {
     ).toContain('TYPED_CORE_SOURCE_UNKNOWN');
   });
 
+  it('refuses a name key outside the pantry (a misspelling would burn)', () => {
+    const problems = codes(
+      typedDishProblems(typed({ nameKeys: ['كشريي'] }), pantry),
+    );
+    expect(problems).toContain('TYPED_NAME_KEY_NOT_IN_PANTRY');
+    expect(typedDishProblems(typed({ nameKeys: ['كشري'] }), pantry)).toEqual(
+      [],
+    );
+    expect(
+      composeTypedDishItem(typed({ nameKeys: ['كشريي'] }), 's', 'x', pantry),
+    ).toBeNull();
+  });
+
   it('refuses a staple, a name key, a key outside the pantry, and fewer than five distinct', () => {
     const swap = (last: string) => [...KEYS.slice(0, 4), last];
     expect(

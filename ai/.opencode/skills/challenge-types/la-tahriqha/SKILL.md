@@ -175,10 +175,56 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
   distinct, pantry keys, no staple), `nameKeys`. Policy codes include
   `LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID`, `LA_TAHRIQHA_TYPED_KEYS_DUPLICATE`,
   `LA_TAHRIQHA_TYPED_STAPLE_KEY`, `LA_TAHRIQHA_TYPED_NAME_KEY_INVALID`,
-  `LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP`, `LA_TAHRIQHA_TYPED_KEY_UNKNOWN`.
+  `LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP`, `LA_TAHRIQHA_TYPED_KEY_UNKNOWN`,
+  `LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN` (a name key outside the pantry — a
+  misspelling would let the title ingredient burn instead of being refused).
 - **Switches, both default off:** `ENGINE_LA_TAHRIQHA_TYPED_ENABLED` (the engine
   composes typed items from approved records) and
   `LA_TAHRIQHA_TYPED_PLAY_ENABLED` (the launcher draws typed dishes instead of
   cards). With play off, a typed item is never drawn.
 - **Pantry status:** the pantry file exists in the repo but is not imported into
   any World until the owner approves it.
+
+### Before switching on
+
+Nothing below has been run. Each step needs the owner's go-ahead; the pantry
+is imported only after the owner approves it.
+
+1. **Import the pantry into the Food World (once, per environment).**
+   - The file shape and the import shape differ. `content-sources/food/pantry.json`
+     is `{ version, entries: [{ canonicalKey, forms }] }`; the import route takes a
+     **top-level array** of rows `{ forms, scopeId? }` and uses `forms[0]`
+     (normalized) as the canonical key. So send `.entries` mapped to `{ forms }`
+     with **no `scopeId`** (World-wide), e.g.
+     `jq '[.entries[] | {forms}]' content-sources/food/pantry.json > pantry-rows.json`.
+     Every entry's `forms[0]` normalizes to its `canonicalKey`, so the keys survive.
+   - Route: `POST /admin/content-engine/answer-aliases/<foodWorldId>/import?kind=ingredient`
+     (admin JWT, `multipart/form-data`, the JSON file in the field **`entries`**,
+     at most 10 MB). Without `?kind=ingredient` the rows are stored as
+     `character` and the launcher will not see a pantry. The Admin aliases screen
+     cannot send `kind`, so this is an API call, not a screen action.
+   - Check first: (a) the Food World's current alias count plus ~300 pantry rows
+     stays ≤ `ANSWER_ALIAS_CATALOG_CEILING` (2000) — over it the import is refused
+     (`ANSWER_ALIAS_IMPORT_CAPACITY`) and the play-time catalogue reader returns
+     nothing; (b) no existing Food alias of **any kind** shares a canonical key or
+     form with a pantry entry — the collision check is cross-kind, and one clash
+     refuses the whole file (`ANSWER_ALIAS_IMPORT_COLLISION`, with the row number).
+     The import is all-or-nothing; rows identical to existing ones are skipped.
+   - After: `GET /admin/content-engine/answer-aliases/<foodWorldId>?kind=ingredient`
+     should list ~300 entries.
+2. **Engine switch `ENGINE_LA_TAHRIQHA_TYPED_ENABLED`** — only when:
+   - approved records carry `singleRecipe`, `typedKeys`, `nameKeys` (all pantry
+     keys) and `coreCheck`;
+   - the batch review card shows typed dishes (it lists `ingredientKeys`, the
+     name keys and «N مكوّن صحيح»);
+   - the Scope still has approved **card** records: `assertCanFill`,
+     `readiness()` and `dishCanReturn` count card dishes only, and typed dishes
+     take only the odd ordinal slots of a batch (the even slots stay cards).
+3. **Play switch `LA_TAHRIQHA_TYPED_PLAY_ENABLED`** — only when:
+   - step 1 is done on that environment (the launcher refuses every typed launch
+     without a pantry, and refuses a dish whose `ingredientKeys` or `nameKeys`
+     are missing from it);
+   - enough typed dishes are approved and published in the Food World (with the
+     switch on the launcher draws **only** typed dishes);
+   - the owner's new phone/TV typed UI has shipped. The current player panel is
+     the cards UI; do not turn this on before the typed UI is live.

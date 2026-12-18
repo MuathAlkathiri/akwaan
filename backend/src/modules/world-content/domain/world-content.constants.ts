@@ -325,7 +325,7 @@ export const LA_TAHRIQHA_CORRECT_COUNT = 5;
 export const LA_TAHRIQHA_DISTRACTOR_COUNT = 3;
 /** A team must commit to at least three ingredients for the dish to count. */
 export const LA_TAHRIQHA_MIN_SELECTION = 3;
-/** And may never name more than five, because five is the whole recipe. */
+/** And may never lock more than five: five correct picks is the full dish (a typed dish may hold more true ingredients, §10.2). */
 export const LA_TAHRIQHA_MAX_SELECTION = 5;
 /**
  * The extra paid for naming the exact recipe.

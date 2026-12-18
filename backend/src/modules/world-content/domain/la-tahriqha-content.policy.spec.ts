@@ -286,8 +286,53 @@ describe('لا تحرقها typed content contract', () => {
   it('typed rejects a key not in pantryKeys', () => {
     const pantry = new Set(['رز', 'دجاج', 'طماطم', 'جزر']);
     expect(tcodes(typed(), pantry)).toContain('LA_TAHRIQHA_TYPED_KEY_UNKNOWN');
-    const full = new Set([...pantry, 'زبيب']);
+    const full = new Set([...pantry, 'زبيب', normalizeAnswer('كبسة')]);
     expect(tcodes(typed(), full)).toEqual([]);
+  });
+
+  it('typed rejects a name key not in pantryKeys (a misspelling would burn)', () => {
+    const pantry = new Set(
+      ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب', 'لوز'].map(normalizeAnswer),
+    );
+    const payload = {
+      ...typed(),
+      ingredientKeys: ['رز', 'طماطم', 'جزر', 'زبيب', 'لوز'],
+      nameKeys: [normalizeAnswer('دجاجة')],
+    };
+    expect(tcodes(payload, pantry)).toContain(
+      'LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN',
+    );
+    expect(
+      tcodes({ ...payload, nameKeys: [normalizeAnswer('دجاج')] }, pantry),
+    ).toEqual([]);
+    expect(tcodes({ ...payload, nameKeys: [] }, pantry)).toEqual([]);
+    // Without a pantry the check cannot run (Admin save before import).
+    expect(tcodes(payload)).not.toContain('LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN');
+  });
+
+  it('typed rejects an empty or non-string name key', () => {
+    expect(tcodes({ ...typed(), nameKeys: [' '] })).toContain(
+      'LA_TAHRIQHA_TYPED_NAME_KEY_INVALID',
+    );
+    expect(
+      tcodes({ ...typed(), nameKeys: [7 as unknown as string] }),
+    ).toContain('LA_TAHRIQHA_TYPED_NAME_KEY_INVALID');
+  });
+
+  it('typed rejects a bad timerSeconds and accepts a valid one', () => {
+    expect(tcodes({ ...typed(), timerSeconds: 3 })).toContain(
+      'LA_TAHRIQHA_TIMER_INVALID',
+    );
+    expect(tcodes({ ...typed(), timerSeconds: 12.5 })).toContain(
+      'LA_TAHRIQHA_TIMER_INVALID',
+    );
+    expect(tcodes({ ...typed(), timerSeconds: 45 })).toEqual([]);
+  });
+
+  it('typed rejects missing ingredientKeys', () => {
+    const payload: Partial<LaTahriqhaPayload> = { ...typed() };
+    delete payload.ingredientKeys;
+    expect(tcodes(payload)).toContain('LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID');
   });
 
   it('typed ignores the ingredients card list', () => {

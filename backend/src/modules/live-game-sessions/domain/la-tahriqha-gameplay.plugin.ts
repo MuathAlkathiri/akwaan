@@ -788,7 +788,7 @@ function selectTyped(
   if (adding && picked.length >= LA_TAHRIQHA_MAX_SELECTION) {
     throw new LiveSessionDomainError(
       'LA_TAHRIQHA_MAX_SELECTION_REACHED',
-      'Five ingredients is the whole recipe — remove one before adding another',
+      'Five picks is the most a team may lock — remove one before adding another',
     );
   }
   selections[teamId] = adding
@@ -874,7 +874,7 @@ function handle(
     if (adding && picked.length >= LA_TAHRIQHA_MAX_SELECTION) {
       throw new LiveSessionDomainError(
         'LA_TAHRIQHA_MAX_SELECTION_REACHED',
-        'Five ingredients is the whole recipe — remove one before adding another',
+        'Five picks is the most a team may lock — remove one before adding another',
       );
     }
     selections[teamId] = adding
