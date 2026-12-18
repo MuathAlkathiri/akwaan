@@ -114,8 +114,16 @@ export interface EkshifniImageResult {
   value: number;
   winnerTeamId: string | null;
   resolvedBy: 'answer' | 'timeout';
-  /** Every attempt made on this image, in order. */
-  attempts: Array<{ teamId: string; answer: string; correct: boolean }>;
+  /**
+   * Every attempt made on this image, in order. `participantId` names who
+   * typed it (batch 7); absent on an attempt from before it.
+   */
+  attempts: Array<{
+    teamId: string;
+    answer: string;
+    correct: boolean;
+    participantId?: string;
+  }>;
   points: Record<string, number>;
   resolvedAt: string;
 }
@@ -740,7 +748,14 @@ function reduceEkshifni(
       ...state,
       attemptsJson: JSON.stringify([
         ...attemptsOf(state),
-        { teamId, answer, correct },
+        {
+          teamId,
+          answer,
+          correct,
+          ...(context.submitterParticipantId
+            ? { participantId: context.submitterParticipantId }
+            : {}),
+        },
       ]),
     };
     if (correct) {

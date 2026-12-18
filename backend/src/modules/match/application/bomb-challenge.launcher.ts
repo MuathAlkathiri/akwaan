@@ -24,6 +24,10 @@ import { ChallengeAnswerMode } from '../../world-content/domain/world-content.co
 import { answerSubjectKeys } from '../../world-content/domain/subject-presentation';
 import { MatchDomainError } from '../domain/match.errors';
 import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
+import {
   ChallengeLauncherRegistry,
   MatchChallengeCompletionSummary,
   MatchChallengeLaunchContext,
@@ -169,6 +173,10 @@ export class BombChallengeLauncher
   ): MatchChallengeCompletionSummary {
     const verdict = this.parseVerdict(runtime.runtimeState?.resultJson);
     const winnerTeamId = verdict?.winnerTeamId ?? null;
+    const items = bombTerminalSummary(runtime.runtimeState);
+    const answered = items.filter(
+      (item) => item.outcome === 'correct' && item.participantId,
+    );
     return {
       challengeKey: this.key,
       // `null` is a genuine tie — equal clocks after every item — and the Match
@@ -177,8 +185,23 @@ export class BombChallengeLauncher
       mechanicSummary: winnerTeamId ? { [winnerTeamId]: 1 } : {},
       details: {
         endedBy: verdict?.endedBy ?? 'unknown',
-        items: bombTerminalSummary(runtime.runtimeState),
+        items,
         tie: winnerTeamId === null,
+        // Only the holder answers, so every correct answer is one answered
+        // while holding the bomb: «الثلاجة».
+        playerStats: tallyPlayerStats(
+          answered.map((item) => ({
+            participantId: item.participantId,
+            correct: true,
+            at: item.answeredAt,
+          })),
+        ),
+        titleStat: sumByParticipant(
+          answered.map((item) => ({
+            participantId: item.participantId,
+            value: 1,
+          })),
+        ),
       },
     };
   }

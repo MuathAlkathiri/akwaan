@@ -122,6 +122,12 @@ export interface QassaAtharRoundResult {
   /** Who opened this round; the next round's tie rule reads it. */
   starterTeamId: string;
   /**
+   * The player whose guess found it, and when. Absent on a round nobody won
+   * and on a round from before batch 7.
+   */
+  winnerParticipantId?: string;
+  wonAt?: string;
+  /**
    * The hidden animal's own row, present only when nobody found it. A won
    * round already has that row on the table — the winning guess — so this is
    * what lets the room see the answer's values after a round with no winner
@@ -445,6 +451,7 @@ export function createQassaAtharPlugin(
     rows: QassaAtharRow[],
     winnerTeamId: string | null,
     now: Date,
+    winnerParticipantId?: string,
   ): QassaAtharRuntime {
     const dataset = datasetOf(runtime);
     const hidden = findQassaAtharAnimal(
@@ -467,6 +474,9 @@ export function createQassaAtharPlugin(
       points,
       guessesUsed: runtime.guessNumber,
       starterTeamId: runtime.starterTeamId,
+      ...(winnerTeamId && winnerParticipantId
+        ? { winnerParticipantId, wonAt: now.toISOString() }
+        : {}),
       ...(winnerTeamId
         ? {}
         : {
@@ -611,7 +621,15 @@ export function createQassaAtharPlugin(
         return {
           ...base,
           runtimeState: validateRuntime(
-            asState(endRound(runtime, nextRows, runtime.activeTeamId, now)),
+            asState(
+              endRound(
+                runtime,
+                nextRows,
+                runtime.activeTeamId,
+                now,
+                context.submitterParticipantId,
+              ),
+            ),
           ),
           effects: [],
           eventType: 'qassa_athar_round_won',

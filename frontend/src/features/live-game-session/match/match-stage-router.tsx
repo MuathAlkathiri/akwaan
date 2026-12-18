@@ -188,6 +188,7 @@ export function MatchStageRouter({
         matchComplete
         {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
         {...(phoneTeamId ? { teamId: phoneTeamId } : {})}
+        {...(participantId ? { participantId } : {})}
       />
     ) : (
       <UnifiedMatchComplete actor={actor} />
@@ -204,6 +205,7 @@ export function MatchStageRouter({
         // except أفضل 5, whose result is two teams' ten cards side by side.
         stage === "board" ||
           stage === "challenge" ||
+          (stage === "match_complete" && !isPhone) ||
           snapshot?.match?.challengeResult?.challengeKey === "top-5"
           ? "max-w-[92rem]"
           : "max-w-6xl",

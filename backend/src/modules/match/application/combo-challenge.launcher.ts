@@ -7,6 +7,7 @@ import {
 import { GameplayRuntimeState } from '../../live-game-sessions/domain/gameplay-runtime';
 import {
   COMBO_MODE_KEY,
+  comboAnswerLog,
   ComboResult,
   ComboRunResult,
   COMBO_GAMEPLAY_PLUGIN,
@@ -26,6 +27,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  maxByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 /**
  * The Anime Signature, adapted to one Match board slot.
@@ -164,6 +169,20 @@ export class ComboChallengeLauncher
     const runs =
       this.parse<ComboRunResult[]>(runtime.runtimeState?.runResultsJson) ?? [];
     const points = result?.points ?? {};
+    const answers = comboAnswerLog(runtime.runtimeState ?? {});
+    // A Run ends at its first wrong answer, so a player's right answers in one
+    // Run are a streak: the longest is «بدون فرامل».
+    const perRun = new Map<string, { participantId: string; value: number }>();
+    for (const answer of answers) {
+      if (!answer.correct) continue;
+      const key = `${answer.runIndex}:${answer.participantId}`;
+      const kept = perRun.get(key) ?? {
+        participantId: answer.participantId,
+        value: 0,
+      };
+      kept.value += 1;
+      perRun.set(key, kept);
+    }
     return {
       challengeKey: this.key,
       // The mechanic's own verdict, recorded verbatim. A tie stays a tie.
@@ -180,6 +199,9 @@ export class ComboChallengeLauncher
           endedBy: run.endedBy,
           brokenByTeamId: run.brokenByTeamId,
         })),
+        answers,
+        playerStats: tallyPlayerStats(answers),
+        titleStat: maxByParticipant(perRun.values()),
       },
     };
   }

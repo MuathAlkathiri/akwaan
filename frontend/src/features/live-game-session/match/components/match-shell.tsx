@@ -6,6 +6,7 @@ import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import stageStyles from "./stage/stage.module.css";
+import endStyles from "./match-end.module.css";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { Header } from "@/components/layout/header";
 import { CaptainControl, CaptainControlContext } from "./captain-control";
@@ -86,6 +87,10 @@ export function MatchShell({
   // under everything below it (RoomEmpty).
   const inRoom =
     Boolean(snapshot) && !started && actor !== "participant";
+  // The end of the Match: dark purple rays under everything below the header
+  // (batch 7), on this screen only.
+  const atEnd =
+    started && actor !== "participant" && match?.stage.key === "match_complete";
   const laptopBoard = useLaptopBoard() && onBoard;
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
@@ -186,6 +191,7 @@ export function MatchShell({
         onBoard && "lg:isolate",
         showsLobby && "isolate",
         inRoom && "isolate bg-white",
+        atEnd && "isolate bg-white",
       )}
       data-testid="match-shell"
       data-challenge-lobby={showsLobby || undefined}
@@ -198,6 +204,16 @@ export function MatchShell({
           className={cn(
             "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
             stageStyles.roomRays,
+          )}
+        />
+      )}
+      {atEnd && (
+        <div
+          aria-hidden
+          data-testid="match-end-backdrop"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
+            endStyles.rays,
           )}
         />
       )}
@@ -311,6 +327,8 @@ export function MatchShell({
           className={cn(
             "mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pb-10 pt-3 sm:px-5",
             fixedScreen && "md:min-h-0 md:pb-4",
+            // The end's podiums stand on the foot of the screen.
+            atEnd && "md:pb-0",
             // The three Worlds use the laptop's whole width.
             laptopBoard && "max-w-none",
           )}
@@ -319,7 +337,12 @@ export function MatchShell({
             <BoardBackdropSlotContext.Provider value={boardBackdrop}>
               {/* A little room inside the fitted region, so the stickers'
               offset shadows on its edges are not clipped by it. */}
-              <FitStage className="flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5">
+              <FitStage
+                className={cn(
+                  "flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5",
+                  atEnd && "md:pb-0",
+                )}
+              >
                 {children}
               </FitStage>
             </BoardBackdropSlotContext.Provider>

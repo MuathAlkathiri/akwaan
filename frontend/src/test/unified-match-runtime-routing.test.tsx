@@ -539,9 +539,8 @@ describe("the final position ends the Match", () => {
 
     const complete = screen.getByTestId("unified-match-complete");
     expect(screen.queryByTestId("unified-board")).toBeNull();
-    expect(complete.textContent).toContain("12/12");
     // The winner is read from the result, never recomputed here.
-    expect(complete.textContent).toContain("الفائز: أسود الشمال");
+    expect(complete.textContent).toContain("المباراة لأسود الشمال!");
     expect(complete.textContent).toContain("9");
     expect(complete.textContent).toContain("4");
     expect(screen.getAllByTestId(/^complete-position-/)).toHaveLength(12);

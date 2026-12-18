@@ -126,6 +126,37 @@ describe('Bomb gameplay rules', () => {
     }).toEqual(runtimeState);
   });
 
+  it('credits a correct answer to the player holding the bomb (batch 7)', () => {
+    const answered = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+      {
+        sessionId: 's',
+        runtimeId: 'r',
+        activeTeamId: 'team-a',
+        submitterParticipantId: 'holder-a',
+        now: new Date('2026-01-01T00:00:05.000Z'),
+      },
+      {
+        type: 'submit-answer',
+        payload: { answer: 'ميسي' },
+        runtimeState,
+        roundState: round(),
+      },
+    );
+    expect(
+      bombTerminalSummary({ ...answered.runtimeState, resultJson: '{}' }),
+    ).toMatchObject([
+      {
+        outcome: 'correct',
+        participantId: 'holder-a',
+        answeredAt: '2026-01-01T00:00:05.000Z',
+      },
+    ]);
+    // A skip credits nobody.
+    expect(
+      bombTerminalSummary({ ...run('skip').runtimeState, resultJson: '{}' })[0],
+    ).not.toHaveProperty('participantId');
+  });
+
   it('requires the shared surface for its one initial Fair-Start', () => {
     expect(
       BOMB_GAMEPLAY_PLUGIN.requiredPresentationSurfaces?.({

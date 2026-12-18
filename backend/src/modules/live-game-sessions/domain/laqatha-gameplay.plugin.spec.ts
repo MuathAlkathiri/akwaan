@@ -322,6 +322,8 @@ describe('القطها claim race + answer window', () => {
     expect(results[0].winnerTeamId).toBe('t1');
     expect(results[0].points).toEqual({ t1: 4, t2: 0 });
     expect(results[0].solvedAtClue).toBe(2);
+    // The grabber is credited for the end-of-Match titles (batch 7).
+    expect(results[0]).toMatchObject({ winnerParticipantId: 'p1' });
   });
 
   it('grades the claimant submission through Arabic normalization', () => {

@@ -20,6 +20,7 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import { tallyPlayerStats } from '../domain/challenge-player-stats';
 
 @Injectable()
 export class OneClueChallengeLauncher
@@ -146,6 +147,18 @@ export class OneClueChallengeLauncher
         items: results,
         mechanicTotals,
         tie: winnerTeamId === null,
+        // MVP counting only: this mechanic has no title of its own.
+        playerStats: tallyPlayerStats(
+          results.flatMap((result) =>
+            Object.entries(result.answeredBy ?? {}).map(
+              ([teamId, participantId]) => ({
+                participantId,
+                correct: result.statuses?.[teamId] === 'correct',
+                at: result.resolvedAt,
+              }),
+            ),
+          ),
+        ),
       },
     };
   }

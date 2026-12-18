@@ -21,6 +21,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 @Injectable()
 export class ClosestChallengeLauncher
@@ -156,6 +160,31 @@ export class ClosestChallengeLauncher
         items: results,
         mechanicTotals,
         tie: winnerTeamId === null,
+        // Each item's closest team scored through the phone that estimated
+        // for it: «بالمليمتر» counts those.
+        playerStats: tallyPlayerStats(
+          results.flatMap((result) =>
+            Object.entries(result.assignedParticipantIds ?? {})
+              .filter(
+                ([teamId]) =>
+                  result.answers?.[teamId] !== null &&
+                  result.answers?.[teamId] !== undefined,
+              )
+              .map(([teamId, participantId]) => ({
+                participantId,
+                correct: result.winnerTeamId === teamId,
+                at: result.resolvedAt,
+              })),
+          ),
+        ),
+        titleStat: sumByParticipant(
+          results.map((result) => ({
+            participantId: result.winnerTeamId
+              ? result.assignedParticipantIds?.[result.winnerTeamId]
+              : null,
+            value: 1,
+          })),
+        ),
       },
     };
   }

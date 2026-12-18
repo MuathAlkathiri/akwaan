@@ -367,6 +367,27 @@ describe('Moving XO plugin — terminal outcomes', () => {
     expect(next.outcome).toBe('win');
     expect(next.winningTeamId).toBe(X);
     expect(next.deadlineAt).toBeNull();
+    // Nobody named on a placement from an unidentified caller.
+    expect(next.decidingParticipantId).toBeNull();
+  });
+
+  it('names the player who placed the winning mark (batch 7)', () => {
+    const almost = runtime({
+      phase: 'placement',
+      pendingMove: true,
+      board: boardWith([X, X, null, null, null, null, null, null, null], {
+        [X]: [0, 1],
+        [O]: [],
+      }),
+      successfulMoveCount: 4,
+    });
+    const next = state(
+      run(MOVING_XO_COMMANDS.place, { cell: 2 }, almost, {
+        submitterParticipantId: 'px',
+      }),
+    );
+    expect(next.decidingParticipantId).toBe('px');
+    expect(movingXoResult(next as never)?.decidingParticipantId).toBe('px');
   });
 
   it('enters الحسم after a non-winning move #12', () => {
@@ -1445,6 +1466,25 @@ describe('Moving XO plugin — redesign batch 5', () => {
       ),
     );
     expect(wrong.correctByTeam).toEqual({ [X]: 1 });
+  });
+
+  it('logs who answered, right or wrong (batch 7)', () => {
+    const right = state(
+      run(MOVING_XO_COMMANDS.answer, { answer: 'جورج قرداحي' }, runtime(), {
+        submitterParticipantId: 'px',
+      }),
+    );
+    expect(right.answerLog).toEqual([
+      { participantId: 'px', teamId: X, correct: true, at: NOW.toISOString() },
+    ]);
+    const wrong = state(
+      run(MOVING_XO_COMMANDS.answer, { answer: 'غلط' }, runtime(), {
+        submitterParticipantId: 'px',
+      }),
+    );
+    expect(wrong.answerLog).toEqual([
+      { participantId: 'px', teamId: X, correct: false, at: NOW.toISOString() },
+    ]);
   });
 
   it('publishes the move: where from, where to, and when', () => {

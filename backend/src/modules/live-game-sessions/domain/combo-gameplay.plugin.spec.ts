@@ -4,6 +4,7 @@ import {
   ComboPlannedQuestion,
   ComboRunResult,
   comboActiveTeamId,
+  comboAnswerLog,
   comboResult,
 } from './combo-gameplay.plugin';
 import { GameplayModeState } from './gameplay-mode.plugin';
@@ -237,6 +238,44 @@ describe('الكومبو — losing the run', () => {
     const [result] = resultsOf(after);
     expect(result.bankedPoints).toBe(0);
     expect(result.endedBy).toBe('combo-break');
+  });
+
+  it('logs every answer with the player who gave it (batch 7)', () => {
+    let state = correct(runtime());
+    state = send(state, 'continue-combo').runtimeState;
+    state = correct(state);
+    state = send(state, 'continue-combo').runtimeState;
+    const after = wrong(state);
+
+    expect(comboAnswerLog(after)).toEqual([
+      {
+        runIndex: 0,
+        teamId: TEAM_A,
+        participantId: 'p-a',
+        correct: true,
+        at: NOW.toISOString(),
+      },
+      {
+        runIndex: 0,
+        teamId: TEAM_A,
+        participantId: 'p-a',
+        correct: true,
+        at: NOW.toISOString(),
+      },
+      {
+        runIndex: 0,
+        teamId: TEAM_A,
+        participantId: 'p-a',
+        correct: false,
+        at: NOW.toISOString(),
+      },
+    ]);
+    // A clock that runs out names nobody.
+    const late = new Date(NOW.getTime() + COMBO_QUESTION_SECONDS * 1000 + 1);
+    const expired = send(runtime(), 'expire-combo-question', {
+      now: late,
+    }).runtimeState;
+    expect(comboAnswerLog(expired)).toEqual([]);
   });
 
   it('treats an expired clock exactly like a wrong answer', () => {

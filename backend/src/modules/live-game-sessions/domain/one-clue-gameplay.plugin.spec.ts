@@ -107,6 +107,8 @@ describe('One Clue gameplay', () => {
     const [result] = JSON.parse(String(resolved.resultsJson));
     expect(result.points).toEqual({ a: 5, b: 0 });
     expect(result.statuses).toEqual({ a: 'correct', b: 'wrong' });
+    // Who locked each team's answer, for the MVP count (batch 7).
+    expect(result.answeredBy).toEqual({ a: 'a1', b: 'b1' });
     expect(resolved.phase).toBe('revealed');
   });
 

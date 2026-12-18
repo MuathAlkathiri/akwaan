@@ -20,6 +20,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  minByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 @Injectable()
 export class FirstNoteChallengeLauncher
@@ -124,6 +128,23 @@ export class FirstNoteChallengeLauncher
         items: results,
         mechanicTotals: totals,
         tie: winnerTeamId === null,
+        // Who named the song, and the fewest seconds they needed: «راديو
+        // السيارة».
+        playerStats: tallyPlayerStats(
+          results.map((result) => ({
+            participantId: result.winnerParticipantId,
+            correct: true,
+            at: result.resolvedAt,
+          })),
+        ),
+        titleStat: minByParticipant(
+          results
+            .filter((result) => typeof result.winnerSeconds === 'number')
+            .map((result) => ({
+              participantId: result.winnerParticipantId,
+              value: result.winnerSeconds as number,
+            })),
+        ),
       },
     };
   }

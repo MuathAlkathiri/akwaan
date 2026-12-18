@@ -1,467 +1,642 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import {
-  Check,
-  CheckCircle2,
-  Download,
-  MessageCircle,
-  Share2,
-  Sparkles,
-} from "lucide-react";
-import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
-import { GoldPill, STICKER } from "@/components/akwaan/sticker";
-import { occurrenceLabel } from "@/features/match-setup";
-import {
-  buildWhatsAppUrl,
-  shareImageOrDownload,
-  shareOrCopy,
-} from "@/lib/share";
-import { SocialIcon } from "@/components/akwaan/social-icon";
-import { PRIMARY_SOCIAL_LINK, SOCIAL_LINKS } from "@/lib/social";
-import { teamIdentityOf } from "@/lib/team-identity";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { teamName } from "../presentation";
-import { renderMatchResultCardPng } from "../result-card-image";
-import { winnerOf } from "./world-orbit";
-import type { MatchActor, MatchTeamStanding } from "../types";
+import {
+  challengesWon,
+  hasTitles,
+  matchWinnerHeadline,
+  resultTimeline,
+  titlesTimeline,
+  worldTallies,
+  type WorldTally,
+} from "../match-end";
+import type {
+  MatchActor,
+  MatchTeamStanding,
+  MatchTitle,
+  MatchTitleHolder,
+  MatchTitles,
+} from "../types";
+import {
+  WorldPlanet,
+  CrownedMascot,
+  EndArt,
+  EndConfetti,
+  EndDot,
+  EndStars,
+  HolderAvatar,
+  TitleBadge,
+  endStyles,
+  useEndCues,
+  useStageElapsed,
+  useWorldLooks,
+  type EndCue,
+} from "./match-end-pieces";
+import { NextArrow } from "./stage/drawn-phone";
+import stageStyles from "./stage/stage.module.css";
+import { MVP_MEDAL_ART } from "../match-end-titles";
 
 /**
- * The end of a preconfigured Match.
+ * The end of a preconfigured Match on the room's screen (batch 7, «EndWin»,
+ * «EndTie», «EndTitles»).
  *
- * Every score here is the Match's own authoritative total — nothing is recomputed
- * on the client. The twelve positions are shown as they finished, grouped by
- * occurrence, so a repeated World reads as two separate stretches of the Match.
+ * First the result: each World's tally lands one by one, the drums roll, and
+ * the crown drops on the winner. Then, when the Match has titles, «ألقابكم»
+ * moves the room on to them — one at a time, the MVP last. Nobody pressing
+ * moves on by itself after 20 seconds. Every number is the Match's own; the
+ * Worlds are counted from the board's positions.
  */
 export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
   const { snapshot } = useLiveSession();
-  const [sharedRecently, setSharedRecently] = useState(false);
-  const [savingCard, setSavingCard] = useState(false);
+  const elapsed = useStageElapsed() ?? Number.POSITIVE_INFINITY;
+  // When the room asked for the titles, on the stage's clock.
+  const [titlesAsked, setTitlesAsked] = useState<number>();
   const match = snapshot?.match;
-  const unified = match?.unified;
-  if (!snapshot || !match || !unified) return null;
+  const worldCount = match?.unified.occurrences.length ?? 0;
+  const timeline = useMemo(() => resultTimeline(worldCount), [worldCount]);
+  const titles = match?.titles ?? null;
+  const withTitles = hasTitles(titles);
+  const titlesFrom = titlesAsked ?? timeline.titlesAt;
+  const onTitles = withTitles && elapsed >= titlesFrom;
+  const awardedCount = titles?.awarded.length ?? 0;
 
+  const cues = useMemo<EndCue[]>(() => {
+    const list: EndCue[] = [];
+    for (let index = 0; index < worldCount; index += 1) {
+      list.push({
+        id: `world-${index}`,
+        at: timeline.worldAt(index),
+        sound: "bid",
+        i: Math.min(2, index),
+      });
+    }
+    list.push({ id: "roll", at: timeline.rollAt, sound: "roll" });
+    list.push({ id: "fanfare", at: timeline.crownAt, sound: "fanfare" });
+    if (withTitles) {
+      const beats = titlesTimeline(awardedCount);
+      for (let index = 0; index < awardedCount; index += 1) {
+        list.push({
+          id: `title-${index}`,
+          at: titlesFrom + beats.titleAt(index),
+          sound: "title",
+          i: index,
+        });
+      }
+      if (titles?.mvp) {
+        list.push({ id: "mvp-roll", at: titlesFrom + beats.mvpRollAt, sound: "roll" });
+        list.push({ id: "mvp-fanfare", at: titlesFrom + beats.mvpAt, sound: "fanfare" });
+      }
+    }
+    return list;
+  }, [worldCount, timeline, withTitles, awardedCount, titlesFrom, titles?.mvp]);
+  useEndCues(cues, elapsed);
+
+  if (!snapshot || !match) return null;
   const standings: MatchTeamStanding[] =
     match.standings ??
     match.scoring.matchTotals.map((score) => ({
       ...score,
       name: teamName(snapshot, score.teamId),
     }));
-  const result = match.result;
-  const winner = result?.winnerTeamId
-    ? standings.find((team) => team.teamId === result.winnerTeamId)
-    : undefined;
-
-  const winnerIdentity = winner
-    ? teamIdentityOf(
-        winner.teamId,
-        standings.map((team) => ({ id: team.teamId })),
-      )
-    : undefined;
-
-  const everyTeam = standings.map((team) => ({ id: team.teamId }));
-  const tie = Boolean(result?.tie) || !winner;
-
-  const playedWorldNames = unified.occurrences
-    .map((occurrence) => occurrence.worldName)
-    .filter((name): name is string => Boolean(name));
-
-  const siteUrl =
-    typeof window !== "undefined"
-      ? window.location.origin
-      : "https://playakwaan.com";
-  const siteLabel = siteUrl.replace(/^https?:\/\//, "");
-
-  const scoreLine = standings
-    .map((team) => `${team.name}: ${team.displayTotal}`)
-    .join(" | ");
-  const shareHeadline = tie
-    ? "خلصت مباراتنا في أكوان بالتعادل!"
-    : `خلصت مباراتنا في أكوان — الفائز: ${winner!.name}!`;
-  const worldsLine = playedWorldNames.length
-    ? `العوالم: ${playedWorldNames.join(" • ")}`
-    : undefined;
-  const shareText = [
-    shareHeadline,
-    scoreLine,
-    worldsLine,
-    "تقدرون تهزمون شلتكم؟ جرّبوا أكوان الحين:",
-  ]
-    .filter(Boolean)
-    .join("\n");
-  const whatsAppHref = buildWhatsAppUrl(`${shareText}\n${siteUrl}`);
-
-  const handleShareText = async () => {
-    const outcome = await shareOrCopy({
-      title: "نتيجة مباراتنا في أكوان",
-      text: shareText,
-      url: siteUrl,
-    });
-    if (outcome === "copied") {
-      setSharedRecently(true);
-      toast.success("نسخنا لك قالب النتيجة — الصقه في قروبكم!");
-      window.setTimeout(() => setSharedRecently(false), 2500);
-    } else if (outcome === "shared") {
-      setSharedRecently(true);
-      window.setTimeout(() => setSharedRecently(false), 2500);
-    } else if (outcome === "failed") {
-      toast.error("ما قدرنا ننسخ النتيجة تلقائيًا.");
-    }
-  };
-
-  const handleSaveCard = async () => {
-    if (savingCard) return;
-    setSavingCard(true);
-    try {
-      const blob = await renderMatchResultCardPng({
-        tie,
-        winnerName: winner?.name,
-        teams: standings.map((team) => ({
-          name: team.name,
-          score: team.displayTotal,
-          isWinner: tie || team.teamId === winner?.teamId,
-        })),
-        worlds: playedWorldNames,
-        siteLabel,
-        socialHandle: PRIMARY_SOCIAL_LINK?.handle,
-        socialPlatforms: SOCIAL_LINKS.map((link) => link.id),
-      });
-      if (!blob) {
-        toast.error("ما قدرنا نجهّز بطاقة النتيجة على هذا المتصفح.");
-        return;
-      }
-      const outcome = await shareImageOrDownload({
-        blob,
-        filename: "akwaan-result.png",
-        title: "بطاقة نتيجتنا في أكوان",
-        text: shareText,
-      });
-      if (outcome === "downloaded") {
-        toast.success("حفظنا لك بطاقة النتيجة كصورة — جاهزة للستوري والواتساب!");
-      } else if (outcome === "failed") {
-        toast.error("تعذر حفظ بطاقة النتيجة الآن.");
-      }
-    } finally {
-      setSavingCard(false);
-    }
-  };
+  const slotOf = (teamId: string) => teamIdentityOf(teamId, snapshot.teams).slot;
+  // The first team on the right, as everywhere in the Match.
+  const teams = [...standings]
+    .map((team) => ({ ...team, slot: slotOf(team.teamId) }))
+    .sort((a, b) => a.slot.localeCompare(b.slot));
 
   return (
     <div
-      className="mx-auto w-full max-w-6xl space-y-6"
       data-testid="unified-match-complete"
+      data-end-step={onTitles ? "titles" : "result"}
+      className="relative flex min-h-0 flex-1 flex-col font-play"
     >
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <header className="akwaan-rise flex flex-col items-center gap-5 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-8 text-center shadow-[6px_7px_0_hsl(var(--brand-navy))] sm:px-8 sm:py-10">
-          <p className="font-display inline-flex min-h-14 -rotate-2 items-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]">
-            {tie ? "تعادل!" : "أبطال الأكوان"}
-          </p>
-          <h1 className="sr-only">انتهت المباراة</h1>
-          {/* The winner comes from the Match's own result; nothing is derived
-              by comparing the two totals on this screen. */}
-          <p className="font-display inline-flex items-center gap-3 text-h2 font-black text-[hsl(var(--brand-navy))] sm:text-display">
-            {winner && !tie && (
-              <span
-                aria-hidden
-                className={cn(
-                  "size-5 shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] sm:size-6",
-                  winnerIdentity?.dot,
-                )}
-              />
-            )}
-            {tie
-              ? result?.tie
-                ? "تعادل"
-                : "النتيجة النهائية"
-              : `الفائز: ${winner!.name}`}
-          </p>
-          {tie && result?.tie && (
-            <p className="text-lead font-bold text-brand-slate">
-              ما أحد غلب أحد. الحسم في المباراة الجاية.
-            </p>
+      {onTitles && titles ? (
+        <EndTitlesScreen
+          actor={actor}
+          titles={titles}
+          slotOf={slotOf}
+          elapsed={elapsed - titlesFrom}
+        />
+      ) : (
+        <EndResultScreen
+          actor={actor}
+          teams={teams}
+          tallies={worldTallies(
+            match,
+            teams.map((team) => team.teamId),
           )}
-          <ul className="m-0 flex list-none flex-wrap items-stretch justify-center gap-4 p-0">
-            {standings.map((team) => {
-              const leads = tie || team.teamId === winner?.teamId;
-              return (
-                <li
-                  key={team.teamId}
-                  className="flex min-w-[10rem] flex-col items-center gap-1 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 py-4"
-                >
-                  <span className="inline-flex items-center gap-2 text-lead font-bold text-[hsl(var(--brand-navy))]">
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "size-3.5 rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                        teamIdentityOf(team.teamId, everyTeam).dot,
-                      )}
-                    />
-                    {team.name}
-                  </span>
-                  {/* Gold on the number that won; both, when nobody did. */}
-                  <span
-                    className={cn(
-                      "akwaan-numeral text-display font-bold leading-none",
-                      leads
-                        ? "text-[#B8892F]"
-                        : "text-[hsl(var(--brand-navy))]",
-                    )}
-                  >
-                    {team.displayTotal}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="text-small font-bold text-brand-slate">
-            <span className="akwaan-numeral">
-              {unified.board.completedPositionCount}/
-              {unified.board.totalPositionCount}
-            </span>{" "}
-            تحديًا مكتمل
-          </p>
-          {/* Said once, where the final number is largest: it counts
-              challenges, not the points any one of them was decided by. */}
-          <p
-            data-testid="match-complete-score-meaning"
-            className="text-small font-bold text-brand-slate"
-          >
-            كل تحدٍّ مكتمل يساوي نقطة واحدة للمباراة
-          </p>
-          {actor !== "shared-screen" && (
-            <div
-              data-testid="match-complete-actions"
-              className="flex flex-col items-center gap-3.5 pt-2"
-            >
-              {actor === "controller" ? (
-                <div className="flex flex-wrap items-center justify-center gap-3.5">
-                  <Link
-                    href="/#worlds"
-                    data-testid="match-complete-new-match"
-                    className="font-display inline-flex min-h-[3.5rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-8 text-h3 font-extrabold text-[hsl(var(--brand-navy))] no-underline shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
-                  >
-                    مباراة جديدة
-                  </Link>
-                  <Link
-                    href="/"
-                    className="inline-flex min-h-[3.5rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-7 text-lead font-bold text-[hsl(var(--brand-navy))] no-underline shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
-                  >
-                    الرئيسية
-                  </Link>
-                  <p
-                    data-testid="match-complete-players-follow"
-                    className="basis-full text-small font-bold text-brand-slate"
-                  >
-                    ابدأ مباراة جديدة، واللاعبين ينتقلون لها من جوالاتهم بدون باركود
-                  </p>
-                </div>
-              ) : (
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <GoldPill
-                    data-testid="match-complete-share"
-                    className="min-h-[3.5rem] gap-2 px-8 sm:min-h-[3.75rem]"
-                    onClick={() => void handleShareText()}
-                  >
-                    {sharedRecently ? (
-                      <Check className="size-5" aria-hidden />
-                    ) : (
-                      <Share2 className="size-5" aria-hidden />
-                    )}
-                    {sharedRecently ? "تمت المشاركة" : "شارك النتيجة"}
-                  </GoldPill>
-                  <Link
-                    href="/#worlds"
-                    data-testid="match-complete-host-own"
-                    className={cn(
-                      "inline-flex min-h-[3.5rem] items-center gap-2 rounded-full bg-white px-6 text-body font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform hover:-translate-y-0.5",
-                      STICKER.small,
-                    )}
-                  >
-                    <Sparkles className="size-4" aria-hidden />
-                    افتح مباراتك الجاية مع أخوياك
-                  </Link>
-                </div>
-              )}
+          winnerTeamId={
+            match.result && !match.result.tie
+              ? (match.result.winnerTeamId ?? undefined)
+              : undefined
+          }
+          won={(teamId) => challengesWon(match, teamId)}
+          total={match.unified.board.totalPositionCount}
+          elapsed={elapsed}
+          withTitles={withTitles}
+          onTitles={() => setTitlesAsked(elapsed)}
+        />
+      )}
+    </div>
+  );
+}
 
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
-                {actor === "controller" && (
-                  <button
-                    type="button"
-                    data-testid="match-complete-share"
-                    onClick={() => void handleShareText()}
-                    className={cn(
-                      "inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
-                      STICKER.small,
-                    )}
-                  >
-                    {sharedRecently ? (
-                      <Check className="size-4" aria-hidden />
-                    ) : (
-                      <Share2 className="size-4" aria-hidden />
-                    )}
-                    {sharedRecently ? "تمت المشاركة" : "شارك النتيجة"}
-                  </button>
-                )}
-                <a
-                  href={whatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="match-complete-whatsapp"
-                  className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-small font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform hover:-translate-y-0.5",
-                    STICKER.small,
-                  )}
-                >
-                  <MessageCircle className="size-4" aria-hidden />
-                  أرسل للواتساب
-                </a>
-                <button
-                  type="button"
-                  data-testid="match-complete-save-card"
-                  disabled={savingCard}
-                  onClick={() => void handleSaveCard()}
-                  className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-50",
-                    STICKER.small,
-                  )}
-                >
-                  <Download className="size-4" aria-hidden />
-                  {savingCard ? "نجهّز البطاقة…" : "بطاقة النتيجة (صورة)"}
-                </button>
-              </div>
-            </div>
-          )}
-        </header>
+type EndTeam = MatchTeamStanding & { slot: TeamSlot };
 
-        {/* How the Match went, World by World: who took it, counted the only
-            way a World can be counted — by the challenges each side won in it. */}
-        <section className="space-y-4" aria-labelledby="match-story-title">
-          <h2
-            id="match-story-title"
-            className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+/** A beat this old is drawn still: the screen came back after it. */
+const FRESH_MS = 1500;
+
+/**
+ * Shown from its beat on, moving only when the beat is fresh; until then held
+ * in place, invisible.
+ */
+function beat(elapsed: number, at: number, motion: string): string {
+  if (elapsed < at) return "invisible";
+  return elapsed - at < FRESH_MS ? motion : "";
+}
+
+function EndResultScreen({
+  actor,
+  teams,
+  tallies,
+  winnerTeamId,
+  won,
+  total,
+  elapsed,
+  withTitles,
+  onTitles,
+}: {
+  actor: MatchActor;
+  teams: EndTeam[];
+  tallies: WorldTally[];
+  winnerTeamId?: string;
+  won: (teamId: string) => number;
+  total: number;
+  elapsed: number;
+  withTitles: boolean;
+  onTitles: () => void;
+}) {
+  const timeline = resultTimeline(tallies.length);
+  const winner = teams.find((team) => team.teamId === winnerTeamId);
+  const tie = !winner;
+  const crowned = elapsed >= timeline.crownAt;
+  const rolling = elapsed >= timeline.rollAt && !crowned;
+  const looks = useWorldLooks(actor !== "participant");
+  const slotOf = (teamId: string) =>
+    teams.find((team) => team.teamId === teamId)?.slot;
+
+  return (
+    <div className="relative flex min-h-0 flex-1 text-white">
+      <EndStars />
+      {crowned && winner && elapsed - timeline.crownAt < 4000 && (
+        <EndConfetti slot={winner.slot} />
+      )}
+      <div className="relative mx-auto box-border flex w-full max-w-[1420px] flex-1 justify-between gap-[18px] px-[30px]">
+        {/* How the Match went, World by World. */}
+        <div className="flex items-center">
+          <section
+            aria-label="كيف مشت المباراة"
+            className="w-[420px] flex-none"
           >
-            كيف مشت المباراة
-          </h2>
-          {unified.occurrences.map((occurrence) => {
-            const positions = unified.board.positions.filter(
-              (position) =>
-                position.occurrenceIndex === occurrence.occurrenceIndex,
-            );
-            const wins = standings.map((team) => ({
-              team,
-              won: positions.filter(
-                (position) =>
-                  position.status === "completed" &&
-                  winnerOf(position) === team.teamId,
-              ).length,
-            }));
-            const best = Math.max(...wins.map((entry) => entry.won), 0);
-            const leaders = wins.filter((entry) => entry.won === best);
-            const worldWinner =
-              best > 0 && leaders.length === 1 ? leaders[0].team : undefined;
-            return (
-              <section
-                key={occurrence.occurrenceIndex}
-                aria-label={occurrenceLabel(occurrence.occurrenceIndex)}
-                data-testid={`complete-occurrence-${occurrence.occurrenceIndex}`}
-                className="surface-card space-y-3 p-4 sm:p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-                    {occurrence.worldName ?? "عالم"}
-                  </h3>
-                  <span
-                    data-testid={`complete-world-score-${occurrence.occurrenceIndex}`}
-                    className="akwaan-numeral inline-flex min-h-8 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-body font-extrabold text-[hsl(var(--brand-navy))]"
-                    dir="ltr"
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              {tallies.map((tally, index) => {
+                const look = looks(tally.worldId);
+                return (
+                  <li
+                    key={tally.occurrenceIndex}
+                    data-testid={`complete-occurrence-${tally.occurrenceIndex}`}
+                    className={cn(
+                      "box-border rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] px-3.5 pb-3.5 pt-2.5 text-[hsl(var(--brand-navy))]",
+                      beat(elapsed, timeline.worldAt(index), endStyles.inn),
+                    )}
+                    style={{ background: look.color }}
                   >
-                    {wins.map((entry) => entry.won).join(" - ")}
-                  </span>
-                </div>
-                <p className="inline-flex items-center gap-2 text-body font-bold text-brand-slate">
-                  {worldWinner ? (
-                    <>
+                    <div className="flex items-center gap-2.5">
+                      <WorldPlanet url={look.planet} className="size-[52px] flex-none object-contain" />
+                      <strong className="min-w-0 flex-1 truncate text-[22px] leading-8">
+                        {tally.worldName}
+                      </strong>
                       <span
-                        aria-hidden
-                        className={cn(
-                          "size-3 rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                          teamIdentityOf(worldWinner.teamId, everyTeam).dot,
-                        )}
-                      />
-                      {worldWinner.name} أخذ هالعالم
-                    </>
-                  ) : (
-                    "تعادل في هالعالم"
-                  )}
-                </p>
-                <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
-                  {positions.map((position) => (
-                    <li
-                      key={position.positionKey}
-                      data-testid={`complete-position-${position.positionKey}`}
-                      className="flex items-center gap-2 rounded-xl border-2 border-brand-mist bg-white px-3 py-2"
-                    >
-                      {position.status === "completed" && (
-                        <CheckCircle2
-                          className="size-4 shrink-0 text-[hsl(var(--brand-navy))]"
-                          aria-label="مكتمل"
-                        />
-                      )}
-                      <span className="min-w-0 flex-1 truncate text-small font-bold text-[hsl(var(--brand-navy))]">
-                        {position.challengeName}
+                        className="flex gap-1.5"
+                        data-testid={`complete-world-score-${tally.occurrenceIndex}`}
+                      >
+                        {teams.map((team) => {
+                          const lead = tally.winnerTeamId === team.teamId;
+                          return (
+                            <strong
+                              key={team.teamId}
+                              aria-label={`${team.name} ${tally.wins[team.teamId] ?? 0}`}
+                              className={cn(
+                                "box-border h-[38px] min-w-10 rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2 text-center text-[23px] leading-8",
+                                lead
+                                  ? cn(
+                                      "text-white",
+                                      team.slot === "1"
+                                        ? "bg-team-1-base"
+                                        : "bg-team-2-base",
+                                    )
+                                  : "bg-white",
+                              )}
+                            >
+                              {tally.wins[team.teamId] ?? 0}
+                            </strong>
+                          );
+                        })}
                       </span>
-                      {position.scoreSummary && (
-                        <Badge variant="outline" className="akwaan-numeral">
-                          {position.scoreSummary
-                            .map((score) => score.displayTotal)
-                            .join("-")}
-                        </Badge>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
+                    </div>
+                    <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-x-2 gap-y-[7px] p-0">
+                      {tally.chips.map((chip) => (
+                        <li
+                          key={chip.positionKey}
+                          data-testid={`complete-position-${chip.positionKey}`}
+                          className="box-border flex h-9 min-w-0 items-center gap-2 rounded-[11px] border-2 border-[hsl(var(--brand-navy))] bg-white px-[11px] text-[17px] font-medium"
+                        >
+                          <EndDot
+                            {...(chip.winner && chip.winner !== "tie"
+                              ? { slot: slotOf(chip.winner) }
+                              : {})}
+                            split={chip.winner === "tie"}
+                            hollow={chip.winner === null}
+                          />
+                          <span className="min-w-0 truncate">
+                            {chip.challengeName}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
+
+        {/* The headline and the podiums. */}
+        <div className="flex flex-1 flex-col items-center justify-between">
+          <div
+            className={cn(
+              "pt-4 text-center",
+              beat(elapsed, timeline.crownAt, endStyles.stamp),
+            )}
+          >
+            <h1
+              data-testid="match-end-title"
+              className={cn(
+                "m-0 whitespace-nowrap font-bold leading-[1.4]",
+                !winner || winner.name.length <= 12
+                  ? "text-[48px]"
+                  : winner.name.length <= 16
+                    ? "text-[40px]"
+                    : "text-[32px]",
+              )}
+            >
+              <BidiText>
+                {tie ? "تعادل!" : matchWinnerHeadline(winner!.name)}
+              </BidiText>
+            </h1>
+            <p className="m-0 text-[22px] leading-8 text-[#D9D3F2]">
+              {tie
+                ? "محد قدر على الثاني، والحسم المباراة الجاية"
+                : `أخذوا ${won(winner!.teamId)} تحديات من ${total}`}
+            </p>
+          </div>
+          <div
+            className={cn(
+              "flex items-end",
+              beat(elapsed, timeline.rollAt, endStyles.rise),
+            )}
+          >
+            {teams.map((team) => (
+              <Podium
+                key={team.teamId}
+                team={team}
+                tie={tie}
+                won={team.teamId === winnerTeamId}
+                crowned={crowned}
+                rolling={rolling}
+                fresh={elapsed - timeline.crownAt < FRESH_MS}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* The way on. */}
+        <section
+          data-testid="match-complete-actions"
+          className="flex w-[270px] flex-none flex-col items-center gap-3.5 self-center text-center"
+        >
+          {withTitles ? (
+            <>
+              <span className="text-[21px] leading-[30px]">باقي شي واحد</span>
+              <WayOn
+                label="ألقابكم"
+                testId="match-end-titles-next"
+                {...(actor === "controller" ? { onPress: onTitles } : {})}
+              />
+            </>
+          ) : actor === "controller" ? (
+            <EndLinks stacked />
+          ) : null}
         </section>
       </div>
-
-      <footer className="flex flex-col items-center gap-2 pb-2 text-center text-small font-bold text-brand-slate">
-        {actor === "controller" && (
-          <p>
-            المباراة محفوظة في{" "}
-            <Link
-              href="/matches"
-              className="text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
-            >
-              سجل مبارياتي
-            </Link>{" "}
-            تقدر تعيد نفس العوالم بأي وقت.
-          </p>
-        )}
-        {SOCIAL_LINKS.length > 0 && (
-          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span>تابع تحديات أكوان والعوالم الجديدة على</span>
-            {SOCIAL_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`تابع أكوان على ${link.label} ${link.handle}`}
-                className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
-              >
-                <SocialIcon platform={link.id} />
-                {link.label}
-              </a>
-            ))}
-            <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
-          </p>
-        )}
-      </footer>
     </div>
+  );
+}
+
+function Podium({
+  team,
+  tie,
+  won,
+  crowned,
+  rolling,
+  fresh,
+}: {
+  team: EndTeam;
+  tie: boolean;
+  won: boolean;
+  crowned: boolean;
+  rolling: boolean;
+  fresh: boolean;
+}) {
+  const gold = tie || won;
+  const long = team.name.length > 12;
+  return (
+    <div
+      data-testid={`match-end-podium-${team.slot}`}
+      data-winner={won ? "true" : "false"}
+      className="relative flex w-[232px] flex-none flex-col items-center"
+    >
+      <CrownedMascot
+        slot={team.slot}
+        crowned={won && crowned}
+        crownClassName={fresh ? endStyles.crown : undefined}
+        className={cn(
+          "-mb-1.5",
+          tie
+            ? "h-[151px] w-[140px]"
+            : won
+              ? "h-[184px] w-[170px]"
+              : "h-[138px] w-[128px]",
+        )}
+      />
+      <div
+        className={cn(
+          "relative box-border flex w-full flex-col items-center rounded-t-[26px] border-4 border-b-0 border-[hsl(var(--brand-navy))] pt-1.5 text-[hsl(var(--brand-navy))]",
+          tie ? "h-[236px]" : won ? "h-[268px]" : "h-[212px]",
+          rolling && endStyles.wob,
+        )}
+        // The bar runs on past the foot of the screen: drawn as its own
+        // shadow, so the stage's fit never counts it.
+        style={
+          {
+            background: gold ? "#D9B168" : "#FFFFFF",
+            boxShadow: `0 44px 0 -4px ${gold ? "#D9B168" : "#FFFFFF"}, 0 40px 0 0 hsl(var(--brand-navy))`,
+          } as CSSProperties
+        }
+      >
+        <strong className="akwaan-numeral text-[128px] leading-[142px]">
+          {team.displayTotal}
+        </strong>
+        <span
+          className={cn(
+            "flex max-w-full items-center gap-2.5 px-3 font-bold",
+            long ? "text-[19px] leading-[25px]" : "text-[25px] leading-9",
+          )}
+        >
+          <EndDot slot={team.slot} size={18} />
+          <bdi className="line-clamp-2 min-w-0 break-words">{team.name}</bdi>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** The gold way on: a button where this screen may press it, drawn still elsewhere. */
+function WayOn({
+  label,
+  testId,
+  onPress,
+}: {
+  label: string;
+  testId: string;
+  onPress?: () => void;
+}) {
+  const pill = cn(
+    "box-border flex h-[76px] w-full items-center justify-center gap-3 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[30px] font-bold text-[hsl(var(--brand-navy))] shadow-[0_0_0_5px_rgba(255,255,255,.16)]",
+    stageStyles.lit,
+  );
+  const ring = { "--lit-ring": "hsl(var(--brand-gold) / 0.4)" } as CSSProperties;
+  return onPress ? (
+    <button
+      type="button"
+      data-testid={testId}
+      onClick={onPress}
+      className={cn(pill, "transition-transform hover:-translate-y-0.5")}
+      style={ring}
+    >
+      {label}
+      <NextArrow size={28} />
+    </button>
+  ) : (
+    <strong data-testid={testId} className={pill} style={ring}>
+      {label}
+      <NextArrow size={28} />
+    </strong>
+  );
+}
+
+/** «مباراة جديدة» (the same players follow from their phones) and «الرئيسية». */
+function EndLinks({ stacked = false }: { stacked?: boolean }) {
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-center gap-4",
+        stacked && "flex-col",
+      )}
+    >
+      <Link
+        href="/#worlds"
+        data-testid="match-complete-new-match"
+        className={cn(
+          "box-border inline-flex h-[62px] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-11 font-play text-[25px] font-bold text-[hsl(var(--brand-navy))] no-underline",
+          stageStyles.lit,
+        )}
+        style={{ "--lit-ring": "hsl(var(--brand-gold) / 0.4)" } as CSSProperties}
+      >
+        مباراة جديدة
+      </Link>
+      <Link
+        href="/"
+        data-testid="match-complete-home"
+        className="box-border inline-flex h-[54px] items-center rounded-full border-[2.5px] border-white bg-transparent px-7 font-play text-[20px] font-bold text-white no-underline"
+      >
+        الرئيسية
+      </Link>
+    </div>
+  );
+}
+
+function EndTitlesScreen({
+  actor,
+  titles,
+  slotOf,
+  elapsed,
+}: {
+  actor: MatchActor;
+  titles: MatchTitles;
+  slotOf: (teamId: string) => TeamSlot;
+  elapsed: number;
+}) {
+  const beats = titlesTimeline(titles.awarded.length);
+  const count = titles.awarded.length;
+  const columns = !titles.mvp ? 3 : count > 6 ? 3 : 2;
+  const compact = count > (titles.mvp ? 6 : 9);
+  return (
+    <div
+      data-testid="match-end-titles"
+      className="relative flex min-h-0 flex-1 text-[hsl(var(--brand-navy))]"
+    >
+      <EndStars />
+      <div className="relative mx-auto box-border flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-3 px-[30px] pb-[22px] pt-3.5">
+        <h1 className="m-0 text-center text-[46px] font-bold leading-[66px] text-white">
+          ألقاب المباراة
+        </h1>
+        <div className="flex gap-5">
+          {titles.mvp && (
+            <MvpCard
+              holder={titles.mvp.holder}
+              statAr={titles.mvp.statAr}
+              slot={slotOf(titles.mvp.holder.teamId)}
+              elapsed={elapsed}
+              at={beats.mvpAt}
+            />
+          )}
+          <ul
+            className="m-0 grid min-w-0 flex-1 list-none gap-x-4 gap-y-3 p-0"
+            style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+          >
+            {titles.awarded.map((title, index) => (
+              <TitleCard
+                key={title.key}
+                title={title}
+                slot={slotOf(title.holder.teamId)}
+                elapsed={elapsed}
+                at={beats.titleAt(index)}
+                compact={compact}
+              />
+            ))}
+          </ul>
+        </div>
+        {actor === "controller" ? <EndLinks /> : <div aria-hidden className="h-[62px]" />}
+      </div>
+    </div>
+  );
+}
+
+function holderName(holder: MatchTitleHolder) {
+  return holder.name;
+}
+
+function TitleCard({
+  title,
+  slot,
+  elapsed,
+  at,
+  compact,
+}: {
+  title: MatchTitle;
+  slot: TeamSlot;
+  elapsed: number;
+  at: number;
+  compact: boolean;
+}) {
+  return (
+    <li
+      data-testid={`match-title-${title.key}`}
+      className={cn(
+        "box-border flex min-w-0 items-center gap-[15px] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 py-[7px]",
+        beat(elapsed, at, endStyles.inn),
+      )}
+    >
+      <TitleBadge
+        titleKey={title.key}
+        modeKey={title.modeKey}
+        className={compact ? "size-[78px] p-2.5" : "size-[106px] p-3.5"}
+      />
+      <span className="min-w-0">
+        <strong
+          className={cn(
+            "block truncate font-bold",
+            compact ? "text-[24px] leading-8" : "text-[28px] leading-[41px]",
+          )}
+        >
+          {title.titleAr}
+        </strong>
+        <span className="my-0.5 flex min-w-0 items-center gap-[9px] text-[22px] font-bold leading-8">
+          <HolderAvatar
+            holder={title.holder}
+            slot={slot}
+            size={compact ? 38 : 46}
+          />
+          <bdi className="min-w-0 truncate">{holderName(title.holder)}</bdi>
+        </span>
+        <span className="block truncate text-[17px] leading-[25px] text-[#4A5468]">
+          <BidiText>{title.statAr}</BidiText>
+        </span>
+      </span>
+    </li>
+  );
+}
+
+function MvpCard({
+  holder,
+  statAr,
+  slot,
+  elapsed,
+  at,
+}: {
+  holder: MatchTitleHolder;
+  statAr: string;
+  slot: TeamSlot;
+  elapsed: number;
+  at: number;
+}) {
+  return (
+    <section
+      aria-label="MVP"
+      data-testid="match-title-mvp"
+      className={cn(
+        "box-border flex w-[320px] flex-none flex-col items-center justify-center rounded-[34px] border-4 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 pb-6 pt-[22px] text-center",
+        beat(elapsed, at, endStyles.stamp),
+      )}
+    >
+      <span className="relative mb-1.5 block">
+        <HolderAvatar
+          holder={holder}
+          slot={slot}
+          size={176}
+          ring={8}
+          className="p-3"
+        />
+        <span className="absolute -left-6 bottom-1.5 block size-[82px]">
+          <EndArt art={MVP_MEDAL_ART} />
+        </span>
+      </span>
+      <strong dir="ltr" className="text-[84px] leading-[98px] tracking-[1px]">
+        MVP
+      </strong>
+      <strong className="mt-1 line-clamp-2 max-w-full break-words text-[34px] leading-[46px]">
+        <bdi>{holderName(holder)}</bdi>
+      </strong>
+      <span className="text-[21px] font-medium leading-[31px]">
+        <BidiText>{statAr}</BidiText>
+      </span>
+    </section>
   );
 }

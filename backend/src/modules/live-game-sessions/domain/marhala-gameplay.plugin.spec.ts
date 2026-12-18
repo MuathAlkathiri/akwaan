@@ -728,6 +728,35 @@ describe('المرحلة gameplay', () => {
       expect(pending.movement).toBeUndefined();
     });
 
+    it('credits the answerer on the turn, even when the clock rolls (batch 7)', () => {
+      const right = sendRaw(
+        MARHALA_COMMANDS.submitAnswer,
+        opened('easy', at(2)),
+        {
+          answer: 'روكستار',
+        },
+      ).runtimeState;
+      const rolled = turnsOf(
+        sendRaw(MARHALA_COMMANDS.expireRoll, {
+          ...right,
+          deadlineAt: '2026-08-20T11:59:00.000Z',
+        }).runtimeState,
+      ).at(-1)!;
+      expect(rolled).toMatchObject({
+        correct: true,
+        participantId: 'player-a',
+      });
+      const wrong = turnsOf(
+        send(MARHALA_COMMANDS.submitAnswer, opened('easy', at(2)), {
+          answer: 'خطأ',
+        }).runtimeState,
+      ).at(-1)!;
+      expect(wrong).toMatchObject({
+        correct: false,
+        participantId: 'player-a',
+      });
+    });
+
     it('rolls the same seeded value by hand or by the clock', () => {
       const open = opened('hard', at(2));
       const right = sendRaw(MARHALA_COMMANDS.submitAnswer, open, {

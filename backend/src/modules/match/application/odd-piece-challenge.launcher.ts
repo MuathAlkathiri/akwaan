@@ -21,6 +21,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 export const ODD_PIECE_LAUNCHER_REQUIREMENTS = {
   contentItemCount: ODD_PIECE_ITEM_COUNT,
@@ -145,6 +149,9 @@ export class OddPieceChallengeLauncher
           puzzleIndex: puzzle.puzzleIndex,
           winnerTeamId: puzzle.winnerTeamId,
           attempts: puzzle.attempts.length,
+          foundByParticipantId:
+            puzzle.attempts.find((attempt) => attempt.correct)?.participantId ??
+            null,
           ...(typeof authored[puzzle.puzzleIndex]?.targetVehicleLabel ===
           'string'
             ? {
@@ -153,6 +160,26 @@ export class OddPieceChallengeLauncher
               }
             : {}),
         })),
+        // Every tap a player made; the pieces they found are «ستة على ستة».
+        playerStats: tallyPlayerStats(
+          puzzles.flatMap((puzzle) =>
+            puzzle.attempts.map((attempt) => ({
+              participantId: attempt.participantId,
+              correct: attempt.correct,
+              at: puzzle.resolvedAt,
+            })),
+          ),
+        ),
+        titleStat: sumByParticipant(
+          puzzles.flatMap((puzzle) =>
+            puzzle.attempts
+              .filter((attempt) => attempt.correct)
+              .map((attempt) => ({
+                participantId: attempt.participantId,
+                value: 1,
+              })),
+          ),
+        ),
       },
     };
   }

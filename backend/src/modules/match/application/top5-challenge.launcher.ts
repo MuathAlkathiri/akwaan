@@ -23,6 +23,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 /**
  * أفضل 5, as a Match board slot.
@@ -157,6 +161,14 @@ export class Top5ChallengeLauncher
         result = {};
       }
     }
+    // A decision was right when it kept a real entry or gave a trap away;
+    // giving a trap away is planting it on the other team: «بياع الوهم».
+    const isTrap = new Map(
+      (result.entries ?? []).map((entry) => [entry.id, entry.rank === null]),
+    );
+    const decided = (result.ownership ?? []).filter(
+      (turn) => turn.decidedByParticipantId,
+    );
     return {
       challengeKey: this.key,
       winnerTeamId: result.winnerTeamId,
@@ -172,6 +184,25 @@ export class Top5ChallengeLauncher
         trapCounts: result.trapCounts ?? {},
         revealOrder: result.revealOrder ?? [],
         winnerTeamId: result.winnerTeamId ?? null,
+        playerStats: tallyPlayerStats(
+          decided.map((turn) => ({
+            participantId: turn.decidedByParticipantId,
+            correct:
+              (turn.action === 'give') === (isTrap.get(turn.entryId) === true),
+            at: turn.decidedAt,
+          })),
+        ),
+        titleStat: sumByParticipant(
+          decided
+            .filter(
+              (turn) =>
+                turn.action === 'give' && isTrap.get(turn.entryId) === true,
+            )
+            .map((turn) => ({
+              participantId: turn.decidedByParticipantId,
+              value: 1,
+            })),
+        ),
       },
     };
   }

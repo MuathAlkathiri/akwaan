@@ -1,0 +1,150 @@
+/*
+ * The end of the Match (batch 7): the reference's own motion. Every animation
+ * stops under prefers-reduced-motion; the beats still arrive, only still.
+ */
+
+/* The end's dark purple rays, here and nowhere else. */
+.rays {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 58%,
+    #2e2860 0deg 15deg,
+    #3b3278 15deg 30deg
+  );
+}
+.raysTitles {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 46%,
+    #2e2860 0deg 15deg,
+    #3b3278 15deg 30deg
+  );
+}
+.raysPhone {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 24%,
+    #2e2860 0deg 15deg,
+    #3b3278 15deg 30deg
+  );
+}
+.raysPhoneTitle {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 38%,
+    #2e2860 0deg 15deg,
+    #3b3278 15deg 30deg
+  );
+}
+
+/* Stars twinkling over the rays. */
+.tw {
+  animation: tw 2.4s ease-in-out infinite;
+}
+@keyframes tw {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Confetti, falling once when the crown lands. */
+.fall {
+  animation: fall 1.5s cubic-bezier(0.3, 0.6, 0.5, 1) both;
+}
+@keyframes fall {
+  0% {
+    transform: translateY(-760px) rotate(0);
+  }
+  100% {
+    transform: translateY(0) rotate(var(--q));
+  }
+}
+
+/* A World's card, a title's card: rising into place. */
+.inn {
+  animation: inn 0.45s ease-out both;
+}
+/* Scaled, never moved down: a fitted stage must not see it overflow. */
+@keyframes inn {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The podiums, rising out of the foot of the screen under the drums. */
+.rise {
+  transform-origin: 50% 100%;
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes rise {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The crown, dropping onto the winner. */
+.crown {
+  animation: crown 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes crown {
+  0% {
+    transform: translateY(-160px) rotate(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* The headline and the MVP: stamped in. */
+.stamp {
+  animation: stamp 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes stamp {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* While the drums roll: the podiums wobble. */
+.wob {
+  transform-origin: 50% 100%;
+  animation: wob 0.35s ease-in-out infinite;
+}
+@keyframes wob {
+  25% {
+    transform: rotate(-1.4deg);
+  }
+  75% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw,
+  .fall,
+  .inn,
+  .rise,
+  .crown,
+  .stamp,
+  .wob {
+    animation: none;
+  }
+}

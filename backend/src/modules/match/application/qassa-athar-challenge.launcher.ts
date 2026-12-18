@@ -31,6 +31,10 @@ import {
   MatchChallengeLauncher,
 } from './challenge-launcher.registry';
 import { ContentExposureService } from './content-exposure.service';
+import {
+  minByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 /**
  * «خمّن المخفي» on a Match board.
@@ -206,6 +210,9 @@ export class QassaAtharChallengeLauncher
     runtime: GameplayRuntimeState,
   ): MatchChallengeCompletionSummary {
     const result = qassaAtharResult(runtime.runtimeState ?? {});
+    const won = (result?.rounds ?? []).filter(
+      (round) => round.outcome === 'won' && round.winnerParticipantId,
+    );
     return {
       challengeKey: this.key,
       // The challenge's own verdict, verbatim. Level points stay a tie.
@@ -222,7 +229,23 @@ export class QassaAtharChallengeLauncher
           winnerTeamId: round.winnerTeamId,
           points: round.points,
           guessesUsed: round.guessesUsed,
+          winnerParticipantId: round.winnerParticipantId ?? null,
         })),
+        // The guess that found it; the fewest guesses the round took is
+        // «محقق الحارة».
+        playerStats: tallyPlayerStats(
+          won.map((round) => ({
+            participantId: round.winnerParticipantId,
+            correct: true,
+            at: round.wonAt,
+          })),
+        ),
+        titleStat: minByParticipant(
+          won.map((round) => ({
+            participantId: round.winnerParticipantId,
+            value: round.guessesUsed,
+          })),
+        ),
       },
     };
   }
