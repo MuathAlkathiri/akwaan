@@ -1,0 +1,3136 @@
+{
+  "scope": "food/world-dishes",
+  "dataset": "la-tahriqha-typed",
+  "generated": "2026-12-18",
+  "pantryVocabulary": "plain Arabic names, see BRIEF; names outside the BRIEF list are in each source's ingredients as written and collected in pantryNeeds",
+  "dishes": [
+    {
+      "dishKey": "california-roll",
+      "dishName": {
+        "ar": "رول كاليفورنيا",
+        "en": "California roll"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "أفوكادو",
+        "خيار",
+        "كراب ستيك",
+        "أعشاب بحرية (نوري)",
+        "خل رز",
+        "رز سوشي",
+        "سمسم",
+        "صويا صوص",
+        "واسابي"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "196flavors.com",
+            "url": "https://www.196flavors.com/california-roll/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز سوشي",
+              "خل رز",
+              "أعشاب بحرية (نوري)",
+              "كراب ستيك",
+              "خيار",
+              "أفوكادو",
+              "سمسم",
+              "زنجبيل مخلل",
+              "واسابي",
+              "صويا صوص"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز سوشي",
+              "خل رز",
+              "كراب ستيك",
+              "أفوكادو",
+              "خيار",
+              "أعشاب بحرية (نوري)",
+              "سمسم",
+              "صويا صوص",
+              "واسابي",
+              "(اختياري) مايونيز",
+              "(اختياري) صلصة حارة"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/California_roll",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كراب ستيك",
+              "أفوكادو",
+              "خيار",
+              "(اختياري) سمسم"
+            ]
+          }
+        ],
+        "counts": {
+          "كراب ستيك": 3,
+          "أفوكادو": 3,
+          "خيار": 3,
+          "رز سوشي": 2,
+          "أعشاب بحرية (نوري)": 2,
+          "سمسم": 2,
+          "صويا صوص": 2,
+          "خل رز": 2,
+          "واسابي": 2,
+          "زنجبيل مخلل": 1
+        },
+        "keys": [
+          "أفوكادو",
+          "خيار",
+          "كراب ستيك",
+          "أعشاب بحرية (نوري)",
+          "خل رز",
+          "رز سوشي",
+          "سمسم",
+          "صويا صوص",
+          "واسابي"
+        ],
+        "ranked": [
+          {
+            "key": "أفوكادو",
+            "sources": 3
+          },
+          {
+            "key": "خيار",
+            "sources": 3
+          },
+          {
+            "key": "كراب ستيك",
+            "sources": 3
+          },
+          {
+            "key": "أعشاب بحرية (نوري)",
+            "sources": 2
+          },
+          {
+            "key": "خل رز",
+            "sources": 2
+          },
+          {
+            "key": "رز سوشي",
+            "sources": 2
+          },
+          {
+            "key": "سمسم",
+            "sources": 2
+          },
+          {
+            "key": "صويا صوص",
+            "sources": 2
+          },
+          {
+            "key": "واسابي",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 9",
+      "dataNote": "Fails: core is 9 (كراب ستيك، أفوكادو، خيار، رز سوشي، نوري، سمسم) plus خل رز، صويا، واسابي in both full recipes; Wikipedia states only crab stick, avocado, cucumber. Sushi-rice and nori are 'wrapping', but a typed team would still list them -> unbounded. Not a five."
+    },
+    {
+      "dishKey": "ramen",
+      "dishName": {
+        "ar": "رامن",
+        "en": "Ramen"
+      },
+      "nameKeys": [],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "pickledplum.com (shoyu)",
+            "url": "https://pickledplum.com/shoyu-ramen/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "نودلز رامن",
+              "زيت سمسم",
+              "زنجبيل",
+              "صويا صوص",
+              "ساكي",
+              "داشي",
+              "ميرين",
+              "بيض",
+              "مينما",
+              "أعشاب بحرية (نوري)",
+              "بصل أخضر"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "wellplated.com (miso)",
+            "url": "https://www.wellplated.com/miso-ramen/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زيت سمسم",
+              "زنجبيل",
+              "فلفل حار",
+              "معجون ميسو",
+              "مرق عظم",
+              "دجاج",
+              "نودلز رامن",
+              "بيض",
+              "سبانخ",
+              "بصل أخضر",
+              "ذرة",
+              "سمسم",
+              "(اختياري) براعم فاصوليا"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "196flavors.com (tonkotsu, French edition)",
+            "url": "https://www.196flavors.com/ramen/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم خنزير (شاشو)",
+              "صويا صوص",
+              "ميرين",
+              "ساكي",
+              "زنجبيل",
+              "نودلز رامن",
+              "بيض",
+              "أعشاب بحرية (نوري)",
+              "بصل أخضر",
+              "فلفل حار",
+              "سمسم",
+              "مرق عظم خنزير"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Ramen",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "نودلز رامن",
+              "مرق",
+              "أعشاب بحرية (نوري)",
+              "بصل أخضر",
+              "مينما",
+              "لحم (شاشو)"
+            ]
+          }
+        ],
+        "counts": {
+          "بصل أخضر": 4,
+          "نودلز رامن": 4,
+          "بيض": 3,
+          "أعشاب بحرية (نوري)": 3,
+          "زنجبيل": 3,
+          "زيت سمسم": 2,
+          "ميرين": 2,
+          "ساكي": 2,
+          "صويا صوص": 2,
+          "مينما": 2,
+          "سمسم": 2,
+          "فلفل حار": 2,
+          "داشي": 1,
+          "مرق عظم": 1,
+          "ذرة": 1,
+          "دجاج": 1,
+          "سبانخ": 1,
+          "معجون ميسو": 1,
+          "مرق عظم خنزير": 1,
+          "لحم خنزير (شاشو)": 1,
+          "مرق": 1,
+          "لحم (شاشو)": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "بصل أخضر",
+            "sources": 4
+          },
+          {
+            "key": "نودلز رامن",
+            "sources": 4
+          },
+          {
+            "key": "أعشاب بحرية (نوري)",
+            "sources": 3
+          },
+          {
+            "key": "بيض",
+            "sources": 3
+          },
+          {
+            "key": "زنجبيل",
+            "sources": 3
+          },
+          {
+            "key": "زيت سمسم",
+            "sources": 2
+          },
+          {
+            "key": "ساكي",
+            "sources": 2
+          },
+          {
+            "key": "سمسم",
+            "sources": 2
+          },
+          {
+            "key": "صويا صوص",
+            "sources": 2
+          },
+          {
+            "key": "فلفل حار",
+            "sources": 2
+          },
+          {
+            "key": "ميرين",
+            "sources": 2
+          },
+          {
+            "key": "مينما",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: شويو وميسو وتونكوتسو وصفات مختلفة",
+      "dataNote": "Fails: three different base recipes (shoyu / miso / tonkotsu) with different tare, broth and meat; Wikipedia itself says flavours differ by region. Pork chashu/pork broth in the classic versions — halal Saudi version uses chicken, which changes the core again. No single five."
+    },
+    {
+      "dishKey": "katsu-curry",
+      "dishName": {
+        "ar": "كاتسو كاري",
+        "en": "Katsu curry"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بقسماط",
+        "بيض",
+        "جزر",
+        "دجاج",
+        "دقيق",
+        "كاري بودرة",
+        "مرق دجاج",
+        "رز",
+        "زنجبيل",
+        "سمسم",
+        "صويا صوص"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "thewoksoflife.com",
+            "url": "https://thewoksoflife.com/chicken-katsu-curry/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "معجون طماطم",
+              "صلصة ورستر",
+              "كاري بودرة",
+              "بطاطس",
+              "جزر",
+              "مرق دجاج",
+              "نشا",
+              "دقيق",
+              "بيض",
+              "بقسماط",
+              "رز"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "surlatable.com",
+            "url": "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "زنجبيل",
+              "جزر",
+              "كرفس",
+              "تفاح",
+              "كاري بودرة",
+              "دقيق",
+              "مرق دجاج",
+              "صويا صوص",
+              "سمسم",
+              "بيض",
+              "بقسماط",
+              "توغاراشي",
+              "جرام ماسالا",
+              "ساكي",
+              "خل رز"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "finedininglovers.com",
+            "url": "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "حليب",
+              "دقيق",
+              "بيض",
+              "بقسماط",
+              "شطة بودرة",
+              "صويا صوص",
+              "جزر",
+              "زنجبيل",
+              "كاري بودرة",
+              "عسل",
+              "كاتشب",
+              "ميسو",
+              "مرق دجاج",
+              "سمسم"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Katsu_curry",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم (تونكاتسو)",
+              "رز",
+              "صلصة كاري"
+            ]
+          }
+        ],
+        "counts": {
+          "بيض": 3,
+          "جزر": 3,
+          "دجاج": 3,
+          "كاري بودرة": 3,
+          "دقيق": 3,
+          "مرق دجاج": 3,
+          "بقسماط": 3,
+          "رز": 2,
+          "زنجبيل": 2,
+          "سمسم": 2,
+          "صويا صوص": 2,
+          "معجون طماطم": 1,
+          "نشا": 1,
+          "بطاطس": 1,
+          "صلصة ورستر": 1,
+          "ساكي": 1,
+          "توغاراشي": 1,
+          "جرام ماسالا": 1,
+          "خل رز": 1,
+          "تفاح": 1,
+          "كرفس": 1,
+          "حليب": 1,
+          "ميسو": 1,
+          "شطة بودرة": 1,
+          "كاتشب": 1,
+          "عسل": 1,
+          "لحم (تونكاتسو)": 1,
+          "صلصة كاري": 1
+        },
+        "keys": [
+          "بقسماط",
+          "بيض",
+          "جزر",
+          "دجاج",
+          "دقيق",
+          "كاري بودرة",
+          "مرق دجاج",
+          "رز",
+          "زنجبيل",
+          "سمسم",
+          "صويا صوص"
+        ],
+        "ranked": [
+          {
+            "key": "بقسماط",
+            "sources": 3
+          },
+          {
+            "key": "بيض",
+            "sources": 3
+          },
+          {
+            "key": "جزر",
+            "sources": 3
+          },
+          {
+            "key": "دجاج",
+            "sources": 3
+          },
+          {
+            "key": "دقيق",
+            "sources": 3
+          },
+          {
+            "key": "كاري بودرة",
+            "sources": 3
+          },
+          {
+            "key": "مرق دجاج",
+            "sources": 3
+          },
+          {
+            "key": "رز",
+            "sources": 2
+          },
+          {
+            "key": "زنجبيل",
+            "sources": 2
+          },
+          {
+            "key": "سمسم",
+            "sources": 2
+          },
+          {
+            "key": "صويا صوص",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 11 | الأصل بلحم الخنزير؛ النسخة الحلال بالدجاج هي المعتمدة.",
+      "dataNote": "Fails: core is 10+ (دجاج، كاري بودرة، دقيق، بيض، بقسماط، مرق دجاج، جزر، زنجبيل، صويا صوص، سمسم ...). Classic tonkatsu uses pork; chicken is the halal version. Roux-block vs curry-powder versions differ. No five."
+    },
+    {
+      "dishKey": "dynamite-shrimp",
+      "dishName": {
+        "ar": "ربيان ديناميت",
+        "en": "Dynamite shrimp"
+      },
+      "nameKeys": [
+        "ربيان"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بتر ميلك",
+        "بصل أخضر",
+        "صلصة تشيلي حلوة",
+        "صلصة حارة",
+        "مايونيز",
+        "نشا",
+        "بقسماط"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "12tomatoes.com (Dynamite Shrimp)",
+            "url": "https://12tomatoes.com/dynamite-shrimp/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "نشا",
+              "بتر ميلك",
+              "بيض",
+              "بقسماط",
+              "مايونيز",
+              "صلصة تشيلي حلوة",
+              "صلصة حارة",
+              "بصل أخضر",
+              "سمسم"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "cafedelites.com (Bang Bang Shrimp)",
+            "url": "https://cafedelites.com/bang-bang-shrimp/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بتر ميلك",
+              "نشا",
+              "بقسماط",
+              "بهارات كاجون",
+              "بصل أخضر",
+              "مايونيز",
+              "صلصة تشيلي حلوة",
+              "صلصة حارة",
+              "زنجبيل",
+              "بقدونس",
+              "زيت سمسم",
+              "صويا صوص"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "jessicagavin.com (Bang Bang Shrimp)",
+            "url": "https://www.jessicagavin.com/bang-bang-shrimp/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بتر ميلك",
+              "ثوم بودرة",
+              "نشا",
+              "مايونيز",
+              "صلصة تشيلي حلوة",
+              "صلصة حارة",
+              "بصل أخضر"
+            ]
+          }
+        ],
+        "counts": {
+          "مايونيز": 3,
+          "صلصة تشيلي حلوة": 3,
+          "بصل أخضر": 3,
+          "بتر ميلك": 3,
+          "صلصة حارة": 3,
+          "نشا": 3,
+          "بقسماط": 2,
+          "بيض": 1,
+          "سمسم": 1,
+          "دقيق": 1,
+          "زيت سمسم": 1,
+          "زنجبيل": 1,
+          "بقدونس": 1,
+          "صويا صوص": 1,
+          "بهارات كاجون": 1,
+          "ثوم بودرة": 1
+        },
+        "keys": [
+          "بتر ميلك",
+          "بصل أخضر",
+          "صلصة تشيلي حلوة",
+          "صلصة حارة",
+          "مايونيز",
+          "نشا",
+          "بقسماط"
+        ],
+        "ranked": [
+          {
+            "key": "بتر ميلك",
+            "sources": 3
+          },
+          {
+            "key": "بصل أخضر",
+            "sources": 3
+          },
+          {
+            "key": "صلصة تشيلي حلوة",
+            "sources": 3
+          },
+          {
+            "key": "صلصة حارة",
+            "sources": 3
+          },
+          {
+            "key": "مايونيز",
+            "sources": 3
+          },
+          {
+            "key": "نشا",
+            "sources": 3
+          },
+          {
+            "key": "بقسماط",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 7",
+      "dataNote": "Fails: core is 7 (مايونيز، صلصة تشيلي حلوة، صلصة حارة، نشا، بتر ميلك، بقسماط، بصل أخضر). Dynamite and bang-bang shrimp treated as the same dish (several sites say so); no recipe site found that is labelled strictly 'dynamite' beyond 12tomatoes. Coating differs by recipe."
+    },
+    {
+      "dishKey": "biryani-chicken",
+      "dishName": {
+        "ar": "برياني دجاج",
+        "en": "Chicken biryani"
+      },
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/biryani/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "زنجبيل",
+              "كركم",
+              "قرفة",
+              "شطة",
+              "هيل",
+              "جرام ماسالا",
+              "كزبرة ناشفة",
+              "كمون",
+              "بابريكا",
+              "قرنفل",
+              "ورق غار",
+              "نجمة يانسون",
+              "رز",
+              "زعفران",
+              "كزبرة خضراء",
+              "سمن"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "sbs.com.au (Hyderabadi)",
+            "url": "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زنجبيل",
+              "زبادي",
+              "ليمون",
+              "كركم",
+              "شطة",
+              "جرام ماسالا",
+              "فلفل حار",
+              "كزبرة خضراء",
+              "نعناع",
+              "زعفران",
+              "لوز",
+              "ورق غار",
+              "قرنفل",
+              "قرفة",
+              "هيل",
+              "كراوية",
+              "رز"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "196flavors.com",
+            "url": "https://www.196flavors.com/chicken-biryani/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "جرام ماسالا",
+              "جوز هند",
+              "حليب جوز هند",
+              "كاجو",
+              "زبيب",
+              "كزبرة خضراء",
+              "زنجبيل",
+              "شطة",
+              "كركم",
+              "ليمون",
+              "زبادي",
+              "ورق غار",
+              "قرنفل",
+              "قرفة",
+              "هيل",
+              "كمون",
+              "كزبرة ناشفة",
+              "نعناع"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "finedininglovers.com",
+            "url": "https://www.finedininglovers.com/explore/recipes/chicken-biryani",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "ورق غار",
+              "هيل",
+              "قرفة",
+              "كركم",
+              "معجون كاري",
+              "زبيب",
+              "مرق دجاج",
+              "كزبرة خضراء"
+            ]
+          }
+        ],
+        "counts": {
+          "قرفة": 4,
+          "كزبرة خضراء": 4,
+          "هيل": 4,
+          "كركم": 4,
+          "ورق غار": 4,
+          "رز": 4,
+          "شطة": 3,
+          "زنجبيل": 3,
+          "جرام ماسالا": 3,
+          "قرنفل": 3,
+          "زبادي": 3,
+          "كزبرة ناشفة": 2,
+          "زعفران": 2,
+          "كمون": 2,
+          "ليمون": 2,
+          "نعناع": 2,
+          "زبيب": 2,
+          "نجمة يانسون": 1,
+          "سمن": 1,
+          "بابريكا": 1,
+          "كراوية": 1,
+          "فلفل حار": 1,
+          "لوز": 1,
+          "حليب جوز هند": 1,
+          "جوز هند": 1,
+          "كاجو": 1,
+          "معجون كاري": 1,
+          "مرق دجاج": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "رز",
+            "sources": 4
+          },
+          {
+            "key": "قرفة",
+            "sources": 4
+          },
+          {
+            "key": "كركم",
+            "sources": 4
+          },
+          {
+            "key": "كزبرة خضراء",
+            "sources": 4
+          },
+          {
+            "key": "هيل",
+            "sources": 4
+          },
+          {
+            "key": "ورق غار",
+            "sources": 4
+          },
+          {
+            "key": "جرام ماسالا",
+            "sources": 3
+          },
+          {
+            "key": "زبادي",
+            "sources": 3
+          },
+          {
+            "key": "زنجبيل",
+            "sources": 3
+          },
+          {
+            "key": "شطة",
+            "sources": 3
+          },
+          {
+            "key": "قرنفل",
+            "sources": 3
+          },
+          {
+            "key": "زبيب",
+            "sources": 2
+          },
+          {
+            "key": "زعفران",
+            "sources": 2
+          },
+          {
+            "key": "كزبرة ناشفة",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          },
+          {
+            "key": "نعناع",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: برياني حيدر آبادي وبرياني المطاعم الخليجية مختلفة",
+      "dataNote": "Fails: core is 12+ (رز، زبادي، هيل، قرفة، قرنفل، ورق غار، كركم، زنجبيل، جرام ماسالا، كزبرة خضراء، ...). Saudi/Gulf biryani (Hyderabadi vs Gulf restaurant) differ again; unbounded whole-spice list."
+    },
+    {
+      "dishKey": "butter-chicken",
+      "dishName": {
+        "ar": "دجاج بالزبدة",
+        "en": "Butter chicken"
+      },
+      "nameKeys": [
+        "دجاج",
+        "زبدة"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "جرام ماسالا",
+        "زنجبيل",
+        "شطة",
+        "طماطم",
+        "كريمة طبخ",
+        "كمون",
+        "زبادي",
+        "كركم",
+        "كزبرة ناشفة"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/butter-chicken/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "ليمون",
+              "كركم",
+              "جرام ماسالا",
+              "شطة",
+              "كمون",
+              "زنجبيل",
+              "طماطم",
+              "كريمة طبخ",
+              "(اختياري) كزبرة خضراء"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/butter-chicken.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "جرام ماسالا",
+              "دقيق",
+              "زنجبيل",
+              "كزبرة ناشفة",
+              "كمون",
+              "شطة",
+              "طماطم",
+              "كريمة طبخ",
+              "(اختياري) كزبرة خضراء"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "cafedelites.com",
+            "url": "https://cafedelites.com/butter-chicken/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "زنجبيل",
+              "جرام ماسالا",
+              "كركم",
+              "كمون",
+              "شطة",
+              "كزبرة ناشفة",
+              "طماطم",
+              "كريمة طبخ",
+              "حلبة"
+            ]
+          }
+        ],
+        "counts": {
+          "شطة": 3,
+          "كمون": 3,
+          "طماطم": 3,
+          "زنجبيل": 3,
+          "كريمة طبخ": 3,
+          "جرام ماسالا": 3,
+          "كركم": 2,
+          "زبادي": 2,
+          "كزبرة ناشفة": 2,
+          "ليمون": 1,
+          "دقيق": 1,
+          "حلبة": 1
+        },
+        "keys": [
+          "جرام ماسالا",
+          "زنجبيل",
+          "شطة",
+          "طماطم",
+          "كريمة طبخ",
+          "كمون",
+          "زبادي",
+          "كركم",
+          "كزبرة ناشفة"
+        ],
+        "ranked": [
+          {
+            "key": "جرام ماسالا",
+            "sources": 3
+          },
+          {
+            "key": "زنجبيل",
+            "sources": 3
+          },
+          {
+            "key": "شطة",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 3
+          },
+          {
+            "key": "كريمة طبخ",
+            "sources": 3
+          },
+          {
+            "key": "كمون",
+            "sources": 3
+          },
+          {
+            "key": "زبادي",
+            "sources": 2
+          },
+          {
+            "key": "كركم",
+            "sources": 2
+          },
+          {
+            "key": "كزبرة ناشفة",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 9",
+      "dataNote": "Fails: core is 9 (طماطم، كريمة طبخ، جرام ماسالا، كمون، زنجبيل، شطة، زبادي، كركم، كزبرة ناشفة). Butter is a staple and in the name."
+    },
+    {
+      "dishKey": "chicken-tikka-masala",
+      "dishName": {
+        "ar": "دجاج تكا ماسالا",
+        "en": "Chicken tikka masala"
+      },
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "جرام ماسالا",
+        "زبادي",
+        "زنجبيل",
+        "طماطم",
+        "كركم",
+        "كريمة طبخ",
+        "كزبرة ناشفة",
+        "كمون",
+        "شطة",
+        "كزبرة خضراء",
+        "ليمون"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chicken-tikka-masala/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "زنجبيل",
+              "جرام ماسالا",
+              "كمون",
+              "كزبرة ناشفة",
+              "بابريكا",
+              "شطة",
+              "ليمون",
+              "كركم",
+              "هيل",
+              "طماطم",
+              "كريمة طبخ",
+              "رز"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "indianhealthyrecipes.com",
+            "url": "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "شطة",
+              "جرام ماسالا",
+              "كركم",
+              "كزبرة ناشفة",
+              "كمون",
+              "ليمون",
+              "حلبة",
+              "زنجبيل",
+              "طماطم",
+              "كريمة طبخ",
+              "كزبرة خضراء"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/chicken-tikka-masala.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "كركم",
+              "جرام ماسالا",
+              "كزبرة ناشفة",
+              "كمون",
+              "زنجبيل",
+              "طماطم",
+              "كريمة طبخ",
+              "كزبرة خضراء"
+            ]
+          }
+        ],
+        "counts": {
+          "كزبرة ناشفة": 3,
+          "كمون": 3,
+          "طماطم": 3,
+          "زنجبيل": 3,
+          "كريمة طبخ": 3,
+          "كركم": 3,
+          "جرام ماسالا": 3,
+          "زبادي": 3,
+          "شطة": 2,
+          "ليمون": 2,
+          "كزبرة خضراء": 2,
+          "هيل": 1,
+          "بابريكا": 1,
+          "رز": 1,
+          "حلبة": 1
+        },
+        "keys": [
+          "جرام ماسالا",
+          "زبادي",
+          "زنجبيل",
+          "طماطم",
+          "كركم",
+          "كريمة طبخ",
+          "كزبرة ناشفة",
+          "كمون",
+          "شطة",
+          "كزبرة خضراء",
+          "ليمون"
+        ],
+        "ranked": [
+          {
+            "key": "جرام ماسالا",
+            "sources": 3
+          },
+          {
+            "key": "زبادي",
+            "sources": 3
+          },
+          {
+            "key": "زنجبيل",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 3
+          },
+          {
+            "key": "كركم",
+            "sources": 3
+          },
+          {
+            "key": "كريمة طبخ",
+            "sources": 3
+          },
+          {
+            "key": "كزبرة ناشفة",
+            "sources": 3
+          },
+          {
+            "key": "كمون",
+            "sources": 3
+          },
+          {
+            "key": "شطة",
+            "sources": 2
+          },
+          {
+            "key": "كزبرة خضراء",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 11",
+      "dataNote": "Fails: core is 11 (زبادي، جرام ماسالا، كمون، كزبرة ناشفة، كركم، زنجبيل، طماطم، كريمة طبخ، ...)."
+    },
+    {
+      "dishKey": "tandoori-chicken",
+      "dishName": {
+        "ar": "دجاج تندوري",
+        "en": "Tandoori chicken"
+      },
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "جرام ماسالا",
+        "زبادي",
+        "زنجبيل",
+        "شطة",
+        "كركم",
+        "كزبرة ناشفة",
+        "كمون",
+        "ليمون"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/oven-baked-tandoori-chicken/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "ليمون",
+              "زنجبيل",
+              "جرام ماسالا",
+              "شطة",
+              "كركم",
+              "كمون",
+              "كزبرة ناشفة",
+              "(اختياري) نعناع"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "onceuponachef.com",
+            "url": "https://onceuponachef.com/?p=15925",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بابريكا",
+              "جرام ماسالا",
+              "كمون",
+              "كزبرة ناشفة",
+              "كركم",
+              "شطة",
+              "زنجبيل",
+              "زبادي",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "indianhealthyrecipes.com",
+            "url": "https://www.indianhealthyrecipes.com/?p=4130",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "زبادي",
+              "زنجبيل",
+              "جرام ماسالا",
+              "شطة",
+              "كزبرة ناشفة",
+              "كمون",
+              "كركم",
+              "حلبة",
+              "ليمون",
+              "كزبرة خضراء"
+            ]
+          }
+        ],
+        "counts": {
+          "كزبرة ناشفة": 3,
+          "شطة": 3,
+          "كمون": 3,
+          "زنجبيل": 3,
+          "كركم": 3,
+          "جرام ماسالا": 3,
+          "ليمون": 3,
+          "زبادي": 3,
+          "بابريكا": 1,
+          "كزبرة خضراء": 1,
+          "حلبة": 1
+        },
+        "keys": [
+          "جرام ماسالا",
+          "زبادي",
+          "زنجبيل",
+          "شطة",
+          "كركم",
+          "كزبرة ناشفة",
+          "كمون",
+          "ليمون"
+        ],
+        "ranked": [
+          {
+            "key": "جرام ماسالا",
+            "sources": 3
+          },
+          {
+            "key": "زبادي",
+            "sources": 3
+          },
+          {
+            "key": "زنجبيل",
+            "sources": 3
+          },
+          {
+            "key": "شطة",
+            "sources": 3
+          },
+          {
+            "key": "كركم",
+            "sources": 3
+          },
+          {
+            "key": "كزبرة ناشفة",
+            "sources": 3
+          },
+          {
+            "key": "كمون",
+            "sources": 3
+          },
+          {
+            "key": "ليمون",
+            "sources": 3
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 8",
+      "dataNote": "Fails: core is 8 (زبادي، ليمون، زنجبيل، جرام ماسالا، شطة، كركم، كمون، كزبرة ناشفة، ...). Spice-heavy marinade, no five."
+    },
+    {
+      "dishKey": "fried-rice",
+      "dishName": {
+        "ar": "رز مقلي",
+        "en": "Fried rice"
+      },
+      "nameKeys": [
+        "رز"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بيض",
+        "زيت سمسم",
+        "صويا صوص",
+        "بصل أخضر",
+        "صلصة محار",
+        "فلفل أبيض",
+        "دجاج",
+        "ربيان"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "ربيان"
+        ],
+        "fromNotes": [
+          "ربيان"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com (egg fried rice)",
+            "url": "https://www.recipetineats.com/egg-fried-rice/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بيض",
+              "خضار مشكلة",
+              "بصل أخضر",
+              "صلصة محار",
+              "صويا صوص",
+              "زيت سمسم",
+              "فلفل أبيض",
+              "(اختياري) لحم مقدد"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "thewoksoflife.com (chicken)",
+            "url": "https://thewoksoflife.com/classic-chicken-fried-rice/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "صويا صوص",
+              "نشا",
+              "زيت سمسم",
+              "فلفل أبيض",
+              "بيض",
+              "براعم فاصوليا",
+              "بصل أخضر",
+              "نبيذ شاوشينغ"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "chefsavvy.com (chicken)",
+            "url": "https://chefsavvy.com/chicken-fried-rice/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بيض",
+              "جزر",
+              "دجاج",
+              "بازلاء",
+              "صويا صوص",
+              "صلصة محار",
+              "زيت سمسم"
+            ]
+          }
+        ],
+        "counts": {
+          "بيض": 3,
+          "زيت سمسم": 3,
+          "صويا صوص": 3,
+          "صلصة محار": 2,
+          "بصل أخضر": 2,
+          "فلفل أبيض": 2,
+          "دجاج": 2,
+          "خضار مشكلة": 1,
+          "براعم فاصوليا": 1,
+          "نبيذ شاوشينغ": 1,
+          "نشا": 1,
+          "جزر": 1,
+          "بازلاء": 1
+        },
+        "keys": [
+          "بيض",
+          "زيت سمسم",
+          "صويا صوص",
+          "بصل أخضر",
+          "صلصة محار",
+          "فلفل أبيض",
+          "دجاج",
+          "ربيان"
+        ],
+        "ranked": [
+          {
+            "key": "بيض",
+            "sources": 3
+          },
+          {
+            "key": "زيت سمسم",
+            "sources": 3
+          },
+          {
+            "key": "صويا صوص",
+            "sources": 3
+          },
+          {
+            "key": "بصل أخضر",
+            "sources": 2
+          },
+          {
+            "key": "صلصة محار",
+            "sources": 2
+          },
+          {
+            "key": "فلفل أبيض",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 8 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان) يُحسب صحيح",
+      "dataNote": "Fails: protein changes by version (egg-only / chicken / shrimp in Saudi menus) and core in >=2 sources is 7 (بيض، صويا صوص، زيت سمسم، صلصة محار، بصل أخضر، دجاج، فلفل أبيض، نشا/خضار). No five."
+    },
+    {
+      "dishKey": "pizza-margherita",
+      "dishName": {
+        "ar": "بيتزا مارغريتا",
+        "en": "Pizza Margherita"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "جبن موتزاريلا",
+        "ريحان",
+        "طماطم",
+        "خميرة",
+        "دقيق",
+        "أوريجانو",
+        "عجينة بيتزا"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "عجينة بيتزا",
+              "جبن موتزاريلا",
+              "جبن بارميزان",
+              "ريحان",
+              "ذرة مجروشة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "loveandlemons.com",
+            "url": "https://www.loveandlemons.com/margherita-pizza/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "عجينة بيتزا",
+              "جبن موتزاريلا",
+              "ريحان",
+              "(اختياري) فلفل حار مجروش"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "tasteofhome.com (quick-rise crust)",
+            "url": "https://www.tasteofhome.com/recipes/margherita-pizza/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "خميرة",
+              "طماطم",
+              "أوريجانو",
+              "جبن موتزاريلا",
+              "ريحان"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "tasteofhome.com (pizza-margherita)",
+            "url": "https://www.tasteofhome.com/recipes/pizza-margherita/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خميرة",
+              "دقيق",
+              "طماطم",
+              "جبن موتزاريلا",
+              "أوريجانو",
+              "ريحان",
+              "(اختياري) فلفل حار مجروش"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "جبن موتزاريلا",
+              "ريحان",
+              "دقيق",
+              "خميرة"
+            ]
+          }
+        ],
+        "counts": {
+          "ريحان": 5,
+          "طماطم": 5,
+          "جبن موتزاريلا": 5,
+          "خميرة": 3,
+          "دقيق": 3,
+          "عجينة بيتزا": 2,
+          "أوريجانو": 2,
+          "جبن بارميزان": 1,
+          "ذرة مجروشة": 1
+        },
+        "keys": [
+          "جبن موتزاريلا",
+          "ريحان",
+          "طماطم",
+          "خميرة",
+          "دقيق",
+          "أوريجانو",
+          "عجينة بيتزا"
+        ],
+        "ranked": [
+          {
+            "key": "جبن موتزاريلا",
+            "sources": 5
+          },
+          {
+            "key": "ريحان",
+            "sources": 5
+          },
+          {
+            "key": "طماطم",
+            "sources": 5
+          },
+          {
+            "key": "خميرة",
+            "sources": 3
+          },
+          {
+            "key": "دقيق",
+            "sources": 3
+          },
+          {
+            "key": "أوريجانو",
+            "sources": 2
+          },
+          {
+            "key": "عجينة بيتزا",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 7 | زيت الزيتون حُسب «زيت» (أساسي). «عجينة بيتزا» تُحسب صحيحة مثل دقيق وخميرة.",
+      "dataNote": "Fails (borderline, deliberately not bent): tomato, mozzarella, basil are 5/5; the dough is unresolved (2 sources use ready 'dough', 3 use flour+yeast -> core 6-7 if split), oregano 2/5, parmesan 1/5, and olive oil (in all 5) was treated as the staple 'زيت' — if the owner counts زيت زيتون as a non-staple the core grows again. Not exactly five by a rule that does not depend on a judgement call."
+    },
+    {
+      "dishKey": "lasagna",
+      "dishName": {
+        "ar": "لازانيا",
+        "en": "Lasagna"
+      },
+      "nameKeys": [],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/lasagna/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "جزر",
+              "كرفس",
+              "طماطم",
+              "معجون طماطم",
+              "نبيذ أحمر",
+              "مرق مكعبات",
+              "ورق غار",
+              "زعتر",
+              "أوريجانو",
+              "صلصة ورستر",
+              "دقيق",
+              "حليب",
+              "جبن شيدر",
+              "جوزة الطيب",
+              "صفائح لازانيا",
+              "جبن موتزاريلا",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "sbs.com.au (Franca's)",
+            "url": "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كرفس",
+              "جزر",
+              "لحم مقدد (بانشيتا)",
+              "لحم مفروم",
+              "لحم خنزير مفروم",
+              "نبيذ أبيض",
+              "طماطم",
+              "دقيق",
+              "بيض",
+              "حليب",
+              "جوزة الطيب",
+              "جبن بارميزان"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "tastingtable.com",
+            "url": "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "حليب",
+              "جزر",
+              "كرفس",
+              "لحم مفروم",
+              "لحم خنزير مفروم",
+              "مرق",
+              "طماطم",
+              "ورق غار",
+              "توابل إيطالية",
+              "ريحان",
+              "نبيذ أحمر",
+              "صلصة ورستر",
+              "صفائح لازانيا",
+              "جبن بارميزان",
+              "جبن موتزاريلا"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "giallozafferano.com",
+            "url": "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "سميد",
+              "دقيق",
+              "سبانخ",
+              "بيض",
+              "لحم مفروم",
+              "لحم مقدد (بانشيتا)",
+              "جزر",
+              "كرفس",
+              "نبيذ أحمر",
+              "معجون طماطم",
+              "مرق خضار",
+              "حليب",
+              "جوزة الطيب",
+              "جبن بارميزان"
+            ]
+          }
+        ],
+        "counts": {
+          "حليب": 4,
+          "لحم مفروم": 4,
+          "جزر": 4,
+          "دقيق": 4,
+          "كرفس": 4,
+          "جوزة الطيب": 3,
+          "طماطم": 3,
+          "نبيذ أحمر": 3,
+          "جبن بارميزان": 3,
+          "معجون طماطم": 2,
+          "جبن موتزاريلا": 2,
+          "ورق غار": 2,
+          "صفائح لازانيا": 2,
+          "صلصة ورستر": 2,
+          "لحم مقدد (بانشيتا)": 2,
+          "بيض": 2,
+          "لحم خنزير مفروم": 2,
+          "زعتر": 1,
+          "أوريجانو": 1,
+          "مرق مكعبات": 1,
+          "بقدونس": 1,
+          "جبن شيدر": 1,
+          "نبيذ أبيض": 1,
+          "ريحان": 1,
+          "مرق": 1,
+          "توابل إيطالية": 1,
+          "سميد": 1,
+          "سبانخ": 1,
+          "مرق خضار": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "جزر",
+            "sources": 4
+          },
+          {
+            "key": "حليب",
+            "sources": 4
+          },
+          {
+            "key": "دقيق",
+            "sources": 4
+          },
+          {
+            "key": "كرفس",
+            "sources": 4
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 4
+          },
+          {
+            "key": "جبن بارميزان",
+            "sources": 3
+          },
+          {
+            "key": "جوزة الطيب",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 3
+          },
+          {
+            "key": "نبيذ أحمر",
+            "sources": 3
+          },
+          {
+            "key": "بيض",
+            "sources": 2
+          },
+          {
+            "key": "جبن موتزاريلا",
+            "sources": 2
+          },
+          {
+            "key": "صفائح لازانيا",
+            "sources": 2
+          },
+          {
+            "key": "صلصة ورستر",
+            "sources": 2
+          },
+          {
+            "key": "لحم خنزير مفروم",
+            "sources": 2
+          },
+          {
+            "key": "لحم مقدد (بانشيتا)",
+            "sources": 2
+          },
+          {
+            "key": "معجون طماطم",
+            "sources": 2
+          },
+          {
+            "key": "ورق غار",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: بالبشاميل أو بدونه، والأصل بلحم خنزير ونبيذ",
+      "dataNote": "Fails: core is 12+ (لحم مفروم، جزر، كرفس، طماطم، دقيق، حليب، جوزة الطيب، بارميزان، موتزاريلا، ورق غار، ...). Four recipes differ in pork/pancetta (halal version drops them), wine (omitted in halal version), béchamel vs not."
+    },
+    {
+      "dishKey": "fettuccine-alfredo",
+      "dishName": {
+        "ar": "فيتوتشيني ألفريدو",
+        "en": "Fettuccine Alfredo"
+      },
+      "nameKeys": [
+        "مكرونة"
+      ],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/fettuccine-alfredo/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كريمة طبخ",
+              "جبن بارميزان",
+              "(اختياري) بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/fettuccine-alfredo.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "كريمة طبخ",
+              "جوزة الطيب",
+              "جبن بارميزان"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "natashaskitchen.com (chicken & mushroom, Saudi-restaurant style)",
+            "url": "https://natashaskitchen.com/moms-chicken-fettuccine-alfredo/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "فطر",
+              "قشطة (half-and-half)",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Fettuccine_Alfredo",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "جبن بارميزان"
+            ]
+          }
+        ],
+        "counts": {
+          "جبن بارميزان": 3,
+          "كريمة طبخ": 2,
+          "جوزة الطيب": 1,
+          "فطر": 1,
+          "بقدونس": 1,
+          "قشطة (half-and-half)": 1,
+          "دجاج": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "جبن بارميزان",
+            "sources": 3
+          },
+          {
+            "key": "كريمة طبخ",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: الأصلية بالزبدة والبارميزان، ونسخة المطاعم بالكريمة والدجاج والفطر",
+      "dataNote": "Fails: two well-known versions. The original (butter + parmesan, Wikipedia) and the cream version have a core of 1-2 (بارميزان، كريمة طبخ); the chicken-and-mushroom version Saudi restaurants serve adds دجاج + فطر. Core in >=2 sources is 2, not five, and a second recipe changes it."
+    },
+    {
+      "dishKey": "spaghetti-bolognese",
+      "dishName": {
+        "ar": "سباغيتي بولونيز",
+        "en": "Spaghetti Bolognese"
+      },
+      "nameKeys": [
+        "مكرونة"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "لحم مفروم",
+        "معجون طماطم",
+        "جبن بارميزان",
+        "طماطم",
+        "أوريجانو",
+        "جزر",
+        "كريمة طبخ"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/spaghetti-bolognese/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "مرق مكعبات",
+              "طماطم",
+              "معجون طماطم",
+              "صلصة ورستر",
+              "ورق غار",
+              "زعتر",
+              "جبن بارميزان",
+              "(اختياري) نبيذ أحمر"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "cafedelites.com",
+            "url": "https://cafedelites.com/spaghetti-bolognese/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "جزر",
+              "فلفل رومي",
+              "لحم مفروم",
+              "معجون طماطم",
+              "طماطم",
+              "مرق",
+              "أوريجانو",
+              "كريمة طبخ",
+              "بقدونس",
+              "جبن بارميزان",
+              "(اختياري) نبيذ أحمر"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "jocooks.com (creamy)",
+            "url": "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "أوريجانو",
+              "فلفل حار",
+              "معجون طماطم",
+              "نبيذ أحمر",
+              "طماطم",
+              "ريحان",
+              "كريمة طبخ",
+              "جبن بارميزان"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "en.wikipedia.org (ragù alla bolognese, infobox)",
+            "url": "https://en.wikipedia.org/wiki/Bolognese_sauce",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "لحم مقدد (بانشيتا)",
+              "كرفس",
+              "جزر",
+              "معجون طماطم",
+              "نبيذ",
+              "حليب"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 4,
+          "لحم مفروم": 4,
+          "طماطم": 3,
+          "جبن بارميزان": 3,
+          "جزر": 2,
+          "أوريجانو": 2,
+          "كريمة طبخ": 2,
+          "زعتر": 1,
+          "مرق مكعبات": 1,
+          "ورق غار": 1,
+          "صلصة ورستر": 1,
+          "مرق": 1,
+          "بقدونس": 1,
+          "فلفل رومي": 1,
+          "ريحان": 1,
+          "فلفل حار": 1,
+          "نبيذ أحمر": 1,
+          "لحم مقدد (بانشيتا)": 1,
+          "حليب": 1,
+          "نبيذ": 1,
+          "كرفس": 1
+        },
+        "keys": [
+          "لحم مفروم",
+          "معجون طماطم",
+          "جبن بارميزان",
+          "طماطم",
+          "أوريجانو",
+          "جزر",
+          "كريمة طبخ"
+        ],
+        "ranked": [
+          {
+            "key": "لحم مفروم",
+            "sources": 4
+          },
+          {
+            "key": "معجون طماطم",
+            "sources": 4
+          },
+          {
+            "key": "جبن بارميزان",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 3
+          },
+          {
+            "key": "أوريجانو",
+            "sources": 2
+          },
+          {
+            "key": "جزر",
+            "sources": 2
+          },
+          {
+            "key": "كريمة طبخ",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 7 | الأصل البولوني (بانشيتا، حليب، نبيذ) يختلف عن سباغيتي المطاعم؛ اعتمدنا نسخة المطاعم.",
+      "dataNote": "Fails: core is 7 (لحم مفروم، معجون طماطم، طماطم، جبن بارميزان، أوريجانو، كريمة طبخ، جزر، مرق/نبيذ). Wine is dropped in the halal version but the cream/milk/carrot variations remain. Wikipedia lists the Bologna original (pancetta, milk, wine) which differs from the spaghetti version served in restaurants."
+    },
+    {
+      "dishKey": "tacos",
+      "dishName": {
+        "ar": "تاكو",
+        "en": "Tacos"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "قوالب تاكو",
+        "معجون طماطم",
+        "أوريجانو",
+        "جبن شيدر",
+        "خس",
+        "طماطم",
+        "كريمة حامضة",
+        "كمون",
+        "دجاج",
+        "ربيان",
+        "لحم مفروم"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "ربيان",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "دجاج",
+          "ربيان"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "قوالب تاكو",
+              "لحم مفروم",
+              "معجون طماطم",
+              "أوريجانو",
+              "كمون",
+              "بابريكا",
+              "شطة",
+              "جبن شيدر",
+              "خس",
+              "طماطم",
+              "كريمة حامضة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/ground-beef-tacos/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "معجون طماطم",
+              "بهارات تاكو",
+              "قوالب تاكو",
+              "خس",
+              "طماطم",
+              "جبن شيدر",
+              "أفوكادو",
+              "كريمة حامضة",
+              "كزبرة خضراء",
+              "ليمون",
+              "صلصة حارة"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "spendwithpennies.com",
+            "url": "https://www.spendwithpennies.com/easy-ground-beef-tacos/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "معجون طماطم",
+              "قوالب تاكو",
+              "بهارات تشيلي",
+              "كمون",
+              "فلفل حار",
+              "أوريجانو"
+            ]
+          }
+        ],
+        "counts": {
+          "معجون طماطم": 3,
+          "لحم مفروم": 3,
+          "قوالب تاكو": 3,
+          "كمون": 2,
+          "طماطم": 2,
+          "أوريجانو": 2,
+          "خس": 2,
+          "جبن شيدر": 2,
+          "كريمة حامضة": 2,
+          "شطة": 1,
+          "بابريكا": 1,
+          "كزبرة خضراء": 1,
+          "أفوكادو": 1,
+          "بهارات تاكو": 1,
+          "صلصة حارة": 1,
+          "ليمون": 1,
+          "بهارات تشيلي": 1,
+          "فلفل حار": 1
+        },
+        "keys": [
+          "قوالب تاكو",
+          "معجون طماطم",
+          "أوريجانو",
+          "جبن شيدر",
+          "خس",
+          "طماطم",
+          "كريمة حامضة",
+          "كمون",
+          "دجاج",
+          "ربيان",
+          "لحم مفروم"
+        ],
+        "ranked": [
+          {
+            "key": "قوالب تاكو",
+            "sources": 3
+          },
+          {
+            "key": "معجون طماطم",
+            "sources": 3
+          },
+          {
+            "key": "أوريجانو",
+            "sources": 2
+          },
+          {
+            "key": "جبن شيدر",
+            "sources": 2
+          },
+          {
+            "key": "خس",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "كريمة حامضة",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 11 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان، لحم مفروم) يُحسب صحيح",
+      "dataNote": "Fails: core is 9 (لحم مفروم، معجون طماطم، قوالب تاكو، جبن شيدر، خس، طماطم، كريمة حامضة، كمون، أوريجانو، ...). Also beef vs chicken vs shrimp tacos in Saudi restaurants; 'Tacos' in Mexico (barbacoa etc.) is another version."
+    },
+    {
+      "dishKey": "burrito",
+      "dishName": {
+        "ar": "بوريتو",
+        "en": "Burrito"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "تورتيلا",
+        "سالسا",
+        "كمون",
+        "أوريجانو",
+        "بابريكا",
+        "جبن شيدر",
+        "ذرة",
+        "رز",
+        "شطة بودرة",
+        "فاصوليا مطبوخة",
+        "فلفل رومي",
+        "كريمة حامضة",
+        "دجاج",
+        "لحم مفروم"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "لحم مفروم"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chicken-burrito/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "تورتيلا",
+              "دجاج",
+              "بصل",
+              "فلفل رومي",
+              "فاصوليا مطبوخة",
+              "رز",
+              "ذرة",
+              "جبن شيدر",
+              "كزبرة خضراء",
+              "كريمة حامضة",
+              "سالسا",
+              "أفوكادو",
+              "بابريكا",
+              "كمون"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "jocooks.com",
+            "url": "https://www.jocooks.com/recipes/chicken-burritos/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "شطة بودرة",
+              "كمون",
+              "بابريكا",
+              "أوريجانو",
+              "فلفل رومي",
+              "فاصوليا مطبوخة",
+              "تورتيلا",
+              "رز",
+              "ذرة",
+              "جبن شيدر",
+              "سالسا",
+              "كريمة حامضة",
+              "صلصة جبن"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "spendwithpennies.com",
+            "url": "https://www.spendwithpennies.com/chicken-burritos/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "تورتيلا",
+              "سالسا",
+              "جبن موتزاريلا",
+              "دجاج",
+              "فلفل أخضر معلب",
+              "طماطم",
+              "شطة بودرة",
+              "كمون",
+              "أوريجانو",
+              "فلفل حار"
+            ]
+          }
+        ],
+        "counts": {
+          "كمون": 3,
+          "دجاج": 3,
+          "تورتيلا": 3,
+          "سالسا": 3,
+          "ذرة": 2,
+          "فاصوليا مطبوخة": 2,
+          "بابريكا": 2,
+          "فلفل رومي": 2,
+          "جبن شيدر": 2,
+          "كريمة حامضة": 2,
+          "رز": 2,
+          "أوريجانو": 2,
+          "شطة بودرة": 2,
+          "كزبرة خضراء": 1,
+          "أفوكادو": 1,
+          "بصل": 1,
+          "صلصة جبن": 1,
+          "طماطم": 1,
+          "فلفل أخضر معلب": 1,
+          "فلفل حار": 1,
+          "جبن موتزاريلا": 1
+        },
+        "keys": [
+          "تورتيلا",
+          "سالسا",
+          "كمون",
+          "أوريجانو",
+          "بابريكا",
+          "جبن شيدر",
+          "ذرة",
+          "رز",
+          "شطة بودرة",
+          "فاصوليا مطبوخة",
+          "فلفل رومي",
+          "كريمة حامضة",
+          "دجاج",
+          "لحم مفروم"
+        ],
+        "ranked": [
+          {
+            "key": "تورتيلا",
+            "sources": 3
+          },
+          {
+            "key": "سالسا",
+            "sources": 3
+          },
+          {
+            "key": "كمون",
+            "sources": 3
+          },
+          {
+            "key": "أوريجانو",
+            "sources": 2
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "جبن شيدر",
+            "sources": 2
+          },
+          {
+            "key": "ذرة",
+            "sources": 2
+          },
+          {
+            "key": "رز",
+            "sources": 2
+          },
+          {
+            "key": "شطة بودرة",
+            "sources": 2
+          },
+          {
+            "key": "فاصوليا مطبوخة",
+            "sources": 2
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 2
+          },
+          {
+            "key": "كريمة حامضة",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 14 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم مفروم) يُحسب صحيح",
+      "dataNote": "Fails: core is 10+ (دجاج، تورتيلا، رز، فاصوليا، ذرة، جبن، سالسا، كريمة حامضة، فلفل رومي، كمون، ...). Chicken vs beef versions also exist in Saudi menus."
+    },
+    {
+      "dishKey": "chicken-fajita",
+      "dishName": {
+        "ar": "فاهيتا دجاج",
+        "en": "Chicken fajita"
+      },
+      "nameKeys": [
+        "دجاج"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "أفوكادو",
+        "فلفل رومي",
+        "كمون",
+        "ليمون",
+        "تورتيلا",
+        "شطة بودرة",
+        "كريمة حامضة",
+        "كزبرة خضراء",
+        "بابريكا",
+        "جبن شيدر",
+        "سالسا"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/chicken-fajitas/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "ليمون",
+              "برتقال",
+              "كمون",
+              "فلفل رومي",
+              "تورتيلا",
+              "أفوكادو",
+              "كريمة حامضة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/chicken-fajitas-recipe/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "ليمون",
+              "شطة بودرة",
+              "كمون",
+              "بابريكا",
+              "فلفل رومي",
+              "تورتيلا",
+              "كزبرة خضراء",
+              "كريمة حامضة",
+              "سالسا",
+              "أفوكادو",
+              "جبن شيدر"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "ليمون",
+              "كمون",
+              "أوريجانو",
+              "شطة بودرة",
+              "بابريكا",
+              "تورتيلا",
+              "فلفل رومي",
+              "كريمة حامضة",
+              "أفوكادو",
+              "سالسا",
+              "جبن شيدر",
+              "كزبرة خضراء"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "cafedelites.com",
+            "url": "https://cafedelites.com/chicken-fajitas/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "ليمون",
+              "كمون",
+              "شطة بودرة",
+              "كزبرة خضراء",
+              "فلفل رومي",
+              "أفوكادو"
+            ]
+          }
+        ],
+        "counts": {
+          "كمون": 4,
+          "أفوكادو": 4,
+          "فلفل رومي": 4,
+          "ليمون": 4,
+          "تورتيلا": 3,
+          "كريمة حامضة": 3,
+          "كزبرة خضراء": 3,
+          "شطة بودرة": 3,
+          "بابريكا": 2,
+          "جبن شيدر": 2,
+          "سالسا": 2,
+          "برتقال": 1,
+          "أوريجانو": 1
+        },
+        "keys": [
+          "أفوكادو",
+          "فلفل رومي",
+          "كمون",
+          "ليمون",
+          "تورتيلا",
+          "شطة بودرة",
+          "كريمة حامضة",
+          "كزبرة خضراء",
+          "بابريكا",
+          "جبن شيدر",
+          "سالسا"
+        ],
+        "ranked": [
+          {
+            "key": "أفوكادو",
+            "sources": 4
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 4
+          },
+          {
+            "key": "كمون",
+            "sources": 4
+          },
+          {
+            "key": "ليمون",
+            "sources": 4
+          },
+          {
+            "key": "تورتيلا",
+            "sources": 3
+          },
+          {
+            "key": "شطة بودرة",
+            "sources": 3
+          },
+          {
+            "key": "كريمة حامضة",
+            "sources": 3
+          },
+          {
+            "key": "كزبرة خضراء",
+            "sources": 3
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "جبن شيدر",
+            "sources": 2
+          },
+          {
+            "key": "سالسا",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 11",
+      "dataNote": "Fails: core is 11 (ليمون، كمون، فلفل رومي، تورتيلا، كريمة حامضة، أفوكادو، كزبرة خضراء، بابريكا، سالسا/جبن). Toppings vs marinade boundary is not fixed across recipes."
+    },
+    {
+      "dishKey": "nachos",
+      "dishName": {
+        "ar": "ناتشوز",
+        "en": "Nachos"
+      },
+      "nameKeys": [],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "awickedwhisk.com",
+            "url": "https://www.awickedwhisk.com/loaded-sheet-pan-beef-nachos/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شيبس تورتيلا",
+              "لحم مفروم",
+              "بهارات تاكو",
+              "صلصة جبن",
+              "زيتون",
+              "فلفل حار",
+              "فاصوليا سوداء",
+              "طماطم",
+              "جبن شيدر",
+              "كريمة حامضة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "itisakeeper.com",
+            "url": "https://www.itisakeeper.com/40382/beef-sausage-nachos/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "خل",
+              "بهارات ناتشوز",
+              "سالسا",
+              "فلفل أخضر معلب",
+              "شيبس تورتيلا",
+              "فاصوليا سوداء",
+              "جبن شيدر",
+              "خس",
+              "طماطم",
+              "أفوكادو",
+              "كزبرة خضراء",
+              "زيتون",
+              "كريمة حامضة",
+              "فلفل حار",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Nachos",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "شيبس تورتيلا",
+              "جبن شيدر",
+              "سالسا",
+              "كريمة حامضة",
+              "(اختياري) لحم"
+            ]
+          }
+        ],
+        "counts": {
+          "شيبس تورتيلا": 3,
+          "جبن شيدر": 3,
+          "كريمة حامضة": 3,
+          "لحم مفروم": 2,
+          "طماطم": 2,
+          "زيتون": 2,
+          "فاصوليا سوداء": 2,
+          "فلفل حار": 2,
+          "سالسا": 2,
+          "صلصة جبن": 1,
+          "بهارات تاكو": 1,
+          "كزبرة خضراء": 1,
+          "خل": 1,
+          "أفوكادو": 1,
+          "فلفل أخضر معلب": 1,
+          "خس": 1,
+          "ليمون": 1,
+          "بهارات ناتشوز": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "جبن شيدر",
+            "sources": 3
+          },
+          {
+            "key": "شيبس تورتيلا",
+            "sources": 3
+          },
+          {
+            "key": "كريمة حامضة",
+            "sources": 3
+          },
+          {
+            "key": "زيتون",
+            "sources": 2
+          },
+          {
+            "key": "سالسا",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "فاصوليا سوداء",
+            "sources": 2
+          },
+          {
+            "key": "فلفل حار",
+            "sources": 2
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: الإضافات مفتوحة؛ الأساس قد يكون شيبس وجبن فقط",
+      "dataNote": "Fails: core is 9 (شيبس تورتيلا، جبن، لحم مفروم، فاصوليا، طماطم، كريمة حامضة، فلفل حار، زيتون، سالسا). Wikipedia says the base can be just chips and cheese — toppings are open-ended. Only 2 loaded-nachos recipes with parsable lists were read (many sites returned bot pages); still a clear fail."
+    },
+    {
+      "dishKey": "caesar-salad",
+      "dishName": {
+        "ar": "سلطة سيزر",
+        "en": "Caesar salad"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "جبن بارميزان",
+        "خردل",
+        "خس",
+        "ليمون",
+        "خبز",
+        "صلصة ورستر",
+        "دجاج"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج"
+        ],
+        "fromNotes": [
+          "دجاج"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "loveandlemons.com",
+            "url": "https://www.loveandlemons.com/caesar-salad",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خبز",
+              "مايونيز",
+              "ليمون",
+              "خردل",
+              "صلصة ورستر",
+              "جبن بارميزان",
+              "خس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/caesar-salad-recipe/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خبز",
+              "جبن بارميزان",
+              "خردل",
+              "صلصة ورستر",
+              "ليمون",
+              "خل",
+              "خس"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "jessicagavin.com",
+            "url": "https://www.jessicagavin.com/classic-caesar-salad/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خس",
+              "أنشوجة",
+              "خردل",
+              "بيض",
+              "ليمون",
+              "جبن بارميزان",
+              "خبز محمص"
+            ]
+          }
+        ],
+        "counts": {
+          "خردل": 3,
+          "جبن بارميزان": 3,
+          "خس": 3,
+          "ليمون": 3,
+          "خبز": 2,
+          "صلصة ورستر": 2,
+          "مايونيز": 1,
+          "خل": 1,
+          "بيض": 1,
+          "أنشوجة": 1,
+          "خبز محمص": 1
+        },
+        "keys": [
+          "جبن بارميزان",
+          "خردل",
+          "خس",
+          "ليمون",
+          "خبز",
+          "صلصة ورستر",
+          "دجاج"
+        ],
+        "ranked": [
+          {
+            "key": "جبن بارميزان",
+            "sources": 3
+          },
+          {
+            "key": "خردل",
+            "sources": 3
+          },
+          {
+            "key": "خس",
+            "sources": 3
+          },
+          {
+            "key": "ليمون",
+            "sources": 3
+          },
+          {
+            "key": "خبز",
+            "sources": 2
+          },
+          {
+            "key": "صلصة ورستر",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 7 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج) يُحسب صحيح",
+      "dataNote": "Fails (close): core by the rule is 6, not 5 — خس، جبن بارميزان، ليمون، خبز (خبز/كروتون)، خردل ديجون in 3/3 and صلصة ورستر in 2/3 — and the mayonnaise/anchovy/egg dressing differs by recipe. Saudi menus mostly serve it with grilled chicken, which is a second version. Do not bend (ورستر is not in the BRIEF vocabulary and a typed team would not say it)."
+    },
+    {
+      "dishKey": "greek-salad",
+      "dishName": {
+        "ar": "سلطة يونانية",
+        "en": "Greek salad"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "أوريجانو",
+        "جبن فيتا",
+        "خيار",
+        "زيتون",
+        "طماطم",
+        "فلفل رومي",
+        "خل"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "jamieoliver.com (horiatiki)",
+            "url": "https://www.jamieoliver.com/recipes/cheese-recipes/horiatiki-salad/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "جبن فيتا",
+              "فلفل رومي",
+              "خيار",
+              "طماطم",
+              "زيتون",
+              "أوريجانو",
+              "خل"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "jamieoliver.com (Santorini village salad)",
+            "url": "https://www.jamieoliver.com/recipes/vegetables/yiayia-margarita-s-horiatiki-village-salad-from-santorini/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "خيار",
+              "فلفل رومي",
+              "كبر",
+              "زيتون",
+              "جبن فيتا",
+              "أوريجانو"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "loveandlemons.com",
+            "url": "https://www.loveandlemons.com/greek-salad/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خل",
+              "أوريجانو",
+              "خردل",
+              "خيار",
+              "فلفل رومي",
+              "طماطم",
+              "جبن فيتا",
+              "زيتون",
+              "نعناع"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/greek-salad/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "خيار",
+              "فلفل رومي",
+              "جبن فيتا",
+              "زيتون",
+              "أوريجانو",
+              "خل"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Greek_salad",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طماطم",
+              "خيار",
+              "جبن فيتا",
+              "زيتون",
+              "أوريجانو",
+              "(اختياري) فلفل رومي",
+              "(اختياري) ليمون"
+            ]
+          }
+        ],
+        "counts": {
+          "جبن فيتا": 5,
+          "طماطم": 5,
+          "أوريجانو": 5,
+          "زيتون": 5,
+          "خيار": 5,
+          "فلفل رومي": 4,
+          "خل": 3,
+          "كبر": 1,
+          "خردل": 1,
+          "نعناع": 1
+        },
+        "keys": [
+          "أوريجانو",
+          "جبن فيتا",
+          "خيار",
+          "زيتون",
+          "طماطم",
+          "فلفل رومي",
+          "خل"
+        ],
+        "ranked": [
+          {
+            "key": "أوريجانو",
+            "sources": 5
+          },
+          {
+            "key": "جبن فيتا",
+            "sources": 5
+          },
+          {
+            "key": "خيار",
+            "sources": 5
+          },
+          {
+            "key": "زيتون",
+            "sources": 5
+          },
+          {
+            "key": "طماطم",
+            "sources": 5
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 4
+          },
+          {
+            "key": "خل",
+            "sources": 3
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 7",
+      "dataNote": "Fails (close): core is 7 — طماطم، خيار، جبن فيتا، زيتون، أوريجانو in 5/5, plus فلفل رومي in 4/5 recipes (Wikipedia: 'common addition') and خل in 3/5. Red onion and olive oil removed as staples (بصل / زيت). Would be five only if bell pepper and vinegar were dropped, which the sources do not support. SBS recipe also opened (olive oil, balsamic, oregano ... list truncated in its markup) and not counted."
+    },
+    {
+      "dishKey": "stroganoff",
+      "dishName": {
+        "ar": "ستروغانوف",
+        "en": "Beef stroganoff"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "خردل",
+        "كريمة حامضة",
+        "دقيق",
+        "فطر",
+        "مكرونة",
+        "دجاج",
+        "لحم بقر",
+        "مرق لحم"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "لحم بقر",
+          "مرق لحم"
+        ],
+        "fromNotes": [
+          "دجاج"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "recipetineats.com",
+            "url": "https://www.recipetineats.com/beef-stroganoff/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم بقر",
+              "فطر",
+              "دقيق",
+              "مرق لحم",
+              "خردل",
+              "كريمة حامضة",
+              "مكرونة"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "natashaskitchen.com",
+            "url": "https://natashaskitchen.com/beef-stroganoff",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم بقر",
+              "فطر",
+              "دقيق",
+              "مرق لحم",
+              "كريمة طبخ",
+              "كريمة حامضة",
+              "صلصة ورستر",
+              "خردل",
+              "مكرونة"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Beef_Stroganoff",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم بقر",
+              "خردل",
+              "كريمة حامضة",
+              "(اختياري) فطر"
+            ]
+          }
+        ],
+        "counts": {
+          "خردل": 3,
+          "كريمة حامضة": 3,
+          "لحم بقر": 3,
+          "فطر": 2,
+          "مرق لحم": 2,
+          "دقيق": 2,
+          "مكرونة": 2,
+          "كريمة طبخ": 1,
+          "صلصة ورستر": 1
+        },
+        "keys": [
+          "خردل",
+          "كريمة حامضة",
+          "دقيق",
+          "فطر",
+          "مكرونة",
+          "دجاج",
+          "لحم بقر",
+          "مرق لحم"
+        ],
+        "ranked": [
+          {
+            "key": "خردل",
+            "sources": 3
+          },
+          {
+            "key": "كريمة حامضة",
+            "sources": 3
+          },
+          {
+            "key": "دقيق",
+            "sources": 2
+          },
+          {
+            "key": "فطر",
+            "sources": 2
+          },
+          {
+            "key": "مكرونة",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 8 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم بقر، مرق لحم) يُحسب صحيح | «مكرونة» من الخمسة لأنها في 2 من 3 مصادر (يُقدَّم عليها)؛ قد ترى أنها طبق جانبي.",
+      "dataNote": "Fails: core is 7 — لحم بقر، فطر (2/3 counted; Wikipedia says 'common'), دقيق، مرق لحم، خردل، كريمة حامضة (+ مكرونة in serving) — and Saudi restaurants also serve chicken stroganoff, a second version. Original is mustard + smetana (Wikipedia), mushrooms/flour/broth are later variants. 'كريمة حامضة' is not in the BRIEF vocabulary."
+    }
+  ],
+  "rule": "spec §10.2 (every true core ingredient counts) + §10.1 (protein variants)"
+}

@@ -1,0 +1,1404 @@
+{
+  "scope": "food/snacks-baqala",
+  "scopeNameAr": "البقالة",
+  "dataset": "items",
+  "generated": "2026-12-18",
+  "about": "Saudi supermarket products; the picture's logo is covered by the Gemini clean (later, paid).",
+  "clarityTest": "Shown the picture for 3 seconds, at least 7 of 10 Saudis aged 18-35 recognise it (planner's judgement, owner reviews).",
+  "counts": {
+    "items": 93,
+    "new": 69,
+    "kept": 24,
+    "removed": 14
+  },
+  "items": [
+    {
+      "key": "lays",
+      "nameAr": "ليز",
+      "nameEn": "Lay's",
+      "group": "chips",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "oman-chips",
+      "nameAr": "شيبس عمان",
+      "nameEn": "Oman Chips",
+      "group": "chips",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "doritos",
+      "nameAr": "دوريتوس",
+      "nameEn": "Doritos",
+      "group": "chips",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cheetos",
+      "nameAr": "شيتوس",
+      "nameEn": "Cheetos",
+      "group": "chips",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "pringles",
+      "nameAr": "برينقلز",
+      "nameEn": "Pringles",
+      "group": "chips",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "bugles",
+      "nameAr": "بوقلز",
+      "nameEn": "Bugles",
+      "group": "chips",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "takis",
+      "nameAr": "تاكيس",
+      "nameEn": "Takis",
+      "group": "chips",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "galaxy",
+      "nameAr": "جالكسي",
+      "nameEn": "Galaxy",
+      "group": "chocolate",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "snickers",
+      "nameAr": "سنيكرز",
+      "nameEn": "Snickers",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kitkat",
+      "nameAr": "كيت كات",
+      "nameEn": "KitKat",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "twix",
+      "nameAr": "تويكس",
+      "nameEn": "Twix",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "bounty",
+      "nameAr": "باونتي",
+      "nameEn": "Bounty",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mars",
+      "nameAr": "مارس",
+      "nameEn": "Mars",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kinder-bueno",
+      "nameAr": "كيندر بوينو",
+      "nameEn": "Kinder Bueno",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kinder-joy",
+      "nameAr": "كيندر جوي",
+      "nameEn": "Kinder Joy",
+      "group": "chocolate",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kinder-chocolate",
+      "nameAr": "كيندر شوكولاتة",
+      "nameEn": "Kinder Chocolate",
+      "group": "chocolate",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "ferrero-rocher",
+      "nameAr": "فيريرو روشيه",
+      "nameEn": "Ferrero Rocher",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "toblerone",
+      "nameAr": "توبليرون",
+      "nameEn": "Toblerone",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mnms",
+      "nameAr": "إم آند إمز",
+      "nameEn": "M&M's",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "maltesers",
+      "nameAr": "مالتيزرز",
+      "nameEn": "Maltesers",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "picnic",
+      "nameAr": "بيكنك",
+      "nameEn": "Picnic",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "loacker",
+      "nameAr": "لواكر",
+      "nameEn": "Loacker",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "dairy-milk",
+      "nameAr": "ديري ميلك",
+      "nameEn": "Cadbury Dairy Milk",
+      "group": "chocolate",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "nutella",
+      "nameAr": "نوتيلا",
+      "nameEn": "Nutella",
+      "group": "chocolate",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kitkat-chunky",
+      "nameAr": "كيت كات تشانكي",
+      "nameEn": "KitKat Chunky",
+      "group": "chocolate",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lindt",
+      "nameAr": "ليندت",
+      "nameEn": "Lindt",
+      "group": "chocolate",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "milka",
+      "nameAr": "ميلكا",
+      "nameEn": "Milka",
+      "group": "chocolate",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "oreo",
+      "nameAr": "أوريو",
+      "nameEn": "Oreo",
+      "group": "biscuits",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "abu-walad",
+      "nameAr": "أبو ولد ساندوتش بسكويت",
+      "nameEn": "Abu Walad sandwich biscuits",
+      "group": "biscuits",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "biscrem",
+      "nameAr": "بسكريم",
+      "nameEn": "Biscrem",
+      "group": "biscuits",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lotus",
+      "nameAr": "لوتس",
+      "nameEn": "Lotus Biscoff",
+      "group": "biscuits",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "digestive",
+      "nameAr": "دايجستف",
+      "nameEn": "McVitie's Digestive",
+      "group": "biscuits",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "marie",
+      "nameAr": "بسكويت ماري تي شوب",
+      "nameEn": "Teashop Marie",
+      "group": "biscuits",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "7days",
+      "nameAr": "سفن دايز",
+      "nameEn": "7 Days croissant",
+      "group": "biscuits",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tuc",
+      "nameAr": "تك",
+      "nameEn": "TUC crackers",
+      "group": "biscuits",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "pop-tarts",
+      "nameAr": "بوب تارتس",
+      "nameEn": "Pop-Tarts",
+      "group": "biscuits",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lusine",
+      "nameAr": "لوزين",
+      "nameEn": "L'usine (Almarai bakery)",
+      "group": "bakery",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tamria",
+      "nameAr": "تمرية",
+      "nameEn": "Tamria date cake (Gandour)",
+      "group": "bakery",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "vimto",
+      "nameAr": "فيمتو",
+      "nameEn": "Vimto",
+      "group": "drinks",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tang",
+      "nameAr": "تانج",
+      "nameEn": "Tang",
+      "group": "drinks",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "pepsi",
+      "nameAr": "بيبسي",
+      "nameEn": "Pepsi",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "coca-cola",
+      "nameAr": "كوكاكولا",
+      "nameEn": "Coca-Cola",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "7up",
+      "nameAr": "سفن أب",
+      "nameEn": "7 Up",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mirinda",
+      "nameAr": "ميرندا",
+      "nameEn": "Mirinda",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mountain-dew",
+      "nameAr": "ماونتن ديو",
+      "nameEn": "Mountain Dew",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "red-bull",
+      "nameAr": "ريد بول",
+      "nameEn": "Red Bull",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "barbican",
+      "nameAr": "باربيكان",
+      "nameEn": "Barbican",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "moussy",
+      "nameAr": "موسي",
+      "nameEn": "Moussy",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "suntop",
+      "nameAr": "سن توب",
+      "nameEn": "Suntop",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "rani",
+      "nameAr": "راني",
+      "nameEn": "Rani",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lipton-ice",
+      "nameAr": "ليبتون آيس تي",
+      "nameEn": "Lipton Ice Tea",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "almarai-juice",
+      "nameAr": "عصير المراعي",
+      "nameEn": "Almarai juice",
+      "group": "drinks",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "nova",
+      "nameAr": "نوفا",
+      "nameEn": "Nova water",
+      "group": "water",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "berain",
+      "nameAr": "بيرين",
+      "nameEn": "Berain",
+      "group": "water",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "aquafina",
+      "nameAr": "أكوافينا",
+      "nameEn": "Aquafina",
+      "group": "water",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "almarai-milk",
+      "nameAr": "حليب المراعي",
+      "nameEn": "Almarai milk",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "nadec-milk",
+      "nameAr": "حليب نادك",
+      "nameEn": "NADEC milk",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "alsafi",
+      "nameAr": "حليب الصافي",
+      "nameEn": "Al Safi milk",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "saudia-milk",
+      "nameAr": "حليب السعودية",
+      "nameEn": "Saudia milk (SADAFCO)",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "rainbow",
+      "nameAr": "حليب أبو قوس (رينبو)",
+      "nameEn": "Rainbow evaporated milk",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "nido",
+      "nameAr": "نيدو",
+      "nameEn": "Nido",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "laban-almarai",
+      "nameAr": "لبن المراعي",
+      "nameEn": "Almarai laban",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kiri",
+      "nameAr": "كيري",
+      "nameEn": "Kiri",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "laughing-cow",
+      "nameAr": "البقرة الضاحكة",
+      "nameEn": "La Vache qui rit",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "puck",
+      "nameAr": "بوك",
+      "nameEn": "Puck",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kraft-cheese",
+      "nameAr": "جبنة كرافت",
+      "nameEn": "Kraft cheddar",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "almarai-labneh",
+      "nameAr": "لبنة المراعي",
+      "nameEn": "Almarai labneh",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "activia",
+      "nameAr": "أكتيفيا",
+      "nameEn": "Activia",
+      "group": "dairy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "indomie",
+      "nameAr": "إندومي",
+      "nameEn": "Indomie",
+      "group": "pantry",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "maggi",
+      "nameAr": "ماجي",
+      "nameEn": "Maggi",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "heinz-ketchup",
+      "nameAr": "كاتشب هاينز",
+      "nameEn": "Heinz ketchup",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "goody-tuna",
+      "nameAr": "تونة قودي",
+      "nameEn": "Goody tuna",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "afia",
+      "nameAr": "زيت عافية",
+      "nameEn": "Afia oil",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "abu-kass",
+      "nameAr": "رز أبو كاس",
+      "nameEn": "Abu Kass rice",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "al-shalan",
+      "nameAr": "رز الشعلان",
+      "nameEn": "Al Shalan rice",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kelloggs-cornflakes",
+      "nameAr": "كورن فليكس كيلوقز",
+      "nameEn": "Kellogg's Corn Flakes",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "coco-pops",
+      "nameAr": "كوكو بوبس",
+      "nameEn": "Coco Pops",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cerelac",
+      "nameAr": "سيريلاك",
+      "nameEn": "Cerelac",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "nescafe-3in1",
+      "nameAr": "نسكافيه ٣ في ١",
+      "nameEn": "Nescafé 3in1",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "lipton-tea",
+      "nameAr": "شاي ليبتون",
+      "nameEn": "Lipton Yellow Label",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "rabea-tea",
+      "nameAr": "شاي ربيع",
+      "nameEn": "Rabea tea",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "alkbous-tea",
+      "nameAr": "شاي الكبوس",
+      "nameEn": "Al Kbous tea",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "quaker",
+      "nameAr": "شوفان كويكر",
+      "nameEn": "Quaker oats",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "goody-mayo",
+      "nameAr": "مايونيز قودي",
+      "nameEn": "Goody mayonnaise",
+      "group": "pantry",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "magnum",
+      "nameAr": "ماغنوم",
+      "nameEn": "Magnum",
+      "group": "icecream",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cornetto",
+      "nameAr": "كورنيتو",
+      "nameEn": "Cornetto",
+      "group": "icecream",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "saudia-icecream",
+      "nameAr": "آيس كريم السعودية",
+      "nameEn": "Saudia ice cream",
+      "group": "icecream",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "skittles",
+      "nameAr": "سكيتلز",
+      "nameEn": "Skittles",
+      "group": "candy",
+      "status": "kept",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "chupa-chups",
+      "nameAr": "تشوبا تشوبس",
+      "nameEn": "Chupa Chups",
+      "group": "candy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mentos",
+      "nameAr": "منتوس",
+      "nameEn": "Mentos",
+      "group": "candy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tic-tac",
+      "nameAr": "تيك تاك",
+      "nameEn": "Tic Tac",
+      "group": "candy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "trident",
+      "nameAr": "ترايدنت",
+      "nameEn": "Trident",
+      "group": "candy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "smarties",
+      "nameAr": "سمارتيز",
+      "nameEn": "Smarties",
+      "group": "candy",
+      "status": "new",
+      "families": [
+        "bomb-product",
+        "origin",
+        "launch-year",
+        "colour"
+      ],
+      "picture": null
+    }
+  ],
+  "removed": [
+    {
+      "key": "haribo",
+      "nameAr": "هاريبو",
+      "from": "snacks-baqala",
+      "reason": "mascot rejected by the owner; product below 7 in 10"
+    },
+    {
+      "key": "flake",
+      "nameAr": "فليك",
+      "from": "snacks-baqala",
+      "reason": "below 7 in 10 in Saudi"
+    },
+    {
+      "key": "crunchie",
+      "nameAr": "كرنشي",
+      "from": "snacks-baqala",
+      "reason": "below 7 in 10 in Saudi"
+    },
+    {
+      "key": "lion",
+      "nameAr": "ليون",
+      "from": "snacks-baqala",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "pocky",
+      "nameAr": "بوكي",
+      "from": "snacks-baqala",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "kinder-surprise",
+      "nameAr": "كيندر سربرايز",
+      "from": "snacks-baqala",
+      "reason": "replaced by كيندر جوي (the egg sold in Saudi)"
+    },
+    {
+      "key": "fofo",
+      "nameAr": "فوفو",
+      "from": "snacks-baqala",
+      "reason": "data check 2026-12-18: no such product found"
+    },
+    {
+      "key": "alhusseini-chips",
+      "nameAr": "بطاطس الحسيني",
+      "from": "snacks-baqala",
+      "reason": "data check 2026-12-18: no such product found"
+    },
+    {
+      "key": "tiger",
+      "nameAr": "تايقر",
+      "from": "snacks-baqala",
+      "reason": "data check: brand ambiguous (several Tiger biscuits)"
+    },
+    {
+      "key": "shabura",
+      "nameAr": "شابورة",
+      "from": "snacks-baqala",
+      "reason": "data check: generic rusk, not a brand"
+    },
+    {
+      "key": "code-red",
+      "nameAr": "كود رد",
+      "from": "snacks-baqala",
+      "reason": "data check: a Mountain Dew flavour, not a brand"
+    },
+    {
+      "key": "hana",
+      "nameAr": "هنا",
+      "from": "snacks-baqala",
+      "reason": "data check: water brand not found"
+    },
+    {
+      "key": "tahina-halawa",
+      "nameAr": "حلاوة طحينية",
+      "from": "snacks-baqala",
+      "reason": "data check: generic product, no brand"
+    },
+    {
+      "key": "mascots",
+      "nameAr": "بازوكا، كادبوري، هاريبو (شخصيات)",
+      "from": "snacks-baqala",
+      "reason": "mascot family removed by the owner"
+    }
+  ]
+}

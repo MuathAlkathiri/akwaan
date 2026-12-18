@@ -1,0 +1,2714 @@
+{
+  "scope": "food/saudi-gulf-dishes",
+  "dataset": "la-tahriqha-typed",
+  "generated": "2026-12-18",
+  "pantryVocabulary": "plain Arabic names, see BRIEF",
+  "note": "مجموعة سفرة البيت: الأطباق الشامية/المصرية. بقاعدة: الأساس = مكونات غير أساسية وغير مذكورة في الاسم موجودة في مصدرين أو أكثر. الأساسيات المحذوفة: ملح، ماء، زيت (يشمل زيت الزيتون)، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم. المكوّنات الاختيارية لا تُعدّ. الدمج: لبن=زبادي، لحم مفروم=لحم غنم مفروم، خبز=خبز عربي.",
+  "dishes": [
+    {
+      "dishKey": "hummus",
+      "dishName": {
+        "ar": "حمص",
+        "en": "Hummus (dip)"
+      },
+      "nameKeys": [
+        "حمص حب"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "verdict": "core-under-five",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "sbs.com.au",
+            "url": "https://www.sbs.com.au/food/recipes/hummus",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طحينة (سمسم مطحون يُحضَّر في الوصفة)",
+              "ليمون",
+              "بقدونس (تزيين)"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_حمص_بالطحينة",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طحينة",
+              "ليمون",
+              "بيكنج باودر",
+              "سماق (تزيين)",
+              "نعناع (تزيين)"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "edarabia.com",
+            "url": "https://www.edarabia.com/ar/طريقة-تحضير-الحمص-بالطحينة/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "طحينة",
+              "ليمون",
+              "كمون"
+            ]
+          }
+        ],
+        "counts": {
+          "ليمون": 3,
+          "طحينة": 3,
+          "بقدونس": 1,
+          "سماق": 1,
+          "بيكنج باودر": 1,
+          "نعناع": 1,
+          "كمون": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "طحينة",
+            "sources": 3
+          },
+          {
+            "key": "ليمون",
+            "sources": 3
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "الأساس 2 فقط بدون البروتين (أقل من خمسة)",
+      "dataNote": "الأساس ثلاثة أو أقل: الحمص (اسم الطبق) + طحينة + ليمون؛ لا تصل إلى خمسة. أقل من خمسة في كل المصادر."
+    },
+    {
+      "dishKey": "falafel",
+      "dishName": {
+        "ar": "فلافل",
+        "en": "Falafel"
+      },
+      "nameKeys": [],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "sotor.com",
+            "url": "https://sotor.com/طريقة-عمل-الفلافل/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "حمص حب (مجروش)",
+              "بيكربونات الصودا",
+              "بقدونس",
+              "كزبرة ناشفة",
+              "كمون",
+              "بهار فلافل"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "cookpad.com (Egyptian ta'amiya)",
+            "url": "https://cookpad.com/eng/recipes/337907",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "فول",
+              "بيكربونات الصودا",
+              "دقيق",
+              "سمسم",
+              "كزبرة خضراء",
+              "شبت",
+              "بقدونس",
+              "فلفل حار",
+              "كمون",
+              "كراث"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Falafel",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "فول",
+              "حمص حب"
+            ]
+          }
+        ],
+        "counts": {
+          "كمون": 2,
+          "بقدونس": 2,
+          "بيكربونات الصودا": 2,
+          "حمص حب": 2,
+          "فول": 2,
+          "بهار فلافل": 1,
+          "كزبرة ناشفة": 1,
+          "سمسم": 1,
+          "كزبرة خضراء": 1,
+          "شبت": 1,
+          "فلفل حار": 1,
+          "دقيق": 1,
+          "كراث": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "بقدونس",
+            "sources": 2
+          },
+          {
+            "key": "بيكربونات الصودا",
+            "sources": 2
+          },
+          {
+            "key": "حمص حب",
+            "sources": 2
+          },
+          {
+            "key": "فول",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: شامية بالحمص ومصرية (طعمية) بالفول",
+      "dataNote": "نسختان معروفتان تغيّران الأساس: الشامية بالحمص، والمصرية (طعمية) بالفول. Wikipedia: made from ground fava beans, chickpeas, or both. الحساب الآلي يعطي خمسة لكنه خليط من نسختين (فول مع حمص حب) فلا يُعتمد. singleRecipe=false."
+    },
+    {
+      "dishKey": "mutabbal",
+      "dishName": {
+        "ar": "متبل",
+        "en": "Mutabbal (eggplant dip)"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "باذنجان",
+        "طحينة",
+        "ليمون",
+        "بقدونس",
+        "لبن",
+        "بابريكا",
+        "طماطم",
+        "كمون"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_متبل_الباذنجان",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "ليمون",
+              "بقدونس",
+              "لبن",
+              "طحينة",
+              "طماطم",
+              "سماق"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (مشوي)",
+            "url": "https://www.webteb.com/diet/recipes/متبل-الباذنجان-المشوي_231",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "طحينة",
+              "ليمون",
+              "لبن"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "webteb.com (مقلي)",
+            "url": "https://www.webteb.com/diet/recipes/متبل-الباذنجان-المقلي_137",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "دقيق",
+              "فلفل حار",
+              "كمون",
+              "لبن (زبادي يوناني)",
+              "صلصة حارة"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "sbs.com.au",
+            "url": "https://www.sbs.com.au/food/recipes/eggplant-dip-baba-ghanouj",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "طحينة",
+              "ليمون",
+              "بابريكا",
+              "بقدونس",
+              "طماطم"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "onceuponachef.com",
+            "url": "https://www.onceuponachef.com/recipes/baba-ganoush.html",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "ليمون",
+              "طحينة",
+              "كمون",
+              "بابريكا",
+              "بقدونس"
+            ]
+          }
+        ],
+        "counts": {
+          "باذنجان": 5,
+          "ليمون": 4,
+          "طحينة": 4,
+          "بقدونس": 3,
+          "لبن": 3,
+          "طماطم": 2,
+          "كمون": 2,
+          "بابريكا": 2,
+          "سماق": 1,
+          "فلفل حار": 1,
+          "صلصة حارة": 1,
+          "دقيق": 1
+        },
+        "keys": [
+          "باذنجان",
+          "طحينة",
+          "ليمون",
+          "بقدونس",
+          "لبن",
+          "بابريكا",
+          "طماطم",
+          "كمون"
+        ],
+        "ranked": [
+          {
+            "key": "باذنجان",
+            "sources": 5
+          },
+          {
+            "key": "طحينة",
+            "sources": 4
+          },
+          {
+            "key": "ليمون",
+            "sources": 4
+          },
+          {
+            "key": "بقدونس",
+            "sources": 3
+          },
+          {
+            "key": "لبن",
+            "sources": 3
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 8 | نسخة مقلية بالدقيق والكمون: الدقيق في مصدر واحد فيحرق.",
+      "dataNote": "الباذنجان مكوّن عادي لأن كل النسخ تستخدمه. الأساس يخرج ثمانية؛ والنسخة المقلية بالدقيق والكمون تختلف عن المشوية. لا خمسة."
+    },
+    {
+      "dishKey": "tabbouleh",
+      "dishName": {
+        "ar": "تبولة",
+        "en": "Tabbouleh"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "برغل",
+        "بقدونس",
+        "طماطم",
+        "ليمون",
+        "نعناع",
+        "بصل أخضر",
+        "خيار"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "196flavors.com",
+            "url": "https://www.196flavors.com/tabbouleh/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بقدونس",
+              "نعناع",
+              "برغل",
+              "طماطم",
+              "ليمون",
+              "بصل أخضر"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "sbs.com.au",
+            "url": "https://www.sbs.com.au/food/recipes/easy-tabbouleh",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بقدونس",
+              "نعناع",
+              "برغل",
+              "بصل أخضر",
+              "خيار",
+              "طماطم",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com (فلسطينية)",
+            "url": "https://mawdoo3.com/طريقة_عمل_التبولة_الفلسطينية",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "برغل",
+              "طماطم",
+              "بقدونس",
+              "ليمون",
+              "نعناع"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/التبولة_259",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "برغل",
+              "خيار",
+              "طماطم",
+              "بقدونس",
+              "نعناع",
+              "بصل أخضر",
+              "ليمون"
+            ]
+          }
+        ],
+        "counts": {
+          "برغل": 4,
+          "ليمون": 4,
+          "بقدونس": 4,
+          "طماطم": 4,
+          "نعناع": 4,
+          "بصل أخضر": 3,
+          "خيار": 2
+        },
+        "keys": [
+          "برغل",
+          "بقدونس",
+          "طماطم",
+          "ليمون",
+          "نعناع",
+          "بصل أخضر",
+          "خيار"
+        ],
+        "ranked": [
+          {
+            "key": "برغل",
+            "sources": 4
+          },
+          {
+            "key": "بقدونس",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "ليمون",
+            "sources": 4
+          },
+          {
+            "key": "نعناع",
+            "sources": 4
+          },
+          {
+            "key": "بصل أخضر",
+            "sources": 3
+          },
+          {
+            "key": "خيار",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 7",
+      "dataNote": "زيت الزيتون عُدّ ضمن «زيت» (مكوّن أساسي). الأساس خمسة مشتركة في الأربعة (بقدونس، نعناع، برغل، طماطم، ليمون) لكن بصل أخضر (3 من 4) وخيار (2 من 4) يدخلان بقاعدة 2 من 3+ فيصير سبعة. لو قرّر المالك أن الخيار/البصل الأخضر اختياري تعود خمسة، لكن هذا حكم وليس ما تقوله القاعدة."
+    },
+    {
+      "dishKey": "fattoush",
+      "dishName": {
+        "ar": "فتوش",
+        "en": "Fattoush"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بصل أخضر",
+        "خبز عربي",
+        "خس",
+        "خيار",
+        "سماق",
+        "طماطم",
+        "فجل",
+        "ليمون",
+        "نعناع",
+        "دبس رمان",
+        "بقدونس",
+        "فلفل رومي"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "196flavors.com",
+            "url": "https://www.196flavors.com/lebanon-fattoush-salad/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خس",
+              "طماطم",
+              "خيار",
+              "فجل",
+              "بصل أخضر",
+              "ليمون",
+              "دبس رمان",
+              "نعناع",
+              "(اختياري) رجلة",
+              "سماق",
+              "خبز عربي"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "sbs.com.au",
+            "url": "https://www.sbs.com.au/food/recipes/food-safaris-fattoush",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خبز عربي",
+              "خيار",
+              "طماطم",
+              "فجل",
+              "فلفل رومي",
+              "خس",
+              "رجلة",
+              "نعناع",
+              "بقدونس",
+              "بصل أخضر",
+              "بابريكا",
+              "سماق",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "webteb.com (185)",
+            "url": "https://www.webteb.com/diet/recipes/سلطة-الفتوش_185",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "ملفوف",
+              "خس",
+              "خيار",
+              "بصل أخضر",
+              "جزر",
+              "فجل",
+              "فلفل رومي",
+              "طماطم",
+              "(اختياري) رمان",
+              "خبز عربي",
+              "ليمون",
+              "سماق",
+              "نعناع",
+              "دبس رمان"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com (1159)",
+            "url": "https://www.webteb.com/diet/recipes/سلطة-فتوش_1159",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خبز عربي",
+              "سماق",
+              "خس",
+              "بقدونس",
+              "نعناع",
+              "طماطم",
+              "فجل",
+              "بصل أخضر",
+              "خيار",
+              "ليمون",
+              "دبس رمان",
+              "قرفة"
+            ]
+          }
+        ],
+        "counts": {
+          "خيار": 4,
+          "ليمون": 4,
+          "طماطم": 4,
+          "سماق": 4,
+          "فجل": 4,
+          "نعناع": 4,
+          "خبز عربي": 4,
+          "خس": 4,
+          "بصل أخضر": 4,
+          "دبس رمان": 3,
+          "بقدونس": 2,
+          "فلفل رومي": 2,
+          "بابريكا": 1,
+          "رجلة": 1,
+          "ملفوف": 1,
+          "جزر": 1,
+          "قرفة": 1
+        },
+        "keys": [
+          "بصل أخضر",
+          "خبز عربي",
+          "خس",
+          "خيار",
+          "سماق",
+          "طماطم",
+          "فجل",
+          "ليمون",
+          "نعناع",
+          "دبس رمان",
+          "بقدونس",
+          "فلفل رومي"
+        ],
+        "ranked": [
+          {
+            "key": "بصل أخضر",
+            "sources": 4
+          },
+          {
+            "key": "خبز عربي",
+            "sources": 4
+          },
+          {
+            "key": "خس",
+            "sources": 4
+          },
+          {
+            "key": "خيار",
+            "sources": 4
+          },
+          {
+            "key": "سماق",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "فجل",
+            "sources": 4
+          },
+          {
+            "key": "ليمون",
+            "sources": 4
+          },
+          {
+            "key": "نعناع",
+            "sources": 4
+          },
+          {
+            "key": "دبس رمان",
+            "sources": 3
+          },
+          {
+            "key": "بقدونس",
+            "sources": 2
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 12",
+      "dataNote": "عشرة مكوّنات أو أكثر مشتركة في المصادر. لا خمسة."
+    },
+    {
+      "dishKey": "warak-enab",
+      "dishName": {
+        "ar": "ورق عنب",
+        "en": "Stuffed grape leaves"
+      },
+      "nameKeys": [
+        "ورق عنب"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بقدونس",
+        "رز",
+        "طماطم",
+        "بصل أخضر",
+        "بطاطس",
+        "ليمون",
+        "لحم مفروم",
+        "مرقة دجاج"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "لحم مفروم",
+          "مرقة دجاج"
+        ],
+        "fromNotes": []
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "mawdoo3.com (بالزيت)",
+            "url": "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "قرفة",
+              "بقدونس",
+              "نعناع",
+              "طماطم",
+              "بصل أخضر",
+              "ليمون",
+              "ملح ليمون",
+              "فلفل حار",
+              "جزر (للتقديم)",
+              "بطاطس (للتقديم)"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/ورق-العنب_549",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "طماطم",
+              "بقدونس",
+              "بصل أخضر",
+              "فلفل رومي",
+              "فلفل أحمر مطحون",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "specialarabia.com (باللحم)",
+            "url": "https://specialarabia.com/ar/article/9733-طريقة-عمل-ورق-العنب",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم (لحم بقر)",
+              "رز",
+              "بقدونس",
+              "طماطم",
+              "بطاطس",
+              "مرقة دجاج (مكعب)"
+            ]
+          }
+        ],
+        "counts": {
+          "بقدونس": 3,
+          "طماطم": 3,
+          "رز": 3,
+          "ليمون": 2,
+          "بطاطس": 2,
+          "بصل أخضر": 2,
+          "فلفل حار": 1,
+          "نعناع": 1,
+          "قرفة": 1,
+          "ملح ليمون": 1,
+          "جزر": 1,
+          "فلفل رومي": 1,
+          "فلفل أحمر مطحون": 1,
+          "لحم مفروم": 1,
+          "مرقة دجاج": 1
+        },
+        "keys": [
+          "بقدونس",
+          "رز",
+          "طماطم",
+          "بصل أخضر",
+          "بطاطس",
+          "ليمون",
+          "لحم مفروم",
+          "مرقة دجاج"
+        ],
+        "ranked": [
+          {
+            "key": "بقدونس",
+            "sources": 3
+          },
+          {
+            "key": "رز",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 3
+          },
+          {
+            "key": "بصل أخضر",
+            "sources": 2
+          },
+          {
+            "key": "بطاطس",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 8 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (لحم مفروم، مرقة دجاج) يُحسب صحيح | نسخة «ورق عنب بالزيت» بدون لحم عاملناها كاختلاف بروتين فقط.",
+      "dataNote": "نسختان معروفتان: بالزيت (بدون لحم) وباللحم المفروم؛ اللحم يغيّر الأساس. وفوق ذلك الأساس يزيد عن خمسة."
+    },
+    {
+      "dishKey": "kibbeh",
+      "dishName": {
+        "ar": "كبة مقلية",
+        "en": "Fried kibbeh"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "برغل",
+        "لحم مفروم",
+        "صنوبر",
+        "جوز",
+        "سماق",
+        "كمون",
+        "ليمون"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (كبة مقلية)",
+            "url": "https://www.webteb.com/diet/recipes/كبة-مقلية_368",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "برغل",
+              "لحم مفروم",
+              "جوز",
+              "سماق"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com (سورية)",
+            "url": "https://mawdoo3.com/طريقة_عمل_الكبة_المقلية_السورية",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "برغل",
+              "ليمون (قشر)",
+              "نعناع",
+              "لحم غنم",
+              "جوز"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "sotor.com",
+            "url": "https://sotor.com/طريقة-عمل-الكبة-المقلية/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "برغل",
+              "لحم مفروم",
+              "بردقوش",
+              "سماق",
+              "صنوبر (مذكور في المقدمة)",
+              "(اختياري) جوز",
+              "(اختياري) دبس رمان"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com (الكبة 361)",
+            "url": "https://www.webteb.com/diet/recipes/الكبة_361",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "برغل",
+              "لحم مفروم",
+              "صنوبر",
+              "كمون",
+              "ليمون (تزيين)"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "sbs.com.au",
+            "url": "https://www.sbs.com.au/food/recipes/kibbeh",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "برغل",
+              "لحم غنم (مفروم)",
+              "كمون",
+              "صنوبر",
+              "بقدونس"
+            ]
+          }
+        ],
+        "counts": {
+          "برغل": 5,
+          "لحم مفروم": 5,
+          "صنوبر": 3,
+          "جوز": 2,
+          "سماق": 2,
+          "ليمون": 2,
+          "كمون": 2,
+          "نعناع": 1,
+          "بردقوش": 1,
+          "بقدونس": 1
+        },
+        "keys": [
+          "برغل",
+          "لحم مفروم",
+          "صنوبر",
+          "جوز",
+          "سماق",
+          "كمون",
+          "ليمون"
+        ],
+        "ranked": [
+          {
+            "key": "برغل",
+            "sources": 5
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 5
+          },
+          {
+            "key": "صنوبر",
+            "sources": 3
+          },
+          {
+            "key": "جوز",
+            "sources": 2
+          },
+          {
+            "key": "سماق",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 7",
+      "dataNote": "الحشوة تنقسم بين جوز وصنوبر، واللحم بين مفروم وغنم، ومع قاعدة 2 من 3+ يخرج الأساس سبعة. ملاحظة: sotor يذكر الصنوبر في المقدمة لا في قائمة المقادير."
+    },
+    {
+      "dishKey": "maqluba",
+      "dishName": {
+        "ar": "مقلوبة",
+        "en": "Maqluba"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "باذنجان",
+        "بطاطس",
+        "رز",
+        "كركم",
+        "هيل",
+        "ورق غار",
+        "صنوبر",
+        "طماطم",
+        "فلفل رومي",
+        "قرفة",
+        "قرنفل",
+        "دجاج",
+        "لحم غنم",
+        "لحم مفروم"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "لحم غنم",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "لحم غنم"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/المقلوبة_14",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "كركم",
+              "كمون",
+              "قرنفل",
+              "هيل",
+              "ورق غار",
+              "قرفة",
+              "رز",
+              "(اختياري) شعيرية",
+              "باذنجان",
+              "جزر",
+              "بطاطس",
+              "قرنبيط",
+              "صنوبر"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "رز",
+              "قرفة",
+              "ورق غار",
+              "هيل",
+              "طماطم",
+              "بطاطس",
+              "فلفل رومي (فلفل أخضر)",
+              "كركم",
+              "باذنجان",
+              "صنوبر"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "spinneys.com (لحم غنم)",
+            "url": "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم غنم",
+              "رز",
+              "باذنجان",
+              "بطاطس",
+              "هيل",
+              "ورق غار",
+              "قرنفل",
+              "كركم",
+              "معجون طماطم",
+              "كراث",
+              "فلفل رومي",
+              "طماطم",
+              "زبادي",
+              "كزبرة خضراء"
+            ]
+          }
+        ],
+        "counts": {
+          "باذنجان": 3,
+          "رز": 3,
+          "بطاطس": 3,
+          "كركم": 3,
+          "ورق غار": 3,
+          "هيل": 3,
+          "صنوبر": 2,
+          "دجاج": 2,
+          "قرنفل": 2,
+          "قرفة": 2,
+          "طماطم": 2,
+          "فلفل رومي": 2,
+          "كمون": 1,
+          "قرنبيط": 1,
+          "جزر": 1,
+          "لحم مفروم": 1,
+          "كزبرة خضراء": 1,
+          "معجون طماطم": 1,
+          "زبادي": 1,
+          "كراث": 1
+        },
+        "keys": [
+          "باذنجان",
+          "بطاطس",
+          "رز",
+          "كركم",
+          "هيل",
+          "ورق غار",
+          "صنوبر",
+          "طماطم",
+          "فلفل رومي",
+          "قرفة",
+          "قرنفل",
+          "دجاج",
+          "لحم غنم",
+          "لحم مفروم"
+        ],
+        "ranked": [
+          {
+            "key": "باذنجان",
+            "sources": 3
+          },
+          {
+            "key": "بطاطس",
+            "sources": 3
+          },
+          {
+            "key": "رز",
+            "sources": 3
+          },
+          {
+            "key": "كركم",
+            "sources": 3
+          },
+          {
+            "key": "هيل",
+            "sources": 3
+          },
+          {
+            "key": "ورق غار",
+            "sources": 3
+          },
+          {
+            "key": "صنوبر",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 2
+          },
+          {
+            "key": "قرفة",
+            "sources": 2
+          },
+          {
+            "key": "قرنفل",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 14 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم، لحم مفروم) يُحسب صحيح",
+      "dataNote": "دجاج أو لحم غنم، وأكثر من عشرة مكوّنات مشتركة. لا خمسة."
+    },
+    {
+      "dishKey": "mansaf",
+      "dishName": {
+        "ar": "منسف",
+        "en": "Mansaf"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بقدونس",
+        "بهار منسف",
+        "خبز شراك",
+        "رز",
+        "قرفة",
+        "لبن",
+        "ورق غار",
+        "كركم",
+        "مكسرات",
+        "هيل",
+        "دجاج",
+        "لحم غنم",
+        "لحم ماعز",
+        "لحم مفروم"
+      ],
+      "verdict": "pass",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "لحم غنم",
+          "لحم ماعز",
+          "لحم مفروم"
+        ],
+        "fromNotes": [
+          "لحم غنم",
+          "دجاج"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/المنسف_9",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم ماعز",
+              "قرفة",
+              "ورق غار",
+              "بهار منسف",
+              "رز",
+              "حليب",
+              "لبن",
+              "خبز شراك",
+              "صنوبر",
+              "لوز",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "e3arabi.com",
+            "url": "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم غنم",
+              "ورق غار",
+              "قرفة",
+              "هيل",
+              "بهار منسف",
+              "رز",
+              "كركم",
+              "جميد",
+              "لبن",
+              "خبز شراك",
+              "مكسرات",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "sotor.com",
+            "url": "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم غنم",
+              "ورق غار",
+              "هيل",
+              "قرفة",
+              "بهار منسف",
+              "رز",
+              "كركم",
+              "لبن",
+              "نشا",
+              "خبز شراك",
+              "جرجير",
+              "بصل أخضر",
+              "مكسرات",
+              "بقدونس"
+            ]
+          }
+        ],
+        "counts": {
+          "بقدونس": 3,
+          "لبن": 3,
+          "بهار منسف": 3,
+          "خبز شراك": 3,
+          "رز": 3,
+          "قرفة": 3,
+          "ورق غار": 3,
+          "لحم مفروم": 2,
+          "مكسرات": 2,
+          "كركم": 2,
+          "هيل": 2,
+          "صنوبر": 1,
+          "لوز": 1,
+          "حليب": 1,
+          "لحم ماعز": 1,
+          "جميد": 1,
+          "جرجير": 1,
+          "نشا": 1,
+          "بصل أخضر": 1
+        },
+        "keys": [
+          "بقدونس",
+          "بهار منسف",
+          "خبز شراك",
+          "رز",
+          "قرفة",
+          "لبن",
+          "ورق غار",
+          "كركم",
+          "مكسرات",
+          "هيل",
+          "دجاج",
+          "لحم غنم",
+          "لحم ماعز",
+          "لحم مفروم"
+        ],
+        "ranked": [
+          {
+            "key": "بقدونس",
+            "sources": 3
+          },
+          {
+            "key": "بهار منسف",
+            "sources": 3
+          },
+          {
+            "key": "خبز شراك",
+            "sources": 3
+          },
+          {
+            "key": "رز",
+            "sources": 3
+          },
+          {
+            "key": "قرفة",
+            "sources": 3
+          },
+          {
+            "key": "لبن",
+            "sources": 3
+          },
+          {
+            "key": "ورق غار",
+            "sources": 3
+          },
+          {
+            "key": "كركم",
+            "sources": 2
+          },
+          {
+            "key": "مكسرات",
+            "sources": 2
+          },
+          {
+            "key": "هيل",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 14 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم غنم، لحم ماعز، لحم مفروم) يُحسب صحيح",
+      "dataNote": "جميد وبهار منسف وخبز شراك خارج مفردات BRIEF، ولحم غنم أو دجاج يغيّر الأساس. الأساس يزيد عن خمسة."
+    },
+    {
+      "dishKey": "mulukhiyah",
+      "dishName": {
+        "ar": "ملوخية",
+        "en": "Molokhia"
+      },
+      "nameKeys": [
+        "ملوخية"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "verdict": "core-under-five",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "ربيان",
+          "لحم"
+        ],
+        "fromNotes": [
+          "ربيان"
+        ]
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (بالدجاج والليمون)",
+            "url": "https://www.webteb.com/diet/recipes/الملوخية_5",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "كزبرة خضراء",
+              "كزبرة ناشفة",
+              "ليمون",
+              "قرنفل",
+              "ورق غار"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (باللحمة)",
+            "url": "https://www.webteb.com/diet/recipes/الملوخية-باللحمة_1307",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم (غير محدد)",
+              "هيل",
+              "كزبرة ناشفة (كزبرة التقلية)"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_الملوخية",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "كرفس",
+              "كراث",
+              "جزر",
+              "كزبرة ناشفة",
+              "فلفل حار",
+              "هيل",
+              "ورق غار",
+              "مستكة",
+              "طماطم",
+              "خل"
+            ]
+          }
+        ],
+        "counts": {
+          "كزبرة ناشفة": 3,
+          "دجاج": 2,
+          "ورق غار": 2,
+          "هيل": 2,
+          "ليمون": 1,
+          "كزبرة خضراء": 1,
+          "قرنفل": 1,
+          "لحم": 1,
+          "فلفل حار": 1,
+          "خل": 1,
+          "طماطم": 1,
+          "مستكة": 1,
+          "جزر": 1,
+          "كرفس": 1,
+          "كراث": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "كزبرة ناشفة",
+            "sources": 3
+          },
+          {
+            "key": "هيل",
+            "sources": 2
+          },
+          {
+            "key": "ورق غار",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "الأساس 3 فقط بدون البروتين (أقل من خمسة)؛ مع البروتينات يصير 6 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، ربيان، لحم) يُحسب صحيح",
+      "dataNote": "نسخ معروفة بدجاج أو لحم (وwebteb يعرض أيضاً بالجمبري) والأساس المشترك أقل من خمسة (4: كزبرة ناشفة، دجاج، هيل، ورق غار). ليست نسخة واحدة."
+    },
+    {
+      "dishKey": "kushari",
+      "dishName": {
+        "ar": "كشري",
+        "en": "Koshari"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "خل",
+        "رز",
+        "طماطم",
+        "عدس",
+        "كمون",
+        "مكرونة",
+        "حمص حب",
+        "فلفل حار"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "quirkyfoodster.com",
+            "url": "https://quirkyfoodster.com/recipes/koshari/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "عدس",
+              "مكرونة",
+              "طماطم",
+              "خل",
+              "كمون",
+              "حمص حب"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "196flavors.com",
+            "url": "https://www.196flavors.com/egypt-koshari/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "عدس",
+              "حمص حب",
+              "رز",
+              "مكرونة",
+              "كزبرة ناشفة",
+              "فلفل حار",
+              "طماطم",
+              "خل",
+              "كمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "cookpad.com",
+            "url": "https://cookpad.com/eng/recipes/25278550",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "عدس",
+              "رز",
+              "مكرونة",
+              "طماطم",
+              "خل",
+              "كمون"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/الكشري_87",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "مكرونة",
+              "عدس",
+              "خل",
+              "طماطم",
+              "معجون طماطم",
+              "كمون",
+              "فلفل حار"
+            ]
+          }
+        ],
+        "counts": {
+          "كمون": 4,
+          "خل": 4,
+          "طماطم": 4,
+          "رز": 4,
+          "مكرونة": 4,
+          "عدس": 4,
+          "حمص حب": 2,
+          "فلفل حار": 2,
+          "كزبرة ناشفة": 1,
+          "معجون طماطم": 1
+        },
+        "keys": [
+          "خل",
+          "رز",
+          "طماطم",
+          "عدس",
+          "كمون",
+          "مكرونة",
+          "حمص حب",
+          "فلفل حار"
+        ],
+        "ranked": [
+          {
+            "key": "خل",
+            "sources": 4
+          },
+          {
+            "key": "رز",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "عدس",
+            "sources": 4
+          },
+          {
+            "key": "كمون",
+            "sources": 4
+          },
+          {
+            "key": "مكرونة",
+            "sources": 4
+          },
+          {
+            "key": "حمص حب",
+            "sources": 2
+          },
+          {
+            "key": "فلفل حار",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 8",
+      "dataNote": "ثمانية في المصادر (رز، عدس، مكرونة، طماطم، خل، كمون، حمص حب، فلفل حار). لا خمسة."
+    },
+    {
+      "dishKey": "mahshi-koosa",
+      "dishName": {
+        "ar": "محشي كوسا",
+        "en": "Stuffed zucchini"
+      },
+      "nameKeys": [
+        "كوسا"
+      ],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (المحشي)",
+            "url": "https://www.webteb.com/diet/recipes/المحشي_1",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "لحم مفروم",
+              "طماطم",
+              "بقدونس",
+              "نعناع",
+              "كزبرة خضراء",
+              "بابريكا",
+              "كمون",
+              "معجون طماطم"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com (بالأرز)",
+            "url": "https://mawdoo3.com/طريقة_محشي_الكوسا",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "لحم مفروم",
+              "كركم",
+              "معجون طماطم",
+              "طماطم"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com (بدون لحم)",
+            "url": "https://mawdoo3.com/طريقة_عمل_محشي_الكوسا_بالأرز_بدون_لحم",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "لحم مفروم",
+              "كركم",
+              "قرفة"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com (المخشي باللبن)",
+            "url": "https://www.webteb.com/diet/recipes/المخشي-(الشيخ-المحشي)_19",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم",
+              "لوز",
+              "لبن",
+              "دقيق",
+              "لبن شنينة"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "arageek.com (سوري)",
+            "url": "https://www.arageek.com/l/طريقة-عمل-الكوسا-محشي-السوري",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "رز",
+              "نعناع",
+              "معجون طماطم",
+              "لحم غنم"
+            ]
+          }
+        ],
+        "counts": {
+          "لحم مفروم": 4,
+          "رز": 4,
+          "معجون طماطم": 3,
+          "طماطم": 2,
+          "نعناع": 2,
+          "كركم": 2,
+          "بابريكا": 1,
+          "كزبرة خضراء": 1,
+          "بقدونس": 1,
+          "كمون": 1,
+          "قرفة": 1,
+          "لوز": 1,
+          "لحم": 1,
+          "لبن شنينة": 1,
+          "لبن": 1,
+          "دقيق": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "رز",
+            "sources": 4
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 4
+          },
+          {
+            "key": "معجون طماطم",
+            "sources": 3
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "كركم",
+            "sources": 2
+          },
+          {
+            "key": "نعناع",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: بصلصة طماطم أو بصوص لبن (شيخ المحشي)",
+      "dataNote": "نسخة بصلصة طماطم ونسخة بصوص لبن (شيخ المحشي) تغيّران الأساس. وبعض الصفحات بدون لحم. لا خمسة واحدة."
+    },
+    {
+      "dishKey": "lentil-soup",
+      "dishName": {
+        "ar": "شوربة عدس",
+        "en": "Lentil soup"
+      },
+      "nameKeys": [
+        "عدس"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "verdict": "core-under-five",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (التركية)",
+            "url": "https://www.webteb.com/diet/recipes/شوربة-العدس-التركية_1093",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "جزر",
+              "معجون طماطم",
+              "كمون",
+              "فلفل حار"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (بالبطاطس)",
+            "url": "https://www.webteb.com/diet/recipes/شوربة-عدس-بالبطاطس_1091",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "مرق دجاج",
+              "جزر",
+              "كرفس",
+              "بطاطس",
+              "كزبرة خضراء"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_شوربة_العدس",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "سلق",
+              "نعناع",
+              "دقيق",
+              "ليمون"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com (بحامض)",
+            "url": "https://www.webteb.com/diet/recipes/شوربة-عدس-بحامض_1092",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "سبانخ",
+              "بطاطس",
+              "كزبرة خضراء",
+              "ليمون"
+            ]
+          }
+        ],
+        "counts": {
+          "جزر": 2,
+          "كزبرة خضراء": 2,
+          "بطاطس": 2,
+          "ليمون": 2,
+          "معجون طماطم": 1,
+          "فلفل حار": 1,
+          "كمون": 1,
+          "مرق دجاج": 1,
+          "كرفس": 1,
+          "نعناع": 1,
+          "سلق": 1,
+          "دقيق": 1,
+          "سبانخ": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "بطاطس",
+            "sources": 2
+          },
+          {
+            "key": "جزر",
+            "sources": 2
+          },
+          {
+            "key": "كزبرة خضراء",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "الأساس 4 فقط بدون البروتين (أقل من خمسة)",
+      "dataNote": "المصادر تختلف كثيراً (تركية بالجزر والطماطم، شامية بحامض، بالبطاطس). المشترك في اثنين فأكثر أربعة فقط (جزر، بطاطس، كزبرة خضراء، ليمون)، وأقل من خمسة."
+    },
+    {
+      "dishKey": "fattet-hummus",
+      "dishName": {
+        "ar": "فتة حمص",
+        "en": "Hummus fatteh"
+      },
+      "nameKeys": [
+        "حمص حب"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "خبز عربي",
+        "لبن",
+        "رمان",
+        "سماق",
+        "لوز",
+        "ليمون"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (فتة الحمص)",
+            "url": "https://www.webteb.com/diet/recipes/فتة-الحمص_473",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خبز عربي",
+              "لبن (زبادي)",
+              "لوز",
+              "بقدونس",
+              "سماق"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com (فتة حمص شامية)",
+            "url": "https://mawdoo3.com/طريقة_عمل_فتة_حمص_شامية",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لبن (زبادي)",
+              "طحينة",
+              "ليمون",
+              "خبز عربي (خبز)",
+              "مكسرات",
+              "رمان",
+              "سماق",
+              "كمون"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "webteb.com (التسقية الشامية)",
+            "url": "https://www.webteb.com/diet/recipes/التسقية-الشامية_650",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "خبز عربي (خبز أبيض)",
+              "لبن",
+              "ليمون",
+              "رمان",
+              "لوز",
+              "صنوبر"
+            ]
+          }
+        ],
+        "counts": {
+          "لبن": 3,
+          "خبز عربي": 3,
+          "لوز": 2,
+          "سماق": 2,
+          "رمان": 2,
+          "ليمون": 2,
+          "بقدونس": 1,
+          "طحينة": 1,
+          "مكسرات": 1,
+          "كمون": 1,
+          "صنوبر": 1
+        },
+        "keys": [
+          "خبز عربي",
+          "لبن",
+          "رمان",
+          "سماق",
+          "لوز",
+          "ليمون"
+        ],
+        "ranked": [
+          {
+            "key": "خبز عربي",
+            "sources": 3
+          },
+          {
+            "key": "لبن",
+            "sources": 3
+          },
+          {
+            "key": "رمان",
+            "sources": 2
+          },
+          {
+            "key": "سماق",
+            "sources": 2
+          },
+          {
+            "key": "لوز",
+            "sources": 2
+          },
+          {
+            "key": "ليمون",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 6",
+      "dataNote": "المشترك في اثنين فأكثر ستة (خبز عربي، لبن، ليمون، رمان، لوز، سماق)؛ والمكسرات تتفاوت بين لوز وصنوبر. أكثر من خمسة."
+    },
+    {
+      "dishKey": "shish-tawook",
+      "dishName": {
+        "ar": "شيش طاووق",
+        "en": "Shish tawook"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "دجاج",
+        "بابريكا",
+        "خل",
+        "زعتر",
+        "قرفة",
+        "لبن"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "sotor.com",
+            "url": "https://sotor.com/طريقة-عمل-شيش-طاووق/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "ليمون",
+              "لبن (زبادي)",
+              "معجون طماطم",
+              "زعتر",
+              "قرفة",
+              "هيل",
+              "فلفل رومي",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "al-ain.com",
+            "url": "https://al-ain.com/article/shish-tawouk-syria-turkey",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "خل",
+              "لبن (زبادي)",
+              "بابريكا",
+              "ماسترد",
+              "أوريجانو",
+              "كاتشب"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "edarabia.com (بالبهارات)",
+            "url": "https://www.edarabia.com/ar/3-طرق-لتحضير-تتبيلة-الشيش-طاووق/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "بابريكا",
+              "خل",
+              "عسل",
+              "قرفة",
+              "زعتر",
+              "فلفل حار"
+            ]
+          }
+        ],
+        "counts": {
+          "دجاج": 3,
+          "زعتر": 2,
+          "لبن": 2,
+          "قرفة": 2,
+          "بابريكا": 2,
+          "خل": 2,
+          "ليمون": 1,
+          "بقدونس": 1,
+          "معجون طماطم": 1,
+          "فلفل رومي": 1,
+          "هيل": 1,
+          "ماسترد": 1,
+          "أوريجانو": 1,
+          "كاتشب": 1,
+          "عسل": 1,
+          "فلفل حار": 1
+        },
+        "keys": [
+          "دجاج",
+          "بابريكا",
+          "خل",
+          "زعتر",
+          "قرفة",
+          "لبن"
+        ],
+        "ranked": [
+          {
+            "key": "دجاج",
+            "sources": 3
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "خل",
+            "sources": 2
+          },
+          {
+            "key": "زعتر",
+            "sources": 2
+          },
+          {
+            "key": "قرفة",
+            "sources": 2
+          },
+          {
+            "key": "لبن",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 6 | التتبيلة تختلف كثيرا بين المصادر؛ أي بهار في مصدر واحد يحرق.",
+      "dataNote": "ثلاث تتبيلات مختلفة (زبادي وليمون، خل وماسترد وكاتشب، خل وعسل وبهارات). المشترك في اثنين فأكثر ستة (دجاج، لبن، خل، بابريكا، قرفة، زعتر). والدجاج مكوّن عادي لأن الاسم لا يذكره."
+    },
+    {
+      "dishKey": "musakhan",
+      "dishName": {
+        "ar": "مسخن",
+        "en": "Musakhan"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "دجاج",
+        "سماق",
+        "قرفة",
+        "صنوبر",
+        "هيل",
+        "خبز عربي",
+        "كمون",
+        "لوز"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com",
+            "url": "https://www.webteb.com/diet/recipes/المسخن_4",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "كمون",
+              "سماق",
+              "قرفة",
+              "لوز",
+              "خبز (تورتيلا قمح)",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "mawdoo3.com (طريقة عمل مسخن)",
+            "url": "https://mawdoo3.com/طريقة_عمل_مسخن",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "سماق",
+              "قرفة",
+              "هيل",
+              "خبز عربي",
+              "صنوبر",
+              "لوز"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "196flavors.com",
+            "url": "https://www.196flavors.com/musakhan/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "كمون",
+              "هيل",
+              "قرفة",
+              "ليمون",
+              "كزبرة ناشفة",
+              "سماق",
+              "صنوبر",
+              "خبز عربي",
+              "كزبرة خضراء",
+              "(بهار حلو allspice)"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "mawdoo3.com (طريقة عمل المسخن)",
+            "url": "https://mawdoo3.com/طريقة_عمل_المسخن",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "حليب",
+              "خميرة",
+              "دجاج",
+              "قرفة",
+              "هيل",
+              "سماق",
+              "صنوبر"
+            ]
+          }
+        ],
+        "counts": {
+          "دجاج": 4,
+          "سماق": 4,
+          "قرفة": 4,
+          "صنوبر": 3,
+          "هيل": 3,
+          "لوز": 2,
+          "كمون": 2,
+          "خبز عربي": 2,
+          "بقدونس": 1,
+          "خبز": 1,
+          "": 1,
+          "ليمون": 1,
+          "كزبرة خضراء": 1,
+          "كزبرة ناشفة": 1,
+          "خميرة": 1,
+          "حليب": 1,
+          "دقيق": 1
+        },
+        "keys": [
+          "دجاج",
+          "سماق",
+          "قرفة",
+          "صنوبر",
+          "هيل",
+          "خبز عربي",
+          "كمون",
+          "لوز"
+        ],
+        "ranked": [
+          {
+            "key": "دجاج",
+            "sources": 4
+          },
+          {
+            "key": "سماق",
+            "sources": 4
+          },
+          {
+            "key": "قرفة",
+            "sources": 4
+          },
+          {
+            "key": "صنوبر",
+            "sources": 3
+          },
+          {
+            "key": "هيل",
+            "sources": 3
+          },
+          {
+            "key": "خبز عربي",
+            "sources": 2
+          },
+          {
+            "key": "كمون",
+            "sources": 2
+          },
+          {
+            "key": "لوز",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 8",
+      "dataNote": "المشترك في اثنين فأكثر ثمانية (دجاج، سماق، قرفة، هيل، صنوبر، كمون، لوز، خبز). والخبز مرة عربي جاهز ومرة عجين بالبيت."
+    },
+    {
+      "dishKey": "moussaka",
+      "dishName": {
+        "ar": "مسقعة",
+        "en": "Moussaka"
+      },
+      "nameKeys": [],
+      "singleRecipe": false,
+      "ingredientKeys": [],
+      "verdict": "second-version",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (1144، بشاميل)",
+            "url": "https://www.webteb.com/diet/recipes/المسقعة_1144",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "لحم مفروم",
+              "طماطم",
+              "معجون طماطم",
+              "أوريجانو",
+              "قرفة",
+              "ورق غار",
+              "حليب",
+              "جبن بارميزان",
+              "دقيق",
+              "بيض",
+              "جوزة الطيب",
+              "فتات خبز"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (1142، بطاطس)",
+            "url": "https://www.webteb.com/diet/recipes/المسقعة-باللحمة-المفرومة_1142",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "بطاطس",
+              "لحم مفروم",
+              "معجون طماطم",
+              "بقدونس",
+              "أوريجانو",
+              "زنجبيل",
+              "قرفة",
+              "حليب",
+              "جبن بارميزان",
+              "دقيق",
+              "جوزة الطيب"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com",
+            "url": "https://mawdoo3.com/طريقة_عمل_المسقعة",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "باذنجان",
+              "لحم مفروم (لحمة)",
+              "طماطم",
+              "معجون طماطم",
+              "فلفل رومي (أخضر حلو)",
+              "صنوبر (تزيين)"
+            ]
+          }
+        ],
+        "counts": {
+          "لحم مفروم": 3,
+          "باذنجان": 3,
+          "معجون طماطم": 3,
+          "جوزة الطيب": 2,
+          "حليب": 2,
+          "طماطم": 2,
+          "أوريجانو": 2,
+          "دقيق": 2,
+          "قرفة": 2,
+          "جبن بارميزان": 2,
+          "ورق غار": 1,
+          "بيض": 1,
+          "فتات خبز": 1,
+          "زنجبيل": 1,
+          "بقدونس": 1,
+          "بطاطس": 1,
+          "صنوبر": 1,
+          "فلفل رومي": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "باذنجان",
+            "sources": 3
+          },
+          {
+            "key": "لحم مفروم",
+            "sources": 3
+          },
+          {
+            "key": "معجون طماطم",
+            "sources": 3
+          },
+          {
+            "key": "أوريجانو",
+            "sources": 2
+          },
+          {
+            "key": "جبن بارميزان",
+            "sources": 2
+          },
+          {
+            "key": "جوزة الطيب",
+            "sources": 2
+          },
+          {
+            "key": "حليب",
+            "sources": 2
+          },
+          {
+            "key": "دقيق",
+            "sources": 2
+          },
+          {
+            "key": "طماطم",
+            "sources": 2
+          },
+          {
+            "key": "قرفة",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "نسخة ثانية معروفة: بالبشاميل أو بالطماطم بدون بشاميل",
+      "dataNote": "نسخة بالبشاميل (يونانية الطابع) ونسخة بالطماطم بدون بشاميل، وبعضها بدون لحم. الأساس يزيد عن خمسة."
+    },
+    {
+      "dishKey": "macaroni-bechamel",
+      "dishName": {
+        "ar": "مكرونة بشاميل",
+        "en": "Macaroni béchamel"
+      },
+      "nameKeys": [
+        "مكرونة"
+      ],
+      "singleRecipe": true,
+      "ingredientKeys": [],
+      "verdict": "core-under-five",
+      "proteinVariant": {
+        "keys": [
+          "دجاج",
+          "لحم مفروم",
+          "مرق دجاج"
+        ],
+        "fromNotes": []
+      },
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "webteb.com (باللحمة المفرومة)",
+            "url": "https://www.webteb.com/diet/recipes/مكرونة-بشاميل-باللحمة-المفرومة_1140",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "لحم مفروم",
+              "معجون طماطم (صلصة طماطم)",
+              "بقدونس",
+              "حليب",
+              "جبن موتزاريلا",
+              "دقيق",
+              "مرق دجاج",
+              "بيض",
+              "جوزة الطيب"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "edarabia.com (بالفراخ)",
+            "url": "https://www.edarabia.com/ar/8-خطوات-سهلة-في-طريقة-عمل-المكرونة-بالبش/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دجاج",
+              "فلفل رومي",
+              "كمون",
+              "طماطم",
+              "حليب",
+              "دقيق",
+              "مرق دجاج",
+              "جوزة الطيب"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "edarabia.com (صوص فقط)",
+            "url": "https://www.edarabia.com/ar/9-خطوات-في-طريقة-عمل-المكرونة-بالبشاميل/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "حليب",
+              "دقيق",
+              "مرق دجاج",
+              "كريمة طبخ",
+              "(اختياري) بيض"
+            ]
+          }
+        ],
+        "counts": {
+          "حليب": 3,
+          "دقيق": 3,
+          "مرق دجاج": 3,
+          "جوزة الطيب": 2,
+          "لحم مفروم": 1,
+          "بقدونس": 1,
+          "معجون طماطم": 1,
+          "جبن موتزاريلا": 1,
+          "بيض": 1,
+          "كمون": 1,
+          "دجاج": 1,
+          "طماطم": 1,
+          "فلفل رومي": 1,
+          "كريمة طبخ": 1
+        },
+        "keys": [],
+        "ranked": [
+          {
+            "key": "حليب",
+            "sources": 3
+          },
+          {
+            "key": "دقيق",
+            "sources": 3
+          },
+          {
+            "key": "جوزة الطيب",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "الأساس 3 فقط بدون البروتين (أقل من خمسة)؛ مع البروتينات يصير 6 | §10.1: البروتين يختلف بين النسخ، فكل بروتين (دجاج، لحم مفروم، مرق دجاج) يُحسب صحيح",
+      "dataNote": "نسخة باللحم المفروم ونسخة بالدجاج، والمصدر الثالث صوص بشاميل فقط. المشترك أربعة (حليب، دقيق، مرق دجاج، جوزة الطيب في اثنين) لكن اللحم/الدجاج يغيّر الطبق، فليست نسخة واحدة."
+    },
+    {
+      "dishKey": "shakshuka",
+      "dishName": {
+        "ar": "شكشوكة",
+        "en": "Shakshuka"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "بيض",
+        "طماطم",
+        "فلفل رومي",
+        "فلفل حار",
+        "بابريكا",
+        "بقدونس"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "mawdoo3.com (مصرية)",
+            "url": "https://mawdoo3.com/طريقة_عمل_شكشوكه",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بيض",
+              "طماطم",
+              "فلفل رومي"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (جزائرية)",
+            "url": "https://www.webteb.com/diet/recipes/الشكشوكة-الجزائرية_996",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بيض",
+              "طماطم",
+              "فلفل رومي",
+              "فلفل حار",
+              "بابريكا"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "edarabia.com",
+            "url": "https://www.edarabia.com/ar/طريقة-عمل-الشكشوكة-في-3-خطوات/",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بيض",
+              "طماطم",
+              "فلفل حار",
+              "فلفل رومي",
+              "بقدونس"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com (مقال)",
+            "url": "https://www.webteb.com/articles/طريقة-عمل-الشكشوكة-الصحية-بالخطوات_17538",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "بيض",
+              "طماطم",
+              "ليمون",
+              "بابريكا",
+              "كمون",
+              "زعفران",
+              "فلفل رومي",
+              "فلفل حار",
+              "بقدونس",
+              "كزبرة خضراء"
+            ]
+          }
+        ],
+        "counts": {
+          "طماطم": 4,
+          "بيض": 4,
+          "فلفل رومي": 4,
+          "فلفل حار": 3,
+          "بابريكا": 2,
+          "بقدونس": 2,
+          "ليمون": 1,
+          "زعفران": 1,
+          "كزبرة خضراء": 1,
+          "كمون": 1
+        },
+        "keys": [
+          "بيض",
+          "طماطم",
+          "فلفل رومي",
+          "فلفل حار",
+          "بابريكا",
+          "بقدونس"
+        ],
+        "ranked": [
+          {
+            "key": "بيض",
+            "sources": 4
+          },
+          {
+            "key": "طماطم",
+            "sources": 4
+          },
+          {
+            "key": "فلفل رومي",
+            "sources": 4
+          },
+          {
+            "key": "فلفل حار",
+            "sources": 3
+          },
+          {
+            "key": "بابريكا",
+            "sources": 2
+          },
+          {
+            "key": "بقدونس",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 6",
+      "dataNote": "ستة مشتركة في اثنين فأكثر (بيض، طماطم، فلفل رومي، فلفل حار، بابريكا، بقدونس). وmawdoo3 يعرض أيضاً نسخة بالباذنجان والبطاطس ونسخة بالأرز."
+    },
+    {
+      "dishKey": "manaqish-zaatar",
+      "dishName": {
+        "ar": "مناقيش زعتر",
+        "en": "Manakish za'atar"
+      },
+      "nameKeys": [],
+      "singleRecipe": true,
+      "ingredientKeys": [
+        "خميرة",
+        "دقيق",
+        "زعتر",
+        "سمسم",
+        "سماق"
+      ],
+      "verdict": "pass",
+      "coreCheck": {
+        "rule": "spec §10.2: ingredientKeys = every non-staple, non-name ingredient in >=2 of the 3+ sources, plus §10.1 protein variants; at least 5 from the core itself",
+        "sources": [
+          {
+            "id": "s1",
+            "name": "mawdoo3.com (مناقيش الزعتر)",
+            "url": "https://mawdoo3.com/طريقة_عمل_مناقيش_الزعتر",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "بيكنج باودر",
+              "بيض",
+              "خميرة",
+              "زعتر",
+              "سمسم"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "webteb.com (الشامية)",
+            "url": "https://www.webteb.com/diet/recipes/المناقيش-الشامية_1208",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "خميرة",
+              "زعتر (ممزوج بسمسم وسماق)",
+              "سمسم",
+              "سماق"
+            ]
+          },
+          {
+            "id": "s3",
+            "name": "mawdoo3.com (المناقيش)",
+            "url": "https://mawdoo3.com/طريقة_عمل_المناقيش",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "خميرة",
+              "زعتر",
+              "سماق",
+              "سمسم"
+            ]
+          },
+          {
+            "id": "s4",
+            "name": "webteb.com (مناقيش الزعتر)",
+            "url": "https://www.webteb.com/diet/recipes/مناقيش-الزعتر_1243",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "خميرة",
+              "زعتر"
+            ]
+          },
+          {
+            "id": "s5",
+            "name": "mawdoo3.com (مناقيش زعتر)",
+            "url": "https://mawdoo3.com/طريقة_عمل_مناقيش_زعتر",
+            "retrieved": "2026-12-18",
+            "ingredients": [
+              "دقيق",
+              "حليب",
+              "خميرة",
+              "زعتر"
+            ]
+          }
+        ],
+        "counts": {
+          "خميرة": 5,
+          "زعتر": 5,
+          "دقيق": 5,
+          "سمسم": 3,
+          "سماق": 2,
+          "بيكنج باودر": 1,
+          "بيض": 1,
+          "حليب": 1
+        },
+        "keys": [
+          "خميرة",
+          "دقيق",
+          "زعتر",
+          "سمسم",
+          "سماق"
+        ],
+        "ranked": [
+          {
+            "key": "خميرة",
+            "sources": 5
+          },
+          {
+            "key": "دقيق",
+            "sources": 5
+          },
+          {
+            "key": "زعتر",
+            "sources": 5
+          },
+          {
+            "key": "سمسم",
+            "sources": 3
+          },
+          {
+            "key": "سماق",
+            "sources": 2
+          }
+        ]
+      },
+      "status": "pending-owner",
+      "note": "كل المكونات الصحيحة: 5 | زيت الزيتون حُسب «زيت» (أساسي). سماق في 2 من 5 فقط.",
+      "dataNote": "الخمسة بقاعدة 2 من 3+ . حكمان للمالك: (1) زيت الزيتون موجود في كل المصادر وعُدّ «زيت» أي مكوّناً أساسياً؛ لو لم يُقبل يصير الأساس ستة وتفشل. (2) سماق في 2 من 5 مصادر فقط (حدّي) وسمسم في 3 من 5. بيكنج باودر/بيض/حليب في مصدر واحد فلا تدخل. «خميرة» خارج مفردات BRIEF. لا توجد نسخة ثانية معروفة باسم مناقيش زعتر (زعتر وجبنة اسم مختلف)."
+    }
+  ],
+  "rule": "spec §10.2 (every true core ingredient counts) + §10.1 (protein variants)"
+}
