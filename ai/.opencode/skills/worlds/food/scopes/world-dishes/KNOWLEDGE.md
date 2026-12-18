@@ -1,21 +1,48 @@
 # Scope Knowledge Profile: world-dishes
 
-> Family catalog: the Gate 1 families (owner, 2026-12-10) plus colour recall
-> for مين أقرب (owner, 2026-12-10, after Gate 1). «لا تحرقها» (`dish-ingredients`)
-> draws only from owner-approved records in `content-sources/food/world-dishes/dishes.json`.
+> Family catalog: Food redesign (owner, 2026-12-18), `docs/content/scopes/food/REDESIGN-2026-12-18.md`. It supersedes the Gate 1 lists (2026-12-10) where they differ. Families the redesign removes or leaves out stay below as `paused`, each with its reason; do not propose them again.
 
 ## Identity / Boundaries
-World Dishes as players in the region know them: «أكلات عالمية». See SCOPE.md for the boundary.
+«أطباق عالمية». الأطباق العالمية اللي يطلبها السعوديون فعلًا من المطاعم والتوصيل: سوشي، رامن، برياني، دجاج بالزبدة، تاكو، لازانيا، بيتزا. See SCOPE.md for the boundary.
 
 ## Strong Content Territories
-Awaiting the Families text.
+- صورة طبق عالمي معروف عندنا من نظرة.
+- مكوّنات طبق عالمي بنسخة وحدة معروفة (بيتزا مارغريتا، سلطة يونانية)، لـ«لا تحرقها».
 
 ## Weak / Boring Territories
-Awaiting the Families text.
+- الأطباق الغريبة عن السفرة السعودية (سيفيتشي، غازباتشو، راتاتوي): انحذفت.
+- أصل الطبق ومعنى اسمه، و«الدخيلة» و«مو من البلد»: انحذفت في التصميم.
+- طبق ما يقوم بدون لحم خنزير أو كحول.
+
+## Board gaps
+ما فيه عائلة شغّالة لـ: اقرأ خصمك، مين أقرب. هالتحدي يطلع «غير متاح» في هالسكوب على اللوحة (roadmap §3.1). لا تخترع عائلة تسدّه؛ الاقتراحات تروح للمالك.
+
+## Items (اختبار الوضوح)
+
+القائمة المعتمدة للسكوب من بنك البيانات (`content-sources/food/world-dishes/items.json`، 2026-12-18). العنصر اللي مو فيها ما يدخل سؤال إلا بعد مراجعة المالك. الاختبار: لو شافه 10 سعوديين من 18 إلى 35 سنة ثلاث ثواني، يعرفه 7 على الأقل.
+
+- `japanese`: سوشي، رول كاليفورنيا، رامن، تمبورا، كاتسو كاري، ربيان ديناميت
+- `indian`: برياني دجاج، دجاج بالزبدة، دجاج تكا ماسالا، دجاج تندوري
+- `chinese`: رز مقلي، نودلز (تشاو مين)، سبرينق رول
+- `italian`: بيتزا مارغريتا، لازانيا، فيتوتشيني ألفريدو، سباغيتي بولونيز، ريزوتو
+- `mexican`: تاكو، بوريتو، فاهيتا دجاج، ناتشوز، كاساديا
+- `american`: سلطة سيزر، ماك آند تشيز، هوت دوق، ستيك
+- `european`: سلطة يونانية، فيش آند تشيبس، ستروغانوف
+
+## Family Table
+
+Human-readable copy of the catalog below; the engine checks both agree (keys, ratings, answer modes).
+
+| Family | Name | لا تحرقها | اقرأ خصمك | مين أقرب | القنبلة | Answer modes | Status |
+|---|---|---|---|---|---|---|---|
+| `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | active |
+| `food-photo` | وش هالأكلة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `dish-roots` | أصل الأكلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `odd-dish-out` | الدخيلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
-
-The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engine from the Scope's owner-approved dish records, then the Gate 1 families for اقرأ خصمك، مين أقرب and القنبلة, and `character-colour-recall` (مين أقرب `colour-hue`, D-134).
 
 ```akwaan-families
 {
@@ -25,8 +52,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
     {
       "familyKey": "dish-ingredients",
       "name": "لا تحرقها: مكوّنات الطبق",
-      "description": "النسخة المرجعية لطبق عالمي معروف (بيتزا مارغريتا، رول كاليفورنيا، سلطة يونانية…). ثماني بطاقات: خمس من المكوّنات اللي يعرف الناس الطبق فيها (معرفة عامة، مو وصفة بالمقادير)، وثلاث من طبق جار وغلط بوضوح. الإضافة اللي «تجي أحيانًا» ما تطلع بطاقة أبدًا. المحرك يركّب الطبق من سجل اعتمده المالك، والموديل ما يكتب شي. الزوايا: الطبق الأصلي.",
-      "playerSolve": "اختر من ثلاث إلى خمس بطاقات تعرف إنها في الطبق. بطاقة غلط وحدة تحرق الطبق كله.",
+      "description": "الأطباق العالمية اللي يطلبها السعوديون فعلًا (بيتزا مارغريتا، سلطة يونانية، ستروغانوف…)، بالنسخة المسماة. طريقتين لنفس التوقيع: **البطاقات** (الافتراضية): ثماني بطاقات، خمس صحيحة من المكوّنات اللي يعرف الناس الطبق فيها وثلاث من طبق جار وغلط بوضوح، والإضافة اللي «تجي أحيانًا» ما تطلع بطاقة أبدًا. **الكتابة** (مواصفة 2026-12-18، §10.2، خلف مفتاحين مقفلين ENGINE_LA_TAHRIQHA_TYPED_ENABLED وLA_TAHRIQHA_TYPED_PLAY_ENABLED، ما تشتغل قبل ما يفتحها المالك): اللاعب يشوف اسم الطبق بس ويكتب المكوّنات من مخزن المكوّنات؛ كل مكوّن أساسي حقيقي يُحسب (المكوّنات الأساسية هي كل مكوّن في مصدرين على الأقل، خمسة أو أكثر بدون حد أعلى، ومعها أنواع البروتين إذا البروتين مو في الاسم)، وأي خمسة صحيحة = طبق كامل، وأي مكوّن مو من مكوّنات الطبق يحرقه. الأساسيات (ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم) والمكوّن المذكور في اسم الطبق يُرفضون برسالة وما يحرقون. الطبق يدخل بالكتابة إذا له وصفة وحدة معروفة (الفرق في البروتين بس ما يمنعه). في الطريقتين المحرك يركّب الطبق من سجل اعتمده المالك (status: approved)، والموديل ما يكتب شي.",
+      "playerSolve": "بالبطاقات: اختر من ثلاث إلى خمس بطاقات تعرف إنها في الطبق، وبطاقة غلط وحدة تحرقه. بالكتابة: اكتب خمسة مكوّنات أساسية صحيحة، ومكوّن غلط واحد يحرق الطبق.",
       "modality": "text",
       "evidenceType": "none",
       "scalability": "MEDIUM",
@@ -44,8 +71,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
     },
     {
       "familyKey": "food-photo",
-      "name": "وش هذا؟ (صورة أكل)",
-      "description": "أطباق المطابخ غير العربية. صورة واحدة حقيقية بدون اسم الطبق أو المنتج أو المطعم مكتوب (لا منيو ولا علبة ولا غلاف ولا لافتة، D-013). كل صورة تحمل مصدرها وادعاء مكتوب بما تعرضه (D-116). الإجابات المقبولة بالعربي وكتابته الشائعة وبالإنجليزي إذا كان معروف به (D-124).",
+      "name": "وش هالأكلة؟",
+      "description": "الأطباق العالمية اللي يطلبها السعوديون فعلًا (سوشي، رامن، برياني، دجاج بالزبدة، تاكو، لازانيا، بيتزا). صورة واحدة حقيقية بدون اسم مكتوب (لا منيو ولا علبة ولا غلاف ولا لافتة، D-013)، تحمل مصدرها وادعاء مكتوب بما تعرضه (D-116). الإجابات المقبولة بالعربي وكتابته الشائعة وبالإنجليزي إذا كان معروف به (D-124). اختبار الوضوح: لو شافها 10 سعوديين من 18 إلى 35 سنة ثلاث ثواني، يعرفها 7 على الأقل؛ وإلا ما تدخل. العناصر من قائمة السكوب تحت (items.json)، والعنصر الجديد يحتاج صورة مثبّتة قبل ما يدخل.",
       "playerSolve": "تعرّف على اللي في الصورة في ثانيتين وقل اسمه.",
       "modality": "image",
       "evidenceType": "image",
@@ -53,7 +80,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "mechanicFit": {
         "la-tahriqha": "DO_NOT_FORCE",
         "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "GOOD",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -64,14 +91,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
         {
           "key": "dish",
           "name": "اسم الأكلة",
-          "brief": "صورة طبق عالمي معروف (رامن، تاكو، بايلا)",
+          "brief": "صورة طبق عالمي من قائمة السكوب (رامن، تاكو، دجاج بالزبدة)",
           "prompt": "وش اسم هالأكلة؟"
-        },
-        {
-          "key": "country",
-          "name": "بلد الأكلة",
-          "brief": "للأصول اللي ما عليها خلاف فقط (لا كباب، لا بقلاوة)",
-          "prompt": "هالأكلة من أي بلد؟"
         }
       ],
       "capacity": 60
@@ -93,7 +114,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "adapted-from",
@@ -106,7 +127,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "brief": "«اسم “{أكلة}” وش معناه؟»"
         }
       ],
-      "capacity": 30
+      "capacity": 30,
+      "pausedReason": "حذفها المالك في تصميم الطعام 2026-12-18 («معنى الاسم» في قائمة المحذوف، docs/content/scopes/food/REDESIGN-2026-12-18.md). لا تُقترح من جديد باسم ثاني."
     },
     {
       "familyKey": "odd-dish-out",
@@ -125,7 +147,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "not-from-country",
@@ -133,7 +155,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "brief": "«أي وحدة من هذي الأكلات مو {جنسية}؟»"
         }
       ],
-      "capacity": 30
+      "capacity": 30,
+      "pausedReason": "حذفها المالك في تصميم الطعام 2026-12-18 («الدخيلة» و«مو من البلد» في قائمة المحذوف، docs/content/scopes/food/REDESIGN-2026-12-18.md). لا تُقترح من جديد باسم ثاني."
     },
     {
       "familyKey": "food-per-capita",
@@ -153,7 +176,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "per-capita-kg",
@@ -162,7 +185,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "closestSliderMode": "numeric-range"
         }
       ],
-      "capacity": 40
+      "capacity": 40,
+      "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك. (نصيب الفرد بقي في سفرة البيت بس.)"
     },
     {
       "familyKey": "character-colour-recall",
@@ -182,7 +206,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "dish-part",
@@ -191,7 +215,8 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 30
+      "capacity": 30,
+      "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك."
     }
   ]
 }
