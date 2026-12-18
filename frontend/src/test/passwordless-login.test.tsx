@@ -48,15 +48,19 @@ describe("passwordless login", () => {
   it("renders the approved login copy and text-first request action", () => {
     render(<PasswordlessLoginForm />);
 
-    expect(screen.getByText("ياهلا فيك، نورت أكوان")).toBeInTheDocument();
     expect(
-      screen.getByText("سجّل دخولك وكمل لعبك من حيث وقفت."),
+      screen.getByRole("heading", { name: "ياهلا فيك!" }),
     ).toBeInTheDocument();
-    const homeLink = screen.getByRole("link", { name: "الرجوع للرئيسية" });
-    expect(homeLink).toHaveAttribute("href", "/");
-    expect(homeLink).not.toHaveClass("underline");
+    expect(
+      screen.getByText("بنرسل لك رمز، ما يحتاج كلمة مرور"),
+    ).toBeInTheDocument();
+    // A guest joining a friend's room needs no account: the code box on home.
+    expect(screen.getByTestId("login-join-with-code")).toHaveAttribute(
+      "href",
+      "/?join=1",
+    );
     const requestButton = screen.getByTestId("otp-request-button");
-    expect(requestButton).toHaveTextContent("أرسل رمز الدخول");
+    expect(requestButton).toHaveTextContent("أرسل لي الرمز");
     expect(within(requestButton).queryByRole("img", { hidden: true })).toBeNull();
     expect(requestButton.querySelector("svg")).toBeNull();
   });
@@ -103,21 +107,16 @@ describe("passwordless login", () => {
     await waitFor(() =>
       expect(screen.getByTestId("otp-digit-0")).toBeInTheDocument(),
     );
-    expect(screen.getByText("أرسلنا لك الرمز")).toBeInTheDocument();
     expect(
-      screen.getByText("دخل رمز الدخول اللي وصلك على بريدك."),
+      screen.getByRole("heading", { name: "وصلك رمز على إيميلك" }),
     ).toBeInTheDocument();
-    const verifyButton = screen.getByTestId("otp-verify-button");
-    expect(verifyButton).toHaveTextContent("تأكيد");
-    expect(verifyButton.querySelector("svg")).toBeNull();
-    const changeEmail = screen.getByRole("button", {
-      name: "تغيير البريد الإلكتروني",
-    });
-    expect(changeEmail).toBeInTheDocument();
+    expect(screen.getByText("player@example.com")).toBeInTheDocument();
+    // The code verifies itself once complete: no separate confirm button.
+    expect(screen.queryByTestId("otp-verify-button")).toBeNull();
+    const changeEmail = screen.getByTestId("otp-change-identifier");
+    expect(changeEmail).toHaveTextContent("غيّره");
     expect(changeEmail.querySelector("svg")).toBeNull();
-    expect(
-      screen.getByRole("link", { name: "الرجوع للرئيسية" }).querySelector("svg"),
-    ).toBeInTheDocument();
+    expect(screen.queryByTestId("login-join-with-code")).toBeNull();
   });
 
   it("never sends a password field", async () => {

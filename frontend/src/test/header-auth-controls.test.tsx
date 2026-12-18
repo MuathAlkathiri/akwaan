@@ -68,10 +68,14 @@ describe("authenticated header controls", () => {
     );
   });
 
-  it("does not expose My Games to signed-out navigation", () => {
+  it("keeps My Games in signed-out navigation, which asks to sign in", () => {
     auth.isAuthenticated = false;
     renderHeader();
-    expect(screen.queryByRole("link", { name: "مبارياتي" })).toBeNull();
+    expect(screen.getByRole("link", { name: "مبارياتي" })).toHaveAttribute(
+      "href",
+      "/matches",
+    );
+    expect(screen.queryByRole("button", { name: "خروج" })).toBeNull();
   });
 
   it("keeps My Games out of the Match header HUD", () => {

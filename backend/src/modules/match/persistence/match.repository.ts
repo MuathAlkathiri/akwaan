@@ -31,6 +31,15 @@ export interface MatchListRecord {
     slots: Record<string, { status?: string } | undefined>;
   }>;
   scoreEvents: unknown[];
+  /**
+   * Completed Matches only, and only what the MVP reads: each result's
+   * mechanic, finish time and `details.playerStats`. Absent on active rows.
+   */
+  challengeResults?: Array<{
+    challengeKey: string;
+    details: Record<string, unknown> | undefined;
+    completedAt?: Date;
+  }>;
   createdAt: Date;
   updatedAt: Date;
   completedAt?: Date;

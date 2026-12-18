@@ -34,6 +34,15 @@ export function isAuthPath(pathname: string) {
 }
 
 /**
+ * The public pages drawn edge to edge (batch 8): مبارياتي, الأسعار and the
+ * login. Each opens on its own banner of rays under the header, so the shell
+ * neither pads them nor paints its backdrop behind them.
+ */
+export function isPublicPagePath(pathname: string) {
+  return pathname === "/matches" || pathname === "/shop" || isAuthPath(pathname);
+}
+
+/**
  * The How to Play walkthrough, which lays out edge to edge like the journey
  * screens rather than sitting in the standard page container.
  */
@@ -59,7 +68,7 @@ export function isFullscreenTutorialPreviewPath(pathname: string) {
  */
 export function hasCosmicBackground(pathname: string) {
   if (
-    isAuthPath(pathname) ||
+    isPublicPagePath(pathname) ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/join/") ||
     pathname.startsWith("/live-sessions/")
@@ -115,8 +124,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // The retired identity painted a dark purple canvas behind every authenticated
   // player screen. Akwaan is one warm room: the surface comes from the tokens, and
   // nothing paints over it.
+  const isPublicPage = isPublicPagePath(pathname);
   const bare =
-    isJourney || isMatch || isAuth || isAdmin || isStoryPath(pathname);
+    isJourney ||
+    isMatch ||
+    isPublicPage ||
+    isAdmin ||
+    isStoryPath(pathname);
   const hasBackground = hasCosmicBackground(pathname);
   const hasPageArtwork = hasBackground;
 
@@ -130,8 +144,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {hasPageArtwork && <AkwaanBackground />}
       {/* The live Match renders its own header HUD from inside the session (so the
           score can reach it); the shell supplies the header everywhere else. */}
-      {!isAuth &&
-        !isAdmin &&
+      {!isAdmin &&
         !isPairedMatch &&
         !isHostMatch &&
         !isFullscreenTutorialPreview && <Header merged={hasPageArtwork} />}
@@ -139,7 +152,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         data-testid="app-main"
         className={cn(
           "relative z-10 flex-1",
-          isAuth || isAdmin
+          isPublicPage && "flex flex-col",
+          isAdmin
             ? "min-h-screen"
             : !isPairedMatch &&
                 "min-h-[calc(100vh/var(--host-zoom,1)_-_5.5rem)]",
