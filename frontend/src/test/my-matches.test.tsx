@@ -117,7 +117,7 @@ describe("My Games page", () => {
     view.rerender(<MyMatchesPage />);
     // Nothing played at all is one invitation, not two empty boxes.
     expect(screen.getByTestId("my-matches-empty")).toHaveTextContent(
-      "ما لعبت ولا مباراة للحين",
+      "ما لعبتوا للحين",
     );
     expect(
       screen.getByRole("link", { name: "ابدأ أول مباراة" }),
@@ -137,7 +137,7 @@ describe("My Games page", () => {
       "فرسان المعرفة الطويل جدًا",
     );
     expect(screen.getByText("كرة القدم")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /كمّل المباراة/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /كمّلوا المباراة/ })).toHaveAttribute(
       "href",
       "/matches/session-1",
     );
@@ -159,7 +159,7 @@ describe("My Games page", () => {
     render(<MyMatchesPage />);
 
     expect(screen.getByText("انتهت صلاحية الجلسة")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /كمّل المباراة/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /كمّلوا المباراة/ })).toBeNull();
   });
 
   it("writes a setup-only replay draft that lands one confirm from the room", () => {
@@ -172,7 +172,7 @@ describe("My Games page", () => {
       isError: false,
     };
     render(<MyMatchesPage />);
-    fireEvent.click(screen.getByRole("button", { name: /العب مرة ثانية/ }));
+    fireEvent.click(screen.getByRole("button", { name: /نبغى ثأر!/ }));
 
     expect(state.writeDraft).toHaveBeenCalledOnce();
     const draft = state.writeDraft.mock.calls[0][0];

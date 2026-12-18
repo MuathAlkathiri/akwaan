@@ -82,7 +82,7 @@ export function OtpCodeInput({
   };
 
   return (
-    <div className="flex justify-center gap-1.5 sm:gap-2" dir="ltr">
+    <div className="flex justify-center gap-2 sm:gap-2.5" dir="ltr" role="group" aria-label="رمز الدخول">
       {digits.map((digit, index) => (
         <input
           key={index}
@@ -105,11 +105,9 @@ export function OtpCodeInput({
           aria-label={`الرقم ${index + 1} من ${LENGTH}`}
           data-testid={`otp-digit-${index}`}
           className={[
-            "h-[60px] min-w-0 flex-1 rounded-[14px] border-[3px] bg-white text-center text-h3 font-bold text-brand-navy sm:w-[52px] sm:flex-none",
+            "box-border h-[70px] min-w-0 flex-1 basis-0 rounded-[18px] border-[3px] border-[#1B173B] bg-white p-0 text-center font-body text-[30px] font-bold text-[#1B173B]",
             "focus:outline-none focus:ring-4 focus:ring-offset-0",
-            invalid
-              ? "border-brand-navy focus:ring-destructive/25"
-              : "border-brand-navy focus:bg-brand-lavender focus:ring-[hsl(var(--brand-purple))]",
+            invalid ? "focus:ring-[#FF7B6B]" : "focus:ring-[#D9B168]",
             disabled ? "opacity-50" : "",
           ].join(" ")}
         />

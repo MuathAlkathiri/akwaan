@@ -395,6 +395,28 @@ export function computeMatchTitles(input: {
 }
 
 /**
+ * `computeMatchTitles` for a read path: a Match that has no roster, or whose
+ * stored results cannot be read, has no titles — `null`, never an error.
+ * Shared by the live snapshot and the owner's match list.
+ */
+export function readMatchTitles(input: {
+  results: readonly MatchTitlesResultInput[];
+  roster: MatchTitlesRoster | undefined;
+  matchWinnerTeamId: string | null;
+}): MatchTitles | null {
+  if (!input.roster) return null;
+  try {
+    return computeMatchTitles({
+      results: input.results,
+      roster: input.roster,
+      matchWinnerTeamId: input.matchWinnerTeamId,
+    });
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Most correct answers across the Match. A tie goes to the player whose team
  * won the Match; still tied (same team, or a tied Match), to whoever reached
  * that count first — the instant of their last correct answer, or the end of

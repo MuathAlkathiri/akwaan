@@ -5,7 +5,9 @@ import {
   OwnedSessionRef,
   OwnedSessionStatus,
 } from '../../live-game-sessions/domain/live-game-session.repository';
+import { LiveSessionMatchTitles } from '../../live-game-sessions/application/live-session-match.projection';
 import { ScoringService } from '../../scoring/application/scoring.service';
+import { MatchTitlesRoster, readMatchTitles } from '../domain/match-titles';
 import { MatchStatus } from '../domain/match.constants';
 import {
   MATCH_REPOSITORY,
@@ -65,6 +67,12 @@ export interface MyMatchSummary {
   }>;
   progress: { completedChallenges: number; totalChallenges: number };
   result?: { winnerTeamId: string | null; tie: boolean };
+  /**
+   * Completed Matches only: the same MVP the end-of-Match screen shows
+   * (`snapshot.match.titles.mvp`). `null` for a Match stored before player
+   * data existed, or whose session can no longer be read.
+   */
+  mvp?: LiveSessionMatchTitles['mvp'];
 }
 
 export interface MyMatchesPage {
@@ -103,6 +111,7 @@ export class ListMyMatches {
       limit: input.limit,
     });
     const now = input.now ?? new Date();
+    const rosters = await this.rostersFor(page.completed);
     return {
       active: page.active.flatMap((match) => {
         const session = bySession.get(match.liveSessionId);
@@ -110,7 +119,16 @@ export class ListMyMatches {
       }),
       completed: page.completed.flatMap((match) => {
         const session = bySession.get(match.liveSessionId);
-        return session ? [this.compose(match, session, now)] : [];
+        return session
+          ? [
+              this.compose(
+                match,
+                session,
+                now,
+                rosters.get(match.liveSessionId),
+              ),
+            ]
+          : [];
       }),
       pagination: {
         page: input.page,
@@ -121,10 +139,43 @@ export class ListMyMatches {
     };
   }
 
+  /**
+   * The rosters of the page's completed Matches that carry player data, in
+   * one read. A roster that cannot be read only costs that Match its MVP.
+   */
+  private async rostersFor(
+    completed: readonly MatchListRecord[],
+  ): Promise<Map<string, MatchTitlesRoster>> {
+    const sessionIds = [
+      ...new Set(
+        completed
+          .filter((match) =>
+            (match.challengeResults ?? []).some(
+              (result) => result.details?.playerStats,
+            ),
+          )
+          .map((match) => match.liveSessionId),
+      ),
+    ];
+    if (!sessionIds.length) return new Map();
+    try {
+      const rows = await this.sessions.findTitleRosters(sessionIds);
+      return new Map(
+        rows.map((row) => [
+          row.sessionId,
+          { participants: row.participants, teams: row.teams },
+        ]),
+      );
+    } catch {
+      return new Map();
+    }
+  }
+
   private compose(
     match: MatchListRecord,
     session: OwnedSessionRef,
     now: Date,
+    roster?: MatchTitlesRoster,
   ): MyMatchSummary {
     const ledger = this.scoring.restoreLedger(match.scoreEvents);
     const resumeState = classifyMatchResumeState({
@@ -155,6 +206,7 @@ export class ListMyMatches {
       ? Math.max(...teams.map((team) => team.signedScore))
       : 0;
     const leaders = teams.filter((team) => team.signedScore === best);
+    const winnerTeamId = leaders.length === 1 ? leaders[0].id : null;
     return {
       matchId: match.matchId,
       liveSessionId: match.liveSessionId,
@@ -176,10 +228,13 @@ export class ListMyMatches {
       progress: { completedChallenges, totalChallenges },
       ...(match.status === MatchStatus.COMPLETED
         ? {
-            result: {
-              winnerTeamId: leaders.length === 1 ? leaders[0].id : null,
-              tie: leaders.length !== 1,
-            },
+            result: { winnerTeamId, tie: leaders.length !== 1 },
+            mvp:
+              readMatchTitles({
+                results: match.challengeResults ?? [],
+                roster,
+                matchWinnerTeamId: winnerTeamId,
+              })?.mvp ?? null,
           }
         : {}),
     };

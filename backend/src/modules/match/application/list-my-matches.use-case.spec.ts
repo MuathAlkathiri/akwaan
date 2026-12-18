@@ -196,4 +196,207 @@ describe('ListMyMatches', () => {
     expect(findPage.mock.calls[0][0].sessionIds).toEqual(['session-b']);
     expect(findPage.mock.calls[0][0].sessionIds).not.toContain('session-a');
   });
+
+  describe('MVP on completed Matches', () => {
+    const completedRef = (sessionId: string) => ({
+      sessionId,
+      status: 'finished',
+      expiresAt: new Date(NOW.getTime() + 60_000),
+    });
+    const withStats = (matchId: string, liveSessionId: string) =>
+      record({
+        matchId,
+        liveSessionId,
+        status: 'completed',
+        stage: 'match_complete',
+        completedAt: NOW,
+        challengeResults: [
+          {
+            challengeKey: 'bomb',
+            completedAt: NOW,
+            details: {
+              playerStats: { p1: { correct: 4 }, p2: { correct: 2 } },
+            },
+          },
+        ],
+      });
+    const roster = (sessionId: string) => ({
+      sessionId,
+      participants: [
+        { id: 'p1', displayName: 'Sara', avatarKey: 'cat', teamId: 'team-1' },
+        { id: 'p2', displayName: 'Omar', teamId: 'team-2' },
+      ],
+      teams: [
+        { id: 'team-1', name: 'الصقور' },
+        { id: 'team-2', name: 'النمور' },
+      ],
+    });
+
+    function build(input: {
+      active?: MatchListRecord[];
+      completed: MatchListRecord[];
+      refs: Array<{ sessionId: string; status: string; expiresAt: Date }>;
+      findTitleRosters: jest.Mock;
+    }) {
+      return new ListMyMatches(
+        {
+          findOwnedSessionRefs: jest.fn().mockResolvedValue(input.refs),
+          findTitleRosters: input.findTitleRosters,
+        } as unknown as LiveGameSessionRepository,
+        {
+          findListPageBySessionIds: jest.fn().mockResolvedValue({
+            active: input.active ?? [],
+            completed: input.completed,
+            completedTotal: input.completed.length,
+          }),
+        } as unknown as MatchRepository,
+        new ScoringService(new ScoringRuleRegistry()),
+      );
+    }
+
+    it('adds the snapshot-shaped MVP, loading every roster in one batched read', async () => {
+      const findTitleRosters = jest
+        .fn()
+        .mockResolvedValue([roster('session-1'), roster('session-2')]);
+      const useCase = build({
+        completed: [
+          withStats('match-1', 'session-1'),
+          withStats('match-2', 'session-2'),
+          withStats('match-3', 'session-1'),
+        ],
+        refs: [completedRef('session-1'), completedRef('session-2')],
+        findTitleRosters,
+      });
+
+      const result = await useCase.execute({
+        controllerActorId: 'user-a',
+        page: 1,
+        limit: 10,
+        now: NOW,
+      });
+
+      expect(findTitleRosters).toHaveBeenCalledTimes(1);
+      expect(findTitleRosters).toHaveBeenCalledWith(['session-1', 'session-2']);
+      expect(result.completed).toHaveLength(3);
+      for (const summary of result.completed) {
+        expect(summary.mvp).toEqual({
+          holder: {
+            kind: 'player',
+            participantId: 'p1',
+            name: 'Sara',
+            avatarKey: 'cat',
+            teamId: 'team-1',
+          },
+          correct: 4,
+          statAr: '4 أجوبة صح في المباراة',
+        });
+      }
+    });
+
+    it('gives the MVP to a captained team as a team', async () => {
+      const captained = roster('session-1');
+      captained.teams[0] = {
+        ...captained.teams[0],
+        captainParticipantId: 'p1',
+      } as (typeof captained.teams)[number];
+      const useCase = build({
+        completed: [withStats('match-1', 'session-1')],
+        refs: [completedRef('session-1')],
+        findTitleRosters: jest.fn().mockResolvedValue([captained]),
+      });
+
+      const result = await useCase.execute({
+        controllerActorId: 'user-a',
+        page: 1,
+        limit: 10,
+        now: NOW,
+      });
+
+      expect(result.completed[0].mvp?.holder).toEqual({
+        kind: 'team',
+        teamId: 'team-1',
+        name: 'الصقور',
+      });
+    });
+
+    it('returns null for an old Match without player data and skips the roster read', async () => {
+      const findTitleRosters = jest.fn();
+      const old = record({
+        matchId: 'match-old',
+        liveSessionId: 'session-old',
+        status: 'completed',
+        stage: 'match_complete',
+        completedAt: NOW,
+        challengeResults: [
+          { challengeKey: 'bomb', completedAt: NOW, details: {} },
+        ],
+      });
+      const useCase = build({
+        completed: [old, { ...old, matchId: 'match-older' }],
+        refs: [completedRef('session-old')],
+        findTitleRosters,
+      });
+
+      const result = await useCase.execute({
+        controllerActorId: 'user-a',
+        page: 1,
+        limit: 10,
+        now: NOW,
+      });
+
+      expect(findTitleRosters).not.toHaveBeenCalled();
+      expect(result.completed.map((summary) => summary.mvp)).toEqual([
+        null,
+        null,
+      ]);
+    });
+
+    it('returns null when the session is gone or its roster cannot be read', async () => {
+      const missing = build({
+        completed: [withStats('match-1', 'session-gone')],
+        refs: [completedRef('session-gone')],
+        findTitleRosters: jest.fn().mockResolvedValue([]),
+      });
+      const failing = build({
+        completed: [withStats('match-1', 'session-1')],
+        refs: [completedRef('session-1')],
+        findTitleRosters: jest.fn().mockRejectedValue(new Error('down')),
+      });
+      const input = {
+        controllerActorId: 'user-a',
+        page: 1,
+        limit: 10,
+        now: NOW,
+      };
+
+      expect((await missing.execute(input)).completed[0].mvp).toBeNull();
+      expect((await failing.execute(input)).completed[0].mvp).toBeNull();
+    });
+
+    it('has no MVP field on an active Match', async () => {
+      const findTitleRosters = jest.fn();
+      const useCase = build({
+        active: [record()],
+        completed: [],
+        refs: [
+          {
+            sessionId: 'session-a',
+            status: 'active',
+            expiresAt: new Date(NOW.getTime() + 60_000),
+          },
+        ],
+        findTitleRosters,
+      });
+
+      const result = await useCase.execute({
+        controllerActorId: 'user-a',
+        page: 1,
+        limit: 10,
+        now: NOW,
+      });
+
+      expect(result.active[0]).not.toHaveProperty('mvp');
+      expect(findTitleRosters).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -25,6 +25,22 @@ export interface OwnedSessionRef {
   expiresAt: Date;
 }
 
+/**
+ * Who played in a session, as the end-of-Match titles read it: names, the
+ * character, the team, and each team's captain. Nothing private (no tokens,
+ * no presence) — the same fields the live snapshot already shows every screen.
+ */
+export interface SessionTitleRoster {
+  sessionId: string;
+  participants: Array<{
+    id: string;
+    displayName: string;
+    avatarKey?: string;
+    teamId?: string;
+  }>;
+  teams: Array<{ id: string; name: string; captainParticipantId?: string }>;
+}
+
 export interface LiveGameSessionRepository {
   create(session: LiveGameSession): Promise<void>;
   findById(sessionId: string): Promise<LiveGameSession | null>;
@@ -34,6 +50,11 @@ export interface LiveGameSessionRepository {
    * `controllerActorId`, never a client-supplied filter.
    */
   findOwnedSessionRefs(controllerActorId: string): Promise<OwnedSessionRef[]>;
+  /**
+   * The title rosters of these sessions, in one read. A session that is not
+   * stored is simply absent from the result.
+   */
+  findTitleRosters(sessionIds: string[]): Promise<SessionTitleRoster[]>;
   /**
    * Unexpired Bomb sessions currently counting down (`ready`). Presence
    * reconciliation's backstop: such a session has no gameplay runtime yet, and

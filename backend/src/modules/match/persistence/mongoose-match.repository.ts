@@ -120,7 +120,15 @@ export class MongooseMatchRepository implements MatchRepository {
         .lean()
         .exec(),
       this.model
-        .find({ ...ownerFilter, status: MatchStatus.COMPLETED }, projection)
+        .find(
+          { ...ownerFilter, status: MatchStatus.COMPLETED },
+          {
+            ...projection,
+            'challengeResults.challengeKey': 1,
+            'challengeResults.completedAt': 1,
+            'challengeResults.details.playerStats': 1,
+          },
+        )
         .sort({ completedAt: -1, matchId: -1 })
         .skip((input.page - 1) * input.limit)
         .limit(input.limit)
@@ -139,6 +147,9 @@ export class MongooseMatchRepository implements MatchRepository {
       teams: (row.teams ?? []) as MatchListRecord['teams'],
       occurrences: (row.occurrences ?? []) as MatchListRecord['occurrences'],
       scoreEvents: (row.scoreEvents ?? []) as unknown[],
+      ...(Array.isArray(row.challengeResults)
+        ? { challengeResults: listResultsOf(row.challengeResults) }
+        : {}),
       createdAt: new Date(row.createdAt as Date),
       updatedAt: new Date((row.updatedAt ?? row.createdAt) as Date),
       ...(row.completedAt
@@ -327,4 +338,28 @@ export class MongooseMatchRepository implements MatchRepository {
         : undefined,
     };
   }
+}
+
+/** The stored results as the owner list reads them; malformed rows are skipped. */
+function listResultsOf(
+  raw: unknown[],
+): NonNullable<MatchListRecord['challengeResults']> {
+  return raw.flatMap((entry) => {
+    if (!entry || typeof entry !== 'object') return [];
+    const result = entry as Record<string, unknown>;
+    if (typeof result.challengeKey !== 'string') return [];
+    const details = result.details;
+    return [
+      {
+        challengeKey: result.challengeKey,
+        details:
+          details && typeof details === 'object' && !Array.isArray(details)
+            ? (details as Record<string, unknown>)
+            : undefined,
+        ...(result.completedAt
+          ? { completedAt: new Date(result.completedAt as Date) }
+          : {}),
+      },
+    ];
+  });
 }

@@ -42,9 +42,9 @@ import {
 } from '../domain/match.constants';
 import { unifiedMatchBoardPolicy } from '../domain/unified-match-board.policy';
 import {
-  computeMatchTitles,
   MatchTitles,
   MatchTitlesRoster,
+  readMatchTitles,
 } from '../domain/match-titles';
 import {
   MATCH_REPOSITORY,
@@ -671,15 +671,11 @@ export class MatchSnapshotComposer
     ) {
       return null;
     }
-    try {
-      return computeMatchTitles({
-        results: match.challengeResults,
-        roster,
-        matchWinnerTeamId: match.result().winnerTeamId,
-      });
-    } catch {
-      return null;
-    }
+    return readMatchTitles({
+      results: match.challengeResults,
+      roster,
+      matchWinnerTeamId: match.result().winnerTeamId,
+    });
   }
 
   private result(match: Match): LiveSessionMatchProjection['result'] {

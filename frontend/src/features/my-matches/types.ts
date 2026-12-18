@@ -1,3 +1,5 @@
+import type { MatchTitleHolder } from "@/features/live-game-session/match/types/match";
+
 export type MatchResumeState =
   "resumable" | "session_expired" | "session_terminal";
 
@@ -24,6 +26,20 @@ export interface MyMatchSummary {
   }>;
   progress: { completedChallenges: number; totalChallenges: number };
   result?: { winnerTeamId: string | null; tie: boolean };
+  /**
+   * The Match's MVP, worked out from its stored results. Completed Matches
+   * only; null (or absent, from an older backend) when it cannot be told.
+   */
+  mvp?: MyMatchMvp | null;
+  /** A short number to quote when reporting a problem, when the server has one. */
+  matchNumber?: string;
+}
+
+export interface MyMatchMvp {
+  holder: MatchTitleHolder;
+  correct: number;
+  /** «14 جواب صح في المباراة». */
+  statAr: string;
 }
 
 export interface MyMatchesPage {
