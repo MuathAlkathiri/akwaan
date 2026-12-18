@@ -2,9 +2,6 @@ import { comboRevealAdapter } from "./adapters/combo";
 import { ekshifniRevealAdapter } from "./adapters/ekshifni";
 import { firstNoteRevealAdapter } from "./adapters/first-note";
 import { laTahriqhaRevealAdapter } from "./adapters/la-tahriqha";
-import { marhalaRevealAdapter } from "./adapters/marhala";
-import { movingXoRevealAdapter } from "./adapters/moving-xo";
-import { oddPieceRevealAdapter } from "./adapters/odd-piece";
 import { oneClueRevealAdapter } from "./adapters/one-clue";
 import type { RevealMoment } from "./reveal-moment";
 
@@ -25,12 +22,9 @@ export type RevealAdapter = (
 export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
   "one-clue": oneClueRevealAdapter,
   combo: comboRevealAdapter,
-  marhala: marhalaRevealAdapter,
-  "odd-piece": oddPieceRevealAdapter,
   ekshifni: ekshifniRevealAdapter,
   "la-tahriqha": laTahriqhaRevealAdapter,
   "first-note": firstNoteRevealAdapter,
-  "moving-xo": movingXoRevealAdapter,
 };
 
 /**
@@ -46,6 +40,12 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
     "the reveal track held by the server between items (closest-tv-screen, redesign batch 2, owner 2026-12-18)",
   laqatha:
     "the movie's own reveal held by the server between movies (laqatha-tv-screen, redesign batch 4, owner 2026-12-18)",
+  "odd-piece":
+    "the picture's own reveal — taps, ring and the two crops — held by the server between pictures (odd-piece-tv-screen, redesign batch 5, owner 2026-12-18)",
+  "moving-xo":
+    "the room's screen draws the wrong answer, the move and الحسم as their own beats (moving-xo-screen, redesign batch 5, owner 2026-12-18)",
+  marhala:
+    "the room's screen draws the verdict, the dice, the hops and the ladder or slide as their own beats (marhala-screen, redesign batch 5, owner 2026-12-18)",
   "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",
   rakkibha:
     "cancelled by the owner (2026-12-05); isolated, kept for possible reuse",

@@ -121,7 +121,6 @@ describe("qassa-athar explainer scene", () => {
         "خمّنوا حيوان. فيه حيوان مخفي، وكل فريق يخمّن في دوره من الجوال.",
       ),
     ).toBeInTheDocument();
-    expect(screen.getAllByTestId("qassa-athar-panel")).toHaveLength(3);
     expect(screen.getByTestId("qassa-athar-table")).toBeInTheDocument();
     expect(screen.queryByTestId("qassa-athar-row-1")).toBeNull();
     expect(screen.getByTestId("qassa-athar-turn-row")).toBeInTheDocument();
@@ -137,9 +136,8 @@ describe("qassa-athar explainer scene", () => {
       "data-verdict",
       "higher",
     );
-    expect(screen.getAllByTestId("qassa-athar-summary")).toHaveLength(2);
-    expect(screen.queryByTestId("qassa-athar-search")).toBeNull();
-    expect(screen.queryByTestId("qassa-athar-reveal")).toBeNull();
+    expect(screen.getAllByTestId("qassa-athar-chips").length).toBeGreaterThan(0);
+    expect(screen.queryByTestId("ryo-phone-after")).toBeNull();
     expect(view.container.textContent).not.toContain(hiddenName);
 
     // Step 3: the winning row, the animal and the points it paid.
@@ -148,13 +146,9 @@ describe("qassa-athar explainer scene", () => {
       "data-correct",
       "true",
     );
-    const reveals = screen.getAllByTestId("qassa-athar-reveal");
-    expect(reveals.length).toBeGreaterThan(0);
-    for (const reveal of reveals) {
-      expect(reveal).toHaveAttribute("data-outcome", "won");
-      expect(reveal).toHaveTextContent(hiddenName);
-      expect(reveal).toHaveTextContent("+ نقطتين");
-    }
+    expect(screen.getByTestId("qassa-athar-tv-won")).toBeInTheDocument();
+    expect(screen.getByTestId("play-title")).toHaveTextContent(hiddenName);
+    expect(screen.getByTestId("play-subtitle")).toHaveTextContent("نقطتين");
     expect(view.container.textContent).not.toMatch(/سلايدر/);
   });
 });

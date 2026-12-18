@@ -43,12 +43,16 @@ export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
  * does not take a row of its own under a full-height stage.
  */
 const ABORT_IN_TOP_ROW_MODES: ReadonlySet<string> = new Set([
+  "marhala",
+  "odd-piece",
   "read-your-opponent",
   "combo",
   "laqatha",
   "bomb",
   "closest",
   "top-5",
+  "qassa-athar",
+  "moving-xo",
 ]);
 
 /**

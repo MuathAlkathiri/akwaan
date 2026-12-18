@@ -1,1066 +1,596 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { BidiText } from "@/components/akwaan/bidi-text";
-import { Loader2, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { getMediaUrl } from "@/lib/api/media-url";
-import { cn } from "@/lib/utils";
+import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { runtimeScopeName } from "../match/components/scope-tab";
+import { DrawnPhone } from "../match/components/stage/drawn-phone";
+import type { FieldTeam } from "../match/components/stage/play-field";
 import {
-  ScopeTab,
-  runtimeScopeName,
-  scopeHostClass,
-} from "../match/components/scope-tab";
-import { teamIdentityOf } from "@/lib/team-identity";
-import { ChallengeCountdown } from "../match/components/challenge-countdown";
+  usePlaySound,
+  type PlaySoundName,
+} from "../match/components/stage/play-sound";
+import { useStageRayColor } from "../match/components/stage/stage-context";
 import {
-  ChallengeContextStrip,
-  TeamDot,
-  useChallengeContext,
-} from "../match/components/challenge-context-strip";
+  challengeCountWindow,
+  countStartOnDevice,
+  type ChallengeCountWindow,
+  type CountStep,
+} from "../match/components/stage/challenge-count";
+import { ChallengeTvCount } from "../match/components/stage/challenge-count-screens";
 import {
   MarhalaBoard,
-  MarhalaBoardLegend,
+  type MarhalaTokenMotion,
 } from "../match/components/marhala-board";
-import { MarhalaMovementRoll } from "../match/components/marhala-movement-roll";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
+import { useLiveSessionClock } from "../hooks/live-session-clock-context";
+import { usePrefersReducedMotion } from "../hooks/use-marhala-turn-replay";
 import { useWaitingForNextQuestion } from "../hooks/use-recurring-question-transition";
 import {
-  useMarhalaTurnReplay,
-  usePrefersReducedMotion,
-} from "../hooks/use-marhala-turn-replay";
-import {
+  MARHALA_BANDS,
   MARHALA_CHALLENGE_NAME,
-  MARHALA_DIFFICULTY_LABEL,
+  MARHALA_DIFFICULTY_MS,
   MARHALA_FINISH_POSITION,
-  marhalaBandPreviews,
-  marhalaBandValues,
-  marhalaLastCheckpoint,
+  MARHALA_QUESTION_MS,
+  MARHALA_ROLL_MS,
+  marhalaBeatAt,
+  marhalaBeatPosition,
   marhalaPositionOf,
   marhalaPromptText,
+  marhalaSteps,
   readMarhalaView,
-  type MarhalaBandRisk,
+  type MarhalaBeat,
   type MarhalaView,
 } from "../match/marhala.presentation";
 import type { GameplayRuntimeSnapshot } from "../model";
+import {
+  MarhalaBoardCenter,
+  MarhalaLevelChips,
+  MarhalaOptionsRow,
+  MarhalaPlayerStatus,
+  MarhalaTimer,
+  MarhalaTvScreen,
+} from "./marhala-tv-screen";
+import {
+  MarhalaQuestionAudio,
+  MarhalaQuestionImage,
+} from "./marhala-question-media";
 
-const NAVY_BORDER = "border-[hsl(var(--brand-navy))]";
-const STICKER =
-  "border-[3px] border-[hsl(var(--brand-navy))] shadow-[7px_8px_0_hsl(var(--brand-navy))]";
+export { MarhalaQuestionAudio, MarhalaQuestionImage };
+
+/** «النرد 1 أو 2» / «النرد 2 إلى 4». */
+export function marhalaDiceLine(range: { min: number; max: number }): string {
+  if (range.max - range.min === 1) return `النرد ${range.min} أو ${range.max}`;
+  if (range.max === range.min) return `النرد ${range.min}`;
+  return `النرد ${range.min} إلى ${range.max}`;
+}
 
 /**
- * "المرحلة" on the shared screen — the board is the screen.
+ * The server's clock now, from the snapshot's timestamp and how long ago it
+ * arrived: the one clock the count and a turn's narration are read on, so
+ * every screen is on the same beat.
+ */
+export function useMarhalaServerNow(): {
+  serverNowMs: number | undefined;
+  anchorMs: number;
+  receivedAtMs: number | undefined;
+} {
+  const { snapshot, snapshotReceivedAtMs } = useLiveSession();
+  const nowMs = useLiveSessionClock();
+  const anchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
+  const serverNowMs = Number.isFinite(anchorMs)
+    ? anchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
+    : undefined;
+  return { serverNowMs, anchorMs, receivedAtMs: snapshotReceivedAtMs };
+}
+
+/** «3، 2، 1، يلا!» before the first choice of the race, on the server's clock. */
+export function marhalaCountWindow(
+  view: MarhalaView,
+  serverNowMs: number | undefined,
+): ChallengeCountWindow | undefined {
+  if (
+    view.phase !== "difficulty-choice" ||
+    view.lastTurn ||
+    !view.visibleFrom ||
+    serverNowMs === undefined
+  )
+    return undefined;
+  return challengeCountWindow({ visibleFrom: view.visibleFrom, serverNowMs });
+}
+
+/** The narration of the last resolved turn, if it is still running. */
+export function marhalaCurrentBeat(
+  view: MarhalaView,
+  serverNowMs: number | undefined,
+): MarhalaBeat | undefined {
+  const turn = view.lastTurn;
+  if (!turn?.resolvedAt || serverNowMs === undefined) return undefined;
+  return marhalaBeatAt(turn, serverNowMs - Date.parse(turn.resolvedAt));
+}
+
+/**
+ * «المرحلة»'s sounds on the room's screen: the count, a new question, the
+ * verdict, the dice, a hop per station (`i` = the step), the ladder and the
+ * slide. Only changes this screen saw are heard; phones never sound.
+ */
+function useMarhalaTvSounds(input: {
+  enabled: boolean;
+  view: MarhalaView;
+  beat: MarhalaBeat | undefined;
+}): { onCountStep: (step: CountStep) => void } {
+  const play = usePlaySound();
+  const { enabled, view, beat } = input;
+  const sound = useCallback(
+    (name: PlaySoundName, i?: number) => {
+      if (enabled) play(name, i);
+    },
+    [enabled, play],
+  );
+  const beatKey = beat
+    ? `${beat.turn.turnNumber}:${beat.kind}:${beat.kind === "hop" ? beat.step : ""}`
+    : "";
+  const questionKey =
+    view.phase === "question" ? `${view.turnNumber}:question` : "";
+  const previous = useRef<{ beat: string; question: string } | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = { beat: beatKey, question: questionKey };
+    if (!before) return;
+    if (questionKey && questionKey !== before.question) sound("question");
+    if (!beat || beatKey === before.beat) return;
+    if (beat.kind === "miss") {
+      sound(beat.turn.resolvedBy === "timeout" ? "timeup" : "wrong");
+    } else if (beat.kind === "dice") {
+      sound("right");
+      sound("dice");
+    } else if (beat.kind === "hop") {
+      sound("hop", beat.step - 1);
+    } else if (beat.kind === "effect") {
+      sound(beat.tile === "boost" ? "climb" : "slide");
+    }
+  }, [beatKey, questionKey, beat, sound]);
+  const onCountStep = useCallback(
+    (step: CountStep) => sound("count", step),
+    [sound],
+  );
+  return { onCountStep };
+}
+
+/**
+ * "المرحلة" on the shared screen (batch 5): the board between the two teams,
+ * the level choice, the question with its four choices across the top, and
+ * the narration of each turn — the dice, a hop per station, the ladder or the
+ * slide. Display only: every decision is a phone's.
  *
- * The approved layout (design canvas, `TVMarhala`): the navy context strip, the
- * board in its own card with the legend under it, and a lavender side panel that
- * holds the turn, whatever the turn is waiting on, and where both teams stand.
- * The mechanic's whole decision is spatial, so the question sits beside the
- * board and never on top of it.
- *
- * Everything here is read from the projection: positions, whose turn it is, which
- * bands the server still has content for, the prompt, the clock, and the committed
- * record of the last turn. Nothing is predicted.
+ * Everything is read from the projection and the server's clock: positions,
+ * whose turn it is, the prompt, the clock, and the committed record of the last
+ * turn, narrated from the moment it resolved. Nothing is predicted.
  */
 export function MarhalaScreen({
   runtime,
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
+  // One stable root for every state; `contents` keeps it out of the layout.
+  const phase = runtime.modeState.phase;
+  return (
+    <div
+      data-testid="marhala-screen"
+      data-marhala-phase={typeof phase === "string" ? phase : undefined}
+      className="contents"
+    >
+      <MarhalaScreenBody runtime={runtime} />
+    </div>
+  );
+}
+
+function MarhalaScreenBody({
+  runtime,
+}: {
+  runtime: GameplayRuntimeSnapshot;
+}) {
   const { snapshot } = useLiveSession();
-  const context = useChallengeContext();
+  const rayColor = useStageRayColor();
+  const reducedMotion = usePrefersReducedMotion();
   const view = useMemo(
     () => readMarhalaView(runtime.modeState),
     [runtime.modeState],
   );
-  const reducedMotion = usePrefersReducedMotion();
-  const replay = useMarhalaTurnReplay({
-    positions: view.positions,
-    ...(view.lastTurn ? { lastTurn: view.lastTurn } : {}),
-    reducedMotion,
-  });
+  const { serverNowMs, anchorMs, receivedAtMs } = useMarhalaServerNow();
+  const countWindow = marhalaCountWindow(view, serverNowMs);
+  const beat = countWindow ? undefined : marhalaCurrentBeat(view, serverNowMs);
   const remainingMs = useInteractionDeadline(
     view.deadlineAt,
     view.phase === "completed",
   );
-  // The pawn is the character its player picked in the lobby: the turn-holder's
-  // when this team holds the turn, otherwise the team's first player, so both
-  // pawns are always somebody rather than a letter.
-  const teams = (snapshot?.teams ?? []).map((team) => ({
-    id: team.id,
-    name: team.name,
-    avatarKey:
-      snapshot?.participants.find(
-        (participant) =>
-          participant.teamId === team.id &&
-          participant.id === view.assignedParticipantId,
-      )?.avatarKey ??
-      snapshot?.participants.find(
-        (participant) => participant.teamId === team.id && participant.avatarKey,
-      )?.avatarKey,
-  }));
-  const teamName = (id: string) =>
-    teams.find((team) => team.id === id)?.name ?? "الفريق";
-  const activeIdentity = teamIdentityOf(view.activeTeamId, teams);
-  // Between two questions the board, the pawns and the header are exactly what
-  // the room should keep looking at; only the side panel is between states.
+  const { onCountStep } = useMarhalaTvSounds({ enabled: true, view, beat });
+  // Between two questions only the question waits: the board stays up and
+  // nothing answerable survives into the gap.
   const waitingForNext = useWaitingForNextQuestion();
-  const done = view.phase === "completed";
-  const activeName = teamName(view.activeTeamId);
 
-  const status = done
-    ? "انتهى التحدي"
-    : replay.replaying
-      ? "عيونكم على اللوحة…"
-      : waitingForNext || view.phase === "question-pending"
-        ? "نجهّز السؤال…"
-        : view.phase === "question"
-          ? `${activeName} يجاوبون من جوالهم…`
-          : `${activeName} يختارون مستوى السؤال…`;
+  const allTeams = snapshot?.teams ?? [];
+  const teamName = (teamId?: string | null) =>
+    allTeams.find((team) => team.id === teamId)?.name ?? "الفريق";
+  const slotOf = (teamId?: string | null): TeamSlot =>
+    teamIdentityOf(teamId ?? undefined, allTeams).slot;
+  const person = (id?: string | null) =>
+    id ? snapshot?.participants.find((entry) => entry.id === id) : undefined;
+  const stageTeamIds = (
+    view.teamIds.length >= 2 ? view.teamIds : allTeams.map((team) => team.id)
+  ).slice(0, 2);
+  const scope = runtimeScopeName(runtime);
 
-  return (
-    <section
-      dir="rtl"
-      data-testid="marhala-screen"
-      data-marhala-phase={view.phase}
-      className="flex min-h-0 flex-1 flex-col gap-[18px]"
-    >
-      <ChallengeContextStrip
-        {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
-        title={context.title ?? MARHALA_CHALLENGE_NAME}
-        aside={
-          <p className="text-body font-bold lg:text-lead">
-            أول فريق يوصل النهاية يفوز
-          </p>
-        }
+  if (countWindow) {
+    const startAt = countStartOnDevice(countWindow, anchorMs, receivedAtMs);
+    return stageTeamIds.length === 2 ? (
+      <ChallengeTvCount
+        title={MARHALA_CHALLENGE_NAME}
+        testId="marhala-tv-count"
+        teams={stageTeamIds.map((id) => ({ id, slot: slotOf(id) }))}
+        startAt={startAt}
+        rayColor={rayColor}
+        onStep={onCountStep}
       />
-
-      <div className="flex min-h-0 flex-1 flex-col gap-7 lg:flex-row lg:items-stretch">
-        <main
-          className={cn(
-            "flex min-w-0 flex-1 flex-col items-center justify-center gap-2.5 rounded-[28px] bg-brand-paper px-[18px] py-3.5",
-            STICKER,
-          )}
-        >
-          <MarhalaBoard
-            // The board takes the width it is given. Fitting the whole stage
-            // to a short screen is FitStage's job, which zooms board and panel
-            // together; capping the board by the viewport here as well only
-            // left it small in a large empty card.
-            teams={teams}
-            positions={replay.positions}
-            activeTeamId={view.activeTeamId}
-            // Only during the movement beat. A calm board is sixteen readable
-            // stations; whose turn it is already sits in the panel beside it.
-            {...(replay.replaying && replay.phase !== "answer"
-              ? {
-                  centre: (
-                    <BoardCentre
-                      view={view}
-                      teamName={teamName}
-                      movement={replay.movement}
-                      rolling={replay.phase === "reveal"}
-                      reducedMotion={reducedMotion}
-                      {...(replay.effect ? { effect: replay.effect } : {})}
-                    />
-                  ),
-                }
-              : {})}
-            {...(replay.effect ? { effect: replay.effect } : {})}
-            {...(replay.travellingTeamId
-              ? { travellingTeamId: replay.travellingTeamId }
-              : {})}
-          />
-          <MarhalaBoardLegend />
-        </main>
-
-        <aside
-          className={cn(
-            // Wide enough that a long question wraps into a few lines rather than
-            // a tall column the board has to stretch beside. Just under half:
-            // at 40% a hard question with four long choices was taller than a
-            // 1080p screen even at FitStage's smallest zoom, and the board
-            // beside it had height to spare.
-            "flex w-full flex-none flex-col gap-3 rounded-[28px] bg-brand-lavender p-[22px] lg:w-[clamp(400px,48%,760px)]",
-            STICKER,
-          )}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p
-              data-testid="marhala-turn-chip"
-              className={cn(
-                "inline-flex min-h-[44px] -rotate-2 items-center gap-2.5 rounded-full border-[3px] bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]",
-                NAVY_BORDER,
-              )}
-            >
-              {done ? (
-                "انتهى السباق"
-              ) : (
-                <>
-                  <TeamDot className={activeIdentity.dot} />
-                  دور {activeName}
-                </>
-              )}
-            </p>
-            {!waitingForNext &&
-              replay.phase !== "answer" &&
-              remainingMs !== undefined &&
-              view.phase === "question" && (
-                <ChallengeCountdown
-                  remainingMs={remainingMs}
-                  size="md"
-                  sound={view.media?.type !== "audio"}
-                />
-              )}
-          </div>
-          {!done && (
-            <p className="-mt-2 text-small font-semibold text-brand-slate">
-              الدور <span className="akwaan-numeral">{view.turnNumber}</span>
-            </p>
-          )}
-
-          {waitingForNext ? (
-            <NextQuestionPanel />
-          ) : replay.phase === "answer" && view.lastTurn ? (
-            // Answer truth first, movement second. The answer is the shared
-            // reveal card over the stage; this panel only waits for it, and the
-            // board beside it never leaves the screen for either beat.
-            null
-          ) : replay.replaying && replay.movement !== undefined ? (
-            <MovementReveal
-              movement={replay.movement}
-              teamName={teamName(view.lastTurn?.teamId ?? "")}
-              effect={replay.effect}
-            />
-          ) : view.phase === "difficulty-choice" ? (
-            <DecisionPanel view={view} />
-          ) : view.phase === "question-pending" ? (
-            <PendingPanel view={view} />
-          ) : view.phase === "question" ? (
-            <QuestionPanel view={view} scope={runtimeScopeName(runtime)} />
-          ) : (
-            <TerminalPanel view={view} teamName={teamName} />
-          )}
-          {!replay.replaying && view.lastTurn && !done && (
-            <LastTurnLine view={view} teamName={teamName} />
-          )}
-
-          <StandingsStrip view={view} teams={teams} replay={replay.positions} />
-        </aside>
-      </div>
-
-      <p
-        data-testid="marhala-status-line"
-        role="status"
-        className="text-body font-semibold text-brand-slate"
-      >
-        {status}
-      </p>
-    </section>
-  );
-}
-
-/**
- * What each risk tier says out loud.
- *
- * The tier itself is ranked from the server's own movement ranges, so this table
- * only supplies the words — it never decides which band is the bold one. No
- * probability is stated anywhere: the runtime publishes none, and inventing one
- * would be a claim the mechanic cannot keep.
- */
-const BAND_RISK: Record<MarhalaBandRisk, string> = {
-  steady: "مضمون، بس الخطوة قصيرة",
-  balanced: "بين وبين",
-  bold: "مخاطرة، والخطوة كبيرة",
-};
-
-/**
- * Over the board, during the movement beat only: the die the *server* rolled,
- * then a word for the station that reacted. It never computes a value and never
- * holds state the board does not already have.
- */
-function BoardCentre({
-  view,
-  teamName,
-  movement,
-  rolling,
-  reducedMotion,
-  effect,
-}: {
-  view: MarhalaView;
-  teamName: (id: string) => string;
-  movement?: number;
-  rolling: boolean;
-  reducedMotion: boolean;
-  effect?: { position: number; kind: "boost" | "trap" };
-}) {
-  if (movement !== undefined) {
-    // The band the team actually elected on this turn, read off the committed
-    // record, and its values read off the server's ranges. The reel can only ever
-    // show numbers that band can produce.
-    const band = view.lastTurn?.difficulty;
-    const range = band ? view.movementRanges[band] : undefined;
-    return (
-      <div data-testid="marhala-centre-movement" className="space-y-2">
-        <MarhalaMovementRoll
-          values={range ? marhalaBandValues(range) : []}
-          result={movement}
-          rolling={rolling}
-          reducedMotion={reducedMotion}
-          teamName={teamName(view.lastTurn?.teamId ?? "")}
-        />
-        {effect && (
-          <p
-            data-testid="marhala-centre-effect"
-            className="font-display text-body font-black text-[hsl(var(--brand-navy))] sm:text-lead"
-          >
-            {effect.kind === "boost" ? "وقفوا على قفزة!" : "وقفوا على فخ!"}
-          </p>
-        )}
-      </div>
-    );
+    ) : null;
   }
-  if (view.phase === "completed") {
-    return (
-      <p className="text-small font-black text-brand-slate sm:text-lead">
-        انتهى السباق
-      </p>
-    );
-  }
-  return (
-    <div data-testid="marhala-centre-calm" className="space-y-0.5">
-      <p className="text-small font-bold text-brand-slate">
-        الدور <span className="akwaan-numeral">{view.turnNumber}</span>
-      </p>
-      <p className="text-small font-black leading-heading text-[hsl(var(--brand-navy))] sm:text-h3">
-        {teamName(view.activeTeamId)}
-      </p>
-    </div>
-  );
-}
+  if (stageTeamIds.length !== 2 || view.phase === "completed") return null;
 
-/**
- * The gap between two questions, on the shared screen.
- *
- * Deliberately small and deliberately empty of information: the board beside it
- * still holds every position, and the next question has not been revealed to
- * anyone yet.
- */
-function NextQuestionPanel() {
-  return (
-    <div
-      className={cn(
-        "flex items-center justify-center gap-2 rounded-2xl border-2 bg-white px-4 py-6",
-        NAVY_BORDER,
-      )}
-      data-testid="marhala-next-question"
-      role="status"
-      aria-live="polite"
-    >
-      <span
-        aria-hidden
-        className="size-2 animate-pulse rounded-full bg-[hsl(var(--brand-gold))] motion-reduce:animate-none"
-      />
-      <p className="text-small font-bold text-brand-slate">
-        السؤال الجاي بعد لحظة…
-      </p>
-    </div>
-  );
-}
+  const tilt = (index: number) => (index === 0 ? 4 : -4);
+  const holder = person(view.assignedParticipantId);
+  const holderName = holder?.displayName ?? teamName(view.activeTeamId);
+  const boardTeams = stageTeamIds.map((id) => ({ id, slot: slotOf(id) }));
 
-/** Where both teams stand, in words, beside the board that shows it. */
-function StandingsStrip({
-  view,
-  teams,
-  replay,
-}: {
-  view: MarhalaView;
-  teams: Array<{ id: string; name: string }>;
-  replay: Record<string, number>;
-}) {
-  return (
-    <ul
-      data-testid="marhala-standings"
-      className="mt-auto flex list-none flex-col gap-2"
-    >
-      {teams.map((team) => {
-        const identity = teamIdentityOf(team.id, teams);
-        const position = replay[team.id] ?? marhalaPositionOf(view, team.id);
-        const active = team.id === view.activeTeamId;
-        return (
-          <li
-            key={team.id}
-            data-testid={`marhala-standing-${team.id}`}
-            data-standing-active={active ? "true" : "false"}
-            className={cn(
-              "flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 rounded-[14px] border-2 bg-white px-3.5 py-3",
-              NAVY_BORDER,
-            )}
-          >
-            <span className="inline-flex min-w-0 items-center gap-2 text-body font-extrabold text-[hsl(var(--brand-navy))]">
-              <TeamDot className={identity.dot} size={14} />
-              <span className="truncate">{team.name}</span>
-            </span>
-            <span className="shrink-0 text-small font-semibold text-brand-slate">
-              المحطة <span className="akwaan-numeral">{position}</span> · آخر
-              حفظ{" "}
-              <span className="akwaan-numeral">
-                {marhalaLastCheckpoint(position)}
-              </span>
-            </span>
-          </li>
+  // ── A resolved turn, narrated ─────────────────────────────────────────────
+  if (beat) {
+    const turn = beat.turn;
+    const mover = turn.teamId;
+    const positions = { ...view.positions };
+    const at = marhalaBeatPosition(beat);
+    if (at !== undefined) positions[mover] = at;
+    const motion: MarhalaTokenMotion | undefined =
+      beat.kind === "hop"
+        ? "hop"
+        : beat.kind === "effect"
+          ? beat.tile === "boost"
+            ? "ladder"
+            : "slide"
+          : undefined;
+    const trail =
+      beat.kind === "hop"
+        ? Array.from({ length: beat.step + 1 }, (_u, i) => beat.from + i)
+        : beat.kind === "effect" || beat.kind === "settled"
+          ? Array.from(
+              { length: Math.max(0, beat.base - beat.from) + 1 },
+              (_u, i) => beat.from + i,
+            )
+          : undefined;
+    const reveal = view.revealQuestion;
+    const answer = turn.correctAnswer;
+    const options = reveal?.options;
+    const fieldTeam = (
+      teamId: string,
+      status: FieldTeam["status"],
+      phone: FieldTeam["phone"],
+    ): FieldTeam => ({
+      id: teamId,
+      name: teamName(teamId),
+      slot: slotOf(teamId),
+      status,
+      phone,
+      raised: teamId === mover,
+    });
+    const movement = turn.movement ?? 0;
+    const finished =
+      (beat.kind === "settled" || beat.kind === "effect") &&
+      beat.to >= MARHALA_FINISH_POSITION;
+    let title: string;
+    let subtitle: ReactNode | undefined;
+    let moverStatus: string;
+    let moverPhone: ReactNode;
+    const moverSlot = slotOf(mover);
+    const moverIndex = stageTeamIds.indexOf(mover);
+    if (beat.kind === "miss") {
+      title = marhalaPromptTextOf(reveal) ?? "غلطوا!";
+      subtitle =
+        options || !answer ? undefined : (
+          <>
+            الجواب{" "}
+            <strong className="text-[hsl(var(--brand-navy))]">
+              <bdi>{answer}</bdi>
+            </strong>
+          </>
         );
-      })}
-    </ul>
-  );
-}
-
-/**
- * The decision: three bands, each with the die it buys.
- *
- * A band the server has no unseen content for is shown as spent rather than
- * hidden, so the room can see why it is not an option.
- */
-function DecisionPanel({ view }: { view: MarhalaView }) {
-  const previews = marhalaBandPreviews(view);
-  return (
-    <div className="flex flex-col gap-4" data-testid="marhala-decision">
-      <div>
-        <h2 className="font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
-          اختاروا مستوى السؤال
-        </h2>
-        <p className="mt-1 text-body leading-prose text-brand-slate">
-          كل ما صعب السؤال كبر النرد. جاوبوا صح وارموا.
-        </p>
-      </div>
-      <ul className="flex list-none gap-2">
-        {previews.map((band) => (
-          <li
-            key={band.difficulty}
-            data-testid={`marhala-band-${band.difficulty}`}
-            data-band-available={band.available ? "true" : "false"}
-            className={cn(
-              "flex flex-1 flex-col items-center gap-0.5 rounded-2xl border-[3px] px-2 py-3 text-[hsl(var(--brand-navy))]",
-              band.available
-                ? cn("bg-white", NAVY_BORDER)
-                : "border-dashed border-brand-dash bg-brand-wash text-brand-slate",
-            )}
-          >
-            <span className="font-display text-h3 font-extrabold">
-              {band.label}
-            </span>
-            <span className="text-small font-semibold">النرد</span>
-            <span dir="ltr" className="akwaan-numeral text-h3 font-bold">
-              {band.range.min} – {band.range.max}
-            </span>
-            {band.available ? (
-              <span
-                className="text-center text-small font-semibold text-brand-slate"
-                data-testid={`marhala-band-${band.difficulty}-risk`}
-                data-band-risk={band.risk}
-              >
-                {BAND_RISK[band.risk]}
-              </span>
-            ) : (
-              <span
-                className="text-center text-small font-bold"
-                data-testid={`marhala-band-${band.difficulty}-spent`}
-              >
-                لا أسئلة جديدة
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** The band a team elected, and the die it bought. */
-function BandChip({ view }: { view: MarhalaView }) {
-  const band = view.selectedDifficulty;
-  if (!band) return null;
-  const range = view.movementRanges[band];
-  return (
-    <span
-      data-testid="marhala-selected-band"
-      className={cn(
-        "inline-flex min-h-[30px] items-center gap-1.5 self-start rounded-full border-2 bg-[hsl(var(--brand-gold))] px-3 text-small font-bold text-[hsl(var(--brand-navy))]",
-        NAVY_BORDER,
-      )}
-    >
-      سؤال {MARHALA_DIFFICULTY_LABEL[band]} · النرد
-      <span dir="ltr" className="akwaan-numeral">
-        {range.min} – {range.max}
-      </span>
-    </span>
-  );
-}
-
-/**
- * The server is drawing the question.
- *
- * Normally invisible — the draw is discharged inside the same request that commits
- * the choice — so this exists for the reconnect that legitimately lands on it. It
- * keeps the board and the chosen band and claims nothing else.
- */
-function PendingPanel({ view }: { view: MarhalaView }) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col gap-3 rounded-2xl border-2 bg-white p-4",
-        NAVY_BORDER,
-      )}
-      data-testid="marhala-pending"
-      role="status"
-    >
-      <BandChip view={view} />
-      <p className="flex items-center gap-2 text-body font-bold text-[hsl(var(--brand-navy))]">
-        <Loader2 className="size-4 animate-spin" aria-hidden />
-        نجهّز السؤال…
-      </p>
-    </div>
-  );
-}
-
-export function MarhalaQuestionImage({
-  url,
-  altText,
-}: {
-  url: string;
-  altText?: string;
-}) {
-  const [state, setState] = useState<"loading" | "loaded" | "unavailable">(
-    url ? "loading" : "unavailable",
-  );
-  // Each retry mounts a fresh <img>, which is what makes the browser ask again.
-  const [attempt, setAttempt] = useState(0);
-  const resolvedUrl = getMediaUrl(url);
-
-  return (
-    <div
-      data-testid="marhala-question-image"
-      className="relative mx-auto flex aspect-video w-full max-w-xl items-center justify-center overflow-hidden rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-wash"
-    >
-      {state === "loading" && (
-        <div
-          role="status"
-          className="absolute inset-0 flex animate-pulse items-center justify-center text-small font-bold text-brand-slate motion-reduce:animate-none"
-        >
-          نحمّل الصورة…
-        </div>
-      )}
-      {resolvedUrl && state !== "unavailable" && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={attempt}
-          src={resolvedUrl}
-          alt={altText || "صورة السؤال"}
-          className={cn(
-            "h-full w-full object-contain transition-opacity duration-300",
-            state === "loaded" ? "opacity-100" : "opacity-0",
-          )}
-          // A picture that finished before React attached `onLoad` (a page
-          // rendered on the server, a cached file) fires no load event left
-          // to hear, and the placeholder stayed up over a loaded picture.
-          ref={(image) => {
-            if (image?.complete && image.naturalWidth > 0)
-              setState((current) =>
-                current === "loading" ? "loaded" : current,
-              );
-          }}
-          onLoad={() => setState("loaded")}
-          onError={() => setState("unavailable")}
-        />
-      )}
-      {state === "unavailable" && (
-        // The same slot, saying what happened and offering the one thing that
-        // can fix it, instead of a blank box the room has to guess about.
-        <div
-          role="status"
-          data-testid="marhala-image-unavailable"
-          className="flex flex-col items-center gap-3 p-4 text-center"
-        >
-          <p className="text-body font-bold text-[hsl(var(--brand-navy))]">
-            ما قدرنا نحمّل الصورة
-          </p>
-          {resolvedUrl && (
-            <button
-              type="button"
-              data-testid="marhala-image-retry"
-              onClick={() => {
-                setAttempt((current) => current + 1);
-                setState("loading");
-              }}
-              className="inline-flex min-h-11 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
-            >
-              حاول مرة ثانية
-            </button>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/**
- * The one question-audio element, now able to take a server-authoritative replay.
- *
- * Every prop beyond `url` is optional and defaults to the behaviour this
- * component has always had, because مرحلة, ركّبها, إكس أو المتحرك and الأقرب all
- * render it and none of them replays, stops at a deadline or reports readiness.
- * اقرأ خصمك is the only caller that passes them.
- */
-export function MarhalaQuestionAudio({
-  url,
-  replaySignal,
-  stopped = false,
-  onReady,
-  onUnplayable,
-}: {
-  url: string;
-  /**
-   * A monotonic counter from authoritative state. Every *increase* restarts the
-   * clip; the first value seen is only a baseline. It is deliberately not a
-   * boolean or an event — a snapshot can be re-delivered, and a counter is what
-   * makes "the server has authorised one more replay than I have played"
-   * answerable from state alone.
-   */
-  replaySignal?: number;
-  /** The authoritative window has closed; playback must not continue past it. */
-  stopped?: boolean;
-  /** The clip can play. Fires once per source. */
-  onReady?: () => void;
-  /** The clip cannot play, so a barrier waiting on it must stop waiting. */
-  onUnplayable?: () => void;
-}) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hasError, setHasError] = useState(false);
-  const resolvedUrl = getMediaUrl(url);
-  // Readiness is reported at most once per source: a `canplay` that fires again
-  // after a seek is not a second arrival.
-  const reportedFor = useRef<string | null>(null);
-  const report = (callback: (() => void) | undefined, key: string) => {
-    if (reportedFor.current === key) return;
-    reportedFor.current = key;
-    callback?.();
-  };
-
-  useEffect(() => {
-    setIsPlaying(false);
-    setHasError(false);
-    if (!audioRef.current || !resolvedUrl) return;
-
-    try {
-      if (typeof audioRef.current.load === "function") {
-        audioRef.current.load();
-      }
-      if (typeof audioRef.current.play === "function") {
-        const playPromise = audioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => setIsPlaying(true))
-            .catch(() => {
-              // Autoplay blocked by browser policy - user can press play manually
-              setIsPlaying(false);
-            });
-        }
-      }
-    } catch {
-      // Audio element not supported in test environment or error loading
-    }
-  }, [resolvedUrl]);
-
-  const togglePlay = () => {
-    if (!audioRef.current || hasError) return;
-    if (isPlaying) {
-      if (typeof audioRef.current.pause === "function") {
-        audioRef.current.pause();
-      }
-      setIsPlaying(false);
+      moverStatus =
+        turn.resolvedBy === "timeout" && !turn.submittedOptionId && !turn.submittedAnswer
+          ? "خلص وقتهم، ما يتحركون"
+          : "غلطوا، ما يتحركون";
+      moverPhone = (
+        <DrawnPhone slot={moverSlot} state="wrong" tilt={tilt(moverIndex)} />
+      );
     } else {
-      if (typeof audioRef.current.play === "function") {
-        try {
-          // A clip that already finished starts again from the top; nobody
-          // should have to drag the bar back first.
-          const element = audioRef.current;
-          if (
-            element.ended ||
-            (Number.isFinite(element.duration) &&
-              element.duration > 0 &&
-              element.currentTime >= element.duration - 0.05)
-          ) {
-            element.currentTime = 0;
-          }
-          const playPromise = audioRef.current.play();
-          if (playPromise !== undefined) {
-            playPromise
-              .then(() => setIsPlaying(true))
-              .catch(() => setIsPlaying(false));
-          }
-        } catch {
-          setIsPlaying(false);
-        }
+      const to = beat.kind === "effect" || beat.kind === "settled" ? beat.to : beat.base;
+      const remaining = Math.max(0, MARHALA_FINISH_POSITION - to);
+      const lit = beat.kind === "effect" || (beat.kind === "settled" && beat.to !== beat.base);
+      const up = lit && to > beat.base;
+      const down = lit && to < beat.base;
+      if (finished) {
+        title = "وصلوا النهاية!";
+        subtitle = `طلع لهم ${movement}`;
+        moverStatus = "وصلوا!";
+      } else if (up) {
+        title = `قفزة! طلعوا لـ ${to}`;
+        subtitle = `باقي لهم ${marhalaSteps(remaining)} للنهاية`;
+        moverStatus = remaining <= 6 ? "قريبين!" : `طلعوا لـ ${to}`;
+      } else if (down) {
+        title = `زحلقة! نزلوا لـ ${to}`;
+        subtitle = `طلع لهم ${movement} ووقفوا على ${beat.base}`;
+        moverStatus = `نزلوا ${marhalaSteps(beat.base - to)}`;
+      } else {
+        title = `صح عليهم! طلع لهم ${movement}`;
+        subtitle = answer ? (
+          <>
+            الجواب{" "}
+            <strong className="text-[hsl(var(--brand-navy))]">
+              <bdi>{answer}</bdi>
+            </strong>
+          </>
+        ) : undefined;
+        moverStatus = `يتحركون ${marhalaSteps(movement)}`;
       }
-    }
-  };
-
-  const restartAudio = () => {
-    if (!audioRef.current || hasError) return;
-    try {
-      audioRef.current.currentTime = 0;
-      if (typeof audioRef.current.play === "function") {
-        const playPromise = audioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => setIsPlaying(true))
-            .catch(() => setIsPlaying(false));
-        }
-      }
-    } catch {
-      setIsPlaying(false);
-    }
-  };
-
-  // Server-authorised replay. The baseline is established on the first value
-  // seen for a source, so an initial snapshot — or a reconnect that redelivers
-  // one — never replays a request the room already heard. Only an *increase*
-  // restarts, so a repeated snapshot at the same sequence is inert and a signal
-  // this client missed is still recovered from the next snapshot that carries a
-  // higher one.
-  const playedSignal = useRef<{ key: string; value: number } | null>(null);
-  useEffect(() => {
-    if (replaySignal === undefined || !resolvedUrl) return;
-    const seen = playedSignal.current;
-    if (!seen || seen.key !== resolvedUrl) {
-      playedSignal.current = { key: resolvedUrl, value: replaySignal };
-      return;
-    }
-    if (replaySignal <= seen.value) return;
-    playedSignal.current = { key: resolvedUrl, value: replaySignal };
-    restartAudio();
-    // `restartAudio` is recreated every render and is not part of this effect's
-    // identity; the signal and the source are.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [replaySignal, resolvedUrl]);
-
-  // The window closed. A clip still playing underneath a resolved question —
-  // or underneath the next one — is the audio equivalent of a stale screen.
-  useEffect(() => {
-    if (!stopped) return;
-    const element = audioRef.current;
-    if (!element) return;
-    try {
-      element.pause();
-    } catch {
-      /* playback unavailable in this environment */
-    }
-    setIsPlaying(false);
-  }, [stopped]);
-
-  // Leaving the question for any reason — resolution, the next item, abort,
-  // unmount — must never leave audio running under what replaces it.
-  useEffect(() => {
-    // Captured on mount, not read at cleanup time: React may have already
-    // detached the ref by the time an unmount cleanup runs, and a cleanup that
-    // silently no-ops is exactly the "audio kept playing under the next
-    // screen" bug this exists to prevent.
-    const element = audioRef.current;
-    return () => {
-      try {
-        element?.pause();
-      } catch {
-        /* playback unavailable in this environment */
-      }
-    };
-  }, []);
-
-  // A source that will never play must not hold a readiness barrier open. The
-  // barrier's own timeout would eventually release it, but reporting the
-  // failure releases it immediately and keeps the bound a backstop rather than
-  // the normal path.
-  useEffect(() => {
-    if (!resolvedUrl) return;
-    reportedFor.current = null;
-    const element = audioRef.current;
-    // jsdom and some browsers report a clip already buffered without ever
-    // firing `canplay` again, so the current state counts as an arrival.
-    if (element && element.readyState >= 3) report(onReady, resolvedUrl);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resolvedUrl]);
-
-  return (
-    <div
-      data-testid="marhala-question-audio"
-      className="relative mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-[var(--radius)] border border-primary/25 bg-primary/5 p-4 text-center"
-    >
-      <audio
-        ref={audioRef}
-        src={resolvedUrl}
-        preload="auto"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onEnded={() => setIsPlaying(false)}
-        onCanPlay={() => report(onReady, resolvedUrl)}
-        onError={() => {
-          setHasError(true);
-          report(onUnplayable, resolvedUrl);
-        }}
-      />
-
-      <div className="flex items-center gap-2">
-        <Volume2 className="size-5 text-primary" aria-hidden />
-        <span className="text-small font-black text-foreground">
-          مقطع صوتي للسؤال
-        </span>
-      </div>
-
-      {hasError ? (
-        <p
-          data-testid="marhala-audio-error"
-          role="status"
-          className="text-small font-bold text-foreground"
-        >
-          تعذّر تشغيل المقطع الصوتي
-        </p>
+      moverPhone = up ? (
+        <DrawnPhone slot={moverSlot} state="right" tilt={tilt(moverIndex)} />
       ) : (
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={togglePlay}
-            className="flex items-center gap-1.5 font-bold"
-            data-testid="marhala-audio-play-button"
-            aria-label={isPlaying ? "إيقاف الصوت مؤقتاً" : "تشغيل الصوت"}
-          >
-            {isPlaying ? (
-              <>
-                <Pause className="size-4" aria-hidden />
-                إيقاف مؤقت
-              </>
-            ) : (
-              <>
-                <Play className="size-4" aria-hidden />
-                تشغيل المقطع
-              </>
-            )}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={restartAudio}
-            className="flex items-center gap-1.5 font-bold text-muted-foreground hover:text-foreground"
-            data-testid="marhala-audio-restart-button"
-            aria-label="إعادة تشغيل المقطع"
-          >
-            <RotateCcw className="size-4" aria-hidden />
-            إعادة
-          </Button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function QuestionPanel({
-  view,
-  scope,
-}: {
-  view: MarhalaView;
-  scope: string | undefined;
-}) {
-  const media = view.media;
-
-  return (
-    <div
-      className={cn(
-        "flex flex-col gap-3 rounded-2xl border-2 bg-white p-4",
-        NAVY_BORDER,
-        scopeHostClass(scope, true),
-      )}
-      data-testid="marhala-question"
-    >
-      <ScopeTab name={scope} compact />
-      <BandChip view={view} />
-
-      {media?.type === "image" && media.url && (
-        <MarhalaQuestionImage url={media.url} altText={media.altText} />
-      )}
-
-      {media?.type === "audio" && media.url && (
-        <MarhalaQuestionAudio url={media.url} />
-      )}
-
-      <p className="font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))] lg:text-h2">
-        <BidiText>{marhalaPromptText(view)}</BidiText>
-      </p>
-      {/* The four choices, large, so the room can play along. Only labels: which
-          one is right is never on the projection while the question is open. */}
-      {view.questionOptions && (
-        <ol
-          className="grid grid-cols-1 gap-2 sm:grid-cols-2"
-          data-testid="marhala-screen-options"
-        >
-          {view.questionOptions.map((option) => (
-            <li
-              key={option.id}
-              className={cn(
-                "flex min-h-[3.25rem] min-w-0 items-center justify-center rounded-[14px] border-[3px] bg-white px-3 py-2 text-center font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] [overflow-wrap:anywhere]",
-                NAVY_BORDER,
-              )}
-            >
-              <BidiText>{option.label}</BidiText>
-            </li>
-          ))}
-        </ol>
-      )}
-      <p className="text-small font-semibold text-brand-slate">
-        جاوبوا صح عشان ترمون النرد.
-      </p>
-    </div>
-  );
-}
-
-/** The roll, then the station that answered it. */
-function MovementReveal({
-  movement,
-  teamName,
-  effect,
-}: {
-  movement: number;
-  teamName: string;
-  effect?: { position: number; kind: "boost" | "trap" };
-}) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col items-center gap-2 rounded-2xl border-2 bg-white p-4 text-center",
-        NAVY_BORDER,
-      )}
-      data-testid="marhala-movement-reveal"
-      data-movement={movement}
-      role="status"
-    >
-      <span className="inline-flex min-h-[32px] -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-small font-extrabold text-foreground">
-        جاوبوا صح
-      </span>
-      <p className="font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
-        {teamName} طلع لهم <span className="akwaan-numeral">{movement}</span>
-      </p>
-      {effect && (
-        <p
-          data-testid={`marhala-effect-${effect.kind}`}
-          className={cn(
-            "inline-flex min-h-[32px] items-center rounded-full border-2 px-3 text-small font-extrabold",
-            NAVY_BORDER,
-            effect.kind === "boost"
-              ? "bg-[hsl(var(--brand-purple))] text-white"
-              : "bg-[#2E2860] text-white",
-          )}
-        >
-          {effect.kind === "boost" ? "قفزة! السلم يطلّعهم" : "فخ! الزحليقة تنزّلهم"}
-        </p>
-      )}
-    </div>
-  );
-}
-
-/** What the last turn did, in one line, while the next team decides. */
-function LastTurnLine({
-  view,
-  teamName,
-}: {
-  view: MarhalaView;
-  teamName: (id: string) => string;
-}) {
-  const turn = view.lastTurn;
-  if (!turn) return null;
-  const name = teamName(turn.teamId);
-  const line =
-    "rounded-[14px] border-2 border-dashed border-brand-dash bg-white/70 px-3 py-2 text-center text-small font-semibold text-brand-plum";
-  if (!turn.correct) {
+        <DrawnPhone
+          slot={moverSlot}
+          state="dice"
+          figure={movement}
+          tilt={tilt(moverIndex)}
+        />
+      );
+    }
+    const teams = stageTeamIds.map((teamId, index) =>
+      teamId === mover
+        ? fieldTeam(teamId, moverStatus, moverPhone)
+        : fieldTeam(
+            teamId,
+            finished ? "ما لحقوا" : "جاهم الدور",
+            <DrawnPhone
+              slot={slotOf(teamId)}
+              state="watching"
+              tilt={tilt(index)}
+            />,
+          ),
+    ) as [FieldTeam, FieldTeam];
+    const media =
+      beat.kind === "miss" && reveal?.media?.type === "image" && reveal.media.url ? (
+        <MarhalaQuestionImage url={reveal.media.url} altText={reveal.media.altText} />
+      ) : undefined;
     return (
-      <p
-        data-testid="marhala-last-turn"
-        data-turn-outcome={turn.resolvedBy === "timeout" ? "timeout" : "wrong"}
-        className={line}
-      >
-        {turn.resolvedBy === "timeout"
-          ? `خلص وقت ${name}، وبقوا مكانهم`
-          : `${name} جاوبوا غلط، وبقوا مكانهم`}
-      </p>
+      <MarhalaTvScreen
+        testId={beat.kind === "miss" ? "marhala-tv-wrong" : "marhala-tv-move"}
+        {...(scope ? { scope } : {})}
+        title={title}
+        titleSize={beat.kind === "miss" ? (title.length > 40 ? "sm" : "md") : "xl"}
+        {...(subtitle ? { subtitle } : {})}
+        {...(beat.kind === "miss" && options
+          ? {
+              options: (
+                <MarhalaOptionsRow
+                  options={options}
+                  {...(turn.correctOptionId ? { correctId: turn.correctOptionId } : {})}
+                  {...(turn.submittedOptionId ? { chosenId: turn.submittedOptionId } : {})}
+                />
+              ),
+            }
+          : {})}
+        teams={teams}
+        rayColor={rayColor}
+        center={
+          <MarhalaBoardCenter
+            media={media}
+            board={
+              <MarhalaBoard
+                teams={boardTeams}
+                positions={positions}
+                movingTeamId={mover}
+                {...(motion ? { motion } : {})}
+                {...(trail ? { trail } : {})}
+                {...(beat.kind === "effect"
+                  ? { route: { from: beat.base, to: beat.to } }
+                  : {})}
+                reducedMotion={reducedMotion}
+              />
+            }
+          />
+        }
+      />
     );
   }
+
+  // ── The turn in play ──────────────────────────────────────────────────────
+  const active = view.activeTeamId;
+  const window =
+    view.phase === "question"
+      ? MARHALA_QUESTION_MS
+      : view.phase === "rolling"
+        ? MARHALA_ROLL_MS
+        : MARHALA_DIFFICULTY_MS;
+  const seconds =
+    remainingMs !== undefined &&
+    view.phase !== "question-pending" &&
+    !waitingForNext
+      ? Math.max(0, Math.min(Math.ceil(remainingMs / 1000), window / 1000))
+      : undefined;
+  const timer =
+    seconds !== undefined ? (
+      <MarhalaTimer
+        seconds={seconds}
+        fraction={Math.min(1, (remainingMs ?? 0) / window)}
+        urgentFrom={view.phase === "rolling" ? 2 : view.phase === "question" ? 10 : 5}
+      />
+    ) : undefined;
+  const options = view.phase === "question" ? view.questionOptions : undefined;
+  const activePhone = (index: number): ReactNode => {
+    const slot = slotOf(active);
+    if (view.phase === "difficulty-choice")
+      return <DrawnPhone slot={slot} state="levels" tilt={tilt(index)} />;
+    if (view.phase === "question")
+      return options ? (
+        <DrawnPhone
+          slot={slot}
+          state="answering"
+          letters={["أ", "ب", "ج", "د"].slice(0, options.length)}
+          tilt={tilt(index)}
+        />
+      ) : (
+        <DrawnPhone slot={slot} state="typing" tilt={tilt(index)} />
+      );
+    if (view.phase === "rolling")
+      return <DrawnPhone slot={slot} state="right" tilt={tilt(index)} />;
+    return <DrawnPhone slot={slot} state="waiting" tilt={tilt(index)} />;
+  };
+  const activeStatus =
+    view.phase === "difficulty-choice" ? (
+      <MarhalaPlayerStatus
+        avatarKey={holder?.avatarKey}
+        slot={slotOf(active)}
+        text={`القرار عند ${holderName}`}
+      />
+    ) : view.phase === "rolling" ? (
+      "يرمون النرد"
+    ) : (
+      <MarhalaPlayerStatus
+        avatarKey={holder?.avatarKey}
+        slot={slotOf(active)}
+        text={`الدور على ${holderName}`}
+      />
+    );
+  const teams = stageTeamIds.map((teamId, index) => ({
+    id: teamId,
+    name: teamName(teamId),
+    slot: slotOf(teamId),
+    status: teamId === active ? activeStatus : "ينتظرون",
+    phone:
+      teamId === active ? (
+        activePhone(index)
+      ) : (
+        <DrawnPhone slot={slotOf(teamId)} state="watching" tilt={tilt(index)} />
+      ),
+    raised: teamId === active,
+  })) as [FieldTeam, FieldTeam];
+  const media = view.phase === "question" ? view.media : undefined;
+  const mediaNode =
+    media?.type === "image" && media.url ? (
+      <MarhalaQuestionImage url={media.url} altText={media.altText} />
+    ) : media?.type === "audio" && media.url ? (
+      <MarhalaQuestionAudio url={media.url} />
+    ) : undefined;
+  const board = (
+    <MarhalaBoard
+      teams={boardTeams}
+      positions={view.positions}
+      activeTeamId={active}
+      candidates={
+        view.phase === "question" || view.phase === "rolling"
+          ? view.possibleLandings
+          : []
+      }
+      reducedMotion={reducedMotion}
+    />
+  );
+  const ownPosition = marhalaPositionOf(view, active);
+
+  if (view.phase === "difficulty-choice") {
+    return (
+      <MarhalaTvScreen
+        testId="marhala-tv-level"
+        {...(scope ? { scope } : {})}
+        title="وش تختارون؟"
+        subtitle={
+          <MarhalaLevelChips
+            levels={MARHALA_BANDS.map((band) => ({
+              label: band.label,
+              dice: marhalaDiceLine(
+                view.movementRanges[band.difficulty] ?? band,
+              ),
+              available: view.availableDifficulties.includes(band.difficulty),
+            }))}
+          />
+        }
+        {...(timer ? { end: timer } : {})}
+        teams={teams}
+        rayColor={rayColor}
+        center={<MarhalaBoardCenter board={board} />}
+      />
+    );
+  }
+  if (view.phase === "rolling") {
+    const pending = view.pendingTurn;
+    return (
+      <MarhalaTvScreen
+        testId="marhala-tv-roll"
+        {...(scope ? { scope } : {})}
+        title="صح عليهم!"
+        titleSize="xl"
+        {...(pending?.correctAnswer
+          ? {
+              subtitle: (
+                <>
+                  الجواب{" "}
+                  <strong className="text-[hsl(var(--brand-navy))]">
+                    <bdi>{pending.correctAnswer}</bdi>
+                  </strong>
+                </>
+              ),
+            }
+          : {})}
+        {...(timer ? { end: timer } : {})}
+        teams={teams}
+        rayColor={rayColor}
+        center={<MarhalaBoardCenter board={board} />}
+      />
+    );
+  }
+  if (view.phase === "question-pending" || (waitingForNext && view.phase === "question")) {
+    return (
+      <MarhalaTvScreen
+        testId={waitingForNext ? "marhala-next-question" : "marhala-tv-pending"}
+        {...(scope ? { scope } : {})}
+        title={waitingForNext ? "السؤال الجاي بعد لحظة…" : "نجهّز السؤال…"}
+        subtitle={`${teamName(active)} على ${ownPosition}`}
+        teams={teams}
+        rayColor={rayColor}
+        center={<MarhalaBoardCenter board={board} />}
+      />
+    );
+  }
+  const prompt = marhalaPromptText(view);
   return (
-    <p
-      data-testid="marhala-last-turn"
-      data-turn-outcome="correct"
-      className={line}
-    >
-      {name} مشوا <span className="akwaan-numeral">{turn.movement}</span>
-      {turn.tile === "boost" && " ثم قفزة"}
-      {turn.tile === "trap" && " ثم فخ"}
-      {" ووصلوا "}المحطة{" "}
-      <span className="akwaan-numeral">{turn.finalLanding}</span>
-    </p>
+    <MarhalaTvScreen
+      testId={mediaNode ? "marhala-tv-image" : "marhala-tv-question"}
+      {...(scope ? { scope } : {})}
+      title={prompt}
+      titleSize={prompt.length > 48 ? "sm" : prompt.length > 28 ? "md" : "lg"}
+      {...(timer ? { end: timer } : {})}
+      {...(options ? { options: <MarhalaOptionsRow options={options} /> } : {})}
+      teams={teams}
+      rayColor={rayColor}
+      center={<MarhalaBoardCenter board={board} media={mediaNode} />}
+    />
   );
 }
 
-/**
- * The race is over, on the gameplay screen.
- *
- * The Match's own result stage owns the record and the reward; this is the moment
- * before it, so it says who won — or, when the account has simply run out of unseen
- * questions, says that plainly instead of dressing it as a draw.
- */
-function TerminalPanel({
-  view,
-  teamName,
-}: {
-  view: MarhalaView;
-  teamName: (id: string) => string;
-}) {
-  const result = view.result;
-  if (result?.endedBy === "content-exhausted") {
-    return (
-      <div
-        className={cn(
-          "flex flex-col gap-1.5 rounded-2xl border-2 bg-white p-4 text-center",
-          NAVY_BORDER,
-        )}
-        data-testid="marhala-exhausted"
-        role="status"
-      >
-        <p className="font-display text-lead font-black text-[hsl(var(--brand-navy))]">
-          خلصت الأسئلة الجديدة لهالتحدي
-        </p>
-        <p className="text-small font-semibold text-brand-slate">
-          انتهى السباق بدون فائز، وما انحسبت نقطة لهالتحدي.
-        </p>
-      </div>
-    );
+function marhalaPromptTextOf(
+  reveal: MarhalaView["revealQuestion"],
+): string | undefined {
+  const prompt = reveal?.prompt as unknown;
+  if (typeof prompt === "string") return prompt;
+  if (prompt && typeof prompt === "object" && "ar" in prompt) {
+    const ar = (prompt as { ar?: unknown }).ar;
+    return typeof ar === "string" && ar ? ar : undefined;
   }
-  return (
-    <div
-      className={cn(
-        "flex flex-col gap-1.5 rounded-2xl border-[3px] bg-[hsl(var(--brand-gold))] p-5 text-center shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-        NAVY_BORDER,
-      )}
-      data-testid="marhala-finished"
-      role="status"
-    >
-      <p className="text-small font-bold text-[hsl(var(--brand-navy))]">
-        وصلوا المحطة{" "}
-        <span className="akwaan-numeral">{MARHALA_FINISH_POSITION}</span>
-      </p>
-      <p className="font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
-        {result?.winnerTeamId
-          ? `فوز ${teamName(result.winnerTeamId)}`
-          : "انتهى السباق"}
-      </p>
-    </div>
-  );
+  return undefined;
 }

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MarhalaPhonePanel } from "@/features/live-game-session/components/marhala-phone-panel";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
@@ -43,9 +44,7 @@ class FakeRecognition {
   }
 }
 
-vi.mock("@/features/live-game-session/hooks/live-session-clock-context", () => ({
-  useLiveSessionClock: () => Date.parse("2026-01-01T00:00:10.000Z"),
-}));
+const NOW_MS = Date.parse("2026-01-01T00:00:10.000Z");
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
   usePathname: () => "/join/live-session/ABC123",
@@ -109,18 +108,20 @@ const context = (gameplayCommand = vi.fn()) =>
       ],
       availableActions: [],
     },
-    snapshotReceivedAtMs: Date.parse("2026-01-01T00:00:10.000Z"),
+    snapshotReceivedAtMs: NOW_MS,
     connection: "connected",
     gameplayCommand,
     resync: vi.fn(),
   }) as never;
 
 const tree = (runtime: GameplayRuntimeSnapshot, cmd: ReturnType<typeof vi.fn>) => (
-  <LiveSessionContext.Provider value={context(cmd)}>
-    <MobileGameplayShell participantId="p-1">
-      <MarhalaPhonePanel runtime={runtime} />
-    </MobileGameplayShell>
-  </LiveSessionContext.Provider>
+  <LiveSessionClockContext.Provider value={NOW_MS}>
+    <LiveSessionContext.Provider value={context(cmd)}>
+      <MobileGameplayShell participantId="p-1">
+        <MarhalaPhonePanel runtime={runtime} />
+      </MobileGameplayShell>
+    </LiveSessionContext.Provider>
+  </LiveSessionClockContext.Provider>
 );
 
 const renderPhone = (
@@ -174,6 +175,25 @@ describe("the microphone appears only where it is allowed", () => {
     expect(screen.queryByTestId("marhala-voice")).toBeNull();
   });
 
+  it("is absent for a teammate who does not hold the turn", () => {
+    renderPhone(questionState({ isAssignedActor: false }));
+    expect(screen.getByTestId("marhala-answer-form")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-voice")).toBeNull();
+  });
+
+  it("is absent on a question with choices", () => {
+    renderPhone(
+      questionState({
+        questionOptionsJson: JSON.stringify([
+          { id: "opt-a", label: { ar: "CJ" } },
+          { id: "opt-b", label: { ar: "تومي" } },
+        ]),
+      }),
+    );
+    expect(screen.getByTestId("marhala-option-opt-a")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-voice")).toBeNull();
+  });
+
   it("is absent once the answer has been sent", () => {
     renderPhone();
     fireEvent.change(screen.getByLabelText("الإجابة"), {
@@ -185,7 +205,13 @@ describe("the microphone appears only where it is allowed", () => {
 
   it("stays secondary to the submit button", () => {
     renderPhone();
-    expect(screen.getByTestId("marhala-voice").className).toContain("size-[62px]");
+    expect(screen.getByTestId("marhala-voice").className).toContain(
+      "flex-none",
+    );
+    expect(screen.getByTestId("marhala-voice")).toHaveAttribute(
+      "type",
+      "button",
+    );
     expect(screen.getByTestId("marhala-answer-submit").className).toContain(
       "flex-1",
     );
@@ -246,7 +272,10 @@ describe("speech fills the field and stops there", () => {
     const { cmd } = renderPhone();
     fireEvent.click(screen.getByTestId("marhala-voice"));
     speak("سي جي");
-    fireEvent.submit(screen.getByTestId("marhala-answer-form"));
+    const form = screen.getByLabelText("الإجابة").closest("form");
+    if (!form) throw new Error("no answer form");
+    fireEvent.submit(form);
+    expect(cmd).toHaveBeenCalledTimes(1);
     expect(cmd).toHaveBeenCalledWith(
       "gameplay-command",
       expect.objectContaining({ commandType: "submit-marhala-answer" }),
@@ -289,7 +318,8 @@ describe("voice touches nothing else", () => {
     act(() => FakeRecognition.latest().emit("سي", false));
     rerender(tree(runtimeOf(shared({ turnNumber: 4 })), cmd));
     expect(screen.queryByTestId("marhala-voice")).toBeNull();
-    expect(screen.getByTestId("marhala-band-choices")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-voice-state")).toBeNull();
+    expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
   });
 
   it("never reveals a prepared question, microphone or not", () => {
@@ -306,7 +336,8 @@ describe("voice touches nothing else", () => {
   it("adds no board, roll or movement surface to the phone", () => {
     renderPhone();
     expect(screen.queryByTestId("marhala-board")).toBeNull();
-    expect(screen.queryByTestId("marhala-movement-roll")).toBeNull();
-    expect(document.querySelector("[data-route-kind]")).toBeNull();
+    expect(screen.queryByTestId("marhala-roll")).toBeNull();
+    expect(screen.queryByTestId("marhala-phone-throw")).toBeNull();
+    expect(document.querySelector("[data-route]")).toBeNull();
   });
 });

@@ -12,6 +12,7 @@ import {
   movingXoResult,
 } from './moving-xo-gameplay.plugin';
 import { RESOLUTION_REVEAL_MS } from './resolution-pacing';
+import { challengeCountVisibleFrom } from './challenge-count';
 import {
   buildTeamRotations,
   createTeamActionAssignmentState,
@@ -300,8 +301,13 @@ describe('Moving XO plugin — deadlines', () => {
       NOW,
       { sessionId: 's', runtimeId: 'r' } as never,
     ) as unknown as Record<string, unknown>;
+    // The first puzzle opens behind the 3-2-1 count; the window runs from it.
+    const opensAt = challengeCountVisibleFrom(NOW);
+    expect(activated.visibleFrom).toBe(opensAt.toISOString());
     expect(activated.deadlineAt).toBe(
-      new Date(NOW.getTime() + MOVING_XO_QUESTION_SECONDS * 1000).toISOString(),
+      new Date(
+        opensAt.getTime() + MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
     );
   });
 
@@ -1185,6 +1191,8 @@ describe('Moving XO plugin — the last answer reveal', () => {
     ).runtimeState;
     const expected = {
       teamId: X,
+      contentItemId: 'item-mc',
+      answerMode: 'multiple_choice',
       submittedAnswer: 'مثلث',
       correct: false,
       correctAnswer: 'مربع',
@@ -1210,6 +1218,8 @@ describe('Moving XO plugin — the last answer reveal', () => {
     ).runtimeState;
     expect(revealOf(PLUGIN.projectRuntimeState(resolved))).toEqual({
       teamId: X,
+      contentItemId: QUESTION.contentItemId,
+      answerMode: 'match',
       submittedAnswer: 'جورج قرداحي',
       correct: true,
       correctAnswer: 'جورج قرداحي',
@@ -1229,6 +1239,8 @@ describe('Moving XO plugin — the last answer reveal', () => {
     ).runtimeState;
     const expected = {
       teamId: X,
+      contentItemId: 'item-mc',
+      answerMode: 'multiple_choice',
       submittedAnswer: '',
       correct: false,
       correctAnswer: 'مربع',
@@ -1368,5 +1380,138 @@ describe('Moving XO plugin — the last answer reveal', () => {
         resolved,
       ),
     ).toThrow(/already presented/);
+  });
+});
+
+describe('Moving XO plugin — redesign batch 5', () => {
+  const placing = (over: Record<string, unknown> = {}) =>
+    runtime({
+      phase: 'placement',
+      pendingMove: true,
+      question: null,
+      ...over,
+    });
+
+  it('refuses an answer while the first puzzle is behind the count', () => {
+    const counting = runtime({
+      visibleFrom: new Date(NOW.getTime() + 2_000).toISOString(),
+    });
+    expect(() =>
+      run(MOVING_XO_COMMANDS.answer, { answer: 'جورج قرداحي' }, counting),
+    ).toThrow(/not started/);
+    const visible = runtime({
+      visibleFrom: new Date(NOW.getTime() - 1).toISOString(),
+    });
+    expect(
+      state(run(MOVING_XO_COMMANDS.answer, { answer: 'جورج قرداحي' }, visible))
+        .phase,
+    ).toBe('placement');
+  });
+
+  it('counts only the first puzzle of the challenge', () => {
+    const later = runtime({
+      deadlineAt: null,
+      presentedContentItemIds: ['item-0', 'item-1'],
+    });
+    const activated = PLUGIN.activatePresentation?.(later, NOW, {
+      sessionId: 's',
+      runtimeId: 'r',
+    } as never) as unknown as Record<string, unknown>;
+    expect(activated.visibleFrom).toBeNull();
+    expect(activated.deadlineAt).toBe(
+      new Date(NOW.getTime() + MOVING_XO_QUESTION_SECONDS * 1000).toISOString(),
+    );
+  });
+
+  it('counts each team’s right answers for the result', () => {
+    const first = state(
+      run(MOVING_XO_COMMANDS.answer, { answer: 'جورج قرداحي' }, runtime()),
+    );
+    expect(first.correctByTeam).toEqual({ [X]: 1 });
+    const second = state(
+      run(
+        MOVING_XO_COMMANDS.answer,
+        { answer: 'جورج قرداحي' },
+        runtime({ correctByTeam: { [X]: 1, [O]: 2 } }),
+      ),
+    );
+    expect(second.correctByTeam).toEqual({ [X]: 2, [O]: 2 });
+    // A wrong answer counts nothing.
+    const wrong = state(
+      run(
+        MOVING_XO_COMMANDS.answer,
+        { answer: 'غلط' },
+        runtime({ correctByTeam: { [X]: 1 } }),
+      ),
+    );
+    expect(wrong.correctByTeam).toEqual({ [X]: 1 });
+  });
+
+  it('publishes the move: where from, where to, and when', () => {
+    const board = {
+      cells: [X, null, null, null, X, null, null, X, null],
+      markOrder: { [X]: [0, 4, 7], [O]: [] },
+    };
+    const next = state(
+      run(MOVING_XO_COMMANDS.place, { cell: 8 }, placing({ board })),
+    );
+    const move = JSON.parse(String(next.lastMoveJson)) as Record<
+      string,
+      unknown
+    >;
+    expect(move).toEqual({
+      teamId: X,
+      cell: 8,
+      fromCell: 0,
+      decisiveStarted: false,
+      resolvedAt: NOW.toISOString(),
+    });
+    expect(
+      (PLUGIN.projectRuntimeState(next as never) as Record<string, unknown>)
+        .lastMoveJson,
+    ).toBe(next.lastMoveJson);
+    // A fresh mark leaves nothing.
+    const fresh = state(run(MOVING_XO_COMMANDS.place, { cell: 4 }, placing()));
+    expect(JSON.parse(String(fresh.lastMoveJson)).fromCell).toBeNull();
+  });
+
+  it('marks the move that opens الحسم', () => {
+    const next = state(
+      run(
+        MOVING_XO_COMMANDS.place,
+        { cell: 4 },
+        placing({ successfulMoveCount: MOVING_XO_DECISIVE_AFTER_MOVES - 1 }),
+      ),
+    );
+    expect(next.decisivePhase).toBe(true);
+    expect(JSON.parse(String(next.lastMoveJson)).decisiveStarted).toBe(true);
+  });
+
+  it('starts the next puzzle’s clock after the move’s beat', () => {
+    const moved = run(
+      MOVING_XO_COMMANDS.place,
+      { cell: 4 },
+      placing(),
+    ).runtimeState;
+    const opened = run(
+      MOVING_XO_COMMANDS.openQuestion,
+      {
+        questionJson: JSON.stringify({ ...QUESTION, contentItemId: 'item-9' }),
+      },
+      moved,
+      { activeTeamId: O },
+    ).runtimeState;
+    const activated = PLUGIN.activatePresentation?.(opened, NOW, {
+      sessionId: 's',
+      runtimeId: 'r',
+      presentationKind: 'recurring',
+    } as never) as unknown as Record<string, unknown>;
+    expect(activated.deadlineAt).toBe(
+      new Date(
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
+    );
   });
 });

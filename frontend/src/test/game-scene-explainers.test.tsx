@@ -349,11 +349,13 @@ describe("GameScene unified explainers", () => {
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
     expect(screen.getByTestId("unified-challenge-result")).toBeInTheDocument();
     expect(screen.getByTestId("odd-piece-result-puzzle-0")).toBeInTheDocument();
+    // Its own canvas since the redesign (batch 5): the way on names the next
+    // challenge, as on every redesigned result.
     expect(
       screen.getByTestId("challenge-result-continue-preview"),
-    ).toHaveTextContent("العودة للوحة");
+    ).toHaveTextContent("التحدي الجاي");
     expect(screen.queryByTestId("challenge-result-continue")).toBeNull();
-    expect(screen.getByText(/عالم السيارات/)).toBeInTheDocument();
+    // No navy World header over an own canvas.
     expect(screen.getAllByTestId("participant-waiting")).toHaveLength(2);
     unmount();
 

@@ -1,56 +1,178 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import {
-  ScopeTab,
-  runtimeScopeName,
-  scopeHostClass,
-} from "../match/components/scope-tab";
-import { teamIdentityOf } from "@/lib/team-identity";
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
+import { getMediaUrl } from "@/lib/api/media-url";
+import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import { authoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
+import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useWaitingForNextQuestion } from "../hooks/use-recurring-question-transition";
-import { ChallengeCountdown } from "../match/components/challenge-countdown";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import {
-  ChallengeContextStrip,
-  TeamDot,
-  useChallengeContext,
-} from "../match/components/challenge-context-strip";
-import { countdownThresholdsForWindow } from "../match/components/countdown-urgency";
+  challengeCountWindow,
+  countStartOnDevice,
+  type CountStep,
+} from "../match/components/stage/challenge-count";
+import { ChallengeTvCount } from "../match/components/stage/challenge-count-screens";
 import {
+  DrawnPhone,
+  OPTION_LETTERS,
+} from "../match/components/stage/drawn-phone";
+import {
+  FieldTurnStatus,
+  PlayField,
+  PlayTopRow,
+  type FieldTeam,
+} from "../match/components/stage/play-field";
+import {
+  usePlaySound,
+  type PlaySoundName,
+} from "../match/components/stage/play-sound";
+import { RingTimer } from "../match/components/stage/ring-timer";
+import { useStageRayColor } from "../match/components/stage/stage-context";
+import {
+  MOVING_XO_CHALLENGE_NAME,
   MOVING_XO_CONTENT_EXHAUSTED_COPY,
+  MOVING_XO_PLACEMENT_MS,
+  MOVING_XO_QUESTION_MS,
+  forTeam,
   movingMarkCell,
-  movingXoSymbol,
   readMovingXoView,
   winningLineOf,
+  type MovingXoQuestionView,
+  type MovingXoView,
 } from "../match/moving-xo.presentation";
+import {
+  movingXoMoment,
+  type MovingXoMoment,
+} from "../match/moving-xo-moment";
 import type { GameplayRuntimeSnapshot } from "../model";
-import { MovingXoBoard, MovingXoLegend, MovingXoMark } from "./moving-xo-board";
-import { MovingXoQuestion } from "./moving-xo-question";
+import { MarhalaQuestionAudio } from "./marhala-screen";
+import { MovingXoBoard, MovingXoMark, markOf } from "./moving-xo-board";
 
-/** The question window is fifteen seconds and the placement window ten. */
-const MOVING_XO_QUESTION_THRESHOLDS = countdownThresholdsForWindow(15);
-const MOVING_XO_PLACEMENT_THRESHOLDS = countdownThresholdsForWindow(10);
-
-const CHALLENGE_NAME = "إكس أو المتحرك";
-const STICKER =
-  "rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] shadow-[7px_8px_0_hsl(var(--brand-navy))]";
+/** The last stretch of a window that ticks on the room's screen. */
+const TICK_FROM_SECONDS = 5;
 
 /**
- * «إكس أو المتحرك» on the shared screen.
+ * «إكس أو المتحرك»'s sounds on the room's screen: the count, a puzzle
+ * opening, a right or a wrong answer (time up when nobody answered), the mark
+ * leaving and landing, the tick of the last five seconds, and three in a row.
+ * Only changes this screen saw are heard — a screen that loads mid-turn
+ * replays nothing. `usePlaySound` is silent anywhere but the stage.
+ */
+function useMovingXoTvSounds(input: {
+  view: MovingXoView;
+  moment: MovingXoMoment;
+  seconds: number | undefined;
+}): { onCountStep: (step: CountStep) => void } {
+  const play = usePlaySound();
+  const { view, moment, seconds } = input;
+  const landing = useRef<number | undefined>(undefined);
+  useEffect(
+    () => () => {
+      if (landing.current !== undefined) window.clearTimeout(landing.current);
+    },
+    [],
+  );
+  const previous = useRef<
+    | {
+        kind: MovingXoMoment["kind"];
+        questionId: string | undefined;
+        answerAt: string | undefined;
+        moveAt: string | undefined;
+        seconds: number | undefined;
+        outcome: string | undefined;
+      }
+    | undefined
+  >(undefined);
+  useEffect(() => {
+    const before = previous.current;
+    const now = {
+      kind: moment.kind,
+      questionId: view.question?.contentItemId,
+      answerAt: view.lastAnswer?.resolvedAt,
+      moveAt: view.lastMove?.resolvedAt,
+      seconds,
+      outcome: view.outcome,
+    };
+    previous.current = now;
+    if (!before) return;
+    if (
+      now.kind === "question" &&
+      (before.kind !== "question" || before.questionId !== now.questionId)
+    ) {
+      play("question");
+    }
+    if (now.answerAt && now.answerAt !== before.answerAt && view.lastAnswer) {
+      play(
+        view.lastAnswer.correct
+          ? "right"
+          : view.lastAnswer.submittedAnswer === ""
+            ? "timeup"
+            : "wrong",
+      );
+    }
+    if (now.moveAt && now.moveAt !== before.moveAt && view.lastMove) {
+      if (view.lastMove.fromCell !== null) {
+        // The old mark lifts off, then lands in its new cell.
+        play("pop");
+        if (landing.current !== undefined) {
+          window.clearTimeout(landing.current);
+        }
+        landing.current = window.setTimeout(() => play("lock"), 950);
+      } else {
+        play("lock");
+      }
+    }
+    if (now.outcome === "win" && before.outcome !== "win") play("win");
+    const timed = now.kind === "question" || now.kind === "place";
+    if (
+      timed &&
+      before.kind === now.kind &&
+      now.seconds !== undefined &&
+      before.seconds !== undefined &&
+      now.seconds < before.seconds
+    ) {
+      if (now.seconds > 0 && now.seconds <= TICK_FROM_SECONDS) {
+        play("tick", now.seconds % 2);
+      } else if (now.seconds === 0 && now.kind === "place") {
+        play("timeup");
+      }
+    }
+  }, [
+    moment.kind,
+    view.question?.contentItemId,
+    view.lastAnswer,
+    view.lastMove,
+    view.outcome,
+    seconds,
+    play,
+  ]);
+  const onCountStep = useCallback(
+    (step: CountStep) => play("count" as PlaySoundName, step),
+    [play],
+  );
+  return { onCountStep };
+}
+
+/**
+ * «إكس أو المتحرك» on the room's screen (reference XoQuestion, XoPlace,
+ * XoMove, XoWrong, XoFinal, XoWin): the top row (the Scope, the headline, the
+ * clock), and the field with each team as a narrow column — its mark, its
+ * line, its drawn phone — and the puzzle and the board in the middle.
  *
- * The approved layout (design canvas, `TVXOQuestion` / `TVXOPlace` /
- * `TVXOWin`): the navy context strip with the turn in a gold chip, the question
- * in its own card, and the board beside it for the whole challenge — legend
- * above the grid, one line of rule under it.
+ * Display only: every press is on a phone.
  */
 export function MovingXoScreen({
   runtime,
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
-  const { snapshot } = useLiveSession();
-  const context = useChallengeContext();
+  const { snapshot, snapshotReceivedAtMs } = useLiveSession();
+  const nowMs = useLiveSessionClock();
+  const rayColor = useStageRayColor();
   const view = readMovingXoView(
     runtime.modeState as unknown as Record<string, unknown>,
   );
@@ -63,284 +185,455 @@ export function MovingXoScreen({
       : undefined,
     terminal,
   );
-  const teams = snapshot?.teams ?? [];
-  const activeTeam = teams.find((team) => team.id === view.activeTeamId);
-  const activeName = activeTeam?.name ?? "الفريق";
-  const holderName = view.assignedParticipantId
-    ? snapshot?.participants.find(
-        (participant) => participant.id === view.assignedParticipantId,
-      )?.displayName
+
+  const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
+  const serverNowMs = Number.isFinite(serverAnchorMs)
+    ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
     : undefined;
-  const activeIdentity = teamIdentityOf(view.activeTeamId, teams);
-  const activeSymbol = movingXoSymbol(view.activeTeamId, teams);
-  const movingCell = movingMarkCell({ ...view, phase });
-  const won = terminal && view.outcome === "win";
-  const winningLine = won ? winningLineOf(view.board) : [];
-  const winner = teams.find((team) => team.id === view.winningTeamId);
-  const doubled = Boolean(
-    winner &&
-      snapshot?.match?.currentChallenge?.doubledTeamIds?.includes(winner.id),
-  );
-  // On the shared screen every empty cell is one the team may take.
-  const openCells =
-    phase === "placement"
-      ? view.board.cells.flatMap((owner, cell) => (owner ? [] : [cell]))
-      : [];
-  const timer =
-    remainingMs !== undefined ? (
-      <ChallengeCountdown
-        remainingMs={remainingMs}
-        size="md"
-        thresholds={
-          phase === "placement"
-            ? MOVING_XO_PLACEMENT_THRESHOLDS
-            : MOVING_XO_QUESTION_THRESHOLDS
-        }
-      />
-    ) : null;
-
-  const status = terminal
-    ? "انتهى التحدي"
-    : phase === "placement"
-      ? "ننتظر اختيار الخانة…"
-      : phase === "answering"
-        ? `${activeName} يجاوبون من جوالهم…`
-        : "نجهّز اللغز الجاي…";
-
-  const boardNote = won
-    ? "3 في صف واحد. الخط الفائز بالذهبي."
-    : view.decisivePhase
-      ? "الحسم: كل علامة تنحط تبقى في مكانها."
-      : phase === "placement"
-        ? movingCell !== undefined
-          ? "معهم 3 علامات، فأقدم وحدة بتنتقل للخانة اللي يختارونها."
-          : "يختارون خانة من الخانات المحددة بالذهبي."
-        : "كل فريق له 3 علامات بس. الحركة الرابعة تنقل أقدم علامة، وهي الباهتة المكتوب عليها «بتنتقل».";
-
-  // The question card wears the scope only while a question is on it.
-  const scopeName =
-    phase === "answering" && view.question
-      ? runtimeScopeName(runtime)
+  const countWindow =
+    phase === "answering" && serverNowMs !== undefined
+      ? challengeCountWindow({ visibleFrom: view.visibleFrom, serverNowMs })
       : undefined;
+  const moment = movingXoMoment({
+    view,
+    phase,
+    serverNowMs,
+    counting: Boolean(countWindow),
+  });
+
+  // Every puzzle this screen has shown, so a wrong answer's beat can keep
+  // its picture up after the server has moved on to the next one.
+  const seen = useRef(new Map<string, MovingXoQuestionView>());
+  useEffect(() => {
+    if (view.question) seen.current.set(view.question.contentItemId, view.question);
+  }, [view.question]);
+
+  const limitMs =
+    phase === "placement" ? MOVING_XO_PLACEMENT_MS : MOVING_XO_QUESTION_MS;
+  // Under a beat the window has not started yet: it shows full.
+  const shownMs =
+    remainingMs !== undefined ? Math.min(limitMs, remainingMs) : undefined;
+  const seconds =
+    shownMs !== undefined ? Math.max(0, Math.ceil(shownMs / 1000)) : undefined;
+  const { onCountStep } = useMovingXoTvSounds({ view, moment, seconds });
+
+  const teams = snapshot?.teams ?? [];
+  const stageTeams = teams.slice(0, 2);
+  if (stageTeams.length !== 2) return null;
+  const slotOf = (teamId?: string | null): TeamSlot =>
+    teamIdentityOf(teamId ?? undefined, teams).slot;
+  const nameOf = (teamId?: string | null) =>
+    teams.find((team) => team.id === teamId)?.name ?? "الفريق";
+  const holder = view.assignedParticipantId
+    ? snapshot?.participants.find(
+        (person) => person.id === view.assignedParticipantId,
+      )
+    : undefined;
+
+  if (moment.kind === "count" && countWindow) {
+    return (
+      <ChallengeTvCount
+        title={MOVING_XO_CHALLENGE_NAME}
+        testId="moving-xo-tv-count"
+        teams={stageTeams.map((team) => ({ id: team.id, slot: slotOf(team.id) }))}
+        startAt={countStartOnDevice(
+          countWindow,
+          serverAnchorMs,
+          snapshotReceivedAtMs,
+        )}
+        rayColor={rayColor}
+        onStep={onCountStep}
+      />
+    );
+  }
+
+  const scope = runtimeScopeName(runtime);
+  const tilt = (index: number) => (index === 0 ? 4 : -4);
+  const fieldTeams = (
+    line: (teamId: string, index: number) => {
+      status: ReactNode;
+      phone: FieldTeam["phone"];
+      raised?: boolean;
+    },
+  ) =>
+    stageTeams.map((team, index) => {
+      const mark = markOf(team.id, teams);
+      const { status, phone, raised } = line(team.id, index);
+      return {
+        id: team.id,
+        name: team.name,
+        slot: slotOf(team.id),
+        status,
+        phone,
+        raised: Boolean(raised),
+        ...(mark
+          ? {
+              badge: (
+                <MovingXoMark symbol={mark.symbol} slot={mark.slot} size={30} />
+              ),
+            }
+          : {}),
+      } satisfies FieldTeam;
+    }) as unknown as readonly [FieldTeam, FieldTeam];
+  const watching = (teamId: string, index: number) => (
+    <DrawnPhone slot={slotOf(teamId)} state="watching" tilt={tilt(index)} />
+  );
+  const holderStatus = (prefix: string, teamId: string) =>
+    holder ? (
+      <FieldTurnStatus
+        text={`${prefix} ${holder.displayName}`}
+        avatarKey={holder.avatarKey}
+        slot={slotOf(teamId)}
+      />
+    ) : (
+      "يجاوبون"
+    );
+  const timer =
+    seconds !== undefined && shownMs !== undefined ? (
+      <span data-testid="moving-xo-timer">
+        <RingTimer
+          seconds={seconds}
+          fraction={Math.min(1, shownMs / limitMs)}
+          size="tv-sm"
+          urgentFrom={TICK_FROM_SECONDS}
+        />
+      </span>
+    ) : undefined;
+  const answerLine = (answer: string) =>
+    answer ? (
+      <>
+        الجواب{" "}
+        <strong className="text-[hsl(var(--brand-navy))]">
+          <BidiText>{answer}</BidiText>
+        </strong>
+      </>
+    ) : undefined;
+
+  const ghost = movingMarkCell({ ...view, phase });
+  const board = (extra: Partial<Parameters<typeof MovingXoBoard>[0]> = {}) => (
+    <MovingXoBoard board={view.board} teams={teams} {...extra} />
+  );
+
+  let title: ReactNode;
+  let titleSize: "xl" | "lg" | "md" | "sm" = "xl";
+  let subtitle: ReactNode | undefined;
+  let end: ReactNode | undefined;
+  let center: ReactNode;
+  let field: readonly [FieldTeam, FieldTeam];
+
+  switch (moment.kind) {
+    case "question": {
+      const question = view.question!;
+      const prompt = authoredText(question.prompt, "اللغز جاهز");
+      title = prompt;
+      titleSize = prompt.length > 70 ? "sm" : "md";
+      end = timer;
+      center = (
+        <XoCentre
+          media={<QuestionMedia question={question} />}
+          board={board(ghost !== undefined ? { ghostCell: ghost } : {})}
+        />
+      );
+      const letters = OPTION_LETTERS.slice(
+        0,
+        Math.min(4, Math.max(2, question.options.length)),
+      );
+      // Choices that are words, not the picture's letters, are read off the
+      // screen by the whole room.
+      const labels = question.options.map((option) =>
+        authoredText(option.label),
+      );
+      if (labels.some((label) => label.length > 2)) {
+        subtitle = (
+          <span
+            data-testid="moving-xo-public-options"
+            className="flex flex-wrap justify-center gap-x-5 gap-y-1"
+          >
+            {labels.map((label, index) => (
+              <span key={question.options[index]!.id}>
+                <b className="font-bold">{OPTION_LETTERS[index] ?? ""}</b>{" "}
+                <BidiText>{label}</BidiText>
+              </span>
+            ))}
+          </span>
+        );
+      }
+      field = fieldTeams((teamId, index) =>
+        teamId === view.activeTeamId
+          ? {
+              status: holderStatus("الدور على", teamId),
+              phone: (
+                <DrawnPhone
+                  slot={slotOf(teamId)}
+                  state={
+                    question.answerMode === "multiple_choice"
+                      ? "answering"
+                      : "typing"
+                  }
+                  letters={letters}
+                  tilt={tilt(index)}
+                />
+              ),
+              raised: true,
+            }
+          : { status: "ينتظرون", phone: watching(teamId, index) },
+      );
+      break;
+    }
+    case "place": {
+      const answer =
+        view.lastAnswer?.correct && view.lastAnswer.teamId === view.activeTeamId
+          ? view.lastAnswer.correctAnswer
+          : "";
+      title = "صح عليهم! وين يحطونها؟";
+      titleSize = "lg";
+      subtitle = answerLine(answer);
+      end = timer;
+      const open = view.board.cells.flatMap((owner, cell) =>
+        owner ? [] : [cell],
+      );
+      center = (
+        <XoCentre
+          board={board({
+            goldCells: open,
+            ...(ghost !== undefined ? { ghostCell: ghost } : {}),
+          })}
+        />
+      );
+      field = fieldTeams((teamId, index) =>
+        teamId === view.activeTeamId
+          ? {
+              status: holderStatus("القرار عند", teamId),
+              phone: (
+                <DrawnPhone
+                  slot={slotOf(teamId)}
+                  state="grid"
+                  goldCells={open}
+                  tilt={tilt(index)}
+                />
+              ),
+              raised: true,
+            }
+          : { status: "ينتظرون", phone: watching(teamId, index) },
+      );
+      break;
+    }
+    case "move": {
+      const moved = moment.move.fromCell !== null;
+      title = moved ? "نقلوا علامتهم!" : "حطوا علامتهم!";
+      subtitle = view.decisivePhase
+        ? "في الحسم العلامات تثبت وما تنتقل"
+        : "كل فريق له 3 علامات بس، والرابعة تنقل أقدم وحدة";
+      center = (
+        <XoCentre
+          board={board({
+            move: { to: moment.move.cell, from: moment.move.fromCell },
+          })}
+        />
+      );
+      field = fieldTeams((teamId, index) =>
+        teamId === moment.move.teamId
+          ? {
+              status: "لعبوا حركتهم",
+              phone: (
+                <DrawnPhone
+                  slot={slotOf(teamId)}
+                  state="right"
+                  tilt={tilt(index)}
+                />
+              ),
+            }
+          : { status: "جاهم الدور", phone: watching(teamId, index) },
+      );
+      break;
+    }
+    case "final": {
+      title = "الحسم!";
+      subtitle = "من الحين العلامات تثبت وما تنتقل";
+      center = <XoCentre board={board()} />;
+      field = fieldTeams((teamId, index) => ({
+        status: teamId === moment.move.teamId ? "ينتظرون" : "جاهم الدور",
+        phone: watching(teamId, index),
+      }));
+      break;
+    }
+    case "wrong": {
+      const answer = moment.answer;
+      const timedOut = answer.submittedAnswer === "";
+      const question = answer.contentItemId
+        ? (seen.current.get(answer.contentItemId) ??
+          (view.question?.contentItemId === answer.contentItemId
+            ? view.question
+            : undefined))
+        : undefined;
+      title = timedOut
+        ? "خلص الوقت! راحت عليهم الحركة"
+        : "غلط! راحت عليهم الحركة";
+      titleSize = "lg";
+      subtitle = answerLine(answer.correctAnswer);
+      center = (
+        <XoCentre
+          {...(question ? { media: <QuestionMedia question={question} /> } : {})}
+          board={board()}
+        />
+      );
+      field = fieldTeams((teamId, index) =>
+        teamId === answer.teamId
+          ? {
+              status: timedOut ? (
+                "ما لحقوا"
+              ) : (
+                <span>
+                  {answer.answerMode === "match" ? "قالوا" : "اختاروا"}{" "}
+                  <BidiText>{answer.submittedAnswer}</BidiText>
+                </span>
+              ),
+              phone: (
+                <DrawnPhone
+                  slot={slotOf(teamId)}
+                  state="wrong"
+                  tilt={tilt(index)}
+                />
+              ),
+            }
+          : { status: "جاهم الدور", phone: watching(teamId, index) },
+      );
+      break;
+    }
+    case "won": {
+      const winner = view.winningTeamId;
+      title = "3 على خط واحد!";
+      subtitle = <BidiText>{`التحدي ${forTeam(nameOf(winner))}`}</BidiText>;
+      center = (
+        <XoCentre board={board({ winningLine: winningLineOf(view.board) })} />
+      );
+      field = fieldTeams((teamId, index) =>
+        teamId === winner
+          ? {
+              status: "كفو!",
+              phone: (
+                <DrawnPhone
+                  slot={slotOf(teamId)}
+                  state="right"
+                  tilt={tilt(index)}
+                />
+              ),
+            }
+          : { status: "حظ أوفر", phone: watching(teamId, index) },
+      );
+      break;
+    }
+    case "draw":
+    case "exhausted": {
+      title = moment.kind === "draw" ? "تعادل!" : "خلصت الألغاز";
+      subtitle =
+        moment.kind === "draw"
+          ? "امتلت اللوحة وما أحد كمّلها"
+          : MOVING_XO_CONTENT_EXHAUSTED_COPY;
+      if (moment.kind === "exhausted") titleSize = "lg";
+      center = <XoCentre board={board()} />;
+      field = fieldTeams((teamId, index) => ({
+        status: "ما فيه نقطة",
+        phone: watching(teamId, index),
+      }));
+      break;
+    }
+    default: {
+      title = (
+        <>
+          الدور على <bdi>{nameOf(view.activeTeamId)}</bdi>
+        </>
+      );
+      subtitle = "نجهّز اللغز الجاي…";
+      center = (
+        <XoCentre
+          board={board(ghost !== undefined ? { ghostCell: ghost } : {})}
+        />
+      );
+      field = fieldTeams((teamId, index) => ({
+        status: teamId === view.activeTeamId ? "جاهم الدور" : "ينتظرون",
+        phone: watching(teamId, index),
+      }));
+    }
+  }
+
   return (
     <section
       dir="rtl"
       data-testid="moving-xo-screen"
       data-moving-xo-phase={phase}
-      className="flex min-h-0 flex-1 flex-col gap-[18px]"
+      data-moment={moment.kind}
+      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
     >
-      <ChallengeContextStrip
-        {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
-        title={context.title ?? CHALLENGE_NAME}
-        aside={
-          terminal ? (
-            <span className="inline-flex min-h-9 items-center rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
-              اكتمل التحدي
-            </span>
-          ) : (
-            <span
-              data-testid="moving-xo-active-team"
-              data-team-id={view.activeTeamId}
-              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]"
-            >
-              <TeamDot className={activeIdentity.dot} />
-              {view.decisivePhase ? "الحسم · " : ""}دور {activeName}
-              {activeSymbol && (
-                <MovingXoMark symbol={activeSymbol} className="size-[22px]" />
-              )}
-            </span>
-          )
-        }
+      <PlayTopRow
+        {...(scope ? { scope } : {})}
+        challengeName={MOVING_XO_CHALLENGE_NAME}
+        title={title}
+        titleSize={titleSize}
+        {...(subtitle ? { subtitle } : {})}
+        sideWidth={210}
+        {...(end ? { end } : {})}
       />
-
-      <div className="flex min-h-0 flex-1 flex-col gap-7 lg:flex-row lg:items-stretch">
-        {won ? (
-          <main
-            data-testid="moving-xo-win"
-            className={cn(
-              "flex min-w-0 flex-1 flex-col justify-center gap-[18px] bg-[hsl(var(--brand-gold))] px-[34px] py-7 text-[hsl(var(--brand-navy))]",
-              STICKER,
-            )}
-          >
-            <p className="text-lead font-bold">نتيجة التحدي</p>
-            <h2 className="flex items-center gap-3.5 font-display text-display font-black leading-heading">
-              {winner && (
-                <TeamDot
-                  className={teamIdentityOf(winner.id, teams).dot}
-                  size={22}
-                />
-              )}
-              فوز {winner?.name ?? "الفريق"}
-            </h2>
-            <p className="text-h3 leading-prose">
-              كمّلوا 3 في صف بعد{" "}
-              <span className="akwaan-numeral">
-                {view.successfulMoveCount}
-              </span>{" "}
-              حركات.
-            </p>
-            <p className="inline-flex min-h-12 items-center self-start rounded-full bg-[hsl(var(--brand-navy))] px-5 text-lead font-extrabold text-white">
-              <span dir="ltr" className="akwaan-numeral me-1.5">
-                +{doubled ? 2 : 1}
-              </span>
-              {doubled ? "نقطتين للمباراة" : "نقطة للمباراة"}
-            </p>
-          </main>
-        ) : (
-          <main
-            className={cn(
-              "flex min-w-0 flex-1 flex-col justify-center gap-6 bg-brand-paper px-[34px] py-7 text-[hsl(var(--brand-navy))]",
-              STICKER,
-              scopeHostClass(scopeName),
-            )}
-          >
-            <ScopeTab name={scopeName} />
-            {view.decisivePhase && !terminal && (
-              <p
-                role="status"
-                data-testid="moving-xo-decisive"
-                className="flex flex-col items-start gap-2"
-              >
-                <span className="inline-flex min-h-11 -rotate-2 items-center rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 font-display text-h3 font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]">
-                  الحسم!
-                </span>
-                <span className="font-display text-h3 font-extrabold">
-                  العلامات ما عاد تنتقل
-                </span>
-                <span className="max-w-xl text-body leading-prose text-brand-slate">
-                  من الحين كل علامة تنحط تبقى في مكانها، وتقدرون تحطون أكثر من
-                  3. أول فريق يصف 3 في خط واحد يفوز.
-                </span>
-              </p>
-            )}
-
-            {phase === "question-pending" && (
-              <div
-                role="status"
-                data-testid="moving-xo-question-pending"
-                className="flex min-h-40 flex-col items-center justify-center gap-3 text-center"
-              >
-                <span
-                  aria-hidden
-                  className="size-3 animate-pulse rounded-full bg-[hsl(var(--brand-gold))] motion-reduce:animate-none"
-                />
-                <p className="font-display text-h3 font-extrabold">
-                  نجهّز اللغز الجاي…
-                </p>
-              </div>
-            )}
-
-            {phase === "answering" && view.question && (
-              <>
-                <p className="inline-flex min-h-[34px] items-center self-start rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 text-body font-bold">
-                  جاوبوا صح عشان تلعبون حركتكم
-                  {holderName && (
-                    <span
-                      data-testid="moving-xo-turn-holder"
-                      className="ms-1.5 font-semibold text-brand-plum"
-                    >
-                      · الجوال مع <bdi>{holderName}</bdi>
-                    </span>
-                  )}
-                </p>
-                <div className="flex flex-wrap items-center gap-7">
-                  <div className="min-w-0 flex-1 basis-[22rem]">
-                    <MovingXoQuestion question={view.question} />
-                  </div>
-                  {timer}
-                </div>
-              </>
-            )}
-
-            {phase === "placement" && (
-              <div
-                data-testid="moving-xo-placement-message"
-                className="flex flex-col gap-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <span className="inline-flex min-h-10 -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-4 text-lead font-extrabold text-foreground">
-                    جاوبوا صح
-                  </span>
-                  {timer}
-                </div>
-                <h2 className="font-display text-h2 font-black leading-ui lg:text-display">
-                  {activeName} يختار خانته
-                </h2>
-                <p className="text-h3 leading-prose text-brand-slate">
-                  الخانات المتاحة محددة بالذهبي، والاختيار من جوال{" "}
-                  {holderName ? (
-                    <bdi
-                      data-testid="moving-xo-turn-holder"
-                      className="font-bold text-[hsl(var(--brand-navy))]"
-                    >
-                      {holderName}
-                    </bdi>
-                  ) : (
-                    "الفريق"
-                  )}
-                  .
-                </p>
-              </div>
-            )}
-
-            {terminal && view.outcome === "draw" && (
-              <div data-testid="moving-xo-draw" className="text-center">
-                <p className="font-display text-display font-black">تعادل!</p>
-                <p className="mt-3 text-h3 font-semibold text-brand-slate">
-                  امتلت اللوحة وما أحد كمّلها.
-                </p>
-                <p className="mx-auto mt-4 inline-flex min-h-10 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-4 text-body font-bold">
-                  ما فيه نقطة لأي فريق
-                </p>
-              </div>
-            )}
-
-            {terminal && view.outcome !== "draw" && (
-              <div
-                data-testid="moving-xo-neutral-completion"
-                className="text-center"
-              >
-                <p className="font-display text-h3 font-extrabold">
-                  {MOVING_XO_CONTENT_EXHAUSTED_COPY}
-                </p>
-              </div>
-            )}
-          </main>
-        )}
-
-        <aside
-          className={cn(
-            "flex flex-none flex-col items-center justify-between gap-4 bg-brand-paper px-7 py-6 lg:w-[540px]",
-            STICKER,
-          )}
-        >
-          <MovingXoLegend
-            teams={teams}
-            dotOf={(teamId) => teamIdentityOf(teamId, teams).dot}
-          />
-          <MovingXoBoard
-            board={view.board}
-            teams={teams}
-            availableCells={openCells}
-            {...(movingCell !== undefined ? { expiringCell: movingCell } : {})}
-            winningLine={winningLine}
-          />
-          <p
-            data-testid="moving-xo-board-note"
-            className="max-w-[470px] text-center text-body font-semibold leading-prose text-brand-plum"
-          >
-            {boardNote}
-          </p>
-        </aside>
-      </div>
-
-      <p
-        data-testid="moving-xo-status-line"
-        role="status"
-        className="text-body font-semibold text-brand-slate"
-      >
-        {status}
-      </p>
+      <PlayField columns teams={field} rayColor={rayColor} center={center} />
     </section>
   );
+}
+
+/** The puzzle (if it has a picture or a clip) beside the board. */
+function XoCentre({ media, board }: { media?: ReactNode; board: ReactNode }) {
+  return (
+    <div
+      data-testid="moving-xo-centre"
+      className="flex h-full w-full min-w-0 items-stretch justify-center gap-[22px]"
+    >
+      {media && (
+        <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center pb-[22px] pt-4">
+          {media}
+        </div>
+      )}
+      <div className="relative my-4 min-w-0 flex-1">{board}</div>
+    </div>
+  );
+}
+
+/** A puzzle's picture in its card, or its clip; nothing for a text puzzle. */
+export function QuestionMedia({
+  question,
+  className,
+}: {
+  question: MovingXoQuestionView;
+  className?: string;
+}) {
+  const asset = question.media?.assets[0];
+  if (!asset) return null;
+  const src = getMediaUrl(asset.url);
+  if (question.media?.type === "image") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={asset.altText ?? "صورة اللغز"}
+        data-testid="moving-xo-question-image"
+        className={
+          className ??
+          "box-border block max-h-full max-w-full rounded-[24px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFFDF8] object-contain shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+        }
+      />
+    );
+  }
+  if (question.media?.type === "audio") {
+    return <MarhalaQuestionAudio url={asset.url} />;
+  }
+  if (question.media?.type === "video") {
+    return (
+      <video
+        controls
+        playsInline
+        src={src}
+        className="max-h-full max-w-full rounded-[24px] border-[3px] border-[hsl(var(--brand-navy))] bg-black"
+        data-testid="moving-xo-question-video"
+      />
+    );
+  }
+  return null;
 }

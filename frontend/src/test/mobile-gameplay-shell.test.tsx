@@ -486,7 +486,7 @@ describe("the shared verdict control", () => {
   const runtime = (over: Record<string, unknown> = {}) => ({
     runtimeId: "runtime-1",
     revision: 20,
-    mode: { key: "marhala", version: 1 },
+    mode: { key: "ekshifni", version: 1 },
     status: "active",
     modeState: { awaitingPresentation: true },
     presentationSurface: { running: true, generation: 1, required: false },

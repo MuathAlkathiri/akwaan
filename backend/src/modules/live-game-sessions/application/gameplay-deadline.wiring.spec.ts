@@ -62,6 +62,7 @@ const DEADLINE_CONTRACT: Record<
   closest: { kind: 'runtime-state' },
   'one-clue': { kind: 'runtime-state' },
   combo: { kind: 'runtime-state' },
+  // The question (60 s), the difficulty choice (20 s) and the roll (5 s).
   marhala: { kind: 'runtime-state' },
   'odd-piece': { kind: 'runtime-state' },
   laqatha: { kind: 'runtime-state' },
@@ -507,8 +508,10 @@ describe('a mechanic may own more than one deadline window', () => {
       const declaration = plugin.deadline;
       if (declaration?.source !== 'runtime-state') continue;
       if (plugin.key === 'odd-piece' && plugin.version === 2) {
+        // The revealed picture moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({
           answering: 'expire-odd-piece-hotspot-answer',
+          revealed: 'advance-odd-piece-hotspot',
         });
         continue;
       }
@@ -519,10 +522,26 @@ describe('a mechanic may own more than one deadline window', () => {
         });
         continue;
       }
+      if (plugin.key === 'marhala') {
+        // «وش تختارون؟» picks «متوسط» and «ارموا النرد» rolls by itself.
+        expect(declaration.commandTypeByPhase).toEqual({
+          'difficulty-choice': 'expire-marhala-difficulty',
+          rolling: 'expire-marhala-roll',
+        });
+        continue;
+      }
       if (plugin.key === 'laqatha') {
         // The resolved movie's reveal moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({
           resolved: 'advance-laqatha',
+        });
+        continue;
+      }
+      if (plugin.key === 'qassa-athar') {
+        // A finished round's table moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          won: 'advance-qassa-athar',
+          exhausted: 'advance-qassa-athar',
         });
         continue;
       }

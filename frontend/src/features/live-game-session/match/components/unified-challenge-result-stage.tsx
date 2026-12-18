@@ -56,6 +56,7 @@ import type { MatchActor, MatchChallengeResult } from "../types";
  * and the host's continue button with it.
  */
 const BANNER_RECAP_KEYS = new Set([
+  "marhala",
   "read-your-opponent",
   "combo",
   "laqatha",
@@ -154,9 +155,13 @@ export function UnifiedChallengeResultStage({
   // and its way on is named for where the room goes next.
   const ownCanvas =
     result.challengeKey === "read-your-opponent" ||
+    result.challengeKey === "marhala" ||
     result.challengeKey === "combo" ||
     result.challengeKey === "laqatha" ||
+    result.challengeKey === "qassa-athar" ||
+    result.challengeKey === "odd-piece" ||
     result.challengeKey === "first-note" ||
+    result.challengeKey === "moving-xo" ||
     result.challengeKey === "top-5";
   const continueLabel = isFinalPosition
     ? "إنهاء المباراة"
@@ -344,9 +349,21 @@ function ChallengeResultBody({
     case "rakkibha":
       return <RakkibhaResultRecap result={result} snapshot={snapshot} />;
     case "moving-xo":
-      return <MovingXoResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <MovingXoResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "qassa-athar":
-      return <QassaAtharResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <QassaAtharResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "top-5":
       return (
         <Top5ResultReveal
@@ -376,9 +393,21 @@ function ChallengeResultBody({
         />
       );
     case "marhala":
-      return <MarhalaResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <MarhalaResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "odd-piece":
-      return <OddPieceResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <OddPieceResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "laqatha":
       return (
         <LaqathaResultRecap

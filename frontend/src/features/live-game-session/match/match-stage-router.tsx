@@ -648,7 +648,7 @@ function renderMechanic(
     // One panel for every surface: the server never projects the hidden
     // animal, and tells each phone whether the guess is its own to send.
     case QASSA_ATHAR_MODE_KEY:
-      return <QassaAtharGameplayPanel runtime={runtime} />;
+      return <QassaAtharGameplayPanel runtime={runtime} actor={actor} />;
     default:
       // The server started a mechanic this client has no screen for. Saying so is
       // the only honest option: the runtime is real and running.

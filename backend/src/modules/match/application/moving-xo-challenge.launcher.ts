@@ -166,6 +166,7 @@ export class MovingXoChallengeLauncher
         questionsPresented: result?.questionsPresented ?? 0,
         decisivePhase: result?.decisivePhase ?? false,
         ...(result?.board ? { board: result.board } : {}),
+        correctByTeam: result?.correctByTeam ?? {},
       },
     };
   }

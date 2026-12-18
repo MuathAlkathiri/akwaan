@@ -667,6 +667,33 @@ describe("Moving XO result recap", () => {
       "انتهت الألغاز المتاحة لهذا التحدي، وتنتهي الجولة بدون فائز.",
     );
   });
+
+  it("names the winner and how many each team answered right", () => {
+    renderRouter(
+      match({
+        challengeResult: top5Result({
+          challengeKey: "moving-xo",
+          challengeName: "Moving XO",
+          winnerTeamId: TEAM_A,
+          tie: false,
+          matchPoints: [
+            { teamId: TEAM_A, points: 1 },
+            { teamId: TEAM_B, points: 0 },
+          ],
+          details: {
+            endedBy: "win",
+            correctByTeam: { [TEAM_A]: 5, [TEAM_B]: 4 },
+          },
+        }),
+      }),
+    );
+    const recap = screen.getByTestId("moving-xo-result-recap");
+    expect(recap).toHaveAttribute("data-outcome", "win");
+    expect(recap).toHaveTextContent("كفو يا");
+    expect(recap).toHaveTextContent("كمّلوا 3 على خط");
+    expect(recap).toHaveTextContent("جاوبوا 5 صح");
+    expect(recap).toHaveTextContent("جاوبوا 4 صح");
+  });
 });
 
 describe("خمّن المخفي result recap", () => {
@@ -711,10 +738,10 @@ describe("خمّن المخفي result recap", () => {
       "الجمل",
     );
     expect(screen.getByTestId("qassa-athar-result-round-0")).toHaveTextContent(
-      "عرفوه بعد تخمينين",
+      "من التخمين 2",
     );
     expect(screen.getByTestId("qassa-athar-result-round-1")).toHaveTextContent(
-      "ما أحد عرفه",
+      "محد عرفه",
     );
   });
 });

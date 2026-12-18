@@ -314,9 +314,10 @@ describe("unchanged silence elsewhere", () => {
     );
 
   it("keeps المرحلة and اقرأ خصمك silent for audio, and من أول نغمة without a countdown", () => {
-    expect(source("marhala-screen.tsx")).toContain(
-      'sound={view.media?.type !== "audio"}',
-    );
+    // المرحلة (batch 5) plays no clock ticks at all, so a clip is never
+    // talked over by one.
+    expect(source("marhala-screen.tsx")).not.toContain("ChallengeCountdown");
+    expect(source("marhala-screen.tsx")).not.toContain('"tick"');
     // اقرأ خصمك has its own room sounds now, not the shared countdown's
     // cues; its ticks still keep quiet under a clip.
     expect(source("ryo-gameplay-panel.tsx")).not.toContain(

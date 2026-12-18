@@ -1,0 +1,104 @@
+/* «المرحلة» on the play screens (batch 5). */
+
+/* A station the active team could reach: a gold ring breathing. */
+.ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 1.4s ease-in-out infinite;
+}
+@keyframes ring {
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+/* The team in play bounces on its station. */
+.hopp {
+  animation: hopp 1.6s ease-in-out infinite;
+}
+@keyframes hopp {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(-24px);
+  }
+  84% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(-9px);
+  }
+}
+
+/* One hop, station to station. */
+.hopOnce {
+  animation: hopOnce 0.28s ease-out;
+}
+@keyframes hopOnce {
+  50% {
+    transform: translateY(-46px);
+  }
+}
+
+/* The die rolling on a drawn phone or the throw screen. */
+.shake {
+  animation: shake 0.5s linear infinite;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  20% {
+    transform: rotate(-7deg) scale(1.04);
+  }
+  40% {
+    transform: rotate(6deg) scale(1.07);
+  }
+  60% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+  80% {
+    transform: rotate(5deg) scale(1.03);
+  }
+}
+
+.sway {
+  animation: sway 1s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+@keyframes sway {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* A word stamped on: «صح عليكم!», «قفزة!», «زحلقة!». */
+.stamp {
+  animation: stamp 0.35s 0.1s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes stamp {
+  0% {
+    transform: scale(1.8) rotate(var(--r, -4deg));
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(var(--r, -4deg));
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .hopp,
+  .hopOnce,
+  .shake,
+  .sway,
+  .stamp {
+    animation: none;
+  }
+}
