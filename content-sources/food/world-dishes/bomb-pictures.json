@@ -1,0 +1,1464 @@
+{
+  "scope": "food/world-dishes",
+  "scopeNameAr": "أطباق عالمية",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-18",
+  "families": [
+    "food-photo"
+  ],
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟: a plated dish, no name, menu or pack. `dishKeys` names the typed «لا تحرقها» dishes whose reveal shows this subject's picture.",
+  "sources": [
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/"
+    },
+    {
+      "name": "Open Food Facts (product photos, CC BY-SA 3.0)",
+      "url": "https://world.openfoodfacts.org/"
+    }
+  ],
+  "subjects": [
+    {
+      "key": "sushi",
+      "family": "food-photo",
+      "group": "japanese",
+      "nameAr": "سوشي",
+      "nameEn": "Sushi",
+      "aliases": [
+        "سوشى"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/1280px-Sushi_platter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "chidorian from Japan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/500px-Sushi_platter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Sushi platter.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Various_sushi%2C_beautiful_October_night_at_midnight.jpg/1280px-Various_sushi%2C_beautiful_October_night_at_midnight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Various_sushi,_beautiful_October_night_at_midnight.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Yumi Kimura",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Various_sushi%2C_beautiful_October_night_at_midnight.jpg/500px-Various_sushi%2C_beautiful_October_night_at_midnight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Various sushi, beautiful October night at midnight.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Assorted_Western_sushi_%28%E7%9B%9B%E3%82%8A%E5%90%88%E3%82%8F%E3%81%9B%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Assorted_Western_sushi_(%E7%9B%9B%E3%82%8A%E5%90%88%E3%82%8F%E3%81%9B).jpg",
+          "licence": "Attribution",
+          "author": "Francis Daniel Maning (Blurem23 (talk).",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/03/Assorted_Western_sushi_%28%E7%9B%9B%E3%82%8A%E5%90%88%E3%82%8F%E3%81%9B%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Assorted Western sushi (盛り合わせ).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/BC_Roll.jpg/1280px-BC_Roll.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:BC_Roll.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Underbar dk",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/BC_Roll.jpg/500px-BC_Roll.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "BC Roll.jpg"
+        }
+      ]
+    },
+    {
+      "key": "california-roll",
+      "family": "food-photo",
+      "group": "japanese",
+      "nameAr": "رول كاليفورنيا",
+      "nameEn": "California roll",
+      "aliases": [
+        "كاليفورنيا رول",
+        "كاليفورنيا"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "california-roll"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/California_Sushi_mit_Kaviar_%2826545022496%29.jpg/1280px-California_Sushi_mit_Kaviar_%2826545022496%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:California_Sushi_mit_Kaviar_(26545022496).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Tim Reckmann from Hamm, Deutschland",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/California_Sushi_mit_Kaviar_%2826545022496%29.jpg/500px-California_Sushi_mit_Kaviar_%2826545022496%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "California Sushi mit Kaviar (26545022496).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/California_Sushi_%2826571101885%29.jpg/1280px-California_Sushi_%2826571101885%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:California_Sushi_(26571101885).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Tim Reckmann from Hamm, Deutschland",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/California_Sushi_%2826571101885%29.jpg/500px-California_Sushi_%2826571101885%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "California Sushi (26571101885).jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/3_pieces_of_Sushi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:3_pieces_of_Sushi.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mervat Salman",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/3_pieces_of_Sushi.jpg/500px-3_pieces_of_Sushi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "3 pieces of Sushi.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/California_roll_with_tobiko.jpg/1280px-California_roll_with_tobiko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:California_roll_with_tobiko.jpg",
+          "licence": "CC BY 2.0",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/California_roll_with_tobiko.jpg/500px-California_roll_with_tobiko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "California roll with tobiko.jpg"
+        }
+      ]
+    },
+    {
+      "key": "ramen",
+      "family": "food-photo",
+      "group": "japanese",
+      "nameAr": "رامن",
+      "nameEn": "Ramen",
+      "aliases": [
+        "رامين",
+        "رامن نودلز"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Shoyu_ramen%2C_at_Kasukabe_Station_%282014.05.05%29_1.jpg/1280px-Shoyu_ramen%2C_at_Kasukabe_Station_%282014.05.05%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shoyu_ramen,_at_Kasukabe_Station_(2014.05.05)_1.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Lombroso",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Shoyu_ramen%2C_at_Kasukabe_Station_%282014.05.05%29_1.jpg/500px-Shoyu_ramen%2C_at_Kasukabe_Station_%282014.05.05%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Shoyu ramen, at Kasukabe Station (2014.05.05) 1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Ramen%2C_sopa_de_fideus.jpg/1280px-Ramen%2C_sopa_de_fideus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Ramen,_sopa_de_fideus.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mariaaa05",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Ramen%2C_sopa_de_fideus.jpg/500px-Ramen%2C_sopa_de_fideus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Ramen, sopa de fideus.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/1280px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Quercus acuta",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/500px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Shoyu Ramen（Tokyo Ramen） - 01.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg/1280px-Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg",
+          "licence": "CC0",
+          "author": "Andy Li",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg/500px-Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Soy Milk Ramen and Tonkotsu Miso Ramen by Goemon Ramen Bar.jpg"
+        }
+      ]
+    },
+    {
+      "key": "tempura",
+      "family": "food-photo",
+      "group": "japanese",
+      "nameAr": "تمبورا",
+      "nameEn": "Tempura",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Tempura_by_GinkgoTelegraph.jpg/1280px-Tempura_by_GinkgoTelegraph.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tempura_by_GinkgoTelegraph.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Lisa Pinehill from Osaka, Japan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Tempura_by_GinkgoTelegraph.jpg/500px-Tempura_by_GinkgoTelegraph.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tempura by GinkgoTelegraph.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tempura_01.jpg/1280px-Tempura_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tempura_01.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Yaco*",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tempura_01.jpg/500px-Tempura_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tempura 01.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Mushroom_tempura_%281841913668%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mushroom_tempura_(1841913668).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Yamaguchi Yoshiaki from Japan",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Mushroom_tempura_%281841913668%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Mushroom tempura (1841913668).jpg"
+        }
+      ]
+    },
+    {
+      "key": "katsu-curry",
+      "family": "food-photo",
+      "group": "japanese",
+      "nameAr": "كاتسو كاري",
+      "nameEn": "Katsu curry",
+      "aliases": [
+        "كاتسو",
+        "كاري ياباني"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "katsu-curry"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A_plate_of_Japanese_katsu_curry_in_Osaka%2C_Japan.jpg/1280px-A_plate_of_Japanese_katsu_curry_in_Osaka%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:A_plate_of_Japanese_katsu_curry_in_Osaka,_Japan.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Gatorfan252525",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A_plate_of_Japanese_katsu_curry_in_Osaka%2C_Japan.jpg/500px-A_plate_of_Japanese_katsu_curry_in_Osaka%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "A plate of Japanese katsu curry in Osaka, Japan.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Beef_curry_rice_003.jpg/1280px-Beef_curry_rice_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg",
+          "licence": "CC0",
+          "author": "Ocdp",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Beef_curry_rice_003.jpg/500px-Beef_curry_rice_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Beef curry rice 003.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/CoCo_Ichibanya_Hot_and_spicy_curry_with_chicken_and_tomato.jpg/1280px-CoCo_Ichibanya_Hot_and_spicy_curry_with_chicken_and_tomato.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:CoCo_Ichibanya_Hot_and_spicy_curry_with_chicken_and_tomato.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Tokumeigakarinoaoshima",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/CoCo_Ichibanya_Hot_and_spicy_curry_with_chicken_and_tomato.jpg/500px-CoCo_Ichibanya_Hot_and_spicy_curry_with_chicken_and_tomato.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "CoCo Ichibanya Hot and spicy curry with chicken and tomato.jpg"
+        }
+      ]
+    },
+    {
+      "key": "dynamite-shrimp",
+      "family": "food-photo",
+      "group": "japanese",
+      "nameAr": "ربيان ديناميت",
+      "nameEn": "Dynamite shrimp",
+      "aliases": [
+        "شرمب ديناميت",
+        "روبيان ديناميت"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "dynamite-shrimp"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "biryani",
+      "family": "food-photo",
+      "group": "indian",
+      "nameAr": "برياني دجاج",
+      "nameEn": "Chicken biryani",
+      "aliases": [
+        "برياني"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Biryani_Home.jpg/1280px-Biryani_Home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Biryani_Home.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Shyamveer.singh1982",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Biryani_Home.jpg/500px-Biryani_Home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Biryani Home.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Dum_Biryani_Plate.jpg/1280px-Dum_Biryani_Plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Dum_Biryani_Plate.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Umesh Tongbra",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Dum_Biryani_Plate.jpg/500px-Dum_Biryani_Plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Dum Biryani Plate.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg/1280px-%22Hyderabadi_Dum_Biryani%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mahi Tatavarty",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg/500px-%22Hyderabadi_Dum_Biryani%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "\"Hyderabadi Dum Biryani\".jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Havij_polo.jpg/1280px-Havij_polo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Havij_polo.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Topsy turvy",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Havij_polo.jpg/500px-Havij_polo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Havij polo.jpg"
+        }
+      ]
+    },
+    {
+      "key": "butter-chicken",
+      "family": "food-photo",
+      "group": "indian",
+      "nameAr": "دجاج بالزبدة",
+      "nameEn": "Butter chicken",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "butter-chicken"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Chicken_makhani.jpg/1280px-Chicken_makhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "stu_spivack",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Chicken_makhani.jpg/500px-Chicken_makhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken makhani.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/A_shot_of_butter_chicken_masala.jpg/1280px-A_shot_of_butter_chicken_masala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:A_shot_of_butter_chicken_masala.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Thamizhpparithi Maari",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/A_shot_of_butter_chicken_masala.jpg/500px-A_shot_of_butter_chicken_masala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "A shot of butter chicken masala.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/1280px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Yuvraj Singh 97",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/500px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Butter Chicken & Butter Naan - Home - Chandigarh - India - 0006.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Butter_Chicken_%26_Naan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Naan.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Stopoverrheactingdude",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Butter_Chicken_%26_Naan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "note": "Butter Chicken & Naan.jpg"
+        }
+      ]
+    },
+    {
+      "key": "tikka-masala",
+      "family": "food-photo",
+      "group": "indian",
+      "nameAr": "دجاج تكا ماسالا",
+      "nameEn": "Chicken tikka masala",
+      "aliases": [
+        "تكا ماسالا",
+        "تيكا مسالا"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "chicken-tikka-masala"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Chicken_Tikka_Masala_KellySue.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Masala_KellySue.JPG",
+          "licence": "CC BY 2.0",
+          "author": "Kelly Sue",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/44/Chicken_Tikka_Masala_KellySue.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Chicken Tikka Masala KellySue.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Chicken_tikka_masala_%28cropped%29.jpg/1280px-Chicken_tikka_masala_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala_(cropped).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Michael Hays",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Chicken_tikka_masala_%28cropped%29.jpg/500px-Chicken_tikka_masala_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken tikka masala (cropped).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Chicken_Tikka_Masala_1.JPG/1280px-Chicken_Tikka_Masala_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Masala_1.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Chicken_Tikka_Masala_1.JPG/500px-Chicken_Tikka_Masala_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken Tikka Masala 1.JPG"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Chicken_tikka_jalfrezi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_jalfrezi.jpg",
+          "licence": "CC BY-SA 2.5",
+          "author": "Tarquin Binary",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/18/Chicken_tikka_jalfrezi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Chicken tikka jalfrezi.jpg"
+        }
+      ]
+    },
+    {
+      "key": "tandoori",
+      "family": "food-photo",
+      "group": "indian",
+      "nameAr": "دجاج تندوري",
+      "nameEn": "Tandoori chicken",
+      "aliases": [
+        "تندوري"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "tandoori-chicken"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Tandoori_chicken_laccha_piyaz1_%2836886283595%29.jpg/1280px-Tandoori_chicken_laccha_piyaz1_%2836886283595%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_laccha_piyaz1_(36886283595).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Bharat Mirchandani from Mumbai, India",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Tandoori_chicken_laccha_piyaz1_%2836886283595%29.jpg/500px-Tandoori_chicken_laccha_piyaz1_%2836886283595%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tandoori chicken laccha piyaz1 (36886283595).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Tandoori.JPG/1280px-Tandoori.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tandoori.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Tandoori.JPG/500px-Tandoori.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tandoori.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/A_piece_of_a_tandoori_chicken.JPG/1280px-A_piece_of_a_tandoori_chicken.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:A_piece_of_a_tandoori_chicken.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Bihans91",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/A_piece_of_a_tandoori_chicken.JPG/500px-A_piece_of_a_tandoori_chicken.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "A piece of a tandoori chicken.JPG"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Chickentandoori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chickentandoori.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "kspoddar",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Chickentandoori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "note": "Chickentandoori.jpg"
+        }
+      ]
+    },
+    {
+      "key": "fried-rice",
+      "family": "food-photo",
+      "group": "chinese",
+      "nameAr": "رز مقلي",
+      "nameEn": "Fried rice",
+      "aliases": [
+        "رز صيني",
+        "فرايد رايس"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "fried-rice"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Fried_rice_by_Adonis_Chen_in_Keelung%2C_Taiwan.jpg/1280px-Fried_rice_by_Adonis_Chen_in_Keelung%2C_Taiwan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fried_rice_by_Adonis_Chen_in_Keelung,_Taiwan.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Adonis Chen from Keelung, Taiwan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Fried_rice_by_Adonis_Chen_in_Keelung%2C_Taiwan.jpg/500px-Fried_rice_by_Adonis_Chen_in_Keelung%2C_Taiwan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fried rice by Adonis Chen in Keelung, Taiwan.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Fried_rice_in_home.jpg/1280px-Fried_rice_in_home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fried_rice_in_home.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Peachyeung316",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Fried_rice_in_home.jpg/500px-Fried_rice_in_home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fried rice in home.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg/1280px-Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Vyacheslav Argenberg",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg/500px-Koh_Mak%2C_Thailand%2C_Fried_rice_with_seafood%2C_Thai_fried_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Koh Mak, Thailand, Fried rice with seafood, Thai fried rice.jpg"
+        }
+      ]
+    },
+    {
+      "key": "chow-mein",
+      "family": "food-photo",
+      "group": "chinese",
+      "nameAr": "نودلز (تشاو مين)",
+      "nameEn": "Chow mein",
+      "aliases": [
+        "نودلز",
+        "تشاو مين",
+        "نودلز صيني"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg/1280px-Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Peachyeung316",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg/500px-Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Homemade Chow mein with shrimps and meat with a choy and Choung.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Chicken_chow_mein_by_roland_in_Vancouver.jpg/1280px-Chicken_chow_mein_by_roland_in_Vancouver.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_chow_mein_by_roland_in_Vancouver.jpg",
+          "licence": "CC BY 2.0",
+          "author": "roland from New Town Bakery & Restaurant in Vancouver",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Chicken_chow_mein_by_roland_in_Vancouver.jpg/500px-Chicken_chow_mein_by_roland_in_Vancouver.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken chow mein by roland in Vancouver.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG/1280px-HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Hoitintungs",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG/500px-HK_Arena_Sunday_AsiaWorld_Expo_Food_Soy_Sauce_Fried_Noodles_%E8%B1%89%E6%B2%B9%E7%9A%87%E7%82%92%E9%BA%B5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "HK Arena Sunday AsiaWorld Expo Food Soy Sauce Fried Noodles 豉油皇炒麵.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Subgum_chow_mein.jpg/1280px-Subgum_chow_mein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Subgum_chow_mein.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "pelican from Tokyo, Japan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Subgum_chow_mein.jpg/500px-Subgum_chow_mein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Subgum chow mein.jpg"
+        }
+      ]
+    },
+    {
+      "key": "spring-rolls",
+      "family": "food-photo",
+      "group": "chinese",
+      "nameAr": "سبرينق رول",
+      "nameEn": "Spring rolls",
+      "aliases": [
+        "سبرنج رول",
+        "سبرينغ رول",
+        "رولات"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Spring_Rolls_%283357696061%29.jpg/1280px-Spring_Rolls_%283357696061%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Spring_Rolls_(3357696061).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Donna Benjamin",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Spring_Rolls_%283357696061%29.jpg/500px-Spring_Rolls_%283357696061%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Spring Rolls (3357696061).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Crispy_shrimp_spring_rolls_%285591191388%29.jpg/1280px-Crispy_shrimp_spring_rolls_%285591191388%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Crispy_shrimp_spring_rolls_(5591191388).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Mike W. from Vancouver, Canada",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Crispy_shrimp_spring_rolls_%285591191388%29.jpg/500px-Crispy_shrimp_spring_rolls_%285591191388%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Crispy shrimp spring rolls (5591191388).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/YosriPopiaGoreng1.jpg/1280px-YosriPopiaGoreng1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:YosriPopiaGoreng1.jpg",
+          "licence": "CC BY-SA 2.5",
+          "author": "Yosri (Mohamed Yosri Mohamed Yong) at ms.wikipedia.",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/YosriPopiaGoreng1.jpg/500px-YosriPopiaGoreng1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "YosriPopiaGoreng1.jpg"
+        }
+      ]
+    },
+    {
+      "key": "pizza-margherita",
+      "family": "food-photo",
+      "group": "italian",
+      "nameAr": "بيتزا مارغريتا",
+      "nameEn": "Pizza Margherita",
+      "aliases": [
+        "بيتزا",
+        "مارقريتا",
+        "مارغريتا"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "pizza-margherita"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pizza-napoletana.jpg/1280px-Pizza-napoletana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Pizza-napoletana.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Fabryx98",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pizza-napoletana.jpg/500px-Pizza-napoletana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Pizza-napoletana.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/1280px-Margherita_Originale.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Mario56",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/500px-Margherita_Originale.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Margherita Originale.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg/1280px-Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Bex Walton from London, England",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg/500px-Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Neapolitan pizza at Trappica (48701940197).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Margherita_-_Stone_and_Embers_-_Nov_2018_-_Stierch_04.jpg/1280px-Margherita_-_Stone_and_Embers_-_Nov_2018_-_Stierch_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Margherita_-_Stone_and_Embers_-_Nov_2018_-_Stierch_04.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Missvain",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Margherita_-_Stone_and_Embers_-_Nov_2018_-_Stierch_04.jpg/500px-Margherita_-_Stone_and_Embers_-_Nov_2018_-_Stierch_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Margherita - Stone and Embers - Nov 2018 - Stierch 04.jpg"
+        }
+      ]
+    },
+    {
+      "key": "lasagna",
+      "family": "food-photo",
+      "group": "italian",
+      "nameAr": "لازانيا",
+      "nameEn": "Lasagna",
+      "aliases": [
+        "lasagne"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Lasagne_-_stonesoup.jpg/1280px-Lasagne_-_stonesoup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg",
+          "licence": "CC BY 2.0",
+          "author": "jules / stonesoup",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Lasagne_-_stonesoup.jpg/500px-Lasagne_-_stonesoup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Lasagne - stonesoup.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Meaty_Lasagna_8of8_%288736299782%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Meaty_Lasagna_8of8_(8736299782).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Breville USA",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/06/Meaty_Lasagna_8of8_%288736299782%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Meaty Lasagna 8of8 (8736299782).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lasagna_bolognese.jpg/1280px-Lasagna_bolognese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Lasagna_bolognese.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Sambawamba",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lasagna_bolognese.jpg/500px-Lasagna_bolognese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Lasagna bolognese.jpg"
+        }
+      ]
+    },
+    {
+      "key": "fettuccine-alfredo",
+      "family": "food-photo",
+      "group": "italian",
+      "nameAr": "فيتوتشيني ألفريدو",
+      "nameEn": "Fettuccine Alfredo",
+      "aliases": [
+        "فيتوتشيني",
+        "ألفريدو",
+        "باستا ألفريدو"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Fettruccine_Alfredo.jpg/1280px-Fettruccine_Alfredo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fettruccine_Alfredo.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Nanaapriana",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Fettruccine_Alfredo.jpg/500px-Fettruccine_Alfredo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fettruccine Alfredo.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fettuccine_Alfredo_originals.jpg/1280px-Fettuccine_Alfredo_originals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fettuccine_Alfredo_originals.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Civa61",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fettuccine_Alfredo_originals.jpg/500px-Fettuccine_Alfredo_originals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fettuccine Alfredo originals.jpg"
+        }
+      ]
+    },
+    {
+      "key": "spaghetti-bolognese",
+      "family": "food-photo",
+      "group": "italian",
+      "nameAr": "سباغيتي بولونيز",
+      "nameEn": "Spaghetti bolognese",
+      "aliases": [
+        "سباغيتي",
+        "سباقيتي",
+        "بولونيز"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "spaghetti-bolognese"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg/1280px-Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Ivan Vighetto",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg/500px-Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tagliatelle al ragù (image modified).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tagliatelle_al_ragu_Bolognese.jpg/1280px-Tagliatelle_al_ragu_Bolognese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_ragu_Bolognese.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Petar Milošević",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tagliatelle_al_ragu_Bolognese.jpg/500px-Tagliatelle_al_ragu_Bolognese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tagliatelle al ragu Bolognese.jpg"
+        }
+      ]
+    },
+    {
+      "key": "risotto",
+      "family": "food-photo",
+      "group": "italian",
+      "nameAr": "ريزوتو",
+      "nameEn": "Risotto",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Risotto-alla-zucca.jpg/1280px-Risotto-alla-zucca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Risotto-alla-zucca.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Luca Nebuloni from Milan, Italy",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Risotto-alla-zucca.jpg/500px-Risotto-alla-zucca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Risotto-alla-zucca.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Risi-e-Bisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Risi-e-Bisi.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Charles Haynes from Hobart, Australia",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Risi-e-Bisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Risi-e-Bisi.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Risotto_with_speck_and_goat_cheese_%286101067436%29.jpg/1280px-Risotto_with_speck_and_goat_cheese_%286101067436%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Risotto_with_speck_and_goat_cheese_(6101067436).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Luca Nebuloni from Milan, Italy",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Risotto_with_speck_and_goat_cheese_%286101067436%29.jpg/500px-Risotto_with_speck_and_goat_cheese_%286101067436%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Risotto with speck and goat cheese (6101067436).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Risotto_giallo_%286954045202%29.jpg/1280px-Risotto_giallo_%286954045202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Risotto_giallo_(6954045202).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Michele Ursino",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Risotto_giallo_%286954045202%29.jpg/500px-Risotto_giallo_%286954045202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Risotto giallo (6954045202).jpg"
+        }
+      ]
+    },
+    {
+      "key": "tacos",
+      "family": "food-photo",
+      "group": "mexican",
+      "nameAr": "تاكو",
+      "nameEn": "Tacos",
+      "aliases": [
+        "تاكوس"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "tacos"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/1280px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Larry Miller",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/500px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "001 Tacos de carnitas, carne asada y al pastor.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Carnitas.jpg/1280px-Carnitas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Carnitas.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Mike McCune",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Carnitas.jpg/500px-Carnitas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Carnitas.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/01_Tacos_al_Pastor.jpg/1280px-01_Tacos_al_Pastor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:01_Tacos_al_Pastor.jpg",
+          "licence": "CC BY 2.0",
+          "author": "William Neuheisel",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/01_Tacos_al_Pastor.jpg/500px-01_Tacos_al_Pastor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "01 Tacos al Pastor.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Barbacoa_taco.jpg/1280px-Barbacoa_taco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Barbacoa_taco.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Paul Goyette from Chicago, Illinois",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Barbacoa_taco.jpg/500px-Barbacoa_taco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Barbacoa taco.jpg"
+        }
+      ]
+    },
+    {
+      "key": "burrito",
+      "family": "food-photo",
+      "group": "mexican",
+      "nameAr": "بوريتو",
+      "nameEn": "Burrito",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "burrito"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Burrito.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Burrito.JPG",
+          "licence": "CC0",
+          "author": "samuelfernandezrivera",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/60/Burrito.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Burrito.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lolita%27s_CA_burrito.jpg/1280px-Lolita%27s_CA_burrito.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Lolita%27s_CA_burrito.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "RightCowLeftCoast",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lolita%27s_CA_burrito.jpg/500px-Lolita%27s_CA_burrito.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Lolita's CA burrito.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Breakfast_burritos.jpg/1280px-Breakfast_burritos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Breakfast_burritos.jpg",
+          "licence": "CC BY 2.0",
+          "author": "jeffreyw",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Breakfast_burritos.jpg/500px-Breakfast_burritos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Breakfast burritos.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Chorizo_and_egg_burrito_with_salsa.jpg/1280px-Chorizo_and_egg_burrito_with_salsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chorizo_and_egg_burrito_with_salsa.jpg",
+          "licence": "CC BY 2.0",
+          "author": "jeffreyw",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Chorizo_and_egg_burrito_with_salsa.jpg/500px-Chorizo_and_egg_burrito_with_salsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chorizo and egg burrito with salsa.jpg"
+        }
+      ]
+    },
+    {
+      "key": "fajita",
+      "family": "food-photo",
+      "group": "mexican",
+      "nameAr": "فاهيتا دجاج",
+      "nameEn": "Chicken fajita",
+      "aliases": [
+        "فاهيتا",
+        "فاجيتا"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "chicken-fajita"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg/1280px-Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Elisa Arteaga from Caracas, Venezuela",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg/500px-Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flickr elisart 324248450--Beef and chicken fajitas.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Beef_Fajitas_Costa_Rica.JPG/1280px-Beef_Fajitas_Costa_Rica.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Beef_Fajitas_Costa_Rica.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Eric T Gunther",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Beef_Fajitas_Costa_Rica.JPG/500px-Beef_Fajitas_Costa_Rica.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Beef Fajitas Costa Rica.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Chicken_fajita_platter%2C_Lone_Star_Texas_Grill%2C_Windsor%2C_Ontario%2C_2025-06-14_03.jpg/1280px-Chicken_fajita_platter%2C_Lone_Star_Texas_Grill%2C_Windsor%2C_Ontario%2C_2025-06-14_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_fajita_platter,_Lone_Star_Texas_Grill,_Windsor,_Ontario,_2025-06-14_03.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Crisco 1492",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Chicken_fajita_platter%2C_Lone_Star_Texas_Grill%2C_Windsor%2C_Ontario%2C_2025-06-14_03.jpg/500px-Chicken_fajita_platter%2C_Lone_Star_Texas_Grill%2C_Windsor%2C_Ontario%2C_2025-06-14_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken fajita platter, Lone Star Texas Grill, Windsor, Ontario, 2025-06-14 03.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Fajitas_Wraps.JPG/1280px-Fajitas_Wraps.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Fajitas_Wraps.JPG/500px-Fajitas_Wraps.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fajitas Wraps.JPG"
+        }
+      ]
+    },
+    {
+      "key": "nachos",
+      "family": "food-photo",
+      "group": "mexican",
+      "nameAr": "ناتشوز",
+      "nameEn": "Nachos",
+      "aliases": [
+        "ناتشو"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/The_Beanery_Nachos.jpg/1280px-The_Beanery_Nachos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Beanery_Nachos.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Navajcmer",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/The_Beanery_Nachos.jpg/500px-The_Beanery_Nachos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "The Beanery Nachos.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Nachos_with_chicken%2C_with_salsa_and_jalapenos_on_the_side.jpg/1280px-Nachos_with_chicken%2C_with_salsa_and_jalapenos_on_the_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Nachos_with_chicken,_with_salsa_and_jalapenos_on_the_side.jpg",
+          "licence": "CC BY 4.0",
+          "author": "VarunRajendran",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Nachos_with_chicken%2C_with_salsa_and_jalapenos_on_the_side.jpg/500px-Nachos_with_chicken%2C_with_salsa_and_jalapenos_on_the_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Nachos with chicken, with salsa and jalapenos on the side.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/NachosWithBeefAndBeans.jpg/1280px-NachosWithBeefAndBeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:NachosWithBeefAndBeans.jpg",
+          "licence": "Public domain",
+          "author": "Renee Comet (photographer)",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/NachosWithBeefAndBeans.jpg/500px-NachosWithBeefAndBeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "NachosWithBeefAndBeans.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Nachos.2.jpg/1280px-Nachos.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Nachos.2.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Simranjeet Sidhu",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Nachos.2.jpg/500px-Nachos.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Nachos.2.jpg"
+        }
+      ]
+    },
+    {
+      "key": "quesadilla",
+      "family": "food-photo",
+      "group": "mexican",
+      "nameAr": "كاساديا",
+      "nameEn": "Quesadilla",
+      "aliases": [
+        "كيساديا"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/1280px-2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Famartin",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/500px-2019-01-22_21_01_02_A_cheese_quesadilla_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "2019-01-22 21 01 02 A cheese quesadilla from Taco Bell in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Quesadilles_de_Blanes_amb_salses.jpg/1280px-Quesadilles_de_Blanes_amb_salses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Quesadilles_de_Blanes_amb_salses.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Brunnaiz",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Quesadilles_de_Blanes_amb_salses.jpg/500px-Quesadilles_de_Blanes_amb_salses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Quesadilles de Blanes amb salses.jpg"
+        }
+      ]
+    },
+    {
+      "key": "caesar-salad",
+      "family": "food-photo",
+      "group": "american",
+      "nameAr": "سلطة سيزر",
+      "nameEn": "Caesar salad",
+      "aliases": [
+        "سيزر",
+        "سيزر سلاد"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "caesar-salad"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/1280px-Caesar_salad_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Caesar_salad_(2).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Geoff Peters from Vancouver, BC, Canada",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/500px-Caesar_salad_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Caesar salad (2).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ensalada_Caesar_%2835781809300%29_%28cropped%29.jpg/1280px-Ensalada_Caesar_%2835781809300%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Ensalada_Caesar_(35781809300)_(cropped).jpg",
+          "licence": "CC BY 2.0",
+          "author": "T.Tseng",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ensalada_Caesar_%2835781809300%29_%28cropped%29.jpg/500px-Ensalada_Caesar_%2835781809300%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Ensalada Caesar (35781809300) (cropped).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/A_Caesar_salad.jpg/1280px-A_Caesar_salad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:A_Caesar_salad.jpg",
+          "licence": "CC0",
+          "author": "Altitonantis",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/A_Caesar_salad.jpg/500px-A_Caesar_salad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "A Caesar salad.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Bedste_c%C3%A6sarsalat_i_K%C3%B8benhavn_%286002410722%29.jpg/1280px-Bedste_c%C3%A6sarsalat_i_K%C3%B8benhavn_%286002410722%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Bedste_c%C3%A6sarsalat_i_K%C3%B8benhavn_(6002410722).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Thomas Angermann from Copenhagen, Denmark",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Bedste_c%C3%A6sarsalat_i_K%C3%B8benhavn_%286002410722%29.jpg/500px-Bedste_c%C3%A6sarsalat_i_K%C3%B8benhavn_%286002410722%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bedste cæsarsalat i København (6002410722).jpg"
+        }
+      ]
+    },
+    {
+      "key": "greek-salad",
+      "family": "food-photo",
+      "group": "european",
+      "nameAr": "سلطة يونانية",
+      "nameEn": "Greek salad",
+      "aliases": [
+        "سلطة يوناني"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "greek-salad"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg/1280px-Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "cyclonebill",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg/500px-Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flickr - cyclonebill - Græsk salat.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Greece_Food_Horiatiki.JPG/1280px-Greece_Food_Horiatiki.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Greece_Food_Horiatiki.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "User:Jpatokal",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Greece_Food_Horiatiki.JPG/500px-Greece_Food_Horiatiki.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Greece Food Horiatiki.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Griechischer_Salat%2C_Arki_%28Dodekanes%29.JPG/1280px-Griechischer_Salat%2C_Arki_%28Dodekanes%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Griechischer_Salat,_Arki_(Dodekanes).JPG",
+          "licence": "CC BY-SA 3.0 de",
+          "author": "Waldviertler",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Griechischer_Salat%2C_Arki_%28Dodekanes%29.JPG/500px-Griechischer_Salat%2C_Arki_%28Dodekanes%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Griechischer Salat, Arki (Dodekanes).JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Gr%C3%A6sk_salat_%288552414648%29.jpg/1280px-Gr%C3%A6sk_salat_%288552414648%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Gr%C3%A6sk_salat_(8552414648).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "cyclonebill from Copenhagen, Denmark",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Gr%C3%A6sk_salat_%288552414648%29.jpg/500px-Gr%C3%A6sk_salat_%288552414648%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Græsk salat (8552414648).jpg"
+        }
+      ]
+    },
+    {
+      "key": "mac-and-cheese",
+      "family": "food-photo",
+      "group": "american",
+      "nameAr": "ماك آند تشيز",
+      "nameEn": "Mac and cheese",
+      "aliases": [
+        "ماك اند تشيز",
+        "مكرونة بالجبن"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Macaroni_and_cheese_%281%29.jpg/1280px-Macaroni_and_cheese_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(1).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "hildgrim",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Macaroni_and_cheese_%281%29.jpg/500px-Macaroni_and_cheese_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Macaroni and cheese (1).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Original_Mac_n_Cheese_.jpg/1280px-Original_Mac_n_Cheese_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Texasfoodgawker",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Original_Mac_n_Cheese_.jpg/500px-Original_Mac_n_Cheese_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Original Mac n Cheese .jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Flickr_qmnonic_123431456--Kraft_Dinner_and_veggie_dogs.jpg/1280px-Flickr_qmnonic_123431456--Kraft_Dinner_and_veggie_dogs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_qmnonic_123431456--Kraft_Dinner_and_veggie_dogs.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Matt MacGillivray from Toronto, Ontario, Canada",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Flickr_qmnonic_123431456--Kraft_Dinner_and_veggie_dogs.jpg/500px-Flickr_qmnonic_123431456--Kraft_Dinner_and_veggie_dogs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flickr qmnonic 123431456--Kraft Dinner and veggie dogs.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cicis-Mac%26Cheese-Pizza.jpg/1280px-Cicis-Mac%26Cheese-Pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cicis-Mac%26Cheese-Pizza.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Abbamouse",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cicis-Mac%26Cheese-Pizza.jpg/500px-Cicis-Mac%26Cheese-Pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cicis-Mac&Cheese-Pizza.jpg"
+        }
+      ]
+    },
+    {
+      "key": "hot-dog",
+      "family": "food-photo",
+      "group": "american",
+      "nameAr": "هوت دوق",
+      "nameEn": "Hot dog",
+      "aliases": [
+        "هوت دوغ",
+        "هوت دوج"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hotdog_-_Evan_Swigart.jpg/1280px-Hotdog_-_Evan_Swigart.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Hotdog_-_Evan_Swigart.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Evan Swigart from Chicago, USA",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hotdog_-_Evan_Swigart.jpg/500px-Hotdog_-_Evan_Swigart.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Hotdog - Evan Swigart.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/1280px-Hot_dog_with_mustard.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Hot_dog_with_mustard.png",
+          "licence": "Public domain",
+          "author": "Czar, original photographed by Renee Comet",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/500px-Hot_dog_with_mustard.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Hot dog with mustard.png"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Completo_italiano.jpg/1280px-Completo_italiano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Completo_italiano.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Paul Lowry",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Completo_italiano.jpg/500px-Completo_italiano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Completo italiano.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cachorro-quente.jpg/1280px-Cachorro-quente.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cachorro-quente.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "إيان",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cachorro-quente.jpg/500px-Cachorro-quente.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cachorro-quente.jpg"
+        }
+      ]
+    },
+    {
+      "key": "steak",
+      "family": "food-photo",
+      "group": "american",
+      "nameAr": "ستيك",
+      "nameEn": "Steak",
+      "aliases": [
+        "ستيك لحم"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Steak_with_shitaki_mushrooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg",
+          "licence": "Public domain",
+          "author": "Jon Sullivan",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Steak_with_shitaki_mushrooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Steak with shitaki mushrooms.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/2nd_June_2012_Lamb_Steak_1.jpg/1280px-2nd_June_2012_Lamb_Steak_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:2nd_June_2012_Lamb_Steak_1.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Murcotipton",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/2nd_June_2012_Lamb_Steak_1.jpg/500px-2nd_June_2012_Lamb_Steak_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "2nd June 2012 Lamb Steak 1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Beef_fillet_steak_with_mushrooms.jpg/1280px-Beef_fillet_steak_with_mushrooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Beef_fillet_steak_with_mushrooms.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Archie MacDonald52",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Beef_fillet_steak_with_mushrooms.jpg/500px-Beef_fillet_steak_with_mushrooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Beef fillet steak with mushrooms.jpg"
+        }
+      ]
+    },
+    {
+      "key": "fish-and-chips",
+      "family": "food-photo",
+      "group": "european",
+      "nameAr": "فيش آند تشيبس",
+      "nameEn": "Fish and chips",
+      "aliases": [
+        "فش اند تشبس"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Fish_and_chips_blackpool.jpg/1280px-Fish_and_chips_blackpool.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Matthias Meckel",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Fish_and_chips_blackpool.jpg/500px-Fish_and_chips_blackpool.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fish and chips blackpool.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Fish_and_chips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fish_and_chips.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Andrew Dunn",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/76/Fish_and_chips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Fish and chips.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Australian_Hotel%2C_St_George%2C_Queensland%2C_2021%2C_03.jpg/1280px-Australian_Hotel%2C_St_George%2C_Queensland%2C_2021%2C_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Australian_Hotel,_St_George,_Queensland,_2021,_03.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Chris Olszewski",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Australian_Hotel%2C_St_George%2C_Queensland%2C_2021%2C_03.jpg/500px-Australian_Hotel%2C_St_George%2C_Queensland%2C_2021%2C_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Australian Hotel, St George, Queensland, 2021, 03.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Fish_and_Chips_2.jpg/1280px-Fish_and_Chips_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fish_and_Chips_2.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "The Pancake of Heaven!",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Fish_and_Chips_2.jpg/500px-Fish_and_Chips_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fish and Chips 2.jpg"
+        }
+      ]
+    },
+    {
+      "key": "stroganoff",
+      "family": "food-photo",
+      "group": "european",
+      "nameAr": "ستروغانوف",
+      "nameEn": "Beef Stroganoff",
+      "aliases": [
+        "ستروجانوف",
+        "بيف ستروغانوف"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "stroganoff"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Beef_stroganoff_with_pasta.jpg/1280px-Beef_stroganoff_with_pasta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Beef_stroganoff_with_pasta.jpg",
+          "licence": "CC BY 2.0",
+          "author": "benketaro",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Beef_stroganoff_with_pasta.jpg/500px-Beef_stroganoff_with_pasta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Beef stroganoff with pasta.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/-2019-12-10_Beef_Stroganoff%2C_Trimingham_%282%29.JPG/1280px--2019-12-10_Beef_Stroganoff%2C_Trimingham_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:-2019-12-10_Beef_Stroganoff,_Trimingham_(2).JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wik",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/-2019-12-10_Beef_Stroganoff%2C_Trimingham_%282%29.JPG/500px--2019-12-10_Beef_Stroganoff%2C_Trimingham_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "-2019-12-10 Beef Stroganoff, Trimingham (2).JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/-2019-12-10_Beef_Stroganoff%2C_Trimingham_%281%29.JPG/1280px--2019-12-10_Beef_Stroganoff%2C_Trimingham_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:-2019-12-10_Beef_Stroganoff,_Trimingham_(1).JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wik",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/-2019-12-10_Beef_Stroganoff%2C_Trimingham_%281%29.JPG/500px--2019-12-10_Beef_Stroganoff%2C_Trimingham_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "-2019-12-10 Beef Stroganoff, Trimingham (1).JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Beef_Stroganoff-01.jpg/1280px-Beef_Stroganoff-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Beef_Stroganoff-01.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Pittaya Sroilong",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Beef_Stroganoff-01.jpg/500px-Beef_Stroganoff-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Beef Stroganoff-01.jpg"
+        }
+      ]
+    }
+  ]
+}

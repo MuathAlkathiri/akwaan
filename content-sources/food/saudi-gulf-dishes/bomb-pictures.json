@@ -1,0 +1,1890 @@
+{
+  "scope": "food/saudi-gulf-dishes",
+  "scopeNameAr": "سفرة البيت",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-18",
+  "families": [
+    "food-photo"
+  ],
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟: a plated dish, no name, menu or pack. Twins in a plain picture (كبسة/مندي/مضغوط، مطازيز/مرقوق، هريس/جريش) need a picture that shows what tells them apart, or «ولا وحدة». `dishKeys` names the typed «لا تحرقها» dishes whose reveal shows this subject's picture; the two `la-tahriqha-reveal` subjects are reveal-only (their family is not in `families`, so the Bomb never asks them).",
+  "sources": [
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/"
+    },
+    {
+      "name": "Open Food Facts (product photos, CC BY-SA 3.0)",
+      "url": "https://world.openfoodfacts.org/"
+    }
+  ],
+  "subjects": [
+    {
+      "key": "kabsa",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "كبسة",
+      "nameEn": "Kabsa",
+      "aliases": [
+        "الكبسة",
+        "مجبوس",
+        "مكبوس",
+        "machboos"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "kabsa-chicken"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Machboos_%28cropped%29.JPG/1280px-Machboos_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Machboos_(cropped).JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Machboos_%28cropped%29.JPG/500px-Machboos_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Machboos (cropped).JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kabsa_001.jpg/1280px-Kabsa_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kabsa_001.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Vengolis",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kabsa_001.jpg/500px-Kabsa_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Kabsa 001.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/%D8%A7%D9%84%D9%83%D8%A8%D8%B3%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9.jpg/1280px-%D8%A7%D9%84%D9%83%D8%A8%D8%B3%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%83%D8%A8%D8%B3%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Osps7",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/%D8%A7%D9%84%D9%83%D8%A8%D8%B3%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9.jpg/500px-%D8%A7%D9%84%D9%83%D8%A8%D8%B3%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "الكبسة الفلسطينية.jpg"
+        }
+      ]
+    },
+    {
+      "key": "mandi",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "مندي",
+      "nameEn": "Mandi",
+      "aliases": [
+        "مندي دجاج",
+        "مندي لحم",
+        "mandy",
+        "المندي"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "mandi-chicken"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Chicken_Mandi_Rice_%D9%85%D9%86%D8%AF%D9%8A_%D8%AF%D8%AC%D8%A7%D8%AC.JPG/1280px-Chicken_Mandi_Rice_%D9%85%D9%86%D8%AF%D9%8A_%D8%AF%D8%AC%D8%A7%D8%AC.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Mandi_Rice_%D9%85%D9%86%D8%AF%D9%8A_%D8%AF%D8%AC%D8%A7%D8%AC.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Chicken_Mandi_Rice_%D9%85%D9%86%D8%AF%D9%8A_%D8%AF%D8%AC%D8%A7%D8%AC.JPG/500px-Chicken_Mandi_Rice_%D9%85%D9%86%D8%AF%D9%8A_%D8%AF%D8%AC%D8%A7%D8%AC.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken Mandi Rice مندي دجاج.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg/1280px-Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg",
+          "licence": "CC0",
+          "author": "Kavali Chandrakanth KCK",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg/500px-Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken Mandi At Arabian Mandi Hyderabad.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mandhi_Dijaj-Emarat_Hotel_Kalamassery-Kerala-IMG_20210131_130053.jpg/1280px-Mandhi_Dijaj-Emarat_Hotel_Kalamassery-Kerala-IMG_20210131_130053.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mandhi_Dijaj-Emarat_Hotel_Kalamassery-Kerala-IMG_20210131_130053.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ranjithsiji",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mandhi_Dijaj-Emarat_Hotel_Kalamassery-Kerala-IMG_20210131_130053.jpg/500px-Mandhi_Dijaj-Emarat_Hotel_Kalamassery-Kerala-IMG_20210131_130053.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mandhi Dijaj-Emarat Hotel Kalamassery-Kerala-IMG 20210131 130053.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Chicken_mandhi.jpg/1280px-Chicken_mandhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_mandhi.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Bharath Sai teja",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Chicken_mandhi.jpg/500px-Chicken_mandhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken mandhi.jpg"
+        }
+      ]
+    },
+    {
+      "key": "madghoot",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "مضغوط",
+      "nameEn": "Madghout",
+      "aliases": [
+        "مضغوط دجاج",
+        "المضغوط",
+        "madghoot"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "madghoot"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "mathbi",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "مظبي",
+      "nameEn": "Mathbi",
+      "aliases": [
+        "مضبي",
+        "مظبي دجاج"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "bukhari-rice",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "رز بخاري",
+      "nameEn": "Bukhari rice",
+      "aliases": [
+        "بخاري",
+        "الرز البخاري"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "ruz-bukhari"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Polu.jpg/1280px-Polu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Polu.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Mizu basyo at Japanese Wikipedia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Polu.jpg/500px-Polu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Polu.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Azerbaijan_plow.jpg/1280px-Azerbaijan_plow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Azerbaijan_plow.jpg",
+          "licence": "CC0",
+          "author": "MirfayzbekAbdullayev",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Azerbaijan_plow.jpg/500px-Azerbaijan_plow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Azerbaijan plow.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Jarda_Pulao_%2823411150413%29.jpg/1280px-Jarda_Pulao_%2823411150413%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Jarda_Pulao_(23411150413).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Abhinaba Basu from Redmond, United States",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Jarda_Pulao_%2823411150413%29.jpg/500px-Jarda_Pulao_%2823411150413%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Jarda Pulao (23411150413).jpg"
+        }
+      ]
+    },
+    {
+      "key": "mufattah",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "مفطح",
+      "nameEn": "Mufattah (whole lamb on rice)",
+      "aliases": [
+        "مفطّح",
+        "ذبيحة",
+        "حاشي"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "jareesh",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "جريش",
+      "nameEn": "Jareesh",
+      "aliases": [
+        "الجريش"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "jareesh"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg/1280px-Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Divya Kudua",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg/500px-Cracked_Wheat_Payasam_Kheer_India_Sweet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cracked Wheat Payasam Kheer India Sweet.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Daliya_khichdi.jpg/1280px-Daliya_khichdi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Daliya_khichdi.jpg",
+          "licence": "CC0",
+          "author": "QueerEcofeminist",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Daliya_khichdi.jpg/500px-Daliya_khichdi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Daliya khichdi.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Daliya_khichdi_%2857900%29.jpg/1280px-Daliya_khichdi_%2857900%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Daliya_khichdi_(57900).jpg",
+          "licence": "CC0",
+          "author": "QueerEcofeminist",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Daliya_khichdi_%2857900%29.jpg/500px-Daliya_khichdi_%2857900%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Daliya khichdi (57900).jpg"
+        }
+      ]
+    },
+    {
+      "key": "qursan",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "قرصان",
+      "nameEn": "Qursan",
+      "aliases": [
+        "القرصان",
+        "garsan"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "marqooq",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "مرقوق",
+      "nameEn": "Marqooq",
+      "aliases": [
+        "المرقوق",
+        "margoog"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "mataziz",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "مطازيز",
+      "nameEn": "Mataziz",
+      "aliases": [
+        "مصابيب الطحين",
+        "المطازيز",
+        "قبابيط"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg/1280px-%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Ali from Riyadh : )",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg/500px-%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "مطازيز.jpg"
+        }
+      ]
+    },
+    {
+      "key": "harees",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "هريس",
+      "nameEn": "Harees",
+      "aliases": [
+        "الهريس"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Armenian_Harisa.JPG/1280px-Armenian_Harisa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Armenian_Harisa.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ketone16",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Armenian_Harisa.JPG/500px-Armenian_Harisa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Armenian Harisa.JPG"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Al_fanar_harees_%287797136886%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Al_fanar_harees_(7797136886).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Krista",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/24/Al_fanar_harees_%287797136886%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Al fanar harees (7797136886).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Harees.JPG/1280px-Harees.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Harees.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Harees.JPG/500px-Harees.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Harees.JPG"
+        }
+      ]
+    },
+    {
+      "key": "saleeg",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "سليق",
+      "nameEn": "Saleeg",
+      "aliases": [
+        "السليق",
+        "saliq"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Hijazi_Saleeg.jpg/1280px-The_Hijazi_Saleeg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Hijazi_Saleeg.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Sayom",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Hijazi_Saleeg.jpg/500px-The_Hijazi_Saleeg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "The Hijazi Saleeg.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Chicken_Saleeg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Saleeg.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Basil343",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Chicken_Saleeg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Chicken Saleeg.jpg"
+        }
+      ]
+    },
+    {
+      "key": "masoub",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "معصوب",
+      "nameEn": "Masoub",
+      "aliases": [
+        "المعصوب",
+        "مرسة"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yemeni_Masoob.jpg/1280px-Yemeni_Masoob.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "SharabSalam",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yemeni_Masoob.jpg/500px-Yemeni_Masoob.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Yemeni Masoob.jpg"
+        }
+      ]
+    },
+    {
+      "key": "mutabbaq",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "مطبق",
+      "nameEn": "Mutabbaq",
+      "aliases": [
+        "مطبّق",
+        "murtabak",
+        "المطبق"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Murtabak.jpg/1280px-Murtabak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Murtabak.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mojackjutaily",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Murtabak.jpg/500px-Murtabak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Murtabak.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Murtabak_Raja_Kelantan.jpg/1280px-Murtabak_Raja_Kelantan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Murtabak_Raja_Kelantan.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Yosri",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Murtabak_Raja_Kelantan.jpg/500px-Murtabak_Raja_Kelantan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Murtabak Raja Kelantan.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/YosriMurtabak.jpg/1280px-YosriMurtabak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:YosriMurtabak.jpg",
+          "licence": "GFDL",
+          "author": "Yosri at ms.wikipedia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/YosriMurtabak.jpg/500px-YosriMurtabak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "YosriMurtabak.jpg"
+        }
+      ]
+    },
+    {
+      "key": "samboosa",
+      "family": "food-photo",
+      "group": "ramadan",
+      "nameAr": "سمبوسة",
+      "nameEn": "Sambousek",
+      "aliases": [
+        "سمبوسك",
+        "سنبوسة",
+        "سمبوسه",
+        "samosa",
+        "السمبوسة",
+        "sambousa"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Green_peas_samosa.JPG/1280px-Green_peas_samosa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Green_peas_samosa.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Dharmadhyaksha",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Green_peas_samosa.JPG/500px-Green_peas_samosa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Green peas samosa.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg/1280px-Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Moheen Reeyad",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg/500px-Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chamu%C3%A7as.jpg/1280px-Chamu%C3%A7as.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chamu%C3%A7as.jpg",
+          "licence": "CC BY 3.0",
+          "author": "Adrião",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chamu%C3%A7as.jpg/500px-Chamu%C3%A7as.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chamuças.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chamu%C3%A7as_en_Afrique_portugaise.JPG/1280px-Chamu%C3%A7as_en_Afrique_portugaise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chamu%C3%A7as_en_Afrique_portugaise.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Marianne Casamance",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chamu%C3%A7as_en_Afrique_portugaise.JPG/500px-Chamu%C3%A7as_en_Afrique_portugaise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chamuças en Afrique portugaise.JPG"
+        }
+      ]
+    },
+    {
+      "key": "shorbat-hab",
+      "family": "food-photo",
+      "group": "ramadan",
+      "nameAr": "شوربة حب",
+      "nameEn": "Oat/wheat soup (Ramadan)",
+      "aliases": [
+        "شوربة",
+        "شوربة الحب",
+        "الحب"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Liat_Portal_for_Foodie_Disorder_-_Harira_soup_prepared_at_home.jpg/1280px-Liat_Portal_for_Foodie_Disorder_-_Harira_soup_prepared_at_home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Harira_soup_prepared_at_home.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "HaJunkiyada",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Liat_Portal_for_Foodie_Disorder_-_Harira_soup_prepared_at_home.jpg/500px-Liat_Portal_for_Foodie_Disorder_-_Harira_soup_prepared_at_home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Liat Portal for Foodie Disorder - Harira soup prepared at home.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Liat_Portal_for_Foodie_Disorder_-_Harira_soup.jpg/1280px-Liat_Portal_for_Foodie_Disorder_-_Harira_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Harira_soup.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "HaJunkiyada",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Liat_Portal_for_Foodie_Disorder_-_Harira_soup.jpg/500px-Liat_Portal_for_Foodie_Disorder_-_Harira_soup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Liat Portal for Foodie Disorder - Harira soup.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg/1280px-%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "إيان",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg/500px-%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "حريرة.jpg"
+        }
+      ]
+    },
+    {
+      "key": "thareed",
+      "family": "food-photo",
+      "group": "ramadan",
+      "nameAr": "ثريد",
+      "nameEn": "Thareed",
+      "aliases": [
+        "الثريد",
+        "تشريب",
+        "tharid"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Acorda09_%28cropped%29.jpg/1280px-Acorda09_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Acorda09_(cropped).jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ramessos",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Acorda09_%28cropped%29.jpg/500px-Acorda09_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Acorda09 (cropped).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tharid..JPG/1280px-Tharid..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tharid..JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tharid..JPG/500px-Tharid..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tharid..JPG"
+        }
+      ]
+    },
+    {
+      "key": "foul",
+      "family": "food-photo",
+      "group": "ramadan",
+      "nameAr": "فول",
+      "nameEn": "Ful medames",
+      "aliases": [
+        "فول مدمس",
+        "ful"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Foul_mdammis%2C_Tunisie%2C_30_mars_2017.jpg/1280px-Foul_mdammis%2C_Tunisie%2C_30_mars_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Foul_mdammis,_Tunisie,_30_mars_2017.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Habib M'henni",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Foul_mdammis%2C_Tunisie%2C_30_mars_2017.jpg/500px-Foul_mdammis%2C_Tunisie%2C_30_mars_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Foul mdammis, Tunisie, 30 mars 2017.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Foul_Mdammis%2C_Tunisie.jpg/1280px-Foul_Mdammis%2C_Tunisie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Foul_Mdammis,_Tunisie.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Habib M'henni",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Foul_Mdammis%2C_Tunisie.jpg/500px-Foul_Mdammis%2C_Tunisie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Foul Mdammis, Tunisie.jpg"
+        }
+      ]
+    },
+    {
+      "key": "tamees",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "تميس",
+      "nameEn": "Tamees bread",
+      "aliases": [
+        "خبز تميس"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "areeka",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "عريكة",
+      "nameEn": "Areeka",
+      "aliases": [
+        "العريكة"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Arika%2C_a_Saudi_dish.jpg/1280px-Arika%2C_a_Saudi_dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Arika,_a_Saudi_dish.jpg",
+          "licence": "CC0",
+          "author": "sayom",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Arika%2C_a_Saudi_dish.jpg/500px-Arika%2C_a_Saudi_dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Arika, a Saudi dish.jpg"
+        }
+      ]
+    },
+    {
+      "key": "haneeth",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "حنيذ",
+      "nameEn": "Haneeth",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Haneeth_Rice.jpg/1280px-Haneeth_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Haneeth_Rice.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ayshamarjana",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Haneeth_Rice.jpg/500px-Haneeth_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Haneeth Rice.jpg"
+        }
+      ]
+    },
+    {
+      "key": "kebda",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "كبدة",
+      "nameEn": "Liver (kebda)",
+      "aliases": [
+        "كبده",
+        "كبدة غنم"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Preparing_Chicken_Liver_05.JPG/1280px-Preparing_Chicken_Liver_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Preparing_Chicken_Liver_05.JPG",
+          "licence": "CC BY 4.0",
+          "author": "Poupou l'quourouce",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Preparing_Chicken_Liver_05.JPG/500px-Preparing_Chicken_Liver_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Preparing Chicken Liver 05.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/A_liver.jpg/1280px-A_liver.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:A_liver.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ph scale 56",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/A_liver.jpg/500px-A_liver.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "A liver.jpg"
+        }
+      ]
+    },
+    {
+      "key": "lahm-mugalgal",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "لحم مقلقل",
+      "nameEn": "Mugalgal",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "saloona",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "صالونة",
+      "nameEn": "Saloona",
+      "aliases": [
+        "صالونه",
+        "صالونة دجاج"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "saloona-chicken"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Fahfah.jpg/1280px-Fahfah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fahfah.jpg",
+          "licence": "Public domain",
+          "author": "U.S. Department of Agriculture",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Fahfah.jpg/500px-Fahfah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fahfah.jpg"
+        }
+      ]
+    },
+    {
+      "key": "bamia",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "بامية باللحم",
+      "nameEn": "Okra stew",
+      "aliases": [
+        "بامية",
+        "باميه"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bamia-Ocras_tomate.JPG/1280px-Bamia-Ocras_tomate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Bamia-Ocras_tomate.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Tamorlan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bamia-Ocras_tomate.JPG/500px-Bamia-Ocras_tomate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bamia-Ocras tomate.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Bamia-Ocras_tomate_%28cropped%29.JPG/1280px-Bamia-Ocras_tomate_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Bamia-Ocras_tomate_(cropped).JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Tamorlan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Bamia-Ocras_tomate_%28cropped%29.JPG/500px-Bamia-Ocras_tomate_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bamia-Ocras tomate (cropped).JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Du_bamia_avec_du_riz_en_f%C3%A9vrier_2022.jpg/1280px-Du_bamia_avec_du_riz_en_f%C3%A9vrier_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Du_bamia_avec_du_riz_en_f%C3%A9vrier_2022.jpg",
+          "licence": "CC0",
+          "author": "Benoît Prieur",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Du_bamia_avec_du_riz_en_f%C3%A9vrier_2022.jpg/500px-Du_bamia_avec_du_riz_en_f%C3%A9vrier_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Du bamia avec du riz en février 2022.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Bamye.jpg/1280px-Bamye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Bamye.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "MikaelF",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Bamye.jpg/500px-Bamye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bamye.jpg"
+        }
+      ]
+    },
+    {
+      "key": "kleija",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "كليجا",
+      "nameEn": "Kleija",
+      "aliases": [
+        "كليجة",
+        "كليچا",
+        "klaicha"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kleeja_1.JPG/1280px-Kleeja_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kleeja_1.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Abodi009",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kleeja_1.JPG/500px-Kleeja_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Kleeja 1.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Kleeja_2.JPG/1280px-Kleeja_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kleeja_2.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Abodi009",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Kleeja_2.JPG/500px-Kleeja_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Kleeja 2.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Iraqi_Sesame_Kleicha.jpg/1280px-Iraqi_Sesame_Kleicha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Iraqi_Sesame_Kleicha.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Abdulsalam Al Dabbagh",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Iraqi_Sesame_Kleicha.jpg/500px-Iraqi_Sesame_Kleicha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Iraqi Sesame Kleicha.jpg"
+        }
+      ]
+    },
+    {
+      "key": "balaleet",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "بلاليط",
+      "nameEn": "Balaleet",
+      "aliases": [
+        "شعيرية",
+        "البلاليط"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "balaleet"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Balaleet_2019.jpg/1280px-Balaleet_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Balaleet_2019.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Droodkin",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Balaleet_2019.jpg/500px-Balaleet_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Balaleet 2019.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Homemade_Balaleet%2C_2023.jpg/1280px-Homemade_Balaleet%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Homemade_Balaleet,_2023.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mohamed Toorani",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Homemade_Balaleet%2C_2023.jpg/500px-Homemade_Balaleet%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Homemade Balaleet, 2023.jpg"
+        }
+      ]
+    },
+    {
+      "key": "hummus",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "حمص",
+      "nameEn": "Hummus",
+      "aliases": [
+        "humus"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Hummus_from_The_Nile.jpg/1280px-Hummus_from_The_Nile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Hummus_from_The_Nile.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Paul Goyette",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Hummus_from_The_Nile.jpg/500px-Hummus_from_The_Nile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Hummus from The Nile.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lebanese_style_hummus.jpg/1280px-Lebanese_style_hummus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Lebanese_style_hummus.jpg",
+          "licence": "CC BY 3.0",
+          "author": "Beyrouthhh at English Wikipedia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lebanese_style_hummus.jpg/500px-Lebanese_style_hummus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Lebanese style hummus.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Houmous.jpg/1280px-Houmous.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Houmous.jpg",
+          "licence": "CC0",
+          "author": "Popo le Chien",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Houmous.jpg/500px-Houmous.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Houmous.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/02021_0752_%282%29_Hummus%2C_Vegan_food_in_Poland.jpg/1280px-02021_0752_%282%29_Hummus%2C_Vegan_food_in_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:02021_0752_(2)_Hummus,_Vegan_food_in_Poland.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Silar",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/02021_0752_%282%29_Hummus%2C_Vegan_food_in_Poland.jpg/500px-02021_0752_%282%29_Hummus%2C_Vegan_food_in_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "02021 0752 (2) Hummus, Vegan food in Poland.jpg"
+        }
+      ]
+    },
+    {
+      "key": "falafel",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "فلافل",
+      "nameEn": "Falafel",
+      "aliases": [
+        "طعمية"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Falafel_1.JPG/1280px-Falafel_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Falafel_1.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Falafel_1.JPG/500px-Falafel_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Falafel 1.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Falafels_2.jpg/1280px-Falafels_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Popo le Chien",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Falafels_2.jpg/500px-Falafels_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Falafels 2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/13_falafels.jpg/1280px-13_falafels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:13_falafels.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Tiia Monto",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/13_falafels.jpg/500px-13_falafels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "13 falafels.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Falafel_beim_Isarinselfest_M%C3%BCnchen_2.jpg/1280px-Falafel_beim_Isarinselfest_M%C3%BCnchen_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Falafel_beim_Isarinselfest_M%C3%BCnchen_2.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Burkhard Mücke",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Falafel_beim_Isarinselfest_M%C3%BCnchen_2.jpg/500px-Falafel_beim_Isarinselfest_M%C3%BCnchen_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Falafel beim Isarinselfest München 2.jpg"
+        }
+      ]
+    },
+    {
+      "key": "mutabbal",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "متبل",
+      "nameEn": "Mutabbal",
+      "aliases": [
+        "بابا غنوج",
+        "baba ganoush"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "mutabbal"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Baba_ganoush_and_pita.jpg/1280px-Baba_ganoush_and_pita.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Baba_ganoush_and_pita.jpg",
+          "licence": "CC BY 2.0",
+          "author": "takaokun",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Baba_ganoush_and_pita.jpg/500px-Baba_ganoush_and_pita.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Baba ganoush and pita.jpg"
+        }
+      ]
+    },
+    {
+      "key": "tabbouleh",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "تبولة",
+      "nameEn": "Tabbouleh",
+      "aliases": [
+        "tabouli"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "tabbouleh"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flickr_-_cyclonebill_-_Tabbouleh.jpg/1280px-Flickr_-_cyclonebill_-_Tabbouleh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "cyclonebill",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flickr_-_cyclonebill_-_Tabbouleh.jpg/500px-Flickr_-_cyclonebill_-_Tabbouleh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flickr - cyclonebill - Tabbouleh.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tabouleh_1.JPG/1280px-Tabouleh_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tabouleh_1.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tabouleh_1.JPG/500px-Tabouleh_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tabouleh 1.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Albasha_Super_Salad%2C_Baton_Rouge_June_2025.jpg/1280px-Albasha_Super_Salad%2C_Baton_Rouge_June_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Albasha_Super_Salad,_Baton_Rouge_June_2025.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Paul Lowry",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Albasha_Super_Salad%2C_Baton_Rouge_June_2025.jpg/500px-Albasha_Super_Salad%2C_Baton_Rouge_June_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Albasha Super Salad, Baton Rouge June 2025.jpg"
+        }
+      ]
+    },
+    {
+      "key": "fattoush",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "فتوش",
+      "nameEn": "Fattoush",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "fattoush"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Arab_Salad.jpg/1280px-Arab_Salad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Arab_Salad.jpg",
+          "licence": "CC0",
+          "author": "smart mohsin12 from Pixabay",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Arab_Salad.jpg/500px-Arab_Salad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Arab Salad.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Fatoosh_1.jpg/1280px-Fatoosh_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fatoosh_1.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Aseel zm",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Fatoosh_1.jpg/500px-Fatoosh_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fatoosh 1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Fattoush_1.JPG/1280px-Fattoush_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fattoush_1.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Fattoush_1.JPG/500px-Fattoush_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fattoush 1.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Fattoush.JPG/1280px-Fattoush.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Fattoush.JPG",
+          "licence": "Public domain",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Fattoush.JPG/500px-Fattoush.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Fattoush.JPG"
+        }
+      ]
+    },
+    {
+      "key": "warak-enab",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "ورق عنب",
+      "nameEn": "Stuffed vine leaves",
+      "aliases": [
+        "دوالي",
+        "ورق دوالي",
+        "يبرق"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "warak-enab"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Cuisine_of_Iran_%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C_02-_%D8%AE%D9%88%D8%B1%D8%A7%DA%A9_%D8%AF%D9%88%D9%84%D9%85%D9%87-%D8%AF%D9%84%D9%85%D9%87.jpg/1280px-Cuisine_of_Iran_%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C_02-_%D8%AE%D9%88%D8%B1%D8%A7%DA%A9_%D8%AF%D9%88%D9%84%D9%85%D9%87-%D8%AF%D9%84%D9%85%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cuisine_of_Iran_%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C_02-_%D8%AE%D9%88%D8%B1%D8%A7%DA%A9_%D8%AF%D9%88%D9%84%D9%85%D9%87-%D8%AF%D9%84%D9%85%D9%87.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mostafameraji",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Cuisine_of_Iran_%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C_02-_%D8%AE%D9%88%D8%B1%D8%A7%DA%A9_%D8%AF%D9%88%D9%84%D9%85%D9%87-%D8%AF%D9%84%D9%85%D9%87.jpg/500px-Cuisine_of_Iran_%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C_02-_%D8%AE%D9%88%D8%B1%D8%A7%DA%A9_%D8%AF%D9%88%D9%84%D9%85%D9%87-%D8%AF%D9%84%D9%85%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cuisine of Iran آشپزی ایرانی 02- خوراک دولمه-دلمه.jpg"
+        }
+      ]
+    },
+    {
+      "key": "kibbeh",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "كبة",
+      "nameEn": "Kibbeh",
+      "aliases": [
+        "كبه",
+        "كبة مقلية"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "kibbeh"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Kibbeh3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Bazel",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/88/Kibbeh3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Kibbeh3.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Quibe_frito.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Quibe_frito.JPG",
+          "licence": "CC BY 2.5",
+          "author": "“E Sortica (Sortica)”",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/89/Quibe_frito.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "note": "Quibe frito.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kibbe_uncooked.JPG/1280px-Kibbe_uncooked.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kibbe_uncooked.JPG",
+          "licence": "Public domain",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kibbe_uncooked.JPG/500px-Kibbe_uncooked.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Kibbe uncooked.JPG"
+        }
+      ]
+    },
+    {
+      "key": "maqluba",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "مقلوبة",
+      "nameEn": "Maqluba",
+      "aliases": [
+        "maqlouba"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "maqluba"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Makluba.JPG/1280px-Makluba.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Makluba.JPG",
+          "licence": "Public domain",
+          "author": "Arafataslan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Makluba.JPG/500px-Makluba.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Makluba.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Maqloba_1.jpg/1280px-Maqloba_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Maqloba_1.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Aseel zm",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Maqloba_1.jpg/500px-Maqloba_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Maqloba 1.jpg"
+        }
+      ]
+    },
+    {
+      "key": "mansaf",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "منسف",
+      "nameEn": "Mansaf",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "mansaf"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Mansaf_1.jpg/1280px-Mansaf_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mansaf_1.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Abdulla aljammal",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Mansaf_1.jpg/500px-Mansaf_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mansaf 1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Pr%C3%A9paration_du_mansaf-Jordanie_%288%29.jpg/1280px-Pr%C3%A9paration_du_mansaf-Jordanie_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Pr%C3%A9paration_du_mansaf-Jordanie_(8).jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ji-Elle",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Pr%C3%A9paration_du_mansaf-Jordanie_%288%29.jpg/500px-Pr%C3%A9paration_du_mansaf-Jordanie_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Préparation du mansaf-Jordanie (8).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Al-Mansaf.jpg/1280px-Al-Mansaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Al-Mansaf.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Aseel zm",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Al-Mansaf.jpg/500px-Al-Mansaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Al-Mansaf.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Al-Mansaf_2.jpg/1280px-Al-Mansaf_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Al-Mansaf_2.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Aseel zm",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Al-Mansaf_2.jpg/500px-Al-Mansaf_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Al-Mansaf 2.jpg"
+        }
+      ]
+    },
+    {
+      "key": "molokhia",
+      "family": "food-photo",
+      "group": "egypt",
+      "nameAr": "ملوخية",
+      "nameEn": "Molokhia",
+      "aliases": [
+        "ملوخيه",
+        "الملوخية",
+        "mulukhiyah"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Molokheya_hi_res.JPG/1280px-Molokheya_hi_res.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Molokheya_hi_res.JPG",
+          "licence": "CC BY 2.5",
+          "author": "Yosi I",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Molokheya_hi_res.JPG/500px-Molokheya_hi_res.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Molokheya hi res.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Molokheya_Egypt%2C_2012.JPG/1280px-Molokheya_Egypt%2C_2012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Molokheya_Egypt,_2012.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Habib M'henni",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Molokheya_Egypt%2C_2012.JPG/500px-Molokheya_Egypt%2C_2012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Molokheya Egypt, 2012.JPG"
+        }
+      ]
+    },
+    {
+      "key": "koshary",
+      "family": "food-photo",
+      "group": "egypt",
+      "nameAr": "كشري",
+      "nameEn": "Koshari",
+      "aliases": [
+        "كشري مصري",
+        "koshary"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "kushari"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/1280px-Egyptian_food_Koshary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Dina Said",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/500px-Egyptian_food_Koshary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Egyptian food Koshary.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/1001_Arabic_words%2C_Charity_dinner_-_2016%2C_10.jpg/1280px-1001_Arabic_words%2C_Charity_dinner_-_2016%2C_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:1001_Arabic_words,_Charity_dinner_-_2016,_10.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "DžinDžek",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/1001_Arabic_words%2C_Charity_dinner_-_2016%2C_10.jpg/500px-1001_Arabic_words%2C_Charity_dinner_-_2016%2C_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "1001 Arabic words, Charity dinner - 2016, 10.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/1001_Arabic_words%2C_Charity_dinner_-_2016%2C_09.jpg/1280px-1001_Arabic_words%2C_Charity_dinner_-_2016%2C_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:1001_Arabic_words,_Charity_dinner_-_2016,_09.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "DžinDžek",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/1001_Arabic_words%2C_Charity_dinner_-_2016%2C_09.jpg/500px-1001_Arabic_words%2C_Charity_dinner_-_2016%2C_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "1001 Arabic words, Charity dinner - 2016, 09.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Abu_tariq_koshari.jpg/1280px-Abu_tariq_koshari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Abu_tariq_koshari.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Morios",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Abu_tariq_koshari.jpg/500px-Abu_tariq_koshari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Abu tariq koshari.jpg"
+        }
+      ]
+    },
+    {
+      "key": "mahshi-kousa",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "محشي كوسا",
+      "nameEn": "Stuffed zucchini",
+      "aliases": [
+        "كوسا محشي",
+        "محشي"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Speca_te_mbushura_me_mish.JPG/1280px-Speca_te_mbushura_me_mish.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Speca_te_mbushura_me_mish.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Violetamyftari",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Speca_te_mbushura_me_mish.JPG/500px-Speca_te_mbushura_me_mish.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Speca te mbushura me mish.JPG"
+        }
+      ]
+    },
+    {
+      "key": "lentil-soup",
+      "family": "food-photo",
+      "group": "ramadan",
+      "nameAr": "شوربة عدس",
+      "nameEn": "Lentil soup",
+      "aliases": [
+        "عدس"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Linsensuppe_mit_Tomaten_und_Kokosmilch_2.jpg/1280px-Linsensuppe_mit_Tomaten_und_Kokosmilch_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Linsensuppe_mit_Tomaten_und_Kokosmilch_2.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Burkhard Mücke",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Linsensuppe_mit_Tomaten_und_Kokosmilch_2.jpg/500px-Linsensuppe_mit_Tomaten_und_Kokosmilch_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Linsensuppe mit Tomaten und Kokosmilch 2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mercimek_%C3%A7orbasi.jpg/1280px-Mercimek_%C3%A7orbasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mercimek_%C3%A7orbasi.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "E4024",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mercimek_%C3%A7orbasi.jpg/500px-Mercimek_%C3%A7orbasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mercimek çorbasi.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ezogelin_soup%2C_bread%2C_and_water.jpg/1280px-Ezogelin_soup%2C_bread%2C_and_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Ezogelin_soup,_bread,_and_water.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Matt Krause from Istanbul, Turkey",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ezogelin_soup%2C_bread%2C_and_water.jpg/500px-Ezogelin_soup%2C_bread%2C_and_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Ezogelin soup, bread, and water.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/1280px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Bowl_of_lentil_soup_with_green_and_red_lentils.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Whoisjohngalt",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/500px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bowl of lentil soup with green and red lentils.jpg"
+        }
+      ]
+    },
+    {
+      "key": "musakhan",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "مسخن",
+      "nameEn": "Musakhan",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "musakhan"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mushakhan_Dish.jpg/1280px-Mushakhan_Dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mushakhan_Dish.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Kokaly",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mushakhan_Dish.jpg/500px-Mushakhan_Dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mushakhan Dish.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Mussakhan-2.jpg/1280px-Mussakhan-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mussakhan-2.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Alice Wiegand",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Mussakhan-2.jpg/500px-Mussakhan-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mussakhan-2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mussakhan.jpg/1280px-Mussakhan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mussakhan.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Alice Wiegand",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mussakhan.jpg/500px-Mussakhan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mussakhan.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Musakhan.jpg/1280px-Musakhan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Musakhan.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Amaiursancho5",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Musakhan.jpg/500px-Musakhan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Musakhan.jpg"
+        }
+      ]
+    },
+    {
+      "key": "fatteh",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "فتة حمص",
+      "nameEn": "Fatteh",
+      "aliases": [
+        "فتة",
+        "فته"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "fattet-hummus"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/%D9%81%D8%AA%D9%91%D8%A9_%D8%A8%D8%A7%D9%84%D9%84%D9%88%D8%B2_%D9%88_%D8%A7%D9%84%D8%B3%D9%91%D9%85%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%AA%D9%91%D8%A9_%D8%A8%D8%A7%D9%84%D9%84%D9%88%D8%B2_%D9%88_%D8%A7%D9%84%D8%B3%D9%91%D9%85%D9%86.jpg",
+          "licence": "CC BY 3.0",
+          "author": "Eaeeae",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/08/%D9%81%D8%AA%D9%91%D8%A9_%D8%A8%D8%A7%D9%84%D9%84%D9%88%D8%B2_%D9%88_%D8%A7%D9%84%D8%B3%D9%91%D9%85%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "فتّة باللوز و السّمن.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Syrian_Fatteh_sold_in_Mardin%2C_Turkey.jpg/1280px-Syrian_Fatteh_sold_in_Mardin%2C_Turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Syrian_Fatteh_sold_in_Mardin,_Turkey.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Oystercard",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Syrian_Fatteh_sold_in_Mardin%2C_Turkey.jpg/500px-Syrian_Fatteh_sold_in_Mardin%2C_Turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Syrian Fatteh sold in Mardin, Turkey.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/%D9%81%D8%AA%D8%A9_%D8%B3%D8%AE%D9%8A%D9%86%D9%87.jpg/1280px-%D9%81%D8%AA%D8%A9_%D8%B3%D8%AE%D9%8A%D9%86%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%AA%D8%A9_%D8%B3%D8%AE%D9%8A%D9%86%D9%87.jpg",
+          "licence": "CC0",
+          "author": "Fatima exceptional",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/%D9%81%D8%AA%D8%A9_%D8%B3%D8%AE%D9%8A%D9%86%D9%87.jpg/500px-%D9%81%D8%AA%D8%A9_%D8%B3%D8%AE%D9%8A%D9%86%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "فتة سخينه.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Hummus_Fatteh_with_lamb_Meat_and_Spiced_Chickpeas.jpg/1280px-Hummus_Fatteh_with_lamb_Meat_and_Spiced_Chickpeas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Hummus_Fatteh_with_lamb_Meat_and_Spiced_Chickpeas.jpg",
+          "licence": "CC BY 4.0",
+          "author": "روتانا",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Hummus_Fatteh_with_lamb_Meat_and_Spiced_Chickpeas.jpg/500px-Hummus_Fatteh_with_lamb_Meat_and_Spiced_Chickpeas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Hummus Fatteh with lamb Meat and Spiced Chickpeas.jpg"
+        }
+      ]
+    },
+    {
+      "key": "shish-tawook",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "شيش طاووق",
+      "nameEn": "Shish tawook",
+      "aliases": [
+        "شيش",
+        "طاووق"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "shish-tawook"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tavuk_%C5%9Ei%C5%9F.jpg/1280px-Tavuk_%C5%9Ei%C5%9F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tavuk_%C5%9Ei%C5%9F.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Garrett Ziegler",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tavuk_%C5%9Ei%C5%9F.jpg/500px-Tavuk_%C5%9Ei%C5%9F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tavuk Şiş.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Chicken_Grill_1.jpg/1280px-Chicken_Grill_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Grill_1.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Aseel zm",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Chicken_Grill_1.jpg/500px-Chicken_Grill_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken Grill 1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chicken_Grill_2.jpg/1280px-Chicken_Grill_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Grill_2.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Aseel zm",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chicken_Grill_2.jpg/500px-Chicken_Grill_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken Grill 2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Raw_Shish_Taouk.JPG/1280px-Raw_Shish_Taouk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Raw_Shish_Taouk.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Raw_Shish_Taouk.JPG/500px-Raw_Shish_Taouk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Raw Shish Taouk.JPG"
+        }
+      ]
+    },
+    {
+      "key": "kebab",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "كباب",
+      "nameEn": "Kebab (kofta skewers)",
+      "aliases": [
+        "كفتة",
+        "كباب لحم"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mercimekkoftesi.jpg/1280px-Mercimekkoftesi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mercimekkoftesi.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ahzaryamed",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mercimekkoftesi.jpg/500px-Mercimekkoftesi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mercimekkoftesi.jpg"
+        }
+      ]
+    },
+    {
+      "key": "musaqqa",
+      "family": "food-photo",
+      "group": "egypt",
+      "nameAr": "مسقعة",
+      "nameEn": "Musaqqa",
+      "aliases": [
+        "مسقعه",
+        "مسقعة باذنجان"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mousakas.jpg/1280px-Mousakas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mousakas.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Fotograf: Dieter Mueller (dino1948) Kamera: de:Nikon 885",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mousakas.jpg/500px-Mousakas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mousakas.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Bonjon_or_Bonjorn.jpg/1280px-Bonjon_or_Bonjorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Bonjon_or_Bonjorn.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Executioner",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Bonjon_or_Bonjorn.jpg/500px-Bonjon_or_Bonjorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bonjon or Bonjorn.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/MussakasMeMelitsanesKePatates01.JPG/1280px-MussakasMeMelitsanesKePatates01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:MussakasMeMelitsanesKePatates01.JPG",
+          "licence": "CC BY-SA 2.5",
+          "author": "Robert Kindermann aka RobertK",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/MussakasMeMelitsanesKePatates01.JPG/500px-MussakasMeMelitsanesKePatates01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "MussakasMeMelitsanesKePatates01.JPG"
+        }
+      ]
+    },
+    {
+      "key": "macarona-bechamel",
+      "family": "food-photo",
+      "group": "egypt",
+      "nameAr": "مكرونة بشاميل",
+      "nameEn": "Macaroni béchamel",
+      "aliases": [
+        "مكرونة بالبشاميل",
+        "بشاميل",
+        "معكرونة بشاميل"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Pastitsio.jpg/1280px-Pastitsio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Pastitsio.jpg",
+          "licence": "CC BY-SA 2.5",
+          "author": "Robert Kindermann",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Pastitsio.jpg/500px-Pastitsio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Pastitsio.jpg"
+        }
+      ]
+    },
+    {
+      "key": "shakshuka",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "شكشوكة",
+      "nameEn": "Shakshuka",
+      "aliases": [],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "shakshuka"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Shakshuka_by_Calliopejen1.jpg/1280px-Shakshuka_by_Calliopejen1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Calliopejen1",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Shakshuka_by_Calliopejen1.jpg/500px-Shakshuka_by_Calliopejen1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Shakshuka by Calliopejen1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Shakshuka1.jpg/1280px-Shakshuka1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shakshuka1.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Joe Mahoney",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Shakshuka1.jpg/500px-Shakshuka1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Shakshuka1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Shakshuka8.jpg/1280px-Shakshuka8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shakshuka8.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "jenly",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Shakshuka8.jpg/500px-Shakshuka8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Shakshuka8.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bacon_and_egg.jpg/1280px-Bacon_and_egg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Bacon_and_egg.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Pannet",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bacon_and_egg.jpg/500px-Bacon_and_egg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bacon and egg.jpg"
+        }
+      ]
+    },
+    {
+      "key": "manakish",
+      "family": "food-photo",
+      "group": "levant",
+      "nameAr": "مناقيش زعتر",
+      "nameEn": "Za'atar manakish",
+      "aliases": [
+        "مناقيش",
+        "منقوشة",
+        "منقوشة زعتر",
+        "فطاير زعتر"
+      ],
+      "prompt": "وش اسم هالأكلة؟",
+      "dishKeys": [
+        "manaqish-zaatar"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Israeli_zaatar_manakeesh.jpg/1280px-Israeli_zaatar_manakeesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Israeli_zaatar_manakeesh.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Nsaum75",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Israeli_zaatar_manakeesh.jpg/500px-Israeli_zaatar_manakeesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Israeli zaatar manakeesh.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Za%27atar_bread.jpg/1280px-Za%27atar_bread.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Za%27atar_bread.jpg",
+          "licence": "CC BY-SA 2.0",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Za%27atar_bread.jpg/500px-Za%27atar_bread.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Za'atar bread.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Assorted_baked_goods_-Cheese%2C_thyme_and_pizza.jpg/1280px-Assorted_baked_goods_-Cheese%2C_thyme_and_pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Assorted_baked_goods_-Cheese,_thyme_and_pizza.jpg",
+          "licence": "CC BY 4.0",
+          "author": "روتانا",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Assorted_baked_goods_-Cheese%2C_thyme_and_pizza.jpg/500px-Assorted_baked_goods_-Cheese%2C_thyme_and_pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Assorted baked goods -Cheese, thyme and pizza.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Savoury_pies%2C_Chez_le_Libanais%2C_75006_Paris%2C_March_2009_001.jpg/1280px-Savoury_pies%2C_Chez_le_Libanais%2C_75006_Paris%2C_March_2009_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Savoury_pies,_Chez_le_Libanais,_75006_Paris,_March_2009_001.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Serge Melki from Indianapolis, USA",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Savoury_pies%2C_Chez_le_Libanais%2C_75006_Paris%2C_March_2009_001.jpg/500px-Savoury_pies%2C_Chez_le_Libanais%2C_75006_Paris%2C_March_2009_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Savoury pies, Chez le Libanais, 75006 Paris, March 2009 001.jpg"
+        }
+      ]
+    },
+    {
+      "key": "kabsa-lahm",
+      "family": "la-tahriqha-reveal",
+      "group": "saudi",
+      "nameAr": "كبسة لحم",
+      "nameEn": "Lamb kabsa",
+      "aliases": [],
+      "dishKeys": [
+        "kabsa-lahm"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Kabsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kabsa.jpg",
+          "licence": "Public domain",
+          "author": "Basel15 at en.wikipedia",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Kabsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Kabsa.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kabsa_2.JPG/1280px-Kabsa_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kabsa_2.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Dr. Bernd Gross",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kabsa_2.JPG/500px-Kabsa_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Kabsa 2.JPG"
+        }
+      ]
+    },
+    {
+      "key": "mandi-lahm",
+      "family": "la-tahriqha-reveal",
+      "group": "saudi",
+      "nameAr": "مندي لحم",
+      "nameEn": "Lamb mandi",
+      "aliases": [],
+      "dishKeys": [
+        "mandi-lahm"
+      ],
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Chicken_mandi.jpg/1280px-Chicken_mandi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_mandi.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "AmeyaKusuma",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Chicken_mandi.jpg/500px-Chicken_mandi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken mandi.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Chicken_mandhi.jpg/1280px-Chicken_mandhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_mandhi.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Bharath Sai teja",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Chicken_mandhi.jpg/500px-Chicken_mandhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chicken mandhi.jpg"
+        }
+      ]
+    }
+  ]
+}
