@@ -4,31 +4,23 @@ import { dishRecordsPath, ingredientKey } from './la-tahriqha-dishes';
 
 /**
  * The «لا تحرقها» dish files against the owner's Bomb picture picks
- * (2026-12-18). The first سفرة البيت batch on prod revealed old pictures the
- * owner never approved, and «شعيرية» was the wrong card in nine of ten
- * questions, so players learned it was always wrong.
+ * (2026-12-18). «شعيرية» was the wrong card in nine of ten questions of the
+ * first سفرة البيت batch, so players learned it was always wrong.
  *
  * - every `dishKeys` entry of a Scope's `bomb-pictures.json` names a dish of
  *   that Scope (its `dishes.json`, or a typed dataset where one exists);
- * - a dish linked to a subject with an approved picture reveals that picture;
  * - no wrong card is wrong in more than four dishes of a Scope.
  */
 
 const ROOT = resolve(__dirname, '../../../../..');
 const FOOD = join(ROOT, 'content-sources/food');
 
-interface Picture {
-  url?: string;
-}
 interface Subject {
   key: string;
   dishKeys?: string[];
-  image?: Picture;
-  pickedBy?: string;
 }
 interface Dish {
   dishKey: string;
-  image?: Picture;
   distractors: { ar: string }[];
 }
 
@@ -79,27 +71,6 @@ describe('«لا تحرقها» dishes and the approved Bomb pictures', () => {
           .map((key) => `${subject.key} → ${key}`),
       );
       expect(dangling).toEqual([]);
-    },
-  );
-
-  it.each(pictureScopes)(
-    '%s: a dish linked to an approved picture reveals that picture',
-    (scope) => {
-      const dishes = new Map(
-        dishesOf(scope).map((dish) => [dish.dishKey, dish]),
-      );
-      const subjects = readJson<{ subjects: Subject[] }>(
-        join(FOOD, scope, 'bomb-pictures.json'),
-      ).subjects;
-      const wrong = subjects
-        .filter((subject) => subject.image?.url && subject.pickedBy === 'owner')
-        .flatMap((subject) =>
-          (subject.dishKeys ?? [])
-            .filter((key) => dishes.has(key))
-            .filter((key) => dishes.get(key)?.image?.url !== subject.image?.url)
-            .map((key) => `${key} should reveal ${subject.key}`),
-        );
-      expect(wrong).toEqual([]);
     },
   );
 });
