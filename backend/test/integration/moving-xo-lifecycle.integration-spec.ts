@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
 import { Connection, Types } from 'mongoose';
+import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import { MovingXoQuestionSourceProvider } from '../../src/modules/match/application/moving-xo-question-source';
 import {
@@ -120,6 +121,9 @@ describe('moving xo lifecycle integration', () => {
   /** A first-time account's content history for every scenario. */
   beforeEach(async () => {
     await database.collection('content_exposures').deleteMany({});
+    // The launch campaign gives an account three free Matches a week; every
+    // scenario here starts its own, so each starts with the week unspent.
+    await database.collection('free_match_claims').deleteMany({});
   });
 
   /**
@@ -542,6 +546,12 @@ describe('moving xo lifecycle integration', () => {
           : {}),
       },
       'moving-xo-shared-screen',
+    );
+    // The first puzzle opens behind «3، 2، 1، يلا!» and refuses answers until
+    // its `visibleFrom`, as a real phone would be refused; later ones open at once.
+    const { visibleFrom } = await stateOf(sessionId);
+    await waitForChallengeItemVisible(
+      typeof visibleFrom === 'string' ? visibleFrom : undefined,
     );
   };
 

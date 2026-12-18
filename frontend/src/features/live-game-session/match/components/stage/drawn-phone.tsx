@@ -57,7 +57,19 @@ export type DrawnPhoneState =
   /** Lit, a gold bolt in a white circle: this team holds a trick («الكومبو»). */
   | "bolt"
   /** Dark, the same bolt: the trick has been played. */
-  | "bolt-dark";
+  | "bolt-dark"
+  /** Lit, a car card over a gold button: this team is looking («القطعة الدخيلة»). */
+  | "spot"
+  /** Lit, a hand in a dashed circle: this team is tapping the picture. */
+  | "touch"
+  /** Lit, a search box over a list with one row picked («خمّن المخفي»). */
+  | "searching"
+  /** Lit, a 3×3 grid with the free cells gold: this team is placing («إكس أو»). */
+  | "grid"
+  /** Lit, three buttons of one, two and three dots: choosing a level («المرحلة»). */
+  | "levels"
+  /** White, a die showing `figure` (1–6): this team has rolled («المرحلة»). */
+  | "dice";
 
 export interface DrawnPhoneResult {
   /** The verdict circle: a tick or a cross. */
@@ -90,6 +102,7 @@ export function DrawnPhone({
   figure,
   track = "plain",
   mark = "plain",
+  goldCells = [],
   className,
   style,
 }: {
@@ -106,6 +119,8 @@ export function DrawnPhone({
   track?: "plain" | "hue";
   /** `pointer`: the mark above the track, a plain «؟» or a dashed swatch. */
   mark?: "plain" | "swatch";
+  /** `grid`: the cells drawn gold (0–8, left to right, top to bottom). */
+  goldCells?: readonly number[];
   className?: string;
   style?: CSSProperties;
 }) {
@@ -120,7 +135,12 @@ export function DrawnPhone({
     state === "deciding" ||
     state === "dealt" ||
     state === "decide" ||
-    state === "bolt";
+    state === "bolt" ||
+    state === "spot" ||
+    state === "touch" ||
+    state === "searching" ||
+    state === "grid" ||
+    state === "levels";
   const dark =
     state === "locked" ||
     state === "paused" ||
@@ -153,7 +173,10 @@ export function DrawnPhone({
             "relative box-border h-full w-full overflow-hidden rounded-[21px] px-[14px] pb-[14px] pt-[30px]",
             dark
               ? "bg-lobby-waiting"
-              : state === "result" || state === "right" || state === "wrong"
+              : state === "result" ||
+                  state === "right" ||
+                  state === "wrong" ||
+                  state === "dice"
                 ? "bg-white"
                 : TINT[slot],
           )}
@@ -310,6 +333,31 @@ export function DrawnPhone({
               </span>
             </span>
           )}
+          {state === "levels" && (
+            <span className="flex flex-col gap-[10px] pt-1">
+              {[1, 2, 3].map((dots) => (
+                <span
+                  key={dots}
+                  className="box-border flex h-[58px] items-center justify-center gap-1.5 rounded-xl border-2 border-[hsl(var(--brand-navy))] bg-white shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+                >
+                  {Array.from({ length: dots }, (_unused, index) => (
+                    <i
+                      key={index}
+                      className="block size-3 rounded-full bg-[hsl(var(--brand-navy))]"
+                    />
+                  ))}
+                </span>
+              ))}
+            </span>
+          )}
+          {state === "dice" && (
+            <span className="flex justify-center pt-[34px]">
+              <DieFace
+                value={typeof figure === "number" ? figure : 1}
+                size={112}
+              />
+            </span>
+          )}
           {state === "watching" && (
             <span className="flex justify-center pt-9">
               <svg width="104" height="72" viewBox="0 0 104 72" aria-hidden>
@@ -372,6 +420,88 @@ export function DrawnPhone({
                   <span className="block h-2.5 w-14 rounded-[9px] bg-[hsl(var(--brand-navy))]" />
                 </span>
               ))}
+            </span>
+          )}
+          {state === "grid" && (
+            <span dir="ltr" className="grid grid-cols-3 gap-[7px] pt-3.5">
+              {Array.from({ length: 9 }, (_unused, cell) => (
+                <span
+                  key={cell}
+                  className={cn(
+                    "box-border aspect-square rounded-[10px] border-[2.5px] border-[hsl(var(--brand-navy))]",
+                    goldCells.includes(cell)
+                      ? "bg-[hsl(var(--brand-gold))]"
+                      : "bg-white",
+                  )}
+                />
+              ))}
+            </span>
+          )}
+          {state === "searching" && (
+            <span className="flex flex-col gap-[9px]">
+              <span className="box-border flex h-11 items-center gap-2 rounded-[13px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-2.5">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--brand-navy))" strokeWidth="3" strokeLinecap="round" aria-hidden>
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="M16 16l4 4" />
+                </svg>
+                <span className="block h-2 w-[46px] rounded-[9px] bg-[hsl(var(--brand-navy))]" />
+              </span>
+              {[
+                { width: 74, fill: "bg-white" },
+                { width: 52, fill: "bg-[hsl(var(--brand-gold))]" },
+                { width: 88, fill: "bg-white" },
+              ].map((row) => (
+                <span
+                  key={row.width}
+                  className={cn(
+                    "box-border flex h-9 items-center rounded-[11px] border-[2.5px] border-[hsl(var(--brand-navy))] px-3",
+                    row.fill,
+                  )}
+                >
+                  <span
+                    className="block h-2 rounded-[9px] bg-[hsl(var(--brand-navy))]"
+                    style={{ width: row.width }}
+                  />
+                </span>
+              ))}
+            </span>
+          )}
+          {state === "spot" && (
+            <span className="flex flex-col gap-3 pt-2.5">
+              <span className="box-border flex h-[88px] items-center justify-center rounded-[13px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white">
+                <svg
+                  width="78"
+                  height="44"
+                  viewBox="0 0 78 44"
+                  fill="none"
+                  stroke="hsl(var(--brand-navy))"
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path
+                    d="M5 32V22l14-3 9-12h20l12 12 13 3v10z"
+                    className="fill-brand-wash"
+                  />
+                  <circle cx="21" cy="33" r="7" fill="white" />
+                  <circle cx="57" cy="33" r="7" fill="white" />
+                </svg>
+              </span>
+              <span className="box-border flex h-[50px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[0_4px_0_hsl(var(--brand-navy))]">
+                <span className="block h-[9px] w-[58px] rounded-[9px] bg-[hsl(var(--brand-navy))]" />
+              </span>
+            </span>
+          )}
+          {state === "touch" && (
+            <span className="flex justify-center pt-[26px]">
+              <span
+                className={cn(
+                  "box-border flex size-[112px] items-center justify-center rounded-full border-4 border-dashed border-[hsl(var(--brand-navy))] bg-white",
+                  styles.buz,
+                )}
+              >
+                <HandIcon size={62} />
+              </span>
             </span>
           )}
           {(state === "bolt" || state === "bolt-dark") && (
@@ -589,6 +719,69 @@ export function SoundBars({
             height: bar,
             background: colour,
             animationDelay: `${-((index % 7) / 10)}s`,
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/** Pips of a die face, on a 3×3 grid (0–8). */
+const PIPS: Record<number, readonly number[]> = {
+  1: [4],
+  2: [2, 6],
+  3: [2, 4, 6],
+  4: [0, 2, 6, 8],
+  5: [0, 2, 4, 6, 8],
+  6: [0, 2, 3, 5, 6, 8],
+};
+
+/** A die, white with navy pips, slightly turned, as the references draw it. */
+export function DieFace({
+  value,
+  size = 112,
+  className,
+  style,
+}: {
+  value: number;
+  size?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const pips = PIPS[Math.min(6, Math.max(1, Math.round(value)))] ?? PIPS[1];
+  const pip = size * 0.16;
+  return (
+    <span
+      aria-hidden
+      data-testid="die-face"
+      data-value={value}
+      className={cn(
+        "box-border grid flex-none grid-cols-3 grid-rows-3 place-items-center bg-white",
+        className,
+      )}
+      style={{
+        width: size,
+        height: size,
+        padding: size * 0.12,
+        borderRadius: size * 0.2,
+        borderWidth: Math.max(3, size * 0.045),
+        borderStyle: "solid",
+        borderColor: "hsl(var(--brand-navy))",
+        boxShadow: `${size * 0.04}px ${size * 0.06}px 0 hsl(var(--brand-navy))`,
+        transform: "rotate(-8deg)",
+        ...style,
+      }}
+    >
+      {Array.from({ length: 9 }, (_unused, index) => (
+        <i
+          key={index}
+          className="block rounded-full"
+          style={{
+            width: pip,
+            height: pip,
+            background: pips.includes(index)
+              ? "hsl(var(--brand-navy))"
+              : "transparent",
           }}
         />
       ))}

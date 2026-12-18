@@ -136,6 +136,8 @@ export interface FieldTeam {
   phoneStyle?: CSSProperties;
   /** Drawn across the top of the team's side (its cards in «أفضل 5»). */
   top?: ReactNode;
+  /** Drawn before the name instead of the team's dot (a team's X or O). */
+  badge?: ReactNode;
   /**
    * What stands under the name instead of the team's character: `null` for
    * nothing (the character is elsewhere — climbing «الكومبو»'s ladder).
@@ -157,6 +159,7 @@ export function PlayField({
   overlay,
   label = "الفريقين",
   columns = false,
+  columnWidth,
   className,
 }: {
   teams: readonly [FieldTeam, FieldTeam];
@@ -170,6 +173,8 @@ export function PlayField({
    * the centre gets the width (a ladder of clues in «القطها»).
    */
   columns?: boolean;
+  /** With `columns`: each team column's width (214 by default). */
+  columnWidth?: number;
   className?: string;
 }) {
   const [first, second] = teams;
@@ -186,11 +191,11 @@ export function PlayField({
       >
         <WorldRays color={rayColor} centerY="44%" className="-z-10" />
         <div className="absolute inset-0 mx-auto box-border flex max-w-[1420px] gap-3.5 px-[22px]">
-          <FieldColumn team={first} />
+          <FieldColumn team={first} width={columnWidth} />
           <div className="flex min-w-0 flex-1 items-center justify-center self-stretch">
             {center}
           </div>
-          <FieldColumn team={second} />
+          <FieldColumn team={second} width={columnWidth} />
         </div>
         {overlay}
       </section>
@@ -248,13 +253,14 @@ function FieldPhone({ team }: { team: FieldTeam }) {
   );
 }
 
-function FieldColumn({ team }: { team: FieldTeam }) {
+function FieldColumn({ team, width }: { team: FieldTeam; width?: number }) {
   const long = team.name.length > SHORT_NAME;
   return (
     <div
       data-testid={`play-field-team-${team.slot}`}
       data-team-id={team.id}
       className="flex w-[214px] flex-none flex-col items-center justify-end text-center"
+      style={width ? { width } : undefined}
     >
       <strong
         className={cn(
@@ -262,7 +268,7 @@ function FieldColumn({ team }: { team: FieldTeam }) {
           long ? "text-[19px] leading-[25px]" : "text-[25px] leading-[35px]",
         )}
       >
-        <TeamDot slot={team.slot} size={17} />
+        {team.badge ?? <TeamDot slot={team.slot} size={17} />}
         <bdi className="line-clamp-2 min-w-0 break-words">{team.name}</bdi>
       </strong>
       <span className="mb-3.5 mt-0.5 flex max-w-full items-center justify-center text-center font-play text-[19px] font-medium leading-[28px] text-brand-slate">

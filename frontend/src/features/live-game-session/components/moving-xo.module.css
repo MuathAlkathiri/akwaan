@@ -1,0 +1,87 @@
+/* «إكس أو المتحرك»: the board's own motion (redesign batch 5, Xo* screens). */
+
+/* A cell that can be played, breathing. */
+@keyframes pk {
+  50% {
+    transform: scale(1.07);
+  }
+}
+.pk {
+  animation: pk 1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The mark that moves on the team's next move, fading in and out. */
+@keyframes gho {
+  50% {
+    opacity: 0.35;
+  }
+}
+.gho {
+  animation: gho 1.1s ease-in-out infinite;
+}
+
+/* A mark flying from the cell it left to the one it took, once. */
+@keyframes flyx {
+  0%,
+  8% {
+    transform: translate(var(--a), var(--b)) scale(1);
+  }
+  40% {
+    transform: translate(calc(var(--a) / 2), calc(var(--b) / 2 - 40px))
+      scale(1.4) rotate(160deg);
+  }
+  70% {
+    transform: translate(0, 0) scale(0.9) rotate(360deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(360deg);
+  }
+}
+.flyx {
+  animation: flyx 1.4s ease-in-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A fresh mark dropping into its cell. */
+@keyframes boom {
+  0% {
+    transform: scale(0) rotate(-30deg);
+  }
+  70% {
+    transform: scale(1.14) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.boom {
+  animation: boom 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The dotted flight path, drawn as the mark leaves. */
+@keyframes trail {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.trail {
+  animation: trail 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk,
+  .gho,
+  .flyx,
+  .boom,
+  .trail {
+    animation: none;
+  }
+}

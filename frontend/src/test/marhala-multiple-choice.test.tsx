@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MarhalaPhonePanel } from "@/features/live-game-session/components/marhala-phone-panel";
 import { MarhalaScreen } from "@/features/live-game-session/components/marhala-screen";
@@ -8,25 +9,19 @@ import {
   MARHALA_MODE_KEY,
   readMarhalaView,
 } from "@/features/live-game-session/match/marhala.presentation";
-import { QuestionReveal } from "@/features/live-game-session/match/components/question-reveal";
-import { marhalaRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/marhala";
 import { matchErrorMessage } from "@/features/live-game-session/match/errors/match-errors";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 /**
  * An المرحلة question with four choices.
  *
- * The holder taps a choice, may change it, and the gold button sends the last
- * pick once. A teammate sees the same four buttons, locked. The room screen
- * lists the four labels under the prompt so the room can play along. A question
- * drawn before the switch has no options and keeps its text field.
+ * The holder's tap on a choice sends it at once, and only once. A teammate
+ * sees the same four buttons, locked. The room screen lists the four labels
+ * across the top so the room can play along, and on a miss marks the right one
+ * and the wrong pick. A question drawn before the switch has no options and
+ * keeps its text field.
  */
-vi.mock(
-  "@/features/live-game-session/hooks/live-session-clock-context",
-  () => ({
-    useLiveSessionClock: () => Date.parse("2026-01-01T00:00:10.000Z"),
-  }),
-);
+const NOW_MS = Date.parse("2026-01-01T00:00:10.000Z");
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
   usePathname: () => "/join/live-session/ABC123",
@@ -87,41 +82,43 @@ const runtimeOf = (modeState: Record<string, unknown>) =>
 const renderPhone = (modeState: Record<string, unknown>, me = "p-1") => {
   const cmd = vi.fn();
   render(
-    <LiveSessionContext.Provider
-      value={
-        {
-          snapshot: {
-            sessionId: "session-1",
-            revision: 4,
-            serverTimestamp: "2026-01-01T00:00:10.000Z",
-            teams: TEAMS,
-            participants: [
-              {
-                id: "p-1",
-                displayName: "سارة",
-                teamId: "team-alpha",
-                role: "team-player",
-              },
-              {
-                id: "p-2",
-                displayName: "خالد",
-                teamId: "team-alpha",
-                role: "team-player",
-              },
-            ],
-            availableActions: [],
-          },
-          snapshotReceivedAtMs: Date.parse("2026-01-01T00:00:10.000Z"),
-          connection: "connected",
-          gameplayCommand: cmd,
-          resync: vi.fn(),
-        } as never
-      }
-    >
-      <MobileGameplayShell participantId={me}>
-        <MarhalaPhonePanel runtime={runtimeOf(modeState)} />
-      </MobileGameplayShell>
-    </LiveSessionContext.Provider>,
+    <LiveSessionClockContext.Provider value={NOW_MS}>
+      <LiveSessionContext.Provider
+        value={
+          {
+            snapshot: {
+              sessionId: "session-1",
+              revision: 4,
+              serverTimestamp: "2026-01-01T00:00:10.000Z",
+              teams: TEAMS,
+              participants: [
+                {
+                  id: "p-1",
+                  displayName: "سارة",
+                  teamId: "team-alpha",
+                  role: "team-player",
+                },
+                {
+                  id: "p-2",
+                  displayName: "خالد",
+                  teamId: "team-alpha",
+                  role: "team-player",
+                },
+              ],
+              availableActions: [],
+            },
+            snapshotReceivedAtMs: NOW_MS,
+            connection: "connected",
+            gameplayCommand: cmd,
+            resync: vi.fn(),
+          } as never
+        }
+      >
+        <MobileGameplayShell participantId={me}>
+          <MarhalaPhonePanel runtime={runtimeOf(modeState)} />
+        </MobileGameplayShell>
+      </LiveSessionContext.Provider>
+    </LiveSessionClockContext.Provider>,
   );
   return cmd;
 };
@@ -138,26 +135,28 @@ const choice = (over: Record<string, unknown> = {}) =>
 
 const renderScreen = (modeState: Record<string, unknown>) =>
   render(
-    <LiveSessionContext.Provider
-      value={
-        {
-          snapshot: {
-            sessionId: "session-1",
-            revision: 4,
-            serverTimestamp: "2026-01-01T00:00:10.000Z",
-            teams: TEAMS,
-            participants: [],
-            availableActions: [],
-          },
-          snapshotReceivedAtMs: Date.parse("2026-01-01T00:00:10.000Z"),
-          connection: "connected",
-          gameplayCommand: vi.fn(),
-          resync: vi.fn(),
-        } as never
-      }
-    >
-      <MarhalaScreen runtime={runtimeOf(modeState)} />
-    </LiveSessionContext.Provider>,
+    <LiveSessionClockContext.Provider value={NOW_MS}>
+      <LiveSessionContext.Provider
+        value={
+          {
+            snapshot: {
+              sessionId: "session-1",
+              revision: 4,
+              serverTimestamp: "2026-01-01T00:00:10.000Z",
+              teams: TEAMS,
+              participants: [],
+              availableActions: [],
+            },
+            snapshotReceivedAtMs: NOW_MS,
+            connection: "connected",
+            gameplayCommand: vi.fn(),
+            resync: vi.fn(),
+          } as never
+        }
+      >
+        <MarhalaScreen runtime={runtimeOf(modeState)} />
+      </LiveSessionContext.Provider>
+    </LiveSessionClockContext.Provider>,
   );
 
 describe("reading the options off the projection", () => {
@@ -194,64 +193,41 @@ describe("reading the options off the projection", () => {
 });
 
 describe("the holder's phone on a multiple-choice question", () => {
-  it("the holder picks, changes the pick, confirms, and sends the last pick once", () => {
+  it("a tap sends the choice at once, and only once", () => {
     const cmd = renderPhone(choice());
     expect(screen.queryByLabelText("الإجابة")).toBeNull();
-    fireEvent.click(screen.getByTestId("marhala-option-opt-a"));
-    expect(screen.getByTestId("marhala-option-opt-a")).toHaveAttribute(
-      "data-selected",
-      "true",
-    );
-    fireEvent.click(screen.getByTestId("marhala-option-opt-b"));
-    expect(screen.getByTestId("marhala-option-opt-a")).toHaveAttribute(
-      "data-selected",
-      "false",
-    );
-    expect(screen.getByTestId("marhala-option-opt-b")).toHaveAttribute(
-      "data-selected",
-      "true",
-    );
-    // A tap only selects: nothing is sent before the confirm.
-    expect(cmd).not.toHaveBeenCalled();
-    const confirm = screen.getByTestId("marhala-answer-confirm");
-    expect(confirm).toHaveTextContent("ثبّت الإجابة");
-    fireEvent.click(confirm);
-    fireEvent.click(confirm);
+    expect(screen.queryByTestId("marhala-answer-submit")).toBeNull();
+    const first = screen.getByTestId("marhala-option-opt-b");
+    const second = screen.getByTestId("marhala-option-opt-a");
+    fireEvent.click(first);
+    // A second tap while the first is on its way sends nothing: the choices
+    // give way to the sent state, and a stale button is inert.
+    fireEvent.click(first);
+    fireEvent.click(second);
     expect(cmd).toHaveBeenCalledTimes(1);
-    expect(cmd).toHaveBeenCalledWith(
-      "gameplay-command",
-      expect.objectContaining({
-        commandType: "submit-marhala-answer",
-        payload: { optionId: "opt-b", assignmentSequence: 9 },
-      }),
+    expect(cmd).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "submit-marhala-answer",
+      payload: { optionId: "opt-b", assignmentSequence: 9 },
+    });
+    expect(screen.getByTestId("marhala-phone-submitted")).toHaveTextContent(
+      "وصلت إجابتكم",
     );
+    expect(screen.queryByTestId("marhala-option-opt-a")).toBeNull();
   });
 
-  it("confirm is disabled until a pick", () => {
-    const cmd = renderPhone(choice());
-    const confirm = screen.getByTestId("marhala-answer-confirm");
-    expect(confirm).toBeDisabled();
-    fireEvent.click(confirm);
-    expect(cmd).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByTestId("marhala-option-opt-c"));
-    expect(confirm).toBeEnabled();
-  });
-
-  it("a long Latin label wraps inside its button", () => {
+  it("a long Latin label stays inside its button", () => {
     renderPhone(choice());
     const option = screen.getByTestId("marhala-option-opt-d");
-    expect(option).toHaveClass("whitespace-normal");
     expect(option).not.toHaveClass("truncate");
     // BidiText isolates the Latin run as its own LTR island (the <bdi> job),
     // so the title keeps its order inside the RTL card.
     const island = option.querySelector('bdi, [dir="ltr"]');
     expect(island).not.toBeNull();
     expect(island?.textContent).toBe(LONG_LATIN);
-    // Two columns even on a 390 px phone, with room for the label.
-    const grid = screen.getByTestId("marhala-options");
-    expect(grid).toHaveClass("grid-cols-2");
-    expect(grid).not.toHaveClass("grid-cols-1");
-    expect(option).toHaveClass("px-3");
+    // Two lines at most, then it clamps rather than pushing the button wider.
+    expect(island?.closest(".line-clamp-2")).not.toBeNull();
+    expect(screen.getByTestId("marhala-options")).toHaveTextContent("د");
   });
 
   it("a question without options still shows the text field", () => {
@@ -259,31 +235,55 @@ describe("the holder's phone on a multiple-choice question", () => {
     expect(screen.getByLabelText("الإجابة")).toBeInTheDocument();
     expect(screen.getByTestId("marhala-answer-submit")).toBeInTheDocument();
     expect(screen.queryByTestId("marhala-options")).toBeNull();
-    expect(screen.queryByTestId("marhala-answer-confirm")).toBeNull();
   });
 });
 
 describe("a teammate's phone on a multiple-choice question", () => {
   it("a teammate sees the four choices locked", () => {
-    renderPhone(choice({ ...teammate }), "p-2");
-    const card = screen.getByTestId("marhala-phone-coaching");
-    expect(card).toHaveAttribute("data-watch-only", "true");
+    const cmd = renderPhone(choice({ ...teammate }), "p-2");
+    expect(screen.getByTestId("marhala-phone-decides")).toHaveTextContent(
+      "الدور على سارة",
+    );
     for (const option of OPTIONS) {
       expect(screen.getByTestId(`marhala-option-${option.id}`)).toBeDisabled();
     }
-    expect(screen.getByTestId("marhala-answer-confirm")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("marhala-option-opt-b"));
+    expect(cmd).not.toHaveBeenCalled();
     expect(screen.queryByLabelText("الإجابة")).toBeNull();
+  });
+});
+
+describe("the other team's phone on a multiple-choice question", () => {
+  it("never receives the choices", () => {
+    renderPhone(
+      choice({
+        actorTeamId: "team-beta",
+        isActiveTeam: false,
+        isAssignedActor: false,
+        ownAssignmentSequence: undefined,
+      }),
+    );
+    expect(screen.getByTestId("marhala-phone-waiting")).toBeInTheDocument();
+    for (const option of OPTIONS) {
+      expect(screen.queryByTestId(`marhala-option-${option.id}`)).toBeNull();
+      expect(document.body.textContent).not.toContain(option.label.ar);
+    }
   });
 });
 
 describe("the room screen on a multiple-choice question", () => {
   it("the room screen lists the choices", () => {
     renderScreen(choice({ ...teammate }));
-    const list = screen.getByTestId("marhala-screen-options");
+    expect(screen.getByTestId("marhala-tv-question")).toBeInTheDocument();
+    const list = screen.getByTestId("marhala-options");
     for (const option of OPTIONS) {
       expect(list).toHaveTextContent(option.label.ar);
     }
     expect(list.querySelectorAll("li")).toHaveLength(4);
+    // Nothing is marked before the turn resolves.
+    for (const item of list.querySelectorAll("li")) {
+      expect(item).toHaveAttribute("data-state", "plain");
+    }
   });
 });
 
@@ -302,10 +302,17 @@ describe("the multiple-choice refusals", () => {
   });
 });
 
-describe("the shared reveal after a multiple-choice turn", () => {
+describe("the room screen after a multiple-choice turn", () => {
+  /** A turn by team-alpha that resolved one second ago, on the server clock. */
   const resolved = (turn: Record<string, unknown>) =>
-    marhalaRevealAdapter(
+    renderScreen(
       shared({
+        ...teammate,
+        activeTeamId: "team-beta",
+        revealQuestionJson: JSON.stringify({
+          prompt: { ar: PROMPT },
+          options: OPTIONS,
+        }),
         lastTurnJson: JSON.stringify({
           turnNumber: 3,
           teamId: "team-alpha",
@@ -316,52 +323,57 @@ describe("the shared reveal after a multiple-choice turn", () => {
           ...turn,
         }),
       }),
-      {},
     );
-  const show = (turn: Record<string, unknown>) => {
-    const moment = resolved(turn);
-    if (!moment) throw new Error("no reveal moment");
-    render(<QuestionReveal moment={moment} teams={TEAMS} size="compact" />);
-  };
+  const stateOf = (id: string) =>
+    screen.getByTestId(`marhala-option-${id}`).getAttribute("data-state");
 
-  it("names a wrong pick, in red, beside the right answer", () => {
-    show({
+  it("marks a wrong pick beside the right answer", () => {
+    resolved({
       correct: false,
       resolvedBy: "answer",
       submittedAnswer: "CJ",
       submittedOptionId: "opt-b",
     });
-    const line = screen.getByTestId("question-reveal-submitted");
-    // «إجابتكم», not «اختياركم»: the same line follows a typed answer too.
-    expect(line).toHaveTextContent("إجابتكم");
-    expect(line).not.toHaveTextContent("اختياركم");
-    expect(line).toHaveTextContent("CJ");
-    expect(line).toHaveTextContent("✗");
-    expect(line).toHaveClass("bg-brand-coral");
-    expect(line.querySelector('[dir="ltr"], bdi')).toHaveTextContent("CJ");
-    expect(screen.getByTestId("question-reveal-answer")).toHaveTextContent(
-      "تومي فيرسيتي",
+    expect(screen.getByTestId("marhala-tv-wrong")).toHaveTextContent(PROMPT);
+    expect(stateOf("opt-a")).toBe("right");
+    expect(stateOf("opt-b")).toBe("wrong");
+    expect(stateOf("opt-c")).toBe("plain");
+    expect(screen.getByTestId("marhala-tv-wrong")).toHaveTextContent(
+      "غلطوا، ما يتحركون",
     );
   });
 
-  it("says nothing about a pick on a correct turn", () => {
-    show({
+  it("shows no choices on a correct turn, only the move", () => {
+    resolved({
       correct: true,
       resolvedBy: "answer",
       submittedAnswer: "تومي فيرسيتي",
       submittedOptionId: "opt-a",
       movement: 3,
+      fromPosition: 5,
+      baseLanding: 8,
+      tile: "normal",
+      finalLanding: 8,
     });
-    expect(screen.queryByTestId("question-reveal-submitted")).toBeNull();
+    expect(screen.getByTestId("marhala-tv-move")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-options")).toBeNull();
   });
 
-  it("says nothing about a pick when the clock ran out", () => {
-    show({
+  it("invents no pick when the clock ran out", () => {
+    resolved({
       correct: false,
       resolvedBy: "timeout",
       submittedAnswer: null,
       submittedOptionId: null,
     });
-    expect(screen.queryByTestId("question-reveal-submitted")).toBeNull();
+    expect(stateOf("opt-a")).toBe("right");
+    expect(
+      screen
+        .getByTestId("marhala-options")
+        .querySelector('[data-state="wrong"]'),
+    ).toBeNull();
+    expect(screen.getByTestId("marhala-tv-wrong")).toHaveTextContent(
+      "خلص وقتهم، ما يتحركون",
+    );
   });
 });

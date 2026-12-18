@@ -30,8 +30,9 @@ import {
 } from '../domain/team-action-assignment';
 import { eligibleParticipantsOf, teamCaptainsOf } from './start-top5.use-case';
 import {
-  ODD_PIECE_HOTSPOT_DEFAULT_ANSWER_SECONDS,
-  ODD_PIECE_HOTSPOT_DEFAULT_DISCUSSION_SECONDS,
+  ODD_PIECE_CLAIM_SECONDS,
+  ODD_PIECE_SEARCH_SECONDS,
+  ODD_PIECE_STEAL_SECONDS,
   ODD_PIECE_HOTSPOT_VERSION,
   ODD_PIECE_MODE_KEY,
   oddPieceAction,
@@ -144,18 +145,11 @@ export class StartOddPieceGameplay {
         'ODD_PIECE_REQUIRES_TWO_TEAMS',
         'Odd Piece requires exactly two active teams',
       );
-    const configuredSeconds = Number(mechanic.defaultPresentation.timerSeconds);
-    const openSeconds =
-      Number.isFinite(configuredSeconds) && configuredSeconds > 0
-        ? configuredSeconds
-        : ODD_PIECE_HOTSPOT_DEFAULT_DISCUSSION_SECONDS;
-    const configuredAnswerSeconds = Number(
-      mechanic.defaultPresentation.answerTimerSeconds,
-    );
-    const answerSeconds =
-      Number.isFinite(configuredAnswerSeconds) && configuredAnswerSeconds > 0
-        ? configuredAnswerSeconds
-        : ODD_PIECE_HOTSPOT_DEFAULT_ANSWER_SECONDS;
+    // The clocks are code constants (env-overridable), not the World's
+    // `defaultPresentation`: search 60 s, the claimer 5 s, the other team 10 s
+    // after a miss (owner decision 2026-12-18).
+    const openSeconds = ODD_PIECE_SEARCH_SECONDS;
+    const answerSeconds = ODD_PIECE_CLAIM_SECONDS;
     const persistedPuzzles = plan.map((puzzle) => ({
       // The authored/content policy calls this field `contentItemId`, while
       // the runtime state schema identifies the active puzzle as `id`. Keep
@@ -188,6 +182,7 @@ export class StartOddPieceGameplay {
         openSeconds,
         discussionSeconds: openSeconds,
         answerSeconds,
+        stealSeconds: ODD_PIECE_STEAL_SECONDS,
         // Fair Start is team-bound, not launch-representative-bound:
         // whichever eligible teammate is actually connected may ack the
         // shared image. A reconnect never inherits a stale phone's slot.

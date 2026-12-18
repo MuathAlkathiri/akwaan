@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OddPieceGameplayPanel } from "@/features/live-game-session/components/odd-piece-gameplay-panel";
 
@@ -74,17 +74,77 @@ beforeEach(() => {
 });
 
 describe("Odd Piece V2 Phase C player surface", () => {
-  it("sends a team that spent its attempt to the television", () => {
+  // The redesign (batch 5) keeps the picture on a team that missed: they
+  // keep looking while the other team taps, and their own tap stays hidden.
+  it("keeps the picture on a team that spent its attempt, never its tap", () => {
     render(
       <OddPieceGameplayPanel
-        runtime={runtime(v2State({ canClaim: false, attemptUsed: true }))}
+        runtime={runtime(
+          v2State({
+            phase: "answering",
+            canClaim: false,
+            attemptUsed: true,
+            answerOwnerTeamId: "team-b",
+            spentAttemptsJson: JSON.stringify([
+              { teamId: "team-a", outcome: "wrong" },
+            ]),
+          }),
+        )}
         actor="participant"
       />,
     );
-    const calm = screen.getByTestId("odd-piece-v2-phone-waiting");
-    expect(calm).toHaveTextContent("عيونكم على التلفزيون");
-    expect(calm).toHaveTextContent("راحت فرصتكم في هالصورة.");
-    expect(screen.queryByTestId("odd-piece-v2-phone-image")).toBeNull();
+    const out = screen.getByTestId("odd-piece-phone-out");
+    expect(out).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("الفرصة لـبيتا");
+    expect(document.body).toHaveTextContent("مكان لمستكم ينكشف بعدين");
+    expect(screen.getByTestId("odd-piece-phone-picture")).toBeInTheDocument();
+  });
+
+  it("shows the waiting team the zoomable picture while the other taps", () => {
+    render(
+      <OddPieceGameplayPanel
+        runtime={runtime(
+          v2State({
+            phase: "answering",
+            canClaim: false,
+            answerOwnerTeamId: "team-b",
+          }),
+        )}
+        actor="participant"
+      />,
+    );
+    expect(screen.getByTestId("odd-piece-phone-wait")).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("بيتا يقولون لقوها!");
+    expect(document.body).toHaveTextContent("لو غلطوا تجيكم الفرصة");
+    expect(screen.getByTestId("odd-piece-phone-picture")).toBeInTheDocument();
+  });
+
+  it("gives the holder «لقيناها!» and the teammate a line naming the holder", () => {
+    const { unmount } = render(
+      <OddPieceGameplayPanel
+        runtime={runtime(v2State({ isAssignedActor: true }))}
+        actor="participant"
+      />,
+    );
+    fireEvent.click(screen.getByTestId("odd-piece-phone-claim"));
+    expect(mocks.command).toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({ commandType: "claim-odd-piece-hotspot" }),
+    );
+    unmount();
+    render(
+      <OddPieceGameplayPanel
+        runtime={runtime(
+          v2State({
+            isAssignedActor: false,
+            standInAt: "2026-09-05T12:10:00.000Z",
+          }),
+        )}
+        actor="participant"
+      />,
+    );
+    expect(screen.getByTestId("odd-piece-phone-mate")).toBeInTheDocument();
+    expect(screen.queryByTestId("odd-piece-phone-claim")).toBeNull();
   });
 
   it("keeps the modified image mounted and submits one normalized tap from the answer phone", () => {
@@ -95,6 +155,7 @@ describe("Odd Piece V2 Phase C player surface", () => {
             phase: "answering",
             canClaim: false,
             canSelect: true,
+            isAssignedActor: true,
             answerOwnerTeamId: "team-a",
             deadlineAt: "2026-09-05T12:00:05.000Z",
           }),
@@ -102,7 +163,7 @@ describe("Odd Piece V2 Phase C player surface", () => {
         actor="participant"
       />,
     );
-    const surface = screen.getByTestId("odd-piece-v2-phone-image");
+    const surface = screen.getByTestId("odd-piece-phone-picture");
     Object.defineProperty(surface, "getBoundingClientRect", {
       configurable: true,
       value: () => ({
@@ -211,6 +272,7 @@ describe("Odd Piece V2 Phase C player surface", () => {
             phase: "answering",
             canClaim: false,
             canSelect: true,
+            isAssignedActor: true,
             answerOwnerTeamId: "team-a",
             deadlineAt: "2026-09-05T12:00:05.000Z",
           }),
@@ -218,7 +280,7 @@ describe("Odd Piece V2 Phase C player surface", () => {
         actor="participant"
       />,
     );
-    const surface = screen.getByTestId("odd-piece-v2-phone-image");
+    const surface = screen.getByTestId("odd-piece-phone-picture");
     Object.defineProperty(surface, "getBoundingClientRect", {
       configurable: true,
       value: () => ({
@@ -324,7 +386,7 @@ describe("Odd Piece V2 Phase C player surface", () => {
         actor="shared-screen"
       />,
     );
-    fireEvent.click(screen.getByTestId("odd-piece-v2-advance"));
+    fireEvent.click(screen.getByTestId("navigator-next"));
     expect(mocks.command).toHaveBeenCalledWith(
       "gameplay-command",
       expect.objectContaining({
@@ -333,53 +395,56 @@ describe("Odd Piece V2 Phase C player surface", () => {
     );
   });
 
-  it("transitions from the modified reveal to a same-composition comparison", () => {
-    vi.useFakeTimers();
-    try {
-      render(
-        <OddPieceGameplayPanel
-          runtime={runtime(
-            v2State({
-              phase: "revealed",
-              revealJson: JSON.stringify({
-                originalImage: image("https://media.test/original.jpg"),
-                targetVehicleLabel: "BMW M4 G82",
-                intruderVehicleLabel: "Mercedes-AMG C63 W206",
-                intruderPartLabel: "مصباح أمامي",
-                hotspot: {
-                  polygon: [
-                    { x: 0.4, y: 0.4 },
-                    { x: 0.6, y: 0.4 },
-                    { x: 0.6, y: 0.6 },
-                    { x: 0.4, y: 0.6 },
-                  ],
-                  tolerance: 0.01,
-                },
-              }),
-              resultJson: JSON.stringify({
-                winnerTeamId: "team-a",
-                tie: false,
-                points: { "team-a": 1, "team-b": 0 },
-              }),
+  it("reveals each team's tap in its colour, the ring and the two crops", () => {
+    render(
+      <OddPieceGameplayPanel
+        runtime={runtime(
+          v2State({
+            phase: "revealed",
+            attemptsJson: JSON.stringify([
+              { teamId: "team-a", correct: false, outcome: "wrong", x: 0.2, y: 0.3 },
+              { teamId: "team-b", correct: true, outcome: "correct", x: 0.5, y: 0.5 },
+            ]),
+            revealJson: JSON.stringify({
+              originalImage: image("https://media.test/original.jpg"),
+              targetVehicleLabel: "BMW M4 G82",
+              intruderVehicleLabel: "Mercedes-AMG C63 W206",
+              intruderPartLabel: "مصباح أمامي",
+              hotspot: {
+                polygon: [
+                  { x: 0.4, y: 0.4 },
+                  { x: 0.6, y: 0.4 },
+                  { x: 0.6, y: 0.6 },
+                  { x: 0.4, y: 0.6 },
+                ],
+                tolerance: 0.01,
+              },
             }),
-            { availableActions: [] },
-          )}
-          actor="shared-screen"
-        />,
-      );
-      expect(
-        screen.getByTestId("odd-piece-v2-modified-reveal"),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByTestId("odd-piece-v2-mechanic-point"),
-      ).toHaveTextContent("+1 نقطة");
-      act(() => vi.advanceTimersByTime(2200));
-      expect(
-        screen.getByTestId("odd-piece-v2-split-comparison"),
-      ).toBeInTheDocument();
-    } finally {
-      vi.useRealTimers();
-    }
+          }),
+          { availableActions: [] },
+        )}
+        actor="shared-screen"
+      />,
+    );
+    expect(screen.getByTestId("odd-piece-tv-reveal")).toHaveTextContent(
+      "بيتا لقوها!",
+    );
+    expect(document.body).toHaveTextContent("مصباح أمامي مو من هالسيارة");
+    const pins = screen.getAllByTestId("odd-piece-reveal-pin");
+    expect(pins.map((pin) => pin.getAttribute("data-correct"))).toEqual([
+      "false",
+      "true",
+    ]);
+    expect(screen.getAllByTestId("odd-piece-reveal-ring")).toHaveLength(1);
+    expect(screen.getByTestId("odd-piece-crop-modified")).toHaveTextContent(
+      "الدخيلة",
+    );
+    expect(
+      screen
+        .getByTestId("odd-piece-crop-original")
+        .querySelector("img")
+        ?.getAttribute("src"),
+    ).toBe("https://media.test/original.jpg");
   });
 
   it("rings both changed lamps of a paired part on the reveal", () => {
@@ -409,22 +474,18 @@ describe("Odd Piece V2 Phase C player surface", () => {
                 tolerance: 0.01,
               },
             }),
-            resultJson: JSON.stringify({
-              winnerTeamId: "team-a",
-              tie: false,
-              points: { "team-a": 1, "team-b": 0 },
-            }),
           }),
           { availableActions: [] },
         )}
         actor="shared-screen"
       />,
     );
+    expect(screen.getByTestId("odd-piece-tv-none")).toHaveTextContent(
+      "محد لقاها!",
+    );
+    const rings = screen.getAllByTestId("odd-piece-reveal-ring");
     expect(
-      screen.getByTestId("odd-piece-v2-reveal-hotspot-pin").style.left,
-    ).toBe("20%");
-    expect(
-      screen.getByTestId("odd-piece-v2-reveal-hotspot-pin-secondary").style.left,
-    ).toBe("80%");
+      rings.map((ring) => ring.querySelector("ellipse")?.getAttribute("cx")),
+    ).toEqual(["240", "960"]);
   });
 });

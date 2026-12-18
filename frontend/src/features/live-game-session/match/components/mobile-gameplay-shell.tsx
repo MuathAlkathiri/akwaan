@@ -130,6 +130,7 @@ export function mobilePhaseOf(
 
 /** The challenges whose first question opens behind a count. */
 const COUNTED_MODES: ReadonlySet<string> = new Set([
+  "odd-piece",
   "read-your-opponent",
   "combo",
   "bomb",
@@ -137,6 +138,9 @@ const COUNTED_MODES: ReadonlySet<string> = new Set([
   "laqatha",
   "top-5",
   "first-note",
+  "qassa-athar",
+  "moving-xo",
+  "marhala",
 ]);
 
 /**
@@ -144,6 +148,7 @@ const COUNTED_MODES: ReadonlySet<string> = new Set([
  * bar in the team's colour, with «أنت مع …» and the score.
  */
 export const PHONE_STAGE_MODES: ReadonlySet<string> = new Set([
+  "odd-piece",
   "read-your-opponent",
   "combo",
   "laqatha",
@@ -151,6 +156,9 @@ export const PHONE_STAGE_MODES: ReadonlySet<string> = new Set([
   "closest",
   "top-5",
   "first-note",
+  "qassa-athar",
+  "moving-xo",
+  "marhala",
 ]);
 
 const PHASE_LABEL: Record<MobilePhase, string> = {

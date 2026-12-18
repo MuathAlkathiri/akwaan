@@ -7,6 +7,12 @@ export type MovingXoPhase =
 
 export type MovingXoOutcome = "win" | "draw" | "content-exhausted";
 
+export const MOVING_XO_CHALLENGE_NAME = "إكس أو المتحرك";
+
+/** The answer window (MOVING_XO_QUESTION_SECONDS) and the placement window. */
+export const MOVING_XO_QUESTION_MS = 60_000;
+export const MOVING_XO_PLACEMENT_MS = 10_000;
+
 export const MOVING_XO_CONTENT_EXHAUSTED_COPY =
   "انتهت الألغاز المتاحة لهذا التحدي، وتنتهي الجولة بدون فائز.";
 
@@ -64,6 +70,104 @@ export interface MovingXoView {
   isAssignedActor: boolean;
   /** Echoed with the holder's commands, so a handed-over turn refuses a stale phone. */
   ownAssignmentSequence?: number;
+  /** The first puzzle opens behind the 3-2-1 count, at this instant. */
+  visibleFrom?: string;
+  /** The answer that last resolved, public once it has. */
+  lastAnswer?: MovingXoLastAnswer;
+  /** The placement that last committed. */
+  lastMove?: MovingXoLastMove;
+  /** Right answers per team so far. */
+  correctByTeam: Record<string, number>;
+}
+
+/** What the server publishes once an answer resolves. */
+export interface MovingXoLastAnswer {
+  teamId: string;
+  contentItemId?: string;
+  answerMode?: "match" | "multiple_choice";
+  /** Empty when the clock ran out. */
+  submittedAnswer: string;
+  correct: boolean;
+  correctAnswer: string;
+  resolvedAt: string;
+}
+
+/** What the server publishes once a mark is placed. */
+export interface MovingXoLastMove {
+  teamId: string;
+  cell: number;
+  /** The cell the team's oldest mark left; null for a fresh mark. */
+  fromCell: number | null;
+  /** This move opened الحسم. */
+  decisiveStarted: boolean;
+  resolvedAt: string;
+}
+
+function parseJson(value: unknown): unknown {
+  if (typeof value !== "string" || !value) return undefined;
+  try {
+    return JSON.parse(value) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
+function lastAnswerOf(value: unknown): MovingXoLastAnswer | undefined {
+  const raw = parseJson(value);
+  if (
+    !isRecord(raw) ||
+    typeof raw.teamId !== "string" ||
+    typeof raw.resolvedAt !== "string" ||
+    typeof raw.correct !== "boolean"
+  ) {
+    return undefined;
+  }
+  return {
+    teamId: raw.teamId,
+    ...(typeof raw.contentItemId === "string"
+      ? { contentItemId: raw.contentItemId }
+      : {}),
+    ...(raw.answerMode === "match" || raw.answerMode === "multiple_choice"
+      ? { answerMode: raw.answerMode }
+      : {}),
+    submittedAnswer:
+      typeof raw.submittedAnswer === "string" ? raw.submittedAnswer : "",
+    correct: raw.correct,
+    correctAnswer:
+      typeof raw.correctAnswer === "string" ? raw.correctAnswer : "",
+    resolvedAt: raw.resolvedAt,
+  };
+}
+
+function lastMoveOf(value: unknown): MovingXoLastMove | undefined {
+  const raw = parseJson(value);
+  if (
+    !isRecord(raw) ||
+    typeof raw.teamId !== "string" ||
+    typeof raw.resolvedAt !== "string" ||
+    !finiteCell(raw.cell)
+  ) {
+    return undefined;
+  }
+  return {
+    teamId: raw.teamId,
+    cell: raw.cell,
+    fromCell: finiteCell(raw.fromCell) ? raw.fromCell : null,
+    decisiveStarted: raw.decisiveStarted === true,
+    resolvedAt: raw.resolvedAt,
+  };
+}
+
+/** Right answers per team, read from the runtime or a result's details. */
+export function correctByTeamOf(value: unknown): Record<string, number> {
+  if (!isRecord(value)) return {};
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([teamId, count]) =>
+      typeof count === "number" && Number.isFinite(count)
+        ? [[teamId, count]]
+        : [],
+    ),
+  );
 }
 
 const EMPTY_BOARD: MovingXoBoardView = {
@@ -203,6 +307,16 @@ export function readMovingXoView(input: Record<string, unknown>): MovingXoView {
     ...(typeof input.ownAssignmentSequence === "number"
       ? { ownAssignmentSequence: input.ownAssignmentSequence }
       : {}),
+    ...(typeof input.visibleFrom === "string" && input.visibleFrom
+      ? { visibleFrom: input.visibleFrom }
+      : {}),
+    ...(lastAnswerOf(input.lastAnswerRevealJson)
+      ? { lastAnswer: lastAnswerOf(input.lastAnswerRevealJson)! }
+      : {}),
+    ...(lastMoveOf(input.lastMoveJson)
+      ? { lastMove: lastMoveOf(input.lastMoveJson)! }
+      : {}),
+    correctByTeam: correctByTeamOf(input.correctByTeam),
   };
 }
 
@@ -270,4 +384,23 @@ export function winningLineOf(board: MovingXoBoardView): readonly number[] {
       );
     }) ?? []
   );
+}
+
+/** Whether a moment resolved at `resolvedAt` is still on the room's screen. */
+export function withinBeat(
+  resolvedAt: string | undefined,
+  serverNowMs: number | undefined,
+  beatMs: number,
+): boolean {
+  if (!resolvedAt || serverNowMs === undefined) return false;
+  const at = Date.parse(resolvedAt);
+  return Number.isFinite(at) && serverNowMs >= at && serverNowMs - at < beatMs;
+}
+
+/**
+ * «لمعذه», «للفريق الثاني»: the Arabic «لـ» joined to a team's name, folding
+ * the article the way it is written.
+ */
+export function forTeam(name: string): string {
+  return name.startsWith("ال") ? `لل${name.slice(2)}` : `ل${name}`;
 }

@@ -1,0 +1,24 @@
+/* «خمّن المخفي»: a new row's cells turn over one by one. */
+@keyframes flip {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  60% {
+    transform: rotateX(-14deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.flip {
+  animation: flip 0.42s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip {
+    animation: none;
+  }
+}

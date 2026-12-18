@@ -169,10 +169,10 @@ describe('Mechanic tutorial HTTP integration', () => {
       teamBPosition: 11,
       activeTeam: 'team-a',
       difficulty: 'hard',
-      movement: 4,
-      baseLanding: 8,
+      movement: 6,
+      baseLanding: 10,
       tile: 'boost',
-      finalLanding: 13,
+      finalLanding: 17,
     },
     laqatha: {
       kind: 'laqatha',

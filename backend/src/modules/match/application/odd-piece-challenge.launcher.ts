@@ -128,6 +128,12 @@ export class OddPieceChallengeLauncher
     const puzzles =
       this.parse<OddPieceHotspotResult[]>(runtime.runtimeState?.resultsJson) ??
       [];
+    // The car each picture showed, for the result's «مين لقاها؟» list. The
+    // challenge is over, so nothing here is still a secret.
+    const authored =
+      this.parse<Array<{ targetVehicleLabel?: unknown }>>(
+        runtime.runtimeState?.puzzlesJson,
+      ) ?? [];
     return {
       challengeKey: this.key,
       winnerTeamId: result.winnerTeamId,
@@ -139,6 +145,13 @@ export class OddPieceChallengeLauncher
           puzzleIndex: puzzle.puzzleIndex,
           winnerTeamId: puzzle.winnerTeamId,
           attempts: puzzle.attempts.length,
+          ...(typeof authored[puzzle.puzzleIndex]?.targetVehicleLabel ===
+          'string'
+            ? {
+                label: authored[puzzle.puzzleIndex]
+                  .targetVehicleLabel as string,
+              }
+            : {}),
         })),
       },
     };

@@ -190,11 +190,20 @@ describe("Moving XO phone answering", () => {
   it("sends an opponent to the television while the other team answers", () => {
     renderPhone(answerState(), []);
     expect(screen.getByTestId("moving-xo-phone-waiting")).toHaveTextContent(
-      "عيونكم على التلفزيون",
+      "الدور على أسود الشمال",
     );
     expect(screen.queryByTestId("moving-xo-question")).toBeNull();
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(screen.queryByTestId("moving-xo-answer-submit")).toBeNull();
+  });
+
+  it("counts 3، 2، 1 before the first puzzle and holds the controls", () => {
+    renderPhone(
+      answerState({ visibleFrom: "2026-10-07T00:00:11.500Z" }),
+      ["mode:submit-moving-xo-answer"],
+    );
+    expect(screen.getByTestId("moving-xo-phone-count")).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).toBeNull();
   });
 
   it("reconstructs question-pending and answering directly from snapshots", () => {
@@ -205,8 +214,8 @@ describe("Moving XO phone answering", () => {
         deadlineAt: null,
       }),
     );
-    expect(screen.getByTestId("moving-xo-phone-pending")).toBeInTheDocument();
-    expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+    expect(screen.getByTestId("moving-xo-phone-waiting")).toBeInTheDocument();
+    expect(screen.queryByTestId("moving-xo-timer")).toBeNull();
 
     view.rerender(
       tree(
@@ -217,7 +226,7 @@ describe("Moving XO phone answering", () => {
     expect(
       screen.getByRole("textbox", { name: "الإجابة" }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("challenge-countdown")).toHaveTextContent("12");
+    expect(screen.getByTestId("moving-xo-timer")).toHaveTextContent("12");
   });
 });
 
@@ -306,7 +315,7 @@ describe("Moving XO phone placement", () => {
     );
     expect(screen.queryByTestId("moving-xo-placement-pending")).toBeNull();
     expect(screen.getByTestId("moving-xo-phone-waiting")).toHaveTextContent(
-      "عيونكم على التلفزيون",
+      "الدور على صقور الرياض",
     );
   });
 
@@ -320,7 +329,8 @@ describe("Moving XO phone placement", () => {
     view.rerender(
       tree(runtime(answerState({ activeTeamId: "team-beta" }), [], 5), command),
     );
-    expect(screen.queryByTestId("moving-xo-board")).toBeNull();
+    // The other team's turn: the board stays in view, but nothing is tappable.
+    expect(screen.queryByRole("button")).toBeNull();
     expect(screen.getByTestId("moving-xo-phone-waiting")).toBeInTheDocument();
     expect(originalOwner).toBe("empty");
     expect(command).not.toHaveBeenCalled();
@@ -332,20 +342,20 @@ describe("Moving XO phone placement", () => {
       [],
     );
     expect(screen.getByTestId("moving-xo-phone-waiting")).toBeInTheDocument();
-    expect(screen.queryByTestId("moving-xo-cell-5")).toBeNull();
+    expect(screen.getByTestId("moving-xo-cell-5").tagName).toBe("DIV");
     expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("reconnects directly into an expiring placement window", () => {
     renderPhone(placementState(), ["mode:place-moving-xo-mark"]);
     expect(screen.getByTestId("moving-xo-cell-5")).toBeEnabled();
-    expect(screen.getByTestId("challenge-countdown")).toHaveTextContent("10");
+    expect(screen.getByTestId("moving-xo-timer")).toHaveTextContent("10");
   });
 });
 
 describe("Moving XO phone completion", () => {
   it.each([
-    ["win", "فوز أسود الشمال"],
+    ["win", "فاز أسود الشمال"],
     ["draw", "تعادل"],
   ])("reconstructs a completed %s snapshot", (outcome, copy) => {
     renderPhone(
@@ -420,7 +430,10 @@ describe("the turn holder", () => {
     const card = screen.getByTestId("moving-xo-phone-coaching");
     expect(card).toHaveAttribute("data-watch-only", "true");
     expect(card).toHaveTextContent("القرار عند زميلكم");
-    expect(card).toHaveTextContent("ما اسم البطل؟");
+    expect(screen.getByTestId("moving-xo-prompt")).toHaveTextContent(
+      "ما اسم البطل؟",
+    );
+    expect(screen.queryByRole("textbox")).toBeNull();
   });
 
   it("shows a teammate the holder's board during placement, locked", () => {

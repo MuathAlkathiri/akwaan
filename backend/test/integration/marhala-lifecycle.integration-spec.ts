@@ -121,6 +121,9 @@ describe('marhala lifecycle integration', () => {
   /** A first-time account's content history for every scenario. */
   beforeEach(async () => {
     await database.collection('content_exposures').deleteMany({});
+    // The launch campaign gives an account three free Matches a week; every
+    // scenario here starts its own, so each starts with the week unspent.
+    await database.collection('free_match_claims').deleteMany({});
   });
 
   afterAll(async () => {
@@ -557,6 +560,22 @@ describe('marhala lifecycle integration', () => {
     );
   };
 
+  /**
+   * «ارموا النرد»: a right answer moves nothing until the turn holder rolls
+   * (or the server rolls for them after `MARHALA_ROLL_SECONDS`).
+   */
+  const roll = async (
+    session: { sessionId: string; participants: LiveSessionActor[] },
+    commandId: string = uuid(),
+  ) =>
+    command(
+      session.sessionId,
+      await activePhone(session.sessionId, session.participants),
+      MARHALA_COMMANDS.rollDice,
+      {},
+      commandId,
+    );
+
   const exposures = async (filter: Record<string, unknown> = {}) =>
     database
       .collection('content_exposures')
@@ -664,6 +683,15 @@ describe('marhala lifecycle integration', () => {
 
       await answer(session, true);
 
+      // A right answer wins the roll, not the move: nothing moves until the
+      // turn holder presses «ارموا النرد».
+      expect((await stateOf(session.sessionId)).phase).toBe('rolling');
+      expect(await turnsOf(session.sessionId)).toEqual([]);
+      expect((await positionsOf(session.sessionId))[teamId]).toBe(
+        MARHALA_START_POSITION,
+      );
+      await roll(session);
+
       const turns = await turnsOf(session.sessionId);
       expect(turns).toHaveLength(1);
       expect(turns[0]).toMatchObject({ correct: true, teamId });
@@ -715,13 +743,24 @@ describe('marhala lifecycle integration', () => {
         { answer: variant },
         commandId,
       );
-      const afterFirst = await positionsOf(session.sessionId);
       await command(
         session.sessionId,
         phone,
         MARHALA_COMMANDS.submitAnswer,
         { answer: variant },
         commandId,
+      );
+      expect((await stateOf(session.sessionId)).phase).toBe('rolling');
+      // The roll, replayed too, moves the team once.
+      const rollId = uuid();
+      await roll(session, rollId);
+      const afterFirst = await positionsOf(session.sessionId);
+      await command(
+        session.sessionId,
+        phone,
+        MARHALA_COMMANDS.rollDice,
+        {},
+        rollId,
       );
 
       const turns = await turnsOf(session.sessionId);
@@ -921,6 +960,7 @@ describe('marhala lifecycle integration', () => {
         const session = await running();
         await choose(session, 'easy');
         await answer(session, true);
+        await roll(session);
         await expect(
           command(
             session.sessionId,
@@ -1194,6 +1234,7 @@ describe('marhala lifecycle integration', () => {
         if (!question) break;
         drawn.push(question.contentItemId);
         await answer(session, true);
+        await roll(session);
       }
 
       const state = await stateOf(session.sessionId);
@@ -1490,15 +1531,23 @@ describe('marhala lifecycle integration', () => {
         session.teams[0].phones[1].participantId,
       );
       expect(snapshot.teams[1].captainParticipantId).toBeUndefined();
-      // The Match has started: the lobby setting is closed.
+      // The host may still hand the armband over once the Match has started
+      // (since 2026-11-22: a team stays playable when a phone goes quiet).
       const late = await setCaptain(
         session.sessionId,
         session.teams[1].teamId,
         session.teams[1].phones[0].participantId!,
         await sessionRevision(session.sessionId),
       );
-      expect(late.status).toBeGreaterThanOrEqual(400);
-      expect(late.status).toBeLessThan(500);
+      expect(late.status).toBe(200);
+      const after = unwrap<LiveGameSessionSnapshot>(
+        await bearer(
+          http().get(`/live-game-sessions/${session.sessionId}`),
+        ).expect(200),
+      );
+      expect(after.teams[1].captainParticipantId).toBe(
+        session.teams[1].phones[0].participantId,
+      );
     });
 
     it('gives the captain every turn and refuses a teammate', async () => {
@@ -1619,6 +1668,10 @@ describe('marhala lifecycle integration', () => {
           assignmentSequence: handed.sequence,
         },
       );
+      expect((await stateOf(session.sessionId)).phase).toBe('rolling');
+      await command(session.sessionId, teammate, MARHALA_COMMANDS.rollDice, {
+        assignmentSequence: handed.sequence,
+      });
       const turns = await turnsOf(session.sessionId);
       expect(turns).toHaveLength(1);
       expect(turns[0]).toMatchObject({ correct: true, teamId: alpha.teamId });

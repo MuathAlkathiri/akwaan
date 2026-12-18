@@ -298,14 +298,14 @@ describe('scoped mechanic tutorial flow contract', () => {
       prompt: 'سؤال',
       correctAnswer: 'صح',
       submittedAnswer: 'صح',
-      teamAPosition: 4,
+      teamAPosition: 2,
       teamBPosition: 8,
       activeTeam: 'team-a' as const,
       difficulty: 'hard' as const,
       movement: 4,
-      baseLanding: 8,
+      baseLanding: 6,
       tile: 'boost' as const,
-      finalLanding: 13,
+      finalLanding: 11,
     };
     expect(
       validateScopedTutorialFlow(

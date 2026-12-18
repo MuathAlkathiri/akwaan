@@ -45,7 +45,7 @@ const result = (
     double: { consumedTeamIds: [], appliedTeamId: null },
     details: {
       endedBy: "finish",
-      positions: { "team-alpha": 16, "team-beta": 9 },
+      positions: { "team-alpha": 21, "team-beta": 9 },
       turnsPlayed: 7,
     },
     startedAt: "2026-01-01T00:00:00.000Z",
@@ -56,38 +56,33 @@ const result = (
 describe("a race that was won", () => {
   it("names the winning team", () => {
     render(<MarhalaResultRecap result={result()} snapshot={snapshot} />);
-    expect(screen.getByTestId("marhala-result-winner")).toHaveTextContent(
-      "ألفا وصلوا النهاية",
+    const recap = screen.getByTestId("marhala-result-recap");
+    expect(recap).toHaveAttribute("data-outcome", "win");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "كفو يا ألفا!",
     );
   });
 
-  it("shows the board as it finished, with both tokens on it", () => {
+  it("stands both teams on the podium at their stations", () => {
     render(<MarhalaResultRecap result={result()} snapshot={snapshot} />);
-    expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
-      "data-token-position",
-      "16",
-    );
-    expect(screen.getByTestId("marhala-token-team-beta")).toHaveAttribute(
-      "data-token-position",
-      "9",
-    );
+    expect(screen.getByTestId("marhala-station-1")).toHaveTextContent("21");
+    expect(screen.getByTestId("marhala-station-2")).toHaveTextContent("9");
   });
 
-  it("reads the winner's tile as the finish rather than as a number", () => {
+  it("reads the winner's station as the finish rather than as a number", () => {
     render(<MarhalaResultRecap result={result()} snapshot={snapshot} />);
-    expect(screen.getByTestId("marhala-final-team-alpha")).toHaveTextContent(
-      "النهاية",
+    expect(screen.getByTestId("marhala-result-team-1")).toHaveTextContent(
+      "وصلوا النهاية",
     );
-    expect(screen.getByTestId("marhala-final-team-beta")).toHaveTextContent(
-      "المربّع",
+    expect(screen.getByTestId("marhala-result-team-2")).toHaveTextContent(
+      "وقفوا عند 9",
     );
   });
 
   it("keeps the Match reward separate from board progress", () => {
     render(<MarhalaResultRecap result={result()} snapshot={snapshot} />);
-    // The board says where they stopped; the points are the Match's own.
     expect(screen.getByTestId("marhala-result-recap")).toHaveTextContent(
-      "نقطة للمباراة",
+      "التحدي لكم، ومعه نقطة في المباراة",
     );
   });
 });
@@ -107,30 +102,22 @@ describe("a race that ran out of questions", () => {
       },
     } as Partial<MatchChallengeResult>);
 
-  it("says the new questions ran out, in the product's words", () => {
-    render(<MarhalaResultRecap result={exhausted()} snapshot={snapshot} />);
-    expect(screen.getByTestId("marhala-result-exhausted")).toHaveTextContent(
-      "خلصت الأسئلة الجديدة المتاحة لهذا التحدي",
-    );
-  });
-
-  it("explains that nobody won and nothing was awarded", () => {
+  it("says the questions ran out, and that nobody got a point", () => {
     render(<MarhalaResultRecap result={exhausted()} snapshot={snapshot} />);
     const recap = screen.getByTestId("marhala-result-recap");
-    expect(recap).toHaveTextContent("لم يصل أي فريق إلى النهاية");
-    expect(recap).toHaveTextContent("لم تُمنح نقاط");
-    // Not a win, not a tie, and no reward badge invented for it.
-    expect(screen.queryByTestId("marhala-result-winner")).toBeNull();
-    expect(recap).not.toHaveTextContent("نقطة للمباراة");
+    expect(recap).toHaveAttribute("data-outcome", "exhausted");
+    expect(recap).toHaveTextContent("خلصت الأسئلة!");
+    expect(recap).toHaveTextContent("محد وصل النهاية، وما فيه نقطة هالمرة");
+    expect(recap).not.toHaveTextContent("كفو");
   });
 
   it("still shows where both teams stopped", () => {
     render(<MarhalaResultRecap result={exhausted()} snapshot={snapshot} />);
-    expect(screen.getByTestId("marhala-final-team-alpha")).toHaveTextContent(
-      "7",
+    expect(screen.getByTestId("marhala-result-team-1")).toHaveTextContent(
+      "وقفوا عند 7",
     );
-    expect(screen.getByTestId("marhala-final-team-beta")).toHaveTextContent(
-      "5",
+    expect(screen.getByTestId("marhala-result-team-2")).toHaveTextContent(
+      "وقفوا عند 5",
     );
   });
 
@@ -152,19 +139,17 @@ describe("a race that ran out of questions", () => {
 });
 
 describe("a result whose details never arrived", () => {
-  it("falls back to the start tiles rather than rendering nothing", () => {
+  it("falls back to the start station rather than rendering nothing", () => {
     render(
       <MarhalaResultRecap
         result={result({ details: {} } as Partial<MatchChallengeResult>)}
         snapshot={snapshot}
       />,
     );
-    // A missing record is not a reason to hide the recap; both teams are drawn on
-    // the opening tile and the winner the Match recorded is still named.
-    expect(screen.getByTestId("marhala-result-winner")).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
-      "data-token-position",
-      "1",
+    expect(screen.getByTestId("marhala-result-recap")).toHaveAttribute(
+      "data-outcome",
+      "win",
     );
+    expect(screen.getByTestId("marhala-station-1")).toHaveTextContent("1");
   });
 });

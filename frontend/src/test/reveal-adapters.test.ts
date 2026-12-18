@@ -9,6 +9,7 @@ import { revealKey } from "@/features/live-game-session/match/reveal/reveal-mome
 import { hueColour } from "@/features/live-game-session/closest-colour";
 import { bombRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/bomb";
 import { closestRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/closest";
+import { oddPieceRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/odd-piece";
 
 /**
  * One resolved question per mechanic, read into the reveal card's shape.
@@ -23,13 +24,14 @@ const B = "team-beta";
 const AT = "2026-01-01T00:00:10.000Z";
 
 /**
- * القنبلة and مين أقرب draw their own reveal since the redesign (batch 2), so
- * the shared card no longer reads them; their adapters still hold the reading
- * the result recaps share, and are checked here directly.
+ * القنبلة and مين أقرب draw their own reveal since the redesign (batch 2), and
+ * القطعة الدخيلة since batch 5, so the shared card no longer reads them; their
+ * adapters still hold the reading, and are checked here directly.
  */
 const STANDALONE: Record<string, typeof bombRevealAdapter> = {
   bomb: bombRevealAdapter,
   closest: closestRevealAdapter,
+  "odd-piece": oddPieceRevealAdapter,
 };
 const read = (modeKey: string, state: Record<string, unknown>) =>
   STANDALONE[modeKey]
@@ -93,62 +95,6 @@ describe("combo", () => {
     expect(
       read("combo", { lastQuestionRevealJson: "{not json" }),
     ).toBeUndefined();
-  });
-});
-
-describe("marhala", () => {
-  const turn = (over: Record<string, unknown> = {}) => ({
-    phase: "difficulty-choice",
-    lastTurnJson: JSON.stringify({
-      turnNumber: 3,
-      teamId: B,
-      difficulty: "medium",
-      correct: true,
-      resolvedBy: "answer",
-      submittedAnswer: "النيل",
-      correctAnswer: "النيل",
-      movement: 3,
-      baseLanding: 6,
-      tile: "normal",
-      finalLanding: 6,
-      resolvedAt: AT,
-      ...over,
-    }),
-  });
-
-  it("marhala: a correct turn names the movement and no points", () => {
-    expect(read("marhala", turn())).toEqual({
-      key: `marhala:3:${AT}`,
-      resolvedAt: AT,
-      verdict: "correct",
-      correctAnswer: "النيل",
-      teamId: B,
-      submittedAnswer: "النيل",
-      detail: "تقدّم 3 خانات",
-    });
-  });
-
-  it("marhala: a wrong turn moves nothing and says no movement", () => {
-    const moment = read(
-      "marhala",
-      turn({ correct: false, submittedAnswer: "الفرات", movement: undefined }),
-    );
-    expect(moment?.verdict).toBe("wrong");
-    expect(moment?.detail).toBeUndefined();
-    expect(moment?.points).toBeUndefined();
-  });
-
-  it("marhala: a timeout is nobody", () => {
-    const moment = read(
-      "marhala",
-      turn({ correct: false, resolvedBy: "timeout", submittedAnswer: null }),
-    );
-    expect(moment?.verdict).toBe("nobody");
-    expect(moment?.correctAnswer).toBe("النيل");
-  });
-
-  it("marhala: no turn yet reads nothing", () => {
-    expect(read("marhala", { phase: "difficulty-choice" })).toBeUndefined();
   });
 });
 
@@ -668,72 +614,6 @@ describe("la-tahriqha", () => {
   });
 });
 
-describe("moving-xo", () => {
-  const last = (over: Record<string, unknown> = {}) => ({
-    phase: "placement",
-    lastAnswerRevealJson: JSON.stringify({
-      teamId: B,
-      submittedAnswer: "مربع",
-      correct: true,
-      correctAnswer: "مربع",
-      resolvedAt: AT,
-      ...over,
-    }),
-  });
-
-  it("moving-xo: a correct answer names the team and what it sent", () => {
-    expect(read("moving-xo", last())).toEqual({
-      key: `moving-xo:${B}:${AT}`,
-      resolvedAt: AT,
-      verdict: "correct",
-      correctAnswer: "مربع",
-      teamId: B,
-      submittedAnswer: "مربع",
-    });
-  });
-
-  it("moving-xo: a wrong answer shows what the team sent beside the right one", () => {
-    const moment = read(
-      "moving-xo",
-      last({ correct: false, submittedAnswer: "مثلث" }),
-    );
-    expect(moment?.verdict).toBe("wrong");
-    expect(moment?.submittedAnswer).toBe("مثلث");
-    expect(moment?.correctAnswer).toBe("مربع");
-  });
-
-  it("moving-xo: a timeout (empty submitted answer) is nobody", () => {
-    const moment = read(
-      "moving-xo",
-      last({ correct: false, submittedAnswer: "" }),
-    );
-    expect(moment?.verdict).toBe("nobody");
-    expect(moment?.correctAnswer).toBe("مربع");
-  });
-
-  it("moving-xo: a non-string team reads nothing", () => {
-    expect(read("moving-xo", last({ teamId: 7 }))).toBeUndefined();
-  });
-
-  it("moving-xo: two answers resolved at different instants are two moments", () => {
-    const later = "2026-01-01T00:00:40.000Z";
-    expect(read("moving-xo", last())?.key).not.toBe(
-      read("moving-xo", last({ resolvedAt: later }))?.key,
-    );
-  });
-
-  it("moving-xo: no answer yet, a cleared field or garbage reads nothing", () => {
-    expect(read("moving-xo", { phase: "answering" })).toBeUndefined();
-    expect(
-      read("moving-xo", { phase: "answering", lastAnswerRevealJson: null }),
-    ).toBeUndefined();
-    expect(
-      read("moving-xo", { lastAnswerRevealJson: "not json" }),
-    ).toBeUndefined();
-    expect(read("moving-xo", last({ resolvedAt: undefined }))).toBeUndefined();
-  });
-});
-
 describe("bomb", () => {
   // The public `lastOutcomeJson` the bomb plugin projects.
   const outcome = (over: Record<string, unknown> = {}) => ({
@@ -826,13 +706,10 @@ describe("registry", () => {
   it("every registered mechanic has an adapter, and none remains pending", () => {
     for (const key of [
       "combo",
-      "marhala",
       "one-clue",
       "first-note",
       "ekshifni",
-      "odd-piece",
       "la-tahriqha",
-      "moving-xo",
     ]) {
       expect(REVEAL_ADAPTERS[key], key).toBeTypeOf("function");
     }
@@ -844,6 +721,21 @@ describe("registry", () => {
       expect(REVEAL_ADAPTERS[key], key).toBeUndefined();
       expect(REVEAL_EXCEPTIONS[key], key).toBeTruthy();
     }
+  });
+
+  it("القطعة الدخيلة draws its own reveal instead of the shared card", () => {
+    expect(REVEAL_ADAPTERS["odd-piece"]).toBeUndefined();
+    expect(REVEAL_EXCEPTIONS["odd-piece"]).toBeTruthy();
+  });
+
+  it("إكس أو المتحرك draws its own beats instead of the shared card", () => {
+    expect(REVEAL_ADAPTERS["moving-xo"]).toBeUndefined();
+    expect(REVEAL_EXCEPTIONS["moving-xo"]).toBeTruthy();
+  });
+
+  it("المرحلة draws its own beats instead of the shared card", () => {
+    expect(REVEAL_ADAPTERS.marhala).toBeUndefined();
+    expect(REVEAL_EXCEPTIONS.marhala).toBeTruthy();
   });
 
   it("القطها draws its own reveal instead of the shared card", () => {

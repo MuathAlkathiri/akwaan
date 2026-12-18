@@ -200,6 +200,7 @@ describe('MovingXoChallengeLauncher', () => {
         successfulMoveCount: 7,
         questionsPresented: 2,
         decisivePhase: false,
+        correctByTeam: {},
       },
     });
   });

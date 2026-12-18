@@ -31,7 +31,15 @@ export type PlaySoundName =
   | "clue"
   | "grab"
   | "bid"
-  | "steal";
+  | "steal"
+  | "cell"
+  | "horn"
+  | "tap"
+  | "spot"
+  | "dice"
+  | "hop"
+  | "climb"
+  | "slide";
 
 type Out = AudioNode;
 
@@ -246,6 +254,95 @@ const RECIPES: Record<
     });
     osc(c, o, t + 0.78, 739.99, 0.5, 0.4, "triangle", 698.46);
     osc(c, o, t + 0.78, 554.37, 0.5, 0.3, "triangle", 523.25);
+  },
+  /**
+   * One table cell turning over. `i` = kind * 8 + column: kind 0 a match
+   * (a note per column), 1 a miss (a low thud), 2 a hint (two rising notes).
+   */
+  cell(c, o, t, i = 0) {
+    const k = i >> 3;
+    const n = i & 7;
+    const f = [523.25, 587.33, 659.25, 783.99, 880][n] ?? 523.25;
+    noise(c, o, t, 0.03, 0.3, "bandpass", 1700);
+    if (k === 0) note(c, o, t + 0.02, f, 0.26, 0.42);
+    else if (k === 1) osc(c, o, t + 0.02, 196, 0.16, 0.55, "triangle", 165);
+    else {
+      osc(c, o, t + 0.02, 392, 0.09, 0.45, "triangle");
+      osc(c, o, t + 0.13, 493.88, 0.14, 0.45, "triangle");
+    }
+  },
+  /** «لقيناها!»: a two-blast horn. */
+  horn(c, o, t) {
+    [0, 0.17].forEach((d, i) =>
+      [440, 554.37].forEach((f) => {
+        osc(c, o, t + d, f, i ? 0.34 : 0.12, 0.3, "triangle", 0, 0.01);
+        osc(c, o, t + d, f * 2, i ? 0.3 : 0.1, 0.1, "triangle", 0, 0.01);
+      }),
+    );
+    noise(c, o, t, 0.04, 0.35, "lowpass", 2200);
+  },
+  /** A team's tap shown at the reveal; `i` 0 a miss, 1 a hit. */
+  tap(c, o, t, i = 0) {
+    osc(c, o, t, i ? 520 : 300, 0.1, 0.7, "sine", i ? 780 : 170);
+    noise(c, o, t, 0.025, 0.3, "bandpass", i ? 2600 : 1200);
+  },
+  /** The odd piece found and lit. */
+  spot(c, o, t) {
+    noise(c, o, t, 0.34, 0.22, "bandpass", 500, 3200);
+    note(c, o, t + 0.3, 1174.66, 0.22, 0.34);
+    note(c, o, t + 0.42, 1567.98, 0.7, 0.4);
+    osc(c, o, t + 0.3, 587.33, 0.5, 0.25, "triangle");
+  },
+  /** The dice tumbling and landing. */
+  dice(c, o, t) {
+    [0, 0.07, 0.15, 0.24, 0.35, 0.48].forEach((d, i) => {
+      noise(c, o, t + d, 0.03, 0.42, "bandpass", 1500 + (i % 3) * 500);
+      osc(c, o, t + d, 300 + (i % 3) * 70, 0.045, 0.35, "triangle", 190);
+    });
+    osc(c, o, t + 0.62, 170, 0.16, 0.7, "sine", 80);
+    noise(c, o, t + 0.62, 0.04, 0.35, "lowpass", 900);
+    note(c, o, t + 0.66, 783.99, 0.35, 0.3);
+  },
+  /** One step on the board; `i` is the step's number from 0, each a little higher. */
+  hop(c, o, t, i = 0) {
+    osc(c, o, t, 330 + i * 70, 0.11, 0.5, "sine", 620 + i * 110);
+    osc(c, o, t + 0.2, 190, 0.07, 0.45, "sine", 110);
+  },
+  /** Up a ladder (1.2 s). */
+  climb(c, o, t) {
+    [392, 440, 523.25, 587.33, 659.25, 783.99, 880].forEach((f, i) => {
+      note(c, o, t + 0.13 + i * 0.127, f, 0.22, 0.36);
+      noise(c, o, t + 0.13 + i * 0.127, 0.02, 0.18, "highpass", 2600);
+    });
+    [1046.5, 1318.5, 1568].forEach((f, i) =>
+      note(c, o, t + 1.16 + i * 0.05, f, 0.9, 0.26),
+    );
+    noise(c, o, t + 1.2, 0.45, 0.05, "highpass", 6500);
+  },
+  /** Down a slide (1.3 s). */
+  slide(c, o, t) {
+    osc(c, o, t, 392, 0.12, 0.4, "triangle", 370);
+    osc(c, o, t + 0.17, 311, 0.16, 0.4, "triangle", 294);
+    const x = c.createOscillator();
+    const l = c.createOscillator();
+    const m = c.createGain();
+    x.type = "triangle";
+    x.frequency.setValueAtTime(1050, t + 0.4);
+    x.frequency.exponentialRampToValueAtTime(190, t + 1.25);
+    l.frequency.value = 9;
+    m.gain.setValueAtTime(14, t + 0.4);
+    m.gain.linearRampToValueAtTime(5, t + 1.25);
+    l.connect(m);
+    m.connect(x.frequency);
+    x.connect(env(c, o, t + 0.4, 0.9, 0.42, 0.03));
+    x.start(t + 0.4);
+    l.start(t + 0.4);
+    x.stop(t + 1.35);
+    l.stop(t + 1.35);
+    noise(c, o, t + 0.42, 0.8, 0.12, "bandpass", 2400, 500);
+    osc(c, o, t + 1.28, 150, 0.3, 0.8, "sine", 52);
+    noise(c, o, t + 1.28, 0.07, 0.35, "lowpass", 700);
+    osc(c, o, t + 1.5, 233, 0.34, 0.3, "triangle", 165);
   },
 };
 

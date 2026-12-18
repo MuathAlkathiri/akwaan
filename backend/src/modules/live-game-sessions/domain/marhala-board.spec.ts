@@ -1,13 +1,18 @@
 import {
+  MARHALA_BOARD_SIZE,
   MARHALA_BOOSTS,
   MARHALA_DIFFICULTIES,
+  MARHALA_DIFFICULTY_SECONDS,
   MARHALA_FINISH_POSITION,
   MARHALA_MOVEMENT_RANGES,
   MARHALA_QUESTION_SECONDS,
-  MARHALA_SAFE_POSITIONS,
+  MARHALA_ROLL_SECONDS,
+  MARHALA_ROW_LENGTH,
   MARHALA_START_POSITION,
   MARHALA_TRAPS,
+  marhalaMoveRevealMs,
   marhalaPossibleLandings,
+  marhalaStationCell,
   marhalaTileDestination,
   marhalaTileKind,
   validateMarhalaBoard,
@@ -19,28 +24,34 @@ import {
 /**
  * The المرحلة board configuration.
  *
- * Split deliberately from the state machine: §17.5 calls these values a playtest
- * candidate, so the numbers are pinned here where a rebalance is one obvious edit,
- * and the *invariants* are asserted separately so a rebalance cannot quietly break
- * the rules the mechanic depends on.
+ * The numbers are pinned here where a rebalance is one obvious edit, and the
+ * *invariants* are asserted separately so a rebalance cannot quietly break the
+ * rules the mechanic depends on.
  */
 describe('المرحلة board configuration', () => {
-  describe('the approved redesign board', () => {
-    it('places the approved boosts', () => {
-      expect(MARHALA_BOOSTS).toEqual({ 3: 7, 11: 15 });
-    });
-
-    it('places the approved traps', () => {
-      expect(MARHALA_TRAPS).toEqual({ 10: 6, 14: 12 });
-    });
-
-    it('declares the approved safe destinations', () => {
-      expect(MARHALA_SAFE_POSITIONS).toEqual([1, 6, 7, 12, 15, 16]);
-    });
-
-    it('finishes at 16 and starts at 1', () => {
-      expect(MARHALA_FINISH_POSITION).toBe(16);
+  describe('the batch-5 board', () => {
+    it('is 21 stations in three rows of seven', () => {
+      expect(MARHALA_BOARD_SIZE).toBe(21);
+      expect(MARHALA_ROW_LENGTH).toBe(7);
+      expect(MARHALA_FINISH_POSITION).toBe(21);
       expect(MARHALA_START_POSITION).toBe(1);
+    });
+
+    it('places the two ladders', () => {
+      expect(MARHALA_BOOSTS).toEqual({ 6: 11, 10: 17 });
+    });
+
+    it('places the four slides', () => {
+      expect(MARHALA_TRAPS).toEqual({ 12: 5, 13: 3, 16: 11, 18: 9 });
+    });
+
+    it('runs the rows as a serpentine', () => {
+      expect(marhalaStationCell(1)).toEqual({ row: 0, column: 0 });
+      expect(marhalaStationCell(7)).toEqual({ row: 0, column: 6 });
+      expect(marhalaStationCell(8)).toEqual({ row: 1, column: 6 });
+      expect(marhalaStationCell(14)).toEqual({ row: 1, column: 0 });
+      expect(marhalaStationCell(15)).toEqual({ row: 2, column: 0 });
+      expect(marhalaStationCell(21)).toEqual({ row: 2, column: 6 });
     });
   });
 
@@ -50,27 +61,18 @@ describe('المرحلة board configuration', () => {
     });
 
     it('gives every tile exactly one identity', () => {
-      const kinds = new Map<number, string>();
-      for (
-        let position = 1;
-        position <= MARHALA_FINISH_POSITION;
-        position += 1
-      ) {
-        kinds.set(position, marhalaTileKind(position));
-      }
-      // A boost is never a trap, and neither is ever the finish.
       const boosts = Object.keys(MARHALA_BOOSTS).map(Number);
       const traps = Object.keys(MARHALA_TRAPS).map(Number);
       expect(boosts.filter((p) => traps.includes(p))).toEqual([]);
       for (const position of [...boosts, ...traps]) {
+        expect(position).toBeGreaterThan(MARHALA_START_POSITION);
         expect(position).toBeLessThan(MARHALA_FINISH_POSITION);
       }
-      expect(kinds.get(MARHALA_FINISH_POSITION)).toBe('finish');
+      expect(marhalaTileKind(MARHALA_FINISH_POSITION)).toBe('finish');
+      expect(marhalaTileKind(MARHALA_START_POSITION)).toBe('normal');
     });
 
     it('never lets one effect chain into another', () => {
-      // This is what makes a single post-landing resolution correct: no
-      // boost → trap → boost recursion is reachable by construction.
       const sources = [
         ...Object.keys(MARHALA_BOOSTS).map(Number),
         ...Object.keys(MARHALA_TRAPS).map(Number),
@@ -82,29 +84,43 @@ describe('المرحلة board configuration', () => {
       }
     });
 
-    it('sends every effect to a declared safe position', () => {
-      for (const source of [
-        ...Object.keys(MARHALA_BOOSTS).map(Number),
-        ...Object.keys(MARHALA_TRAPS).map(Number),
+    it('draws every link on a diagonal between neighbouring rows', () => {
+      for (const [from, to] of [
+        ...Object.entries(MARHALA_BOOSTS),
+        ...Object.entries(MARHALA_TRAPS),
       ]) {
-        expect(MARHALA_SAFE_POSITIONS).toContain(
-          marhalaTileDestination(source),
-        );
+        const a = marhalaStationCell(Number(from));
+        const b = marhalaStationCell(Number(to));
+        expect(Math.abs(a.row - b.row)).toBe(1);
+        expect(a.column).not.toBe(b.column);
       }
     });
 
-    it('reports a configuration that breaks an invariant', () => {
-      // The validator has to actually catch things, or pinning it proves nothing.
-      // A destination that is itself a source is the failure that matters most.
-      const chained = { ...MARHALA_BOOSTS, 2: 3 };
-      const problems = Object.entries(chained)
-        .filter(([, destination]) =>
-          Object.keys({ ...MARHALA_BOOSTS, ...MARHALA_TRAPS })
-            .map(Number)
-            .includes(Number(destination)),
-        )
-        .map(([source]) => source);
-      expect(problems).toEqual(['2']);
+    it('ladders go up and slides go down', () => {
+      for (const [from, to] of Object.entries(MARHALA_BOOSTS)) {
+        expect(to).toBeGreaterThan(Number(from));
+      }
+      for (const [from, to] of Object.entries(MARHALA_TRAPS)) {
+        expect(to).toBeLessThan(Number(from));
+      }
+    });
+  });
+
+  describe('clocks and pacing', () => {
+    it('gives 60 s to answer, 20 s to choose and 5 s to roll', () => {
+      expect(MARHALA_QUESTION_SECONDS).toBe(60);
+      expect(MARHALA_DIFFICULTY_SECONDS).toBe(20);
+      expect(MARHALA_ROLL_SECONDS).toBe(5);
+    });
+
+    it('narrates a ladder or slide longer than a plain move', () => {
+      const plain = marhalaMoveRevealMs({ movement: 3, tile: 'normal' });
+      expect(marhalaMoveRevealMs({ movement: 3, tile: 'boost' })).toBe(
+        plain + 1200,
+      );
+      expect(marhalaMoveRevealMs({ movement: 3, tile: 'trap' })).toBe(
+        plain + 1300,
+      );
     });
   });
 
@@ -128,25 +144,24 @@ describe('المرحلة board configuration', () => {
       );
     });
 
-    it('uses one question clock for every difficulty', () => {
-      expect(MARHALA_QUESTION_SECONDS).toBe(30);
+    it('knows the three difficulties', () => {
       expect(MARHALA_DIFFICULTIES).toEqual(['easy', 'medium', 'hard']);
     });
   });
 
   describe('possible landings, which is what the team reasons about', () => {
     it('shows the base landings before any tile effect', () => {
-      // From 7, medium (2–4) can land on 9, 10 or 11 — a slide and a ladder side
-      // by side, which is exactly the risk the board is meant to expose.
-      expect(marhalaPossibleLandings(7, 'medium')).toEqual([9, 10, 11]);
-      expect(marhalaTileKind(9)).toBe('normal');
-      expect(marhalaTileKind(10)).toBe('trap');
-      expect(marhalaTileKind(11)).toBe('boost');
+      // From 8, medium (2–4) can land on 10, 11 or 12 — a ladder and a slide
+      // two stations apart, which is exactly the risk the board exposes.
+      expect(marhalaPossibleLandings(8, 'medium')).toEqual([10, 11, 12]);
+      expect(marhalaTileKind(10)).toBe('boost');
+      expect(marhalaTileKind(11)).toBe('normal');
+      expect(marhalaTileKind(12)).toBe('trap');
     });
 
     it('clamps at the finish rather than running off the board', () => {
-      expect(marhalaPossibleLandings(14, 'hard')).toEqual([16]);
-      expect(marhalaPossibleLandings(15, 'easy')).toEqual([16]);
+      expect(marhalaPossibleLandings(17, 'hard')).toEqual([21]);
+      expect(marhalaPossibleLandings(20, 'easy')).toEqual([21]);
     });
 
     it('gives easy the narrowest spread and hard the widest', () => {

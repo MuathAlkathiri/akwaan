@@ -37,6 +37,16 @@ import {
   laqathaNavigator,
 } from '../domain/laqatha-gameplay.plugin';
 import {
+  ODD_PIECE_MODE_KEY,
+  ODD_PIECE_REVEAL_PHASE,
+  oddPieceNavigator,
+} from '../domain/odd-piece-hotspot-gameplay.plugin';
+import {
+  QASSA_ATHAR_MODE_KEY,
+  QASSA_ATHAR_REVEAL_PHASES,
+  qassaAtharNavigator,
+} from '../domain/qassa-athar-gameplay.plugin';
+import {
   bombStartNavigator,
   bombStartPending,
 } from '../domain/bomb-holder-setup';
@@ -118,8 +128,16 @@ export function navigatorPending(runtime: GameplayRuntimeState): boolean {
   if (runtime.modeKey === LAQATHA_MODE_KEY) {
     return runtime.runtimeState.phase === LAQATHA_REVEAL_PHASE;
   }
+  if (runtime.modeKey === ODD_PIECE_MODE_KEY) {
+    return runtime.runtimeState.phase === ODD_PIECE_REVEAL_PHASE;
+  }
   if (runtime.modeKey === FIRST_NOTE_MODE_KEY) {
     return runtime.runtimeState.phase === FIRST_NOTE_REVEAL_PHASE;
+  }
+  if (runtime.modeKey === QASSA_ATHAR_MODE_KEY) {
+    return QASSA_ATHAR_REVEAL_PHASES.includes(
+      String(runtime.runtimeState.phase),
+    );
   }
   return false;
 }
@@ -150,8 +168,22 @@ export function currentNavigator(
       captains: captainsOf(session),
     });
   }
+  if (runtime.modeKey === ODD_PIECE_MODE_KEY) {
+    return oddPieceNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
   if (runtime.modeKey === FIRST_NOTE_MODE_KEY) {
     return firstNoteNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === QASSA_ATHAR_MODE_KEY) {
+    return qassaAtharNavigator({
       runtimeState: runtime.runtimeState,
       participants: rosterOf(session),
       captains: captainsOf(session),

@@ -1313,7 +1313,7 @@ export function validateMarhalaTutorialScenario(
     ) {
       add(
         'TUTORIAL_MARHALA_POSITION_INVALID',
-        `موضع الفريق ${label} يجب أن يكون بين 1 و16.`,
+        `موضع الفريق ${label} يجب أن يكون بين 1 و${MARHALA_FINISH_POSITION}.`,
       );
     }
   }
