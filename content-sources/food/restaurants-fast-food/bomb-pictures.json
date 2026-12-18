@@ -162,7 +162,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "big-mac"
+      ]
     },
     {
       "key": "mcflurry",
