@@ -100,10 +100,23 @@ export function LaTahriqhaFields({
     >
       <div>
         <h3 className="font-bold">لا تحرقها</h3>
-        <p className="text-caption text-muted-foreground">
-          ثمانية مكوّنات لكل طبق: {LA_TAHRIQHA_CORRECT_COUNT} صحيحة و
-          {LA_TAHRIQHA_DISTRACTOR_COUNT} محتملة غير صحيحة. الترتيب هنا للتحرير
-          فقط — اللعبة تخلط المكوّنات قبل عرضها.
+        <p
+          className="text-caption text-muted-foreground"
+          data-testid="la-tahriqha-intro"
+        >
+          {typed ? (
+            <>
+              اللاعبون يشوفون اسم الطبق فقط ويكتبون المكوّنات. اختر كل مكوّنات
+              الطبق الأساسية من المكتبة ({LA_TAHRIQHA_TYPED_MIN_KEYS} على الأقل)؛
+              أي اختيار ليس منها يحرق الطبق.
+            </>
+          ) : (
+            <>
+              ثمانية مكوّنات لكل طبق: {LA_TAHRIQHA_CORRECT_COUNT} صحيحة و
+              {LA_TAHRIQHA_DISTRACTOR_COUNT} محتملة غير صحيحة. الترتيب هنا
+              للتحرير فقط — اللعبة تخلط المكوّنات قبل عرضها.
+            </>
+          )}
         </p>
       </div>
 

@@ -1,17 +1,17 @@
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
-  ContentItemStatus,
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
-  LA_TAHRIQHA_SLUG,
-  LA_TAHRIQHA_TYPED_DISH_SECONDS,
-  WorldChallengeSlotKey,
-} from '../../world-content/domain/world-content.constants';
-import {
   LA_TAHRIQHA_GAMEPLAY_PLUGIN,
+  LA_TAHRIQHA_MODE_KEY,
   LaTahriqhaPantryEntry,
   LaTahriqhaRuntimeDish,
 } from '../domain/la-tahriqha-gameplay.plugin';
 import { StartLaTahriqhaGameplay } from './start-la-tahriqha-gameplay.use-case';
+
+// Literals rather than World Content imports: this spec stays off the
+// world-content boundary (world-content.architecture.spec). The typed window
+// is the product's 45 seconds (World Content's LA_TAHRIQHA_TYPED_DISH_SECONDS).
+const TYPED_DISH_SECONDS = 45;
 
 const WORLD = 'world-food';
 const MECHANIC = 'mechanic-la-tahriqha';
@@ -82,7 +82,7 @@ function harness(payloads: Record<string, unknown>[]) {
         const index = Number(id.replace('item-', ''));
         return Promise.resolve({
           _id: id,
-          status: ContentItemStatus.READY,
+          status: 'ready',
           worldId: WORLD,
           compatibleChallengeTypeIds: [MECHANIC],
           mechanicPayload: payloads[index],
@@ -92,7 +92,7 @@ function harness(payloads: Record<string, unknown>[]) {
     } as never,
     {
       findById: () =>
-        Promise.resolve({ _id: MECHANIC, slug: LA_TAHRIQHA_SLUG }),
+        Promise.resolve({ _id: MECHANIC, slug: LA_TAHRIQHA_MODE_KEY }),
     } as never,
     {
       findByWorldAndSlot: () => Promise.resolve({ challengeTypeId: MECHANIC }),
@@ -113,7 +113,7 @@ function harness(payloads: Record<string, unknown>[]) {
       sessionId: 'session-1',
       actorId: 'host',
       worldId: WORLD,
-      slotKey: WorldChallengeSlotKey.SLOT_2,
+      slotKey: 'slot_2' as never,
       contentItemIds: ['item-0', 'item-1', 'item-2'],
       ...(pantry ? { pantry } : {}),
     });
@@ -135,12 +135,11 @@ describe('StartLaTahriqhaGameplay — typed', () => {
     const [state] = created;
     const dishes = dishesOf(state);
     expect(dishes.map((dish) => dish.timerSeconds)).toEqual([
-      LA_TAHRIQHA_TYPED_DISH_SECONDS,
+      TYPED_DISH_SECONDS,
       60,
-      LA_TAHRIQHA_TYPED_DISH_SECONDS,
+      TYPED_DISH_SECONDS,
     ]);
-    expect(LA_TAHRIQHA_TYPED_DISH_SECONDS).toBe(45);
-    expect(dishes[0]).toMatchObject({
+        expect(dishes[0]).toMatchObject({
       id: 'item-0',
       dishName: 'كبسة دجاج',
       inputMode: 'typed',

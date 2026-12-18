@@ -75,6 +75,16 @@ describe("the لا تحرقها dish editor", () => {
     expect(screen.getByTestId("la-tahriqha-timer")).toHaveValue("");
   });
 
+  it("the intro text follows the mode: eight cards, or typed from the library", () => {
+    render(<Harness />);
+    expect(screen.getByTestId("la-tahriqha-intro")).toHaveTextContent("ثمانية مكوّنات");
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));
+    expect(screen.getByTestId("la-tahriqha-intro")).not.toHaveTextContent("ثمانية");
+    expect(screen.getByTestId("la-tahriqha-intro")).toHaveTextContent("اسم الطبق فقط");
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-cards"));
+    expect(screen.getByTestId("la-tahriqha-intro")).toHaveTextContent("ثمانية مكوّنات");
+  });
+
   it("switches to typed: hides the cards, shows five pickers, and back", () => {
     render(<Harness />);
     fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));
