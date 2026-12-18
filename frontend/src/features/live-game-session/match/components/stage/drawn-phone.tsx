@@ -40,8 +40,24 @@ export type DrawnPhoneState =
   | "watching"
   /** Dark, still sound bars: this team is listening. */
   | "listening"
+  /** Lit, a gold hand button: this team may grab the answer («القطها»). */
+  | "grab"
+  /** White with a large red cross: this team answered wrong. */
+  | "wrong"
   /** Lit, a red microphone over moving bars: this team is recording. */
-  | "recording";
+  | "recording"
+  /** Lit, a gold and a white button: this team is deciding («أفضل 5»). */
+  | "deciding"
+  /** Dark, three cards fanned: this team holds its cards and waits. */
+  | "holding"
+  /** Lit, three cards fanned: a card has just landed on this team. */
+  | "dealt"
+  /** Lit, a green bar over a gold one: keep the points or go on («الكومبو»). */
+  | "decide"
+  /** Lit, a gold bolt in a white circle: this team holds a trick («الكومبو»). */
+  | "bolt"
+  /** Dark, the same bolt: the trick has been played. */
+  | "bolt-dark";
 
 export interface DrawnPhoneResult {
   /** The verdict circle: a tick or a cross. */
@@ -99,13 +115,20 @@ export function DrawnPhone({
     state === "waiting" ||
     state === "typing" ||
     state === "pointer" ||
-    state === "recording";
+    state === "grab" ||
+    state === "recording" ||
+    state === "deciding" ||
+    state === "dealt" ||
+    state === "decide" ||
+    state === "bolt";
   const dark =
     state === "locked" ||
     state === "paused" ||
     state === "cracked" ||
     state === "watching" ||
-    state === "listening";
+    state === "listening" ||
+    state === "holding" ||
+    state === "bolt-dark";
   return (
     <div
       aria-hidden
@@ -130,7 +153,7 @@ export function DrawnPhone({
             "relative box-border h-full w-full overflow-hidden rounded-[21px] px-[14px] pb-[14px] pt-[30px]",
             dark
               ? "bg-lobby-waiting"
-              : state === "result" || state === "right"
+              : state === "result" || state === "right" || state === "wrong"
                 ? "bg-white"
                 : TINT[slot],
           )}
@@ -243,6 +266,25 @@ export function DrawnPhone({
               </span>
             </span>
           )}
+          {state === "grab" && (
+            <span className="flex flex-col items-center pt-3.5">
+              <span
+                className={cn(
+                  "box-border flex size-[122px] items-center justify-center rounded-full border-4 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[0_7px_0_hsl(var(--brand-navy))]",
+                  styles.buz,
+                )}
+              >
+                <HandIcon size={66} />
+              </span>
+            </span>
+          )}
+          {state === "wrong" && (
+            <span className="flex justify-center pt-[22px]">
+              <span className="box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral">
+                <CrossIcon size={52} />
+              </span>
+            </span>
+          )}
           {state === "pointer" && (
             <span className="flex flex-col items-center gap-[30px] pt-5">
               {mark === "swatch" ? (
@@ -293,6 +335,61 @@ export function DrawnPhone({
                 <MicIcon size={50} />
               </span>
               <SoundBars heights={[16, 24, 34, 22, 30, 14, 26]} tone="live" height={44} />
+            </span>
+          )}
+          {state === "deciding" && (
+            <span className="flex flex-col gap-3.5 pt-2">
+              {[
+                { width: 70, fill: "bg-[hsl(var(--brand-gold))]" },
+                { width: 56, fill: "bg-white" },
+              ].map((button) => (
+                <span
+                  key={button.width}
+                  className={cn(
+                    "box-border flex h-[62px] items-center justify-center rounded-[14px] border-[2.5px] border-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+                    button.fill,
+                  )}
+                >
+                  <span
+                    className="block h-2.5 rounded-[9px] bg-[hsl(var(--brand-navy))]"
+                    style={{ width: button.width }}
+                  />
+                </span>
+              ))}
+            </span>
+          )}
+          {state === "decide" && (
+            <span className="flex flex-col gap-3.5 pt-3">
+              {["bg-brand-mint", "bg-[hsl(var(--brand-gold))]"].map((fill, index) => (
+                <span
+                  key={fill}
+                  className={cn(
+                    "box-border flex h-[62px] items-center justify-center rounded-xl border-2 border-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+                    fill,
+                  )}
+                  style={{ transform: `rotate(${index === 0 ? 3 : 4}deg)` }}
+                >
+                  <span className="block h-2.5 w-14 rounded-[9px] bg-[hsl(var(--brand-navy))]" />
+                </span>
+              ))}
+            </span>
+          )}
+          {(state === "bolt" || state === "bolt-dark") && (
+            <span className="flex justify-center pt-[22px]">
+              <span className="box-border flex size-[104px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white">
+                <BoltIcon size={58} />
+              </span>
+            </span>
+          )}
+          {(state === "holding" || state === "dealt") && (
+            <span className="flex justify-center pt-[34px]">
+              {[-14, 0, 14].map((turn) => (
+                <i
+                  key={turn}
+                  className="-mx-2 box-border block h-[62px] w-11 rounded-[9px] border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-line"
+                  style={{ transform: `rotate(${turn}deg)` }}
+                />
+              ))}
             </span>
           )}
           {state === "result" && result && (
@@ -354,6 +451,44 @@ export function CrossIcon({ size }: { size: number }) {
       aria-hidden
     >
       <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
+/** An open hand, raised: «القطها». */
+export function HandIcon({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="white"
+      stroke="hsl(var(--brand-navy))"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M8 12.5V5a1.6 1.6 0 0 1 3.2 0v5.5V3.6a1.6 1.6 0 0 1 3.2 0v6.9V5a1.6 1.6 0 0 1 3.2 0v9c0 4.4-2.6 7.5-6.6 7.5-3 0-4.6-1.3-6-3.8L2.7 13.6c-.9-1.7 1.3-3 2.5-1.5z" />
+    </svg>
+  );
+}
+
+/** «ورّطوهم»'s bolt, gold, in the reference's line weight. */
+export function BoltIcon({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="hsl(var(--brand-navy))"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M13 2L5 14h6l-1 8 9-13h-6z" fill="hsl(var(--brand-gold))" />
     </svg>
   );
 }

@@ -26,6 +26,7 @@ export function PlayTopRow({
   progress,
   title,
   titleSize = "lg",
+  subtitle,
   end,
   sideWidth = 220,
 }: {
@@ -34,8 +35,10 @@ export function PlayTopRow({
   /** «السؤال 2 من 3»: which question, of how many. */
   progress?: { current: number; total: number };
   title: ReactNode;
-  /** `lg` while a question is asked (46px), `md` on a reveal (40px), `sm` for a long one. */
-  titleSize?: "lg" | "md" | "sm";
+  /** `lg` while a question is asked (46px), `md` on a reveal (40px), `sm` for a long one; `xl` (50px) for a short headline over a subtitle. */
+  titleSize?: "xl" | "lg" | "md" | "sm";
+  /** A line under the title: «الفيلم 2 من 3». */
+  subtitle?: ReactNode;
   end?: ReactNode;
   /** The two side columns' width: 220 for «مين أقرب», 250 for «القنبلة». */
   sideWidth?: number;
@@ -82,19 +85,31 @@ export function PlayTopRow({
           )}
         </span>
       </div>
-      <h1
-        data-testid="play-title"
-        className={cn(
-          "m-0 text-center font-play font-bold text-[hsl(var(--brand-navy))] [overflow-wrap:anywhere] [text-wrap:balance]",
-          titleSize === "lg"
-            ? "text-[44px] leading-[60px]"
-            : titleSize === "md"
-              ? "text-[38px] leading-[54px]"
-              : "text-[32px] leading-[46px]",
+      <div className="min-w-0 text-center">
+        <h1
+          data-testid="play-title"
+          className={cn(
+            "m-0 text-center font-play font-bold text-[hsl(var(--brand-navy))] [overflow-wrap:anywhere] [text-wrap:balance]",
+            titleSize === "xl"
+              ? "text-[50px] leading-[71px]"
+              : titleSize === "lg"
+                ? "text-[44px] leading-[60px]"
+                : titleSize === "md"
+                  ? "text-[38px] leading-[54px]"
+                  : "text-[32px] leading-[46px]",
+          )}
+        >
+          {typeof title === "string" ? <BidiText>{title}</BidiText> : title}
+        </h1>
+        {subtitle && (
+          <span
+            data-testid="play-subtitle"
+            className="mt-0.5 block font-play text-[22px] font-medium leading-[34px] text-brand-slate"
+          >
+            {subtitle}
+          </span>
         )}
-      >
-        {typeof title === "string" ? <BidiText>{title}</BidiText> : title}
-      </h1>
+      </div>
       <div className="flex min-w-0 flex-col items-end justify-center gap-2">
         {end}
         {abort}
@@ -119,6 +134,13 @@ export interface FieldTeam {
   /** Extra classes on the phone's holder (a shake, a rise). */
   phoneClassName?: string;
   phoneStyle?: CSSProperties;
+  /** Drawn across the top of the team's side (its cards in «أفضل 5»). */
+  top?: ReactNode;
+  /**
+   * What stands under the name instead of the team's character: `null` for
+   * nothing (the character is elsewhere — climbing «الكومبو»'s ladder).
+   */
+  mascot?: ReactNode;
 }
 
 /**
@@ -134,6 +156,7 @@ export function PlayField({
   rayColor,
   overlay,
   label = "الفريقين",
+  columns = false,
   className,
 }: {
   teams: readonly [FieldTeam, FieldTeam];
@@ -142,9 +165,37 @@ export function PlayField({
   /** Drawn over the whole field (a flight path, a burst). */
   overlay?: ReactNode;
   label?: string;
+  /**
+   * Each team as one narrow column — name, status, phone, no character — so
+   * the centre gets the width (a ladder of clues in «القطها»).
+   */
+  columns?: boolean;
   className?: string;
 }) {
   const [first, second] = teams;
+  if (columns) {
+    return (
+      <section
+        aria-label={label}
+        data-testid="play-field"
+        data-layout="columns"
+        className={cn(
+          "relative isolate min-h-0 flex-1 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))]",
+          className,
+        )}
+      >
+        <WorldRays color={rayColor} centerY="44%" className="-z-10" />
+        <div className="absolute inset-0 mx-auto box-border flex max-w-[1420px] gap-3.5 px-[22px]">
+          <FieldColumn team={first} />
+          <div className="flex min-w-0 flex-1 items-center justify-center self-stretch">
+            {center}
+          </div>
+          <FieldColumn team={second} />
+        </div>
+        {overlay}
+      </section>
+    );
+  }
   return (
     <section
       aria-label={label}
@@ -156,14 +207,16 @@ export function PlayField({
     >
       <WorldRays color={rayColor} centerY="44%" className="-z-10" />
       <div className="absolute inset-0 mx-auto box-border flex max-w-[1420px] gap-3.5 px-[22px]">
-        <div className="flex w-[388px] flex-none items-stretch justify-start gap-2.5">
+        <div className="relative flex w-[388px] flex-none items-stretch justify-start gap-2.5">
+          {first.top}
           <FieldPlate team={first} />
           <FieldPhone team={first} />
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-center self-stretch">
           {center}
         </div>
-        <div className="flex w-[388px] flex-none items-stretch justify-end gap-2.5">
+        <div className="relative flex w-[388px] flex-none items-stretch justify-end gap-2.5">
+          {second.top}
           <FieldPhone team={second} />
           <FieldPlate team={second} />
         </div>
@@ -195,6 +248,38 @@ function FieldPhone({ team }: { team: FieldTeam }) {
   );
 }
 
+function FieldColumn({ team }: { team: FieldTeam }) {
+  const long = team.name.length > SHORT_NAME;
+  return (
+    <div
+      data-testid={`play-field-team-${team.slot}`}
+      data-team-id={team.id}
+      className="flex w-[214px] flex-none flex-col items-center justify-end text-center"
+    >
+      <strong
+        className={cn(
+          "flex max-w-full items-center justify-center gap-[9px] text-center font-play font-bold text-[hsl(var(--brand-navy))]",
+          long ? "text-[19px] leading-[25px]" : "text-[25px] leading-[35px]",
+        )}
+      >
+        <TeamDot slot={team.slot} size={17} />
+        <bdi className="line-clamp-2 min-w-0 break-words">{team.name}</bdi>
+      </strong>
+      <span className="mb-3.5 mt-0.5 flex max-w-full items-center justify-center text-center font-play text-[19px] font-medium leading-[28px] text-brand-slate">
+        {team.status}
+      </span>
+      <div
+        data-testid={`play-field-phone-${team.slot}`}
+        data-raised={team.raised ? "true" : "false"}
+        className={cn("relative -mb-14", team.phoneClassName)}
+        style={team.phoneStyle}
+      >
+        {team.phone}
+      </div>
+    </div>
+  );
+}
+
 function FieldPlate({ team }: { team: FieldTeam }) {
   const long = team.name.length > SHORT_NAME;
   return (
@@ -215,9 +300,13 @@ function FieldPlate({ team }: { team: FieldTeam }) {
       <span className="mb-2 mt-0.5 flex max-w-[190px] items-center justify-center text-center font-play text-[18px] font-medium leading-[27px] text-brand-slate">
         {team.status}
       </span>
-      <span className="-mb-2 block size-[116px]">
-        <TeamMascot slot={team.slot} className="size-full" />
-      </span>
+      {team.mascot !== undefined ? (
+        team.mascot
+      ) : (
+        <span className="-mb-2 block size-[116px]">
+          <TeamMascot slot={team.slot} className="size-full" />
+        </span>
+      )}
     </div>
   );
 }

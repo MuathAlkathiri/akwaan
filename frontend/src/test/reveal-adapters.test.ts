@@ -437,67 +437,6 @@ describe("first-note", () => {
   });
 });
 
-describe("laqatha", () => {
-  const reveal = (over: Record<string, unknown> = {}) => ({
-    phase: "resolved",
-    currentQuestionIndex: 0,
-    revealJson: JSON.stringify({
-      title: "محمد عبده",
-      answers: { [A]: null, [B]: "محمد عبده" },
-      resolvedAt: AT,
-      winnerTeamId: B,
-      solvedAtClue: 2,
-      points: { [A]: 0, [B]: 4 },
-      failedTeamIds: [],
-      clues: [],
-      ...over,
-    }),
-  });
-
-  it("laqatha: the winner, its points and the clue it solved at", () => {
-    expect(read("laqatha", reveal())).toEqual({
-      key: `laqatha:0:${AT}`,
-      resolvedAt: AT,
-      verdict: "correct",
-      correctAnswer: "محمد عبده",
-      teamId: B,
-      points: 4,
-      detail: "من الدليل 2",
-    });
-  });
-
-  it("laqatha: a claim that missed is wrong", () => {
-    const moment = read(
-      "laqatha",
-      reveal({
-        answers: { [A]: "طلال مداح", [B]: null },
-        winnerTeamId: null,
-        solvedAtClue: null,
-        points: { [A]: 0, [B]: 0 },
-        failedTeamIds: [A],
-      }),
-    );
-    expect(moment?.verdict).toBe("wrong");
-    expect(moment?.teamId).toBe(A);
-    expect(moment?.detail).toBeUndefined();
-  });
-
-  it("laqatha: no winner and no claim is nobody", () => {
-    const moment = read(
-      "laqatha",
-      reveal({
-        answers: { [A]: null, [B]: null },
-        winnerTeamId: null,
-        solvedAtClue: null,
-        points: { [A]: 0, [B]: 0 },
-      }),
-    );
-    expect(moment?.verdict).toBe("nobody");
-    expect(moment?.detail).toBeUndefined();
-    expect(moment?.correctAnswer).toBe("محمد عبده");
-  });
-});
-
 describe("ekshifni", () => {
   const reveal = (over: Record<string, unknown> = {}) => ({
     phase: "resolved",
@@ -890,7 +829,6 @@ describe("registry", () => {
       "marhala",
       "one-clue",
       "first-note",
-      "laqatha",
       "ekshifni",
       "odd-piece",
       "la-tahriqha",
@@ -906,6 +844,11 @@ describe("registry", () => {
       expect(REVEAL_ADAPTERS[key], key).toBeUndefined();
       expect(REVEAL_EXCEPTIONS[key], key).toBeTruthy();
     }
+  });
+
+  it("القطها draws its own reveal instead of the shared card", () => {
+    expect(REVEAL_ADAPTERS.laqatha).toBeUndefined();
+    expect(REVEAL_EXCEPTIONS.laqatha).toBeTruthy();
   });
 
   it("اقرأ خصمك draws its own staged reveal instead of the shared card", () => {

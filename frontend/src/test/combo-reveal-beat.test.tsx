@@ -126,7 +126,10 @@ describe("الكومبو reveals the answer before its consequence", () => {
     expect(reveal).toHaveTextContent("جدة");
     expect(reveal).toHaveTextContent("أسود الشمال");
     // The runtime is already in `decision`; only its presentation waits.
-    expect(screen.queryByTestId("combo-decision")).toBeNull();
+    expect(screen.queryByTestId("combo-stage")).not.toHaveAttribute(
+      "data-moment",
+      "decide",
+    );
   });
 
   it("shows the decision once the beat has elapsed", () => {
@@ -134,7 +137,10 @@ describe("الكومبو reveals the answer before its consequence", () => {
     render(tree(comboState({ lastQuestionRevealJson: comboReveal() })));
 
     expect(screen.queryByTestId("question-reveal")).toBeNull();
-    expect(screen.getByTestId("combo-decision")).toBeInTheDocument();
+    expect(screen.getByTestId("combo-stage")).toHaveAttribute(
+      "data-moment",
+      "decide",
+    );
   });
 
   it("reconstructs from authoritative time rather than a local timer", () => {
@@ -143,7 +149,10 @@ describe("الكومبو reveals the answer before its consequence", () => {
     clock.now = Date.parse("2026-01-01T00:05:00.000Z");
     render(tree(comboState({ lastQuestionRevealJson: comboReveal() })));
     expect(screen.queryByTestId("question-reveal")).toBeNull();
-    expect(screen.getByTestId("combo-decision")).toBeInTheDocument();
+    expect(screen.getByTestId("combo-stage")).toHaveAttribute(
+      "data-moment",
+      "decide",
+    );
   });
 
   it("calls a timeout nobody's answer, and names the canonical answer", () => {

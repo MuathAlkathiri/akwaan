@@ -103,6 +103,37 @@ export interface ComboView {
    * the next question opens, so it can never describe a live question.
    */
   lastQuestionReveal?: ComboQuestionReveal;
+  /** The open question's picture, when it has one. */
+  media?: ComboQuestionMedia;
+  /** When the challenge's first question opens, behind «3، 2، 1، يلا!». */
+  visibleFrom?: string;
+  /**
+   * Which phone of this actor's team holds «ورّطوهم» — told only to the
+   * team that is not playing, about itself.
+   */
+  breakHolderParticipantId?: string;
+  isBreakHolder: boolean;
+}
+
+export interface ComboQuestionMedia {
+  type: "image";
+  url: string;
+  altText?: string;
+}
+
+function readMedia(value: unknown): ComboQuestionMedia | undefined {
+  const media = parseJson<Partial<ComboQuestionMedia> | undefined>(
+    value,
+    undefined,
+  );
+  if (!media || media.type !== "image" || typeof media.url !== "string") {
+    return undefined;
+  }
+  return {
+    type: "image",
+    url: media.url,
+    ...(typeof media.altText === "string" ? { altText: media.altText } : {}),
+  };
 }
 
 /** One resolved الكومبو question, as the server recorded it. */
@@ -187,6 +218,14 @@ export function readComboView(state: Record<string, unknown>): ComboView {
     ...(readAnswerChoices(state)
       ? { answerChoices: readAnswerChoices(state) }
       : {}),
+    ...(readMedia(state.questionMediaJson)
+      ? { media: readMedia(state.questionMediaJson) }
+      : {}),
+    ...(text(state.visibleFrom) ? { visibleFrom: text(state.visibleFrom) } : {}),
+    ...(text(state.breakHolderParticipantId)
+      ? { breakHolderParticipantId: text(state.breakHolderParticipantId) }
+      : {}),
+    isBreakHolder: state.isBreakHolder === true,
   };
 }
 

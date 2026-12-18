@@ -35,6 +35,7 @@ export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
   "first-note",
   "read-your-opponent",
   "closest",
+  "laqatha",
 ]);
 
 /**
@@ -43,8 +44,11 @@ export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
  */
 const ABORT_IN_TOP_ROW_MODES: ReadonlySet<string> = new Set([
   "read-your-opponent",
+  "combo",
+  "laqatha",
   "bomb",
   "closest",
+  "top-5",
 ]);
 
 /**

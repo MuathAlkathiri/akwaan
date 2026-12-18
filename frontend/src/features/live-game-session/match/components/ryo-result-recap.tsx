@@ -65,7 +65,7 @@ export interface RyoResultDetails {
 /** Results already cheered on this screen, so a re-render never cheers twice. */
 const cheered = new Set<string>();
 
-function WinSound({ resultId }: { resultId: string }) {
+export function WinSound({ resultId }: { resultId: string }) {
   const play = usePlaySound();
   useEffect(() => {
     if (cheered.has(resultId)) return;
@@ -389,7 +389,7 @@ export function RyoResultRecap({
   );
 }
 
-function Crown() {
+export function Crown() {
   return (
     <svg
       width="76"
@@ -418,7 +418,7 @@ const CONFETTI = [
   { left: 92, delay: 200, slot: "2" },
 ] as const;
 
-function Confetti() {
+export function Confetti() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5]">
       {CONFETTI.map((piece, index) => (

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { ComboGameplayPanel } from "@/features/live-game-session/components/combo-gameplay-panel";
@@ -101,21 +101,21 @@ const renderPhone = (runtime = runtimeWith(), gameplayCommand = vi.fn()) => {
 };
 
 describe("الكومبو phone controller", () => {
-  it("uses the compact frame, one concise question, and the shared action area", () => {
-    renderPhone();
+  it("draws the question on the phone frame: ring, stake, question, field, send", () => {
+    renderPhone(runtimeWith(stateWith({ unbankedPoints: 2 })));
     expect(screen.getByTestId("combo-phone-controller")).toBeInTheDocument();
-    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
-      "data-frame-surface",
-      "phone",
-    );
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+    expect(screen.getByTestId("combo-prompt")).toHaveTextContent(
       "من هو الهوكاجي السابع؟",
     );
-    expect(
-      within(screen.getByTestId("mobile-action-area")).getByTestId(
-        "combo-answer-submit",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByTestId("combo-phone-balance")).toHaveTextContent(
+      "رصيدكم على المحك",
+    );
+    expect(screen.getByTestId("combo-phone-balance")).toHaveTextContent("2");
+    expect(screen.getByTestId("combo-answer-input")).toBeInTheDocument();
+    expect(screen.getByTestId("combo-answer-submit")).toHaveTextContent(
+      "أرسلوا الجواب",
+    );
+    // The room's ladder belongs on the TV.
     expect(screen.queryByTestId("combo-streak")).toBeNull();
   });
 
@@ -136,35 +136,59 @@ describe("الكومبو phone controller", () => {
     expect(submit).toBeDisabled();
   });
 
-  it("shows the authoritative Q1-Q3 decision with equal actions and runtime balance", () => {
+  it("says when the question is forced", () => {
+    renderPhone(runtimeWith(stateWith({ forcedQuestion: true })));
+    expect(screen.getByTestId("combo-phone-answer")).toHaveAttribute(
+      "data-forced",
+      "true",
+    );
+    expect(screen.getByTestId("combo-phone-forced")).toBeInTheDocument();
+  });
+
+  it("shows the question's picture on the phone too", () => {
+    renderPhone(
+      runtimeWith(
+        stateWith({
+          questionMediaJson: JSON.stringify({
+            type: "image",
+            url: "https://cdn.example/stadium.jpg",
+            altText: "ملعب",
+          }),
+        }),
+      ),
+    );
+    expect(screen.getByTestId("combo-phone-picture")).toHaveAttribute(
+      "src",
+      "https://cdn.example/stadium.jpg",
+    );
+  });
+
+  it("asks «نوقف ولا نكمّل؟» with the run's points and both ways on", () => {
     renderPhone(
       runtimeWith(
         stateWith({
           phase: "decision",
           questionNumber: 3,
           questionIndex: 2,
-          unbankedPoints: 4,
-          deadlineAt: null,
+          unbankedPoints: 3,
         }),
       ),
     );
-    const area = screen.getByTestId("mobile-action-area");
-    expect(screen.getByText("نوقف ولا نكمل؟")).toBeInTheDocument();
-    expect(screen.getByTestId("combo-phone-balance")).toHaveTextContent("4");
-    expect(
-      within(area).getByTestId("combo-phone-cash-out").className,
-    ).toContain("min-h-[104px]");
-    expect(
-      within(area).getByTestId("combo-phone-continue").className,
-    ).toContain("min-h-[104px]");
+    const decision = screen.getByTestId("combo-phone-decision");
+    expect(decision).toHaveTextContent("نوقف ولا نكمّل؟");
+    expect(decision).toHaveTextContent("3");
+    expect(screen.getByTestId("combo-phone-cash-out")).toHaveTextContent(
+      "ثبّتوا",
+    );
+    expect(screen.getByTestId("combo-phone-continue")).toHaveTextContent(
+      "كمّلوا",
+    );
   });
 
   it("keeps bank and continue commands exact and permits only one decision", () => {
     const command = vi.fn();
     renderPhone(
-      runtimeWith(
-        stateWith({ phase: "decision", unbankedPoints: 2, deadlineAt: null }),
-      ),
+      runtimeWith(stateWith({ phase: "decision", unbankedPoints: 2 })),
       command,
     );
     fireEvent.click(screen.getByTestId("combo-phone-cash-out"));
@@ -177,7 +201,7 @@ describe("الكومبو phone controller", () => {
     });
   });
 
-  it("never invents a Q4 decision when the authoritative state auto-banks", () => {
+  it("never invents a decision after the last question", () => {
     renderPhone(
       runtimeWith(
         stateWith({
@@ -195,33 +219,29 @@ describe("الكومبو phone controller", () => {
               endedAt: "2026-01-01T00:01:00.000Z",
             },
           ]),
-          deadlineAt: null,
         }),
       ),
     );
     expect(screen.queryByTestId("combo-phone-decision")).toBeNull();
-    expect(screen.queryByTestId("combo-phone-cash-out")).toBeNull();
-    expect(screen.queryByTestId("combo-phone-continue")).toBeNull();
-    expect(screen.getByTestId("combo-phone-run-result")).toHaveTextContent("4");
+    expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
+      "ثبّتوا 4 نقاط!",
+    );
   });
 
   it.each([
-    ["combo-break", null, false, "غلطوا"],
-    ["combo-break", null, true, "غلطتوا"],
-    ["combo-break", "team-beta", false, "تورّطوا"],
-    ["combo-break", "team-beta", true, "تورّطتوا"],
-    ["timeout", null, false, "خلص وقتهم"],
-    ["timeout", null, true, "خلص وقتكم"],
+    ["combo-break", null, "راح الرصيد كله"],
+    ["combo-break", "team-beta", "بيتا ورّطوكم وراح الرصيد"],
+    ["timeout", null, "راح الرصيد كله"],
   ])(
-    "shows the authoritative %s failure (broken by %s, active %s) as %s",
-    (endedBy, brokenByTeamId, isActiveTeam, headline) => {
+    "tells the team whose run fell (%s, broken by %s)",
+    (endedBy, brokenByTeamId, line) => {
       renderPhone(
         runtimeWith(
           stateWith({
             phase: "run-complete",
             runIndex: 1,
             activeTeamId: "team-beta",
-            isActiveTeam,
+            isActiveTeam: false,
             runResultsJson: JSON.stringify([
               {
                 teamId: "team-alpha",
@@ -233,52 +253,82 @@ describe("الكومبو phone controller", () => {
                 endedAt: "2026-01-01T00:01:00.000Z",
               },
             ]),
-            deadlineAt: null,
           }),
         ),
       );
-      const result = screen.getByTestId("combo-phone-run-result");
-      expect(result).toHaveTextContent(headline);
-      expect(result).toHaveTextContent("راح الرصيد اللي ما تثبّت");
+      const after = screen.getByTestId("ryo-phone-after");
+      expect(after).toHaveTextContent("طاح الكومبو!");
+      expect(after).toHaveTextContent(line);
       expect(screen.queryByTestId("combo-answer-input")).toBeNull();
-      expect(screen.queryByTestId("combo-phone-decision")).toBeNull();
     },
   );
 
-  it.each(["question", "decision"])(
-    "sends the other team to the television during a %s it cannot touch",
-    (phase) => {
-      renderPhone(
-        runtimeWith(
-          stateWith({
-            phase,
-            activeTeamId: "team-beta",
-            isActiveTeam: false,
-            canArmComboBreak: false,
-          }),
-        ),
-      );
-      expect(screen.getByTestId("combo-phone-opponent-run")).toHaveTextContent(
-        "عيونكم على التلفزيون",
-      );
-      expect(screen.queryByRole("button", { name: /ورّط/ })).toBeNull();
-    },
-  );
-
-  it("hides answering during the opponent run and exposes only an authorized force action", () => {
+  it("tells the next team its run is coming, and lets its navigator start it", () => {
+    const command = vi.fn();
     renderPhone(
       runtimeWith(
         stateWith({
+          phase: "run-complete",
+          runIndex: 1,
+          activeTeamId: "team-alpha",
+          runResultsJson: JSON.stringify([
+            {
+              teamId: "team-beta",
+              runIndex: 0,
+              bankedPoints: 2,
+              questionsAnswered: 2,
+              endedBy: "cash-out",
+              brokenByTeamId: null,
+              endedAt: "2026-01-01T00:01:00.000Z",
+            },
+          ]),
+        }),
+        ["mode:advance-combo-run"],
+      ),
+      command,
+    );
+    const moment = screen.getByTestId("combo-phone-run-result");
+    expect(moment).toHaveTextContent("جاكم الدور!");
+    expect(moment).toHaveTextContent("بيتا: ثبّتوا نقطتين!");
+    fireEvent.click(screen.getByTestId("combo-advance-run"));
+    expect(command).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "advance-combo-run",
+      payload: {},
+    });
+  });
+
+  it("shows the other team what the running team is deciding, with nothing to press", () => {
+    renderPhone(
+      runtimeWith(
+        stateWith({
+          phase: "decision",
           activeTeamId: "team-beta",
+          isActiveTeam: false,
+        }),
+      ),
+    );
+    const moment = screen.getByTestId("combo-phone-opponent-run");
+    expect(moment).toHaveTextContent("بيتا يقررون");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("gives the other team its trick, never an answer field", () => {
+    renderPhone(
+      runtimeWith(
+        stateWith({
+          actorTeamId: "team-beta",
+          activeTeamId: "team-alpha",
           isActiveTeam: false,
           canArmComboBreak: true,
         }),
       ),
     );
-    expect(screen.getByTestId("combo-phone-opponent-run")).toBeInTheDocument();
+    const trick = screen.getByTestId("combo-phone-opponent-run");
+    expect(trick).toHaveAttribute("data-trick", "ready");
     expect(screen.queryByTestId("combo-answer-input")).toBeNull();
     expect(screen.getByTestId("combo-phone-force")).toHaveTextContent(
-      "ورّطهم",
+      "ورّطوهم!",
     );
   });
 
@@ -294,7 +344,7 @@ describe("الكومبو phone controller", () => {
     );
     expect(screen.queryByTestId("combo-phone-force")).toBeNull();
     expect(document.body).not.toHaveTextContent("سر");
-    expect(document.body).not.toHaveTextContent("بيتا كسر");
+    expect(document.body).not.toHaveTextContent("ورّطوهم");
   });
 
   it("keeps the force command exact and prevents duplicate use", () => {
@@ -302,7 +352,7 @@ describe("الكومبو phone controller", () => {
     renderPhone(
       runtimeWith(
         stateWith({
-          activeTeamId: "team-beta",
+          actorTeamId: "team-beta",
           isActiveTeam: false,
           canArmComboBreak: true,
         }),
@@ -320,103 +370,101 @@ describe("الكومبو phone controller", () => {
     });
   });
 
-  it("follows the public forced state and offers no cash out", () => {
+  it("tells the team that armed it, privately, that it is set", () => {
+    renderPhone(
+      runtimeWith(
+        stateWith({
+          actorTeamId: "team-beta",
+          isActiveTeam: false,
+          canArmComboBreak: false,
+          ownComboBreakArmed: true,
+        }),
+      ),
+    );
+    expect(screen.getByTestId("combo-phone-opponent-run")).toHaveAttribute(
+      "data-trick",
+      "armed",
+    );
+    expect(screen.getByTestId("combo-armed-acknowledgement")).toBeInTheDocument();
+  });
+
+  it("names who played it, takes away «ثبّتوا», and opens the forced question", () => {
+    const command = vi.fn();
     renderPhone(
       runtimeWith(
         stateWith({
           phase: "break-reveal",
           comboBreakRevealedByTeamId: "team-beta",
           unbankedPoints: 2,
-          deadlineAt: null,
         }),
       ),
+      command,
     );
     const reveal = screen.getByTestId("combo-phone-break-reveal");
     expect(reveal).toHaveTextContent("تورّطتوا!");
-    expect(reveal).toHaveTextContent("الخصم ورّطكم: ما فيه تثبيت هالمرة");
-    expect(
-      screen.getByTestId("combo-phone-forced-continue"),
-    ).toBeInTheDocument();
+    expect(reveal).toHaveTextContent("بيتا ورّطوكم");
     expect(screen.queryByTestId("combo-phone-cash-out")).toBeNull();
+    fireEvent.click(screen.getByTestId("combo-phone-forced-continue"));
+    expect(command).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "continue-combo",
+      payload: {},
+    });
   });
 
-  it("shows the team that armed the break its own chip and line", () => {
+  it("shows the team that played it what it did", () => {
     renderPhone(
       runtimeWith(
         stateWith({
           phase: "break-reveal",
+          actorTeamId: "team-beta",
           isActiveTeam: false,
           comboBreakRevealedByTeamId: "team-beta",
           unbankedPoints: 2,
-          deadlineAt: null,
         }),
       ),
     );
-    const reveal = screen.getByTestId("combo-phone-break-reveal");
-    expect(reveal).toHaveTextContent("ورّطتوهم!");
-    expect(reveal).not.toHaveTextContent("تورّطتوا!");
-    expect(reveal).toHaveTextContent("ورّطتوهم: ما فيه تثبيت لهم هالمرة");
+    const moment = screen.getByTestId("combo-phone-trick-revealed");
+    expect(moment).toHaveTextContent("ورّطتوهم!");
+    expect(moment).toHaveTextContent("ألفا ما يقدرون يثبّتون");
   });
 
   it("keeps panel identity across answer, decision, and the next question", () => {
     const command = vi.fn();
     const { rerender } = renderPhone(runtimeWith(), command);
     const panel = screen.getByTestId("combo-phone-controller");
-    rerender(
-      <LiveSessionContext.Provider value={context(command)}>
-        <MobileGameplayShell participantId="p-1">
-          <ComboGameplayPanel
-            runtime={runtimeWith(
-              stateWith({
-                phase: "decision",
-                unbankedPoints: 1,
-                deadlineAt: null,
-              }),
-            )}
-          />
-        </MobileGameplayShell>
-      </LiveSessionContext.Provider>,
-    );
+    const again = (state: Record<string, unknown>) =>
+      rerender(
+        <LiveSessionContext.Provider value={context(command)}>
+          <MobileGameplayShell participantId="p-1">
+            <ComboGameplayPanel runtime={runtimeWith(stateWith(state))} />
+          </MobileGameplayShell>
+        </LiveSessionContext.Provider>,
+      );
+    again({ phase: "decision", unbankedPoints: 1 });
     expect(screen.getByTestId("combo-phone-controller")).toBe(panel);
-    rerender(
-      <LiveSessionContext.Provider value={context(command)}>
-        <MobileGameplayShell participantId="p-1">
-          <ComboGameplayPanel
-            runtime={runtimeWith(
-              stateWith({
-                questionIndex: 1,
-                questionNumber: 2,
-                unbankedPoints: 1,
-              }),
-            )}
-          />
-        </MobileGameplayShell>
-      </LiveSessionContext.Provider>,
-    );
+    again({ questionIndex: 1, questionNumber: 2, unbankedPoints: 1 });
     expect(screen.getByTestId("combo-phone-controller")).toBe(panel);
   });
 });
 
-describe("الكومبو host regression", () => {
-  it("keeps the full host presentation and non-compact frame", () => {
+describe("الكومبو on the room's screen", () => {
+  it("draws the TV stage, not the phone controller", () => {
     render(
       <LiveSessionContext.Provider value={context()}>
         <ComboGameplayPanel runtime={runtimeWith()} />
       </LiveSessionContext.Provider>,
     );
+    expect(screen.getByTestId("combo-stage")).toBeInTheDocument();
     expect(screen.getByTestId("combo-streak")).toBeInTheDocument();
-    expect(screen.getByTestId("combo-prompt").className).toContain(
-      "text-display",
-    );
-    expect(screen.getByTestId("challenge-context-strip")).toBeInTheDocument();
     expect(screen.queryByTestId("combo-phone-controller")).toBeNull();
   });
 });
 
 /**
  * الكومبو under the global captain (approved 2026-11-15): the question's
- * holder answers and decides; a teammate coaches; the opposing team's break
- * stays open to every one of its phones.
+ * holder answers and decides; a teammate sees the same screen, still, with who
+ * has the turn; the other team's trick sits with its own holder.
  */
 describe("the question holder", () => {
   const holder = {
@@ -453,57 +501,57 @@ describe("the question holder", () => {
     });
   });
 
-  it("shows a teammate the holder's question screen, locked", () => {
-    const { gameplayCommand } = renderPhone(runtimeWith(stateWith(teammate)));
-    const card = screen.getByTestId("combo-phone-coaching");
-    expect(card).toHaveAttribute("data-watch-only", "true");
-    expect(card).toHaveTextContent("القرار عند");
-    expect(card).toHaveTextContent("من هو الهوكاجي السابع؟");
-    expect(screen.getByTestId("combo-answer-input")).toBeDisabled();
-    fireEvent.click(screen.getByTestId("combo-answer-submit"));
-    expect(gameplayCommand).not.toHaveBeenCalledWith(
-      "gameplay-command",
-      expect.objectContaining({ commandType: "submit-combo-answer" }),
+  it("shows a teammate the same question, still, with no field or button", () => {
+    renderPhone(runtimeWith(stateWith(teammate)));
+    expect(screen.getByTestId("combo-phone-answer")).toHaveAttribute(
+      "data-watch-only",
+      "true",
     );
+    expect(screen.getByTestId("combo-prompt")).toHaveTextContent(
+      "من هو الهوكاجي السابع؟",
+    );
+    expect(screen.getByTestId("combo-phone-turn-line")).toHaveTextContent(
+      "زميلكم يجاوب",
+    );
+    expect(screen.queryByTestId("combo-answer-input")).toBeNull();
+    expect(screen.queryByTestId("combo-answer-submit")).toBeNull();
   });
 
-  it("shows a teammate Cash Out / Continue, locked", () => {
-    const { gameplayCommand } = renderPhone(
+  it("shows a teammate the decision, still, with who decides", () => {
+    renderPhone(
       runtimeWith(
         stateWith({ ...teammate, phase: "decision", unbankedPoints: 1 }),
       ),
     );
-    expect(screen.getByTestId("combo-phone-coaching")).toHaveAttribute(
+    expect(screen.getByTestId("combo-phone-decision")).toHaveAttribute(
       "data-watch-only",
       "true",
     );
-    expect(screen.getByTestId("combo-phone-cash-out")).toBeDisabled();
-    expect(screen.getByTestId("combo-phone-continue")).toBeDisabled();
-    fireEvent.click(screen.getByTestId("combo-phone-cash-out"));
-    expect(gameplayCommand).not.toHaveBeenCalledWith(
-      "gameplay-command",
-      expect.objectContaining({ commandType: "cash-out-combo" }),
+    expect(screen.getByTestId("combo-phone-turn-line")).toHaveTextContent(
+      "القرار عند",
     );
+    expect(screen.queryByTestId("combo-phone-cash-out")).toBeNull();
+    expect(screen.queryByTestId("combo-phone-continue")).toBeNull();
   });
 
-  it("keeps ورّطهم for any opponent, with no assignment attached", () => {
-    const { gameplayCommand } = renderPhone(
+  it("puts the trick in its holder's hands only", () => {
+    renderPhone(
       runtimeWith(
         stateWith({
           actorTeamId: "team-beta",
           isActiveTeam: false,
           isAssignedActor: false,
           canArmComboBreak: true,
-          assignedParticipantId: "p-1",
+          breakHolderParticipantId: "p-2",
+          isBreakHolder: false,
         }),
+        ["mode:submit-combo-answer"],
       ),
     );
-    fireEvent.click(screen.getByTestId("combo-phone-force"));
-    expect(gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
-      roundId: "round-1",
-      commandType: "arm-combo-break",
-      payload: {},
-    });
+    expect(screen.queryByTestId("combo-phone-force")).toBeNull();
+    expect(screen.getByTestId("combo-phone-turn-line")).toHaveTextContent(
+      "التوريطة عند لاعب بيتا",
+    );
   });
 
   it("keeps the whole-team rule for a Run started before assignment", () => {

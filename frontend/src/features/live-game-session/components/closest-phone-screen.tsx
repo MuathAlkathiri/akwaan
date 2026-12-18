@@ -144,66 +144,26 @@ export function ClosestPhonePointer({
           )}
         </div>
         <div className="w-full flex-none">
-          <div dir="ltr" className="flex w-full items-center gap-3">
-            <button
-              type="button"
-              aria-label="نقّص"
-              data-testid="closest-step-down"
-              disabled={readOnly}
-              onClick={() => slider.onNudge(-1)}
-              className={STEP}
-            >
-              −
-            </button>
-            <input
-              type="range"
-              dir="ltr"
-              aria-label={CLOSEST_COPY.pointer}
-              aria-valuetext={slider.valueText}
-              min={slider.min}
-              max={slider.max}
-              step={slider.step ?? "any"}
-              value={slider.value}
-              disabled={readOnly}
-              onChange={(event) => slider.onChange(event.target.value)}
-              onKeyDown={(event) => {
-                // A key pressed at an end of the range changes nothing and
-                // fires no change; it is still the player's choice.
-                if (!readOnly && SLIDER_KEYS.has(event.key))
-                  slider.onChange(event.currentTarget.value);
-              }}
-              data-testid="closest-estimate-slider"
-              className={cn(styles.pointer, "min-w-0 flex-1")}
-              style={
-                {
-                  ...(form === "hue" ? { "--pointer-track": HUE_TRACK } : {}),
-                  ...(form === "hue" && chosen
-                    ? { "--pointer-knob": hueColour(value) }
-                    : {}),
-                  ...(!chosen ? { "--pointer-knob": "white" } : {}),
-                } as CSSProperties
-              }
-            />
-            <button
-              type="button"
-              aria-label="زوّد"
-              data-testid="closest-step-up"
-              disabled={readOnly}
-              onClick={() => slider.onNudge(1)}
-              className={STEP}
-            >
-              +
-            </button>
-          </div>
-          {ends && (
-            <div
-              dir="ltr"
-              className="mt-1 flex justify-between px-[clamp(48px,6.9dvh,54px)] font-play text-[17px] font-bold text-brand-slate"
-            >
-              <bdi className="max-w-[45%] text-start">{ends.left}</bdi>
-              <bdi className="max-w-[45%] text-end">{ends.right}</bdi>
-            </div>
-          )}
+          <PointerSlider
+            slider={slider}
+            readOnly={readOnly}
+            ariaLabel={CLOSEST_COPY.pointer}
+            testIds={{
+              down: "closest-step-down",
+              range: "closest-estimate-slider",
+              up: "closest-step-up",
+            }}
+            style={
+              {
+                ...(form === "hue" ? { "--pointer-track": HUE_TRACK } : {}),
+                ...(form === "hue" && chosen
+                  ? { "--pointer-knob": hueColour(value) }
+                  : {}),
+                ...(!chosen ? { "--pointer-knob": "white" } : {}),
+              } as CSSProperties
+            }
+            {...(ends ? { ends } : {})}
+          />
           {readOnly ? (
             <p className="m-0 mt-[clamp(10px,2.3dvh,18px)] flex min-h-[clamp(48px,9.2dvh,72px)] items-center justify-center font-play text-[19px] font-medium text-brand-slate">
               <bdi>{readOnlyLine}</bdi>
@@ -223,6 +183,102 @@ export function ClosestPhonePointer({
         </div>
       </main>
     </PhoneFrameBody>
+  );
+}
+
+/**
+ * The pointer itself, as «مين أقرب» draws it: a step button each side of the
+ * round track, and the range's two ends under it. Shared with «من أول نغمة»,
+ * whose bid is the same pointer over seconds.
+ */
+export function PointerSlider({
+  slider,
+  readOnly = false,
+  ariaLabel,
+  testIds,
+  style,
+  ends,
+  gap = 12,
+  endsClassName = "mt-1 text-[17px]",
+}: {
+  slider: {
+    min: number;
+    max: number;
+    step: number | undefined;
+    value: string;
+    valueText: string;
+    onChange: (value: string) => void;
+    onNudge: (direction: 1 | -1) => void;
+  };
+  readOnly?: boolean;
+  ariaLabel: string;
+  testIds: { down: string; range: string; up: string };
+  /** `--pointer-track` / `--pointer-knob` for the track's fill and knob. */
+  style?: CSSProperties;
+  ends?: { left: string; right: string };
+  /** Between the buttons and the track, in px. */
+  gap?: number;
+  /** The ends' spacing and size. */
+  endsClassName?: string;
+}) {
+  return (
+    <>
+      <div dir="ltr" className="flex w-full items-center" style={{ gap }}>
+        <button
+          type="button"
+          aria-label="نقّص"
+          data-testid={testIds.down}
+          disabled={readOnly}
+          onClick={() => slider.onNudge(-1)}
+          className={STEP}
+        >
+          −
+        </button>
+        <input
+          type="range"
+          dir="ltr"
+          aria-label={ariaLabel}
+          aria-valuetext={slider.valueText}
+          min={slider.min}
+          max={slider.max}
+          step={slider.step ?? "any"}
+          value={slider.value}
+          disabled={readOnly}
+          onChange={(event) => slider.onChange(event.target.value)}
+          onKeyDown={(event) => {
+            // A key pressed at an end of the range changes nothing and
+            // fires no change; it is still the player's choice.
+            if (!readOnly && SLIDER_KEYS.has(event.key))
+              slider.onChange(event.currentTarget.value);
+          }}
+          data-testid={testIds.range}
+          className={cn(styles.pointer, "min-w-0 flex-1")}
+          style={style}
+        />
+        <button
+          type="button"
+          aria-label="زوّد"
+          data-testid={testIds.up}
+          disabled={readOnly}
+          onClick={() => slider.onNudge(1)}
+          className={STEP}
+        >
+          +
+        </button>
+      </div>
+      {ends && (
+        <div
+          dir="ltr"
+          className={cn(
+            "flex justify-between px-[clamp(48px,6.9dvh,54px)] font-play font-bold text-brand-slate",
+            endsClassName,
+          )}
+        >
+          <bdi className="max-w-[45%] text-start">{ends.left}</bdi>
+          <bdi className="max-w-[45%] text-end">{ends.right}</bdi>
+        </div>
+      )}
+    </>
   );
 }
 

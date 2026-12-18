@@ -57,6 +57,8 @@ import type { MatchActor, MatchChallengeResult } from "../types";
  */
 const BANNER_RECAP_KEYS = new Set([
   "read-your-opponent",
+  "combo",
+  "laqatha",
   "closest",
   "bomb",
   "odd-piece",
@@ -150,7 +152,12 @@ export function UnifiedChallengeResultStage({
     match.unified.board.totalPositionCount;
   // «اقرأ خصمك» draws its own full result canvas: no navy header above it,
   // and its way on is named for where the room goes next.
-  const ownCanvas = result.challengeKey === "read-your-opponent";
+  const ownCanvas =
+    result.challengeKey === "read-your-opponent" ||
+    result.challengeKey === "combo" ||
+    result.challengeKey === "laqatha" ||
+    result.challengeKey === "first-note" ||
+    result.challengeKey === "top-5";
   const continueLabel = isFinalPosition
     ? "إنهاء المباراة"
     : ownCanvas
@@ -182,7 +189,9 @@ export function UnifiedChallengeResultStage({
           ...(pickerPerson ? { personName: pickerPerson.displayName } : {}),
         })
       : undefined;
-  const pickerBadge = pickerLine && picker ? (
+  // «أفضل 5» names the picker under its own way on.
+  const pickerBadge =
+    pickerLine && picker && result.challengeKey !== "top-5" ? (
     <p
       data-testid="challenge-result-picker"
       className="mx-auto inline-flex min-h-[52px] items-center gap-3 self-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white py-1 pe-6 ps-1.5 font-play text-[24px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
@@ -343,7 +352,7 @@ function ChallengeResultBody({
         <Top5ResultReveal
           result={result}
           snapshot={snapshot}
-          {...(previewOnly ? { stepMs: 0 } : {})}
+          {...(previewOnly ? { stepMs: 0, sound: false } : {})}
         />
       );
     case "read-your-opponent":
@@ -359,19 +368,37 @@ function ChallengeResultBody({
     case "one-clue":
       return <OneClueResultRecap result={result} snapshot={snapshot} />;
     case "combo":
-      return <ComboResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <ComboResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "marhala":
       return <MarhalaResultRecap result={result} snapshot={snapshot} />;
     case "odd-piece":
       return <OddPieceResultRecap result={result} snapshot={snapshot} />;
     case "laqatha":
-      return <LaqathaResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <LaqathaResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "ekshifni":
       return <EkshifniResultRecap result={result} snapshot={snapshot} />;
     case "la-tahriqha":
       return <LaTahriqhaResultRecap result={result} snapshot={snapshot} />;
     case "first-note":
-      return <FirstNoteResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <FirstNoteResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     default:
       return (
         <div

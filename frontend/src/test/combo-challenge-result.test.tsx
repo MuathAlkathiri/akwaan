@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
@@ -181,23 +181,18 @@ function renderResult(
 }
 
 describe("completed الكومبو challenge", () => {
-  it("gives each team its own banked Combo total", () => {
+  it("puts each team's kept points on its podium step", () => {
     renderResult(comboResult());
 
     expect(screen.getByTestId(`combo-points-${TEAM_A}`)).toHaveTextContent("5");
     expect(screen.getByTestId(`combo-points-${TEAM_B}`)).toHaveTextContent("2");
-    // Labelled as the mechanic's own points, not as a score.
-    expect(
-      within(screen.getByTestId(`combo-result-${TEAM_A}`)).getByText(
-        "نقاط الكومبو",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByTestId("combo-podium")).toBeInTheDocument();
   });
 
   it("declares the winner the server declared", () => {
     renderResult(comboResult());
     expect(screen.getByTestId("combo-verdict")).toHaveTextContent(
-      "فوز أسود الشمال",
+      "كفو يا أسود الشمال!",
     );
   });
 
@@ -214,14 +209,13 @@ describe("completed الكومبو challenge", () => {
       }),
     );
 
-    expect(screen.getByTestId("combo-verdict")).toHaveTextContent("تعادل");
+    expect(screen.getByTestId("combo-verdict")).toHaveTextContent("تعادل!");
     expect(screen.getByTestId("combo-verdict").textContent).not.toContain(
-      "فوز",
+      "كفو",
     );
-    // No Match point exists on a tie, and the screen says so rather than
-    // showing an empty reward slot.
+    // No Match point on a tie, and the screen says so.
     expect(screen.getByTestId("combo-match-reward")).toHaveTextContent(
-      "لا نقطة مباراة، تعادل",
+      "وما فيه نقطة هالمرة",
     );
   });
 
@@ -229,13 +223,9 @@ describe("completed الكومبو challenge", () => {
     renderResult(comboResult());
 
     const reward = screen.getByTestId("combo-match-reward");
-    // The Match point is +1 for winning a challenge — never the 5 banked.
-    expect(reward).toHaveTextContent("+1 نقطة للمباراة");
+    expect(reward).toHaveTextContent("ومعه نقطة في المباراة");
+    // The run's 5 never reads as Match score.
     expect(reward.textContent).not.toContain("5");
-    // And the screen states the rule, so the big number cannot be misread.
-    expect(screen.getByTestId("combo-match-note")).toHaveTextContent(
-      "نقاط الكومبو ما تنضاف لنتيجة المباراة",
-    );
   });
 
   it("tells each Run's story from endedBy, not from its point total", () => {
@@ -263,15 +253,19 @@ describe("completed الكومبو challenge", () => {
     );
 
     expect(screen.getByTestId(`combo-outcome-${TEAM_A}`)).toHaveTextContent(
-      "ثبّتوا 3",
+      "ثبّتوا 3 نقاط",
     );
-    // Named the breaker, because the summary recorded who it was.
+    // Named the team that played «ورّطوهم», because the summary recorded it.
     expect(screen.getByTestId(`combo-outcome-${TEAM_B}`)).toHaveTextContent(
-      "ورّطهم أسود الشمال",
+      "أسود الشمال ورّطوهم وطاح رصيدهم",
+    );
+    expect(screen.getByTestId(`combo-outcome-${TEAM_B}`)).toHaveAttribute(
+      "data-lost",
+      "true",
     );
   });
 
-  it("words a plain wrong answer without a breaker as غلطوا", () => {
+  it("words a plain wrong answer without a trick as a fall", () => {
     renderResult(
       comboResult({
         points: { [TEAM_A]: 0, [TEAM_B]: 0 },
@@ -287,23 +281,28 @@ describe("completed الكومبو challenge", () => {
       }),
     );
     expect(screen.getByTestId(`combo-outcome-${TEAM_A}`)).toHaveTextContent(
-      "غلطوا وراح الرصيد",
+      "طاح رصيدهم",
+    );
+    expect(screen.getByTestId(`combo-result-${TEAM_A}`)).toHaveTextContent(
+      "غلطوا في السؤال 2",
     );
   });
 
-  it("distinguishes clearing the run from being broken on it", () => {
+  it("distinguishes clearing the run from stopping early", () => {
     renderResult(comboResult());
-    expect(screen.getByTestId(`combo-outcome-${TEAM_A}`)).toHaveTextContent(
-      "كمّلوا الكومبو للنهاية",
+    expect(screen.getByTestId(`combo-result-${TEAM_A}`)).toHaveTextContent(
+      "جاوبوا الأسئلة كلها",
     );
     expect(screen.getByTestId(`combo-outcome-${TEAM_B}`)).toHaveTextContent(
-      "ثبّتوا 2",
+      "ثبّتوا نقطتين",
+    );
+    expect(screen.getByTestId(`combo-result-${TEAM_B}`)).toHaveTextContent(
+      "وصلوا السؤال 2",
     );
   });
 
   it("never infers an outcome when the summary carries no Run history", () => {
-    // Zero points does not prove a Combo Break — a team can cash out nothing.
-    // With no `runs`, the totals still render and no story is invented.
+    // Zero points does not prove a fall — a team can keep nothing.
     renderResult(
       comboResult({ runs: undefined, points: { [TEAM_A]: 4, [TEAM_B]: 0 } }),
     );
@@ -313,11 +312,11 @@ describe("completed الكومبو challenge", () => {
     expect(screen.queryByTestId(`combo-outcome-${TEAM_B}`)).toBeNull();
     expect(screen.queryByTestId(`combo-trail-${TEAM_B}`)).toBeNull();
     const body = screen.getByTestId("combo-challenge-result").textContent ?? "";
-    expect(body).not.toContain("تورّطوا وراح الرصيد");
-    expect(body).not.toContain("كمّلوا الكومبو للنهاية");
+    expect(body).not.toContain("طاح رصيدهم");
+    expect(body).not.toContain("جاوبوا الأسئلة كلها");
   });
 
-  it("marks the question a broken Run was lost on", () => {
+  it("marks the question a fallen Run was lost on", () => {
     renderResult(
       comboResult({
         runs: [
@@ -332,10 +331,9 @@ describe("completed الكومبو challenge", () => {
       }),
     );
 
-    // Ended on question 3: two cleared, the third lost, the fourth never played.
     expect(
       screen.getByTestId(`combo-trail-${TEAM_A}`).getAttribute("aria-label"),
-    ).toContain("2 من 4");
+    ).toBe("غلطوا في السؤال 3");
   });
 
   it("shows no internal runtime vocabulary anywhere on the screen", () => {
@@ -343,7 +341,6 @@ describe("completed الكومبو challenge", () => {
     const screenText =
       screen.getByTestId("unified-challenge-result").textContent ?? "";
 
-    // Board coordinates and runtime phases are internals, not player copy.
     for (const leak of [
       "الخانة",
       "slot_2",
@@ -358,18 +355,12 @@ describe("completed الكومبو challenge", () => {
     }
   });
 
-  it("keeps the host's single return action", () => {
+  it("keeps the host's single way on", () => {
     renderResult(comboResult());
-    expect(screen.getByTestId("challenge-result-continue")).toHaveTextContent(
-      "العودة للوحة",
-    );
+    expect(screen.getAllByTestId("challenge-result-continue")).toHaveLength(1);
   });
 
   it("leaves the phone on its own combined result-and-wait screen", () => {
-    // Deliberately not this recap: a phone already gets one screen that is both
-    // the result and the wait for what comes next, on the socket it joined on.
-    // This screen is the host and shared-screen surface, and redesigning it must
-    // not start rendering it on phones.
     renderResult(comboResult(), {
       actor: "participant",
       participantId: "p-a1",
@@ -378,24 +369,6 @@ describe("completed الكومبو challenge", () => {
     expect(screen.queryByTestId("combo-challenge-result")).toBeNull();
     expect(screen.queryByTestId("unified-challenge-result")).toBeNull();
     expect(screen.queryByTestId("challenge-result-continue")).toBeNull();
-    // And the phone still learns the outcome from the same record.
     expect(document.body.textContent).toContain("أسود الشمال");
-  });
-
-  it("stacks the two team cards without dropping any result detail", () => {
-    // Narrow layout is a grid that collapses; the information must not be
-    // conditional on width, which a hidden-on-mobile branch would make it.
-    renderResult(comboResult());
-    const cards = [TEAM_A, TEAM_B].map((id) =>
-      screen.getByTestId(`combo-result-${id}`),
-    );
-    for (const card of cards) {
-      expect(card.className).not.toContain("hidden");
-      expect(card.className).not.toContain("sm:hidden");
-    }
-    const grid = cards[0].parentElement!;
-    expect(grid.className).toContain("grid");
-    expect(grid.className).toContain("sm:grid-cols-2");
-    expect(grid.className).not.toContain("overflow-x");
   });
 });
