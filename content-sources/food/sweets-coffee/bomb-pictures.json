@@ -6,7 +6,10 @@
   "families": [
     "food-photo"
   ],
-  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟ (sweets and café drinks): no name, menu, cup print or pack. Drinks that look alike in a cup (لاتيه/فلات وايت/كابتشينو) need a picture that shows what tells them apart, or «ولا وحدة».",
+  "pendingFamilies": [
+    "date-photo"
+  ],
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟ (sweets and café drinks): no name, menu, cup print or pack. Drinks that look alike in a cup (لاتيه/فلات وايت/كابتشينو) need a picture that shows what tells them apart, or «ولا وحدة». Round 2 (2026-12-18): subjects with `round: 2` were searched again for professional pictures (sharp, good light, clean plate, subject fills the frame, no text) on Wikimedia Commons and Openverse (cc0, pdm, by, by-sa); a subject with no candidate has `unsplashSearch`, a search the owner opens to paste back one Unsplash photo link. `revealOnly` dishes have names that change by region: kept for the «لا تحرقها» reveal (family `la-tahriqha-reveal`), never asked by the Bomb. `pendingFamilies` lists Bomb families approved on 2026-12-18 that are not in `families` yet, so the engine reads none of their subjects until the family catalog adds them.",
   "sources": [
     {
       "name": "Wikimedia Commons",
@@ -15,6 +18,10 @@
     {
       "name": "Open Food Facts (product photos, CC BY-SA 3.0)",
       "url": "https://world.openfoodfacts.org/"
+    },
+    {
+      "name": "Openverse (cc0, pdm, by, by-sa only)",
+      "url": "https://openverse.org/"
     }
   ],
   "subjects": [
@@ -1524,6 +1531,238 @@
           "note": "Al Dallah, Bait al Zubair Museum, Oman.jpg"
         }
       ]
+    },
+    {
+      "key": "sukkari",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "سكري",
+      "nameEn": "Sukkari dates",
+      "aliases": [
+        "تمر سكري",
+        "سكري مفتل"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/sukkari-dates",
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sukkary_date.jpg",
+          "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=24700749",
+          "licence": "CC BY-SA 3.0",
+          "author": "Rushakhalid",
+          "source": "openverse/wikimedia",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Sukkary_date.jpg/500px-Sukkary_date.jpg",
+          "note": "Sukkary date",
+          "attribution": "\"Sukkary date\" by Rushakhalid is licensed under CC BY-SA 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/."
+        }
+      ]
+    },
+    {
+      "key": "khalas",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "خلاص",
+      "nameEn": "Khalas dates",
+      "aliases": [
+        "تمر خلاص",
+        "خلاص الأحساء"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "twin": "khudri",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/khalas-dates",
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/1_Dattes_Bejjou.JPG/1280px-1_Dattes_Bejjou.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:1_Dattes_Bejjou.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Med Dhifallah",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/1_Dattes_Bejjou.JPG/500px-1_Dattes_Bejjou.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "1 Dattes Bejjou.JPG"
+        }
+      ]
+    },
+    {
+      "key": "ajwa",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "عجوة",
+      "nameEn": "Ajwa dates",
+      "aliases": [
+        "تمر عجوة",
+        "عجوة المدينة"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "twin": "safawi",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/ajwa-dates",
+      "candidates": []
+    },
+    {
+      "key": "medjool",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "مجدول",
+      "nameEn": "Medjool dates",
+      "aliases": [
+        "تمر مجدول",
+        "مجهول"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/medjool-dates",
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Date_Fruits-Duo.jpg/1280px-Date_Fruits-Duo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Date_Fruits-Duo.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "J.P.Lon",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Date_Fruits-Duo.jpg/500px-Date_Fruits-Duo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Date Fruits-Duo.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg/1280px-%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "ORGANIChouse",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg/500px-%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Świeży daktyle odmiany MEDJOOL.jpg"
+        }
+      ]
+    },
+    {
+      "key": "segae",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "صقعي",
+      "nameEn": "Segae dates",
+      "aliases": [
+        "تمر صقعي",
+        "صقعي القصيم"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/segae-dates",
+      "candidates": []
+    },
+    {
+      "key": "barhi",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "برحي",
+      "nameEn": "Barhi dates",
+      "aliases": [
+        "برحي أصفر",
+        "بلح برحي"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/barhi-dates",
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Pile_of_Barhi_Dates_at_Barkin_Dogo_Market%2C_Kaduna_North_01.jpg",
+          "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=163281017",
+          "licence": "CC BY-SA 4.0",
+          "author": "Samsule2",
+          "source": "openverse/wikimedia",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Pile_of_Barhi_Dates_at_Barkin_Dogo_Market%2C_Kaduna_North_01.jpg/500px-Pile_of_Barhi_Dates_at_Barkin_Dogo_Market%2C_Kaduna_North_01.jpg",
+          "note": "Pile of Barhi Dates at Barkin Dogo Market, Kaduna North 01",
+          "attribution": "\"Pile of Barhi Dates at Barkin Dogo Market, Kaduna North 01\" by Samsule2 is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/."
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Pile_of_Barhi_Dates_at_Barkin_Dogo_Market%2C_Kaduna_North.jpg",
+          "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=163281013",
+          "licence": "CC BY-SA 4.0",
+          "author": "Samsule2",
+          "source": "openverse/wikimedia",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Pile_of_Barhi_Dates_at_Barkin_Dogo_Market%2C_Kaduna_North.jpg/500px-Pile_of_Barhi_Dates_at_Barkin_Dogo_Market%2C_Kaduna_North.jpg",
+          "note": "Pile of Barhi Dates at Barkin Dogo Market, Kaduna North",
+          "attribution": "\"Pile of Barhi Dates at Barkin Dogo Market, Kaduna North\" by Samsule2 is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/."
+        }
+      ]
+    },
+    {
+      "key": "safawi",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "صفاوي",
+      "nameEn": "Safawi dates",
+      "aliases": [
+        "تمر صفاوي"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "twin": "ajwa",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/safawi-dates",
+      "candidates": []
+    },
+    {
+      "key": "khudri",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "خضري",
+      "nameEn": "Khudri dates",
+      "aliases": [
+        "تمر خضري"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "twin": "khalas",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/khudri-dates",
+      "candidates": []
+    },
+    {
+      "key": "nabtat-ali",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "نبتة علي",
+      "nameEn": "Nabtat Ali dates",
+      "aliases": [
+        "تمر نبتة علي",
+        "نبتة"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/nabtat-ali-dates",
+      "candidates": []
+    },
+    {
+      "key": "mabroom",
+      "family": "date-photo",
+      "group": "تمر",
+      "nameAr": "مبروم",
+      "nameEn": "Mabroom dates",
+      "aliases": [
+        "تمر مبروم"
+      ],
+      "prompt": "وش نوع هالتمر؟",
+      "kind": "object",
+      "image": null,
+      "round": 2,
+      "unsplashSearch": "https://unsplash.com/s/photos/mabroom-dates",
+      "candidates": []
     }
   ]
 }
