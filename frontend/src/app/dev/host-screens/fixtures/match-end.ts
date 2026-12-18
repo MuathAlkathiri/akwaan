@@ -69,12 +69,12 @@ function benchTitles(teamB: string, captainB: boolean): MatchTitles {
       : player(participantId, name, avatarKey, "team-b");
   return {
     awarded: [
-      title("ryo-camera", "read-your-opponent", "كاميرا مراقبة", player("p-a4", "فهد", "planet", "team-a"), "قرأ خصمه صح 5 مرات", 5),
-      title("bomb-fridge", "bomb", "الثلاجة", b("p-b1", "خالد", "rocket"), captainB ? "9 أجوبة والقنبلة عندهم" : "9 أجوبة والقنبلة عنده", 9),
-      title("closest-mm", "closest", "بالمليمتر", b("p-b2", "نورة", "moon"), captainB ? "كانوا الأقرب 4 مرات" : "كانت الأقرب 4 مرات", 4),
-      title("marhala-elevator", "marhala", "الأصنصير", b("p-b3", "ريم", "robot"), captainB ? "طلعوا 11 خطوة" : "طلّعت فريقها 11 خطوة", 11),
-      title("xo-brain", "moving-xo", "مخ ومخيخ", player("p-a1", "محمد", "astronaut", "team-a"), "حط العلامة اللي حسمتها", 1),
-      title("firstnote-radio", "first-note", "راديو السيارة", player("p-a3", "عبدالرحمن", "alien", "team-a"), "عرف أغنية من 3 ثواني", 3),
+      title("ryo-camera", "read-your-opponent", "كاميرا مراقبة", player("p-a4", "فهد", "planet", "team-a"), "قراءة صح للخصم 5 مرات", 5),
+      title("bomb-fridge", "bomb", "الثلاجة", b("p-b1", "خالد", "rocket"), "9 أجوبة والقنبلة باليد", 9),
+      title("closest-mm", "closest", "بالمليمتر", b("p-b2", "نورة", "moon"), "الأقرب 4 مرات", 4),
+      title("marhala-elevator", "marhala", "الأصنصير", b("p-b3", "ريم", "robot"), "11 خطوة لفوق للفريق", 11),
+      title("xo-brain", "moving-xo", "مخ ومخيخ", player("p-a1", "محمد", "astronaut", "team-a"), "العلامة اللي حسمت اللعبة", 1),
+      title("firstnote-radio", "first-note", "راديو السيارة", player("p-a3", "عبدالرحمن", "alien", "team-a"), "أغنية من 3 ثواني", 3),
     ],
     mvp: {
       holder: player("p-a2", "سارة", "star", "team-a"),

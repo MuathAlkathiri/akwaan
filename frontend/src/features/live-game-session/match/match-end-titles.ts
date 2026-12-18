@@ -12,7 +12,7 @@ export interface MatchTitleDefinition {
   /** The challenge's name, over the title in the catalogue. */
   challengeAr: string;
   titleAr: string;
-  /** What earns it, in the catalogue («أكثر واحد قرأ خصمه صح»). */
+  /** What earns it, in the catalogue («أكثر قراءات صح للخصم»). */
   descriptionAr: string;
   art: string;
 }
@@ -23,7 +23,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "read-your-opponent",
     challengeAr: "اقرأ خصمك",
     titleAr: "كاميرا مراقبة",
-    descriptionAr: "أكثر واحد قرأ خصمه صح",
+    descriptionAr: "أكثر قراءات صح للخصم",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 96V66\" fill=\"none\" stroke-width=\"9\"></path><path d=\"M14 78h22l10-14\" fill=\"none\" stroke-width=\"9\"></path><g transform=\"rotate(14 66 48)\"><rect x=\"26\" y=\"30\" width=\"70\" height=\"38\" rx=\"10\" fill=\"#FFFFFF\"></rect><rect x=\"20\" y=\"22\" width=\"72\" height=\"14\" rx=\"7\" fill=\"#EAE4FA\"></rect><circle cx=\"94\" cy=\"50\" r=\"15\" fill=\"#8DD3F5\"></circle><circle cx=\"96\" cy=\"50\" r=\"5\" fill=\"#1B173B\"></circle><circle cx=\"42\" cy=\"54\" r=\"4\" fill=\"#FF7B6B\" stroke-width=\"3\"></circle></g></g>",
   },
   {
@@ -31,7 +31,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "bomb",
     challengeAr: "القنبلة",
     titleAr: "الثلاجة",
-    descriptionAr: "أكثر واحد جاوب والقنبلة عنده",
+    descriptionAr: "أكثر أجوبة والقنبلة باليد",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"10\" width=\"60\" height=\"96\" rx=\"12\" fill=\"#8DD3F5\"></rect><path d=\"M30 46h60M42 26v10M42 58v14M38 106v6M82 106v6\" fill=\"none\"></path><circle cx=\"56\" cy=\"70\" r=\"3.500\" fill=\"#1B173B\" stroke=\"none\"></circle><circle cx=\"76\" cy=\"70\" r=\"3.500\" fill=\"#1B173B\" stroke=\"none\"></circle><path d=\"M60 79c4 4 8 4 12 0\" fill=\"none\" stroke-width=\"4\"></path><path d=\"M98 28l12 12M110 28L98 40M104 25v18M96 34h16\" stroke=\"#4FA9DE\" stroke-width=\"4\" fill=\"none\"></path></g>",
   },
   {
@@ -39,7 +39,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "closest",
     challengeAr: "مين أقرب",
     titleAr: "بالمليمتر",
-    descriptionAr: "أكثر واحد كان الأقرب",
+    descriptionAr: "الأقرب أكثر مرات",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"rotate(-32 60 60)\"><rect x=\"6\" y=\"40\" width=\"108\" height=\"38\" rx=\"7\" fill=\"#FFD35C\"></rect><path d=\"M20 40v14M34 40v9M48 40v14M62 40v9M76 40v14M90 40v9M102 40v14\" fill=\"none\" stroke-width=\"4\"></path><circle cx=\"51\" cy=\"62\" r=\"3.500\" fill=\"#1B173B\" stroke=\"none\"></circle><circle cx=\"69\" cy=\"62\" r=\"3.500\" fill=\"#1B173B\" stroke=\"none\"></circle><path d=\"M54 71c4 4 8 4 12 0\" fill=\"none\" stroke-width=\"4\"></path></g></g>",
   },
   {
@@ -47,7 +47,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "top-5",
     challengeAr: "أفضل 5",
     titleAr: "بياع الوهم",
-    descriptionAr: "أكثر واحد دسّ بطاقات خربانة",
+    descriptionAr: "أكثر بطاقات خربانة مدسوسة",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 46h72l-7 60H31z\" fill=\"#FFFFFF\"></path><path d=\"M42 46c0-26 36-26 36 0\" fill=\"none\"></path><path d=\"M60 58c12 0 18 8 18 17 0 13-18 21-18 21S42 88 42 75c0-9 6-17 18-17z\" fill=\"#FF7B6B\"></path><path d=\"M54 72c1-8 12-7 12 0 0 5-6 5-6 10M60 88v.5\" stroke=\"#FFFFFF\" fill=\"none\"></path></g>",
   },
   {
@@ -63,7 +63,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "marhala",
     challengeAr: "المرحلة",
     titleAr: "الأصنصير",
-    descriptionAr: "أكثر واحد طلّع فريقه",
+    descriptionAr: "أكثر خطوات لفوق للفريق",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"20\" y=\"22\" width=\"80\" height=\"88\" rx=\"8\" fill=\"#EAE4FA\"></rect><rect x=\"33\" y=\"42\" width=\"54\" height=\"68\" fill=\"#FFFFFF\"></rect><path d=\"M60 42v68\" fill=\"none\"></path><path d=\"M60 12l-9 9h18z\" fill=\"#5FD6A0\"></path><path d=\"M47 80V62M41 68l6-6 6 6M73 80V62M67 68l6-6 6 6\" fill=\"none\" stroke-width=\"4\"></path><circle cx=\"60\" cy=\"32\" r=\"3\" fill=\"#1B173B\" stroke=\"none\"></circle></g>",
   },
   {
@@ -71,7 +71,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "moving-xo",
     challengeAr: "إكس أو",
     titleAr: "مخ ومخيخ",
-    descriptionAr: "حط العلامة اللي حسمتها",
+    descriptionAr: "العلامة اللي حسمت اللعبة",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 22c-8-10-26-6-27 8-13 2-18 18-9 27-8 11 0 27 14 26 3 12 20 14 24 3z\" fill=\"#F7A8C4\"></path><path d=\"M62 22c8-10 26-6 27 8 13 2 18 18 9 27 8 11 0 27-14 26-3 12-20 14-24 3z\" fill=\"#F7A8C4\"></path><path d=\"M36 44c8-2 12 4 10 10M84 44c-8-2-12 4-10 10M40 70c6-4 10 0 10 4M80 70c-6-4-10 0-10 4\" fill=\"none\" stroke-width=\"4\"></path><path d=\"M46 104l-8 8M74 104l8 8M60 102v12\" stroke=\"#D9B168\" fill=\"none\"></path></g>",
   },
   {
@@ -79,7 +79,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "laqatha",
     challengeAr: "القطها",
     titleAr: "يد خفيفة",
-    descriptionAr: "لقطها من أقل أدلة",
+    descriptionAr: "لقطة صح من أقل أدلة",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M42 64V30a8 8 0 0 1 16 0v26-32a8 8 0 0 1 16 0v32-24a8 8 0 0 1 16 0v46c0 20-12 32-31 32-14 0-22-6-29-18L18 72c-4-8 6-14 12-7z\" fill=\"#FFD9A8\"></path><path d=\"M100 18l10-8M104 34h12M18 30L8 22M16 46H4\" fill=\"none\" stroke-width=\"4\"></path></g>",
   },
   {
@@ -87,7 +87,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "first-note",
     challengeAr: "من أول نغمة",
     titleAr: "راديو السيارة",
-    descriptionAr: "عرفها من أقل ثواني",
+    descriptionAr: "أغنية من أقل ثواني",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M88 34L104 8\" fill=\"none\"></path><rect x=\"12\" y=\"34\" width=\"96\" height=\"66\" rx=\"14\" fill=\"#F5A04C\"></rect><circle cx=\"40\" cy=\"68\" r=\"19\" fill=\"#FFFFFF\"></circle><circle cx=\"40\" cy=\"68\" r=\"7\" fill=\"#1B173B\"></circle><rect x=\"68\" y=\"48\" width=\"30\" height=\"14\" rx=\"4\" fill=\"#FFFFFF\"></rect><circle cx=\"74\" cy=\"80\" r=\"5\" fill=\"#FFFFFF\" stroke-width=\"4\"></circle><circle cx=\"92\" cy=\"80\" r=\"5\" fill=\"#FFFFFF\" stroke-width=\"4\"></circle><path d=\"M26 100v8M94 100v8\" fill=\"none\"></path></g>",
   },
   {
@@ -95,7 +95,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "qassa-athar",
     challengeAr: "خمّن المخفي",
     titleAr: "محقق الحارة",
-    descriptionAr: "عرفه بأقل تخمينات",
+    descriptionAr: "الجواب بأقل تخمينات",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M74 74l30 30\" fill=\"none\" stroke-width=\"13\"></path><circle cx=\"50\" cy=\"60\" r=\"33\" fill=\"#8DD3F5\"></circle><circle cx=\"39\" cy=\"62\" r=\"3.500\" fill=\"#1B173B\" stroke=\"none\"></circle><circle cx=\"61\" cy=\"62\" r=\"3.500\" fill=\"#1B173B\" stroke=\"none\"></circle><path d=\"M44 71c4 4 8 4 12 0\" fill=\"none\" stroke-width=\"4\"></path><path d=\"M12 36h76\" stroke-width=\"8\" fill=\"none\"></path><path d=\"M26 34c0-30 48-30 48 0z\" fill=\"#B98B5E\"></path></g>",
   },
   {
@@ -111,7 +111,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "odd-piece",
     challengeAr: "القطعة الدخيلة",
     titleAr: "ستة على ستة",
-    descriptionAr: "أكثر واحد لقى القطعة",
+    descriptionAr: "أكثر قطع دخيلة انكشفت",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"62\" r=\"25\" fill=\"#FFFFFF\"></circle><circle cx=\"88\" cy=\"62\" r=\"25\" fill=\"#FFFFFF\"></circle><path d=\"M57 58c2-3 4-3 6 0M8 54L2 46M112 54l6-8\" fill=\"none\"></path><text x=\"32\" y=\"76\" text-anchor=\"middle\" font-family=\"Google Sans, sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#1B173B\" stroke=\"none\">6</text><text x=\"88\" y=\"76\" text-anchor=\"middle\" font-family=\"Google Sans, sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#1B173B\" stroke=\"none\">6</text></g>",
   },
 ];

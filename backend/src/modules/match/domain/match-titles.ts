@@ -86,6 +86,8 @@ const DUALS: Readonly<Record<string, string>> = {
   ثانية: 'ثانيتين',
   تخمين: 'تخمينين',
   نقطة: 'نقطتين',
+  'بطاقة خربانة': 'بطاقتين خربانة',
+  'قطعة دخيلة': 'قطعتين دخيلتين',
 };
 
 /**
@@ -98,9 +100,8 @@ function counted(n: number, singular: string, plural: string): string {
 }
 
 /**
- * One title per mechanic. Wording from screens/EndTitles.html,
- * EndTitlesTeam.html and EndTitlesAll.html; the player line uses the
- * reference's masculine form (no gender is known), the team line its plural.
+ * One title per mechanic. Every line is a noun phrase that reads the same
+ * for a man, a woman or a team (owner, 2026-12-19): no gender is stored.
  */
 export const MATCH_TITLE_RULES: Readonly<Record<string, TitleRule>> = {
   'read-your-opponent': {
@@ -108,34 +109,28 @@ export const MATCH_TITLE_RULES: Readonly<Record<string, TitleRule>> = {
     titleAr: 'كاميرا مراقبة',
     better: 'higher',
     combine: 'sum',
-    stat: (n, h) =>
-      h === 'team'
-        ? `قرأوا خصمهم صح ${counted(n, 'مرة', 'مرات')}`
-        : `قرأ خصمه صح ${counted(n, 'مرة', 'مرات')}`,
+    stat: (n) => `قراءة صح للخصم ${counted(n, 'مرة', 'مرات')}`,
   },
   bomb: {
     key: 'bomb-fridge',
     titleAr: 'الثلاجة',
     better: 'higher',
     combine: 'sum',
-    stat: (n, h) =>
-      `${counted(n, 'جواب', 'أجوبة')} والقنبلة ${h === 'team' ? 'عندهم' : 'عنده'}`,
+    stat: (n) => `${counted(n, 'جواب', 'أجوبة')} والقنبلة باليد`,
   },
   closest: {
     key: 'closest-mm',
     titleAr: 'بالمليمتر',
     better: 'higher',
     combine: 'sum',
-    stat: (n, h) =>
-      `${h === 'team' ? 'كانوا' : 'كان'} الأقرب ${counted(n, 'مرة', 'مرات')}`,
+    stat: (n) => `الأقرب ${counted(n, 'مرة', 'مرات')}`,
   },
   'top-5': {
     key: 'top5-illusion',
     titleAr: 'بياع الوهم',
     better: 'higher',
     combine: 'sum',
-    stat: (n, h) =>
-      `${h === 'team' ? 'دسّوا' : 'دسّ'} ${counted(n, 'بطاقة', 'بطاقات')} خربانة`,
+    stat: (n) => `${counted(n, 'بطاقة خربانة', 'بطاقات خربانة')} مدسوسة`,
   },
   combo: {
     key: 'combo-nobrakes',
@@ -149,42 +144,35 @@ export const MATCH_TITLE_RULES: Readonly<Record<string, TitleRule>> = {
     titleAr: 'الأصنصير',
     better: 'higher',
     combine: 'sum',
-    stat: (n, h) =>
-      h === 'team'
-        ? `طلعوا ${counted(n, 'خطوة', 'خطوات')}`
-        : `طلّع فريقه ${counted(n, 'خطوة', 'خطوات')}`,
+    stat: (n) => `${counted(n, 'خطوة', 'خطوات')} لفوق للفريق`,
   },
   'moving-xo': {
     key: 'xo-brain',
     titleAr: 'مخ ومخيخ',
     better: 'higher',
     combine: 'sum',
-    stat: (_n, h) =>
-      h === 'team' ? 'حطوا العلامة اللي حسمتها' : 'حط العلامة اللي حسمتها',
+    stat: () => 'العلامة اللي حسمت اللعبة',
   },
   laqatha: {
     key: 'laqatha-lighthand',
     titleAr: 'يد خفيفة',
     better: 'lower',
     combine: 'min',
-    stat: (n, h) =>
-      `${h === 'team' ? 'لقطوها' : 'لقطها'} من ${counted(n, 'دليل', 'أدلة')}`,
+    stat: (n) => `لقطة صح من ${counted(n, 'دليل', 'أدلة')}`,
   },
   'first-note': {
     key: 'firstnote-radio',
     titleAr: 'راديو السيارة',
     better: 'lower',
     combine: 'min',
-    stat: (n, h) =>
-      `${h === 'team' ? 'عرفوا' : 'عرف'} أغنية من ${counted(n, 'ثانية', 'ثواني')}`,
+    stat: (n) => `أغنية من ${counted(n, 'ثانية', 'ثواني')}`,
   },
   'qassa-athar': {
     key: 'qassa-detective',
     titleAr: 'محقق الحارة',
     better: 'lower',
     combine: 'min',
-    stat: (n, h) =>
-      `${h === 'team' ? 'عرفوه' : 'عرفه'} من ${counted(n, 'تخمين', 'تخمينات')}`,
+    stat: (n) => `الجواب من ${counted(n, 'تخمين', 'تخمينات')}`,
   },
   'la-tahriqha': {
     key: 'latahriqha-chef',
@@ -198,8 +186,7 @@ export const MATCH_TITLE_RULES: Readonly<Record<string, TitleRule>> = {
     titleAr: 'ستة على ستة',
     better: 'higher',
     combine: 'sum',
-    stat: (n, h) =>
-      `${h === 'team' ? 'لقوا' : 'لقى'} القطعة ${counted(n, 'مرة', 'مرات')}`,
+    stat: (n) => `${counted(n, 'قطعة دخيلة', 'قطع دخيلة')} انكشفت`,
   },
 };
 

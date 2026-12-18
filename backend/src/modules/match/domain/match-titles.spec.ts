@@ -196,7 +196,7 @@ describe('computeMatchTitles', () => {
       expect(out?.awarded[0]).toMatchObject({
         holder: { participantId: 'b1' },
         value: 4,
-        statAr: '4 أجوبة والقنبلة عنده',
+        statAr: '4 أجوبة والقنبلة باليد',
       });
     });
 
@@ -275,23 +275,23 @@ describe('computeMatchTitles', () => {
         [
           'ryo-camera',
           expect.objectContaining({ kind: 'player', participantId: 'a2' }),
-          'قرأ خصمه صح 5 مرات',
+          'قراءة صح للخصم 5 مرات',
         ],
         [
           'bomb-fridge',
           { kind: 'team', teamId: 'B', name: 'الفريق الثاني' },
-          '9 أجوبة والقنبلة عندهم',
+          '9 أجوبة والقنبلة باليد',
         ],
         [
           'closest-mm',
           { kind: 'team', teamId: 'B', name: 'الفريق الثاني' },
           // b1 + b2 under the captain: the team's own count.
-          'كانوا الأقرب 4 مرات',
+          'الأقرب 4 مرات',
         ],
         [
           'marhala-elevator',
           { kind: 'team', teamId: 'B', name: 'الفريق الثاني' },
-          'طلعوا 11 خطوة',
+          '11 خطوة لفوق للفريق',
         ],
       ]);
     });
@@ -325,7 +325,7 @@ describe('computeMatchTitles', () => {
         stat: { a2: 5, b1: 2 },
         winner: 'a2',
         value: 5,
-        statAr: 'قرأ خصمه صح 5 مرات',
+        statAr: 'قراءة صح للخصم 5 مرات',
       },
       {
         mode: 'bomb',
@@ -334,7 +334,7 @@ describe('computeMatchTitles', () => {
         stat: { a2: 1, b1: 9 },
         winner: 'b1',
         value: 9,
-        statAr: '9 أجوبة والقنبلة عنده',
+        statAr: '9 أجوبة والقنبلة باليد',
       },
       {
         mode: 'closest',
@@ -343,7 +343,7 @@ describe('computeMatchTitles', () => {
         stat: { a3: 4, b1: 2 },
         winner: 'a3',
         value: 4,
-        statAr: 'كان الأقرب 4 مرات',
+        statAr: 'الأقرب 4 مرات',
       },
       {
         mode: 'top-5',
@@ -352,7 +352,7 @@ describe('computeMatchTitles', () => {
         stat: { a2: 1, b2: 2 },
         winner: 'b2',
         value: 2,
-        statAr: 'دسّ بطاقتين خربانة',
+        statAr: 'بطاقتين خربانة مدسوسة',
       },
       {
         mode: 'combo',
@@ -370,7 +370,7 @@ describe('computeMatchTitles', () => {
         stat: { b2: 11, a2: 6 },
         winner: 'b2',
         value: 11,
-        statAr: 'طلّع فريقه 11 خطوة',
+        statAr: '11 خطوة لفوق للفريق',
       },
       {
         mode: 'moving-xo',
@@ -379,7 +379,7 @@ describe('computeMatchTitles', () => {
         stat: { b3: 1 },
         winner: 'b3',
         value: 1,
-        statAr: 'حط العلامة اللي حسمتها',
+        statAr: 'العلامة اللي حسمت اللعبة',
       },
       // Fewest wins from here on.
       {
@@ -389,7 +389,7 @@ describe('computeMatchTitles', () => {
         stat: { a2: 3, b1: 2 },
         winner: 'b1',
         value: 2,
-        statAr: 'لقطها من دليلين',
+        statAr: 'لقطة صح من دليلين',
       },
       {
         mode: 'first-note',
@@ -398,7 +398,7 @@ describe('computeMatchTitles', () => {
         stat: { a1: 5, b2: 3 },
         winner: 'b2',
         value: 3,
-        statAr: 'عرف أغنية من 3 ثواني',
+        statAr: 'أغنية من 3 ثواني',
       },
       {
         mode: 'qassa-athar',
@@ -407,7 +407,7 @@ describe('computeMatchTitles', () => {
         stat: { a2: 2, b1: 6 },
         winner: 'a2',
         value: 2,
-        statAr: 'عرفه من تخمينين',
+        statAr: 'الجواب من تخمينين',
       },
       {
         mode: 'la-tahriqha',
@@ -425,7 +425,7 @@ describe('computeMatchTitles', () => {
         stat: { a2: 3, b1: 5 },
         winner: 'b1',
         value: 5,
-        statAr: 'لقى القطعة 5 مرات',
+        statAr: '5 قطع دخيلة انكشفت',
       },
     ];
 
@@ -476,7 +476,7 @@ describe('computeMatchTitles', () => {
       },
     );
 
-    it('words a team holder in the plural', () => {
+    it('uses the same neutral wording for a team holder', () => {
       const team = (mode: string) =>
         titles([
           mvpElsewhere,
@@ -486,11 +486,11 @@ describe('computeMatchTitles', () => {
             titleStat: { a2: mode === 'first-note' ? 4 : 2 },
           }),
         ])?.awarded[0]?.statAr;
-      expect(team('read-your-opponent')).toBe('قرأوا خصمهم صح مرتين');
-      expect(team('laqatha')).toBe('لقطوها من دليلين');
-      expect(team('first-note')).toBe('عرفوا أغنية من 4 ثواني');
-      expect(team('moving-xo')).toBe('حطوا العلامة اللي حسمتها');
-      expect(team('odd-piece')).toBe('لقوا القطعة مرتين');
+      expect(team('read-your-opponent')).toBe('قراءة صح للخصم مرتين');
+      expect(team('laqatha')).toBe('لقطة صح من دليلين');
+      expect(team('first-note')).toBe('أغنية من 4 ثواني');
+      expect(team('moving-xo')).toBe('العلامة اللي حسمت اللعبة');
+      expect(team('odd-piece')).toBe('قطعتين دخيلتين انكشفت');
     });
   });
 });

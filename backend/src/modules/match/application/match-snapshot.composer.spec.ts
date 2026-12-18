@@ -741,7 +741,7 @@ describe('MatchSnapshotComposer', () => {
               avatarKey: null,
               teamId: 'team-alpha',
             },
-            statAr: 'جوابين والقنبلة عنده',
+            statAr: 'جوابين والقنبلة باليد',
             value: 2,
           },
           {
@@ -749,7 +749,7 @@ describe('MatchSnapshotComposer', () => {
             modeKey: 'closest',
             titleAr: 'بالمليمتر',
             holder: { kind: 'team', teamId: 'team-beta', name: 'بيتا' },
-            statAr: 'كانوا الأقرب 3 مرات',
+            statAr: 'الأقرب 3 مرات',
             value: 3,
           },
         ],
