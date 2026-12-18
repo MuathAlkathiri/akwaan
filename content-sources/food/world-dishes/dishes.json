@@ -1224,10 +1224,11 @@
         "فطر",
         "ذرة"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick"
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "chicken-tikka-masala",
@@ -1336,16 +1337,17 @@
         "رز",
         "فلفل رومي"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | بدون «جرام ماسالا» كبطاقة: «ماسالا» في اسم الطبق. | picture = the owner's Bomb pick for «دجاج تكا ماسالا» (2026-12-18)",
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | بدون «جرام ماسالا» كبطاقة: «ماسالا» في اسم الطبق. | picture = the owner's Bomb pick for «دجاج تكا ماسالا» (2026-12-18)",
       "image": {
         "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614952407-4e7f15b01fe8.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala_(cropped).jpg",
         "licence": "CC BY 2.0",
         "author": "Michael Hays"
-      }
+      },
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "butter-chicken",
@@ -1470,16 +1472,17 @@
         "قرفة",
         "رز"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | الاسم «بتر تشكن» من قائمة المالك؛ سؤال القنبلة يقبل «دجاج بالزبدة». | picture = the owner's Bomb pick for «دجاج بالزبدة» (2026-12-18)",
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | الاسم «بتر تشكن» من قائمة المالك؛ سؤال القنبلة يقبل «دجاج بالزبدة». | picture = the owner's Bomb pick for «دجاج بالزبدة» (2026-12-18)",
       "image": {
         "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614918726-dc6148187e34.jpg",
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_0000x0000_0.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Joe mon bkk"
-      }
+      },
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "pad-thai",
@@ -1612,10 +1615,11 @@
         "بصل",
         "ثوم"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | البروتين يختلف (ربيان، دجاج، توفو) فما يطلع بطاقة."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | البروتين يختلف (ربيان، دجاج، توفو) فما يطلع بطاقة.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "teriyaki-chicken",
@@ -1734,10 +1738,11 @@
         "نشا",
         "سكر"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «رز» بطاقة صحيحة لأن الطبق يُقدَّم عليه (common knowledge)، وما هو في كل قائمة مكوّنات. الصلصة في وصفات كثيرة فيها ميرين أو ساكي، وما يطلعون بطاقة ولا في neverCard."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «رز» بطاقة صحيحة لأن الطبق يُقدَّم عليه (common knowledge)، وما هو في كل قائمة مكوّنات. الصلصة في وصفات كثيرة فيها ميرين أو ساكي، وما يطلعون بطاقة ولا في neverCard.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "mushroom-risotto",
@@ -1857,10 +1862,11 @@
         "زعتر",
         "زيت زيتون"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «فطر» في الاسم فما يطلع بطاقة. الوصفات تحط نبيذ أبيض (اختياري)، وما يطلع بطاقة أبدًا."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «فطر» في الاسم فما يطلع بطاقة. الوصفات تحط نبيذ أبيض (اختياري)، وما يطلع بطاقة أبدًا.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "fish-and-chips",
@@ -1978,10 +1984,11 @@
         "مخلل",
         "بابريكا"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «سمك» و«بطاطس» في الاسم (فيش، تشيبس) فما يطلعون بطاقة. «صلصة تارتار» في مصدر واحد ومعروفة معه؛ «بازلاء» (المهروسة) في مصدرين. العجينة في وصفات كثيرة فيها بيرة، وما تطلع بطاقة أبدًا."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «سمك» و«بطاطس» في الاسم (فيش، تشيبس) فما يطلعون بطاقة. «صلصة تارتار» في مصدر واحد ومعروفة معه؛ «بازلاء» (المهروسة) في مصدرين. العجينة في وصفات كثيرة فيها بيرة، وما تطلع بطاقة أبدًا.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "steak",
@@ -2101,10 +2108,11 @@
         "فطر",
         "بطاطس"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «روزماري» أو زعتر حسب الوصفة؛ «روزماري» هو المعروف، و«زعتر» في neverCard."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «روزماري» أو زعتر حسب الوصفة؛ «روزماري» هو المعروف، و«زعتر» في neverCard.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "enchilada",
@@ -2218,10 +2226,11 @@
         "زيتون",
         "أفوكادو"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | البروتين يختلف (دجاج، لحم) فما يطلع بطاقة. النسخة الخضراء (صلصة طماطم خضراء) غير هذي."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | البروتين يختلف (دجاج، لحم) فما يطلع بطاقة. النسخة الخضراء (صلصة طماطم خضراء) غير هذي.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "cordon-bleu",
@@ -2344,10 +2353,11 @@
         "جبن بارميزان",
         "تيركي مدخن"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | الوصفات الغربية تحشيه لحم خنزير (هام)؛ النسخة اللي في المطاعم عندنا تيركي أو لحم مدخن. الحشوة ما تطلع بطاقة أبدًا. صورة الكشف لازم ما تبيّن هام."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | الوصفات الغربية تحشيه لحم خنزير (هام)؛ النسخة اللي في المطاعم عندنا تيركي أو لحم مدخن. الحشوة ما تطلع بطاقة أبدًا. صورة الكشف لازم ما تبيّن هام.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "chow-mein",
@@ -2473,10 +2483,11 @@
         "بصل",
         "ثوم"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | البروتين يختلف فما يطلع بطاقة. «بصل أخضر» في مصدرين من ثلاثة."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | البروتين يختلف فما يطلع بطاقة. «بصل أخضر» في مصدرين من ثلاثة.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     },
     {
       "dishKey": "chicken-alfredo",
@@ -2596,10 +2607,11 @@
         "حليب",
         "جبن موزاريلا"
       ],
-      "status": "pending",
+      "status": "approved",
       "basis": "common-knowledge",
-      "confidence": "pending",
-      "notes": "main dish (owner list, 2026-12-19); awaiting owner approval and picture pick | «دجاج» في الاسم فما يطلع بطاقة. ثوم في ٢ من ٣ مصادر (الأصلية بدونه) ومعروف في نسخة المطاعم."
+      "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «دجاج» في الاسم فما يطلع بطاقة. ثوم في ٢ من ٣ مصادر (الأصلية بدونه) ومعروف في نسخة المطاعم.",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-19"
     }
   ],
   "bombOnly": [
