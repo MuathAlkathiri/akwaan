@@ -256,7 +256,8 @@ export function CardBoard({ cards }: { cards: readonly LaTahriqhaCardView[] }) {
 
 /**
  * The dish uncovered: the lid lifted off a steaming plate on the same gold
- * base. One drawing for every dish (owner, 2026-12-19), so no food shows on it.
+ * base. One drawing for every dish (owner, 2026-12-19), so no food shows on it
+ * and the name under it says which dish this was.
  */
 export function DishPicture({
   dishName,
@@ -271,12 +272,12 @@ export function DishPicture({
       aria-label={`طبق ${dishName}`}
       data-testid="la-tahriqha-dish-picture"
       className={cn(
-        "box-border max-w-full flex-none overflow-hidden rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFD98A] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+        "box-border flex max-w-full flex-none flex-col items-center overflow-hidden rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFD98A] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
         styles.flip,
       )}
       style={{ height: compact ? 170 : 216, width: compact ? 340 : 432 }}
     >
-      <svg viewBox="0 0 380 190" aria-hidden className="size-full">
+      <svg viewBox="30 2 320 182" aria-hidden className="min-h-0 w-full flex-1">
         <g
           stroke={NAVY}
           strokeWidth="6"
@@ -313,6 +314,19 @@ export function DishPicture({
           />
         </g>
       </svg>
+      <strong
+        data-testid="la-tahriqha-dish-picture-name"
+        className={cn(
+          "line-clamp-2 max-w-full flex-none break-words px-3 pb-1.5 text-center font-bold",
+          dishName.length > 24
+            ? "text-[20px] leading-[25px]"
+            : dishName.length > 15 || compact
+              ? "text-[26px] leading-[36px]"
+              : "text-[32px] leading-[42px]",
+        )}
+      >
+        <BidiText>{dishName}</BidiText>
+      </strong>
     </div>
   );
 }
