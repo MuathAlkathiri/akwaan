@@ -805,6 +805,12 @@ export const COMPOSED_ENTITY_PREFIX = 'composed:';
  * How an item whose answer is a dataset record is marked
  * (`domain/sourced-numbers.ts`): `composed:numbers:<scope>:<game>:<metric>:<subject>`.
  */
+/**
+ * How a القنبلة item drawn from a Scope's `bomb-pictures.json` is marked
+ * (`domain/bomb-pictures.ts`): `bomb-picture:<world>:<scope>:<key>`.
+ */
+export const BOMB_PICTURE_ENTITY_PREFIX = 'bomb-picture:';
+
 export const SOURCED_NUMBER_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}numbers:`;
 
 /** Latin names as the sourced entity id spells them: «PCJ 600» → `pcj-600`. */
@@ -927,6 +933,36 @@ export function compareContentIdentities(
       result: 'DISTINCT',
       reasonCode: 'DISTINCT_SUBJECT_PRESENTATION',
       explanation: `The Scope declares "${presentationA}" and "${presentationB}" pictures of one subject to be different questions.`,
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask:
+          a.cognitiveTask.taskType === b.cognitiveTask.taskType
+            ? 'MATCH'
+            : 'MISMATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
+  // 0b. Two different pictures the owner picked are two questions, even with
+  // one answer: in a picture-file family (bomb-pictures.json) the picture is
+  // the question — two HUD shots of Resident Evil 6 (prod job 6b247189,
+  // 2026-12-18). The same picture twice goes on to the checks below.
+  const pictureA = a.metadata?.entityId;
+  const pictureB = b.metadata?.entityId;
+  if (
+    typeof pictureA === 'string' &&
+    typeof pictureB === 'string' &&
+    pictureA.startsWith(BOMB_PICTURE_ENTITY_PREFIX) &&
+    pictureB.startsWith(BOMB_PICTURE_ENTITY_PREFIX) &&
+    pictureA !== pictureB
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_OWNER_PICTURE',
+      explanation:
+        'Both items show a picture the owner picked, and the pictures differ; the picture is the question.',
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask:

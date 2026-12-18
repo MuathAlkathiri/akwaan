@@ -7,6 +7,7 @@ import {
   type PinnedMedia,
 } from './candidate-media-intent';
 import { seededRandom, shuffled } from './composed-kit';
+import { BOMB_PICTURE_ENTITY_PREFIX } from './content-identity.policy';
 
 /**
  * القنبلة from a list of pictured subjects the owner chose.
@@ -74,7 +75,7 @@ export const bombPictureEntityId = (
   worldKey: string,
   scopeKey: string,
   key: string,
-): string => `bomb-picture:${worldKey}:${scopeKey}:${key}`;
+): string => `${BOMB_PICTURE_ENTITY_PREFIX}${worldKey}:${scopeKey}:${key}`;
 
 const text = (value: unknown): string =>
   typeof value === 'string' ? value.trim() : '';
